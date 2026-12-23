@@ -100,7 +100,7 @@
       <div class="results calc-sec" id="results" hidden aria-live="polite">
         <h2>Your results</h2>
         <div class="big main">
-          <div class="k">Estimated TDEE <button class="info" type="button" aria-expanded="false" aria-controls="i-tdee" aria-label="What is TDEE?">?</button><div class="info-pop" id="i-tdee" role="note" hidden><b>Total daily energy expenditure.</b> Everything you burn in a day: your BMR plus walking, exercise and digesting food. Eat this much and your weight stays about the same.</div></div>
+          <div class="k">Estimated TDEE <button class="info" type="button" aria-expanded="false" aria-controls="i-tdee" aria-label="What is TDEE?">?</button><div class="info-pop" id="i-tdee" role="note" hidden><b>Total daily energy expenditure.</b> Everything you burn in a day: your BMR plus daily movement, exercise and digesting food. Eat this much and your weight stays about the same.</div></div>
           <div class="v"><span id="r-tdee"></span> <small>cal</small></div>
           <div class="s">Maintenance calories per day</div>
         </div>
@@ -162,9 +162,9 @@
       <h2 class="learn-h" id="learn-h">What is TDEE?</h2>
       <p class="learn-sub">TDEE = Total Daily Energy Expenditure<br>(aka where you burn calories in a day)</p>
 
-      <div class="tdee-fig" role="img" aria-label="TDEE equals BMR plus NEAT plus TEF plus EAT. A typical split: BMR about 70%, NEAT about 15%, TEF about 10%, exercise about 5%.">
+      <div class="tdee-fig" role="img" aria-label="TDEE equals BMR plus NEAT plus TEF plus EAT. A typical split: BMR about 65%, NEAT about 20%, TEF about 10%, exercise about 5%.">
         <div class="tf-eq"><span class="tf-total">TDEE</span> <span class="tf-plus">=</span> <span class="tf-chip" style="background:#9d91be;color:#242424">BMR</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#e9e6f3;color:#242424">NEAT</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#e2e2e8;color:#242424">TEF</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#242424;color:#fff">EAT</span></div>
-        <div class="tf-bar"><div style="flex:70;background:#9d91be;color:#242424"><b>BMR</b><span>&asymp;70%</span></div><div style="flex:15;background:#e9e6f3;color:#242424"><b>NEAT</b><span>&asymp;15%</span></div><div style="flex:10;background:#e2e2e8;color:#242424"><b>TEF</b><span>&asymp;10%</span></div><div style="flex:5;background:#242424;color:#fff"><b>EAT</b><span>&asymp;5%</span></div></div>
+        <div class="tf-bar"><div style="flex:65;background:#9d91be;color:#242424"><b>BMR</b><span>&asymp;65%</span></div><div style="flex:20;background:#e9e6f3;color:#242424"><b>NEAT</b><span>&asymp;20%</span></div><div style="flex:10;background:#e2e2e8;color:#242424"><b>TEF</b><span>&asymp;10%</span></div><div style="flex:5;background:#242424;color:#fff"><b>EAT</b><span>&asymp;5%</span></div></div>
         <p class="tf-cap">* A typical day. Your own split is in your results above.</p>
       </div>
 
@@ -172,9 +172,9 @@
       <summary>See what each part means</summary>
       <div class="parts">
         <div class="part">
-          <div class="part-top"><i style="background:#9d91be"></i><span class="part-k">BMR</span><span class="part-share">&asymp;70%</span></div>
+          <div class="part-top"><i style="background:#9d91be"></i><span class="part-k">BMR</span><span class="part-share">&asymp;65%</span></div>
           <div class="part-name">Basal metabolic rate</div>
-          <p>Your BMR is what your body burns at complete rest, just keeping your heart beating, lungs breathing and brain running 24/7. It&rsquo;s about 70% of your day, and it&rsquo;s the part certain conditions can suppress (hypothyroidism can lower it 5&ndash;15%).</p>
+          <p>Your BMR is what your body burns at complete rest, just keeping your heart beating, lungs breathing and brain running 24/7. It&rsquo;s about 65% of your day, and it&rsquo;s the part certain conditions can suppress (hypothyroidism can lower it 5&ndash;15%).</p>
         </div>
         <div class="part">
           <div class="part-top"><i style="background:#e9e6f3"></i><span class="part-k">NEAT</span><span class="part-share">Varies</span></div>
@@ -218,7 +218,7 @@
         <summary>How many calories should I eat to lose weight?</summary>
         <div class="body">
           <p class="tldr"><span class="tldr-k">Short answer</span>Eat enough below your TDEE to lose about 0.5–1% of your body weight per week. For a 180 lb person, that's roughly 450–900 calories below TDEE a day, as long as it doesn't put you below your BMR.</p>
-          <p>One pound of fat holds roughly 3,500 calories, so a 500-calorie daily deficit works out to about 1 lb a week. My calculator does that math for you: pick “Lose weight,” choose a pace, and it shows your daily target. Any pace that would put you below your BMR is greyed out.</p>
+          <p>One pound of fat holds roughly 3,500 calories, so a 500-calorie daily deficit works out to about 1 lb a week. My calculator does that math for you: pick “Lose weight,” choose a pace, and it shows your daily target. Your target never goes below your BMR: Slow stops there, and a faster pace that would go under it is greyed out.</p>
           <p>Slower paces (around 0.5% a week) make it a lot easier to keep your muscle, energy and sanity. Faster paces work for shorter pushes. Either way, keep protein high and keep lifting so the weight that comes off is fat.</p>
         </div>
       </details>
@@ -267,9 +267,12 @@
       var units = B.unitSystem(function () { if (shoe) renderSteps(); });
       var sex = B.seg("sex", bodyFat.render);
       // Workout hours: four tiles (0-1, 2-4, 5-6, 7-8+ hrs); each tile's value is the middle of its range.
-      // Activity multiplier rises 0.0625 per weekly hour: 1.0 at 0 hrs up to 1.5 at 8.
+      // Each weekly hour adds 1/32 of BMR a day (about 400 cal an hour at 185 lb, around what hard lifting measures).
       var hoursSeg = B.seg("hours");
-      function hours() { return 1 + 0.0625 * +hoursSeg(); }
+      function workoutCals(bmr, hrs) { return bmr * 0.03125 * hrs; }
+      // Everyday movement that isn't steps or workouts (standing, chores, fidgeting): 15% of BMR, for everyone.
+      // An estimate, set so that totals land near the measured averages for adults.
+      var DAILY = 0.15;
       var stepsEl = document.getElementById("steps");
       // Calories from walking scale with body weight: ~0.0005 cal per kg per step
       // (about 0.04 cal/step at 175 lb, so ~400 cal for 10,000 steps).
@@ -416,26 +419,28 @@
         slider.value = b.dataset.value;
         slider.dispatchEvent(new Event("input", { bubbles: true }));
       });
-      // A pace that would put them below their BMR is greyed out, with a line saying why. The pace they picked is remembered:
-      // if new answers make it too low, the fastest one that isn't takes its place. All three too low: none is picked.
+      // No target goes below their BMR. The slowest pace is always there and stops at the BMR; a faster one that would go under
+      // is greyed out, with a line saying why. The pace they picked is remembered: if new answers make it too low, the fastest
+      // one that isn't takes its place.
       var want = null, lowNote = document.getElementById("g-low");
       function calsAt(v) {
         var g = GOALS[goal()], T = goalState.tdee;
         return g.stops ? T * g.stops[Math.round(v)][1] : T - goalState.lbs * v / 100 * 3500 / 7;
       }
       function markPaces() {
-        var all = PACES[goal()], ok = all.filter(function (p) { return calsAt(p[1]) >= goalState.bmr; });
+        var all = PACES[goal()], ok = all.filter(function (p, i) { return !i || calsAt(p[1]) >= goalState.bmr; });
         var low = all.filter(function (p) { return ok.indexOf(p) < 0; }).map(function (p) { return p[0]; });
-        var fits = ok.filter(function (p) { return Math.abs(p[1] - want) < 1e-6; })[0] || (goal() === "cut" ? ok[ok.length - 1] : ok[0]);
-        if (fits) slider.value = fits[1];
+        var fits = ok.filter(function (p) { return Math.abs(p[1] - want) < 1e-6; })[0] || (goal() === "cut" ? ok[ok.length - 1] : ok[0]), stops = calsAt(all[0][1]) < goalState.bmr;
+        slider.value = fits[1];
         Array.prototype.forEach.call(paceBox.children, function (b, i) {
           b.disabled = low.indexOf(all[i][0]) > -1;
           b.setAttribute("aria-pressed", all[i] === fits ? "true" : "false");
         });
+        var names = low.join(" and "), bmr = B.fmt(goalState.bmr) + " cal";
         lowNote.hidden = !low.length;
-        lowNote.textContent = !low.length ? "" : !fits ? "None of these are an option for you: they would put you below your BMR, so your target stops there."
-          : low.join(" and ") + (low.length > 1 ? " aren\u2019t an option for you: they" : " isn\u2019t an option for you: it") + " would put you below your BMR (" + B.fmt(goalState.bmr) + " cal).";
-        return !fits;                                                  // true: the target stops at their BMR
+        lowNote.textContent = !low.length ? "" : stops ? all[0][0] + " stops at your BMR (" + bmr + "). " + names + " would put you below it."
+          : names + (low.length > 1 ? " aren\u2019t options for you: they" : " isn\u2019t an option for you: it") + " would put you below your BMR (" + bmr + ").";
+        return stops;                                                  // true: the target stops at their BMR
       }
       var goal = B.seg("goal", function () { if (goal) setupGoal(); }); // fires once during setup, before goal exists
       function setupGoal() {
@@ -458,7 +463,7 @@
           sub = goal() === "recomp" ? st[0] : st[2];                     // short, one line: "Minimum fat gain", "Fat loss focus"
         } else {
           var perWk = (T - cals) * 7 / 3500;                            // lb per week, from the target itself
-          rate = floored ? "At your BMR" : v < 0.625 ? "Slow" : v < 0.875 ? "Moderate" : "Fast";
+          rate = v < 0.625 ? "Slow" : v < 0.875 ? "Moderate" : "Fast";
           sub = "Est. -" + (goalState.metric ? (perWk / B.LB_PER_KG).toFixed(2) + " kg" : perWk.toFixed(1) + " lb") + "/wk";
         }
         document.getElementById("g-k").textContent = { cut: "Weight-loss pace", bulk: "Weight-gain pace", recomp: "Recomp focus" }[goal()];
@@ -469,7 +474,7 @@
         document.querySelector(".goal-target").classList.toggle("low", cals < 1200);
         // Low targets: under 1,500 (while eating below maintenance) suggest moving more first;
         // under 1,200 also show the full warning.
-        var tip = document.getElementById("g-tip"), more = withFood(stepCals(3000, goalState.kgs) + goalState.bmr * 0.125); // +3,000 steps/day and +2 workout hrs/week
+        var tip = document.getElementById("g-tip"), more = withFood(stepCals(3000, goalState.kgs) + workoutCals(goalState.bmr, 2)); // +3,000 steps/day and +2 workout hrs/week
         var tipOn = floored || cals < 1500 && cals < T;           // only when eating below maintenance
         reveal(tip, tipOn);
         reveal(document.getElementById("g-note"), cals < 1200);
@@ -511,8 +516,8 @@
         var bmr = 370 + lbmCoef * lbm;
         var lbs = u === "metric" ? w * B.LB_PER_KG : w;
         var kgs = lbs / B.LB_PER_KG;
-        var neat = stepCals(+stepsEl.value, kgs);                        // NEAT from steps
-        var eat = bmr * (parseFloat(hours()) - 1);                       // EAT from workout hours
+        var neat = bmr * DAILY + stepCals(+stepsEl.value, kgs);          // NEAT: everyday movement + steps
+        var eat = workoutCals(bmr, +hoursSeg());                         // EAT from workout hours
         var tdee = withFood(bmr + neat + eat);
 
         // Breakdown: each part's share of that total.
@@ -540,7 +545,7 @@
           ["Some activity", 9000, 4, "&asymp;9,000 steps &middot; 4 hrs working out a week"],
           ["A lot of activity", 12000, 6, "&asymp;12,000 steps &middot; 6 hrs working out a week"],
           ["A TON of activity", 15000, 8, "15,000+ steps &middot; 8+ hrs working out a week"]
-        ].map(function (l) { return { name: l[0], sub: l[3], cal: withFood(bmr * (1 + 0.0625 * l[2]) + stepCals(l[1], kgs)) }; });
+        ].map(function (l) { return { name: l[0], sub: l[3], cal: withFood(bmr * (1 + DAILY) + workoutCals(bmr, l[2]) + stepCals(l[1], kgs)) }; });
         var near = 0;
         LEVELS.forEach(function (l, i) { if (Math.abs(l.cal - tdee) < Math.abs(LEVELS[near].cal - tdee)) near = i; });
         document.getElementById("r-ifs").innerHTML = LEVELS.map(function (l, i) {

@@ -142,10 +142,10 @@ const PAGES = {
     },
     async "TDEE adds up: BMR + steps + workouts + food"() {
       const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => parseInt(document.getElementById(i).textContent.replace(/[^\d]/g, ""), 10), id);
-      // [sex, lb, body fat, steps, hours]: worked out here from the formula on its own, digesting food being 10% of the total.
+      // [sex, lb, body fat, steps, hours]: worked out here from the formula on its own, everyday movement being 15% of BMR and digesting food 10% of the total.
       for (const [sex, w, bf, steps, tile, hrs] of [["m", 175, 20, 7000, "0.5", 0.5], ["m", 175, 20, 1000, "0.5", 0.5], ["f", 150, 28, 9000, "3", 3], ["m", 200, 10, 12000, "7.5", 7.5], ["m", 300, 42, 7000, "5.5", 5.5]]) {
         await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", await p.evaluate((h) => [...document.querySelectorAll(".seg[data-name=hours] button")][["0.5", "3", "5.5", "7.5"].indexOf(h)].dataset.value, tile)); await go(p);
-        const bmr = 370 + 9.82 * w * (1 - bf / 100), neat = steps * 0.0005 * w / 2.20462, eat = bmr * 0.0625 * hrs, want = (bmr + neat + eat) / 0.9, who = `TDEE ${sex} ${w} lb ${tile} h`;
+        const bmr = 370 + 9.82 * w * (1 - bf / 100), neat = bmr * 0.15 + steps * 0.0005 * w / 2.20462, eat = bmr / 32 * hrs, want = (bmr + neat + eat) / 0.9, who = `TDEE ${sex} ${w} lb ${tile} h`;
         ok(Math.abs(await n("r-tdee") - want) <= 1, `${who}: ${await n("r-tdee")}, want ${Math.round(want)}`);
         const bar = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#r-legend strong")].map((e) => [e.textContent.split(" ")[0], parseInt(e.textContent.split(" ")[1], 10)])));
         ok(Math.abs(bar.BMR - await n("r-bmr") / await n("r-tdee") * 100) <= 1.6 && bar.TEF === 10 && Object.values(bar).reduce((a, b) => a + b) === 100, `${who}: the bar agrees with the numbers above it ${JSON.stringify(bar)}`);
@@ -208,18 +208,19 @@ const PAGES = {
       const state = () => p.evaluate(() => { const q = (i) => document.getElementById(i), vis = (i) => !q(i).hidden; return { b: [...document.querySelectorAll("#g-pace button")].map((b) => [b.textContent, b.disabled, b.getAttribute("aria-pressed") === "true"]), note: vis("g-low") ? q("g-low").textContent : "", tip: vis("g-tip") ? q("g-tip").textContent : "", rate: q("g-rate").textContent }; });
       for (const [sex, w, bf, steps, hours] of [["f", 155, 33, 4000, "0.5"], ["m", 185, 22, 8000, "3"], ["m", 200, 9, 14000, "7.5"], ["f", 98, 40, 1000, "0.5"], ["m", 320, 45, 1000, "0.5"], ["m", 180, 20, 7000, "5.5"], ["f", 110, 33, 3000, "0.5"]]) {
         await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", hours); await go(p); const bmr = await n("r-bmr"), tdee = await n("r-tdee"), who = [sex, w];
-        for (const goal of ["cut", "bulk", "recomp"]) { await pick(p, "goal", goal); const s0 = await state(), low = s0.b.filter((x) => x[1]).map((x) => x[0]), all = low.length === 3;
-          // What each pace asks for: greyed out exactly when that is below BMR.
+        for (const goal of ["cut", "bulk", "recomp"]) { await pick(p, "goal", goal); const s0 = await state(), low = s0.b.filter((x) => x[1]).map((x) => x[0]);
+          // What each pace asks for: the slowest is always there and stops at BMR; a faster one is greyed out exactly when it asks for less.
           const asks = goal === "cut" ? [0.5, 0.75, 1].map((r) => tdee - w * r / 100 * 500) : (goal === "bulk" ? [1.08, 1.15, 1.3] : [0.92, 1, 1.08]).map((k) => tdee * k);
-          asks.forEach((a, k) => { if (Math.abs(a - bmr) > 2 && s0.b[k][1] !== a < bmr) bad.push(["grey", ...who, goal, k, a, bmr]); });
-          if (!!low.length !== !!s0.note || low.some((l) => !all && !s0.note.includes(l)) || (s0.note && !/an option for you: .*below your BMR/.test(s0.note))) bad.push(["note", ...who, goal, s0.note]);
-          if (s0.b.filter((x) => x[2]).length !== (all ? 0 : 1) || s0.b.some((x) => x[1] && x[2])) bad.push(["picked", ...who, goal, s0.b]);
+          const stops = asks[0] < bmr - 2;
+          asks.forEach((a, k) => { if (k ? Math.abs(a - bmr) > 2 && s0.b[k][1] !== a < bmr : s0.b[0][1]) bad.push(["grey", ...who, goal, k, a, bmr]); });
+          if (!!low.length !== !!s0.note || low.some((l) => !s0.note.includes(l)) || (s0.note && !(stops ? /^Slow stops at your BMR \([\d,]+ cal\)\. Moderate and Fast would/ : /options? for you: .*below your BMR/).test(s0.note))) bad.push(["note", ...who, goal, s0.note]);
+          if (s0.b.filter((x) => x[2]).length !== 1 || s0.b.some((x) => x[1] && x[2])) bad.push(["picked", ...who, goal, s0.b]);
           greys += low.length;
-          for (let i = 0; i < 3; i++) { if (s0.b[i][1]) { const was = JSON.stringify(await state()); await p.evaluate((k) => document.querySelectorAll("#g-pace button")[k].click(), i); if (JSON.stringify(await state()) !== was) bad.push(["a grey pace did something", ...who, goal, i]); if (!all) continue; }
+          for (let i = 0; i < 3; i++) { if (s0.b[i][1]) { const was = JSON.stringify(await state()); await p.evaluate((k) => document.querySelectorAll("#g-pace button")[k].click(), i); if (JSON.stringify(await state()) !== was) bad.push(["a grey pace did something", ...who, goal, i]); continue; }
             else await p.click(`#g-pace button >> nth=${i}`);
             const cal = await n("g-cal"), diff = await t("g-diff"), sub = await t("g-sub"), st = await state(); seen++;
-            if (cal < bmr || (all && (cal !== bmr || !(cal < 1200 ? /Try moving more first/ : /Want to lose faster\? Move more/).test(st.tip) || st.rate !== "At your BMR"))) bad.push(["target", ...who, goal, i, cal, bmr, st.tip, st.rate]);
-            if (all) floors++; else if (!st.b[i][2]) bad.push(["not picked", ...who, goal, i]);
+            if (cal < bmr || (stops && i === 0 && (cal !== bmr || !(cal < 1200 ? /Try moving more first/ : /Want to lose faster\? Move more/).test(st.tip) || st.rate !== "Slow"))) bad.push(["target", ...who, goal, i, cal, bmr, st.tip, st.rate]);
+            if (stops && i === 0) floors++; if (!st.b[i][2]) bad.push(["not picked", ...who, goal, i]);
             if (goal === "cut") { const rate = parseFloat(sub.match(/-([\d.]+) lb/)[1]); if (Math.abs(rate - (tdee - cal) * 7 / 3500) > 0.06) bad.push(["rate", rate, tdee, cal]); }
             if (diff !== "At maintenance" && Math.abs(tdee - cal) !== parseInt(diff.replace(/[^\d]/g, ""), 10)) bad.push(["sum", tdee, cal, diff]);
             ok(await shown(p), "TDEE: choosing a goal or pace keeps the result"); } }
@@ -229,7 +230,7 @@ const PAGES = {
       const sel = async () => (await state()).b.filter((x) => x[2]).map((x) => x[0])[0] || "none";
       await pick(p, "sex", "m"); await p.fill("#weight", "180"); await slide(p, "bf", 28); await slide(p, "steps", 1000); await pick(p, "hours", "7.5"); await go(p); await pick(p, "goal", "cut"); await p.click("#g-pace button >> nth=2"); const got = [await sel()];
       for (const h of ["5.5", "3", "0.5", "7.5"]) { await pick(p, "hours", h); await go(p); got.push(await sel()); }
-      eq(got, ["Fast", "Moderate", "Slow", "none", "Fast"], "TDEE: a pace that stops fitting steps down, and comes back");
+      eq(got, ["Fast", "Moderate", "Slow", "Slow", "Fast"], "TDEE: a pace that stops fitting steps down, and comes back");
       ok(!/(at your BMR to|right at it|pace slider)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");
       await p.context().close();
     },
