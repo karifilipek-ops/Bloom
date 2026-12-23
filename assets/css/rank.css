@@ -94,6 +94,7 @@ html body.clean.rank main .results:not(:has(.goal-target)) .big.main.rk-card {
   background: linear-gradient(75deg, #26243f, #1d1b30 72%); box-shadow: 0 5px 0 var(--accent-lip);
 }
 body.rank .rk-top { padding: 0 17px; }
+body.rank .rk-top .rk-k { width: fit-content; }      /* a tap on the empty space beside it is not a tap on the number */
 /* The rolling figures (rank.js): one column per character, over the see-through field, each in a window a little taller than a digit. */
 html body.clean.rank main .rk-rolling #rk-score { opacity: 0; }      /* not a clear colour: high contrast mode would paint over that */
 body.rank .rk-roll {

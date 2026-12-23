@@ -87,7 +87,7 @@ const CASES = {
     const you = () => p.locator("#rk-chart").innerHTML(), what = await p.inputValue("#rk-what");
     ok(what > 315 && what % 5 === 0, "first What If: " + what);
     await p.focus("#rk-score"); await p.keyboard.press("ArrowUp"); eq(await p.inputValue("#rk-score"), "320", "up arrow adds 5"); eq(await p.inputValue("#rk-what"), what, "and leaves the What If alone"); eq(await p.locator(".rk-card button").count(), 0, "no keys around the result");
-    await p.click(".rk-num"); await p.keyboard.press("Control+A"); await p.keyboard.type("315"); await p.keyboard.press("Enter"); eq(await p.inputValue("#rk-score"), "315", "tap the number and type"); eq(await t.text("#rk-cap"), B315.cap, "the line follows");
+    await p.click(".rk-num"); await p.keyboard.press("Control+A"); await p.keyboard.type("315"); await p.keyboard.press("Enter"); eq(await p.inputValue("#rk-score"), "315", "tap the number and type"); eq(await t.text("#rk-cap"), B315.cap, "the line follows"); await p.evaluate(() => document.activeElement.blur()); const gap = await p.locator(".rk-card").boundingBox(), word = await p.locator("#rk-unit").boundingBox(); await p.mouse.click(gap.x + gap.width - 60, word.y + word.height / 2); ok(await p.evaluate(() => document.activeElement.id !== "rk-score"), "the empty space beside the number is not the number");
     const rank = await t.text("#rk-cap");
     await p.fill("#rk-what", "405"); await p.keyboard.press("Enter");
     eq(await p.inputValue("#rk-score"), "315", "What If leaves the score alone"); eq(await t.text("#rk-cap"), rank, "and the rank");
@@ -363,6 +363,7 @@ const CASES = {
         const m = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), z = (s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize), a = r(".rk-num"), c = r(".rk-card"), l = r("#rk-then"), i = r(".rk-if"); return { inside: c.right - a.right, size: z("#rk-score"), line: Math.min(l.left - i.left, i.right - l.right), over: document.documentElement.scrollWidth - innerWidth }; });
         ok(m.inside >= 16 && m.size === 50 && m.line >= 6 && m.over <= 0, id + " at " + width + ": " + JSON.stringify(m)); }
       await p.setViewportSize({ width: 390, height: 844 }); await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); await p.waitForTimeout(100); }
+    await t.start("height"); await tall(p, "5'10"); await p.click("#rk-submit"); await t.results(); await p.addStyleTag({ content: "html body.clean.rank main #rk-score { font-size: calc(var(--size, 50px) * 2) !important; }" }); await p.setViewportSize({ width: 389, height: 844 }); await p.waitForTimeout(150); const big = await p.evaluate(() => parseFloat(getComputedStyle(document.getElementById("rk-score")).fontSize)); ok(big > 50 && big <= 72, "very large phone text: bigger, but never cut off: " + big);
     await t.done("extremes");
   },
   async "tabs are even, the caption fits, and zero reps sits at the slider's end"() {

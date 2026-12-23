@@ -535,7 +535,7 @@
     el.style.setProperty("--len", el.value.length || 1);
     var room = $("rk-chart").clientWidth - 34, size = 50, num = el.closest(".rk-num");
     if (room <= 0) return;
-    for (;; size -= 2) { num.style.setProperty("--size", size + "px"); if (size <= 24 || num.offsetWidth <= room) return; }
+    for (;; size -= 2) { num.style.setProperty("--size", size + "px"); if (size <= 24 || (num.offsetWidth <= room && parseFloat(getComputedStyle(el).fontSize) <= 72)) return; }      // 72: as tall as the field holds, for a phone set to very large text
   }
   // The line under the chart carries the result, so it is as big as it can be on one line.
   function fitCap() { oneLine($("rk-cap"), 20); oneLine($("rk-then"), thenSize()); }
@@ -674,7 +674,7 @@
   function drawRoll(ms) {
     var all = $("rk-score").parentNode.querySelector(".rk-roll"), count = all.querySelectorAll("[data-to]").length, i = 0;
     [].forEach.call(all.children, function (col) {
-      var to = col.dataset.to, at = Chart.roll(ms, +(to || 0), i, count); if (to) i++;
+      var to = col.dataset.to, at = Chart.roll(ms, +(to || 0), Math.min(i, count - 1), count); if (to) i++;      // the mark after the last digit keeps its pace
       col.style.opacity = at.opacity; col.firstChild.style.opacity = at.shadow;
       if (to) [].forEach.call(col.children, function (lay) {
         [0, 1].forEach(function (k) {
