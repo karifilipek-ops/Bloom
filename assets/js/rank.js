@@ -14,7 +14,7 @@
   var A = { units: B.store("seg.units") === "metric" ? "metric" : "imperial", sex: "", height: null, by: {} };
   var picked = { cat: "strength", by: { strength: "bench_press" } }, test = T.BY_ID.bench_press;
   var shown = null;      // the result on screen: { test, among, ref, unit, score, estimated, now, what, axis }
-  function mine() { return A.by[test.id] || (A.by[test.id] = { variant: test.variant ? test.variant.options[0][0] : "", value: null, reps: "1", time: null }); }
+  function mine() { return A.by[test.id] || (A.by[test.id] = { variant: test.variant ? test.variant.options[0][0] : "", value: null, reps: "", time: null }); }
 
   // ---------- reference data: one small file per test, fetched when a test is picked ----------
   var files = {};
@@ -350,7 +350,7 @@
       }
       press("variant", m.variant);
     }
-    $("reps").value = m.reps; press("sex", A.sex); press("units", A.units);
+    $("reps").value = m.reps; $("reps").placeholder = "e.g. " + $("reps").dataset.egLb; press("sex", A.sex); press("units", A.units);
 
     // the main number
     setName($("value-l"), lift ? "Weight lifted" : work ? "Weight" : test.kind === "reps" ? "Reps in one set" : test.label || "");
@@ -831,9 +831,9 @@
   var chart = $("rk-chart");
   var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
   // The What If follows the finger: only its marker, its label and its line of words change, so nothing else is redrawn.
-  // When its number passes YOU its label slides across to the other side. High on the card the word YOU is in the way:
-  // there it fades out on one side and in on the other.
-  var slip = { on: false }, whatAt = 0, lean = {};
+  // When its number passes YOU its label fades out where it was, still saying what it said there, and in on the other
+  // side: a number is never on the side it doesn't belong on, not even half faded.
+  var SLIP = 200, slip = { on: false }, whatAt = 0, lean = {};
   function followWhat(v) {         // v: exactly where the slider is, between the steps the words go by
     if (!drawn || !drawn.what || playing || glide.on) return;
     whatAt = v;
@@ -843,21 +843,20 @@
     var x = drawn.at(v), off = x - drawn.you.x, side = !atHome(shown) ? (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1 : Math.abs(off) > 7.6 ? (off > 0 ? 1 : -1) : was.side;
     var w = Chart.ghost(drawn, x, T.full(shown.test, shown.what, shown.unit), side);
     if (w.side !== was.side && !calm.matches) {
-      var over = Chart.settle({ x: w.x, y: w.y, r: w.r, len: w.len, c: drawn.you.label }, drawn);
-      slip = { on: true, by: was.c - w.c, from: now, fade: Math.min(was.box.t, w.box.t, over.box.t) <= 24, side: was.side }; requestAnimationFrame(slide);
+      var f = slip.on ? Math.min(1, (now - slip.from) / SLIP) : 1;      // turned round half-way: carry on from this shade
+      slip = { on: true, from: now - SLIP * (1 - f), old: f < 0.5 ? slip.old : was }; requestAnimationFrame(slide);
     }
     placeWhat(w);
   }
   function atHome(s) { return s.what === s.score; }
   function placeWhat(w) {
-    var f = Math.min(1, (performance.now() - slip.from) / 220);
-    if (slip.on && f < 1 && slip.fade) {
-      var side = w.side;
-      if (f < 0.5) { w = Chart.ghost(drawn, w.x, w.text, slip.side); w.side = side; }
-      w.seen *= Math.abs(1 - 2 * f);
-    } else if (slip.on && f < 1) { w.c += slip.by * (1 - f * f * (3 - 2 * f)); Chart.settle(w, drawn); }      // starts and stops gently
-    else slip.on = false;
-    drawn.what = w; Chart.moveGhost(chart, w);
+    var f = Math.min(1, (performance.now() - slip.from) / SLIP), o = slip.old, on = w;
+    if (f >= 1) slip.on = false;
+    if (slip.on) {      // on the way out the label stays put while the diamond goes on, so its thin line is gone at once
+      on = {}; for (var k in w) on[k] = w[k];
+      if (f < 0.5) { on.text = o.text; on.textX = o.textX; on.textY = o.textY; on.seen = o.seen * (1 - 2 * f); on.lead = 0; } else on.seen *= 2 * f - 1;
+    }
+    drawn.what = w; Chart.moveGhost(chart, on);
   }
   function slide() {
     if (!slip.on || !drawn || !drawn.what) return;
