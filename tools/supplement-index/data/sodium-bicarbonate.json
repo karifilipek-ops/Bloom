@@ -568,17 +568,17 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 26,
-   "studies_basis": "Counted by hand from PubMed and the study tables in two reviews: 26 trials of bicarbonate alone in short all-out sprints (about 15 seconds or less, or swims of 50 m or less). 14 found a benefit, 11 found none and 1 found worse results at simulated altitude. A trial counts as a benefit even when only the later sprints improved.",
+   "studies": 34,
+   "studies_basis": "Counted by hand from PubMed, OpenAlex and the study tables in two reviews: 34 trials of bicarbonate in short all-out sprints (about 15 seconds or less, or swims of 50 m or less). 10 found a benefit, 7 were split, 16 found nothing and 1 found worse results at simulated altitude. A trial counts as a benefit only if the whole sprint session beat the comparison group, and as split if only some sprints or some people did better. For Ducker 2013 we could only open the summary, which shows gains but no win over the placebo group, so it counts as nothing found.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "A real split. 14 of 26 small trials found faster or stronger sprints, but the reviews that pool them can't find a clear average gain.",
+   "grade_reason": "A real split. Of 34 small trials, 10 found a clear benefit, 7 found one only in some sprints or some people, and 16 found nothing. The reviews that pool them can't find a clear average gain.",
    "safety_label": null,
    "effect_number": "Repeated sprint times in team sports: g 0.26 (95% CI -0.01 to 0.53), just short of clear. An older review: best sprint 0.02 (-0.30 to 0.34), last sprint 0.20 (-0.13 to 0.52), neither clear.",
-   "real_life": "In one soccer-style test, sprints were about 4% to 5% faster. In 25 elite rugby players, there was no difference.",
+   "real_life": "In one soccer-style test, sprints at half-time and at the end were about 4% to 5% faster. In 25 elite rugby players, there was no difference.",
    "groups": [
     {
      "group": "Your first sprint",
@@ -595,7 +595,7 @@
    ],
    "dose": "0.2 to 0.4 g per kg of body weight",
    "duration": "Usually one dose",
-   "plain_english": "It won't make your fastest sprint any faster. If you do lots of sprints with little rest, it may help you slow down less near the end. About half the trials saw that and the rest saw nothing.",
+   "plain_english": "It won't make your fastest sprint any faster. If you do lots of sprints with little rest, it may help you slow down less near the end. About half the trials saw some help, often only in the later sprints, and the other half saw nothing.",
    "sources": [
     {
      "pmid": "42781544",
@@ -687,18 +687,8 @@
    ],
    "counted_trials": [
     {
-     "pmid": "24901305",
-     "who": "Afman 2014",
-     "result": "benefit"
-    },
-    {
      "pmid": "15126714",
      "who": "Bishop 2004",
-     "result": "benefit"
-    },
-    {
-     "pmid": "15870629",
-     "who": "Bishop 2005",
      "result": "benefit"
     },
     {
@@ -717,11 +707,6 @@
      "result": "benefit"
     },
     {
-     "pmid": "23524361",
-     "who": "Ducker 2013",
-     "result": "benefit"
-    },
-    {
      "pmid": "25203421",
      "who": "Griffen 2015",
      "result": "benefit"
@@ -732,18 +717,8 @@
      "result": "benefit"
     },
     {
-     "pmid": "39222921",
-     "who": "Gurton 2024",
-     "result": "benefit"
-    },
-    {
      "pmid": "20881504",
      "who": "Siegler 2010",
-     "result": "benefit"
-    },
-    {
-     "pmid": "37027014",
-     "who": "Gough 2023",
      "result": "benefit"
     },
     {
@@ -752,9 +727,54 @@
      "result": "benefit"
     },
     {
+     "pmid": "42853711",
+     "who": "Wang 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40469872",
+     "who": "Wang 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24901305",
+     "who": "Afman 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "15870629",
+     "who": "Bishop 2005",
+     "result": "split"
+    },
+    {
+     "pmid": "39222921",
+     "who": "Gurton 2024",
+     "result": "split"
+    },
+    {
+     "pmid": "37027014",
+     "who": "Gough 2023",
+     "result": "split"
+    },
+    {
      "pmid": "24150555",
      "who": "Zajac 2009",
-     "result": "benefit"
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Owen 2019",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Barata 2025",
+     "result": "split"
+    },
+    {
+     "pmid": "23524361",
+     "who": "Ducker 2013",
+     "result": "none"
     },
     {
      "pmid": "29023327",
@@ -812,11 +832,32 @@
      "result": "none"
     },
     {
+     "pmid": "36729629",
+     "who": "Mildenhall 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "37127791",
+     "who": "Durkalec-Michalski 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "42788859",
+     "who": "Norte 2026",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Takarabe 2026",
+     "result": "none"
+    },
+    {
      "pmid": "24225816",
      "who": "Saunders 2014",
      "result": "worse"
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "muscle-strength",
@@ -893,14 +934,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 37,
-   "studies_basis": "Counted by hand, all but two from PubMed: 37 placebo-controlled trials of bicarbonate alone that asked people how hard exercise felt. 8 found it felt easier, 5 were split, 23 found no difference and 1 found it felt harder. A trial counts as split when it felt easier only in the legs, in one sprint, in one type of session, at the hardest intensity or during recovery.",
+   "studies": 45,
+   "studies_basis": "Counted by hand from PubMed and OpenAlex: 45 trials that compared bicarbonate with a placebo or a matching drink and asked people how hard exercise felt. 8 found it felt easier, 5 were split, 31 found no difference and 1 found it felt harder. A trial counts as split when it felt easier only in the legs, in one sprint, at the hardest intensity or on one way of adding up the scores.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "23 of 37 trials found exercise felt just as hard, and neither review that pooled the ratings found a clear change.",
+   "grade_reason": "31 of 45 trials found exercise felt just as hard, and neither review that pooled the ratings found a clear change.",
    "safety_label": null,
    "effect_number": "No single number covers all sports. Reviews of combat sports and basketball found no clear change in effort ratings. In trials where effort dropped, it was often by about 1 point on a 6 to 20 scale.",
    "real_life": "Hard intervals still feel hard.",
@@ -911,7 +952,7 @@
     },
     {
      "group": "Trained swimmers",
-     "finding": "13 swimmers rated all-out swims about 1 point easier but weren't any faster."
+     "finding": "Mixed. 13 swimmers rated all-out swims about 1 point easier but weren't any faster. Two other trials in swimmers found no difference."
     }
    ],
    "dose": "0.2 to 0.4 g per kg of body weight",
@@ -955,7 +996,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "8 of the 37 trials found exercise felt easier, including one in 13 trained swimmers and one in elite women's field hockey players.",
+   "counter_evidence": "8 of the 45 trials found exercise felt easier, including one in 13 trained swimmers and one in elite women's field hockey players.",
    "counter_sources": [
     {
      "pmid": "39708790",
@@ -1051,13 +1092,13 @@
      "result": "split"
     },
     {
-     "pmid": "12423176",
-     "who": "Swank 2002",
+     "pmid": "3959854",
+     "who": "Robertson 1986",
      "result": "split"
     },
     {
-     "pmid": "3959854",
-     "who": "Robertson 1986",
+     "pmid": null,
+     "who": "Toledo 2020",
      "result": "split"
     },
     {
@@ -1176,11 +1217,52 @@
      "result": "none"
     },
     {
+     "pmid": "21063723",
+     "who": "Yamanaka 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "36311224",
+     "who": "Zhou 2022 (second trial)",
+     "result": "none"
+    },
+    {
+     "pmid": "37027014",
+     "who": "Gough 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "39339723",
+     "who": "Newbury 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "42788859",
+     "who": "Norte 2026",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Oliveira 2026",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Uçar 2026",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Carelli 2026",
+     "result": "none"
+    },
+    {
      "pmid": "8911832",
      "who": "Galloway 1996",
      "result": "worse"
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "blood-pressure",
@@ -1190,7 +1272,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 2,
-   "studies_basis": "Counted by hand from PubMed: 2 trials (23 people) measured blood pressure in healthy adults after one exercise-size dose. Kahle 2013 found no change in the top number and a small rise in the bottom one. Williams 2025 found no rise. Mineral water trials aren't counted because the dose is far smaller, and trials in kidney patients are described separately because the doses and reasons for use are different.",
+   "studies_basis": "Counted by hand from PubMed: 2 trials (23 people) measured blood pressure in healthy adults after one exercise-size dose. Kahle 2013 found no change in the top number and a small rise in the bottom one. Williams 2025 found no rise. A repeat search found no others. Mineral water trials aren't counted because the dose is far smaller, and trials in kidney patients are described separately because the doses and reasons for use are different.",
    "participants": 23,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1941,12 +2023,14 @@
  ],
  "unsure": [
   "Scite check pending: the daily limit was reached on 2026-12-23, so every cited DOI was checked against OpenAlex instead. All matched and none was marked retracted.",
-  "Fatigue is graded D (No effect) but it's close to mixed: 13 of 37 trials found exercise felt at least partly easier.",
+  "Fatigue is graded D (No effect): 32 of 45 trials found no difference or felt harder, just over the two thirds the rule asks for. 13 found exercise felt at least partly easier. A 2026 review that pooled perceived fatigue (Eidiyan-Kakhki) has no summary we could open.",
   "Muscle Endurance moved from B to C on 2026-12-23. The 2020 pooled gain (0.37) is clear, but nobody has pooled the 8 newer trials, and most found nothing. Two of the five null trials used a single set or short holds, where a benefit is less likely. Hatami 2025 also tested reps, but its abstract doesn't say what bicarbonate did to them, so it isn't counted.",
   "Endurance B is a close call on size: cycling finish time is 0.22 and our cut-off for too small to matter is 0.2. In percent, gains run about 1% to 2% against a 1% cut-off. The cycling review was read as an abstract only.",
-  "Sprint Performance: 2026 reviews disagree. Two soccer trials named in a review could not be found in PubMed and are not counted.",
+  "Sprint Performance: 2026 reviews disagree. Two soccer trials named in a review could not be found in PubMed. Owen 2019, found in OpenAlex and now counted, may be one of them.",
   "One counted fatigue trial (Specht 2026) reported its effort ratings in a conference abstract, not the main paper's abstract.",
-  "Michalica 2026 and Fontanella 2020 have no PubMed ID.",
+  "These counted trials have no PubMed ID and were read as abstracts in OpenAlex. Sprints: Owen 2019, Barata 2025, Takarabe 2026. Fatigue: Michalica 2026, Fontanella 2020, Toledo 2020, Oliveira 2026, Uçar 2026, Carelli 2026.",
+  "Sprint Performance and Fatigue counts are floors: one PubMed search each plus an OpenAlex check. Sprint Performance leaves out Hatami 2025, because its summary reports 21% more power with bicarbonate but doesn't say what that was compared with, and Siegler 2012, which had no placebo. Norte 2026 used gels with a little potassium bicarbonate added.",
+  "Fatigue: Swank 2002 was dropped because it looks like the same experiment as Swank 1989 (6 women, same rides and doses), reporting the recovery ratings. Krustrup 2015 found lower effort ratings partway through a run, but had no placebo, so it isn't counted.",
   "Blood Pressure could be argued as Caution because of the sodium load. It's Unclear because no trial has tested repeated sports doses, and the mineral water trials with smaller doses found no rise.",
   "Martin 2025 (citrate against bicarbonate) has a published correction (PMID 41130448) that we could not read in full.",
   "No human study was found on bicarbonate with stimulant medicines or lithium. The pseudoephedrine point comes from rats."
@@ -1960,12 +2044,12 @@
   {
    "tool": "PubMed",
    "query": "sodium bicarbonate repeated sprint; sprint; swimming sprint",
-   "results": "26 trials counted by hand"
+   "results": "26 trials counted by hand at first (34 after the recount)"
   },
   {
    "tool": "PubMed",
    "query": "sodium bicarbonate rating of perceived exertion, fatigue",
-   "results": "37 placebo-controlled trials counted by hand, 2 of them found outside PubMed"
+   "results": "37 placebo-controlled trials counted by hand at first, 2 of them found outside PubMed (45 after the recount)"
   },
   {
    "tool": "PubMed",
@@ -2011,6 +2095,31 @@
    "tool": "OpenAlex",
    "query": "resolve_references on cited DOIs",
    "results": "Every cited DOI matched, 0 retracted"
+  },
+  {
+   "tool": "PubMed",
+   "query": "recount: sodium bicarbonate and sprint trials missed by the first count",
+   "results": "83 found, 5 trials added"
+  },
+  {
+   "tool": "PubMed",
+   "query": "recount: sodium bicarbonate and perceived exertion trials missed by the first count",
+   "results": "69 found, 5 trials added (2 of them from the sprint search)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "recount: sodium bicarbonate and blood pressure in healthy adults",
+   "results": "9 found, no new trial at sports doses"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "recount: sodium bicarbonate with sprint, exertion or fatigue, for trials outside PubMed",
+   "results": "3 sprint trials and 4 fatigue trials added: 10.19080/jcmah.2019.10.555780, 10.3390/app16010353, 10.1186/s44410-026-00038-6, 10.1590/s1980-6574202000040075, 10.1007/s11332-026-01844-0, 10.31459/turkjkin.1858622, 10.47820/recima21.v7i12.9217"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "recount: every counted trial with a PMID for Sprint Performance, Fatigue and Blood Pressure",
+   "results": "no retractions"
   }
  ]
 }

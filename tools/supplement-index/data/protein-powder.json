@@ -490,14 +490,14 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 19,
-   "studies_basis": "Counted by hand from the study table in Pearson 2023: 19 trials of protein products that measured strength, power or jumping after a hard session. Plain milk (3 trials) and two mixes with other ingredients (Bird 2013, Naclerio 2020) are left out, though the pooled result includes them.",
+   "studies": 39,
+   "studies_basis": "Counted by hand from the study table in Pearson 2023 plus one PubMed search: 39 trials of protein products that measured strength, power, jumping or sprinting after a hard session. 5 found a benefit, 9 were split, 23 found nothing and 2 found slower recovery on at least one test. A trial counts as a benefit only if the protein group beat the comparison group, and as split if it did so on some tests and not others. Two results come only from Pearson's table (Burnley 2010, Dale 2015). Plain milk and mixes with other active ingredients are left out, though the pooled result includes some.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "12 of the 19 trials found no difference. The pooled strength benefit appears at some time points and not others, and part of it rests on one trial.",
+   "grade_reason": "Only 5 of the 39 trials found a clear benefit, 9 were split and 23 found no difference. The pooled strength benefit appears at some time points and not others, and part of it rests on one trial.",
    "safety_label": null,
    "effect_number": "Strength at constant speed: g 0.64 at 24 hours (95% CI 0.12 to 1.16, 3 trials), 0.45 at 48 hours (0.10 to 0.79) and 0.57 at 72 hours (0.14 to 1.00). Static strength: no clear benefit until 96 hours, g 0.56 (0.23 to 0.89).",
    "real_life": "You might get your strength back a bit sooner in the 1 to 4 days after a brutal workout. Many people won't notice.",
@@ -512,12 +512,12 @@
     },
     {
      "group": "Women and older adults",
-     "finding": "Barely tested: 94% of the people were young men."
+     "finding": "Rarely tested: 94% of the people in the main review were young men. In two trials of older walkers, protein didn't help them keep their strength."
     }
    ],
    "dose": "Usually 20 to 40 g around the workout, sometimes repeated through the day",
    "duration": "1 to 4 days after a hard session",
-   "plain_english": "Protein might help your strength bounce back a little faster after a really hard workout. The evidence is split, though: most trials saw no difference, and the good results depend partly on one study. It doesn't make you less sore.",
+   "plain_english": "Protein might help your strength bounce back a little faster after a really hard workout. The evidence is split, though: most trials saw no difference, some saw it on one test and not another, and the good results depend partly on one study. It doesn't make you less sore.",
    "sources": [
     {
      "pmid": "36513777",
@@ -532,7 +532,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2014 review found that protein did not measurably reduce muscle damage or speed up recovery. A 2026 review in athletes found no clear effect on fatigue recovery either.",
+   "counter_evidence": "A 2014 review found that protein did not measurably reduce muscle damage or speed up recovery. A 2026 review in athletes found no clear effect on fatigue recovery either. In a 2021 trial, one kind of leg strength came back faster without the protein.",
    "counter_sources": [
     {
      "pmid": "24435468",
@@ -557,6 +557,18 @@
      "read": "full_text",
      "finding_quote": "The effects of protein supplementation on athletic performance and post-exercise recovery appear to be limited.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33012216",
+     "doi": "10.1080/02640414.2020.1820184",
+     "title": "Whey protein supplementation does not accelerate recovery from a single bout of eccentric exercise",
+     "first_author": "Hilkens",
+     "year": 2021,
+     "journal": "J Sports Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "whey protein supplementation does not accelerate recovery of muscle function or attenuate muscle soreness and inflammation during 3 days of recovery from a single bout of eccentric exercise.",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
@@ -567,7 +579,7 @@
     },
     {
      "pmid": null,
-     "who": "Burnley 2010",
+     "who": "Burnley 2010 (from a review)",
      "result": "none"
     },
     {
@@ -587,7 +599,7 @@
     },
     {
      "pmid": null,
-     "who": "Dale 2015",
+     "who": "Dale 2015 (from a review)",
      "result": "none"
     },
     {
@@ -613,12 +625,12 @@
     {
      "pmid": "19347247",
      "who": "Hoffman 2010",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "28680370",
      "who": "Ives 2017",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "29114510",
@@ -643,7 +655,7 @@
     {
      "pmid": "28696380",
      "who": "West 2017",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "18284676",
@@ -654,8 +666,109 @@
      "pmid": "11915776",
      "who": "Wojcik 2001",
      "result": "none"
+    },
+    {
+     "pmid": "19767814",
+     "who": "Betts 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "27826398",
+     "who": "Shenoy 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "28199799",
+     "who": "Eddens 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "29106812",
+     "who": "Brown 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "30094437",
+     "who": "Xia 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30204517",
+     "who": "Abbott 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33012216",
+     "who": "Hilkens 2021",
+     "result": "worse"
+    },
+    {
+     "pmid": "33726784",
+     "who": "Kritikos 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "33810526",
+     "who": "Costa 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35599912",
+     "who": "Ormsbee 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36432469",
+     "who": "Fabre 2022",
+     "result": "split"
+    },
+    {
+     "pmid": "36827652",
+     "who": "Pearson 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "36678213",
+     "who": "Spoelder 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38130446",
+     "who": "Chapman 2023",
+     "result": "worse"
+    },
+    {
+     "pmid": "38460318",
+     "who": "Koopmans 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "37981793",
+     "who": "Barenie 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "42248424",
+     "who": "Haigney 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "41500363",
+     "who": "Rogers 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42413910",
+     "who": "Aussieker 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42942929",
+     "who": "Xu 2026",
+     "result": "split"
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "muscle-soreness",
@@ -664,14 +777,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 20,
-   "studies_basis": "Counted by hand from the study table in Pearson 2023: 20 trials of protein products that measured soreness. Plain milk (3 trials) and two mixes with other ingredients (Bird 2013, Naclerio 2020) are left out here, though the pooled result includes them.",
+   "studies": 45,
+   "studies_basis": "Counted by hand from the study table in Pearson 2023 plus one PubMed search: 45 trials of protein products that measured soreness after a hard session. 5 found less soreness, 7 were split, 32 found nothing and 1 found more. A trial counts as a benefit only if the protein group beat the comparison group, and as split if it did so on some tests, on some days, with some proteins or against only one of two comparison drinks. Four results come only from Pearson's table (Burnley 2010, Hasegawa 2014, Hirose 2013, Karakus and Akkurt). Plain milk and mixes with other active ingredients are left out, though the pooled result includes some.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "20 trials measured soreness and 16 found no difference. The pooled result shows no benefit at any time point.",
+   "grade_reason": "45 trials measured soreness and 32 found no difference. The pooled result shows no benefit at any time point.",
    "safety_label": null,
    "effect_number": "No effect at any time point. Effect sizes ran from 0.00 to 0.20, none statistically clear.",
    "real_life": "Expect to be just as sore.",
@@ -683,7 +796,7 @@
    ],
    "dose": "Usually 20 to 40 g around the workout, sometimes repeated through the day",
    "duration": "1 to 4 days after a hard session",
-   "plain_english": "A shake after leg day won't save you from being sore. Researchers checked for several days after hard workouts and found no real difference in soreness.",
+   "plain_english": "A shake after leg day won't save you from being sore. Researchers checked for several days after hard workouts, and most trials found no difference in soreness.",
    "sources": [
     {
      "pmid": "36513777",
@@ -698,7 +811,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two small trials of milk proteins did find less soreness, one of them in 11 trained men. One whey trial found more soreness, and another found more on one day only.",
+   "counter_evidence": "5 of the 45 trials did find less soreness, including one in Marine recruits and one in 10 professional soccer players. One whey trial found more soreness.",
    "counter_sources": [
     {
      "pmid": "36513777",
@@ -711,6 +824,30 @@
      "read": "full_text",
      "finding_quote": "Conflicting data may be due to methodological divergencies between studies.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "14657039",
+     "doi": "10.1152/japplphysiol.00811.2003",
+     "title": "Postexercise protein supplementation improves health and muscle soreness during basic military training in Marine recruits",
+     "first_author": "Flakoll",
+     "year": 2004,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Muscle soreness immediately postexercise was reduced by protein supplementation vs. placebo and control groups on both days 34 and 54.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30204517",
+     "doi": "10.1123/ijspp.2018-0385",
+     "title": "Presleep Casein Protein Ingestion: Acceleration of Functional Recovery in Professional Soccer Players",
+     "first_author": "Abbott",
+     "year": 2019,
+     "journal": "Int J Sports Physiol Perform",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Presleep CP accelerates functional recovery in professional soccer players",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
@@ -721,7 +858,7 @@
     },
     {
      "pmid": null,
-     "who": "Burnley 2010",
+     "who": "Burnley 2010 (from a review)",
      "result": "none"
     },
     {
@@ -742,7 +879,7 @@
     {
      "pmid": "25063205",
      "who": "Farup 2014",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "31531144",
@@ -756,12 +893,12 @@
     },
     {
      "pmid": null,
-     "who": "Hasegawa 2014",
+     "who": "Hasegawa 2014 (from a review)",
      "result": "none"
     },
     {
      "pmid": null,
-     "who": "Hirose 2013",
+     "who": "Hirose 2013 (from a review)",
      "result": "benefit"
     },
     {
@@ -776,7 +913,7 @@
     },
     {
      "pmid": null,
-     "who": "Karakus and Akkurt (year not seen)",
+     "who": "Karakus and Akkurt (year not seen) (from a review)",
      "result": "worse"
     },
     {
@@ -813,8 +950,134 @@
      "pmid": "11915776",
      "who": "Wojcik 2001",
      "result": "none"
+    },
+    {
+     "pmid": "14657039",
+     "who": "Flakoll 2004",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19478339",
+     "who": "Saunders 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "27826398",
+     "who": "Shenoy 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "28199799",
+     "who": "Eddens 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "29106812",
+     "who": "Brown 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "29534444",
+     "who": "Saunders 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "30094437",
+     "who": "Xia 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30204517",
+     "who": "Abbott 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33114186",
+     "who": "McKinlay 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "32560436",
+     "who": "Ten Haaf 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "33012216",
+     "who": "Hilkens 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "33726784",
+     "who": "Kritikos 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "33810526",
+     "who": "Costa 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "34201617",
+     "who": "Martinez Galan 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "33807745",
+     "who": "Ten Haaf 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "36432469",
+     "who": "Fabre 2022",
+     "result": "split"
+    },
+    {
+     "pmid": "36827652",
+     "who": "Pearson 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "36678213",
+     "who": "Spoelder 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38130446",
+     "who": "Chapman 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38460318",
+     "who": "Koopmans 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "37981793",
+     "who": "Barenie 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "42248424",
+     "who": "Haigney 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "41500363",
+     "who": "Rogers 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42413910",
+     "who": "Aussieker 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "42942929",
+     "who": "Xu 2026",
+     "result": "split"
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "endurance",
@@ -823,14 +1086,14 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 15,
-   "studies_basis": "Counted by hand from the study table in Xiao 2025: 15 trials of protein products that measured endurance or aerobic fitness during training. Collagen, amino acids, chocolate milk and a protein drink with added ribose are left out here, though the pooled result includes them.",
+   "studies": 19,
+   "studies_basis": "Counted by hand from the study table in Xiao 2025 plus one PubMed search: 19 trials of protein products taken during at least 4 weeks of training. None found a clean benefit, 2 were split and 17 found nothing. A trial counts as a benefit only if the protein group beat the comparison group. The review's table doesn't give each trial's result, so we took those from the trials themselves. For Berg 2012 and Gryson 2014 we could only open the summary, which gives gains within a group but no win over the comparison group. Collagen, amino acids, chocolate milk and drinks with other active ingredients are left out, though the pooled result includes them. Tests of a single dose or one week of use are left out too.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "People lasted longer at a set pace, but they didn't finish time trials any faster in the newest review. 11 of the 15 trials found no difference.",
+   "grade_reason": "When trials were pooled, people lasted longer at a set pace, but they didn't finish time trials any faster in the newest review. One by one, 17 of the 19 trials found no difference and 2 were split.",
    "safety_label": null,
    "effect_number": "Lasting longer (time to exhaustion): SMD 0.45 (95% CI 0.15 to 0.76, 5 trials). Finishing faster (time trials): SMD -0.02 (-0.43 to 0.40, 10 trials). Aerobic fitness (VO2max): SMD 0.10 (-0.07 to 0.27).",
    "real_life": "You may last a bit longer at a set pace. Don't expect a faster race.",
@@ -845,8 +1108,8 @@
     }
    ],
    "dose": "Varied",
-   "duration": "Mostly 6 to 16 weeks",
-   "plain_english": "Protein isn't an endurance supplement. Some studies found people could last a bit longer at a set pace before quitting, but they didn't finish races or time trials any faster in the newest review. Part of the benefit may simply be the extra calories.",
+   "duration": "Mostly 4 to 16 weeks",
+   "plain_english": "Protein isn't an endurance supplement. When one review combined 5 trials, people lasted a bit longer at a set pace before quitting, but they didn't finish races or time trials any faster. Taken one at a time, almost every trial found no difference. Part of the benefit may simply be the extra calories.",
    "sources": [
     {
      "pmid": "40851900",
@@ -904,7 +1167,7 @@
     {
      "pmid": "18426586",
      "who": "Lockwood 2008",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "20975109",
@@ -914,12 +1177,12 @@
     {
      "pmid": "22876725",
      "who": "Berg 2012",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "25444576",
      "who": "Gryson 2014",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "30200582",
@@ -962,11 +1225,6 @@
      "result": "none"
     },
     {
-     "pmid": "34578807",
-     "who": "Röhling 2021",
-     "result": "none"
-    },
-    {
      "pmid": "34831554",
      "who": "Li 2021",
      "result": "none"
@@ -975,8 +1233,34 @@
      "pmid": "39203849",
      "who": "Reljic 2024",
      "result": "none"
+    },
+    {
+     "pmid": "22718030",
+     "who": "Weinheimer 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "36235536",
+     "who": "Reljic 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "38144428",
+     "who": "Chapman 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "39039903",
+     "who": "Imanian 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "40362749",
+     "who": "Karpouzi 2025",
+     "result": "none"
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "blood-glucose",
@@ -1508,7 +1792,7 @@
    "effect": "mixed",
    "direction": "worsens",
    "studies": 1,
-   "studies_basis": "One trial (Sompochpruetikul 2024, 49 men with acne). The worry comes from case reports (5 teens in 2012, 6 in 2017) and a 2024 study that compared 201 male gym-goers with and without acne.",
+   "studies_basis": "One trial (Sompochpruetikul 2024, 49 men with acne), and a new PubMed search found no others. The worry comes from case reports (5 teens in 2012, 6 in 2017) and a 2024 study that compared 201 male gym-goers with and without acne.",
    "participants": 49,
    "consistency": "low",
    "quality": "some_concerns",
@@ -2098,9 +2382,12 @@
   "Li 2026 (network meta-analysis, PMID 42625626) reports +1.24 kg lean mass for whey. It was left out because its study table mislabels some trials, such as whey against rice, as placebo-controlled.",
   "Body Fat is a statistically solid result graded D by the house 1 kg cutoff. An expert could argue for C or B. Fat loss in people with obesity (-1.20 kg) is above the cutoff.",
   "Body Fat, Body Weight, Blood Glucose, Blood Pressure and Bone Density rest on milk proteins (whey, casein, milk protein). Plant powders are much less tested for these.",
-  "Recovery (19), Muscle Soreness (20) and Endurance (15) are hand counts from published study tables, listed in counted_trials. Milk drinks, collagen, amino acids and mixes with other active ingredients are left out, but the pooled numbers still include them. Five trials aren't in PubMed (pmid null), so their results come from Pearson's table.",
+  "Recovery (39+), Muscle Soreness (45+) and Endurance (19+) are hand counts, listed in counted_trials, and are floors: they come from published study tables plus one PubMed search each. Milk drinks, collagen, amino acids and mixes with other active ingredients are left out, but the pooled numbers still include some. Six results could only be read from Pearson's table and are marked (from a review).",
   "Endurance: Ormsbee 2018 measured aerobic fitness, but its abstract doesn't give that result, so it is left out of the count.",
-  "Muscle Soreness: Farup 2014 is marked split. Pearson's table shows more soreness with whey at 96 hours, while the trial's own abstract reports no difference.",
+  "Muscle Soreness: Farup 2014 is marked none, because whey never beat the comparison drink. Pearson's table shows more soreness with whey at 96 hours, while the trial's own abstract reports no difference.",
+  "Endurance: the C comes from the pooled time to exhaustion result (5 trials). Of the 19 trials counted one by one, 17 found nothing. An expert could argue for D. Two one-week training camp trials are left out for being too short: Hansen 2015 found a faster 4 km run, Larsen 2019 found no difference.",
+  "Recovery: 25 of 39 trials found nothing or did worse, close to the two thirds that would point to D. The pooled strength benefit at some time points keeps it at C.",
+  "Recovery and Muscle Soreness: Isenmann 2019 (good news) and Greer 2014 (no difference) are left out, because their protein and carb drinks were only compared with nothing or a calorie-free drink. Shenoy 2016 (soy) reports a benefit but only tested changes within each group, so it's marked none.",
   "Morton 2018 gives two lean mass numbers for trained lifters: 1.05 kg (pooled subgroup, used on the page) and 0.75 kg (from a regression on training status).",
   "Davis 2026 reports whey gains on bench press (8.87) and squat (9.60) without units in its abstract. Check the full text before using them.",
   "Kidney Function comes from trials of higher protein diets in general. Few of them used powder, and some enrolled people with type 2 diabetes. Devries 2018 rates the certainty very low for change in filtration and low for the end value. A Caution for long-term unknowns could be argued.",
@@ -2223,6 +2510,26 @@
    "tool": "PubMed",
    "query": "All cited PMIDs AND (hasretractionin OR hasexpressionofconcernin), with a known retracted paper as a control",
    "results": "0 cited papers flagged; control found"
+  },
+  {
+   "tool": "PubMed",
+   "query": "recount: protein supplements and recovery, muscle damage or soreness trials missed by Pearson 2023",
+   "results": "20 trials added to Recovery, 25 to Muscle Soreness"
+  },
+  {
+   "tool": "PubMed",
+   "query": "recount: protein supplements during endurance or mixed training, trials missed by Xiao 2025",
+   "results": "5 trials added to Endurance"
+  },
+  {
+   "tool": "PubMed",
+   "query": "recount: (whey OR protein supplement OR protein powder OR casein) AND acne AND trial",
+   "results": "7 found, no new trial of protein powder"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "recount: every counted trial with a PMID for Recovery, Muscle Soreness, Endurance and Acne",
+   "results": "no retractions"
   }
  ]
 }
