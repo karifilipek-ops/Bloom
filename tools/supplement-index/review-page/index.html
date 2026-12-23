@@ -17,7 +17,7 @@ p{margin:0 0 10px}.mut{color:var(--ink2)}a{color:inherit;text-underline-offset:3
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
 .g{display:inline-grid;place-items:center;min-width:38px;height:34px;padding:0 9px;border-radius:8px;font:26px/1 "Jersey 10",VT323,monospace;background:var(--D);color:var(--Di)}
 .gA,.gSafe{background:var(--A);color:var(--Ai)}.gB{background:var(--B);color:var(--Bi)}.gC{background:var(--C);color:var(--Ci)}.gF,.gHarm{background:var(--F);color:var(--Fi)}.gCaution{background:var(--O);color:var(--Oi)}
-.gSafe,.gCaution,.gHarm{font-size:21px}
+.gSafe,.gUnclear,.gCaution,.gHarm{font-size:21px}
 #key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px 22px;padding:0;list-style:none;margin-top:16px}
 #key li{display:flex;gap:10px;align-items:center;line-height:1.1}#key .g{flex:none;width:72px}
 nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
@@ -26,31 +26,32 @@ nav button{flex:none;min-height:48px;padding:8px 18px;border:0;border-radius:12p
 .r,.hd{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,210px) 70px 18px;gap:12px;align-items:center;padding:8px 16px}
 .hd{color:var(--ink2);font-size:19px}.r{min-height:54px;cursor:pointer;list-style:none;border-top:1px solid var(--line);line-height:1.08}.r::-webkit-details-marker{display:none}
 .r .c{font-size:24px}.r small{display:block;font-size:18px;color:var(--ink2);margin-top:2px}.r .n{text-align:right}.hd :nth-child(4){text-align:right}
-.r::after{content:"+";color:var(--ink2);text-align:right}[open]>.r::after{content:"-"}
+.r::after{content:"+";color:var(--ink2);text-align:right}details[open]>.r::after{content:"-"}
 @media(hover:hover){.r:hover{background:var(--soft)}}
 .in{padding:4px 16px 18px;background:var(--soft)}.in>p:first-child{padding-top:10px;max-width:44em}
 dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:12px 0}dt{color:var(--ink2)}dd{margin:0}
+.more>summary{min-height:48px;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .src{margin:6px 0 0;padding:0;list-style:none}.src li{padding:7px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.2;overflow-wrap:anywhere}
 .f{background:var(--card);border-radius:14px;margin-bottom:8px;overflow:hidden}.f>summary{min-height:52px;padding:12px 16px;cursor:pointer;line-height:1.15}
 ul{padding-left:1.1em;margin:0 0 10px}li{margin-bottom:5px}
 .dec{background:var(--lav);color:var(--onlav)}.dec article{background:var(--card);color:var(--ink);border-radius:16px;padding:18px}.dec article h3{margin-top:0}
 #calls{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-@media(max-width:620px){.r,.hd{grid-template-columns:minmax(0,1fr) auto minmax(0,88px) 42px;gap:9px;padding-inline:12px}.r::after{display:none}.r .c{font-size:22px}.r .e{font-size:19px}.hd{font-size:18px}.g{min-width:34px;padding:0 7px}.gSafe,.gCaution,.gHarm{font-size:18px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}#key .g{width:66px}}
+@media(max-width:620px){.r,.hd{grid-template-columns:minmax(0,1fr) auto minmax(0,88px) 42px;gap:9px;padding-inline:12px}.r::after{display:none}.r .c{font-size:22px}.r .e{font-size:19px}.hd{font-size:18px}.g{min-width:34px;padding:0 7px}.gSafe,.gUnclear,.gCaution,.gHarm{font-size:18px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}#key .g{width:66px}}
 </style></head><body>
 <section class="band"><h1>Five supplements, re-graded</h1>
 <p>Private draft for Tony. One row per claim, one color per grade. The grade is how well research backs the claim. Tap a row for the why.</p>
-<ul id="key"><li><span class="g gA">A</span>Many studies agree, at least a moderate effect</li><li><span class="g gB">B</span>Good support, but smaller or less consistent</li><li><span class="g gC">C</span>Early, small or conflicting results</li><li><span class="g gD">D</span>Barely studied, or it doesn't work</li><li><span class="g gF">F</span>Makes it worse</li><li><span class="g gSafe">Safe</span>No harm found (safety rows only)</li></ul></section>
+<ul id="key"><li><span class="g gA">A</span>Many studies agree, at least a moderate effect</li><li><span class="g gB">B</span>Good support, but smaller or less consistent</li><li><span class="g gC">C</span>Early, small or conflicting results</li><li><span class="g gD">D</span>Barely studied, or it doesn't work</li><li><span class="g gF">F</span>Makes it worse</li><li><span class="g gSafe">Safe</span>Safety rows use words, not letters: Safe, Unclear, Caution or Harm</li></ul></section>
 <section class="band" style="padding-top:0"><nav role="tablist" aria-label="Supplement" id="tabs"></nav><div id="panel" role="tabpanel"><p>Loading…</p></div></section>
 <!--CALLS-->
 <script>
 {
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const cap={large:'Large',moderate:'Moderate',small:'Small',mixed:'Mixed',none:'No effect',too_little_research:'Too little research'};
+const cap={large:'Large',moderate:'Moderate',small:'Small',trivial:'Too small to matter',mixed:'Mixed',none:'No effect',too_little_research:'Too little research'};
 const eff=r=>r.type==='safety'?r.safety_label:r.direction==='worsens'?`${cap[r.effect]}, wrong way`:cap[r.effect];
 const src=l=>l?.length?`<ul class="src">${l.map(s=>`<li><a href="${e(s.u)}">${e(s.n)}</a>, ${e(s.y)}${s.r==='full_text'?', read in full':''}. ${e(s.t)}${s.q?`<br><span class="mut">"${e(s.q)}"</span>`:''}${s.c?`<br>Funding or conflicts: ${e(s.c)}`:''}</li>`).join('')}</ul>`:'';
 const dl=a=>`<dl>${a.filter(x=>x[1]||x[1]===0).map(([t,v])=>`<dt>${t}</dt><dd>${e(Array.isArray(v)?v.join('; '):v)}</dd>`).join('')}</dl>`;
 let D=[],cur=0;
-const row=r=>`<details id="${r.id}"><summary class="r"><span class="c">${e(r.claim)}${r.applies_to?`<small>${e(r.applies_to)}</small>`:''}</span><span><span class="g g${r.grade}">${r.grade}</span></span><span class="e">${e(eff(r))}</span><span class="n">${r.studies}</span></summary><div class="in"><p>${e(r.plain_english)}</p>${r.groups.length?`<ul>${r.groups.map(g=>`<li>${e(g.group)}: ${e(g.finding)}</li>`).join('')}</ul>`:''}${dl([['In real life',r.real_life],['Why '+r.grade,r.grade_reason],['Moved one grade',r.grade_override],['The number',r.effect_number],['Dose',r.dose],['How long',r.duration],['Studies counted',r.studies_basis],['People',r.participants&&r.participants.toLocaleString('en-US')],['Evidence against',r.counter_evidence]])}${src(r.s)}${r.cs.length?'<p style="margin:12px 0 0">Studies on the other side</p>'+src(r.cs):''}</div></details>`;
+const row=r=>`<details id="${r.id}"><summary class="r"><span class="c">${e(r.claim)}${r.applies_to?`<small>${e(r.applies_to)}</small>`:''}</span><span><span class="g g${r.grade}">${r.grade}</span></span><span class="e">${e(eff(r))}</span><span class="n">${r.studies}</span></summary><div class="in"><p>${e(r.plain_english)}</p>${dl([['In real life',r.real_life],['Why '+r.grade,r.grade_reason],['Moved one grade',r.grade_override],['Dose',r.dose],['How long',r.duration]])}<details class="more"><summary>Numbers and studies</summary>${dl([['The number',r.effect_number],['Studies counted',r.studies_basis],['People',r.participants&&r.participants.toLocaleString('en-US')],['Evidence against',r.counter_evidence]])}${r.groups.length?`<ul>${r.groups.map(g=>`<li>${e(g.group)}: ${e(g.finding)}</li>`).join('')}</ul>`:''}${src(r.s)}${r.cs.length?'<p style="margin:12px 0 0">Studies on the other side</p>'+src(r.cs):''}</details></div></details>`;
 const fold=(t,b)=>`<details class="f"><summary>${e(t)}</summary><div class="in">${b}</div></details>`;
 const sec=(t,h)=>h?`<h3>${t}</h3>${h}`:'';
 const show=i=>{cur=i;const d=D[i];

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes supplements.json (what the private review page shows) from ../data and ../counts.json. Needs v1.0 data files."""
+"""Writes supplements.json (what the private review page shows) from ../data and ../counts.json. Needs v1.1 data files."""
 import json, pathlib
 H = pathlib.Path(__file__).parent; D = H.parent / "data"
 C = json.loads((H.parent / "counts.json").read_text())["counts"]
@@ -13,7 +13,7 @@ for n in ORDER:
     d = json.loads((D / f"{n}.json").read_text())
     rows.append({"id": n, "name": d["name"].split(" (")[0], "trials": C[n]["human_rcts"], "line": d["one_liner"],
       "rows": [{**{k: r[k] for k in ("id", "claim", "type", "applies_to", "effect", "direction", "studies", "studies_basis", "participants", "grade", "grade_override", "grade_reason",
-        "safety_label", "effect_number", "real_life", "groups", "dose", "duration", "plain_english", "counter_evidence")}, "s": src(r["sources"]), "cs": src(r["counter_sources"])} for r in d["rows"]],
+        "safety_label", "effect_number", "real_life", "groups", "dose", "duration", "plain_english", "counter_evidence")}, "s": src(r["sources"]), "cs": src(r["counter_sources"])} for r in sorted(d["rows"], key=lambda r: (r["type"] == "safety", "FABCD".find(r["grade"]), -r["studies"]))],
       "medical": [{"t": x["note"], "s": src(x["sources"])} for x in d["medical_notes"]],
       "dosing": {k: v for k, v in d["dosing"].items() if k != "sources"}, "safety": {k: v for k, v in d["safety"].items() if k != "sources"},
       "forms": [{"f": x["form"], "w": x["what_we_know"], "s": src(x["sources"])} for x in d["forms"]],
