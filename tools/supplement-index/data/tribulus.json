@@ -1,0 +1,2096 @@
+{
+ "slug": "tribulus",
+ "name": "Tribulus",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Sold as a natural testosterone booster, but it doesn't raise testosterone in healthy men or build muscle. It might help a little if you already have low sex drive or erection problems. There are rare but serious reports of liver and kidney damage.",
+ "rows": [
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 12,
+   "studies_basis": "Hand count of randomized trials of tribulus alone, against placebo or a control group, that measured testosterone in blood: 7 found no difference, 2 were split, 3 found a rise. Ten were in men and two in women. Wilk 2012 was only read about in the 2022 review. Not counted: uncontrolled studies (Roaiah 2016 and 2017), a urine-only trial (Rogerson 2007), and two controlled studies that reviews do not describe as randomized (Milasius 2009, no difference; Poprzecki 2005, testosterone fell).",
+   "counted_trials": [
+    {
+     "pmid": "15994038",
+     "who": "21 healthy men aged 20 to 36, 4 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "30356644",
+     "who": "15 boxers around 16 years old",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "22 healthy men who do not train, 2 weeks (Paydar Ardakani 2022)",
+     "result": "none"
+    },
+    {
+     "pmid": "24630840",
+     "who": "30 men around 60 with erection problems and normal testosterone",
+     "result": "none"
+    },
+    {
+     "pmid": "28364864",
+     "who": "180 men with erection problems",
+     "result": "none"
+    },
+    {
+     "pmid": "23723641",
+     "who": "72 men with low sperm counts",
+     "result": "none"
+    },
+    {
+     "pmid": "27760089",
+     "who": "45 women past menopause with low desire",
+     "result": "none"
+    },
+    {
+     "pmid": "34836225",
+     "who": "30 CrossFit men: held steady while placebo fell",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "13 university athletes on a training break (Ataei 2025): held steady while placebo fell",
+     "result": "split"
+    },
+    {
+     "pmid": "30253697",
+     "who": "70 men with erection problems and low testosterone",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29172782",
+     "who": "40 women before menopause with low desire: 6.6 ng/dL higher",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "14 active men aged 45 to 60 (Wilk 2012, via the 2022 review)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 552,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Seven of 12 trials found no difference from placebo and two were split. A 2026 review that combined the trials in men with erection problems found no clear difference either. Where testosterone did rise, the trials were weak or the rise was tiny.",
+   "safety_label": null,
+   "effect_number": "Healthy men after 4 weeks: about 454 and 471 ng/dL on two doses of tribulus, 512 on placebo. Men with erection problems and normal levels: 417 to 409 ng/dL, against 443 to 466 on placebo. Men with low testosterone: about 215 to 273 ng/dL in one weak trial.",
+   "real_life": "In 21 healthy young men, testosterone averaged about 454 to 471 ng/dL on tribulus and 512 on placebo after 4 weeks. No boost.",
+   "groups": [
+    {
+     "group": "Healthy men and lifters",
+     "finding": "No boost. Trials in healthy young men and in boxers found no difference from placebo."
+    },
+    {
+     "group": "Athletes in hard training or on a break",
+     "finding": "In two small trials testosterone stayed level on tribulus while it dropped on placebo. In CrossFit athletes, bench press improved more but squat, deadlift and total did not. In athletes on a training break, strength and muscle were no different."
+    },
+    {
+     "group": "Active men aged 45 to 60",
+     "finding": "One trial of 14 men reported a rise over 12 weeks. We could only read about it in a review, so we do not know how big it was."
+    },
+    {
+     "group": "Men with low testosterone",
+     "finding": "In one weak trial of 70 men, levels went from about 215 to 273 ng/dL. That is still low, and we do not count a change as noticeable until about 100 ng/dL."
+    },
+    {
+     "group": "Men with erection problems and normal testosterone",
+     "finding": "No change in two trials, including the biggest one, with 180 men."
+    },
+    {
+     "group": "Women with low sex drive",
+     "finding": "Two small trials. One saw total testosterone end 6.6 ng/dL higher than placebo and the other found no clear difference."
+    }
+   ],
+   "dose": "500 mg to about 4 g a day, or 12 g a day of a granule product",
+   "duration": "2 weeks to 4 months",
+   "plain_english": "Save your money. Tribulus is sold as a natural testosterone booster, and in healthy men it doesn't boost it. In one weak trial, men with low testosterone went up by about 58 ng/dL, which is too little to notice and still left them low. If you think yours is low, get a blood test instead.",
+   "sources": [
+    {
+     "pmid": "40360723",
+     "doi": "10.1038/s41443-025-01086-7",
+     "title": "Tribulus terrestris for management of patients with erectile dysfunction: a systematic review and meta-analysis of randomized trials.",
+     "first_author": "Suharyani S",
+     "year": 2026,
+     "journal": "International journal of impotence research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "However, the two groups were not significantly different in terms of total testosterone levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40219032",
+     "doi": "10.3390/nu17071275",
+     "title": "Effects of Tribulus (Tribulus terrestris L.) Supplementation on Erectile Dysfunction and Testosterone Levels in Men-A Systematic Review of Clinical Trials.",
+     "first_author": "Vilar Neto JO",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "only 2 studies showed significant intra-group increase in total testosterone levels, which had low clinical magnitude (60-70 ng/dL) and involved subjects with hypogonadism",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15994038",
+     "doi": "10.1016/j.jep.2005.05.017",
+     "title": "The aphrodisiac herb Tribulus terrestris does not influence the androgen production in young men.",
+     "first_author": "Neychev VK",
+     "year": 2005,
+     "journal": "Journal of ethnopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between Tribulus terrestris supplemented groups and controls in the serum testosterone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24630840",
+     "doi": "10.1016/j.acuro.2013.09.014",
+     "title": "Tribulus terrestris versus placebo in the treatment of erectile dysfunction: A prospective, randomized, double blind study.",
+     "first_author": "Santos CA",
+     "year": 2014,
+     "journal": "Actas urologicas espanolas",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At the dose and interval studied, Tribulus terrestris was not more effective than placebo on improving symptoms of erectile dysfunction or serum total testosterone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30356644",
+     "doi": "10.1016/j.jshs.2015.12.003",
+     "title": "Tribulus terrestris extracts alleviate muscle damage and promote anaerobic performance of trained male boxers and its mechanisms: Roles of androgen, IGF-1, and IGF binding protein-3.",
+     "first_author": "Ma Y",
+     "year": 2017,
+     "journal": "Journal of sport and health science",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Muscle mass, blood levels of testosterone, dihydrotestosterone (DHT), and IGF-1 were not signifiantly changed between the 2 groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.2478/bhk-2022-0018",
+     "title": "Does Tribulus terrestris L. affect hormonal responses following high-intensity resistance exercise?",
+     "first_author": "Paydar Ardakani SM",
+     "year": 2022,
+     "journal": "Biomedical Human Kinetics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Short-term supplementation with TT appears to be ineffective in changing the hormonal responses measured in this study following a session of high-intensity RE.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32736394",
+     "doi": "10.1055/s-0040-1712123",
+     "title": "Tribulus Terrestris for Female Sexual Dysfunction: A Systematic Review.",
+     "first_author": "Martimbianco ALC",
+     "year": 2020,
+     "journal": "Revista brasileira de ginecologia e obstetricia : revista da Federacao Brasileira das Sociedades de Ginecologia e Obstetricia",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "The other study involved only premenopausal women and reported a significant increase in testosterone levels in the T. terrestris group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37697053",
+     "doi": "10.1038/s41443-023-00763-9",
+     "title": "Do \"testosterone boosters\" really increase serum total testosterone? A systematic review.",
+     "first_author": "Morgado A",
+     "year": 2024,
+     "journal": "International journal of impotence research",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Our findings indicate that most fail to increase total testosterone.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial in men with low testosterone and one in older active men reported rises, and two trials in athletes saw tribulus prevent a drop. The CrossFit paper prints its values in ng/dL, but the numbers (5.76 to 5.75, against 6.86 to 5.34) only make sense as ng/mL, so we do not quote them.",
+   "counter_sources": [
+    {
+     "pmid": "30253697",
+     "doi": "10.1177/0391560318802160",
+     "title": "Tribulus terrestris versus placebo in the treatment of erectile dysfunction and lower urinary tract symptoms in patients with late-onset hypogonadism: A placebo-controlled study.",
+     "first_author": "GamalEl Din SF",
+     "year": 2019,
+     "journal": "Urologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this study replicates the findings of previous reports about the robust effect of this herbal medicine in elevating the testosterone level",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34836225",
+     "doi": "10.3390/nu13113969",
+     "title": "The Effects of 6 Weeks of Tribulus terrestris L. Supplementation on Body Composition, Hormonal Response, Perceived Exertion, and CrossFit® Performance: A Randomized, Single-Blind, Placebo-Controlled Study.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TT supplementation may act as a testosterone booster helping the recovery after physical loads and mitigating fatigue",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1007/s11332-024-01309-2",
+     "title": "Tribulus terrestris failed to improve exercise performance and body composition following a detraining period",
+     "first_author": "Ataei L",
+     "year": 2025,
+     "journal": "Sport Sciences for Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "supplementation with Tribulus terrestris L. maintained the resting values of testosterone after detraining",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35954909",
+     "doi": "10.3390/ijerph19159533",
+     "title": "Effects of Tribulus terrestris L. on Sport and Health Biomarkers in Physically Active Adult Males: A Systematic Review.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Two studies reported significant increases in testosterone levels in the TT intervention group relative to the control",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "libido",
+   "claim": "Libido",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Hand count of placebo-controlled trials of tribulus alone that scored sexual desire: 2 found a benefit, 1 was split, 2 found no clear difference between groups. Four were in women with low desire and one in men with erection problems. Guazzelli 2014 (women past menopause) is not counted because only a total sexual function score is reported, with no comparison between groups.",
+   "counted_trials": [
+    {
+     "pmid": "26902700",
+     "who": "60 women past menopause with sexual problems",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28364864",
+     "who": "180 men with erection problems, some with low desire",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24773615",
+     "who": "67 women before menopause with low desire: overall score better, desire score unclear",
+     "result": "split"
+    },
+    {
+     "pmid": "27760089",
+     "who": "45 women past menopause with low desire",
+     "result": "none"
+    },
+    {
+     "pmid": "29172782",
+     "who": "40 women before menopause with low desire",
+     "result": "none"
+    }
+   ],
+   "participants": 392,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two of 5 trials found more desire than placebo, one was split and two found no clear difference. A 2020 review rated the evidence in women as very low certainty.",
+   "safety_label": null,
+   "effect_number": "Women with sexual problems, desire: SMD 1.08 (95% CI 0.52 to 1.63) in a 2021 review, but a stricter 2020 review said the trials could not be combined. Women past menopause, desire score: 10.2 on tribulus, 7.6 on placebo. Men with erection problems: better desire than placebo (p = 0.0038).",
+   "real_life": "In 60 women past menopause, the average desire score was 10.2 on tribulus and 7.6 on placebo after 90 days.",
+   "groups": [
+    {
+     "group": "Women with low desire",
+     "finding": "Four small trials. One clearly beat placebo on desire, one was split, and in two both groups improved with no clear difference between them."
+    },
+    {
+     "group": "Men with erection problems",
+     "finding": "One trial of 180 men found more desire than placebo after 12 weeks."
+    },
+    {
+     "group": "Healthy lifters with a normal sex drive",
+     "finding": "We found no trial that tested this."
+    }
+   ],
+   "dose": "750 to 1,500 mg a day of extract, or a syrup",
+   "duration": "4 weeks to 4 months",
+   "plain_english": "It might help if your sex drive is low and that bothers you, but the research is shaky. Most of it is in women with low desire, and the trials don't agree. If your sex drive is already normal, we found nothing showing it goes higher.",
+   "sources": [
+    {
+     "pmid": "32736394",
+     "doi": "10.1055/s-0040-1712123",
+     "title": "Tribulus Terrestris for Female Sexual Dysfunction: A Systematic Review.",
+     "first_author": "Martimbianco ALC",
+     "year": 2020,
+     "journal": "Revista brasileira de ginecologia e obstetricia : revista da Federacao Brasileira das Sociedades de Ginecologia e Obstetricia",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "The certainty of the evidence is very low for sexual dysfunction and adverse events, after 1 and 3 months of treatment.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34638031",
+     "doi": "10.1016/j.phymed.2021.153760",
+     "title": "Beneficial effects of natural products on female sexual dysfunction: A systematic review and meta-analysis.",
+     "first_author": "Sha'ari N",
+     "year": 2021,
+     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Tribulus terrestris showed a significant positive effect in improving overall female sexual function",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26902700",
+     "doi": "10.1055/s-0036-1571472",
+     "title": "Assessment of the Effects of Tribulus Terrestris on Sexual Function of Menopausal Women.",
+     "first_author": "Postigo S",
+     "year": 2016,
+     "journal": "Revista brasileira de ginecologia e obstetricia : revista da Federacao Brasileira das Sociedades de Ginecologia e Obstetricia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were significant differences between the placebo (7.6 ± 3.2) and Tribulus (10.2 ± 3.2) groups in the domains of desire and sexual interest",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28364864",
+     "doi": "10.1016/j.maturitas.2017.01.011",
+     "title": "Evaluation of the efficacy and safety of Tribulus terrestris in male sexual dysfunction-A prospective, randomized, double-blind, placebo-controlled clinical trial.",
+     "first_author": "Kamenov Z",
+     "year": 2017,
+     "journal": "Maturitas",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A statistically significant difference between TT and placebo was found for Intercourse Satisfaction (p=0.0005), Orgasmic Function (p=0.0325), Sexual Desire (p=0.0038)",
+     "funding_or_coi": "One author is listed with Sopharma, the company that makes the Tribestan product tested."
+    },
+    {
+     "pmid": "24773615",
+     "doi": "10.1186/2008-2231-22-40",
+     "title": "Tribulus terrestris for treatment of sexual dysfunction in women: randomized double-blind placebo - controlled study.",
+     "first_author": "Akhtari E",
+     "year": 2014,
+     "journal": "Daru : journal of Faculty of Pharmacy, Tehran University of Medical Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tribulus terrestris may safely and effectively improve desire in women with hypoactive sexual desire disorder.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two trials in women saw both groups improve on the main questionnaire, with no significant difference in overall score (p = 0.19 and p = 0.44).",
+   "counter_sources": [
+    {
+     "pmid": "27760089",
+     "doi": "10.1097/GME.0000000000000766",
+     "title": "Efficacy of Tribulus terrestris for the treatment of hypoactive sexual desire disorder in postmenopausal women: a randomized, double-blinded, placebo-controlled trial.",
+     "first_author": "de Souza KZ",
+     "year": 2016,
+     "journal": "Menopause (New York, N.Y.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "FSFI questionnaire results demonstrated an improvement in all domains in both groups (P < 0.05) except for lubrication which was improved only in the study group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29172782",
+     "doi": "10.1080/09513590.2017.1409711",
+     "title": "Efficacy of Tribulus Terrestris for the treatment of premenopausal women with hypoactive sexual desire disorder: a randomized double-blinded, placebo-controlled trial.",
+     "first_author": "Vale FBC",
+     "year": 2018,
+     "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Treatment with placebo did not improve the scores for the \"lubrication\" and \"pain\".",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "erectile-function",
+   "claim": "Erectile Function",
+   "type": "benefit",
+   "applies_to": "Men with erection problems",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Hand count of placebo-controlled trials of tribulus alone that scored erections: 2 found a benefit, 2 found no difference. A 2026 review pooled 8 studies, but its abstract does not say how many used tribulus alone, so its total is not used. Trials of blends are not counted.",
+   "counted_trials": [
+    {
+     "pmid": "28364864",
+     "who": "180 men with mild or moderate erection problems, 12 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30253697",
+     "who": "70 men with erection problems and low testosterone, 3 months",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24630840",
+     "who": "30 men around 60 with erection problems, 30 days",
+     "result": "none"
+    },
+    {
+     "pmid": "23723641",
+     "who": "72 men with low sperm counts, 60 days: both groups improved",
+     "result": "none"
+    }
+   ],
+   "participants": 352,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two of 4 trials beat placebo and two did not. The biggest and best one found a real but small gain, less than most men would notice.",
+   "safety_label": null,
+   "effect_number": "Largest trial: +2.70 points on an erection questionnaire vs placebo (95% CI 1.40 to 4.01). A change of about 4 points is what men usually notice (2 if the problem is mild, 5 if moderate). A 2026 review: +3.23 on the short version (95% CI 1.89 to 4.58).",
+   "real_life": "In the biggest trial, men gained 2.7 points more than placebo on an erection questionnaire. It usually takes about 4 points to notice.",
+   "groups": [
+    {
+     "group": "Mild or moderate erection problems",
+     "finding": "The best trial, 180 men for 12 weeks at 1,500 mg a day, beat placebo by 2.7 points. One of its authors is listed with the company that makes the product."
+    },
+    {
+     "group": "Older men, 800 mg for 30 days",
+     "finding": "No better than placebo. Both groups went up by about 2 points."
+    },
+    {
+     "group": "Low testosterone and erection problems",
+     "finding": "Scores rose from 10.7 to 16.1 on tribulus in one weak trial of 70 men."
+    },
+    {
+     "group": "Men without erection problems",
+     "finding": "We found no trial that tested this."
+    }
+   ],
+   "dose": "750 to 1,500 mg a day of extract, or 12 g a day of a granule product",
+   "duration": "1 to 3 months",
+   "plain_english": "It might help a little if you have erection problems, but don't expect it to work like Viagra. The best trial found a small gain over 12 weeks and a smaller, shorter one found nothing. Erection problems can be an early sign of heart disease or diabetes, so see a doctor rather than just buying a supplement.",
+   "sources": [
+    {
+     "pmid": "28364864",
+     "doi": "10.1016/j.maturitas.2017.01.011",
+     "title": "Evaluation of the efficacy and safety of Tribulus terrestris in male sexual dysfunction-A prospective, randomized, double-blind, placebo-controlled clinical trial.",
+     "first_author": "Kamenov Z",
+     "year": 2017,
+     "journal": "Maturitas",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The difference between TT and placebo was 2.70 (95% CI 1.40, 4.01) for the ITT population.",
+     "funding_or_coi": "One author is listed with Sopharma, the company that makes the Tribestan product tested."
+    },
+    {
+     "pmid": "40360723",
+     "doi": "10.1038/s41443-025-01086-7",
+     "title": "Tribulus terrestris for management of patients with erectile dysfunction: a systematic review and meta-analysis of randomized trials.",
+     "first_author": "Suharyani S",
+     "year": 2026,
+     "journal": "International journal of impotence research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "[MD 3.23 (95%CI 1.89, 4.58), p < 0.00001] and IIEF-15 [MD 14.44 (95%CI 5.75, 23.14), p = 0.001], Tribulus terrestris outperformed placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21855209",
+     "doi": "10.1016/j.eururo.2011.07.053",
+     "title": "Minimal clinically important differences in the erectile function domain of the International Index of Erectile Function scale.",
+     "first_author": "Rosen RC",
+     "year": 2011,
+     "journal": "European urology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The ROC-based MCID for the EF domain was 4, with estimated sensitivity and specificity of 0.74 and 0.73, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40219032",
+     "doi": "10.3390/nu17071275",
+     "title": "Effects of Tribulus (Tribulus terrestris L.) Supplementation on Erectile Dysfunction and Testosterone Levels in Men-A Systematic Review of Clinical Trials.",
+     "first_author": "Vilar Neto JO",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "As to ED, TT supplementation was investigated in five studies and elicited benefits in three of them",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.36129/jog.32.04.04",
+     "title": "A systematic review and meta-analysis on the effectiveness and safety of Tribulus Terrestris in male fertility problems: examining semen parameters and erectile function",
+     "first_author": "Maleki-Saghooni N",
+     "year": 2020,
+     "journal": "Italian Journal of Gynaecology and Obstetrics",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The quantitative analysis showed a statistically significant effect of TT on erectile function (SMD: 0.54; interval confidence [95% CI]: 0.30 to 0.78",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 30-day trial found no difference from placebo (P = .7914), and in men with low sperm counts both groups improved. A 2026 review of herbal products named ginseng and saffron as effective and found the evidence for tribulus insufficient.",
+   "counter_sources": [
+    {
+     "pmid": "24630840",
+     "doi": "10.1016/j.acuro.2013.09.014",
+     "title": "Tribulus terrestris versus placebo in the treatment of erectile dysfunction: A prospective, randomized, double blind study.",
+     "first_author": "Santos CA",
+     "year": 2014,
+     "journal": "Actas urologicas espanolas",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The time factor caused statistically significant changes in both groups for IIEF-5 only (P = .0004), however, there was no difference between the two groups (P = .7914).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41696741",
+     "doi": "10.1016/j.jtcme.2025.11.001",
+     "title": "Herbal dietary supplements for erectile dysfunction: A systematic review and meta-analysis of randomized-controlled trials.",
+     "first_author": "Ho CY",
+     "year": 2026,
+     "journal": "Journal of traditional and complementary medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In contrast, evidence for other agents such as Tribulus terrestris and Maca remains insufficient",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Hand count of randomized, placebo-controlled trials of tribulus alone that tested strength: 4 found no difference and 1 was split.",
+   "counted_trials": [
+    {
+     "pmid": "10861339",
+     "who": "15 trained men, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "17530942",
+     "who": "22 elite rugby league players, 5 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013 conference abstract)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "13 university athletes on a training break (Ataei 2025)",
+     "result": "none"
+    },
+    {
+     "pmid": "34836225",
+     "who": "30 CrossFit men, 6 weeks: bench press better, squat, deadlift and total not",
+     "result": "split"
+    }
+   ],
+   "participants": 98,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Four of 5 trials found no extra strength. In the fifth, bench press went up more but squat, deadlift and total did not. All were small.",
+   "safety_label": null,
+   "effect_number": "No pooled number exists that we found. CrossFit men, bench press: 69 to 80 kg on tribulus, 71 to 77 kg on placebo, with no difference in squat, deadlift or total.",
+   "real_life": "Elite rugby players got just as strong on placebo as on tribulus over 5 weeks of heavy lifting.",
+   "groups": [
+    {
+     "group": "Men who already lift",
+     "finding": "No extra strength in two trials. In one, the placebo group actually gained more bench press reps."
+    },
+    {
+     "group": "CrossFit athletes",
+     "finding": "Bench press rose more on tribulus, but the other lifts did not."
+    },
+    {
+     "group": "Beginners",
+     "finding": "No extra strength over 8 weeks of lifting."
+    }
+   ],
+   "dose": "Roughly 250 mg to 4 g a day, usually 450 to 770 mg",
+   "duration": "4 to 8 weeks",
+   "plain_english": "It won't add weight to your bar. In lifters, rugby players and beginners, people on placebo got just as strong. Creatine is a much better buy if strength is the goal.",
+   "sources": [
+    {
+     "pmid": "17530942",
+     "doi": "10.1519/R-18395.1",
+     "title": "The effect of five weeks of Tribulus terrestris supplementation on muscle strength and body composition during preseason training in elite rugby league players.",
+     "first_author": "Rogerson S",
+     "year": 2007,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 5 weeks of training, strength and fat free mass increased significantly without any between-group differences.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10861339",
+     "doi": "10.1123/ijsnem.10.2.208",
+     "title": "The effects of Tribulus terrestris on body composition and exercise performance in resistance-trained males.",
+     "first_author": "Antonio J",
+     "year": 2000,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with tribulus does not enhance body composition or exercise performance in resistance-trained males.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34836225",
+     "doi": "10.3390/nu13113969",
+     "title": "The Effects of 6 Weeks of Tribulus terrestris L. Supplementation on Body Composition, Hormonal Response, Perceived Exertion, and CrossFit® Performance: A Randomized, Single-Blind, Placebo-Controlled Study.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant group x time interactions for the outcomes of the study except for testosterone levels and bench press performance (p < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1007/s11332-024-01309-2",
+     "title": "Tribulus terrestris failed to improve exercise performance and body composition following a detraining period",
+     "first_author": "Ataei L",
+     "year": 2025,
+     "journal": "Sport Sciences for Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tribulus terrestris L supplementation did not have any effect on body composition, aerobic performance, or muscle strength.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25114736",
+     "doi": "10.2478/hukin-2014-0037",
+     "title": "Insights into Supplements with Tribulus Terrestris used by Athletes.",
+     "first_author": "Pokrywka A",
+     "year": 2014,
+     "journal": "Journal of human kinetics",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "In humans, a TT extract used alone without additional components does not improve androgenic status or physical performance among athletes.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One of 5 trials saw bench press improve more than placebo. It was a single-blind study, and three other strength measures in it showed no difference.",
+   "counter_sources": [
+    {
+     "pmid": "34836225",
+     "doi": "10.3390/nu13113969",
+     "title": "The Effects of 6 Weeks of Tribulus terrestris L. Supplementation on Body Composition, Hormonal Response, Perceived Exertion, and CrossFit® Performance: A Randomized, Single-Blind, Placebo-Controlled Study.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant group x time interactions for the outcomes of the study except for testosterone levels and bench press performance (p < 0.05).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Hand count of randomized, controlled trials of tribulus alone that measured muscle or lean mass: all 5 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "10861339",
+     "who": "15 trained men, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "17530942",
+     "who": "22 elite rugby league players, 5 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "34836225",
+     "who": "30 CrossFit men, 6 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "30356644",
+     "who": "15 boxers around 16 years old, 6 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "13 university athletes on a training break (Ataei 2025)",
+     "result": "none"
+    }
+   ],
+   "participants": 95,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All 5 trials found no extra muscle compared with placebo. They were small and lasted 8 weeks or less.",
+   "safety_label": null,
+   "effect_number": "CrossFit men, muscle mass over 6 weeks: 69.8 to 70.3 kg on tribulus, 70.9 to 71.1 kg on placebo, not different.",
+   "real_life": "In 30 CrossFit athletes, muscle went up by 0.5 kg on tribulus and 0.2 kg on placebo over 6 weeks. That gap could easily be chance.",
+   "groups": [
+    {
+     "group": "People who already train",
+     "finding": "Four trials in lifters, rugby players, CrossFit athletes and boxers found nothing extra."
+    },
+    {
+     "group": "Athletes on a training break",
+     "finding": "It did not help them keep muscle over 4 weeks."
+    }
+   ],
+   "dose": "Roughly 250 mg to 4 g a day, usually 450 to 1,250 mg",
+   "duration": "4 to 8 weeks",
+   "plain_english": "Tribulus doesn't build muscle. Every trial we found came up empty, including one in elite rugby players lifting heavy. The pitch is that it raises testosterone and testosterone builds muscle, but it fails at the first step.",
+   "sources": [
+    {
+     "pmid": "17530942",
+     "doi": "10.1519/R-18395.1",
+     "title": "The effect of five weeks of Tribulus terrestris supplementation on muscle strength and body composition during preseason training in elite rugby league players.",
+     "first_author": "Rogerson S",
+     "year": 2007,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 5 weeks of training, strength and fat free mass increased significantly without any between-group differences.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10861339",
+     "doi": "10.1123/ijsnem.10.2.208",
+     "title": "The effects of Tribulus terrestris on body composition and exercise performance in resistance-trained males.",
+     "first_author": "Antonio J",
+     "year": 2000,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with tribulus does not enhance body composition or exercise performance in resistance-trained males.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34836225",
+     "doi": "10.3390/nu13113969",
+     "title": "The Effects of 6 Weeks of Tribulus terrestris L. Supplementation on Body Composition, Hormonal Response, Perceived Exertion, and CrossFit® Performance: A Randomized, Single-Blind, Placebo-Controlled Study.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TT supplementation did not impact enhance performance or body composition in CrossFit® male athletes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30356644",
+     "doi": "10.1016/j.jshs.2015.12.003",
+     "title": "Tribulus terrestris extracts alleviate muscle damage and promote anaerobic performance of trained male boxers and its mechanisms: Roles of androgen, IGF-1, and IGF binding protein-3.",
+     "first_author": "Ma Y",
+     "year": 2017,
+     "journal": "Journal of sport and health science",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Muscle mass, blood levels of testosterone, dihydrotestosterone (DHT), and IGF-1 were not signifiantly changed between the 2 groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1007/s11332-024-01309-2",
+     "title": "Tribulus terrestris failed to improve exercise performance and body composition following a detraining period",
+     "first_author": "Ataei L",
+     "year": 2025,
+     "journal": "Sport Sciences for Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Four weeks of Tribulus terrestris L. supplementation failed to improve exercise performance and body composition following a detraining period.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A before-and-after study in infertile men reported more lean mass, but it had no placebo group.",
+   "counter_sources": [
+    {
+     "pmid": "27401787",
+     "doi": "10.1111/and.12655",
+     "title": "Effect of oral administration of Tribulus terrestris extract on semen quality and body fat index of infertile men.",
+     "first_author": "Salgado RM",
+     "year": 2017,
+     "journal": "Andrologia",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The results demonstrated that decrease in the percentage of body fat and increase in lean mass were significant",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Hand count of randomized, controlled trials of tribulus alone that measured body fat: all 5 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "10861339",
+     "who": "15 trained men, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "34836225",
+     "who": "30 CrossFit men, 6 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013 conference abstract)",
+     "result": "none"
+    },
+    {
+     "pmid": "30356644",
+     "who": "15 boxers around 16 years old, 6 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "13 university athletes on a training break (Ataei 2025)",
+     "result": "none"
+    }
+   ],
+   "participants": 91,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "All 5 trials found no extra fat loss compared with placebo. They were small and lasted 8 weeks or less.",
+   "safety_label": null,
+   "effect_number": "Beginners lifting for 8 weeks, body fat: 14.4% to 11.9% on tribulus, 14.0% to 11.3% on placebo.",
+   "real_life": "In 18 beginners who lifted for 8 weeks, body fat fell about 2.5 points on tribulus and 2.7 on placebo. The training did the work.",
+   "groups": [
+    {
+     "group": "People who train",
+     "finding": "Any fat loss matched the placebo group."
+    },
+    {
+     "group": "People trying to lose weight",
+     "finding": "We found no trial of tribulus alone for weight loss."
+    }
+   ],
+   "dose": "Roughly 250 mg to 4 g a day, usually 650 to 1,250 mg",
+   "duration": "4 to 8 weeks",
+   "plain_english": "Tribulus doesn't burn fat. People who trained lost the same amount of fat with or without it.",
+   "sources": [
+    {
+     "pmid": "10861339",
+     "doi": "10.1123/ijsnem.10.2.208",
+     "title": "The effects of Tribulus terrestris on body composition and exercise performance in resistance-trained males.",
+     "first_author": "Antonio J",
+     "year": 2000,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with tribulus does not enhance body composition or exercise performance in resistance-trained males.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34836225",
+     "doi": "10.3390/nu13113969",
+     "title": "The Effects of 6 Weeks of Tribulus terrestris L. Supplementation on Body Composition, Hormonal Response, Perceived Exertion, and CrossFit® Performance: A Randomized, Single-Blind, Placebo-Controlled Study.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TT supplementation did not impact enhance performance or body composition in CrossFit® male athletes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1007/s11332-024-01309-2",
+     "title": "Tribulus terrestris failed to improve exercise performance and body composition following a detraining period",
+     "first_author": "Ataei L",
+     "year": 2025,
+     "journal": "Sport Sciences for Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tribulus terrestris L supplementation did not have any effect on body composition, aerobic performance, or muscle strength.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A before-and-after study in infertile men reported less body fat, but it had no placebo group.",
+   "counter_sources": [
+    {
+     "pmid": "27401787",
+     "doi": "10.1111/and.12655",
+     "title": "Effect of oral administration of Tribulus terrestris extract on semen quality and body fat index of infertile men.",
+     "first_author": "Salgado RM",
+     "year": 2017,
+     "journal": "Andrologia",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The results demonstrated that decrease in the percentage of body fat and increase in lean mass were significant",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-damage",
+   "claim": "Muscle Damage",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Hand count of randomized trials of tribulus alone, against placebo or a control group, that measured muscle damage markers in blood: 1 found a benefit and 3 were split. Milasius 2009, not described as randomized, saw one marker go up.",
+   "counted_trials": [
+    {
+     "pmid": "36073362",
+     "who": "13 healthy men, 4 weeks: lower creatine kinase, same soreness",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30356644",
+     "who": "15 boxers: lower creatine kinase in one training block, not the other",
+     "result": "split"
+    },
+    {
+     "pmid": "32375572",
+     "who": "18 men who do not train, 2 weeks: one marker lower, the other not",
+     "result": "split"
+    },
+    {
+     "pmid": "36498228",
+     "who": "30 CrossFit men, 6 weeks: one marker lower, the others not",
+     "result": "split"
+    }
+   ],
+   "participants": 76,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "One of 4 small trials saw a clear drop and three were split, with one blood marker lower and another unchanged. The one that asked about soreness found no difference.",
+   "safety_label": null,
+   "effect_number": "Boxers, creatine kinase after a hard training block: 1,592 U/L on tribulus, 2,720 U/L without it. No difference after a high-volume block.",
+   "real_life": "In 13 men, a blood marker of muscle damage was lower but they were just as sore.",
+   "groups": [
+    {
+     "group": "Soreness",
+     "finding": "No difference in the one trial that measured it."
+    },
+    {
+     "group": "Blood markers",
+     "finding": "Usually one marker improves and another does not, and which one changes from trial to trial."
+    }
+   ],
+   "dose": "500 to 1,250 mg a day of extract",
+   "duration": "2 to 6 weeks",
+   "plain_english": "A few small trials saw lower blood markers of muscle damage after hard training. That sounds good, but you wouldn't feel it: the one trial that checked found people were just as sore. Don't buy it for recovery.",
+   "sources": [
+    {
+     "pmid": "36073362",
+     "doi": "10.1080/19390211.2022.2120147",
+     "title": "Effect of Tribulus terrestris L. supplementation on Exercise-Induced Oxidative Stress and Delayed Onset Muscle Soreness Markers: A Pilot Study.",
+     "first_author": "Ataei L",
+     "year": 2023,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "4-weeks of Tribulus terrestris L. supplementation effectively attenuates oxidative stress responses but cannot improve DOMS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32375572",
+     "doi": "10.1024/0300-9831/a000649",
+     "title": "Tribulus Terrestris may decrease muscle damage markers following a high-intensity resistance exercise: A pilot study.",
+     "first_author": "Talemi MNPE",
+     "year": 2021,
+     "journal": "International journal for vitamin and nutrition research. Internationale Zeitschrift fur Vitamin- und Ernahrungsforschung. Journal international de vitaminologie et de nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "differences between the groups regarding post-exercise IL-6 and CPK were not significant (p>0.05). However, post-exercise LDH in supplementation group were lower than placebo group (p=0.015).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36498228",
+     "doi": "10.3390/ijerph192316158",
+     "title": "6-Week Supplementation with Tribulus terrestris L. to Trained Male CrossFit® Athletes on Muscle, Inflammation, and Antioxidant Biomarkers: A Randomized, Single-Blind, Placebo-Controlled Trial.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant (p > 0.05) decreases in muscle damage or inflammation biomarkers were observed, although a slight downward trend was observed after 6 weeks for supplemented athletes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30356644",
+     "doi": "10.1016/j.jshs.2015.12.003",
+     "title": "Tribulus terrestris extracts alleviate muscle damage and promote anaerobic performance of trained male boxers and its mechanisms: Roles of androgen, IGF-1, and IGF binding protein-3.",
+     "first_author": "Ma Y",
+     "year": 2017,
+     "journal": "Journal of sport and health science",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared with E group, decreases of plasma CK (1591.5 ± 909.6 U/L vs. 2719.9 ± 832.5 U/L)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review found no clear benefit on muscle damage markers, and one study in endurance athletes saw creatine kinase go up.",
+   "counter_sources": [
+    {
+     "pmid": "35954909",
+     "doi": "10.3390/ijerph19159533",
+     "title": "Effects of Tribulus terrestris L. on Sport and Health Biomarkers in Physically Active Adult Males: A Systematic Review.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "However, Milasius et al. described contrary results for athletes in endurance sports.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sperm-quality",
+   "claim": "Sperm Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "We found one placebo-controlled trial of tribulus alone that measured sperm. The pooled reviews mix in studies with no placebo group. A trial against honey and a trial of a blend are not counted.",
+   "counted_trials": [
+    {
+     "pmid": "23723641",
+     "who": "72 men with low sperm counts, 60 days",
+     "result": "none"
+    }
+   ],
+   "participants": 72,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one placebo-controlled trial measured sperm, and sperm count rose just as much on placebo. The positive reviews lean on studies with no placebo group.",
+   "safety_label": null,
+   "effect_number": "Total sperm count: up 86% on tribulus and 104% on placebo, no significant difference. A 2023 review: sperm concentration SMD 0.62 (95% CI 0.13 to 1.12) from 133 men, but only one of its four studies had a placebo group.",
+   "real_life": "In 63 men with low sperm counts who finished the trial, count rose 86% on tribulus and 104% on placebo.",
+   "groups": [
+    {
+     "group": "Men with low sperm counts",
+     "finding": "No better than placebo for count. Fast-moving sperm and sperm shape improved within the tribulus group only, which is not the same as beating placebo."
+    },
+    {
+     "group": "Men with normal sperm",
+     "finding": "We found no trial that tested this."
+    }
+   ],
+   "dose": "12 g a day of a granule product",
+   "duration": "60 days",
+   "plain_english": "We can't say yet. Some reviews call it promising, but they lean on studies that had no placebo group. In the one trial that did, sperm counts went up just as much on placebo. If you're trying for a baby, see a doctor first.",
+   "sources": [
+    {
+     "pmid": "23723641",
+     "doi": "10.4103/0974-8520.108822",
+     "title": "Clinical study of Tribulus terrestris Linn. in Oligozoospermia: A double blind study.",
+     "first_author": "Sellandi TM",
+     "year": 2012,
+     "journal": "Ayu",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "on comparing the effect of therapy between the two groups, there was no statistically significant difference found (P > 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1155/2023/7118431",
+     "title": "The Profertility and Aphrodisiac Activities of Tribulus terrestris L.: Evidence from Meta-Analyses",
+     "first_author": "Ara A",
+     "year": 2023,
+     "journal": "Andrologia",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the pooled analysis on 133 subjects showed significant improvements in sperm concentration (SDM = 0.624, 95% CI = 0.13 to 1.117, p = 0.013) and sperm motility",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two reviews conclude that tribulus improves sperm, mostly from before-and-after studies in infertile men.",
+   "counter_sources": [
+    {
+     "pmid": "30670288",
+     "doi": "10.1016/j.ctim.2018.09.015",
+     "title": "Effect of Tribulus terrestris L. on sperm parameters in men with idiopathic infertility: A systematic review.",
+     "first_author": "Sanagoo S",
+     "year": 2019,
+     "journal": "Complementary therapies in medicine",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "This result was obtained from 6 out of the 7 articles.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.36129/jog.32.04.04",
+     "title": "A systematic review and meta-analysis on the effectiveness and safety of Tribulus Terrestris in male fertility problems: examining semen parameters and erectile function",
+     "first_author": "Maleki-Saghooni N",
+     "year": 2020,
+     "journal": "Italian Journal of Gynaecology and Obstetrics",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "some of which revealed that TT administration improved a number of semen parameters, such as sperm concentration, motility, liquefaction time, and normal acrosome reactions",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo-controlled trials of tribulus alone that measured blood sugar: 1 found a benefit (women with type 2 diabetes) and 2 found no difference (people without diabetes). A second paper by Samani reports the same women, so it is counted once.",
+   "counted_trials": [
+    {
+     "pmid": "27255456",
+     "who": "98 women with type 2 diabetes, 3 months",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23723641",
+     "who": "72 men with low sperm counts, no diabetes",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013 conference abstract)",
+     "result": "none"
+    }
+   ],
+   "participants": 188,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one trial tested it in people with diabetes. It looked good, but the tribulus group started with higher sugar. Two small trials in people without diabetes found no difference.",
+   "safety_label": null,
+   "effect_number": "Women with type 2 diabetes, fasting sugar over 3 months: 169 to 144 mg/dL on tribulus, 151 to 147 on placebo. HbA1c: 8.2% to 7.7%, against 7.3% to 7.5%.",
+   "real_life": "In women with type 2 diabetes, fasting sugar fell from 169 to 144 mg/dL. On placebo it went from 151 to 147.",
+   "groups": [
+    {
+     "group": "Women with type 2 diabetes",
+     "finding": "Fasting sugar and HbA1c (your 3-month average) both dropped more than on placebo at 1,000 mg a day. They kept taking their diabetes medicine."
+    },
+    {
+     "group": "People with normal blood sugar",
+     "finding": "No difference in two small trials."
+    }
+   ],
+   "dose": "650 to 1,000 mg a day of extract, or 12 g a day of a granule product",
+   "duration": "2 to 3 months",
+   "plain_english": "If your blood sugar is normal, don't expect a change. One trial in women with type 2 diabetes saw a real drop, but it hasn't been repeated and the tribulus group started out higher. Never swap it for your medicine, and ask your doctor before adding it, because the two together could take you too low.",
+   "sources": [
+    {
+     "pmid": "27255456",
+     "doi": "10.1177/2156587216650775",
+     "title": "Efficacy of the Hydroalcoholic Extract of Tribulus terrestris on the Serum Glucose and Lipid Profile of Women With Diabetes Mellitus: A Double-Blind Randomized Placebo-Controlled Clinical Trial.",
+     "first_author": "Samani NB",
+     "year": 2016,
+     "journal": "Journal of evidence-based complementary & alternative medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Tribulus terrestris showed a significant blood glucose-lowering effect in diabetic women compared to placebo (P < .05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23723641",
+     "doi": "10.4103/0974-8520.108822",
+     "title": "Clinical study of Tribulus terrestris Linn. in Oligozoospermia: A double blind study.",
+     "first_author": "Sellandi TM",
+     "year": 2012,
+     "journal": "Ayu",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no statistically significant changes (P > 0.05) in all hematological parameters",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The two groups were not equal at the start: fasting sugar was 169 on tribulus and 151 on placebo (P = .02). The authors adjusted for that and still found a difference.",
+   "counter_sources": []
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo-controlled trials of tribulus alone that reported blood pressure: 1 found a benefit and 2 found no difference.",
+   "counted_trials": [
+    {
+     "pmid": "33793146",
+     "who": "Adults with slightly high blood pressure, 2 months",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28364864",
+     "who": "180 men with erection problems, 12 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013 conference abstract)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial in people with slightly high blood pressure found a useful drop. Two others, not designed around blood pressure, found no difference.",
+   "safety_label": null,
+   "effect_number": "Slightly high blood pressure: top number down 7.7 mmHg on 6 g a day of fruit powder, 1.9 on placebo.",
+   "real_life": "In people whose blood pressure was slightly high, the top number fell about 6 points more than on placebo.",
+   "groups": [
+    {
+     "group": "Slightly high blood pressure",
+     "finding": "A useful drop in one trial that has not been repeated."
+    },
+    {
+     "group": "Everyone else",
+     "finding": "No difference in men with erection problems or in healthy young men."
+    }
+   ],
+   "dose": "6 g a day of fruit powder, or 650 to 1,500 mg a day of extract",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Too early to call. One trial in people with slightly high blood pressure saw a useful drop, but two others found nothing. If you already take blood pressure medicine, ask your doctor first, because the two could add up.",
+   "sources": [
+    {
+     "pmid": "33793146",
+     "doi": "10.1515/jcim-2020-0322",
+     "title": "Efficacy of Khār-i-khasak (Tribulus terrestris Linn.) in prehypertension: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Siddiqui MA",
+     "year": 2021,
+     "journal": "Journal of complementary & integrative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The average decline in systolic/diastolic blood pressure was -7.7/5.5 mmHg in the test group and -1.9/0.2 mmHg in the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40219032",
+     "doi": "10.3390/nu17071275",
+     "title": "Effects of Tribulus (Tribulus terrestris L.) Supplementation on Erectile Dysfunction and Testosterone Levels in Men-A Systematic Review of Clinical Trials.",
+     "first_author": "Vilar Neto JO",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "In addition, no difference was found in blood pressure parameters.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The two trials with no difference did not pick people with high blood pressure, so they were less likely to see a drop.",
+   "counter_sources": []
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 2,
+   "studies_basis": "Two placebo-controlled trials of tribulus reported liver blood tests. The caution comes from three published case reports, not from the trials.",
+   "counted_trials": [
+    {
+     "pmid": "23723641",
+     "who": "72 men with low sperm counts, 60 days",
+     "result": "none"
+    },
+    {
+     "pmid": "30253697",
+     "who": "70 men with low testosterone, 3 months: one liver test rose from 26.5 to 27.8, too small to matter",
+     "result": "none"
+    }
+   ],
+   "participants": 142,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Three men have been reported with serious liver injury after taking it. Two small trials saw no liver harm, but trials that size cannot rule out something rare.",
+   "safety_label": "Rare liver injury reports",
+   "effect_number": "Three published cases. In one, bilirubin (which turns skin yellow) peaked at 48 mg/dL; normal is about 1.",
+   "real_life": "A 46-year-old who lifted often took it daily for 2 months. He turned yellow, spent 3 weeks in the hospital and was put on a transplant list before he recovered.",
+   "groups": [
+    {
+     "group": "People in trials",
+     "finding": "No liver harm seen in 142 men over 2 to 3 months."
+    },
+    {
+     "group": "The reported cases",
+     "finding": "All three were men, two of them young. All recovered or were recovering after stopping. None of the reports proves tribulus was the cause. The 46-year-old also took lamotrigine, a medicine doctors suspected at first."
+    }
+   ],
+   "dose": "Not clear; the reports do not show a safe cutoff",
+   "duration": "From 2 days to 2 months of use in the reports",
+   "plain_english": "Serious liver injury looks rare, but it has happened. Stop and get medical help if your skin or eyes turn yellow, your urine goes dark, or you feel itchy, sick or worn out. Skip tribulus if you already have liver disease.",
+   "sources": [
+    {
+     "pmid": "38328764",
+     "doi": "10.14309/crj.0000000000001267",
+     "title": "Severe Liver and Renal Injury From Tribulus Terrestris.",
+     "first_author": "Mohy-Ud-Din N",
+     "year": 2024,
+     "journal": "ACG case reports journal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "He developed severe jaundice prompting hospital admission. His total bilirubin peaked at 48 mg/dL, with concomitant renal dysfunction (creatinine of 7.1).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25295577",
+     "doi": "10.5414/CN108324",
+     "title": "Acute kidney injury and hyperbilirubinemia in a young male after ingestion of Tribulus terrestris.",
+     "first_author": "Ryan M",
+     "year": 2015,
+     "journal": "Clinical nephrology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We describe a case of Tribulus terrestris toxicity in a young healthy male, presenting with severe hyperbilirubinemia followed by acute renal failure",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20667992",
+     "doi": "10.1093/ndt/gfq457",
+     "title": "Tribulus terrestris-induced severe nephrotoxicity in a young healthy male.",
+     "first_author": "Talasaz AH",
+     "year": 2010,
+     "journal": "Nephrology, dialysis, transplantation : official publication of the European Dialysis and Transplant Association - European Renal Association",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "He presented with seizure and very high serum aminotransferases and creatinine after consuming herbal water for 2 days.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34626781",
+     "doi": "10.1016/j.jep.2021.114716",
+     "title": "Terrestrosin D, a spirostanol saponin from Tribulus terrestris L. with potential hepatorenal toxicity.",
+     "first_author": "Sun XC",
+     "year": 2022,
+     "journal": "Journal of ethnopharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The spirostanol saponin TED, a major spirostanol saponin isolated from FT, had potential hepatorenal toxicity.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The trials did not find liver harm. A case report shows timing, not proof, and none we read says the product was tested for hidden ingredients.",
+   "counter_sources": [
+    {
+     "pmid": "23723641",
+     "doi": "10.4103/0974-8520.108822",
+     "title": "Clinical study of Tribulus terrestris Linn. in Oligozoospermia: A double blind study.",
+     "first_author": "Sellandi TM",
+     "year": 2012,
+     "journal": "Ayu",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This proves that there was no adverse effect of the treatment.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "kidney-function",
+   "claim": "Kidney Function",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 1,
+   "studies_basis": "One small randomized trial, in boxers, reported a kidney marker (blood urea nitrogen). A second controlled study, in 32 endurance athletes, is not described as randomized and is not counted. The caution comes from four published case reports.",
+   "counted_trials": [
+    {
+     "pmid": "30356644",
+     "who": "15 boxers around 16 years old, 6 weeks",
+     "result": "none"
+    }
+   ],
+   "participants": 15,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Four men have been reported with sudden kidney failure or injury after taking it, and two needed dialysis. The only trial that checked had 15 boxers, far too few to rule out something rare.",
+   "safety_label": "Rare kidney failure reports",
+   "effect_number": "Four published cases. In one, creatinine (a kidney blood test) peaked at 7.1 mg/dL; normal is about 1.",
+   "real_life": "Two men, aged 43 and 46, needed dialysis after taking tribulus. Both got their kidney function back.",
+   "groups": [
+    {
+     "group": "Healthy athletes",
+     "finding": "No kidney changes seen in two small studies lasting 3 to 6 weeks."
+    },
+    {
+     "group": "The reported cases",
+     "finding": "Three of the four men had liver injury at the same time. The 43-year-old had a long history of taking herbal medicines on his own, so the cause is less certain."
+    }
+   ],
+   "dose": "Not clear; the reports do not show a safe cutoff",
+   "duration": "From 2 days to 2 months where the report gave a time",
+   "plain_english": "Sudden kidney failure looks rare, but it has been reported in healthy young men. Stop and get help if you're peeing much less, swelling up or feeling very sick. Don't take tribulus if you have kidney disease.",
+   "sources": [
+    {
+     "pmid": "25295577",
+     "doi": "10.5414/CN108324",
+     "title": "Acute kidney injury and hyperbilirubinemia in a young male after ingestion of Tribulus terrestris.",
+     "first_author": "Ryan M",
+     "year": 2015,
+     "journal": "Clinical nephrology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We describe a case of Tribulus terrestris toxicity in a young healthy male, presenting with severe hyperbilirubinemia followed by acute renal failure and bile containing casts in the tubules.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42234880",
+     "doi": null,
+     "title": "The Effect of Tribulus Terrestris on Acute Kidney Injury: A Case Study.",
+     "first_author": "Freidoon M",
+     "year": 2025,
+     "journal": "Iranian journal of kidney diseases",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Initially, the patient's elevated creatinine level prompted further investigations, which led to the need for dialysis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38328764",
+     "doi": "10.14309/crj.0000000000001267",
+     "title": "Severe Liver and Renal Injury From Tribulus Terrestris.",
+     "first_author": "Mohy-Ud-Din N",
+     "year": 2024,
+     "journal": "ACG case reports journal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The etiology of his renal dysfunction was thought to be bile cast nephropathy in the setting of his elevated bilirubin, and he was initiated on hemodialysis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20667992",
+     "doi": "10.1093/ndt/gfq457",
+     "title": "Tribulus terrestris-induced severe nephrotoxicity in a young healthy male.",
+     "first_author": "Talasaz AH",
+     "year": 2010,
+     "journal": "Nephrology, dialysis, transplantation : official publication of the European Dialysis and Transplant Association - European Renal Association",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We report a case of T. terrestris-induced hepatotoxicity, nephrotoxicity and neurotoxicity in an Iranian male patient",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review of active men found no significant abnormal changes in kidney tests in the two studies that checked.",
+   "counter_sources": [
+    {
+     "pmid": "35954909",
+     "doi": "10.3390/ijerph19159533",
+     "title": "Effects of Tribulus terrestris L. on Sport and Health Biomarkers in Physically Active Adult Males: A Systematic Review.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "No significant abnormal changes in renal function biomarkers (Cr, Ua, Urea, and BUN) were found",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "No dose reliably raises testosterone in healthy men, and none has been shown to build muscle. Trials for sex drive and erections used 750 to 1,500 mg a day of an extract with about 45% saponins, or more.",
+  "timing": "Trials split it into 2 or 3 doses a day. Most ran 1 to 3 months and the longest we counted ran 4, so nobody has tested year-round use. We found no trial of cycling on and off.",
+  "with_food": "The biggest trial gave it after meals. We found no comparison with an empty stomach, but food may help if it upsets your stomach.",
+  "sources": [
+   {
+    "pmid": "28364864",
+    "doi": "10.1016/j.maturitas.2017.01.011",
+    "title": "Evaluation of the efficacy and safety of Tribulus terrestris in male sexual dysfunction-A prospective, randomized, double-blind, placebo-controlled clinical trial.",
+    "first_author": "Kamenov Z",
+    "year": 2017,
+    "journal": "Maturitas",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Each patient received orally 3×2 film-coated tablets daily after meals, during the 12-week treatment period.",
+    "funding_or_coi": "One author is listed with Sopharma, the company that makes the Tribestan product tested."
+   },
+   {
+    "pmid": "27760089",
+    "doi": "10.1097/GME.0000000000000766",
+    "title": "Efficacy of Tribulus terrestris for the treatment of hypoactive sexual desire disorder in postmenopausal women: a randomized, double-blinded, placebo-controlled trial.",
+    "first_author": "de Souza KZ",
+    "year": 2016,
+    "journal": "Menopause (New York, N.Y.)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "randomly assigned to receive 750 mg/d of T terrestris or placebo for 120 days",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32736394",
+    "doi": "10.1055/s-0040-1712123",
+    "title": "Tribulus Terrestris for Female Sexual Dysfunction: A Systematic Review.",
+    "first_author": "Martimbianco ALC",
+    "year": 2020,
+    "journal": "Revista brasileira de ginecologia e obstetricia : revista da Federacao Brasileira das Sociedades de Ginecologia e Obstetricia",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Four trials administered the drug orally (250 mg 3 times daily for 90–120 days)",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Extract with a stated saponin level",
+   "what_we_know": "This is what most trials used, so it's the one to buy if you want to try it. Saponins are the plant's main active compounds, and trial extracts usually listed 40% to 60%. We found no trial showing that a higher number works better. Products labeled 100% saponins gave conflicting testosterone results in small studies.",
+   "sources": [
+    {
+     "pmid": "28364864",
+     "doi": "10.1016/j.maturitas.2017.01.011",
+     "title": "Evaluation of the efficacy and safety of Tribulus terrestris in male sexual dysfunction-A prospective, randomized, double-blind, placebo-controlled clinical trial.",
+     "first_author": "Kamenov Z",
+     "year": 2017,
+     "journal": "Maturitas",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "standardized to furostanol saponins (not less than 112.5mg)",
+     "funding_or_coi": "One author is listed with Sopharma, the company that makes the Tribestan product tested."
+    },
+    {
+     "pmid": "35954909",
+     "doi": "10.3390/ijerph19159533",
+     "title": "Effects of Tribulus terrestris L. on Sport and Health Biomarkers in Physically Active Adult Males: A Systematic Review.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "the levels of testosterone when supplementing with TT significantly decreased",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Fruit extract",
+   "what_we_know": "\"Fruit extract\" on a label doesn't tell you the strength. One lab study found the most total saponins in the fruit. But in Bulgarian plants, the leaves had two to five times more protodioscin, the best-known saponin, than the fruit did. Go by the saponin percentage, not the word fruit.",
+   "sources": [
+    {
+     "pmid": "39499233",
+     "doi": "10.1080/14786419.2024.2424390",
+     "title": "A comprehensive analysis of phytochemicals, antioxidant, anti-inflammatory, antibacterial, antifungal and phytoestrogenic properties of different parts of Tribulus terrestris.",
+     "first_author": "Lal M",
+     "year": 2026,
+     "journal": "Natural product research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The fruit yielded the highest saponin content (59.34% ± 3.87)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32408715",
+     "doi": "10.3390/biom10050752",
+     "title": "A Comprehensive Review of the Phytochemical, Pharmacological, and Toxicological Properties of Tribulus terrestris L.",
+     "first_author": "Ștefănescu R",
+     "year": 2020,
+     "journal": "Biomolecules",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Protodioscin is the dominant component in TT fruits and is considered to be the main pharmacologically active steroidal saponin",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Leaf and stem extract (Tribestan type)",
+   "what_we_know": "Tribestan, the Bulgarian product that made tribulus famous, uses the dried above-ground plant, not just the fruit. It's at least 45% saponins and was used in the best erection trial, at 1,500 mg a day. We found no trial comparing it with fruit extract, or any trial of root on its own.",
+   "sources": [
+    {
+     "pmid": "28364864",
+     "doi": "10.1016/j.maturitas.2017.01.011",
+     "title": "Evaluation of the efficacy and safety of Tribulus terrestris in male sexual dysfunction-A prospective, randomized, double-blind, placebo-controlled clinical trial.",
+     "first_author": "Kamenov Z",
+     "year": 2017,
+     "journal": "Maturitas",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Each Tribestan film-coated tablet contains the active substance Tribulus terrestris, herba extractum siccum (35-45:1) 250mg",
+     "funding_or_coi": "One author is listed with Sopharma, the company that makes the Tribestan product tested."
+    }
+   ]
+  },
+  {
+   "form": "Plain fruit powder",
+   "what_we_know": "This is ground-up dried fruit, so you need grams instead of milligrams. The blood pressure trial used 6 g a day. Don't assume a small scoop does what an extract did.",
+   "sources": [
+    {
+     "pmid": "33793146",
+     "doi": "10.1515/jcim-2020-0322",
+     "title": "Efficacy of Khār-i-khasak (Tribulus terrestris Linn.) in prehypertension: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Siddiqui MA",
+     "year": 2021,
+     "journal": "Journal of complementary & integrative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The test and placebo groups were administered powdered dried fruits of Khār-i-khasak (6g) and matched placebo (6g) in three divided doses for two months respectively.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Protodioscin on the label",
+   "what_we_know": "Useful to see, but it varies a lot with where the plant grew. Lab tests found up to 1,530 mg per 100 g in Bulgarian plants and just 3 mg in Vietnamese ones. No trial we found shows that more protodioscin works better in people.",
+   "sources": [
+    {
+     "pmid": "32408715",
+     "doi": "10.3390/biom10050752",
+     "title": "A Comprehensive Review of the Phytochemical, Pharmacological, and Toxicological Properties of Tribulus terrestris L.",
+     "first_author": "Ștefănescu R",
+     "year": 2020,
+     "journal": "Biomolecules",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Geographical regions significantly influence the composition of herbal drugs.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Testosterone booster blends",
+   "what_we_know": "We left blends out of the grades because you can't tell which ingredient did what. They're also a riskier buy: you often can't see how much tribulus is inside, and products like these are where hidden ingredients turn up.",
+   "sources": [
+    {
+     "pmid": "40290465",
+     "doi": "10.1016/j.fochx.2025.102476",
+     "title": "LC-MS-based metabolomics for detecting adulteration in Tribulus terrestris-derived dietary supplements.",
+     "first_author": "Gođevac D",
+     "year": 2025,
+     "journal": "Food chemistry: X",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Certain commercial products included undisclosed green tea and citrus-derived chemicals, likely incorporated to amplify stimulant effects and support testosterone-enhancing claims.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We didn't find an official safe upper limit. Most trials stayed at 1,500 mg a day of extract or less, for no more than 4 months. Staying under that doesn't guarantee safety, because the serious reports don't point to a clear cutoff.",
+  "side_effects": "Mostly stomach pain or reflux. Rare but serious: a 36-year-old man had an erection that lasted 72 hours, needed surgery, and was left with lasting sexual problems. Get emergency care for any erection that lasts over 4 hours. A young lifter also grew breast tissue while taking a tribulus product.",
+  "interactions": "Diabetes medicine: it may lower blood sugar further. Blood pressure medicine: it may add to the drop. Statins: a 71-year-old man on atorvastatin had severe muscle breakdown 2 weeks after adding 500 mg a day. Antidepressants: there are a few reports of side effects with citalopram, escitalopram and trazodone. Tested athletes: a 2022 review says it isn't on the banned list, but steroids have been found in some tribulus products. Check the current list and only use a batch certified for sport.",
+  "talk_to_clinician_first": "Don't take it if you have liver or kidney disease, or if you're pregnant or breastfeeding, since we found no safety trials there. Talk to a doctor first if you take any regular medicine, have diabetes, have a prostate or hormone-related condition, or have ever had an erection that wouldn't go down.",
+  "sources": [
+   {
+    "pmid": "26631925",
+    "doi": "10.1038/ijir.2015.30",
+    "title": "Priapism caused by 'Tribulus terrestris'.",
+    "first_author": "Campanelli M",
+    "year": 2016,
+    "journal": "International journal of impotence research",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "A 36-year-old Caucasian man was diagnosed with a 72-h-lasting priapism that occurred after the assumption of a Herbal supplement based on Tribulus terrestris",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15454201",
+    "doi": "10.1016/j.breast.2003.10.013",
+    "title": "Gynaecomastia and the plant product \"Tribulis terrestris\".",
+    "first_author": "Jameel JK",
+    "year": 2004,
+    "journal": "Breast (Edinburgh, Scotland)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We report a case of a young weight-trainer who developed gynaecomastia due to oral intake of a herbal tablet which he used as a steroid alternative for body-building.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39012853",
+    "doi": "10.12659/AJCR.943492",
+    "title": "Rhabdomyolysis Risk: The Dangers of Tribulus Terrestris, an Over-the-Counter Supplement.",
+    "first_author": "Huff R",
+    "year": 2024,
+    "journal": "The American journal of case reports",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Recent research suggests it to be a moderate CYP 3A4 inhibitor that plays a significant role in metabolism of statin and many other commonly prescribed medications.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37829299",
+    "doi": "10.3389/fphar.2023.1271776",
+    "title": "Harder, better, faster, stronger? Retrospective chart review of adverse events of interactions between adaptogens and antidepressant drugs.",
+    "first_author": "Siwek M",
+    "year": 2023,
+    "journal": "Frontiers in pharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Tribulus terrestris: citalopram (generalized pruritus), escitalopram (galactorrhea), and trazodone (psoriasis relapse)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35954909",
+    "doi": "10.3390/ijerph19159533",
+    "title": "Effects of Tribulus terrestris L. on Sport and Health Biomarkers in Physically Active Adult Males: A Systematic Review.",
+    "first_author": "Fernández-Lázaro D",
+    "year": 2022,
+    "journal": "International journal of environmental research and public health",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "TT has not been listed as a banned substance by the World Anti-Doping Agency (WADA)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25114736",
+    "doi": "10.2478/hukin-2014-0037",
+    "title": "Insights into Supplements with Tribulus Terrestris used by Athletes.",
+    "first_author": "Pokrywka A",
+    "year": 2014,
+    "journal": "Journal of human kinetics",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "These steroids were not listed on the label",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30253697",
+    "doi": "10.1177/0391560318802160",
+    "title": "Tribulus terrestris versus placebo in the treatment of erectile dysfunction and lower urinary tract symptoms in patients with late-onset hypogonadism: A placebo-controlled study.",
+    "first_author": "GamalEl Din SF",
+    "year": 2019,
+    "journal": "Urologia",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the mean of the total prostate-specific antigen was elevated in this group",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27255456",
+    "doi": "10.1177/2156587216650775",
+    "title": "Efficacy of the Hydroalcoholic Extract of Tribulus terrestris on the Serum Glucose and Lipid Profile of Women With Diabetes Mellitus: A Double-Blind Randomized Placebo-Controlled Clinical Trial.",
+    "first_author": "Samani NB",
+    "year": 2016,
+    "journal": "Journal of evidence-based complementary & alternative medicine",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Tribulus terrestris showed a significant blood glucose-lowering effect in diabetic women compared to placebo (P < .05).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33793146",
+    "doi": "10.1515/jcim-2020-0322",
+    "title": "Efficacy of Khār-i-khasak (Tribulus terrestris Linn.) in prehypertension: a randomized, double-blind, placebo-controlled trial.",
+    "first_author": "Siddiqui MA",
+    "year": 2021,
+    "journal": "Journal of complementary & integrative medicine",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Both systolic and diastolic blood pressure showed a significant decline in the test group (p<0.001) as compared to the placebo group.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It's a natural testosterone booster",
+   "reality": "Not in healthy men. In 21 men aged 20 to 36, two different doses did no better than placebo over 4 weeks. The best result came from men who started low, and they gained only about 58 ng/dL.",
+   "sources": [
+    {
+     "pmid": "15994038",
+     "doi": "10.1016/j.jep.2005.05.017",
+     "title": "The aphrodisiac herb Tribulus terrestris does not influence the androgen production in young men.",
+     "first_author": "Neychev VK",
+     "year": 2005,
+     "journal": "Journal of ethnopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between Tribulus terrestris supplemented groups and controls in the serum testosterone",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's the secret of Bulgaria's champion weightlifters",
+   "reality": "That story helped sell it. Bulgarian lifters did win a lot while tribulus was being promoted there, but better drug testing later caught them using steroids. The whole team was kept out of the 2008 Olympics over doping.",
+   "sources": [
+    {
+     "pmid": "25114736",
+     "doi": "10.2478/hukin-2014-0037",
+     "title": "Insights into Supplements with Tribulus Terrestris used by Athletes.",
+     "first_author": "Pokrywka A",
+     "year": 2014,
+     "journal": "Journal of human kinetics",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Because of the disqualification of 11 doping users, the Bulgarian weightlifting team was excluded from the Olympic Games in Beijing (2008).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "If it helps sex drive, it must raise testosterone",
+   "reality": "The two don't go together here. In the biggest trial, men with erection problems reported more desire and better erections, but their testosterone didn't change.",
+   "sources": [
+    {
+     "pmid": "28364864",
+     "doi": "10.1016/j.maturitas.2017.01.011",
+     "title": "Evaluation of the efficacy and safety of Tribulus terrestris in male sexual dysfunction-A prospective, randomized, double-blind, placebo-controlled clinical trial.",
+     "first_author": "Kamenov Z",
+     "year": 2017,
+     "journal": "Maturitas",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Following the 12-week treatment period, significant improvement in sexual function was observed with TT compared with placebo in men with mild to moderate ED.",
+     "funding_or_coi": "One author is listed with Sopharma, the company that makes the Tribestan product tested."
+    },
+    {
+     "pmid": "40219032",
+     "doi": "10.3390/nu17071275",
+     "title": "Effects of Tribulus (Tribulus terrestris L.) Supplementation on Erectile Dysfunction and Testosterone Levels in Men-A Systematic Review of Clinical Trials.",
+     "first_author": "Vilar Neto JO",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "TT supplementation did not increase testosterone levels, while these studies did not focus on men with hypogonadism",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You need a stronger extract for it to work",
+   "reality": "The trials don't show that. Doubling the dose in healthy young men changed nothing. Products labeled 100% saponins gave conflicting results: testosterone fell in a study of basketball players and rose in a tiny one of older men.",
+   "sources": [
+    {
+     "pmid": "15994038",
+     "doi": "10.1016/j.jep.2005.05.017",
+     "title": "The aphrodisiac herb Tribulus terrestris does not influence the androgen production in young men.",
+     "first_author": "Neychev VK",
+     "year": 2005,
+     "journal": "Journal of ethnopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between Tribulus terrestris supplemented groups and controls in the serum testosterone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40219032",
+     "doi": "10.3390/nu17071275",
+     "title": "Effects of Tribulus (Tribulus terrestris L.) Supplementation on Erectile Dysfunction and Testosterone Levels in Men-A Systematic Review of Clinical Trials.",
+     "first_author": "Vilar Neto JO",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "TT supplementation did not increase testosterone levels, while these studies did not focus on men with hypogonadism",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35954909",
+     "doi": "10.3390/ijerph19159533",
+     "title": "Effects of Tribulus terrestris L. on Sport and Health Biomarkers in Physically Active Adult Males: A Systematic Review.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "the levels of testosterone when supplementing with TT significantly decreased",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's just a plant, so it's safe",
+   "reality": "Most people in trials were fine. But a few men have ended up in the hospital with liver or kidney failure, and sheep that graze on the plant can get deadly liver damage. Natural doesn't mean harmless.",
+   "sources": [
+    {
+     "pmid": "38328764",
+     "doi": "10.14309/crj.0000000000001267",
+     "title": "Severe Liver and Renal Injury From Tribulus Terrestris.",
+     "first_author": "Mohy-Ud-Din N",
+     "year": 2024,
+     "journal": "ACG case reports journal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Tribulus has been linked to liver injury and death in animals",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It will make you fail a drug test",
+   "reality": "Probably not on its own. Five weeks of it didn't change a key steroid test (the testosterone to epitestosterone ratio) in 22 rugby players. The real risk is a spiked product: an older lab check found undeclared steroids in some tribulus supplements.",
+   "sources": [
+    {
+     "pmid": "17530942",
+     "doi": "10.1519/R-18395.1",
+     "title": "The effect of five weeks of Tribulus terrestris supplementation on muscle strength and body composition during preseason training in elite rugby league players.",
+     "first_author": "Rogerson S",
+     "year": 2007,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No between-group differences were noted in the urinary T/E ratio.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18282674",
+     "doi": "10.1016/j.forsciint.2008.01.003",
+     "title": "Short term impact of Tribulus terrestris intake on doping control analysis of endogenous steroids.",
+     "first_author": "Saudan C",
+     "year": 2008,
+     "journal": "Forensic science international",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Hence, the short-term treatment with T. terrestris showed no impact on the endogenous testosterone metabolism of the two subjects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25114736",
+     "doi": "10.2478/hukin-2014-0037",
+     "title": "Insights into Supplements with Tribulus Terrestris used by Athletes.",
+     "first_author": "Pokrywka A",
+     "year": 2014,
+     "journal": "Journal of human kinetics",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "These steroids were not listed on the label",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "Scite check pending: the daily limit was used up. All 45 DOIs matched in OpenAlex with no retraction flags.",
+  "Suharyani 2026 was read as an abstract only. We could not see which of its 8 studies used tribulus alone, so its pooled erection score may include blends.",
+  "Kaing 2013 is a conference abstract with no DOI or PMID, so it is counted in 4 rows but cannot be cited as a source.",
+  "Wilk 2012, Milasius 2009 and Poprzecki 2005 were read only through the 2022 review. The review dates Milasius to 2019 in its tables.",
+  "GamalEl Din 2019 is counted as a benefit because placebo reportedly did not change (Vilar Neto 2025); no head-to-head test was seen in the abstract. The review and the abstract round its testosterone values differently (215 to 273, and 2.2 to 2.7 ng/mL).",
+  "Kamenov 2017: we could not confirm whether the 2.70 points are on the 30-point erection part of the questionnaire. A 2020 meta-analysis lists final means of 23.2 and 20.5, which fits.",
+  "The number of people in the blood pressure trial (Siddiqui 2021) is not in its abstract.",
+  "Power Output is left out: one boxing trial saw slightly higher average power and one basketball trial (PMID 40880746) saw lower late jump power.",
+  "No row for LDL Cholesterol: better in women with diabetes, no difference in two other trials.",
+  "Erection score is not in the cut-off table. We used a published smallest noticeable change of 4 points (Rosen 2011)."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "tribulus terrestris AND (meta-analysis OR systematic review)",
+   "results": 16
+  },
+  {
+   "tool": "PubMed",
+   "query": "tribulus AND (randomized OR placebo OR double-blind) AND (humans OR men OR women OR patients)",
+   "results": 66
+  },
+  {
+   "tool": "PubMed",
+   "query": "tribulus AND (athletes OR resistance training OR exercise OR muscle strength OR body composition)",
+   "results": 45
+  },
+  {
+   "tool": "PubMed",
+   "query": "tribulus AND (case report OR hepatotoxicity OR nephrotoxicity OR liver injury OR kidney injury OR poisoning OR gynecomastia OR priapism)",
+   "results": 73
+  },
+  {
+   "tool": "PubMed",
+   "query": "Tribulus terrestris[Title] NOT (rats OR mice OR rabbit)",
+   "results": 239
+  },
+  {
+   "tool": "PubMed",
+   "query": "Tribulus terrestris[Title/Abstract] AND clinical trial types",
+   "results": 36
+  },
+  {
+   "tool": "PubMed",
+   "query": "Tribulus terrestris[Title] AND diabetes or glucose AND patients",
+   "results": 7
+  },
+  {
+   "tool": "PubMed",
+   "query": "gokshura or gokhru or tribestan or protodioscin or puncturevine AND clinical",
+   "results": 72
+  },
+  {
+   "tool": "PubMed",
+   "query": "tribulus or testosterone boosters AND liver, gynecomastia, contamination or anabolic steroid",
+   "results": 98
+  },
+  {
+   "tool": "PubMed",
+   "query": "tribulus AND blood pressure AND (patients OR placebo)",
+   "results": 6
+  },
+  {
+   "tool": "PubMed",
+   "query": "International Index of Erectile Function minimal clinically important difference",
+   "results": 27
+  },
+  {
+   "tool": "PubMed",
+   "query": "gynecomastia AND tribulus AND weight trainer",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "tribulus AND (supplements OR doping) AND (contaminated OR testosterone epitestosterone OR urinary OR prohormones)",
+   "results": 8
+  },
+  {
+   "tool": "PubMed",
+   "query": "tribulus terrestris AND (pregnancy OR lactation OR breastfeeding OR teratogenic)",
+   "results": 8
+  },
+  {
+   "tool": "Consensus",
+   "query": "Tribulus terrestris randomized placebo-controlled trials",
+   "results": 100
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on 45 DOIs",
+   "results": 45
+  }
+ ]
+}
