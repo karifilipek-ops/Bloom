@@ -1,0 +1,131 @@
+{
+ "slug": "vitamin-c",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Cold Duration",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small (about 8% in adults, 14% in children, taken daily: roughly half a day off a week-long adult cold, right at the 0.5-day line; nothing consistent when started once sick), low consistency, some_concerns",
+   "my_studies": "about 30 (31 comparisons in Cochrane 2013)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none/trivial (RR 0.97, 0.94 to 1.00, general public; RR 0.48 in 5 extreme-stress trials goes in groups), high consistency, good/some",
+   "my_studies": "24 general-community comparisons, 29 in all",
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small (top number down about 3 mmHg, Lbban 2023; 3.8 Juraschek 2012; 3.7 Kosari 2026), moderate consistency, some_concerns (low certainty). C would be right if healthy people alone fall under 2",
+   "my_studies": "20 (Lbban), 29 in Juraschek",
+   "why_if_different": null
+  },
+  {
+   "claim": "Heart Disease",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none (HR 0.99 and RR 1.02 in two very large trials), high consistency, good",
+   "my_studies": "2",
+   "why_if_different": null
+  },
+  {
+   "claim": "All-Cause Mortality",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none (RR 1.02, 0.98 to 1.07), high consistency, good/some",
+   "my_studies": "29 (Bjelakovic, mostly mixes)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none (RR 1.00, 0.95 to 1.05), high consistency, good",
+   "my_studies": "7 (Lee 2015), only 2 test vitamin C separately",
+   "why_if_different": null
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none (Clifford 2020 SMD -0.01; single vitamin C trials flat), moderate consistency, serious/some concerns",
+   "my_studies": "about 6 to 8 of vitamin C alone",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none (Righi 2020 no effect), moderate consistency, some_concerns",
+   "my_studies": "about 7",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research for vitamin C alone; with vitamin E no benefit and a mixed hint of blunted gains (Bjornsen worse, Paulsen same, Dutra split)",
+   "my_studies": "0 of vitamin C alone; about 5 with vitamin E",
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small in type 2 diabetes (Ashor about -8 mg/dL; Mason HbA1c -0.54), low consistency, serious_concerns (very low certainty)",
+   "my_studies": "22 (Nosratabadi 2023)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Iron Levels",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial (hemoglobin +0.14 g/dL on top of iron pills), high consistency, some_concerns",
+   "my_studies": "10",
+   "why_if_different": null
+  },
+  {
+   "claim": "Skin Aging",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research for pills (one small trial, no gain)",
+   "my_studies": "1",
+   "why_if_different": null
+  },
+  {
+   "claim": "Kidney Stones",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "more stones in men at 1,000 mg+ from pills (HR 1.19); not in women; not from food",
+   "my_studies": "0 trials counted stones (9 measured urine oxalate)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Iron Overload",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "risk for people with hemochromatosis; healthy people's iron stores did not move",
+   "my_studies": "0",
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Test Errors",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "can fake glucose sensor, urine dipstick and stool blood results",
+   "my_studies": "1 to 2",
+   "why_if_different": null
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

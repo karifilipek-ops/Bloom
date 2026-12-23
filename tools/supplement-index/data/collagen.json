@@ -3,8 +3,8 @@
  "name": "Collagen",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Maybe worth a try for sore knees, with modest hopes. The skin results look good until you leave out the trials paid for by companies, and for muscle, whey beats it. It isn't a complete protein.",
+ "status": "reviewed",
+ "one_liner": "Maybe worth a try for sore knees, with modest hopes. The skin results look good until you leave out the trials paid for by companies, and for muscle, whey is the safer buy, because collagen isn't a complete protein.",
  "rows": [
   {
    "id": "skin-hydration",
@@ -14,15 +14,15 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 19,
-   "studies_basis": "Largest pooled count we could confirm for skin moisture: 19 trials, 954 people, from a 2026 umbrella review. Newer reviews cover 35 and 45 skin trials in total but don't say in what we read how many measured moisture.",
+   "studies_basis": "Largest pooled count we could confirm for skin moisture: 19 trials, 954 people, from a 2026 umbrella review. Newer reviews cover 35 and 45 skin trials in total but don't say in what we read how many measured moisture. Some of these trials mixed collagen with vitamins, hyaluronic acid, chondroitin or other ingredients. No review we read gives a count for collagen alone.",
    "participants": 954,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Reviews find a small gain on average. But when a 2025 review split the trials by who paid, only the company-funded ones showed it. The better-run trials found nothing. A 2026 review disagrees and says independent trials did about as well.",
+   "grade_reason": "Reviews find a small gain on average. But when a 2025 review split the trials by who paid, only the company-funded ones showed it, and the better-run trials found nothing. A 2026 re-analysis saw the same pattern and found data errors in two earlier positive reviews.",
    "safety_label": null,
-   "effect_number": "Pooled SMD 0.44 (95% CI 0.15 to 0.73) in Batool 2026, after two extreme trials were removed. SMD 0.71 across 19 trials in the umbrella review. No effect in trials without company funding, or in high-quality trials (Myung 2025).",
+   "effect_number": "Pooled SMD 0.44 (95% CI 0.15 to 0.73) in Batool 2026, after two extreme trials were removed. SMD 0.71 across 19 trials in the umbrella review. No effect in trials without company funding, or in high-quality trials (Myung 2025). Benefit in 0 of 2 and 0 of 3 independent trials, against 4 of 7 and 6 of 13 industry-funded ones, in the two reviews checked by Grimes 2026.",
    "real_life": "At best, skin that's slightly better hydrated on a machine reading after 1 to 3 months. A moisturizer is a simpler place to start.",
    "groups": [
     {
@@ -31,7 +31,7 @@
     },
     {
      "group": "Trials without company funding",
-     "finding": "No effect, in the 2025 review that split them out."
+     "finding": "No effect in the 2025 review that split them out. A 2026 re-analysis counted again: none of the independent trials found better moisture, against about half of the company-funded ones."
     },
     {
      "group": "High-quality trials",
@@ -40,11 +40,15 @@
     {
      "group": "Fish or cow collagen",
      "finding": "Both beat placebo by a similar amount."
+    },
+    {
+     "group": "Blends",
+     "finding": "Some counted trials mixed collagen with vitamins, hyaluronic acid or other ingredients."
     }
    ],
    "dose": "Mostly 2.5 to 10 g of peptides a day",
    "duration": "4 to 12 weeks in most trials",
-   "plain_english": "This is the best-supported skin claim, and it's still shaky. On average, skin holds a little more water after a month or more of collagen. The catch is who paid: in a 2025 review, trials without company money found nothing. If you try it, give it 12 weeks and don't expect a dramatic change.",
+   "plain_english": "This is the best-supported skin claim, and it's still shaky. On average, skin holds a little more water after a month or more, but in a 2025 review, trials without company money found nothing. Some trials also mixed in vitamins or hyaluronic acid, so part of the effect may not be collagen. If you try it, give it 12 weeks and don't expect a dramatic change.",
    "sources": [
     {
      "pmid": "43047141",
@@ -95,7 +99,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2025 review of 23 trials found no effect on skin moisture in trials without company funding or in high-quality trials. A 2026 letter in the same journal questions that review; we could only see its title.",
+   "counter_evidence": "A 2025 review of 23 trials found no effect on skin moisture in trials without company funding or in high-quality trials. A 2026 re-analysis found wrong numbers in two of the main positive reviews, and no benefit once it accounted for dose. A 2026 letter questions the 2025 review; we could only see its title.",
    "counter_sources": [
     {
      "pmid": "40324552",
@@ -108,6 +112,18 @@
      "read": "abstract",
      "finding_quote": "studies not receiving funding from pharmaceutical companies revealed no effect of collagen supplements for improving skin hydration, elasticity, and wrinkles",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "43047302",
+     "doi": "10.1111/jocd.71208",
+     "title": "Hydrolyzed Collagen for Skin Aging Meta-Analyses Are Unreliable.",
+     "first_author": "Grimes DR",
+     "year": 2026,
+     "journal": "J Cosmet Dermatol",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Meta-regression of collagen studies accounting for dose variations in primary studies found no evidence of benefit from collagen supplementation.",
+     "funding_or_coi": "Authors declare no conflict of interest."
     },
     {
      "pmid": "42342959",
@@ -131,15 +147,15 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 23,
-   "studies_basis": "Myung 2025: 23 trials, 1,474 people, covering moisture, elasticity and wrinkles. Not every trial measured wrinkles. The newer Batool 2026 review has 35 trials in total but doesn't give a wrinkle-only count in what we read.",
+   "studies_basis": "Myung 2025: 23 trials, 1,474 people, covering moisture, elasticity and wrinkles. Not every trial measured wrinkles. The newer Batool 2026 review has 35 trials in total but doesn't give a wrinkle-only count in what we read. Some of these trials mixed collagen with vitamins, hyaluronic acid, chondroitin or other ingredients. No review we read gives a count for collagen alone.",
    "participants": 1474,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Elasticity improves on average, but the wrinkle result fell apart once one extreme trial was removed. In the 2025 review, neither independent trials nor the better-run ones found any improvement.",
+   "grade_reason": "Elasticity improves on average, but the wrinkle result fell apart once one extreme trial was removed. In the 2025 review, neither independent trials nor the better-run ones found any improvement. A 2026 re-analysis agrees and found data errors in two earlier positive reviews.",
    "safety_label": null,
-   "effect_number": "Elasticity SMD 0.62 (95% CI 0.15 to 1.10) after two extreme trials were removed; it was -0.00 before. Wrinkles SMD -0.06 (-0.18 to 0.06) after one extreme trial was removed (Batool 2026).",
+   "effect_number": "Elasticity SMD 0.62 (95% CI 0.15 to 1.10) after two extreme trials were removed; it was -0.00 before. Wrinkles SMD -0.06 (-0.18 to 0.06) after one extreme trial was removed (Batool 2026). Elasticity benefit in 0 of 3 independent trials, against 4 of 10 industry-funded ones, in one review checked by Grimes 2026.",
    "real_life": "Don't expect fewer wrinkles you can see in the mirror.",
    "groups": [
     {
@@ -157,11 +173,15 @@
     {
      "group": "Trials without company funding",
      "finding": "No effect on either."
+    },
+    {
+     "group": "Blends",
+     "finding": "Some counted trials mixed collagen with vitamins, hyaluronic acid or other ingredients."
     }
    ],
    "dose": "Mostly 2.5 to 10 g of peptides a day",
    "duration": "8 to 12 weeks in most trials",
-   "plain_english": "Collagen probably won't smooth your wrinkles. Skin may get a bit springier after about 12 weeks, but that result leans on trials paid for by companies. When a 2025 review looked only at independent trials, there was nothing left, and its authors said there's no good evidence for using collagen against skin aging.",
+   "plain_english": "Collagen probably won't smooth your wrinkles. Skin may get a bit springier after about 12 weeks, but that result leans on trials paid for by companies. When a 2025 review looked only at independent trials, there was nothing left. Some trials also mixed in vitamins or hyaluronic acid, so part of any effect may not be collagen.",
    "sources": [
     {
      "pmid": "40324552",
@@ -200,8 +220,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Batool 2026 (35 trials) finds better elasticity and says independent trials did about as well as sponsored ones. It also says the wrinkle result isn't solid.",
+   "counter_evidence": "A 2026 re-analysis found wrong numbers in two of the main positive reviews and no benefit once it accounted for dose. On the other side, Batool 2026 (35 trials) finds better elasticity and argues that independent trials did about as well. But it points to only two trials, one of them a blend with astaxanthin, and didn't split the results by who paid.",
    "counter_sources": [
+    {
+     "pmid": "43047302",
+     "doi": "10.1111/jocd.71208",
+     "title": "Hydrolyzed Collagen for Skin Aging Meta-Analyses Are Unreliable.",
+     "first_author": "Grimes DR",
+     "year": 2026,
+     "journal": "J Cosmet Dermatol",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Meta-regression of collagen studies accounting for dose variations in primary studies found no evidence of benefit from collagen supplementation.",
+     "funding_or_coi": "Authors declare no conflict of interest."
+    },
     {
      "pmid": "43047141",
      "doi": "10.1111/jocd.71041",
@@ -213,6 +245,18 @@
      "read": "full_text",
      "finding_quote": "Independently conducted trials [44, 48] reported effect sizes comparable to those observed in sponsored studies",
      "funding_or_coi": "Authors declare no conflict of interest. Notes a high share of industry-funded trials."
+    },
+    {
+     "pmid": "24955642",
+     "doi": "10.1089/jmf.2013.3060",
+     "title": "Supplementating with dietary astaxanthin combined with collagen hydrolysate improves facial elasticity and decreases matrix metalloproteinase-1 and -12 expression: a comparative study with placebo.",
+     "first_author": "Yoon HS",
+     "year": 2014,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A total of 44 healthy subjects were recruited and treated with astaxanthin (2 mg/day) combined with collagen hydrolysate (3 g/day) or placebos",
+     "funding_or_coi": null
     }
    ]
   },
@@ -223,16 +267,16 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 14,
-   "studies_basis": "Hand count of placebo-controlled trials of collagen peptides alone. The biggest pooled count (25 trials, Liang 2024) mixes peptides with undenatured type II collagen, a different product. Not counted: UC-II trials, trials with no placebo (Trč 2011), and cartilage blends.",
+   "studies": 16,
+   "studies_basis": "Hand count of placebo-controlled trials of hydrolyzed collagen alone, so a floor. The biggest pooled count (25 trials, Liang 2024) mixes peptides with undenatured type II collagen, a different product. Quality comes from that review's own rating, moderate certainty. Not counted: UC-II trials, trials with no placebo (Trč 2011), and cartilage extracts sold with chondroitin and hyaluronic acid in them (Chen 2023, 160 people, no difference at 24 weeks).",
    "participants": null,
    "consistency": "moderate",
-   "quality": "serious_concerns",
+   "quality": "some_concerns",
    "grade": "C",
-   "grade_override": null,
-   "grade_reason": "9 of 14 trials beat placebo, 2 were split and 3 found nothing. The relief is modest, and a review of the knee arthritis trials rated every one as likely to be biased. Several winners used a collagen maker's own product.",
+   "grade_override": "The rules give a B. It drops one letter because at least 7 of the 11 winning trials had authors at a collagen company or a collagen research institute, and a 2026 critique found no independently funded placebo trial in the largest arthritis review. The two trials we found where we saw no maker link found nothing: 167 active older adults on peptides, and 216 people with knee arthritis on UC-II, a different product.",
+   "grade_reason": "11 of 16 trials beat placebo, 1 was split and 4 found nothing, which would earn a B. We marked it down because most of the winners are tied to collagen companies. Two trials where we saw no company tie, one on peptides and one on UC-II, both found nothing.",
    "safety_label": null,
-   "effect_number": "Knee arthritis: 13.6 points better on a 0 to 100 pain scale (95% CI 6.6 to 20.7; 11 trials, I² 88%). Active people: 21.9 vs 15.6 and 19.5 vs 13.9 points of improvement on 0 to 100. All collagen types pooled: SMD -0.35 (-0.48 to -0.22).",
+   "effect_number": "All collagen products pooled, UC-II included: SMD -0.35 (95% CI -0.48 to -0.22), 25 trials, moderate certainty (Liang 2024). Knee arthritis, 'collagen-based supplements' that may include UC-II: 13.6 points better on a 0 to 100 pain scale (6.6 to 20.7), 11 trials, I² 88%. Peptides only, knee arthritis: SMD -0.58 (-0.98 to -0.18), 4 trials, all at high risk of bias (Lin 2023). Peptides only, active people: 21.9 vs 15.6 and 19.5 vs 13.9 points of improvement on 0 to 100.",
    "real_life": "In two trials of active young adults, pain dropped about 6 points out of 100 more with collagen than with a placebo. Our bar for a change you'd clearly notice is 10.",
    "groups": [
     {
@@ -241,7 +285,7 @@
     },
     {
      "group": "People with knee arthritis",
-     "finding": "About 14 points out of 100 better than placebo in a 2025 review, but results varied a lot and the trials were weak."
+     "finding": "About 14 points out of 100 better than placebo in a 2025 review. That number covers collagen products in general and may include UC-II, and results varied a lot. A review of peptides alone also found less pain, but rated all four trials it covered as likely to be biased."
     },
     {
      "group": "Undenatured type II (UC-II, 40 mg)",
@@ -302,7 +346,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "led to a statistically significant reduction of activity-related joint pain in young active adults suffering from knee joint discomfort",
-     "funding_or_coi": null
+     "funding_or_coi": "One author works at the Collagen Research Institute."
     },
     {
      "pmid": "28177710",
@@ -314,7 +358,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "supplementation of specific collagen peptides in young adults with functional knee problems led to a statistically significant improvement of activity-related joint pain",
-     "funding_or_coi": null
+     "funding_or_coi": "One author works at the Collagen Research Institute."
     },
     {
      "pmid": "38928934",
@@ -362,7 +406,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "LMCP supplementation significantly reduced WOMAC pain compared to the placebo",
-     "funding_or_coi": null
+     "funding_or_coi": "Several authors work for the maker, NEWTREE."
     },
     {
      "pmid": "39839727",
@@ -401,15 +445,27 @@
      "funding_or_coi": "Most authors work for Nitta Gelatin, a collagen maker (affiliation in OpenAlex)."
     },
     {
-     "pmid": "36918892",
-     "doi": "10.1186/s12937-023-00837-w",
-     "title": "Randomized, double-blind, four-arm pilot study on the effects of chicken essence and type II collagen hydrolysate on joint, bone, and muscle functions.",
-     "first_author": "Chen CC",
-     "year": 2023,
-     "journal": "Nutr J",
+     "pmid": "38235711",
+     "doi": "10.1177/19476035231221211",
+     "title": "Management and Amelioration of Knee Joint Osteoarthritis in Adults Using a Novel High-Functional Bovine Collagen Peptide as a Nutritional Therapy: A Double-Blind, Prospective, Multicentric, Randomized, Active and Placebo Controlled, Five-Arm, Clinical Study to Evaluate the Efficacy, Safety, and Tolerability.",
+     "first_author": "Devasia S",
+     "year": 2024,
+     "journal": "Cartilage",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "conventional collagen peptides 10.0 g supplementation were observed to be beneficial nutraceutical therapies for knee joint osteoarthritis",
+     "funding_or_coi": "Most authors work for Nitta Gelatin, a collagen maker."
+    },
+    {
+     "pmid": "22500661",
+     "doi": "10.1016/j.ctim.2011.12.007",
+     "title": "Effect of collagen hydrolysate in articular pain: a 6-month randomized, double-blind, placebo controlled study.",
+     "first_author": "Bruyère O",
+     "year": 2012,
+     "journal": "Complement Ther Med",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "All groups exhibited similar levels of improvement in WOMAC index scores after 24 weeks.",
+     "finding_quote": "there was no significant difference between groups at 3 months (44.1% vs. 39.6%, p=0.53)",
      "funding_or_coi": null
     },
     {
@@ -425,7 +481,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 167-person trial from a Dutch university hospital found pain fell 1.6 points out of 10 with collagen and 1.9 with placebo. A publicly funded trial of UC-II in 216 people with knee arthritis found nothing either. Two older arthritis trials of peptides found no overall pain benefit. A 2026 critique points out that the largest review's pooled result falls just short of the size its own authors said would matter.",
+   "counter_evidence": "A 167-person trial from a Dutch university hospital found pain fell 1.6 points out of 10 with collagen and 1.9 with placebo. A publicly funded trial of UC-II in 216 people with knee arthritis found nothing either. Two older arthritis trials and an 8-week trial of 90 adults found no clear pain benefit from hydrolyzed collagen. A 2026 critique says the largest review's pooled result falls just short of the size its own authors said would matter, and that UC-II trials drove most of it. A 160-person trial of a cartilage extract saw less pain at 14 days, but no difference at 24 weeks.",
    "counter_sources": [
     {
      "pmid": "31990581",
@@ -486,8 +542,33 @@
      "read": "abstract",
      "finding_quote": "results showed no statistically significant differences for the total study group (all sites) for differences of mean pain score for pain",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "34371963",
+     "doi": "10.3390/nu13072454",
+     "title": "A Double-Blind, Randomized, Placebo-Controlled Trial to Evaluate the Efficacy of a Hydrolyzed Chicken Collagen Type II Supplement in Alleviating Joint Discomfort.",
+     "first_author": "Mohammed A",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "We conducted a double-blind, randomized, placebo-controlled trial to investigate the efficacy of a hydrolyzed chicken collagen type II (HCII) supplement",
+     "funding_or_coi": "Tested the maker's own patented product."
+    },
+    {
+     "pmid": "36918892",
+     "doi": "10.1186/s12937-023-00837-w",
+     "title": "Randomized, double-blind, four-arm pilot study on the effects of chicken essence and type II collagen hydrolysate on joint, bone, and muscle functions.",
+     "first_author": "Chen CC",
+     "year": 2023,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "All groups exhibited similar levels of improvement in WOMAC index scores after 24 weeks.",
+     "funding_or_coi": null
     }
    ],
+   "studies_min": true,
    "counted_trials": [
     {
      "pmid": "18416885",
@@ -530,9 +611,19 @@
      "result": "benefit"
     },
     {
-     "pmid": "36918892",
-     "who": "160 people with knee arthritis, type II hydrolysate; better at 14 days, same at 24 weeks (Chen 2023)",
-     "result": "split"
+     "pmid": "38235711",
+     "who": "100 people with knee arthritis, 2.5 to 10 g, 90 days (Devasia 2024)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22500661",
+     "who": "200 adults aged 50 and over with joint pain, 1.2 g; better at 6 months, not at 3 (Bruyère 2012)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34371963",
+     "who": "90 adults with sore joints, 2.5 g hydrolyzed chicken collagen, 8 weeks; less stiffness, pain not clearly better (Mohammed 2021)",
+     "result": "none"
     },
     {
      "pmid": "40977985",
@@ -568,29 +659,33 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 16,
-   "studies_basis": "Hand count of trials comparing collagen with a placebo during training or daily use. The newest pooled result (Bischof 2024) covers 8 trials and 418 people and misses several newer ones. Seyhan 2026 (40 men) is left out because it doesn't clearly report collagen against placebo. Trials against whey are described in the groups, not counted.",
+   "studies": 19,
+   "studies_basis": "Hand count of trials comparing collagen with a placebo during training or daily use. The newest pooled result (Bischof 2024) covers 8 trials and 418 people and misses several newer ones, so our count is a floor. Seyhan 2026 (40 men) is left out because it doesn't clearly report collagen against placebo. Trials against whey are described in the groups, not counted.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "7 of 16 placebo trials found more muscle or lean mass, 1 was split and 8 found nothing. Several of the winners used one maker's peptides. Against whey, collagen builds less.",
+   "grade_reason": "7 of 19 placebo trials found more muscle or lean mass, 1 was split and 11 found nothing. Most of the winners tested one maker's peptides. Against whey, one small trial favored whey and a bigger one found no clear difference.",
    "safety_label": null,
-   "effect_number": "Lean mass vs placebo: SMD 0.48 (95% CI 0.22 to 0.74), 8 trials, 418 people (Bischof 2024). In kg: +4.2 vs +2.9, +3.4 vs +1.8 and +0.8 vs +0.3. Vs whey matched for leucine: thigh thickness +5.6% vs +8.4%, biceps +6.0% vs +10.1%.",
-   "real_life": "In the trials that worked, the extra lean mass over placebo was about 1 to 3.5 lb (0.5 to 1.6 kg) in 12 weeks. Some of that may be connective tissue, not muscle.",
+   "effect_number": "Lean mass vs placebo: SMD 0.48 (95% CI 0.22 to 0.74), 8 trials, 418 people (Bischof 2024). In kg: +4.2 vs +2.9, +3.4 vs +1.8 and +0.8 vs +0.3. Vs whey matched for leucine: thigh thickness +5.6% vs +8.4%, biceps +6.0% vs +10.1% (Jacinto 2022, 22 people). Vs whey in Zdzieblik 2021: lean mass +3.42 kg (30 men) vs +2.27 kg (36 men), no significant difference; placebo +1.83 kg.",
+   "real_life": "In the trials that worked, the extra lean mass over placebo was about 1 to 4 lb (0.5 to 1.9 kg) in 12 weeks. Some of that may be connective tissue, not muscle.",
    "groups": [
     {
      "group": "Against a placebo",
-     "finding": "A real split: about half the trials found a gain. A placebo has no protein, so this shows extra protein can help, not that collagen is special."
+     "finding": "A real split: 7 of 19 trials found a gain. A placebo has no protein, so this shows extra protein can help, not that collagen is special."
     },
     {
      "group": "Against whey",
-     "finding": "Whey won in a 10-week trial of 22 young adults: biceps grew about 10% with whey and 6% with collagen. Strength was the same."
+     "finding": "In a 10-week trial of 22 young adults, biceps grew about 10% with whey and 6% with collagen. In a bigger 12-week trial, lean mass rose 7.5 lb (3.4 kg) with collagen and 5 lb (2.3 kg) with whey, too close to call. That second team is tied to a collagen maker."
     },
     {
      "group": "Older adults",
-     "finding": "In 53 older men with muscle loss, 15 g a day plus lifting added about 3 lb (1.3 kg) more lean mass than placebo. In tests of muscle building in older adults, whey worked and collagen didn't."
+     "finding": "In 53 older men with muscle loss, 15 g a day plus lifting added about 3 lb (1.3 kg) more lean mass than placebo. In lab tests of muscle building in older adults, whey worked and collagen didn't."
+    },
+    {
+     "group": "Without training",
+     "finding": "No gain in three trials. In the longest, a year in adults over 65, whey didn't help either."
     },
     {
      "group": "What kind of tissue grows",
@@ -599,7 +694,7 @@
    ],
    "dose": "15 g a day, near training",
    "duration": "8 to 16 weeks",
-   "plain_english": "Collagen is a weak muscle-building protein. It beat a placebo in about half the trials, but a placebo is an empty drink. When collagen went up against whey, whey built more muscle. If you buy powder to grow, buy whey, soy or another complete protein, and don't count collagen toward your protein goal.",
+   "plain_english": "Collagen beat a placebo in 7 of 19 trials, and a placebo is an empty drink. A small trial found whey grew more muscle, while a bigger one from a team tied to a collagen maker found no clear difference. Lab tests of muscle building favor whey, and collagen is missing an amino acid you need. So whey, soy or another complete protein is the safer buy.",
    "sources": [
     {
      "pmid": "39060741",
@@ -635,7 +730,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "a statistically significantly higher increase in fat free mass (p = 0.010) and decrease in fat mass (p = 0.023) in the CP-G compared with the P-G",
-     "funding_or_coi": null
+     "funding_or_coi": "One author works at the Collagen Research Institute."
     },
     {
      "pmid": "26353786",
@@ -647,7 +742,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "FFM (TG +4·2 (sd 2·31) kg/PG +2·9 (sd 1·84) kg; P<0·05)",
-     "funding_or_coi": null
+     "funding_or_coi": "Gelita, a collagen maker, supplied the product and paid for participant compensation and sample analysis; one author is named on a related patent application (2025 correction, PMID 40859798)."
     },
     {
      "pmid": "31010031",
@@ -698,7 +793,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Eight placebo trials found no extra muscle. In a tracer study, 30 g a day for a week didn't raise the building of muscle or its connective tissue above placebo. ",
+   "counter_evidence": "Eleven placebo trials found no extra muscle. In a lab test, 30 g a day for a week didn't raise the building of muscle or its connective tissue above placebo.",
    "counter_sources": [
     {
      "pmid": null,
@@ -759,8 +854,21 @@
      "read": "abstract",
      "finding_quote": "No significant changes were observed in MG or Achilles tendon cross-sectional area",
      "funding_or_coi": "Several authors work for Morinaga, a food company (affiliation in OpenAlex)."
+    },
+    {
+     "pmid": "33564844",
+     "doi": "10.1093/ajcn/nqaa372",
+     "title": "The effect of daily protein supplementation, with or without resistance training for 1 year, on muscle size, strength, and function in healthy older adults: A randomized controlled trial.",
+     "first_author": "Mertz KH",
+     "year": 2021,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "COLL and WHEY did not affect any measured parameter compared to CARB",
+     "funding_or_coi": null
     }
    ],
+   "studies_min": true,
    "counted_trials": [
     {
      "pmid": "26353786",
@@ -840,6 +948,21 @@
     {
      "pmid": "40623147",
      "who": "50 inactive young men, 10 g, 16 weeks (Miyamoto 2025)",
+     "result": "none"
+    },
+    {
+     "pmid": "33564844",
+     "who": "Adults over 65, 20 g twice a day, no training, 1 year (Mertz 2021)",
+     "result": "none"
+    },
+    {
+     "pmid": "37969940",
+     "who": "74 adults aged 50 and over, 15 g, no training, 12 weeks (Park 2023)",
+     "result": "none"
+    },
+    {
+     "pmid": "41002783",
+     "who": "Women around menopause, 5 g, no training, 6 months (Duangjai 2025)",
      "result": "none"
     }
    ]
@@ -937,7 +1060,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "IQS (TG +16·5 (sd 12·9) Nm/PG +7·3 (sd 13·2) Nm; P<0·05)",
-     "funding_or_coi": null
+     "funding_or_coi": "Gelita, a collagen maker, supplied the product and paid for participant compensation and sample analysis; one author is named on a related patent application (2025 correction, PMID 40859798)."
     }
    ]
   },
@@ -948,14 +1071,14 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Hand count of placebo-controlled trials that measured strength or jump recovery after hard exercise. A 2024 review pooled only 3 to 4 of them.",
-   "participants": 217,
+   "studies": 6,
+   "studies_basis": "Hand count of placebo-controlled trials that measured strength or jump recovery after hard exercise. A 2024 review pooled only 3 to 4 of them. Left out: a trial of collagen with vitamin C against plain sugar powder (Lis 2022), because that's a blend.",
+   "participants": 167,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "2 of 7 trials found faster recovery, 2 were split and 3 found nothing. They're small, and they used different doses and tests.",
+   "grade_reason": "2 of 6 trials found faster recovery, 1 was split and 3 found nothing. They're small, and they used different doses and tests.",
    "safety_label": null,
    "effect_number": "Strength recovery: SMD 0.26 at 24 hours and 0.31 (95% CI -0.04 to 0.66) at 48 hours, neither clear. Jump height at 48 hours: 0.43 (0.01 to 0.84), 3 trials (Bischof 2024).",
    "real_life": "In one trial of 24 men, jump height was back to about 90% two days after hard jumping with collagen, and about 79% with placebo. Max strength was no different.",
@@ -971,6 +1094,10 @@
     {
      "group": "One dose after a workout",
      "finding": "No help after a downhill run in 33 men, for collagen or for dairy protein."
+    },
+    {
+     "group": "Collagen mixed with vitamin C",
+     "finding": "A blend, so not counted: in 50 athletes, explosive strength came back faster but maximum force didn't."
     }
    ],
    "dose": "10 to 20 g a day",
@@ -1026,7 +1153,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Three of the seven trials found no recovery benefit over placebo.",
+   "counter_evidence": "Three of the six trials found no recovery benefit over placebo.",
    "counter_sources": [
     {
      "pmid": "39771010",
@@ -1095,11 +1222,6 @@
      "pmid": "42228163",
      "who": "22 adults, 15 g gelatin twice a day (Graham 2026)",
      "result": "none"
-    },
-    {
-     "pmid": "34808597",
-     "who": "50 athletes, 20 g plus vitamin C, 3 weeks; explosive strength recovered, max force the same (Lis 2022)",
-     "result": "split"
     }
    ]
   },
@@ -1246,14 +1368,14 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "All four trials favor collagen, but they're small, only in women past menopause with low bone density, and the biggest used a maker's own product. Nobody has shown fewer broken bones.",
+   "grade_reason": "All four trials favor collagen, but the gain is small. They only cover women past menopause with low bone density, and the biggest used a maker's own product. One trial slowed bone loss instead of building bone, and nobody has shown fewer broken bones.",
    "safety_label": null,
-   "effect_number": "König 2018: spine +3.0% vs -1.3%, hip neck +6.7% vs -1.0% over 12 months. Elam 2015: whole body -1.33% vs -3.75%. Pooled spine SMD 0.58 in one 2025 review, I² 80%, with numbers that don't always match between its sections.",
-   "real_life": "In the biggest trial, spine density ended about 4% ahead of placebo after a year. No trial we found checked whether that prevents fractures.",
+   "effect_number": "König 2018, change in T-score over 12 months: spine +0.1 (SD 0.26) vs -0.03 (0.18), p = 0.030; hip neck +0.09 (0.24) vs -0.01 (0.19), p = 0.003. Elam 2015, whole-body bone density: -1.33% vs -3.75%, so both groups lost bone. Pooled spine SMD 0.58 in one 2025 review, I² 80%, with numbers that don't always match between its sections.",
+   "real_life": "In the biggest trial, the spine T-score (the number on a bone scan report) ended about 0.1 point better than placebo after a year, a small change. No trial we found checked whether that prevents fractures.",
    "groups": [
     {
      "group": "Women past menopause with low bone density",
-     "finding": "The only group with real data. 5 g a day for a year beat placebo or calcium and vitamin D alone."
+     "finding": "The only group with real data. 5 g a day for a year did better than placebo, or than calcium and vitamin D alone. In one 39-woman trial that meant losing bone more slowly, not gaining any."
     },
     {
      "group": "Men and younger women",
@@ -1262,7 +1384,7 @@
    ],
    "dose": "5 g a day",
    "duration": "6 to 12 months",
-   "plain_english": "This is one of collagen's more interesting uses, but it only covers women past menopause with thinning bones. A few small trials found denser bones after a year on 5 g a day. If you've been told your bones are thin, treat it as a possible extra on top of your doctor's plan, never a replacement.",
+   "plain_english": "This is one of collagen's more interesting uses, but it only covers women past menopause with thinning bones. Over a year on 5 g a day, the biggest trial found a small gain, and another found only slower bone loss. If you've been told your bones are thin, treat it as a possible extra on top of your doctor's plan, never a replacement.",
    "sources": [
     {
      "pmid": "29337906",
@@ -1370,25 +1492,25 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 9,
-   "studies_basis": "Hand count of placebo-controlled trials that measured body fat. Jalili 2023 pooled 4 trials for fat in kg, and a second pooled result covers 5 trials for body fat percentage.",
+   "studies": 12,
+   "studies_basis": "Hand count of placebo-controlled trials that measured body fat, so a floor. Jalili 2023 pooled 4 trials for fat in kg, and a second pooled result covers 5 trials for body fat percentage.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "4 of 9 trials found more fat loss, 1 was split and 4 found none. The pooled result is clear in kg but not in body fat percentage. Most trials compared collagen with an empty placebo, and most added it to a training plan.",
+   "grade_reason": "5 of 12 trials found more fat loss, 1 was split and 6 found none. Three of the five wins come from one team working with a collagen maker, and a fourth used that maker's product. The pooled result is clear in kg but not in body fat percentage.",
    "safety_label": null,
-   "effect_number": "Fat mass -1.21 kg (95% CI -2.13 to -0.29), 4 trials, 254 people. Body fat percentage -0.55 points (-1.47 to 0.36), 5 trials, 329 people, not clear.",
-   "real_life": "About 2.5 lb (1.2 kg) more fat lost than placebo over roughly 12 weeks, where it worked at all.",
+   "effect_number": "Fat mass -1.21 kg (95% CI -2.13 to -0.29), 4 trials, 254 people. Body fat percentage -0.55 points (-1.47 to 0.36), 5 trials, 329 people, not clear. Park 2023, no training: -0.7 vs 0.0 kg.",
+   "real_life": "Averaged over four trials, about 2.5 lb (1.2 kg) more fat lost than placebo in roughly 12 weeks. Many other trials saw no difference.",
    "groups": [
     {
-     "group": "People who lift",
-     "finding": "Results split evenly between extra fat loss and none."
+     "group": "People who train",
+     "finding": "3 of 8 trials found extra fat loss, all from the same team. One was split and 4 found none."
     },
     {
-     "group": "Overweight adults, no training plan",
-     "finding": "One trial of 90 people on 2 g a day: down 2.6 lb (1.2 kg) against a 0.7 lb (0.3 kg) gain on placebo."
+     "group": "People with no training plan",
+     "finding": "2 of 4 trials found a small loss. In 90 overweight adults on 2 g a day it was 2.6 lb (1.2 kg) down, against a 0.7 lb (0.3 kg) gain on placebo. A year-long trial in adults over 65 found no difference."
     },
     {
      "group": "Against whey",
@@ -1397,7 +1519,7 @@
    ],
    "dose": "2 to 15 g a day",
    "duration": "About 12 weeks",
-   "plain_english": "Collagen isn't a fat burner. About half the trials found a little extra fat loss, mostly alongside lifting and mostly against an empty drink. Any protein could plausibly do the same. Training and eating less do the real work.",
+   "plain_english": "Collagen isn't a fat burner. 5 of 12 trials found a little extra fat loss, always against an empty drink. Most of the wins come from one team working with a collagen maker. Training and eating less do the real work.",
    "sources": [
     {
      "pmid": "35658958",
@@ -1421,7 +1543,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "the percentage of body fat and body fat mass (kg) in IG were found to be significantly better than those of subjects in CG",
-     "funding_or_coi": null
+     "funding_or_coi": "One author works for the maker, Yeong San Skate."
     },
     {
      "pmid": "26353786",
@@ -1433,7 +1555,19 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "FM (TG -5·4 (sd 3·17) kg/PG -3·5 (sd 2·16) kg; P<0·05)",
-     "funding_or_coi": null
+     "funding_or_coi": "Gelita, a collagen maker, supplied the product and paid for participant compensation and sample analysis; one author is named on a related patent application (2025 correction, PMID 40859798)."
+    },
+    {
+     "pmid": "37969940",
+     "doi": "10.7762/cnr.2023.12.4.245",
+     "title": "Low-Molecular Collagen Peptide Supplementation and Body Fat Mass in Adults Aged ≥ 50 Years: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Park J",
+     "year": 2023,
+     "journal": "Clin Nutr Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The collagen group showed a significant reduction in total body fat mass compared with the placebo group",
+     "funding_or_coi": "Used a branded peptide from Gelita, a collagen maker."
     },
     {
      "pmid": "33946565",
@@ -1445,10 +1579,10 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "a statistically significantly higher increase in fat free mass (p = 0.010) and decrease in fat mass (p = 0.023) in the CP-G compared with the P-G",
-     "funding_or_coi": null
+     "funding_or_coi": "One author works at the Collagen Research Institute."
     }
    ],
-   "counter_evidence": "Four trials with training found no extra fat loss from collagen.",
+   "counter_evidence": "Six trials found no extra fat loss from collagen: four with training and two without.",
    "counter_sources": [
     {
      "pmid": "33330579",
@@ -1485,8 +1619,21 @@
      "read": "abstract",
      "finding_quote": "no differences in FM were detected between the two groups",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33564844",
+     "doi": "10.1093/ajcn/nqaa372",
+     "title": "The effect of daily protein supplementation, with or without resistance training for 1 year, on muscle size, strength, and function in healthy older adults: A randomized controlled trial.",
+     "first_author": "Mertz KH",
+     "year": 2021,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "COLL and WHEY did not affect any measured parameter compared to CARB",
+     "funding_or_coi": null
     }
    ],
+   "studies_min": true,
    "counted_trials": [
     {
      "pmid": "26353786",
@@ -1532,6 +1679,21 @@
      "pmid": "37935999",
      "who": "32 men, running plus lifting (Jerger 2023)",
      "result": "none"
+    },
+    {
+     "pmid": "37969940",
+     "who": "74 adults aged 50 and over, no training, 15 g, 12 weeks (Park 2023)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33564844",
+     "who": "Adults over 65, no training, 20 g twice a day, 1 year (Mertz 2021)",
+     "result": "none"
+    },
+    {
+     "pmid": "41002783",
+     "who": "Women around menopause, no training, 5 g, 6 months (Duangjai 2025)",
+     "result": "none"
     }
    ]
   },
@@ -1540,33 +1702,49 @@
    "claim": "Hair Growth",
    "type": "benefit",
    "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 3,
-   "studies_basis": "Hand count of placebo-controlled trials that measured hair. Each measured something different, so they can't be added up.",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Hand count of placebo-controlled trials of collagen alone that measured hair. Three measured thickness and one measured shedding. Left out: Reilly 2024 (130 adults), because it tested collagen with vitamin C.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Only three trials, and each measured something different. Two were run by the companies that sell the product, and in the third, plain calcium cut shedding too.",
+   "grade_reason": "Four trials, and all four beat placebo on something. But the three on hair thickness have authors tied to companies or institutes in the collagen business, and in the fourth, plain calcium cut shedding too. None showed new hair growing.",
    "safety_label": null,
-   "effect_number": "Hair count +27.6% vs placebo, not statistically significant (Reilly 2024).",
-   "real_life": "Nobody has shown that collagen regrows hair.",
+   "effect_number": "Hair thickness: +1.93 vs -0.99 micrometers in 16 weeks (Oesser 2020), and +0.014 vs +0.001 mm in 24 weeks (Kim 2026). Collagen plus vitamin C, not counted: hair count +27.6% vs placebo, not statistically significant (Reilly 2024).",
+   "real_life": "Each hair may get a tiny bit thicker, by 0.003 to 0.013 mm more than placebo in two trials. Nobody has shown that collagen regrows hair.",
    "groups": [
     {
-     "group": "Women with thinning hair",
-     "finding": "Slightly thicker hairs after 24 weeks on 1 g a day in one trial run by the maker."
+     "group": "Hair thickness",
+     "finding": "Slightly thicker hairs than placebo in three trials of 16 to 24 weeks, all with company or institute ties."
+    },
+    {
+     "group": "Shedding",
+     "finding": "Less than placebo in one trial of women around menopause, but calcium alone did the same."
     },
     {
      "group": "Hair count",
-     "finding": "No clear increase in the one trial that counted."
+     "finding": "No trial of collagen alone that we found counted hairs. One maker's trial of collagen with vitamin C did, and found no clear increase."
     }
    ],
-   "dose": "1 g a day and up",
-   "duration": "12 to 24 weeks",
-   "plain_english": "There are hints, not proof. One company trial found slightly thicker hair, one couldn't show more hairs, and one found less shedding, but calcium did that too. If you're losing hair, see a doctor about the cause before you spend money on powder.",
+   "dose": "1 to 5 g a day",
+   "duration": "16 to 24 weeks",
+   "plain_english": "Collagen might make each hair slightly thicker, but nobody has shown it grows new hair. The three trials behind that all have ties to the companies or institutes in the collagen business. If you're losing hair, see a doctor about the cause before you spend money on powder.",
    "sources": [
+    {
+     "pmid": null,
+     "doi": "10.17470/nf-020-0019",
+     "title": "The oral intake of specific Bioactive Collagen Peptides has a positive effect on hair thickness",
+     "first_author": "Oesser S",
+     "year": 2020,
+     "journal": "Nutrafoods",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The measurement of hair thickness showed a statistically significant (p<0.01) increase in the BCP group compared to placebo.",
+     "funding_or_coi": "The author works at the Collagen Research Institute."
+    },
     {
      "pmid": "41788055",
      "doi": "10.1177/1096620X261428336",
@@ -1577,19 +1755,19 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Hair diameter also increased significantly at week 24",
-     "funding_or_coi": "Authors work for the maker, NEWTREE."
+     "funding_or_coi": "Several authors work for the maker, NEWTREE."
     },
     {
-     "pmid": "39021368",
-     "doi": "10.1155/2024/8752787",
-     "title": "A Clinical Trial Shows Improvement in Skin Collagen, Hydration, Elasticity, Wrinkles, Scalp, and Hair Condition following 12-Week Oral Intake of a Supplement Containing Hydrolysed Collagen.",
-     "first_author": "Reilly DM",
-     "year": 2024,
-     "journal": "Dermatol Res Pract",
+     "pmid": "42624827",
+     "doi": "10.15283/ijsc26035",
+     "title": "Efficacy and Safety of Low-Molecular-Weight Collagen Peptide GT for Improving Hair Condition in Individuals with Damaged Hair: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Kim TK",
+     "year": 2026,
+     "journal": "Int J Stem Cells",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "a 27.6% increase in the total number of hairs counted vs. placebo (p=n.s.)",
-     "funding_or_coi": "All authors work for the maker, Absolute Collagen."
+     "finding_quote": "Compared with placebo, the treatment group demonstrated significant improvements in hair gloss",
+     "funding_or_coi": "Two authors work for Geltech and Suheung, supplement and gelatin companies."
     },
     {
      "pmid": "41002783",
@@ -1604,8 +1782,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2022 review found that claims about collagen in ads and social media go beyond the evidence.",
+   "counter_evidence": "The one trial that counted hairs, with collagen and vitamin C together, found no clear increase. A 2022 review found that claims about collagen in ads and social media go beyond the evidence.",
    "counter_sources": [
+    {
+     "pmid": "39021368",
+     "doi": "10.1155/2024/8752787",
+     "title": "A Clinical Trial Shows Improvement in Skin Collagen, Hydration, Elasticity, Wrinkles, Scalp, and Hair Condition following 12-Week Oral Intake of a Supplement Containing Hydrolysed Collagen.",
+     "first_author": "Reilly DM",
+     "year": 2024,
+     "journal": "Dermatol Res Pract",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a 27.6% increase in the total number of hairs counted vs. placebo (p=n.s.)",
+     "funding_or_coi": "All authors work for the maker, Absolute Collagen."
+    },
     {
      "pmid": "34694676",
      "doi": "10.1111/jocd.14567",
@@ -1621,19 +1811,300 @@
    ],
    "counted_trials": [
     {
+     "pmid": null,
+     "who": "44 women aged 39 to 75, 2.5 g, 16 weeks; thicker hairs (Oesser 2020, Nutrafoods, abstract only)",
+     "result": "benefit"
+    },
+    {
      "pmid": "41788055",
      "who": "114 women who said their hair was thinning, 1 g, 24 weeks; thicker hairs (Hwang 2026)",
      "result": "benefit"
     },
     {
-     "pmid": "39021368",
-     "who": "130 adults, collagen plus vitamin C, 12 weeks; hair count not clearly up, looks graded better (Reilly 2024)",
-     "result": "split"
+     "pmid": "42624827",
+     "who": "80 adults with damaged hair, 3 g, 24 weeks; thicker, glossier, stronger hairs (Kim 2026)",
+     "result": "benefit"
     },
     {
      "pmid": "41002783",
-     "who": "Women around menopause, 6 months; less shedding than placebo, but so did calcium alone (Duangjai 2025)",
+     "who": "Women around menopause, 5 g, 6 months; less shedding than placebo, but so did calcium alone (Duangjai 2025)",
      "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "tendon-health",
+   "claim": "Tendon Health",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "Hand count of placebo-controlled trials that measured tendon size, stiffness or pain. The newest review (Buchalski 2026) covers 8 trials and 257 people. Trials that gave vitamin C to both groups are counted. Left out: a multi-ingredient product tested against a painkiller, and a trial where only the collagen group got vitamin C.",
+   "participants": 269,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "3 of 9 trials clearly beat placebo, 4 were split and 2 found nothing. The trials are tiny, and they don't agree on whether tendons get thicker or stiffer. The newest pooled review rated its own tendon results very low certainty.",
+   "safety_label": null,
+   "effect_number": "Tendon size: SMD 0.67 (95% CI 0.16 to 1.19), 4 trials, 114 people. Stiffness: 0.05, not clear, 4 trials, 111 people. Both very low certainty (Bischof 2024). Size was up in 3 of 4 trials that measured it in Buchalski 2026.",
+   "real_life": "In 40 men training their calves for 14 weeks, the Achilles tendon grew 11% with collagen and 5% with placebo. No trial has shown that this means fewer injuries.",
+   "groups": [
+    {
+     "group": "Healthy people who train",
+     "finding": "Tendons got a little thicker or stiffer than with placebo in several small trials, rarely both."
+    },
+    {
+     "group": "People with Achilles pain",
+     "finding": "One 20-person trial: symptom scores improved about 13 points out of 100 with collagen and calf exercises, against 5 with placebo and the same exercises."
+    },
+    {
+     "group": "Strength",
+     "finding": "No extra strength in the 2026 review of tendon trials."
+    },
+    {
+     "group": "Injury prevention",
+     "finding": "Nobody has tested it properly."
+    }
+   ],
+   "dose": "5 to 30 g a day, often before training",
+   "duration": "8 to 16 weeks",
+   "plain_english": "Collagen may help your tendons adapt to training a bit faster. Several small trials found slightly thicker or stiffer tendons than with a placebo, but others found nothing. Nobody has shown it prevents injuries or fixes a bad tendon by itself. The loading exercises are the part that matters most.",
+   "sources": [
+    {
+     "pmid": "39060741",
+     "doi": "10.1007/s40279-024-02079-0",
+     "title": "Impact of Collagen Peptide Supplementation in Combination with Long-Term Physical Training on Strength, Musculotendinous Remodeling, Functional Recovery, and Body Composition in Healthy Adults: A Systematic Review with Meta-analysis.",
+     "first_author": "Bischof K",
+     "year": 2024,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The GRADE approach revealed a moderate certainty of evidence for body composition, a very low certainty for tendon morphology and mechanical properties, and a low certainty for the remaining.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41900537",
+     "doi": "10.3390/jfmk11010130",
+     "title": "Collagen Supplementation on Tendon-Related Structural and Performance Outcomes: A Systematic Review.",
+     "first_author": "Buchalski A",
+     "year": 2026,
+     "journal": "J Funct Morphol Kinesiol",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Three of four studies reported significantly greater increases in tendon CSA in collagen groups versus placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40100255",
+     "doi": "10.1002/ejsc.12281",
+     "title": "Hydrolysed Collagen Supplementation Enhances Patellar Tendon Adaptations to 12 Weeks' Resistance Training in Middle-Aged Men.",
+     "first_author": "Nulty CD",
+     "year": 2025,
+     "journal": "Eur J Sport Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "augmented gains in PT CSA, stiffness and Young's modulus in middle-aged men",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40992424",
+     "doi": "10.1123/ijsnem.2025-0089",
+     "title": "Collagen Supplementation Augments Strength Training-Induced Gains in Tendon Size and Rate of Force Development in Elite Female Master Field Hockey Athletes.",
+     "first_author": "Nulty CD",
+     "year": 2025,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "PT CSA increased in both groups (p < .001) but more in COL",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30609761",
+     "doi": "10.3390/nu11010076",
+     "title": "Oral Supplementation of Specific Collagen Peptides Combined with Calf-Strengthening Exercises Enhances Function and Reduces Pain in Achilles Tendinopathy Patients.",
+     "first_author": "Praet SFE",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "VISA-A increased significantly for group AB with 12.6 (9.7; 15.5), while in group BA VISA-A increased only by 5.3 (2.3; 8.3) points",
+     "funding_or_coi": "Used TENDOFORTE, a branded collagen peptide."
+    },
+    {
+     "pmid": "35403756",
+     "doi": "10.1111/sms.14164",
+     "title": "Effects of specific collagen peptide supplementation combined with resistance training on Achilles tendon properties.",
+     "first_author": "Jerger S",
+     "year": 2022,
+     "journal": "Scand J Med Sci Sports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "greater increase in tendon CSA (+11.0%) compared with the PLA group (+4.7%)",
+     "funding_or_coi": "One author works at the Collagen Research Institute."
+    },
+    {
+     "pmid": "37424319",
+     "doi": "10.1080/17461391.2023.2232758",
+     "title": "Specific collagen peptides increase adaptions of patellar tendon morphology following 14-weeks of high-load resistance training: A randomized-controlled trial.",
+     "first_author": "Jerger S",
+     "year": 2023,
+     "journal": "Eur J Sport Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both groups increased tendon stiffness (p < 0.01), muscle CSA (p < 0.05) and muscular strength (p < 0.001) throughout the intervention without significant differences between the groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36776971",
+     "doi": "10.3389/fphys.2023.1089971",
+     "title": "Collagen supplementation augments changes in patellar tendon properties in female soccer players.",
+     "first_author": "Lee J",
+     "year": 2023,
+     "journal": "Front Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "COL increased PT stiffness",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39207908",
+     "doi": "10.1113/EP092106",
+     "title": "High-intensity resistance training and collagen supplementation improve patellar tendon adaptations in professional female soccer athletes.",
+     "first_author": "Lee J",
+     "year": 2025,
+     "journal": "Exp Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a main effect of training on PT cross-sectional area (P = 0.027), but no interaction effect (P = 0.934)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 39-man trial using MRI found no tendon difference at all after 15 weeks. In 50 inactive men, tendon size didn't change in either group.",
+   "counter_sources": [
+    {
+     "pmid": "37436929",
+     "doi": "10.1249/MSS.0000000000003242",
+     "title": "The Effect of Specific Bioactive Collagen Peptides on Tendon Remodeling during 15 wk of Lower Body Resistance Training.",
+     "first_author": "Balshaw TG",
+     "year": 2023,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No between-group differences were detected for any of the tendinous tissue adaptations to RT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40623147",
+     "doi": "10.1249/MSS.0000000000003814",
+     "title": "Collagen Peptide Supplementation Enhances Muscle-Tendon Stiffness and Explosive Strength: A 16-wk Randomized Controlled Trial.",
+     "first_author": "Miyamoto N",
+     "year": 2025,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant changes were observed in MG or Achilles tendon cross-sectional area",
+     "funding_or_coi": "Several authors work for Morinaga, a food company (affiliation in OpenAlex)."
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "40100255",
+     "who": "20 middle-aged men, 30 g, 12 weeks; thicker and stiffer (Nulty 2025)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40992424",
+     "who": "22 women hockey players, 30 g, 8 weeks; thicker (Nulty 2025)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30609761",
+     "who": "20 people with Achilles pain, 3 months, then groups swapped; better symptom scores (Praet 2019)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35403756",
+     "who": "40 men, 5 g, 14 weeks; Achilles thicker, no stiffer (Jerger 2022)",
+     "result": "split"
+    },
+    {
+     "pmid": "37424319",
+     "who": "50 men, 5 g, 14 weeks; knee tendon thicker in places, no stiffer (Jerger 2023)",
+     "result": "split"
+    },
+    {
+     "pmid": "36776971",
+     "who": "17 women soccer players, 30 g, 10 weeks; stiffer, no thicker (Lee 2023)",
+     "result": "split"
+    },
+    {
+     "pmid": "39207908",
+     "who": "11 women soccer players, 30 g, 10 weeks; stiffer, no thicker (Lee 2025)",
+     "result": "split"
+    },
+    {
+     "pmid": "37436929",
+     "who": "39 men, 15 g, 15 weeks (Balshaw 2023)",
+     "result": "none"
+    },
+    {
+     "pmid": "40623147",
+     "who": "50 inactive men, 10 g, 16 weeks; stiffer inside the collagen group only (Miyamoto 2025)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One placebo-controlled trial. Our PubMed search found no other trial of collagen for sleep.",
+   "participants": 13,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial of 13 men for one week. They woke up less often, but nothing else about their sleep changed. Two of the authors work for a collagen maker.",
+   "safety_label": null,
+   "effect_number": "Awakenings 21.3 vs 29.3 a night (p = 0.028) in the sleep lab, and 1.3 vs 1.9 in sleep diaries. No difference in sleep quality, length, efficiency or time to fall asleep.",
+   "real_life": "About eight fewer wake-ups a night on a sleep lab monitor, and roughly half a wake-up fewer in their own diaries. They didn't rate their sleep any better.",
+   "groups": [
+    {
+     "group": "Active men with sleep complaints",
+     "finding": "Fewer awakenings, but no change in sleep length, time to fall asleep or how well they said they slept."
+    }
+   ],
+   "dose": "15 g an hour before bed",
+   "duration": "7 nights",
+   "plain_english": "Collagen is rich in glycine, an amino acid sold for sleep, so the idea isn't crazy. But only one tiny trial has checked it. The men woke up less often, yet didn't sleep longer or feel they slept better. Don't buy it for sleep.",
+   "sources": [
+    {
+     "pmid": "37874350",
+     "doi": "10.1007/s00394-023-03267-w",
+     "title": "Collagen peptide supplementation before bedtime reduces sleep fragmentation and improves cognitive function in physically active males with sleep complaints.",
+     "first_author": "Thomas C",
+     "year": 2024,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CP supplementation did not influence sleep quantity, latency, or efficiency, but reduced awakenings and improved cognitive function in physically active males with sleep complaints.",
+     "funding_or_coi": "Two authors work for Rousselot, a collagen maker."
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "37874350",
+     "who": "13 active men with sleep complaints, 15 g an hour before bed, 7 nights; fewer awakenings, sleep quality the same (Thomas 2024)",
+     "result": "split"
     }
    ]
   },
@@ -1859,7 +2330,7 @@
    "grade_reason": "In the one lab study we could open, every fish collagen sample had some lead and arsenic, but all were under European limits. Cow and pig powders, the most common kind, are the gap. That's too little testing to call it safe or risky.",
    "safety_label": "Traces in fish collagen",
    "effect_number": "Fish collagen: lead 0.138 mg/kg on average, arsenic 0.591 mg/kg (EU limit for lead in supplements 3 mg/kg). 10 g a day works out to about 1.4 micrograms of lead.",
-   "real_life": "By our math, 10 g a day of the fish collagen tested holds about 1.4 micrograms of lead. The study's cut-off for a 149 lb (68 kg) woman is about 34, though no amount of lead is known to be good for you.",
+   "real_life": "By our math, 10 g a day of the fish collagen tested holds about 1.4 micrograms of lead. No amount of lead is known to be good for you.",
    "groups": [
     {
      "group": "Fish collagen",
@@ -1921,8 +2392,8 @@
   }
  ],
  "dosing": {
-  "typical": "Skin: 2.5 to 10 g of peptides a day for at least 12 weeks. Joints: 5 to 10 g a day for 3 to 6 months. Bones: 5 g a day for a year, in women past menopause. Tendons: 15 to 30 g before training. UC-II is different: 40 mg a day.",
-  "timing": "For skin, joints and bones, any time works as long as it's daily. For tendons, studies gave it about an hour before exercise, because the building blocks peak in your blood around then. We found no trial comparing that with other times.",
+  "typical": "Skin: 2.5 to 10 g of peptides a day for at least 12 weeks. Joints: 5 to 10 g a day for 3 to 6 months. Bones: 5 g a day for a year, in women past menopause. Tendons: 5 to 30 g a day in trials. UC-II is different: 40 mg a day.",
+  "timing": "For skin, joints and bones, any time works as long as it's daily. For tendons, many studies gave it before exercise, because the building blocks peak in your blood around then. We found no trial comparing that with other times.",
   "with_food": "Mix it into anything, hot or cold. Coffee doesn't seem to get in the way.",
   "sources": [
    {
@@ -1947,7 +2418,7 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "led to a statistically significant reduction of activity-related joint pain in young active adults suffering from knee joint discomfort",
-    "funding_or_coi": null
+    "funding_or_coi": "One author works at the Collagen Research Institute."
    },
    {
     "pmid": "29337906",
@@ -2044,7 +2515,7 @@
   },
   {
    "form": "Undenatured type II collagen (UC-II)",
-   "what_we_know": "A completely different product. It's a 40 mg capsule, not a 10 g scoop, and it's only sold for joints. Results are mixed: a 55-person trial found knees straightened better, a 74-person trial of active people found no overall difference, and an independent trial in 216 people with knee arthritis found it no better than placebo.",
+   "what_we_know": "A completely different product. It's a 40 mg capsule, not a 10 g scoop, and it's only sold for joints. Results are mixed: a 55-person trial found knees straightened better, a 74-person trial of active people found no overall difference, and the maker's own trial in 191 people with knee arthritis found less pain than placebo. An independent trial in 216 people with knee arthritis found it no better than placebo.",
    "sources": [
     {
      "pmid": "24153020",
@@ -2069,6 +2540,18 @@
      "read": "abstract",
      "finding_quote": "In both groups a significant improvement in joint function measured with the KOOS score was detected at 180 days",
      "funding_or_coi": "Several authors work for Bioibérica, the maker (affiliation in OpenAlex)."
+    },
+    {
+     "pmid": "26822714",
+     "doi": "10.1186/s12937-016-0130-8",
+     "title": "Efficacy and tolerability of an undenatured type II collagen supplement in modulating knee osteoarthritis symptoms: a multicenter randomized, double-blind, placebo-controlled study.",
+     "first_author": "Lugo JP",
+     "year": 2016,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "UC-II improved knee joint symptoms in knee OA subjects and was well-tolerated.",
+     "funding_or_coi": "Run by InterHealth, the maker of UC-II."
     },
     {
      "pmid": "42698930",
@@ -2354,7 +2837,7 @@
   },
   {
    "claim": "The skin studies prove it works",
-   "reality": "Look at who paid. A 2025 review of 23 trials split them by funding: trials with company money found better skin, and trials without it found none. The better-run trials found none either. A 2026 review disagrees, so it isn't settled.",
+   "reality": "Look at who paid. A 2025 review of 23 trials split them by funding: trials with company money found better skin, and trials without it found none. The better-run trials found none either. A 2026 re-analysis found the same pattern, plus wrong numbers in two of the main positive reviews.",
    "sources": [
     {
      "pmid": "40324552",
@@ -2369,22 +2852,22 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "43047141",
-     "doi": "10.1111/jocd.71041",
-     "title": "Oral Collagen Peptides and Skin Rejuvenation: A Systematic Review and an Updated Meta-Analysis of Randomized Controlled Trials",
-     "first_author": "Batool",
+     "pmid": "43047302",
+     "doi": "10.1111/jocd.71208",
+     "title": "Hydrolyzed Collagen for Skin Aging Meta-Analyses Are Unreliable.",
+     "first_author": "Grimes DR",
      "year": 2026,
      "journal": "J Cosmet Dermatol",
-     "type": "meta-analysis",
+     "type": "other",
      "read": "full_text",
-     "finding_quote": "Independently conducted trials [44, 48] reported effect sizes comparable to those observed in sponsored studies",
-     "funding_or_coi": "Authors declare no conflict of interest. Notes a high share of industry-funded trials."
+     "finding_quote": "Meta-regression of collagen studies accounting for dose variations in primary studies found no evidence of benefit from collagen supplementation.",
+     "funding_or_coi": "Authors declare no conflict of interest."
     }
    ]
   },
   {
    "claim": "It counts toward your protein like whey does",
-   "reality": "It's missing tryptophan, one of the amino acids you have to eat, so it's an incomplete protein. In a 10-week trial, biceps grew about 10% with whey and 6% with collagen. It's fine as an extra, not as your main protein.",
+   "reality": "It's missing tryptophan, one of the amino acids you have to eat, so it's an incomplete protein. In a 22-person trial, whey grew more muscle, though a bigger trial from a team tied to a collagen maker found no clear difference. It's fine as an extra, not as your main protein.",
    "sources": [
     {
      "pmid": "31096622",
@@ -2409,6 +2892,18 @@
      "read": "abstract",
      "finding_quote": "Supplementation with WP was superior to leucine content-matched CP supplementation in increasing muscle size, but not strength and power, after a 10-week RT program in young adults.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33946565",
+     "doi": "10.3390/ijerph18094837",
+     "title": "The Influence of Specific Bioactive Collagen Peptides on Body Composition and Muscle Strength in Middle-Aged, Untrained Men: A Randomized Controlled Trial.",
+     "first_author": "Zdzieblik D",
+     "year": 2021,
+     "journal": "Int J Environ Res Public Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The exploratory analysis showed no statistically significant differences between WP-G and CP-G or P-G, regarding changes of fat free mass and fat mass.",
+     "funding_or_coi": "One author works at the Collagen Research Institute."
     }
    ]
   },
@@ -2444,7 +2939,7 @@
   },
   {
    "claim": "Taking it before training rebuilds your tendons",
-   "reality": "Partly backed. Tendons got thicker in 3 of the 4 trials in one 2026 review that measured it, but a 39-man trial found no difference. Nobody has shown fewer injuries. The one-hour-before timing comes from blood tests in 8 to 10 men, not from comparing times of day.",
+   "reality": "\"Rebuilds\" is too strong. Some small trials found slightly thicker or stiffer tendons than with placebo, others found nothing, and nobody has shown fewer injuries. The one-hour-before timing comes from blood tests in 8 to 10 men, not from comparing times of day.",
    "sources": [
     {
      "pmid": "41900537",
@@ -2497,6 +2992,54 @@
    ]
   },
   {
+   "claim": "It heals your gut",
+   "reality": "Nobody has properly tested that. The one study of symptoms we found gave 40 women collagen with no comparison group, and only 14 finished. 13 of those 14 felt better, but people often do in a study like that. One author works for a collagen maker.",
+   "sources": [
+    {
+     "pmid": "35639457",
+     "doi": "10.2196/36339",
+     "title": "Effect of a Daily Collagen Peptide Supplement on Digestive Symptoms in Healthy Women: 2-Phase Mixed Methods Study.",
+     "first_author": "Abrahams M",
+     "year": 2022,
+     "journal": "JMIR Form Res",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "of the 40 recruited participants, 14 (35%) completed the full course of supplementation",
+     "funding_or_coi": "One author works for Rousselot, a collagen maker, whose product was used."
+    }
+   ]
+  },
+  {
+   "claim": "It gets rid of cellulite",
+   "reality": "Not gets rid of. Two placebo trials, in 105 and 114 women, found cellulite looked somewhat milder after 6 months. Both had authors tied to the collagen business, and the older one saw less change in overweight women.",
+   "sources": [
+    {
+     "pmid": "26561784",
+     "doi": "10.1089/jmf.2015.0022",
+     "title": "Dietary Supplementation with Specific Collagen Peptides Has a Body Mass Index-Dependent Beneficial Effect on Cellulite Morphology.",
+     "first_author": "Schunck M",
+     "year": 2015,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "although the impact was less pronounced in comparison with women of normal body weight",
+     "funding_or_coi": "Authors include staff of the Collagen Research Institute."
+    },
+    {
+     "pmid": "41788055",
+     "doi": "10.1177/1096620X261428336",
+     "title": "Low-Molecular-Weight Collagen Peptide Supplementation Improves Cellulite Severity, Skin Elasticity, and Hair Shaft Diameter: A Clinical Study with Pharmacokinetic Evaluation.",
+     "first_author": "Hwang S",
+     "year": 2026,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The LMWCP group demonstrated significant improvements in cellulite severity",
+     "funding_or_coi": "Several authors work for the maker, NEWTREE."
+    }
+   ]
+  },
+  {
    "claim": "Bone broth does the same thing",
    "reality": "Only if you get lucky with the pot. Broths tested in one study varied widely, and a standard recipe had far less of the key amino acids than 20 g of a collagen supplement. Drink it because you like it.",
    "sources": [
@@ -2515,20 +3058,18 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Tendon Health",
-   "why": "A main reason lifters buy collagen, and there's real data: eight trials in a 2026 review, with tendons getting thicker in 3 of the 4 that measured it, and at least one clear null. It would fit vitamin C and gelatin too."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
-  "Scite check pending: its limit was used up. All 75 cited DOIs matched in OpenAlex and none were flagged as retracted.",
+  "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted.",
   "Heavy metals: the Clean Label Project tests of US collagen powders (a 2020 paper and a 2024-25 report) couldn't be opened, so they aren't cited. Search snippets suggest a share of powders were over California's lead limit. If confirmed, Heavy Metals should probably move from Unclear to Caution.",
   "The full text of Myung 2025 (the skin review split by funding) wasn't available, so the number of independent and high-quality trials is unknown. A 2026 letter (Hermann, 10.1016/j.amjmed.2026.05.005) questions the review, but only its title could be seen.",
   "Goldman 2026 and Kirmse 2024 (Ger J Sports Med) were read as abstracts through Consensus, not PubMed. Full text wouldn't open.",
   "The Khan bone trial is counted from Sun 2025, whose numbers don't always match between its own sections.",
   "Statements with no source of their own: that marine collagen costs more, which animals collagen types and UC-II come from, what vegan collagen products contain, what blends contain, and that collagen is an ordinary food protein for tested athletes.",
-  "A correction to Zdzieblik 2015 (muscle and body fat, PMID 40859798) exists. We haven't read what changed.",
+  "Oesser 2020 (hair thickness, Nutrafoods) isn't in PubMed. Only its abstract was read, through OpenAlex.",
+  "Bongers 2020 (the 167-person knee trial with no effect) lists only university, hospital and sports-center authors, but its full funding statement couldn't be opened. The Joint Pain override leans on it.",
+  "Balshaw 2023 has a published correction (PMID 36876999) that we haven't read.",
+  "The 13.6-point knee arthritis number (Simental-Mendía 2025) was read as an abstract, so we can't say how many of its 11 trials used UC-II.",
   "Funding was only visible for some trials. Null means not seen."
  ],
  "search_log": [
@@ -2555,7 +3096,7 @@
   {
    "tool": "PubMed search_articles",
    "query": "collagen peptides AND resistance training, muscle, body composition",
-   "results": "Bischof 2024 meta-analysis and 16 placebo trials counted by hand"
+   "results": "Bischof 2024 meta-analysis and 19 placebo trials counted by hand"
   },
   {
    "tool": "PubMed search_articles",
@@ -2565,12 +3106,12 @@
   {
    "tool": "PubMed search_articles",
    "query": "collagen AND recovery, muscle damage, soreness",
-   "results": "7 recovery and 6 soreness trials"
+   "results": "6 recovery and 6 soreness trials counted"
   },
   {
    "tool": "PubMed search_articles",
    "query": "collagen AND tendon, vitamin C, gelatin",
-   "results": "Shaw 2017, Lee 2024, Balshaw 2023, Buchalski 2026; no trial isolating vitamin C seen"
+   "results": "9 tendon trials counted by hand, Buchalski 2026 review, Shaw 2017, Lee 2024; no trial isolating vitamin C seen"
   },
   {
    "tool": "PubMed search_articles",
@@ -2580,7 +3121,7 @@
   {
    "tool": "PubMed search_articles",
    "query": "collagen AND hair; collagen AND nails; collagen peptides nails placebo randomized",
-   "results": "3 hair trials; no placebo trial of nail growth or breakage; one on nail color (Vleminckx 2024)"
+   "results": "Hair trials by Hwang, Kim, Duangjai and Reilly (a blend); Oesser 2020 found through OpenAlex; no placebo trial of nail growth or breakage; one on nail color (Vleminckx 2024)"
   },
   {
    "tool": "PubMed search_articles",
@@ -2606,6 +3147,16 @@
    "tool": "PubMed search_articles",
    "query": "labeled collagen peptide oral skin distribution; skin protein synthesis collagen ingestion humans",
    "results": "0 hits in three searches"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen AND sleep; collagen AND gut or digestive symptoms; collagen AND cellulite",
+   "results": "Thomas 2024; Abrahams 2022 (no comparison group); Schunck 2015 and Hwang 2026"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "hydrolyzed collagen skin aging meta-analyses re-analysis",
+   "results": "Grimes 2026"
   },
   {
    "tool": "PubMed search_articles",

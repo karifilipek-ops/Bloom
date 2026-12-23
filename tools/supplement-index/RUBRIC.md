@@ -49,6 +49,7 @@ Record five inputs; `validate.py` works out the letter from them.
    | Triglycerides (mg/dL) | 30, house rule | 10 |
    | Inflammation, CRP (mg/L) | 0.65, what statins do (Xie 2024, PMID 38373008) | 0.3 |
    | Cold Duration (days, on a cold of about a week) | 1.5, house rule | 0.5 |
+   | Bone Density (% better than placebo) | 3, house rule | 1 |
    | Uric Acid (mg/dL) | 1, house rule | 0.3 |
    | Heart Rate (beats a minute) | 10, house rule | 3 |
    | Blood Pressure, top number (mmHg) | 5, house rule | 2 |
