@@ -429,9 +429,20 @@
     var area = entry.querySelector(".rk-bottom-body"), a = area.getBoundingClientRect(), g = guide.getBoundingClientRect(), by = Math.min(g.bottom - a.bottom + 8, g.top - a.top - 6);
     if (by > 0) area.scrollTop += by;
   }
+  // step runs every frame for ms, then on until the form has kept its size for a few frames: a slow phone is still laying
+  // the pictures out when the time is up. Scrolling by hand ends it.
+  function track(ms, step) {
+    var area = entry.querySelector(".rk-bottom-body"), till = performance.now() + (calm.matches ? 0 : ms), me = ++trailing, was = "", same = 0;
+    (function go() {
+      if (me !== trailing || step() === false) return;
+      var size = area.clientHeight + "," + area.scrollHeight, now = performance.now();
+      same = size === was ? same + 1 : 0; was = size;
+      if (now < till || same < 4 && now < till + 3000) requestAnimationFrame(go);
+    })();
+  }
+  ["wheel", "touchmove"].forEach(function (n) { entry.querySelector(".rk-bottom-body").addEventListener(n, function () { trailing++; }, { passive: true }); });
   function trail(ms) {
-    var till = performance.now() + (calm.matches ? 0 : ms), me = ++trailing;
-    (function go() { if (me !== trailing || !guide.open) return; follow(); if (performance.now() < till) requestAnimationFrame(go); })();
+    track(ms, function () { if (!guide.open) return false; follow(); });
   }
   function foldNow() { if (folding) folding.cancel(); folding = null; trailing++; guide.open = false; guide.classList.remove("rk-folding"); }
   guide.querySelector("summary").addEventListener("click", function (e) {
@@ -439,11 +450,11 @@
     var open = !guide.open || guide.classList.contains("rk-folding"), from = guide.offsetHeight, to, clip = "inset(0 -8px -6px)";
     if (folding) folding.cancel();
     folding = null; trailing++; guide.classList.toggle("rk-folding", !open);
-    if (calm.matches || !guide.animate) { guide.classList.remove("rk-folding"); guide.open = open; if (open) follow(); return; }
+    if (calm.matches || !guide.animate) { guide.classList.remove("rk-folding"); guide.open = open; if (open) trail(0); return; }
     guide.open = true;             // folding away: open until it is shut
     to = open ? guide.offsetHeight : Math.round(this.getBoundingClientRect().bottom - guide.getBoundingClientRect().top);
     folding = guide.animate([{ height: from + "px", clipPath: clip }, { height: to + "px", clipPath: clip }], { duration: open ? 340 : 240, easing: EASE });
-    folding.onfinish = function () { folding = null; if (open) follow(); else foldNow(); };
+    folding.onfinish = function () { folding = null; if (!open) foldNow(); };
     if (open) trail(360);
   });
   $("bf-cards").addEventListener("click", function (e) { if (e.target.closest(".bf-card")) setFat(); });      // calc.js has moved the slider by now
@@ -614,12 +625,8 @@
     if (el) el.setAttribute("aria-describedby", ((el.getAttribute("aria-describedby") || "") + " rk-error").trim());
     if (!el || quiet) return;
     // The note takes its room from the fields as it opens, so they are kept in view until it has: all that it names where they fit, the first one always.
-    var named = [].slice.call(entry.querySelectorAll(".field-invalid")).reverse(), till = performance.now() + (calm.matches ? 0 : 260), me = ++trailing;
-    (function go() {
-      if (me !== trailing) return;
-      named.forEach(function (f, i) { (i < named.length - 1 && f.querySelector("[aria-invalid]") || f).scrollIntoView({ block: "nearest" }); });
-      if (performance.now() < till) requestAnimationFrame(go);
-    })();
+    var named = [].slice.call(entry.querySelectorAll(".field-invalid")).reverse();
+    track(260, function () { named.forEach(function (f, i) { (i < named.length - 1 && f.querySelector("[aria-invalid]") || f).scrollIntoView({ block: "nearest" }); }); });
   }
   function clearError() {
     var gaps = owing && owing.test === test.id ? missing() : [], left = gaps.length ? askFor(gaps) : null;

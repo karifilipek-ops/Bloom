@@ -50,6 +50,12 @@ right (`axis()`). Three kinds of number are not a plain record:
 
 `limits` in `world-params.json` is what the form accepts. It always reaches at least as far as the record.
 
+**Resting pulse stops at 140** (it took 200, and gave a rank and a Share button to a typo or an emergency). In 486,014
+heart recordings from Brazil, the 99th percentile of every adult age was 120 or lower, for men and women
+(<https://doi.org/10.1186/s12872-017-0572-8>, tables 3 and 4); the highest long-run average among 92,457 people wearing a
+tracker was 109 (<https://doi.org/10.1371/journal.pone.0227709>). 140 is our own round number above those. Past it, the form
+asks for a recount instead of ranking. The ranks below it did not change (December 2026).
+
 # VO2 max by age
 
 Each age is a shifted copy whose weighted average is the worldwide table. A plain bell made the older rows too steep: a 44

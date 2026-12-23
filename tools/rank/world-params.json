@@ -311,6 +311,7 @@
    "model": "table",
    "unit": "bpm",
    "range": [20, 200],
+   "limits": { "male": [20, 140], "female": [20, 140] },
    "neutral": true,
    "step": 1,
    "do": "Sit still for five minutes, then count your pulse or use a cuff. Overnight watch numbers run lower.",
