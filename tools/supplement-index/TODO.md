@@ -12,7 +12,7 @@
 - Greens powder: search results mention US Salmonella outbreaks tied to greens and moringa powders (2025 and 2026). The CDC and FDA pages would not open here, so nothing about them is on the page. Open them and decide whether the page needs a line.
 - Pre-Workout: open Bobos 2020 in full (a clear interval would return Power Output to C) and fix the Prins 2018 link. Look for the Winkels 2026 results.
 - Boron: open Naghii 1997 and Nielsen 1999 in full, the Pietrzkowski 2018 correction, and the NIH upper limit page.
-- Colostrum: check the WADA and USADA pages. 5-HTP: Health Canada monograph. Vitamin B-Complex: the Australian B6 notice (25 Nov 2025) and the US task force folic acid page. NAC: the FDA policy page. L-Tyrosine or others citing Venter 2026: read the full paper.
+- Colostrum: check the WADA and USADA pages. 5-HTP: Health Canada monograph. Vitamin B-Complex: the Australian B6 notice (25 Nov 2025) and the US task force folic acid page. NAC: the FDA policy page. Also read Venter 2026 (5-HTP) in full.
 - CoQ10: the Chinese IVF trials are known mostly through reviews. Open them, and Kuai 2026.
 - Beetroot Blood Flow: 5 trials count as "none" because their abstracts give no direct placebo comparison (Lee 2015, Nogueira Soares 2021, Morishima 2022, Alvares 2025, Darvish 2024). Full papers could change that.
 - Magnesium Muscle Soreness: open Reno 2022 in full for a direct comparison with placebo.
