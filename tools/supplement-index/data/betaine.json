@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 9,
-   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed.",
+   "studies": 11,
+   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed. We found 1 benefit, 2 split and 8 with nothing. A trial counts as a benefit only if the betaine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others. Two were only published as conference summaries.",
    "counted_trials": [
     {
      "pmid": "20642826",
@@ -60,6 +60,18 @@
      "pmid": "36009767",
      "who": "Yang 2022",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1097/01.jsc.0000395739.65427.d5",
+     "who": "Kraemer 2011",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/01.mss.0000761936.58977.f2",
+     "who": "Hsu 2021",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -67,7 +79,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The combined result leans positive, but 7 of the 9 trials we counted found no difference from placebo.",
+   "grade_reason": "The combined result leans positive, but 8 of the 11 trials we counted found no difference from placebo.",
    "safety_label": null,
    "effect_number": "SMD 0.47 (95% CI 0.04 to 0.89) for maximum strength. Legs: 0.49 (0.01 to 0.98). Upper body: not clear.",
    "real_life": "Most trials found no extra weight on the bar. We found no reliable figure in pounds.",
@@ -145,8 +157,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 11,
-   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed.",
+   "studies": 12,
+   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed. We found 1 benefit, 2 split and 9 with nothing. A trial counts as a benefit only if the betaine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others.",
    "counted_trials": [
     {
      "pmid": "19250531",
@@ -186,7 +198,7 @@
     {
      "pmid": "34663363",
      "who": "Nobari 2021",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "36009767",
@@ -196,11 +208,17 @@
     {
      "pmid": "34477469",
      "who": "Waldman 2023",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "37409757",
      "who": "Zawieja 2023",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/01.mss.0000761936.58977.f2",
+     "who": "Hsu 2021",
      "result": "none"
     }
    ],
@@ -209,7 +227,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four of the 11 trials found some benefit and seven found none. The good result for jumps only shows up once a weak study is removed.",
+   "grade_reason": "One of the 12 trials found a clear benefit, two were split and nine found none. The good result for jumps only shows up once a weak study is removed.",
    "safety_label": null,
    "effect_number": "Jumps: SMD 0.36 (95% CI 0.03 to 0.69), only after leaving out one low-quality study. A 2026 review: +3.7 cm (95% range 1.2 to 6.2), driven partly by teenagers.",
    "real_life": "Maybe a slightly higher jump. Combined, the trials show no clear gain in bike sprints or explosive bench throws.",
@@ -225,7 +243,7 @@
    ],
    "dose": "2 to 5 g a day, usually 2.5 g",
    "duration": "1 to 14 weeks",
-   "plain_english": "Don't bank on it. A few small trials saw higher jumps or stronger bike sprints, but more of them saw nothing. The best jump result comes from teenage soccer players, so adults shouldn't expect the same.",
+   "plain_english": "Don't bank on it. A few small trials saw higher jumps or stronger bike sprints, but most of them saw nothing. The best jump result comes from teenage soccer players, so adults shouldn't expect the same.",
    "sources": [
     {
      "pmid": "39514262",
@@ -309,10 +327,10 @@
    "claim": "Muscle Endurance",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 9,
-   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed.",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 11,
+   "studies_basis": "Zawieja 2024 gives the pooled number but not how many trials fed it, so we counted the placebo-controlled trials ourselves on PubMed. We found 3 benefits, 2 split and 6 with nothing. A trial counts as a benefit only if the betaine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others.",
    "counted_trials": [
     {
      "pmid": "19250531",
@@ -327,7 +345,7 @@
     {
      "pmid": "22080324",
      "who": "Trepanowski 2011",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "23967897",
@@ -358,17 +376,29 @@
      "pmid": "37409757",
      "who": "Zawieja 2023",
      "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1097/01.jsc.0000395739.65427.d5",
+     "who": "Kraemer 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "doi": "10.17338/trainology.10.2_25",
+     "who": "Dantas 2021",
+     "result": "none"
     }
    ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Five of the 9 trials saw more reps or more work on at least one test and four saw nothing. The combined result shows no clear effect.",
+   "grade_reason": "The one review that combined trials found no clear effect, and 6 of the 11 trials we counted found nothing.",
    "safety_label": null,
    "effect_number": "No clear effect when trials were combined in 2024 (the summary gives no number). CrossFit workout score: +8.7% on betaine, -0.4% on placebo.",
-   "real_life": "You might squeeze out a few more reps on some lifts, but not reliably.",
+   "real_life": "No extra reps you could count on.",
    "groups": [
     {
      "group": "CrossFit",
@@ -380,8 +410,8 @@
     }
    ],
    "dose": "2.5 to 6 g a day",
-   "duration": "1 to 8 weeks",
-   "plain_english": "This is the most likely place you'd notice betaine, but it's still a maybe. Some trials saw a few more reps or a better CrossFit score, and others saw nothing. When a 2024 review put them together, there was no clear benefit.",
+   "duration": "One dose to 8 weeks",
+   "plain_english": "Don't count on extra reps. Three small trials beat a placebo and two did on only some tests, but six found nothing. When a 2024 review put trials together, there was no clear benefit.",
    "sources": [
     {
      "pmid": "39514262",
@@ -395,21 +425,6 @@
      "finding_quote": "No significant effects were found for upper body strength, cycling sprint power, bench press throws power, or muscular endurance.",
      "funding_or_coi": null
     },
-    {
-     "pmid": "37409757",
-     "doi": "10.1080/15502783.2023.2231411",
-     "title": "Betaine supplementation improves CrossFit performance and increases testosterone levels, but has no influence on Wingate power: randomized crossover trial.",
-     "first_author": "Zawieja EE",
-     "year": 2023,
-     "journal": "Journal of the International Society of Sports Nutrition",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "FGB total improved with BET by 8.7 ± 13.6% (p < 0.001), but no significant changes were observed with placebo",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "A trial in 12 men found no extra bench or squat reps, and a trial in 18 men on 6 g a day found no extra leg press reps.",
-   "counter_sources": [
     {
      "pmid": "20642826",
      "doi": "10.1186/1550-2783-7-27",
@@ -432,6 +447,33 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Analysis failed to reveal any significant supplement main (p = 0.866; η_p_^2^ = 0.002)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A few trials did beat placebo: 43 people who do CrossFit scored better on a timed workout, and 12 men lifted more boxes in a 10-minute test. The biggest gain came from only 10 teenage boys.",
+   "counter_sources": [
+    {
+     "pmid": "37409757",
+     "doi": "10.1080/15502783.2023.2231411",
+     "title": "Betaine supplementation improves CrossFit performance and increases testosterone levels, but has no influence on Wingate power: randomized crossover trial.",
+     "first_author": "Zawieja EE",
+     "year": 2023,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "FGB total improved with BET by 8.7 ± 13.6% (p < 0.001), but no significant changes were observed with placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1097/01.jsc.0000395739.65427.d5",
+     "title": "The Influence of Betaine Supplementation on Work Performance and Endocrine Function in Men",
+     "first_author": "Kraemer WJ",
+     "year": 2011,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "performance in the box lift test (0.83 ± 6.8 boxes/10-min versus −2.92 ± 5.79 boxes/10-min, p = 0.01)",
      "funding_or_coi": null
     },
     {
@@ -456,7 +498,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 8,
-   "studies_basis": "Ashtary-Larky 2022 gives the pooled number but its summary doesn't say how many trials fed it, so we counted the placebo-controlled trials ourselves.",
+   "studies_basis": "Ashtary-Larky 2022 gives the pooled number but its summary doesn't say how many trials fed it, so we counted the placebo-controlled trials ourselves. A trial counts as a benefit only if the betaine group beat placebo.",
    "counted_trials": [
     {
      "pmid": "12399266",
@@ -491,7 +533,7 @@
     {
      "pmid": "34477469",
      "who": "Waldman 2023",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "37409757",
@@ -504,7 +546,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The combined result is not clearly different from zero, and 6 of the 8 trials found nothing.",
+   "grade_reason": "The combined result is not clearly different from zero, and 7 of the 8 trials found nothing.",
    "safety_label": null,
    "effect_number": "Lean mass: +0.61 kg (95% CI -1.27 to 2.49), not a clear change.",
    "real_life": "No muscle gain you could count on beyond what lifting gives you.",
@@ -546,7 +588,7 @@
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Body composition (BF%, FM, LBM) improved significantly (p < .05) in BET but not PL.",
+     "finding_quote": "Significant interactions between group and time were found for BF% (p = .007), LBM (p = .03), and FM (p = .01).",
      "funding_or_coi": "DuPont, a betaine maker, funded the trial and employs one author."
     }
    ]
@@ -661,7 +703,7 @@
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Body composition (BF%, FM, LBM) improved significantly (p < .05) in BET but not PL.",
+     "finding_quote": "Significant interactions between group and time were found for BF% (p = .007), LBM (p = .03), and FM (p = .01).",
      "funding_or_coi": "DuPont, a betaine maker, funded the trial and employs one author."
     },
     {
@@ -801,8 +843,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Hand count of placebo-controlled trials of betaine alone in people without kidney failure. McRae 2013 pooled 5 trials.",
+   "studies": 9,
+   "studies_basis": "Hand count of controlled trials of betaine alone in people without kidney failure: 5 found a benefit and 4 found nothing. A trial counts as a benefit only if betaine beat the comparison group. In one, everyone drank wine daily and the comparison group got no placebo. McRae 2013 pooled 5 trials.",
    "counted_trials": [
     {
      "pmid": "12399266",
@@ -833,6 +875,21 @@
      "pmid": "36005603",
      "who": "Zawieja 2022",
      "result": "benefit"
+    },
+    {
+     "pmid": "19824078",
+     "who": "Abdelmalek 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "26771632",
+     "who": "Rajdl 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "36501070",
+     "who": "Machek 2022",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -840,7 +897,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Five of 6 trials saw it drop and two reviews agree. The drop is small, and several trials picked people whose level was already on the high side.",
+   "grade_reason": "Two reviews agree it drops, and 5 of 9 trials saw it fall more than in the comparison group. The drop is small, and several trials picked people whose level was already on the high side.",
    "safety_label": null,
    "effect_number": "-1.30 µmol/L (95% CI -1.61 to -0.98). By dose: 12% lower at 1.5 g, 15% at 3 g and 20% at 6 g a day.",
    "real_life": "A drop of about 10% to 20% on a blood test. You wouldn't feel it.",
@@ -854,13 +911,17 @@
      "finding": "4 g a day for 6 months did not clearly change it in 63 people whose average age was 27."
     },
     {
+     "group": "People with fatty liver",
+     "finding": "20 g a day for a year did not lower it."
+    },
+    {
      "group": "Compared with folic acid",
      "finding": "Folic acid lowered it more in two trials: 2.7 µmol/L against 1.8 with betaine, and 2.0 against 1.2."
     }
    ],
-   "dose": "1.5 to 6 g a day",
-   "duration": "3 weeks to 6 months",
-   "plain_english": "This is what betaine does most reliably. Homocysteine is something in your blood that's linked to heart disease when it runs high, and betaine brings it down a bit. But nobody has shown that lowering it with betaine prevents heart attacks, and folic acid does the job better.",
+   "dose": "1.5 to 6 g a day in most trials",
+   "duration": "2 weeks to 12 months",
+   "plain_english": "This is what betaine does most reliably. Homocysteine is something in your blood that's linked to heart disease when it runs high, and betaine brings it down a bit, though not in every trial. Nobody has shown that lowering it with betaine prevents heart attacks, and folic acid does the job better.",
    "sources": [
     {
      "pmid": "33764214",
@@ -923,7 +984,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 6-month trial in healthy young adults saw no clear change, and people with kidney failure who already took folic acid and vitamin B6 got no extra drop in their fasting level.",
+   "counter_evidence": "A 6-month trial in healthy young adults and a year-long trial in people with fatty liver saw no clear change. People with kidney failure who already took folic acid and vitamin B6 got no extra drop in their fasting level.",
    "counter_sources": [
     {
      "pmid": "20978525",
@@ -1138,7 +1199,7 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 4,
+   "studies": 5,
    "studies_basis": "Hand count of placebo-controlled trials that reported liver enzymes. Two were read through the EFSA 2017 review. Ashtary-Larky 2022 pooled them and found no effect.",
    "counted_trials": [
     {
@@ -1160,6 +1221,11 @@
      "pmid": "36005603",
      "who": "Zawieja 2022",
      "result": "none"
+    },
+    {
+     "pmid": "19824078",
+     "who": "Abdelmalek 2009",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -1167,23 +1233,23 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "None of the 4 placebo-controlled trials found a difference in liver enzymes, and a 2022 review agrees.",
+   "grade_reason": "None of the 5 placebo-controlled trials found a difference in liver enzymes, and a 2022 review agrees.",
    "safety_label": null,
    "effect_number": "No clear effect on ALT, AST or GGT, the three common liver blood tests, in a 2022 review. Its summary gives no number.",
    "real_life": "No change on a routine liver blood test if yours is already normal.",
    "groups": [
     {
      "group": "People with fatty liver and high ALT",
-     "finding": "ALT, a liver blood test, fell on 2 to 8 g a day in small pilot trials, but there was no placebo group. A year-long placebo trial of 20 g a day did not improve liver fat."
+     "finding": "ALT, a liver blood test, fell on 2 to 8 g a day in small pilot trials, but there was no placebo group. In a year-long trial of 20 g a day, liver blood tests and liver fat did no better than on placebo."
     },
     {
      "group": "Fatty liver, mixed product",
      "finding": "One placebo trial in 191 people did see liver blood tests improve, but the product mixed a form of betaine with other active ingredients, so we can't credit betaine."
     }
    ],
-   "dose": "2.5 to 6 g a day",
-   "duration": "3 weeks to 6 months",
-   "plain_english": "Betaine is often sold for liver support, but it didn't change liver blood tests when compared with a placebo. Small trials in people with fatty liver look promising, but the ones using betaine alone had no placebo group to compare. If you have liver disease, that's a conversation for your doctor.",
+   "dose": "2.5 to 20 g a day",
+   "duration": "3 weeks to 12 months",
+   "plain_english": "Betaine is often sold for liver support, but it didn't change liver blood tests when compared with a placebo. Small trials in people with fatty liver looked promising, but they had no placebo group. The one that did, using betaine alone for a year, found no gain. If you have liver disease, that's a conversation for your doctor.",
    "sources": [
     {
      "pmid": "33764214",
@@ -1244,8 +1310,8 @@
      "year": 2009,
      "journal": "Hepatology",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Compared to placebo, betaine did not improve hepatic steatosis but may protect against worseningsteatosis [corrected].",
+     "read": "full_text",
+     "finding_quote": "Betaine did not improve liver enzymes or histology when compared with placebo.",
      "funding_or_coi": null
     },
     {
@@ -1865,7 +1931,13 @@
   "Gao 2019 prints two different numbers for fat mass (-2.53 kg in the abstract, -2.25 kg in its table).",
   "Testosterone: graded for adults (trivial). An expert could call it mixed because of the large rises in teenage boys.",
   "Anti-doping status: supplement sites say betaine is not on the WADA list, but we could not confirm it on an official page, so the page doesn't say.",
-  "TMAO, a blood marker linked to heart disease, leaned up on betaine in one trial (p = .053, Zawieja 2024 Nutr Res). Left off the page."
+  "TMAO, a blood marker linked to heart disease, leaned up on betaine in one trial (p = .053, Zawieja 2024 Nutr Res). Left off the page.",
+  "Muscle Endurance moved from C to D under the house rule for claims where the pooled result shows no clear effect and at least half the trials found nothing. Five of 11 trials still beat placebo on at least one test, so an expert could call it mixed.",
+  "Conference summaries only: Kraemer 2011 and Hsu 2021. Kraemer tested bench press force too but reports a gain only for squat force, so it counts as split for strength. Maresh 2007 is the same trial as Lee 2010 and isn't counted twice.",
+  "Waldman 2023 (abstract only) reports gains inside the betaine group but no difference between groups, so it counts as no benefit.",
+  "Abdelmalek 2009 (20 g a day for a year, fatty liver) says blood fats did not change but gives no LDL numbers, so it isn't in the LDL count.",
+  "Machek 2022 measured homocysteine only after 2 weeks of supplements and after a snack. Rajdl 2016 gave betaine to men drinking wine daily and reports no direct test against the wine-only group. Both count as no benefit. Dropping them would give 5 of 7.",
+  "Renteria 2022 (conference summary, 6 men) found no change in a very hard sprint to exhaustion after an hour of cycling in the heat. Left out of Endurance because it was a sprint."
  ],
  "search_log": [
   {
@@ -1967,6 +2039,21 @@
    "tool": "OpenAlex",
    "query": "resolve_references on 49 DOIs",
    "results": 49
+  },
+  {
+   "tool": "PubMed",
+   "query": "betaine[Title/Abstract] AND supplementation[Title/Abstract] AND placebo[Title/Abstract] AND (homocysteine OR testosterone OR strength OR body composition OR liver enzymes OR alanine aminotransferase OR LDL OR performance)",
+   "results": 57
+  },
+  {
+   "tool": "Consensus",
+   "query": "betaine (trimethylglycine) supplementation versus placebo randomized trial strength power endurance body composition homocysteine testosterone cholesterol liver enzymes",
+   "results": 98
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on the added trials: no retractions",
+   "results": 6
   }
  ]
 }

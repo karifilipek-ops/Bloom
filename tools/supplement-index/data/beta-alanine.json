@@ -218,21 +218,25 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 28,
-   "studies_basis": "Counted by hand from PubMed: 28 randomized trials of beta-alanine alone that measured reps to failure, lifting volume, or repeated or held efforts by one muscle group. 11 found a benefit, 4 were split and 13 found nothing. Trials of a single dose are left out, because beta-alanine works by building up. A trial counts as split when some of the matching tests improved and others didn't.",
+   "studies": 30,
+   "studies_basis": "Counted by hand from PubMed: 30 randomized trials of beta-alanine alone that measured reps to failure, lifting volume, or repeated or held efforts by one muscle group. 7 found a benefit, 6 were split and 17 found nothing. Trials of a single dose are left out, because beta-alanine works by building up. A trial counts as a benefit only if the beta-alanine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "A real split. Of 28 small trials, 11 found more reps or longer holds, 4 were split and 13 found nothing.",
+   "grade_reason": "Trials disagree. Of 30 small ones, 7 found more reps or longer holds than placebo, 6 were split and 17 found nothing.",
    "safety_label": null,
-   "effect_number": "No combined number exists for reps with weights. Best recent result: +17% to +18% reps in drop sets and bi-sets, against -1% to +6% with placebo. Opposite result: a difference of 0.5 to 0.7 reps after 8 weeks, no different from placebo.",
-   "real_life": "When it works, it's a few more reps late in a burning set. Plenty of lifters in these trials got nothing extra.",
+   "effect_number": "No combined number exists for reps with weights. A good recent result: pull-ups went from 19.8 to 23.2 with beta-alanine and from 18.6 to 19.7 with placebo. Opposite result: a difference of 0.5 to 0.7 reps after 8 weeks, no different from placebo.",
+   "real_life": "When it works, it's a few more reps late in a burning set. Most of these trials didn't clearly find that.",
    "groups": [
     {
      "group": "High-rep, short-rest lifting",
-     "finding": "This is where most of the wins are: 22% more squat reps over 6 sets of 12 with 90 seconds of rest (8 men), and about 17% more reps in drop sets (22 lifters)."
+     "finding": "Some of the wins are here: 22% more squat reps than placebo over 6 sets of 12 with 90 seconds of rest (8 men)."
+    },
+    {
+     "group": "Kickboxers",
+     "finding": "More push-ups and pull-ups than placebo after 4 weeks (28 men)."
     },
     {
      "group": "Lifting for 8 to 10 weeks",
@@ -245,20 +249,8 @@
    ],
    "dose": "3.2 to 12 g/day, split into small doses",
    "duration": "2 to 12 weeks",
-   "plain_english": "This could help you squeeze out extra reps, but the trials are close to a coin flip. The wins show up mostly in burning, high-rep work with short rests. For normal sets with long rests, there's little reason to expect a difference.",
+   "plain_english": "This could help you squeeze out extra reps, but don't count on it: more trials found nothing than found a clear gain. If it helps, it's most likely in burning, high-rep work with short rests. For normal sets with long rests, there's little reason to expect a difference.",
    "sources": [
-    {
-     "pmid": "42413109",
-     "doi": "10.1519/JSC.0000000000005500",
-     "title": "Beta-Alanine Supplementation Improves Isotonic Strength Endurance Performance Without Altering Psychological Responses During Drop-Set and Bi-Set Resistance Exercises in Resistance-Trained Individuals",
-     "first_author": "Colini",
-     "year": 2026,
-     "journal": "J Strength Cond Res",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "The total number of repetitions increased with BA in the drop-set (+17.3%, effect size [ES] = 0.74, p = 0.007) and bi-set (+18.2%, ES = 0.98, p < 0.0001) protocols, but not with placebo",
-     "funding_or_coi": null
-    },
     {
      "pmid": "18548362",
      "doi": "10.1055/s-2008-1038678",
@@ -344,7 +336,7 @@
     {
      "pmid": "19083385",
      "who": "Hoffman 2008",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "22697405",
@@ -369,7 +361,7 @@
     {
      "pmid": "34567355",
      "who": "de Camargo 2021",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "42127019",
@@ -379,12 +371,12 @@
     {
      "pmid": "42413109",
      "who": "Colini 2026",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "23630052",
      "who": "Howe 2013",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "42218755",
@@ -476,6 +468,16 @@
      "pmid": "29515455",
      "who": "Black 2018",
      "result": "none"
+    },
+    {
+     "pmid": "28349262",
+     "who": "Jones 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "35977911",
+     "who": "De Brandt 2022",
+     "result": "none"
     }
    ]
   },
@@ -486,21 +488,21 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 29,
-   "studies_basis": "Counted by hand from PubMed: 29 randomized trials of beta-alanine alone that measured jumps, all-out bouts of 30 to 60 seconds on a bike or arm crank, or lifting power. 12 found a benefit, 5 were split and 12 found nothing. Trials of short repeated sprints are under Sprint Performance. Trials of a single dose are left out, because beta-alanine works by building up. A trial counts as split when some of the matching tests improved and others didn't.",
+   "studies": 33,
+   "studies_basis": "Counted by hand from PubMed: 33 randomized trials of beta-alanine alone that measured jumps, all-out bouts of 30 to 60 seconds on a bike or arm crank, or lifting power. 8 found a benefit, 7 were split and 18 found nothing. Trials of short repeated sprints are under Sprint Performance. Trials of a single dose are left out, because beta-alanine works by building up. A trial counts as a benefit only if the beta-alanine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Some pooled results lean positive, but only 12 of 29 trials found a clear benefit, reviews disagree, and the best-run trials show no clear gain.",
+   "grade_reason": "Some pooled results lean positive, but only 8 of 33 trials found a clear benefit, reviews disagree, and the best-run trials show no clear gain.",
    "safety_label": null,
    "effect_number": "Peak power: +41 watts (95% CrI 5 to 77) from 4 direct trials, but +18 watts (-37 to 71) in low-bias trials only. A second 2025 review: peak power SMD 0.58 (95% CI 0.09 to 1.07) and average power 0.75 (0.20 to 1.31), both rated very low certainty. Jumps: SMD 0.41 (0.10 to 0.72).",
    "real_life": "Maybe a slightly higher jump. It isn't something to count on.",
    "groups": [
     {
      "group": "Athletes who jump a lot",
-     "finding": "Volleyball players and alpine skiers improved their jumps in small trials. Three basketball trials found no clear jump gain."
+     "finding": "In two volleyball trials, jumps rose more with beta-alanine than without it. Basketball trials disagree: one found a gain and three found no clear one."
     },
     {
      "group": "Women",
@@ -513,7 +515,7 @@
    ],
    "dose": "3.2 to 12 g/day, split into small doses",
    "duration": "2 to 10 weeks",
-   "plain_english": "There might be a small bump in jumps and peak power, but it's shaky. Fewer than half of the small trials clearly found one. When reviewers kept only the best-run trials, the gain was no longer clear. Creatine has steadier evidence here.",
+   "plain_english": "There might be a small bump in jumps and peak power, but it's shaky. About 1 in 4 of the small trials clearly found one. When reviewers kept only the best-run trials, the gain was no longer clear. Creatine has steadier evidence here.",
    "sources": [
     {
      "pmid": "42821324",
@@ -540,15 +542,15 @@
      "funding_or_coi": "Two corrections were published in 2025. Both only fix author affiliations."
     },
     {
-     "pmid": "24901210",
-     "doi": "10.1123/ijsnem.2013-0253",
-     "title": "Beta-alanine supplementation improves jumping power and affects severe-intensity performance in professional alpine skiers",
-     "first_author": "Gross",
-     "year": 2014,
-     "journal": "Int J Sport Nutr Exerc Metab",
+     "pmid": "40010353",
+     "doi": "10.1123/ijspp.2024-0310",
+     "title": "Effects of Combined Versus Single Supplementation of Creatine, Beta-Alanine, and L-Citrulline During Short Sprint Interval Training on Basketball Players' Performance: A Double-Blind Randomized Placebo-Controlled Trial.",
+     "first_author": "Li",
+     "year": 2025,
+     "journal": "Int J Sports Physiol Perform",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Beta-alanine improved maximal (+7 ± 3%, d = 0.9) and mean CMJ power (+7 ± 2%, d = 0.7)",
+     "finding_quote": "the supplement groups displayed significantly (P = .001) greater changes than the PL group",
      "funding_or_coi": null
     },
     {
@@ -573,6 +575,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "In mean power, β-alanine (0.75; 0.20-1.31; 74.1%; very low), protein (0.74; 0.27-1.20; 73.9%; very low), and creatine (0.74; 0.08-1.39; 71.0%; very low) showed consistent benefits",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5812/amh-143275",
+     "title": "Interleukin-15 Contributes to the Benefits of Βeta-Alanine Supplementation on the Performance of Elite Volleyball Players",
+     "first_author": "Qanbar",
+     "year": 2024,
+     "journal": "Ann Mil Health Sci Res",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "compared to the control group, the supplement group showed a lower average body fat percentage and higher averages for myonectin, IL-15, Bruce test, Sargent's jump, and RAST",
      "funding_or_coi": null
     }
    ],
@@ -636,12 +650,12 @@
     {
      "pmid": "24901210",
      "who": "Gross 2014",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "29713250",
      "who": "Maté-Muñoz 2018",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "doi": "10.15561/20755279.2019.0101",
@@ -652,7 +666,7 @@
     {
      "pmid": "39039103",
      "who": "Guo 2024",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "40010353",
@@ -672,7 +686,7 @@
     {
      "pmid": "23595205",
      "who": "Tobias 2013",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "24500111",
@@ -682,12 +696,12 @@
     {
      "pmid": "32833890",
      "who": "Zandona 2022",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "30656159",
      "who": "Kim 2018",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "24716994",
@@ -697,7 +711,7 @@
     {
      "pmid": "25289715",
      "who": "Okudan 2015",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "28828081",
@@ -773,6 +787,30 @@
     {
      "pmid": "39064783",
      "who": "Cimadevilla-Fernández-Pola 2024",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.32706/tusbid.1926354",
+     "who": "Uçar 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "doi": "10.5812/amh-143275",
+     "who": "Qanbar 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1007/s42978-021-00151-z",
+     "who": "Alabsi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.29359/bjhpa.14.2.01",
+     "who": "Halz 2022",
      "result": "none"
     }
    ]
@@ -869,14 +907,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 18,
-   "studies_basis": "Counted by hand from PubMed: 18 randomized trials of beta-alanine alone that measured 1-rep max, grip or machine-measured strength. 15 found no benefit, 1 was split and 2 found a benefit. Trials of a single dose are left out, because beta-alanine works by building up. A trial counts as split when some of the matching tests improved and others didn't.",
+   "studies": 21,
+   "studies_basis": "Counted by hand from PubMed: 21 randomized trials of beta-alanine alone that measured 1-rep max, grip or machine-measured strength. 18 found no benefit, 1 was split and 2 found a benefit. Trials of a single dose are left out, because beta-alanine works by building up. A trial counts as a benefit only if the beta-alanine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "15 of 18 trials found no extra strength over placebo, including 8 and 10 weeks of lifting.",
+   "grade_reason": "18 of 21 trials found no extra strength over placebo, including 8 and 10 weeks of lifting.",
    "safety_label": null,
    "effect_number": "No combined number exists. In a typical 8-week lifting trial, the difference from placebo was 0.8 kg on bench and 0.1 kg on squat, neither one clear.",
    "real_life": "Under 2 lb of difference on bench after 8 weeks of lifting, which could easily be chance.",
@@ -888,7 +926,7 @@
    ],
    "dose": "1.6 to 6.4 g/day",
    "duration": "4 to 12 weeks",
-   "plain_english": "It won't add much to your max. One 5-week trial did find a bigger squat gain (53 lb against 35 lb with placebo), but most trials found no difference. If strength is the goal, creatine is the better buy.",
+   "plain_english": "It won't add much to your max. Two small trials did find bigger gains, one of them on squat (53 lb against 35 lb with placebo), but most trials found no difference. If strength is the goal, creatine is the better buy.",
    "sources": [
     {
      "pmid": "36636181",
@@ -939,7 +977,7 @@
      "funding_or_coi": "Natural Alternatives International, which sells beta-alanine, supplied the tablets."
     }
    ],
-   "counter_evidence": "A 5-week trial in 30 trained lifters found a bigger squat gain with beta-alanine. A 2025 review of 9 studies counted an even split, but it mixes strength with muscular endurance.",
+   "counter_evidence": "A 5-week trial in 30 trained lifters found a bigger squat gain with beta-alanine, and an 8-week trial in 20 young men found bigger bench and leg press gains. A 2025 review of 9 studies counted an even split, but it mixes strength with muscular endurance.",
    "counter_sources": [
     {
      "pmid": "29713250",
@@ -951,6 +989,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "greater maximal strength gain, or load lifted at 1RM (p = 0.014) (24 kg, 95% CI, 19.45, 28.41 VS. 16 kg, 95% CI, 10.58, 20.25)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.15561/20755279.2019.0101",
+     "title": "The effect of 8 weeks beta-alanine supplementation and resistance training on maximal-intensity exercise performance adaptations in young males",
+     "first_author": "Askari",
+     "year": 2018,
+     "journal": "Phys Educ Stud",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the BA group indicated greater changes than PL group in RAST test, VJT, 1RM leg press and bench press after training intervention (P < 0.05)",
      "funding_or_coi": null
     },
     {
@@ -1057,6 +1107,21 @@
     {
      "pmid": "28349262",
      "who": "Jones 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "30656159",
+     "who": "Kim 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "42218755",
+     "who": "Gao 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "35977911",
+     "who": "De Brandt 2022",
      "result": "none"
     }
    ]
@@ -1193,14 +1258,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 21,
-   "studies_basis": "Counted by hand from PubMed and one Consensus search: 21 randomized trials of beta-alanine alone that asked people how tired they felt or how hard the exercise felt. 4 found a benefit, 2 were split and 15 found none. Trials of a single dose are left out, because beta-alanine works by building up. A trial counts as split when some of the matching tests improved and others didn't.",
+   "studies": 22,
+   "studies_basis": "Counted by hand from PubMed and two Consensus searches: 22 randomized trials of beta-alanine alone that asked people how tired they felt or how hard the exercise felt. 3 found a benefit, 1 was split and 18 found none. Trials of a single dose are left out, because beta-alanine works by building up. A trial counts as a benefit only if the beta-alanine group beat placebo. It counts as split when it beat placebo on some of the matching tests and not on others.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "15 of 21 trials found no change in how tired people felt or how hard exercise felt, and the one pooled number is close to zero.",
+   "grade_reason": "18 of 22 trials found no change in how tired people felt or how hard exercise felt, and the one pooled number is close to zero.",
    "safety_label": null,
    "effect_number": "Effort ratings during exercise: SMD 0.03 (95% CI -0.52 to 0.58), from only 4 trials",
    "real_life": "Hard sets still feel hard, even in trials where people got more reps.",
@@ -1255,7 +1320,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2017 review of 23 trials concluded that effort ratings seem to improve, and trials in football players, trained men on bikes, and lifters found lower fatigue or effort. Two of the single-dose trials, which aren't in our count, also found lower effort ratings.",
+   "counter_evidence": "A 2017 review of 23 trials concluded that effort ratings seem to improve, and trials in football players, lifters and break dancers found lower fatigue or effort than placebo. Two of the single-dose trials, which aren't in our count, also found lower effort ratings.",
    "counter_sources": [
     {
      "pmid": "27377257",
@@ -1294,15 +1359,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "32833890",
-     "doi": "10.1519/JSC.0000000000003715",
-     "title": "Reduced Dose of Beta-Alanine Is Sufficient to Maintain Performance in Repeated Sprints",
-     "first_author": "Zandona",
-     "year": 2022,
-     "journal": "J Strength Cond Res",
+     "pmid": null,
+     "doi": "10.32706/tusbid.1926354",
+     "title": "Effects of Beta-Alanine Supplementation on Anaerobic Performance and Fatigue Responses in Competitive Break Dancers",
+     "first_author": "Uçar",
+     "year": 2026,
+     "journal": "Turkiye Spor Bilim Derg",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "The placebo group also presented higher percentage of fatigue (44.5% ± 12.3 and 44.8% ± 7.7 vs. 37.6 ± 7.2%; p = 0.021) and higher subjective perception of exertion (8.92 ± 0.90 vs. 8.00 ± 1.60; p = 0.028).",
+     "finding_quote": "In addition, fatigue index and ratings of perceived exertion were significantly reduced compared with placebo (p < 0.001).",
      "funding_or_coi": null
     },
     {
@@ -1332,22 +1397,22 @@
     {
      "pmid": "22102056",
      "who": "Smith 2012",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "32833890",
      "who": "Zandona 2022",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "24213883",
      "who": "Gross 2014",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "30565426",
      "who": "Varanoske 2018",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "42413109",
@@ -1424,6 +1489,12 @@
      "pmid": "23595205",
      "who": "Tobias 2013",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.32706/tusbid.1926354",
+     "who": "Uçar 2026",
+     "result": "benefit"
     }
    ]
   },
@@ -1435,13 +1506,13 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 7,
-   "studies_basis": "Counted by hand from PubMed: 7 randomized trials of beta-alanine alone with thinking or reaction tests. 4 found no overall benefit, 1 was split and 2 small ones found some. Three papers (30565426, 32138563, 33105353) appear to describe one 19-person military simulation, so they count as one trial.",
+   "studies_basis": "Counted by hand from PubMed: 7 randomized trials of beta-alanine alone with thinking or reaction tests. 5 found no overall benefit, 1 was split and 1 small one found some. A trial counts as a benefit only if the beta-alanine group beat placebo. Three papers (30565426, 32138563, 33105353) appear to describe one 19-person military simulation, so they count as one trial.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "4 of 7 trials, including the largest with 100 people, found no overall benefit, and a pooled look at reaction time found no effect. The 2 positive trials had 12 and 18 people.",
+   "grade_reason": "5 of 7 trials, including the largest with 100 people, found no overall benefit, and a pooled look at reaction time found no effect. The 1 positive trial had 18 people.",
    "safety_label": null,
    "effect_number": "No combined number exists for thinking overall. In the largest trial, scores on a standard thinking test did not differ from placebo (p = 0.19).",
    "real_life": "No clear boost in focus or thinking speed.",
@@ -1457,7 +1528,7 @@
    ],
    "dose": "2.4 to 12 g/day",
    "duration": "2 to 14 weeks",
-   "plain_english": "Don't buy it for focus. Of 7 trials, 4 found no change, 1 was split and 2 small ones saw some benefit. Scans in two studies also found it didn't raise carnosine in the brain, which is how it was supposed to help. One trial hints that older adults with weaker scores might benefit.",
+   "plain_english": "Don't buy it for focus. Of 7 trials, 5 found no change, 1 was split and 1 small one saw some benefit. Scans in two studies also found it didn't raise carnosine in the brain, which is how it was supposed to help. One trial hints that older adults with weaker scores might benefit.",
    "sources": [
     {
      "pmid": "36839281",
@@ -1520,7 +1591,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An 18-soldier trial found better mental math after 30 days, a 12-person trial found thinking held up better after hard exercise, a military simulation found fewer reaction errors at 12 hours, and the 100-person trial found a gain in people with lower starting scores.",
+   "counter_evidence": "An 18-soldier trial found better mental math after 30 days, a 12-person trial reported thinking held up better after hard exercise (though only compared with the same people before), a military simulation found fewer reaction errors at 12 hours, and the 100-person trial found a gain in people with lower starting scores.",
    "counter_sources": [
     {
      "pmid": "25510839",
@@ -1580,7 +1651,7 @@
     {
      "pmid": "29996843",
      "who": "Furst 2018",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "30565426",
@@ -2122,11 +2193,11 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Power Output: the pooled intervals (jumps, peak and average power) are clear of zero, which could read as moderate consistency and a B. We call it low because reviews disagree, only 12 of 29 trials were clearly positive, and low-bias trials show no clear gain.",
-  "The hand counts are listed trial by trial in counted_trials, but most were read as abstracts. Some abstracts report only before-and-after changes within each group, not a direct comparison with placebo (for example Gross 2014 jumps, de Camargo 2021 volume, Smith 2012 effort).",
-  "Okudan 2015 is counted as split: its authors claim a power benefit, but the abstract shows no clear number for beta-alanine alone.",
+  "Power Output: the pooled intervals (jumps, peak and average power) are clear of zero, which could read as moderate consistency and a B. We call it low because reviews disagree, only 8 of 33 trials were clearly positive, and low-bias trials show no clear gain.",
+  "The hand counts are listed trial by trial in counted_trials, but many were read as abstracts. Where an abstract gives only before-and-after changes inside each group, the trial is counted as no benefit (for example Gross 2014 jumps, de Camargo 2021 and Colini 2026 reps, Smith 2012 and Zandona 2022 effort, Furst 2018 thinking). Full texts we couldn't open might change a few of these.",
+  "Muscle Endurance: 17 of 30 trials found nothing. We call it mixed rather than no effect because 13 trials beat placebo on at least one test, and the one pooled review gives no clear number for reps.",
   "Pérez-Piñero 2024 says effort ratings did not change but prints p = 0.026. We followed the authors' wording and counted it as no benefit.",
-  "Jaffe 2018, Askari 2018 and Verity 2024 are not in PubMed and were read as Consensus abstracts only.",
+  "Jaffe 2018, Askari 2018, Verity 2024, Qanbar 2024, Alabsi 2022, Halz 2022 and Uçar 2026 are not in PubMed. Askari and Qanbar were read in full and the rest as Consensus abstracts only.",
   "Scite verify_papers could not be run: the account's call limit was reached. Retractions were checked in PubMed and OpenAlex instead (none found).",
   "The 2025 blood sugar meta-analysis pools carnosine and beta-alanine, so how much is due to beta-alanine is unknown.",
   "Dolan 2019 was read as an abstract only, so the size of the ALT rise in units is not known here.",
@@ -2257,6 +2328,16 @@
    "tool": "Scite",
    "query": "verify_papers on the cited DOIs",
    "results": "Not run: account call limit reached"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine supplementation trials against placebo, one broad search for all six hand-counted rows, December 2026 recount",
+   "results": "192 hits, all screened; added Jones 2017 and De Brandt 2022"
+  },
+  {
+   "tool": "Consensus",
+   "query": "beta-alanine supplementation versus placebo randomized trial muscular endurance strength jump power perceived exertion cognition",
+   "results": "100 papers screened; added Uçar 2026, Qanbar 2024, Alabsi 2022 and Halz 2022"
   }
  ]
 }

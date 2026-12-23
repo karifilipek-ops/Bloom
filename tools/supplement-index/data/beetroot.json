@@ -610,14 +610,14 @@
    "applies_to": null,
    "effect": "moderate",
    "direction": "improves",
-   "studies": 10,
-   "studies_basis": "Counted by hand from the tables in Xu 2026: 10 beetroot trials. 6 found less soreness, 2 found it only for some muscles or times, and 2 reported no difference.",
-   "participants": 178,
+   "studies": 12,
+   "studies_basis": "Counted by hand: the 10 beetroot trials in the tables of Xu 2026, plus 2 we found ourselves (Zhang 2026 and Larsen 2019). 4 found less soreness, 4 found it only on some tests, muscles or days, and 4 found no difference. A trial counts as a benefit only if the beetroot group beat placebo. Some trials measured how much pressure it took to hurt instead of asking people how sore they felt.",
+   "participants": 215,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average drop looks good, but the trials are tiny and the result isn't stable.",
+   "grade_reason": "The average drop looks good, but the trials are tiny, only 4 of 12 clearly beat placebo, and the result isn't stable.",
    "safety_label": null,
    "effect_number": "SMD -0.67 (95% CI -1.14 to -0.20) at 24 hours and -1.18 (-1.91 to -0.45) at 48 hours. No clear difference at 72 hours.",
    "real_life": "You may feel less sore a day or two after a hard session. Don't bank on it.",
@@ -633,7 +633,7 @@
    ],
    "dose": "Beetroot juice, amounts varied",
    "duration": "1 to 7 days around the workout, often 3",
-   "plain_english": "Beetroot juice drinkers were less sore one and two days after hard exercise. The clearest benefit was in trained people. The catch is that it's only about 180 people, and the result weakens when certain types of workout are left out. Promising, not proven.",
+   "plain_english": "Beetroot juice drinkers were less sore one and two days after hard exercise. The clearest benefit was in trained people. The catch is that it's only about 215 people, just 4 of 12 trials clearly beat a placebo, and the result weakens when certain types of workout are left out. Promising, not proven.",
    "sources": [
     {
      "pmid": "42959749",
@@ -660,7 +660,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The same review rates its own certainty as low and says the beetroot result shifts depending on the type of exercise. A newer trial isn't in that pool: 17 trained female volleyball players were just as sore with beetroot juice as with placebo, though their jumps came back better by day three.",
+   "counter_evidence": "The same review rates its own certainty as low and says the beetroot result shifts depending on the type of exercise. Two trials aren't in that pool. In one, 17 trained female volleyball players felt just as sore with beetroot juice as with placebo, though their calves were less tender by day three. In the other, one dose two days after the workout made no difference.",
    "counter_sources": [
     {
      "pmid": "42959749",
@@ -682,17 +682,24 @@
      "year": 2026,
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "agility time and soreness changed over time without clear between-condition differences",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31293100",
+     "doi": "10.14814/phy2.14162",
+     "title": "Impaired microvascular reactivity after eccentric muscle contractions is not restored by acute ingestion of antioxidants or dietary nitrate",
+     "first_author": "Larsen",
+     "year": 2019,
+     "journal": "Physiol Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At 48 h, there were no differences in Likert scores across groups",
      "funding_or_coi": null
     }
    ],
    "counted_trials": [
-    {
-     "pmid": "40431460",
-     "who": "Salem 2025",
-     "result": "benefit"
-    },
     {
      "pmid": "39224139",
      "who": "Ahmadpour 2024",
@@ -704,8 +711,33 @@
      "result": "benefit"
     },
     {
+     "pmid": "28719765",
+     "who": "Clifford 2017 (juice against sodium nitrate)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32125249",
+     "who": "Daab 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40431460",
+     "who": "Salem 2025",
+     "result": "split"
+    },
+    {
      "pmid": "27548212",
      "who": "Clifford 2016 (repeated sprints)",
+     "result": "split"
+    },
+    {
+     "pmid": "37686795",
+     "who": "Hemmatinafar 2023",
+     "result": "split"
+    },
+    {
+     "pmid": "42899516",
+     "who": "Zhang 2026",
      "result": "split"
     },
     {
@@ -715,28 +747,18 @@
     },
     {
      "pmid": "27267689",
-     "who": "Clifford 2017 (repeated bout)",
+     "who": "Clifford 2017 (repeated bout) (from a review)",
      "result": "none"
-    },
-    {
-     "pmid": "28719765",
-     "who": "Clifford 2017 (juice against sodium nitrate)",
-     "result": "benefit"
-    },
-    {
-     "pmid": "37686795",
-     "who": "Hemmatinafar 2023",
-     "result": "benefit"
     },
     {
      "pmid": "40323707",
      "who": "Daneshparvar 2025",
-     "result": "split"
+     "result": "none"
     },
     {
-     "pmid": "32125249",
-     "who": "Daab 2021",
-     "result": "benefit"
+     "pmid": "31293100",
+     "who": "Larsen 2019",
+     "result": "none"
     }
    ]
   },
@@ -930,13 +952,13 @@
    "effect": "small",
    "direction": "improves",
    "studies": 37,
-   "studies_basis": "Counted by hand from PubMed: 37 randomized trials of beetroot juice or powder that scanned how far an artery widens. 24 found a benefit, 3 found it only at some doses or in some people, and 10 found no difference. One more (Somani 2022) looks like the same women as a 2024 trial, so it isn't counted twice.",
+   "studies_basis": "Counted by hand from PubMed: 37 randomized trials of beetroot juice or powder that scanned how far an artery widens. 16 found a benefit, 4 found it only in some people or on some tests, and 17 found no difference. A trial counts as a benefit only if the beetroot group beat the comparison group. For 5 of the 17, the summary we could open reports a gain with beetroot but no direct comparison with placebo. One of those was only published as a conference summary. One more trial (Somani 2022) looks like the same women as a 2024 trial, so it isn't counted twice.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "24 of 37 beetroot trials found arteries opened wider, and the pooled gain is clear. It's small, and the size varies a lot between trials.",
+   "grade_reason": "Put together, the trials show a clear gain over placebo. It's small, only 16 of the 37 single trials clearly beat placebo, and the size varies a lot.",
    "safety_label": null,
    "effect_number": "Arteries opened 1.6 percentage points wider (95% CI 0.6 to 2.6) with nitrate from food, mostly beetroot juice (10 comparisons). An older review of beetroot only found 0.6 points.",
    "real_life": "Something a lab scan can pick up. You won't feel it directly.",
@@ -960,7 +982,7 @@
    ],
    "dose": "About 400 to 800 mg nitrate",
    "duration": "One dose to 12 weeks",
-   "plain_english": "Your body turns the nitrate into nitric oxide, which helps blood vessels relax. In most beetroot trials, scans showed arteries opening slightly wider. About a quarter found no change. Nobody has shown that this means a better pump.",
+   "plain_english": "Your body turns the nitrate into nitric oxide, which helps blood vessels relax. When trials are combined, scans show arteries opening slightly wider than with a placebo. One by one, it's close to even: 20 of 37 trials saw at least some gain over placebo, and 17 didn't show one. Nobody has shown that this means a better pump.",
    "sources": [
     {
      "pmid": "40679494",
@@ -999,7 +1021,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "10 of the 37 trials found no difference, including one with 400 mg of nitrate in healthy young adults and one 12-week trial alongside lifting. The main review we use warns that unflattering results may have gone unpublished. A 2026 review in women past menopause found no clear change.",
+   "counter_evidence": "17 of the 37 trials didn't show a gain over placebo, including one with 400 mg of nitrate in healthy young adults and one 12-week trial alongside lifting. The main review we use warns that unflattering results may have gone unpublished. A 2026 review in women past menopause found no clear change.",
    "counter_sources": [
     {
      "pmid": "42639731",
@@ -1064,18 +1086,8 @@
    ],
    "counted_trials": [
     {
-     "pmid": "18250365",
-     "who": "Webb 2008",
-     "result": "benefit"
-    },
-    {
      "pmid": "24125415",
      "who": "Joris 2013",
-     "result": "benefit"
-    },
-    {
-     "pmid": "26084693",
-     "who": "Lee 2015",
      "result": "benefit"
     },
     {
@@ -1099,33 +1111,13 @@
      "result": "benefit"
     },
     {
-     "pmid": "31051259",
-     "who": "Burleigh 2019",
-     "result": "benefit"
-    },
-    {
-     "pmid": "31382524",
-     "who": "Jones 2019",
-     "result": "benefit"
-    },
-    {
      "pmid": "31035478",
      "who": "Walker 2019",
      "result": "benefit"
     },
     {
-     "pmid": "32866396",
-     "who": "Nogueira Soares 2021",
-     "result": "benefit"
-    },
-    {
      "pmid": "34161745",
      "who": "Pekas 2021",
-     "result": "benefit"
-    },
-    {
-     "pmid": "35652829",
-     "who": "Morishima 2022",
      "result": "benefit"
     },
     {
@@ -1144,11 +1136,6 @@
      "result": "benefit"
     },
     {
-     "pmid": "38915856",
-     "who": "Delgado Spicuzza 2024 (7 days)",
-     "result": "benefit"
-    },
-    {
      "pmid": "38998775",
      "who": "Yuschen 2024",
      "result": "benefit"
@@ -1156,11 +1143,6 @@
     {
      "pmid": "39922710",
      "who": "Alsulayyim 2025",
-     "result": "benefit"
-    },
-    {
-     "pmid": "40939021",
-     "who": "Alvares 2025",
      "result": "benefit"
     },
     {
@@ -1184,6 +1166,16 @@
      "result": "benefit"
     },
     {
+     "pmid": "18250365",
+     "who": "Webb 2008",
+     "result": "split"
+    },
+    {
+     "pmid": "38915856",
+     "who": "Delgado Spicuzza 2024 (7 days)",
+     "result": "split"
+    },
+    {
      "pmid": "31414959",
      "who": "Broxterman 2019",
      "result": "split"
@@ -1194,9 +1186,34 @@
      "result": "split"
     },
     {
-     "pmid": "41704173",
-     "who": "McLellan 2026 (three doses)",
-     "result": "split"
+     "pmid": "26084693",
+     "who": "Lee 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "31051259",
+     "who": "Burleigh 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31382524",
+     "who": "Jones 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32866396",
+     "who": "Nogueira Soares 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35652829",
+     "who": "Morishima 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "40939021",
+     "who": "Alvares 2025",
+     "result": "none"
     },
     {
      "pmid": "23395779",
@@ -1246,6 +1263,12 @@
     {
      "pmid": "43207350",
      "who": "Lbban 2026",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1152/physiol.2024.39.s1.389",
+     "who": "Darvish 2024",
      "result": "none"
     }
    ]
@@ -1933,10 +1956,11 @@
   "Blood Pressure B or C: clinic readings fall, 24-hour readings often don't. Bahadoran 2017 counts beetroot juice trials exactly but is old.",
   "Endurance C (mixed) could be argued as B on time to exhaustion or D on time trials.",
   "Endurance, Sprint Performance and Cognition still use study counts from reviews of nitrate from any source, because no beetroot-only count was found. The rows say so.",
-  "Blood Flow count (37) comes from abstracts found in one PubMed search, so a few trials may be missing. Pavitt 2020 also scanned arteries, but its abstract gives no result, so it is left out.",
-  "Blood Flow moved from C to B when the count went from 6 to 37 trials. A second reader should check the list.",
-  "Two of the Clifford soreness trials (26537365 and 27267689) used the same design and near-identical groups, so they may share participants. Xu 2026 counts them separately. The abstract of 27267689 reports no soreness difference between groups.",
-  "Muscle Soreness: moderate by the standardized-effect rule, but some trials measured pressure pain instead of soreness ratings.",
+  "Blood Flow count (37) was rechecked against the rule that beetroot must beat the comparison group. Webb 2008 and the 7-day Delgado Spicuzza 2024 trial became split. Jones 2019 and Burleigh 2019 became none (no difference between groups). Lee 2015, Nogueira Soares 2021, Morishima 2022, Alvares 2025 and Darvish 2024 are marked none because their abstracts only report a gain inside the beetroot group. The full papers could change that.",
+  "Blood Flow stays B because the pooled gain is clear. With 17 of 37 trials finding nothing, a second reader could argue for C.",
+  "Left out of the Blood Flow count: McLellan 2026 on three doses (no placebo, only a before-drink measurement), Volino-Souza 2023 and other mixes, Asgary 2016 (raw juice against cooked beets), Pavitt 2020 (no artery result in the abstract), and trials that measured skin or finger blood flow, or flow during exercise, instead of an artery scan (Rogerson 2022, Eglin 2017, Shepherd 2019, Litwin 2019, Alasmari 2024, Fejes 2024, Kim 2015). Of those seven, only Alasmari 2024 beat placebo.",
+  "Two of the Clifford soreness trials (26537365 and 27267689) used the same design and near-identical groups, so they may share participants. Xu 2026 counts them separately. The abstract of 27267689 gives no soreness result, so that one rests on the review.",
+  "Muscle Soreness: moderate by the standardized-effect rule, but some trials measured pressure pain instead of soreness ratings. Hemmatinafar 2023 beat placebo on ratings but not pressure pain, and Zhang 2026 the other way round, so both are split. In Daneshparvar 2025 soreness was lower than in a no-drink group but not than placebo, so it is none. Van Hoorebeke 2016 found no soreness difference but tested a betalain extract, so it isn't counted.",
   "Extra reps in real life (1 or 2 on a set of 10) is worked out from Lin 2026's 13% to 28%, which the authors call exploratory.",
   "Oxalate content of commercial beetroot shots: no measurement found.",
   "No direct studies found on beetroot with sildenafil, nitroglycerin or blood pressure medicine safety.",
