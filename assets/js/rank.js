@@ -1,19 +1,22 @@
-// "Where Do You Rank?" (/where-do-you-rank/): pick a test, enter a result, see the percentile, try a What If.
-// Scores are ranked by rank-engine.js, words and formats come from rank-tests.js, the curve from rank-chart.js.
+// "Where Do You Rank?" (/where-do-you-rank/): choose a test, enter a result in the sheet, see the percentile, try a What If.
+// Two screens (the tool's home and a result) share one picker; the entry form and the share picture are sheets over them.
+// Scores are ranked by rank-engine.js, words and formats come from rank-tests.js, the curve from rank-chart.js, the
+// pictures from rank-share.js.
 (function () {
   "use strict";
   var B = window.Bloom, E = window.BodymathRank, T = window.RankTests, Chart = window.RankChart;
   var $ = function (id) { return document.getElementById(id); };
   var calm = matchMedia("(prefers-reduced-motion: reduce)"), EASE = "cubic-bezier(.22, 1, .36, 1)";      // the site's own curve
-  var body = document.body, form = $("form"), picker = $("rk-picker"), entry = $("rk-entry"), results = $("results");
-  var HOME = { title: $("rk-title").textContent, icon: $("rk-icon").getAttribute("src") };
+  var body = document.body, form = $("form"), picker = $("rk-picker"), entry = $("rk-entry"), results = $("results"), hero = $("rk-hero"), root = document.documentElement;
 
   // ---------- what the visitor has told us ----------
   // Shared details stay put while they switch tests. A quantity keeps the text and unit it was typed in, so
   // flipping lb / kg and back never changes it.
   var A = { units: B.store("seg.units") === "metric" ? "metric" : "imperial", sex: "", height: null, by: {} };
-  var picked = { cat: "strength", by: { strength: "bench_press" } }, test = T.BY_ID.bench_press;
-  var shown = null;      // the result on screen: { test, among, ref, unit, score, estimated, now, what, axis }
+  var picked = "strength";                       // the category whose tests are on the buttons: browsing changes only that
+  var test = T.BY_ID.bench_press;                // the test the entry sheet is for
+  var done = {};                                 // this session's result for each test, with its own group and What If
+  var view = "home", shown = null;               // the result on screen: { test, among, ref, unit, score, estimated, now, what, axis }
   function mine() { return A.by[test.id] || (A.by[test.id] = { variant: test.variant ? test.variant.options[0][0] : "", value: null, reps: "", time: null }); }
 
   // ---------- reference data: one small file per test, fetched when a test is picked ----------
@@ -30,288 +33,234 @@
     return files[id].wait;
   }
 
-  // ---------- picker ----------
+  // ---------- the picker: the same tabs and buttons on the tool's home and above every result ----------
+  // The home's are roomy and none is picked. Above a result they are compact, the test on screen is marked, and one
+  // that has a result shows it under its name (rank.css does the sizes).
   var tabs = picker.querySelector(".rk-tabs"), grid = $("rk-tests");
   function drawPicker() {
     tabs.querySelectorAll(".rk-tab").forEach(function (b) {
-      var on = b.dataset.cat === picked.cat;
+      var on = b.dataset.cat === picked;
       b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1;
     });
     if (turn) return;                        // the last category's buttons are still fading: the new ones come next
-    grid.setAttribute("aria-labelledby", "rk-tab-" + picked.cat);
-    if (grid.dataset.cat !== picked.cat) {
-      grid.dataset.cat = picked.cat;
-      grid.innerHTML = '<div class="seg multi" role="group" aria-label="Test"></div>';
+    grid.setAttribute("aria-labelledby", "rk-tab-" + picked);
+    if (grid.dataset.cat !== picked) {
+      grid.dataset.cat = picked;
+      grid.innerHTML = '<div class="rk-grid"></div>';
       T.TESTS.forEach(function (t) {
-        if (t.cat !== picked.cat) return;
-        var b = document.createElement("button");
-        b.type = "button"; b.dataset.test = t.id;
-        b.innerHTML = "<span></span>"; b.firstChild.textContent = t.name.replace(/ Time$/, "");
-        if (/ Time$/.test(t.name)) b.setAttribute("aria-label", t.name);
-        setName(b.firstChild, t.name);
+        if (t.cat !== picked) return;
+        var b = el("button", "", "rk-test"); b.type = "button"; b.dataset.test = t.id; b.appendChild(el("span", t.name, "rk-tn"));
         grid.firstChild.appendChild(b);
       });
     }
-    grid.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.test === test.id ? "true" : "false"); });
-    setName($("rk-go"), test.cta);
-  }
-  function setName(el, text) {
-    el.textContent = "";
-    String(text).split(/(\w+-\w+)/).forEach(function (bit, n) {        // "push-ups" stays on one line
-      if (n % 2) { var w = document.createElement("span"); w.className = "rk-nw"; w.textContent = bit; el.appendChild(w); }
-      else if (bit) el.appendChild(document.createTextNode(bit));
+    grid.querySelectorAll(".rk-test").forEach(function (b) {
+      var s = done[b.dataset.test], text = s ? T.labelled(s.test, s.score, s.unit) : "", line = b.querySelector(".rk-ts");
+      if (text && !line) { b.appendChild(document.createTextNode(" ")); line = b.appendChild(el("span", "", "rk-ts")); }
+      if (line && line.textContent !== text) line.textContent = text;
+      if (view === "results" && shown && shown.test.id === b.dataset.test) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     });
   }
-  function pick(id) {
-    keep();
-    test = T.BY_ID[id]; picked.cat = test.cat; picked.by[test.cat] = id;
-    drawPicker();
-    load(id).catch(function () {});
-    new Image().src = test.icon;
-  }
+  function el(tag, text, cls) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
   var turn = 0;                    // a change of category under way: its buttons are fading out
-  function pickCategory(cat) {     // each tab remembers its last test, and starts on its first
-    if (cat === picked.cat) return;
+  function pickCategory(cat) {     // only the buttons change: a result on screen stays, with its own name on it
+    if (cat === picked) return;
     var move = !calm.matches && grid.animate, fade = function (from, to, ms, ease, fill) { return grid.firstChild.animate([{ opacity: from }, { opacity: to }], { duration: ms, easing: ease, fill: fill }); };
     if (move && !turn) {
       turn = setTimeout(arrive, 400);       // the fade says when it is done; this is only for a page too busy to run it
       fade(1, 0, 100, "ease-in", "forwards").finished.then(function () { if (turn) arrive(); }, function () {});
     }
-    picked.cat = cat;
-    pick(picked.by[cat] || T.TESTS.filter(function (t) { return t.cat === cat; })[0].id);      // the choice counts at once; only the picture follows
+    picked = cat; drawPicker();
     function arrive() { turnNow(); fade(0, 1, 200, "ease-out", "none"); }
   }
-  function turnNow() {             // the new category's buttons, in place of the last one's
+  function turnNow() {             // the new category's buttons, in place of the last one's (every category is two rows)
     if (!turn) return;
     clearTimeout(turn); turn = 0;
-    var was = grid.offsetHeight;
     grid.firstChild.getAnimations().forEach(function (a) { a.cancel(); });
     drawPicker();
-    // a category with fewer tests closes the gap instead of snapping shut (the clip leaves room for the buttons' lips)
-    var is = grid.offsetHeight, clip = "inset(0 -8px -6px)";
-    if (was && was !== is) grid.animate([{ height: was + "px", clipPath: clip }, { height: is + "px", clipPath: clip }], { duration: 260, easing: EASE });
+  }
+  // Left, Right, Home and End move along a strip of tabs.
+  function arrows(strip, choose) {
+    strip.addEventListener("keydown", function (e) {
+      var all = [].slice.call(strip.children), i = all.indexOf(document.activeElement), n = all.length, to = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+      if (to == null || i < 0) return;
+      e.preventDefault(); choose(all[to % n]); all[to % n].focus();
+    });
   }
   tabs.addEventListener("click", function (e) { var b = e.target.closest(".rk-tab"); if (b) pickCategory(b.dataset.cat); });
-  tabs.addEventListener("keydown", function (e) {
-    var cats = T.CATEGORIES.map(function (c) { return c[0]; }), i = cats.indexOf(picked.cat), n = cats.length;
-    var to = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
-    if (to == null) return;
-    e.preventDefault(); pickCategory(cats[to % n]); $("rk-tab-" + cats[to % n]).focus();
+  arrows(tabs, function (b) { pickCategory(b.dataset.cat); });
+  // One tap: a test with a result shows it, any other opens its form.
+  grid.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-test]"); if (!b || turn || leaving) return;
+    var id = b.dataset.test;
+    if (view === "results" && shown.test.id === id) return;      // it is the one on screen
+    ready(function () {
+      settle();
+      if (!done[id]) return ask(id);
+      push({ rk: "results", rkTest: id }); swap("results", done[id]);
+      say(T.BY_ID[id].name + ". " + T.phrase(done[id].test, done[id].now) + ".");
+    });
   });
-  grid.addEventListener("click", function (e) { var b = e.target.closest("button[data-test]"); if (b && !turn) pick(b.dataset.test); });
-  $("rk-go").addEventListener("click", function () { go("entry"); });
 
-  // ---------- the dropdown at the top of the later steps: every test, under their categories ----------
-  // A button and a list of its own, in the site's look, so opening it and changing test is one calm movement.
-  var SHUT = "inset(-12px -40px 100%)", OPEN = "inset(-12px -40px -52px)";      // it unrolls and rolls up: a see-through list would mix with the words under it
-  var pickBtn = $("rk-pick"), menu = $("rk-menu"), opts = [], spot = 0, typed = "", typedAt = 0;
-  function drawSwitch() {
-    if (!opts.length) {
-      T.CATEGORIES.forEach(function (c) {
-        var group = document.createElement("li"), list = document.createElement("ul"); group.className = "rk-group"; group.setAttribute("role", "group"); group.setAttribute("aria-labelledby", "rk-group-" + c[0]);
-        group.innerHTML = '<span id="rk-group-' + c[0] + '"></span>'; group.firstChild.textContent = c[1]; list.setAttribute("role", "none"); group.appendChild(list); menu.appendChild(group);
-        T.TESTS.forEach(function (t) {
-          if (t.cat !== c[0]) return;
-          var li = document.createElement("li"); li.id = "rk-to-" + t.id; li.dataset.to = t.id; li.textContent = t.name; li.setAttribute("role", "option");
-          list.appendChild(li); opts.push(li);
-        });
-      });
-    }
-    opts.forEach(function (li) { li.setAttribute("aria-selected", li.dataset.to === test.id ? "true" : "false"); });
-    pickBtn.firstChild.textContent = test.name; pickBtn.setAttribute("aria-label", "Switch test: " + test.name);
-  }
-  function point(i) {
-    var all = opts, n = all.length; spot = Math.max(0, Math.min(n - 1, i));
-    all.forEach(function (li, k) { li.classList.toggle("on", k === spot); });
-    menu.setAttribute("aria-activedescendant", all[spot].id);
-    var li = all[spot]; if (!spot) menu.scrollTop = 0; else if (li.offsetTop < menu.scrollTop) menu.scrollTop = li.offsetTop; else if (li.offsetTop + li.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = li.offsetTop + li.offsetHeight - menu.clientHeight;
-  }
-  // It opens on the current category with the current test in view. Wherever the list goes on, up or down, its edge cuts a
-  // row (or a heading) in half: phones hide the scroll bar, so that is what says there is more.
-  function fitMenu() {
-    var row = opts.filter(function (li) { return li.dataset.to === test.id; })[0], first = row.parentNode.firstChild, room = innerHeight - menu.getBoundingClientRect().top - 14;
-    if (room < 300) {              // a phone on its side: the page moves up to make room, and a double tap may not land on the row that slides under it
-      var by = Math.min(document.documentElement.scrollHeight - innerHeight - scrollY, pickBtn.getBoundingClientRect().top - 8);
-      if (by > 0) { room += by; hush(500); window.scrollBy({ top: by, behavior: calm.matches ? "auto" : "smooth" }); }
-    }
-    menu.style.maxHeight = Math.max(156, Math.min(530, room)) + "px";
-    var frame = menu.offsetHeight - menu.clientHeight, tall = menu.clientHeight, all = menu.scrollHeight, bottom = row.offsetTop + row.offsetHeight;
-    var mid = function (n) { return n.offsetTop + n.offsetHeight / 2; }, rows = opts.map(mid), heads = [].map.call(menu.querySelectorAll(".rk-group > span"), mid), cuts = rows.concat(heads).sort(function (a, b) { return a - b; });
-    var top = first === opts[0] ? 0 : mid(opts[opts.indexOf(first) - 1]);
-    top = Math.min(Math.max(top, bottom + 24 - tall), all - tall);
-    if (top > 0) top = cuts.filter(function (y) { return y >= top - 0.5; })[0];
-    var fits = function (y) { return y > bottom && y <= top + tall + 0.5; };
-    var end = all <= top + tall + 1 ? all : rows.filter(fits).pop() || heads.filter(fits).pop() || top + tall;
-    menu.style.maxHeight = end - top + frame + "px"; menu.scrollTop = top;
-  }
-  function openMenu() {
-    if (menuOpen() || leaving) return;
-    menu.getAnimations && menu.getAnimations().forEach(function (a) { a.cancel(); });
-    menu.hidden = false; pickBtn.setAttribute("aria-expanded", "true"); body.classList.add("rk-menu-open");
-    fitMenu(); point(opts.findIndex(function (li) { return li.dataset.to === test.id; }));
-    menu.focus({ preventScroll: true });
-    if (!calm.matches && menu.animate) menu.animate([{ clipPath: SHUT }, { clipPath: OPEN }], { duration: 240, easing: EASE });
-  }
-  function menuOpen() { return pickBtn.getAttribute("aria-expanded") === "true"; }
-  function closeMenu(refocus) {
-    if (!menuOpen()) return;
-    pickBtn.setAttribute("aria-expanded", "false");
-    if (refocus) pickBtn.focus({ preventScroll: true });
-    var gone = function () { if (!menuOpen()) { menu.hidden = true; body.classList.remove("rk-menu-open"); } };      // on top of the form until it is gone
-    if (calm.matches || !menu.animate) return gone();
-    menu.animate([{ clipPath: OPEN }, { clipPath: SHUT }], { duration: 130, easing: "ease-in", fill: "forwards" }).finished.then(gone, gone);
-  }
-  function choose(id) {
-    closeMenu(true);
-    if (!id || id === test.id) return;
-    settle();
-    var entering = view === "entry";
-    pick(id); drawSwitch();                        // the name answers the tap at once; the form follows
-    if (entering) { var d = (history.state || {}).rkDepth || 1; formAt[d] = id; history.replaceState({ rk: "entry", rkDepth: d, rkTest: id }, ""); swap("entry", null, true); }
-    else go("entry", null, true);
-  }
-  pickBtn.addEventListener("click", function () { if (menuOpen()) closeMenu(true); else openMenu(); });
-  pickBtn.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openMenu(); } });
-  menu.addEventListener("click", function (e) { var li = e.target.closest("[data-to]"); if (li) choose(li.dataset.to); });
-  menu.addEventListener("pointermove", function (e) { var li = e.pointerType === "mouse" && e.target.closest("[data-to]"); if (li) point(opts.indexOf(li)); });
-  menu.addEventListener("keydown", function (e) {
-    var to = { ArrowDown: spot + 1, ArrowUp: spot - 1, Home: 0, End: opts.length - 1 }[e.key];
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (to != null) { e.preventDefault(); point(to); }
-    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(opts[spot].dataset.to); }
-    else if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
-    else if (e.key === "Tab") closeMenu(true);
-    else if (e.key.length === 1) {                 // type the start of a name
-      typed = e.timeStamp - typedAt < 700 ? typed + e.key.toLowerCase() : e.key.toLowerCase(); typedAt = e.timeStamp;
-      var hit = opts.findIndex(function (li) { return li.textContent.toLowerCase().indexOf(typed) === 0; });
-      if (hit >= 0) point(hit);
-    }
+  // ---------- the browser's Back button ----------
+  // Every screen and every open sheet is a step: Back closes the sheet, or returns to the screen before.
+  // state: { rk: "home" or "results", rkTest: whose result, rkSheet: the sheet over it, rkFor: the test it asks about, rkDepth }
+  var leaving = false, dropping = 0, next = null;
+  function here() { return history.state || {}; }
+  function push(to) { to.rkDepth = (here().rkDepth || 0) + 1; history.pushState(to, ""); }
+  function over(name, id) { push({ rk: view, rkTest: view === "results" ? shown.test.id : "", rkSheet: name, rkFor: id || "" }); }
+  // A sheet closed on the page takes its own step back. That takes a moment, and whatever is asked for meanwhile waits for it.
+  function drop() { dropping = setTimeout(dropped, 800); history.back(); }
+  function dropped() { clearTimeout(dropping); dropping = 0; var f = next; next = null; if (f) f(); }
+  function ready(f) { if (dropping) next = f; else f(); }
+  window.addEventListener("popstate", function (e) {
+    if (dropping) { dropped(); return; }
+    var s = e.state || {}, r = s.rk === "results" && done[s.rkTest], quick = !leaving && (e.hasUAVisualTransition || matchMedia("(pointer: coarse)").matches);
+    // A swipe back on a phone has already slid the page across; playing ours as well would show the change twice.
+    leaving = false; settle();
+    if ($("rk-full").open) $("rk-full").close();
+    Object.keys(sheets).forEach(function (n) { if (n !== s.rkSheet && sheets[n].on) { if (n === "entry") undo(); sheets[n].shut(quick); } });
+    if (r ? view !== "results" || shown !== r : view !== "home") swap(r ? "results" : "home", r, null, quick);
+    if (s.rkSheet === "entry" && T.BY_ID[s.rkFor] && !sheets.entry.on) showEntry(s.rkFor, quick);      // Forward, into a form
   });
-  menu.addEventListener("focusout", function (e) { if (e.relatedTarget !== pickBtn) closeMenu(false); });
-  var widthWas = innerWidth;
-  window.addEventListener("resize", function () { if (innerWidth !== widthWas) { widthWas = innerWidth; closeMenu(false); } });      // a phone turned on its side
-  document.addEventListener("pointerdown", function (e) { if (menuOpen() && !e.target.closest("#rk-switch")) closeMenu(false); });
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";      // every screen starts at its top
+  var last = T.BY_ID[here().rkFor || here().rkTest];
+  if (last && here().rk) picked = last.cat;      // a reload: the tool's home, on the category they were in
+  history.replaceState({ rk: "home", rkDepth: 0 }, "");
+  $("rk-back").addEventListener("click", function () {
+    if (leaving) return;
+    ready(function () {
+      settle(); var d = here().rkDepth || 0;
+      if (!d) return swap("home");
+      leaving = true; setTimeout(function () { leaving = false; }, 1000); history.go(-d);      // a double tap must not go back twice
+    });
+  });
 
-  // ---------- views: picker > entry > results, each one a step the browser's Back button understands ----------
-  var view = "picker", sub = $("rk-sub"), back = null, leaving = false;
-  var formAt = [], kept = {}, visit = Date.now().toString(36) + "-", nth = 0;      // which test's form is at each step; every result still in the browser's history
+  // ---------- the sheets: they slide up over a blurred page, and down again ----------
+  var sheets = {};
+  function addSheet(name, box, left) {      // left: what else to do when the visitor closes it
+    var me = sheets[name] = { on: false, open: open, shut: shut }, going = 0, since = 0, top = box.querySelector(".rk-bottom-top");
+    function open(still) {
+      if (going) finish();
+      me.on = true; box.classList.toggle("rk-still", !!still || calm.matches); box.style.translate = "";
+      if (innerWidth === root.clientWidth) root.classList.add("rk-locked");      // the page behind stays put (a scroll bar that takes room would make it jump)
+      fitKeys(); box.showModal(); if (!still) { since = performance.now(); hush(500); }      // nor a second tap on what opened it press what is in it
+    }
+    var after = null;
+    function shut(still, then) {
+      if (!me.on) return;
+      me.on = false; after = then || null;
+      if (still || calm.matches || !box.matches(".rk-bottom")) return finish();
+      box.classList.add("rk-shutting"); going = setTimeout(finish, 240);
+    }
+    function finish() {
+      clearTimeout(going); going = 0; box.close(); box.classList.remove("rk-shutting", "rk-still"); box.style.translate = "";
+      root.classList.remove("rk-locked"); hush(350);      // a second tap on the close button must not press what was under it
+      var f = after; after = null; if (f) f();
+    }
+    function leave() { if (!me.on) return; if (left) left(); shut(); if (here().rkSheet === name) drop(); }
+    box.addEventListener("cancel", function (e) { if (e.target !== box) return; e.preventDefault(); leave(); });      // Escape
+    box.addEventListener("close", function () { if (me.on && !box.open) {      // not the end of the last time, arriving after it was opened again (Back, then Forward)
+      me.on = false; root.classList.remove("rk-locked"); if (left) left(); if (here().rkSheet === name) drop(); } });      // closed by the browser itself
+    box.addEventListener("click", function (e) { if (e.target === box && pressed || e.target.closest(".rk-x")) leave(); });
+    var pressed = false;      // a press that began inside the sheet (selecting a number) and ended outside is not a tap outside
+    box.addEventListener("pointerdown", function (e) { pressed = e.target === box && e.timeStamp - since > 500; });      // nor is the second half of a double tap, however late a busy phone gets to it
+    if (!top) return;
+    // pull it down by its top to close it
+    var from = null;
+    top.addEventListener("pointerdown", function (e) { if (!e.button && !e.target.closest("button")) { from = { y: e.clientY, t: e.timeStamp }; try { top.setPointerCapture(e.pointerId); } catch (x) {} } });
+    top.addEventListener("pointermove", function (e) { if (from) { from.by = Math.max(0, e.clientY - from.y); box.style.translate = "0 " + from.by + "px"; } });
+    function up(e) {
+      if (!from) return;
+      var by = from.by || 0, quick = by > 24 && by / Math.max(1, e.timeStamp - from.t) > 0.5; from = null;
+      if (e.type === "pointerup" && (by > 90 || quick)) return leave();
+      box.style.translate = ""; if (by && box.animate && !calm.matches) box.animate([{ translate: "0 " + by + "px" }, { translate: "0 0" }], { duration: 220, easing: EASE });
+    }
+    top.addEventListener("pointerup", up); top.addEventListener("pointercancel", up);
+  }
+  // With the keyboard up a sheet stands on top of it, no taller than what is left, so its button is always in reach.
+  var vv = window.visualViewport;
+  function fitKeys() {
+    var zoomed = vv && vv.scale > 1.01, tall = vv && !zoomed ? vv.height : innerHeight, keys = vv && !zoomed ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    root.style.setProperty("--rk-keys", keys.toFixed(1) + "px"); root.style.setProperty("--rk-tall", tall.toFixed(1) + "px");
+  }
+  if (vv) { vv.addEventListener("resize", fitKeys); vv.addEventListener("scroll", fitKeys); }
+  window.addEventListener("resize", fitKeys);
+  addSheet("entry", entry, undo); addSheet("share", $("rk-share-sheet")); addSheet("method", $("rk-sheet"));
+
+  // ---------- opening the form, and closing it without an answer ----------
+  var before = null;               // what they had told us when it opened
+  function ask(id, still) { over("entry", id); showEntry(id, still); }
+  function showEntry(id, still) {
+    test = T.BY_ID[id]; load(id).catch(function () {});
+    before = { units: A.units, sex: A.sex, height: A.height, mine: Object.assign({}, mine()) };
+    // A test with a result opens on the answers behind it, whatever has been told to another test since. Any other starts from what is known.
+    var from = done[id] && done[id].from;
+    if (from) { A.units = from.units; A.sex = from.sex; A.by[id] = Object.assign({}, from.entry); if (test.kind === "height" || test.kind === "ffmi") A.height = from.height; }
+    $("rk-icon").src = test.icon; $("sec-entry").textContent = test.name;
+    entry.querySelector(".bf-guide").open = false;
+    drawEntry(); sheets.entry.open(still); entry.querySelector(".rk-bottom-body").scrollTop = 0;
+  }
+  // Closed without "See where I rank": a result keeps the answers it came from. A test without one keeps what was typed so far.
+  function undo() {
+    stopWaiting();
+    if (!done[test.id]) return keep();
+    A.units = before.units; B.store("seg.units", A.units); A.sex = before.sex; A.height = before.height; A.by[test.id] = before.mine;
+  }
+
+  // ---------- from one screen to the next: one movement, used for all of them ----------
+  // What is leaving fades (130 ms), the page changes while nothing is showing, and what is arriving rises into place
+  // (340 ms). The wordmark stays where it is, and so does the picker from one result to the next.
   function draw(to) {
-    closeMenu(false);
     view = to; body.dataset.view = to;
-    if (waiting && (to !== "entry" || waiting !== test.id)) stopWaiting();
-    picker.hidden = to !== "picker"; entry.hidden = to !== "entry"; results.hidden = to !== "results";
-    $("rk-lede").hidden = to !== "picker"; sub.hidden = to !== "entry";
-    setName($("rk-title"), to === "picker" ? HOME.title : test.name);
-    $("rk-title").classList.toggle("rk-sr", to !== "picker"); $("rk-switch").hidden = to === "picker";      // the dropdown shows the name instead
-    if (to !== "picker") drawSwitch();
-    var src = to === "picker" ? HOME.icon : test.icon;
-    if ($("rk-icon").getAttribute("src") !== src) $("rk-icon").setAttribute("src", src);
-    if (to === "entry") { setName(sub.firstChild, test.hint); drawEntry(); }
-    if (to === "results") render();      // drawn once it has a width
-    if (to === "picker") drawPicker();
-    header(to !== "picker");
+    hero.hidden = to !== "home"; results.hidden = to !== "results";
+    if (to === "results") render(); else drawDemo();      // drawn once they have a width
+    drawPicker();
     if (window.bmSkyMeasure) window.bmSkyMeasure();
   }
-  // In the later steps the header's button goes back to the tests instead of home. It is a sibling of the site's own
-  // link, not the same element: sky.js and handoff.js act on clicks on that link.
-  function header(inside) {
-    var nav = document.querySelector(".site-header .nav"), link = nav && nav.querySelector("a.alltools");
-    if (!link) return;
-    if (!back) {
-      back = document.createElement("button");
-      back.type = "button"; back.className = "alltools rk-back";
-      back.innerHTML = link.innerHTML.replace("Back to all tools", "Back to all tests");
-      back.addEventListener("click", function () { if (leaving) return; settle(); var d = (history.state || {}).rkDepth || 0; if (d > 0) leave(d); else swap("picker"); });
-      nav.appendChild(back);
-    }
-    link.hidden = inside; back.hidden = !inside;
-  }
-  // Going back takes a moment, so a double tap must not go back twice, or land on the "all tools" link that takes
-  // the button's place.
-  function leave(steps) { leaving = true; setTimeout(function () { leaving = false; }, 1000); history.go(-steps); }
-  function go(to, after, stay) {      // stay: the dropdown keeps the focus
-    settle();
-    var d = ((history.state || {}).rkDepth || 0) + 1;
-    formAt[d] = to === "entry" ? test.id : "";
-    var state = { rk: to, rkDepth: d, rkTest: test.id };
-    if (to === "results") { state.rkShown = visit + (nth += 1); kept[state.rkShown] = shown; }
-    history.pushState(state, "");
-    swap(to, after, stay);
-  }
-
-  // ---------- from one step to the next: one movement, used for all of them ----------
-  // What is leaving fades (130 ms), the page changes while nothing is showing, and what is arriving rises into place
-  // (340 ms). Whatever both steps share stays where it is: the wordmark and the back button, and between the later steps
-  // the icon and the dropdown too. If their places differ by a few pixels they glide there. The words and the icon the new
-  // step needs are fetched first, so nothing pops in afterwards.
   var pending = null, instant = false;
   function settle() { if (pending) pending(); }          // something else is about to happen: finish the change now
-  // A second tap on the button that was here must not press what took its place. With the keyboard up, "See where I
-  // rank" sits right where "Vs gen pop" lands, so results opened on the wrong group (Tony, Dec 2026).
-  var hushT = 0;
+  // A second tap on the button that was here must not press what took its place.
+  var hushT = 0, hushTo = 0;
   function hush(ms) {
-    clearTimeout(hushT); body.classList.add("rk-hush");
+    var till = performance.now() + ms; if (till < hushTo) return;
+    hushTo = till; clearTimeout(hushT); body.classList.add("rk-hush");
     hushT = setTimeout(function () { body.classList.remove("rk-hush"); }, ms);
   }
-  function land(to) { hush(to === "results" ? 700 : 500); }
-  function swap(to, after, stay, quiet) {
+  function swap(to, s, after, quiet) {      // s: the result to show
     settle(); turnNow();
-    var head = document.querySelector(".site-header"), acct = document.querySelector(".bm-acct"), hero = document.querySelector("main > .hero"), foot = document.querySelector(".site-footer");
+    var same = view === to, head = document.querySelector(".site-header"), nav = document.querySelector(".site-header .nav"), acct = document.querySelector(".bm-acct"), foot = document.querySelector(".site-footer");
     var still = quiet || instant || calm.matches || !form.animate || document.hidden, seen = function (n) { return n && n.getBoundingClientRect().bottom > 24; };
-    var keepHero = seen(hero) && seen(head) && view !== "picker" && to !== "picker", held = [], fades = [], outs = [];
-    document.documentElement.classList.remove("nav-in");      // the page's own arrival animation has had its turn
+    var held = [], fades = same ? [results] : [nav, hero, picker, results, foot].filter(Boolean), outs = [];
+    root.classList.remove("nav-in");      // the page's own arrival animation has had its turn
+    if (s) { own(s); if (same && !still) pickCategory(s.test.cat); else picked = s.test.cat; }
     function change() {
+      if (s) fill(s);
       draw(to); window.scrollTo(0, 0);
-      if (stay) pickBtn.focus({ preventScroll: true }); else { var h = $("rk-title"); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      if (!same || !picker.contains(document.activeElement)) $(to === "home" ? "rk-title" : "rk-result-h").focus({ preventScroll: true });
     }
-    if (still) { body.classList.remove("rk-leaving"); change(); if (!quiet && !instant) land(to); if (after) after(0); return; }
-    [head, acct].forEach(function (n) { if (n) (seen(n) ? held : fades).push(n); });      // scrolled off the top, they fade in; the title then fades too, so it never slides across them
-    if (keepHero) { held.push(hero); if ($("rk-icon").getAttribute("src") !== test.icon) fades.push($("rk-icon")); } else fades.push(hero);
-    fades.push(sub, $("rk-lede"), form); if (foot) fades.push(foot);
+    if (still) { body.classList.remove("rk-leaving"); change(); if (!quiet && !instant) hush(700); if (after) after(0); return; }
+    [head, acct].concat(same ? [picker] : []).forEach(function (n) { if (n) (seen(same ? picker : n) ? held : fades).push(n); });      // scrolled off the top, they fade in; the header and the tests under it always go together
     held = held.map(function (n) { return { n: n, y: n.getBoundingClientRect().top }; });
-    var main = form.parentNode; main.inert = true; if (to === "results") { results.hidden = false; body.classList.add("rk-leaving"); }      // auth.js and analytics.js look for a result 40 ms after a submit
+    var main = form.parentNode; main.inert = true;
+    if (to === "results" && !same) { results.hidden = false; body.classList.add("rk-leaving"); }      // auth.js and analytics.js look for a result 40 ms after a submit
     fades.forEach(function (n) { if (n.offsetParent) outs.push(n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-in", fill: "forwards" })); });
     var timer = 0, finish = pending = function () {
       if (pending !== finish) return;
       pending = null; clearTimeout(timer); main.inert = false; body.classList.remove("rk-leaving");
-      change(); land(to);
+      change(); hush(700);
       outs.forEach(function (a) { a.cancel(); });
       fades.forEach(function (n) {
         if (!n.offsetParent) return;
         n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
-        if (n === form || n === sub || (n === hero && !keepHero)) n.animate([{ transform: "translateY(12px)" }, { transform: "none" }], { duration: 340, easing: EASE });
+        if (n === hero || n === picker || n === results) n.animate([{ transform: "translateY(12px)" }, { transform: "none" }], { duration: 340, easing: EASE });
       });
       held.forEach(function (k) { var by = k.y - k.n.getBoundingClientRect().top; if (Math.abs(by) > 0.4) k.n.animate([{ transform: "translateY(" + by + "px)" }, { transform: "none" }], { duration: 340, easing: EASE }); });
-      if (after) after(120);
+      if (after) after(170);
     };
-    var ready = false, faded = false, both = function () { if (ready && faded) finish(); };
-    // Wait for the fade itself, not for 130 ms to pass: a busy phone starts it late. Then a slow connection gets 420 ms more.
-    function gone() { if (faded) return; faded = true; clearTimeout(timer); if (pending === finish) { timer = setTimeout(finish, 420); both(); } }
-    timer = setTimeout(gone, 450);
-    Promise.all(outs.map(function (a) { return a.finished; })).then(gone, function () {});
-    var icon = new Image(); icon.src = test.icon;
-    Promise.all([to === "picker" ? 0 : load(test.id), icon.decode ? icon.decode() : 0]).catch(function () {}).then(function () { ready = true; both(); });
+    // Wait for the fade itself, not for 130 ms to pass: a busy phone starts it late.
+    timer = setTimeout(finish, 450);
+    Promise.all(outs.map(function (a) { return a.finished; })).then(finish, function () {});
   }
-  window.addEventListener("popstate", function (e) {
-    var s = e.state && e.state.rk || "picker", link = document.querySelector(".site-header a.alltools:not(.rk-back)");
-    if (leaving && link) { link.style.pointerEvents = "none"; setTimeout(function () { link.style.pointerEvents = ""; }, 500); }
-    // A swipe back on a phone has already slid the page across; playing ours as well would show the change twice.
-    var quiet = e.hasUAVisualTransition || (!leaving && matchMedia("(pointer: coarse)").matches);
-    leaving = false; settle();
-    if ($("rk-sheet").open) $("rk-sheet").close();
-    if (view === "entry") keep();
-    if (s === "results" && !kept[e.state.rkShown]) s = "picker";
-    if (s === "results") { if (kept[e.state.rkShown] !== shown) putOn(kept[e.state.rkShown]); test = shown.test; lead(shown); }      // not a change of theirs: a saved copy stays as they saved it
-    else if (s === "entry" && T.BY_ID[e.state.rkTest]) test = T.BY_ID[e.state.rkTest];
-    if (s !== "picker") { picked.cat = test.cat; picked.by[test.cat] = test.id; }
-    swap(s, null, false, quiet);
-  });
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";      // every step starts at its top
-  if (history.state && history.state.rk && history.state.rk !== "picker") {      // a reload in a later step: same test, first step
-    var last = T.BY_ID[history.state.rkTest];
-    if (last) { test = last; picked.cat = last.cat; picked.by[last.cat] = last.id; }
-  }
-  history.replaceState({ rk: "picker", rkDepth: 0, rkTest: test.id }, "");
 
   // ---------- entry ----------
   function seg(name) { return entry.querySelector('.seg[data-name="' + name + '"]'); }
@@ -337,10 +286,10 @@
     var on = {
       variant: !!test.variant, reps: lift, time: test.kind === "time",
       height: test.kind === "height" || work, bf: work, value: test.kind !== "time" && test.kind !== "height",
-      sex: true
+      sex: true, units: lift || work || test.kind === "length" || test.kind === "height"
     };
     entry.querySelectorAll("[data-field]").forEach(function (el) { el.hidden = !on[el.dataset.field]; });
-    $("sec-entry").textContent = lift ? "Your lift" : test.kind === "reps" ? "Your reps" : test.kind === "time" ? "Your time" : work ? "Your body" : "Your result";
+    entry.dataset.kind = test.kind;
     if (test.variant) {
       $("variant-l").textContent = test.variant.name;
       if (seg("variant").dataset.test !== test.id) {
@@ -350,10 +299,10 @@
       }
       press("variant", m.variant);
     }
-    $("reps").value = m.reps; $("reps").placeholder = "e.g. " + $("reps").dataset.egLb; press("sex", A.sex); press("units", A.units);
+    $("reps").value = m.reps; press("sex", A.sex); press("units", A.units);
 
     // the main number
-    setName($("value-l"), lift ? "Weight lifted" : work ? "Weight" : test.kind === "reps" ? "Reps in one set" : test.label || "");
+    $("value-l").textContent = (lift ? "Weight lifted" : work ? "Weight" : test.kind === "reps" ? "Reps in one set" : test.label || "");
     var st = $("value-st"), step = work ? [1, 1] : [T.stepOf(test, T.unitOf(test, "imperial")), T.stepOf(test, T.unitOf(test, "metric"))], her = A.sex === "f", eg = work ? her ? [140, 64] : [180, 82] : her && test.egF || test.eg || [0, 0];
     if (test.variant && m.variant === "both") eg = [eg[0] * 2, eg[1] * 2];
     st.dataset.stepLb = step[0]; st.dataset.stepKg = step[1];
@@ -364,12 +313,10 @@
     $("value-u").textContent = { lb: "lb", kg: "kg", "in": "in", cm: "cm", reps: "reps", bpm: "bpm", "ml/kg/min": "", "kg/m2": "" }[unit] || "";
     st.classList.toggle("rk-nounit", !$("value-u").textContent);
 
-    // one lb | kg (or in | cm) tab, beside whichever field needs it
-    var tab = seg("units"), length = test.kind === "length" || test.kind === "height", needs = lift || length || test.kind === "weight" || work;
-    tab.hidden = !needs;
-    var row = entry.querySelector('[data-field="' + (test.kind === "height" ? "height" : "value") + '"] .unit-row');
-    if (tab.parentNode !== row) row.appendChild(tab);      // moving it would drop keyboard focus
-    tab.children[0].textContent = length ? (test.kind === "height" ? "ft" : "in") : "lb"; tab.children[1].textContent = length ? "cm" : "kg";
+    // one switch for the units: lb | kg, in | cm, or both at once where the form asks for a weight and a height
+    var length = test.kind === "length", tall = test.kind === "height", tab = seg("units");
+    $("units-l").textContent = work ? "Units" : lift ? "Weight unit" : "Unit";
+    tab.children[0].textContent = work ? "lb, ft" : tall ? "ft" : length ? "in" : "lb"; tab.children[1].textContent = work ? "kg, cm" : tall || length ? "cm" : "kg";
 
     // height, time
     drawHeight(); if (work) drawFat();
@@ -409,18 +356,20 @@
     if (d) { e.preventDefault(); stepHeight(d); }
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); keepHeight(); }
   });
-  entry.querySelectorAll(".rk-hb").forEach(function (b) { holdable(b, function () { stepHeight(+b.dataset.dir); }); });
+  entry.querySelectorAll(".rk-hb").forEach(function (b) { holdable(b, function () { stepHeight(+b.dataset.dir); }, function () { var was = A.height; return function () { A.height = was; drawHeight(); }; }); });
   // A tap is one step, holding keeps going. A finger's first step waits for the tap or the hold: a scroll that starts on
-  // the button is neither, and must not set a height nobody chose. (`held`: the click after this press is already counted.)
-  function holdable(b, tick) {
-    var timer = 0, held = false;
+  // the button is neither, and must not set a height nobody chose. A busy phone can report the scroll after the hold has begun: then it is put back.
+  // (`held`: the click after this press is already counted. `keep` remembers the value and returns what restores it.)
+  function holdable(b, tick, keep) {
+    var timer = 0, held = false, undo = null, since = 0;
     function stop() { clearTimeout(timer); clearInterval(timer); timer = 0; }
     b.addEventListener("pointerdown", function (e) {
       if (e.button) return;
-      stop(); held = e.pointerType !== "touch"; if (held) tick();
+      stop(); undo = keep(); since = e.timeStamp; held = e.pointerType !== "touch"; if (held) tick();
       timer = setTimeout(function () { held = true; tick(); timer = setInterval(tick, 90); }, 420);
     });
     ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
+    b.addEventListener("pointercancel", function (e) { if (held && undo && e.timeStamp - since < 1000) undo(); held = false; undo = null; });
     b.addEventListener("click", function (e) { if (held && e.detail) { held = false; return; } tick(); });      // no detail: a key or assistive tech, which had no press to count
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
@@ -483,27 +432,12 @@
   }
   $("value").addEventListener("input", function () { if (test.kind === "ffmi") drawLean(); });
 
-  // How to do the test so the comparison is fair.
-  function drawHow() {
-    var f = files[test.id], how = $("rk-how");
-    how.textContent = ""; how.hidden = true;
-    if (!f || !f.doc) { var id = test.id; load(id).then(function () { if (test.id === id && view === "entry") { keep(); drawEntry(); } }, function () {}); return; }
-    var ref = null;
-    ref = T.pickGroup(test, f.refs, { sex: A.sex || "m", variant: mine().variant });
-    var p = f.doc.protocols.filter(function (x) { return x.protocol_id === ref.d.protocol_id; })[0];
-    if (!p) return;
-    how.textContent = howText(p); how.dataset.test = test.id;
-    how.hidden = !how.textContent || how.textContent === test.hint;      // already said under the title
-  }
-  function howText(p) {
-    if (test.kind === "lift" && +mine().reps > 1) return "Use a set taken close to failure. We\u2019ll estimate your 1-rep max from it.";
-    if (test.kind === "ffmi") return "";      // the slider and its examples say it all; "Data & method" has the rest
-    return p.user_instruction;
-  }
+  // The one thing to know before answering. "Data & method" has the rest.
+  function drawHow() { $("rk-how").textContent = test.hint; $("rk-how").dataset.test = test.id; }
 
   // Everything typed so far, kept before the form is redrawn or another test is picked.
   function keep() {
-    if (view !== "entry") return;
+    if (!entry.open) return;
     var m = mine(), unit = entryUnit();
     if (test.kind !== "time" && test.kind !== "height") m.value = changed(m.value, $("value").value, unit);
     if (test.kind === "time") m.time = { h: $("t-h").value, m: $("t-m").value, s: $("t-s").value };
@@ -513,14 +447,14 @@
 
   entry.addEventListener("click", function (e) {
     var b = e.target.closest(".seg button"); if (!b) return;
-    var name = b.closest(".seg").dataset.name, v = b.dataset.value;
+    var name = b.closest(".seg").dataset.name, v = b.dataset.value; if (!name) return;      // the pictures' own pair: its listener is above
     keep();
     if (name === "units") { A.units = v; B.store("seg.units", v); }
     else if (name === "sex") A.sex = v;
     else mine()[name] = v;
     drawEntry();
   });
-  $("reps").addEventListener("input", function () { mine().reps = $("reps").value; drawHow(); });      // the advice differs for a true max
+  $("reps").addEventListener("input", function () { mine().reps = $("reps").value; });
   // Time boxes: pasting or typing 24:30 into one box fills them all, and a full box moves on to the next.
   // `run`: the seconds carry straight on from the minutes, so the digits read as one number: 830 is 8:30, 9000 is 90:00.
   var run = false;
@@ -604,7 +538,7 @@
   }
 
   var edited = null;               // an FFMI changed on the results page, on its way back from signing in
-  function submitEntry() {         // -> true when there is a result to show
+  function submitEntry() {         // -> the result, or null when something has to be fixed first
     var refs = files[test.id].refs, m = mine(), was = edited;
     edited = null; keep();
     try {
@@ -614,13 +548,12 @@
       var among = wish && wish.test === test.id && wish.among !== test.crowd ? "" : test.crowd || "";
       var ref = T.pickGroup(test, refs, { sex: A.sex, variant: m.variant, among: among }), got = readEntry(ref);
       if (was && was.test === test.id) got = { score: was.score, unit: got.unit, estimated: false };
-      show(ref, got, among);
       wish = null;
-      return true;
+      return make(ref, got, among);
     } catch (e) {
       if (!(e instanceof T.Problem)) throw e;
       problem(e);
-      return false;
+      return null;
     }
   }
   function problem(e) {
@@ -632,13 +565,14 @@
     if (el.tagName === "INPUT" || id === "height") el.setAttribute("aria-invalid", "true");
     showError(el);
   }
-  // The message sits under the button. Like the Fiber form, focus stays where it is: jumping to the field would
-  // scroll the reason off a phone's screen. It is announced (role=alert) and tied to its field.
+  // The message sits by the button, which is always on screen, and the field scrolls into view above it. Focus stays where
+  // it is. It is announced (role=alert) and tied to its field.
+  var errorAt = 0;
   function showError(el) {
     var box = entry.querySelector(".form-error:not([hidden])"); if (!box) return;
-    box.id = "rk-error";
+    box.id = "rk-error"; box.classList.toggle("rk-again", performance.now() - errorAt < 60); errorAt = 0;      // a second press with something still to fix: the message is already open
     if (el) el.setAttribute("aria-describedby", ((el.getAttribute("aria-describedby") || "") + " rk-error").trim());
-    box.scrollIntoView({ block: "nearest" });
+    if (el) (el.closest(".field") || el).scrollIntoView({ block: "nearest" });
   }
   function clearError() {
     B.error(entry, "");
@@ -647,7 +581,7 @@
       var rest = n.getAttribute("aria-describedby").replace(/\s*\brk-error\b/, "").trim();
       if (rest) n.setAttribute("aria-describedby", rest); else n.removeAttribute("aria-describedby");
     });
-    var box = $("rk-error"); if (box) box.removeAttribute("id");
+    var box = $("rk-error"); if (box) { box.removeAttribute("id"); errorAt = performance.now(); }
   }
   entry.addEventListener("input", function (e) { if (e.target !== $("bf")) clearError(); });      // the slider: setFat
 
@@ -655,21 +589,28 @@
   function stopWaiting() { waiting = ""; $("rk-submit").removeAttribute("aria-busy"); $("rk-submit").textContent = "See where I rank"; }
   form.addEventListener("submit", function (e) {
     e.preventDefault(); settle();
-    if (view !== "entry") { e.stopImmediatePropagation(); return; }      // Enter on the What If slider submits the form too
+    if (!sheets.entry.on) { e.stopImmediatePropagation(); return; }      // Enter on the What If slider submits the form too
     var f = files[test.id];
     if (!f || !f.refs) {           // the numbers are still on their way: come back when they're here
       if (waiting === test.id) return;
       var id = waiting = test.id; $("rk-submit").setAttribute("aria-busy", "true"); $("rk-submit").textContent = "One second\u2026";
-      var done = function () { if (waiting !== id) return false; stopWaiting(); return view === "entry" && test.id === id; };
-      load(test.id).then(function () { if (done()) form.requestSubmit(); },
-        function () { if (done()) { B.error(entry, "The comparison data didn\u2019t load. Check your connection and try again."); showError(); } });
+      var still = function () { if (waiting !== id) return false; stopWaiting(); return sheets.entry.on && test.id === id; };
+      load(test.id).then(function () { if (still()) form.requestSubmit(); },
+        function () { if (still()) { B.error(entry, "The comparison data didn\u2019t load. Check your connection and try again."); showError(); } });
       return;
     }
-    if (submitEntry()) { go("results", reveal); instant = false; }
+    var s = submitEntry(); if (!s) return;
+    // The form's step in the browser's history becomes the result. A second go at the test on screen has its place there already.
+    var again = view === "results" && shown.test === s.test, mineNow = here();
+    done[s.test.id] = s;
+    if (again) drop(); else history.replaceState({ rk: "results", rkTest: s.test.id, rkDepth: mineNow.rkDepth || 1 }, "");
+    sheets.entry.shut(instant, function () { $("rk-result-h").focus({ preventScroll: true }); });
+    swap("results", s, reveal);
+    instant = false;
   });
 
   // ---------- results ----------
-  function show(ref, got, among) {
+  function make(ref, got, among) {
     var score = got.score, est = got.estimated;
     var s = { test: test, among: among, ref: ref, unit: got.unit, score: score, estimated: est };
     s.axis = T.axis(test, ref, got.unit, [score]);
@@ -678,17 +619,21 @@
     // the answers behind this result: the form may be changed again without being submitted
     s.from = { units: A.units, sex: A.sex, height: A.height || { text: String(heightNow()), unit: lengthUnit() }, entry: Object.assign({}, mine()) };
     s.now = T.rank(ref, score, got.unit);
-    putOn(s);
-    render();
+    return s;
   }
-  // Put a result on the page: a new one, or an earlier one the browser's Back button returns to. Each keeps its own save card.
-  function putOn(s) {
-    var t = s.test, card = results.querySelector(".bm-save");
+  // Put a result on the page: a new one, or an earlier one. Each keeps its own save card. The card changes hands at once
+  // (auth.js looks for it 40 ms after a submit); the words change when the last result has faded.
+  function own(s) {
+    var card = results.querySelector(".bm-save");
     clearTimeout(sayT); $("rk-live").textContent = "";
     if (card) { if (shown) shown.card = card; card.remove(); }
     if (s.card) results.querySelector(".rk-actions").insertAdjacentElement("afterend", s.card);
     shown = s;
-    setName($("rk-ask"), t.ask);
+  }
+  function fill(s) {
+    var t = s.test;
+    $("rk-result-h").textContent = t.name + ": your result";
+    $("rk-ask").textContent = t.ask;
     $("rk-what-u").textContent = T.suffix(t, s.unit, s.what);
     [$("rk-score"), $("rk-what")].forEach(function (el) { el.inputMode = s.unit === "s" || t.kind === "reps" || t.kind === "bpm" ? "numeric" : t.kind === "height" && s.unit === "in" ? "text" : "decimal"; });
     $("rk-score").value = T.show(t, s.score, s.unit); $("rk-what").value = T.show(t, s.what, s.unit);
@@ -703,8 +648,6 @@
     s.axis = T.axis(s.test, s.ref, s.unit, [s.score]); fitAxis(s); s.base = s.axis;
     s.now = T.rank(s.ref, s.score, s.unit);
   }
-  // Every result opens on the people who do it, an earlier one from the browser's history too (Tony, Dec 2026).
-  function lead(s) { var c = s.test.crowd || ""; if (s.among !== c) regroup(s, c); }
   function rankAmong(among) {
     var s = shown, curve = chart.clientWidth && !playing ? drawn : null, thumb = +range.value;
     if (s.among === among) return;
@@ -740,13 +683,13 @@
     el.style.setProperty("--n", Math.max(2, el.value.length));
     if (el !== $("rk-score")) return;
     el.style.setProperty("--len", el.value.length || 1);
-    var top = document.querySelector(".rk-top"), num = el.closest(".rk-num"), size = 50, room = $("rk-chart").clientWidth - 34;
+    var top = document.querySelector(".rk-top"), num = el.closest(".rk-num"), size = 36, room = $("rk-chart").clientWidth - 30;
     if (room <= 0) return;
     for (;; size -= 2) { top.style.setProperty("--size", size + "px"); if (size <= 24 || (num.offsetWidth + 16 + top.lastElementChild.offsetWidth <= room && parseFloat(getComputedStyle(el).fontSize) <= 72)) return; }      // 72: as tall as the field holds, for a phone set to very large text
   }
   // The line under the chart carries the result, so it is as big as it can be on one line.
   function fitCap() {
-    oneLine($("rk-cap"), 20); oneLine($("rk-then"), thenSize());
+    oneLine($("rk-cap"), 16.5); oneLine($("rk-then"), thenSize());
     var k = $("rk-stack-k"); k.style.fontSize = ""; oneLine(k, parseFloat(getComputedStyle(k).fontSize), 34);      // 34: the box's sides
   }
   // The What If line keeps one size while the slider moves and on both Who tabs: the one its longest wording needs.
@@ -763,7 +706,7 @@
         for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { longest.show = Math.max(longest.show, wide(T.round(v, 4))); longest.em = Math.max(longest.em, 0.4 * T.thenLine(t, ref, s.score, T.round(v, 4), s.unit).length); }
       });
     }
-    return Math.max(11, Math.min(20.5, Math.floor((room - 6) / longest.em * 2) / 2));
+    return Math.max(11, Math.min(17.5, Math.floor((room - 6) / longest.em * 2) / 2));
   }
   function oneLine(line, size, less) {
     var room = line.parentNode.clientWidth - (less || 0);
@@ -777,19 +720,26 @@
     b.textContent = T.thenLine(s.test, s.ref, s.score, what, s.unit); line.textContent = ""; line.appendChild(b);
   }
   function drawBest() { var b = T.best(shown.test, shown.now); $("rk-best-k").textContent = b.word; $("rk-pct").textContent = b.share; $("rk-pct").closest(".rk-best").style.visibility = ""; }
+  // Pale words, the share in YOU's own cyan.
+  function drawCap() {
+    var line = $("rk-cap"), bits = sharing(T.caption(shown.test, shown.now)); line.textContent = ""; line.classList.remove("is-note");
+    bits.forEach(function (bit, i) { line.appendChild(i === 1 ? el("b", bit) : document.createTextNode(bit)); });
+  }
+  function sharing(text) { var m = /[\d.]+%/.exec(text); return m ? [text.slice(0, m.index), m[0], text.slice(m.index + m[0].length)] : [text, "", ""]; }      // "Better than ", "78%", " of men who lift"
   // The words on their own, without touching the marks or the slider.
   function lines() {
     var s = shown;
-    drawBest(); $("rk-cap").textContent = T.caption(s.test, s.now); $("rk-cap").classList.remove("is-note"); drawThen(s.what); fitCap();
+    drawBest(); drawCap(); drawThen(s.what); fitCap();
   }
   function render() {
     stopReveal();
     var s = shown, t = s.test;
-    $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated, s.from.entry.variant); $("rk-score-u").textContent = T.besideScore(t, s.unit);
-    $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
-    $("rk-cap").textContent = T.caption(t, s.now); $("rk-cap").classList.remove("is-note"); drawBest();
+    var unit = t.kind === "ffmi" ? "" : T.suffix(t, s.unit, s.score);      // the label over it already says FFMI
+    $("rk-unit").textContent = T.cardLabel(t, s.estimated); $("rk-score-u").textContent = unit;
+    $("rk-score").setAttribute("aria-label", "My result: " + $("rk-unit").textContent + (unit ? ", " + unit : ""));
+    drawCap(); drawBest();
     drawThen(s.what);
-    drawWho(); drawStack(); fit($("rk-score")); fitCap(); $("rk-what").parentNode.style.setProperty("--most", longest.show); fit($("rk-what"));
+    drawPicker(); drawWho(); drawStack(); fit($("rk-score")); fitCap(); $("rk-what").parentNode.style.setProperty("--most", longest.show); fit($("rk-what"));
     // slider: runs the same way as the axis, so a faster time is to the right
     var r = $("rk-range"), f = span().at(s.what);
     r.min = 0; r.max = 1; r.value = f;
@@ -834,7 +784,7 @@
   }
   function model(withWhat) {
     var s = shown;
-    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, bright: T.beaten(s.test, s.now), what: withWhat ? s.what : null, whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
+    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, what: withWhat ? s.what : null, whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
   }
   var chart = $("rk-chart");
   var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
@@ -1113,11 +1063,10 @@
     if (by) { e.preventDefault(); by *= a.reversed ? -1 : 1; slideTo(Math.max(a.lo, Math.min(a.hi, ((by > 0 ? Math.floor(shown.what / st + 1e-6) : Math.ceil(shown.what / st - 1e-6)) + by) * st))); }
     else if (e.key === "Home" || e.key === "End") { e.preventDefault(); slideTo((e.key === "End") !== !!a.reversed ? a.hi : a.lo); }
   });
-  $("rk-change").addEventListener("click", function () { if (leaving) return; if (formAt[((history.state || {}).rkDepth || 0) - 1] === shown.test.id) leave(1); else go("entry"); });      // back to this test's form, or a new step if the one behind is another test's
+  $("rk-change").addEventListener("click", function () { if (!leaving) ready(function () { settle(); stopReveal(); ask(shown.test.id); }); });
 
   // ---------- Data & method ----------
   var sheet = $("rk-sheet"), sheetBody = sheet.querySelector(".rk-sheet-body");
-  function el(tag, text, cls) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
   function part(title, nodes) { var s = el("section"); s.appendChild(el("h3", title)); nodes.forEach(function (n) { if (n) s.appendChild(typeof n === "string" ? el("p", n) : n); }); sheetBody.appendChild(s); }
   function facts(rows) { var d = el("dl"); rows.forEach(function (r) { if (r[1]) { d.appendChild(el("dt", r[0])); d.appendChild(el("dd", r[1])); } }); return d; }
   function openMethod() {
@@ -1147,83 +1096,80 @@
       return box;
     }));
     sheetBody.appendChild(el("p", "For information only, not medical advice. Estimate version " + doc.version + ".", "rk-fine"));
-    sheet.showModal(); sheetBody.scrollTop = 0;
+    over("method"); sheets.method.open(); sheetBody.scrollTop = 0;
   }
-  $("rk-method").addEventListener("click", function () { $("rk-sheet-h").textContent = "Data & method"; openMethod(); });
-  sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest(".rk-x")) sheet.close(); });
+  $("rk-method").addEventListener("click", function () { if (!leaving) ready(openMethod); });
 
-  // ---------- share: an image of the real result (never the What If) ----------
-  function shareCanvas() {
-    var s = shown, W = 1080, H = 1350, c = document.createElement("canvas"), g = c.getContext("2d");
-    var font = function (px) { return px + 'px "VT323 Native", "VT323", monospace'; };
-    c.width = W; c.height = H;
-    g.fillStyle = "#e7ebf8"; g.fillRect(0, 0, W, H);
-    var seed = 7;                                             // the same quiet pixel sky every time
-    for (var i = 0; i < 90; i++) {
-      seed = seed * 16807 % 2147483647; var x = seed % W; seed = seed * 16807 % 2147483647; var y = seed % H, k = 4 + seed % 3 * 2;
-      g.fillStyle = ["#ffffff", "#c9c4ec", "#a9a3d6"][seed % 3]; g.globalAlpha = 0.75; g.fillRect(x, y, k, k);
-    }
-    g.globalAlpha = 1;
-    function text(t, x, y, px, color, align, shadow, gap) {
-      g.font = font(px); g.textAlign = align || "center"; if ("letterSpacing" in g) g.letterSpacing = (gap || 0) + "px";
-      if (shadow) { g.fillStyle = shadow; g.fillText(t, x + px * 0.06, y + px * 0.06); }
-      g.fillStyle = color; g.fillText(t, x, y);
-    }
-    function box(x, y, w, h, r, fill) { g.fillStyle = fill; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); g.fill(); }
-    g.font = font(92); var half = g.measureText("bodymath.io").width / 2;
-    text("bodymath", W / 2 - half, 146, 92, "#1d1b2e", "left", "#bcb2f6"); text(".io", W / 2 + half, 146, 92, "#6f7090", "right", "#bcb2f6");
-    text(s.test.name, W / 2, 284, 104, "#1d1b2e", "center", "#bcb2f6", 3);
-    var cx = 48, cy = 372, cw = W - 96, ch = 800;
-    box(cx, cy + 16, cw, ch, 42, "#8c80dc"); box(cx, cy, cw, ch, 42, "#1d1b2e");
-    text(T.unitLabel(s.test, s.unit, s.estimated, s.from.entry.variant).toUpperCase(), cx + 50, cy + 88, 50, "#d9d5ee", "left", "", 3);
-    var mine = T.show(s.test, s.score, s.unit);
-    text(mine, cx + 50, cy + 222, 156, "#ffffff", "left", "#8077c4");
-    if (T.besideScore(s.test, s.unit)) text(s.unit, cx + 50 + g.measureText(mine).width + 26, cy + 222, 78, "#d9d5ee", "left");
-    if ("letterSpacing" in g) g.letterSpacing = "0px";
-    var b = T.best(s.test, s.now), right = cx + cw - 50;
-    text(b.word.toUpperCase(), right + 3, cy + 88, 50, "#d9d5ee", "right", "", 3); text(b.share, right, cy + 222, 156, "#ffffff", "right", "#8077c4");
-    if ("letterSpacing" in g) g.letterSpacing = "0px";
-    var zoom = 2.75;
-    g.save(); g.translate(cx, cy + 248); g.scale(zoom, zoom); Chart.paint(g, Chart.plan(model(false), cw / zoom), font); g.restore();
-    var line = T.caption(s.test, s.now), size = 56;
-    if ("letterSpacing" in g) g.letterSpacing = "1.5px";
-    g.font = font(size); while (g.measureText(line).width > cw - 25.3 * zoom - 36 && size > 28) g.font = font(--size);      // always one line
-    text(line, cx + 25.3 * zoom, cy + 732, size, "#83e5f6", "left", "", 1.5);
-    line = T.SOURCE_LINE; size = 44;
-    if ("letterSpacing" in g) g.letterSpacing = "0px";
-    g.font = font(size); while (g.measureText(line).width > 610 && size > 28) g.font = font(--size);      // clear of the words on the right
-    text(line, cx + 10, 1290, size, "#4d5170", "left");
-    text("Where do you rank?", W - 58, 1290, 44, "#51428c", "right");
-    return c;
+  // ---------- share: a picture of the real result (never the What If), as a story or a sticker ----------
+  var kinds = document.querySelector(".rk-kinds"), prev = $("rk-prev"), kind = "story", shots = {};
+  function setKind(k) {
+    kind = k; kinds.dataset.kind = prev.dataset.kind = k; prev.setAttribute("aria-labelledby", "rk-kind-" + k);
+    kinds.querySelectorAll(".rk-tab").forEach(function (b) { var on = b.dataset.kind === k; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+    prev.querySelectorAll(".rk-shot").forEach(function (n) { n.inert = n.dataset.kind !== k; });
+    label($("rk-dl"), k === "story" ? "Save image" : "Save sticker"); label($("rk-send"), "Share");
+  }
+  var backT = {};
+  function label(b, text, after) {         // after: what it says again once they have read this
+    clearTimeout(backT[b.id]); b.lastElementChild.textContent = text;
+    if (after) { $("rk-share-live").textContent = text + "."; backT[b.id] = setTimeout(function () { label(b, after); }, 2200); }
+  }
+  kinds.addEventListener("click", function (e) { var b = e.target.closest(".rk-tab"); if (b) setKind(b.dataset.kind); });
+  arrows(kinds, function (b) { setKind(b.dataset.kind); });
+  function drawShots() {
+    var s = shown, b = T.best(s.test, s.now), m = model(false), words = shareText();
+    var d = { title: T.shareLabel(s.test, s.estimated), word: b.word, share: b.share, number: T.show(s.test, s.score, s.unit), unit: s.test.kind === "ffmi" ? "" : T.beside(s.test, s.unit, s.score), line: sharing(T.caption(s.test, s.now)), model: m };
+    ["story", "sticker"].forEach(function (k) {
+      if (shots[k]) URL.revokeObjectURL(shots[k].url);
+      var shot = shots[k] = { name: "bodymath-" + s.test.id.replace(/_/g, "-") + "-" + k + ".png" }, img = prev.querySelector('.rk-shot[data-kind="' + k + '"] img');
+      img.removeAttribute("src"); img.alt = words;
+      // the drawing itself is up at once, so the sheet never rises with an empty card; the picture made from it takes its place
+      var c = window.RankShare.draw(k, d), last = img.parentNode.querySelector("canvas"); if (last) last.remove();
+      c.setAttribute("aria-hidden", "true"); img.parentNode.insertBefore(c, img);
+      shot.take = function (blob) {
+        if (!blob || shot.blob || shots[k] !== shot) return;
+        shot.blob = blob; shot.url = URL.createObjectURL(blob); img.src = shot.url;
+        try { shot.file = new File([blob], shot.name, { type: "image/png" }); } catch (e) {}
+      };
+      shot.canvas = c; c.toBlob(shot.take, "image/png");
+    });
+  }
+  // The picture is made in the background, about a second on a slow phone. A tap before that makes it on the spot, because
+  // an iPhone only opens its share sheet straight from the tap.
+  function shotNow() {
+    var shot = shots[kind];
+    if (!shot.blob) try {
+      var bits = atob(shot.canvas.toDataURL("image/png").split(",")[1]), all = new Uint8Array(bits.length);
+      for (var i = 0; i < bits.length; i++) all[i] = bits.charCodeAt(i);
+      shot.take(new Blob([all], { type: "image/png" }));
+    } catch (e) {}
+    return shot.blob ? shot : null;
   }
   function shareText() { var s = shown; return "My " + called(s.test) + ": " + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " estimated 1RM" : " 1RM") : s.estimated ? " (estimated)" : "") + ". " + T.phrase(s.test, s.now) + "."; }
-  function shareImage() {
-    return new Promise(function (ok, no) { shareCanvas().toBlob(function (b) { if (b) ok(b); else no(new Error("no image")); }, "image/png"); });
-  }
-  var shareUrl = "";
-  function offerDownload(blob, name) {     // no share sheet here: show the picture with a Download button (or press and hold)
-    if (shareUrl) URL.revokeObjectURL(shareUrl);
-    shareUrl = URL.createObjectURL(blob);
-    $("rk-sheet-h").textContent = "Share result"; sheetBody.textContent = "";
-    var img = el("img", "", "rk-shot"), a = el("a", "Download image", "btn rk-dl");
-    img.src = shareUrl; img.alt = shareText(); a.href = shareUrl; a.download = name;
-    sheetBody.appendChild(img); sheetBody.appendChild(a);
-    sheetBody.appendChild(el("p", "On a phone, you can also press and hold the picture to save it.", "rk-fine"));
-    sheet.showModal(); a.focus();
-  }
   $("rk-share").addEventListener("click", function () {
-    var b = $("rk-share"), name = "bodymath-" + shown.test.id.replace(/_/g, "-") + ".png";
-    if (b.getAttribute("aria-busy")) return;
-    b.setAttribute("aria-busy", "true");
-    var free = function () { b.removeAttribute("aria-busy"); };
-    shareImage().then(function (blob) {
-      var file = null;
-      try { file = new File([blob], name, { type: "image/png" }); } catch (e) {}
-      if (!file || !navigator.canShare || !navigator.share || !navigator.canShare({ files: [file] })) { offerDownload(blob, name); return; }
-      return navigator.share({ files: [file], title: "Where Do You Rank?", text: shareText() + " bodymath.io/where-do-you-rank" })
-        .catch(function (e) { if (!e || e.name !== "AbortError") offerDownload(blob, name); });      // closing the share sheet is not an error
-    }).catch(function () { $("rk-live").textContent = "Couldn\u2019t make the image. Try again."; }).then(free);
+    if (leaving) return;
+    ready(function () { settle(); stopReveal(); setKind("story"); drawShots(); over("share"); sheets.share.open(); });
   });
+  function canSend(shot) { try { return !!(shot.file && navigator.share && navigator.canShare && navigator.canShare({ files: [shot.file] })); } catch (e) { return false; } }
+  // Only the picture goes, without words or a link: Instagram isn't offered for a picture with text beside it.
+  function send(shot, otherwise) { navigator.share({ files: [shot.file] }).catch(function (e) { if (!e || e.name !== "AbortError") otherwise(shot); }); }
+  function download(shot) {
+    var a = el("a"); a.href = shot.url; a.download = shot.name; $("rk-share-sheet").appendChild(a);      // inside the sheet, which analytics never looks into: the file is named after the test
+    a.click(); a.remove();
+    label($("rk-dl"), "Saved", kind === "story" ? "Save image" : "Save sticker");
+  }
+  // An iPhone files a download under Files, not Photos. Its own sheet has "Save Image", which is what they want.
+  var apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  $("rk-dl").addEventListener("click", function () { var shot = shotNow(); if (!shot) return label($("rk-dl"), "Didn\u2019t work", kind === "story" ? "Save image" : "Save sticker"); if (apple && canSend(shot)) send(shot, download); else download(shot); });
+  $("rk-send").addEventListener("click", function () {
+    var shot = shotNow(), b = $("rk-send"); if (!shot) return label(b, "Didn\u2019t work", "Share");
+    if (canSend(shot)) return send(shot, download);
+    // no share sheet on this computer: the picture goes on the clipboard, or is saved
+    if (!navigator.clipboard || !window.ClipboardItem) return download(shot);
+    navigator.clipboard.write([new ClipboardItem({ "image/png": shot.blob })]).then(function () { label(b, "Copied", "Share"); }, function () { download(shot); });
+  });
+  var full = $("rk-full");
+  $("rk-expand").addEventListener("click", function () { var shot = shotNow(); if (!shot) return; var img = full.querySelector("img"); img.src = shot.url; img.alt = shareText(); full.showModal(); });
+  full.addEventListener("click", function (e) { if (e.target.tagName !== "IMG") full.close(); });
 
   // ---------- save: the site's own save card and sign-in (auth.js) ----------
   // auth.js reads a calculation off the page by id. This page keeps its answers per test, so it hands them over itself.
@@ -1242,7 +1188,7 @@
     resume: function (i) {
       var q = function (t) { var p = String(t || "").split(" "); return p.length === 2 ? { text: p[0], unit: p[1] } : null; };
       if (!T.BY_ID[i.test]) return Promise.reject(new Error("no test"));
-      test = T.BY_ID[i.test]; picked.cat = test.cat; picked.by[test.cat] = test.id;
+      test = T.BY_ID[i.test];
       A.units = i.units === "metric" ? "metric" : "imperial"; A.sex = i.sex || "";
       if (i.height) A.height = q(i.height);
       var m = mine(), t = String(i.time || "").split(":");
@@ -1250,7 +1196,7 @@
       edited = test.kind === "ffmi" && !i.estimated && +i.score > 0 ? { test: test.id, score: +i.score } : null;
       wish = { test: i.test, among: i.among };
       if (t.length === 3) m.time = { h: t[0], m: t[1], s: t[2] };
-      return load(test.id).then(function () { instant = true; go("entry"); });      // auth.js submits it straight away
+      return load(test.id).then(function () { instant = true; ask(i.test, true); });      // auth.js submits it straight away
     }
   };
   var save = $("rk-save");
@@ -1281,7 +1227,7 @@
       return c.from("saved_results").select("calculator,inputs,calculated_at").order("calculated_at", { ascending: false }).limit(40);
     }).then(function (got) {
       settle();
-      if (view === "entry") keep();
+      if (entry.open) keep();
       var rows = !got.error && got.data || [];
       rows.forEach(function (r) {
         var i = r.inputs || {}, metric = i.units === "metric";
@@ -1291,15 +1237,38 @@
           else if (!metric && +i["height-ft"] > 0) A.height = { text: String(+i["height-ft"] * 12 + (+i["height-in"] || 0)), unit: "in" };
         }
       });
-      if (view === "entry") drawEntry();
+      if (entry.open) drawEntry();
     }).catch(function () {});
   }
   document.addEventListener("bm:auth-change", prefill);
   document.addEventListener("bm:auth-ready", prefill);
 
+  // ---------- the example on the tool's home ----------
+  // It draws itself the way a result does, once, when the tool opens. It is a picture, not a result: nothing else knows about it.
+  var demo = $("rk-demo"), demoPlan = null, demoRun = null;
+  function drawDemo() {
+    demoRun = null; if (!demo.clientWidth) return;
+    demo.innerHTML = Chart.landingSvg(demoPlan = Chart.landing(demo.clientWidth));
+  }
+  function playDemo(wait) {
+    if (calm.matches || !demoPlan) return;
+    var run = demoRun = {}, start = 0; Chart.frame(demo, demoPlan, 0);
+    requestAnimationFrame(function tick(at) {
+      if (run !== demoRun) return;
+      start = start || at; var ms = Math.max(0, at - start - wait);
+      if (ms >= Chart.LONG || calm.matches) return drawDemo();
+      Chart.frame(demo, demoPlan, ms); requestAnimationFrame(tick);
+    });
+    setTimeout(function () { if (run === demoRun) drawDemo(); }, wait + 3000);      // a hidden tab draws no frames
+  }
+  if (window.ResizeObserver) new ResizeObserver(function () { if (demo.clientWidth && demoPlan && demoPlan.width !== demo.clientWidth) drawDemo(); }).observe(demo);
+
   // ---------- start ----------
-  drawPicker();
+  drawPicker(); drawDemo();
+  // after the page has faded in, or as the card arrives from the home page
+  if (root.classList.contains("loading")) { if (!calm.matches) Chart.frame(demo, demoPlan, 0); document.addEventListener("bloom:shown", function () { playDemo(250); }, { once: true }); }
+  else playDemo(root.classList.contains("nav-in") ? 700 : 520);
   var idle = window.requestIdleCallback || function (f) { setTimeout(f, 400); };
-  idle(function () { load(test.id).catch(function () {}); });
-  document.querySelectorAll('.rk-sr, #rk-sub').forEach(function (n) { n.classList.add("ph-no-capture"); });
+  idle(function () { load("bench_press").catch(function () {}); T.TESTS.forEach(function (t) { new Image().src = t.icon; }); });
+  document.querySelectorAll('.rk-sr').forEach(function (n) { n.classList.add("ph-no-capture"); });
 })();

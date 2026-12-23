@@ -68,16 +68,17 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 ## Where Do You Rank?
 
 `/where-do-you-rank/` estimates how one result ranks against every adult of your sex on Earth. Pick one of 13 tests, enter a result, see
-how many people you beat on a bell curve, then try a What If. Built from Tony's two approved screens.
+how many people you beat on a bell curve, then try a What If. Built from Tony's approved mockups (home, entry sheet, result, share cards: 23 Dec 2026).
 
 | File | What it does |
 |---|---|
-| `where-do-you-rank/index.html` | The page: picker, entry, result (one at a time) and the Data & method / share sheet |
+| `where-do-you-rank/index.html` | The page: the tool's home, the result, and the sheets over them (entry, share, Data & method) |
 | `where-do-you-rank/data/*.json` | One file per test, generated. Never edit by hand |
 | `assets/js/rank-engine.js` | The scoring: a result in, the share of people below, level and above out (`window.BodymathRank`, or `require` in Node) |
 | `assets/js/rank-tests.js` | The 13 tests: which group each answer is compared with, units, limits, formats and all the wording |
-| `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share image |
-| `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank` |
+| `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share cards. Its colours are at the top (`C`, `LEFT`, `RIGHT`); the example on the home is `landing()` |
+| `assets/js/rank-share.js` | The two share cards: story 1080 × 1920, sticker 1080 × 1080 with see-through corners. Every position is in `LOOK` |
+| `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank`. The picker is section 1 of the CSS and `drawPicker()` |
 | `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
 | `tools/rank/world-params.json` | Every number the ranks come from, with its sources: change ranks here |
 | `tools/rank/world-model.mjs`, `tools/rank/build-data.mjs` | Add the world up from those numbers, and write the data files |
@@ -124,10 +125,17 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The form never asks who to compare with.** "How you stack up" under the result ranks the same score
   inside each age band (`stack()` in `rank-tests.js`). Never by body weight: a lift is ranked against all men or all women (Tony, Dec 2026).
   It repeats the "Vs lifters" and "Vs gen pop" tabs. They are one switch in two places, so the result and the table always agree.
-- **How to do a test is shown once the test is open**, never on the picker (Tony, Dec 2026).
+- **How to do a test is shown once its form is open**, never on the picker (Tony, Dec 2026).
 - **Tests taken out.** Overhead press, plank, grip strength, 10K and marathon went on 23 Dec 2026, to leave fewer choices (Tony). Their data, icons and
   inputs are in git history just before that. The form still supports what only they used: an hours box (`hours`) and two ways of measuring (`variant`).
-- **Switching tests.** On the form and the result the title is a dropdown of all 13 tests, grouped by category (`#rk-pick` and its list `#rk-menu`); the real `h1` stays for screen readers.
+- **Two screens, one picker** (Tony, 23 Dec 2026). The tool's home is an example card over the tests; a result has the same tabs and buttons above it, smaller. Which tests, their order and category: `TESTS` in `rank-tests.js`.
+  A tap on a test opens its form in a sheet (`#rk-entry`) over whichever screen they're on. On one with a result, it shows that result at once. Browsing the categories never changes the result on screen.
+- **Each test keeps its own result for the visit** (`done` in `rank.js`): the inputs, the comparison tab and the What If. It is page memory only, so a reload starts clean. The What If never changes the real score.
+  "Change my details" opens on the answers behind that result, even if another test was told something else since. Going to another test and back keeps the comparison and the What If; "See where I rank" always opens on lifters or runners, with the What If on YOU (Tony, Dec 2026).
+  Closing the form (X, Escape, a tap outside, a pull down, or Back) puts back what was there before.
+- **Browser Back** walks through results and closes sheets (`push()`, `over()`, `drop()`). "Back to all tests" goes back to the tool's home in one step, with every result kept.
+- **The card on the home is an example**, said so to screen readers: always "Top 11%", never saved or shared.
+- **Share** (`rank-share.js` draws, `rank.js` sends) opens a sheet with two pictures, Story (first) and Sticker. Only the picture is sent, because Instagram isn't offered for a picture with text. Without a share sheet, Share copies the picture. On an iPhone "Save image" opens the phone's own sheet, because a download goes to Files and not Photos.
 - **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell to each group, so walkers and lifters don't leave lumps.
   Where most people score zero (pull-ups, women's push-ups) the hill peaks at zero with a short foot below it, because the real
   shape is a wall. Percentiles never use the drawing. The scale runs until the bell is down on both sides, and on to `REACH`.
@@ -137,13 +145,13 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The chart's scale is not even all the way** (`axis()`): on an even scale a 785 lb bench would squash everyone else into a spike. The hill keeps
   about 70% of the width on an even scale, and past its foot the scale tightens smoothly to the record. `at()` and `value()` convert both ways, and the
   marks, the slider and the numbers under the chart all use them, so nothing is drawn where it isn't. `ticks()` only picks numbers that can't touch.
-- **The bright side of the curve is the side the words count** (`beaten()`): left for "better than", right for "smaller than" and "lower than".
+- **The curve is split at YOU** (Tony, 23 Dec 2026): cyan to its left, lavender to its right, on every test. The split stays on the real result when the slider moves.
 - **Nobody gets a rank for a height they didn't set** (Height and Muscle Mass). The bar starts at the average for the sex picked, in the placeholder grey, and only counts once it is moved or tapped (`keepHeight()` in `rank.js`). Pressing the button before that asks for it.
 - **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of women worldwide" on every test ("of women who lift" or "of men who run" on that tab:
   `whom()`), with no study's name, no asterisk and nothing above the graph (Tony, Dec 2026). It always names the sex, because a result is only ever ranked against the same one. The rest of who they are is in "Data & method" only.
   It is always one line: `fitCap()` sizes it to the card.
-- **One movement between steps** (`swap()` in `rank.js`): fade out, change, rise in, with the header and dropdown held still. The first screen is written out in the HTML because
-  the trip from the home page measures it before the scripts have run; a test compares it with what the script draws.
+- **One movement between screens** (`swap()` in `rank.js`): fade out, change, rise in. The wordmark is held still, and so is the picker from one result to the next. The home's tests are written out in the HTML because
+  the trip from the site's home page measures them before the scripts have run; a test compares them with what the script draws.
 - **The What If marker is moved, not redrawn** (`ghost()` in `rank-chart.js`): the diamond stands exactly where the slider is, its label straight above it, always on the side of YOU its number belongs on. Passing YOU, it fades out with the number it had there and in on the other side with the new one.
 - **The What If starts on YOU** (Tony, Dec 2026): the slider opens on their own result, and from the start a white dashed line comes off YOU's mark to a label with their own number.
   The diamond appears once the slider moves away. Editing the result takes an untouched What If along. The slider can always come back to the result, even a 253 between two steps (`snap()`).

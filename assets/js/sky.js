@@ -35,7 +35,7 @@
   // (0 on the home page, 1 on a calculator) worked out from each star's fixed place, so it can never add up.
   var GAIN = QUIET ? [0.085, 0.4, 0.86] : [.06, .13, .22], FOCUS = [.5, .24];
   var RISE = [5, 25, 68];
-  var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px") ? 1 : 0;
+  var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px, body.clean main.wrap > .rk-hero") ? 1 : 0;
   // 0 ms is a valid timeline timestamp on the first paint. Only null means idle.
   var depth = DEPTH_TO, dAnim = null, dArmed = null;
   function tick() { return document.timeline && document.timeline.currentTime != null ? document.timeline.currentTime : performance.now(); }   // the page's animation clock: the icon's lift runs on it too
@@ -414,7 +414,7 @@
   // The site's dark boxes (a calculator's main result, the TDEE daily target, the Habits panels) are windows onto
   // the same sky at night: each gets its own canvas, painted with the stars that sit behind it on screen right
   // now. So the stars keep their place while the box scrolls over them, exactly as the page sky does.
-  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .hb-game, .hb-device";
+  var PANE_SEL = ".goal-target, .results:not(:has(.goal-target)) .big.main, .rk-hero, .hb-game, .hb-device";
   var panes = [], scanDue = true, lastHoles = 0;
   function scan() {
     scanDue = false;
