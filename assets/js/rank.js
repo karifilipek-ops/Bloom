@@ -413,13 +413,13 @@
     $("bf").setAttribute("aria-valuetext", $("bf").value + "%" + (set ? "" : ", not set yet"));
     if (!set) f.querySelectorAll(".bf-card").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
   }
-  function setFat() { if (drawing || test.kind !== "ffmi") return; mine().fat = $("bf").value; drawOurs(); drawLean(); if (hold) hold.moved = true; else clearError(); }
-  $("bf").addEventListener("input", function (e) { setFat(); if (hold) e.stopImmediatePropagation(); });      // calc.js would take the note down
+  function setFat() { if (drawing || test.kind !== "ffmi") return; mine().fat = $("bf").value; drawOurs(); drawLean(); if (hold) hold.moved = true; if (!hold || !hold.wait) clearError(); }
+  $("bf").addEventListener("input", function (e) { setFat(); if (hold && hold.wait) e.stopImmediatePropagation(); });      // calc.js would take the note down
   // A tap on it where it stands, or on its label, says "yes, that's me". A scroll that starts on it moves it in passing:
   // it goes back to where it was, and so a note about it stays until the finger lifts.
   var hold = null;
   function thatsMe() { if (!mine().fat) { setFat(); drawFat(); } }      // drawFat: the matching picture is picked too
-  $("bf").addEventListener("pointerdown", function (e) { hold = e.button ? null : { fat: mine().fat }; });
+  $("bf").addEventListener("pointerdown", function (e) { hold = e.button ? null : { fat: mine().fat, wait: e.pointerType !== "mouse" }; });      // a mouse can't be scrolling
   $("bf").addEventListener("pointercancel", function () { if (hold && test.kind === "ffmi") { mine().fat = hold.fat; drawFat(); } hold = null; });
   document.addEventListener("pointerup", function (e) {      // only a press that began on it counts, wherever it ends
     var p = hold; hold = null;
