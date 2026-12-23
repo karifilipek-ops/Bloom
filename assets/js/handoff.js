@@ -204,17 +204,18 @@
   }
   function calcParts(h, iconName) {
     // The first panel on screen: "Where Do You Rank?" shows one step at a time, so its first section can be hidden.
-    var sec = [].filter.call(document.querySelectorAll("body.clean main.wrap > form.calc.split > section.calc-sec"), function (s) { return s.offsetParent; })[0];
+    // On its result step there is no such panel at all: its cards ride in one invisible surface instead (sec.id "results").
+    var sec = [].filter.call(document.querySelectorAll("body.clean main.wrap > form.calc.split > .calc-sec"), function (s) { return s.offsetParent; })[0];
     if (!sec || !h) return false;
     nm(h, iconName);
     nm(sec, "bm-surface");
     [].forEach.call(sec.children, function (c, i) { nm(c, "bm-f" + i); });
-    nm(document.querySelector("body.clean main.wrap > .hero.sm > h1"), "bm-title");
+    nm(document.querySelector("body.clean main.wrap > .hero.sm > .rk-switch:not([hidden])") || document.querySelector("body.clean main.wrap > .hero.sm > h1"), "bm-title");
     nm(document.querySelector("body.clean main.wrap > .lede"), "bm-lede");
     nm(document.querySelector("body.clean main.wrap > .lede-sub"), "bm-lede2");
     nm(document.querySelector(".site-header .brand-mark"), "brand");
     nm(document.querySelector(".site-header .nav"), "navtab");
-    return true;
+    return sec.id === "results" ? "bare" : true;
   }
   function sriParts(h) {
     var sf = document.querySelector("main[data-sri-page] .sri-surface");
@@ -263,8 +264,8 @@
       r = h.getBoundingClientRect();
       var ht = null; try { ht = JSON.parse(store.get("bmHomeTrip") || "null"); } catch (err) {}
       var here = norm(location.pathname), okTrip = ht && ht.path === here && Date.now() - ht.t < 6 * 3600 * 1000;
-      var a = calcParts(h, "bm-hicon") ? 1 : 0;
-      store.set(KEY, JSON.stringify({ dir: "back", path: here, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a,
+      var a = calcParts(h, "bm-hicon");
+      store.set(KEY, JSON.stringify({ dir: "back", path: here, k: a === "bare" ? "bare" : undefined, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a ? 1 : 0,
         filter: okTrip ? ht.filter : null, y: okTrip ? ht.y : null }));
     } else if (!h && (h = sriHead()) && (to === null || to === "/") && seen(h)) {
       r = h.getBoundingClientRect();
@@ -425,10 +426,10 @@
       try { var a = root.animate(frames, { pseudoElement: GP(n), duration: M.duration, easing: "linear", fill: "both" }); a.startTime = t0; } catch (e) {}
     }
     // the surface: one rounded shell (its fill and edge are drawn by day.css on the transition layer itself)
-    var sri = back ? st.k === "sri" : !!sriHead();
+    var sri = back ? !!st.k : !!sriHead();
     play("bm-surface", function (r) { var k = { transform: tr(r.panel.left, r.panel.top), width: px(r.panel.width), height: px(r.panel.height),
       borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" };
-      // the Supplement Research Index has no card at rest: its end of the surface melts into the sky (t: 0 home, 1 there)
+      // the Supplement Research Index and a "Where Do You Rank?" result have no card at rest: its end of the surface melts into the sky (t: 0 home, 1 there)
       if (sri) k.opacity = String(1 - M.smooth(((back ? 1 - r.offset : r.offset) - .7) / .28));
       return k; });
     // The two native text sizes differ by fractions of a glyph. Blend only through
@@ -478,7 +479,8 @@
         var k = { transform: tr(x, y), opacity: String(home_ ? r.grid : r.fields) };
         if (clip) {
           var top = Math.max(0, r.panel.top - y), bot = Math.max(0, y + R.height - (r.panel.top + r.panel.height));
-          k.clipPath = "polygon(-40px " + px(top) + ", calc(100% + 40px) " + px(top) + ", calc(100% + 40px) calc(100% - " + px(bot) + "), -40px calc(100% - " + px(bot) + "))";
+          var lt = Math.max(-40, r.panel.left - x), rt = Math.max(-40, x + R.width - r.panel.left - r.panel.width);      // on a wide screen the panel is still widening: nothing sticks out of its sides
+          k.clipPath = "polygon(" + px(lt) + " " + px(top) + ", calc(100% - " + px(rt) + ") " + px(top) + ", calc(100% - " + px(rt) + ") calc(100% - " + px(bot) + "), " + px(lt) + " calc(100% - " + px(bot) + "))";
         }
         return k;
       });
@@ -533,14 +535,15 @@
       if (vt && st) {
         try {
           if (TRIP === "in") {
-            if (h && h.complete && h.naturalWidth && seen(h) && calcParts(h, "bm-hicon")) el = h;
+            if (h && seen(h) && calcParts(h, "bm-hicon")) el = h;      // (its picture can still be loading: its box is sized in the HTML, and the home page is already cut into pieces)
             else if (!h && (h = sriHead()) && seen(h) && sriParts(h)) el = h;
           }
           else {
             applyFilter(st.filter);
             if (st.y != null && navType() !== "traverse") window.scrollTo(0, st.y);   // via the logo or "All calculators": back where you were
-            var tl = tileFor(st.path);
-            if (tl && seen(tl.querySelector("img.ic") || tl) && homeParts()) el = tl;   // its icon comes back with the grid
+            // Its icon comes back with the grid. The tile itself can be below the screen (a tool opened from a shared link): the
+            // page being left is already cut into pieces, so the trip has to run either way or the two pages smear together.
+            if (homeParts()) el = tileFor(st.path) || home();
           }
         } catch (err) { el = null; }
       }

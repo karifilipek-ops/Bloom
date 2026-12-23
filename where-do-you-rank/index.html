@@ -39,19 +39,28 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm ph-no-capture">
-      <img class="px" id="rk-icon" src="/assets/icons/where-do-you-rank.svg" alt="" height="64">
+      <img class="px" id="rk-icon" src="/assets/icons/where-do-you-rank.svg" alt="" width="64" height="64">
       <h1 id="rk-title">Where Do You Rank?</h1>
-      <div class="rk-switch" id="rk-switch" hidden><select id="rk-pick" aria-label="Switch test"></select></div>
+      <div class="rk-switch" id="rk-switch" hidden><button type="button" id="rk-pick" aria-haspopup="listbox" aria-expanded="false" aria-controls="rk-menu"><span></span></button><ul id="rk-menu" role="listbox" aria-label="Switch test" tabindex="-1" hidden></ul></div>
     </header>
     <p class="lede" id="rk-lede">Find out how many people you beat.</p>
     <p class="lede rk-sub results ph-no-capture" id="rk-sub" hidden><span></span></p>
     <form class="calc split" id="form" novalidate>
-      <!-- 1. Pick a test (the tabs and buttons come from rank-tests.js) -->
+      <!-- 1. Pick a test. Written out here, exactly as rank.js draws it: the trip from the home page measures this panel before the scripts have run (tests/page-trips.browser.js) -->
       <section class="calc-sec" id="rk-picker" aria-labelledby="sec-pick">
         <h2 id="sec-pick">Choose a test</h2>
-        <div class="rk-tabs" role="tablist" aria-label="Test category"></div>
-        <div class="rk-tests" id="rk-tests" role="tabpanel"></div>
-        <p class="rk-hint" id="rk-hint" aria-live="polite"><span></span></p>
+        <div class="rk-tabs" role="tablist" aria-label="Test category"><button type="button" class="rk-tab" id="rk-tab-strength" data-cat="strength" role="tab" aria-controls="rk-tests" aria-selected="true" tabindex="0">Strength</button><button type="button" class="rk-tab" id="rk-tab-cardio" data-cat="cardio" role="tab" aria-controls="rk-tests" aria-selected="false" tabindex="-1">Cardio</button><button type="button" class="rk-tab" id="rk-tab-body" data-cat="body" role="tab" aria-controls="rk-tests" aria-selected="false" tabindex="-1">Physique</button></div>
+        <div class="rk-tests" id="rk-tests" role="tabpanel" aria-labelledby="rk-tab-strength" data-cat="strength"><div class="seg multi" role="group" aria-label="Test">
+          <button type="button" data-test="bench_press" aria-pressed="true"><span>Bench Press</span></button>
+          <button type="button" data-test="squat" aria-pressed="false"><span>Squat</span></button>
+          <button type="button" data-test="deadlift" aria-pressed="false"><span>Deadlift</span></button>
+          <button type="button" data-test="overhead_press" aria-pressed="false"><span>Overhead Press</span></button>
+          <button type="button" data-test="push_ups" aria-pressed="false"><span><span class="rk-nw">Push-Ups</span></span></button>
+          <button type="button" data-test="pull_ups" aria-pressed="false"><span><span class="rk-nw">Pull-Ups</span></span></button>
+          <button type="button" data-test="plank" aria-pressed="false"><span>Plank</span></button>
+          <button type="button" data-test="grip_strength" aria-pressed="false"><span>Grip Strength</span></button>
+        </div></div>
+        <p class="rk-hint" id="rk-hint" aria-live="polite"><span>Use any weight for up to 12 reps. No need to test your max.</span></p>
         <div class="actions"><button class="btn" type="button" id="rk-go">Enter my lift</button></div>
       </section>
 

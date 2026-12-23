@@ -38,7 +38,7 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
-      <img class="px" src="/assets/icons/vo2.svg" alt="" height="64">
+      <img class="px" src="/assets/icons/vo2.svg" alt="" width="64" height="64">
       <h1>VO2-Max Calculator</h1>
     </header>
     <p class="lede">Estimate how good your body is at using oxygen when things get uncomfortable.</p>
@@ -57,7 +57,8 @@
         </div>
       </div>
 
-      <div class="test-info" id="test-info"></div>
+      <!-- the first test, as the script below draws it: the trip from the home page measures this panel before the script has run -->
+      <div class="test-info" id="test-info"><p class="t-name">Resting Heart Rate Test</p><p>The quickest estimate: it only needs your resting pulse. It's the least accurate of the six, tends to flatter older or less active people, and works best for young, fit people.</p><details><summary>How to do the test</summary><ol><li>Sit or lie down and relax for 5 minutes.</li><li>Find your pulse on your wrist or neck.</li><li>Count the beats for 15 seconds and enter that number.</li></ol></details></div>
       </section>
 
       <section class="calc-sec" aria-labelledby="sec-2">

@@ -83,6 +83,7 @@ how many people you beat on a bell curve, then try a What If. Built from Tony's 
 | `tools/rank/world-model.mjs`, `tools/rank/build-data.mjs` | Add the world up from those numbers, and write the data files |
 | `tools/rank/make-golden.py` | The same sums written a second time in Python, as a check on the first |
 | `tests/rank-engine.test.js`, `tests/rank-tests.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), and every group, limit and format |
+| `tests/page-trips.browser.js` | Home into every tool and back, piece by piece, with slow scripts too. `tools/motion/film.js` makes frame sheets of the same movements |
 | `tests/where-do-you-rank.browser.js` | The whole visit in a browser, with a fake Supabase: `node tests/where-do-you-rank.browser.js` |
 
 Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitemap.xml`, `tools/spacing-check.js`,
@@ -120,13 +121,16 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
 - **The form never asks who to compare with.** "How you stack up" under the result ranks the same score
   inside each age band and, for the lifts, each weight class (`stack()` in `rank-tests.js`), with the classes written as body weights in the visitor's unit.
-- **Switching tests.** On the form and the result the title is a dropdown of the tests in that category (`#rk-pick`); the real `h1` stays for screen readers.
+- **Switching tests.** On the form and the result the title is a dropdown of the tests in that category (`#rk-pick` and its list `#rk-menu`); the real `h1` stays for screen readers.
 - **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell to each group, so walkers and lifters don't leave lumps.
   Where most people score zero (pull-ups, women's push-ups) the hill peaks at zero with a short foot below it, because the real
   shape is a wall. Percentiles never use the drawing. The scale always runs until the bell is down on both sides.
 - **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of people" on every test ("of lifters" or "of runners" on the second tab), with
   no group name, no asterisk and nothing above the graph (Tony, Dec 2026). Who the people are is in "Data & method" only.
   It is always one line: `fitCap()` sizes it to the card.
+- **One movement between steps** (`swap()` in `rank.js`): fade out, change, rise in, with the header and dropdown held still. The first screen is written out in the HTML because
+  the trip from the home page measures it before the scripts have run; a test compares it with what the script draws.
+- **The What If marker is moved, not redrawn** (`ghost()` in `rank-chart.js`): the diamond stands exactly where the slider is, its label straight above it, and the label slides across once the diamond has passed YOU.
 - **The What If shows what changes** (`change()` in `rank-tests.js`): the difference, then the rank before and after ("2:40 faster · Top 9% → Top 4%"),
   or "Lowest 0.7% → 3%" at the bottom, or percentiles in between. It keeps going past the caption's 99% ("Top 0.07% → 0.03%")
   so strong lifters still see a change, and stops at 0.01%. Height, pulse, waist and arm say "Tallest" or "Lowest", never "Top".

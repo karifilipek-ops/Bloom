@@ -4,6 +4,7 @@
   "use strict";
   var B = window.Bloom, E = window.BodymathRank, T = window.RankTests, Chart = window.RankChart;
   var $ = function (id) { return document.getElementById(id); };
+  var calm = matchMedia("(prefers-reduced-motion: reduce)"), EASE = "cubic-bezier(.22, 1, .36, 1)";      // the site's own curve
   var body = document.body, form = $("form"), picker = $("rk-picker"), entry = $("rk-entry"), results = $("results");
   var HOME = { title: $("rk-title").textContent, icon: $("rk-icon").getAttribute("src") };
 
@@ -31,12 +32,6 @@
 
   // ---------- picker ----------
   var tabs = picker.querySelector(".rk-tabs"), grid = $("rk-tests");
-  T.CATEGORIES.forEach(function (c) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "rk-tab"; b.id = "rk-tab-" + c[0]; b.dataset.cat = c[0]; b.textContent = c[1];
-    b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "rk-tests");
-    tabs.appendChild(b);
-  });
   function drawPicker() {
     tabs.querySelectorAll(".rk-tab").forEach(function (b) {
       var on = b.dataset.cat === picked.cat;
@@ -79,8 +74,15 @@
     new Image().src = test.icon;
   }
   function pickCategory(cat) {     // each tab remembers its last test, and starts on its first
+    if (cat === picked.cat) return;
+    var was = grid.offsetHeight;
     picked.cat = cat;
     pick(picked.by[cat] || T.TESTS.filter(function (t) { return t.cat === cat; })[0].id);
+    if (calm.matches || !grid.animate) return;
+    // a category with fewer tests closes the gap instead of snapping shut (the clip leaves room for the buttons' lips)
+    var is = grid.offsetHeight, clip = "inset(0 -8px -6px)";
+    grid.firstChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+    if (was !== is) grid.animate([{ height: was + "px", clipPath: clip }, { height: is + "px", clipPath: clip }], { duration: 260, easing: EASE });
   }
   tabs.addEventListener("click", function (e) { var b = e.target.closest(".rk-tab"); if (b) pickCategory(b.dataset.cat); });
   tabs.addEventListener("keydown", function (e) {
@@ -93,33 +95,79 @@
   $("rk-go").addEventListener("click", function () { go("entry"); });
 
   // ---------- the dropdown at the top of the later steps: any test in the same category ----------
-  var pickList = $("rk-pick");
+  // A button and a list of its own, in the site's look, so opening it and changing test is one calm movement.
+  var SHUT = "inset(-12px -40px 100%)", OPEN = "inset(-12px -40px -52px)";      // it unrolls and rolls up: a see-through list would mix with the words under it
+  var pickBtn = $("rk-pick"), menu = $("rk-menu"), spot = 0, typed = "", typedAt = 0;
+  function plainName(t) { return t.name.replace("\u2082", "2"); }      // the pixel font has no small 2
   function drawSwitch() {
-    if (pickList.dataset.cat !== test.cat) {
-      pickList.dataset.cat = test.cat; pickList.textContent = "";
-      T.TESTS.forEach(function (t) { if (t.cat === test.cat) pickList.appendChild(new Option(t.name.replace("\u2082", "2"), t.id)); });      // the pixel font has no small 2
+    if (menu.dataset.cat !== test.cat) {
+      menu.dataset.cat = test.cat; menu.textContent = "";
+      T.TESTS.forEach(function (t) {
+        if (t.cat !== test.cat) return;
+        var li = document.createElement("li"); li.id = "rk-to-" + t.id; li.dataset.to = t.id; li.textContent = plainName(t); li.setAttribute("role", "option");
+        menu.appendChild(li);
+      });
     }
-    pickList.value = test.id;
+    [].forEach.call(menu.children, function (li) { li.setAttribute("aria-selected", li.dataset.to === test.id ? "true" : "false"); });
+    pickBtn.firstChild.textContent = plainName(test); pickBtn.setAttribute("aria-label", "Switch test: " + plainName(test));
   }
-  pickList.addEventListener("change", function () {
-    if (leaving) { drawSwitch(); return; }
+  function point(i) {
+    var all = menu.children, n = all.length; spot = Math.max(0, Math.min(n - 1, i));
+    [].forEach.call(all, function (li, k) { li.classList.toggle("on", k === spot); });
+    menu.setAttribute("aria-activedescendant", all[spot].id);
+    var li = all[spot]; if (li.offsetTop < menu.scrollTop) menu.scrollTop = li.offsetTop; else if (li.offsetTop + li.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = li.offsetTop + li.offsetHeight - menu.clientHeight;
+  }
+  function openMenu() {
+    if (menuOpen() || leaving) return;
+    menu.getAnimations && menu.getAnimations().forEach(function (a) { a.cancel(); });
+    menu.hidden = false; pickBtn.setAttribute("aria-expanded", "true"); body.classList.add("rk-menu-open");
+    point([].findIndex.call(menu.children, function (li) { return li.dataset.to === test.id; }));
+    menu.focus({ preventScroll: true });
+    if (!calm.matches && menu.animate) menu.animate([{ clipPath: SHUT }, { clipPath: OPEN }], { duration: 240, easing: EASE });
+  }
+  function menuOpen() { return pickBtn.getAttribute("aria-expanded") === "true"; }
+  function closeMenu(refocus) {
+    if (!menuOpen()) return;
+    pickBtn.setAttribute("aria-expanded", "false");
+    if (refocus) pickBtn.focus({ preventScroll: true });
+    var gone = function () { if (!menuOpen()) { menu.hidden = true; body.classList.remove("rk-menu-open"); } };      // on top of the form until it is gone
+    if (calm.matches || !menu.animate) return gone();
+    menu.animate([{ clipPath: OPEN }, { clipPath: SHUT }], { duration: 130, easing: "ease-in", fill: "forwards" }).finished.then(gone, gone);
+  }
+  function choose(id) {
+    closeMenu(true);
+    if (!id || id === test.id) return;
+    settle();
     var entering = view === "entry";
-    pick(pickList.value);
-    if (entering) { var d = (history.state || {}).rkDepth || 1; formAt[d] = test.id; history.replaceState({ rk: "entry", rkDepth: d, rkTest: test.id }, ""); draw("entry"); }
-    else go("entry");
-    pickList.focus({ preventScroll: true });
+    pick(id); drawSwitch();                        // the name answers the tap at once; the form follows
+    if (entering) { var d = (history.state || {}).rkDepth || 1; formAt[d] = id; history.replaceState({ rk: "entry", rkDepth: d, rkTest: id }, ""); swap("entry", null, true); }
+    else go("entry", null, true);
+  }
+  pickBtn.addEventListener("click", function () { if (menuOpen()) closeMenu(true); else openMenu(); });
+  pickBtn.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openMenu(); } });
+  menu.addEventListener("click", function (e) { var li = e.target.closest("li"); if (li) choose(li.dataset.to); });
+  menu.addEventListener("pointermove", function (e) { var li = e.pointerType === "mouse" && e.target.closest("li"); if (li) point([].indexOf.call(menu.children, li)); });
+  menu.addEventListener("keydown", function (e) {
+    var to = { ArrowDown: spot + 1, ArrowUp: spot - 1, Home: 0, End: menu.children.length - 1 }[e.key];
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (to != null) { e.preventDefault(); point(to); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(menu.children[spot].dataset.to); }
+    else if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
+    else if (e.key === "Tab") closeMenu(true);
+    else if (e.key.length === 1) {                 // type the start of a name
+      typed = e.timeStamp - typedAt < 700 ? typed + e.key.toLowerCase() : e.key.toLowerCase(); typedAt = e.timeStamp;
+      var hit = [].findIndex.call(menu.children, function (li) { return li.textContent.toLowerCase().indexOf(typed) === 0; });
+      if (hit >= 0) point(hit);
+    }
   });
-  // Off a Mac, an arrow key or a letter on a closed list picks at once, which would throw the visitor off their result.
-  // Open the list instead. Browsers that can't say whether it is open keep their own behaviour.
-  pickList.addEventListener("keydown", function (e) {
-    if (e.ctrlKey || e.metaKey || e.altKey || !(/^(Arrow(Up|Down|Left|Right)|Home|End|PageUp|PageDown)$/.test(e.key) || e.key.length === 1)) return;
-    try { if (!pickList.showPicker || pickList.matches(":open")) return; e.preventDefault(); pickList.showPicker(); } catch (x) {}
-  });
+  menu.addEventListener("focusout", function (e) { if (e.relatedTarget !== pickBtn) closeMenu(false); });
+  document.addEventListener("pointerdown", function (e) { if (menuOpen() && !e.target.closest("#rk-switch")) closeMenu(false); });
 
   // ---------- views: picker > entry > results, each one a step the browser's Back button understands ----------
   var view = "picker", sub = $("rk-sub"), back = null, leaving = false;
   var formAt = [], kept = {}, visit = Date.now().toString(36) + "-", nth = 0;      // which test's form is at each step; every result still in the browser's history
   function draw(to) {
+    closeMenu(false);
     view = to; body.dataset.view = to;
     if (waiting && (to !== "entry" || waiting !== test.id)) stopWaiting();
     picker.hidden = to !== "picker"; entry.hidden = to !== "entry"; results.hidden = to !== "results";
@@ -144,7 +192,7 @@
       back = document.createElement("button");
       back.type = "button"; back.className = "alltools rk-back";
       back.innerHTML = link.innerHTML.replace("Back to all tools", "Back to all tests");
-      back.addEventListener("click", function () { if (leaving) return; var d = (history.state || {}).rkDepth || 0; if (d > 0) leave(d); else { draw("picker"); arrive(); } });
+      back.addEventListener("click", function () { if (leaving) return; settle(); var d = (history.state || {}).rkDepth || 0; if (d > 0) leave(d); else swap("picker"); });
       nav.appendChild(back);
     }
     link.hidden = inside; back.hidden = !inside;
@@ -152,33 +200,73 @@
   // Going back takes a moment, so a double tap must not go back twice, or land on the "all tools" link that takes
   // the button's place.
   function leave(steps) { leaving = true; setTimeout(function () { leaving = false; }, 1000); history.go(-steps); }
-  function go(to) {
+  function go(to, after, stay) {      // stay: the dropdown keeps the focus
+    settle();
     var d = ((history.state || {}).rkDepth || 0) + 1;
-    document.documentElement.classList.remove("nav-in");      // the page's own arrival animation has had its turn
     formAt[d] = to === "entry" ? test.id : "";
     var state = { rk: to, rkDepth: d, rkTest: test.id };
     if (to === "results") { state.rkShown = visit + (nth += 1); kept[state.rkShown] = shown; }
     history.pushState(state, "");
-    draw(to); arrive();
+    swap(to, after, stay);
   }
-  function arrive() {
-    window.scrollTo(0, 0);
-    body.classList.remove("rk-in"); void body.offsetWidth; body.classList.add("rk-in");
-    var h = $("rk-title"); h.tabIndex = -1; h.focus({ preventScroll: true });
+
+  // ---------- from one step to the next: one movement, used for all of them ----------
+  // What is leaving fades (130 ms), the page changes while nothing is showing, and what is arriving rises into place
+  // (340 ms). Whatever both steps share stays where it is: the wordmark and the back button, and between the later steps
+  // the icon and the dropdown too. If their places differ by a few pixels they glide there. The words and the icon the new
+  // step needs are fetched first, so nothing pops in afterwards.
+  var pending = null, instant = false;
+  function settle() { if (pending) pending(); }          // something else is about to happen: finish the change now
+  function swap(to, after, stay, quiet) {
+    settle();
+    var head = document.querySelector(".site-header"), hero = document.querySelector("main > .hero"), foot = document.querySelector(".site-footer");
+    var still = quiet || instant || calm.matches || !form.animate || document.hidden, seen = function (n) { return n && n.getBoundingClientRect().bottom > 24; };
+    var keepHero = seen(hero) && view !== "picker" && to !== "picker", held = [], fades = [], outs = [];
+    document.documentElement.classList.remove("nav-in");      // the page's own arrival animation has had its turn
+    function change() {
+      draw(to); window.scrollTo(0, 0);
+      if (stay) pickBtn.focus({ preventScroll: true }); else { var h = $("rk-title"); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    }
+    if (still) { body.classList.remove("rk-leaving"); change(); if (after) after(0); return; }
+    if (head) (seen(head) ? held : fades).push(head);
+    if (keepHero) { held.push(hero); if ($("rk-icon").getAttribute("src") !== test.icon) fades.push($("rk-icon")); } else fades.push(hero);
+    fades.push(sub, $("rk-lede"), form); if (foot) fades.push(foot);
+    held = held.map(function (n) { return { n: n, y: n.getBoundingClientRect().top }; });
+    var main = form.parentNode; main.inert = true; if (to === "results") { results.hidden = false; body.classList.add("rk-leaving"); }      // auth.js and analytics.js look for a result 40 ms after a submit
+    fades.forEach(function (n) { if (n.offsetParent) outs.push(n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-in", fill: "forwards" })); });
+    var timer = 0, finish = pending = function () {
+      if (pending !== finish) return;
+      pending = null; clearTimeout(timer); main.inert = false; body.classList.remove("rk-leaving");
+      change();
+      outs.forEach(function (a) { a.cancel(); });
+      fades.forEach(function (n) {
+        if (!n.offsetParent) return;
+        n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+        if (n === form || n === sub || (n === hero && !keepHero)) n.animate([{ transform: "translateY(12px)" }, { transform: "none" }], { duration: 340, easing: EASE });
+      });
+      held.forEach(function (k) { var by = k.y - k.n.getBoundingClientRect().top; if (Math.abs(by) > 0.4) k.n.animate([{ transform: "translateY(" + by + "px)" }, { transform: "none" }], { duration: 340, easing: EASE }); });
+      if (after) after(120);
+    };
+    var ready = false, faded = false, both = function () { if (ready && faded) finish(); };
+    timer = setTimeout(function () { faded = true; both(); timer = setTimeout(finish, 420); }, 130);      // a slow connection doesn't hold the page
+    var icon = new Image(); icon.src = test.icon;
+    Promise.all([to === "picker" ? 0 : load(test.id), icon.decode ? icon.decode() : 0]).catch(function () {}).then(function () { ready = true; both(); });
   }
   window.addEventListener("popstate", function (e) {
     var s = e.state && e.state.rk || "picker", link = document.querySelector(".site-header a.alltools:not(.rk-back)");
     if (leaving && link) { link.style.pointerEvents = "none"; setTimeout(function () { link.style.pointerEvents = ""; }, 500); }
-    leaving = false;
+    // A swipe back on a phone has already slid the page across; playing ours as well would show the change twice.
+    var quiet = e.hasUAVisualTransition || (!leaving && matchMedia("(pointer: coarse)").matches);
+    leaving = false; settle();
     if ($("rk-sheet").open) $("rk-sheet").close();
     if (view === "entry") keep();
     if (s === "results" && !kept[e.state.rkShown]) s = "picker";
     if (s === "results") { if (kept[e.state.rkShown] !== shown) putOn(kept[e.state.rkShown]); test = shown.test; }
     else if (s === "entry" && T.BY_ID[e.state.rkTest]) test = T.BY_ID[e.state.rkTest];
     if (s !== "picker") { picked.cat = test.cat; picked.by[test.cat] = test.id; }
-    draw(s); arrive();
+    swap(s, null, false, quiet);
   });
-  if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";      // every step starts at its top
   if (history.state && history.state.rk && history.state.rk !== "picker") {      // a reload in a later step: same test, first step
     var last = T.BY_ID[history.state.rkTest];
     if (last) { test = last; picked.cat = last.cat; picked.by[last.cat] = last.id; }
@@ -456,7 +544,7 @@
   var waiting = "";       // the test whose numbers a submit is waiting for
   function stopWaiting() { waiting = ""; $("rk-submit").removeAttribute("aria-busy"); $("rk-submit").textContent = "See where I rank"; }
   form.addEventListener("submit", function (e) {
-    e.preventDefault();
+    e.preventDefault(); settle();
     if (view !== "entry") { e.stopImmediatePropagation(); return; }      // Enter on the What If slider submits the form too
     var f = files[test.id];
     if (!f || !f.refs) {           // the numbers are still on their way: come back when they're here
@@ -467,7 +555,7 @@
         function () { if (done()) { B.error(entry, "The comparison data didn\u2019t load. Check your connection and try again."); showError(); } });
       return;
     }
-    if (submitEntry()) { go("results"); reveal(); }
+    if (submitEntry()) { go("results", reveal); instant = false; }
   });
 
   // ---------- results ----------
@@ -500,14 +588,14 @@
   // What If, another group.
   var who = $("rk-who"), wish = null;      // wish: the group a saved result was looking at, on the way back from signing in
   function rankAmong(among) {
-    var s = shown, a = s.axis, was = (s.score - a.lo) / (a.hi - a.lo);
+    var s = shown, curve = chart.clientWidth && !playing ? drawn : null, thumb = +range.value;
     if (s.among === among) return;
     s.among = among;
     s.ref = T.pickGroup(s.test, files[s.test.id].refs, { sex: s.from.sex, variant: s.from.entry.variant, among: among });
-    s.axis = T.axis(s.test, s.ref, s.unit, [s.score]); fitAxis(s); s.base = a = s.axis;
+    s.axis = T.axis(s.test, s.ref, s.unit, [s.score]); fitAxis(s); s.base = s.axis;
     s.now = T.rank(s.ref, s.score, s.unit);
     render();
-    glideFrom(a.lo + was * (a.hi - a.lo));      // YOU slides from where it stood
+    if (curve) glideFrom(s.score, curve, thumb);      // the curve reshapes, and the scale, the marks and the slider slide with it
   }
   who.addEventListener("click", function (e) {
     var b = e.target.closest("button");
@@ -544,9 +632,9 @@
   function thenSize() {
     var s = shown, room = $("rk-then").parentNode.clientWidth, key = [s.ref.id, s.score, s.unit, s.axis.lo, s.axis.hi].join(), g = T.limits(s.ref, s.unit), st = T.stepOf(s.test, s.unit);
     if (longest.key !== key) {
-      longest = { key: key, em: 0 };
+      longest = { key: key, em: 0, show: 1 };       // show: the most characters the What If field needs, so the question around it stands still
       var lo = Math.max(g[0], s.axis.lo), hi = Math.min(g[1], s.axis.hi), by = st * Math.max(1, Math.ceil((hi - lo) / st / 120));
-      for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(s.test, s.ref, s.score, T.round(v, 4), s.unit); longest.em = Math.max(longest.em, 0.4 * (c.diff.length + 3 + c.from.length + c.to.length + (c.tail || "").length)); }
+      for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(s.test, s.ref, s.score, T.round(v, 4), s.unit); longest.show = Math.max(longest.show, T.show(s.test, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * (c.diff.length + 3 + c.from.length + c.to.length + (c.tail || "").length)); }
     }
     return Math.max(14, Math.min(20.5, Math.floor((room - 32) / longest.em * 2) / 2));
   }
@@ -567,20 +655,24 @@
   }
   function render() {
     stopReveal();
-    var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit), change = T.change(t, s.ref, s.score, s.what, s.unit);
+    var s = shown, t = s.test, change = T.change(t, s.ref, s.score, s.what, s.unit);
     $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated); $("rk-score-u").textContent = t.kind === "lift" ? s.unit : "";
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
     $("rk-cap").textContent = T.caption(t, s.now);
     drawChange(change);
-    fit($("rk-score")); fit($("rk-what")); fitCap(); drawWho(); drawStack();
+    fit($("rk-score")); fitCap(); $("rk-what").style.setProperty("--most", longest.show); fit($("rk-what")); drawWho(); drawStack();
     // slider: runs the same way as the axis, so a faster time is to the right
     var r = $("rk-range"), a = span(), f = (s.what - a.lo) / (a.hi - a.lo);
     if (a.reversed) f = 1 - f;
     r.min = 0; r.max = 1; r.value = f;
     r.parentNode.style.setProperty("--p", f.toFixed(4));
-    r.setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.changeText(change));
-    $("rk-chart").setAttribute("aria-label", "Bell curve of " + (s.among || "everyone") + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + ". What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + ".");
+    describe();
     paintChart();
+  }
+  function describe() {            // the slider and the chart, in words
+    var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit);
+    $("rk-range").setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.changeText(T.change(t, s.ref, s.score, s.what, s.unit)));
+    $("rk-chart").setAttribute("aria-label", "Bell curve of " + (s.among || "everyone") + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + ". What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + ".");
   }
   // ---------- the same score by age and by body weight, underneath it all ----------
   var stackBy = "age", stacked = "";
@@ -613,22 +705,57 @@
   }
   var chart = $("rk-chart");
   var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
-  function paintChart(you) {
+  // The What If follows the finger: only its marker, its label and its line of words change, so nothing else is redrawn.
+  // When it passes YOU its label slides across to the other side.
+  var slip = { on: false }, whatAt = 0, lean = {};
+  function followWhat(v) {         // v: exactly where the slider is, between the steps the words go by
+    if (!drawn || !drawn.what || playing || glide.on) return;
+    whatAt = v;
+    var was = drawn.what, w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit));
+    if (w.side !== was.side && !calm.matches) { slip = { on: true, by: was.c - w.c, from: performance.now() }; requestAnimationFrame(slide); }
+    placeWhat(w);
+  }
+  function placeWhat(w) {
+    if (slip.on) { var f = Math.min(1, (performance.now() - slip.from) / 220); if (f < 1) { w.c += slip.by * Math.pow(1 - f, 3); Chart.settle(w, drawn); } else slip.on = false; }
+    drawn.what = w; Chart.moveGhost(chart, w);
+  }
+  function slide() {
+    if (!slip.on || !drawn || !drawn.what) return;
+    placeWhat(Chart.ghost(drawn, drawn.at(whatAt), drawn.what.text));
+    if (slip.on) requestAnimationFrame(slide);
+  }
+  // A step from the keyboard or a typed What If glides there.
+  function glideWhat(from, to) {
+    var run = lean = {}, s = shown, plan = drawn, start = 0;
+    if (calm.matches || playing || from === to) return;
+    followWhat(from);
+    requestAnimationFrame(function tick(now) {
+      if (run !== lean || shown !== s || drawn !== plan) return;
+      start = start || now; var f = Math.min(1, (now - start) / 180);
+      followWhat(from + (to - from) * (1 - Math.pow(1 - f, 3)));
+      if (f < 1) requestAnimationFrame(tick);
+    });
+  }
+  function paintChart(you, from, part) {
     var w = chart.clientWidth, m; if (!w || !shown) return;
-    m = model(true); if (you != null) m.you = you; at = m.you;
+    m = model(true); if (you != null) m.you = you; at = m.you; if (from) { m.from = from; m.part = part; }
+    slip.on = false; whatAt = shown.what;
     chart.innerHTML = Chart.svg(drawn = Chart.plan(m, w));
     if (playing) showFrame();
   }
 
   // ---------- the reveal: 1.4 seconds, only when a new result arrives ----------
   // The timing lives in rank-chart.js. Any change during it, or Back, goes straight to the finished picture.
-  var calm = matchMedia("(prefers-reduced-motion: reduce)"), playing = null;
-  function reveal() {
+  var playing = null;
+  function reveal(wait) {          // wait: ms until the card has all but arrived
     if (calm.matches || !chart.clientWidth) return;
-    var run = playing = { ms: 0, from: 0, last: 0, waited: 0 };
+    var run = playing = { ms: 0, from: 0, last: 0, waited: 0, first: 0 };
     startRoll(); showFrame();
     requestAnimationFrame(function tick(at) {
       if (playing !== run) return;
+      if (calm.matches) { stopReveal(); return; }
+      run.first = run.first || at;
+      if (at - run.first < (wait || 0)) { requestAnimationFrame(tick); return; }
       // A slow phone is still laying the page out: hold the first picture until frames come quickly, or half a second at most.
       if (!run.from) {
         if (run.last) run.waited += at - run.last;
@@ -636,7 +763,7 @@
         run.from = at;
       }
       run.ms = at - run.from;
-      if (run.ms >= Chart.LONG || calm.matches) { stopReveal(); return; }
+      if (run.ms >= Chart.LONG) { stopReveal(); return; }
       showFrame(); requestAnimationFrame(tick);
     });
     run.late = setTimeout(function () { if (playing === run) stopReveal(); }, 3000);      // a hidden tab draws no frames
@@ -687,18 +814,19 @@
   }
   // An edited result slides YOU to its new place. The numbers change at once.
   var glide = {};
-  function glideFrom(old) {
+  function glideFrom(old, curve, thumb) {
     var s = shown, ax = s.axis, to = s.score, run = glide = {}, start = 0;
     if (calm.matches || old < ax.lo || old > ax.hi) return;
     run.on = true;
-    paintChart(old);
+    var rest = +range.value, slider = range.parentNode;
+    function follow(f) { if (curve) { var v = thumb + (rest - thumb) * f; range.value = v; slider.style.setProperty("--p", v.toFixed(4)); } }
+    paintChart(old, curve, 0); follow(0);
     requestAnimationFrame(function tick(now) {
       if (run !== glide) return;
       if (shown !== s || s.axis !== ax || s.score !== to) { run.on = false; return; }
       start = start || now;
-      var f = Math.min(1, (now - start) / 180); f = 1 - Math.pow(1 - f, 3);
-      paintChart(f < 1 ? old + (to - old) * f : null);
-      if (f < 1) requestAnimationFrame(tick); else run.on = false;
+      var f = Math.min(1, (now - start) / (curve ? 320 : 180)); f = 1 - Math.pow(1 - f, 3);
+      follow(f); if (f < 1) { paintChart(old + (to - old) * f, curve, f); requestAnimationFrame(tick); } else { run.on = false; paintChart(); }
     });
   }
   if (window.ResizeObserver) new ResizeObserver(function () { if (shown) { fit($("rk-score")); fitCap(); } paintChart(); }).observe(chart);
@@ -730,7 +858,8 @@
   }
   function setWhat(v) {
     if (v === shown.what) return;
-    shown.what = v; fitAxis(shown); render();
+    var old = shown.what, ax = shown.axis;
+    shown.what = v; fitAxis(shown); render(); if (shown.axis === ax) glideWhat(old, v);
     say(T.full(shown.test, v, shown.unit) + ": " + T.changeText(T.change(shown.test, shown.ref, shown.score, v, shown.unit)) + ".");
   }
   // Both number fields: update while typing, tidy up (or go back to the last good value) on leaving.
@@ -800,8 +929,19 @@
     var s = shown, st = T.stepOf(s.test, s.unit), g = T.limits(s.ref, s.unit), lo = Math.max(g[0], s.axis.lo), hi = Math.min(g[1], s.axis.hi);
     return T.round(Math.max(Math.ceil(lo / st - 1e-6) * st, Math.min(Math.floor(hi / st + 1e-6) * st, Math.round(v / st) * st)), 4);
   }
-  function slideTo(v) { setWhatField(snap(v)); $("rk-what").value = T.show(shown.test, shown.what, shown.unit); fit($("rk-what")); render(); }
-  range.addEventListener("input", function () { var a = span(), f = +range.value; slideTo(a.lo + (a.reversed ? 1 - f : f) * (a.hi - a.lo)); });
+  function slideTo(v) { setWhatField(snap(v)); $("rk-what").value = T.show(shown.test, shown.what, shown.unit); fit($("rk-what")); }
+  // Dragged: the thumb, the bar and the diamond stay under the finger, and the numbers count in the test's own steps.
+  range.addEventListener("input", function () {
+    var s = shown, a = span(), f = +range.value, raw = a.lo + (a.reversed ? 1 - f : f) * (a.hi - a.lo), v = snap(raw);
+    stopReveal(); lean = {};
+    range.parentNode.style.setProperty("--p", f.toFixed(4));
+    if (v !== s.what) {
+      s.what = v; $("rk-what").value = T.show(s.test, v, s.unit); fit($("rk-what")); $("rk-what-u").textContent = T.suffix(s.test, s.unit, v);
+      drawChange(T.change(s.test, s.ref, s.score, v, s.unit)); describe();
+      say(T.full(s.test, v, s.unit) + ": " + T.changeText(T.change(s.test, s.ref, s.score, v, s.unit)) + ".");
+    }
+    followWhat(raw);
+  });
   range.addEventListener("keydown", function (e) {
     var a = span(), st = T.stepOf(shown.test, shown.unit) * (a.reversed ? -1 : 1);
     var by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
@@ -941,7 +1081,7 @@
       edited = test.kind === "ffmi" && !i.estimated && +i.score > 0 ? { test: test.id, score: +i.score } : null;
       wish = { test: i.test, among: i.among };
       if (t.length === 3) m.time = { h: t[0], m: t[1], s: t[2] };
-      return load(test.id).then(function () { go("entry"); });
+      return load(test.id).then(function () { instant = true; go("entry"); });      // auth.js submits it straight away
     }
   };
   var save = $("rk-save");
@@ -971,6 +1111,7 @@
     a.client().then(function (c) {
       return c.from("saved_results").select("calculator,inputs,calculated_at").order("calculated_at", { ascending: false }).limit(40);
     }).then(function (got) {
+      settle();
       if (view === "entry") keep();
       var rows = !got.error && got.data || [];
       rows.forEach(function (r) {
