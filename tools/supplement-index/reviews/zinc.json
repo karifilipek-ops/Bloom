@@ -335,10 +335,10 @@
   },
   {
    "claim": "Blood Glucose",
-   "our_grade": "B",
+   "our_grade": "C",
    "their_grade": "B",
-   "their_view": "Small improvement in type 2 diabetes.",
-   "agree": "yes"
+   "their_view": "Small improvement in type 2 diabetes. We grade it lower because most of the trials are rated weak.",
+   "agree": "no"
   },
   {
    "claim": "Period Pain",
@@ -605,5 +605,8 @@
     "19235036"
    ]
   }
+ ],
+ "lead_decisions": [
+  "Blood Glucose stays C (quality serious_concerns): a 2024 review rates most of the evidence low or very low and a 2022 network analysis lost the effect without weaker trials. Vitamin C and apple cider vinegar have the same pattern and are C."
  ]
 }
