@@ -193,5 +193,94 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The 1 in 4,000 figure and its 0.026% twin are gone from the group, effect_number and source quote. The 1 of 797 count stays only as evidence against, and now says it covers all patients, not biotin takers.",
+   "evidence_pmids": [
+    "32804676"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The top line and the row's main text now say a heart attack test can read falsely low, so a real one can look normal, with the doses tested in people (10,000 mcg a day for heart and thyroid tests, 5,000 for thyroid), that not every lab's test is affected, and never to delay emergency care.",
+   "evidence_pmids": [
+    "30715102",
+    "32118725"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "About 3 days stays. Dosing, the row's duration and the last myth now say kidney problems or very high prescribed doses can take longer.",
+   "evidence_pmids": [
+    "42933321",
+    "32118725"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Read Garbers 2021 in full: 38 healthy adults, 28 days, untreated control group, open, not randomized, growth speed only. The group text says so, and studies_basis explains why it isn't counted. Count and grade unchanged.",
+   "evidence_pmids": [
+    "33662162"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The real-life line now adds that average improvement was nearly the same (62% against 57%) and the biotin group started with worse nails.",
+   "evidence_pmids": [
+    "31344296"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Added a 'Biotin gives you acne' myth. Two more PubMed searches found no test of it. Cites a paper showing biotin and vitamin B5 share a transporter, and the 1995 paper that proposed the B5 theory of acne. Aksac 2021 is not cited, because it doesn't address the question.",
+   "evidence_pmids": [
+    "22420308",
+    "7476595"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The myth and real-life line say biotin on its own changed nothing. grade_reason now mentions the faster growth with minoxidil and that it was never compared with minoxidil alone.",
+   "evidence_pmids": [
+    "38688776"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Store-listing figures removed. Replaced with a published survey of 176 hair, skin and nail supplement labels (30 to 10,000 mcg). Daily need is now 30 to 40 mcg with both sources, so 10,000 mcg is at least 250 times the need. No paper gives doses for gummies alone, and the page no longer states one.",
+   "evidence_pmids": [
+    "32874806",
+    "32118725",
+    "34977958"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Pregnancy line reworded: markers can dip a little, guidelines don't call for extra, skip megadoses.",
+   "evidence_pmids": [
+    "34977958",
+    "28701385",
+    "26699811"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "The 2026 Sesbania trial is added to Forms and to the hair row's evidence against, with a note that both trials test the plant extract, not plain biotin.",
+   "evidence_pmids": [
+    "42416358"
+   ]
+  }
+ ]
 }

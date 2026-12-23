@@ -3,8 +3,8 @@
  "name": "Elderberry",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Don't count on it. Elderberry might shorten a cold or flu, but the good results come from tiny trials, mostly paid for by the makers, and the largest flu trial found no benefit. Taking it daily hasn't been shown to keep you well.",
+ "status": "reviewed",
+ "one_liner": "Don't count on it. Elderberry might shorten a cold or flu, but the good results come from tiny trials, mostly paid for by the makers, and the largest published flu trial found no benefit. Taking it daily hasn't been shown to keep you well. Never eat it raw.",
  "rows": [
   {
    "id": "cold-duration",
@@ -14,13 +14,13 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 5,
-   "studies_basis": "Counted by hand: every placebo trial we found of elderberry alone in people with a cold or flu. Four treated flu or flu-like illness (238 people). One followed 312 travelers, but only the 29 who caught a cold count here. Kong 2009 isn't on PubMed, so its result comes from reviews. Mixes with echinacea or reishi are left out. So is a COVID-19 trial of 204 people, whose results are only on the trial registry.",
+   "studies_basis": "Counted by hand: every placebo trial we found of elderberry alone in people with a cold or flu. Four treated flu or flu-like illness (238 people). One followed 312 travelers, but only the 29 who caught a cold count here. Kong 2009 isn't on PubMed, so its result comes from reviews. Mixes with echinacea or reishi are left out. So is a COVID-19 trial of 204 people, whose results we found only on the trial registry. One more placebo trial, of Sambucol syrup in flu (100 people planned, registry number NCT00375115), is listed as finished in 2009, but we found no published results.",
    "participants": 267,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four small trials say elderberry shortens the illness, and makers paid for at least three of them. The largest flu trial, the one no maker paid for, found nothing. Even that one had only 87 people.",
+   "grade_reason": "Four small trials say elderberry shortens the illness, and makers paid for at least three of them. The largest published flu trial, which no maker paid for (one did supply the syrup), found nothing. Even that one had only 87 people.",
    "safety_label": null,
    "effect_number": "Flu, two older trials pooled: 2.68 days shorter (95% CI 5.23 to 0.13 shorter; 87 people; I² = 94%; very low certainty). Flu, 2020 trial: 5.3 days with elderberry against 4.9 with placebo (p = 0.57). Colds: 2.13 days shorter (95% CI 4.16 to 0.10 shorter; 29 people; very low certainty).",
    "real_life": "In the 2020 flu trial, people on elderberry took 5.3 days to feel mostly better. People on placebo took 4.9. The cheerful \"4 days faster\" claim comes from an older trial of 60 people that a syrup maker sponsored.",
@@ -43,12 +43,16 @@
     },
     {
      "group": "Colds",
-     "finding": "One trial, 29 colds: about 4.8 days with elderberry and 6.9 with placebo. These people had been taking it for 10 days before their flight, so it doesn't show that starting once you're sick works."
+     "finding": "One published trial, 29 colds: about 4.8 days with elderberry and 6.9 with placebo. These people had been taking it for 10 days before their flight, so it doesn't show that starting once you're sick works."
+    },
+    {
+     "group": "Flu, a trial with no published results",
+     "finding": "A placebo trial of Sambucol syrup, with its maker as a partner, planned for 100 people with flu. It's listed as finished in 2009, but we found no results. Trials that go unpublished are often the ones that didn't work."
     }
    ],
    "dose": "Flu trials: 15 ml (a tablespoon) of syrup 4 times a day, or a 175 mg lozenge 4 times a day. Cold trial: 600 to 900 mg of extract a day",
    "duration": "2 to 5 days for flu, about 2 weeks around a trip for colds",
-   "plain_english": "Elderberry might shorten a cold or flu, but the trials disagree. Small ones, mostly paid for by the companies selling it, found big gains. The largest flu trial, which no maker paid for, found none. For ordinary colds there's just one trial, and only 29 people in it got sick.",
+   "plain_english": "Four of the five trials were in flu, not colds, and they disagree. Small ones, mostly paid for by the makers, found big gains. The largest published flu trial found none, and no maker paid for that one, though one supplied the syrup. On colds alone this would be too little research: one published trial, 29 colds, and people started before they got sick.",
    "sources": [
     {
      "pmid": "33827515",
@@ -111,7 +115,7 @@
      "funding_or_coi": "Funding not reported, per the Wieland 2021 review."
     }
    ],
-   "counter_evidence": "For a better grade: a 2019 review pooled the maker-era trials (180 people) and reported a large benefit, but it came out before the 2020 trial. A 2026 overview of reviews also lists elderberry among herbs with some benefit, while warning that the trials behind it are flawed. For a worse grade: the 2020 trial was big enough to catch a 2-day gain and saw none, and the cold trial's symptom questionnaire showed no clear difference.",
+   "counter_evidence": "For a better grade: a 2019 review pooled the maker-era trials (180 people) and reported a large benefit, but it came out before the 2020 trial. A 2026 overview of reviews also lists elderberry among herbs with some benefit, while warning that the trials behind it are flawed. For a worse grade: a flu trial listed as finished in 2009 has no published results that we could find, and the 2020 trial was big enough to catch a 2-day gain and saw none, and the cold trial's symptom questionnaire showed no clear difference.",
    "counter_sources": [
     {
      "pmid": "30670267",
@@ -174,7 +178,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "One placebo trial of elderberry alone has tested whether it stops people getting sick. The other prevention trials we found used mixes. A larger 13-week trial of daily capsules (420 people planned, registry number NCT05435144) hasn't reported results that we could find.",
+   "studies_basis": "One placebo trial of elderberry alone has tested whether it stops people getting sick. The other prevention trials we found used mixes. A larger 13-week trial of daily capsules, backed by elderberry makers (420 people planned, registry number NCT05435144), hasn't reported results that we could find.",
    "participants": 312,
    "consistency": "low",
    "quality": "some_concerns",
@@ -453,7 +457,7 @@
     },
     {
      "group": "The \"cytokine storm\" worry",
-     "finding": "A 2021 review looked for elderberry causing one, or sending inflammation signals out of control, and found no such case. It also found no study in people who were seriously ill."
+     "finding": "A 2021 review found no study that had even measured this in people. So there's no sign of it, and no proof against it."
     },
     {
      "group": "People with autoimmune disease",
@@ -497,7 +501,7 @@
      "journal": "BMC complementary medicine and therapies",
      "type": "systematic review",
      "read": "full_text",
-     "finding_quote": "there does not currently appear to be any reason for concern about elderberry products and risk of overstimulation of the immune system.",
+     "finding_quote": "we did not locate any studies, of any design, in which these clinical outcomes were measured",
      "funding_or_coi": null
     },
     {
@@ -575,7 +579,7 @@
    ],
    "dose": "Not known in either case",
    "duration": "Years of use in both cases",
-   "plain_english": "Liver trouble with elderberry looks rare, and nobody has proved elderberry caused it. We found two published cases, both in women who had taken it for years and had other health problems. Stop and see a doctor if your urine goes dark or your skin or eyes turn yellow.",
+   "plain_english": "Liver trouble with elderberry has rarely been reported, and nobody has proved elderberry caused it. We found two published cases, both in women who had taken it for years and had other health problems. Stop and see a doctor if your urine goes dark or your skin or eyes turn yellow.",
    "sources": [
     {
      "pmid": "35602846",
@@ -701,7 +705,7 @@
   },
   {
    "form": "Capsules and tablets",
-   "what_we_know": "No sugar to speak of, and the form used in the one cold trial (300 mg of extract per capsule). Strength is the problem. When a Turkish lab tested store products in 2021, the strongest capsule had 8.7 mg of the purple pigments and the weakest fizzy tablet had 0.024 mg. That's a gap of about 360 times.",
+   "what_we_know": "No sugar to speak of, and the form used in the one published cold trial (300 mg of extract per capsule). Strength is the problem. When a Turkish lab tested store products in 2021, the strongest capsule had 8.7 mg of the purple pigments and the weakest fizzy tablet had 0.024 mg. That's a gap of about 360 times.",
    "sources": [
     {
      "pmid": "27023596",
@@ -731,7 +735,7 @@
   },
   {
    "form": "Gummies",
-   "what_we_know": "Easy to take, but we found no cold or flu trial that used them. Many are candy with a little extract: in a Polish survey of 103 kids' gummy supplements of all kinds, more than half listed sugar and more than half listed glucose syrup. Check how much elderberry is in each one, if the label says at all.",
+   "what_we_know": "Easy to take, but we found no cold or flu trial that used them. We found no survey of elderberry gummies either. In a Polish check of 103 kids' gummies of all kinds, more than half listed sugar, so read the label. Check how much elderberry is in each one too, if it says at all.",
    "sources": [
     {
      "pmid": null,
@@ -809,7 +813,7 @@
   },
   {
    "form": "Homemade or raw",
-   "what_we_know": "Cook it, and use only ripe berries. Leave out stems, leaves and green berries. In 1983 a group in California was poisoned by juice made from raw wild berries with the leaves and stems. Boiling for 5 to 10 minutes broke down the irritating proteins in a lab test and kept at least 90% of the antioxidants. We found no trial of homemade syrup, so its strength is a guess.",
+   "what_we_know": "Cook it, and use only ripe berries. Leave out stems, leaves and green berries. In 1983 a group in California was poisoned by juice made from fresh wild berries with the leaves and stems. The exact cause isn't settled, but those parts do contain compounds that can release cyanide. Boiling for 5 to 10 minutes broke down the irritating proteins in a lab test and kept at least 90% of the antioxidants. We found no trial of homemade syrup, so its strength is a guess.",
    "sources": [
     {
      "pmid": "33806603",
@@ -821,6 +825,18 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "it is advisable to separate out the stems, green berries and leaves [36] from AE ripe berries during product preparation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27734518",
+     "doi": "10.1002/jsfa.8085",
+     "title": "The higher the better? Differences in phenolics and cyanogenic glycosides in Sambucus nigra leaves, flowers and berries from different altitudes.",
+     "first_author": "Senica",
+     "year": 2017,
+     "journal": "Journal of the science of food and agriculture",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "elderberry parts accumulate toxic cyanogenic glycosides (CGG).",
      "funding_or_coi": null
     },
     {
@@ -845,9 +861,9 @@
  ],
  "safety": {
   "upper_limit": "We found no official safe limit. The longest trial of a strong extract ran 12 weeks in 52 healthy women, and a small juice trial ran 6 months. Nobody knows what years of daily use does.",
-  "side_effects": "Store-bought elderberry was well tolerated in the trials. In the 2020 flu trial a few people had a dry mouth, constipation, a rash or didn't like the taste, about as often as on placebo. Raw or badly prepared elderberry is different: it can upset your stomach badly. Allergy happens but looks uncommon. In one clinic, 0.6% of 3,668 people tested positive for it. There are also two published reports of a swollen pancreas in people taking it, with the cause unproven.",
+  "side_effects": "Never eat raw berries, stems or leaves. In 1983 a group in California was poisoned by juice made with the leaves and stems. Store-bought elderberry was well tolerated in the trials. In the 2020 flu trial a few people had a dry mouth, constipation, a rash or didn't like the taste, about as often as on placebo. Allergy happens but looks uncommon. In one clinic, 0.6% of 3,668 people tested positive for it. There are also two published reports of a swollen pancreas in people taking it, with the cause unproven.",
   "interactions": "Hardly studied. One woman's liver tests shot up on the cancer drug pazopanib while she was taking elderberry, and her doctors suspect a clash. Be careful with drugs that calm the immune system, since elderberry is sold to do the opposite. We found no study of the combination. It's also not a swap for Tamiflu, or for a flu shot.",
-  "talk_to_clinician_first": "Ask first if you have an autoimmune disease such as lupus, dermatomyositis or an autoimmune thyroid or liver problem. In one skin clinic, 11 of 19 patients who used elderberry had their disease start or flare afterward. Ask too if you've had a transplant or take cancer drugs. If you have diabetes, check the sugar in syrups and gummies. Reviewers found no reliable safety evidence for pregnancy or breastfeeding, so skip it then unless your doctor agrees.",
+  "talk_to_clinician_first": "Ask first if you have an autoimmune disease such as lupus, dermatomyositis or an autoimmune thyroid or liver problem. In one skin clinic, 11 of 19 patients who used elderberry had their disease start or flare afterward. That can't prove elderberry caused it, but the doctors there advise these patients to avoid it. Ask too if you've had a transplant or take cancer drugs. If you have diabetes, check the sugar in syrups and gummies. Reviewers found no reliable safety evidence for pregnancy or breastfeeding, so skip it then unless your doctor agrees.",
   "sources": [
    {
     "pmid": "32929634",
@@ -860,6 +876,18 @@
     "read": "full_text",
     "finding_quote": "There were no significant differences in adverse events between the elderberry and placebo groups.",
     "funding_or_coi": "Paid for by a family foundation and Cleveland Clinic. The maker, PharmaCare, supplied the syrup and placebo but no money, and could review the paper before submission. The lead author had looked into a patent on combining elderberry with Tamiflu."
+   },
+   {
+    "pmid": "33806603",
+    "doi": "10.3390/molecules26051384",
+    "title": "Cyanogenic Glycoside Analysis in American Elderberry.",
+    "first_author": "Appenteng",
+    "year": 2021,
+    "journal": "Molecules (Basel, Switzerland)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Cyanide was initially implicated in the incident, but was subsequently disproven.",
+    "funding_or_coi": null
    },
    {
     "pmid": "14656358",
@@ -906,7 +934,7 @@
     "journal": "ACR open rheumatology",
     "type": "observational",
     "read": "full_text",
-    "finding_quote": "Elderberry treatment was associated with the highest risk of exacerbation in both disease cohorts (62% DM, 50% CLE).",
+    "finding_quote": "Immunostimulatory herbal supplements carry an inherent risk of immune dysregulation for patients with a personal or family history of autoimmune disease and should therefore be avoided in these patients.",
     "funding_or_coi": null
    },
    {
@@ -938,7 +966,7 @@
  "myths": [
   {
    "claim": "It causes a cytokine storm",
-   "reality": "There's no sign of that in people. The fear comes from a 2001 lab test, where elderberry made immune cells in a dish release more inflammation signals. A 2021 review went looking for real cases and found none. Blood tests in healthy people didn't show a surge either. The fair warning is narrower: people with autoimmune disease should be careful.",
+   "reality": "There's no sign of it, but nobody has measured it in people, so it isn't ruled out either. The fear comes from a 2001 lab test, where elderberry made immune cells in a dish release more inflammation signals. A 2021 review searched for studies in people that had checked for one and found none. Blood tests in small trials showed no surge in those signals. The fair warning is narrower: people with autoimmune disease should be careful.",
    "sources": [
     {
      "pmid": "11399518",
@@ -961,7 +989,7 @@
      "journal": "BMC complementary medicine and therapies",
      "type": "systematic review",
      "read": "full_text",
-     "finding_quote": "there does not currently appear to be any reason for concern about elderberry products and risk of overstimulation of the immune system.",
+     "finding_quote": "we did not locate any studies, of any design, in which these clinical outcomes were measured",
      "funding_or_coi": null
     },
     {
@@ -998,7 +1026,7 @@
   },
   {
    "claim": "It's proven to cut the flu by 4 days",
-   "reality": "That number comes from one trial of 60 people, sponsored by the syrup's maker. When Cleveland Clinic tested the same brand in 87 people with confirmed flu, without maker money, elderberry did no better than placebo.",
+   "reality": "That number comes from one trial of 60 people, sponsored by the syrup's maker. When Cleveland Clinic tested the same brand in 87 people with confirmed flu, elderberry did no better than placebo. No maker paid for that one, though one supplied the syrup.",
    "sources": [
     {
      "pmid": "15080016",
@@ -1046,7 +1074,7 @@
   },
   {
    "claim": "It's natural, so raw berries are fine",
-   "reality": "Raw berries, stems and leaves can make you sick. People were poisoned in California in 1983 by juice pressed with leaves and stems. Cyanide got the blame at first, but a 2021 paper says that was later ruled out, so the exact cause isn't settled. The fix is the same: ripe berries only, no stems or leaves, and cook them.",
+   "reality": "Raw berries, stems and leaves can make you sick. People were poisoned in California in 1983 by juice pressed with leaves and stems. Cyanide got the blame at first, but a 2021 paper says that was later ruled out, so the exact cause isn't settled. That doesn't make them safe: stems, leaves and green berries do contain compounds that can release cyanide. Use ripe berries only, no stems or leaves, and cook them.",
    "sources": [
     {
      "pmid": "33806603",
@@ -1058,6 +1086,30 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "Cyanide was initially implicated in the incident, but was subsequently disproven.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27734518",
+     "doi": "10.1002/jsfa.8085",
+     "title": "The higher the better? Differences in phenolics and cyanogenic glycosides in Sambucus nigra leaves, flowers and berries from different altitudes.",
+     "first_author": "Senica",
+     "year": 2017,
+     "journal": "Journal of the science of food and agriculture",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "elderberry parts accumulate toxic cyanogenic glycosides (CGG).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37049909",
+     "doi": "10.3390/molecules28073148",
+     "title": "Elderberry Extracts: Characterization of the Polyphenolic Chemical Composition, Quality Consistency, Safety, Adulteration, and Attenuation of Oxidative Stress- and Inflammation-Induced Health Disorders.",
+     "first_author": "Osman",
+     "year": 2023,
+     "journal": "Molecules (Basel, Switzerland)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "endogenous plant enzymes react with CNGs releasing hydrogen cyanide (HCN), causing potential toxicity issues",
      "funding_or_coi": null
     },
     {
@@ -1118,7 +1170,7 @@
   },
   {
    "claim": "It fights COVID-19",
-   "reality": "There's no good evidence for that. A 2020 review found none. A trial of 204 people with COVID-19 has since posted its results on the trial registry (NCT05489770), but we couldn't find it published in a journal.",
+   "reality": "There's no good evidence for that. A 2020 review found none. A placebo trial of the same syrup in 204 people with COVID-19 has since posted results on the trial registry (NCT05489770). We couldn't find it published in a journal, so we don't count it here.",
    "sources": [
     {
      "pmid": null,
@@ -1150,10 +1202,11 @@
   "Cold Duration mixes colds and flu, as the claim list defines it. Colds alone would be one trial (29 colds) and a D for too little research. Flu alone would be four trials, still mixed and a C.",
   "Kong 2009 isn't on PubMed. Its result comes from the Macknin 2020 and Wieland 2021 papers, which say it reported symptoms, not total days sick.",
   "The two Zakay-Rones trials, Curtis 2009 and Murkovic 2004 were read as abstracts only. Murkovic's abstract gives total cholesterol, not LDL, and Curtis's gives no numbers for blood fats or glucose. The Curtis CRP figures come from the Wieland review.",
-  "The COVID-19 trial (NCT05489770, 204 people, same syrup) has results on the registry but no journal paper that we found. It isn't counted because COVID-19 is neither a cold nor flu. A web summary of the hospital's page said there was no clear difference in main symptoms.",
-  "NCT00375115 (about 100 people with flu planned, linked to the Sambucol maker) is marked completed in 2009, but we found no published result. That could be a hidden negative trial.",
+  "The COVID-19 trial (NCT05489770, 204 people, same syrup) has results on the registry but no journal paper that we found. It isn't counted because COVID-19 is neither a cold nor flu. PRE-LAUNCH CHECK: our registry tool shows only the safety counts (serious events 1 of 102 against 0 of 102, other events 19 against 16), not the symptom scores, so the page says only that results are posted. Search extracts of the hospital's page say there was no clear difference. The registry lists no maker as a partner, so the page doesn't claim one.",
+  "NCT00375115 (about 100 people with flu planned, linked to the Sambucol maker) is marked completed in 2009, but we found no published result. The page says so.",
+  "PRE-LAUNCH CHECK: ACTRN12615000506594 (Australian registry, Sambucol syrup within 24 hours of getting sick, about 200 adults planned: 120 colds and 80 flu) is reportedly finished with no published result. The reviewer saw it only in search extracts and anzctr.org.au is blocked here. Nothing in PubMed or OpenAlex describes it, so it's not on the page. Someone should open the registry entry: it would be a second unpublished trial, and the largest one in colds.",
   "NCT05435144 (420 people planned, 13 weeks of daily capsules, maker-backed) is the test of daily use everyone needs. No results found.",
-  "The 1983 California poisoning report (CDC, PMID 6422238) couldn't be opened: cdc.gov is blocked. Appenteng 2021 says cyanide was later disproven, but Rust 2023 still blames cyanide-type compounds.",
+  "The 1983 California poisoning report (CDC, PMID 6422238) couldn't be opened: cdc.gov is blocked. PRE-LAUNCH CHECK: hospital counts and blood cyanide results are left off the page until someone reads it. Appenteng 2021 says cyanide was later disproven, but Rust 2023 still blames cyanide-type compounds.",
   "Weissman 2020, the first pancreatitis case report (PMID 31571105), has no abstract. We rely on Espinal 2026 for what it says.",
   "The syrup's sugar content (70% glucose syrup) comes from the trial registry, which has no DOI. The gummy sugar figures come from kids' gummies of all kinds in Poland, not elderberry gummies.",
   "Orhan 2024 was written by the American Botanical Council, and the samples it counts were often picked because they looked suspicious, so 1 in 6 may be too high for the average shelf."
@@ -1203,6 +1256,21 @@
    "tool": "PubMed and OpenAlex",
    "query": "elderberry adulteration, black rice, anthocyanin content of supplements; sugar in gummy supplements",
    "results": "Osman 2023, Orhan 2024, Avula 2022 (no abstract, cited through Osman), Güzelmeriç 2021, Merks 2025"
+  },
+  {
+   "tool": "ClinicalTrials.gov record lookups",
+   "query": "NCT00375115, NCT05489770, NCT05435144",
+   "results": "NCT00375115: flu, 100 planned, partner Razei Bar, completed, no results. NCT05489770: results posted, but the tool returns only safety counts. NCT05435144: partners Iprona and Artemis International, no results"
+  },
+  {
+   "tool": "PubMed and OpenAlex (full text)",
+   "query": "ACTRN12615000506594; Sambucol AND (Pharmacare OR RDC Global OR Australia) AND trial; elderberry placebo trials in colds, flu or COVID-19 since 2006",
+   "results": "No paper describes the Australian trial, NCT00375115 or the COVID-19 trial. Registry site itself (anzctr.org.au) is blocked here"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(elderberry OR Sambucus nigra) AND (sambunigrin OR cyanogenic OR cyanide)",
+   "results": "21 hits. Senica 2017 and Appenteng 2021 used"
   },
   {
    "tool": "OpenAlex resolve_references",

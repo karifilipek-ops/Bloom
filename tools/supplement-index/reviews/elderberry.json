@@ -199,5 +199,93 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "partly",
+   "what": "The page now says NCT00375115 (Sambucol in flu, 100 planned, finished 2009) has no published results, and calls the cold trial the one published trial. ACTRN12615000506594 stays off the page: nothing in PubMed or OpenAlex describes it and the registry site is blocked, so it's a pre-launch check in unsure.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The row opens with four of the five trials being in flu, and says colds alone would be too little research: one published trial, 29 colds, started before people got sick.",
+   "evidence_pmids": [
+    "27023596"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "The registry record opens, but our tool shows only safety counts, not symptom scores, so the page says results are posted and nothing more. It lists no maker as a partner, so the page doesn't claim one. Reading the scores is a pre-launch check.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The myth and the Inflammation group now say nobody has measured this in people, so there's no sign of it and it isn't ruled out. The review's own sentence is quoted.",
+   "evidence_pmids": [
+    "33827515"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "partly",
+   "what": "Raw berries, stems and leaves are now the first line of side effects, and the form and myth say those parts can release cyanide. Hospital counts and blood cyanide results stay off because no source we could open gives them.",
+   "evidence_pmids": [
+    "33806603",
+    "27734518",
+    "37049909"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Dropped the candy line. The page says we found no survey of elderberry gummies and that the Polish check covered kids' gummies of all kinds.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Added that the clinic's numbers can't prove elderberry caused the flares, and that its doctors advise these patients to avoid it.",
+   "evidence_pmids": [
+    "39233452"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The 420-person trial is now described as backed by elderberry makers (the registry lists Iprona and Artemis International).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now says the largest published flu trial, which no maker paid for, though one supplied the syrup. The full text confirms it: PharmaCare gave product and placebo and no money. It also confirms 7.3 against 5.1 days and no gain from starting within a day.",
+   "evidence_pmids": [
+    "32929634"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Changed to has rarely been reported.",
+   "evidence_pmids": [
+    "35602846",
+    "38596626"
+   ]
+  },
+  {
+   "id": "Cold Duration",
+   "action": "disputed",
+   "what": "Stays C, mixed, 5 published trials. The claim list defines this as a cold or flu, and the reviewer agrees C fits that definition. The page now says colds alone would be too little research.",
+   "evidence_pmids": [
+    "9395631",
+    "15080016",
+    "27023596",
+    "32929634"
+   ]
+  }
+ ]
 }

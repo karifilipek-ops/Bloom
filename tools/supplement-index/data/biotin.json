@@ -3,8 +3,8 @@
  "name": "Biotin",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Most people can skip it: food covers what you need, and we found no good proof that extra biotin grows hair. If you do take it, stop about 3 days before any blood test, because it can make heart and thyroid results wrong.",
+ "status": "reviewed",
+ "one_liner": "Most people can skip it: food covers what you need, and we found no good proof that extra biotin grows hair. If you do take it, it can hide a heart attack on a blood test or make your thyroid look overactive. Stop about 3 days before planned tests, and tell emergency staff you take it.",
  "rows": [
   {
    "grade_override": null,
@@ -16,7 +16,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 3,
-   "studies_basis": "Hand count of controlled trials where biotin was the only difference between groups. Pawlowski 1966 (women with thinning hair) was not opened: Yelich 2024 gives its result against placebo, and PubMed lists it as a controlled trial without saying if it was randomized. Khoso 2025 added biotin to scalp injections of platelet-rich plasma, with no placebo pill. Valentim 2024 compared minoxidil with minoxidil plus biotin and has no placebo; it reports only before-to-after results, so it counts as no benefit. Not counted: Patel 2025, because its capsule was 99.5% other plant material (it reported big gains), other trials of that same extract, hair pill blends, and studies where people were not put into groups at random. The participant number leaves out the 1966 trial, whose size we only saw secondhand.",
+   "studies_basis": "Hand count of controlled trials where biotin was the only difference between groups. Pawlowski 1966 (women with thinning hair) was not opened: Yelich 2024 gives its result against placebo, and PubMed lists it as a controlled trial without saying if it was randomized. Khoso 2025 added biotin to scalp injections of platelet-rich plasma, with no placebo pill. Valentim 2024 compared minoxidil with minoxidil plus biotin and has no placebo; it reports only before-to-after results, so it counts as no benefit. Not counted: Patel 2025, because its capsule was 99.5% other plant material (it reported big gains), a 2026 trial of a similar extract, hair pill blends, and studies where people were not put into groups at random. The participant number leaves out the 1966 trial, whose size we only saw secondhand.",
    "counted_trials": [
     {
      "pmid": "4223823",
@@ -38,9 +38,9 @@
    "consistency": "moderate",
    "quality": "serious_concerns",
    "grade": "D",
-   "grade_reason": "None of the 3 trials showed that adding biotin grew more hair. But they're old, short or had no dummy pill, so this is thin evidence, not proof that it can't work.",
+   "grade_reason": "None of the 3 trials showed a clear win for biotin. One saw faster growth when men used it with minoxidil, but never compared that with minoxidil alone. They're also old, short or had no dummy pill, so this is thin evidence, not proof that it can't work.",
    "effect_number": "Biotin 5 mg a day for 14 days in 10 men: 2.50 to 2.47 mm of growth a week (p = 0.53). Biotin 2.5 mg a day for 6 months added to platelet-rich plasma in 180 men: no difference between groups (p > 0.05).",
-   "real_life": "In 10 healthy men, hair grew about 2.5 mm (a tenth of an inch) a week before biotin and the same after two weeks on 5,000 mcg a day.",
+   "real_life": "In 10 healthy men, hair grew about 2.5 mm (a tenth of an inch) a week before biotin, and the same after two weeks on 5,000 mcg a day of biotin on its own.",
    "groups": [
     {
      "group": "Healthy people without hair loss",
@@ -128,7 +128,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2025 placebo trial of a plant extract that contains 0.5% biotin reported hair 48% denser after 90 days, plus thicker and faster-growing hair, with no real change on placebo. The numbers are hard to believe, people who dropped out were left out, and an author works for the maker. Biotin was also linked to more growing hairs in acne patients on isotretinoin, without a proper group comparison.",
+   "counter_evidence": "A 2025 placebo trial of a plant extract that contains 0.5% biotin reported hair 48% denser after 90 days, plus thicker and faster-growing hair, with no real change on placebo. The numbers are hard to believe, people who dropped out were left out, and an author works for the maker. A second trial of a similar extract in 2026 also reported gains. Biotin was also linked to more growing hairs in acne patients on isotretinoin, without a proper group comparison.",
    "counter_sources": [
     {
      "pmid": "40896024",
@@ -141,6 +141,18 @@
      "read": "full_text",
      "finding_quote": "Hair growth rate increased by 0.55 mm/day (p < 0.0001) in biotin",
      "funding_or_coi": "One author works at Orgenetics, the company that makes the extract."
+    },
+    {
+     "pmid": "42416358",
+     "doi": "10.2147/CCID.S604770",
+     "title": "Targeted Follicular Delivery via Liposomal Encapsulation of Sesbania grandiflora - Enhances Hair and Scalp Health: A Randomized, Double-Blind, Placebo-Controlled Clinical Study.",
+     "first_author": "Patel M",
+     "year": 2026,
+     "journal": "Clinical, cosmetic and investigational dermatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a biotin- and polyphenol-rich liposomal formulation, significantly improved hair and scalp health compared with placebo",
+     "funding_or_coi": "Two authors work at Zywie Ventures, a supplement ingredient company."
     },
     {
      "pmid": "33682085",
@@ -166,7 +178,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "Hand count. Only Chiavetta 2019 put people with brittle nails into groups at random with biotin as the only difference. It counts as split: more people improved by at least half on biotin (80% vs 53%), but the average improvement was close (62% vs 57%), and the groups did not start equal. Floersheim 1989, Colombo 1990, Hochman 1993 and Shemer 2025 had no untreated or placebo group. The 2025 plant extract trial is not counted because the capsule was 99.5% other plant material.",
+   "studies_basis": "Hand count. Only Chiavetta 2019 put people with brittle nails into groups at random with biotin as the only difference. It counts as split: more people improved by at least half on biotin (80% vs 53%), but the average improvement was close (62% vs 57%), and the groups did not start equal. Floersheim 1989, Colombo 1990, Hochman 1993 and Shemer 2025 had no untreated or placebo group. Garbers 2021 (38 adults with healthy nails, 28 days) had an untreated group, but it was open, not randomized, and measured growth speed rather than strength. The 2025 plant extract trial is not counted because the capsule was 99.5% other plant material.",
    "counted_trials": [
     {
      "pmid": "31344296",
@@ -178,9 +190,9 @@
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
-   "grade_reason": "Only one trial compared biotin with going without, and its results were mixed. The famous older studies had no placebo group, so nails that would have improved anyway look like a win.",
+   "grade_reason": "Only one trial put people with brittle nails into random groups with and without biotin, and its results were mixed. The famous older studies had no placebo group, so nails that would have improved anyway look like a win.",
    "effect_number": "Nail severity score at 4 months: down 62% with lacquer plus biotin vs 57% with lacquer alone. At least half better: 80% vs 53% (p = .05). Starting scores were 11.8 vs 8.4.",
-   "real_life": "In the one real trial, about 8 in 10 people taking biotin plus a nail lacquer got at least half better, against about 5 in 10 using the lacquer alone.",
+   "real_life": "In the one real trial, about 8 in 10 people taking biotin plus a nail lacquer got at least half better, against about 5 in 10 using the lacquer alone. But the average improvement was nearly the same (62% against 57%), and the biotin group started with worse nails.",
    "groups": [
     {
      "group": "Older studies: 1989",
@@ -196,7 +208,7 @@
     },
     {
      "group": "People with healthy nails",
-     "finding": "We didn't find a trial of plain biotin in people whose nails were already fine."
+     "finding": "In a 28-day study of 38 adults, nails grew faster in the people taking 2,500 mcg a day than in those taking nothing. Everyone knew what they were taking, and they weren't put into groups at random. It measured growth speed, not strength."
     }
    ],
    "dose": "10,000 mcg a day in the trial; 2,500 mcg a day in the best-known older study",
@@ -249,6 +261,18 @@
      "type": "observational",
      "read": "abstract",
      "finding_quote": "Twenty-two of thirty-five (63 percent) showed clinical improvement and thirteen (37 percent) reported no change in their condition.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33662162",
+     "doi": "10.1111/exd.14316",
+     "title": "Efficacy of 2.5 mg oral biotin versus 5% topical minoxidil in increasing nail growth rate.",
+     "first_author": "Garbers LEFM",
+     "year": 2021,
+     "journal": "Experimental dermatology",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "NGR (Figure S3) was higher at T14 in all intervention groups when compared to the control group (p < 0.01), which was sustained at T28",
      "funding_or_coi": null
     }
    ],
@@ -472,12 +496,12 @@
    "quality": "good",
    "grade": "Caution",
    "grade_reason": "Doses sold for hair skewed real blood tests in small studies of healthy adults, and high doses did it in placebo trials. The FDA had logged 92 suspected cases by 2019, and it linked one death to a missed heart attack signal. We read 4 case reports.",
-   "effect_number": "300 mg a day or more: lab errors in 31 of 662 people (4.7%) on biotin and none on placebo. 10 mg a day for 7 days in 6 adults: 9 of 23 tests that use biotin were off, against 0 of 14 that do not. Modeled chance of a missed heart attack with one troponin test: 0.026%.",
+   "effect_number": "300 mg a day or more: lab errors in 31 of 662 people (4.7%) on biotin and none on placebo. 10 mg a day for 7 days in 6 adults: 9 of 23 tests that use biotin were off, against 0 of 14 that do not.",
    "real_life": "A 64-year-old man on 10,000 mcg a day was treated for an overactive thyroid he didn't have. Five days after he stopped biotin, his results were normal.",
    "groups": [
     {
      "group": "Heart attack test (troponin)",
-     "finding": "Can read falsely low, which could hide a heart attack. In one study, blood from people on 10,000 mcg a day threw off one widely used version of the test. Newer versions resist biotin far better: one handles about 100 times more. The overall odds of a missed heart attack look tiny, about 1 in 4,000 in a study with authors from the test maker."
+     "finding": "Can read falsely low, so a real heart attack can look normal. In one study, blood from healthy volunteers on 10,000 mcg a day threw off one version of the test but not two others. Newer versions cope better: one handles about 100 times more biotin than the version before it. You cannot tell which one a hospital uses, so always say you take biotin."
     },
     {
      "group": "Thyroid tests",
@@ -501,8 +525,8 @@
     }
    ],
    "dose": "From about 5,000 mcg a day",
-   "duration": "Errors faded within about 8 hours to 2 days in healthy adults",
-   "plain_english": "This is the part that matters most. Many lab tests use biotin as part of their chemistry, so a lot of it in your blood can make results come out wrong without anyone noticing. Heart attack and thyroid tests are the big worries. Stop biotin about 3 days before blood work, and in an emergency tell the staff you take it.",
+   "duration": "Errors faded within about 8 hours to 2 days in healthy adults; kidney problems or very high doses can take longer",
+   "plain_english": "Biotin can make a heart attack test read falsely low, so a real heart attack can look normal. It can also make a healthy thyroid look overactive. Studies saw both in blood from healthy people taking 10,000 mcg a day, and the thyroid errors at 5,000 mcg too, though not every lab's test is affected. Stop about 3 days before planned blood work, but never delay emergency care: go, and tell the staff you take it.",
    "sources": [
     {
      "pmid": "34332461",
@@ -661,7 +685,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The problem is shrinking. Most of 9 troponin tests were not affected at supplement doses, and only 1 of 797 emergency patients had enough biotin in their blood to matter for one test. An earlier Mayo Clinic count, using a stricter cutoff, was 7.4%.",
+   "counter_evidence": "Most of 9 troponin tests were not affected at supplement doses, and the maker of the worst-hit one has released a sturdier version. In one count, only 1 of 797 emergency patients had enough biotin in their blood to affect a common test. That covers all patients, not just people who take biotin, so it says nothing about your own risk. An earlier Mayo Clinic count, using a stricter cutoff, found 7.4%.",
    "counter_sources": [
     {
      "pmid": "33761581",
@@ -684,7 +708,7 @@
      "journal": "Clinical chemistry and laboratory medicine",
      "type": "observational",
      "read": "abstract",
-     "finding_quote": "Using conservative assumptions, the likelihood of false-negative AMI prediction due to biotin interference was 0.026%",
+     "finding_quote": "1/797 (0.13%) 0-h and 1/646 (0.15%) 3-h samples had biotin >20.0 ng/mL",
      "funding_or_coi": "Some authors work at Roche Diagnostics, which makes the test."
     },
     {
@@ -703,8 +727,8 @@
   }
  ],
  "dosing": {
-  "typical": "You probably don't need any. Adults need about 30 mcg a day and food usually covers it: two eggs have roughly 25 mcg. Hair gummies we saw listed 2,500 to 6,000 mcg, about 80 to 200 times what you need. No dose has been shown to grow hair. If you want to try it for brittle nails, the best-known study used 2,500 mcg a day for about 5 to 6 months, with no placebo group.",
-  "timing": "Time of day doesn't matter as far as we know. Blood tests do. Stop about 3 days before one, or ask the lab, since some tests aren't affected. In healthy adults the errors were gone about a day after 5,000 mcg a day, and by about 2 days after 10,000 mcg. One woman's thyroid test stayed off for 2 weeks. Don't delay emergency care to clear it. Just tell the staff.",
+  "typical": "You probably don't need any. Adults need about 30 to 40 mcg a day, depending on the country, and food usually covers it: two eggs have roughly 25 mcg. Hair, skin and nail supplements can go far past that. In a 2019 check of 176 of them in Houston stores, the strongest listed 10,000 mcg, at least 250 times what you need in a day. No dose has been shown to grow hair. If you want to try it for brittle nails, the best-known study used 2,500 mcg a day for about 5 to 6 months, with no placebo group.",
+  "timing": "Time of day doesn't matter as far as we know. Blood tests do. Stop about 3 days before one, or ask the lab, since some tests aren't affected. In healthy adults the errors were gone about a day after 5,000 mcg a day, and by about 2 days after 10,000 mcg. One woman's thyroid test stayed off for 2 weeks. If you have kidney problems or take a very high prescribed dose, it can take longer than 3 days, so ask the lab or your doctor. Don't delay emergency care to clear it. Just tell the staff.",
   "with_food": "Either way is fine. The biotin in pills is almost completely absorbed. The exception is raw egg white, which grabs biotin and blocks it. Cooking the egg fixes that.",
   "sources": [
    {
@@ -728,19 +752,19 @@
     "journal": "European journal of nutrition",
     "type": "guideline",
     "read": "full_text",
-    "finding_quote": "Free biotin is almost completely absorbed",
+    "finding_quote": "For adults including pregnant women, 40 µg/day was derived as reference value for biotin intake.",
     "funding_or_coi": null
    },
    {
-    "pmid": "29942920",
-    "doi": "10.1210/js.2018-00069",
-    "title": "Suspected Testosterone-Producing Tumor in a Patient Taking Biotin Supplements.",
-    "first_author": "Stieglitz HM",
-    "year": 2018,
-    "journal": "Journal of the Endocrine Society",
-    "type": "other",
-    "read": "abstract",
-    "finding_quote": "Many over-the-counter products, particularly those marketed for hair, skin, and nail growth, contain biotin 100-fold of recommended daily intake.",
+    "pmid": "32874806",
+    "doi": "10.7759/cureus.9477",
+    "title": "Safety Concerns of Skin, Hair and Nail Supplements in Retail Stores.",
+    "first_author": "Perez-Sanchez AC",
+    "year": 2020,
+    "journal": "Cureus",
+    "type": "observational",
+    "read": "full_text",
+    "finding_quote": "Doses of biotin, for example, ranged from 100% DV to 33,333% DV.",
     "funding_or_coi": null
    },
    {
@@ -797,12 +821,24 @@
      "read": "abstract",
      "finding_quote": "Current evidence is insufficient to recommend the use of biotin or zinc supplements in dermatology.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "32874806",
+     "doi": "10.7759/cureus.9477",
+     "title": "Safety Concerns of Skin, Hair and Nail Supplements in Retail Stores.",
+     "first_author": "Perez-Sanchez AC",
+     "year": 2020,
+     "journal": "Cureus",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Doses of biotin, for example, ranged from 100% DV to 33,333% DV.",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Hair gummies",
-   "what_we_know": "Usually 2,500 to 6,000 mcg, often with other vitamins. One placebo trial in 65 women found a gummy with B vitamins, zinc and plant extracts raised hair density by about 10% in 6 months. Hair strength was no better than placebo. The lead author works for the company, and there's no way to tell which ingredient did it.",
+   "what_we_know": "A gummy is usually a mix, so check the label for how much biotin it has. Gummies were among the most common types in a 2019 check of 176 beauty supplements in stores, and none of them carried an independent quality seal. One placebo trial in 65 women found a gummy with B vitamins, zinc and plant extracts raised hair density by about 10% in 6 months. Hair strength was no better than placebo. The lead author works for the company, and there's no way to tell which ingredient did it.",
    "sources": [
     {
      "pmid": "39758217",
@@ -815,6 +851,18 @@
      "read": "abstract",
      "finding_quote": "Subjects who consumed the test product showed increased hair density between baseline and 6 months (10.1% increase, p<0.001) as well as compared to placebo (2% decrease) (p<0.001).",
      "funding_or_coi": "The lead author works at HUM Nutrition, a supplement company."
+    },
+    {
+     "pmid": "32874806",
+     "doi": "10.7759/cureus.9477",
+     "title": "Safety Concerns of Skin, Hair and Nail Supplements in Retail Stores.",
+     "first_author": "Perez-Sanchez AC",
+     "year": 2020,
+     "journal": "Cureus",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "None of the gummies in our study contained seals from third-party laboratories.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -838,7 +886,7 @@
   },
   {
    "form": "Plant-based biotin (Sesbania extract)",
-   "what_we_know": "Sold as natural biotin, but in the extract used in a 2025 trial only 0.5% was biotin. That trial reported big gains for hair, nails and skin, almost too big to believe: hair 48% denser in 90 days. One of the authors works for the maker, so wait for independent trials.",
+   "what_we_know": "Sold as natural biotin, but in the extract used in a 2025 trial only 0.5% was biotin. That trial reported big gains for hair, nails and skin, almost too big to believe: hair 48% denser in 90 days. One of the authors works for the maker. A second trial in 2026, also with company authors, reported gains over 6 months. Both test the plant extract, not plain biotin.",
    "sources": [
     {
      "pmid": "40896024",
@@ -851,6 +899,18 @@
      "read": "full_text",
      "finding_quote": "Hair growth rate increased by 0.55 mm/day (p < 0.0001) in biotin",
      "funding_or_coi": "One author works at Orgenetics, the company that makes the extract."
+    },
+    {
+     "pmid": "42416358",
+     "doi": "10.2147/CCID.S604770",
+     "title": "Targeted Follicular Delivery via Liposomal Encapsulation of Sesbania grandiflora - Enhances Hair and Scalp Health: A Randomized, Double-Blind, Placebo-Controlled Clinical Study.",
+     "first_author": "Patel M",
+     "year": 2026,
+     "journal": "Clinical, cosmetic and investigational dermatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a biotin- and polyphenol-rich liposomal formulation, significantly improved hair and scalp health compared with placebo",
+     "funding_or_coi": "Two authors work at Zywie Ventures, a supplement ingredient company."
     }
    ]
   },
@@ -858,6 +918,18 @@
    "form": "Multivitamins",
    "what_we_know": "A regular multivitamin has a low to moderate dose, far less than a hair pill. That's plenty if you want a safety net. Check the label if yours is also sold for hair, since those can have thousands of mcg.",
    "sources": [
+    {
+     "pmid": "32874806",
+     "doi": "10.7759/cureus.9477",
+     "title": "Safety Concerns of Skin, Hair and Nail Supplements in Retail Stores.",
+     "first_author": "Perez-Sanchez AC",
+     "year": 2020,
+     "journal": "Cureus",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Doses of biotin, for example, ranged from 100% DV to 33,333% DV.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "27362288",
      "doi": "10.1210/jc.2016-1971",
@@ -877,7 +949,7 @@
   "upper_limit": "There's no official upper limit, because there isn't enough research to set one. That's not the same as proven safe at any dose. Up to 20,000 mcg a day hasn't been tied to side effects in people, but blood tests can go wrong from about 5,000 mcg a day.",
   "side_effects": "Biotin itself is easy on the body. Even at 300,000 mcg a day for over a year, people with multiple sclerosis had about as many side effects as those on placebo (84% against 85%). One 76-year-old woman had a life-threatening fluid buildup around her heart and lungs after two months on biotin and vitamin B5. She recovered after stopping. We found only that one report.",
   "interactions": "The big one is lab tests, not pills. Tell whoever orders your blood work, above all for thyroid, heart, hormone or pregnancy tests. Long-term seizure medicines (carbamazepine, phenytoin, phenobarbital, primidone) go along with lower biotin levels. If you take one, ask your doctor before adding a supplement.",
-  "talk_to_clinician_first": "Anyone with thyroid disease or heart problems, or being tracked with regular blood tests. The people most likely to be truly low are those with a rare inherited disorder (biotinidase deficiency), long-term seizure medicine, heavy drinking, bowel disease, tube feeding into a vein without added biotin, or a habit of eating raw egg whites. Don't stop biotin a doctor prescribed without asking. If you're pregnant, mild shortfalls seem common, but skip megadoses: very high doses caused birth defects in one animal species.",
+  "talk_to_clinician_first": "Anyone with thyroid disease, heart problems or kidney problems, or being tracked with regular blood tests. The people most likely to be truly low are those with a rare inherited disorder (biotinidase deficiency), long-term seizure medicine, heavy drinking, bowel disease, tube feeding into a vein without added biotin, or a habit of eating raw egg whites. Don't stop biotin a doctor prescribed without asking. If you're pregnant, blood markers of biotin can dip a little, but guidelines don't call for extra. Skip megadoses: very high doses caused birth defects in one animal species.",
   "sources": [
    {
     "pmid": "34977958",
@@ -956,7 +1028,7 @@
  "myths": [
   {
    "claim": "Biotin makes your hair grow faster",
-   "reality": "Not that anyone has shown. In 10 healthy men, two weeks of 5,000 mcg a day changed nothing. In 180 men getting scalp injections for hair loss, adding biotin for 6 months made no difference. A 1966 placebo trial in women with thinning hair found nothing either.",
+   "reality": "Not that anyone has shown. In 10 healthy men, two weeks of 5,000 mcg a day of biotin on its own changed nothing. In 180 men getting scalp injections for hair loss, adding biotin for 6 months made no difference. A 1966 placebo trial in women with thinning hair found nothing either.",
    "sources": [
     {
      "pmid": "38688776",
@@ -1111,6 +1183,36 @@
    ]
   },
   {
+   "claim": "Biotin gives you acne",
+   "reality": "We found no study that tested it, so nobody can say yes or no. The popular explanation is that biotin crowds out vitamin B5. The two do share the same way into your cells, but the link to acne is only a theory. If you break out after starting a hair supplement, stopping it is an easy test.",
+   "sources": [
+    {
+     "pmid": "22420308",
+     "doi": "10.2174/138945012800675650",
+     "title": "Sodium dependent multivitamin transporter (SMVT): a potential target for drug delivery.",
+     "first_author": "Vadlapudi AD",
+     "year": 2012,
+     "journal": "Current drug targets",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "an important transmembrane protein responsible for translocation of vitamins and other essential cofactors such as biotin, pantothenic acid and lipoic acid",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7476595",
+     "doi": "10.1016/0306-9877(95)90512-x",
+     "title": "Pantothenic acid deficiency as the pathogenesis of acne vulgaris.",
+     "first_author": "Leung LH",
+     "year": 1995,
+     "journal": "Medical hypotheses",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "I wish to suggest a radically different theory for its pathogenesis and relate its basic pathology to a deficiency in pantothenic acid",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
    "claim": "Eating eggs blocks biotin",
    "reality": "Only raw egg white does. It has a protein that grabs biotin, and heat breaks that protein. Cooked eggs are one of the better food sources, along with liver, nuts and sunflower seeds. If you drink raw whites for protein, cook them.",
    "sources": [
@@ -1130,7 +1232,7 @@
   },
   {
    "claim": "Skipping it the morning of a blood test is enough",
-   "reality": "Not if you take a lot. After a week on 10,000 mcg a day, some thyroid results were still off 26 hours after the last dose. They were back to normal by 50 hours. About 3 days gives you a margin.",
+   "reality": "Not if you take a lot. After a week on 10,000 mcg a day, some thyroid results were still off 26 hours after the last dose. They were back to normal by 50 hours. About 3 days gives you a margin. Kidney problems or very high prescribed doses can take longer.",
    "sources": [
     {
      "pmid": "32118725",
@@ -1162,16 +1264,16 @@
  "proposed_claims": [],
  "unsure": [
   "Scite check pending: its limit was used up. All cited DOIs and PMIDs matched in OpenAlex and none were flagged as retracted.",
-  "FDA pages were blocked, so the FDA's words come from papers that describe the 2017 warning. Search results also show a November 2019 update that repeats it and lists the troponin tests whose makers had not fixed the problem. Open the FDA page and add it before publishing.",
-  "The NIH fact sheet was blocked. The 30 mcg figure is sourced from two papers instead.",
-  "Gummy doses (2,500 to 6,000 mcg) come from store listings seen in search results, not from opened labels.",
+  "FDA pages were blocked, so the FDA's words come from papers that describe the 2017 warning. A November 2019 update is left off the page because we could not open it.",
+  "The NIH fact sheet was blocked. The 30 mcg US figure is sourced from papers instead, and the 40 mcg figure from the German, Austrian and Swiss guideline.",
+  "We found no paper that lists biotin doses in gummies alone. The 30 to 10,000 mcg range covers 176 hair, skin and nail supplements of all types, sold in Houston in 2019. That paper also says nine products held more than 10,000 mcg, while its own table and range stop at 10,000, so we use 10,000 as the top.",
   "Pawlowski 1966 was not opened. We know its result from the 2024 review; its dose, length and whether it was randomized are not confirmed.",
   "Khoso 2025: only the abstract was read, because the journal site was blocked.",
   "Whether the 2025 plant extract trial (Patel) should count as a biotin trial is a judgment call. Counting it would make Hair Growth 4 trials with 1 benefit, Nail Strength 2 and Skin Hydration 1. All three would still be a D.",
   "The 1993 Japanese blood sugar trial (Maebashi) was not found in PubMed and its result against placebo is not confirmed.",
   "Troponin tests keep changing. We do not know how many hospitals still use a version that biotin affects.",
   "Triglycerides is not a row: one small trial found a clear drop at 15 mg a day, another at 1.5 mg a day found none, and few people buy biotin for that.",
-  "We did not find research on whether biotin causes acne, a common worry online. Our search returned five papers and none tested it."
+  "We did not find research on whether biotin causes acne, a common worry online. Two PubMed searches returned ten papers each and none tested it."
  ],
  "search_log": [
   {
@@ -1218,6 +1320,16 @@
    "tool": "PubMed",
    "query": "biotin AND (acne OR acneiform) AND (induced OR breakout OR worsening OR vitamin B7) AND supplements",
    "results": "5 hits, none tested whether biotin causes acne"
+  },
+  {
+   "tool": "PubMed",
+   "query": "biotin AND acne; biotin AND (acne OR acneiform OR breakouts) AND (cause OR induced OR side effect OR adverse); pantothenic acid AND acne",
+   "results": "10 hits each; none tested whether biotin causes acne; one 1995 hypothesis paper on vitamin B5"
+  },
+  {
+   "tool": "PubMed and OpenAlex",
+   "query": "biotin doses on labels of hair, skin and nail supplements",
+   "results": "11 PubMed and 5 OpenAlex hits; Perez-Sanchez 2020 read 176 labels in Houston stores and gives a biotin range"
   },
   {
    "tool": "Consensus",

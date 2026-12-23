@@ -1,0 +1,325 @@
+{
+ "slug": "psyllium-husk",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "Take about 10 g a day with plenty of water if you're constipated or have high LDL. A few capsules won't do it, and it isn't a weight loss supplement.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 28,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Constipation",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 7,
+   "why_if_different": "Same grade. Counts differ: I had missed Cheng 2019, and the page missed Cheskin 1995 and Ashraf 1997. Together that makes 8 (see F3)."
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "IBS Symptoms",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Diarrhea",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "moderate, low consistency",
+   "my_studies": 7,
+   "why_if_different": "Same grade. I had 7 trials and called the effect moderate with low consistency. The page's 10 trials and 'mixed' are better: I had not opened Lertpipopmetha 2019, He 2020 or Hart 1988 when I graded."
+  },
+  {
+   "claim": "Appetite",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small, low consistency",
+   "my_studies": 7,
+   "why_if_different": "Same grade, different route: I had low consistency and some concerns, the page has moderate consistency and serious concerns."
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 22,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small, low consistency",
+   "my_studies": 11,
+   "why_if_different": "Same grade. I counted Clark's 11 trials; the page uses Gholami's 14, the larger pool."
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 23,
+   "why_if_different": "Same grade. I used 23 comparisons; the page's floor of 15 separate trials fits the counting rule better."
+  },
+  {
+   "claim": "Allergic Reactions",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "safety: caution",
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Heavy Metals",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "safety: caution (Unclear is the alternative)",
+   "my_studies": 0,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Dose and safety: side_effects",
+   "problem": "Choking or a blocked bowel is the most serious risk here, but it has no row. It sits mid-page inside a side effects paragraph, while Allergic Reactions and Heavy Metals both get orange rows. A visitor who reads only the table never sees it, and the top line says to drink a full glass of water without saying why.",
+   "fix": "Add a safety row called Choking or Blockage: Caution, 0 trials, resting on the 2007 FDA rule and case reports (a 61-year-old after one dose, a 21-year-old, a 48-year-old who needed surgery, a 76-year-old with Parkinson's). The name needs approval in claims.json. Until then, end the top line with 'or it can swell and get stuck in your throat'.",
+   "evidence_pmids": [
+    "17450664",
+    "43181281",
+    "30321826",
+    "29085697",
+    "35321163"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Dose and safety: side_effects",
+   "problem": "The emergency signs are incomplete. The page lists only chest pain or being unable to swallow. The FDA's required label warning (21 CFR 201.319, seen through web search) also lists vomiting and trouble breathing. There are also no warning signs for a blocked bowel, although the page says that can happen.",
+   "fix": "Write: 'Get emergency help if you have chest pain, vomiting, or trouble swallowing or breathing after taking it. Get checked the same day for strong belly pain, a swollen belly, or not being able to pass stool.'",
+   "evidence_pmids": [
+    "30321826",
+    "29085697"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Constipation",
+   "problem": "Two placebo trials in people with constipation are missing. Cheskin 1995 (10 older adults, 24 g a day, crossover) sped up transit but did not significantly improve stool weight or consistency, with only a trend for frequency. Ashraf 1997 (Parkinson's) found more bowel movements; its abstract doesn't mention placebo, but a Cochrane review reports it as a placebo comparison. So 'the one that didn't was also the one using a low dose' is no longer the whole story.",
+   "fix": "Count 8 trials: 6 benefit (Ashraf 1997 marked 'from a review'), 1 split (Cheskin), 1 none (Cheng). The grade stays B. Reword grade_reason to '6 of 8 trials beat placebo' and drop the claim that only the low dose failed.",
+   "evidence_pmids": [
+    "7775727",
+    "9399219",
+    "24347087"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Constipation",
+   "problem": "'MiraLAX-type powders work better' is stated as settled, but it rests on one 2-week open-label trial that used 7 g of psyllium a day, less than the page itself recommends.",
+   "fix": "Write: 'In one 2-week trial, a MiraLAX-type powder worked better than 7 g of psyllium a day.'",
+   "evidence_pmids": [
+    "17523718"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Body Weight and the Ozempic myth",
+   "problem": "The page calls about 2 kg 'the best case' and 'the best result', but the same row reports a bigger loss of 3.70 kg from a review with no maker link that I could see. The row contradicts itself.",
+   "fix": "Change to: 'Reviews that did find a loss put it at about 2 to 4 kg (5 to 8 lb), only in people who are overweight.' Use the same range in the myth. The grade stays C.",
+   "evidence_pmids": [
+    "37778464",
+    "37163454"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Blood Pressure",
+   "problem": "The second review's number is given as -2.04 (-2.82 to -1.63). That copies a typo in the abstract. The paper's results and key message say -2.22, which is also the middle of that range.",
+   "fix": "Use -2.22 (95% CI -2.82 to -1.63).",
+   "evidence_pmids": [
+    "32066221"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Dose and safety: bowel polyps",
+   "problem": "The numbers are right (29% against 20%, 3.5 g a day, 3 years), but the page doesn't say the result was borderline (p = 0.042), comes from a single trial, and is about polyps, not cancer. Cochrane rates it low quality and says it isn't robust to missing data. On its own the line could scare people off.",
+   "fix": "Add: 'It's one trial with a borderline result, and it looked at polyps, not cancer.' Cite the Cochrane review. Keep the advice to ask first.",
+   "evidence_pmids": [
+    "11073017",
+    "28064440"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Blood Glucose: Normal blood sugar group",
+   "problem": "The FDA's '6 usable studies, 1 improved' is filed under normal blood sugar. The abstract doesn't say those people had normal blood sugar. The review was about lowering the risk of type 2 diabetes.",
+   "fix": "Use Gibb 2015 for this group (no significant change in people with normal blood sugar) and keep the FDA finding in counter_evidence only.",
+   "evidence_pmids": [
+    "31968119",
+    "26561625"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Dose and safety: interactions",
+   "problem": "The 2-hour gap reads as if it were tested. No study I found tested any gap; it comes from product labels. The evidence is also thinner than 'can keep some medicines from being absorbed' suggests: two case letters for lithium, no effect on digoxin in a randomized test, and about 80% against 89% absorption for levothyroxine in 8 people.",
+   "fix": "Add: 'The 2-hour gap is label advice, not something trials have tested.' Keep lithium named.",
+   "evidence_pmids": [
+    "1968148",
+    "2399524",
+    "3038494",
+    "9737361"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Appetite",
+   "problem": "Delargy 1997 is missing. In 16 men, a psyllium breakfast cut a later snack less than a low-fiber breakfast with the same calories, and total calories for the day didn't change.",
+   "fix": "Add it as 'none' (5 of 8 trials) or explain leaving it out. The grade stays C.",
+   "evidence_pmids": [
+    "9093551"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Diarrhea and the 'only for constipation' myth",
+   "problem": "Eherer 1993 is counted as a benefit but appears in no group, and the myth calls it 'a lab test'. It was 9 people given a laxative to cause diarrhea, so it also undercuts 'No clear help in 2 trials' for diarrhea caused by a medicine.",
+   "fix": "Say '9 people given a laxative on purpose' in the myth, and list it in the medicine group (1 of 3 helped).",
+   "evidence_pmids": [
+    "8385040"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "IBS Symptoms",
+   "problem": "The page doesn't explain why the Cochrane review disagrees: it pooled all bulking fibers together, only searched to 2009, and had 10 trials still waiting to be added. Also, '14 trials' is the total for all fibers, not for bran alone.",
+   "fix": "Add 'It lumped psyllium in with other fibers' to grade_reason, and drop the 14 from the wheat bran line.",
+   "evidence_pmids": [
+    "21833945",
+    "25070054"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Blood Glucose: dose",
+   "problem": "LDL Cholesterol turns grams into scoops and capsules, but Blood Glucose just says 10 to 15 g a day.",
+   "fix": "Add 'about 3 to 4 servings of powder, or 20 to 30 capsules'.",
+   "evidence_pmids": []
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Constipation",
+   "our_grade": "B",
+   "their_grade": "A",
+   "their_view": "Moderate improvement; the gel holds water and softens stool.",
+   "agree": "partly"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "B",
+   "their_grade": "B",
+   "their_view": "Small improvement.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "B",
+   "their_grade": "A",
+   "their_view": "Potential benefit in type 2 diabetes, put down to the gel.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Summarizes the maker-written 2023 review: about 2.1 kg lost in people with overweight or obesity.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Appetite",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Suggests any body changes may come from less appetite.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Triglycerides",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Listed, but no effect visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Top number down 2.24 mmHg, bottom number unchanged, high risk of bias in all trials.",
+   "agree": "yes"
+  },
+  {
+   "claim": "IBS Symptoms",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "May reduce symptoms in all types of IBS.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Diarrhea",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "May normalize stool in both constipation- and diarrhea-type IBS; no general diarrhea view visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Allergic Reactions",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Rare allergic reactions, including anaphylaxis, reported.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Heavy Metals",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing about psyllium visible.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8.5,
+  "organization": 7.5,
+  "ready": "after fixes"
+ }
+}
