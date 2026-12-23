@@ -1,99 +1,299 @@
 {
  "slug": "glutamine",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Skip it for muscle, strength, fat loss and running. It might ease soreness a little at big doses. The one interesting use is IBS with diarrhea after a stomach bug. Ask a doctor first if you're older, have weak kidneys or liver disease, or use insulin.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I also counted Finn 2003 (null) and Hakimi 2012 (benefit), which our row leaves out, and I would not count an arm-circumference trial. See F1."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
-   "why_if_different": ""
+   "why_if_different": "Same grade. After comparing, I read da Silveira in full: it tested push-ups and jumps on about 2 g a day, so it should not be counted. See F2."
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, low consistency",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small to moderate, serious concerns",
    "my_studies": 6,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Muscle Damage",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 7,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 8,
-   "why_if_different": ""
+   "why_if_different": "Same grade. We count the two alanyl-glutamine trials and da Silveira; I did not."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "Same letter, different effect. I called it no effect because I counted Finn 2003 and Hakimi 2012 too. See F1."
   },
   {
    "claim": "Gut Barrier",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed (2024 meta-analysis null overall)",
    "my_studies": 9,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "IBS Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate to large, only 2 trials",
    "my_studies": 2,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Respiratory Infections",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed, few trials",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "I called it mixed (two trials positive, one null). Ours calls three small self-reported trials too little research. The rubric allows that for 0 to 3 trials with no clear answer, so I accept D."
   },
   {
    "claim": "Kidney Function",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "eGFR fell 13% in older adults, one AKI case report; little data in healthy lifters",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I had not counted the two lower-dose trials; both check out."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Muscle Mass and Body Fat: counts and 'why' lines",
+   "problem": "The Muscle Mass card says the counted trials include 'the only one that paired it with a proper lifting plan'. That is false. Hakimi 2012 (10.4100/jhse.2012.74.05, no PMID), which we already cite under Muscle Strength, was 8 weeks of lifting in 30 men and its abstract reports more fat-free mass and less body fat with glutamine. Thistlethwaite 2005, which we also cite, was a 7-week lifting study that measured body composition. So a positive trial we knew about is missing from both rows. Body Fat's 'Only three small trials measured fat directly' is wrong for the same reason. Finn 2003 (18 dieting athletes, 0.35 g/kg for 12 days, no difference in lean or fat mass) is also missing from both.",
+   "fix": "Add Hakimi 2012 (benefit) and Finn 2003 (none) to both rows, count Thistlethwaite and Candow consistently for body composition, and drop 'the only one'. Say plainly that one small lifting trial did report a gain. Both rows should stay D, but Body Fat becomes 'none' rather than 'too little research' (about 4 of 6 null, plus a null pooled result).",
+   "evidence_pmids": [
+    "24688278",
+    "11822473",
+    "29784526"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Muscle Strength (and Endurance): da Silveira 2014",
+   "problem": "Two errors, both visible in the full text. (1) The row says it counts trials that 'measured maximum strength', but this trial used push-ups for the upper body and a standing long jump for the legs. (2) The dose was 0.3 g/kg for one week, then only 0.03 g/kg a day (about 2 g) for the other 12 weeks. So Muscle Strength's 'About 10 to 50 g a day' and Endurance's 'about 10 to 24 g a day' up to 12 weeks are wrong for it, and its null result says little about normal doses.",
+   "fix": "Remove it from Muscle Strength, or move it to Muscle Endurance if that row is added. In Endurance, keep it but give the real dose. Amirato never shows a win over placebo, so code it 'none' rather than 'split'. That leaves 3 of 4 null and the D holds. Abbasalipour 2012 (28 wrestlers, 15 days, null for grip) could be added if the 4-week minimum is relaxed.",
+   "evidence_pmids": [
+    "25713653",
+    "33809996"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "One-liner and IBS Symptoms plain English",
+   "problem": "The big IBS result came only from people who had tested positive for a leaky gut: 287 were screened and 115 enrolled. The headline and the main IBS paragraph just say IBS with diarrhea after a stomach bug, so a reader with that history will assume it applies to them. The leaky-gut condition appears only in the group list.",
+   "fix": "Add it to the main paragraph, for example: 'Everyone in that trial had also tested positive for a leaky gut, which most people with IBS never get checked for.'",
+   "evidence_pmids": [
+    "30108163"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Missing row: Blood Glucose",
+   "problem": "Blood Glucose is a standard row on other supplements, and glutamine has its own meta-analysis: 12 trials of heart and metabolic risk markers, fasting glucose SMD -0.73 (95% CI -1.35 to -0.11), I-squared 84%, with no clear change in the other markers apart from CRP. We already cite the Mansour diabetes trial for fat and warn insulin users about lows, but never say what it does to blood sugar.",
+   "fix": "Research and add a Blood Glucose row (likely C: inconsistent, mostly people with metabolic disease). The trial count for fasting glucose must come from the full text, not the review total of 12.",
+   "evidence_pmids": [
+    "33865313",
+    "25466655",
+    "28063503"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Muscle Soreness, Recovery and Muscle Damage: Najarzadeh 2015",
+   "problem": "This trial is counted in three rows, and is one of only three clear soreness wins, but it is not in any source list, so nobody can check it. We say it has no link. It does have a DOAJ record: https://doaj.org/article/ef6d89d541e341ada59d19a563cbd5bb. A web search summary of that record gives 40 people in two groups, 0.1 g/kg, less pain at 24 and 48 hours and no creatine kinase effect. I saw the summary, not the record itself.",
+   "fix": "Open the DOAJ record, confirm the numbers and cite its link in all three rows. If the schema can't hold a link, stop counting it.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Myth: 'Hard training drains your glutamine, so you catch colds'",
+   "problem": "The myth cites only the one trial that found no protection. Our own Respiratory Infections card says two of three trials found fewer colds. A careful reader will see cherry-picking.",
+   "fix": "Add: 'Two other small studies did find fewer colds, so the question is open.'",
+   "evidence_pmids": [
+    "29511657",
+    "8803512",
+    "38193521"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Recovery: Legault 2015 'only in one of three strength tests'",
+   "problem": "The abstract also reports better strength at a second speed (30 degrees a second) in men, and says the effect may be greater in men than women. Half the group were women. We mention neither.",
+   "fix": "Say: 'clear in one of three strength tests overall, with a second one better in men only', and add a men and women line.",
+   "evidence_pmids": [
+    "25811544"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Muscle Soreness: missing trial and dose wording",
+   "problem": "Biniaz 2018 (OpenAlex W2913488041; 40 older men, half with type 2 diabetes) concluded glutamine was not effective for soreness, with less pain at 72 hours only in the men with diabetes. It is not counted. Also, Dose and safety says the trials that worked used about 0.3 g/kg, but our own low-dose group lists a win at 0.1 g/kg.",
+   "fix": "Add Biniaz as split and mention it in the counter-evidence. Change the dose line to 'two of the trials that worked used about 0.3 g per kg a day'. The grade stays C.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Kidney Function: largest trial with kidney monitoring left out",
+   "problem": "Zhou 2019 gave 15 g a day for 8 weeks and reported no kidney toxicity in either group (creatinine over 2.5 mg/dL). It is the biggest trial we cite with any kidney safety check, and it tests the dose we list for IBS.",
+   "fix": "Mention it in the text with its high cut-off, which would miss small changes. Keep Caution.",
+   "evidence_pmids": [
+    "30108163",
+    "19765954"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Gut Barrier: 'In the trials that asked runners about stomach symptoms'",
+   "problem": "Only Pugh 2017 showed better leakiness together with unchanged symptoms. In Ogden 2022 leakiness was not better at all, so the plural overstates it. 'Ten small trials' is also off, since the IBS trial analysed 106 people.",
+   "fix": "Say 'In one trial that asked runners' and 'Ten trials, nearly all small'.",
+   "evidence_pmids": [
+    "29058112",
+    "34726114",
+    "30108163"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Upper limit: Shao 2008",
+   "problem": "The authors list the Council for Responsible Nutrition, a supplement trade group, as their affiliation. funding_or_coi is empty.",
+   "fix": "Record it, and call it 'a 2008 review by a supplement industry group'.",
+   "evidence_pmids": [
+    "18325648"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No evidence it builds muscle; pooled trials show no body composition benefit",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "High doses did not beat placebo for strength",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Might reduce soreness in active men; notes a null trial",
+   "agree": "yes"
+  },
+  {
+   "claim": "Recovery",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Appears to improve strength recovery; thin data in women",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Damage",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing specific to glutamine seen",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Not known whether it helps endurance events",
+   "agree": "partly"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No effect on fat mass, even while dieting",
+   "agree": "yes"
+  },
+  {
+   "claim": "Gut Barrier",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "May help keep the gut intact in long endurance exercise",
+   "agree": "partly"
+  },
+  {
+   "claim": "IBS Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Reports the low FODMAP trial (88% vs 60%); IBS-D listed with no graded outcome",
+   "agree": "partly"
+  },
+  {
+   "claim": "Respiratory Infections",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "May lower infection risk in endurance athletes, resting on one 1996 trial. A separate Immunity outcome showed D, no effect, but that is not the same claim",
+   "agree": "partly"
+  },
+  {
+   "claim": "Kidney Function",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Older adults at 0.5 g/kg had a temporary filtration drop, judged not clinically relevant; higher doses lack long-term data",
+   "agree": "partly"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

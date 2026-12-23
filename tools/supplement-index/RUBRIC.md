@@ -1,6 +1,6 @@
 # Supplement Research Index: grading rules (v1.3)
 
-Status: method approved by Tony on 2026-12-23. Being used for the 60 launch supplements in `order.json`. Internal; `tools/` never deploys.
+Status: method approved by Tony on 2026-12-23. Being used for the 62 launch supplements in `order.json`. Internal; `tools/` never deploys.
 Replaces v0.2, which split "does it help" from "how sure are we" and confused readers.
 
 ## What a visitor sees
@@ -63,6 +63,8 @@ Record five inputs; `validate.py` works out the letter from them.
    For any hand count, list every counted trial in `counted_trials` ([{"pmid","who":"first author year","result":"benefit|none|worse|split"}]).
    Count trials, not comparisons or treatment arms, and count each trial once. Count only trials of the supplement itself: mineral water
    isn't a magnesium pill, leucine isn't BCAAs.
+   Exception, `pre-workout`: the product is the blend, so count multi-ingredient trials against placebo, and always report separately how the blend did
+   against the same dose of caffeine alone. That comparison is the question buyers have.
 4. `consistency`: `high` (nearly all point the same way, pooled interval clear of zero) / `moderate` (interval clear of zero, but trials
    vary a lot or a decent review disagrees) / `low`
 5. `quality`: `good` / `some_concerns` / `serious_concerns` (use the authors' GRADE or risk-of-bias rating: high = good, moderate or

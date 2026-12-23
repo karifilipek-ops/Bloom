@@ -109,7 +109,8 @@
   "Low Copper": "Copper deficiency (safety row).",
   "Iron Overload": "Too much iron (safety row).",
   "Natural Melatonin": "Whether the body makes less of its own (safety row).",
-  "Birth Outcomes": "Birth weight and early birth together, when trials only report them together."
+  "Birth Outcomes": "Birth weight and early birth together, when trials only report them together.",
+  "Serotonin Syndrome": "Too much serotonin, mostly from mixing with medicines (safety row)."
  },
  "supplements": {
   "creatine": [
@@ -839,6 +840,36 @@
    "Inflammation",
    "Cognition",
    "Period Pain"
+  ],
+  "pre-workout": [
+   "Muscle Endurance",
+   "Muscle Strength",
+   "Power Output",
+   "Endurance",
+   "Sprint Performance",
+   "Muscle Mass",
+   "Body Fat",
+   "Fatigue",
+   "Alertness",
+   "Reaction Time",
+   "Mood",
+   "Blood Pressure",
+   "Heart Rate",
+   "Sleep Quality",
+   "Liver Injury"
+  ],
+  "5-htp": [
+   "Depression Symptoms",
+   "Mood",
+   "Anxiety",
+   "Sleep Quality",
+   "Falling Asleep",
+   "Appetite",
+   "Body Weight",
+   "Migraines",
+   "Muscle Pain",
+   "Stress",
+   "Serotonin Syndrome"
   ]
  }
 }
