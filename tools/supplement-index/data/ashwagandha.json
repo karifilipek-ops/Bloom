@@ -1091,9 +1091,127 @@
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 13,
-   "studies_basis": "McIntyre 2026: 13 published reports covering 25 people with liver damage. These are case reports, not trials. No trial has reported liver injury that we could find.",
-   "participants": 25,
+   "studies": 23,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: 23 placebo-controlled trials of ashwagandha on its own that reported liver blood tests. These are the ones we could confirm, so the true number may be higher. None found liver tests worse than on placebo overall. In the largest (Chopra 2026, 1,200 people, 24 weeks) the averages stayed normal, but 6 people on ashwagandha and 3 on placebo had an abnormal liver test, a gap small enough to be chance. Separately, McIntyre 2026 lists 13 published reports covering 25 people with liver damage. Those are case reports and aren't in the count. Left out: two trials with added piperine (Majeed 2023 and 2024), one in people on tuberculosis drugs (Kumar 2018), and two we couldn't open (Naik 2024, and Mutha 2025 in women).",
+   "counted_trials": [
+    {
+     "pmid": "24497737",
+     "who": "Pingali 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "30463324",
+     "who": "Ziegenfuss 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "33338583",
+     "who": "Verma 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "34858513",
+     "who": "Gopukumar 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "37740662",
+     "who": "Smith 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38988644",
+     "who": "Verma 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38732539",
+     "who": "Pandit 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "38931168",
+     "who": "Leonard 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "39189195",
+     "who": "Pérez-Piñero 2024 (600 mg arm)",
+     "result": "none"
+    },
+    {
+     "pmid": "39381480",
+     "who": "Raut 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "40582043",
+     "who": "Mutha 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "40875185",
+     "who": "Mahadevan 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41561822",
+     "who": "Vani 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41635453",
+     "who": "Pakhale 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41458530",
+     "who": "Vaidya 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "41766918",
+     "who": "Khanna 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "41815853",
+     "who": "West 2026 (ashwagandha-only arm)",
+     "result": "none"
+    },
+    {
+     "pmid": "41846233",
+     "who": "Prajapati 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "41943502",
+     "who": "Pakhale 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42602386",
+     "who": "Naik 2026 (children)",
+     "result": "none"
+    },
+    {
+     "pmid": "42694770",
+     "who": "Chopra 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42780946",
+     "who": "Thanawala 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42953409",
+     "who": "Gajwani 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "Caution",
@@ -1113,7 +1231,7 @@
     },
     {
      "group": "People in trials",
-     "finding": "No sign of liver harm: tests stayed normal in a 1,002-person trial and in a 12-month study of 191 people."
+     "finding": "No liver injury seen. Average liver tests stayed normal, including in a 1,002-person trial and a 12-month study of 191 people."
     },
     {
      "group": "When it starts",
@@ -1197,7 +1315,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Trials found no liver harm, including one with 1,002 people. A review of 23 trials found no serious side effects, though none ran past 180 days.",
+   "counter_evidence": "Trials haven't seen liver injury, including one with 1,002 people. In a 1,200-person trial, 6 people on ashwagandha and 3 on placebo had an abnormal liver test. The changes were mild, and the gap could be chance. A review of 23 trials found no serious side effects, though none ran past 180 days.",
    "counter_sources": [
     {
      "pmid": "41943502",
@@ -1209,6 +1327,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Laboratory evaluations showed no significant changes in liver function tests, renal function markers, or hematological parameters between the ARE and PL groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42694770",
+     "doi": "10.3389/fmed.2026.1852954",
+     "title": "Safe prolonged prophylactic use and tolerability of Ashwagandha following COVISHIELD™ vaccination over 24 weeks: a multicentre randomized double-blind placebo-controlled trial.",
+     "first_author": "Chopra A",
+     "year": 2026,
+     "journal": "Frontiers in medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Mild abnormalities in the hepatic serum transaminases (1.5 times upper limit normal) were reported in 2% (95% CI 1.2, 3.5) of Ashwagandha and 0.7% (0.3, 1.7) placebo participants.",
      "funding_or_coi": null
     },
     {

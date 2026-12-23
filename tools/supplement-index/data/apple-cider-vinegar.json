@@ -1,0 +1,1664 @@
+{
+ "slug": "apple-cider-vinegar",
+ "name": "Apple Cider Vinegar",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "A sour kitchen staple that might take off about 2 lb and soften the sugar spike after a starchy meal. The study behind the big weight loss claims has been retracted.",
+ "rows": [
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "groups": [
+    {
+     "group": "Adults with overweight or obesity",
+     "finding": "This is who most of the weight trials studied. The trials also tended to test it alongside a diet, so don't expect it to do the work alone."
+    },
+    {
+     "group": "People with type 2 diabetes",
+     "finding": "Split. Three trials found more weight lost than the comparison group and three found no difference."
+    },
+    {
+     "group": "Lean, healthy people",
+     "finding": "Barely tested. A 5-day trial of 60 students found no weight loss."
+    }
+   ],
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1016/j.eujim.2022.102176",
+     "title": "Effects of vinegar consumption on cardiometabolic risk factors: A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Sohouli MH",
+     "year": 2022,
+     "journal": "Eur J Integr Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "body weight (WMD: -0.73 kg, 95% CI: -1.45, -0.01) were noted with dubious clinical relevance",
+     "funding_or_coi": "Funded by Shahid Beheshti and Tabriz Universities of Medical Sciences."
+    },
+    {
+     "pmid": "32170375",
+     "doi": "10.1007/s00394-020-02214-3",
+     "title": "Safety and side effects of apple vinegar intake and its effect on metabolic parameters and body weight: a systematic review",
+     "first_author": "Launholt TL",
+     "year": 2020,
+     "journal": "Eur J Nutr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Due to inadequate research of high quality, the evidence for the health effects of AV is insufficient.",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "small",
+   "direction": "improves",
+   "studies": 11,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "participants": 887,
+   "studies_basis": "Hand count of controlled trials of apple cider vinegar where we know how it compared with the other group: 7 benefit, 4 none. The retracted 2024 Lebanese trial is left out. Also left out: trials of red wine, pomegranate and other vinegars, a vinegar and honey mix, and Golzarand 2008/2009 and Ebrahimi-Mamaghani 2009, whose between-group weight results we couldn't see. The pooled number comes from a 2026 umbrella review of 12 vinegar trials (918 people), two of them on other vinegars.",
+   "counted_trials": [
+    {
+     "pmid": "19661687",
+     "who": "155 adults with obesity in Japan, 15 or 30 mL of vinegar a day for 12 weeks; reviews class it as apple cider vinegar",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "39 overweight adults on a diet, 30 mL a day for 12 weeks (Khezri 2018)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "77 overweight adults on a diet and exercise plan, one fizzy tablet a day for 60 days (Kannan 2024, from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38028980",
+     "who": "80 adults with type 2 diabetes, 30 mL a day for 8 weeks, not blinded",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "About 44 adults with type 2 diabetes, 15 mL a day for 1 month (Halima 2017, from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "40 adults with type 2 diabetes, 30 mL a day for 12 weeks (Peerkhan and Nazni 2015, from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42215584",
+     "who": "94 women with PCOS and metabolic syndrome on metformin, capsules for 12 weeks (BMI)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "126 adults with new type 2 diabetes, 2 tablespoons a day plus metformin for 12 weeks (Abid 2020)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "110 adults with type 2 diabetes, 15 mL a day for 3 months (Kausar 2019)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "62 adults with type 2 diabetes and high blood fats, 20 mL a day for 8 weeks (Bashiri 2014)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "60 medical students, 5 days (Thinathayalan 2019)",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "The loss is small, and a lot of the trials are weak. In many, people knew they were getting vinegar, and some paired it with a diet. The biggest review calls the result solid, but we don't trust it that much.",
+   "effect_number": "Pooled: 1.06 kg (about 2.3 lb) lost versus the comparison group (95% CI 0.52 to 1.60 kg), 12 vinegar trials, 918 people, without the retracted trial. A second pool of 11 vinegar trials: 0.73 kg (0.01 to 1.45).",
+   "real_life": "Picture about 2 lb over roughly 1 to 3 months. In the best-known trial, people drinking 1 or 2 tablespoons a day lost about 3 to 4 lb while the placebo group gained about 1 lb. It was run by a vinegar company.",
+   "dose": "1 to 2 tablespoons (15 to 30 mL) a day in water",
+   "duration": "4 to 12 weeks in most trials",
+   "plain_english": "It may take off a couple of pounds, which is a lot less than the internet promises. The famous study claiming about 15 lb in 12 weeks was pulled in 2025, because its results couldn't be reproduced and its data didn't look right. We left it out. Without it, vinegar trials average about 2 lb.",
+   "sources": [
+    {
+     "pmid": "42110393",
+     "doi": "10.1002/fsn3.71849",
+     "title": "Vinegar Consumption and Health: An Umbrella Review of Meta-Analyses of Randomized Controlled Trials",
+     "first_author": "Shahmohammadi F",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "body weight (-1.06 kg), and systolic blood pressure (SBP) (-2.94 mmHg)",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences. The authors reported no conflicts."
+    },
+    {
+     "pmid": "19661687",
+     "doi": "10.1271/bbb.90231",
+     "title": "Vinegar intake reduces body weight, body fat mass, and serum triglyceride levels in obese Japanese subjects",
+     "first_author": "Kondo T",
+     "year": 2009,
+     "journal": "Biosci Biotechnol Biochem",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body weight, BMI, visceral fat area, waist circumference, and serum triglyceride levels were significantly lower in both vinegar intake groups than in the placebo group.",
+     "funding_or_coi": "The authors worked for Mizkan, a vinegar company."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.jff.2018.02.003",
+     "title": "Beneficial effects of Apple Cider Vinegar on weight management, Visceral Adiposity Index and lipid profile in overweight or obese subjects receiving restricted calorie diet: A randomized clinical trial",
+     "first_author": "Khezri SS",
+     "year": 2018,
+     "journal": "J Funct Foods",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The ACV significantly reduced body weight, BMI, Hip circumference, visceral adiposity index (VAI) and appetite score",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41010525",
+     "doi": "10.3390/nu17183000",
+     "title": "Effect of Apple Cider Vinegar Intake on Body Composition in Humans with Type 2 Diabetes and/or Overweight: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Castagna A",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Sensitivity analyses excluding high-risk-of-bias studies confirmed the robustness of ACV",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41789013",
+     "doi": "10.1136/bmjnph-2023-000823ret",
+     "title": "Retraction: Apple cider vinegar for weight management in lebanese adolescents and young adults with overweight and obesity: a randomised, double-blind, placebo-controlled study",
+     "first_author": "BMJ Nutrition, Prevention & Health",
+     "year": 2025,
+     "journal": "BMJ Nutr Prev Health",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The paper is being retracted because the authors’ analyses could not be replicated and multiple errors were identified.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40771528",
+     "doi": "10.1136/bmjnph-2024-000997",
+     "title": "Improbable data characteristics and extreme effects of apple cider vinegar on weight loss",
+     "first_author": "Malbouby V",
+     "year": 2025,
+     "journal": "BMJ Nutr Prev Health",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "a magnitude of weight loss that rivals highly effective GLP-1 agonist drugs",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Four of the 11 trials found no weight difference. A 2022 review of vinegar trials found under 2 lb and called it of doubtful value. A 2020 safety review said the research was too poor to judge. The 2025 review that found a bigger effect (Castagna) still includes the retracted trial."
+  },
+  {
+   "id": "appetite",
+   "claim": "Appetite",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "groups": [],
+   "counter_sources": [
+    {
+     "pmid": "23979220",
+     "doi": "10.1038/ijo.2013.157",
+     "title": "Influence of the tolerability of vinegar as an oral source of short-chain fatty acids on appetite control and food intake",
+     "first_author": "Darzi J",
+     "year": 2014,
+     "journal": "Int J Obes (Lond)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "these effects are largely due to poor tolerability following ingestion invoking feelings of nausea. On this basis the promotion of vinegar as a natural appetite suppressant does not seem appropriate.",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 4,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "participants": 142,
+   "studies_basis": "Hand count: 1 benefit, 1 split, 2 none. Two are single-meal tests and two lasted longer. The Thai gummy trial (Ratanachotchuang 2025, Journal of Nutrition Association of Thailand) has no DOI or PMID, so it can't be listed as a source. Kannan 2024 is left out because its appetite result had no comparison between groups. Darzi 2014 isn't counted because it doesn't say which vinegar it used.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "39 overweight adults on a diet, 30 mL a day for 12 weeks (Khezri 2018)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "15 healthy adults, 30 mL with cereal, one breakfast (Bollinger 2012, meeting abstract)",
+     "result": "split"
+    },
+    {
+     "pmid": "16321601",
+     "who": "11 healthy adults, vinegar with one meal; reviews class it as apple cider vinegar",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "77 overweight adults, vinegar gummies against a plain gummy (Ratanachotchuang 2025); changes were only shown within each group",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "The four trials don't agree, and they're all small. Only one found people clearly less hungry than the comparison group.",
+   "effect_number": "No pooled number. One 12-week trial reported a lower appetite score than diet alone. In a single-meal test, fullness was higher only in the first 15 minutes. Another found 200 to 275 kcal less eaten later that day, but that wasn't clear (p = 0.11).",
+   "real_life": "You might feel fuller for about 15 minutes after a vinegary meal. One small trial saw people eat about 200 to 275 fewer calories later in the day, but the gap could have been chance.",
+   "dose": "1 to 2 tablespoons (15 to 30 mL) with a meal or daily",
+   "duration": "A single meal, or up to 12 weeks",
+   "plain_english": "It might curb hunger a bit, but part of the reason is unpleasant. When researchers looked closely, vinegar cut appetite mostly when it also made people feel sick. One 12-week trial did find less hunger. The others found little or nothing.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1016/j.jff.2018.02.003",
+     "title": "Beneficial effects of Apple Cider Vinegar on weight management, Visceral Adiposity Index and lipid profile in overweight or obese subjects receiving restricted calorie diet: A randomized clinical trial",
+     "first_author": "Khezri SS",
+     "year": 2018,
+     "journal": "J Funct Foods",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The ACV significantly reduced body weight, BMI, Hip circumference, visceral adiposity index (VAI) and appetite score",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1096/fasebj.26.1_supplement.638.15",
+     "title": "Effects of apple cider vinegar on postprandial blood glucose and satiety",
+     "first_author": "Bollinger LE",
+     "year": 2012,
+     "journal": "FASEB J (meeting abstract)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ingestion of apple cider vinegar at mealtime has no effect on glycemic response and only short‐term influence on satiety in healthy adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16321601",
+     "doi": "10.1016/j.jada.2005.07.012",
+     "title": "Vinegar and peanut products as complementary foods to reduce postprandial glycemia",
+     "first_author": "Johnston CS",
+     "year": 2005,
+     "journal": "J Am Diet Assoc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "energy consumption for the remainder of the day was weakly affected by the vinegar and peanut treatments, a reduction of approximately 200 to 275 kcal (P=.111)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2014 study tested whether the taste and stomach upset explain the effect. It concluded that nausea is largely behind it and that vinegar shouldn't be promoted as an appetite suppressant."
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "groups": [
+    {
+     "group": "People with type 2 diabetes, weeks of use",
+     "finding": "Fasting blood sugar fell about 22 mg/dL across 7 trials. Five of the 7 had serious design problems, so the real drop may be smaller. Never swap it for your medicine."
+    },
+    {
+     "group": "People close to diabetes or with PCOS",
+     "finding": "Two small trials saw bigger drops of about 8 to 12 mg/dL. One had 14 people. The other studied 94 women with PCOS who also took metformin."
+    },
+    {
+     "group": "One high-carb meal, healthy adults",
+     "finding": "Vinegar with a starchy meal can shave the spike. In a 2026 test of 36 people, the reading an hour later was 110 instead of 124 mg/dL, but the whole 2 hours weren't clearly different. A smaller test found nothing."
+    },
+    {
+     "group": "Sugary drinks and sweets",
+     "finding": "Vinegar didn't blunt the spike from pure sugar in one small test. It seems to work on starch, like bread."
+    }
+   ],
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.4236/wjcd.2013.32027",
+     "title": "Prospective randomized clinical trial evaluating the impact of vinegar on lipids in non-diabetics",
+     "first_author": "Panetta CJ",
+     "year": 2013,
+     "journal": "World J Cardiovasc Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Secondary endpoints including TC, LDL-C, Hgb-A1cand HS-CRP were not statistically different at the Bonferroni corrected significance level of 0.01.",
+     "funding_or_coi": "Funded by the Park Nicollet Foundation and the University of Minnesota."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1096/fasebj.26.1_supplement.638.15",
+     "title": "Effects of apple cider vinegar on postprandial blood glucose and satiety",
+     "first_author": "Bollinger LE",
+     "year": 2012,
+     "journal": "FASEB J (meeting abstract)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences in blood glucose levels or glucose incremental areas under the curve (IAUCs) between the two conditions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35388874",
+     "doi": "10.1093/ajcn/nqac085",
+     "title": "The effects of SCFAs on glycemic control in humans: a systematic review and meta-analysis",
+     "first_author": "Cherta-Murillo A",
+     "year": 2022,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "As evidence was very uncertain, caution is urged when interpreting these results.",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 5,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "participants": 437,
+   "studies_basis": "Hand count of trials lasting days to weeks in people without diabetes: 3 benefit, 2 none. Type 2 diabetes trials and single-meal tests are kept apart, in the groups below. The pooled number for people without diabetes comes from two comparisons that are both from one trial (Kondo).",
+   "counted_trials": [
+    {
+     "pmid": "19661687",
+     "who": "155 adults with obesity in Japan, 15 or 30 mL of vinegar a day for 12 weeks (fasting blood sugar, from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "14 adults at risk of diabetes, twice a day for 12 weeks (Johnston 2013; reviews class it as apple cider vinegar)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42215584",
+     "who": "94 women with PCOS and metabolic syndrome on metformin, capsules for 12 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "60 medical students, 5 days (Thinathayalan 2019)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "114 adults without diabetes, 30 mL a day for 8 weeks (Panetta 2013)",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "D is for healthy adults, where the change is too small to matter. In people with type 2 diabetes the drop is much bigger, but most of those trials are weak.",
+   "effect_number": "Weeks of use, no diabetes: fasting blood sugar 3.5 mg/dL lower (95% CI 0.4 to 6.7), from one trial. Type 2 diabetes: 21.9 mg/dL lower (14.7 to 29.2), 7 trials, 463 people.",
+   "real_life": "In people without diabetes, fasting blood sugar fell by about 3.5 mg/dL. A normal fasting reading is somewhere under 100, so you'd never notice that.",
+   "dose": "1 to 2 tablespoons (15 to 30 mL) a day in water, with a meal",
+   "duration": "5 days to 12 weeks",
+   "plain_english": "If you're healthy, daily vinegar barely moves your blood sugar. It can take the edge off the spike after a starchy meal, though nobody has shown that helps a healthy person in the long run. The bigger drops are in people with type 2 diabetes.",
+   "sources": [
+    {
+     "pmid": "34187442",
+     "doi": "10.1186/s12906-021-03351-w",
+     "title": "The effect of apple cider vinegar on lipid profiles and glycemic parameters: a systematic review and meta-analysis of randomized clinical trials",
+     "first_author": "Hadi A",
+     "year": 2021,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "ACV consumption significantly decreased serum total cholesterol (- 6.06 mg/dL; 95% CI: - 10.95, - 1.17; I^2^: 39%), fasting plasma glucose (- 7.97 mg/dL; 95% CI: - 13.74, - 2.21; I^2^: 75%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39949546",
+     "doi": "10.3389/fnut.2025.1528383",
+     "title": "Effects of apple cider vinegar on glycemic control and insulin sensitivity in patients with type 2 diabetes: A GRADE-assessed systematic review and dose-response meta-analysis of controlled clinical trials",
+     "first_author": "Arjmandfard D",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "ACV significantly reduced fasting blood sugar (FBS) (WMD: -21.929 mg/dL, 95% CI: -29.19, -14.67, p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.jff.2013.08.003",
+     "title": "Vinegar ingestion at mealtime reduced fasting blood glucose concentrations in healthy adults at risk for type 2 diabetes",
+     "first_author": "Johnston CS",
+     "year": 2013,
+     "journal": "J Funct Foods",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Average change in fasting glucose was reduced in the vinegar group versus control group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42215584",
+     "doi": "10.1038/s41598-026-55087-7",
+     "title": "Adjunctive effects of apple cider vinegar on metabolic syndrome and insulin resistance in polycystic ovary syndrome patients receiving metformin: a randomized clinical trial",
+     "first_author": "Najafi A",
+     "year": 2026,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "ACV supplementation may offer a beneficial adjunctive strategy for improving metabolic and quality-of-life parameters in women with MetS, IR, and PCOS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.26596/wn.202617333-39",
+     "title": "Acute Effects of Apple Cider Vinegar on Postprandial Glycemia Following a High-Carbohydrate Meal in Healthy Adults: A Randomized Placebo-Controlled Trial",
+     "first_author": "Süzen MK",
+     "year": 2026,
+     "journal": "World Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no statistically significant effect was observed on net iAUC or the overall two-hour glucose response",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20068289",
+     "doi": "10.1159/000272133",
+     "title": "Examination of the antiglycemic properties of vinegar in healthy adults",
+     "first_author": "Johnston CS",
+     "year": 2010,
+     "journal": "Ann Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Vinegar did not alter PPG when ingested with monosaccharides, suggesting that the antiglycemic action of vinegar is related to the digestion of carbohydrates.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Panetta 2013, the largest blinded apple cider vinegar trial in people without diabetes (114 people), found no clear change in long-term blood sugar. A 2012 single-meal test in 15 people found no effect, and a 2022 review of all vinegars called the single-meal evidence very uncertain."
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "groups": [],
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1016/j.eujim.2022.102176",
+     "title": "Effects of vinegar consumption on cardiometabolic risk factors: A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Sohouli MH",
+     "year": 2022,
+     "journal": "Eur J Integr Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "low-density lipoprotein cholesterol (WMD: -21.37 mg/dl, 95% CI: -37.54, -5.20)",
+     "funding_or_coi": "Funded by Shahid Beheshti and Tabriz Universities of Medical Sciences."
+    },
+    {
+     "pmid": "38028980",
+     "doi": "10.3389/fcdhc.2023.1288786",
+     "title": "The improvement effect of apple cider vinegar as a functional food on anthropometric indices, blood glucose and lipid profile in diabetic patients: a randomized controlled clinical trial",
+     "first_author": "Jafarirad S",
+     "year": 2023,
+     "journal": "Front Clin Diabetes Healthc",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "LDL was decreased in the ACV group (p < 0.001).",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "participants": 543,
+   "studies_basis": "Hand count of controlled apple cider vinegar trials: 5 none, 2 benefit. Trials that only reported a change inside the vinegar group are counted as none or left out.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "114 adults without diabetes, 30 mL a day for 8 weeks (Panetta 2013)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "110 adults with type 2 diabetes, 15 mL a day for 3 months (Kausar 2019)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "62 adults with type 2 diabetes and high blood fats, 20 mL a day for 8 weeks (Bashiri 2014)",
+     "result": "none"
+    },
+    {
+     "pmid": "42215584",
+     "who": "94 women with PCOS and metabolic syndrome on metformin, capsules for 12 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "About 44 adults with type 2 diabetes, 15 mL a day for 1 month (Halima 2017, from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "38028980",
+     "who": "80 adults with type 2 diabetes, 30 mL a day for 8 weeks, not blinded",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "39 overweight adults on a diet, 30 mL a day for 12 weeks (Khezri 2018), from a review",
+     "result": "benefit"
+    }
+   ],
+   "grade_reason": "Five of 7 trials found no change, and three of the four reviews we read that pooled LDL agree.",
+   "effect_number": "Apple cider vinegar: 2.1 mg/dL lower (95% CI 10.1 lower to 5.9 higher), not clear. All vinegars: 8.2 mg/dL lower (18.5 lower to 2.1 higher), not clear.",
+   "real_life": "In a blinded trial, 114 adults without diabetes took 2 tablespoons of vinegar or a placebo daily for 8 weeks. Their cholesterol ended up about the same.",
+   "dose": "1 to 2 tablespoons (15 to 30 mL) a day",
+   "duration": "1 to 3 months",
+   "plain_english": "Don't count on it for your \"bad\" cholesterol. Most trials found no change, including the best one in people without diabetes. Two trials did see a drop, one in people with type 2 diabetes and one in people who were also dieting.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.4236/wjcd.2013.32027",
+     "title": "Prospective randomized clinical trial evaluating the impact of vinegar on lipids in non-diabetics",
+     "first_author": "Panetta CJ",
+     "year": 2013,
+     "journal": "World J Cardiovasc Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We found no significant difference in HDL-C, LDL-C, triglycerides, total cholesterol, or HS-CRP levels with use of vinegar",
+     "funding_or_coi": "Funded by the Park Nicollet Foundation and the University of Minnesota."
+    },
+    {
+     "pmid": "34187442",
+     "doi": "10.1186/s12906-021-03351-w",
+     "title": "The effect of apple cider vinegar on lipid profiles and glycemic parameters: a systematic review and meta-analysis of randomized clinical trials",
+     "first_author": "Hadi A",
+     "year": 2021,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No significant effect of ACV consumption was found on serum LDL-C, HDL-C, fasting insulin concentrations, or HOMA-IR.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42110393",
+     "doi": "10.1002/fsn3.71849",
+     "title": "Vinegar Consumption and Health: An Umbrella Review of Meta-Analyses of Randomized Controlled Trials",
+     "first_author": "Shahmohammadi F",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "no significant effects were observed for fasting plasma insulin (FPI), insulin resistance assessed by homeostatic model assessment of insulin resistance (HOMA-IR), low-density lipoprotein (LDL), and high-density lipoprotein (HDL), triglycerides (TG)",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences. The authors reported no conflicts."
+    },
+    {
+     "pmid": "37608660",
+     "doi": "10.2174/0929867331666230822102021",
+     "title": "The Effects of Apple Cider Vinegar on Cardiometabolic Risk Factors: A Systematic Review and Meta-analysis of Clinical Trials",
+     "first_author": "Tehrani SD",
+     "year": 2025,
+     "journal": "Curr Med Chem",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant results were observed for BMI, HOMA-IR, serum insulin, TG, LDL-C, and HDL-C.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review of vinegar trials found LDL about 21 mg/dL lower. The larger 2026 umbrella review and two apple cider vinegar reviews didn't. An 8-week trial in type 2 diabetes that wasn't blinded found LDL 25 mg/dL lower with vinegar."
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "groups": [
+    {
+     "group": "Adults with overweight or obesity",
+     "finding": "The better odds seem to be here. A review of any vinegar or acetic acid found a drop of about 21 mg/dL in overweight but otherwise healthy people."
+    },
+    {
+     "group": "People with type 2 diabetes",
+     "finding": "One review found about 22 mg/dL lower and another found about 7. Two of the three trials we counted in this group found no change."
+    }
+   ],
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.4236/wjcd.2013.32027",
+     "title": "Prospective randomized clinical trial evaluating the impact of vinegar on lipids in non-diabetics",
+     "first_author": "Panetta CJ",
+     "year": 2013,
+     "journal": "World J Cardiovasc Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We found no significant difference in HDL-C, LDL-C, triglycerides, total cholesterol, or HS-CRP levels with use of vinegar",
+     "funding_or_coi": "Funded by the Park Nicollet Foundation and the University of Minnesota."
+    },
+    {
+     "pmid": "37608660",
+     "doi": "10.2174/0929867331666230822102021",
+     "title": "The Effects of Apple Cider Vinegar on Cardiometabolic Risk Factors: A Systematic Review and Meta-analysis of Clinical Trials",
+     "first_author": "Tehrani SD",
+     "year": 2025,
+     "journal": "Curr Med Chem",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant results were observed for BMI, HOMA-IR, serum insulin, TG, LDL-C, and HDL-C.",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 7,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "participants": 588,
+   "studies_basis": "Hand count of controlled apple cider vinegar trials: 4 benefit, 3 none. Kausar 2019 is left out because its drop was only reported inside the vinegar group.",
+   "counted_trials": [
+    {
+     "pmid": "19661687",
+     "who": "155 adults with obesity in Japan, 15 or 30 mL of vinegar a day for 12 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "39 overweight adults on a diet, 30 mL a day for 12 weeks (Khezri 2018)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42215584",
+     "who": "94 women with PCOS and metabolic syndrome on metformin, capsules for 12 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "About 44 adults with type 2 diabetes, 15 mL a day for 1 month (Halima 2017, from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "114 adults without diabetes, 30 mL a day for 8 weeks (Panetta 2013)",
+     "result": "none"
+    },
+    {
+     "pmid": "38028980",
+     "who": "80 adults with type 2 diabetes, 30 mL a day for 8 weeks, not blinded",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "62 adults with type 2 diabetes and high blood fats, 20 mL a day for 8 weeks (Bashiri 2014)",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "Four trials found a drop and three found nothing. When they're pooled, the average leans lower but isn't clear.",
+   "effect_number": "Apple cider vinegar: 33.7 mg/dL lower (95% CI 67.9 lower to 0.5 higher), not clear, and results varied widely. All vinegars: 14.9 mg/dL lower (30.6 lower to 0.7 higher), 15 trials, not clear.",
+   "real_life": "You might see your number drop, or see nothing. The trials that found a drop mostly studied people who were overweight or had health problems. A blinded trial in 114 adults without diabetes found no change.",
+   "dose": "1 to 2 tablespoons (15 to 30 mL) a day",
+   "duration": "1 to 3 months",
+   "plain_english": "Triglycerides are a type of fat in your blood. Vinegar lowered them in about half the trials, mainly in people who were overweight or had a condition like PCOS. In healthy adults the evidence isn't there.",
+   "sources": [
+    {
+     "pmid": "19661687",
+     "doi": "10.1271/bbb.90231",
+     "title": "Vinegar intake reduces body weight, body fat mass, and serum triglyceride levels in obese Japanese subjects",
+     "first_author": "Kondo T",
+     "year": 2009,
+     "journal": "Biosci Biotechnol Biochem",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body weight, BMI, visceral fat area, waist circumference, and serum triglyceride levels were significantly lower in both vinegar intake groups than in the placebo group.",
+     "funding_or_coi": "The authors worked for Mizkan, a vinegar company."
+    },
+    {
+     "pmid": "34187442",
+     "doi": "10.1186/s12906-021-03351-w",
+     "title": "The effect of apple cider vinegar on lipid profiles and glycemic parameters: a systematic review and meta-analysis of randomized clinical trials",
+     "first_author": "Hadi A",
+     "year": 2021,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The stratified analysis revealed a significant reduction of serum TC and TG in a subgroup of patients with type 2 diabetes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33436350",
+     "doi": "10.1016/j.jand.2020.12.002",
+     "title": "Effect of Dietary Acetic Acid Supplementation on Plasma Glucose, Lipid Profiles, and Body Mass Index in Human Adults: A Systematic Review and Meta-analysis",
+     "first_author": "Valdes DS",
+     "year": 2021,
+     "journal": "J Acad Nutr Diet",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "reduce TAG levels in people who are overweight or obese",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The best trial in people without diabetes found no change. The 2026 umbrella review of all vinegars and a 25-trial apple cider vinegar review found no clear effect."
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "groups": [],
+   "counter_sources": [
+    {
+     "pmid": "31451249",
+     "doi": "10.1016/j.clnesp.2019.06.006",
+     "title": "The effect of apple vinegar consumption on glycemic indices, blood pressure, oxidative stress, and homocysteine in patients with type 2 diabetes and dyslipidemia: A randomized controlled clinical trial",
+     "first_author": "Gheflati A",
+     "year": 2019,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No considerable effect was observed on blood pressure and homocysteine in intervention group as well as control group.",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "participants": 304,
+   "studies_basis": "Hand count of controlled apple cider vinegar trials where we know the between-group result: 3 none, 1 benefit. Kondo 2009 and Golzarand 2008/2009 measured it too, but we couldn't see their own results, so they're only in the pooled number. That number covers 7 trials (578 people), one of them on ginseng vinegar.",
+   "counted_trials": [
+    {
+     "pmid": "31451249",
+     "who": "70 adults with type 2 diabetes, 20 mL a day for 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "38028980",
+     "who": "80 adults with type 2 diabetes, 30 mL a day for 8 weeks, not blinded",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "60 medical students, 5 days (Thinathayalan 2019)",
+     "result": "none"
+    },
+    {
+     "pmid": "42215584",
+     "who": "94 women with PCOS and metabolic syndrome on metformin, capsules for 12 weeks (top number only)",
+     "result": "benefit"
+    }
+   ],
+   "grade_reason": "Pooled together, the trials show a small drop in the top number. But three of the four apple cider vinegar trials we could check found nothing on their own.",
+   "effect_number": "Pooled, mostly apple cider vinegar: top number 2.9 mmHg lower (95% CI 1.1 to 4.8), bottom number unchanged (0.0, 2.1 lower to 2.1 higher). 7 trials, 578 people, with signs that null results went unpublished.",
+   "real_life": "About 3 points off the top number, say from 130 to 127. The bottom number doesn't clearly move.",
+   "dose": "1 to 2 tablespoons (15 to 30 mL) a day",
+   "duration": "5 days to 12 weeks",
+   "plain_english": "There may be a small drop, but it's shaky. The clearest result came from women with PCOS and metabolic syndrome who were also taking metformin. Three other trials, two of them in people with type 2 diabetes, found no real change.",
+   "sources": [
+    {
+     "pmid": "42110393",
+     "doi": "10.1002/fsn3.71849",
+     "title": "Vinegar Consumption and Health: An Umbrella Review of Meta-Analyses of Randomized Controlled Trials",
+     "first_author": "Shahmohammadi F",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "body weight (-1.06 kg), and systolic blood pressure (SBP) (-2.94 mmHg)",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences. The authors reported no conflicts."
+    },
+    {
+     "pmid": "42215584",
+     "doi": "10.1038/s41598-026-55087-7",
+     "title": "Adjunctive effects of apple cider vinegar on metabolic syndrome and insulin resistance in polycystic ovary syndrome patients receiving metformin: a randomized clinical trial",
+     "first_author": "Najafi A",
+     "year": 2026,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "resolution of MetS was significantly higher in the ACV group (74.5%) than controls (40.4%) (p = 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36152934",
+     "doi": "10.1016/j.ctim.2022.102887",
+     "title": "Dose-dependent effect of vinegar on blood pressure: A GRADE-assessed systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Shahinfar H",
+     "year": 2022,
+     "journal": "Complement Ther Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Each 30 ml/d increment in vinegar consumption reduced SBP by - 3.25 mmHg",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two 8-week trials in type 2 diabetes found no blood pressure benefit over the comparison group. A 5-day trial in students found no change in the top number."
+  },
+  {
+   "id": "insulin-sensitivity",
+   "claim": "Insulin Sensitivity",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "groups": [
+    {
+     "group": "Women with PCOS on metformin",
+     "finding": "The one positive trial. Capsules on top of metformin improved it over 12 weeks compared with a placebo."
+    }
+   ],
+   "counter_sources": [
+    {
+     "pmid": "42215584",
+     "doi": "10.1038/s41598-026-55087-7",
+     "title": "Adjunctive effects of apple cider vinegar on metabolic syndrome and insulin resistance in polycystic ovary syndrome patients receiving metformin: a randomized clinical trial",
+     "first_author": "Najafi A",
+     "year": 2026,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Significant reductions in IR (p = 0.01), hirsutism (p = 0.003), and improvements in sexual function (p < 0.001) and quality of life (p = 0.001) were observed in the intervention group.",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "participants": 258,
+   "studies_basis": "Hand count of controlled apple cider vinegar trials lasting 8 to 12 weeks: 2 none, 1 benefit, 1 worse. A red wine vinegar trial (Jasbi 2019) isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "31451249",
+     "who": "70 adults with type 2 diabetes, 20 mL a day for 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "14 adults at risk of diabetes, twice a day for 12 weeks (Johnston 2013; reviews class it as apple cider vinegar)",
+     "result": "none"
+    },
+    {
+     "pmid": "38028980",
+     "who": "80 adults with type 2 diabetes, 30 mL a day for 8 weeks, not blinded",
+     "result": "worse"
+    },
+    {
+     "pmid": "42215584",
+     "who": "94 women with PCOS and metabolic syndrome on metformin, capsules for 12 weeks",
+     "result": "benefit"
+    }
+   ],
+   "grade_reason": "One trial found better, one found worse and two found no difference. None of the four reviews that pooled this found a clear effect.",
+   "effect_number": "Measured with HOMA-IR, where lower is better. All vinegars: 0.13 higher (95% CI 0.37 lower to 0.64 higher), 8 trials, 669 people. Apple cider vinegar: 0.31 lower (0.80 lower to 0.17 higher). Type 2 diabetes: 0.63 higher (0.99 lower to 2.25 higher).",
+   "real_life": "Nothing you'd expect to see on a blood test. Losing weight and training have far more behind them than vinegar does here.",
+   "dose": "4 teaspoons to 2 tablespoons (20 to 30 mL) a day, or 1,500 mg in capsules",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Daily vinegar hasn't been shown to make your body respond better to insulin. It's often sold that way because it can soften the sugar spike after one meal. Over weeks, the average effect is close to zero.",
+   "sources": [
+    {
+     "pmid": "42110393",
+     "doi": "10.1002/fsn3.71849",
+     "title": "Vinegar Consumption and Health: An Umbrella Review of Meta-Analyses of Randomized Controlled Trials",
+     "first_author": "Shahmohammadi F",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "no significant effects were observed for fasting plasma insulin (FPI), insulin resistance assessed by homeostatic model assessment of insulin resistance (HOMA-IR), low-density lipoprotein (LDL), and high-density lipoprotein (HDL), triglycerides (TG)",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences. The authors reported no conflicts."
+    },
+    {
+     "pmid": "39949546",
+     "doi": "10.3389/fnut.2025.1528383",
+     "title": "Effects of apple cider vinegar on glycemic control and insulin sensitivity in patients with type 2 diabetes: A GRADE-assessed systematic review and dose-response meta-analysis of controlled clinical trials",
+     "first_author": "Arjmandfard D",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "it did not affect hemostatic model assessment for insulin resistance (HOMA-IR)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34187442",
+     "doi": "10.1186/s12906-021-03351-w",
+     "title": "The effect of apple cider vinegar on lipid profiles and glycemic parameters: a systematic review and meta-analysis of randomized clinical trials",
+     "first_author": "Hadi A",
+     "year": 2021,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No significant effect of ACV consumption was found on serum LDL-C, HDL-C, fasting insulin concentrations, or HOMA-IR.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31451249",
+     "doi": "10.1016/j.clnesp.2019.06.006",
+     "title": "The effect of apple vinegar consumption on glycemic indices, blood pressure, oxidative stress, and homocysteine in patients with type 2 diabetes and dyslipidemia: A randomized controlled clinical trial",
+     "first_author": "Gheflati A",
+     "year": 2019,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glycemic indices containing insulin, HOMA-IR, HOMA-B, and QUICKI decrease significantly in both groups (p < 0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 trial in 94 women with PCOS and insulin resistance found a clear improvement from 1,500 mg a day in capsules on top of metformin."
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "groups": [],
+   "counter_sources": [],
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "participants": 25,
+   "studies_basis": "One controlled trial used apple cider vinegar (Johnston 2021). A 2024 trial often quoted next to it (Barrong 2024) used red wine vinegar, so it isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "34836275",
+     "who": "25 healthy college students, 2 tablespoons twice a day for 4 weeks against a low-dose pill",
+     "result": "benefit"
+    }
+   ],
+   "grade_reason": "It's one trial of 25 students. That's too little to go on, even though the result was good.",
+   "effect_number": "On a 0 to 60 depression questionnaire, the vinegar group fell 4.4 points and the pill group rose 3.1 (p = 0.002).",
+   "real_life": "These were healthy students, not people being treated for depression, and the trial ran during COVID lockdowns. Vinegar isn't a treatment for low mood.",
+   "dose": "2 tablespoons in water, twice a day",
+   "duration": "4 weeks",
+   "plain_english": "Interesting, but far too early. In one small trial, students who drank vinegar scored a bit better on a mood questionnaire than those given a pill. They knew what they were drinking, and that alone can shift how people answer.",
+   "sources": [
+    {
+     "pmid": "34836275",
+     "doi": "10.3390/nu13114020",
+     "title": "Daily Vinegar Ingestion Improves Depression Scores and Alters the Metabolome in Healthy Adults: A Randomized Controlled Trial",
+     "first_author": "Johnston CS",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The change in both POMS depression scores and CES-D scores differed significantly between groups favoring improved affect in the VIN versus CON participants after four weeks.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 follow-up from the same lab used red wine vinegar in overweight adults. One depression questionnaire showed no clear difference from the control pill, and the other was borderline."
+  },
+  {
+   "id": "metabolic-rate",
+   "claim": "Metabolic Rate",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "groups": [],
+   "counter_sources": [],
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "participants": 16,
+   "studies_basis": "One double-blind crossover trial of apple cider vinegar (Cobb 2021). We found no longer one.",
+   "counted_trials": [
+    {
+     "pmid": "34055150",
+     "who": "16 adults, 30 mL a day for 4 days against placebo",
+     "result": "none"
+    }
+   ],
+   "grade_reason": "Only one small trial has checked, over 4 days. It found nothing.",
+   "effect_number": "No difference in calories burned at rest. During easy cycling: 4.1 versus 4.4 calories a minute with placebo, not clearly different.",
+   "real_life": "In the trial, people burned about the same calories sitting still and on the bike, with or without vinegar. They didn't burn more fat either.",
+   "dose": "2 tablespoons (30 mL) a day",
+   "duration": "4 days",
+   "plain_english": "There's no sign that vinegar speeds up your metabolism. The one trial that measured it found no extra calories or fat burned, at rest or during exercise. It was short, so it can't rule out a small effect over months.",
+   "sources": [
+    {
+     "pmid": "34055150",
+     "doi": "10.70252/GUNG6262",
+     "title": "Acetic Acid Supplementation: Effect on Resting and Exercise Energy Expenditure and Substrate Utilization",
+     "first_author": "Cobb KM",
+     "year": 2021,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a semi-acute (4 d) acetic acid supplementation does not impact resting or exercise energy expenditure or substrate utilization.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: PubMed 'vinegar' with trial filters; Consensus 'apple cider vinegar'; OpenAlex 'apple cider vinegar' trials"
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": "One case, after years of use",
+   "groups": [],
+   "counter_sources": [
+    {
+     "pmid": "32170375",
+     "doi": "10.1007/s00394-020-02214-3",
+     "title": "Safety and side effects of apple vinegar intake and its effect on metabolic parameters and body weight: a systematic review",
+     "first_author": "Launholt TL",
+     "year": 2020,
+     "journal": "Eur J Nutr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The risk of side effects when ingested in recommended quantities and in recommended ways seems inconsiderable.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18361754",
+     "doi": "10.1089/jmf.2007.574",
+     "title": "A preliminary evaluation of the safety and tolerance of medicinally ingested vinegar in individuals with type 2 diabetes",
+     "first_author": "Johnston CS",
+     "year": 2008,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At week 6 there was a tendency for aspartate aminotransferase concentrations to increase in the VIN group as compared to the other groups",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "participants": null,
+   "studies_basis": "The count is 0 because this rests on one published case report, not on a trial. We found no apple cider vinegar trial designed to check liver safety.",
+   "counted_trials": [],
+   "grade_reason": "It's a single report, and one case can't prove the vinegar did it. But it was serious, doctors ruled out other common causes, and he got better after stopping.",
+   "effect_number": "One published case. A key liver enzyme (ALT) reached 1,792 U/L, where the normal limit is about 41. It was down to 324 three months later.",
+   "real_life": "A 60-year-old man drank about 2 tablespoons three times a week for four years. He turned yellow, had dark urine and spent 5 days in the hospital. His liver tests had improved a lot 3 months later but weren't back to normal.",
+   "dose": "About 30 mL three times a week in the reported case",
+   "duration": "4 years before the injury was found",
+   "plain_english": "We found one published case of serious liver injury blamed on apple cider vinegar. The man already had a mildly fatty liver, and nothing else his doctors tested for explained it. It looks very rare. Stop and see a doctor if your urine goes dark or your skin or eyes turn yellow.",
+   "sources": [
+    {
+     "pmid": "40666072",
+     "doi": "10.1093/omcr/omaf097",
+     "title": "Apple Cider Vinegar-Induced Hepatotoxicity: A Rare Case Report",
+     "first_author": "Andonie CR",
+     "year": 2025,
+     "journal": "Oxf Med Case Reports",
+     "type": "case report",
+     "read": "full_text",
+     "finding_quote": "The history revealed continuous consumption of a significant amount of ACV over a four-year period, which led to a strong suspicion of vinegar-induced liver injury.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2020 safety review of apple vinegar judged the risk of side effects small at recommended amounts. In a 12-week vinegar trial in type 2 diabetes, one liver enzyme tended to rise at week 6, but the difference wasn't clear."
+  }
+ ],
+ "dosing": {
+  "typical": "Trials mostly used 1 to 2 tablespoons (15 to 30 mL) of liquid vinegar a day. Always dilute it in a big glass of water, about 1 to 2 cups. Never drink it straight.",
+  "timing": "Take it with a meal if you're after the blood sugar effect. In one set of small tests, vinegar with the meal worked better than vinegar 5 hours before. Most trials ran 1 to 3 months, so nobody knows what years of daily use does.",
+  "with_food": "Yes. It works on starchy food, so an empty stomach has no advantage there. A vinegar dressing on your food is an easy way to get it.",
+  "sources": [
+   {
+    "pmid": "20068289",
+    "doi": "10.1159/000272133",
+    "title": "Examination of the antiglycemic properties of vinegar in healthy adults",
+    "first_author": "Johnston CS",
+    "year": 2010,
+    "journal": "Ann Nutr Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Two teaspoons of vinegar ( 10 g) effectively reduced PPG, and this effect was most pronounced when vinegar was ingested during mealtime as compared to 5 h before the meal.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19661687",
+    "doi": "10.1271/bbb.90231",
+    "title": "Vinegar intake reduces body weight, body fat mass, and serum triglyceride levels in obese Japanese subjects",
+    "first_author": "Kondo T",
+    "year": 2009,
+    "journal": "Biosci Biotechnol Biochem",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "ingested 500 ml daily of a beverage containing either 15 ml of vinegar (750 mg AcOH), 30 ml of vinegar (1,500 mg AcOH), or 0 ml of vinegar",
+    "funding_or_coi": "The authors worked for Mizkan, a vinegar company."
+   },
+   {
+    "pmid": "42588197",
+    "doi": "10.3390/nu18152574",
+    "title": "The Case for Vinegar Ingestion",
+    "first_author": "Johnston CS",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "the long-term safety of vinegar ingestion as a daily supplement remains unknown due to a lack of large, extended human clinical trials",
+    "funding_or_coi": "Same Arizona State University research group that ran several of the vinegar trials."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Liquid, diluted",
+   "what_we_know": "The form nearly all the research used, and the cheapest. A tablespoon of normal 5% vinegar has about 750 mg of acetic acid, the sour part thought to do the work. The downsides are the taste and the acid on your teeth.",
+   "sources": [
+    {
+     "pmid": "42588197",
+     "doi": "10.3390/nu18152574",
+     "title": "The Case for Vinegar Ingestion",
+     "first_author": "Johnston CS",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "typically 5% acid and contain 750 mg acetic acid per tablespoon",
+     "funding_or_coi": "Same Arizona State University research group that ran several of the vinegar trials."
+    }
+   ]
+  },
+  {
+   "form": "Tablets and capsules",
+   "what_we_know": "Usually far weaker than a tablespoon of liquid. Many pills have under 40 mg of acetic acid, and researchers have used store-bought ones as the \"does nothing\" pill in trials. Even strong tablets (1,500 mg on the label) didn't soften the sugar spike in 12 people, while liquid cut it by 31%. One trial of 1,500 mg a day in capsules did help women with PCOS on metformin.",
+   "sources": [
+    {
+     "pmid": "42588197",
+     "doi": "10.3390/nu18152574",
+     "title": "The Case for Vinegar Ingestion",
+     "first_author": "Johnston CS",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the acetic acid content for many of these preparations is less than 40 mg, a level well below the amounts used in clinical trials.",
+     "funding_or_coi": "Same Arizona State University research group that ran several of the vinegar trials."
+    },
+    {
+     "pmid": "33489366",
+     "doi": "10.1155/2020/9098739",
+     "title": "Commercial Vinegar Tablets Do Not Display the Same Physiological Benefits for Managing Postprandial Glucose Concentrations as Liquid Vinegar",
+     "first_author": "Feise NK",
+     "year": 2020,
+     "journal": "J Nutr Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "commercial vinegar tablets taken whole at mealtime are not as effective as liquid vinegar for reducing the postmeal glucose excursion in young, healthy adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39064748",
+     "doi": "10.3390/nu16142305",
+     "title": "Daily Vinegar Ingestion Improves Depression and Enhances Niacin Metabolism in Overweight Adults: A Randomized Controlled Trial",
+     "first_author": "Barrong H",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the vinegar capsule contained 22.5 mg acetic acid, an inactive dose",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42215584",
+     "doi": "10.1038/s41598-026-55087-7",
+     "title": "Adjunctive effects of apple cider vinegar on metabolic syndrome and insulin resistance in polycystic ovary syndrome patients receiving metformin: a randomized clinical trial",
+     "first_author": "Najafi A",
+     "year": 2026,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "randomized 1:1 to receive either ACV capsules (1500 mg/day) or placebo",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "What's really in the pills",
+   "what_we_know": "When researchers tested 8 brands of tablets in 2005, the size, acidity, acid content and labels varied a lot. They weren't even sure the tablets contained apple cider vinegar. We found no newer published lab study that compared brands.",
+   "sources": [
+    {
+     "pmid": "15983536",
+     "doi": "10.1016/j.jada.2005.04.003",
+     "title": "Esophageal injury by apple cider vinegar tablets and subsequent evaluation of products",
+     "first_author": "Hill LL",
+     "year": 2005,
+     "journal": "J Am Diet Assoc",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Doubt remains as to whether apple cider vinegar was in fact an ingredient in the evaluated products.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Gummies",
+   "what_we_know": "Barely studied. We found one small Thai trial with an apple cider vinegar gummy group. It only looked at hunger, and people given a plain gummy felt fuller too. We found no gummy trial that measured weight, blood sugar or cholesterol. Check the label for how much acetic acid you're getting, and for added sugar.",
+   "sources": []
+  },
+  {
+   "form": "Fizzy tablets you dissolve",
+   "what_we_know": "One 60-day trial of 77 overweight adults added a daily fizzy tablet to a diet and exercise plan, and that group did better. The report is thin on detail, so treat it as a hint.",
+   "sources": [
+    {
+     "pmid": "41010525",
+     "doi": "10.3390/nu17183000",
+     "title": "Effect of Apple Cider Vinegar Intake on Body Composition in Humans with Type 2 Diabetes and/or Overweight: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Castagna A",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Daily effervescent ACV tablet (~14 mL of ACV) combined with mild exercise and a low-sugar diet",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "\"With the mother\"",
+   "what_we_know": "The mother is the cloudy stuff left from fermentation, made of bacteria and natural fiber. We searched for a human trial comparing it with clear, filtered vinegar and found none. So there's no proof it works better or worth paying extra for.",
+   "sources": []
+  },
+  {
+   "form": "Other vinegars",
+   "what_we_know": "Red wine, white, rice and pomegranate vinegar have acetic acid too, and some have their own trials. Those trials often get quoted as apple cider vinegar research. We say so wherever a number on this page mixes them.",
+   "sources": [
+    {
+     "pmid": "42110393",
+     "doi": "10.1002/fsn3.71849",
+     "title": "Vinegar Consumption and Health: An Umbrella Review of Meta-Analyses of Randomized Controlled Trials",
+     "first_author": "Shahmohammadi F",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "body weight (-1.06 kg), and systolic blood pressure (SBP) (-2.94 mmHg)",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences. The authors reported no conflicts."
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official limit. Trials went up to about 4 tablespoons a day for a few weeks, always diluted. Sticking to 1 or 2 tablespoons a day keeps you where most of the research is.",
+  "side_effects": "Nausea, burping, acid reflux and a sore throat are the usual complaints. Teeth: in an 8-week trial, a tooth wear score rose 18% in people drinking diluted vinegar twice a day (it was red wine vinegar, but the acid is the same). Throat: a tablet stuck in the throat has caused injury, and one tablespoon of straight white vinegar burned a woman's food pipe. Potassium: one woman who took large amounts of cider vinegar ended up with low potassium and weak bones. There's also one case of pancreatitis in an 84-year-old woman after 30 days of vinegar gummies, though she was also on a water pill that may have played a part.",
+  "interactions": "Insulin and other diabetes medicine: vinegar can add to the drop, so your blood sugar could go too low. Water pills like furosemide or hydrochlorothiazide: both can lower potassium. Digoxin, a heart medicine: low potassium makes it riskier. The potassium warnings rest on one case and on how these medicines work, not on trials, but they're worth taking seriously.",
+  "talk_to_clinician_first": "Anyone who takes insulin, diabetes medicine, water pills or digoxin, or who has kidney disease, low potassium, bad reflux or trouble swallowing. Skip it if you have diabetes with slow stomach emptying (gastroparesis). In 10 people with type 1 diabetes and that problem, 2 tablespoons a day slowed the stomach even more. If you're pregnant or breastfeeding, ask first, because we found no research on taking it daily.",
+  "sources": [
+   {
+    "pmid": "33297831",
+    "doi": "10.1089/jmf.2020.0108",
+    "title": "Evidence That Daily Vinegar Ingestion May Contribute to Erosive Tooth Wear in Adults",
+    "first_author": "Anderson S",
+    "year": 2021,
+    "journal": "J Med Food",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Mean BEWE scores did not change in the control group but increased 18% in the vinegar group over the 8-week study (P = .038).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15983536",
+    "doi": "10.1016/j.jada.2005.04.003",
+    "title": "Esophageal injury by apple cider vinegar tablets and subsequent evaluation of products",
+    "first_author": "Hill LL",
+    "year": 2005,
+    "journal": "J Am Diet Assoc",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "After an adverse event was reported to the authors, eight apple cider vinegar tablet products were tested for pH, component acid content, and microbial growth.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12376715",
+    "doi": null,
+    "title": "Corrosive oesophageal injury following vinegar ingestion",
+    "first_author": "Chung CH",
+    "year": 2002,
+    "journal": "Hong Kong Med J",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": "A 39-year-old woman drank one tablespoon of white vinegar in order to 'soften' crab shell stuck in her throat.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18093343",
+    "doi": "10.1186/1471-230X-7-46",
+    "title": "Effect of apple cider vinegar on delayed gastric emptying in patients with type 1 diabetes mellitus: a pilot study",
+    "first_author": "Hlebowicz J",
+    "year": 2007,
+    "journal": "BMC Gastroenterol",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "vinegar affects insulin-dependent diabetes mellitus patients with diabetic gastroparesis by reducing the gastric emptying rate even further",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9736833",
+    "doi": "10.1159/000045180",
+    "title": "Hypokalemia, hyperreninemia and osteoporosis in a patient ingesting large amounts of cider vinegar",
+    "first_author": "Lhotta K",
+    "year": 1998,
+    "journal": "Nephron",
+    "type": "case report",
+    "read": "abstract",
+    "finding_quote": "Hypokalemia, hyperreninemia and osteoporosis in a patient ingesting large amounts of cider vinegar",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39238884",
+    "doi": "10.14309/crj.0000000000001482",
+    "title": "Unveiling a Sour Truth: Acute Pancreatitis Linked to Apple Cider Vinegar Supplement",
+    "first_author": "Alvarez L",
+    "year": 2024,
+    "journal": "ACG Case Rep J",
+    "type": "case report",
+    "read": "full_text",
+    "finding_quote": "acute pancreatitis possibly linked to a recently introduced weight loss supplement containing apple cider vinegar",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18361754",
+    "doi": "10.1089/jmf.2007.574",
+    "title": "A preliminary evaluation of the safety and tolerance of medicinally ingested vinegar in individuals with type 2 diabetes",
+    "first_author": "Johnston CS",
+    "year": 2008,
+    "journal": "J Med Food",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "50-56% of PCK and VIN participants reported at least one treatment-emergent adverse event at week 6 as compared to 11% of REF participants (P = .110)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42110393",
+    "doi": "10.1002/fsn3.71849",
+    "title": "Vinegar Consumption and Health: An Umbrella Review of Meta-Analyses of Randomized Controlled Trials",
+    "first_author": "Shahmohammadi F",
+    "year": 2026,
+    "journal": "Food Sci Nutr",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "caution is advised due to potential adverse effects like gastrointestinal irritation, dental erosion, or reflux exacerbation, especially in patients with chronic kidney disease or those on glucose/potassium‐altering medications",
+    "funding_or_coi": "Funded by Tehran University of Medical Sciences. The authors reported no conflicts."
+   },
+   {
+    "pmid": "42588197",
+    "doi": "10.3390/nu18152574",
+    "title": "The Case for Vinegar Ingestion",
+    "first_author": "Johnston CS",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "patients with insulin-dependent diabetes should be aware of the risk for greater frequency of hypoglycemia",
+    "funding_or_coi": "Same Arizona State University research group that ran several of the vinegar trials."
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "You can lose 15 lb in 12 weeks",
+   "reality": "That came from a 2024 study of young people in Lebanon. The journal retracted it in September 2025 because the results couldn't be reproduced and the data didn't look random. Plenty of posts still quote it, and at least one 2025 review still counts it. Without it, the average is about 2 lb.",
+   "sources": [
+    {
+     "pmid": "41789013",
+     "doi": "10.1136/bmjnph-2023-000823ret",
+     "title": "Retraction: Apple cider vinegar for weight management in lebanese adolescents and young adults with overweight and obesity: a randomised, double-blind, placebo-controlled study",
+     "first_author": "BMJ Nutrition, Prevention & Health",
+     "year": 2025,
+     "journal": "BMJ Nutr Prev Health",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The paper is being retracted because the authors’ analyses could not be replicated and multiple errors were identified.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42110393",
+     "doi": "10.1002/fsn3.71849",
+     "title": "Vinegar Consumption and Health: An Umbrella Review of Meta-Analyses of Randomized Controlled Trials",
+     "first_author": "Shahmohammadi F",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "body weight (-1.06 kg), and systolic blood pressure (SBP) (-2.94 mmHg)",
+     "funding_or_coi": "Funded by Tehran University of Medical Sciences. The authors reported no conflicts."
+    }
+   ]
+  },
+  {
+   "claim": "It burns fat",
+   "reality": "The one trial that measured it found no extra calories or fat burned, at rest or on a bike. If you lose a little weight, eating less is the likelier reason.",
+   "sources": [
+    {
+     "pmid": "34055150",
+     "doi": "10.70252/GUNG6262",
+     "title": "Acetic Acid Supplementation: Effect on Resting and Exercise Energy Expenditure and Substrate Utilization",
+     "first_author": "Cobb KM",
+     "year": 2021,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a semi-acute (4 d) acetic acid supplementation does not impact resting or exercise energy expenditure or substrate utilization.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Gummies work just as well as liquid",
+   "reality": "Nobody has shown that. We found no gummy trial that measured weight, blood sugar or cholesterol. Swallowed tablets already failed a head-to-head test against liquid for blood sugar.",
+   "sources": [
+    {
+     "pmid": "33489366",
+     "doi": "10.1155/2020/9098739",
+     "title": "Commercial Vinegar Tablets Do Not Display the Same Physiological Benefits for Managing Postprandial Glucose Concentrations as Liquid Vinegar",
+     "first_author": "Feise NK",
+     "year": 2020,
+     "journal": "J Nutr Metab",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "commercial vinegar tablets taken whole at mealtime are not as effective as liquid vinegar for reducing the postmeal glucose excursion in young, healthy adults",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It makes your body less acidic",
+   "reality": "If anything, the opposite. In a 12-week trial of people with type 2 diabetes, daily vinegar made their urine more acidic.",
+   "sources": [
+    {
+     "pmid": "18361754",
+     "doi": "10.1089/jmf.2007.574",
+     "title": "A preliminary evaluation of the safety and tolerance of medicinally ingested vinegar in individuals with type 2 diabetes",
+     "first_author": "Johnston CS",
+     "year": 2008,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Urinary pH was significantly reduced in VIN participants at week 12 as compared to the other groups",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It can replace diabetes medicine",
+   "reality": "No. In most trials people with type 2 diabetes who took it stayed on their usual care, and five of the seven trials in the latest review had serious design problems. Stopping your medicine is dangerous.",
+   "sources": [
+    {
+     "pmid": "39949546",
+     "doi": "10.3389/fnut.2025.1528383",
+     "title": "Effects of apple cider vinegar on glycemic control and insulin sensitivity in patients with type 2 diabetes: A GRADE-assessed systematic review and dose-response meta-analysis of controlled clinical trials",
+     "first_author": "Arjmandfard D",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "ACV had positive effects on FBS and HbA1c in T2DM patients.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's natural, so a daily shot is harmless",
+   "reality": "Straight vinegar can burn. One tablespoon of white vinegar gave a woman a second-degree burn in her food pipe. Diluting helps, but diluted vinegar twice a day still wore down teeth in an 8-week trial.",
+   "sources": [
+    {
+     "pmid": "12376715",
+     "doi": null,
+     "title": "Corrosive oesophageal injury following vinegar ingestion",
+     "first_author": "Chung CH",
+     "year": 2002,
+     "journal": "Hong Kong Med J",
+     "type": "case report",
+     "read": "abstract",
+     "finding_quote": "Endoscopy revealed inflammation of the oropharynx and second-degree caustic injury of the oesophagus extending to the cardia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33297831",
+     "doi": "10.1089/jmf.2020.0108",
+     "title": "Evidence That Daily Vinegar Ingestion May Contribute to Erosive Tooth Wear in Adults",
+     "first_author": "Anderson S",
+     "year": 2021,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean BEWE scores did not change in the control group but increased 18% in the vinegar group over the 8-week study (P = .038).",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Tooth Erosion",
+   "why": "The best-documented harm: an 8-week trial (red wine vinegar) plus lab work on apple vinegar. No name on the list fits, so it sits in the safety text for now."
+  },
+  {
+   "name": "Low Potassium",
+   "why": "One cider vinegar case report. It matters for people on water pills or digoxin."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: its daily limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted, except the 2024 Lebanese trial, which we name but never cite as evidence.",
+  "Retracted trial: Abou-Khalil 2024 (doi 10.1136/bmjnph-2023-000823, PMID 38966098), retracted 23 September 2025. Castagna 2025 still pools it and rated it low risk of bias. It isn't pooled in the umbrella review (Shahmohammadi 2026), Arjmandfard 2025, Hadi 2021, Tehrani 2025 or Sohouli 2022.",
+  "Body Weight could be argued up. The umbrella review rates the certainty as high, but it pools two trials of other vinegars and many unblinded trials, and half of the 10 trials in Castagna had a high risk of bias.",
+  "Kondo 2009: the abstract says only 'vinegar'. The reviews class it as apple cider vinegar, and we couldn't open the full paper. The same goes for Johnston 2005 and Johnston 2013.",
+  "Hadi 2021 contradicts itself: its abstract says fasting blood sugar rose in healthy people, but its results section gives 3.53 mg/dL lower (0.37 to 6.70 lower). We used the results section. The non-diabetic LDL interval there also looks like a printing error, so we didn't use it.",
+  "Trials with no DOI or PMID, read as abstracts or through reviews, can't be listed as sources: Bashiri 2014, Kausar 2019, Abid 2020, Halima 2017, Peerkhan and Nazni 2015, Thinathayalan 2019 and the Thai gummy trial (Ratanachotchuang 2025).",
+  "Not counted because we couldn't see a clear between-group result or product: Golzarand 2008/2009, Ebrahimi-Mamaghani 2009, and Mahmoodi 2013 (its title says white vinegar and its abstract says apple).",
+  "The tooth wear trial (Anderson 2021) used red wine vinegar according to its registry entry (NCT03577834). So did Jasbi 2019 and Barrong 2024, which are often quoted as apple cider vinegar studies.",
+  "The low potassium case (Lhotta 1998) has no abstract, so we only saw its title. The amount and other causes are unknown to us. The digoxin warning follows from that and from general knowledge of the drug.",
+  "ConsumerLab's product tests reportedly found very different acetic acid levels in gummies and pills. We only saw that in web search results, so it isn't stated on the page.",
+  "Triglycerides aren't in the cut-off table. The row is 'mixed' because the trials split 4 to 3."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "vinegar AND (meta-analysis OR systematic review)",
+   "results": "238 hits; used the umbrella review, Castagna, Arjmandfard, Hadi, Tehrani, Valdes, Shahinfar, Launholt"
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"apple cider vinegar\"[tiab]",
+   "results": "172 hits, titles read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vinegar + randomized trial",
+   "results": "1,505 hits, first 150 listed"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vinegar + BMJ Nutr Prev Health retraction",
+   "results": "3 hits; retraction notice read in full"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vinegar AND (enamel OR erosion OR esophageal OR gastroparesis OR hypokalemia OR burn)",
+   "results": "796 hits, first 80 listed; teeth, throat, stomach emptying and potassium reports found"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vinegar AND (liver injury OR hepatotoxicity OR hepatitis) AND case report",
+   "results": "1 hit (Andonie 2025), read in full"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vinegar AND (digoxin OR diuretic OR insulin) interaction",
+   "results": "41 hits, no direct drug trial"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vinegar AND (pregnancy OR breastfeeding) AND (ingestion OR drink OR supplement)",
+   "results": "5 hits, none on taking vinegar daily"
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"apple cider vinegar\" AND (mother OR raw OR unfiltered OR unpasteurized OR filtered)",
+   "results": "6 hits, no human trial"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vinegar + mother/unfiltered/unpasteurized + trial",
+   "results": "86 hits, first 15 checked, none relevant"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vinegar + satiety/appetite",
+   "results": "51 hits; Darzi 2014 used as counter-evidence"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vinegar + gummy/gummies",
+   "results": "7 hits, no human trial of weight, sugar or cholesterol"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "apple cider vinegar trials; gummies, tablets, capsules content; vinegar + diabetes",
+   "results": "119, 61 and 38 hits; found Panetta, Bashiri, Kausar, Thinathayalan and the Thai gummy trial"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "all cited DOIs",
+   "results": "all matched exactly, 0 retracted"
+  },
+  {
+   "tool": "ClinicalTrials.gov",
+   "query": "apple cider vinegar",
+   "results": "22 records read, none on gummies"
+  },
+  {
+   "tool": "Consensus",
+   "query": "2 searches on apple cider vinegar trials",
+   "results": "60 and 5 papers"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "ConsumerLab tests; with the mother; single trials without PubMed records",
+   "results": "leads only, nothing cited from it"
+  }
+ ]
+}

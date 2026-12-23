@@ -1,0 +1,99 @@
+{
+ "slug": "green-tea-extract",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": "40+ (extract-only review pools 59 trials for all outcomes; exact weight count not in its abstract)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": "about 20 to 30; exact count not visible in the open sources",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Metabolic Rate",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": "8",
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": "21 capsule comparisons (29 in all forms)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": "17 capsule comparisons (36 trials in all forms)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": "20 capsule comparisons (27 trials in all forms)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "7",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "3",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "5",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "19 (CRP)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Liver Injury (safety)",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "harm signal at 800 mg EGCG a day and up; rare unpredictable injury at usual doses",
+   "my_studies": "34 (Isomura 2016 review of randomized trials)",
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

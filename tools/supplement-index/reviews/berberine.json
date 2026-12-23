@@ -1,0 +1,115 @@
+{
+ "slug": "berberine",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial: about 0.85 kg pooled, under the 1 kg line; zero in the best trial (Lei 2026, n=337)",
+   "my_studies": 21,
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research: 3 single-ingredient trials, 1 benefit (Rondanelli 2023), 2 null (Lei 2026, Koperska 2024)",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small: about 9 mg/dL vs placebo, mostly people with raised sugar; little or nothing at normal sugar",
+   "my_studies": 18,
+   "why_if_different": null
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small, moderate consistency: HOMA-IR -0.85, metabolic illness; null in Lei 2026",
+   "my_studies": 12,
+   "why_if_different": null
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate on Blais (-18 mg/dL, high cholesterol), small on Lei (-8); moderate consistency, some concerns",
+   "my_studies": 14,
+   "why_if_different": null
+  },
+  {
+   "claim": "HDL Cholesterol",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial: about 2 mg/dL",
+   "my_studies": 15,
+   "why_if_different": null
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small, moderate consistency: about -30 mg/dL in dyslipidemia; null in Lei 2026",
+   "my_studies": 18,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed: -5.5 mmHg in a pool with barberry and blends; -0.9 (ns) for purified berberine vs placebo; null in Lei",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "PCOS Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed: hormone blood tests improve, no better live birth vs placebo and worse than letrozole; serious concerns",
+   "my_studies": 12,
+   "why_if_different": null
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed, low consistency: CRP pools disagree (+0.05 ns to SMD -1.5)",
+   "my_studies": 9,
+   "why_if_different": null
+  },
+  {
+   "claim": "Liver Enzymes",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed: falls in open-label fatty liver trials, no change in broader pools or Lei",
+   "my_studies": 12,
+   "why_if_different": null
+  },
+  {
+   "claim": "Testosterone",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research outside PCOS: 1 trial in men (about +40 ng/dL, below the 50 line), 1 in women",
+   "my_studies": 2,
+   "why_if_different": null
+  },
+  {
+   "claim": "Heart Rate",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "rare QT/torsades case reports; two placebo-controlled trials with rhythm monitoring (Zeng 2003, Zhang 2022) saw no harm, in heart patients. Wrong name for the claim: it is rhythm, not rate",
+   "my_studies": 2,
+   "why_if_different": null
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
