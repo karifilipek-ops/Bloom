@@ -55,15 +55,11 @@
     grid.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.test === test.id ? "true" : "false"); });
     setName($("rk-go"), test.cta);
   }
-  // VT323 has no subscript two, so VO₂ is set with a small, lowered 2. Everything else is plain text.
   function setName(el, text) {
     el.textContent = "";
-    String(text).split("\u2082").forEach(function (part, i) {
-      if (i) { var s = document.createElement("sub"); s.className = "rk-two"; s.textContent = "2"; el.appendChild(s); }
-      part.split(/(\w+-\w+)/).forEach(function (bit, n) {        // "push-ups" stays on one line
-        if (n % 2) { var w = document.createElement("span"); w.className = "rk-nw"; w.textContent = bit; el.appendChild(w); }
-        else if (bit) el.appendChild(document.createTextNode(bit));
-      });
+    String(text).split(/(\w+-\w+)/).forEach(function (bit, n) {        // "push-ups" stays on one line
+      if (n % 2) { var w = document.createElement("span"); w.className = "rk-nw"; w.textContent = bit; el.appendChild(w); }
+      else if (bit) el.appendChild(document.createTextNode(bit));
     });
   }
   function pick(id) {
@@ -109,18 +105,17 @@
   // A button and a list of its own, in the site's look, so opening it and changing test is one calm movement.
   var SHUT = "inset(-12px -40px 100%)", OPEN = "inset(-12px -40px -52px)";      // it unrolls and rolls up: a see-through list would mix with the words under it
   var pickBtn = $("rk-pick"), menu = $("rk-menu"), spot = 0, typed = "", typedAt = 0;
-  function plainName(t) { return t.name.replace("\u2082", "2"); }      // the pixel font has no small 2
   function drawSwitch() {
     if (menu.dataset.cat !== test.cat) {
       menu.dataset.cat = test.cat; menu.textContent = "";
       T.TESTS.forEach(function (t) {
         if (t.cat !== test.cat) return;
-        var li = document.createElement("li"); li.id = "rk-to-" + t.id; li.dataset.to = t.id; li.textContent = plainName(t); li.setAttribute("role", "option");
+        var li = document.createElement("li"); li.id = "rk-to-" + t.id; li.dataset.to = t.id; li.textContent = t.name; li.setAttribute("role", "option");
         menu.appendChild(li);
       });
     }
     [].forEach.call(menu.children, function (li) { li.setAttribute("aria-selected", li.dataset.to === test.id ? "true" : "false"); });
-    pickBtn.firstChild.textContent = plainName(test); pickBtn.setAttribute("aria-label", "Switch test: " + plainName(test));
+    pickBtn.firstChild.textContent = test.name; pickBtn.setAttribute("aria-label", "Switch test: " + test.name);
   }
   function point(i) {
     var all = menu.children, n = all.length; spot = Math.max(0, Math.min(n - 1, i));
@@ -632,7 +627,7 @@
     if (b.dataset.among !== c) { b.dataset.among = c; b.textContent = "Vs " + c; }
     strip.querySelectorAll("button").forEach(function (n) { n.setAttribute("aria-pressed", n.dataset.among === among ? "true" : "false"); });
   }
-  function called(t) { return (t.called || t.name).replace("\u2082", "2"); }
+  function called(t) { return t.called || t.name; }
   function fitAxis(s) {            // grows to include a typed score; never shrinks while someone is exploring
     var a = s.axis;
     if (s.score >= a.lo && s.score <= a.hi && s.what >= a.lo && s.what <= a.hi) return;
@@ -648,25 +643,32 @@
     for (;; size -= 2) { num.style.setProperty("--size", size + "px"); if (size <= 24 || (num.offsetWidth <= room && parseFloat(getComputedStyle(el).fontSize) <= 72)) return; }      // 72: as tall as the field holds, for a phone set to very large text
   }
   // The line under the chart carries the result, so it is as big as it can be on one line.
-  function fitCap() { oneLine($("rk-cap"), 20); oneLine($("rk-then"), thenSize()); }
-  // The What If line keeps one size while the slider moves: the one its longest wording on this scale needs.
+  function fitCap() {
+    oneLine($("rk-cap"), 20); oneLine($("rk-then"), thenSize());
+    var k = $("rk-stack-k"); k.style.fontSize = ""; oneLine(k, parseFloat(getComputedStyle(k).fontSize), 34);      // 34: the box's sides
+  }
+  // The What If line keeps one size while the slider moves and on both Who tabs: the one its longest wording needs.
   var longest = {};
   function thenSize() {
-    var s = shown, room = $("rk-then").parentNode.clientWidth, key = [s.ref.id, s.score, s.unit, s.axis.lo, s.axis.hi].join(), g = T.limits(s.ref, s.unit), st = T.stepOf(s.test, s.unit);
+    var s = shown, t = s.test, room = $("rk-then").parentNode.clientWidth, refs = files[t.id].refs, key = [t.id, s.from.sex, s.from.entry.variant, s.score, s.what > s.axis.hi || s.what < s.axis.lo ? s.what : "", s.unit].join();
     if (longest.key !== key) {
       longest = { key: key, em: 0, show: 1 };       // show: the most characters the What If field needs, so the question around it stands still
-      var lo = Math.max(g[0], s.axis.lo), hi = Math.min(g[1], s.axis.hi), by = st * Math.max(1, Math.ceil((hi - lo) / st / 120));
-      for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(s.test, s.ref, s.score, T.round(v, 4), s.unit); longest.show = Math.max(longest.show, T.show(s.test, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * ((c.diff ? c.diff.length + 3 : 0) + c.to.length)); }
+      (t.crowd ? [t.crowd, ""] : [""]).forEach(function (among) {
+        var ref = among === s.among ? s.ref : T.pickGroup(t, refs, { sex: s.from.sex, variant: s.from.entry.variant, among: among });
+        var ax = ref === s.ref ? s.axis : T.axis(t, ref, s.unit, [s.score, s.what]), g = T.limits(ref, s.unit), st = T.stepOf(t, s.unit);
+        var lo = Math.max(g[0], ax.lo), hi = Math.min(g[1], ax.hi), by = st * Math.max(1, Math.ceil((hi - lo) / st / 120));
+        for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(t, ref, s.score, T.round(v, 4), s.unit); longest.show = Math.max(longest.show, T.show(t, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * ((c.diff ? c.diff.length + 3 : 0) + c.to.length)); }
+      });
     }
-    return Math.max(12, Math.min(20.5, Math.floor((room - 6) / longest.em * 2) / 2));
+    return Math.max(11, Math.min(20.5, Math.floor((room - 6) / longest.em * 2) / 2));
   }
-  function oneLine(line, size) {
-    var room = line.parentNode.clientWidth;
-    if (!room) return;
+  function oneLine(line, size, less) {
+    var room = line.parentNode.clientWidth - (less || 0);
+    if (room <= 0) return;
     line.style.fontSize = size + "px";
     while (line.offsetWidth > room && size > 11) line.style.fontSize = (size -= 0.5) + "px";
   }
-  // "2:40 faster \u00b7 Faster than 96% of runners"
+  // "2:40 faster \u00b7 Faster than 96% of men who run"
   function drawChange(c) {
     var line = $("rk-then"), b = document.createElement(c.diff ? "b" : "span");
     line.textContent = c.diff ? c.diff + " \u00b7 " : ""; b.textContent = c.to; line.appendChild(b);
@@ -674,16 +676,16 @@
   // The two lines of words on their own, without touching the marks or the slider.
   function lines() {
     var s = shown;
-    $("rk-cap").textContent = T.caption(s.test, s.now); drawChange(T.change(s.test, s.ref, s.score, s.what, s.unit)); fitCap();
+    $("rk-cap").textContent = T.caption(s.test, s.now); $("rk-cap").classList.remove("is-note"); drawChange(T.change(s.test, s.ref, s.score, s.what, s.unit)); fitCap();
   }
   function render() {
     stopReveal();
     var s = shown, t = s.test, change = T.change(t, s.ref, s.score, s.what, s.unit);
     $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated, s.from.entry.variant); $("rk-score-u").textContent = T.besideScore(t, s.unit);
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
-    $("rk-cap").textContent = T.caption(t, s.now);
+    $("rk-cap").textContent = T.caption(t, s.now); $("rk-cap").classList.remove("is-note");
     drawChange(change);
-    fit($("rk-score")); fitCap(); $("rk-what").style.setProperty("--most", longest.show); fit($("rk-what")); drawWho(); drawStack();
+    drawWho(); drawStack(); fit($("rk-score")); fitCap(); $("rk-what").style.setProperty("--most", longest.show); fit($("rk-what"));
     // slider: runs the same way as the axis, so a faster time is to the right
     var r = $("rk-range"), f = span().at(s.what);
     r.min = 0; r.max = 1; r.value = f;
@@ -694,7 +696,7 @@
   function describe() {            // the slider and the chart, in words
     var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit);
     $("rk-range").setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.changeText(T.change(t, s.ref, s.score, s.what, s.unit)));
-    $("rk-chart").setAttribute("aria-label", "Bell curve of " + (s.among || "everyone") + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + "." + (atHome(s) ? "" : " What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + "."));
+    $("rk-chart").setAttribute("aria-label", "Bell curve of " + T.whom(s.ref) + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + "." + (atHome(s) ? "" : " What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + "."));
   }
   // ---------- the same score by age and by body weight, underneath it all ----------
   var stackBy = "age", stacked = "";
@@ -958,7 +960,7 @@
       var s = shown, text = typed || el.value.trim(), n = T.read(s.test, text, s.unit), g = T.limits(s.ref, s.unit);
       if (!text || !typed && n < g[0]) return;                       // probably still typing
       var msg = n >= g[0] && n <= g[1] ? "Whole numbers only" : "Enter " + T.rangeText(s.test, s.ref, s.unit);
-      if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); fitCap(); }
+      if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); $("rk-cap").classList.add("is-note"); fitCap(); }
       else { $("rk-then").textContent = msg; fitCap(); }
       say(msg + ".");
     }
@@ -1014,7 +1016,7 @@
   function part(title, nodes) { var s = el("section"); s.appendChild(el("h3", title)); nodes.forEach(function (n) { if (n) s.appendChild(typeof n === "string" ? el("p", n) : n); }); sheetBody.appendChild(s); }
   function facts(rows) { var d = el("dl"); rows.forEach(function (r) { if (r[1]) { d.appendChild(el("dt", r[0])); d.appendChild(el("dd", r[1])); } }); return d; }
   function openMethod() {
-    var s = shown, d = s.ref.d, doc = files[s.test.id].doc, p = doc.protocols.filter(function (x) { return x.protocol_id === d.protocol_id; })[0], men = d.group.sex === "male", them = s.among || "people";
+    var s = shown, d = s.ref.d, doc = files[s.test.id].doc, p = doc.protocols.filter(function (x) { return x.protocol_id === d.protocol_id; })[0], men = d.group.sex === "male", them = (s.among ? "the " : "") + (men ? "men" : "women") + (s.among ? " in this group" : "");
     sheetBody.textContent = "";
     var side = d.direction === "lower_better" ? "slower than you" : s.test.smaller && s.now.percentile < 50 ? "above your number" : d.direction === "neutral" ? "below your number" : "with a lower result than you";
     var canFail = ["lift", "reps", "time"].indexOf(s.test.kind) >= 0;      // a lift, a push-up, a run: not a height or a pulse
@@ -1029,7 +1031,7 @@
       s.now.worseShare === 0 && s.now.tiedShare > 0 ? "Your percentage is the share of " + them + " who got the same result as you. Nobody got a lower one." : "Your percentage is the share of " + them + " " + side + "." + (s.ref.kind === "count" || s.ref.resolution ? " Anyone who tied with you isn\u2019t counted as beaten." : ""),
       s.test.kind === "lift" ? "If you did more than one rep, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
       s.test.kind === "ffmi" ? "The score is your FFMI (fat-free mass index). We take the fat off your weight to get your lean mass, then divide it by your height squared, in kilograms and meters. This is the plain version, without the extra height correction some calculators add. Being 4 points off on body fat moves it by about 1." : "",
-      $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score against " + them + " of each age" + (s.test.kind === "lift" ? " or body weight" : "") + ", from the same estimate.",
+      $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score within each age" + (s.test.kind === "lift" ? " or body weight" : "") + ", from the same estimate.",
       "The curve is a smooth bell, so its shape is simplified. Your rank comes from the full numbers."
     ]);
     part("Main sources", (s.among && doc.crowd_sources || doc.sources).map(function (src) {
@@ -1064,7 +1066,7 @@
     function box(x, y, w, h, r, fill) { g.fillStyle = fill; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); g.fill(); }
     g.font = font(92); var half = g.measureText("bodymath.io").width / 2;
     text("bodymath", W / 2 - half, 146, 92, "#1d1b2e", "left", "#bcb2f6"); text(".io", W / 2 + half, 146, 92, "#6f7090", "right", "#bcb2f6");
-    text(s.test.name.replace("\u2082", "2"), W / 2, 284, 104, "#1d1b2e", "center", "#bcb2f6", 3);
+    text(s.test.name, W / 2, 284, 104, "#1d1b2e", "center", "#bcb2f6", 3);
     var cx = 48, cy = 372, cw = W - 96, ch = 800;
     box(cx, cy + 16, cw, ch, 42, "#8c80dc"); box(cx, cy, cw, ch, 42, "#1d1b2e");
     text(T.unitLabel(s.test, s.unit, s.estimated, s.from.entry.variant).toUpperCase(), cx + 50, cy + 88, 50, "#d9d5ee", "left", "", 3);

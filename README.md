@@ -134,8 +134,8 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   about 70% of the width on an even scale, and past its foot the scale tightens smoothly to the record. `at()` and `value()` convert both ways, and the
   marks, the slider and the numbers under the chart all use them, so nothing is drawn where it isn't. `ticks()` only picks numbers that can't touch.
 - **The bright side of the curve is the side the words count** (`beaten()`): left for "better than", right for "smaller than" and "lower than".
-- **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of people" on every test ("of lifters" or "of runners" on that tab), with
-  no group name, no asterisk and nothing above the graph (Tony, Dec 2026). Who the people are is in "Data & method" only.
+- **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of women" on every test ("of women who lift", "of men who run" or "of female marathoners" on that tab:
+  `whom()`), with no study's name, no asterisk and nothing above the graph (Tony, Dec 2026). It always names the sex, because a result is only ever ranked against the same one. The rest of who they are is in "Data & method" only.
   It is always one line: `fitCap()` sizes it to the card.
 - **One movement between steps** (`swap()` in `rank.js`): fade out, change, rise in, with the header and dropdown held still. The first screen is written out in the HTML because
   the trip from the home page measures it before the scripts have run; a test compares it with what the script draws.
