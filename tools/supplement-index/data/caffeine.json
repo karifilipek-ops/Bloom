@@ -1505,7 +1505,7 @@
   {
    "id": "anxiety",
    "claim": "Anxiety",
-   "type": "benefit",
+   "type": "safety",
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
@@ -1514,10 +1514,10 @@
    "participants": null,
    "consistency": "moderate",
    "quality": "serious_concerns",
-   "grade": "F",
+   "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "F means it makes this worse. Trials on average found more anxiety, and a review in athletes agreed. But the evidence was rated very weak, and in people with no mental health condition the rise wasn't quite clear.",
-   "safety_label": null,
+   "grade_reason": "In pooled trials, doses over 200 mg raised anxiety and smaller doses didn't. But the evidence was rated very weak, and in people with no mental health condition the rise wasn't quite clear.",
+   "safety_label": "More anxiety over 200 mg",
    "effect_number": "Anxiety scores standardized effect 0.51 (95% CI 0.12 to 0.89) across 16 comparisons; above 200 mg 0.97 (95% CI 0.55 to 1.39), at or below 200 mg -0.05. In the 11 acute comparisons in people without a psychiatric diagnosis, 0.38 (95% CI -0.02 to 0.79)",
    "real_life": "One cup of coffee is a very different thing from a strong pre-workout with 300 mg. If you feel jittery, cut the dose first.",
    "groups": [

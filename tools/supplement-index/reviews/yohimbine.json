@@ -20,17 +20,17 @@
     {"id": "F1", "severity": "high", "where": "Anxiety (safety row)",
      "problem": "The row misses Mizuki 1996 (PMID 9004342): 24 healthy male students, double-blind crossover, placebo vs clonidine vs 15 mg oral yohimbine, in which state anxiety rose in the 12 subjects with higher baseline anxiety (it did not in the low-anxiety 12). That is the most buyer-relevant trial on the page, because 15 mg is inside the range a fat-burner serving can deliver and the subjects were healthy, not panic patients. Instead the row's group line reads 'Healthy people, about 20 mg: Mostly no clear rise in anxiety, in small trials', which reassures exactly the reader who should be warned. Yeragani 2003 (PMID 14656453, oral 20 mg, double-blind, panic patients and controls) is also uncounted. Examine's page likewise says 30 mg can induce anxiety acutely in healthy people, and names a 15 mg study in people with higher baseline anxiety.",
      "fix": "Count Mizuki 1996 (studies 6 -> 7, or 8 with Yeragani) and add a group: 'Healthy but anxiety-prone, 15 mg: state anxiety rose; calm people felt nothing.' Soften the healthy-people group line to 'Healthy, low-anxiety people at about 20 mg: mostly no clear rise.' Keep the Caution and, per the safety-row rule, put the dose in the label (e.g. 'Panic risk, mainly 15 mg and up').",
-     "evidence_pmids": ["9004342", "14656453", "9178851", "1504110"]},
+     "evidence_pmids": ["9004342", "14656453", "9247979", "1504110"]},
 
     {"id": "F2", "severity": "high", "where": "Blood Pressure (safety row)",
-     "problem": "The row is graded 'moderate' but its headline effect_number and real_life both lead with Grossman 1993, which the row's own studies_basis excludes from the count as having no placebo ('average pressure up 5 mmHg after 1 hour'), plus a case report. The placebo-controlled figure the page already owns is never shown: Swann 2013 (PMC3742556), oral 0.4 mg/kg vs placebo in 23 healthy adults, systolic +11.65 mmHg, diastolic +5.7 mmHg, pulse +7.09 over placebo. So a visitor sees 5 mmHg from an uncontrolled study where the controlled estimate is about twice the rubric's 'clearly noticeable' line, and nothing on the page supports the 'moderate' effect. Against every other blood-pressure row in the index (caffeine 1.94 mmHg, electrolytes 1.1-5.7 mmHg, all from controlled pools) this one is the only row whose number is uncontrolled.",
+     "problem": "The row is graded 'moderate' but its headline effect_number and real_life both lead with Grossman 1993, which the row's own studies_basis excludes from the count as having no placebo ('average pressure up 5 mmHg after 1 hour'), plus a case report. The placebo-controlled figure the page already owns is never shown: Swann 2013 (PMID 23559222), oral 0.4 mg/kg vs placebo in 23 healthy adults, systolic +11.65 mmHg, diastolic +5.7 mmHg, pulse +7.09 over placebo. So a visitor sees 5 mmHg from an uncontrolled study where the controlled estimate is about twice the rubric's 'clearly noticeable' line, and nothing on the page supports the 'moderate' effect. Against every other blood-pressure row in the index (caffeine 1.94 mmHg, electrolytes 1.1-5.7 mmHg, all from controlled pools) this one is the only row whose number is uncontrolled.",
      "fix": "Lead effect_number and real_life with Swann's controlled systolic/diastolic/pulse numbers, keep Grossman as the untreated-high-blood-pressure group line with its 'no placebo' tag, and keep the case report in safety, not in the headline.",
-     "evidence_pmids": ["23539307", "8380121"]},
+     "evidence_pmids": ["23559222", "7690091"]},
 
     {"id": "F3", "severity": "high", "where": "one_liner / first screen",
      "problem": "Three of the four warnings are impossible to miss in the first lines: panic, blood pressure and wrong labels are all in the one_liner, and each is sourced further down (panic: Gurguis 1997 and Albus 1992; blood pressure: the Blood Pressure row's sources; labels: Cohen 2016 PMID 26391406 and Cohen 2025 PMID 40679500). The medicines warning is not. 'Don't mix it with antidepressants', clonidine, other stimulants and methadone appears only in safety.interactions and talk_to_clinician_first, far below the fold, which is the warning most likely to hurt someone who buys a fat burner while on an SSRI or a blood-pressure medicine.",
      "fix": "Add a clause to the one_liner, e.g. '...and it clashes with antidepressants, blood pressure medicines and other stimulants.' Keep the detail where it is.",
-     "evidence_pmids": ["26391406", "40679500", "9178851"]},
+     "evidence_pmids": ["26391406", "40679500", "9247979"]},
 
     {"id": "F4", "severity": "high", "where": "Anxiety row type, against caffeine's Anxiety row",
      "problem": "Anxiety is a lettered benefit row on every other supplement in the index (caffeine F, ashwagandha B, melatonin B, fish-oil C, l-theanine D, magnesium D, lions-mane D, rhodiola D) and a word-graded safety row only here. The visible result is backwards: caffeine, which raises anxiety only above 200 mg, shows a red F, while yohimbine, the drug laboratories use to provoke panic, shows an orange Caution. Same claim, two scales, and the harsher colour on the milder substance.",
@@ -40,7 +40,7 @@
     {"id": "F5", "severity": "medium", "where": "Heart Rate (safety row)",
      "problem": "studies_basis excludes Berlin 1991 (PMID 2015726) from the count for having no placebo, yet that trial supplies the row's headline effect_number and real_life ('12 mg raised lying-down heart rate by up to 7 plus or minus 3 beats a minute'). PubMed indexes it with both Double-Blind Method and Random Allocation, so the exclusion is doubtful, and if it really is uncontrolled its number should not be the row's lead. Either way the row is internally inconsistent, and it is the same pattern as F2.",
      "fix": "Recheck Berlin 1991's design. If it had a placebo, count it (9 -> 10) and add it to the Blood Pressure row too. If it did not, move its number out of the headline and lead with Swann 2013's +7.09 bpm over placebo.",
-     "evidence_pmids": ["2015726", "23539307"]},
+     "evidence_pmids": ["2015726", "23559222"]},
 
     {"id": "F6", "severity": "medium", "where": "Alertness",
      "problem": "The row counts 3 trials and calls the effect too_little_research, but Williams 2022 (Muscles, 10.3390/muscles1020009) reported higher alertness and motivation on yohimbine, as Table 1 of the Porrill 2024 review states (read in full, PMID 39728757), and the page itself cites that trial on other rows and says in Muscle Endurance that lifters 'felt more energetic'. Counted, the row has 4 trials, 3 of them positive and one (Mattila 1988) negative, which is effect small with low consistency, i.e. C rather than D.",
@@ -55,12 +55,12 @@
     {"id": "F8", "severity": "medium", "where": "Erectile Function (consistency)",
      "problem": "Counting is sound: I checked all 11 counted trials and each reports oral yohimbine alone against a placebo or control group (Reid 1987, Susset 1989, Vogt 1997, Riley, Mann 1996, Rowland 1997, Lebret 2002's YP-vs-PP arm, Morales 1987, Sonda 1990, Kunelius 1997, Teloken 1998). But consistency 'low' sits oddly with two pooled analyses whose intervals are clear of zero (3.85, 2.22-6.67; 2.08, 1.30-3.32), which is RUBRIC's definition of moderate. The grade turns on this one input: moderate makes the row B.",
      "fix": "Either move consistency to moderate and let the row become B, or add a line to RUBRIC saying that trial-level disagreement can hold consistency at low even when a pool clears zero, so the next reviewer grades it the same way.",
-     "evidence_pmids": ["9474099", "33383141", "3295302", "9123711", "9400452"]},
+     "evidence_pmids": ["9649257", "35118966", "3295302", "9123711", "9400452"]},
 
     {"id": "F9", "severity": "medium", "where": "safety.interactions (antidepressants)",
      "problem": "'Clomipramine raised yohimbine levels by about 37%' is numerically right (AUC ratio 137%, 90% CI 112-168%, PMID 39428980), but that paper's own conclusion is that the combination was 'safe and well tolerated... with no major adverse events' and that by European Medicines Agency criteria the effect classes as absent or minor. Using it as support for 'Don't mix it with antidepressants' overreads it, and the recorded finding_quote for that source doesn't contain the 37% figure. The class-wide instruction rests on the tricyclic blood-pressure review, not on evidence for SSRIs or MAOIs.",
      "fix": "Keep the warning but attribute it: tricyclics for the blood-pressure risk, clomipramine as evidence of CYP2D6 competition that raises yohimbine levels (which the authors judged minor), and say plainly that other antidepressant classes are untested rather than implying evidence exists. Put the 37% figure in the finding_quote or cite the AUC ratio.",
-     "evidence_pmids": ["39428980", "10695643"]},
+     "evidence_pmids": ["39428980", "10675182"]},
 
     {"id": "F10", "severity": "medium", "where": "safety.interactions and myths (bans and restrictions)",
      "problem": "Not yet safe to publish exactly as worded. 'Yohimbe bark is banned from food and supplements across the EU' is right on the substance (EU Regulation 2015/403 added yohimbe to the prohibited list, quoted inside Menal-Puey 2021, PMID 34836109) but is stated flatly and undated, from a review rather than the law. 'Yohimbine HCl is restricted in Australia' and the US prescription-drug line both rest on a single passing sentence in Lucas 2015 (PMID 25905738), which is thin for a legal claim about two countries and may be out of date; the US framing also misses the point a buyer needs, which is that FDA treats yohimbine HCl as a drug excluded from the supplement definition. Only the WADA line is dated on the page ('in 2024'), and that is the right pattern.",
@@ -75,12 +75,12 @@
     {"id": "F12", "severity": "low", "where": "Erectile Function (plain_english and real_life)",
      "problem": "Vogt 1997's response rates are written as counts: '71 out of 100 men... 45 out of 100'. The trial had 86 men; 71% and 45% are percentages.",
      "fix": "Write them as 'about 7 in 10 against about 4 in 10' or keep the percentages.",
-     "evidence_pmids": ["9315501"]},
+     "evidence_pmids": ["9315493"]},
 
     {"id": "F13", "severity": "low", "where": "Erectile Function sources and counted_trials",
      "problem": "Two counting calls are defensible but invisible to a reader. Susset 1989 is logged as a benefit although its abstract reports no between-group test, and Sonda 1990 is logged as none although its abstract shows 33% on yohimbine alone against 15% on placebo, again with no test. Riley is also dated 2010, the year of the republication, for a trial run in 1989, which misdates it against the 1998 pool that includes it.",
      "fix": "Say 'no between-group test reported' in those two counted_trials entries rather than only in unsure, and give Riley as 1989 with the 2010 reprint noted.",
-     "evidence_pmids": ["2667341", "2370671"]},
+     "evidence_pmids": ["2657105", "2370671"]},
 
     {"id": "F14", "severity": "low", "where": "forms (Yohimbine HCl)",
      "problem": "The HCl entry says it comes 'with a set dose per pill, at least on paper', while the page's own label evidence shows 23-147% of label in 2016 and none of 12 products accurately labelled in 2025. Pure yohimbine and yohimbe bark are otherwise kept apart cleanly, every row's dose is given 'as yohimbine', the blend trials are labelled as bark, and the 'no bark-only trial exists' statement held up when I searched for one.",
