@@ -47,6 +47,7 @@ Record five inputs; `validate.py` works out the letter from them.
    | Depression Symptoms (17-item scale) | 3 points (Eckert 2025, Appleton 2021) | 1.5 |
    | Fasting glucose, LDL, HDL (mg/dL) | house rule | 5 |
    | Triglycerides (mg/dL) | 30, house rule | 10 |
+   | Uric Acid (mg/dL) | 1, house rule | 0.3 |
    | Heart Rate (beats a minute) | 10, house rule | 3 |
    | Blood Pressure, top number (mmHg) | 5, house rule | 2 |
    | Body Weight, Body Fat (kg) | 2, house rule | 1 |
