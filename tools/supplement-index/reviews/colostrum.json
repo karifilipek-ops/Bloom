@@ -1,28 +1,28 @@
 {
  "slug": "colostrum",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "It might cut down colds a bit if I train hard and take far more than a normal scoop. It won't build more muscle than whey, nobody has properly tested it for skin or hair, and I should skip it if I have a milk allergy.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Respiratory Infections",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed (improves, low consistency)",
    "my_studies": "8 trials in adults of ordinary colostrum: 2 benefit on their own (Brinkworth 2003, Jones 2014), 6 not significant (Crooks 2006, Shing 2007, Crooks 2010, Shing 2013, Baskiewicz-Halasa 2023, Mizelman 2026). Pools of 5 and 7 trials are clearly positive",
-   "why_if_different": ""
+   "why_if_different": "Same letter. I saved the effect as mixed; the page says small. I accept small: both older pools are clear, and the rubric lets the effect stay small with low consistency. Trial count: I had 8 and missed Vazquez Bautista 2026, which is not on PubMed but checks out in OpenAlex. We both missed the cold tally inside Halasa 2017 (see F6), so the number should be 10."
   },
   {
    "claim": "Gut Barrier",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed (improves, low consistency)",
    "my_studies": "about 11: Marchbank 2011, Davison 2016, March 2017, Halasa 2017, Halasa 2020, Playford 2001 benefit; March 2019 benefit on I-FABP; Morrison 2014, McKenna 2017, MaolactinGI 2026 none; Buckley 2009 worse",
-   "why_if_different": ""
+   "why_if_different": "Same letter and effect. I counted 11 because I included the MaolactinGI trial. That is a purified extract, so 10 is right."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "7: Antonio 2001, Hofman 2002, Brinkworth 2004, Kerksick 2007, Duff 2014, Durkalec-Michalski 2025, Mizelman 2026; none beat the protein comparison",
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "7: Antonio 2001, Buckley 2003, Brinkworth 2004, Mero 2005, Kerksick 2007, Mizelman 2026 none; Duff 2014 split",
@@ -38,7 +38,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "10: Coombes 2002 split, Shing 2006 split or none; Antonio 2001, Buckley 2002, Brinkworth 2002, Hofman 2002, Morrison 2014, Cieslicka 2023, Durkalec-Michalski 2024/2025, Mizelman 2026 none",
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "5: Buckley 2002 benefit at week 8, Kotsis 2018 split, Shing 2006 split; Brinkworth 2002 and Coombes 2002 (second test) none",
@@ -54,15 +54,15 @@
   },
   {
    "claim": "Power Output",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small (improves, low consistency)",
    "my_studies": "4: Buckley 2003 and Mizelman 2026 benefit, Hofman 2002 split, Kerksick 2007 none",
-   "why_if_different": ""
+   "why_if_different": "Same letter and count. I had small, the page has mixed. Either fits. The page scores Hofman 2002 as none although its sprint result favored colostrum (see F9)."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "7 to 8: Antonio 2001, Coombes 2002 (skinfolds), Hofman 2002, Kerksick 2007, Duff 2014, Durkalec-Michalski 2025, Mizelman 2026 none",
@@ -70,23 +70,23 @@
   },
   {
    "claim": "Diarrhea",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research for healthy adults taking ordinary colostrum",
    "my_studies": "about 3: Kaducu 2011 (HIV) benefit, Eslamian 2019 (intensive care) benefit, Baskiewicz-Halasa 2023 (healthy students) none",
-   "why_if_different": ""
+   "why_if_different": "Same letter and effect. I had 3 because I counted a trial in intensive care patients (Eslamian 2019). Leaving hospital patients out is fine, so 2 is right."
   },
   {
    "claim": "Bloating",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "2: Baskiewicz-Halasa 2023 none, MaolactinGI 2026 split (feeling full better, distension and tightness not)",
-   "why_if_different": ""
+   "why_if_different": "Same letter and effect. I had 2 because I counted the purified extract trial. The page explains why it is separate, so 1 is fair."
   },
   {
    "claim": "Skin Aging",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "0",
@@ -94,7 +94,7 @@
   },
   {
    "claim": "Hair Growth",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "0",
@@ -102,14 +102,223 @@
   },
   {
    "claim": "Allergic Reactions",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "Dangerous with a cow's milk allergy",
    "my_studies": "0 trials designed for it; case report(s)",
    "why_if_different": ""
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "where": "Skin Aging, Hair Growth, the glowing skin myth, and the Bloating group 'Company studies'",
+   "problem": "The page says the only study it found is run by a seller, has 35 people and no placebo, and the myth says the seller studies it found have no placebo group. That is out of date. ClinicalTrials.gov NCT07856979 (Bovita Labs, 140 people planned, two doses against placebo, randomized and triple masked, 16 weeks) asks about gut comfort, hair and skin. It is listed as not yet recruiting, with an estimated finish in 2028.",
+   "fix": "Say: 'A seller's 35-person study had no placebo. A placebo-controlled one is registered, but results aren't expected until 2028.' Update both rows' studies_basis, the myth and the Bloating group. Grades and counts stay the same.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "One-liner, Respiratory Infections, Muscle Mass, Regular powder, the daily scoop myth, Dose",
+   "problem": "'A 1 to 3 g scoop' appears all over the page with no source, and the unsure note says it came from the brief. 'Scoop' is also the wrong word: in NCT07756866 one brand's 3 g of colostrum is TWO scoops.",
+   "fix": "Say 'serving' instead of 'scoop' and cite the registry records, which anyone can open: NCT05831527 (ARMRA, two 1 g sachets a day) and NCT07756866 (Cowboy Colostrum, two scoops holding 3 g). NCT07856979 plans 3 to 6 g a day, so 'about 1 to 3 g, sometimes more' is safer.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Safety, Tested athletes; myth 'It works like a growth hormone'",
+   "problem": "'Most studies found it doesn't raise IGF-1 in the blood, but one did' is wrong. Two did, both from the same Finnish group: Mero 1997 (9 men, 8 days per treatment) and Mero 2002. The page also leaves out the one trial that ran actual drug tests: Kuipers 2002, 9 men on 60 g a day for 4 weeks, with clean results from an IOC-accredited lab.",
+   "fix": "Change to 'two small Finnish studies did'. Add: 'In one small 2002 study, 9 men took 60 g a day for 4 weeks and their drug tests stayed clean. It had no comparison group.' Say that the WADA advice comes from papers published in 2020 and 2022, and keep 'ask your anti-doping agency first'.",
+   "evidence_pmids": [
+    "9338422",
+    "12133885",
+    "12093430",
+    "31123862"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Myth 'Babies need it, so adults do too'; Safety",
+   "problem": "The page never says that a cow colostrum supplement isn't for babies. 'Newborns need colostrum in their first days', on a page where colostrum means cow powder, can be read the wrong way. No text recommends it for infants, but nothing warns against it either.",
+   "fix": "Write 'Newborns need their mother's colostrum'. Add to safety: 'Don't give this powder to a baby or use it in place of breast milk or formula unless the baby's doctor says so.' A 2026 review said cow colostrum can't be recommended for preterm babies.",
+   "evidence_pmids": [
+    "41798170",
+    "38999755"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Gut Barrier, main text",
+   "problem": "'If you aren't running hard in the heat, these studies mostly aren't about you' is wrong. Only 3 of the 10 trials were in the heat, and 2 of those 3 found nothing. The better results came from hard exercise in ordinary conditions, athletes tested at rest, and men taking a painkiller.",
+   "fix": "Change to: 'Most of these studies were in people training very hard, or taking a painkiller that irritates the gut. If that isn't you, they mostly don't apply.'",
+   "evidence_pmids": [
+    "29574607",
+    "25068884",
+    "29063949",
+    "21148400",
+    "27357095",
+    "28290057"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Respiratory Infections count; Bloating and Diarrhea bases",
+   "problem": "A trial already cited under Gut Barrier also recorded colds. In Halasa 2017 (1 g a day, 20 days), 2 of 8 fighters on colostrum and 5 of 8 on placebo had an upper respiratory infection, not a clear difference (p = 0.31). It also logged digestive complaints including bloating and loose stools (0 of 8 against 4 of 8, p = 0.08), so 'just one placebo-controlled trial that tracked bloating' isn't quite true.",
+   "fix": "Add Halasa 2017 as 'none': 10 trials, 584 people. In Bloating, say one trial tracked bloating on its own and a 16-person trial logged it mixed in with other stomach complaints. Grades stay the same.",
+   "evidence_pmids": [
+    "28397754"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Respiratory Infections, Diarrhea and Bloating: How long",
+   "problem": "The student trial is described as 15 weeks. Students were tracked for 107 days but took colostrum on only 52: 15 days at 1 g, 30 days at 0.5 g, a 41-day break, then 7 days at 1 g. The researchers also removed 21 people after the fact for reporting too many symptoms, which matters in a trial about colds, and the page doesn't say so.",
+   "fix": "Write 'about 7 weeks of use, tracked for 15'. Change 'at about 1 g a day' in side effects to '0.5 to 1 g a day'. Mention the 21 removed people in the students group.",
+   "evidence_pmids": [
+    "37111143"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Missing myth: 'It works better than a flu shot'",
+   "problem": "Sellers and wellness sites repeat that colostrum is three times more effective than the flu vaccine. It comes from Cesarone 2007. The page doesn't mention flu shots at all, and this is the riskiest colostrum claim a visitor may arrive with. The summary doesn't describe random assignment, blinding or a placebo.",
+   "fix": "Add a myth: 'One 2007 Italian study said so. Its summary doesn't mention a placebo or random groups, and we found no proper trial confirming it. Don't skip your flu shot for a powder.' Read the full paper first if possible.",
+   "evidence_pmids": [
+    "17456621"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Power Output",
+   "problem": "Hofman 2002 is scored 'none', but the hockey players' repeated sprints improved more on colostrum than on whey (0.64 against 0.33 seconds, p = .023). Kerksick's sprint test is counted as a tie, so sprints count when they're null but not when they're positive.",
+   "fix": "Score Hofman 'split' and say 'two found slightly more power, one helped sprints but not jumps, one found nothing'. C and mixed still hold.",
+   "evidence_pmids": [
+    "12500989",
+    "17679046"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Endurance, In real life",
+   "problem": "'Runners, rowers and rugby players did about the same with it as without it' is wrong. They were compared with whey or soy, not with nothing. Muscle Mass explains this well, but Endurance never does.",
+   "fix": "Change to 'did about the same on it as on whey or soy protein'. Add that no effect here mostly means no better than ordinary protein.",
+   "evidence_pmids": [
+    "12188088",
+    "12432178",
+    "40640599"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Endurance",
+   "problem": "'Two cycling trials found a faster time trial' is generous to Shing 2006: 1.9%, give or take 2.2%, which includes no change. The Recovery row calls the same result 'close to a tie'. The dose line also says 10 to 60 g, but Morrison used 1.7 g per kg, well over 100 g. The row leaves out that Durkalec-Michalski 2025 saw a better threshold result, which sellers will quote.",
+   "fix": "Say 'one found a faster time trial, another leaned that way'. Fix the dose to '10 g to over 100 g a day'. Add one line on the threshold result.",
+   "evidence_pmids": [
+    "16825268",
+    "25068884",
+    "40254930"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Side effects",
+   "problem": "The line about people quitting a 60 g a day trial over reflux, gas or bloating has no source in the Safety list. It comes from the 2026 review's description of Duff 2014.",
+   "fix": "Add PMID 42197039 to the safety sources.",
+   "evidence_pmids": [
+    "42197039",
+    "24281841"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Skin Aging and Hair Growth",
+   "problem": "The two rows share the same first three sentences, the same real-life line and the same reason. Read back to back, it looks like a copy and paste mistake.",
+   "fix": "Keep both rows, since these are top selling points, but give each its own wording.",
+   "evidence_pmids": []
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Respiratory Infections",
+   "our_grade": "C",
+   "their_grade": "C",
+   "their_view": "Search summary: C for upper respiratory infection risk, maybe a modest protective effect in some people.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Gut Barrier",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "B for intestinal permeability. They also report the 2009 trial that went the wrong way.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "Listed as aerobic exercise metrics, no effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Calls the evidence mixed; much like whey.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Eight weeks didn't beat whey for one-rep max.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Power Output",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Mixed results.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Diarrhea",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Mentions a study in people with HIV and a travelers' diarrhea entry without a rating.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Bloating, Skin Aging, Hair Growth, Recovery, Allergic Reactions",
+   "our_grade": "D, D, D, C, Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing on these showed up in the search results.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }
