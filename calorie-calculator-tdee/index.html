@@ -217,8 +217,8 @@
       <details>
         <summary>How many calories should I eat to lose weight?</summary>
         <div class="body">
-          <p class="tldr"><span class="tldr-k">Short answer</span>Eat enough below your TDEE to lose about 0.5–1% of your body weight per week. For a 180 lb person, that's roughly 450–900 calories below TDEE a day.</p>
-          <p>One pound of fat holds roughly 3,500 calories, so a 500-calorie daily deficit works out to about 1 lb a week. My calculator does that math for you: pick “Lose weight,” choose a pace, and it shows your daily target.</p>
+          <p class="tldr"><span class="tldr-k">Short answer</span>Eat enough below your TDEE to lose about 0.5–1% of your body weight per week. For a 180 lb person, that's roughly 450–900 calories below TDEE a day, as long as it doesn't put you below your BMR.</p>
+          <p>One pound of fat holds roughly 3,500 calories, so a 500-calorie daily deficit works out to about 1 lb a week. My calculator does that math for you: pick “Lose weight,” choose a pace, and it shows your daily target. Any pace that would put you below your BMR is greyed out.</p>
           <p>Slower paces (around 0.5% a week) make it a lot easier to keep your muscle, energy and sanity. Faster paces work for shorter pushes. Either way, keep protein high and keep lifting so the weight that comes off is fat.</p>
         </div>
       </details>
@@ -430,8 +430,8 @@
           b.setAttribute("aria-pressed", all[i] === fits ? "true" : "false");
         });
         lowNote.hidden = !low.length;
-        lowNote.textContent = !low.length ? "" : !fits ? "All three are too low for you: they would put you below your BMR, so your target stops there."
-          : low.join(" and ") + (low.length > 1 ? " are too low for you: they" : " is too low for you: it") + " would put you below your BMR (" + B.fmt(goalState.bmr) + " cal).";
+        lowNote.textContent = !low.length ? "" : !fits ? "None of these are an option for you: they would put you below your BMR, so your target stops there."
+          : low.join(" and ") + (low.length > 1 ? " aren\u2019t an option for you: they" : " isn\u2019t an option for you: it") + " would put you below your BMR (" + B.fmt(goalState.bmr) + " cal).";
         return !fits;                                                  // true: the target stops at their BMR
       }
       var goal = B.seg("goal", function () { if (goal) setupGoal(); }); // fires once during setup, before goal exists

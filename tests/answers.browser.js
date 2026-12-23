@@ -115,7 +115,7 @@ const PAGES = {
           // What each pace asks for: greyed out exactly when that is below BMR.
           const asks = goal === "cut" ? [0.5, 0.75, 1].map((r) => tdee - w * r / 100 * 500) : (goal === "bulk" ? [1.08, 1.15, 1.3] : [0.92, 1, 1.08]).map((k) => tdee * k);
           asks.forEach((a, k) => { if (Math.abs(a - bmr) > 2 && s0.b[k][1] !== a < bmr) bad.push(["grey", ...who, goal, k, a, bmr]); });
-          if (!!low.length !== !!s0.note || low.some((l) => !all && !s0.note.includes(l)) || (s0.note && !/below your BMR/.test(s0.note))) bad.push(["note", ...who, goal, s0.note]);
+          if (!!low.length !== !!s0.note || low.some((l) => !all && !s0.note.includes(l)) || (s0.note && !/an option for you: .*below your BMR/.test(s0.note))) bad.push(["note", ...who, goal, s0.note]);
           if (s0.b.filter((x) => x[2]).length !== (all ? 0 : 1) || s0.b.some((x) => x[1] && x[2])) bad.push(["picked", ...who, goal, s0.b]);
           greys += low.length;
           for (let i = 0; i < 3; i++) { if (s0.b[i][1]) { const was = JSON.stringify(await state()); await p.evaluate((k) => document.querySelectorAll("#g-pace button")[k].click(), i); if (JSON.stringify(await state()) !== was) bad.push(["a grey pace did something", ...who, goal, i]); if (!all) continue; }
