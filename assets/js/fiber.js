@@ -94,9 +94,7 @@
       timer = setTimeout(function () { held = true; stepH(dir); timer = setInterval(function () { stepH(dir); }, 90); }, 420);
     });
     ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
-    b.addEventListener("pointercancel", function () { held = false; });
-    b.addEventListener("pointerleave", function (e) { if (e.buttons) held = false; });            // dragged off: no click will follow
-    b.addEventListener("click", function () { if (held) { held = false; return; } stepH(dir); });   // keyboard (Enter / Space)
+    b.addEventListener("click", function (e) { if (held && e.detail) { held = false; return; } stepH(dir); });   // no detail: a key or assistive tech, which had no press to count
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });                      // a long press isn't a menu
   });
   hEl.addEventListener("keydown", function (e) {

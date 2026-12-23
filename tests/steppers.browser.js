@@ -30,7 +30,8 @@ const ok = (c, m) => { if (c) { pass++; if (process.env.VERBOSE) console.log("  
     await p.context().close();
     const q = await open(dir), b = await (await all(q).last().scrollIntoViewIfNeeded(), all(q).last().boundingBox()), last = n - 1, v = [await value(q, last)], step = async (act) => { await act(); v.push(await value(q, last)); };
     await q.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await step(() => q.mouse.down()); await step(async () => { await q.mouse.move(b.x + b.width / 2, b.y - 60); await q.mouse.up(); }); await step(async () => { await all(q).last().focus(); await q.keyboard.press("Enter"); }); await step(() => all(q).last().click());
-    ok(v[1] !== v[0] && v[2] === v[1] && v[3] !== v[2] && v[4] !== v[3], dir + ": a mouse steps on the press, once, and the keyboard still works after a press dragged off: " + v.join(", ")); await q.context().close();
+    ok(v[1] !== v[0] && v[2] === v[1] && v[3] !== v[2] && v[4] !== v[3], dir + ": a mouse steps on the press, once, and the keyboard still works after a press dragged off: " + v.join(", ")); v.length = 0; v.push(await value(q, last)); await q.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await step(() => q.mouse.down()); await step(async () => { await q.mouse.move(b.x + b.width / 2, b.y - 60); await q.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await q.mouse.up(); }); await step(() => all(q).last().evaluate((n) => n.click()));
+    ok(v[1] !== v[0] && v[2] === v[1] && v[3] !== v[2], dir + ": off and back on is still one press, and a click from assistive tech counts: " + v.join(", ")); await q.context().close();
   }));
   await browser.close(); console.log(`steppers: ${pass} passed, ${fail} failed (${PAGES.length} pages)`); process.exit(fail ? 1 : 0);
 })();

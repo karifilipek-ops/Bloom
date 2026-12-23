@@ -356,7 +356,7 @@
   // until the visitor moves it. Until they do it is only a suggestion, grey like an example in the other fields, and
   // doesn't count: nobody gets a rank for a height they never entered (every first-time visitor did, Dec 2026). Someone
   // who is exactly that tall taps the number, or presses Enter on it.
-  var AVG = { imperial: { m: 69, f: 64, "": 67 }, metric: { m: 175, f: 162, "": 170 } }, TALLEST = { "in": { m: [40, 107], f: [40, 97] }, cm: { m: [101, 272], f: [101, 246] } };      // up to the tallest man and woman on record
+  var AVG = { imperial: { m: 69, f: 64, "": 67 }, metric: { m: 175, f: 162, "": 170 } }, TALLEST = { "in": { m: [40, 107], f: [40, 97] }, cm: { m: [102, 272], f: [102, 246] } };      // up to the tallest man and woman on record
   function tallest(u) { return TALLEST[u][A.sex === "f" ? "f" : "m"]; }
   function heightNow() { var u = lengthUnit(); return !A.height ? AVG[A.units][A.sex] : A.height.unit === u ? parseFloat(A.height.text) : Math.round(E.convert(parseFloat(A.height.text), A.height.unit, u)); }
   function drawHeight() {
@@ -390,9 +390,7 @@
       timer = setTimeout(function () { held = true; tick(); timer = setInterval(tick, 90); }, 420);
     });
     ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
-    b.addEventListener("pointercancel", function () { held = false; });
-    b.addEventListener("pointerleave", function (e) { if (e.buttons) held = false; });      // dragged off: no click will follow
-    b.addEventListener("click", function () { if (held) { held = false; return; } tick(); });      // keyboard and assistive tech
+    b.addEventListener("click", function (e) { if (held && e.detail) { held = false; return; } tick(); });      // no detail: a key or assistive tech, which had no press to count
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
 
@@ -400,10 +398,11 @@
   // Like height, it starts somewhere ordinary for the sex picked and follows a change of sex until it is moved, and like
   // height it is grey and doesn't count until it is theirs: moved, tapped where it stands, or picked from the pictures.
   var fat = B.bodyFat(), fatFor = "", drawing = false;
-  function fatNow() { return mine().fat ? +mine().fat : A.sex === "f" ? 28 : 20; }
+  function fatOf(v, sex) { return v ? Math.max(sex === "f" ? 10 : 3, +v) : sex === "f" ? 28 : 20; }      // as low as the leanest picture for that sex
+  function fatNow() { return fatOf(mine().fat, A.sex); }
   function drawFat() {
     var s = A.sex || "m";
-    drawing = true; $("bf").min = s === "f" ? 10 : 3; $("bf-lo").textContent = $("bf").min + "%"; $("bf").value = fatNow();      // as low as the leanest picture for that sex
+    drawing = true; $("bf").min = fatOf(1, s); $("bf-lo").textContent = $("bf").min + "%"; $("bf").value = fatNow();
     if (fatFor !== s) { fatFor = s; fat.render(s); }
     $("bf").dispatchEvent(new Event("input", { bubbles: true })); drawing = false;
     drawOurs(); drawLean();
@@ -414,23 +413,28 @@
     $("bf").setAttribute("aria-valuetext", $("bf").value + "%" + (set ? "" : ", not set yet"));
     if (!set) f.querySelectorAll(".bf-card").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
   }
-  function setFat() { if (drawing || test.kind !== "ffmi") return; mine().fat = $("bf").value; drawOurs(); drawLean(); clearError(); }
-  $("bf").addEventListener("input", setFat);
+  function setFat() { if (drawing || test.kind !== "ffmi") return; mine().fat = $("bf").value; drawOurs(); drawLean(); if (hold) hold.moved = true; else clearError(); }
+  $("bf").addEventListener("input", function (e) { setFat(); if (hold) e.stopImmediatePropagation(); });      // calc.js would take the note down
   // A tap on it where it stands, or on its label, says "yes, that's me". A scroll that starts on it moves it in passing:
-  // it goes back to where it was.
-  var fatWas = null;
+  // it goes back to where it was, and so a note about it stays until the finger lifts.
+  var hold = null;
   function thatsMe() { if (!mine().fat) { setFat(); drawFat(); } }      // drawFat: the matching picture is picked too
-  $("bf").addEventListener("pointerdown", function () { fatWas = { fat: mine().fat }; });
-  $("bf").addEventListener("pointercancel", function () { if (fatWas && test.kind === "ffmi") { mine().fat = fatWas.fat; drawFat(); } fatWas = null; });
-  ["pointerup", "click"].forEach(function (ev) { $("bf").addEventListener(ev, thatsMe); });
+  $("bf").addEventListener("pointerdown", function (e) { hold = e.button ? null : { fat: mine().fat }; });
+  $("bf").addEventListener("pointercancel", function () { if (hold && test.kind === "ffmi") { mine().fat = hold.fat; drawFat(); } hold = null; });
+  document.addEventListener("pointerup", function (e) {      // only a press that began on it counts, wherever it ends
+    var p = hold; hold = null;
+    if (!p || test.kind !== "ffmi") return;
+    if (p.moved) clearError(); else if (e.target === $("bf")) thatsMe();
+  });
+  $("bf").addEventListener("click", thatsMe);      // its label
   $("bf").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !mine().fat) { e.preventDefault(); thatsMe(); } });
   $("bf-cards").addEventListener("click", function (e) { if (e.target.closest(".bf-card")) setFat(); });      // calc.js has moved the slider by now
   // What the weight and body fat come to, so nobody has to know their lean mass.
   function drawLean() {
     var w = parseFloat($("value").value), out = $("rk-lean"), set = !!mine().fat;
-    out.hidden = set && !(w > 0);
-    if (!set) out.textContent = "Slide to set yours.";      // nothing is worked out from a number that isn't theirs
-    else if (w > 0) out.textContent = "That\u2019s about " + Math.round(w * (1 - fatNow() / 100)) + " " + weightUnit() + " of lean mass.";
+    // always one short line, so what's below stays put; and nothing is worked out from a number that isn't theirs
+    out.hidden = false;
+    out.textContent = !set ? "Slide to set yours." : !(w > 0) ? "Add your weight above." : "About " + Math.round(w * (1 - fatNow() / 100)) + " " + weightUnit() + " of lean mass.";
   }
   $("value").addEventListener("input", function () { if (test.kind === "ffmi") drawLean(); });
 
@@ -584,7 +588,7 @@
     });
     var box = $("rk-error"); if (box) box.removeAttribute("id");
   }
-  entry.addEventListener("input", clearError);
+  entry.addEventListener("input", function (e) { if (e.target !== $("bf")) clearError(); });      // the slider: setFat
 
   var waiting = "";       // the test whose numbers a submit is waiting for
   function stopWaiting() { waiting = ""; $("rk-submit").removeAttribute("aria-busy"); $("rk-submit").textContent = "See where I rank"; }
@@ -1166,7 +1170,7 @@
       var inputs = { test: s.test.id, units: f.units, sex: f.sex, score: s.score, score_unit: s.unit, estimated: s.estimated };
       if (s.among) inputs.among = s.among;
       var more = { variant: m.variant, reps: s.test.kind === "lift" ? m.reps : "", value: q(m.value), time: m.time ? [m.time.h, m.time.m, m.time.s].join(":") : "",
-        height: s.test.kind === "height" || s.test.kind === "ffmi" ? q(f.height) : "", body_fat: s.test.kind === "ffmi" ? m.fat || (f.sex === "f" ? "28" : "20") : "" };
+        height: s.test.kind === "height" || s.test.kind === "ffmi" ? q(f.height) : "", body_fat: s.test.kind === "ffmi" ? String(fatOf(m.fat, f.sex)) : "" };
       Object.keys(more).forEach(function (k) { if (more[k]) inputs[k] = more[k]; });
       return { inputs: inputs, results: { r_test: s.test.name, r_score: (s.test.kind === "ffmi" ? "FFMI " : "") + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " est. 1RM" : " 1RM") : s.estimated ? " est." : ""), r_rank: T.phrase(s.test, s.now), r_source: T.SOURCE_LINE, r_ref: s.ref.id } };
     },

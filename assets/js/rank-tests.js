@@ -169,7 +169,7 @@
   }
   function rangeText(test, ref, unit) {      // "10 to 1100 lb"
     var g = limits(ref, unit), step = unit === "s" ? 1 : test.kind === "height" ? 1 : g[1] > 100 ? 5 : 1;
-    var lo = Math.ceil(g[0] / step - 1e-9) * step, hi = Math.floor(g[1] / step + 1e-9) * step;
+    var lo = Math.ceil(g[0] / step - 1e-9) * step, hi = Math.floor(g[1] + 1e-9);      // the top is a record: never rounded further down than the slider goes
     return show(test, lo, unit) + " to " + full(test, hi, unit);
   }
   function rangeMessage(test, ref, unit) { return "Enter a" + (/^[aeiou]/i.test(test.noun) ? "n " : " ") + test.noun + " from " + rangeText(test, ref, unit) + "."; }
