@@ -351,5 +351,142 @@
   "clarity": 8,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Juice is now 25 to 37 g of carbs and 100 to 160 calories a glass, and 50 to 74 g and 200 to 320 calories for two, everywhere it appears. The low end is below the 31 g suggested because one store label (Cheribundi) shows 25 g. The cited source is Gao 2024, a trial that lists a store juice (about 33 to 35 g and 162 calories per 8 oz). Labels and USDA figures were read in search results only. The page says Martin 2019 used a weaker drink.",
+   "evidence_pmids": [
+    "39141644",
+    "31037275"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Hooper 2021 is now in the reason, groups and counter-evidence, and the grade stays D. Disputed: the 3-hour result. The paper's own table shows creatine kinase at 297 on cherry and 269 on placebo at 3 hours, so only the result right after exercise favors cherry.",
+   "evidence_pmids": [
+    "34126996",
+    "42146083"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Effect is now mixed with low consistency, and the grade stays C. The reason is worded like Muscle Soreness.",
+   "evidence_pmids": [
+    "42242852",
+    "31891407",
+    "31037275"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "All the lines named now say \"a trial of\". The same fix was made in Gout Flares, Joint Pain, Blood Pressure, LDL and Cognition.",
+   "evidence_pmids": [
+    "31891407"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Blood Glucose, Blood Pressure and LDL now say blood sugar ended higher than in the control group, not that it rose.",
+   "evidence_pmids": [
+    "29862410"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Both rows are hand counted and shown as floors: Blood Glucose 14+ (1 better, 1 worse, 12 none) and LDL 9+ (2 better, 7 none). Blood Pressure stays at 9: the trial table in Norouzzadeh 2023 lists nine trials with systolic pressure.",
+   "evidence_pmids": [
+    "32789528",
+    "29862410",
+    "42221777",
+    "37809623"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The visible reason now says one case was black cherry and the other report does not say which kind. Caution stays.",
+   "evidence_pmids": [
+    "24290246",
+    "30963415"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added the Schumacher dropouts (4 on cherry, 3 on placebo). The other two single dropouts are now sourced: Kimble 2021, and Kuehl 2010, which does not say which drink the runner was on.",
+   "evidence_pmids": [
+    "23727631",
+    "34275765",
+    "33922493",
+    "20459662"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The top line now names a race, a tournament or one brutal session. Training blocks are covered only in the timing advice.",
+   "evidence_pmids": [
+    "35119142"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Added \"and overweight or obesity\".",
+   "evidence_pmids": [
+    "39683518"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The 84 minutes and the 8 people are in the main text, and the melatonin myth now gives the urine result beside the pooled one.",
+   "evidence_pmids": [
+    "28901958",
+    "22038497"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Added that 4 more trials did not say who paid. The four are Abbott 2020, Morehen 2020, Quinlan 2020 and Bell 2016.",
+   "evidence_pmids": [
+    "42146083"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "disputed",
+   "what": "Kept at C, not B. The 10-trial pool is clear, but only 4 of 10 performance trials in the 2026 review found a gain and two of those had weak designs, so consistency is low. The reviewer agrees.",
+   "evidence_pmids": [
+    "31986108",
+    "42146083"
+   ]
+  },
+  {
+   "id": "Uric Acid",
+   "action": "disputed",
+   "what": "Kept at C, not D. 13 of 17 trials found nothing, but the one pooled review shows a clear small drop, so the result is mixed rather than none. The reviewer accepts C with the mixed label, now set.",
+   "evidence_pmids": [
+    "42242852"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "disputed",
+   "what": "Kept at D, not C. Three small trials with split results is too little research, which the rubric makes a D before other rules apply. The reviewer agrees.",
+   "evidence_pmids": [
+    "31287117",
+    "35109960",
+    "27989253"
+   ]
+  }
+ ]
 }

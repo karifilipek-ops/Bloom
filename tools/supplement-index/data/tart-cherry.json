@@ -3,8 +3,8 @@
  "name": "Tart Cherry",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Worth a try as juice or concentrate if you're racing or facing a brutal block and can start days ahead. For sleep, gout, blood pressure or everyday soreness, save your money.",
+ "status": "reviewed",
+ "one_liner": "Worth a try as juice or concentrate before a race, a tournament or one brutal session, if you can start days ahead. For sleep, gout, blood pressure or everyday soreness, save your money.",
  "rows": [
   {
    "id": "recovery",
@@ -544,7 +544,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "the cherry juice group reported a significantly smaller increase in pain (12 +/- 18 mm) compared to the placebo group (37 +/- 20 mm)",
-     "funding_or_coi": "The authors declare no competing interests."
+     "funding_or_coi": "No external funding. Cherrish Corporation supplied the juice. The authors declare no competing interests."
     }
    ]
   },
@@ -562,7 +562,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Nine trials pooled together showed no change in the main blood marker. A separate 2026 review looked at 11 trials, and not one found a difference.",
+   "grade_reason": "Nine trials pooled together showed no change in the main blood marker. A separate 2026 review looked at 11 trials, and not one found a difference. One small trial outside that review did find lower levels, but only right after the workout.",
    "safety_label": null,
    "effect_number": "Creatine kinase, standardized: 0.16 (95% CI -0.39 to 0.71) at 24 hours, -0.08 (-0.51 to 0.35) at 48 hours, neither clear. Dehghani 2025: 46 IU/L higher with cherry (4 to 88).",
    "real_life": "A blood test after a hard session would look the same with or without tart cherry.",
@@ -570,6 +570,10 @@
     {
      "group": "Marathon runners",
      "finding": "In 35 runners, creatine kinase rose just as much on cherry powder as on placebo."
+    },
+    {
+     "group": "Lifters, right after squats",
+     "finding": "In 13 men, creatine kinase rose by 296 U/L on a cherry extract and 491 on placebo. By 3 hours that had flipped, and at 1 and 2 days there was no clear difference."
     }
    ],
    "dose": "Concentrate, juice or powder at the usual doses",
@@ -613,8 +617,20 @@
      "funding_or_coi": "Funded by Iprona Lana SpA through a jointly funded studentship."
     }
    ],
-   "counter_evidence": "None in favor. Hill 2021 and Xu 2026 also found no effect on creatine kinase. Dehghani 2025 found it slightly higher with cherry in its detailed results, though its abstract reports no clear change.",
+   "counter_evidence": "In favor: Hooper 2021 found lower creatine kinase right after exercise on a 500 mg extract (13 men), but not at 3 hours, 24 hours or 48 hours. Against: Hill 2021 and Xu 2026 also found no effect on creatine kinase. Dehghani 2025 found it slightly higher with cherry in its detailed results, though its abstract reports no clear change.",
    "counter_sources": [
+    {
+     "pmid": "34126996",
+     "doi": "10.1186/s12970-021-00449-x",
+     "title": "Broad Spectrum Polyphenol Supplementation from Tart Cherry Extract on Markers of Recovery from Intense Resistance Exercise.",
+     "first_author": "Hooper",
+     "year": 2021,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was a significant increase in CK activity in PL when compared to the TC at IP (PL: 491.1 ± 280 vs. TC: 296.3 ± 178 U∙L^− 1^; p = 0.008)",
+     "funding_or_coi": "Industry funded, according to a 2026 review (Zhu). Specnova, which makes the extract, prepared the supplement and the placebo."
+    },
     {
      "pmid": "42666369",
      "doi": "10.3389/fnut.2026.1857527",
@@ -646,7 +662,7 @@
    "grade_reason": "Ten trials pooled together showed no clear improvement in overall sleep. Two tiny trials in people with insomnia did, but together they covered fewer than 30 people.",
    "safety_label": null,
    "effect_number": "Overall sleep quality, standardized: 0.06 (95% CI -0.15 to 0.28), not clear, very low certainty. People with insomnia, 2 trials: 0.73 (0.05 to 1.41), low certainty.",
-   "real_life": "If you already sleep fine, expect no change. In 34 people with sleep trouble, two weeks of 500 mg capsules at bedtime changed nothing on a sleep tracker or in how they said they slept.",
+   "real_life": "If you already sleep fine, expect no change. In 34 people with sleep trouble and overweight or obesity, two weeks of 500 mg capsules at bedtime changed nothing on a sleep tracker or in how they said they slept.",
    "groups": [
     {
      "group": "Older adults with insomnia, juice",
@@ -667,7 +683,7 @@
    ],
    "dose": "Juice: 8 oz twice a day. Concentrate: 30 mL twice a day. Capsules: 500 mg.",
    "duration": "1 week to 3 months",
-   "plain_english": "Tart cherry has a big reputation for sleep, and the trials don't back it for most people. The good results come from very small studies, including two in older adults with insomnia. And it isn't really the melatonin, because a glass holds far less than a melatonin pill.",
+   "plain_english": "Tart cherry has a big reputation for sleep, and the trials don't back it for most people. The best result was 84 more minutes of sleep a night, but that was just 8 older adults with insomnia. And it isn't really the melatonin, because a glass holds far less than a melatonin pill.",
    "sources": [
     {
      "pmid": null,
@@ -968,7 +984,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 9,
-   "studies_basis": "Norouzzadeh 2023 meta-analysis: 9 trials of systolic pressure.",
+   "studies_basis": "Norouzzadeh 2023 meta-analysis: 9 trials of systolic pressure, checked against its trial table (Sinclair 2022, two by Kimble 2021, Stamp 2020, Johnson 2020, Martin 2019, Desai 2018, Chai 2018 and Lynn 2014).",
    "participants": 330,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -985,11 +1001,11 @@
     },
     {
      "group": "Three months of daily concentrate",
-     "finding": "No change in 50 middle-aged adults."
+     "finding": "No change in a trial of 50 middle-aged adults."
     },
     {
      "group": "Adults 65 to 80",
-     "finding": "12 weeks of juice, 16 oz a day, did lower the top number in 37 people. Their blood sugar went up."
+     "finding": "In a trial of 37 people, 16 oz of juice a day for 12 weeks lowered the top number compared with a control drink. Their blood sugar ended about 8 mg/dL higher than the control group."
     }
    ],
    "dose": "Juice, 8 to 16 oz a day, or 60 mL of concentrate",
@@ -1033,7 +1049,7 @@
      "funding_or_coi": "Concentrate provided by the Cherry Marketing Institute."
     }
    ],
-   "counter_evidence": "Wang 2021 pooled cherry juice trials and found the top number 3.1 mmHg lower. Keane 2016 found a short drop after one dose, and Chai 2018 found a drop over 12 weeks in older adults.",
+   "counter_evidence": "Wang 2021 pooled cherry juice trials and found the top number 3.1 mmHg lower. Keane 2016 found a short drop after one dose, Chai 2018 found a drop over 12 weeks in older adults, and Desai 2021 found lower 24-hour readings after a week in 12 people with metabolic syndrome.",
    "counter_sources": [
     {
      "pmid": "32535781",
@@ -1070,6 +1086,18 @@
      "read": "abstract",
      "finding_quote": "Our findings show that tart cherry juice can lower the levels of systolic BP and LDL cholesterol.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "32789528",
+     "doi": "10.1007/s00394-020-02355-5",
+     "title": "Effects of short-term continuous Montmorency tart cherry juice supplementation in participants with metabolic syndrome.",
+     "first_author": "Desai",
+     "year": 2021,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "24-h ambulatory systolic (P = 0.016), diastolic (P = 0.009) blood pressure and mean arterial pressure (P = 0.041) were significantly lower after 7-days MTCJ supplementation compared to PLA.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1080,14 +1108,87 @@
    "applies_to": null,
    "effect": "trivial",
    "direction": "improves",
-   "studies": 10,
-   "studies_basis": "Moosavian 2022 meta-analysis: 10 randomized trials in the review. The abstract does not say how many measured blood sugar, so the true count may be lower.",
+   "studies": 14,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: tart cherry trials with a placebo or control drink that measured blood sugar. 1 benefit, 1 worse, 12 none. One of the 14 measured HbA1c, the 3-month average. Left out a study in women with diabetes that had no control group. The one clear pooled number comes from Moosavian 2022, whose abstract does not say how many of its 10 trials measured blood sugar.",
+   "counted_trials": [
+    {
+     "pmid": "32789528",
+     "who": "Desai 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29862410",
+     "who": "Chai 2018",
+     "result": "worse"
+    },
+    {
+     "pmid": "33922493",
+     "who": "Kimble 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35564709",
+     "who": "Sinclair 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "34604282",
+     "who": "Hillman 2021 (30 days)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Desai 2019 (10.1016/j.jff.2019.04.005) (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "30173287",
+     "who": "Desai 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31037275",
+     "who": "Martin 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31085979",
+     "who": "Lear 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32429737",
+     "who": "Johnson 2020 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "39408358",
+     "who": "Gonzalez 2024",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Martin, earlier trial of 10 people (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "41683264",
+     "who": "Hagele 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "31891407",
+     "who": "Stamp 2020 (HbA1c) (from a review)",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "One review found a drop of half a point, which is far too small to matter. A later review of 12 trials found no effect.",
+   "grade_reason": "One review found a drop of half a point, which is far too small to matter. A later review found no effect. Of the 14 trials we counted, 12 found no difference, one found lower blood sugar and one found it higher.",
    "safety_label": null,
    "effect_number": "Fasting blood sugar: 0.51 mg/dL lower (95% CI 0.06 to 0.98).",
    "real_life": "If your fasting reading is 90 mg/dL, half a point would make it 89.5.",
@@ -1103,7 +1204,7 @@
    ],
    "dose": "Juice, 8 to 16 oz a day, or 60 mL of concentrate",
    "duration": "Up to 12 weeks",
-   "plain_english": "Tart cherry doesn't meaningfully change your blood sugar. The bigger thing to know is that juice and concentrate are sugary: about 36 g a day in the usual concentrate dose. If you watch your blood sugar, that matters more than anything the cherries do.",
+   "plain_english": "Tart cherry doesn't meaningfully change your blood sugar. The bigger thing to know is that juice and concentrate are sugary: about 50 g of carbs a day in the usual concentrate dose, and 50 to 74 g in two glasses of juice. If you watch your blood sugar, that matters more than anything the cherries do.",
    "sources": [
     {
      "pmid": "36038032",
@@ -1130,19 +1231,43 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "31085979",
-     "doi": "10.3390/nu11051063",
-     "title": "Tart Cherry Concentrate Does Not Alter the Gut Microbiome, Glycaemic Control or Systemic Inflammation in a Middle-Aged Population.",
-     "first_author": "Lear",
-     "year": 2019,
-     "journal": "Nutrients",
+     "pmid": "42221777",
+     "doi": "10.3389/fnut.2026.1828579",
+     "title": "Tart cherries (Prunus cerasus) and metabolic health in overweight and obesity: evidence from preclinical and clinical studies",
+     "first_author": "Koziara",
+     "year": 2026,
+     "journal": "Frontiers in Nutrition",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "No changes in anthropometric measurements, blood parameters, renal and hepatic functions were observed after a 4-week daily intake of 240 mL TC juice",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39141644",
+     "doi": "10.1371/journal.pone.0307263",
+     "title": "The effect of tart cherry juice compared to a sports drink on cycling exercise performance, substrate metabolism, and recovery.",
+     "first_author": "Gao",
+     "year": 2024,
+     "journal": "PloS one",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "given 30 mL of MC contains 17.9 g of sugars",
+     "finding_quote": "Total volume (mL)\t150\t150\t503\t503 Calories (Kcal)\t101\t100\t339\t280 Carbohydrate (g)\t22\t25\t70\t70",
+     "funding_or_coi": "Industry funded, according to a 2026 review (Zhu)."
+    },
+    {
+     "pmid": "35564709",
+     "doi": "10.3390/ijerph19095317",
+     "title": "Effects of Montmorency Tart Cherry and Blueberry Juice on Cardiometabolic and Other Health-Related Outcomes: A Three-Arm Placebo Randomized Controlled Trial.",
+     "first_author": "Sinclair",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a 30 mL dose of Montmorency tart cherry concentrate (Energy: 102 Kcal, carbohydrates: 25 g of which sugars: 18 g",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Chai 2018 found fasting blood sugar went up, not down, in older adults drinking juice for 12 weeks.",
+   "counter_evidence": "Worse: Chai 2018, where fasting blood sugar ended about 8 mg/dL higher than the control group in older adults drinking juice for 12 weeks. Better: Desai 2021, where it was lower than on placebo after a week in 12 people with metabolic syndrome.",
    "counter_sources": [
     {
      "pmid": "29862410",
@@ -1154,6 +1279,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "higher levels of glucose (difference of 7.94 with P = 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32789528",
+     "doi": "10.1007/s00394-020-02355-5",
+     "title": "Effects of short-term continuous Montmorency tart cherry juice supplementation in participants with metabolic syndrome.",
+     "first_author": "Desai",
+     "year": 2021,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glucose (P = 0.038), total cholesterol (P = 0.036), LDL (P = 0.023) concentrations, total cholesterol:HDL ratio (P = 0.004) and respiratory exchange ratio values (P = 0.009) were significantly lower after 6-days MTCJ consumption compared to PLA.",
      "funding_or_coi": null
     },
     {
@@ -1175,7 +1312,7 @@
    "claim": "Uric Acid",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "mixed",
    "direction": "improves",
    "studies": 17,
    "studies_min": true,
@@ -1272,18 +1409,18 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four trials pooled together show a small drop that only just counts as real. But 13 of the 17 trials we counted found nothing, including all four in people with gout. That much disagreement keeps it at a C.",
+   "grade_reason": "The evidence disagrees. The one pooled review, of 4 trials, found a drop that only just counts as real. Most single trials, 13 of 17, found nothing, including all four in people with gout.",
    "safety_label": null,
    "effect_number": "Standardized: -0.22 (95% CI -0.43 to -0.01), 4 trials that varied a lot (Zhang 2026). Single trials: 1.0 mg/dL lower on juice, against 0.1 higher on placebo (Martin 2019); 2.6 mg/dL lower on a 500 mg extract (Jäger 2026); no difference from placebo in people with gout at 28 days or 12 months.",
    "real_life": "In the best juice trial, uric acid went from about 6.4 to 5.4 mg/dL, which is a drop worth having. Most other trials saw nothing like it.",
    "groups": [
     {
      "group": "People with gout, concentrate",
-     "finding": "Three trials, no drop. 50 people tried four doses for 4 weeks, 37 took it daily for 12 months, and 14 took it for 4 months."
+     "finding": "No drop in any of three trials: one of 50 people that tested four doses for 4 weeks, one of 37 that ran 12 months, and one of 14 (9 of them on cherry) that ran 4 months."
     },
     {
      "group": "People with gout, extract capsules",
-     "finding": "84 people: 3,600 mg a day for 9 months did no better than diet advice."
+     "finding": "In a trial of 84 people, 3,600 mg a day for 9 months did no better than diet advice."
     },
     {
      "group": "People without gout, juice",
@@ -1473,20 +1610,20 @@
    "grade_override": null,
    "grade_reason": "None of the four trials showed a clear win over its comparison group. They were small, and the longest one stopped signing people up early because of COVID, so a modest benefit could have been missed.",
    "safety_label": null,
-   "effect_number": "12 months of concentrate, 37 people: 1.0 fewer flares a year on cherry, 0.5 fewer on placebo, not clearly different (p = 0.29). 28 days, 50 people: no effect at any dose (p = 0.76). 9 months of extract, 84 people: 56% had a flare, against 65% on diet advice.",
+   "effect_number": "12-month trial of concentrate, 37 people: 1.0 fewer flares a year on cherry, 0.5 fewer on placebo, not clearly different (p = 0.29). 28-day trial, 50 people: no effect at any dose (p = 0.76). 9-month trial of extract, 84 people: 56% had a flare on it, against 65% on diet advice.",
    "real_life": "Over a year, people drinking concentrate had about 1 fewer flare than the year before. People on the placebo drink had half of one fewer. A gap that small could easily be luck.",
    "groups": [
     {
      "group": "Concentrate against placebo",
-     "finding": "No clear difference in either trial: 50 people for 4 weeks, and 37 people for 12 months."
+     "finding": "No clear difference in either trial, one of 50 people for 4 weeks and one of 37 people for 12 months."
     },
     {
      "group": "Extract capsules against diet advice",
-     "finding": "84 people for 9 months. Flares dropped from where they started in both groups, and neither clearly beat the other."
+     "finding": "A trial of 84 people for 9 months. Flares dropped from where they started in both groups, and neither clearly beat the other."
     },
     {
      "group": "Concentrate against pomegranate",
-     "finding": "14 people for 4 months: 4 of 9 had a flare on cherry and 4 of 5 on pomegranate. That is too few people to tell."
+     "finding": "A trial of 14 people for 4 months: 4 of 9 had a flare on cherry and 4 of 5 on pomegranate. That is too few people to tell."
     },
     {
      "group": "Studies that only watched people",
@@ -1494,7 +1631,7 @@
     },
     {
      "group": "Cherry mixed with citrate",
-     "finding": "In 282 men starting gout medicine, the mix led to fewer flares than baking soda. So did citrate without any cherry."
+     "finding": "In a trial of 282 men starting gout medicine, the mix led to fewer flares than baking soda. So did citrate without any cherry."
     }
    ],
    "dose": "Concentrate: 15 to 60 mL a day. Extract: 3,600 mg a day.",
@@ -1620,11 +1757,11 @@
     },
     {
      "group": "Kneecap pain",
-     "finding": "24 active people: the placebo group improved about 10 points out of 100 and the cherry group did not improve."
+     "finding": "A trial of 24 active people: the placebo group improved about 10 points out of 100 and the cherry group did not improve."
     },
     {
      "group": "Joint pain from breast cancer drugs",
-     "finding": "48 women: pain fell about 35% on concentrate and 1% on placebo over 6 weeks."
+     "finding": "A trial of 48 women: pain fell about 35% on concentrate and 1% on placebo over 6 weeks."
     }
    ],
    "dose": "Juice: 8 oz twice a day. Concentrate: 30 to 60 mL a day.",
@@ -1679,14 +1816,62 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 10,
-   "studies_basis": "Moosavian 2022 meta-analysis: 10 randomized trials in the review. The abstract does not say how many measured LDL.",
+   "studies": 9,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: tart cherry trials with a placebo or control drink that measured LDL. 2 benefit, 7 none. Left out trials that reported blood fats without naming LDL (Gonzalez 2024 and Lamb 2023, a thesis), one that measured only total and HDL cholesterol (Lynn 2014) and a study with no control group. The pooled reviews do not give a count for LDL in their abstracts.",
+   "counted_trials": [
+    {
+     "pmid": "29862410",
+     "who": "Chai 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32789528",
+     "who": "Desai 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33922493",
+     "who": "Kimble 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35564709",
+     "who": "Sinclair 2022",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Desai 2019 (10.1016/j.jff.2019.04.005) (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "30173287",
+     "who": "Desai 2018 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "31037275",
+     "who": "Martin 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32429737",
+     "who": "Johnson 2020 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Martin, earlier trial of 10 people (from a review)",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two reviews found no overall change in LDL. One of them did find a drop in people who already had health problems.",
+   "grade_reason": "Two reviews found no overall change in LDL, and 7 of the 9 trials we counted agree. One review did find a drop in people who already had health problems.",
    "safety_label": null,
    "effect_number": "No clear change overall; the abstracts give no overall number. People with existing health problems: 0.36 mmol/L lower, about 14 mg/dL (95% CI 0.14 to 0.58 mmol/L).",
    "real_life": "If your cholesterol is normal, expect no change.",
@@ -1697,12 +1882,12 @@
     },
     {
      "group": "Adults 65 to 80",
-     "finding": "After 12 weeks of 16 oz of juice a day, LDL was about 21 mg/dL lower than with a control drink. Triglycerides and blood sugar were higher."
+     "finding": "After 12 weeks of 16 oz of juice a day, LDL was about 21 mg/dL lower than with a control drink. Triglycerides and blood sugar ended higher than in the control group."
     }
    ],
    "dose": "Juice, 8 to 16 oz a day, or 60 mL of concentrate",
    "duration": "Up to 12 weeks",
-   "plain_english": "For most people tart cherry doesn't move LDL, the \"bad\" cholesterol. Older or less healthy people may see a drop, but that comes from small trials. In one of them blood sugar and triglycerides rose at the same time.",
+   "plain_english": "For most people tart cherry doesn't move LDL, the \"bad\" cholesterol. Older or less healthy people may see a drop, but that comes from small trials. In one of them, blood sugar and triglycerides ended higher than in the control group.",
    "sources": [
     {
      "pmid": "36038032",
@@ -1729,7 +1914,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Chai 2018 found lower LDL in 37 older adults, and the 2024 review found a drop in people with existing health problems.",
+   "counter_evidence": "Chai 2018 found lower LDL in a trial of 37 older adults, Desai 2021 found it lower after a week in 12 people with metabolic syndrome, and the 2024 review found a drop in people with existing health problems.",
    "counter_sources": [
     {
      "pmid": "29862410",
@@ -1741,6 +1926,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "tart cherry group had lower levels of LDL cholesterol (difference of -20.6 with P = 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32789528",
+     "doi": "10.1007/s00394-020-02355-5",
+     "title": "Effects of short-term continuous Montmorency tart cherry juice supplementation in participants with metabolic syndrome.",
+     "first_author": "Desai",
+     "year": 2021,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glucose (P = 0.038), total cholesterol (P = 0.036), LDL (P = 0.023) concentrations, total cholesterol:HDL ratio (P = 0.004) and respiratory exchange ratio values (P = 0.009) were significantly lower after 6-days MTCJ consumption compared to PLA.",
      "funding_or_coi": null
     }
    ]
@@ -1778,16 +1975,16 @@
    "grade_override": null,
    "grade_reason": "Only three small trials. Two found gains on some tests and not others, and one found nothing after a single dose.",
    "safety_label": null,
-   "effect_number": "3 months of concentrate, 50 adults: 3.3 percentage points more accurate on an attention test (95% CI 0.2 to 6.4). One 60 mL dose, 27 adults: no change.",
+   "effect_number": "3-month trial of concentrate, 50 adults: 3.3 percentage points more accurate on an attention test (95% CI 0.2 to 6.4). One 60 mL dose, 27 adults: no change.",
    "real_life": "In the 3-month trial, people scored about 3 points higher out of 100 on a test of staying focused, and felt a little less mentally tired.",
    "groups": [
     {
      "group": "Middle-aged adults, 3 months",
-     "finding": "Better attention, more alertness and less mental tiredness than placebo, in 50 people."
+     "finding": "Better attention, more alertness and less mental tiredness than placebo, in a trial of 50 people."
     },
     {
      "group": "Adults 65 to 80, 12 weeks",
-     "finding": "Better on a learning test and quicker movement than a control drink, in 37 people."
+     "finding": "Better on a learning test and quicker movement than a control drink, in a trial of 37 people."
     },
     {
      "group": "One dose",
@@ -1865,7 +2062,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Two published cases describe sudden kidney injury in men in their 80s who already had kidney disease and were taking cherry concentrate every day. Four trials in people without known kidney trouble saw no rise in creatinine, a kidney blood test.",
+   "grade_reason": "Two published cases describe sudden kidney injury in men in their 80s who already had kidney disease and were taking cherry concentrate every day. One was black cherry and the other report doesn't say which kind. Four trials in people without known kidney trouble saw no rise in creatinine, a kidney blood test.",
    "safety_label": "Risk with kidney disease",
    "effect_number": "No rate can be worked out from 2 case reports. In trials of 10 days to 6 weeks, creatinine was no higher with cherry than with placebo.",
    "real_life": "One man drank cherry concentrate every day, and his potassium climbed too high along with the kidney injury. Both improved after he stopped.",
@@ -1938,7 +2135,7 @@
   }
  ],
  "dosing": {
-  "typical": "Concentrate: 30 mL twice a day, mixed with water. Juice: 8 to 12 oz twice a day. These are the amounts behind most of the recovery results. Nobody has pinned down the best dose, and the one trial that compared 30 mL with 60 mL of concentrate a day found no recovery benefit from either. Sugar adds up: 60 mL of concentrate has about 36 g of sugar and 200 calories, and two 8 oz glasses of juice have about 46 g of carbs.",
+  "typical": "Concentrate: 30 mL twice a day, mixed with water. Juice: 8 to 12 oz twice a day. These are the amounts behind most of the recovery results. Nobody has pinned down the best dose, and the one trial that compared 30 mL with 60 mL of concentrate a day found no recovery benefit from either. Sugar adds up: 60 mL of concentrate has about 50 g of carbs (36 g of it sugar) and 200 calories. Two 8 oz glasses of store-bought juice have about 50 to 74 g of carbs and 200 to 320 calories.",
   "timing": "For a race or a very hard session, start 4 to 7 days before and carry on for 2 to 3 days after. Starting on the day has not worked. For endurance, one trial found the best timing was about 90 minutes before. Save it for when fast recovery matters. Sports scientists warn that very large antioxidant doses may blunt training gains, so daily use through a building phase isn't a clear win.",
   "with_food": "We found no trial comparing it with and without food. It's a sugary, sour drink, so have it with a meal if it upsets your stomach.",
   "sources": [
@@ -1979,16 +2176,16 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "31037275",
-    "doi": "10.1093/cdn/nzz011",
-    "title": "Consumption of 100% Tart Cherry Juice Reduces Serum Urate in Overweight and Obese Adults.",
-    "first_author": "Martin",
-    "year": 2019,
-    "journal": "Current developments in nutrition",
+    "pmid": "39141644",
+    "doi": "10.1371/journal.pone.0307263",
+    "title": "The effect of tart cherry juice compared to a sports drink on cycling exercise performance, substrate metabolism, and recovery.",
+    "first_author": "Gao",
+    "year": 2024,
+    "journal": "PloS one",
     "type": "RCT",
     "read": "full_text",
-    "finding_quote": "Both beverages contained 96 g carbohydrate/L providing 23 g per 240 mL (8 oz), the volume of the daily treatments.",
-    "funding_or_coi": "Funded by the Cherry Research Committee of the Cherry Marketing Institute, which also supplied the concentrate and placebo."
+    "finding_quote": "Total volume (mL)\t150\t150\t503\t503 Calories (Kcal)\t101\t100\t339\t280 Carbohydrate (g)\t22\t25\t70\t70",
+    "funding_or_coi": "Industry funded, according to a 2026 review (Zhu)."
    },
    {
     "pmid": "41701327",
@@ -2019,7 +2216,7 @@
  "forms": [
   {
    "form": "Concentrate (syrup you dilute)",
-   "what_we_know": "The best-tested form for recovery. The usual dose is 30 mL twice a day, which is about 36 g of sugar and 200 calories. Most of the positive strength trials used this or juice, though several found nothing.",
+   "what_we_know": "The best-tested form for recovery. The usual dose is 30 mL twice a day, which is about 50 g of carbs (36 g of it sugar) and 200 calories. Most of the positive strength trials used this or juice, though several found nothing.",
    "sources": [
     {
      "pmid": "35119142",
@@ -2034,23 +2231,35 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "31085979",
-     "doi": "10.3390/nu11051063",
-     "title": "Tart Cherry Concentrate Does Not Alter the Gut Microbiome, Glycaemic Control or Systemic Inflammation in a Middle-Aged Population.",
-     "first_author": "Lear",
-     "year": 2019,
-     "journal": "Nutrients",
+     "pmid": "35564709",
+     "doi": "10.3390/ijerph19095317",
+     "title": "Effects of Montmorency Tart Cherry and Blueberry Juice on Cardiometabolic and Other Health-Related Outcomes: A Three-Arm Placebo Randomized Controlled Trial.",
+     "first_author": "Sinclair",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "given 30 mL of MC contains 17.9 g of sugars",
+     "finding_quote": "a 30 mL dose of Montmorency tart cherry concentrate (Energy: 102 Kcal, carbohydrates: 25 g of which sugars: 18 g",
      "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Juice",
-   "what_we_know": "Also well tested, at 8 to 12 oz twice a day. An 8 oz glass of pure tart cherry juice has about 23 g of carbs. Several early trials used a blend with apple juice, so check whether yours is all cherry.",
+   "what_we_know": "Also well tested, at 8 to 12 oz twice a day. An 8 oz glass of store-bought 100% tart cherry juice has about 25 to 37 g of carbs and 100 to 160 calories, depending on the brand, so read the label. The drink in the best uric acid trial was weaker than most, at 23 g, because it was mixed from concentrate and water. Several early trials used a blend with apple juice, so check whether yours is all cherry.",
    "sources": [
+    {
+     "pmid": "39141644",
+     "doi": "10.1371/journal.pone.0307263",
+     "title": "The effect of tart cherry juice compared to a sports drink on cycling exercise performance, substrate metabolism, and recovery.",
+     "first_author": "Gao",
+     "year": 2024,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Total volume (mL)\t150\t150\t503\t503 Calories (Kcal)\t101\t100\t339\t280 Carbohydrate (g)\t22\t25\t70\t70",
+     "funding_or_coi": "Industry funded, according to a 2026 review (Zhu)."
+    },
     {
      "pmid": "31037275",
      "doi": "10.1093/cdn/nzz011",
@@ -2170,7 +2379,7 @@
  ],
  "safety": {
   "upper_limit": "We found no official limit. Trials have used up to 24 oz of juice a day for about a week, and 16 oz of juice or 60 mL of concentrate a day for about 12 weeks. One small gout trial used 30 mL of concentrate a day for a year. The practical limit is sugar.",
-  "side_effects": "Mostly stomach trouble. Two people dropped out of one trial of 60 with diarrhea, and one person each left two other trials with stomach upset or bloating. Many studies never reported side effects at all, so mild ones are probably undercounted.",
+  "side_effects": "Mostly stomach trouble. In a knee arthritis trial of 58 people, 4 quit over side effects while on cherry juice and 3 while on placebo. Two people left a trial of 60 with diarrhea, and one left a 3-month concentrate trial with stomach pain and bloating. A runner in a relay race study quit saying the drink upset their stomach, though the paper doesn't say if it was cherry or placebo. Many studies never reported side effects at all, so mild ones are probably undercounted.",
   "interactions": "We searched for studies mixing tart cherry with blood thinners and other medicines and found none in people, so this is untested rather than cleared. Doctors who reported the kidney cases think cherry compounds act a bit like ibuprofen, so don't stack it with ibuprofen or similar painkillers if your kidneys are weak. Tested athletes: we didn't find a doping concern in the research, but pick a batch certified for sport, since any supplement can be contaminated.",
   "talk_to_clinician_first": "People with kidney disease or high potassium should avoid the concentrate unless a doctor agrees. If you have diabetes, the sugar in juice and concentrate counts. If you have gout, don't swap your medicine for cherries. We found no safety trials in pregnancy, so ask before using concentrate or capsules then.",
   "sources": [
@@ -2199,6 +2408,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "23727631",
+    "doi": "10.1016/j.joca.2013.05.009",
+    "title": "Randomized double-blind crossover study of the efficacy of a tart cherry juice blend in treatment of osteoarthritis (OA) of the knee.",
+    "first_author": "Schumacher",
+    "year": 2013,
+    "journal": "Osteoarthritis and cartilage",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "There were five withdrawals during the cherry juice treatment (four adverse events (AEs)) and seven withdrawals during the placebo treatment (three AEs).",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "33922493",
     "doi": "10.3390/nu13051417",
     "title": "The Influence of Tart Cherry (Prunus cerasus, cv Montmorency) Concentrate Supplementation for 3 Months on Cardiometabolic Risk Factors in Middle-Aged Adults: A Randomised, Placebo-Controlled Trial.",
@@ -2207,8 +2428,20 @@
     "journal": "Nutrients",
     "type": "RCT",
     "read": "full_text",
-    "finding_quote": "MC concentrate was shown to be safe and well-tolerated",
+    "finding_quote": "One participant in the cherry group discontinued the juice and withdrew from the study due to gastrointestinal discomfort and bloating.",
     "funding_or_coi": "Concentrate provided by the Cherry Marketing Institute."
+   },
+   {
+    "pmid": "20459662",
+    "doi": "10.1186/1550-2783-7-17",
+    "title": "Efficacy of tart cherry juice in reducing muscle pain during running: a randomized controlled trial.",
+    "first_author": "Kuehl",
+    "year": 2010,
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "1 reported that the drink caused GI distress",
+    "funding_or_coi": "No external funding. Cherrish Corporation supplied the juice. The authors declare no competing interests."
    },
    {
     "pmid": "40110326",
@@ -2227,7 +2460,7 @@
  "myths": [
   {
    "claim": "It works for sleep because it's full of melatonin",
-   "reality": "The dose is tiny. One sleep study's juice held about 0.0001 mg of melatonin, and a week of concentrate in another added about 0.085 mg a day. Melatonin studies use 0.5 to 5 mg. And across 10 trials, tart cherry didn't clearly improve sleep or raise melatonin.",
+   "reality": "The dose is tiny. One sleep study's juice held about 0.0001 mg of melatonin, and a week of concentrate in another added about 0.085 mg a day. Melatonin studies use 0.5 to 5 mg. That second study did find more melatonin in people's urine, but when the trials that tested it were pooled, there was no clear rise.",
    "sources": [
     {
      "pmid": "28901958",
@@ -2240,6 +2473,18 @@
      "read": "full_text",
      "finding_quote": "The amount of melatonin in the dose of cherry juice used in the study was equivalent to 0.135 μg, and the dose of melatonin recommended for sleep is 0.5 to 5 mg.",
      "funding_or_coi": "Juice supplied by the Cherry Marketing Institute."
+    },
+    {
+     "pmid": "22038497",
+     "doi": "10.1007/s00394-011-0263-7",
+     "title": "Effect of tart cherry juice (Prunus cerasus) on melatonin levels and enhanced sleep quality.",
+     "first_author": "Howatson",
+     "year": 2012,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Total melatonin content was significantly elevated (P < 0.05) in the cherry juice group",
+     "funding_or_coi": null
     },
     {
      "pmid": null,
@@ -2257,7 +2502,7 @@
   },
   {
    "claim": "Tart cherry cures gout",
-   "reality": "No. People who eat cherries do report fewer attacks, but that study tracked habits and couldn't prove cause. When 50 people with gout took concentrate for 4 weeks, uric acid and flares didn't change at any dose. A 12-month placebo trial in 37 people found no clear benefit either. It's fine as a food, not as a replacement for medicine.",
+   "reality": "No. People who eat cherries do report fewer attacks, but that study tracked habits and couldn't prove cause. In a trial of 50 people with gout, 4 weeks of concentrate didn't change uric acid or flares at any dose. A 12-month placebo trial in 37 people found no clear benefit either. It's fine as a food, not as a replacement for medicine.",
    "sources": [
     {
      "pmid": null,
@@ -2389,7 +2634,7 @@
   },
   {
    "claim": "The research is all paid for by the cherry industry",
-   "reality": "A lot of it, not all. In a 2026 review, 13 of 28 sports trials had industry money, and one author of that review works for a cherry trade group. The same group paid for several of the uric acid and gout studies. Still, plenty of industry-funded trials found no benefit, including the year-long gout one.",
+   "reality": "A lot of it, not all. In a 2026 review, 13 of 28 sports trials had industry money and 4 more didn't say who paid. One author of that review works for a cherry trade group. The same group paid for several of the uric acid and gout studies. Still, plenty of industry-funded trials found no benefit, including the year-long gout one.",
    "sources": [
     {
      "pmid": "42146083",
@@ -2432,14 +2677,17 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up on 2026-12-23. All 63 DOIs matched in OpenAlex with no retractions.",
+  "Scite check pending: the daily limit was used up on 2026-12-23. All 65 DOIs matched in OpenAlex with no retractions.",
   "Our recovery and soreness counts start from Zhu 2026, which has a Cherry Marketing Institute co-author. Its trial list matched the abstracts we opened, and it reports more null than positive soreness trials.",
   "The two kidney case reports do not confirm tart cherry: one was black cherry, the other just says cherry concentrate.",
   "Muscle Soreness: two reviews show a small clear drop (Xu 2026, Hill 2021) and three do not (Daab 2026, Dehghani 2025, Haria 2025), while 21 of 26 trials found nothing. Graded mixed; \"none\" is defensible.",
   "Recovery: pooled strength effects are large but very low certainty. Graded mixed rather than moderate; the letter is C either way.",
   "Endurance: the 10-trial pool includes trials that measured performance after earlier hard exercise. We read only its abstract.",
   "Sinclair 2026 (sleep) and Stretton 2023 were read as abstracts through Consensus; no full text and no PubMed record found.",
-  "Blood Glucose and LDL counts are the whole review total (10), because the abstract gives no count per outcome.",
+  "Blood Glucose and LDL are hand counts and a floor. Some null results come from the table in Koziara 2026, not the papers themselves. Hagele 2026 and Gonzalez 2024 measured blood sugar only as part of a routine blood panel. The two pooled reviews were read as abstracts.",
+  "Juice carbs: we could not open a store label or the USDA page directly. The trial that listed a store juice (Gao 2024) works out to about 33 to 35 g and 162 calories per 8 oz. Search results showed three store labels at 25 g and 100 calories (Cheribundi), 29 g and 120 calories (Antioxidant Solutions) and 31 g and 130 calories (R.W. Knudsen), and a site republishing USDA data at 37 g per 269 g cup, or 59 calories per 100 g. The page gives the full range.",
+  "Muscle Damage: Hooper 2021 says creatine kinase was lower on cherry at 3 hours too, but its own table shows the opposite (297 on cherry, 269 on placebo). We report only the result right after exercise.",
+  "Uric Acid: graded mixed, like Muscle Soreness, because the one pooled review shows a drop and 13 of 17 trials found nothing. \"None\" is defensible, which would make it a D.",
   "Several recovery and soreness trials were read as abstracts or through Zhu 2026. Kirkbride 2018 is an unpublished thesis.",
   "Ortega and others: Zhu lists Gao 2024 as diet-restricted, but the paper mainly asked people to repeat their diet.",
   "Gout Flares: the placebo trial registered as NCT03621215 (protocol: Lamb 2020) has no journal paper. It stopped early because of COVID with 38 of a planned 120 people. We found its results in Lamb 2023, a PhD thesis read in passages, not in full.",
@@ -2501,6 +2749,16 @@
    "tool": "PubMed",
    "query": "tart cherry AND (training adaptation OR hypertrophy OR strength training) AND randomized",
    "results": "11 hits, no long training trial of tart cherry found"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(tart, Montmorency or sour cherry) AND (LDL OR cholesterol OR lipids OR glucose OR insulin OR HbA1c) AND trial terms; same with blood pressure",
+   "results": "37 and 31 hits, used for the hand counts; added Desai 2018, 2019 and 2021, Johnson 2020 and the Koziara 2026 review"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "100% tart cherry juice nutrition facts 8 fl oz; USDA cherry juice, tart",
+   "results": "Store labels at 25 to 31 g of carbs and 100 to 130 calories per 8 oz; USDA data at 37 g per 269 g cup (read in search results, pages could not be opened)"
   },
   {
    "tool": "Consensus",

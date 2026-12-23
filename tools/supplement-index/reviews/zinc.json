@@ -1,0 +1,146 @@
+{
+ "slug": "zinc",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Cold Duration",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 8,
+   "why_if_different": "",
+   "my_inputs": "Started once sick. Cochrane 2024: 2.37 days shorter (0.53-4.21), 8 trials, 972 people, I2 97%, low certainty. Hemila 2017 lozenges over 75 mg/day: 33% shorter, 7 trials, 575 people. Under 75 mg/day no effect. Contrary: Hemila 2020, 87 colds, no benefit. moderate consistency, some_concerns."
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 9,
+   "why_if_different": "",
+   "my_inputs": "Taken daily. Cochrane 2024: risk of catching a cold RR 0.93 (0.85-1.01), 9 trials, 1,449 people. Veverka 2009: doctor-diagnosed colds the same. Children: Lassi 2016 0.87, but Imdad 2023 Cochrane 1.01 (0.95-1.08), high certainty."
+  },
+  {
+   "claim": "Testosterone",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 3,
+   "why_if_different": "",
+   "my_inputs": "Shafiei Neek 2011, Koehler 2009 (ZMA), Wilborn 2004 (ZMA): no rise at rest with normal zinc. Prasad 1996 had no placebo group so isn't counted. If ZMA mixes are left out it is 1 trial and too_little_research; same D."
+  },
+  {
+   "claim": "Sperm Quality",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": "",
+   "my_inputs": "Omu 1998, Omu 2008 and Akbari 2023 benefit; Raigani 2014 none; Wong 2002 zinc alone unclear. The 2,370-couple FAZST trial (zinc plus folic acid, PMID 31910279) found nothing."
+  },
+  {
+   "claim": "Acne",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 8,
+   "why_if_different": "",
+   "my_inputs": "Benefit: Dreno 1989, Michaelsson 1977, Hillstrom 1977, Goransson 1978, Verma 1980. None: Weismann 1977, Orris 1978. Split: Weimar 1978. Low consistency, small old trials. Weaker than minocycline (Dreno 2001: 31% vs 63%)."
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 22,
+   "why_if_different": "",
+   "my_inputs": "People with high blood sugar. Ghaedi 2024: fasting -23.3 mg/dL (-33.8 to -12.8), HbA1c -0.47; 22 trials in the review. Healthy people see little (Capdor 2013: about 3 mg/dL). moderate consistency, some_concerns (Nazari 2024 rates most evidence low or very low)."
+  },
+  {
+   "claim": "Period Pain",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "large",
+   "my_studies": 6,
+   "why_if_different": "",
+   "my_inputs": "Hsu 2024: 6 trials, 739 people, g -1.54 (-2.27 to -0.81), I2 94%; 4 Iran, 1 Pakistan, 1 Nigeria; 2 low risk of bias; lopsided funnel plot. moderate consistency, some_concerns. C arguable."
+  },
+  {
+   "claim": "PMS Symptoms",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": "",
+   "my_inputs": "Kim 2025: 5 trials, 4 pooled, g -0.38 total score, all some concerns, mostly Iran."
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": "",
+   "my_inputs": "Added to antidepressants. da Silva 2021: 5 trials, SMD -0.36 (-0.67 to -0.04). Donig 2022: benefit mainly in people not in remission. C arguable, reviews disagree about who gains."
+  },
+  {
+   "claim": "Diarrhea",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 38,
+   "why_if_different": "",
+   "my_inputs": "Children only. Ali 2024: 13.3 hours shorter; Lazzerini 2016: 11.5 hours over 6 months, 26 hours if malnourished, nothing under 6 months. More vomiting."
+  },
+  {
+   "claim": "Eye Disease",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": "",
+   "my_inputs": "Zinc alone vs placebo, Evans 2023: late AMD OR 0.83 (0.70-0.98), 3 studies, 3,790 people, moderate certainty. AREDS zinc arm OR 0.75 (99% CI 0.55-1.03). Under 4 studies, so C. Only for intermediate AMD."
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "",
+   "my_inputs": "Wilborn 2004 (ZMA) no gain; Krotkiewski 1982 (PMID 7168359), small zinc-only trial, no abstract. Tavassoli 2024 is dialysis patients."
+  },
+  {
+   "claim": "Hair Growth",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": "",
+   "my_inputs": "Jamilian 2016: 48 women with PCOS. Alopecia areata trials don't support oral zinc (Lai 2019)."
+  },
+  {
+   "claim": "Low Copper",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "safety",
+   "my_studies": 5,
+   "why_if_different": "",
+   "my_inputs": "Trials measuring copper: Fischer 1984 (50 mg, 6 weeks, enzyme down), Samman 1988 (150 mg, women only), de Oliveira 2009 (22 mg, teens), Veverka 2009 and one 45 mg trial (no change). Case reports of anemia and nerve damage at high doses for months."
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "safety",
+   "my_studies": 0,
+   "why_if_different": "",
+   "my_inputs": "Zhang 2022: 47,240 men, no link overall; lethal cancer HR 1.76 at 75+ mg/day, 1.38 (1.07-1.76) at 25-74 mg/day, 1.91 after 15+ years. Observational. VITAL cohort (PMID 19235036) points the other way."
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
