@@ -787,9 +787,11 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 }
 .big + .gauge { margin-top: 86px; }
 /* Muscle potential's gauge (#gauge): the tag never wraps or leaves the card, and a part too narrow for its name goes without */
+#g-pin { width: 0; }      /* the tag hangs from a point, so near the end it can't make the page wider than the phone */
+#g-pin img { max-width: none; }
 #g-pin span { white-space: nowrap; transform: translateX(var(--in, 0)); }
 #gauge .gauge-track span { container-type: inline-size; }
-#gauge .gauge-track em { overflow: hidden; }
+#gauge .gauge-track em { overflow: hidden; font-size: 16px; }
 #gauge .gauge-track span[hidden] { display: none; }
 @container (max-width: 27px) { #gauge .gauge-track em { display: none; } }
 @media (max-width: 360px) { #g-pin span { font-size: 17px; } }
