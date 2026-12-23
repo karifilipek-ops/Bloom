@@ -519,7 +519,7 @@
   function drawWho() {
     var s = shown, b = who.lastChild, c = s.test.crowd || "";
     who.hidden = !c;
-    if (b.dataset.among !== c) { b.dataset.among = c; b.textContent = c.replace(/^./, function (x) { return x.toUpperCase(); }); }
+    if (b.dataset.among !== c) { b.dataset.among = c; b.textContent = "Vs " + c; }
     [who.firstChild, b].forEach(function (n) { n.setAttribute("aria-pressed", n.dataset.among === s.among ? "true" : "false"); });
   }
   function called(t) { return (t.called || t.name).replace("\u2082", "2"); }

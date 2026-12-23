@@ -91,7 +91,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **Who people are ranked against: every adult on Earth of their sex** (Tony, Dec 2026), including people who never train, older
   people and people who can't do the test. The first version ranked against each study's own people, so a 315 squat "beat 9%":
   9% of competitive powerlifters. Never go back to ranking against a study's sample.
-- **The second tab: Lifters, Runners or Marathoners** (Tony, Dec 2026). Next to everyone on Earth a 315 and a 405 squat are both "99%", so
+- **The second tab: "Vs lifters", "Vs runners" or "Vs marathoners"** next to "Vs gen pop" (Tony's names, Dec 2026). Below, Everyone means the "Vs gen pop" tab. Next to everyone on Earth a 315 and a 405 squat are both "99%", so
   tests with an obvious crowd (`crowd` in `rank-tests.js`) also rank against people who do it: the lifts, push-ups, pull-ups and Muscle Mass
   against lifters, the mile, 5K and 10K against runners, the marathon against people who finished one that year. Every new result opens on Everyone.
   Height, waist, arm, pulse, grip, plank and VO2 max have no second tab. For the barbell lifts, lifters are the trained part of the same world
