@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Supplement pilot review</title>
-<meta name="claude:search" content="Draft evidence tables for five supplements (creatine, magnesium, vitamin D, BCAAs, fish oil) for a supplement research index. Pick a supplement and read one row per claim: grade, effect size and number of studies. Open a row for the plain-English answer and the studies behind it. Pixel type on pale lavender.">
+<meta name="claude:search" content="Draft evidence tables for a supplement research index. Pick a supplement and read one row per claim: grade, effect size and number of studies. Open a row for the plain-English answer and the studies behind it. Pixel type on pale lavender.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e7ebf8,#1a1830);--card:light-dark(#fff,#28254a);--soft:light-dark(#f7f8fd,#211f3d);--ink:light-dark(#1d1b2e,#f1effb);--ink2:light-dark(#4d5170,#c2c4e0);--line:light-dark(#d5d8ee,#423e6e);--lav:light-dark(#bcb2f6,#6e62bd);--onlav:light-dark(#1d1b2e,#fff);
@@ -16,11 +16,12 @@ h2{font-size:36px;line-height:1;font-weight:400;margin-block:0 12px}h3{font-size
 p{margin:0 0 10px}.mut{color:var(--ink2)}a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
 .g{display:inline-grid;place-items:center;min-width:38px;height:34px;padding:0 9px;border-radius:8px;font:26px/1 "Jersey 10",VT323,monospace;background:var(--D);color:var(--Di)}
-.gA,.gSafe{background:var(--A);color:var(--Ai)}.gB{background:var(--B);color:var(--Bi)}.gC{background:var(--C);color:var(--Ci)}.gF,.gHarm{background:var(--F);color:var(--Fi)}.gCaution{background:var(--O);color:var(--Oi)}
-.gSafe,.gUnclear,.gCaution,.gHarm{font-size:21px}
+.gA,.gSafe{background:var(--A);color:var(--Ai)}.gB,.gLikelySafe{background:var(--B);color:var(--Bi)}.gC{background:var(--C);color:var(--Ci)}.gF,.gHarm{background:var(--F);color:var(--Fi)}.gCaution{background:var(--O);color:var(--Oi)}
+.gSafe,.gLikelySafe,.gUnclear,.gCaution,.gHarm{font-size:21px}
 #key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px 22px;padding:0;list-style:none;margin-top:16px}
 #key li{display:flex;gap:10px;align-items:center;line-height:1.1}#key .g{flex:none;width:72px}
 nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+nav select{flex:1;max-width:420px;min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:var(--lav);color:var(--onlav);font:inherit;font-size:24px}
 nav button{flex:none;min-height:48px;padding:8px 18px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:inherit;box-shadow:0 3px 0 var(--line);cursor:pointer}nav [aria-selected=true]{background:var(--lav);color:var(--onlav)}
 .tbl{background:var(--card);border-radius:16px;padding:6px 0;box-shadow:0 4px 0 var(--line);margin-top:14px}
 .r,.hd{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,210px) 70px 18px;gap:12px;align-items:center;padding:8px 16px}
@@ -36,21 +37,12 @@ dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:12px
 ul{padding-left:1.1em;margin:0 0 10px}li{margin-bottom:5px}
 .dec{background:var(--lav);color:var(--onlav)}.dec article{background:var(--card);color:var(--ink);border-radius:16px;padding:18px}.dec article h3{margin-top:0}
 #calls{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-@media(max-width:620px){.r,.hd{grid-template-columns:minmax(0,1fr) auto minmax(0,86px) 50px;gap:9px;padding-inline:12px}.r::after{display:none}.r .c{font-size:22px}.r .e{font-size:19px}.hd{font-size:18px}.g{min-width:34px;padding:0 7px}.gSafe,.gUnclear,.gCaution,.gHarm{font-size:18px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}#key .g{width:66px}}
+@media(max-width:620px){.r,.hd{grid-template-columns:minmax(0,1fr) auto minmax(0,86px) 50px;gap:9px;padding-inline:12px}.r::after{display:none}.r .c{font-size:22px}.r .e{font-size:19px}.hd{font-size:18px}.g{min-width:34px;padding:0 7px}.gSafe,.gLikelySafe,.gUnclear,.gCaution,.gHarm{font-size:18px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}#key .g{width:66px}}
 </style></head><body>
-<section class="band"><h1>Five supplements, re-graded</h1>
-<p>Private draft for Tony. One row per claim, one color per grade. The grade is how well research backs the claim. Tap a row for the why. <a href="#notes">See what changed from your notes</a>.</p>
-<ul id="key"><li><span class="g gA">A</span>Many studies agree, at least a moderate effect</li><li><span class="g gB">B</span>Good support, but smaller or less consistent</li><li><span class="g gC">C</span>Early, small or conflicting results</li><li><span class="g gD">D</span>Barely studied, or it doesn't work</li><li><span class="g gF">F</span>Makes it worse</li><li><span class="g gSafe">Safe</span>Safety rows use words, not letters: Safe, Unclear, Caution or Harm</li></ul></section>
-<section class="band" style="padding-top:0"><nav role="tablist" aria-label="Supplement" id="tabs"></nav><div id="panel" role="tabpanel"><p>Loading…</p></div></section>
-<section class="band dec" id="notes"><h2>Your notes, and what changed</h2><div id="calls">
-<article><h3>Grade and color</h3><p>One scale. The color always matches the letter, and there are no "helps" and "doesn't help" lists.</p></article>
-<article><h3>Claim names</h3><p>Every name comes from one approved list, and a checker rejects anything else. No "lower", no "(lab)", no two things joined together.</p></article>
-<article><h3>One row per claim</h3><p>Blood Pressure shows up once. Lean mass and muscle growth are now just Muscle Mass. Mood and Depression Symptoms are separate.</p></article>
-<article><h3>Kidney Function</h3><p>Green, "Safe", "No harm found", with healthy adults noted under the name.</p></article>
-<article><h3>Missing claims</h3><p>Vitamin D now has Cognition and Quality of Life. "Dying of cancer" is now Cancer Mortality.</p></article>
-<article><h3>Backup reviewer</h3><p>A fact-checker re-opened the studies. Then a brand-new AI reviewer read it like a visitor and compared it with what it could see of Examine.</p></article>
-<article><h3>One call for you</h3><p>A D means two things right now: "tested and it doesn't work" and "barely tested". I'd give barely tested claims a grey question mark instead, so a D always means it doesn't work.</p></article>
-</div></section>
+<section class="band"><h1>Supplement index review</h1>
+<p>Private draft for Tony. <span id="count"></span> One row per claim, one color per grade. Tap a row for the why.</p>
+<ul id="key"><li><span class="g gA">A</span>Many studies agree, at least a moderate effect</li><li><span class="g gB">B</span>Good support, but smaller or less consistent</li><li><span class="g gC">C</span>Early, small or conflicting results</li><li><span class="g gD">D</span>Barely studied, or it doesn't work</li><li><span class="g gF">F</span>Makes it worse</li><li><span class="g gSafe">Safe</span>Safety rows use words, not letters: Safe, Likely Safe, Unclear, Caution or Harm</li></ul></section>
+<section class="band" style="padding-top:0"><nav aria-label="Supplement"><button id="prev" aria-label="Previous supplement">Back</button><select id="pick" aria-label="Pick a supplement"></select><button id="next" aria-label="Next supplement">Next</button></nav><div id="panel" aria-live="polite"><p>Loading…</p></div></section>
 <script>
 {
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -58,22 +50,18 @@ const cap={large:'Large',moderate:'Moderate',small:'Small',trivial:'Too small to
 const eff=r=>r.type==='safety'?r.safety_label:r.direction==='worsens'?`${cap[r.effect]}, wrong way`:cap[r.effect];
 const src=l=>l?.length?`<ul class="src">${l.map(s=>`<li><a href="${e(s.u)}">${e(s.n)}</a>, ${e(s.y)}${s.r==='full_text'?', read in full':''}. ${e(s.t)}${s.q?`<br><span class="mut">"${e(s.q)}"</span>`:''}${s.c?`<br>Funding or conflicts: ${e(s.c)}`:''}</li>`).join('')}</ul>`:'';
 const dl=a=>`<dl>${a.filter(x=>x[1]||x[1]===0).map(([t,v])=>`<dt>${t}</dt><dd>${e(Array.isArray(v)?v.join('; '):v)}</dd>`).join('')}</dl>`;
-let D=[],cur=0;
-const row=r=>`<details id="${r.id}"><summary class="r"><span class="c">${e(r.claim)}${r.applies_to?`<small>${e(r.applies_to)}</small>`:''}</span><span><span class="g g${r.grade}">${r.grade}</span></span><span class="e">${e(eff(r))}</span><span class="n">${r.studies}</span></summary><div class="in"><p>${e(r.plain_english)}</p>${dl([['In real life',r.real_life],['Why '+r.grade,r.grade_reason],['Moved one grade',r.grade_override],['Dose',r.dose],['How long',r.duration]])}<details class="more"><summary>Numbers and studies</summary>${dl([['The number',r.effect_number],['Studies counted',r.studies_basis],['People',r.participants&&r.participants.toLocaleString('en-US')],['Evidence against',r.counter_evidence]])}${r.groups.length?`<ul>${r.groups.map(g=>`<li>${e(g.group)}: ${e(g.finding)}</li>`).join('')}</ul>`:''}${src(r.s)}${r.cs.length?'<p style="margin:12px 0 0">Studies on the other side</p>'+src(r.cs):''}</details></div></details>`;
+let D=[],cur=0;const C={};
+const row=r=>`<details id="${r.id}"><summary class="r"><span class="c">${e(r.claim)}${r.applies_to?`<small>${e(r.applies_to)}</small>`:''}</span><span><span class="g g${r.grade.replace(' ','')}">${r.grade}</span></span><span class="e">${e(eff(r))}</span><span class="n">${r.studies}</span></summary><div class="in"><p>${e(r.plain_english)}</p>${dl([['In real life',r.real_life],['Why '+r.grade,r.grade_reason],['Moved one grade',r.grade_override],['Dose',r.dose],['How long',r.duration]])}<details class="more"><summary>Numbers and studies</summary>${dl([['The number',r.effect_number],['Studies counted',r.studies_basis],['People',r.participants&&r.participants.toLocaleString('en-US')],['Evidence against',r.counter_evidence]])}${r.groups.length?`<ul>${r.groups.map(g=>`<li>${e(g.group)}: ${e(g.finding)}</li>`).join('')}</ul>`:''}${src(r.s)}${r.cs.length?'<p style="margin:12px 0 0">Studies on the other side</p>'+src(r.cs):''}</details></div></details>`;
 const fold=(t,b)=>`<details class="f"><summary>${e(t)}</summary><div class="in">${b}</div></details>`;
 const sec=(t,h)=>h?`<h3>${t}</h3>${h}`:'';
-const show=i=>{cur=i;const d=D[i];
-$('tabs').innerHTML=D.map((x,j)=>`<button role="tab" id="tab-${x.id}" aria-controls="panel" aria-selected="${j===i}" data-i="${j}">${e(x.name)}</button>`).join('');
+const show=async i=>{cur=(i+D.length)%D.length;const id=D[cur].id;$('pick').value=id;history.replaceState(null,'','#'+id);const d=C[id]??=await(await fetch('s/'+id+'.json')).json();if(D[cur].id!==id)return;
 $('panel').innerHTML=`<p>${e(d.line)}</p><div class="tbl"><div class="hd"><span>Claim</span><span>Grade</span><span>Effect</span><span>Studies</span></div>${d.rows.map(row).join('')}</div>`
 +sec('Compared with Examine',d.examine.length?`<ul>${d.examine.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'')
 +sec('Forms',d.forms.map(x=>fold(x.f,`<p>${e(x.w)}</p>${src(x.s)}`)).join(''))
 +sec('Myths',d.myths.map(x=>fold(x.c,`<p>${e(x.r)}</p>${src(x.s)}`)).join(''))
-+sec('Reel fuel',d.surprises.map(x=>fold(x.h,`<p>${e(x.f)}</p>${src(x.s)}`)).join(''))
-+sec('Dose and safety',`<div class="f"><div class="in" style="background:none">${dl([...Object.entries(d.dosing),...Object.entries(d.safety)].map(([k,v])=>[{typical:'Typical dose',timing:'Timing',with_food:'With food',upper_limit:'Upper limit',side_effects:'Side effects',interactions:'Interactions',talk_to_clinician_first:'Ask a doctor first'}[k]||k,v]))}</div></div>`)
-+sec('Medical uses',d.medical.map(x=>`<p>${e(x.t)}</p>${src(x.s)}`).join(''))
-+sec('Still unsure',d.unsure.length?`<ul>${d.unsure.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'')};
-$('tabs').onclick=x=>{const b=x.target.closest('button');if(b)show(+b.dataset.i)};
-$('tabs').onkeydown=x=>{const s={ArrowRight:1,ArrowLeft:-1}[x.key];if(s){show((cur+s+D.length)%D.length);$('tab-'+D[cur].id).focus()}};
-fetch('supplements.json').then(r=>r.json()).then(j=>{D=j;show(0)}).catch(()=>{$('panel').innerHTML="<p>The data didn't load. Reload the page to try again.</p>"});
++sec('Dose and safety',`<div class="f"><div class="in" style="background:none">${dl([...Object.entries(d.dosing),...Object.entries(d.safety)].map(([k,v])=>[{typical:'Typical dose',timing:'Timing',with_food:'With food',upper_limit:'Upper limit',side_effects:'Side effects',interactions:'Interactions',talk_to_clinician_first:'Ask a doctor first'}[k]||k,v]))}</div></div>`)};
+const fail=()=>{$('panel').innerHTML="<p>The data didn't load. Reload the page to try again.</p>"},go=i=>show(i).catch(fail);
+$('pick').onchange=x=>go(D.findIndex(d=>d.id===x.target.value));$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+fetch('index.json').then(r=>r.json()).then(j=>{D=j.done;$('count').textContent=`${D.length} of ${j.total} supplements ready.`;$('pick').innerHTML=D.map(d=>`<option value="${d.id}">${e(d.name)}</option>`).join('');return show(Math.max(0,D.findIndex(d=>d.id===location.hash.slice(1))))}).catch(fail);
 }
 </script></body></html>
