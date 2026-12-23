@@ -252,13 +252,35 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 4,
-   "studies_basis": "Counted by hand: placebo-controlled trials that report a fatigue or energy score in adults without a serious illness. Better: Nowak 2016, Ramly 2014. No difference: Mason 2016 (energy is one of the 8 life quality scores it reports) and the calcium plus vitamin D trial in the Women's Health Initiative. We found no pooled analysis for this group. Ray 2026 is left out because its journal is on a predatory list.",
+   "studies_basis": "Counted by hand: trials with a placebo or no-vitamin-D group that report a fatigue or energy score in adults without a serious illness. Better: Nowak 2016, Ramly 2014. No difference: Harris 1993 (fatigue is one part of the mood test it used) and Mason 2016 (energy is one of the 8 life quality scores it reports). The Women's Health Initiative trial is left out because it tested calcium and vitamin D together. We found no pooled analysis for this group. Ray 2026 is left out because its journal is on a predatory list.",
+   "counted_trials": [
+    {
+     "pmid": "28033244",
+     "who": "Nowak 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25350669",
+     "who": "Ramly 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8140183",
+     "who": "Harris 1993",
+     "result": "none"
+    },
+    {
+     "pmid": "27687537",
+     "who": "Mason 2016",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two small trials in people with low vitamin D found less tiredness or more energy. Another small one and one huge trial of older women found nothing.",
+   "grade_reason": "Two small trials in people with low vitamin D found less tiredness or more energy. Two year-long trials in women found nothing.",
    "safety_label": null,
    "effect_number": "Low vitamin D and tired: fatigue score -3.3 vs -0.8 with placebo (P = 0.01), and 72% vs 50% said they felt less tired",
    "real_life": "In the best small trial, about 7 in 10 tired people with low levels felt better on vitamin D, compared with 5 in 10 on a dummy pill.",
@@ -273,7 +295,7 @@
     },
     {
      "group": "Older women taking 400 IU with calcium",
-     "finding": "No difference in energy or fatigue among about 34,000 women over 5.7 years."
+     "finding": "No difference in energy or fatigue among about 34,000 women over 5.7 years. Not in our count, because the pill had calcium in it too."
     },
     {
      "group": "People with multiple sclerosis",
@@ -313,8 +335,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The largest trial by far found no difference in energy or fatigue, although it used a low dose with calcium in women who were not picked for being low. A year-long trial of 2,000 IU a day in 218 overweight women with low or lowish levels found no change either. A 2025 review in multiple sclerosis also found no effect on fatigue.",
+   "counter_evidence": "A year-long trial of 400 IU a day in 250 women found no effect on mood scores, tiredness included. A year-long trial of 2,000 IU a day in 218 overweight women with low or lowish levels found no change either. The biggest trial found no difference in energy or fatigue, but it used a low dose together with calcium, so we don't count it. A 2025 review in multiple sclerosis also found no effect on fatigue.",
    "counter_sources": [
+    {
+     "pmid": "8140183",
+     "doi": "10.1016/0165-1781(93)90031-b",
+     "title": "Seasonal mood changes in 250 normal women.",
+     "first_author": "Harris",
+     "year": 1993,
+     "journal": "Psychiatry Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with 400 IU of vitamin D did not appear to affect levels or changes in mood scores.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "26044075",
      "doi": "10.1016/j.maturitas.2015.04.007",
@@ -373,16 +407,68 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 10,
-   "studies_basis": "Counted by hand: randomized trials with a mood or well-being score in people without a depression diagnosis (the small Frandsen trial was in workers with winter low mood). No difference: Dumville 2006, Sanders 2011, Frandsen 2014, LeBlanc 2015, Patil 2016, Bislev 2018, Choukri 2018, Zajac 2020, Corbett 2025. Better: Bergman 2015 (borderline). Ray 2026 is left out because its journal is on a predatory list.",
+   "studies_basis": "Counted by hand: randomized trials with a mood or well-being score in people without a depression diagnosis (the small Frandsen trial was in workers with winter low mood). Better: Lansdowne 1998. Split: Patil 2016 (no difference overall, but a slight drop in well-being with vitamin D alone). No difference: Harris 1993, Sanders 2011, Frandsen 2014, Bergman 2015 (a near miss), Bislev 2018, Choukri 2018, Zajac 2020, Corbett 2025. Dumville 2006 and LeBlanc 2015 also found nothing, but they tested calcium and vitamin D together, so they aren't counted. Ray 2026 is left out because its journal is on a predatory list.",
+   "counted_trials": [
+    {
+     "pmid": "8140183",
+     "who": "Harris 1993",
+     "result": "none"
+    },
+    {
+     "pmid": "9539254",
+     "who": "Lansdowne 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "21525520",
+     "who": "Sanders 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "25125215",
+     "who": "Frandsen 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "26419363",
+     "who": "Bergman 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "26682749",
+     "who": "Patil 2016",
+     "result": "split"
+    },
+    {
+     "pmid": "29931459",
+     "who": "Bislev 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "30197783",
+     "who": "Choukri 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "33339304",
+     "who": "Zajac 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "40480279",
+     "who": "Corbett 2025",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Nine of 10 trials found no difference in everyday mood, including the big ones.",
+   "grade_reason": "Eight of 10 trials found no difference in everyday mood, including the big ones. Only one small, 5-day trial found a clear lift.",
    "safety_label": null,
-   "effect_number": "No pooled number; 9 of 10 trials showed no difference from placebo or no treatment",
-   "real_life": "In healthy people, mood was the same with or without it.",
+   "effect_number": "No pooled number; 8 of 10 trials showed no difference from placebo or no treatment",
+   "real_life": "In most trials, mood was the same with or without it.",
    "groups": [
     {
      "group": "Healthy young women over winter",
@@ -394,8 +480,8 @@
     }
    ],
    "dose": "From 400 IU a day to 500,000 IU once a year",
-   "duration": "3 months to about 6 years",
-   "plain_english": "Vitamin D gets sold as a winter mood booster, but in people who aren't depressed it doesn't seem to do much. Trials that ran right through winter found no lift. This is separate from depression symptoms, which have their own row.",
+   "duration": "5 days to 5 years",
+   "plain_english": "Vitamin D gets sold as a winter mood booster, but in people who aren't depressed it doesn't seem to do much. One 5-day trial in 44 people found better mood in late winter, but trials that ran right through winter found no lift. This is separate from depression symptoms, which have their own row.",
    "sources": [
     {
      "pmid": "30197783",
@@ -431,30 +517,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "no significant differences between the vitamin D and placebo groups were detected in any of the measured outcomes of mental health",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "26044075",
-     "doi": "10.1016/j.maturitas.2015.04.007",
-     "title": "Calcium and vitamin D supplementation do not influence menopause-related symptoms: Results of the Women's Health Initiative Trial.",
-     "first_author": "LeBlanc",
-     "year": 2015,
-     "journal": "Maturitas",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "there was no difference between sleep disturbance, emotional well-being, or energy/fatigue at follow-up",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "16554952",
-     "doi": null,
-     "title": "Can vitamin D supplementation prevent winter-time blues? A randomised trial among older women.",
-     "first_author": "Dumville",
-     "year": 2006,
-     "journal": "J Nutr Health Aging",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "showed there was no significant difference between the two scores (p = 0.262)",
      "funding_or_coi": null
     },
     {
@@ -504,10 +566,34 @@
      "read": "abstract",
      "finding_quote": "(between-group difference, 5770; 95% CI, -2189 to 13,730) or cognition, function, or well-being",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "8140183",
+     "doi": "10.1016/0165-1781(93)90031-b",
+     "title": "Seasonal mood changes in 250 normal women.",
+     "first_author": "Harris",
+     "year": 1993,
+     "journal": "Psychiatry Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with 400 IU of vitamin D did not appear to affect levels or changes in mood scores.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A look-back at one trial in people with frequent infections found 70% vs 52% said they felt better (p = 0.06). A 2026 trial in 100 perimenopausal women with low vitamin D also reported better mood, but its journal is on a predatory list, so it is not counted.",
+   "counter_evidence": "A 1998 trial gave 44 healthy people 400 IU, 800 IU or nothing for 5 days in late winter, and mood was better with vitamin D. A look-back at one trial in people with frequent infections found 70% vs 52% said they felt better (p = 0.06). A 2026 trial in 100 perimenopausal women with low vitamin D also reported better mood, but its journal is on a predatory list, so it is not counted.",
    "counter_sources": [
+    {
+     "pmid": "9539254",
+     "doi": "10.1007/s002130050517",
+     "title": "Vitamin D3 enhances mood in healthy subjects during winter.",
+     "first_author": "Lansdowne",
+     "year": 1998,
+     "journal": "Psychopharmacology (Berl)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results on a self-report measure showed that vitamin D3 significantly enhanced positive affect and there was some evidence of a reduction in negative affect.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "26419363",
      "doi": "10.1186/s13104-015-1504-2",
@@ -618,14 +704,61 @@
    "applies_to": null,
    "effect": "trivial",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Counted by hand: 4 trials that used the standard sleep questionnaire in Abboud 2022, plus Miao 2024, Charoenporn 2024 and the Women's Health Initiative. The two pooled results use only 3 and 5 trials.",
+   "studies": 9,
+   "studies_basis": "Counted by hand: the 4 trials that used the standard sleep questionnaire in Abboud 2022 (Ghaderi 2017, Majid 2018 and Mirzaei 2018 better; Mason 2016 no difference), plus 5 more we opened. Larsen 2021, Rajabi-Naeeni 2021, Miao 2024 and Charoenporn 2024 found no difference from vitamin D alone. Alipouri 2023 was split: vitamin D helped when added to exercise, with no gain reported for vitamin D alone. The Women's Health Initiative is left out because it tested calcium and vitamin D together. The two pooled results use only 3 and 5 trials.",
+   "counted_trials": [
+    {
+     "pmid": "28642082",
+     "who": "Ghaderi 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28475473",
+     "who": "Majid 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30159280",
+     "who": "Mirzaei 2018 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27687537",
+     "who": "Mason 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "34473420",
+     "who": "Rajabi-Naeeni 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "34881361",
+     "who": "Larsen 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "38366270",
+     "who": "Miao 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "39072958",
+     "who": "Charoenporn 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "37146906",
+     "who": "Alipouri 2023",
+     "result": "split"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The best pooled result is a gain of about 1.3 points on a 21-point sleep score. That's under the 1.5 points we count as too small to matter. Four of the 7 trials found no difference.",
+   "grade_reason": "The best pooled result is a gain of about 1.3 points on a 21-point sleep score. That's under the 1.5 points we count as too small to matter. Five of the 9 trials found no difference.",
    "safety_label": null,
    "effect_number": "PSQI -1.32 points (95% CI -2.55 to -0.09), pooled from 5 trials; an often-quoted pool of only 3 trials says -2.33 (-3.09 to -1.57)",
    "real_life": "About 1.3 points better on a 21-point sleep score, on average. A 3-trial review that gets quoted a lot says 2.3 points.",
@@ -633,6 +766,10 @@
     {
      "group": "Poor sleepers",
      "finding": "Better sleep scores than placebo in one trial of 89 people."
+    },
+    {
+     "group": "Adults with low vitamin D",
+     "finding": "No change in sleep length, insomnia or daytime sleepiness over 4 months (189 people)."
     },
     {
      "group": "Overweight women after menopause",
@@ -645,7 +782,7 @@
    ],
    "dose": "Varied; the positive trials mostly used 50,000 IU every week or two",
    "duration": "8 to 12 weeks in the positive trials",
-   "plain_english": "Vitamin D probably won't help you sleep in a way you'd notice. A few small trials found better sleep, but they were in people with sleep trouble or other health problems. Four of the 7 trials found no difference.",
+   "plain_english": "Vitamin D probably won't help you sleep in a way you'd notice. A few small trials found better sleep, but they were in people with sleep trouble or other health problems. Five of the 9 trials found no difference.",
    "sources": [
     {
      "pmid": "35268051",
@@ -684,8 +821,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Four of the 7 trials found no difference in sleep from vitamin D on its own, and in one of the positive ones both groups were also taking a sleep-inducing medicine. In a 12-month trial, women whose vitamin D rose the most reported worse sleep.",
+   "counter_evidence": "Five of the 9 trials found no difference in sleep from vitamin D on its own, and in one of the positive ones both groups were also taking a sleep-inducing medicine. One of the five gave 189 people with low levels vitamin D or a dummy pill for 4 months and saw no change in sleep length, insomnia or daytime sleepiness. In a 12-month trial, women whose vitamin D rose the most reported worse sleep.",
    "counter_sources": [
+    {
+     "pmid": "34881361",
+     "doi": "10.1016/j.sleepx.2021.100040",
+     "title": "No improvement of sleep from vitamin D supplementation: insights from a randomized controlled trial.",
+     "first_author": "Larsen",
+     "year": 2021,
+     "journal": "Sleep Med X",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "After four months, we found no statistically significant differences between the intervention groups in any of the assessed sleep outcomes",
+     "funding_or_coi": null
+    },
     {
      "pmid": "27687537",
      "doi": "10.1016/j.ypmed.2016.09.035",
@@ -816,14 +965,15 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 36,
-   "studies_basis": "Counted by hand from the trial table in Yu 2026: 36 of its trials measured grip, leg or other strength and had a group without vitamin D. Nine more only compared doses or forms and are left out.",
+   "studies": 34,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from the trial table in Yu 2026: 34 of its trials measured grip, leg or other strength and had a randomized group without vitamin D. The table doesn't give each trial's result, so we opened the trials and confirmed 31 of them. 26 found no difference. Pfeifer 2009 and Zhao 2025 were better, Zhu 2010 and Hornikx 2012 were split, and Bislev 2018 was worse. We couldn't confirm the strength result in Latham 2003, Levis 2017 or Jhaveri 2023. Left out: Gupta 2010 (calcium and vitamin D tested together), Bowles 2024 (its no-pill group wasn't randomized) and 9 trials that only compared doses or forms. Other trials exist outside this table, so the real number is higher.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Dozens of trials and no useful gain. A few small ones in young adults or athletes are positive, but newer training trials are not.",
+   "grade_reason": "Dozens of trials and no useful gain. Of the 31 we could check, 26 found no difference, only 2 were clearly better, and 1 found weaker muscles.",
    "safety_label": null,
    "effect_number": "Grip strength at over 2,000 IU a day: +0.48 kg (95% CrI -0.5 to 1.48) vs placebo",
    "real_life": "About one extra pound of grip, and it could be zero. You would not feel that under a bar.",
@@ -886,8 +1036,32 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2015 pool in healthy young adults found a small gain, and a 2026 review of vitamin D plus exercise found modest gains in knee extension (4.36 kg) but not leg press. On the other side, a 54-trial analysis found slightly weaker knee flexion with vitamin D.",
+   "counter_evidence": "Two trials in older adults found stronger muscles than in the comparison group: about 8% more thigh strength when vitamin D was added to calcium, and more grip strength when it was added to lifting and heat therapy. A 2015 pool in healthy young adults found a small gain, and a 2026 review of vitamin D plus exercise found modest gains in knee extension (4.36 kg) but not leg press. On the other side, a 54-trial analysis found slightly weaker knee flexion with vitamin D.",
    "counter_sources": [
+    {
+     "pmid": "18629569",
+     "doi": "10.1007/s00198-008-0662-7",
+     "title": "Effects of a long-term vitamin D and calcium supplementation on falls and parameters of muscle function in community-dwelling older individuals.",
+     "first_author": "Pfeifer",
+     "year": 2009,
+     "journal": "Osteoporos Int",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Concerning secondary endpoints, we observed significant improvements in quadriceps strength of 8%, a decrease in body sway of 28%, and a decrease in time needed to perform the TUG test of 11%.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41139271",
+     "doi": "10.36721/PJPS.2025.38.6.REG.14442.1",
+     "title": "The effects of vitamin D combined with thermotherapy and resistance exercise on inflammatory factors, thyroid hormones and MSTN in elderly patients with sarcopenia.",
+     "first_author": "Zhao",
+     "year": 2025,
+     "journal": "Pak J Pharm Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both groups exhibited significant improvements in skeletal muscle mass, handgrip strength and glucose/lipid metabolism post-treatment, with the treatment group demonstrating superior enhancements (P<0.05).",
+     "funding_or_coi": null
+    },
     {
      "pmid": "25156880",
      "doi": "10.1016/j.jsams.2014.07.022",
@@ -945,16 +1119,129 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 16,
-   "studies_basis": "Counted by hand: 10 trials with a no-vitamin-D group that measured lean mass in the Yu 2026 trial table, plus 6 more we opened (VITAL, DO-HEALTH, Sun 2019, Hew-Butler 2022, Savolainen 2021 and 2024).",
+   "studies": 22,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: 22 trials that measured muscle or lean mass against a group without vitamin D. Nine come from the trial table in Yu 2026, which doesn't give each trial's result, so we opened them ourselves. The other 13 come from our own searches. 18 found no difference and 4 were better (El Hajj 2018, Okubo 2021, Safari 2023, Zhao 2025). Hew-Butler 2022 is counted as no difference because its text says so, although its summary gives a bigger gain on placebo. A tenth trial in the table, Sadiya 2016, is left out because its summary doesn't give the muscle result. We may have missed some, so the real number is probably higher.",
+   "counted_trials": [
+    {
+     "pmid": "30569340",
+     "who": "El Hajj 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34070910",
+     "who": "Okubo 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38179303",
+     "who": "Safari 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41139271",
+     "who": "Zhao 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23034474",
+     "who": "Carrillo 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "25956283",
+     "who": "Cangussu 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "26237520",
+     "who": "Hansen 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "29931459",
+     "who": "Bislev 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "30053278",
+     "who": "Vaes 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "30095022",
+     "who": "Suebthawinkul 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31801135",
+     "who": "Sun 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "33513226",
+     "who": "Chou 2021 (VITAL)",
+     "result": "none"
+    },
+    {
+     "pmid": "33788419",
+     "who": "Mølmen 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "33821332",
+     "who": "Savolainen 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35599918",
+     "who": "Hew-Butler 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36246136",
+     "who": "Sun 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36333495",
+     "who": "Mesinovic 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38686391",
+     "who": "Maneewan 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "39408324",
+     "who": "Savolainen 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "39565152",
+     "who": "Eggimann 2025 (DO-HEALTH)",
+     "result": "none"
+    },
+    {
+     "pmid": "41302641",
+     "who": "Rosa 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "42001565",
+     "who": "Queiroz 2026",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The large, long trials found no difference, and lifting trials found no extra muscle.",
+   "grade_reason": "The large, long trials found no difference, and lifting trials in healthy people found no extra muscle. Four of 22 trials were better, all in people with low muscle or a health condition.",
    "safety_label": null,
-   "effect_number": "No significant difference in lean mass at any dose in the 2026 analysis",
+   "effect_number": "No significant difference in lean mass at any dose in the 2026 analysis; 18 of 22 trials showed no difference",
    "real_life": "Same muscle with or without it, even while lifting.",
    "groups": [
     {
@@ -964,11 +1251,15 @@
     {
      "group": "Healthy adults 70 and over",
      "finding": "No benefit from 2,000 IU a day over 3 years (1,495 people scanned)."
+    },
+    {
+     "group": "Older adults with low muscle",
+     "finding": "More muscle than the comparison group in 2 trials (128 and 140 people). In one, both groups also did lifting and heat therapy."
     }
    ],
    "dose": "About 400 to 8,000 IU a day",
    "duration": "2 months to 3 years",
-   "plain_english": "It won't help you build muscle. In lifters who started low, the vitamin D and placebo groups gained the same amount. Food, sleep and training do the work here.",
+   "plain_english": "It won't help you build muscle. In lifters who started low, the vitamin D and placebo groups gained the same amount. Two trials in older adults who already had low muscle did find gains, so it's less settled for them. For everyone else, food, sleep and training do the work here.",
    "sources": [
     {
      "pmid": "43162628",
@@ -1043,8 +1334,56 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One year-long trial in 95 healthy adults on 420 IU a day saw lean mass rise 0.5 kg with vitamin D and not with placebo. A trial in postmenopausal women saw lean mass drop on placebo only.",
+   "counter_evidence": "Four small trials beat the comparison group: two in older adults with low muscle, one in women with a mildly underactive thyroid and one in people with serious liver disease. Two others only reported changes inside each group, so we count them as no difference. In one, lean mass rose 0.5 kg over a year on 420 IU a day and not on placebo (95 healthy adults). In the other, postmenopausal women lost lean mass on placebo only.",
    "counter_sources": [
+    {
+     "pmid": "30569340",
+     "doi": "10.1007/s11657-018-0553-2",
+     "title": "Vitamin D supplementation and muscle strength in pre-sarcopenic elderly Lebanese people: a randomized controlled trial.",
+     "first_author": "El Hajj",
+     "year": 2018,
+     "journal": "Arch Osteoporos",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared to placebo, the vitamin D supplemented group showed significant improvements in appendicular skeletal muscle mass (ASMM) (P < 0.001) but not in handgrip strength (P = 0.2901).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41139271",
+     "doi": "10.36721/PJPS.2025.38.6.REG.14442.1",
+     "title": "The effects of vitamin D combined with thermotherapy and resistance exercise on inflammatory factors, thyroid hormones and MSTN in elderly patients with sarcopenia.",
+     "first_author": "Zhao",
+     "year": 2025,
+     "journal": "Pak J Pharm Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both groups exhibited significant improvements in skeletal muscle mass, handgrip strength and glucose/lipid metabolism post-treatment, with the treatment group demonstrating superior enhancements (P<0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38179303",
+     "doi": "10.3389/fendo.2023.1306470",
+     "title": "Effects of vitamin D supplementation on metabolic parameters, serum irisin and obesity values in women with subclinical hypothyroidism: a double-blind randomized controlled trial.",
+     "first_author": "Safari",
+     "year": 2023,
+     "journal": "Front Endocrinol (Lausanne)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "significantly increased serum vitamin D and irisin levels and fat-free mass percentage compared to the control group (all, p<0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34070910",
+     "doi": "10.3390/nu13061874",
+     "title": "Effect of Vitamin D Supplementation on Skeletal Muscle Volume and Strength in Patients with Decompensated Liver Cirrhosis Undergoing Branched Chain Amino Acids Supplementation: A Prospective, Randomized, Controlled Pilot Trial.",
+     "first_author": "Okubo",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The extent of changes in the SMI and grip strength in Group B were significantly greater than that in Group A at 12 months",
+     "funding_or_coi": null
+    },
     {
      "pmid": "31801135",
      "doi": "10.1159/000504873",
@@ -1211,16 +1550,88 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 11,
-   "studies_basis": "Counted by hand: trials in adults without a serious illness that used a quality of life or general health questionnaire. No difference: Sanders 2011, Goswami 2012, Patil 2016, Mason 2016, Saha 2018, Bislev 2018, de Koning 2019, Jamshidi 2022, Gariballa 2022. Better: Sakalli 2012, Ramly 2014.",
+   "studies": 14,
+   "studies_basis": "Counted by hand: trials in adults without a serious illness that used a quality of life or general health questionnaire. No difference: Kenny 2003, Grant 2005 (people who had broken a bone), Sanders 2011, Sakalli 2012, Goswami 2012, Patil 2016, Mason 2016, Saha 2018, Bislev 2018, de Koning 2019, Jamshidi 2022, Gariballa 2022, Peyrel 2024 (people on statins). Split: Ramly 2014 (energy and mental health scores better, physical health scores not). Sakalli 2012 only reported changes inside each group, so it counts as no difference. Trials in people with a serious illness are not counted.",
+   "counted_trials": [
+    {
+     "pmid": "14687355",
+     "who": "Kenny 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "15885294",
+     "who": "Grant 2005 (RECORD)",
+     "result": "none"
+    },
+    {
+     "pmid": "21525520",
+     "who": "Sanders 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "21556746",
+     "who": "Sakalli 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "22904178",
+     "who": "Goswami 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "25350669",
+     "who": "Ramly 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "26682749",
+     "who": "Patil 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "27687537",
+     "who": "Mason 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "29095521",
+     "who": "Saha 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "29931459",
+     "who": "Bislev 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31340012",
+     "who": "de Koning 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "35505326",
+     "who": "Gariballa 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36513465",
+     "who": "Jamshidi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "38177036",
+     "who": "Peyrel 2024",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Nine of 11 trials in the general public found no difference. The gains show up in some patient groups instead.",
+   "grade_reason": "Thirteen of 14 trials in the general public found no difference, and the other was split. The gains show up in some patient groups instead.",
    "safety_label": null,
-   "effect_number": "No pooled number for healthy adults; 9 of 11 trials showed no difference",
+   "effect_number": "No pooled number for healthy adults; 13 of 14 trials showed no difference",
    "real_life": "In otherwise healthy people, how good life feels did not change.",
    "groups": [
     {
@@ -1254,6 +1665,18 @@
      "type": "systematic review",
      "read": "abstract",
      "finding_quote": "Vitamin D supplementation was not associated with significant changes in quality of life.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15885294",
+     "doi": "10.1016/S0140-6736(05)63013-9",
+     "title": "Oral vitamin D3 and calcium for secondary prevention of low-trauma fractures in elderly people (Randomised Evaluation of Calcium Or vitamin D, RECORD): a randomised placebo-controlled trial.",
+     "first_author": "Grant",
+     "year": 2005,
+     "journal": "Lancet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The groups did not differ in the incidence of all-new fractures, fractures confirmed by radiography, hip fractures, death, number of falls, or quality of life.",
      "funding_or_coi": null
     },
     {
@@ -1353,7 +1776,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A year-long trial in 192 women with low vitamin D found small gains in energy and mental health scores, and a small trial in older adults found gains after one large dose. Pooled trials in irritable bowel syndrome are positive.",
+   "counter_evidence": "A year-long trial in 192 women with low vitamin D found small gains in energy and mental health scores, but not in physical health scores. A small trial in older adults saw scores rise after one large dose, but it never reported beating the dummy dose. Pooled trials in irritable bowel syndrome are positive.",
    "counter_sources": [
     {
      "pmid": "25350669",
@@ -3240,8 +3663,9 @@
   "Type 2 Diabetes Risk: grading the newest pool alone gives B. We graded C because none of its 4 trials was clear on its own, VITAL found no clear effect in ordinary adults, and an older pool found nothing. The Tobias 2025 abstract gives 5,205 people for the 4-trial pool; its text gives 25,154, which fits the trials. We used the text figure.",
   "Cancer Mortality: C because reviews disagree, but four of six find no clear drop, so D is arguable. Someone who trusts the daily-dosing subgroup could argue B.",
   "All-Cause Mortality and Blood Pressure: a newer, broader review shows a small benefit for each (OR 0.95 for deaths; -2.79 mmHg systolic). We used the reviews closest to vitamin D alone in ordinary adults. C is arguable for both.",
-  "Hand counts (Fatigue 4, Mood 10, Quality of Life 11, Sleep Quality 7, Muscle Strength 36, Muscle Mass 16) come from our own searches or from a review's trial table. A few trials may be missing.",
-  "Sleep Quality: 4 of the 7 trials and the pooled number are in patient groups or poor sleepers, so the row says little about healthy sleepers.",
+  "Hand counts (Fatigue 4, Mood 10, Quality of Life 14, Sleep Quality 9, Muscle Strength 34, Muscle Mass 22) come from our own searches or from a review's trial table. A few trials may be missing. For Muscle Strength we confirmed the result of 31 of the 34.",
+  "Sleep Quality: 7 of the 9 trials and the pooled number are in patient groups or poor sleepers, so the row says little about healthy sleepers.",
+  "Two trials get counted on a judgment call. Hew-Butler 2022 (muscle mass) contradicts itself: its text says no difference, its summary says placebo gained more. Sakalli 2012 (quality of life) says vitamin D helped, but only compared each group with its own starting point.",
   "Body Weight: 12 is a deliberate low count from a 2014 review. The 2020 review the BMI number comes from has 20 trials but does not say how many measured BMI.",
   "Fractures: the BMJ 2026 abstract gives 92,045 people and its table and text give 92,415. We used the table figure; the quote shows the abstract figure.",
   "High Calcium: participants (12,113) is the sum of the two group sizes given with the 0.21% and 0.63% rates.",
@@ -3730,6 +4154,66 @@
    "tool": "PubMed search_articles",
    "query": "Earlier run: Vitamin D Supplementation and Its Impact on Mortality and Cardiovascular Outcomes: Systematic Review and Meta-Analysis of 80 Randomized Clinical Trials",
    "results": "1 matches, 1 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: vitamin D[Title] AND (fatigue[Title/Abstract] OR vitality[Title/Abstract] OR tiredness[Title/Abstract]) AND placebo AND Randomized Controlled Trial[Publication Type]",
+   "results": "19 matches, 19 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: (cholecalciferol[Title/Abstract] OR \"vitamin D\"[Title/Abstract]) AND (fatigue OR tired OR vitality) AND placebo AND (randomized OR randomised) AND (deficiency OR healthy) NOT review[Publication Type] (all Title/Abstract)",
+   "results": "22 matches, 22 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: vitamin D[Title] AND (mood[Title/Abstract] OR well-being[Title/Abstract] OR wellbeing[Title/Abstract] OR affect[Title]) AND placebo AND Randomized Controlled Trial[Publication Type]",
+   "results": "43 matches, 43 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: (\"vitamin D\"[Title/Abstract] OR cholecalciferol[Title/Abstract]) AND (\"positive affect\" OR \"mood states\" OR \"seasonal mood\" OR \"WHO-5\" OR \"well-being index\" OR \"general health questionnaire\" OR \"winter depression\") AND (randomized OR randomised OR trial)",
+   "results": "13 matches, 13 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: vitamin D[Title] AND sleep[Title/Abstract] AND (placebo OR control) AND (Randomized Controlled Trial[Publication Type] OR randomized[Title/Abstract])",
+   "results": "20 matches, 20 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: (\"vitamin D\"[Title] OR cholecalciferol[Title]) AND (insomnia[Title/Abstract] OR \"sleep quality\"[Title/Abstract] OR PSQI[Title/Abstract]) AND (trial[Title/Abstract] OR supplementation[Title])",
+   "results": "20 matches, 20 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: vitamin D[Title] AND (strength[Title/Abstract] OR \"muscle function\"[Title/Abstract] OR \"physical performance\"[Title/Abstract]) AND (placebo OR control) AND Randomized Controlled Trial[Publication Type]",
+   "results": "170 matches, 170 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: vitamin D supplementation randomized placebo (lean mass OR muscle mass OR appendicular OR \"body composition\") AND Randomized Controlled Trial[Publication Type]",
+   "results": "134 matches, 134 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: (\"vitamin D\"[Title] OR cholecalciferol[Title]) AND (\"lean mass\" OR \"lean body mass\" OR \"fat-free mass\" OR \"muscle mass\") AND (\"weight loss\" OR overweight OR obese OR exercise) AND randomized[Title/Abstract] AND adults",
+   "results": "29 matches, 29 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: vitamin D[Title] AND (\"quality of life\"[Title/Abstract] OR SF-36[Title/Abstract] OR SF-12[Title/Abstract]) AND placebo AND Randomized Controlled Trial[Publication Type]",
+   "results": "69 matches, 69 returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Recount: (\"vitamin D\"[Title] OR cholecalciferol[Title]) AND (\"health-related quality of life\"[Title/Abstract] OR SF-36 OR SF-12 OR EQ-5D OR \"health perception\" OR \"self-rated health\") AND (older OR healthy OR community) AND (placebo OR randomized)",
+   "results": "26 matches, 26 returned"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "Recount: retraction check of 73 trials behind the Fatigue, Mood, Sleep Quality, Muscle Strength, Muscle Mass and Quality of Life counts",
+   "results": "73 matched, 0 retracted"
   }
  ]
 }
