@@ -4,7 +4,7 @@
  "updated": "2026-12-23",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "Most people buy it to take the edge off caffeine, and that pairing is the one use with consistent trial results, though the caffeine is doing most of the work. On its own theanine shaves a few milliseconds off reaction tests and does little else.",
+ "one_liner": "Most people buy it to take the edge off caffeine, and that pairing is the use with the steadiest results, though the caffeine does most of the work. On its own, theanine shaves a few milliseconds off reaction tests and does little else.",
  "rows": [
   {
    "id": "reaction-time",
@@ -92,10 +92,10 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Three meta-analyses agree that a single dose speeds up tests where you pick between responses, by roughly 15 to 18 milliseconds, and the pooled intervals clear zero at 100 and 400 mg. But only 3 of the 14 trials we counted actually beat their placebo group, and Matyus 2025 rates the certainty for this outcome Low, so this is a B and not an A.",
+   "grade_reason": "Three reviews that pooled the trials agree that one dose speeds you up slightly. It isn't an A because the gain is small, only 3 of the 14 trials we counted beat placebo on their own, and one review rated this evidence as weak.",
    "safety_label": null,
    "effect_number": "Matyus 2025, 5 trials, 148 adults: visual recognition reaction time 15.2 ms faster (95% CI 1.4 to 29.0 ms faster). Payne 2025: choice reaction time SMD 0.35 (95% CI 0.10 to 0.61), about 18 ms, at 100 and 400 mg; at 200 mg the interval includes no difference. Gerolymos 2026, 31 trials: choice reaction time SMD 0.51 (95% CI 0.25 to 0.77). Simple reaction time: 0.46 ms, no change.",
-   "real_life": "You press the right button about 15 thousandths of a second sooner on a test that takes about 300. That is real in the pooled data and you will not feel it. Nobody has shown it changes driving, gaming or lifting.",
+   "real_life": "You'd press the right button a hair sooner on a test that takes about a third of a second. You won't feel it, and nobody has shown it changes driving, gaming or lifting.",
    "groups": [
     {
      "group": "With caffeine",
@@ -103,7 +103,7 @@
     },
     {
      "group": "People who are sleep deprived",
-     "finding": "A high dose combination (200 mg theanine with 160 mg caffeine) cut reaction time by 38.1 ms more than placebo after a night without sleep. Theanine on its own in the same lab did not beat placebo."
+     "finding": "A high dose combination (200 mg theanine with 160 mg caffeine) cut reaction time by 38.1 ms more than placebo after a night without sleep. Theanine on its own in the same lab didn't beat placebo."
     },
     {
      "group": "Simple versus choice tasks",
@@ -112,7 +112,7 @@
    ],
    "dose": "100 to 400 mg in a single dose, usually 40 to 70 minutes before the test. 400 mg looked best in the dose-response trials.",
    "duration": "Almost every trial was a single dose. Nobody has tested whether the speed-up lasts with daily use.",
-   "plain_english": "This is the clearest thing theanine does on its own. Pooled across trials, a single dose shaves roughly 15 milliseconds off tests where you have to pick the right response. Most individual trials still found nothing, so treat it as small and real rather than something you will notice.",
+   "plain_english": "This is the clearest thing theanine does on its own, and it's tiny. On average, one dose makes you about 15 thousandths of a second faster on tests where you pick the right response. Most single trials found nothing.",
    "sources": [
     {
      "pmid": "41227106",
@@ -361,10 +361,10 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Ten of the 14 counted trials found no difference from placebo and two found theanine worse. The one clear pooled gain, accuracy on a demanding attention task, is a standardized effect of 0.17, below the 0.2 we treat as too small to matter, and Matyus 2025 rates the Stroop evidence very low certainty.",
+   "grade_reason": "Ten of the 14 trials found no difference from placebo, and two found theanine worse. The one clear average gain, on a hard attention test, is too small to matter.",
    "safety_label": null,
    "effect_number": "Payne 2025: accuracy on the demanding attention task improved at 400 mg by 1.21 percentage points (95% CI 0.75 to 1.67), SMD 0.17. Matyus 2025: no effect on the Stroop test, congruent words 37.4 ms faster (95% CI 86.4 ms faster to 11.6 ms slower), incongruent words no effect and rated very low certainty.",
-   "real_life": "Across 14 trials, nothing holds up except about one extra correct answer in a hundred on one hard attention task. If you are hoping to think more clearly on theanine alone, the evidence does not support that.",
+   "real_life": "The only gain that holds up is about one extra right answer in a hundred on one hard attention test.",
    "groups": [
     {
      "group": "With caffeine",
@@ -376,12 +376,12 @@
     },
     {
      "group": "Brain measures",
-     "finding": "Several trials show more alpha activity and faster brain responses to targets. That is a change in brain electrical activity, not a benefit anyone felt or performed better on, so we do not count those as benefits."
+     "finding": "Several trials show more alpha activity and faster brain responses to targets. That's a change in brain electrical activity, not a benefit anyone felt or performed better on, so we don't count those as benefits."
     }
    ],
    "dose": "50 to 400 mg in a single dose. The only clear pooled accuracy gain was at 400 mg.",
    "duration": "Single dose in most trials. The longest standalone trials ran 4 weeks (200 mg), 28 days (400 mg) and 12 weeks (100 mg).",
-   "plain_english": "Theanine is sold as a focus supplement and the trials do not back that up on its own. Most found nothing, two found it made a task worse, and the one pooled gain is about a percentage point of accuracy. The caffeine combination is the version with real task results, and caffeine is the part doing most of it.",
+   "plain_english": "Theanine is sold for focus, and on its own the trials don't back that up. Most found nothing, and two found it made a task worse. Paired with caffeine it does better, but the caffeine does most of that.",
    "sources": [
     {
      "pmid": "41227106",
@@ -556,10 +556,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three of four trials found no change in how awake people felt, and the pooled review agrees. The one positive trial measured errors creeping in over two hours, not wakefulness.",
+   "grade_reason": "Three of four trials found no change in how awake people felt, and a review agrees. The one positive trial counted mistakes over two hours, not how awake people felt.",
    "safety_label": null,
    "effect_number": "Payne 2025 found no clear difference between theanine alone and placebo on self-reported alertness. For theanine plus caffeine the same review found a small to moderate gain in both the first and second hour.",
-   "real_life": "Theanine on its own does not make you feel more awake. That is not a flaw, it is the point of the ingredient, and it is also why it is usually sold next to caffeine.",
+   "real_life": "Don't expect to feel more awake from it. That's why it's usually sold next to caffeine.",
    "groups": [
     {
      "group": "With caffeine",
@@ -567,12 +567,12 @@
     },
     {
      "group": "Over a long task",
-     "finding": "Foxe 2012 had people do a two-hour boring vigilance task. Error rates climbed on placebo and were held down by theanine and by caffeine separately, with no extra gain from combining them. Theanine alone did not change alpha activity in that trial."
+     "finding": "Foxe 2012 had people do a two-hour boring vigilance task. Error rates climbed on placebo and were held down by theanine and by caffeine separately, with no extra gain from combining them. Theanine alone didn't change alpha activity in that trial."
     }
    ],
    "dose": "50 to 250 mg, single dose.",
    "duration": "Single dose.",
-   "plain_english": "On its own, theanine does not wake you up. Trials that asked people how alert they felt found nothing. The caffeine combination does lift alertness, and that is the caffeine working with theanine along for the ride.",
+   "plain_english": "On its own, theanine doesn't wake you up. When trials asked people how alert they felt, most found no change. Theanine with caffeine does lift alertness, but that's the caffeine.",
    "sources": [
     {
      "pmid": "40314930",
@@ -700,7 +700,7 @@
     },
     {
      "pmid": "38758503",
-     "who": "30 adults with moderate stress, 400 mg a day for 28 days (Moulin 2024): perceived stress fell equally on placebo, and the DASS-21 favoured placebo",
+     "who": "30 adults with moderate stress, 400 mg a day for 28 days (Moulin 2024): perceived stress fell equally on placebo, and the DASS-21 favored placebo",
      "result": "none"
     },
     {
@@ -724,10 +724,10 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Short stressful lab tasks go better on theanine in four trials. Four weeks of daily use did nothing for everyday stress, and in the 28 day trial one stress questionnaire moved in placebo's favour. A split like that is a C, and the biggest review says the pooled benefit leaned on poorly run trials.",
+   "grade_reason": "Four trials found people calmer during short, stressful lab tasks. Four weeks of daily use did nothing for everyday stress. The biggest review says the average benefit leans on poorly run trials.",
    "safety_label": null,
    "effect_number": "Gerolymos 2026, 31 trials: acute stress reduced by SMD 0.31, a small effect the authors call modest and biased. In the 28 day trial, perceived stress scores fell 18.0% on theanine and 17.9% on placebo, with no between-group difference.",
-   "real_life": "Take it before something stressful and the body's stress signals, like heart rate and the stress enzyme in saliva, look a bit calmer. Take it daily for a month and your everyday stress score ends up where placebo does.",
+   "real_life": "Before something stressful, signs like heart rate may look a bit calmer. After a month of daily use, everyday stress scores ended up about the same as on placebo.",
    "groups": [
     {
      "group": "One stressful event",
@@ -739,7 +739,7 @@
     },
     {
      "group": "Heart rate under stress",
-     "finding": "Kimura 2007 found a smaller heart rate rise during a stress task than on placebo, and in 12 wrestlers caffeine caused a racing heart in 92% of them while the caffeine plus theanine combination cut that to 17%. At rest heart rate does not change, and in one trial it rose slightly more on theanine during the first minutes of a stress task."
+     "finding": "Kimura 2007 found a smaller heart rate rise during a stress task than on placebo, and in 12 wrestlers caffeine caused a racing heart in 92% of them while the caffeine plus theanine combination cut that to 17%. At rest heart rate doesn't change, and in one trial it rose slightly more on theanine during the first minutes of a stress task."
     },
     {
      "group": "With caffeine",
@@ -747,12 +747,12 @@
     },
     {
      "group": "Brain measures",
-     "finding": "Single doses raise alpha brain waves, most clearly in people who are anxious to begin with. That is a brain reading, not a feeling, and we do not treat it as a benefit people notice."
+     "finding": "Single doses raise alpha brain waves, most clearly in people who are anxious to begin with. That's a brain reading, not a feeling, and we don't treat it as a benefit people notice."
     }
    ],
    "dose": "200 mg before a stressful event in most of the positive trials. The reviews point at 200 to 400 mg a day.",
    "duration": "Minutes to an hour for the acute trials, 4 weeks and 28 days for the longest standalone trials.",
-   "plain_english": "Theanine looks best as a before-the-moment thing. In lab stress tests a single dose nudges down the body's stress response. As a daily calm pill over a month it did no better than placebo. Worth a try before a presentation, not a fix for a stressful life.",
+   "plain_english": "Theanine looks best right before something stressful. In lab stress tests, one dose calmed the body's stress response a little. Taken daily for a month, it did no better than placebo. It might be worth a try before a presentation, but it won't fix a stressful life.",
    "sources": [
     {
      "pmid": "42410082",
@@ -928,7 +928,7 @@
     },
     {
      "pmid": "30580081",
-     "who": "46 adults with generalised anxiety disorder, 450 to 900 mg (Sarris 2019)",
+     "who": "46 adults with generalized anxiety disorder, 450 to 900 mg (Sarris 2019)",
      "result": "none"
     },
     {
@@ -962,22 +962,22 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Eight of eleven trials found no difference from placebo on an anxiety scale, and the largest review calls the anxiety results inconsistent and non-significant. The exceptions are specific: schizophrenia, competition nerves and one lab stress task.",
+   "grade_reason": "Eight of 11 trials found no difference from placebo, and the largest review calls the results inconsistent. The three exceptions were all special cases.",
    "safety_label": null,
    "effect_number": "Gerolymos 2026 found anxiety effects inconsistent and not significant, apart from one 8 week trial at 400 mg a day in people with schizophrenia (SMD 0.54).",
-   "real_life": "If you have anxiety and want something that lowers it the way a prescription does, theanine is not that. The trial that tested it as an add-on in generalised anxiety disorder found no difference from placebo.",
+   "real_life": "Don't count on it to treat anxiety. When it was added to treatment for generalized anxiety disorder, it did no better than placebo.",
    "groups": [
     {
      "group": "Healthy adults",
-     "finding": "Mostly nothing. The one trial that compared theanine with alprazolam found it did not reduce anxiety when anxiety was actually provoked, though people felt somewhat more relaxed at rest."
+     "finding": "Mostly nothing. The one trial that compared theanine with alprazolam found it didn't reduce anxiety when anxiety was actually provoked, though people felt somewhat more relaxed at rest."
     },
     {
-     "group": "Generalised anxiety disorder",
+     "group": "Generalized anxiety disorder",
      "finding": "Added to existing antidepressants in 46 people, with 8 weeks of double-blind dosing, theanine did no better than placebo on the anxiety scale (p = 0.73) or the insomnia scale (p = 0.35). People did report better sleep satisfaction."
     },
     {
      "group": "Schizophrenia",
-     "finding": "The clearest positive: 400 mg a day for 8 weeks alongside antipsychotics reduced anxiety scores compared with placebo (p = 0.015), along with positive symptoms, with effect sizes of 0.09 to 0.39. That is a different problem from everyday anxiety and it was supervised care."
+     "finding": "The clearest positive: 400 mg a day for 8 weeks alongside antipsychotics reduced anxiety scores compared with placebo (p = 0.015), along with positive symptoms, with effect sizes of 0.09 to 0.39. That's a different problem from everyday anxiety and it was supervised care."
     },
     {
      "group": "Before a competition",
@@ -990,7 +990,7 @@
    ],
    "dose": "200 mg single dose in the healthy trials, 400 to 900 mg a day in the clinical trials.",
    "duration": "Single dose up to 8 weeks of double-blind dosing.",
-   "plain_english": "Theanine's reputation is as a calm pill, and the anxiety trials do not support it. Most found no difference from placebo. The exceptions were people with schizophrenia on medication and athletes about to compete. For ordinary day to day anxiety, treat this one as unproven.",
+   "plain_english": "Theanine has a reputation as a calm pill, but the anxiety trials don't support it. Most found no difference from placebo. The exceptions were people with schizophrenia who were also on medicine, athletes about to compete, and one lab stress test.",
    "sources": [
     {
      "pmid": "42410082",
@@ -1129,10 +1129,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Mood ratings barely move. The pooled analysis found relaxation scores drifting in theanine's favour by about 3 points on a 100 point scale, with a range that includes no difference at all.",
+   "grade_reason": "Mood ratings barely moved. Relaxation drifted up by about 3 points out of 100, which could easily be chance.",
    "safety_label": null,
-   "effect_number": "Payne 2025: relaxation ratings favoured theanine by at least 3 units on a 100 point visual scale, but every confidence interval included no difference. Overall mood with the caffeine combination: SMD 0.26 (95% CI 0.10 worse to 0.63 better).",
-   "real_life": "People taking theanine do not rate themselves as happier or calmer than people taking a dummy capsule. If you feel better on it, that feeling is real to you, but it is not showing up above placebo in trials.",
+   "effect_number": "Payne 2025: relaxation ratings favored theanine by at least 3 units on a 100 point visual scale, but every confidence interval included no difference. Overall mood with the caffeine combination: SMD 0.26 (95% CI 0.10 worse to 0.63 better).",
+   "real_life": "People taking theanine didn't rate themselves as clearly happier or calmer than people taking a dummy pill.",
    "groups": [
     {
      "group": "With caffeine",
@@ -1145,7 +1145,7 @@
    ],
    "dose": "50 to 250 mg single dose.",
    "duration": "Single dose, up to 28 days in one trial.",
-   "plain_english": "Nothing here. Mood scales do not separate theanine from placebo in healthy people. The relaxation ratings lean the right way but never enough to call it an effect.",
+   "plain_english": "It doesn't seem to change your mood. Healthy people rated their mood about the same on theanine as on placebo. Relaxation scores leaned the right way, but not clearly.",
    "sources": [
     {
      "pmid": "40314930",
@@ -1255,10 +1255,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three trials is not enough to know. We tried to find how many trials sit behind the review's pooled single-dose result and could not, so the row rests on the three we could count, and the one promising result is an add-on to an antidepressant in 50 people.",
+   "grade_reason": "Three trials isn't enough to know. The one promising result is an add-on to an antidepressant in 50 people.",
    "safety_label": null,
    "effect_number": "Shamabadi 2023: adding 200 mg a day to sertraline for 6 weeks improved depression scores faster than placebo (p = 0.014), with more people responding and reaching remission. Gerolymos 2026 found a single dose cut depression scores in healthy people (SMD 0.69, 95% CI 0.13 to 1.25, one outlier excluded), which the authors flag as needing confirmation and whose trial count is not given.",
-   "real_life": "One 6 week trial in people being treated for depression looked good. The big review also reports a single dose lowering depression scores in healthy people, which rests on an unstated number of small trials and needs confirming, as its authors say.",
+   "real_life": "In that trial, 50 people being treated for depression improved faster over 6 weeks with theanine added. One review also reports lower scores after a single dose in healthy people, but says that needs confirming.",
    "groups": [
     {
      "group": "People with diagnosed depression",
@@ -1271,7 +1271,7 @@
    ],
    "dose": "200 mg a day alongside prescribed treatment in the depression trial, 400 mg a day in the schizophrenia trial.",
    "duration": "6 weeks in the depression trial, 8 weeks in the schizophrenia trial.",
-   "plain_english": "There is one encouraging trial where theanine was added to an antidepressant, and that is about it. Do not swap medication for theanine, and do not expect it to lift low mood on its own.",
+   "plain_english": "There's one encouraging trial, where theanine was added to an antidepressant, and not much else. Never swap your medicine for it, and don't expect it to lift a low mood on its own.",
    "sources": [
     {
      "pmid": "37084960",
@@ -1370,7 +1370,7 @@
    "effect": "trivial",
    "direction": "improves",
    "studies": 8,
-   "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that rated sleep quality, by questionnaire or by a sleep tracker. The published meta-analysis pools 12 trials for sleep quality, but most of those gave theanine inside a blend, so we did not take its count as ours. Trials in children with ADHD, in people with generalised anxiety disorder and in cancer patients are counted but kept separate in the groups below.",
+   "studies_basis": "Hand count of placebo-controlled trials of theanine on its own that rated sleep quality, by questionnaire or by a sleep tracker. The published meta-analysis pools 12 trials for sleep quality, but most of those gave theanine inside a blend, so we did not take its count as ours. Trials in children with ADHD, in people with generalized anxiety disorder and in cancer patients are counted but kept separate in the groups below.",
    "counted_trials": [
     {
      "pmid": "22214254",
@@ -1389,7 +1389,7 @@
     },
     {
      "pmid": "30580081",
-     "who": "46 adults with generalised anxiety disorder (Sarris 2019): insomnia scale no better, sleep satisfaction better",
+     "who": "46 adults with generalized anxiety disorder (Sarris 2019): insomnia scale no better, sleep satisfaction better",
      "result": "split"
     },
     {
@@ -1418,10 +1418,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "No trial of theanine on its own in healthy adults cleanly beat placebo on overall sleep quality. The best case, a 4 week trial at 200 mg, came 1.34 points closer than placebo on a 21 point questionnaire and that gap was not significant (p = 0.073), which is under the 1.5 points we treat as too small to notice. The two clear wins were in boys with ADHD and in cancer patients, and the pooled number that looks better than this mostly comes from blends.",
+   "grade_reason": "No trial of theanine alone in healthy adults clearly beat placebo. The best one came out 1.34 points ahead, under the 1.5 we need. A review's better-looking average comes mostly from blends.",
    "safety_label": null,
    "effect_number": "Hidese 2019, the best standalone trial in healthy adults: total sleep questionnaire score fell 1.37 points on theanine and 0.03 on placebo, a gap of 1.34 points on a 0 to 21 scale (p = 0.073). Bulman 2025 pooled 12 trials, most of them blends, and found subjective sleep quality improved by SMD 0.43 (95% CI 0.04 to 0.83). Sleep duration did not change.",
-   "real_life": "When something changes, it is how the night gets rated rather than how long you sleep. In the ADHD trial the sleep tracker showed boys spending more of their time in bed actually asleep, with no change in how long it took them to drop off. In the 28 day trial in stressed adults, measured time asleep went down, not up.",
+   "real_life": "In boys with ADHD, more of their time in bed was spent asleep. In stressed adults who took it for 28 days, measured sleep went down, not up.",
    "groups": [
     {
      "group": "Healthy adults",
@@ -1429,7 +1429,7 @@
     },
     {
      "group": "Boys with ADHD",
-     "finding": "98 boys aged 8 to 12 took 400 mg a day for 6 weeks. Their sleep efficiency and the share of time asleep improved compared with placebo. It is the largest standalone sleep trial there is, it tested Suntheanine supplied by the maker, and the parents did not notice any difference."
+     "finding": "98 boys aged 8 to 12 took 400 mg a day for 6 weeks. Their sleep efficiency and the share of time asleep improved compared with placebo. It's the largest standalone sleep trial there is, it tested Suntheanine supplied by the maker, and the parents didn't notice any difference."
     },
     {
      "group": "Cancer patients with insomnia",
@@ -1441,12 +1441,12 @@
     },
     {
      "group": "With caffeine",
-     "finding": "Not a sleep aid, but it offsets a late coffee: in young women, caffeine at night increased time awake after falling asleep while the theanine and caffeine mix did not differ from placebo."
+     "finding": "Not a sleep aid, but it offsets a late coffee: in young women, caffeine at night increased time awake after falling asleep while the theanine and caffeine mix didn't differ from placebo."
     }
    ],
    "dose": "200 to 450 mg in the evening in the trials that found anything. 50 and 100 mg did nothing.",
    "duration": "A single night up to 6 weeks.",
-   "plain_english": "Sleep is theanine's other big selling point and it does not hold up for a healthy adult. The clearest standalone trial came about 1.3 points closer than placebo on a 21 point sleep questionnaire, which is less than we count as noticeable, and the 28 day trial measured less sleep on theanine, not more. The two real wins were in boys with ADHD and in cancer patients with insomnia.",
+   "plain_english": "Sleep is theanine's other big selling point, and it doesn't hold up in healthy adults. The best trial found a gain of about 1.3 points on a 21-point sleep questionnaire, which is too small to notice and could be chance. The two clear wins were in boys with ADHD and in cancer patients.",
    "sources": [
     {
      "pmid": "40056718",
@@ -1605,7 +1605,7 @@
     },
     {
      "pmid": "30580081",
-     "who": "46 adults with generalised anxiety disorder (Sarris 2019)",
+     "who": "46 adults with generalized anxiety disorder (Sarris 2019)",
      "result": "none"
     }
    ],
@@ -1614,10 +1614,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Four of five standalone trials found no change in how fast people fell asleep. The pooled benefit is a standardized effect of 0.15, below the 0.2 we treat as too small to matter, and it comes mostly from trials of blends.",
+   "grade_reason": "Four of five trials of theanine alone found no change. A review's average gain is tiny, and most of its trials used blends.",
    "safety_label": null,
    "effect_number": "Bulman 2025 found subjective sleep onset latency improved by SMD 0.15 (95% CI 0.01 to 0.29) across 10 trials, which is below our threshold for anything a person would notice. Our threshold for a noticeable change is 10 minutes faster. No review reports a pooled result in minutes.",
-   "real_life": "Do not expect theanine to knock you out. The sleep tracker trial in boys with ADHD put it plainly: sleep latency and other sleep parameters were unchanged.",
+   "real_life": "Even in boys with ADHD, where sleep did improve, they didn't fall asleep any faster.",
    "groups": [
     {
      "group": "Healthy adults",
@@ -1629,12 +1629,12 @@
     },
     {
      "group": "With caffeine",
-     "finding": "Theanine does not undo caffeine's effect on falling asleep, though in one trial it did stop caffeine from adding wake time later in the night."
+     "finding": "Theanine doesn't undo caffeine's effect on falling asleep, though in one trial it did stop caffeine from adding wake time later in the night."
     }
    ],
    "dose": "50 to 400 mg in the evening.",
    "duration": "One night up to 6 weeks.",
-   "plain_english": "Theanine is not a knockout pill. Four of five trials found no change in how long it took to fall asleep, and the pooled figure that does favour it is too small to feel and comes mostly from blends.",
+   "plain_english": "Theanine isn't a knockout pill. Four of five trials found no change in how long it took to fall asleep. One review found a small gain, but it's too small to feel and comes mostly from blends.",
    "sources": [
     {
      "pmid": "40056718",
@@ -1761,10 +1761,10 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two single-dose trials found cortisol falling further than on placebo and two trials of daily use found nothing. One of the positive trials tested a branded ingredient for a company that sells it, and in the other, cortisol was higher than placebo once the competition was over.",
+   "grade_reason": "Two single-dose trials found a bigger drop than on placebo, and two trials of daily use found nothing. One of the positive trials was run for a company that sells theanine.",
    "safety_label": null,
    "effect_number": "Evans 2021: salivary cortisol fell further than placebo one hour after 200 mg (p < 0.001). Moulin 2024, by the same group over 28 days, found no difference in salivary cortisol between theanine and placebo. Hidese 2019 found no effect on salivary or serum cortisol after 4 weeks.",
-   "real_life": "Cortisol is a hormone in your spit, not a feeling. Even in the trials where it dropped, the people taking theanine did not report feeling less stressed than the placebo group.",
+   "real_life": "Cortisol is a number from a saliva or blood test. You wouldn't feel it move.",
    "groups": [
     {
      "group": "Single dose before stress",
@@ -1777,7 +1777,7 @@
    ],
    "dose": "200 mg single dose.",
    "duration": "One hour to 28 days.",
-   "plain_english": "Cortisol results are split, and the clearest positive came from a trial run for the company selling the branded ingredient. We keep this row separate from the Stress row on purpose. A hormone moving is not the same as feeling calmer.",
+   "plain_english": "Trials are split. One dose lowered this stress hormone in two trials, and daily use did nothing in two others. A lower hormone reading also isn't the same as feeling calmer.",
    "sources": [
     {
      "pmid": "34562208",
@@ -1886,11 +1886,11 @@
    "grade_reason": "There is no trial to grade. Three trials have enrolled young people with ADHD, and all three measured something other than ADHD symptoms.",
    "safety_label": null,
    "effect_number": null,
-   "real_life": "Nobody has asked whether theanine reduces inattention or hyperactivity as a doctor would score it. Claims that it helps ADHD are built on sleep and lab attention results, not on symptom scores.",
+   "real_life": "Claims that it helps ADHD lean on sleep results and lab attention tests, not on symptoms.",
    "groups": [
     {
      "group": "Boys with ADHD, sleep",
-     "finding": "98 boys aged 8 to 12 took 400 mg a day for 6 weeks and slept more efficiently than on placebo. The trial did not report ADHD symptom scores."
+     "finding": "98 boys aged 8 to 12 took 400 mg a day for 6 weeks and slept more efficiently than on placebo. The trial didn't report ADHD symptom scores."
     },
     {
      "group": "Children and teenagers, attention tasks",
@@ -1903,7 +1903,7 @@
    ],
    "dose": "Not established. The trials in ADHD used 400 mg a day or 2.5 mg per kg of body weight.",
    "duration": "Single dose up to 6 weeks.",
-   "plain_english": "We keep this row because people search for it, not because there is an answer. No trial has scored ADHD symptoms on theanine. What exists is one sleep trial in boys with ADHD and two tiny attention studies, mostly of the caffeine combination.",
+   "plain_english": "Nobody knows. No trial has measured ADHD symptoms on theanine alone. There's one sleep trial in boys with ADHD and two tiny attention studies, mostly of theanine with caffeine.",
    "sources": [],
    "counter_evidence": "none found after searching: PubMed 'theanine AND ADHD', 'theanine[Title] AND (attention deficit OR hyperactivity)', and the trial lists of two reviews that cover ADHD.",
    "counter_sources": [
@@ -1971,14 +1971,14 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two small trials, and the only signal points the wrong way. That is not enough to call it harmful, and it is nowhere near enough to call it useful.",
+   "grade_reason": "Two small trials. One found no difference and the other pointed the wrong way, which isn't enough to call it useful or harmful.",
    "safety_label": null,
    "effect_number": "Tuncer 2025: isometric leg and back strength was lower after theanine alone than after caffeine or the control condition. Razazan 2025: grip strength and jump height improved with caffeine plus theanine, and theanine alone did not differ from placebo.",
-   "real_life": "Theanine is not a performance ingredient. In the training trials, anything that helped came from the caffeine, and one trial suggests theanine on its own may take a little off a maximal effort.",
+   "real_life": "In these trials, any gain came with caffeine. Theanine alone added nothing.",
    "groups": [
     {
      "group": "With caffeine",
-     "finding": "In wrestlers the caffeine and theanine combination beat placebo on grip strength and jump height, and cut the rate of caffeine jitters and racing heart. That is caffeine doing the work with theanine smoothing it."
+     "finding": "In wrestlers the caffeine and theanine combination beat placebo on grip strength and jump height, and cut the rate of caffeine jitters and racing heart. That's caffeine doing the work with theanine smoothing it."
     },
     {
      "group": "Theanine alone",
@@ -1987,7 +1987,7 @@
    ],
    "dose": "200 mg or 3 mg per kg before training in these trials.",
    "duration": "Single dose.",
-   "plain_english": "Barely tested, and what exists is not encouraging. One trial in athletes found slightly weaker maximal pulls on theanine alone. Pair it with caffeine if you are taking it on training days.",
+   "plain_english": "It's barely been tested, and what's there isn't encouraging. In one trial, athletes pulled slightly weaker on theanine alone. If you take it on training days, take it with caffeine.",
    "sources": [
     {
      "pmid": "41668720",
@@ -2095,10 +2095,10 @@
    "quality": "some_concerns",
    "grade": "Safe",
    "grade_override": null,
-   "grade_reason": "Five placebo-controlled trials measured blood pressure on theanine and none found a harmful change, at rest or under stress, including one at 400 mg a day for 28 days. All were in healthy adults for 28 days or less, so this says nothing about people whose blood pressure is already treated. No case reports found.",
+   "grade_reason": "Five placebo trials measured blood pressure and none found a harmful change, including one at 400 mg a day for 28 days. All were in healthy adults for 28 days or less.",
    "safety_label": "No harmful change",
    "effect_number": "No trial reported a harmful rise or fall. At rest, blood pressure did not differ from placebo in any of the five. Under mental stress, 200 mg held the rise down in the high-response half of one trial (p = 0.008 to 0.019 across time points).",
-   "real_life": "Theanine did not push blood pressure up or down in healthy people. It did blunt the small rise caffeine causes, which is one of the reasons the two are sold together.",
+   "real_life": "Theanine didn't push blood pressure up or down at rest.",
    "groups": [
     {
      "group": "With caffeine",
@@ -2110,7 +2110,7 @@
     },
     {
      "group": "Heart rate",
-     "finding": "No trial found a harmful change. At rest it did not move; during a stress task Kimura 2007 found a smaller rise than placebo, and in wrestlers theanine cut the rate of caffeine-induced racing heart from 92% to 17%. Nobody has monitored heart rhythm in people with a heart condition."
+     "finding": "No trial found a harmful change. At rest it didn't move; during a stress task Kimura 2007 found a smaller rise than placebo, and in wrestlers theanine cut the rate of caffeine-induced racing heart from 92% to 17%. Nobody has monitored heart rhythm in people with a heart condition."
     },
     {
      "group": "Under stress",
@@ -2119,7 +2119,7 @@
    ],
    "dose": "50 to 400 mg.",
    "duration": "Single dose up to 28 days.",
-   "plain_english": "Nothing worrying. Blood pressure stayed put in every trial that measured it, and it softens caffeine's blood pressure bump. If you take blood pressure medicine, nobody has tested theanine alongside it, so mention it at your next appointment.",
+   "plain_english": "It looks fine for healthy adults. Blood pressure stayed put in every trial that measured it, and theanine softened the small rise caffeine causes. If you take blood pressure medicine, ask first, because nobody has tested the two together.",
    "sources": [
     {
      "pmid": "17891480",
@@ -2269,7 +2269,7 @@
  "forms": [
   {
    "form": "With caffeine",
-   "what_we_know": "The most popular use and the one with the most consistent task results. Every trial that found the pair doing more than caffeine alone used at least 100 mg of theanine and a theanine to caffeine ratio between 1 to 1 and 2 to 1, so 100 to 200 mg theanine with 100 mg caffeine. Theanine blunts caffeine's blood pressure rise and, in trial reports, the jitters and the racing heart. It can also blunt caffeine's benefits: one trial found the pair cancelling each other out on attention, another found it wiped out caffeine's behavioural effects.",
+   "what_we_know": "The most popular use and the one with the most consistent task results. Every trial that found the pair doing more than caffeine alone used at least 100 mg of theanine and a theanine to caffeine ratio between 1 to 1 and 2 to 1, so 100 to 200 mg theanine with 100 mg caffeine. Theanine blunts caffeine's blood pressure rise and, in trial reports, the jitters and the racing heart. It can also blunt caffeine's benefits: one trial found the pair cancelling each other out on attention, another found it wiped out caffeine's behavioral effects.",
    "sources": [
     {
      "pmid": "42761839",
@@ -2407,7 +2407,7 @@
   },
   {
    "form": "D and D/L theanine mixes",
-   "what_we_know": "Avoid these. In rats, the D form is absorbed far less from the gut than the L form and the two compete for absorption, so a 50/50 mix is not the same as the same weight of L-theanine. No human trial has tested a D/L mix. If a label just says theanine, you cannot tell what you are getting.",
+   "what_we_know": "Avoid these. In rats, the D form is absorbed far less from the gut than the L form and the two compete for absorption, so a 50/50 mix isn't the same as the same weight of L-theanine. No human trial has tested a D/L mix. If a label just says theanine, you can't tell what you're getting.",
    "sources": [
     {
      "pmid": "15704209",
@@ -2437,7 +2437,7 @@
   },
   {
    "form": "Tea",
-   "what_we_know": "Tea is where theanine comes from, but a 200 mL cup of green or black tea holds only about 8 to 25 mg. At that strength a 200 mg trial dose is about 8 to 25 cups, along with all the caffeine that comes with them. Capsules and green tea give the same blood levels per milligram, so tea is not a better delivery route, just a weaker one.",
+   "what_we_know": "Tea is where theanine comes from, but a 200 mL cup of green or black tea holds only about 8 to 25 mg. At that strength a 200 mg trial dose is about 8 to 25 cups, along with all the caffeine that comes with them. Capsules and green tea give the same blood levels per milligram, so tea isn't a better delivery route, just a weaker one.",
    "sources": [
     {
      "pmid": "42761839",
@@ -2467,10 +2467,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "No official upper limit for people. Human trials have gone to 900 mg a day for 8 weeks of double-blind dosing without serious problems, and the pooled review of 31 trials found no serious adverse events and dropout rates like placebo. In rats a 13 week feeding study found no adverse effect at 4000 mg per kilogram of body weight a day, the highest dose tested; the same study found more kidney tubule adenomas in the high-dose females only, which its authors judged more consistent with a genetic predisposition in that rat strain than with the compound damaging the kidney.",
-  "side_effects": "Mild and uncommon. Headache is the one that shows up more than once: in a 250 mg trial people rated their headaches worse on theanine than on placebo, though in caffeine combination trials headache and jitteriness scored lower than placebo. In the 28 day trial, metallic taste and dry mouth were judged possibly related to the supplement. Reviews note it does not appear to cause daytime drowsiness, so it is not a sedative in the way a sleeping pill is.",
-  "interactions": "Three to know. Blood pressure medicine: theanine blunts the blood pressure rise caffeine causes, and huge doses lowered blood pressure in rats bred to be hypertensive, so if your blood pressure is medicated, mention it to your prescriber. Sedatives and sleeping pills: in mice, theanine made a barbiturate sedative work at a lower dose, which is an animal result but a sensible reason not to stack it with prescription sleep or anxiety medicine without asking. Psychiatric medicine: the trials in depression, schizophrenia and OCD all added theanine to prescribed treatment under supervision, which is the only way it has been tested.",
-  "talk_to_clinician_first": "Pregnancy and breastfeeding: there are no human trials. In rats fed theanine after giving birth, theanine turned up in the pups' blood and changed brain chemistry in the pups, so it does reach the nursing young, which is reason enough to skip it rather than reassurance either way. Children: the paediatric trials are small and in diagnosed conditions, ADHD, tics and autism, mostly boys, all supervised, and none measured long-term safety. If you take blood pressure medicine, sedatives, sleeping pills or psychiatric medicine, or you are having surgery soon, ask first.",
+  "upper_limit": "There's no official upper limit. Trials have gone up to 900 mg a day for 8 weeks without serious problems, and a review of 31 trials found no serious side effects. In a 13-week rat study at huge doses, more high-dose females had kidney tumors. Its authors blamed that rat strain's genes, not theanine.",
+  "side_effects": "Mild and uncommon. Headache comes up more than once: in one 250 mg trial, people rated their headaches worse on theanine than on placebo. In the 28-day trial, a metallic taste and dry mouth were possibly linked to it. It doesn't seem to make people drowsy during the day.",
+  "interactions": "Blood pressure medicine: theanine softens caffeine's blood pressure rise, and huge doses lowered blood pressure in rats that had high blood pressure, so tell your doctor. Sedatives and sleeping pills: in mice, theanine made a sedative work at a lower dose. That's only an animal result, but ask before you combine them. Medicines for depression, schizophrenia or OCD: trials added theanine to treatment with doctors watching, and that's the only way it's been tested.",
+  "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding: there are no human trials, and in rats it reached the nursing pups and changed their brain chemistry. For children, ask a doctor first, because the trials are small and none checked long-term safety. Ask first too if you take blood pressure medicine, sedatives, sleeping pills or psychiatric medicine, or if you have surgery coming up.",
   "sources": [
    {
     "pmid": "42410082",
@@ -2621,7 +2621,7 @@
  "myths": [
   {
    "claim": "A cup of green tea gives you the same thing as a theanine capsule",
-   "reality": "Not close. A 200 mL cup holds about 8 to 25 mg of theanine, and the trials that found anything used 200 to 400 mg. That is 8 to 25 cups, and all that caffeine with them. Tea is lovely and it is not a theanine dose.",
+   "reality": "Not close. A 200 mL cup holds about 8 to 25 mg of theanine, and the trials that found anything used 200 to 400 mg. That's 8 to 25 cups, and all that caffeine with them. Tea is lovely and it isn't a theanine dose.",
    "sources": [
     {
      "pmid": "42761839",
@@ -2639,7 +2639,7 @@
   },
   {
    "claim": "Theanine cancels out caffeine's downsides so you keep the focus without the jitters",
-   "reality": "Half right. It does blunt caffeine's blood pressure rise, and in pooled trials the pair scored lower on jitteriness and headache than placebo. But it can blunt the upside too: one trial found caffeine and theanine pulling attention in opposite directions so the combination performed like placebo, and another found the pair cancelling caffeine's behavioural effects entirely.",
+   "reality": "Half right. It does blunt caffeine's blood pressure rise, and in pooled trials the pair scored lower on jitteriness and headache than placebo. But it can blunt the upside too: one trial found caffeine and theanine pulling attention in opposite directions so the combination performed like placebo, and another found the pair cancelling caffeine's behavioral effects entirely.",
    "sources": [
     {
      "pmid": "17891480",
@@ -2681,7 +2681,7 @@
   },
   {
    "claim": "Theanine makes you sleepy, so take it only at night",
-   "reality": "It is not a sedative. Reviews of the human trials find no sedation and no drop in cognitive performance, which is why the same dose gets used before a work task and before bed. In a preoperative trial, alprazolam made patients drowsy while theanine did not.",
+   "reality": "It isn't a sedative. Reviews of the human trials find no sedation and no drop in cognitive performance, which is why the same dose gets used before a work task and before bed. In a preoperative trial, alprazolam made patients drowsy while theanine did not.",
    "sources": [
     {
      "pmid": "42761839",
@@ -2711,7 +2711,7 @@
   },
   {
    "claim": "Theanine is a sleeping pill",
-   "reality": "It does not reliably change how fast you fall asleep or how long you sleep. Four of five standalone trials found no change in time to fall asleep, the sleep meta-analysis found no effect on sleep duration, and the one 28 day trial with a sleep tracker in healthy adults measured less time asleep on theanine than on placebo.",
+   "reality": "It doesn't reliably change how fast you fall asleep or how long you sleep. Four of five standalone trials found no change in time to fall asleep, the sleep meta-analysis found no effect on sleep duration, and the one 28 day trial with a sleep tracker in healthy adults measured less time asleep on theanine than on placebo.",
    "sources": [
     {
      "pmid": "40056718",
@@ -2752,8 +2752,8 @@
    ]
   },
   {
-   "claim": "Alpha brain waves prove it is working",
-   "reality": "Alpha wave studies are the most quoted theanine evidence and the least useful to a buyer. An alpha increase is a change in brain electrical activity, not something you feel. In those same trials people reported no difference in stress or mood against placebo. We do not count brain readings as benefits.",
+   "claim": "Alpha brain waves prove it's working",
+   "reality": "Alpha wave studies are the most quoted theanine evidence and the least useful to a buyer. An alpha increase is a change in brain electrical activity, not something you feel. In those same trials people reported no difference in stress or mood against placebo. We don't count brain readings as benefits.",
    "sources": [
     {
      "pmid": "34562208",
@@ -2795,7 +2795,7 @@
   },
   {
    "claim": "Theanine supplements cause the liver problems you hear about with green tea",
-   "reality": "That is a different ingredient. The liver reports involve concentrated green tea catechin extracts, not theanine. The theanine trials that ran blood tests found no liver harm, with one participant's liver enzymes rising in a trial where the investigator judged it unlikely to be related, and the rat feeding study found no adverse effect at the highest dose tested.",
+   "reality": "That's a different ingredient. The liver reports involve concentrated green tea catechin extracts, not theanine. The theanine trials that ran blood tests found no liver harm, with one participant's liver enzymes rising in a trial where the investigator judged it unlikely to be related, and the rat feeding study found no adverse effect at the highest dose tested.",
    "sources": [
     {
      "pmid": "16759779",
