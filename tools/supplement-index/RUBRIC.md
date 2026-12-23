@@ -1,6 +1,6 @@
-# Supplement Research Index: grading rules (v1.2)
+# Supplement Research Index: grading rules (v1.3)
 
-Status: approved direction (Tony, 2026-12-23), being tested on 5 supplements. Internal; `tools/` never deploys.
+Status: method approved by Tony on 2026-12-23. Being used for the 60 launch supplements in `order.json`. Internal; `tools/` never deploys.
 Replaces v0.2, which split "does it help" from "how sure are we" and confused readers.
 
 ## What a visitor sees
@@ -14,7 +14,7 @@ One scale, one color per grade. No "helps / doesn't help / studies disagree" gro
 | C | Early, small or conflicting results | yellow |
 | D | Barely studied, or studied and it doesn't work (the effect column says which) | grey |
 | F | Makes this outcome worse | red |
-| Safe / Unclear / Caution / Harm | Safety rows only | green / grey / orange / red |
+| Safe / Likely Safe / Unclear / Caution / Harm | Safety rows only | green / light green / grey / orange / red |
 
 The grade answers "how well does research support this claim?" It is about the claim, never the whole supplement.
 
@@ -36,15 +36,22 @@ Record five inputs; `validate.py` works out the letter from them.
      found nothing and there is no clear pooled benefit. The same goes when every pooled result shows
      no clear effect and at least half of the trials found nothing. `mixed` is for a real split: good trials or reviews point different ways.
    - `too_little_research`: 0 to 3 trials with no clear answer (one very large trial is the exception).
-   **Same cut-off on every supplement.** This table decides `small` against `trivial`. An average is `trivial` below half of the change people
-   clearly notice, `small` from half up to it, and `moderate` once it clearly passes it. These are our house rules, taken from the reviews we cite
+   **Same cut-off on every supplement.** This table decides `small` against `trivial`. An average is `trivial` below the last column,
+   `small` from there up to the middle column, and `moderate` once it clearly passes it. These are our house rules, taken from the reviews we cite
    where one states a value. Add a line here before grading a new shared outcome.
    | Outcome | Clearly noticeable | Trivial below |
    |---|---|---|
    | Muscle Soreness (0 to 10) | 1.4 (Lv 2020) | 0.7 |
    | Depression Symptoms (17-item scale) | 3 points (Eckert 2025, Appleton 2021) | 1.5 |
    | Fasting glucose, LDL, HDL (mg/dL) | house rule | 5 |
-   | Blood Pressure, top number (mmHg) | house rule | 2 |
+   | Blood Pressure, top number (mmHg) | 5, house rule | 2 |
+   | Body Weight, Body Fat (kg) | 2, house rule | 1 |
+   | Muscle Mass (kg lean mass, alongside the standardized effect) | 1.5, house rule | 0.3 |
+   | Endurance, time trials (%) | 2, house rule | 1 |
+   | Falling Asleep (minutes) | 10, house rule | 5 |
+   | Sleep Quality (PSQI, 0 to 21) | 3, house rule | 1.5 |
+   | Pain (0 to 100) | 10, house rule | 5 |
+   | Testosterone (ng/dL, men) | 100, house rule | 50 |
    | Anything reported only as a standardized effect | house rule, 0.5 | 0.2 |
 
 2. `direction`: `improves` / `worsens` / `neutral`
@@ -65,6 +72,11 @@ Letter:
 - everything else -> B
 You may move one letter with `grade_override` = a specific reason. Expect to use it rarely.
 
+## The small line under a claim (`applies_to`): almost always null
+Use it only when the claim makes no sense without a condition ("People with depression", "Women with PMS", "Pregnant people"), to say who a Safe
+grade covers ("Healthy adults at usual doses"), or to stop a blood-test row reading as a health benefit. Never for who happened to be studied
+("Mostly women past menopause", "Mostly tested in ..."): that goes inside the row, in `plain_english` or `groups`.
+
 ## Who the row is for
 Grade the typical buyer: a generally healthy adult. If a claim only makes sense in a group (joint pain in rheumatoid arthritis, migraines),
 name it in `applies_to`. If only a subgroup benefits, grade the general result and put the subgroup in `groups` with its own numbers.
@@ -76,13 +88,15 @@ Real worries people have or that trials measured (kidneys, heart rhythm, hair lo
   what isn't known (long-term, existing disease) in `groups` or `plain_english`. A harmless test quirk (creatinine on creatine) is not harm.
 - `Caution`: harm at high doses, in some people, or a signal not yet settled. The effect column says what.
 - `Harm`: harm at usual doses in ordinary users.
-- `Unclear`: fewer than 4 trials and no sign of harm. Label it neutrally ("No sign so far, 1 trial"). Never orange: missing research isn't a warning.
+- `Likely Safe`: 1 to 3 trials measured it directly and none found harm (hair loss on creatine). Label says what was seen: "No hair loss seen".
+  Say inside the row how short or small the research is. Not for a worry with case reports of real harm: that is `Caution`.
+- `Unclear`: nobody has measured it directly, or the few results conflict. Never orange: missing research isn't a warning.
 - `Caution` is for real concerns only. Mild nuisances (upset stomach, fishy taste, loose stools) go in `safety.side_effects`, not a row.
 
 ## Not rows
 Body Weight is a row only when people take the supplement to lose weight. Weight gained as muscle or water goes inside Muscle Mass.
 Lab mechanisms nobody buys a supplement for (muscle protein synthesis) go inside the related claim. Medical uses in serious illness
-(BCAAs in liver disease) go in `medical_notes`.
+(BCAAs in liver disease) are left out, unless a buyer needs a warning: that goes in `safety.talk_to_clinician_first`.
 Lean mass and muscle size are one row, "Muscle Mass"; explain water weight inside when it matters, and grade the row as a whole.
 
 ## Evidence rules
@@ -98,13 +112,18 @@ Lean mass and muscle size are one row, "Muscle Mass"; explain water weight insid
 ## Coverage
 Do every claim listed for the supplement in `claims.json` (`supplements`), then add any other claim from the vocabulary with real trial
 data that a buyer would look for. If a listed claim truly has no trials, keep the row as D / too_little_research with `studies: 0`.
-Order rows by what buyers care about most.
+If a claim has no trials and few buyers would look for it, propose dropping it in your report instead of padding the page.
 
 ## Writing
 `plain_english`: 2 to 4 short sentences to a smart friend. Casual, direct, hedged honestly. No em dashes, no hype, no jargon without
 a plain gloss. Say what the number means in real life. Education, not medical advice; no disease-treatment promises.
 
-## Review order
-1. Researcher writes the file. 2. Fact-checker re-opens the studies and corrects numbers, counts and grades.
-3. Fresh-eyes reviewer, who has not seen this file's reasoning, reads it as a visitor and compares it with Examine's public results. Gaps are
-settled from the studies, never by copying Examine.
+## What the page shows
+The rows, then Forms, Myths, Dose and safety. No "Reel fuel", "Medical uses" or "Still unsure" sections (Tony, 2026-12-23). `unsure` stays in the data
+file as our own to-do list before anything goes public, so keep it honest.
+
+## Review order (every supplement, no exceptions)
+1. A researcher writes the file. 2. A separate reviewer who has not worked on it re-opens the studies, grades it blind, reads the page as a visitor,
+compares it with what search shows of Examine's public results, and writes `reviews/<slug>.json`. 3. The researcher fixes each finding or disputes it with
+evidence. 4. The lead settles disputes and runs `compare.py`, which lines up the same claim across supplements. Only then is it done.
+Gaps with Examine are settled from the studies, never by copying Examine.

@@ -2,8 +2,8 @@
  "slug": "magnesium",
  "name": "Magnesium",
  "updated": "2026-12-23",
- "rubric": "1.2",
- "status": "pilot",
+ "rubric": "1.3",
+ "status": "reviewed",
  "one_liner": "Works for constipation and lowers high blood pressure a little. It doesn't help night cramps or gym gains, and the proof for sleep is thin. If your kidneys don't work well, ask a doctor before taking it.",
  "rows": [
   {
@@ -1217,7 +1217,7 @@
    "id": "insulin-sensitivity",
    "claim": "Insulin Sensitivity",
    "type": "benefit",
-   "applies_to": "Mostly tested in people with metabolic problems",
+   "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
    "studies": 23,

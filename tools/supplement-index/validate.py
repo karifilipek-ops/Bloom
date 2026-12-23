@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks data/*.json against SCHEMA.md and RUBRIC.md v1.2. Usage: python3 validate.py [--dir DIR] [slug ...]"""
+"""Checks data/*.json against SCHEMA.md and RUBRIC.md v1.3. Usage: python3 validate.py [--dir DIR] [slug ...]"""
 import argparse, json, re, sys, pathlib
 H = pathlib.Path(__file__).parent
 ap = argparse.ArgumentParser(); ap.add_argument("--dir", default=H / "data"); ap.add_argument("slugs", nargs="*"); A = ap.parse_args()
@@ -7,7 +7,7 @@ C = json.loads((H / "claims.json").read_text()); VOC = C["vocabulary"]
 ORD = "ABCDF"
 EN = {"effect": {"large","moderate","small","trivial","mixed","none","too_little_research"}, "direction": {"improves","worsens","neutral"},
       "consistency": {"high","moderate","low"}, "quality": {"good","some_concerns","serious_concerns"}, "type": {"benefit","safety"}}
-TOP = ["slug","name","updated","rubric","status","one_liner","rows","medical_notes","dosing","forms","safety","myths","surprises","proposed_claims","unsure","search_log"]
+TOP = ["slug","name","updated","rubric","status","one_liner","rows","dosing","forms","safety","myths","proposed_claims","unsure","search_log"]
 ROW = ["id","claim","type","applies_to","effect","direction","studies","studies_basis","participants","consistency","quality","grade","grade_override","grade_reason","safety_label","effect_number","real_life","groups","dose","duration","plain_english","sources","counter_evidence","counter_sources"]
 BANNED = re.compile(r"[()&/,+]|\b(and|or|in|with|for|lower|higher|better|less|fewer|more|preventing|improved|reduced|lab)\b", re.I)
 def letter(r):
@@ -46,8 +46,9 @@ if __name__ == "__main__":
                 if r[k] not in s: err(i, f"{k}={r[k]}")
             if type(r["studies"]) is not int: err(i, "studies must be a number"); continue
             if r["type"] == "safety":
-                if r["grade"] not in ("Safe", "Unclear", "Caution", "Harm"): err(i, f"safety grade {r['grade']}")
+                if r["grade"] not in ("Safe", "Likely Safe", "Unclear", "Caution", "Harm"): err(i, f"safety grade {r['grade']}")
                 if not r["safety_label"] or len(r["safety_label"]) > 30: err(i, "safety_label missing or over 30 characters")
+                if r["grade"] == "Likely Safe" and (r["studies"] < 1 or r["direction"] == "worsens"): err(i, "Likely Safe needs a direct trial and no harm")
                 if r["grade"] == "Safe" and (r["studies"] < 4 or r["direction"] == "worsens"): err(i, "Safe needs 4+ studies and no harm")
             else:
                 L = letter(r)
@@ -59,6 +60,7 @@ if __name__ == "__main__":
             if r["studies"] and not r["sources"]: err(i, "no sources")
             for k in ("plain_english", "grade_reason", "real_life"):
                 if "—" in (r[k] or ""): err(i, f"em dash in {k}")
+            if re.search(r"\b(mostly|many trials|tested in|studied in)\b", r["applies_to"] or "", re.I): err(i, "applies_to must not describe who was studied")
             if len(r["applies_to"] or "") > 60: err(i, "applies_to over 60 characters")
         seen = {}
         for p, s in walk(d):

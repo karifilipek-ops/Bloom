@@ -2,8 +2,8 @@
  "slug": "creatine",
  "name": "Creatine",
  "updated": "2026-12-23",
- "rubric": "1.2",
- "status": "pilot",
+ "rubric": "1.3",
+ "status": "reviewed",
  "one_liner": "Worth it if you lift: it adds strength and a little lean mass, it's cheap, and no kidney harm has been found in healthy people.",
  "rows": [
   {
@@ -952,10 +952,10 @@
    "participants": 45,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "Unclear",
+   "grade": "Likely Safe",
    "grade_override": null,
-   "grade_reason": "The only trial that looked at hair found no loss. One trial is too few to call it settled, so it is marked Unclear, not as a warning.",
-   "safety_label": "No hair loss seen, 1 trial",
+   "grade_reason": "The only trial that checked people's hair found no loss. It isn't a full Safe yet because that's one 12-week trial.",
+   "safety_label": "No hair loss seen",
    "effect_number": "No difference from placebo in hair growth or DHT after 12 weeks at 5 g/day. The older trial saw DHT rise 56% in one week but never checked hair.",
    "real_life": "No proof that creatine causes hair loss.",
    "groups": [
@@ -1147,7 +1147,7 @@
    "id": "bone-density",
    "claim": "Bone Density",
    "type": "benefit",
-   "applies_to": "Mostly women past menopause",
+   "applies_to": null,
    "effect": "none",
    "direction": "neutral",
    "studies": 7,
