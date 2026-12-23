@@ -4,83 +4,292 @@
  "blind_grades": [
   {
    "claim": "Iron Levels",
-   "ours": null,
+   "ours": "A",
    "mine": "A",
    "my_effect": "moderate, improves, high consistency, some_concerns: ferritin up about 9 to 13 ng/mL and hemoglobin up about 0.5 g/dL against placebo; big rise when ferritin starts low, little when it does not",
    "my_studies": 51,
-   "why_if_different": null
+   "why_if_different": "Same."
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small, improves, moderate consistency, some_concerns: pills vs placebo in people with low iron and no anemia; Vaucher 2012, Verdon 2003 and Ballin 1992 positive, Waldvogel 2012 none, McClung 2009 split. IV trials (Krayenbuehl, Favrat) should not be counted",
    "my_studies": 5,
-   "why_if_different": null
+   "why_if_different": "Same."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed, low consistency, some_concerns: Pasricha 2014 VO2max SMD 0.37 (anemia and normal iron pooled) against Houston 2018 no effect in non-anemic people on time trials, time to exhaustion or VO2max",
    "my_studies": 20,
-   "why_if_different": null
+   "why_if_different": "Same."
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed, low consistency, serious_concerns: attention SMD 0.59 in 2010 review, not attention in 2025 review; IQ only in anemia; mostly children, teens and young women",
    "my_studies": 14,
-   "why_if_different": null
+   "why_if_different": "Same letter. I rated quality one step lower (serious concerns); it does not change the C."
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none: Vaucher and Waldvogel none, Fiani 2025 pooled trials none; only before-after studies show a gain",
    "my_studies": 4,
-   "why_if_different": null
+   "why_if_different": "Same letter. Ours is too_little_research with 3 trials; I counted 4 (including Beard 2005) and read them as no effect. Both give D."
   },
   {
    "claim": "Hair Growth",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research: no controlled trial of iron alone found",
    "my_studies": 0,
-   "why_if_different": null
+   "why_if_different": "Same."
   },
   {
    "claim": "Birth Outcomes",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, improves, low consistency, some_concerns: low birth weight 6.1% to 5.2%, about 9 fewer per 1,000; preterm birth, birth weight and newborn death no clear change",
    "my_studies": 12,
-   "why_if_different": null
+   "why_if_different": "Same."
   },
   {
    "claim": "Constipation",
-   "ours": null,
+   "ours": "F",
    "mine": "F",
    "my_effect": "moderate worsening, RR 2.07, moderate to high consistency, good quality (GRADE high)",
    "my_studies": 8,
-   "why_if_different": null
+   "why_if_different": "Same."
   },
   {
    "claim": "Iron Overload",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "case reports of overload from long-term pills; serious in hemochromatosis; no trials measured it",
    "my_studies": 0,
-   "why_if_different": null
+   "why_if_different": "Same."
   },
   {
    "claim": "Restless Legs (new name, not on the page when graded)",
-   "ours": null,
+   "ours": "not on the page",
    "mine": "D",
    "my_effect": "too_little_research for pills: 2 placebo trials that disagree (Davis 2000 none, Wang 2009 benefit). The clear pooled result is mostly IV iron",
    "my_studies": 2,
-   "why_if_different": null
+   "why_if_different": "Not a row yet. The researcher guessed C or B, but that leans on a pool that is mostly iron by vein. See F3."
   }
- ]
+ ],
+ "visitor_conclusion": "Get a ferritin test. If I'm low, iron fixes it and may help tiredness. If I'm normal, skip it. It may constipate me and too much can build up. A scanner could miss that the pills can kill a toddler, and a pregnant reader could wonder whether to stop.",
+ "right_conclusion": true,
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Birth Outcomes, plain_english and dose; one-liner",
+   "problem": "Nothing tells a pregnant reader to keep taking iron she has been prescribed. The page's message is test first, skip it if normal, too much can hurt you, 45 mg limit. With 'the effect is small and less certain' in this row, she could stop. Iron cuts anemia in pregnancy by about half or more.",
+   "fix": "Start the row's plain English with: \"If your doctor or midwife told you to take iron, keep taking it. This page isn't a reason to stop.\" Size to state: 6.1% to 5.2%, about 9 fewer small babies per 1,000 (about 1 per 100; from the relative risk, roughly 1 to 17 per 1,000).",
+   "evidence_pmids": [
+    "39834271"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Iron Overload row, one-liner, top of page",
+   "problem": "The deadliest harm on the page, a young child swallowing the pills, is only in the side effects text and the last myth. No row or the one-liner mentions it. Our multivitamin page does cover child iron deaths in its Iron Overload row, so the page for the riskier product says less where people look.",
+   "fix": "Add one sentence to the Iron Overload plain English, or make Iron Poisoning its own Caution row (studies 0): \"Keep iron pills locked away from young children. An overdose can kill a toddler.\" Best source to add: the CDC report of five deaths at 11 to 18 months old. Keep the Poison Control line in side effects.",
+   "evidence_pmids": [
+    "8429817",
+    "10798501",
+    "15939855",
+    "2736312"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Myth: Iron stops restless legs; proposed claim",
+   "problem": "\"It can... about 4 points on a 40-point scale, though some used iron by vein\" is misleading on a page about pills. The Cochrane review says its result rests mostly on injected iron; 3 of its 10 studies used pills. Against placebo, pills have two small trials that disagree: Davis 2000 (28 people) found no difference in sleep, overall effect of restless legs, or nights with symptoms; Wang 2009 found a 10-point drop against 1 in people with low-normal ferritin. The researcher's expected C or B is too high.",
+   "fix": "Add the row: Restless Legs, D, Too little research, 2 trials, 'People with restless legs'. Text: \"Two small trials of iron pills disagree. The one that worked was in people with lowish iron. Iron by vein has better proof, and that's a doctor's treatment. Ask for a ferritin test: sleep doctors act at 75 to 100, higher than the usual cutoff of 30.\" Counter: sleep doctors do conditionally suggest ferrous sulfate when iron is low. Cut the myth or drop the 4-point number.",
+   "evidence_pmids": [
+    "30609006",
+    "10686463",
+    "19230757",
+    "39324694",
+    "41563785"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Fatigue, studies_basis and effect_number",
+   "problem": "It names Verdon 2003 and Waldvogel 2012 as the two pill trials in Houston 2018. Houston's reference list shows Verdon 2003 and Vaucher 2012. So the 0.38 pool leaves out the pill trial that found nothing, and half its trials are iron by vein. The count of 5 and grade B still hold.",
+   "fix": "Correct the trial name. Lead with the pill trials (Verdon, Vaucher, Waldvogel) and label 0.38 as pills and vein together, without the null trial.",
+   "evidence_pmids": [
+    "29626044",
+    "22777991",
+    "22272750",
+    "12763985"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "One-liner, top of page",
+   "problem": "The test message is clear, but three parts of it are missing up top. The number that counts as low (under 30 ng/mL) is only in Iron Levels and dosing. Lifters are never mentioned. And the page never plainly says men and women past menopause rarely need iron; it only says to be 'extra sure' and to see a doctor.",
+   "fix": "Add near the top: \"Under 30 ng/mL usually means low. You can be low without anemia, which is common in women who run or train hard. Men, and women past menopause, rarely need iron, so if you're low, find out why.\" The lifter part rests on active women in general; we found no iron trial in lifters.",
+   "evidence_pmids": [
+    "40159291",
+    "42271116"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Interactions",
+   "problem": "\"Ask your pharmacist how many hours\" leaves thyroid patients without the standard answer. The levothyroxine label says at least 4 hours apart from iron and calcium. Our evidence for the clash is one uncontrolled trial of 14 people, so the hour gap is label advice, not trial-proven; a 2026 case report saw the clash persist even with the gap.",
+   "fix": "Add \"Take thyroid medicine at least 4 hours apart from iron.\" Cite the levothyroxine label and the 2026 case report. Keep the pharmacist line for antibiotics.",
+   "evidence_pmids": [
+    "1443969",
+    "42438581"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Forms: ferrous bisglycinate",
+   "problem": "\"Best pick if sulfate upsets your stomach... 64% fewer stomach complaints\" doesn't say the doses often differed. In the Milman trial it was 25 mg of bisglycinate against 50 mg of sulfate, so part of the gentleness may be the smaller dose. Heme has the same problem the other way: 31.5 to 94.5 mg of heme against 195 mg of sulfate after surgery; at equal doses in children they tied.",
+   "fix": "Say \"often at a smaller dose, which may be part of why\" for bisglycinate, and add the unequal dose to the heme surgery trial.",
+   "evidence_pmids": [
+    "24152889",
+    "36728680",
+    "28779269",
+    "40803493"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Safety sources",
+   "problem": "Several warnings carry no source we opened. I found ones that open: black stools from iron and why black, sticky stools can mean a bleed (Alder 2011, and Europe's 2024 review); hemochromatosis, thalassemia and repeated transfusions causing iron build-up (Europe's 2024 review full text, already cited). None opened for liver disease or the Poison Control number.",
+   "fix": "Add those sources and update `unsure`. The thalassemia and transfusion text supports 'iron builds up in these conditions', so keep 'ask first'. The FDA-required label warning (21 CFR 101.17(e)) would back the poisoning line; the page itself was not opened.",
+   "evidence_pmids": [
+    "22068076",
+    "38868106",
+    "34007348",
+    "16635664"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Constipation",
+   "problem": "Keep the row. It doubles the risk (about 1 in 8 people), the proof is strong and it makes people quit, so it is more than a mild nuisance. But a red F beside a softer-looking Caution makes constipation look worse than overload or poisoning.",
+   "fix": "Keep it as a row, list the safety rows first, and leave only a mention in side effects.",
+   "evidence_pmids": [
+    "27087396",
+    "25700159"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Birth Outcomes, claim name",
+   "problem": "claims.json keeps this name for trials that only report birth weight and early birth together. Cochrane reports them separately, and fish oil and calcium use Preterm Birth.",
+   "fix": "Lead to decide: loosen the definition or split it. Iron's early-birth result is not clear (8.2% to 7.6%).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Interactions, ciprofloxacin",
+   "problem": "\"About 60%\" is rounded down: absorption fell from about 15 to 5.4, or 63 to 66%.",
+   "fix": "\"About two-thirds\".",
+   "evidence_pmids": [
+    "2610494"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Iron Levels",
+   "our_grade": "A",
+   "their_grade": "B",
+   "their_view": "Ferritin is graded B. They say iron reverses iron deficiency anemia and lowers the risk of it.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Two studies listed; benefit tied to being low.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No proven benefit outside deficiency.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Only an infant study summary showed.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "One mood study listed, no result shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Hair Growth",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing showed in search.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Birth Outcomes",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "May lower the risk of low birth weight; calls the evidence preliminary, and says to take it only if a clinician recommends it.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Constipation",
+   "our_grade": "F",
+   "their_grade": "not visible",
+   "their_view": "Lists constipation as a common side effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Iron Overload",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Calls iron possibly the riskiest micronutrient to supplement because of overload.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Restless Legs",
+   "our_grade": "not on the page",
+   "their_grade": "not visible",
+   "their_view": "Pills and vein iron both seemed to help, but most evidence was for iron by vein.",
+   "agree": "partly"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }
