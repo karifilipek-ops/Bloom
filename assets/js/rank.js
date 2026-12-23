@@ -374,7 +374,7 @@
     // height, time
     drawHeight(); if (work) drawFat();
     $("t-h-wrap").hidden = !test.hours;
-    var t = m.time || {}, egs = { one_mile: ["", 8, "30"], run_5k: ["", 28, "00"] }[test.id] || [];
+    var t = m.time || {}, egs = { one_mile: ["", 8, "00"], run_5k: ["", 28, "00"] }[test.id] || [];
     ["h", "m", "s"].forEach(function (k, i) { $("t-" + k).value = t[k] || ""; $("t-" + k).placeholder = egs[i] === "" ? "0" : egs[i]; });
     if (test.kind === "time") $("time-l").textContent = test.label;
     drawHow();
