@@ -221,10 +221,10 @@
   },
   {
    "claim": "Bloating",
-   "our_grade": "F",
+   "our_grade": "C",
    "their_grade": "not visible",
-   "their_view": "Says fermentation can cause gas and bloating, mostly mild. No sign it treats this as strong harm.",
-   "agree": "partly"
+   "their_view": "Says fermentation can cause gas and bloating, mostly mild. That fits our row: gas rises with the dose.",
+   "agree": "yes"
   },
   {
    "claim": "IBS Symptoms",
@@ -242,10 +242,10 @@
   },
   {
    "claim": "Blood Glucose",
-   "our_grade": "B",
+   "our_grade": "C",
    "their_grade": "B",
-   "their_view": "B for blood glucose, read from a search summary of the inulin page; which people it covers was not visible. Suggests 10 to 15 g for 4 to 6 weeks. This matches our B, not my C.",
-   "agree": "yes"
+   "their_view": "B for blood glucose, read from a search summary of the inulin page. Which people it covers was not visible. Suggests 10 to 15 g for 4 to 6 weeks. We grade it one step lower because only 5 of the 14 trials found a drop on their own.",
+   "agree": "partly"
   },
   {
    "claim": "LDL Cholesterol",
@@ -288,5 +288,147 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Bloating is now mixed, low consistency, C (was F). It opens with 'This isn't a debloating supplement', then the 10 g and 5 g line. Azpiroz 2017 (8 g inulin, 36 people, read in full) is counted as no difference, so the tally is 29: 12 worse, 4 split, 11 no difference, 2 better. Gas is first in side_effects and the old unsure note is updated.",
+   "evidence_pmids": [
+    "27680592",
+    "20497775",
+    "36041173",
+    "30109908"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Wang 2019's own table confirms it: fasting glucose fell in 5 of 14 trials, didn't change in 8 and wasn't reported in 1. 4 of the 5 were in Iran and women only. Consistency is low and the grade is C (was B). The 2021, 2022 and 2024 reviews were opened and added to counter_evidence, including the lower HbA1c in the 2022 one.",
+   "evidence_pmids": [
+    "31805963",
+    "33842424",
+    "36501168",
+    "39408238",
+    "38134725",
+    "39800313"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The 2009 Vietnam outbreak (19 children; 16 of the 17 studied had drunk milk with GOS) is in the row, and it says the exact cause wasn't identified. 'All had other allergies or asthma' is limited to the 11 case-report patients. Still Caution, 0 studies.",
+   "evidence_pmids": [
+    "22315953",
+    "23102546"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The FODMAP line is in the IBS row and in talk_to_clinician_first. The GOS rate (35 of 100) sits beside the fructan rate in real_life. GOS is only suggested to people without IBS, and the GOS form says it can set off IBS.",
+   "evidence_pmids": [
+    "38401741",
+    "38729390"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Wilson 2020 is counted as GOS plus a low-FODMAP diet against placebo plus the same diet: 16 of 24 and 11 of 22 got relief, no clear difference, so 'none'. The placebo-plus-diet figure is from the same team's 2023 report of the trial. IBS count is now 11.",
+   "evidence_pmids": [
+    "32433273",
+    "37313992"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Meksawan 2016 was randomized, double-blind and placebo-controlled, so it counts: 8 of 15 trials beat placebo. The reason now separates inulin and FOS (no clear gain) from GOS (unsettled). The 2025 guideline was read in full and is cited.",
+   "evidence_pmids": [
+    "25292404",
+    "41081513",
+    "35816465"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The row opens with 'This grade is for one helpful type, Bifidobacterium. Variety didn't change.' Grade stays B. One matching sentence was added to the Gut Bacteria row on Probiotics and on Greens Powder.",
+   "evidence_pmids": [
+    "35833477",
+    "29757343"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "partly",
+   "what": "The brand name, the 9 g figure, cassava and the company-supplied study are gone. No range is given, because no source for one could be opened (the university page was blocked). The page tells people to read the grams of fiber on the can and compare them with trial doses.",
+   "evidence_pmids": [
+    "27492975"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now reads 'Averaged over 36 trials, the loss was about 2 lb (1 kg)'.",
+   "evidence_pmids": [
+    "38309832"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "The overview opens with 'Prebiotics are food for your gut bacteria, and probiotics are the live bacteria.' Links between pages aren't something the data file can hold.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Now reads 'from a review of 64 studies'.",
+   "evidence_pmids": [
+    "29757343"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The correction was opened. It fixes a wrong citation in Table 2 and says the results aren't affected, so the note is closed.",
+   "evidence_pmids": [
+    "40414749"
+   ]
+  },
+  {
+   "id": "Bloating",
+   "action": "fixed",
+   "what": "F to C. See F1.",
+   "evidence_pmids": [
+    "27680592"
+   ]
+  },
+  {
+   "id": "IBS Symptoms",
+   "action": "fixed",
+   "what": "Stays C, which the reviewer accepted. The count moves from 10 to 11.",
+   "evidence_pmids": [
+    "32433273"
+   ]
+  },
+  {
+   "id": "Gut Bacteria",
+   "action": "disputed",
+   "what": "Stays B, not A. Trials vary, and one review couldn't confirm the rise in people with gut disorders. The reviewer called B defensible and the lead ruled B.",
+   "evidence_pmids": [
+    "35833477"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "fixed",
+   "what": "B to C. See F2.",
+   "evidence_pmids": [
+    "31805963"
+   ]
+  }
+ ]
 }

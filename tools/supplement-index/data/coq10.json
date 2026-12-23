@@ -3,7 +3,7 @@
  "name": "CoQ10",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Most healthy people can skip it: it won't make you fitter, and it hasn't clearly given healthy people more energy. It's worth a talk with your doctor if you get migraines or have heart failure. For statin muscle pain, the trials disagree and the most careful one found nothing.",
  "rows": [
   {
@@ -39,7 +39,7 @@
     {
      "pmid": "25375075",
      "who": "Skarlovnik 2014",
-     "result": "split"
+     "result": "benefit"
     },
     {
      "pmid": "25545331",
@@ -67,7 +67,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "3 of 9 trials beat the comparison group, 1 was split and 5 didn't. The only trial that first checked the statin was really causing the pain found nothing.",
+   "grade_reason": "4 of 9 trials beat the comparison group and 5 didn't. In the best-checked one, people didn't know whether they had the statin or a dummy pill when their pain was tested. CoQ10 did nothing there.",
    "safety_label": null,
    "effect_number": "Newest review, 7 trials, 389 people: 0.96 points less pain on a 0 to 10 scale (95% CI 0.03 to 1.88). Dropping any one of four of those trials makes the result unclear. Four trials that required statin symptoms: 0.94 points less (95% CI 2.65 less to 0.79 more), not clear. A 2018 review found 1.46 to 1.60 points less; a 2020 review found 0.42 less (95% CI 1.47 less to 0.62 more), not clear.",
    "real_life": "At best, about 1 point less pain on a 0 to 10 scale. In the most careful trial, no difference.",
@@ -79,6 +79,10 @@
     {
      "group": "Staying on the statin",
      "finding": "CoQ10 didn't help more people stay on their statin."
+    },
+    {
+     "group": "Who supplied the pills",
+     "finding": "At least five of these trials used pills from companies that make or sell CoQ10 products. That covers three that helped and two that didn't."
     },
     {
      "group": "People with fibromyalgia",
@@ -186,7 +190,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two reviews are positive. Qu 2018 pooled 12 trials and found clear relief, and Kovacic 2025 found about 1 point. Derosa 2019, Tóth 2017 and Fedacko 2013 each beat the comparison group. The best-controlled trials (Taylor, Bookstaver, Young) did not find relief.",
+   "counter_evidence": "Two reviews are positive. Qu 2018 pooled 12 trials and found clear relief, and Kovacic 2025 found about 1 point. Derosa 2019, Tóth 2017, Skarlovnik 2014 and Fedacko 2013 each beat the comparison group. Skarlovnik also took people off their statin and put them back on it first, though not blind. The best-controlled trials (Taylor, Bookstaver, Young) did not find relief.",
    "counter_sources": [
     {
      "pmid": "30371340",
@@ -208,9 +212,21 @@
      "year": 2019,
      "journal": "Drug design, development and therapy",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "The VAS score was lower after 3 months of CoQ10 supplementation, while no variation was recorded with the placebo.",
-     "funding_or_coi": null
+     "funding_or_coi": "Tested Q-Factor, a branded liquid CoQ10 from Giellepi. We saw no funding statement."
+    },
+    {
+     "pmid": "25375075",
+     "doi": "10.12659/MSM.890777",
+     "title": "Coenzyme Q10 supplementation decreases statin-related mild-to-moderate muscle symptoms: a randomized clinical study.",
+     "first_author": "Skarlovnik A",
+     "year": 2014,
+     "journal": "Medical science monitor : international medical journal of experimental and clinical research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Symptoms repeated after re-challenge or switching.",
+     "funding_or_coi": "The pills came from MGC Company, Japan."
     },
     {
      "pmid": "28541926",
@@ -222,7 +238,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "The intensity of statin adverse effects were significantly reduced in the group with the addition of CoQ10.",
-     "funding_or_coi": null
+     "funding_or_coi": "The CoQ10 was a Pharma Nord product."
     },
     {
      "pmid": "23458201",
@@ -234,159 +250,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "supplementation of statin-treated patients with CoQ10 resulted in a decrease in the symptoms of SAM, both in absolute numbers and intensity",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
-   "id": "heart-failure",
-   "claim": "Heart Failure",
-   "type": "benefit",
-   "applies_to": "People with heart failure",
-   "effect": "moderate",
-   "direction": "improves",
-   "studies": 32,
-   "studies_basis": "Xu 2024 pooled randomized trials of CoQ10 added to normal heart failure care. Its abstract says 33 trials and its text and tables list 32, so we use 32. Only 11 of them counted deaths and 3 counted hospital stays.",
-   "participants": 3763,
-   "consistency": "moderate",
-   "quality": "serious_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "The results look good, but nearly all the proof on deaths leans on one trial of 420 people, run with a CoQ10 seller's capsules. Many of the rest were small, and only 6 of 32 explained how they randomized people.",
-   "safety_label": null,
-   "effect_number": "Q-SYMBIO, 420 people, 2 years: deaths 10% vs 18%, about 100 vs 180 per 1,000; major heart events 15% vs 26% (HR 0.50, 95% CI 0.32 to 0.80). Morisco 1993, 641 people, 1 year: 73 vs 118 people hospitalized, about 229 vs 366 per 1,000. Pooled deaths: RR 0.64 (95% CI 0.48 to 0.85; 11 trials) in Xu 2024, but RR 0.68 (95% CI 0.45 to 1.03), not clear, in a UK government-funded review.",
-   "real_life": "In the main trial, about 100 of every 1,000 people on CoQ10 died over 2 years, against 180 on placebo. That needs to be repeated before anyone can lean on it.",
-   "groups": [
-    {
-     "group": "Q-SYMBIO, the big one",
-     "finding": "420 people took 300 mg a day or placebo for 2 years, on top of their usual care. Nothing changed in the first months, but deaths and hospital stays were lower by the end. With 420 people, luck could still play a part. The capsules came from Pharma Nord, which sells CoQ10."
-    },
-    {
-     "group": "Smaller careful trials",
-     "finding": "Two trials of 55 and 30 people found no change in how well the heart pumped. The larger one also found no gain in fitness."
-    },
-    {
-     "group": "The stiff-heart type",
-     "finding": "For heart failure where the heart still pumps a normal share of blood, there isn't enough research to say."
-    },
-    {
-     "group": "What's coming",
-     "finding": "A Danish trial of about 4,000 people and a Dutch one of about 1,100 are testing CoQ10 with selenium. Pharma Nord is a partner in both. Results are due from 2028."
-    }
-   ],
-   "dose": "100 mg, three times a day",
-   "duration": "2 years in the main trial. It didn't show in the first months",
-   "plain_english": "This is the most serious research CoQ10 has. In people with heart failure who added it to their normal medicine, fewer died or ended up in the hospital. The proof on deaths rests mostly on one trial, though, and Cochrane says it isn't convincing yet. It's an add-on to talk over with your heart doctor, never a replacement for your medicine.",
-   "sources": [
-    {
-     "pmid": "25282031",
-     "doi": "10.1016/j.jchf.2014.06.008",
-     "title": "The effect of coenzyme Q10 on morbidity and mortality in chronic heart failure: results from Q-SYMBIO: a randomized double-blind trial.",
-     "first_author": "Mortensen SA",
-     "year": 2014,
-     "journal": "JACC. Heart failure",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Long-term CoQ10 treatment of patients with chronic HF is safe, improves symptoms, and reduces major adverse cardiovascular events.",
-     "funding_or_coi": "The capsules came from Pharma Nord, which sells CoQ10. We did not see a full funding statement."
-    },
-    {
-     "pmid": "30835327",
-     "doi": "10.5603/CJ.a2019.0022",
-     "title": "Effect of coenzyme Q10 in Europeans with chronic heart failure: A sub-group analysis of the Q-SYMBIO randomized double-blind trial.",
-     "first_author": "Mortensen AL",
-     "year": 2019,
-     "journal": "Cardiology journal",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "The therapeutic efficacy of CoQ10 demonstrated in the Q-SYMBIO study was confirmed in the European sub-population",
-     "funding_or_coi": "The capsules were Ubiquinone from Pharma Nord, which sells CoQ10."
-    },
-    {
-     "pmid": "8241697",
-     "doi": "10.1007/BF00226854",
-     "title": "Effect of coenzyme Q10 therapy in patients with congestive heart failure: a long-term multicenter randomized study.",
-     "first_author": "Morisco C",
-     "year": 1993,
-     "journal": "The Clinical investigator",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "the addition of coenzyme Q10 to conventional therapy significantly reduces hospitalization for worsening of heart failure",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "39462324",
-     "doi": "10.1186/s12872-024-04232-z",
-     "title": "Efficacy and safety of coenzyme Q10 in heart failure: a meta-analysis of randomized controlled trials.",
-     "first_author": "Xu J",
-     "year": 2024,
-     "journal": "BMC cardiovascular disorders",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "coenzyme Q10 reduces all-cause mortality, hospitalization for heart failure",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "35608922",
-     "doi": "10.1002/14651858.CD008684.pub3",
-     "title": "Coenzyme Q10 for heart failure.",
-     "first_author": "Al Saadi T",
-     "year": 2021,
-     "journal": "The Cochrane database of systematic reviews",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "There is currently no convincing evidence to support or refute the use of coenzyme Q10 for heart failure.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "42869600",
-     "doi": "10.1136/bmjopen-2025-116033",
-     "title": "Effectiveness and safety of coenzyme Q10 in people with heart failure with preserved ejection fraction (HFpEF): a systematic review and meta-analysis.",
-     "first_author": "Rahman E",
-     "year": 2026,
-     "journal": "BMJ open",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Current evidence is insufficient to determine whether CoQ10 improves outcomes in HFpEF.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Cochrane (11 trials) rated the death and hospital results moderate quality, but the death result came from a single trial, and it called the overall case not convincing. Claxton 2022, paid for by the UK's public health research body, found the drop in deaths not clear and asked for a new independent trial. Two careful early trials found no change in heart function.",
-   "counter_sources": [
-    {
-     "pmid": "35076012",
-     "doi": "10.3310/KVOU6959",
-     "title": "Coenzyme Q10 to manage chronic heart failure with a reduced ejection fraction: a systematic review and economic evaluation.",
-     "first_author": "Claxton L",
-     "year": 2022,
-     "journal": "Health technology assessment (Winchester, England)",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "A new independent, well-designed clinical trial of coenzyme Q10 in a typical UK heart failure with a reduced ejection fraction population may be warranted.",
-     "funding_or_coi": "Funded by the UK National Institute for Health Research."
-    },
-    {
-     "pmid": "10766682",
-     "doi": "10.7326/0003-4819-132-8-200004180-00006",
-     "title": "The effect of coenzyme Q10 in patients with congestive heart failure.",
-     "first_author": "Khatta M",
-     "year": 2000,
-     "journal": "Annals of internal medicine",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Coenzyme Q10 does not affect ejection fraction, peak oxygen consumption, or exercise duration in patients with congestive heart failure receiving standard medical therapy.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "10334422",
-     "doi": "10.1016/s0735-1097(99)00064-9",
-     "title": "Lack of effect of coenzyme Q on left ventricular function in patients with congestive heart failure.",
-     "first_author": "Watson PS",
-     "year": 1999,
-     "journal": "Journal of the American College of Cardiology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "failed to improve resting left ventricular systolic function or quality of life despite an increase in plasma levels of coenzyme Q",
      "funding_or_coi": null
     }
    ]
@@ -550,7 +413,7 @@
     },
     {
      "group": "Children and teens",
-     "finding": "120 took 100 mg a day or placebo. Both groups got better, and there was no difference at the end."
+     "finding": "120 took 100 mg a day or placebo. Both groups got better, and there was no difference at the end, but only 50 were left by then."
     },
     {
      "group": "How bad the headaches feel",
@@ -559,7 +422,7 @@
    ],
    "dose": "300 to 400 mg a day for adults, split through the day",
    "duration": "About 3 months before you judge it",
-   "plain_english": "If you get migraines, this is one of the better reasons to try CoQ10. Small trials in adults found one or two fewer attacks a month at 300 to 400 mg a day. It didn't beat placebo in kids and teens. It's a slow preventer, not something that stops an attack, so ask your doctor how it fits with what you already take.",
+   "plain_english": "If you get migraines, this is one of the better reasons to try CoQ10. Small trials in adults found one or two fewer attacks a month at 300 to 400 mg a day. It didn't beat placebo in kids and teens, though more than half were gone by the end of that trial. It's a slow preventer, not something that stops an attack, so ask your doctor how it fits with what you already take.",
    "sources": [
     {
      "pmid": "33402403",
@@ -610,7 +473,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Slater 2011, the biggest single trial, found no difference in children and teens. Zeng 2019 found no clear drop in attacks a month. A 2026 comparison of supplements found riboflavin (vitamin B2) had the steadier evidence for fewer attacks.",
+   "counter_evidence": "Slater 2011, the biggest single trial, found no difference in children and teens, but only 50 of the 120 were still in it at the end. Zeng 2019 found no clear drop in attacks a month. A 2026 comparison of supplements found riboflavin (vitamin B2) had the steadier evidence for fewer attacks.",
    "counter_sources": [
     {
      "pmid": "21586650",
@@ -671,11 +534,11 @@
    "groups": [
     {
      "group": "Healthy people",
-     "finding": "Three trials together showed no clear benefit. Kaneka, which makes CoQ10, paid for two of them."
+     "finding": "Three trials together showed no clear benefit. Kaneka, which makes CoQ10, paid for two of them. A 2025 review of exercise trials saw a hint of less tiredness in healthy adults, but rated the proof weak."
     },
     {
      "group": "People with an illness",
-     "finding": "On average they felt less tired, with the best results in fibromyalgia."
+     "finding": "On average they felt less tired. The biggest effects came from a few tiny trials."
     },
     {
      "group": "Breast cancer treatment",
@@ -725,6 +588,18 @@
      "read": "abstract",
      "finding_quote": "CoQ10 has better therapeutic effects in statin-related fatigue and fibromyalgia patients compared with the other disease related fatigue",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41457257",
+     "doi": "10.1017/S0007114525106211",
+     "title": "Coenzyme Q10 supplementation increases blood concentrations but shows limited and inconsistent effects on exercise performance: a systematic review and meta-analysis.",
+     "first_author": "Deng H",
+     "year": 2025,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Evidence for reduced subjective fatigue was suggestive and became more consistent after outlier exclusion.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "Peel 2015 found no benefit in polio survivors, and the largest trial in the pool, in women on chemo, found none either.",
@@ -759,8 +634,8 @@
    "grade_override": null,
    "grade_reason": "Seven trials in trained people, pooled, showed no gain in fitness. A wider review saw a small benefit that faded once extreme results were removed.",
    "safety_label": null,
-   "effect_number": "VO2max: SMD 0.03 (95% CI -0.32 to 0.39), 7 trials, meaning no change. 54 active men, 300 mg of ubiquinol for 6 weeks: no difference in time to exhaustion.",
-   "real_life": "No faster runs, no longer rides.",
+   "effect_number": "VO2max: SMD 0.03 (95% CI -0.32 to 0.39), 7 trials, meaning no change. 54 active men, 300 mg of ubiquinol for 6 weeks: no difference in time to exhaustion. 100 German athletes, 300 mg of ubiquinol for 6 weeks: cycling power at a set lactate level up 0.08 W/kg more than placebo (p < 0.03), just missing the cut-off in percent terms.",
+   "real_life": "No clear gain in fitness or in how long you last.",
    "groups": [
     {
      "group": "Trained people",
@@ -769,6 +644,10 @@
     {
      "group": "Active men on ubiquinol",
      "finding": "54 men took 300 mg a day or placebo for 6 weeks. Their blood levels went up. How long they could keep going didn't."
+    },
+    {
+     "group": "Top athletes on ubiquinol",
+     "finding": "100 German athletes took 300 mg a day or placebo for 6 weeks. Cycling power rose about 2.5 points more on ubiquinol, a small gain that wasn't clear in percent terms. A ubiquinol maker and a capsule maker paid for it."
     },
     {
      "group": "Adults over 40",
@@ -828,7 +707,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Deng 2025 pooled trials in healthy adults and found a small endurance benefit at first. It became borderline once outliers were removed, and the certainty was rated very low to low.",
+   "counter_evidence": "Deng 2025 pooled trials in healthy adults and found a small endurance benefit at first. It became borderline once outliers were removed, while gains in trained people only became consistent after that. The certainty was rated very low to low. Alf 2013 found a small gain in cycling power in 100 athletes, and a ubiquinol maker helped pay for it. Two smaller trials, in 15 trained people (Bloomer 2012) and 41 people (Cooke 2008), found no clear gain.",
    "counter_sources": [
     {
      "pmid": "41457257",
@@ -841,6 +720,42 @@
      "read": "abstract",
      "finding_quote": "aerobic endurance was significant in primary analyses but became borderline after outlier exclusion",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "23627788",
+     "doi": "10.1186/1550-2783-10-24",
+     "title": "Ubiquinol supplementation enhances peak power production in trained athletes: a double-blind, placebo controlled study.",
+     "first_author": "Alf D",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "slightly missed the significance level using percentage values",
+     "funding_or_coi": "Funded by Kaneka, which makes ubiquinol, and Capsugel, which makes capsules."
+    },
+    {
+     "pmid": "22966414",
+     "doi": "10.1155/2012/465020",
+     "title": "Impact of oral ubiquinol on blood oxidative stress and exercise performance.",
+     "first_author": "Bloomer RJ",
+     "year": 2012,
+     "journal": "Oxidative medicine and cellular longevity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not improve exercise performance (with the exception of selected individuals)",
+     "funding_or_coi": "Tested Kaneka's own ubiquinol."
+    },
+    {
+     "pmid": "18318910",
+     "doi": "10.1186/1550-2783-5-8",
+     "title": "Effects of acute and 14-day coenzyme Q10 supplementation on exercise performance in both trained and untrained individuals.",
+     "first_author": "Cooke M",
+     "year": 2008,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A trend for increased time to exhaustion was observed following 2 weeks of CoQ10 supplementation",
+     "funding_or_coi": null
     }
    ]
   },
@@ -851,9 +766,9 @@
    "applies_to": "A blood marker, not how you feel",
    "effect": "mixed",
    "direction": "improves",
-   "studies": 7,
+   "studies": 8,
    "studies_min": true,
-   "studies_basis": "Counted by hand: 7 placebo-controlled trials of CoQ10 on its own where we could read the result on muscle damage in the blood after exercise. The reviews pool more (up to 28 trials for all their outcomes) but their abstracts don't say how many measured this, so 7 is a floor. Left out: two mixes (with vitamin E and with royal jelly).",
+   "studies_basis": "Counted by hand: 8 placebo-controlled trials of CoQ10 on its own where we could read the result on muscle damage in the blood after exercise. The reviews pool more (up to 28 trials for all their outcomes) but their abstracts don't say how many measured this, so 8 is a floor. Two more papers on the same 100 firefighters (Diaz-Castro 2020 and Sarmiento 2016) report the same trial, so we count it once. Left out: two mixes (with vitamin E and with royal jelly).",
    "counted_trials": [
     {
      "pmid": "18284711",
@@ -886,17 +801,22 @@
      "result": "benefit"
     },
     {
+     "pmid": "37371923",
+     "who": "Moreno-Fernandez 2023",
+     "result": "benefit"
+    },
+    {
      "pmid": "42514298",
      "who": "Alsinani 2026",
      "result": "benefit"
     }
    ],
-   "participants": 164,
+   "participants": 264,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Reviews that pool the trials disagree. 3 of the 7 trials we could read helped, and 4 found no difference.",
+   "grade_reason": "Reviews that pool the trials disagree. 4 of the 8 trials we could read helped, and 4 found no difference. The biggest one that helped used capsules from a company that makes ubiquinol.",
    "safety_label": null,
    "effect_number": "Creatine kinase, a muscle enzyme that leaks into blood: 51 IU/L lower (95% CI 27 to 75) in a 2024 review and 72 IU/L lower (95% CI 19 to 124) in a 2025 review, rated low to very low quality. A 2026 review in athletes found no clear effect.",
    "real_life": "You wouldn't feel this one. It shows up on a blood test the day after a hard session, if at all.",
@@ -906,13 +826,17 @@
      "finding": "18 kendo athletes on 300 mg a day had lower markers on day 3 of a tough training camp. In another camp, 600 mg a day of ubiquinol made no difference."
     },
     {
+     "group": "Firefighters",
+     "finding": "100 fit men took 200 mg of ubiquinol or placebo for 2 weeks. Their markers were lower on ubiquinol after a second hard session. The capsules came from Kaneka, which makes it."
+    },
+    {
      "group": "People who don't train",
      "finding": "21 men took 200 mg a day for 4 weeks before a hard leg workout. Their markers rose just as much as on placebo."
     }
    ],
    "dose": "200 to 600 mg a day",
    "duration": "1 to 4 weeks",
-   "plain_english": "Hard workouts leak muscle proteins into your blood. Some small trials saw less of that with CoQ10, and others saw no change at all. Even when the number drops, that hasn't turned into better performance.",
+   "plain_english": "Hard workouts leak muscle proteins into your blood. Some small trials saw less of that with CoQ10, and others saw no change at all. A lower number doesn't clearly mean a better workout. One trial that used a ubiquinol maker's capsules also saw a bit more lifting, but it isn't settled.",
    "sources": [
     {
      "pmid": "38479900",
@@ -973,6 +897,18 @@
      "read": "abstract",
      "finding_quote": "CoQ10 may be preferred when the goal is reducing oxidative stress, muscle damage, and catabolic load",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "37371923",
+     "doi": "10.3390/antiox12061193",
+     "title": "Ubiquinol Short-Term Supplementation Prior to Strenuous Exercise Improves Physical Performance and Diminishes Muscle Damage.",
+     "first_author": "Moreno-Fernandez J",
+     "year": 2023,
+     "journal": "Antioxidants (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "With regard to CK-MM, a significant decrease (p < 0.05) was found in the UG compared to PG in T5.",
+     "funding_or_coi": "The ubiquinol and placebo capsules came from Kaneka, which makes ubiquinol."
     }
    ],
    "counter_evidence": "Lu 2026 found no clear effect on creatine kinase in athletes. Okudan 2018, Kizaki 2015, Östman 2012 and Armanfar 2015 each found no difference from placebo.",
@@ -1044,10 +980,10 @@
    "claim": "Sperm Quality",
    "type": "benefit",
    "applies_to": "Men with fertility problems",
-   "effect": "small",
+   "effect": "mixed",
    "direction": "improves",
-   "studies": 3,
-   "studies_basis": "Counted by hand: 3 placebo-controlled trials of CoQ10 on its own with a readable result. Two larger trials by one author (Safarinejad 2009, 212 men, and 2012, 228 men) are left out because the Journal of Urology attached expressions of concern to both in 2023 (doi 10.1097/JU.0000000000003110 and 10.1097/JU.0000000000003143). Also left out: trials against a multivitamin, selenium or another active pill, mixes, and Cheng 2018, whose abstract doesn't say how CoQ10 alone did against the control.",
+   "studies": 4,
+   "studies_basis": "Counted by hand: 4 placebo-controlled trials of CoQ10 on its own with a readable result. Two larger trials by one author (Safarinejad 2009, 212 men, and 2012, 228 men) are left out because the Journal of Urology attached expressions of concern to both in 2023 (doi 10.1097/JU.0000000000003110 and 10.1097/JU.0000000000003143). Also left out: trials against a multivitamin, selenium or another active pill, mixes, and Cheng 2018, whose abstract doesn't say how CoQ10 alone did against the control.",
    "counted_trials": [
     {
      "pmid": "18395716",
@@ -1060,33 +996,38 @@
      "result": "none"
     },
     {
+     "pmid": "36906826",
+     "who": "Gharakhani Bahar 2023",
+     "result": "split"
+    },
+    {
      "pmid": "41509099",
      "who": "Higazy 2026",
      "result": "benefit"
     }
    ],
-   "participants": 195,
+   "participants": 255,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "2 of 3 usable trials found better sperm and 1 found nothing. Two bigger positive trials carry warnings from the journal that published them, so we didn't count them.",
+   "grade_reason": "2 of 4 usable trials found better sperm, 1 found better shape but no change in count or movement, and 1 found nothing. Two bigger positive trials carry warnings from the journal that published them, so we didn't count them.",
    "safety_label": null,
-   "effect_number": "Pooled, CoQ10 alone: sperm concentration +4.9 million/mL (95% CI -2.2 to 12.1) and movement +1.4 points (95% CI -8.5 to 11.4), neither clear. Newest trial, 88 men on 200 mg or placebo for 3 months: 13.4 to 26.9 million/mL on CoQ10, 13.2 to 13.8 on placebo; moving sperm 38% to 46% against 39% to 39%.",
+   "effect_number": "Pooled, CoQ10 alone: sperm concentration +4.9 million/mL (95% CI -2.2 to 12.1) and movement +1.4 points (95% CI -8.5 to 11.4), neither clear. Newest trial, 88 men on 200 mg or placebo for 3 months: 13.4 to 26.9 million/mL on CoQ10, 13.2 to 13.8 on placebo; moving sperm 38% to 46% against 39% to 39%. A 2023 trial of 60 men, 51 at the end, on 100 mg or placebo for 12 weeks: no clear change in count (P = 0.28) or movement (P = 0.33), but normal shape in 100% against 78% (P = 0.01).",
    "real_life": "Possibly a better lab report. More babies has not been shown.",
    "groups": [
     {
      "group": "Did it lead to more babies?",
-     "finding": "Not shown for CoQ10 on its own. A 2013 review found no trial that reported births. The higher pregnancy numbers in a 2026 review come from two trials of mixes built around carnitine, with only 20 to 40 mg of CoQ10."
+     "finding": "Not shown for CoQ10 on its own. A 2013 review found no trial that reported births, and a 2025 review of 50 trials of supplements for men found no effect on pregnancy or birth. The higher pregnancy numbers in a 2026 review come from two trials of mixes built around carnitine, with only 20 to 40 mg of CoQ10."
     },
     {
      "group": "Men with no fertility problem",
      "finding": "These trials were all in men with poor sperm tests, so they say nothing about you if yours is fine."
     }
    ],
-   "dose": "200 mg a day",
+   "dose": "100 to 200 mg a day",
    "duration": "3 to 6 months",
-   "plain_english": "In men with fertility problems, CoQ10 may help sperm count or movement a little. The trials are small and don't agree. Nobody has shown it leads to more babies. If you've been trying for a year, get both of you checked before you buy a bottle.",
+   "plain_english": "In men with fertility problems, CoQ10 might help sperm count or movement a little, or it might not. The trials are small and don't agree. Nobody has shown it leads to more babies. If you've been trying for a year, get both of you checked before you buy a bottle.",
    "sources": [
     {
      "pmid": "40878114",
@@ -1137,7 +1078,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Nadjarzadeh 2011 found no change in count, movement or shape. A Cochrane review of antioxidant pills for men called the evidence inconclusive.",
+   "counter_evidence": "Nadjarzadeh 2011 found no change in count, movement or shape, and Gharakhani Bahar 2023 found none in count or movement. A Cochrane review of antioxidant pills for men called the evidence inconclusive.",
    "counter_sources": [
     {
      "pmid": "21399391",
@@ -1152,6 +1093,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "36906826",
+     "doi": "10.22074/ijfs.2022.544330.1234",
+     "title": "Effect of CoQ10 Supplement on Spermogram Parameters and Sexual Function of Infertile Men Referred to The Infertility Center of Fatemieh Hospital, Hamadan, Iran, 2019: A Randomized Controlled Trial Study.",
+     "first_author": "Gharakhani Bahar T",
+     "year": 2023,
+     "journal": "International journal of fertility & sterility",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "in other sperm parameters and also in some hormones increased after the intervention, this was not statistically significant and therefore the result is not conclusive",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40431450",
+     "doi": "10.3390/nu17101710",
+     "title": "The Effect of Dietary Supplements on Male Infertility in Terms of Pregnancy, Live Birth, and Sperm Parameters: A Systematic Review and Meta-Analysis.",
+     "first_author": "Michaelsen MP",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No effect on pregnancy and live birth was found.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "35506389",
      "doi": "10.1002/14651858.CD007411.pub5",
      "title": "Antioxidants for male subfertility.",
@@ -1161,6 +1126,154 @@
      "type": "systematic review",
      "read": "abstract",
      "finding_quote": "the current evidence is inconclusive based on serious risk of bias due to poor reporting of methods of randomisation",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "fertility",
+   "claim": "Fertility",
+   "type": "benefit",
+   "applies_to": "Women having IVF",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 4,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: 4 trials in women having IVF that compared CoQ10 with placebo, no treatment, or the same folic acid in both groups, and where we could see the pregnancy result. Reviews also pool about 7 Chinese trials (Zou 2017, Liang 2019, Zhang 2019, Jin 2020, Tang 2022, Xia 2023 and Xu 2023), but they don't give each trial's own result in a form we could read, so 4 is a floor. Left out: El Refaeey 2014 (PMID 24813752), which has been retracted, a 21-woman trial that reported eggs but not pregnancies, and trials against another active pill.",
+   "counted_trials": [
+    {
+     "pmid": "24987272",
+     "who": "Bentov 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "",
+     "who": "Caballero 2016 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "29587861",
+     "who": "Xu 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "41800295",
+     "who": "Abdelrahman 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 403,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Reviews that add small trials together found more pregnancies, but most of those trials weren't blinded and described their methods poorly. None of the 4 we could check one by one showed a clear gain.",
+   "safety_label": null,
+   "effect_number": "Review of 6 trials, 1,529 women with low egg reserve, all in China: odds of pregnancy 1.84 times as high (95% CI 1.33 to 2.53). A second review, 6 trials, 666 women: 2.22 times (95% CI 1.57 to 3.14). Single trials, CoQ10 against control: 32% vs 17% pregnant (169 women, P = 0.11); 23% vs 22% (75 women analyzed); 33% vs 27% (27 women). Births: 29% vs 16% (P = 0.08) and 25% vs 27%, neither clear.",
+   "real_life": "Pooled, more women got pregnant after IVF. No trial we could read showed a clear rise in births.",
+   "groups": [
+    {
+     "group": "Births",
+     "finding": "Two of the trials we could read counted births, and neither found a clear difference. The larger one leaned toward CoQ10, but 17 women were dropped from the CoQ10 group and none from the other."
+    },
+    {
+     "group": "Eggs and embryos",
+     "finding": "Some trials got more eggs or better embryos. That's a step along the way, not a pregnancy."
+    },
+    {
+     "group": "Not having IVF",
+     "finding": "These trials don't cover couples trying on their own, or men. For men, see Sperm Quality."
+    }
+   ],
+   "dose": "30 to 1,200 mg a day, depending on the trial",
+   "duration": "1 to 3 months before IVF",
+   "plain_english": "Nobody can say yet whether CoQ10 helps IVF work. Reviews of small trials, mostly from China, found more pregnancies. The trials we could check one by one didn't show a clear gain, and births are still an open question. If you're having IVF, ask your fertility doctor before you add it.",
+   "sources": [
+    {
+     "pmid": "39129455",
+     "doi": "10.1080/07853890.2024.2389469",
+     "title": "Clinical evidence of coenzyme Q10 pretreatment for women with diminished ovarian reserve undergoing IVF/ICSI: a systematic review and meta-analysis.",
+     "first_author": "Lin G",
+     "year": 2024,
+     "journal": "Annals of medicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "this meta-analysis included relatively limited sample sizes with poor descriptions of their methodologies",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39019217",
+     "doi": "10.1016/j.advnut.2024.100273",
+     "title": "Antioxidants and Fertility in Women with Ovarian Aging: A Systematic Review and Meta-Analysis.",
+     "first_author": "Shang Y",
+     "year": 2024,
+     "journal": "Advances in nutrition (Bethesda, Md.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the effect of CoQ10 treatment on the live birth rate is still unclear",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29587861",
+     "doi": "10.1186/s12958-018-0343-0",
+     "title": "Pretreatment with coenzyme Q10 improves ovarian response and embryo quality in low-prognosis young women with decreased ovarian reserve: a randomized controlled trial.",
+     "first_author": "Xu Y",
+     "year": 2018,
+     "journal": "Reproductive biology and endocrinology : RB&E",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "tended to be higher in CoQ10 group but did not achieve statistical significance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41800295",
+     "doi": "10.2147/DDDT.S583321",
+     "title": "Coenzyme Q10 Impact on Ovarian Reserve Measures and the Intra-Cytoplasmic Sperm Injection (ICSI) Outcomes in Women with Poor Ovarian Response: A Randomized Controlled Study.",
+     "first_author": "Abdelrahman MA",
+     "year": 2026,
+     "journal": "Drug design, development and therapy",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The chemical and clinical pregnancy rates and completed cycles were equivalent between the two groups, with insignificant differences.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24987272",
+     "doi": "10.4137/CMRH.S14681",
+     "title": "Coenzyme Q10 Supplementation and Oocyte Aneuploidy in Women Undergoing IVF-ICSI Treatment.",
+     "first_author": "Bentov Y",
+     "year": 2014,
+     "journal": "Clinical medicine insights. Reproductive health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences in outcome were detected between the CoQ10 and placebo groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review of reviews said the evidence isn't good enough to recommend supplements for female infertility. A 2023 comparison of IVF add-ons reported more pregnancies and births with CoQ10, but it had only one CoQ10 trial, Xu 2018, whose own paper found no clear difference.",
+   "counter_sources": [
+    {
+     "pmid": "39796491",
+     "doi": "10.3390/nu17010057",
+     "title": "The Role of Nutrient Supplements in Female Infertility: An Umbrella Review and Hierarchical Evidence Synthesis.",
+     "first_author": "Pandey C",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The available evidence is insufficient to recommend nutrient supplementation to improve female infertility",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37464357",
+     "doi": "10.1186/s12958-023-01119-0",
+     "title": "TEAS, DHEA, CoQ10, and GH for poor ovarian response undergoing IVF-ET: a systematic review and network meta-analysis.",
+     "first_author": "Zhu F",
+     "year": 2023,
+     "journal": "Reproductive biology and endocrinology : RB&E",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "there was a gap in the number of RCTs of the four adjuvant therapies, including GH (8 RCTs), DHEA (5 RCTs), TEAS (2 RCTs) and CoQ10 (1 RCT)",
      "funding_or_coi": null
     }
    ]
@@ -1323,20 +1436,16 @@
    "grade_override": null,
    "grade_reason": "Blood sugar fell in people with diabetes, but 17 of the 20 trials in that review were judged weak, and trials with bad results may be missing.",
    "safety_label": null,
-   "effect_number": "Type 2 diabetes or prediabetes: fasting sugar 18.6 mg/dL lower (95% CI 10.7 to 26.4) and HbA1c 0.44 points lower (95% CI 0.13 to 0.74). Not clear in trials over 12 weeks. A 2022 review: 5.2 mg/dL lower overall, 13.1 lower in diabetes, and 2.1 lower, not clear, in people with high cholesterol or similar.",
+   "effect_number": "Type 2 diabetes or prediabetes: fasting sugar 18.6 mg/dL lower (95% CI 10.7 to 26.4) and HbA1c 0.44 points lower (95% CI 0.13 to 0.74). Not clear in trials over 12 weeks. A 2026 review of 39 trials in people with and without diabetes: 7.3 mg/dL lower (95% CI 4.0 to 10.7), rated very low certainty.",
    "real_life": "For someone with diabetes, maybe 10 to 20 points off a fasting test. For everyone else, nothing you'd see.",
    "groups": [
     {
      "group": "Normal blood sugar",
-     "finding": "No change to expect. In people treated for blood fats instead, the drop was about 2 points and not clear."
-    },
-    {
-     "group": "Higher doses",
-     "finding": "A 2022 review found the drop at under 200 mg a day and none at 300 mg or more, which is odd and a reason for doubt."
+     "finding": "Don't expect a change. A 2026 review that mixed people with and without diabetes found a drop of about 7 points on average, and says it may show up mainly in diabetes."
     },
     {
      "group": "Longer trials",
-     "finding": "Reviews disagree on whether the drop holds up past 12 weeks."
+     "finding": "In trials that ran past 12 weeks, the drop wasn't clear."
     }
    ],
    "dose": "100 to 200 mg a day",
@@ -1354,18 +1463,6 @@
      "read": "full_text",
      "finding_quote": "Overall, 17 trials were judged to have a high overall risk of bias",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "35958521",
-     "doi": "10.1016/j.eclinm.2022.101602",
-     "title": "Effects of coenzyme Q10 supplementation on glycemic control: A GRADE-assessed systematic review and dose-response meta-analysis of randomized controlled trials.",
-     "first_author": "Liang Y",
-     "year": 2022,
-     "journal": "EClinicalMedicine",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "Meta-analysis of data from 44 treatment arms suggested a significant reduction in fasting glucose level following CoQ10 supplementation",
-     "funding_or_coi": "Public research funding from China. The authors report no conflicts."
     },
     {
      "pmid": "41630501",
@@ -1478,148 +1575,6 @@
    ]
   },
   {
-   "id": "blood-flow",
-   "claim": "Blood Flow",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "small",
-   "direction": "improves",
-   "studies": 12,
-   "studies_basis": "Daei 2024 pooled 12 trials with 489 people. The abstract doesn't say how many measured artery widening and how many only measured blood markers.",
-   "participants": 489,
-   "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "Reviews find arteries open a bit wider, but the review's own authors say single trials conflict, and two blood markers of artery health didn't clearly change.",
-   "safety_label": null,
-   "effect_number": "How far an arm artery widens: 1.45 points more (95% CI 0.55 to 2.36). An earlier review of 5 trials with 194 people also found a gain.",
-   "real_life": "A lab measure. It hasn't been shown to give you a better pump or fewer heart attacks.",
-   "groups": [
-    {
-     "group": "Older adults",
-     "finding": "111 people over 60 took 200 mg of ubiquinol or placebo for 90 days, with no difference in heart and blood vessel measures."
-    }
-   ],
-   "dose": "Not given in the summaries we could read",
-   "duration": "About 8 weeks before it showed",
-   "plain_english": "Doctors can measure how well your arteries open when blood rushes in, and CoQ10 seems to help that a little. Don't read it as a gym pump. It's an early sign, and one newer trial in older adults found nothing.",
-   "sources": [
-    {
-     "pmid": "38630421",
-     "doi": "10.1007/s40292-024-00630-8",
-     "title": "Effect of Coenzyme Q10 Supplementation on Vascular Endothelial Function: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
-     "first_author": "Daei S",
-     "year": 2024,
-     "journal": "High blood pressure & cardiovascular prevention : the official journal of the Italian Society of Hypertension",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "CoQ10 supplementation has a positive effect on FMD in a dose-dependent manner.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "22088605",
-     "doi": "10.1016/j.atherosclerosis.2011.10.027",
-     "title": "Effects of coenzyme Q10 on vascular endothelial function in humans: a meta-analysis of randomized controlled trials.",
-     "first_author": "Gao L",
-     "year": 2012,
-     "journal": "Atherosclerosis",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Coenzyme Q10 supplementation is associated with significant improvement in endothelial function.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Daei 2024 notes that single trials have given conflicting results, and Nankivell 2026 found no difference in heart and blood vessel measures.",
-   "counter_sources": [
-    {
-     "pmid": "42510537",
-     "doi": "10.3390/antiox15070806",
-     "title": "Effect of Ubiquinol on Cognitive Function, Blood Pressure, Arterial Stiffness, and Biomarkers of Oxidative Stress and Inflammation in the Elderly: A Randomized Trial.",
-     "first_author": "Nankivell MC",
-     "year": 2026,
-     "journal": "Antioxidants (Basel, Switzerland)",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "ubiquinol supplementation did not facilitate group differences",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
-   "id": "depression-symptoms",
-   "claim": "Depression Symptoms",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Magalhães 2026 pooled 5 trials with 474 people who had another illness, such as bipolar disorder.",
-   "participants": 474,
-   "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "One review found a fair-sized benefit. Another found it on one depression scale and not on the other. All the trials are small.",
-   "safety_label": null,
-   "effect_number": "SMD -0.68 (95% CI -1.02 to -0.33), 5 trials. A second review: better on one scale (-0.97, 95% CI -1.49 to -0.45; 3 trials) and no clear change on another (-0.12, 95% CI -0.68 to 0.43; 3 trials).",
-   "real_life": "It may lift mood in some people who are already ill. We couldn't turn it into points on a depression score.",
-   "groups": [
-    {
-     "group": "Healthy older adults",
-     "finding": "111 people over 60 took 200 mg of ubiquinol or placebo for 90 days. Their mood was no different."
-    },
-    {
-     "group": "Anxiety",
-     "finding": "Two small trials, 101 people, no clear change."
-    }
-   ],
-   "dose": "100 to 200 mg a day",
-   "duration": "6 to 8 weeks",
-   "plain_english": "A handful of small trials suggest CoQ10 may ease low mood in people living with another illness. The two reviews don't fully agree, and nothing shows it lifts mood in healthy people. Don't swap it for treatment, and talk to your doctor before adding it.",
-   "sources": [
-    {
-     "pmid": "41294251",
-     "doi": "10.1097/JCP.0000000000002112",
-     "title": "Effects of Coenzyme Q10 Supplementation on Depressive Symptoms and Fatigue: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
-     "first_author": "Magalhães PLM",
-     "year": 2026,
-     "journal": "Journal of clinical psychopharmacology",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "CoQ10 supplementation may confer moderate improvement in depressive symptoms across diverse populations.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "40833470",
-     "doi": "10.1007/s00228-025-03904-9",
-     "title": "The effect of coenzyme Q10 supplementation on depressive symptoms and anxiety: a systematic review and meta-analysis of randomized controlled trials.",
-     "first_author": "Akwan R",
-     "year": 2025,
-     "journal": "European journal of clinical pharmacology",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "our analysis provided limited evidence that CoQ10 may improve depressive symptoms when administered in low doses",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Akwan 2025 found no clear change on the Beck scale. Nankivell 2026 found no difference in mood in healthy older adults.",
-   "counter_sources": [
-    {
-     "pmid": "42510537",
-     "doi": "10.3390/antiox15070806",
-     "title": "Effect of Ubiquinol on Cognitive Function, Blood Pressure, Arterial Stiffness, and Biomarkers of Oxidative Stress and Inflammation in the Elderly: A Randomized Trial.",
-     "first_author": "Nankivell MC",
-     "year": 2026,
-     "journal": "Antioxidants (Basel, Switzerland)",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "measures of cardiovascular health, or subjective mood at study end",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
    "id": "blood-clots",
    "claim": "Blood Clots",
    "type": "safety",
@@ -1634,7 +1589,7 @@
    "grade": "Caution",
    "grade_override": null,
    "grade_reason": "One 24-person trial found no effect on warfarin. Case reports say CoQ10 made it weaker, and a study of 171 users linked CoQ10 to more bleeding. That's too mixed to call safe.",
-   "safety_label": "May weaken warfarin",
+   "safety_label": "May change how warfarin works",
    "effect_number": "Trial of 100 mg a day for 4 weeks: warfarin dose needed 36.5 mg a week on CoQ10 and 36.0 on placebo, with steady clotting tests. A lab study predicts warfarin could clear 17% to 32% faster. 171 warfarin users: more self-reported bleeding with CoQ10 (OR 3.69, 95% CI 1.88 to 7.24).",
    "real_life": "If warfarin gets weaker, a clot is the danger. If it gets stronger, bleeding is. Only a blood test tells you which way you're going.",
    "groups": [
@@ -1653,7 +1608,7 @@
    ],
    "dose": "Seen at everyday doses, about 100 mg a day",
    "duration": "Within weeks",
-   "plain_english": "If you take warfarin, check with your doctor before touching CoQ10. There are reports of warfarin working less well with it, which can mean a clot. One small, careful trial found no change, so nobody knows how common this is. Starting or stopping CoQ10 without a blood test is the risky part.",
+   "plain_english": "If you take warfarin, check with your doctor before touching CoQ10. There are reports of warfarin working less well with it, which can mean a clot, and one study linked it to more bleeding. One small, careful trial found no change, so nobody knows how common this is. Starting or stopping CoQ10 without a blood test is the risky part.",
    "sources": [
     {
      "pmid": "12772396",
@@ -1710,8 +1665,8 @@
   }
  ],
  "dosing": {
-  "typical": "100 to 200 mg a day covers most trials. The migraine trials in adults used 300 to 400 mg, and the main heart failure trial used 300 mg, both split through the day. More isn't clearly better: for blood pressure, 100 to 200 mg did best in one review.",
-  "timing": "We found no good trial of morning against night. Give it 8 to 12 weeks, since it builds up slowly and short trials often show nothing.",
+  "typical": "100 to 200 mg a day covers most trials. The migraine trials in adults used 300 to 400 mg, split through the day. More isn't clearly better: for blood pressure, 100 to 200 mg did best in one review.",
+  "timing": "We found no good trial of morning against night. Give it 8 to 12 weeks before you judge it. Blood pressure trials of 8 weeks or less showed nothing clear, and the main migraine trial needed about 3 months.",
   "with_food": "Take it with a meal that has some fat in it. CoQ10 doesn't dissolve in water. The direct test of food we found was in rats, but it's free to do.",
   "sources": [
    {
@@ -1727,16 +1682,16 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "25282031",
-    "doi": "10.1016/j.jchf.2014.06.008",
-    "title": "The effect of coenzyme Q10 on morbidity and mortality in chronic heart failure: results from Q-SYMBIO: a randomized double-blind trial.",
-    "first_author": "Mortensen SA",
-    "year": 2014,
-    "journal": "JACC. Heart failure",
-    "type": "RCT",
-    "read": "abstract",
-    "finding_quote": "Long-term CoQ10 treatment of patients with chronic HF is safe, improves symptoms, and reduces major adverse cardiovascular events.",
-    "funding_or_coi": "The capsules came from Pharma Nord, which sells CoQ10. We did not see a full funding statement."
+    "pmid": "40495903",
+    "doi": "10.1016/j.ijcrp.2025.200424",
+    "title": "Effects of coenzyme Q10 administration on blood pressure and heart rate in adults: A systematic review and meta-analysis of randomized controlled trials.",
+    "first_author": "Karimi M",
+    "year": 2025,
+    "journal": "International journal of cardiology. Cardiovascular risk and prevention",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "longer interventions (>8 weeks) resulted in greater systolic BP reductions",
+    "funding_or_coi": null
    },
    {
     "pmid": "15728298",
@@ -1767,7 +1722,7 @@
  "forms": [
   {
    "form": "Ubiquinone",
-   "what_we_know": "The standard, cheaper form, and our pick. It's what the main heart failure trial used. Your body turns it into ubiquinol by itself.",
+   "what_we_know": "The standard form, and our pick. It's what the main heart failure trial used. Your body turns it into ubiquinol by itself.",
    "sources": [
     {
      "pmid": "37971634",
@@ -1797,7 +1752,7 @@
   },
   {
    "form": "Ubiquinol",
-   "what_we_know": "The \"active\" form, usually sold at a higher price. In 12 people it raised blood levels more than ubiquinone did, about 4.3 against 2.5 mcg/mL. In 21 older adults the edge wasn't clear. We found no trial where it gave better health results than plain ubiquinone, so nothing we found backs paying extra.",
+   "what_we_know": "The \"active\" form, which your body makes from ubiquinone. In 12 people it raised blood levels more than ubiquinone did, about 4.3 against 2.5 mcg/mL. In 21 older adults the edge wasn't clear. We found no trial where it gave better health results than plain ubiquinone, so if it costs more, nothing we found backs paying extra. We didn't check prices.",
    "sources": [
     {
      "pmid": "27128225",
@@ -1845,7 +1800,7 @@
   },
   {
    "form": "Water-soluble and liposomal",
-   "what_we_know": "These do get more into your blood: 2.4 times as much for one syrup, and about 23% more for one liposomal powder in a study of that brand's own product. Whether that does anything extra for your health hasn't been tested.",
+   "what_we_know": "These do get more into your blood: 2.4 times as much for one syrup, and about 23% more for one liposomal powder in a study of that brand's own product. We found no test of whether that does anything extra for your health.",
    "sources": [
     {
      "pmid": "32188111",
@@ -1896,7 +1851,7 @@
   "upper_limit": "We found no official limit. Two safety reviews, one written by a CoQ10 maker, put the level with good safety evidence at 1,200 mg a day. That's far more than you'd need.",
   "side_effects": "Few. In a review of 13 trials, 1 of 602 people on it dropped out with stomach trouble. A trial of up to 900 mg a day for 4 weeks in 88 healthy adults, run with a CoQ10 maker's own product, saw nothing worse than colds, stomach aches and soft stools. Cochrane isn't sure whether side effects are slightly more common in people with heart failure.",
   "interactions": "Warfarin is the big one: see Blood Clots above. If you take blood pressure or diabetes medicine, tell your doctor, since CoQ10 may lower both a little. Chemo: in a study of women with breast cancer, taking antioxidant pills, CoQ10 included, before and during treatment went with a possible rise in the cancer coming back. It isn't proof, but ask your cancer team first.",
-  "talk_to_clinician_first": "Ask first if you take warfarin or another blood thinner, have heart failure, or are having chemo. Pregnant? One trial of 235 women at high risk of preeclampsia, a dangerous rise in blood pressure, saw fewer cases on 200 mg a day (14% against 26%), but it hasn't been confirmed, so don't start it on your own. For IVF, one trial found better embryos but no clear rise in births. If you compete in a tested sport, pick a batch-tested brand.",
+  "talk_to_clinician_first": "Ask first if you take warfarin or another blood thinner, have heart failure, or are having chemo. Heart failure: one main trial of 420 people saw fewer deaths over 2 years when CoQ10 was added to normal care, using capsules from a company that sells it. Cochrane, which does strict reviews, isn't convinced yet. It's an add-on only, so never change your heart medicine on your own. Pregnant? One trial of 235 women at high risk of preeclampsia, a dangerous rise in blood pressure, saw fewer cases on 200 mg a day (14% against 26%), but it hasn't been confirmed, so don't start it on your own. Having IVF? See Fertility above. If you compete in a tested sport, pick a batch-tested brand.",
   "sources": [
    {
     "pmid": "16814438",
@@ -2007,16 +1962,16 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "29587861",
-    "doi": "10.1186/s12958-018-0343-0",
-    "title": "Pretreatment with coenzyme Q10 improves ovarian response and embryo quality in low-prognosis young women with decreased ovarian reserve: a randomized controlled trial.",
-    "first_author": "Xu Y",
-    "year": 2018,
-    "journal": "Reproductive biology and endocrinology : RB&E",
+    "pmid": "25282031",
+    "doi": "10.1016/j.jchf.2014.06.008",
+    "title": "The effect of coenzyme Q10 on morbidity and mortality in chronic heart failure: results from Q-SYMBIO: a randomized double-blind trial.",
+    "first_author": "Mortensen SA",
+    "year": 2014,
+    "journal": "JACC. Heart failure",
     "type": "RCT",
     "read": "abstract",
-    "finding_quote": "tended to be higher in CoQ10 group but did not achieve statistical significance",
-    "funding_or_coi": null
+    "finding_quote": "Long-term CoQ10 treatment of patients with chronic HF is safe, improves symptoms, and reduces major adverse cardiovascular events.",
+    "funding_or_coi": "The capsules came from Pharma Nord, which sells CoQ10. We did not see a full funding statement."
    }
   ]
  },
@@ -2052,8 +2007,8 @@
    ]
   },
   {
-   "claim": "Ubiquinol is worth the extra money",
-   "reality": "Not shown. It can raise blood levels more, but the main heart trial used plain ubiquinone, and trials of ubiquinol for statin pain, exercise and older adults found no benefit.",
+   "claim": "Ubiquinol works better than ubiquinone",
+   "reality": "Not shown. It can raise blood levels more, but we found no trial where that meant better health. For exercise, two 100-person trials found small gains, one paid for by a ubiquinol maker and one using its capsules. Smaller ones, with 15 and 54 people, found none. Ubiquinol also didn't help statin pain.",
    "sources": [
     {
      "pmid": "37971634",
@@ -2080,6 +2035,42 @@
      "funding_or_coi": "Capsules came from Tishcon, a supplement maker."
     },
     {
+     "pmid": "23627788",
+     "doi": "10.1186/1550-2783-10-24",
+     "title": "Ubiquinol supplementation enhances peak power production in trained athletes: a double-blind, placebo controlled study.",
+     "first_author": "Alf D",
+     "year": 2013,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "slightly missed the significance level using percentage values",
+     "funding_or_coi": "Funded by Kaneka, which makes ubiquinol, and Capsugel, which makes capsules."
+    },
+    {
+     "pmid": "37371923",
+     "doi": "10.3390/antiox12061193",
+     "title": "Ubiquinol Short-Term Supplementation Prior to Strenuous Exercise Improves Physical Performance and Diminishes Muscle Damage.",
+     "first_author": "Moreno-Fernandez J",
+     "year": 2023,
+     "journal": "Antioxidants (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "With regard to CK-MM, a significant decrease (p < 0.05) was found in the UG compared to PG in T5.",
+     "funding_or_coi": "The ubiquinol and placebo capsules came from Kaneka, which makes ubiquinol."
+    },
+    {
+     "pmid": "22966414",
+     "doi": "10.1155/2012/465020",
+     "title": "Impact of oral ubiquinol on blood oxidative stress and exercise performance.",
+     "first_author": "Bloomer RJ",
+     "year": 2012,
+     "journal": "Oxidative medicine and cellular longevity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not improve exercise performance (with the exception of selected individuals)",
+     "funding_or_coi": "Tested Kaneka's own ubiquinol."
+    },
+    {
      "pmid": "42249931",
      "doi": "10.1007/s00421-026-06275-w",
      "title": "Effect of six weeks ubiquinol supplementation on mitochondrial respiratory function and exercise capacity in healthy males.",
@@ -2089,18 +2080,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "did not alter mitochondrial leak proteins, TLim or V̇O2 kinetics during severe-intensity exercise in healthy, active males",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "42510537",
-     "doi": "10.3390/antiox15070806",
-     "title": "Effect of Ubiquinol on Cognitive Function, Blood Pressure, Arterial Stiffness, and Biomarkers of Oxidative Stress and Inflammation in the Elderly: A Randomized Trial.",
-     "first_author": "Nankivell MC",
-     "year": 2026,
-     "journal": "Antioxidants (Basel, Switzerland)",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "ubiquinol supplementation did not facilitate group differences",
      "funding_or_coi": null
     }
    ]
@@ -2137,7 +2116,7 @@
   },
   {
    "claim": "It gives you energy for the gym",
-   "reality": "Your cells use it to make energy, but healthy bodies already make their own. In trained people, extra CoQ10 raised blood levels and didn't improve fitness.",
+   "reality": "Your cells use it to make energy, but healthy bodies already make their own. In trained people, extra CoQ10 didn't clearly improve fitness.",
    "sources": [
     {
      "pmid": "42798689",
@@ -2149,6 +2128,36 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Current evidence does not support a robust overall ergogenic or physiological benefit of CoQ10 supplementation in athletes.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It gives you a better gym pump",
+   "reality": "Not shown. A lab test finds arteries open slightly wider on CoQ10, but that isn't a pump you'd see or feel. In 111 older adults, a newer trial found no difference in heart and blood vessel measures.",
+   "sources": [
+    {
+     "pmid": "38630421",
+     "doi": "10.1007/s40292-024-00630-8",
+     "title": "Effect of Coenzyme Q10 Supplementation on Vascular Endothelial Function: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Daei S",
+     "year": 2024,
+     "journal": "High blood pressure & cardiovascular prevention : the official journal of the Italian Society of Hypertension",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CoQ10 supplementation has a positive effect on FMD in a dose-dependent manner.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42510537",
+     "doi": "10.3390/antiox15070806",
+     "title": "Effect of Ubiquinol on Cognitive Function, Blood Pressure, Arterial Stiffness, and Biomarkers of Oxidative Stress and Inflammation in the Elderly: A Randomized Trial.",
+     "first_author": "Nankivell MC",
+     "year": 2026,
+     "journal": "Antioxidants (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ubiquinol supplementation did not facilitate group differences",
      "funding_or_coi": null
     }
    ]
@@ -2175,16 +2184,20 @@
  "proposed_claims": [],
  "unsure": [
   "Scite check pending: the daily Scite limit ran out. DOIs were checked in OpenAlex and against PubMed notices instead, which may miss a correction.",
+  "Heart failure has no row (medical use in serious illness, lead's ruling). It is covered in talk_to_clinician_first. The hospital result of Q-SYMBIO isn't firm: P = 0.033 in the 2014 abstract, but 8% vs 14%, P = 0.067, in the European paper, so we only mention deaths.",
   "Q-SYMBIO: we confirmed the capsules were Pharma Nord's from the open European subgroup paper. The main paper's funding statement is behind a paywall, so cash funding is not confirmed either way.",
-  "Heart Failure: Xu 2024 says 33 trials in its abstract and 32 in its text and tables. We use 32.",
   "Blood Pressure: Karimi 2025 counts the Q-SYMBIO European subgroup as a separate trial from Q-SYMBIO. We assumed both sit in the 43 trials for the top number and removed one. The people total is our own sum from its table.",
   "Sperm Quality: Safarinejad 2009 (PMID 19447425) and 2012 (PMID 22704112) carry expressions of concern (PMIDs 36626312 and 36626336), so neither is counted or cited. The abstract of Balercia 2009 doesn't print the comparison with placebo; we took the authors' conclusion.",
   "Sperm Quality: Bakri 2026 says 9 trials in the abstract and lists 8 in its table.",
-  "Muscle Pain: the abstract of Caso 2007 gives only within-group results (pain down 40% on CoQ10, up 9% on vitamin E). If the full paper shows a clear gap between groups, it moves from none to benefit and the tally becomes 4 of 9. The grade would not change.",
+  "Muscle Pain: the abstract of Caso 2007 gives only within-group results (pain down 40% on CoQ10, up 9% on vitamin E). If the full paper shows a clear gap between groups, it moves from none to benefit and the tally becomes 5 of 9. The grade would not change.",
   "Muscle Pain: Dohlmann 2022 reports no effect, but Kovacic 2025 calculates a small clear benefit (0.5 points) from its data. We went with the trial's own conclusion.",
   "Migraines: Dahri 2019 (45 women) and Dahri 2023 (84 women) may be one project or two. Counting both would make 4 trials, still a C.",
-  "Endurance, Muscle Damage and Blood Flow lean on abstracts, because the full reviews were not open. Counts may be low.",
-  "No price source was opened. \"Usually sold at a higher price\" for ubiquinol is common knowledge, not a cited fact.",
+  "Endurance and Muscle Damage lean on abstracts, because the full reviews were not open. Counts may be low.",
+  "Prices weren't checked. The page says so.",
+  "Blood Glucose: we dropped the numbers from Liang 2022 (PMID 35958521). It pools a trial that was later retracted (Gholnari 2018, PMID 29111905) and one under an expression of concern (Samimi 2017, PMID 27911471). The main review, Rezagholizadeh 2026, lists neither.",
+  "Fertility: the separate results of 7 Chinese trials were not readable, only their pooled result. If any of them showed a clear gain alone, the tally changes but the grade stays C.",
+  "Fertility: not counted, because we could only read the abstract. Kuai 2026 (doi 10.23977/medbm.2026.040120, 240 women) reports 81% pregnant on one branded ubiquinol against 18% untreated, which is hard to believe, and gives no test for that gap. Dawoud 2024 (doi 10.7196/sajog.2024.v30i1.1595, 168 women) names no pregnancy result. Chandra 2026 (doi 10.33545/gynae.2026.v10.i4u.2681) was published with its results section left as a placeholder.",
+  "Fertility: Caballero 2016 is a conference abstract, and its result (odds ratio 1.24, 95% CI 0.34 to 4.45) comes from Shang 2024.",
   "Preeclampsia (1 trial, 235 women) is covered under safety and has no row. Add one if the lead wants it: D, too little research."
  ],
  "search_log": [
@@ -2444,9 +2457,24 @@
    "results": "0 found"
   },
   {
+   "tool": "PubMed",
+   "query": "coenzyme Q10 (IVF OR ICSI OR \"in vitro fertilization\") pregnancy randomized women (poor responder OR ovarian reserve OR DHEA)",
+   "results": "6 found"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "coenzyme Q10 pretreatment diminished ovarian reserve IVF clinical pregnancy randomized trial (semantic)",
+   "results": "50 found"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "辅酶Q10 卵巢储备功能减退 体外受精 妊娠率",
+   "results": "0 found"
+  },
+  {
    "tool": "OpenAlex",
    "query": "resolve_references on every cited DOI and PMID",
-   "results": "86 of 86 matched, none marked retracted"
+   "results": "none of the cited papers marked retracted. Scite still to do"
   }
  ]
 }

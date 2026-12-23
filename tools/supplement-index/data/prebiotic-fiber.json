@@ -3,8 +3,8 @@
  "name": "Prebiotic Fiber",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "It reliably feeds \"good\" gut bacteria, but that doesn't mean you'll feel any different. It may help mild constipation, though psyllium has better proof. Gas is the main downside, so start low. If you have IBS, be careful with inulin and FOS. Skip it for weight loss.",
+ "status": "reviewed",
+ "one_liner": "Prebiotics are food for your gut bacteria, and probiotics are the live bacteria. Prebiotics reliably feed one helpful type, but that doesn't mean you'll feel any different. They may help mild constipation, though psyllium has better proof. More than about 10 g a day can make you gassy, and they can make IBS worse. Skip them for weight loss.",
  "rows": [
   {
    "id": "constipation",
@@ -13,14 +13,14 @@
    "applies_to": "People with constipation",
    "effect": "small",
    "direction": "improves",
-   "studies": 14,
-   "studies_basis": "Hand count of 14 controlled trials of inulin, FOS, GOS or guar fiber in people with constipation or few bowel movements. 9 are in adults, 3 in children or babies, and 2 are known only from the Chen 2025 review. Blends with other fibers, trials with no comparison group and trials in people without constipation were left out.",
+   "studies": 15,
+   "studies_basis": "Hand count of 15 controlled trials of inulin, FOS, GOS or guar fiber in people with constipation or few bowel movements. We read 13 ourselves (10 in adults, 3 in children or babies) and know 2 only from the Chen 2025 review. Blends with other fibers, trials with no comparison group and trials in people without constipation were left out.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "7 of 14 trials beat placebo, 6 were split and 1 found nothing. Two good reviews disagree: one sees a clear gain, and the other found no clear gain in how often people go on inulin, FOS or GOS.",
+   "grade_reason": "8 of 15 trials beat placebo, 6 were split and 1 found nothing, but most are small. One review sees a clear gain. A second found no clear gain in how often people go on inulin or FOS, and an unsettled one for GOS. The 2025 British dietitians' guideline sided with the second.",
    "safety_label": null,
    "effect_number": "Chen 2025, constipated people, short-chain prebiotic sugars: SMD 0.99 (95% CI 0.58 to 1.28) for how often people go, which the authors put at about 1 extra a week, low certainty. Van der Schoot 2022: inulin-type fructans and GOS no clear effect; GOS +0.71 a week (0.07 to 1.34) in trials using the same unit. Psyllium in the same review: +3.08 a week (0.61 to 5.54).",
    "real_life": "In a trial of 44 people with constipation, 12 g of inulin a day got them to 4 bowel movements a week, against 3 on placebo.",
@@ -36,6 +36,10 @@
     {
      "group": "Guar fiber (PHGG)",
      "finding": "In 52 care home residents, 5 g a day didn't make them go more often, but they needed fewer laxatives."
+    },
+    {
+     "group": "People on dialysis",
+     "finding": "In a tiny trial of 9 older people, 20 g of FOS a day raised bowel movements to about 10 a week, against 6 on placebo."
     }
    ],
    "dose": "10 to 15 g of inulin a day; GOS 5.5 to 11 g",
@@ -52,6 +56,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "NDO supplementation significantly increased stool frequency overall, with larger effects in constipated individuals (SMD 0.99, 95% CI 0.58-1.28)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25292404",
+     "doi": "10.3747/pdi.2014.00015",
+     "title": "Effects of Fructo-Oligosaccharide Supplementation on Constipation in Elderly Continuous Ambulatory Peritoneal Dialysis Patients.",
+     "first_author": "Meksawan",
+     "year": 2016,
+     "journal": "Perit Dial Int",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fructo-oligosaccharides significantly increased the frequency of defecation (10.5 ± 2.0 vs 6.2 ± 1.4 times per week, p < 0.005)",
      "funding_or_coi": null
     },
     {
@@ -76,10 +92,10 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "significantly increased stool frequency compared to placebo (median 4.0 [IQR 2.5-4.5] versus 3.0 [IQR 2.5-4.0] stools/week, p = 0.038)",
-     "funding_or_coi": "Tested Orafti Inulin; the summary doesn't say who paid."
+     "funding_or_coi": "Tested a branded chicory inulin; the summary doesn't say who paid."
     }
    ],
-   "counter_evidence": "The larger review of fiber for constipation found no clear effect of inulin, FOS or GOS on how often people go, and a trial of an inulin and guar fiber mix in 60 women did no better than placebo.",
+   "counter_evidence": "The larger review of fiber for constipation found no clear gain from inulin or FOS in how often people go, and its GOS result changed with how it was calculated. The 2025 British Dietetic Association guideline says neither inulin-type fibers nor GOS make people go more often, though some of the same researchers wrote both. An inulin and guar fiber mix in 60 women did no better than placebo.",
    "counter_sources": [
     {
      "pmid": "35816465",
@@ -91,6 +107,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "polydextrose, inulin-type fructans, and galacto-oligosaccharides (GOS) did not impact stool frequency",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41081513",
+     "doi": "10.1111/jhn.70133",
+     "title": "British Dietetic Association Guidelines for the Dietary Management of Chronic Constipation in Adults.",
+     "first_author": "Dimidi",
+     "year": 2025,
+     "journal": "J Hum Nutr Diet",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "However, subgroup analyses of polydextrose, inulin-type fructans, galacto-oligosaccharides, and mixtures of inulin with other fibres had no impact.",
      "funding_or_coi": null
     },
     {
@@ -131,6 +159,11 @@
     {
      "pmid": "38787732",
      "who": "Lee 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25292404",
+     "who": "Meksawan 2016 (people on dialysis)",
      "result": "benefit"
     },
     {
@@ -185,23 +218,23 @@
    "claim": "Bloating",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
-   "direction": "worsens",
-   "studies": 28,
-   "studies_basis": "Hand count of 28 controlled trials in people without IBS that compared gas, bloating or gut discomfort with a comparison product: 16 from the tables of the Mysonhimer 2022 review and 12 we read ourselves. Trials that only compared with the start of the study were left out. IBS trials are in the IBS row.",
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 29,
+   "studies_basis": "Hand count of 29 controlled trials in people not picked for having IBS that compared gas, bloating or gut discomfort with a comparison product: 16 from the tables of the Mysonhimer 2022 review and 13 we read ourselves. Trials that only compared with the start of the study were left out. IBS trials are in the IBS row.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "F",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "12 of 28 trials found more gas or bloating, and 4 more found it at the higher dose or with one of the products. 10 found no difference, and 2 found less, both using GOS. The F means it can make this worse, not that it's dangerous.",
+   "grade_reason": "It depends on the dose and the type. 12 of 29 trials found more gas or gut discomfort, and 11 of those 12 used 10 g a day or more. 4 more found it only at the higher dose or with one product. 11 found no difference, and 2 found less, both using GOS. The C doesn't mean it might ease bloating.",
    "safety_label": null,
    "effect_number": "No pooled number for healthy people. Agave inulin: gut discomfort 1.9 at 5 g and 2.3 at 7.5 g against 0.4 on placebo (0 to 12 scale). In constipation trials, inulin raised gas: SMD 0.79 (95% CI 0.44 to 1.14), while bloating across all fibers didn't change: 0.07 (-0.38 to 0.51).",
-   "real_life": "In a trial of 29 people, gut discomfort averaged about 2 points out of 12 on 5 to 7.5 g of agave inulin a day, against 0.4 on placebo.",
+   "real_life": "In a trial of 26 people, 5 g of oligofructose (a short type of FOS) went down fine. 10 g caused clearly more gut trouble than placebo.",
    "groups": [
     {
      "group": "Inulin",
-     "finding": "Up to 5 g a day usually means mild gas at most. From 7.5 to 20 g, expect mild to moderate gas or bloating. At 22 g or more, people started quitting studies."
+     "finding": "Up to 5 g a day usually means mild gas at most, though 5 g of agave inulin caused slight discomfort in 29 people: about 2 out of 12, against 0.4 on placebo. From 7.5 to 20 g, expect mild to moderate gas or bloating. At 22 g or more, people started quitting studies."
     },
     {
      "group": "FOS",
@@ -209,7 +242,7 @@
     },
     {
      "group": "GOS",
-     "finding": "Up to 20 g a day caused no clear rise in gas. At 2.75 g a day it eased bloating and gas in people who already had them."
+     "finding": "Up to 20 g a day caused no clear rise in gas. One 2-week trial of 2.75 g a day did ease bloating and gas. If you have IBS, read that row first, because GOS can set it off."
     },
     {
      "group": "Guar fiber (PHGG)",
@@ -220,9 +253,9 @@
      "finding": "About 10 g a day from cereal caused no more gas in one tiny trial of 8 people. We found little on bigger amounts."
     }
    ],
-   "dose": "More than about 5 g of inulin or 8 g of FOS a day",
+   "dose": "Gas gets common from about 10 g of inulin or FOS a day",
    "duration": "Often eases after about 2 weeks, but not for everyone",
-   "plain_english": "This is the main downside. Bacteria ferment inulin and FOS into gas, and many people notice it once they pass about 5 to 10 g a day. It's usually mild, and starting low helps you find your limit. GOS is gentler: most trials found no extra gas, and a low dose even helped some people who were already bloated.",
+   "plain_english": "This isn't a debloating supplement. Expect more gas from about 10 g a day of inulin or FOS, and little at about 5 g. In people without IBS, GOS mostly did no different from placebo. If you already feel bloated, don't buy any of these to fix it.",
    "sources": [
     {
      "pmid": "36041173",
@@ -249,20 +282,32 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "9301412",
-     "doi": "10.1079/bjn19970141",
-     "title": "The effect of ingestion of inulin on blood lipids and gastrointestinal symptoms in healthy females.",
-     "first_author": "Pedersen",
-     "year": 1997,
-     "journal": "Br J Nutr",
+     "pmid": "20497775",
+     "doi": "10.1016/j.jada.2010.03.025",
+     "title": "Gastrointestinal tolerance of chicory inulin products.",
+     "first_author": "Bonnema",
+     "year": 2010,
+     "journal": "J Am Diet Assoc",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "in the inulin period there was a significantly (P < 0.05) higher degree of discomfort from flatulence and other gastrointestinal symptoms than in the control period",
+     "finding_quote": "Doses up to 10 g/day of native inulin and up to 5 g/day of oligofructose were well-tolerated in healthy, young adults.",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Low-dose GOS lowered bloating and gas against placebo in 83 people who already had them, and a review found GOS didn't add gut symptoms at up to 20 g a day.",
+   "counter_evidence": "11 trials found no difference, including 8 g of inulin a day in 36 people who already had gut complaints. Low-dose GOS lowered bloating and gas in 83 people who already had them.",
    "counter_sources": [
+    {
+     "pmid": "27680592",
+     "doi": "10.1097/MCG.0000000000000723",
+     "title": "Effect of Chicory-derived Inulin on Abdominal Sensations and Bowel Motor Function.",
+     "first_author": "Azpiroz",
+     "year": 2017,
+     "journal": "J Clin Gastroenterol",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Participants reported moderate gastrointestinal symptoms and normal bowel habits during baseline examination, and these findings remained unchanged in both groups during the intervention.",
+     "funding_or_coi": "One author's address is the BENEO Institute, part of a company that makes chicory fiber."
+    },
     {
      "pmid": "30109908",
      "doi": "10.1111/nmo.13440",
@@ -376,6 +421,11 @@
      "result": "none"
     },
     {
+     "pmid": "27680592",
+     "who": "Azpiroz 2017 (inulin 8 g)",
+     "result": "none"
+    },
+    {
      "pmid": "41228463",
      "who": "Gough 2025 (GOS)",
      "result": "none"
@@ -439,17 +489,17 @@
    "applies_to": "People with IBS",
    "effect": "mixed",
    "direction": "neutral",
-   "studies": 10,
-   "studies_basis": "Hand count of 10 controlled trials in people with IBS. 7 tested a daily supplement and 3 gave fructans or GOS on purpose to see if they set off symptoms. Trials against another active treatment, with no comparison group, or with a diet change only on one side were left out.",
+   "studies": 11,
+   "studies_basis": "Hand count of 11 controlled trials in people with IBS. 8 tested a daily supplement and 3 gave fructans or GOS on purpose to see if they set off symptoms. For Wilson 2020 we compared a low-FODMAP diet plus GOS with the same diet plus placebo, not with the sham diet. Trials against another active treatment or with no comparison group were left out.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "2 of 10 trials found a benefit, 3 found it made symptoms worse, 4 found nothing and 1 was split. When a review counted who got better, prebiotics did no better than placebo.",
+   "grade_reason": "2 of 11 trials found a benefit, 3 found it made symptoms worse, 5 found nothing and 1 was split. When a review counted who got better, prebiotics did no better than placebo.",
    "safety_label": null,
    "effect_number": "Wilson 2019, IBS and similar problems: 54% improved on prebiotics and 63% on placebo (odds ratio 0.62, 95% CI 0.07 to 5.69). Gas: worse with inulin-type fructans, SMD 0.85 (0.23 to 1.47); better at 6 g a day or less, -0.35 (-0.71 to 0.00). Triggers in a blinded test: fructans 56%, GOS 35%, glucose dummy 26%.",
-   "real_life": "In a blinded test of people whose IBS had improved after cutting hard-to-digest carbs (a low-FODMAP diet), fructans brought symptoms back in 56 of 100. Plain glucose, the dummy, did it in 26 of 100.",
+   "real_life": "In a blinded test of people whose IBS had improved on a low-FODMAP diet, fructans (the inulin and FOS family) brought symptoms back in 56 of 100 and GOS in 35 of 100. Plain glucose, the dummy, did it in 26 of 100.",
    "groups": [
     {
      "group": "Inulin and FOS",
@@ -457,7 +507,11 @@
     },
     {
      "group": "GOS",
-     "finding": "3.5 g a day eased gas and bloating in a trial of 44 people. Bigger amounts can still set off symptoms."
+     "finding": "Results clash. It eased gas and bloating in a trial of 44 people, but brought on pain and bloating in a blinded test of 21."
+    },
+    {
+     "group": "On a low-FODMAP diet",
+     "finding": "Adding 1.4 g of GOS a day didn't clearly help. 16 of 24 people felt better, against 11 of 22 on the same diet plus placebo."
     },
     {
      "group": "Guar fiber (PHGG)",
@@ -468,9 +522,9 @@
      "finding": "In 23 children with IBS, fructans raised belly pain to 3.4 episodes a day, against 2.4 on the dummy."
     }
    ],
-   "dose": "GOS 3.5 g or guar fiber 5 to 6 g a day were the gentlest",
-   "duration": "4 to 12 weeks",
-   "plain_english": "Be picky, because the wrong type can make IBS worse. Inulin and FOS are fructans, the same kind of carb that makes onions and wheat a problem for some people with IBS. Low-dose GOS and guar fiber (PHGG) look gentler, but neither is proven. Psyllium is the better-tested fiber for IBS.",
+   "dose": "Varied, from 1.4 g of GOS to 20 g of FOS a day",
+   "duration": "2 to 12 weeks",
+   "plain_english": "Be careful, because this can make IBS worse. Inulin, FOS and GOS are all FODMAPs, so if you're on a low-FODMAP diet, don't add them during the cut-out phase unless your dietitian says so. A few small trials saw some relief, but overall people did no better than on placebo. Psyllium is the better-tested fiber for IBS.",
    "sources": [
     {
      "pmid": "30949662",
@@ -521,7 +575,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "GOS at 3.5 g a day beat placebo in one trial, guar fiber eased bloating in another, and a 2026 review says GOS improved symptoms.",
+   "counter_evidence": "GOS at 3.5 g a day beat placebo in one trial of 44 people, guar fiber eased bloating in another, and a 2026 review says GOS improved symptoms. Against that, GOS set off pain and bloating in a blinded test.",
    "counter_sources": [
     {
      "pmid": "19053980",
@@ -545,6 +599,30 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "PHGG had no effect on other journal reported IBS symptoms or on Severity and Quality of life scores.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38729390",
+     "doi": "10.1016/j.cgh.2024.03.047",
+     "title": "All FODMAPs Aren't Created Equal: Results of a Randomized Reintroduction Trial in Patients With Irritable Bowel Syndrome.",
+     "first_author": "Eswaran",
+     "year": 2025,
+     "journal": "Clin Gastroenterol Hepatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fructans and galacto-oligosaccharides (GOS) both were associated with worsened abdominal pain (P = .007 and P = .04, respectively).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37313992",
+     "doi": "10.1111/apt.17609",
+     "title": "Faecal and urine metabolites, but not gut microbiota, may predict response to low FODMAP diet in irritable bowel syndrome.",
+     "first_author": "Wilson",
+     "year": 2023,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "adequate symptom relief of 30% (7/23) in controls, 50% (11/22) in the LFD group and 67% (16/24) in the LFD/B-GOS group (p = 0.048)",
      "funding_or_coi": null
     }
    ],
@@ -586,6 +664,11 @@
      "result": "none"
     },
     {
+     "pmid": "32433273",
+     "who": "Wilson 2020 (GOS plus diet against placebo plus diet)",
+     "result": "none"
+    },
+    {
      "pmid": "28970147",
      "who": "Chumpitazi 2018 (fructans, children)",
      "result": "worse"
@@ -618,7 +701,7 @@
    "grade_override": null,
    "grade_reason": "50 studies together show a clear rise in one well-known group of bacteria. It isn't an A because the size of the rise varies, and a separate review found no gain in the variety of bacteria.",
    "safety_label": null,
-   "effect_number": "Bifidobacterium: SMD 0.83 (95% CI 0.58 to 1.08), 50 studies, 2,525 people, 3 to 20 g a day. All fibers in healthy adults: 0.64 (0.42 to 0.86), 64 studies. Variety of bacteria (alpha diversity): no difference.",
+   "effect_number": "Bifidobacterium: SMD 0.83 (95% CI 0.58 to 1.08), 50 studies, 2,525 people, 3 to 20 g a day. All fibers in healthy adults: 0.64 (0.42 to 0.86), from a review of 64 studies. Variety of bacteria (alpha diversity): no difference.",
    "real_life": "A stool test would probably show more Bifidobacterium. You may not notice anything different.",
    "groups": [
     {
@@ -636,7 +719,7 @@
    ],
    "dose": "3 to 20 g a day",
    "duration": "1 week or more",
-   "plain_english": "This is what prebiotics do most reliably. They feed Bifidobacterium, a group often called \"good\" bacteria. But that's a lab result, and more of it doesn't mean you'll feel better. They don't add more kinds of bacteria either.",
+   "plain_english": "This grade is for one helpful type, Bifidobacterium. Variety didn't change. Prebiotics feed that type reliably, but it's a lab result, and having more of it doesn't mean you'll feel better.",
    "sources": [
     {
      "pmid": "35833477",
@@ -701,18 +784,18 @@
    "studies": 14,
    "studies_basis": "Wang 2019: 14 randomized trials of inulin-type fibers in people with prediabetes or type 2 diabetes that measured fasting blood sugar.",
    "participants": 563,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "14 trials in people with high blood sugar agree on a drop that's big enough to count. It isn't higher because the drop is modest, and two newer reviews weren't convinced.",
+   "grade_reason": "The average dropped enough to count, but only 5 of the 14 trials found a drop on their own. 4 of those 5 were done in Iran and only included women. Newer reviews mostly see no clear drop.",
    "safety_label": null,
    "effect_number": "Prediabetes or type 2 diabetes: fasting glucose -0.60 mmol/L, about -11 mg/dL (95% CI -13 to -9); HbA1c -0.58 points (-0.83 to -0.32). Not clear in other groups. Prediabetes only, Hosseini 2025, 11 trials: no clear change.",
    "real_life": "A morning blood sugar of 150 might drop to about 139.",
    "groups": [
     {
      "group": "Type 2 diabetes or prediabetes",
-     "finding": "About 11 mg/dL lower in the morning than without it."
+     "finding": "About 11 mg/dL lower in the morning on average. 5 of 14 trials found a drop, 8 found no change and 1 didn't report it."
     },
     {
      "group": "Prediabetes alone",
@@ -725,7 +808,7 @@
    ],
    "dose": "About 10 g of inulin a day",
    "duration": "6 weeks or longer",
-   "plain_english": "If your blood sugar is normal, don't expect a change. If you have type 2 diabetes, inulin may lower it a little, but it doesn't replace your medicine. If you take diabetes medicine, ask your doctor before adding it, because your readings could shift.",
+   "plain_english": "If your blood sugar is normal, don't expect a change, and don't use this in place of diabetes medicine. With type 2 diabetes, inulin may lower your morning blood sugar a little, but most trials didn't find that on their own. If you take diabetes medicine, ask your doctor before adding it, because your readings could shift.",
    "sources": [
     {
      "pmid": "31805963",
@@ -740,7 +823,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2025 review in prediabetes found no clear change, and a 2024 review said the evidence doesn't support prebiotics for managing type 2 diabetes.",
+   "counter_evidence": "Five newer reviews weren't convinced. Two on prediabetes (2021 and 2025) found no clear gain, and one on type 2 diabetes (2022) found no clear drop in fasting sugar, though the 3-month average (HbA1c) did fall. Two from 2024 also found the evidence unclear.",
    "counter_sources": [
     {
      "pmid": "39800313",
@@ -764,6 +847,42 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Existing evidence is uncertain and does not support supplementation with probiotics, prebiotics, and synbiotics for T2D management.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39408238",
+     "doi": "10.3390/nu16193272",
+     "title": "Effectiveness of Prebiotics and Mediterranean and Plant-Based Diet on Gut Microbiota and Glycemic Control in Patients with Prediabetes or Type 2 Diabetes: A Systematic Review and Meta-Analysis.",
+     "first_author": "Dimba",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The prebiotic dietary intervention did not have a statistically significant effect on glycemic control, including fasting blood glucose (FBG) and glycated hemoglobin (HbA1c).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36501168",
+     "doi": "10.3390/nu14235139",
+     "title": "The Effect of Prebiotics and Oral Anti-Diabetic Agents on Gut Microbiome in Patients with Type 2 Diabetes: A Systematic Review and Network Meta-Analysis of Randomised Controlled Trials.",
+     "first_author": "Ojo",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "With respect to fasting blood glucose and BMI, the effects of prebiotics and oral antidiabetic agents did not differ significantly (p > 0.05) from controls.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33842424",
+     "doi": "10.3389/fpubh.2021.645035",
+     "title": "Probiotics, Pre-biotics and Synbiotics in the Treatment of Pre-diabetes: A Systematic Review of Randomized Controlled Trials.",
+     "first_author": "Wang",
+     "year": 2021,
+     "journal": "Front Public Health",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Pre-biotics are failed to show an evident improvement in glycemic control, but their use caused the changes in the composition of gut microbiota.",
      "funding_or_coi": null
     }
    ]
@@ -1058,7 +1177,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "36 trials agree on a loss of about 2 lb (1 kg). That's real but too small to count, and it added nothing in a 12-week diet trial.",
+   "grade_reason": "Averaged over 36 trials, the loss was about 2 lb (1 kg). That's too small to count, and it added nothing in a 12-week diet trial.",
    "safety_label": null,
    "effect_number": "-0.97 kg (95% CI -1.28 to -0.66), 36 trials, 1,672 people, low certainty. A company-funded review got the same average: -0.97 kg (-1.34 to -0.59).",
    "real_life": "About 2 lb (1 kg) more than placebo.",
@@ -1210,13 +1329,13 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "13 people in 4 published reports: 2 reacted to inulin in food and 11 to GOS in milk formula. No trial was built to measure allergy. Reports to drug agencies are mostly about injected inulin and a related drug, so they aren't counted.",
+   "studies_basis": "No trial was built to measure allergy. The case reports we cite cover 13 people: 2 reacted to inulin in food and 11 to GOS in milk formula. A 2009 outbreak in Vietnam adds 19 children. Reports to drug agencies are mostly about injected inulin and a related drug, so they aren't counted.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "No trial set out to measure this. The warning comes from 13 published cases of severe reactions, 2 to inulin and 11 to GOS. They look rare, but they were serious.",
+   "grade_reason": "No trial set out to measure this. The warning comes from case reports of 13 people, 2 with inulin and 11 with GOS, plus a 2009 outbreak of 19 children in Vietnam linked to milk with added GOS. The exact cause of that outbreak wasn't identified. Reactions look rare, but some were severe.",
    "safety_label": "Rare serious reactions seen",
    "effect_number": null,
    "real_life": "A woman with an artichoke allergy had a severe, whole-body reaction after eating two health foods with added inulin.",
@@ -1227,7 +1346,11 @@
     },
     {
      "group": "GOS",
-     "finding": "The 11 cases all came from milk formula with GOS, and all had other allergies or asthma. Among 487 allergy clinic patients in Singapore, researchers estimated up to 3.5% were allergic to one brand of GOS, Vivinal."
+     "finding": "The 11 people in the case reports reacted to milk formula with GOS, and all had other allergies or asthma. At two allergy clinics in Singapore, up to an estimated 3.5% of patients were allergic to one type of GOS."
+    },
+    {
+     "group": "2009 outbreak in Vietnam",
+     "finding": "19 children got an itchy rash, and some had trouble breathing. 16 of the 17 who were studied had just drunk milk with added GOS. Cases stopped once it was pulled from sale, but tests never found the exact cause."
     },
     {
      "group": "Pregnant or breastfeeding",
@@ -1284,6 +1407,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "We describe a series of pregnant (n = 4) and lactating mothers (n = 2) who developed anaphylactic reactions after consumption of maternal milk formula containing GOS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22315953",
+     "doi": "10.1089/fpd.2011.1059",
+     "title": "Acute allergic reactions in Vietnamese children after drinking a new milk product.",
+     "first_author": "Vo",
+     "year": 2012,
+     "journal": "Foodborne Pathog Dis",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "19 cases fulfilled the case definition, and 16 of the 17 cases included in the study had consumed milk supplemented with galacto-oligosaccharides (GOS) shortly before the onset of illness.",
      "funding_or_coi": null
     }
    ],
@@ -1343,7 +1478,7 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "significantly increased stool frequency compared to placebo (median 4.0 [IQR 2.5-4.5] versus 3.0 [IQR 2.5-4.0] stools/week, p = 0.038)",
-    "funding_or_coi": "Tested Orafti Inulin; the summary doesn't say who paid."
+    "funding_or_coi": "Tested a branded chicory inulin; the summary doesn't say who paid."
    },
    {
     "pmid": "26855665",
@@ -1386,7 +1521,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "significantly increased stool frequency compared to placebo (median 4.0 [IQR 2.5-4.5] versus 3.0 [IQR 2.5-4.0] stools/week, p = 0.038)",
-     "funding_or_coi": "Tested Orafti Inulin; the summary doesn't say who paid."
+     "funding_or_coi": "Tested a branded chicory inulin; the summary doesn't say who paid."
     }
    ]
   },
@@ -1422,20 +1557,8 @@
   },
   {
    "form": "GOS",
-   "what_we_know": "Usually made from milk sugar (lactose). It's the gentlest on gas, and about 3 g a day eased gas and bloating in two trials. Large amounts can still trigger IBS. Skip it if you've ever reacted to formula with GOS in it.",
+   "what_we_know": "Usually made from milk sugar (lactose). In people without IBS it's the gentlest on gas: up to 20 g a day caused no clear rise. It's still a FODMAP and can set off IBS. Skip it if you've ever reacted to formula with GOS in it.",
    "sources": [
-    {
-     "pmid": "30109908",
-     "doi": "10.1111/nmo.13440",
-     "title": "Effect of a prebiotic galactooligosaccharide mixture (B-GOS®) on gastrointestinal symptoms in adults selected from a general population who suffer with bloating, abdominal pain, or flatulence.",
-     "first_author": "Vulevic",
-     "year": 2018,
-     "journal": "Neurogastroenterol Motil",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "resulted in significantly (P < 0.001) lower scores for bloating, flatulence, and abdominal pain both from baseline and placebo at the end of first week",
-     "funding_or_coi": "Three of the four authors worked for Clasado, which makes the GOS tested."
-    },
     {
      "pmid": "36041173",
      "doi": "10.1093/advances/nmac094",
@@ -1446,6 +1569,18 @@
      "type": "systematic review",
      "read": "full_text",
      "finding_quote": "Undesirable tolerance effects were also unchanged in the studies. Therefore, up to 20 g/d GOS appears to be well tolerated",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38729390",
+     "doi": "10.1016/j.cgh.2024.03.047",
+     "title": "All FODMAPs Aren't Created Equal: Results of a Randomized Reintroduction Trial in Patients With Irritable Bowel Syndrome.",
+     "first_author": "Eswaran",
+     "year": 2025,
+     "journal": "Clin Gastroenterol Hepatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fructans and galacto-oligosaccharides (GOS) both were associated with worsened abdominal pain (P = .007 and P = .04, respectively).",
      "funding_or_coi": null
     }
    ]
@@ -1536,32 +1671,8 @@
   },
   {
    "form": "Prebiotic sodas",
-   "what_we_know": "Fiber per can varies, so read the label. OLIPOP has 9 g a can, according to a lab study that used the company's own fibers. That's enough to give some people gas, but less than the 12 g of inulin a day used in several constipation trials. It also mixes inulin with cassava fiber, so inulin results may not carry over.",
+   "what_we_know": "Read the grams of fiber on the can, then compare. A good constipation trial used 12 g of inulin a day, and gas gets common from about 10 g a day. If the can lists a mix of fibers, results for plain inulin may not carry over.",
    "sources": [
-    {
-     "pmid": null,
-     "doi": "10.26599/jfb.2025.95030415",
-     "title": "Botanicals impact the bifidogenic effect and metabolic outputs of in vitro fiber fermentation by gut-derived microbiota in individual-specific ways",
-     "first_author": "Deemer",
-     "year": 2025,
-     "journal": "J Food Bioact",
-     "type": "other",
-     "read": "full_text",
-     "finding_quote": "We maintained the concentrations of fibers and botanicals equivalent to those found in any complete OLIPOP soda product found at retail - 9 g of dietary fiber per one 355 ml can.",
-     "funding_or_coi": "OLIPOP supplied the fibers."
-    },
-    {
-     "pmid": "43058048",
-     "doi": "10.1111/dom.71538",
-     "title": "Effects of a Prebiotic Functional Soda on Gastrointestinal Symptoms in Adults Receiving GLP-1-Based Therapy for Weight Management: A Randomized Controlled Pilot Trial.",
-     "first_author": "Grant",
-     "year": 2026,
-     "journal": "Diabetes Obes Metab",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "In this open-label, randomized controlled pilot, 80 adults receiving semaglutide or tirzepatide for weight management and experiencing at least one GI symptom were randomized 1:1",
-     "funding_or_coi": "Tested OLIPOP. The summary we read doesn't say who paid."
-    },
     {
      "pmid": "27492975",
      "doi": "10.1080/09637486.2016.1212819",
@@ -1572,7 +1683,19 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "significantly increased stool frequency compared to placebo (median 4.0 [IQR 2.5-4.5] versus 3.0 [IQR 2.5-4.0] stools/week, p = 0.038)",
-     "funding_or_coi": "Tested Orafti Inulin; the summary doesn't say who paid."
+     "funding_or_coi": "Tested a branded chicory inulin; the summary doesn't say who paid."
+    },
+    {
+     "pmid": "36041173",
+     "doi": "10.1093/advances/nmac094",
+     "title": "Gastrointestinal Effects and Tolerance of Nondigestible Carbohydrate Consumption.",
+     "first_author": "Mysonhimer",
+     "year": 2022,
+     "journal": "Adv Nutr",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Low doses of 0.75–5 g/d inulin led to only mild flatulence, medium doses of 7.5–20 g/d led to mild and moderate symptoms, and higher doses (≥22 g/d) resulted in study dropouts.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1628,7 +1751,7 @@
   },
   {
    "claim": "A prebiotic soda a day fixes your gut",
-   "reality": "We found no good proof of that. The one trial we found gave OLIPOP to people on weight loss shots like semaglutide who already had gut symptoms. They improved a bit more than people who kept to their usual drinks, but everyone knew what they were drinking and there was no plain soda to compare it with.",
+   "reality": "We found no good proof of that. The one trial we found gave a prebiotic soda to people on weight loss shots like semaglutide who already had gut symptoms. They improved a bit more than people who kept to their usual drinks, but everyone knew what they were drinking and there was no plain soda to compare it with.",
    "sources": [
     {
      "pmid": "43058048",
@@ -1640,25 +1763,25 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "In this open-label, randomized controlled pilot, 80 adults receiving semaglutide or tirzepatide for weight management and experiencing at least one GI symptom were randomized 1:1",
-     "funding_or_coi": "Tested OLIPOP. The summary we read doesn't say who paid."
+     "funding_or_coi": "Tested one commercial prebiotic soda. The summary we read doesn't say who paid."
     }
    ]
   },
   {
    "claim": "Gas means it's working",
-   "reality": "Gas only means bacteria are breaking down the fiber. You can get the bacteria without it: in a small IBS trial, 3.5 g of GOS a day raised Bifidobacterium while gas and bloating went down. If you're uncomfortable, cut the dose or switch types.",
+   "reality": "Gas only means bacteria are breaking down the fiber. You can feed them without it: in a 4-week trial of 36 people, 8 g of inulin a day raised Bifidobacterium, and gas and bloating stayed the same as on placebo. If you're uncomfortable, take less.",
    "sources": [
     {
-     "pmid": "19053980",
-     "doi": "10.1111/j.1365-2036.2008.03911.x",
-     "title": "Clinical trial: the effects of a trans-galactooligosaccharide prebiotic on faecal microbiota and symptoms in irritable bowel syndrome.",
-     "first_author": "Silk",
-     "year": 2009,
-     "journal": "Aliment Pharmacol Ther",
+     "pmid": "27680592",
+     "doi": "10.1097/MCG.0000000000000723",
+     "title": "Effect of Chicory-derived Inulin on Abdominal Sensations and Bowel Motor Function.",
+     "first_author": "Azpiroz",
+     "year": 2017,
+     "journal": "J Clin Gastroenterol",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "the prebiotic at 3.5 g/d significantly changed stool consistency (P < 0.05), improved flatulence (P < 0.05) bloating (P < 0.05), composite score of symptoms (P < 0.05)",
-     "funding_or_coi": "One author is listed at Clasado, which makes GOS."
+     "read": "full_text",
+     "finding_quote": "Participants reported moderate gastrointestinal symptoms and normal bowel habits during baseline examination, and these findings remained unchanged in both groups during the intervention.",
+     "funding_or_coi": "One author's address is the BENEO Institute, part of a company that makes chicory fiber."
     }
    ]
   },
@@ -1725,9 +1848,9 @@
  ],
  "safety": {
   "upper_limit": "We found no official limit. Gas sets the practical one: about 5 g of inulin or 8 g of FOS a day keeps it mild for most people. People started dropping out of studies at 22 g of inulin a day or more. Don't go to 30 g, where a small study saw raised liver tests in 3 people.",
-  "side_effects": "Gas is the common one, then bloating, rumbling and looser stools. It often settles in about 2 weeks. In one trial of 14 g a day, it hadn't settled after 4 weeks. If it doesn't, lower the dose or try GOS or guar fiber. Severe allergic reactions are rare but real.",
+  "side_effects": "Gas comes first. Expect little at about 5 g a day and more from about 10 g of inulin or FOS. Bloating, rumbling and looser stools can follow. It often settles in about 2 weeks, though in one trial of 14 g a day it hadn't after 4 weeks. If it doesn't, take less. If you don't have IBS, you could also try GOS or guar fiber. Severe allergic reactions are rare but real.",
   "interactions": "We found no proven clash with a medicine, though our search was limited. If you take insulin or diabetes pills, your sugar could run lower than usual, so check it more often at first. In one trial, people on metformin got less out of inulin.",
-  "talk_to_clinician_first": "Anyone with IBS, Crohn's disease or ulcerative colitis. In people with quiet Crohn's or colitis who also had gut symptoms, 12 g of fructans a day brought more pain and bloating, while 6 g of GOS didn't. Ask first if you take diabetes medicine or have reacted to artichoke, chicory or a milk formula. If you're pregnant, one trial of 652 women taking 14 g a day of GOS and FOS found no safety problems, but check with your doctor. See a doctor about constipation with bleeding, strong pain or weight loss.",
+  "talk_to_clinician_first": "Anyone with IBS, Crohn's disease or ulcerative colitis. On a low-FODMAP diet? Inulin, FOS and GOS are all FODMAPs, so don't add them during the cut-out phase unless your dietitian says so. In people with quiet Crohn's or colitis who also had gut symptoms, 12 g of fructans (the inulin and FOS family) a day brought more pain and bloating. Ask first if you take diabetes medicine or have reacted to artichoke, chicory or a milk formula. If you're pregnant, one trial of 652 women taking 14 g a day of GOS and FOS found no safety problems, but check with your doctor. See a doctor about constipation with bleeding, strong pain or weight loss.",
   "sources": [
    {
     "pmid": "36041173",
@@ -1778,6 +1901,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "38401741",
+    "doi": "10.1053/j.gastro.2024.02.008",
+    "title": "Efficacy and Findings of a Blinded Randomized Reintroduction Phase for the Low FODMAP Diet in Irritable Bowel Syndrome.",
+    "first_author": "Van den Houte",
+    "year": 2024,
+    "journal": "Gastroenterology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The most prevalent triggers were fructans (56%) and mannitol (54%), followed by galacto-oligosaccharides, lactose, fructose, sorbitol, and glucose (respectively 35%, 28%, 27%, 23%, and 26%)",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "28525543",
     "doi": "10.1093/ecco-jcc/jjx073",
     "title": "Fermentable Carbohydrates [FODMAPs] Exacerbate Functional Gastrointestinal Symptoms in Patients With Inflammatory Bowel Disease: A Randomised, Double-blind, Placebo-controlled, Cross-over, Re-challenge Trial.",
@@ -1818,14 +1953,13 @@
  "proposed_claims": [],
  "unsure": [
   "Scite check pending: its daily limit was used up on 2026-12-23. All cited DOIs were checked with OpenAlex instead (none flagged retracted), except 10.1590/S0212-16112012000100014 (Linetzky Waitzberg 2012), which OpenAlex doesn't have; its details are from PubMed.",
-  "Bloating is an F because inulin and FOS, the main types sold, cause gas at ordinary doses. An expert could argue for a mixed C, since GOS trials found none or less.",
-  "Gut Bacteria is a B here and a D on probiotics. The yardsticks differ: this row is Bifidobacterium numbers, that one is variety and overall make-up. Prebiotics don't change variety either.",
-  "Blood Glucose leans on Wang 2019. Hosseini 2025 (prediabetes) and Jayedi 2024 (type 2 diabetes) aren't convinced, so a C is arguable.",
+  "Bloating moved from F to C after review. Most of the trials that got worse found gas or general gut discomfort, not bloating itself, so an expert could also argue for a D on bloating alone.",
+  "Gut Bacteria is a B here and a D on Probiotics and Greens Powder. This row is Bifidobacterium numbers, and theirs is variety and overall make-up. All three rows now say so.",
+  "Blood Glucose moved from B to C after review. In Wang 2019's own table, fasting sugar fell in 5 of the 14 pooled trials, didn't change in 8 and wasn't reported in 1. The review's average is still over our 5 mg/dL line.",
   "Chen 2025 gives two figures for constipated people: 0.99 in the abstract and 0.84 in the body. We quote the abstract.",
-  "News reports of a July 2026 conference abstract on 108 US prebiotic sodas give an average of about 5 g of fiber a can, from 2 to 9 g. It isn't peer reviewed and has no DOI, so the page doesn't use it. Add it if it's published.",
+  "We couldn't open a citable source for how much fiber prebiotic sodas hold (a university page was blocked in this session), so the page gives no range. News reports of a July 2026 conference abstract say about 5 g a can, from 2 to 9 g. Add it if it's published.",
   "Slavin 2011 and Causey 2000 look like the same 12 men, so they're counted once in Bloating.",
-  "Reimer 2024 has a published correction (PMID 40414749). We didn't see any change to the weight result, but the correction itself should be read.",
-  "The two trials marked from a review in Constipation, and 16 of those in Bloating, were not opened directly. No PMID was looked up for most of them.",
+  "Trials marked 'from a review' (2 in Constipation, 16 in Bloating) were not opened directly. No PMID was looked up for most of them.",
   "Gay-Crosier 2000 has no PubMed abstract; the opening paragraph was read through Consensus.",
   "Regular guar gum lowers LDL far more than the numbers here, but it isn't the broken-down kind sold as a prebiotic, so it's left out."
  ],
@@ -1906,14 +2040,19 @@
    "results": "15 and 12 results"
   },
   {
+   "tool": "PubMed get_article_metadata / full text",
+   "query": "Papers named in the review: 27680592, 41081513, 39408238, 36501168, 33842424, 22315953, 32433273, 37313992, 25292404, 40414749",
+   "results": "10 opened, 3 in full"
+  },
+  {
    "tool": "Web search",
    "query": "fiber per can in US prebiotic sodas",
    "results": "News reports of a conference abstract only"
   },
   {
    "tool": "OpenAlex resolve_references",
-   "query": "56 DOIs",
-   "results": "55 matched, none flagged retracted"
+   "query": "65 DOIs",
+   "results": "64 matched, none flagged retracted"
   }
  ]
 }

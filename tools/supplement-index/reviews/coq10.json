@@ -295,13 +295,6 @@
    "agree": "partly"
   },
   {
-   "claim": "Heart Failure",
-   "our_grade": "C",
-   "their_grade": "C (for a heart-size measure only)",
-   "their_view": "No grade seen for deaths or hospital stays.",
-   "agree": "cannot tell"
-  },
-  {
    "claim": "Blood Glucose",
    "our_grade": "C",
    "their_grade": "not visible",
@@ -351,20 +344,6 @@
    "agree": "partly"
   },
   {
-   "claim": "Depression Symptoms",
-   "our_grade": "C",
-   "their_grade": "not visible",
-   "their_view": "Moderate, but not the same on every scale.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Blood Flow",
-   "our_grade": "C",
-   "their_grade": "not visible",
-   "their_view": "A study summary says it may improve how arteries widen.",
-   "agree": "partly"
-  },
-  {
    "claim": "Blood Clots",
    "our_grade": "Caution",
    "their_grade": "not visible",
@@ -377,5 +356,170 @@
   "clarity": 9,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Added the 100-firefighter trial once (its two sister papers report the same trial). Now 8 trials: 4 helped, 4 no difference, 264 people. Kaneka's capsules and the unsettled lifting gain are both stated.",
+   "evidence_pmids": [
+    "37371923",
+    "27193497",
+    "32041223"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The ubiquinol myth now says the exercise trials are split: two 100-person trials with maker ties found small gains, and two smaller ones found none. Still not shown to beat ubiquinone.",
+   "evidence_pmids": [
+    "23627788",
+    "37371923",
+    "22966414",
+    "42249931"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Added the 2023 trial of 60 men as split. Now 4 trials, effect mixed, still C. The 2025 review is cited for no effect on pregnancy or birth; that result covers all the supplements it pooled, not CoQ10 alone.",
+   "evidence_pmids": [
+    "36906826",
+    "40431450"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Row removed and taken off the list in claims.json, on the lead's ruling. Three sentences now sit in talk_to_clinician_first. We mention only deaths, because the hospital result isn't firm.",
+   "evidence_pmids": [
+    "25282031",
+    "30835327",
+    "35608922"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Skarlovnik counts as a benefit: both pain scores fell more than on placebo. Tally is now 4 of 9 helped, 5 didn't. Taylor is described as the only blind check, and the company ties for Tóth, Derosa and Skarlovnik are filled in.",
+   "evidence_pmids": [
+    "25375075",
+    "25545331",
+    "31695332",
+    "28541926"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Kept D. Added the German trial, who paid for it, and its near miss in percent terms, plus the note on trained people from Deng 2025. The real-life line was changed as suggested.",
+   "evidence_pmids": [
+    "23627788",
+    "41457257",
+    "22966414",
+    "18318910"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Added the hint of less tiredness in healthy adults from Deng 2025, and changed the group note to say the biggest effects came from a few tiny trials.",
+   "evidence_pmids": [
+    "41457257",
+    "36091835"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Dropped every number from the 2022 review and logged why in unsure. A 2026 review of 39 trials now covers people without diabetes.",
+   "evidence_pmids": [
+    "41630501",
+    "42642774",
+    "38984775",
+    "36852465"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "partly",
+   "what": "Added a Fertility row for women having IVF: 4+ trials, mixed, C, with the retracted trial left out. Disputed part: the 2023 network review isn't separate support for more births. It had one CoQ10 trial, Xu 2018, whose own paper found no clear difference in births.",
+   "evidence_pmids": [
+    "39129455",
+    "39019217",
+    "37464357",
+    "29587861",
+    "41800295",
+    "24987272",
+    "37683569"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Badge is now 'May change how warfarin works', and the main text mentions bleeding too.",
+   "evidence_pmids": [
+    "12772396",
+    "17723077"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The page now says only 50 of the 120 children were left at the end.",
+   "evidence_pmids": [
+    "21586650"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "partly",
+   "what": "Dropped Blood Flow and Depression Symptoms, and folded the gym pump point into a myth. Kept Triglycerides on the lead's ruling, to match other pages. 13 rows now.",
+   "evidence_pmids": [
+    "38630421"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Price claims are gone and the page says we didn't check prices. 'Builds up slowly' was cut; the 8 to 12 weeks advice now rests on the blood pressure and migraine trials.",
+   "evidence_pmids": [
+    "40495903",
+    "15728298"
+   ]
+  },
+  {
+   "id": "Migraines",
+   "action": "disputed",
+   "what": "Stays C, as the reviewer agrees: only 3 trials tested CoQ10 on its own.",
+   "evidence_pmids": [
+    "21586650",
+    "15728298",
+    "29298622"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "disputed",
+   "what": "Stays C: 17 of the 20 trials were at high risk of bias, and the drop wasn't clear past 12 weeks. The reviewer accepts this.",
+   "evidence_pmids": [
+    "42642774"
+   ]
+  },
+  {
+   "id": "Inflammation",
+   "action": "disputed",
+   "what": "Stays C: both pools sit just over our line, their ranges reach well under it, and every trial was in people with a health condition. The reviewer accepts this.",
+   "evidence_pmids": [
+    "42192187",
+    "28179205"
+   ]
+  },
+  {
+   "id": "Blood Flow",
+   "action": "fixed",
+   "what": "Row dropped, so there is no grade to settle (see F12).",
+   "evidence_pmids": []
+  }
+ ]
 }
