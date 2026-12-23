@@ -1,12 +1,12 @@
 {
  "slug": "maca",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "Maca might nudge my sex drive or mood a little, it won't raise testosterone or help my training, and I should be careful with 'male enhancement' pills.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Libido",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 6,
@@ -14,15 +14,15 @@
   },
   {
    "claim": "Erectile Function",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 3,
-   "why_if_different": null
+   "why_if_different": "Two of three trials beat placebo and the pooled result is clearly above zero (+1.13, 0.64 to 1.61), so there is an answer: small. The rubric makes small with under 4 trials a C, and Tribulus gets C on the same number of trials. D is only defensible if the gain is called trivial, which the row doesn't say. See F4."
   },
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
@@ -30,15 +30,15 @@
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
-   "why_if_different": null
+   "why_if_different": "I count Kim 2011 as no benefit, because plain maca did not beat placebo and only a fermented product did. That makes 3 of 5 with nothing, and the only pooled result shows no clear effect, which the rubric calls No effect, D. See F2."
   },
   {
    "claim": "Menopause Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate",
    "my_studies": 5,
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Mood",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 4,
@@ -62,7 +62,7 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
@@ -70,7 +70,7 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
@@ -78,15 +78,15 @@
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Safe",
    "my_effect": "none",
    "my_studies": 6,
-   "why_if_different": null
+   "why_if_different": "I graded healthy adults: 5 trials without metabolic syndrome, none with a rise. The one rise was in people with metabolic syndrome. After reading the full row I accept Unclear is defensible because the results do conflict, but the label should say who it applies to. See F9."
   },
   {
    "claim": "Thyroid Function",
-   "ours": null,
+   "ours": "Likely Safe",
    "mine": "Likely Safe",
    "my_effect": "none",
    "my_studies": 5,
@@ -94,7 +94,7 @@
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "case reports, one small trial signal",
    "my_studies": 1,
@@ -102,7 +102,7 @@
   },
   {
    "claim": "Heavy Metals",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "one case plus soil and root testing",
    "my_studies": 0,
@@ -110,14 +110,273 @@
   },
   {
    "claim": "Blood Test Errors",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "one case report",
    "my_studies": 0,
    "why_if_different": null
   }
  ],
- "findings": [],
- "examine": [],
- "overall": null
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Liver Injury (whole row)",
+   "problem": "The row says two cases have been published and 'both people recovered within 2 to 3 months'. Both parts are wrong. A third case, in Brazil in 2022, ended in acute liver failure and a transplant (Santos, Revista de Medicina da UFC, DOI 10.20513/2447-6595.2022v62n1e62596p1-5; I read the abstract, the full paper is blocked here). And Xiao says of the man that his tests 'did not completely normalize' after three months (last ALT 41). The group note is also off: he turned yellow about 3 days after the drink. Ten days was when he reached hospital, after a week of jaundice.",
+   "fix": "Say three published cases, one needing a transplant. Real life: 'One person needed a liver transplant. The other two got better over 2 to 3 months after stopping, though one still had a slightly high test.' Update the number, the grade reason and the group note. Keep Caution. Open the Brazilian paper before publishing if possible, for the dose and what else was taken.",
+   "evidence_pmids": [
+    "29237937"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Sperm Quality, grade",
+   "problem": "Kim 2011 is counted as split, but plain maca did not beat placebo there. Only a fermented product did, and it is an unpublished company-linked report. The row's own group note says healthy men got no clear gain from plain maca. Counted properly it is 3 of 5 with nothing, and the only pooled result (+2.2, -2.9 to 7.4) shows no clear effect. By the rubric that is No effect, D, not Mixed, C.",
+   "fix": "Change Kim to none, effect to No effect, grade to D, and 'two found nothing' to 'three found nothing'. If Kim stays split, say that it rests on a fermented product.",
+   "evidence_pmids": [
+    "36110519"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Endurance, Muscle Strength and Sperm Quality, dose lines",
+   "problem": "The doses are too low. The handball trial gave one 2,500 mg capsule twice a day, so 5 g, not 2.5 g. The 12-week trial in 20 men gave 2.25 g twice a day, so 4.5 g (seen in the sister paper and the trial registry). Kim's sperm trial used 5 g. The page says 2 to 2.5 g, 2.1 to 2.5 g and 1.75 to 2.8 g.",
+   "fix": "Endurance: 'One dose, or 2 to 5 g a day'. Muscle Strength: '2.1 to 5 g a day'. Sperm Quality: '1.75 to 5 g a day'.",
+   "evidence_pmids": [
+    "38187794",
+    "39781531",
+    "36110519"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Erectile Function, grade",
+   "problem": "Different standard from Tribulus, which gets C / small on 3 trials rated lower for consistency and quality. Maca has 2 of 3 wins and a clear pooled gain but gets 'Too little research'.",
+   "fix": "Pick one rule. Either C / small with the 'most men wouldn't notice' line kept, or D / trivial with that as the stated reason. 'Too little research' doesn't fit a clear pooled result.",
+   "evidence_pmids": [
+    "19260845",
+    "36593713"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Mood, trial count",
+   "problem": "'Three of 4 trials beat placebo' hides that two of the three wins are small trials in women past menopause (43 women) that scored depression, not everyday mood. A man or a younger woman reads this as evidence about them. The same two results are also counted in Menopause Symptoms.",
+   "fix": "Say it in the text: 'Two of the three wins were in women past menopause.' Better, keep those two for Menopause Symptoms and grade Mood on the 175-adult trial and Zenico, with 2 studies.",
+   "evidence_pmids": [
+    "18784609",
+    "24931003",
+    "27548190"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Libido, reason line",
+   "problem": "'2 of 7 trials clearly beat placebo' mixes groups. One of the two is a 14-woman menopause trial that scored sexual problems, not desire. In adults who aren't on antidepressants or past menopause it is 1 clear win and 3 split. The groups box separates them well; the reason line doesn't.",
+   "fix": "Reason: 'In healthy adults, 1 of 4 trials clearly beat placebo and 3 were split. The antidepressant trial found no clear gain, and the two menopause trials disagree.' C still stands.",
+   "evidence_pmids": [
+    "12472620",
+    "18784609",
+    "25954318"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Maker ties not stated",
+   "problem": "Several ties that matter are missing. Shin 2023, the biggest erection result, has two authors at Yuhan Care and a corresponding author at Green Medicine Co.; the file only names the capsule factory. Kang 2023, the only endurance win, has an author at a company called Chanmacist, and funding is blank. Jiannine 2019 used Nutrition 21's own product and counts in three rows, but that is only in the internal notes. Honma's tie is only in a group note.",
+   "fix": "Add these to the funding fields, and give each a short clause in the reason line of Erectile Function, Endurance, Muscle Strength, Libido and Fatigue.",
+   "evidence_pmids": [
+    "36593713",
+    "38187794"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Forms (gelatinized 'best default', raw) and Thyroid Function",
+   "problem": "The claim that raw maca has about 20% more thyroid-slowing compounds comes from a review mostly written by staff of the company that sells a gelatinized maca. The page uses it to recommend gelatinized and doesn't say so.",
+   "fix": "Say 'according to a review by a company that sells gelatinized maca', or find an independent lab source. In Thyroid Function, lead with asking a doctor, not with which powder to buy.",
+   "evidence_pmids": [
+    "38398854"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Blood Pressure, label",
+   "problem": "'Small trials disagree' reads as a worry for everyone. In people without metabolic syndrome, 5 trials found no rise (3 no change, 2 lower). The one rise was in people with metabolic syndrome.",
+   "fix": "Change the label to something like 'Rose in one metabolic syndrome trial', or grade healthy adults and keep the rise in groups. This could also be one line in Dose and safety.",
+   "evidence_pmids": [
+    "18054420",
+    "27548190",
+    "23675006"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Blood Test Errors, row",
+   "problem": "One woman, one old test kit, and the newer kit already read it correctly. It isn't a harm to the body and doesn't earn a Caution row beside liver injury. But the Testosterone row tells readers to get a blood test without this warning.",
+   "fix": "Fold it into Dose and safety and add one line to the Testosterone row: 'Tell the lab you take maca. One older test read falsely high.'",
+   "evidence_pmids": [
+    "22700073"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Endurance, 'about 64 minutes'",
+   "problem": "The number misleads. The first 60 minutes were at a fixed, easier pace, and only the last few minutes were run to exhaustion, so 64 against 64 hides the part being tested. I also couldn't find 63.8 or 64.0 in the abstract, which is all the file says was read. The sister paper from what looks like the same trial says men were matched, not randomly assigned.",
+   "fix": "Say 'After an hour of running, both groups lasted about 4 more minutes at a harder pace', once the source of the number is confirmed. Note the matching in the basis line.",
+   "evidence_pmids": [
+    "39781531"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "Dose and safety, hidden drugs",
+   "problem": "The nitrate warning is right and important but has no source on file. The FDA notice was only seen as a search summary, by them and by me, so it can't be cited yet. The hidden-drug claim itself is backed by an opened abstract and an opened review.",
+   "fix": "Cite PMID 10078541 (sildenafil and nitrates 'may cause excessive reductions in blood pressure') for the nitrate line. PMID 10400408 also covers how fast Viagra works. Leave the FDA notice out until someone opens it.",
+   "evidence_pmids": [
+    "10078541",
+    "10400408",
+    "27645562",
+    "41596907"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Libido, 'In real life'",
+   "problem": "'About 4 in 10 healthy men said they wanted sex more' has no placebo figure beside it, and the file says only the abstract was read, which doesn't give it.",
+   "fix": "Add the placebo figure and where the number came from, or use the 1.6-point gap from the 2010 review.",
+   "evidence_pmids": [
+    "12472620",
+    "20691074"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "Libido, antidepressant group",
+   "problem": "'A few more women got back to normal' is really 2 of 21 against 1 of 21 on the strictest score.",
+   "fix": "Say 'One or two more women'.",
+   "evidence_pmids": [
+    "25954318"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Libido",
+   "our_grade": "C",
+   "their_grade": "C",
+   "their_view": "A moderate increase, not driven by testosterone; calls for more than a handful of studies. One older page line showed B, so the letter may have changed.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Menopause Symptoms",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Small improvement. We stay at C: every clear win comes from one maker-linked group, and many women dropped out.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Testosterone",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No study has shown that it raises testosterone.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Erectile Function",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "May help mild cases, but evidence is limited.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sperm Quality",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Study summary of the 2022 review: no improvement in men with or without infertility. Supports D over our C.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Weak evidence; the cyclist trial did not beat placebo.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Mood",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Human evidence mixed; mainly the menopause trial on depression and anxiety.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "Unclear",
+   "their_grade": "not visible",
+   "their_view": "Notes the small diastolic rise at 0.6 g a day.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Thyroid Function",
+   "our_grade": "Likely Safe",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Mentions one acute case as isolated; urges caution in liver disease. We found three.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Heavy Metals",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing on lead visible; does flag poor product quality and a hidden sildenafil-type drug.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Test Errors",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Also notes maca can falsely raise testosterone tests.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 6,
+  "clarity": 8,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }
