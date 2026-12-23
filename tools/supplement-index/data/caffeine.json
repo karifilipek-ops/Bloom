@@ -3,7 +3,7 @@
  "name": "Caffeine",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "The most reliable performance supplement there is, cheap and well studied, as long as you can live with what it does to your sleep.",
  "rows": [
   {
@@ -621,7 +621,7 @@
    ],
    "dose": "100 to 200 mg; 200 mg or more worked better than less in the pooled trials",
    "duration": "single dose, effects within an hour",
-   "plain_english": "Caffeine does make you more alert, and the effect is biggest when you are tired. In rested people the gain on attention tests is small but reliable. A long-running argument says that for daily drinkers much of the lift is just undoing overnight withdrawal, and one large trial supports that, although the pooled analysis found habitual intake did not change the size of the effect.",
+   "plain_english": "Caffeine does make you more alert, and the effect is biggest when you are tired. In rested people the gain on attention tests is small but reliable. A long-running argument says that for daily drinkers much of the lift is just undoing overnight withdrawal, and a 379 person trial of caffeine withdrawal supports that, although the pooled analysis found habitual intake did not change the size of the effect.",
    "sources": [
     {
      "pmid": "40335666",
@@ -2554,14 +2554,16 @@
   }
  ],
  "unsure": [
-  "Whether Endurance deserves A or B. The pooled time-trial gain of about 2.26% sits right on our noticeable line, and the standardized effect is moderate only at 4 to 6 mg per kg. We graded A on 48 consistent trials plus the moderate dose-specific effect; a reviewer could defend B on the grounds that heterogeneity at that dose was 73%.",
-  "Blood Pressure is graded D on the newest meta-analysis (+1.94 mmHg systolic, trivial by our table), but Noordzij's caffeine-only pooled estimate of +4.16 mmHg would make it a small worsening and therefore F. We took the newer review as the main result and put Noordzij in the row.",
-  "Three rows carry an F (Sleep Quality, Falling Asleep, Anxiety). That is what the rules give for anything that worsens an outcome by more than a trivial amount, and we think it is honest for caffeine, but a page with three red rows and an A may read oddly next to the other supplements.",
-  "The Alertness and Reaction Time rows both take their study count from the same 31-trial attention meta-analysis, for different outcomes within it. If the reviewer dislikes that, the alternative bases are the 7-trial military sleep-loss review for Alertness and the 24-trial athlete review for Reaction Time, which would move Reaction Time to C.",
-  "Insulin Sensitivity is flagged Caution on a large short-term effect with no long-term follow-up and observational data pointing the other way. It could reasonably be Unclear instead.",
-  "We could not check DOIs through Scite: the connector reported its free call limit reached until 2026-12-24. All 55 cited DOIs were instead resolved through OpenAlex, which matched every one exactly and flagged no retractions.",
-  "Muscle Soreness pools a 6-trial count from a 2026 narrative systematic review against a newer three-level meta-analysis that found nothing. A reviewer may prefer D over C.",
-  "Body Fat is graded D rather than C. The 13-trial dose-response meta-analysis is statistically significant, which would support a small effect, but it reports only a slope (22% more weight lost per doubling of intake) with I-squared of 91%, and the implied change is under a kilogram. Protein powder's measured -0.66 kg is graded D on this index, so caffeine gets the same treatment. A reviewer who weighs the significant pooled result more heavily could argue C."
+  "Endurance is now B, not A. Under the written rules the main pooled result is what counts: about 2.2% faster time trials and a standardized 0.28 overall, which is small rather than clearly moderate, even though 48 trials agree. The blind reviewer landed on B too before deciding A was defensible on volume alone. If the lead wants A it needs a grade_override, not a moderate effect label.",
+  "Blood Pressure moved from D to F. We now grade the caffeine-pill estimate (systolic +4.16 mmHg over a week or more at a median 410 mg a day, 7 trials) rather than the newer mixed supplement pool (+1.94 mmHg, 8 trials), because this page is about people taking caffeine on purpose. Both numbers are in the row. On the 1.94 figure it would be a D.",
+  "Sprint Performance stays B, now on the 2026 team-sport review: one-off sprints standardized -0.34 across 17 studies at high certainty, repeated sprints -0.34 across 18. Two older reviews found nothing for repeated sprints, so consistency is moderate. A reviewer who weights those nulls more heavily would grade C.",
+  "Four rows carry an F (Sleep Quality, Falling Asleep, Anxiety, Blood Pressure). That is what the rules give for anything that worsens an outcome by more than a trivial amount. It is honest for caffeine, but a page with four red rows and no A may read oddly next to the other supplements.",
+  "Heart Rate counts 26 trials, from the submaximal exercise review whose heart rate analysis covered 207 participants. Neither that review nor the side-effect review reports how many trials contributed to each specific outcome, so no exact per-outcome count for palpitations exists in the literature we could open.",
+  "Alertness and Reaction Time both count 31. The attention meta-analysis pooled one composite accuracy effect and one composite reaction time effect across the same 31 trials, so this is a per-outcome count, not a review total used twice. Sleep Quality and Falling Asleep both count 22 for the same reason: the sleep lab review pooled every measure from one set of 22 trials and gives no count per measure.",
+  "Muscle Soreness stays C. The six soreness trials split 4 to 2, which is a real disagreement, but the newer pooled perceptual result is flat and very low certainty. On the pooled result alone this would be a D, which is how creatine's unclear soreness result is graded.",
+  "Body Fat is D, not C. The 13-trial dose-response meta-analysis is significant but reports only a slope (28% more fat mass lost per doubling of intake) with I-squared of 94%, and the implied change is under a kilogram. Protein powder's measured -0.66 kg is graded D on this index.",
+  "We dropped the Hydration row. It said the same thing as the first myth, in the same words, from the same single meta-analysis, and the honest finding (about half a cup more urine, nothing during exercise) is advice not to worry rather than a claim anyone buys caffeine for. The myth keeps the evidence where buyers meet the idea.",
+  "We could not check DOIs through Scite: the connector reported its free call limit reached until 2026-12-24. All 60 cited DOIs were instead resolved through OpenAlex, which matched every one exactly and flagged no retractions. Scite check pending."
  ],
  "search_log": [
   {
@@ -2653,6 +2655,26 @@
    "tool": "PubMed search_articles",
    "query": "caffeine overdose arrhythmia case report energy drink adolescents",
    "results": "Found a ventricular fibrillation case report in a teenager who combined kratom with caffeine, a severe intoxication case series with a cardiac arrest at 181 mg/L, and a review of arrhythmia in adolescents using energy drinks"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine[Title] AND (sprint[Title] OR sprint performance[Title]) AND (meta-analysis[Title] OR systematic review[Title])",
+   "results": "Only 2 sprint-specific reviews exist: the 2025 repeated-sprint meta-analysis and Lopes-Silva 2019, which found nothing. Confirms no separate review of one-off sprints"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine AND (single sprint OR 20-m sprint OR sprint time) AND team sport AND meta-analysis",
+   "results": "Found Zhou 2026, a 97-study three-level meta-analysis in team-sport athletes with separate pooled results for sprint time (17 studies), repeated sprint ability (18), muscle strength (14), power (14) and perceived fatigue (36)"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine[Title] AND (heart rate[Title] OR palpitations[Title] OR arrhythmia[Title]) AND (meta-analysis[Title] OR systematic review[Title])",
+   "results": "Found two heart rate variability meta-analyses (Almeida 2024, 7 trials pooled; Porto 2022, 5 trials), both null. No meta-analysis reports a trial count for palpitations specifically"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "The 5 DOIs added while answering the review",
+   "results": "5 of 5 matched exactly, 0 retracted"
   }
  ]
 }
