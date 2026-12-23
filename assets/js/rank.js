@@ -486,7 +486,7 @@
         if (!(value > 0)) throw new T.Problem("value", "Enter your weight.");
         var meters = E.convert(tall, lengthUnit(), "cm") / 100;
         score = T.round(E.convert(value * (1 - fatNow() / 100), weightUnit(), "kg") / (meters * meters), 1); est = true;      // to one decimal, as it is shown
-        if (score < ref.d.valid_range[0] || score > ref.d.valid_range[1]) throw new T.Problem("value", "That gives an FFMI of " + score + ", which is outside what we can rank. Check your weight, height and body fat.");
+        var fits = T.limits(ref, "kg/m2"); if (score < fits[0] || score > fits[1]) throw new T.Problem("value", "That gives an FFMI of " + score + ", which is outside what we can rank. Check your weight, height and body fat.");
       }
     } else score = value;
     if (test.kind === "lift") {
@@ -638,9 +638,9 @@
     el.style.setProperty("--n", Math.max(2, el.value.length));
     if (el !== $("rk-score")) return;
     el.style.setProperty("--len", el.value.length || 1);
-    var room = $("rk-chart").clientWidth - 34, size = 50, num = el.closest(".rk-num");
+    var top = document.querySelector(".rk-top"), num = el.closest(".rk-num"), size = 50, room = $("rk-chart").clientWidth - 34;
     if (room <= 0) return;
-    for (;; size -= 2) { num.style.setProperty("--size", size + "px"); if (size <= 24 || (num.offsetWidth <= room && parseFloat(getComputedStyle(el).fontSize) <= 72)) return; }      // 72: as tall as the field holds, for a phone set to very large text
+    for (;; size -= 2) { top.style.setProperty("--size", size + "px"); if (size <= 24 || (num.offsetWidth + 16 + top.lastElementChild.offsetWidth <= room && parseFloat(getComputedStyle(el).fontSize) <= 72)) return; }      // 72: as tall as the field holds, for a phone set to very large text
   }
   // The line under the chart carries the result, so it is as big as it can be on one line.
   function fitCap() {
@@ -649,15 +649,16 @@
   }
   // The What If line keeps one size while the slider moves and on both Who tabs: the one its longest wording needs.
   var longest = {};
+  function wide(v) { var u = T.suffix(shown.test, shown.unit, v); return T.show(shown.test, v, shown.unit).length + (u ? u.length + 1.05 : 0); }      // 1.05ch: the .42em before the unit
   function thenSize() {
     var s = shown, t = s.test, room = $("rk-then").parentNode.clientWidth, refs = files[t.id].refs, key = [t.id, s.from.sex, s.from.entry.variant, s.score, s.what > s.axis.hi || s.what < s.axis.lo ? s.what : "", s.unit].join();
     if (longest.key !== key) {
-      longest = { key: key, em: 0, show: 1 };       // show: the most characters the What If field needs, so the question around it stands still
+      longest = { key: key, em: 0.4 * T.thenLine(t, s.ref, s.score, s.score, s.unit).length, show: wide(s.score) };       // show: how many characters wide the What If field is at most, so the question around it stands still
       (t.crowd ? [t.crowd, ""] : [""]).forEach(function (among) {
         var ref = among === s.among ? s.ref : T.pickGroup(t, refs, { sex: s.from.sex, variant: s.from.entry.variant, among: among });
         var ax = ref === s.ref ? s.axis : T.axis(t, ref, s.unit, [s.score, s.what]), g = T.limits(ref, s.unit), st = T.stepOf(t, s.unit);
         var lo = Math.max(g[0], ax.lo), hi = Math.min(g[1], ax.hi), by = st * Math.max(1, Math.ceil((hi - lo) / st / 120));
-        for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(t, ref, s.score, T.round(v, 4), s.unit); longest.show = Math.max(longest.show, T.show(t, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * ((c.diff ? c.diff.length + 3 : 0) + c.to.length)); }
+        for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { longest.show = Math.max(longest.show, wide(T.round(v, 4))); longest.em = Math.max(longest.em, 0.4 * T.thenLine(t, ref, s.score, T.round(v, 4), s.unit).length); }
       });
     }
     return Math.max(11, Math.min(20.5, Math.floor((room - 6) / longest.em * 2) / 2));
@@ -668,24 +669,25 @@
     line.style.fontSize = size + "px";
     while (line.offsetWidth > room && size > 11) line.style.fontSize = (size -= 0.5) + "px";
   }
-  // "2:40 faster \u00b7 Faster than 96% of men who run"
-  function drawChange(c) {
-    var line = $("rk-then"), b = document.createElement(c.diff ? "b" : "span");
-    line.textContent = c.diff ? c.diff + " \u00b7 " : ""; b.textContent = c.to; line.appendChild(b);
+  // "Faster than 96% of men who run", for the score the slider is on
+  function drawThen(what) {
+    var s = shown, line = $("rk-then"), b = document.createElement(T.onYou(s.score, what) ? "span" : "b");
+    b.textContent = T.thenLine(s.test, s.ref, s.score, what, s.unit); line.textContent = ""; line.appendChild(b);
   }
-  // The two lines of words on their own, without touching the marks or the slider.
+  function drawBest() { var b = T.best(shown.test, shown.now); $("rk-best-k").textContent = b.word; $("rk-pct").textContent = b.share; $("rk-pct").closest(".rk-best").style.visibility = ""; }
+  // The words on their own, without touching the marks or the slider.
   function lines() {
     var s = shown;
-    $("rk-cap").textContent = T.caption(s.test, s.now); $("rk-cap").classList.remove("is-note"); drawChange(T.change(s.test, s.ref, s.score, s.what, s.unit)); fitCap();
+    drawBest(); $("rk-cap").textContent = T.caption(s.test, s.now); $("rk-cap").classList.remove("is-note"); drawThen(s.what); fitCap();
   }
   function render() {
     stopReveal();
-    var s = shown, t = s.test, change = T.change(t, s.ref, s.score, s.what, s.unit);
+    var s = shown, t = s.test;
     $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated, s.from.entry.variant); $("rk-score-u").textContent = T.besideScore(t, s.unit);
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
-    $("rk-cap").textContent = T.caption(t, s.now); $("rk-cap").classList.remove("is-note");
-    drawChange(change);
-    drawWho(); drawStack(); fit($("rk-score")); fitCap(); $("rk-what").style.setProperty("--most", longest.show); fit($("rk-what"));
+    $("rk-cap").textContent = T.caption(t, s.now); $("rk-cap").classList.remove("is-note"); drawBest();
+    drawThen(s.what);
+    drawWho(); drawStack(); fit($("rk-score")); fitCap(); $("rk-what").parentNode.style.setProperty("--most", longest.show); fit($("rk-what"));
     // slider: runs the same way as the axis, so a faster time is to the right
     var r = $("rk-range"), f = span().at(s.what);
     r.min = 0; r.max = 1; r.value = f;
@@ -695,7 +697,7 @@
   }
   function describe() {            // the slider and the chart, in words
     var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit);
-    $("rk-range").setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.changeText(T.change(t, s.ref, s.score, s.what, s.unit)));
+    $("rk-range").setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.thenSaid(t, s.ref, s.score, s.what, s.unit));
     $("rk-chart").setAttribute("aria-label", "Bell curve of " + T.whom(s.ref) + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + "." + (atHome(s) ? "" : " What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + "."));
   }
   // ---------- the same score by age and by body weight, underneath it all ----------
@@ -735,23 +737,23 @@
   }
   function model(withWhat) {
     var s = shown;
-    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, bright: T.beaten(s.test, s.now), what: withWhat ? s.what : null, home: atHome(s), whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
+    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, bright: T.beaten(s.test, s.now), what: withWhat ? s.what : null, whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
   }
   var chart = $("rk-chart");
   var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
   // The What If follows the finger: only its marker, its label and its line of words change, so nothing else is redrawn.
   // When its number passes YOU its label slides across to the other side. High on the card the word YOU is in the way:
   // there it fades out on one side and in on the other.
-  var slip = { on: false }, whatAt = 0, lean = {}, homeAt = 0;      // homeAt: since when the What If has stood on YOU
+  var slip = { on: false }, whatAt = 0, lean = {};
   function followWhat(v) {         // v: exactly where the slider is, between the steps the words go by
     if (!drawn || !drawn.what || playing || glide.on) return;
     whatAt = v;
-    var was = drawn.what, now = performance.now(), hidden = was.home && now - homeAt > 320;      // it had faded out: it comes back on the side it leaves by
+    var was = drawn.what, now = performance.now();
     // Its label stands on the side the number belongs on: 200 is never written to the right of a 208.
-    var side = atHome(shown) ? was.side : (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1;
-    var w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit), side);
-    w.home = atHome(shown); if (w.home && !was.home) homeAt = now;
-    if (w.side !== was.side && !hidden && !calm.matches) {
+    // On a test with few steps the marker can be clear of YOU while its number is still theirs: then where it stands decides.
+    var x = drawn.at(v), off = x - drawn.you.x, side = !atHome(shown) ? (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1 : Math.abs(off) > 7.6 ? (off > 0 ? 1 : -1) : was.side;
+    var w = Chart.ghost(drawn, x, T.full(shown.test, shown.what, shown.unit), side);
+    if (w.side !== was.side && !calm.matches) {
       var over = Chart.settle({ x: w.x, y: w.y, r: w.r, len: w.len, c: drawn.you.label }, drawn);
       slip = { on: true, by: was.c - w.c, from: now, fade: Math.min(was.box.t, w.box.t, over.box.t) <= 24, side: was.side }; requestAnimationFrame(slide);
     }
@@ -759,11 +761,10 @@
   }
   function atHome(s) { return s.what === s.score; }
   function placeWhat(w) {
-    if (w.home == null) w.home = drawn.what.home;
     var f = Math.min(1, (performance.now() - slip.from) / 220);
     if (slip.on && f < 1 && slip.fade) {
-      var home = w.home, side = w.side;
-      if (f < 0.5) { w = Chart.ghost(drawn, w.x, w.text, slip.side); w.home = home; w.side = side; }
+      var side = w.side;
+      if (f < 0.5) { w = Chart.ghost(drawn, w.x, w.text, slip.side); w.side = side; }
       w.seen *= Math.abs(1 - 2 * f);
     } else if (slip.on && f < 1) { w.c += slip.by * (1 - f * f * (3 - 2 * f)); Chart.settle(w, drawn); }      // starts and stops gently
     else slip.on = false;
@@ -788,8 +789,9 @@
   }
   function paintChart(you, from, part) {
     var w = chart.clientWidth, m; if (!w || !shown) return;
-    m = model(true); if (you != null) m.you = you; at = m.you; if (from) { m.from = from; m.part = part; }
-    slip.on = false; whatAt = shown.what; homeAt = 0;
+    m = model(true); if (you != null) { m.you = you; if (atHome(shown)) m.what = you; }      // a What If nobody has moved goes with YOU
+    at = m.you; if (from) { m.from = from; m.part = part; }
+    slip.on = false; whatAt = shown.what;
     chart.innerHTML = Chart.svg(drawn = Chart.plan(m, w));
     if (playing) showFrame();
   }
@@ -833,10 +835,12 @@
   // Their own result rolls into place, digit by digit. The field holds the real number from the first frame, so its width
   // is reserved and a screen reader only ever finds that. It is see-through while the rolling figures are drawn on top of
   // it (from data-n in rank.css, so they are not text). A colon, a point or the marks in 5'10" stand still.
-  function startRoll() {
-    var f = $("rk-score"), all = document.createElement("span");
-    stopRoll(); all.className = "rk-roll"; all.setAttribute("aria-hidden", "true"); all.style.left = f.offsetLeft + "px"; all.style.top = f.offsetTop + "px";
-    f.value.split("").forEach(function (c, i) {
+  // The percent across from it rolls the same way, on the same clock.
+  function startRoll() { stopRoll(); rollOver($("rk-score"), $("rk-score").value); rollOver($("rk-pct"), $("rk-pct").textContent); }
+  function rollOver(f, text) {
+    var all = document.createElement("span");
+    all.className = "rk-roll"; all.setAttribute("aria-hidden", "true"); all.style.left = f.offsetLeft + "px"; all.style.top = f.offsetTop + "px";
+    text.split("").forEach(function (c, i) {
       var col = document.createElement("span"), digit = /\d/.test(c); col.style.left = i + "ch"; if (digit) col.dataset.to = c;
       ["rk-shadow", "rk-ink"].forEach(function (k) {
         var lay = document.createElement("span"); lay.className = "rk-lay " + k; lay.innerHTML = digit ? "<i></i><i></i>" : "<i></i>";
@@ -847,9 +851,10 @@
     });
     f.parentNode.appendChild(all); f.parentNode.classList.add("rk-rolling");
   }
-  function stopRoll() { var n = $("rk-score").parentNode, all = n.querySelector(".rk-roll"); if (all) { all.remove(); n.classList.remove("rk-rolling"); } }
-  function drawRoll(ms) {
-    var all = $("rk-score").parentNode.querySelector(".rk-roll"), count = all.querySelectorAll("[data-to]").length, i = 0;
+  function stopRoll() { document.querySelectorAll(".rk-roll").forEach(function (all) { all.parentNode.classList.remove("rk-rolling"); all.remove(); }); }
+  function drawRoll(ms) { document.querySelectorAll(".rk-roll").forEach(function (all) { rollTo(all, ms); }); }
+  function rollTo(all, ms) {
+    var count = all.querySelectorAll("[data-to]").length, i = 0;
     [].forEach.call(all.children, function (col) {
       var to = col.dataset.to, at = Chart.roll(ms, +(to || 0), Math.min(i, count - 1), count); if (to) i++;      // the mark after the last digit keeps its pace
       col.style.opacity = at.opacity; col.firstChild.style.opacity = at.shadow;
@@ -911,7 +916,7 @@
     if (v === shown.what) return;
     var old = shown.what, ax = shown.axis;
     shown.what = v; fitAxis(shown); render(); if (shown.axis === ax) glideWhat(old, v);
-    say(T.full(shown.test, v, shown.unit) + ": " + T.changeText(T.change(shown.test, shown.ref, shown.score, v, shown.unit)) + ".");
+    say(T.full(shown.test, v, shown.unit) + ": " + T.thenSaid(shown.test, shown.ref, shown.score, v, shown.unit) + ".");
   }
   // Both number fields: update while typing, tidy up (or go back to the last good value) on leaving.
   function numberField(el, get, set) {
@@ -960,7 +965,7 @@
       var s = shown, text = typed || el.value.trim(), n = T.read(s.test, text, s.unit), g = T.limits(s.ref, s.unit);
       if (!text || !typed && n < g[0]) return;                       // probably still typing
       var msg = n >= g[0] && n <= g[1] ? "Whole numbers only" : "Enter " + T.rangeText(s.test, s.ref, s.unit);
-      if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); $("rk-cap").classList.add("is-note"); fitCap(); }
+      if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); $("rk-cap").classList.add("is-note"); fitCap(); if (!typed) $("rk-pct").closest(".rk-best").style.visibility = "hidden"; }      // no share beside a number that has none
       else { $("rk-then").textContent = msg; fitCap(); }
       say(msg + ".");
     }
@@ -997,8 +1002,8 @@
     range.parentNode.style.setProperty("--p", f.toFixed(4));
     if (v !== s.what) {
       s.what = v; $("rk-what").value = T.show(s.test, v, s.unit); fit($("rk-what")); $("rk-what-u").textContent = T.suffix(s.test, s.unit, v);
-      drawChange(T.change(s.test, s.ref, s.score, v, s.unit)); describe();
-      say(T.full(s.test, v, s.unit) + ": " + T.changeText(T.change(s.test, s.ref, s.score, v, s.unit)) + ".");
+      drawThen(v); describe();
+      say(T.full(s.test, v, s.unit) + ": " + T.thenSaid(s.test, s.ref, s.score, v, s.unit) + ".");
     }
     followWhat(raw);
   });
@@ -1026,9 +1031,10 @@
       s.among ? "" : T.about(s.test),
       "Near the middle, your rank could be off by " + (canFail ? "10 points or more" : "5 to 10 points") + ". Near the top, the share of people ahead of you could be two or three times bigger or smaller."
     ]);
-    part("How to do the test", [s.test.kind === "ffmi" ? "Enter your weight, height and body fat. A body scan is the most accurate way to get your body fat. A scale, calipers or a photo can be several points off." : p.user_instruction, facts([["Doesn\u2019t count", p.invalid_if]])]);
+    part("How to do the test", [s.test.kind === "ffmi" ? "Enter your weight, height and body fat. A body scan is the most accurate way to get your body fat. A scale, calipers or a photo can be several points off." // where the line under the title says the main thing and the note only adds to it, both
+      : (["height", "waist_circumference", "arm_circumference", "plank"].indexOf(s.test.id) >= 0 ? s.test.hint + " " : "") + p.user_instruction, facts([["Doesn\u2019t count", p.invalid_if]])]);
     part("How your rank is worked out", [
-      s.now.worseShare === 0 && s.now.tiedShare > 0 ? "Your percentage is the share of " + them + " who got the same result as you. Nobody got a lower one." : "Your percentage is the share of " + them + " " + side + "." + (s.ref.kind === "count" || s.ref.resolution ? " Anyone who tied with you isn\u2019t counted as beaten." : ""),
+      s.now.worseShare === 0 && s.now.tiedShare > 0 ? "The percentage is the share of " + them + " who got the same result as you. Nobody got a lower one." : "The line under the chart gives the share of " + them + " " + side + (T.best(s.test, s.now).same ? ". The number in the corner is the same share." : ". The number in the corner is the rest: 100 minus that.") + (s.ref.kind === "count" || s.ref.resolution ? " Anyone who tied with you isn\u2019t counted as beaten." : ""),
       s.test.kind === "lift" ? "If you did more than one rep, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
       s.test.kind === "ffmi" ? "The score is your FFMI (fat-free mass index). We take the fat off your weight to get your lean mass, then divide it by your height squared, in kilograms and meters. This is the plain version, without the extra height correction some calculators add. Being 4 points off on body fat moves it by about 1." : "",
       $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score within each age" + (s.test.kind === "lift" ? " or body weight" : "") + ", from the same estimate.",
@@ -1073,6 +1079,9 @@
     var mine = T.show(s.test, s.score, s.unit);
     text(mine, cx + 50, cy + 222, 156, "#ffffff", "left", "#8077c4");
     if (T.besideScore(s.test, s.unit)) text(s.unit, cx + 50 + g.measureText(mine).width + 26, cy + 222, 78, "#d9d5ee", "left");
+    if ("letterSpacing" in g) g.letterSpacing = "0px";
+    var b = T.best(s.test, s.now), right = cx + cw - 50;
+    text(b.word.toUpperCase(), right + 3, cy + 88, 50, "#d9d5ee", "right", "", 3); text(b.share, right, cy + 222, 156, "#ffffff", "right", "#8077c4");
     if ("letterSpacing" in g) g.letterSpacing = "0px";
     var zoom = 2.75;
     g.save(); g.translate(cx, cy + 248); g.scale(zoom, zoom); Chart.paint(g, Chart.plan(model(false), cw / zoom), font); g.restore();

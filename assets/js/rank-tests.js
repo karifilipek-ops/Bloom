@@ -162,7 +162,11 @@
   function oneRepMax(weight, reps) { return weight * (36 / (37 - reps)); }
 
   // ---------- checking and stepping a score ----------
-  function limits(ref, unit) { var g = ref.d.valid_range; return [E.convert(g[0], ref.unit, unit), E.convert(g[1], ref.unit, unit)]; }
+  // [lowest, highest] score a result can be. Never past the human record: a card for a 1,000 lb bench would carry our name.
+  function limits(ref, unit) {
+    var g = ref.d.valid_range, r = REACH[ref.d.protocol_id][unit][ref.d.group.sex === "male" ? 0 : 1], lo = E.convert(g[0], ref.unit, unit), hi = E.convert(g[1], ref.unit, unit);
+    return [r[0] === null ? lo : Math.max(lo, r[0]), r[1] === null ? hi : Math.min(hi, r[1])];
+  }
   function rangeText(test, ref, unit) {      // "10 to 1100 lb"
     var g = limits(ref, unit), step = unit === "s" ? 1 : test.kind === "height" ? 1 : g[1] > 100 ? 5 : 1;
     var lo = Math.ceil(g[0] / step - 1e-9) * step, hi = Math.floor(g[1] / step + 1e-9) * step;
@@ -315,24 +319,22 @@
     if (test.smaller && r.percentile < 50) return "right";
     return r.worseShare > 0 ? "left" : "";
   }
+  // The upper right of the card. From the middle up it is what the line under the chart leaves over, in the test's own
+  // word: "Top 19%" with "Better than 81%", "Fastest 14%", "Tallest 20%". Below the middle "Top 88%" would read as a great
+  // score, so it is the line's own number there: "Ahead of 12%", or "Taller than 24%" where nobody is ahead (Tony, Dec 2026).
+  var MOST = { Faster: "Fastest", Taller: "Tallest", Larger: "Largest", Smaller: "Smallest", Higher: "Highest", Lower: "Lowest" };
+  function best(test, r) {
+    if (r.worseShare === 0 && r.tiedShare > 0) return { word: "Tied with", share: whole(100 * r.tiedShare) + "%" };      // nobody is behind them
+    var other = !!test.smaller && r.percentile < 50, p = other ? 100 * r.betterShare : r.percentile, n = whole(p), than = other ? test.smaller : test.than;
+    if (n < 50) return { word: MOST[than] && than !== "Faster" ? than + " than" : "Ahead of", share: (p < 0.5 ? "<1" : n) + "%", same: true };
+    return { word: MOST[than] || "Top", share: round(100 - n, 1) + "%" };
+  }
   function caption(test, r) { return phrase(test, r).toUpperCase(); }
-  // ---------- the What If: how much changes, and where that would put you ----------
-  // 1560 s to 1400 s on the 5K -> "2:40 faster"
-  function difference(test, from, to, unit) {
-    var up = to > from, d = round(Math.abs(to - from), 1), k = test.kind;
-    if (k === "height" && unit === "in" && d >= 12) return feet(d) + (up ? " taller" : " shorter");      // heights are in feet everywhere else too
-    if (k === "reps") return d + (up ? " more " : " fewer ") + (d === 1 ? "rep" : "reps");
-    if (k === "time") return (d < 60 ? Math.round(d) + " sec" : clock(d)) + (test.than === "Faster" ? (up ? " slower" : " faster") : up ? " longer" : " shorter");
-    var u = unit === "ml/kg/min" || unit === "kg/m2" ? "" : " " + unit;
-    return d + u + (k === "lift" || k === "weight" ? (up ? " more" : " less") : k === "height" ? (up ? " taller" : " shorter") : k === "length" ? (up ? " larger" : " smaller") : up ? " higher" : " lower");
-  }
-  // -> { diff: "2:40 faster", to: "Faster than 96% of men who run" }: the same words as the line under the chart, always
-  // (Tony, Dec 2026). diff is empty while the What If still stands on their own result.
-  function change(test, ref, score, what, unit) {
-    var here = Math.abs(what - score) < 0.05;
-    return { diff: here ? "" : difference(test, score, what, unit), to: here ? "Slide to see where you\u2019d rank" : phrase(test, rank(ref, what, unit)) };
-  }
-  function changeText(c) { return c.diff ? c.diff + ", " + c.to : "same as your result"; }
+  // ---------- the line under the What If ----------
+  // The very words the line under the chart would use for that score, and nothing else (Tony, Dec 2026: no "97 lb more").
+  function onYou(score, what) { return Math.abs(what - score) < 0.05; }
+  function thenLine(test, ref, score, what, unit) { return onYou(score, what) ? "Slide to see where you\u2019d rank" : phrase(test, rank(ref, what, unit)); }
+  function thenSaid(test, ref, score, what, unit) { return onYou(score, what) ? "same as your result" : phrase(test, rank(ref, what, unit)); }      // for screen readers
 
   // ---------- the same score against each age band and weight class ----------
   // -> { age: { head, rows }, weight: { head, rows } }, a row being { label, share (0-100), text }.
@@ -397,7 +399,7 @@
     whom: whom, groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, besideScore: besideScore, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach,
-    whole: whole, phrase: phrase, beaten: beaten, caption: caption, change: change, changeText: changeText,
+    whole: whole, phrase: phrase, beaten: beaten, best: best, caption: caption, onYou: onYou, thenLine: thenLine, thenSaid: thenSaid,
     SOURCE_LINE: SOURCE_LINE, about: about, crowdWho: crowdWho, crowdHow: crowdHow, round: round
   };
 });

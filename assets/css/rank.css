@@ -88,10 +88,7 @@ html body.clean.rank main #rk-entry .field-invalid .seg:not(.seg-tab) button[ari
 
 /* ---------- 3. the result ---------- */
 html body.clean.rank main .calc .results.calc-sec { box-sizing: border-box; width: 100%; min-width: 0; max-width: 600px; margin-inline: auto; }      /* on a wide screen the result keeps the design's proportions */
-/* the header sits a little higher, as in the design, so card, What If and actions fit one phone screen */
-html body.rank[data-view="results"] .site-header { padding-top: max(18px, env(safe-area-inset-top)); }
-html body.rank[data-view="results"] .site-header .nav { margin-top: 11px; }
-html body.clean.rank[data-view="results"] .hero.sm { padding-top: 16px; }
+/* the header stands exactly where it does on the form: nothing at the top moves when the result arrives */
 html body.rank[data-view="results"] .rk-switch { margin-bottom: 24px; }      /* 20px clear of the button's lip */
 html body.clean.rank main .calc .results.calc-sec { background: none; border: 0; border-radius: 0; padding: 0; }
 html body.clean.rank .lede.rk-sub { text-wrap: balance; }
@@ -100,10 +97,10 @@ html body.clean.rank main .results:not(:has(.goal-target)) .big.main.rk-card {
   position: relative; margin: 0 0 21px; padding: 20px 0 17px; border: 0; border-radius: 16px; text-align: left;
   background: linear-gradient(75deg, #26243f, #1d1b30 72%); box-shadow: 0 5px 0 var(--accent-lip);
 }
-body.rank .rk-top { padding: 0 17px; }
+body.rank .rk-top { display: flex; justify-content: space-between; padding: 0 17px; }
 body.rank .rk-top .rk-k { width: fit-content; }      /* a tap on the empty space beside it is not a tap on the number */
 /* The rolling figures (rank.js): one column per character, over the see-through field, each in a window a little taller than a digit. */
-html body.clean.rank main .rk-rolling #rk-score { opacity: 0; }      /* not a clear colour: high contrast mode would paint over that */
+html body.clean.rank main .rk-rolling :is(#rk-score, #rk-pct) { opacity: 0; }      /* not a clear colour: high contrast mode would paint over that */
 body.rank .rk-roll {
   --cy: calc(30px + .0347em); position: absolute; height: 60px; margin-top: -8px; pointer-events: none; white-space: pre;
   color: #fff; font-family: var(--f-type); font-size: var(--size, 50px); line-height: 44px; letter-spacing: 0; text-shadow: .05em .05em 0 #8077c4;
@@ -124,6 +121,11 @@ html body.clean.rank main #rk-score {
   --n: 3; box-sizing: content-box; width: calc(var(--n) * 1ch + 4px); min-height: 0; height: 44px; margin: 0 2px 0 0; padding: 0; border: 0; border-radius: 6px; background: none; box-shadow: none;
   color: #fff; font-family: var(--f-type); font-size: var(--size, 50px); line-height: 44px; letter-spacing: 0; text-align: left; text-shadow: .05em .05em 0 #8077c4; outline: 0;
 }
+/* the percent across from it: the same figures, but nothing to tap, so no dotted line */
+html body.clean.rank main .rk-best { flex: none; margin: 0; text-align: right; }
+body.rank .rk-best .rk-k { margin-left: auto; margin-right: -.08em; }
+body.rank .rk-pct { position: relative; display: block; width: fit-content; margin-left: auto; color: #fff; font-family: var(--f-type); font-size: var(--size, 50px); line-height: 44px; height: 44px; letter-spacing: 0; white-space: nowrap; text-shadow: .05em .05em 0 #8077c4; }
+body.rank #rk-pct, body.rank .rk-lay i { display: flex; align-items: center; height: 44px; }      /* so the rolling figures lie exactly on the real ones, at any text size */
 /* tap the number to change it: the dotted line says so */
 body.rank .rk-num { position: relative; display: inline-flex; align-items: baseline; border-radius: 6px; cursor: text; }
 body.rank .rk-num::before { content: ""; position: absolute; inset: -4px auto -4px -8px; width: max(100% + 16px, 60px); }      /* at least 52px to a finger */
@@ -137,9 +139,7 @@ body.rank .rk-chart svg { display: block; overflow: visible; }
 body.rank .rk-chart text { font-family: var(--f-type); }
 body.rank .rk-tick { font-size: 17.5px; fill: #d9d5ee; }
 body.rank .rk-youl { font-size: 20px; letter-spacing: .02em; fill: var(--rk-you); }
-/* The What If starts on YOU and comes out of it. It waits a moment before fading, so sliding past YOU never blinks. */
-@media (prefers-reduced-motion: no-preference) { body.rank .rk-ghost { transition: opacity .18s ease-out; } }
-body.rank .rk-ghost.is-home { opacity: 0; transition-delay: .12s; }
+/* The What If starts on YOU and comes out of it. */
 body.rank .rk-whatl { font-size: 17.5px; fill: var(--rk-what); paint-order: stroke; stroke: #1f1d34; stroke-width: 3px; }
 html body.clean.rank main .rk-cap { margin: 9px 12px 0 25px; color: var(--rk-cyan); font-family: var(--f-type); font-size: 20px; line-height: 20px; letter-spacing: .027em; text-align: left; text-transform: uppercase; white-space: nowrap; }
 html body.clean.rank main .rk-cap .is-note { color: #d9d5ee; }      /* "Enter 10 to 1100 lb" is not a result, so not in the result's cyan */
@@ -152,7 +152,7 @@ html body.clean.rank main .rk-if { margin: 0 0 18px; padding: 13px 16px 12px; ba
 html body.clean.rank main .rk-if p { margin: 0; color: var(--text); font-family: var(--f-type); font-size: 22px; line-height: 35px; letter-spacing: 0; }
 body.rank .rk-w { display: inline-block; white-space: nowrap; }
 body.rank .rk-field {
-  display: inline-flex; align-items: center; height: 35px; box-sizing: border-box; margin: 0 1px 0 2px; padding: 0 11px; border: 1px solid var(--accent-edge); border-radius: 8px; background: var(--lav-soft); position: relative; top: -2px; vertical-align: middle; cursor: text;
+  display: inline-flex; align-items: center; justify-content: center; min-width: calc(var(--most, 6) * 1ch + 24px); height: 35px; box-sizing: border-box; margin: 0 1px 0 2px; padding: 0 11px; border: 1px solid var(--accent-edge); border-radius: 8px; background: var(--lav-soft); position: relative; top: -2px; vertical-align: middle; cursor: text;
 }
 body.rank .rk-field::before { content: ""; position: absolute; inset: -7px -4px; }                 /* 48px to tap */
 html body.clean.rank main #rk-what, body.rank .rk-u { position: relative; }
@@ -165,7 +165,7 @@ body.rank .rk-u:not(:empty) { margin-left: .42em; }
 /* where the browser can size a field to its text, let it: someone's own text spacing then never cuts a digit off */
 @supports (field-sizing: content) {
   html body.clean.rank main #rk-score { field-sizing: content; width: auto; min-width: calc(var(--len, 1) * 1ch + 2px); margin: 0; padding: 0; }      /* the 2px keeps the last digit's shadow whole */
-  html body.clean.rank main #rk-what { field-sizing: content; width: auto; min-width: calc(var(--most, 2) * 1ch); text-align: right; }
+  html body.clean.rank main #rk-what { field-sizing: content; width: auto; min-width: 1ch; text-align: right; }
 }
 body.rank .rk-slider { position: relative; height: 48px; margin: -3px 0 0; }
 body.rank .rk-slider::before {
