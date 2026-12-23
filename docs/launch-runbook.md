@@ -97,6 +97,16 @@ table, a throwaway account sees and changes only its own rows, habit_config off 
 The production database gets the whole migration set once, here. Paste each output to the session; it contains no
 secrets.
 
+**One command for steps 3 to 10 and 13 (plus S17):** `bash tools/launch-db.sh` from the repo root. Production only
+(it refuses staging and every other project); it asks for the connection string without showing it, saves the
+preflights, backups, verify output and push log to `~/bodymath-launch-<date>/` (never the repo), writes the S17
+fixture from the untouched schema, and changes nothing until Tony types LAUNCH. Then it runs the marker, extensions,
+repair (only if needed), push, ops cron, verify with its diff, the after-preflight with a no-row-lost check and the date
+guard, stopping at the first failure, and prints the L7 rows to paste. Steps 1, 2, 11 and 12 stay manual. Phase 2 (the
+rehearsal on a throwaway project) was cut on 2026-12-22 by Tony: the same path passed on local stand-ins
+(Local rehearsal table, and tools/rehearse.sh and tools/launch-db.sh runs), each migration runs in its own transaction,
+and the site keeps the old code until the launch PR is merged.
+
 1. **[S15, L7]** Owner: Tony. Supabase production > Project Settings > Integrations: is a GitHub integration connected? Pass: none is connected (expected: the repo has no `supabase/config.toml`), or it is connected with automatic migration deploys off; the answer is in the Facts table.
 2. **[L7.4]** Owner: Tony. `[terminal]` `supabase link --project-ref ibuoklisbfeomrtjedui` (asks for the database password; it changes nothing on the project). Pass: `supabase migration list` prints the local and remote version columns without an error.
 3. **[L7.1]** Owner: Tony. `[terminal]` Back up (disaster recovery only), stored off the repo by Tony. These full dumps include Supabase-managed schemas and are never restored into another project; they are used only for disaster recovery, with Tony. Pass: the schema file starts with the pg_dump header (`head -n 5 prod-<date>.sql` shows "PostgreSQL database dump") and both files are non-empty. Without a terminal: confirm Database > Backups lists today's daily backup and download it; wait for that day's backup before continuing.
