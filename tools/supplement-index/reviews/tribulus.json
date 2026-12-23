@@ -1,102 +1,324 @@
 {
  "slug": "tribulus",
  "reviewed": "2026-12-23",
+ "visitor_conclusion": "Don't buy it for testosterone or muscle. It might help a little with low sex drive or erection problems, and there is a rare but serious liver and kidney risk.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "10 placebo- or control-group trials in men (7 null: Neychev, Santos, Kamenov, Roaiah, Sellandi, Ma, Paydar Ardakani; 1 before-to-after gain only: GamalEl Din; 2 where placebo fell and tribulus held: Fernández-Lázaro, Ataei 2025). 12 if the 2 trials in women are added.",
-   "why_if_different": null
+   "why_if_different": "Same grade. Count differs: ours adds two women's trials and Wilk 2012 (read only through a review), and rightly leaves out Roaiah, whose abstract describes no placebo group. I counted Roaiah as null and now think that was wrong. See F3."
   },
   {
    "claim": "Libido",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate, very low certainty",
    "my_studies": "6 (5 in women with low desire, 1 in men with ED)",
-   "why_if_different": null
+   "why_if_different": "Same grade. I counted Guazzelli 2014. Ours leaves it out because it has only a total score and no between-group test, which is right."
   },
   {
    "claim": "Erectile Function",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, with too few single-herb trials",
    "my_studies": "3 single-herb placebo trials (Kamenov benefit, Santos null, GamalEl Din gain); newest meta-analysis mixes in multi-ingredient products",
-   "why_if_different": null
+   "why_if_different": "Same grade. Ours adds Sellandi, whose men were recruited for low sperm counts, not erection problems. See F5."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4 (3 null, 1 split: bench press only)",
-   "why_if_different": null
+   "why_if_different": "Same grade. Ours adds Kaing 2013, an uncitable conference abstract. See F2."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "5 (all null)",
-   "why_if_different": null
+   "why_if_different": "Same grade and same count."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4 (Antonio, Fernández-Lázaro, Ataei, and Ma, which measured fat by DXA); all null",
-   "why_if_different": null
+   "why_if_different": "Same grade. Ours adds Kaing 2013. See F2."
   },
   {
    "claim": "Muscle Damage",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "4 (all split: one enzyme or one time point improves, others and soreness don't)",
-   "why_if_different": null
+   "why_if_different": "Same grade and same count."
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "2 (neither beat placebo on sperm count)",
-   "why_if_different": null
+   "why_if_different": "Same grade. I counted Roaiah 2017 as a second trial. Its abstract gives before and after only, so ours (1 trial) is the safer count."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "2 (1 benefit in women with diabetes, 1 null in men with low sperm count)",
-   "why_if_different": null
+   "why_if_different": "Same grade. Ours adds Kaing 2013. See F2."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "2 (1 benefit in prehypertension, about 6 mmHg over placebo; 1 null as a side measure in men with ED)",
-   "why_if_different": null
+   "why_if_different": "Differs: I said C mixed, ours is D too little research. I now think ours is right. With 2 or 3 trials, only one of them built around blood pressure, the rubric's too-little-research definition fits better."
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "case reports of severe injury, trials too small to see it",
    "my_studies": "safety row; 3 human case reports involving the liver",
-   "why_if_different": null
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Kidney Function",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "case reports of acute kidney injury",
    "my_studies": "safety row; 4 human case reports",
-   "why_if_different": null
+   "why_if_different": "Same grade."
   }
- ]
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Erectile Function: effect number; also Testosterone reason",
+   "problem": "The page shows '+3.23' from Suharyani 2026 as a tribulus result with no warning beside it, though the row's own basis note says that total 'is not used'. It very likely includes blends. OpenAlex lists at least three blend trials among the review's references (Sansalone 2014, Shah 2012, Tahvilian 2024) and only three single-herb erection trials, yet it pooled 8 studies. I inferred this from the reference list and could not read the full text. Testosterone's grade reason leans on the same review as if it were tribulus alone.",
+   "fix": "Take +3.23 out of the effect number, or say 'a 2026 review that likely includes mixed products'. In Testosterone's reason, drop it or add the same warning. The C grade does not change.",
+   "evidence_pmids": [
+    "40360723",
+    "25136552",
+    "38948316"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Body Fat: headline and effect number; counts in Muscle Strength, Body Fat, Blood Glucose, Blood Pressure",
+   "problem": "The body fat headline and effect number (14.4 to 11.9% against 14.0 to 11.3%) come only from Kaing 2013, a conference abstract with no DOI or PMID. None of the row's listed sources contains those figures, so nobody can check them. PubMed does not have it. The same abstract is counted in four rows.",
+   "fix": "Use Fernández-Lázaro 2021 instead: fat mass 11.1 to 9.3 kg on tribulus, 10.6 to 9.6 kg on placebo, not significant. Stop counting Kaing: Strength 4 (3 none, 1 split), Body Fat 4, Blood Glucose 2, Blood Pressure 2. Fix the people counts and the 'beginners' lines. No grade changes.",
+   "evidence_pmids": [
+    "34836225"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Testosterone: count and reason",
+   "problem": "D/none is right but the stated count does not show why. 7 of 12 is 58%, under two thirds. GamalEl Din is coded a benefit on a before-to-after gain only, which the rubric calls none. Wilk was never read, only described in a review. The 50 and 100 ng/dL cut-offs are for men, but two women's trials are in the total.",
+   "fix": "Recode GamalEl Din as none and drop Wilk: 8 of 11 found nothing (73%), 2 split, 1 benefit. In men only it is 7 of 9 (78%), 2 split. Say this in the reason and mention the women's trials separately.",
+   "evidence_pmids": [
+    "30253697",
+    "40219032",
+    "35954909",
+    "29172782",
+    "27760089"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Testosterone: 'the rise was tiny'",
+   "problem": "The page leaves out bigger gaps that point the other way. In CrossFit men the gap was about 150 ng/dL if the paper's units are a misprint for ng/mL (5.76 to 5.75 against 6.86 to 5.34), because placebo fell from a higher start. In men with low sperm counts it was about 109 (516 to 600 against 556 to 530), not significant. The 58 ng/dL gain in men with low testosterone has no placebo comparison that we saw. It is just over the 50 'trivial' line and under the 100 'noticeable' line.",
+   "fix": "Say that the larger gaps came from placebo falling or were not significant, and that the 58 is a before-to-after change.",
+   "evidence_pmids": [
+    "34836225",
+    "23723641",
+    "30253697"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Erectile Function: count and 'less than most men would notice'",
+   "problem": "Sellandi's men were recruited for low sperm counts, not erection problems. GamalEl Din's 10.7 to 16.1 is a before-to-after change but is shown without saying so. 'Less than most men would notice' is too firm: the smallest noticeable change is 2 points for mild problems and 5 for moderate, and the 2.7-point trial had both kinds of men.",
+   "fix": "Count 3 trials, or explain why Sellandi is in. Mark GamalEl Din as within-group. Write: 'enough to notice if your problem is mild, probably not if it's moderate'. C small stays.",
+   "evidence_pmids": [
+    "23723641",
+    "30253697",
+    "28364864",
+    "21855209"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Blood Pressure: headline",
+   "problem": "The headline rests on the top number falling 6 points more than placebo. The abstract reports a significant fall for both numbers, but Examine's summary of the same trial says the top-number difference between groups was not significant and only the bottom number was. The full text was not available to settle it.",
+   "fix": "Lead with the bottom number (down 5.5 against 0.2), or add that sources disagree on the top number. Examine's summary gives 40 adults; confirm that in the paper before using it.",
+   "evidence_pmids": [
+    "33793146"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Liver Injury: 'No liver harm seen in 142 men'",
+   "problem": "That total includes the men on placebo. Only about half took tribulus, so it sounds twice as reassuring as it is. A third trial is missing: 30 CrossFit men with no difference in ALT or AST.",
+   "fix": "Write 'about 85 men taking tribulus in three trials', after checking the arm sizes, and add the CrossFit trial.",
+   "evidence_pmids": [
+    "23723641",
+    "30253697",
+    "35954909"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Liver Injury: headline story",
+   "problem": "The 46-year-old also took lamotrigine, which his doctors suspected first. That is only in the groups section, so the headline reads as if tribulus was the only suspect. His transplant listing was made inactive as he recovered.",
+   "fix": "Add 'He also took a medicine that can harm the liver, so tribulus isn't proven to be the cause.' Keep Caution.",
+   "evidence_pmids": [
+    "38328764"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Myth: 'It's just a plant, so it's safe'",
+   "problem": "Says men were hospitalized with 'liver or kidney failure'. The main report says the man had no features of liver failure.",
+   "fix": "Write 'serious liver injury or kidney failure'.",
+   "evidence_pmids": [
+    "38328764"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Liver Injury and Kidney Function: overlap",
+   "problem": "Three of the four kidney cases are also the three liver cases, so the two rows can read as seven people. One of them drank home-made herbal water for 2 days, not a supplement.",
+   "fix": "Say 'four men in total across both rows' and mention the herbal water case.",
+   "evidence_pmids": [
+    "38328764",
+    "25295577",
+    "20667992",
+    "42234880"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Dosing and forms",
+   "problem": "'Trials split it into 2 or 3 doses a day' does not fit the sport trials that gave it once a day. A trial comparing once-daily with split doses in 104 women (Vale 2021) is not mentioned. 'It's the one to buy' sits badly next to 'Save your money'.",
+   "fix": "Say 'sex drive and erection trials split it', add Vale 2021, and change the forms line to 'the one most trials used'.",
+   "evidence_pmids": [
+    "34142638"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Testosterone",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "Does not improve testosterone. A 2025 review found a small rise in only 2 of 10 studies, both in men who started low.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Libido",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Small increase in women with sexual dysfunction. We stay at C: the four trials in women disagree and a 2020 review rated the evidence very low certainty.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Erectile Function",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Encouraging but from lower-quality studies. We stay at C: only 3 single-herb trials in men with erection problems, one of them within-group only.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Listed with no grade or effect shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Listed with no grade or effect shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Damage",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Effects on muscle damage markers were contradictory.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sperm Quality",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Listed as an outcome with no grade or effect shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "C",
+   "their_view": "Small improvement in type 2 diabetes. Same evidence as ours: one trial in women with diabetes, so our D for too little research fits the rubric.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "One trial of 40 adults: bottom number fell more than placebo, top number not significantly different between groups. See F6.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing tribulus-specific shown; trials reported no serious side effects.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Kidney Function",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing tribulus-specific shown.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
