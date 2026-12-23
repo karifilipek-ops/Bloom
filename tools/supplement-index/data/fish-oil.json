@@ -460,14 +460,14 @@
    "studies": 51,
    "studies_basis": "Counted by hand from the study table in Li 2014: 51 trials of fish, krill, seal or algae oil supplements measured CRP, a common blood marker of inflammation. Fish meals and foods with added fish oil are left out. A 2026 review covers 96 trials but its summary does not say how many measured CRP.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Most reviews find a modest drop in inflammation markers, but it is clearer in people with health conditions, and some groups show nothing.",
+   "grade_reason": "Reviews land on both sides of what we'd call a drop that matters. Some found a modest one, a large 2024 review found a very small one, and people who were overweight saw no clear change.",
    "safety_label": null,
-   "effect_number": "CRP in healthy people: about 16% lower (95% CI 8% to 24% lower), 12 trials counted by hand",
-   "real_life": "If your CRP is already low, 16% off a small number is still a small number. No trial here shows you would feel different.",
+   "effect_number": "CRP: 0.27 mg/L lower (95% CI 0.01 to 0.52) in a 2024 review of large trials, against 0.65 lower with statins. A 2022 review of 32 reviews: effect size -0.40 (95% CI -0.56 to -0.24), units not given. Healthy people: about 16% lower (95% CI 8% to 24%), 12 trials counted by hand.",
+   "real_life": "In one big review, omega-3s lowered CRP by less than half as much as statins do. If your CRP is already low, you wouldn't notice anything.",
    "groups": [
     {
      "group": "Healthy adults",
@@ -480,7 +480,7 @@
    ],
    "dose": "1 to 3 g/day EPA+DHA gave the most consistent results",
    "duration": "2 weeks to 6 months",
-   "plain_english": "Fish oil lowers blood markers of inflammation a little. That is a lab result, so it does not promise less pain or faster recovery. The effect looks clearer in people who already have a health problem.",
+   "plain_english": "Fish oil may lower CRP, a blood marker of inflammation, a little. It's a small drop on a lab test, so it doesn't promise less pain or faster recovery. It looks clearer in people who already have a health problem.",
    "sources": [
     {
      "pmid": "24505395",
@@ -504,6 +504,30 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "EPA+DHA doses of 1-3 g/day were associated with the most consistent reductions in CRP, TNF-α, and IL-6.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38373008",
+     "doi": "10.1093/cvr/cvae034",
+     "title": "Effect of lipid-lowering therapies on C-reactive protein levels: a comprehensive meta-analysis of randomized controlled trials.",
+     "first_author": "Xie",
+     "year": 2024,
+     "journal": "Cardiovascular research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "omega-3 fatty acids [omega3FAs, -0.27 (-0.52 to -0.01)]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35914448",
+     "doi": "10.1016/j.intimp.2022.109104",
+     "title": "Efficacy of the omega-3 fatty acids supplementation on inflammatory biomarkers: An umbrella meta-analysis.",
+     "first_author": "Kavyani",
+     "year": 2022,
+     "journal": "International immunopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "n-3 PUFA supplementation significantly reduced serum C-reactive protein (CRP) (ES = -0.40; 95 % CI: -0.56, -0.24, p < 0.001",
      "funding_or_coi": null
     }
    ],

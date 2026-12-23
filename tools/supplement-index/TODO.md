@@ -10,3 +10,4 @@
 - Rhodiola: Jia and Zhao marathon papers weren't found (known only from Wang 2025's table); Whig 2022 (mania case) seen by title only. Duncan 2015 and Zheng 2023 read as abstracts.
 - Glycine: File 1999 read as an abstract; open the full paper for the placebo, dose and number of people. Cognition's C depends on it.
 - Creatine Blood Glucose is C/mixed although its pooled result shows no change (SMD 0.05). Recount its 5 trials against the "must beat the comparison group" rule and regrade.
+- Fish oil Inflammation: two reviews added from abstracts (Xie 2024, Kavyani 2022). Xie covers trials of over 100 people per comparison, mostly prescription omega-3; confirm in the full text.

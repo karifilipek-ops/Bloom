@@ -249,5 +249,114 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "partly",
+   "what": "Kept C, but effect is now small with low consistency, as the lead ruled: the pool of all trials is over the 5-point line (SMD -0.35, about 9 points by our conversion) and the large trials are under it (4 points). grade_reason and the first paragraph now say the bigger and independent trials found next to nothing and that small, maker-linked trials carry the average.",
+   "evidence_pmids": [
+    "43214720",
+    "20847017",
+    "24905534",
+    "28754801"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added a group for achy knees without an arthritis diagnosis (Braham 2003, split; Kwoh 2014, 201 people, no pain benefit) and a separate one for Gu 2026, marked as a combination that missed its main outcome. The first paragraph now answers this visitor, and the athletes sentence is gone.",
+   "evidence_pmids": [
+    "12547742",
+    "24616448",
+    "43092902"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Now says more than 40 reports (EFSA 2011), 20 at the FDA, 21 at WHO with 17 settling on stopping, and 2 published cases. They may overlap, so they aren't added up. Grade stays Caution.",
+   "evidence_pmids": [
+    "42015979",
+    "18363538",
+    "14986566"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Read Bowden 2026 in full and took the count from it: 17 trials of glucosamine alone, 2,802 people, very low certainty. Marked as a floor, because Eriksen 2014 counted 25 and a 2026 trial came later.",
+   "evidence_pmids": [
+    "43214720",
+    "24905534",
+    "42698930"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Added Eye Pressure: Caution, 2 trials (1 worse, 1 no difference), aimed at people with glaucoma or high eye pressure. It says the average rise was small and its meaning is unknown.",
+   "evidence_pmids": [
+    "27768119",
+    "31104873",
+    "38031296"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Added Cartilage Loss: mixed, C, hand count of 9 trials of glucosamine alone (2 benefit, 1 split, 6 none). The combination is in its own group, and the myth now includes Fransen.",
+   "evidence_pmids": [
+    "11214126",
+    "12374520",
+    "18283204",
+    "18821708",
+    "24395557",
+    "24616448",
+    "42698930",
+    "23220811",
+    "26806185",
+    "26748391",
+    "30566740",
+    "42643227"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Count is now 12, with Saghafi as no effect and the Almada abstract as split. Scroggie is in the diabetes group as a combination, not counted. Grade stays D.",
+   "evidence_pmids": [
+    "30375553",
+    "21218504",
+    "12860582"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added groups for chondroitin alone (3 points of 100) and the combination (5 points of 100), and put both numbers in the With chondroitin form.",
+   "evidence_pmids": [
+    "20847017"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Treated alike: added a Kidney Function safety row (Caution, 0 trials, 2 published cases, one with recovery on stopping and a fall on restarting). Only the title of the 2006 case could be read.",
+   "evidence_pmids": [
+    "27397418",
+    "16504980",
+    "41271412"
+   ]
+  },
+  {
+   "id": "Joint Pain",
+   "action": "partly",
+   "what": "C stays over the reviewer's D, on the lead's ruling and the rubric's rule for good pools on both sides of the trivial line. The reviewer's count of 17 is adopted. The case for D is that the pooled effect falls to 0.09 (-0.31 to 0.49) after correction for small trials, and the row says so.",
+   "evidence_pmids": [
+    "43214720",
+    "20847017"
+   ]
+  }
+ ]
 }

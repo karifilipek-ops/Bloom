@@ -3,28 +3,28 @@
  "name": "Glucosamine",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "If your joints are healthy, skip it: nothing we found shows glucosamine protects them. If you have knee arthritis, the best trials say you probably won't feel a difference. The results that look good come mostly from one prescription brand, in studies its maker often paid for.",
+ "status": "reviewed",
+ "one_liner": "If your joints are healthy, skip it: there's no solid proof glucosamine protects them. If you have knee arthritis, the best trials say you probably won't feel a difference. The results that look good come mostly from small trials and from one prescription brand, in studies its maker often paid for.",
  "rows": [
   {
    "id": "joint-pain",
    "claim": "Joint Pain",
    "type": "benefit",
    "applies_to": "People with knee or hip arthritis",
-   "effect": "mixed",
-   "direction": "neutral",
-   "studies": 25,
-   "studies_basis": "From Eriksen 2014, a review of 25 placebo-controlled trials of glucosamine for arthritis pain. At least two newer placebo trials came later or aren't clearly in its count (Fransen 2015, 605 people; Narkbunnam 2026, 216 people), and both found no pain benefit. Mixes with chondroitin or MSM are described under groups and don't count here.",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 17,
+   "studies_basis": "From Bowden 2026, the newest review we found. It pooled 17 placebo-controlled trials of glucosamine by itself for arthritis pain: 15 in the knee, 1 in the hip and 1 in the jaw. Treat 17 as a floor. An older review (Eriksen 2014) counted 25, and a 2026 trial from Thailand came out after the new review's search. Trials in people without arthritis, and mixes with chondroitin or MSM, are described under groups and don't count here.",
    "studies_min": true,
-   "participants": 3458,
+   "participants": 2802,
    "consistency": "low",
-   "quality": "some_concerns",
+   "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "There are plenty of trials, but they split. Trials of one prescription brand, the biggest of them paid for by its maker, look good. Trials of other products, and independent trials, mostly found nothing. In the biggest trials the average gain is too small to clearly notice.",
+   "grade_reason": "Averaged over all the trials there's a small gain, but small trials and trials linked to the maker carry it. The bigger trials and the ones without company money found next to nothing. The newest review rates the evidence as very shaky.",
    "safety_label": null,
-   "effect_number": "Large trials only (Wandel 2010): 4 points lower on a 0 to 100 pain scale (95% credible interval 1 to 7), where about 9 is the smallest change that matters. All 25 trials (Eriksen 2014): SMD -0.51 (95% CI -0.72 to -0.30), but -1.07 for the Rotta brand, -0.27 in that brand's 3 most careful trials, and -0.11 (-0.46 to 0.24) for every other product. Newest umbrella review (Li 2026): SMD -0.36 (-0.62 to -0.10).",
-   "real_life": "In large trials, people on glucosamine ended up about 4 points better than placebo on a 100-point pain scale. It takes about 9 or 10 points to notice a difference. In the big US trial, 64% of people on glucosamine had their pain drop by at least a fifth, and so did 60% of people on placebo.",
+   "effect_number": "All 17 trials pooled (Bowden 2026): SMD -0.35 (95% CI -0.69 to 0.00), about 9 points on a 0 to 100 pain scale by our conversion. Corrected for small trials: SMD 0.09 (-0.31 to 0.49), so no effect. Large trials only (Wandel 2010): 4 points lower (95% credible interval 1 to 7), where 9 is the smallest change that matters. By brand (Eriksen 2014): SMD -1.07 for Rotta, -0.27 in that brand's 3 most careful trials, and -0.11 (-0.46 to 0.24) for every other product. Umbrella review (Li 2026): SMD -0.36 (-0.62 to -0.10).",
+   "real_life": "Averaged over all 17 trials, people on glucosamine ended up about 9 points better than placebo on a 100-point pain scale. In the big trials it was only about 4 points. It takes about 10 points to notice a difference. In the big US trial, 64% of people on glucosamine had their pain drop by at least a fifth, and so did 60% of people on placebo.",
    "groups": [
     {
      "group": "Prescription crystalline glucosamine sulfate (the Rotta brand)",
@@ -59,16 +59,28 @@
      "finding": "No better than placebo after 6 months in 250 people."
     },
     {
+     "group": "Achy knees, no arthritis diagnosis",
+     "finding": "The evidence is thin and split. In 46 people with regular knee pain, 12 weeks of 2,000 mg a day did no better than placebo on physical tests. It did better on some questionnaires, and 88% said their knees improved, against 17% on placebo. Some of them may have had arthritis. In 201 people with ongoing knee pain, about 3 in 10 of them with no arthritis on X-ray, 24 weeks made no difference to pain."
+    },
+    {
+     "group": "Endurance athletes with achy knees",
+     "finding": "We only found a trial of glucosamine with chondroitin, so it can't show what glucosamine does alone. Out of 60 trained adults without arthritis, 20 took the mix for 12 weeks and 20 took a placebo. Knee pain ended up 1.4 points lower out of 10 on the mix. It missed the main goal, which was doing more single-leg step-downs before the pain got moderate."
+    },
+    {
      "group": "Athletes with a knee injury",
      "finding": "In 106 male athletes with a fresh knee injury, pain and swelling were no better than on placebo over 28 days, though the knee bent a little further by day 28. In 30 athletes after ACL surgery, it made no difference to pain, function or strength."
     },
     {
      "group": "People with healthy joints",
-     "finding": "It hasn't been shown to prevent arthritis. In 407 overweight women with healthy knees, 2.5 years of it didn't clearly lower the number who got knee arthritis, and neither did a check about 4 years later."
+     "finding": "It hasn't been shown to prevent arthritis. In 407 overweight women with healthy knees, 2.5 years of it didn't clearly lower the number who got knee arthritis, and neither did a check about 4 years later. A second look at the 2.5-year X-rays, done with staff from the maker, did find fewer worn joints."
+    },
+    {
+     "group": "Chondroitin by itself",
+     "finding": "It did no better than glucosamine. In a review of 10 big trials, chondroitin came out 3 points ahead of placebo on a 100-point pain scale, and glucosamine came out 4 points ahead. Most people wouldn't notice either."
     },
     {
      "group": "With chondroitin",
-     "finding": "Still disputed. In one 164-person trial the mix did worse than placebo for pain. In a 606-person trial it matched celecoxib, but nobody got a placebo, so we can't tell how much was real."
+     "finding": "In a review of 10 big trials, the pair came out 5 points ahead of placebo on a 100-point pain scale. That's about half of what people tend to notice, and the true gain could be zero. In one later 164-person trial the mix did worse than placebo for pain. In a 606-person trial it matched celecoxib, but nobody got a placebo, so we can't tell how much was real."
     },
     {
      "group": "With chondroitin and MSM",
@@ -77,8 +89,20 @@
    ],
    "dose": "1,500 mg a day",
    "duration": "4 weeks to 3 years",
-   "plain_english": "If you have knee arthritis, glucosamine might take a small edge off the pain, but most careful trials say you won't notice it. The good results come almost entirely from one prescription brand, in trials its maker often paid for. Trials without company money keep finding it works about as well as a placebo. For athletes and people with healthy joints, there's no good sign it helps.",
+   "plain_english": "If you have knee arthritis, you probably won't feel much from glucosamine. The average of all the trials looks like a small gain, but small trials and trials linked to the maker carry it. The bigger trials and the independent ones found next to nothing. If your knees ache but you don't have arthritis, the few trials don't agree, so don't count on it.",
    "sources": [
+    {
+     "pmid": "43214720",
+     "doi": "10.1016/j.ocarto.2026.100910",
+     "title": "Benefits and harms associated with use of oral complementary medicines for osteoarthritis: A systematic review and meta-analysis of randomized, placebo-controlled trials.",
+     "first_author": "Bowden JL",
+     "year": 2026,
+     "journal": "Osteoarthritis and cartilage open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "after adjustment the estimated effect changed to 0.09 (95% CI -0.31 to 0.49; p = 0.673), indicating no clear evidence of a treatment effect at infinite precision.",
+     "funding_or_coi": "The lead author's fellowship comes from a Haleon grant. Haleon also suggested search terms, but the authors say it had no other role."
+    },
     {
      "pmid": "24905534",
      "doi": "10.1002/acr.22376",
@@ -198,6 +222,54 @@
      "read": "abstract",
      "finding_quote": "At 6 months, the mean RMDQ score was the same for the glucosamine and placebo groups",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "12547742",
+     "doi": "10.1136/bjsm.37.1.45",
+     "title": "The effect of glucosamine supplementation on people experiencing regular knee pain.",
+     "first_author": "Braham R",
+     "year": 2003,
+     "journal": "British journal of sports medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The clinical and functional test scores improved with time (main effects: p<0.05, p<0.01) but there were no significant differences between the two groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24616448",
+     "doi": "10.1002/art.38314",
+     "title": "Effect of oral glucosamine on joint structure in individuals with chronic knee pain: a randomized, placebo-controlled clinical trial.",
+     "first_author": "Kwoh CK",
+     "year": 2014,
+     "journal": "Arthritis & rheumatology (Hoboken, N.J.)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences in the WOMAC pain or function subscale scores or in the total WOMAC score between the glucosamine group and the control group",
+     "funding_or_coi": "The glucosamine used was Cargill's Regenasure. We didn't see a funder in the text we read."
+    },
+    {
+     "pmid": "43092902",
+     "doi": "10.3390/nu18223785",
+     "title": "A 12-Week Multi-Ingredient Joint Health Supplement Alleviates Activity-Related Knee Discomfort and Improves Pain-Limited Load Tolerance in Endurance-Trained Adults: A Pilot Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Gu W",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "B vs. C: −1.4, −2.3 to −0.4, p = 0.0153",
+     "funding_or_coi": "Two authors work at a joint lab run with MACTION, the company that makes the rival joint product also tested. Glucosamine with chondroitin was the comparison product."
+    },
+    {
+     "pmid": "26806185",
+     "doi": "10.1016/j.semarthrit.2015.11.001",
+     "title": "The role of diet and exercise and of glucosamine sulfate in the prevention of knee osteoarthritis: Further results from the PRevention of knee Osteoarthritis in Overweight Females (PROOF) study.",
+     "first_author": "Runhaar J",
+     "year": 2016,
+     "journal": "Seminars in arthritis and rheumatism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glucosamine sulfate decreased the risk of developing radiographic knee OA over 2.5 years in overweight, middle-aged women at risk",
+     "funding_or_coi": "Several authors worked for Rottapharm Biotech, part of the maker of the product tested."
     },
     {
      "pmid": "17578751",
@@ -461,15 +533,300 @@
    ]
   },
   {
+   "id": "cartilage-loss",
+   "claim": "Cartilage Loss",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_basis": "Hand count of trials that gave glucosamine alone, had a comparison group, and measured cartilage or the gap in the joint on an X-ray or MRI. Eight used a placebo. Durmus 2012 compared exercise with and without glucosamine. Runhaar 2016 counts as split because X-rays looked better but MRI scans of the same women (Landsmeer 2016) didn't. Trials of mixes, and one that compared glucosamine with exercise, are left out.",
+   "counted_trials": [
+    {
+     "pmid": "11214126",
+     "who": "212 adults with knee arthritis, 3 years (Reginster 2001)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12374520",
+     "who": "202 adults with knee arthritis, 3 years (Pavelká 2002)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18283204",
+     "who": "222 adults with hip arthritis, 2 years (Rozendaal 2008)",
+     "result": "none"
+    },
+    {
+     "pmid": "18821708",
+     "who": "147 adults with knee arthritis in the glucosamine and placebo groups, 2 years (Sawitzke 2008, part of GAIT)",
+     "result": "none"
+    },
+    {
+     "pmid": "24395557",
+     "who": "303 adults with knee arthritis in the glucosamine and placebo groups, 2 years (Fransen 2015)",
+     "result": "none"
+    },
+    {
+     "pmid": "24616448",
+     "who": "201 adults with ongoing knee pain, 24 weeks (Kwoh 2014)",
+     "result": "none"
+    },
+    {
+     "pmid": "42698930",
+     "who": "108 adults with knee arthritis in the glucosamine and placebo groups, 24 weeks (Narkbunnam 2026)",
+     "result": "none"
+    },
+    {
+     "pmid": "23220811",
+     "who": "39 women with knee arthritis, 12 weeks, exercise with or without glucosamine (Durmus 2012)",
+     "result": "none"
+    },
+    {
+     "pmid": "26806185",
+     "who": "407 overweight women without knee arthritis, 2.5 years (Runhaar 2016)",
+     "result": "split"
+    }
+   ],
+   "participants": 1841,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The trials don't agree. Two 3-year trials paid for by the maker found less wear, and six other trials found no clear difference. Reviews that add them up don't agree either.",
+   "safety_label": null,
+   "effect_number": "Pooled results disagree. Li 2026 (umbrella review): SMD -0.32 (95% CI -0.51 to -0.13). Knapik 2018 (4 trials): -0.10 (-0.23 to 0.04). Wandel 2010 (large trials): 0.2 mm less narrowing (95% credible interval 0.3 to 0.0), and 0.0 mm for glucosamine with chondroitin.",
+   "real_life": "In the two trials that looked good, the gap in the knee joint shrank about a quarter of a millimeter less over 3 years than on placebo. That's roughly the thickness of two or three sheets of paper.",
+   "groups": [
+    {
+     "group": "The maker's two 3-year trials",
+     "finding": "In 414 people with knee arthritis, the joint gap barely changed on the prescription brand and shrank by 0.2 to 0.3 mm on placebo. About 5 years after those trials ended, 6% of the glucosamine group and 15% of the placebo group had had a knee replaced. That check reached only some of the people, so it can't settle it."
+    },
+    {
+     "group": "Other trials in knee arthritis",
+     "finding": "No clear difference in the big US trial or in an Australian trial, both 2 years long. The US one lost so many people that it could have missed a small effect."
+    },
+    {
+     "group": "Hip arthritis",
+     "finding": "No difference over 2 years in 222 people."
+    },
+    {
+     "group": "Checked by MRI",
+     "finding": "MRI shows cartilage directly. In 201 people with ongoing knee pain, 24 weeks of glucosamine didn't slow the damage. That's a short time to see a change."
+    },
+    {
+     "group": "Overweight women without arthritis",
+     "finding": "After 2.5 years, a second look at the X-rays, done with staff from the maker, found fewer worn joints on glucosamine. MRI scans of women from the same trial showed no clear difference in cartilage."
+    },
+    {
+     "group": "With chondroitin",
+     "finding": "In the Australian trial, the mix slowed the narrowing by 0.1 mm over 2 years, barely more than chance would give. In the US trial it made no difference."
+    }
+   ],
+   "dose": "1,500 mg a day",
+   "duration": "12 weeks to 3 years",
+   "plain_english": "Glucosamine hasn't been shown to regrow cartilage, and it's not clear it protects what you have. In two 3-year trials paid for by the maker, the gap in the knee joint shrank a little less. Most other trials saw no clear difference, though they were shorter. Slower narrowing on an X-ray isn't the same as cartilage growing back.",
+   "sources": [
+    {
+     "pmid": "11214126",
+     "doi": "10.1016/S0140-6736(00)03610-2",
+     "title": "Long-term effects of glucosamine sulphate on osteoarthritis progression: a randomised, placebo-controlled clinical trial.",
+     "first_author": "Reginster JY",
+     "year": 2001,
+     "journal": "Lancet (London, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant joint-space loss in the 106 patients on glucosamine sulphate: -0.06 mm (-0.22 to 0.09).",
+     "funding_or_coi": "Wandel 2010 lists Rottapharm, the maker, as the funder."
+    },
+    {
+     "pmid": "12374520",
+     "doi": "10.1001/archinte.162.18.2113",
+     "title": "Glucosamine sulfate use and delay of progression of knee osteoarthritis: a 3-year, randomized, placebo-controlled, double-blind study.",
+     "first_author": "Pavelká K",
+     "year": 2002,
+     "journal": "Archives of internal medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Progressive joint space narrowing with placebo use was -0.19 mm (95% confidence interval, -0.29 to -0.09 mm) after 3 years.",
+     "funding_or_coi": "Wandel 2010 lists Rottapharm, the maker, as the funder."
+    },
+    {
+     "pmid": "18821708",
+     "doi": "10.1002/art.23973",
+     "title": "The effect of glucosamine and/or chondroitin sulfate on the progression of knee osteoarthritis: a report from the glucosamine/chondroitin arthritis intervention trial.",
+     "first_author": "Sawitzke AD",
+     "year": 2008,
+     "journal": "Arthritis and rheumatism",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No statistically significant difference in mean JSW loss was observed in any treatment group compared with the placebo group.",
+     "funding_or_coi": "Funded by the US National Institutes of Health."
+    },
+    {
+     "pmid": "18283204",
+     "doi": "10.7326/0003-4819-148-4-200802190-00005",
+     "title": "Effect of glucosamine sulfate on hip osteoarthritis: a randomized trial.",
+     "first_author": "Rozendaal RM",
+     "year": 2008,
+     "journal": "Annals of internal medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Joint space narrowing also did not differ after 24 months",
+     "funding_or_coi": "Funded by Erasmus Medical Center, according to Wandel 2010."
+    },
+    {
+     "pmid": "24395557",
+     "doi": "10.1136/annrheumdis-2013-203954",
+     "title": "Glucosamine and chondroitin for knee osteoarthritis: a double-blind randomised placebo-controlled clinical trial evaluating single and combination regimens.",
+     "first_author": "Fransen M",
+     "year": 2015,
+     "journal": "Annals of the rheumatic diseases",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant structural effect for the single treatment allocations was detected",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24616448",
+     "doi": "10.1002/art.38314",
+     "title": "Effect of oral glucosamine on joint structure in individuals with chronic knee pain: a randomized, placebo-controlled clinical trial.",
+     "first_author": "Kwoh CK",
+     "year": 2014,
+     "journal": "Arthritis & rheumatology (Hoboken, N.J.)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The results of this short-term study provide no evidence of structural benefits (i.e., improvements in MRI morphologic features or urinary CTX-II excretion) from glucosamine supplementation in individuals with chronic knee pain.",
+     "funding_or_coi": "The glucosamine used was Cargill's Regenasure. We didn't see a funder in the text we read."
+    },
+    {
+     "pmid": "42698930",
+     "doi": "10.2106/JBJS.OA.26.00225",
+     "title": "A Comparison of Clinical Outcomes Among Undenatured Collagen Type II, Glucosamine Sulfate, and Diacerein on Osteoarthritic Knee Treatment: A Randomized Clinical Trial.",
+     "first_author": "Narkbunnam R",
+     "year": 2026,
+     "journal": "JB & JS open access",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": "Funded by Siriraj Hospital, the Medical Association of Thailand and Thailand's Government Pharmaceutical Organization."
+    },
+    {
+     "pmid": "23220811",
+     "doi": "10.3233/BMR-2012-0336",
+     "title": "Assessment of the effect of glucosamine sulfate and exercise on knee cartilage using magnetic resonance imaging in patients with knee osteoarthritis: a randomized controlled clinical trial.",
+     "first_author": "Durmus D",
+     "year": 2012,
+     "journal": "Journal of back and musculoskeletal rehabilitation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We found no additional effect of glucosamine in delaying the radiological progression and relieving the symptoms of OA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26748391",
+     "doi": "10.1016/j.joca.2015.12.016",
+     "title": "Reducing progression of knee OA features assessed by MRI in overweight and obese women: secondary outcomes of a preventive RCT.",
+     "first_author": "Landsmeer ML",
+     "year": 2016,
+     "journal": "Osteoarthritis and cartilage",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The interventions did not result in significant differences on other OA MRI features.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30566740",
+     "doi": "10.55460/AUC0-QM7H",
+     "title": "Effects of Oral Glucosamine Sulfate on Osteoarthritis-Related Pain and Joint-Space Changes: Systematic Review and Meta-Analysis.",
+     "first_author": "Knapik JJ",
+     "year": 2018,
+     "journal": "Journal of special operations medicine : a peer reviewed journal for SOF medical professionals",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Four studies met the review criteria for joint space narrowing with a summary SMD = -0.10 (95% CI = -0.23 to +0.04).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20847017",
+     "doi": "10.1136/bmj.c4675",
+     "title": "Effects of glucosamine, chondroitin, or placebo in patients with osteoarthritis of hip or knee: network meta-analysis.",
+     "first_author": "Wandel S",
+     "year": 2010,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The differences in changes in minimal width of joint space were all minute, with 95% credible intervals overlapping zero.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The case for it: a 2026 review of reviews and a 2024 pooled analysis both found less narrowing on glucosamine, and both lean on the maker's two trials. Overweight women on it also had fewer worn joints on X-ray in one analysis.",
+   "counter_sources": [
+    {
+     "pmid": "42643227",
+     "doi": "10.3389/fnut.2026.1806413",
+     "title": "Glucosamine for knee osteoarthritis: an umbrella review.",
+     "first_author": "Li Y",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38581640",
+     "doi": "10.1007/s10787-024-01460-9",
+     "title": "Evaluation of efficacy and safety of glucosamine sulfate, chondroitin sulfate, and their combination regimen in the management of knee osteoarthritis: a systematic review and meta-analysis.",
+     "first_author": "Rabade A",
+     "year": 2024,
+     "journal": "Inflammopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "GS showed a significant reduction in tibiofemoral joint space narrowing",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26806185",
+     "doi": "10.1016/j.semarthrit.2015.11.001",
+     "title": "The role of diet and exercise and of glucosamine sulfate in the prevention of knee osteoarthritis: Further results from the PRevention of knee Osteoarthritis in Overweight Females (PROOF) study.",
+     "first_author": "Runhaar J",
+     "year": 2016,
+     "journal": "Seminars in arthritis and rheumatism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glucosamine sulfate significantly decreased the risk of developing knee OA: odds ratio (OR) = 0.41 (95% CI: 0.20-0.85, P = 0.02) by the manual JSN assessment method",
+     "funding_or_coi": "Several authors worked for Rottapharm Biotech, part of the maker of the product tested."
+    },
+    {
+     "pmid": "17681803",
+     "doi": "10.1016/j.joca.2007.06.011",
+     "title": "Total joint replacement after glucosamine sulphate treatment in knee osteoarthritis: results of a mean 8-year observation of patients from two previous 3-year, randomised, placebo-controlled trials.",
+     "first_author": "Bruyere O",
+     "year": 2008,
+     "journal": "Osteoarthritis and cartilage",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Total knee replacement had occurred in over twice as many patients from the placebo group, 19/131 (14.5%), than in those formerly receiving glucosamine sulphate, 9/144 (6.3%)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 10,
-   "studies_basis": "Hand count of placebo-controlled trials of glucosamine alone that checked blood sugar. We read four directly. The other six come from Simon 2011, a review that lists their blood sugar results. For most of those six, blood sugar was a safety check, not the main question.",
+   "studies": 12,
+   "studies_basis": "Hand count of placebo-controlled trials of glucosamine alone that checked blood sugar. We read five directly. The other seven come from Simon 2011, a review that gives their results. For most of those, blood sugar was a safety check, not the main question. Almada was only published as a conference abstract. It counts as split, because blood sugar stayed flat but fasting insulin rose more than on placebo. A trial of glucosamine with chondroitin (Scroggie 2003) is under groups and isn't counted.",
    "counted_trials": [
+    {
+     "pmid": "30375553",
+     "who": "40 adults with arthritis and no diabetes, 90 days (Saghafi 2016)",
+     "result": "none"
+    },
     {
      "pmid": "17682119",
      "who": "12 adults with diabetes, 2 weeks (Albert 2007)",
@@ -519,21 +876,26 @@
      "pmid": "7023675",
      "who": "80 adults with arthritis, 30 days (Drovanti 1980; from a review)",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "15 adults, 12 weeks (Almada, a conference abstract; from a review)",
+     "result": "split"
     }
    ],
-   "participants": 1792,
+   "participants": 1847,
    "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "All 10 trials found no clear change in blood sugar, up or down. The D means it won't improve your blood sugar, not that it's dangerous. Few of these trials focused on people with diabetes.",
+   "grade_reason": "None of the 12 trials found a clear change in blood sugar, up or down. One tiny trial did see insulin rise. The D means it won't improve your blood sugar, not that it's dangerous. Few of these trials focused on people with diabetes.",
    "safety_label": null,
-   "effect_number": "People with diabetes, 2 weeks (Albert 2007): fasting glucose 171 to 186 mg/dL on glucosamine and 171 to 189 mg/dL on placebo. No pooled number with a margin of error was found. Overweight women: no effect on HbA1c after 2.5 years or on new diabetes over 6.5 years.",
+   "effect_number": "People with diabetes, 2 weeks (Albert 2007): fasting glucose 171 to 186 mg/dL on glucosamine and 171 to 189 mg/dL on placebo. People without diabetes, 90 days (Saghafi 2016): fasting glucose 94.1 before and 93.5 mg/dL after. No pooled number with a margin of error was found. Overweight women: no effect on HbA1c after 2.5 years or on new diabetes over 6.5 years.",
    "real_life": "In 12 people with diabetes, fasting blood sugar went from about 171 to 186 mg/dL during 2 weeks on glucosamine, and from 171 to 189 on placebo. That's basically the same.",
    "groups": [
     {
      "group": "People with diabetes",
-     "finding": "No difference from placebo over 2 weeks in 12 people. The 6-month US trial also tracked its patients with diabetes and saw no change. That's reassuring but thin."
+     "finding": "No difference from placebo over 2 weeks in 12 people. In a separate 90-day trial, glucosamine with chondroitin didn't change HbA1c, a 3-month average of blood sugar, in older adults with type 2 diabetes. The 6-month US trial also tracked its patients with diabetes and saw no change. That's reassuring but thin."
     },
     {
      "group": "Overweight women",
@@ -541,7 +903,7 @@
     },
     {
      "group": "How well insulin works",
-     "finding": "A careful lab test in 40 lean and obese adults found no change after 6 weeks. A tiny 15-person trial, published only as a meeting summary, saw fasting insulin rise more on glucosamine."
+     "finding": "A careful lab test in 40 lean and obese adults found no change after 6 weeks. A tiny 15-person trial, published only as a conference abstract, saw fasting insulin rise more on glucosamine than on placebo."
     },
     {
      "group": "People close to diabetes",
@@ -550,7 +912,7 @@
    ],
    "dose": "1,500 mg a day",
    "duration": "2 weeks to 3 years",
-   "plain_english": "Glucosamine is a sugar-like molecule, so people worry it raises blood sugar. At normal doses, it hasn't in 10 trials, some of them 3 years long. It doesn't lower blood sugar either. If you have diabetes or you're close to it, check your numbers a bit more often when you start.",
+   "plain_english": "Glucosamine is a sugar-like molecule, so people worry it raises blood sugar. At normal doses it didn't in any of the 12 trials we counted, and some ran for 3 years. It doesn't lower blood sugar either. If you have diabetes or you're close to it, check your numbers a bit more often when you start.",
    "sources": [
     {
      "pmid": "17682119",
@@ -574,6 +936,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "We conclude that oral glucosamine at standard doses for 6 weeks does not cause or significantly worsen insulin resistance or endothelial dysfunction in lean or obese subjects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30375553",
+     "doi": "10.5606/ArchRheumatol.2016.5632",
+     "title": "Oral Glucosamine Effect on Blood Glucose and Insulin Levels in Patients With Non-Diabetic Osteoarthritis: A Double-Blind, Placebo-Controlled Clinical Trial.",
+     "first_author": "Saghafi M",
+     "year": 2016,
+     "journal": "Archives of rheumatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences between the groups in terms of blood sugar, glucose tolerance test, and insulin levels at the beginning and end of the study.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12860582",
+     "doi": "10.1001/archinte.163.13.1587",
+     "title": "The effect of glucosamine-chondroitin supplementation on glycosylated hemoglobin levels in patients with type 2 diabetes mellitus: a placebo-controlled, double-blinded, randomized clinical trial.",
+     "first_author": "Scroggie DA",
+     "year": 2003,
+     "journal": "Archives of internal medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Posttreatment hemoglobin A1c concentrations were not significantly different between groups",
      "funding_or_coi": null
     },
     {
@@ -819,15 +1205,15 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "We found no controlled trial of glucosamine with warfarin. The warning rests on one published case and 20 reports sent to the FDA. These aren't counted as trials.",
+   "studies_basis": "We found no controlled trial of glucosamine with warfarin, so the count is 0. The warning rests on case reports. Europe's food safety agency (EFSA) said in 2011 that drug-monitoring agencies had collected more than 40. A 2008 paper listed 20 reports at the US FDA, 21 at the World Health Organization, and 2 published cases. Some of these may be the same people, so we don't add them up.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "It rests on one published case plus 20 FDA reports of changed clotting in people on warfarin. Reports can't prove the cause, and some products also held chondroitin. But one included bleeding in and around the brain, so it's worth taking seriously.",
+   "grade_reason": "More than 40 reports describe people on warfarin, or a drug like it, whose blood got slower to clot after they started glucosamine. Most felt nothing, but some bled, and one was left in a lasting vegetative state. Reports can't prove the cause, and some products also held chondroitin. In most cases, though, it eased after they stopped.",
    "safety_label": "Care with warfarin",
-   "effect_number": "One case: INR (a clotting test, higher means thinner blood) went from 2.3 to 3.9, then 4.7, after a dose increase. It was 2.6 sixteen days after stopping the supplement and lowering the warfarin. Plus 20 FDA MedWatch reports.",
+   "effect_number": "EFSA 2011: more than 40 reports. Knudsen 2008: 20 FDA reports, 21 WHO reports of raised INR (17 settled on stopping) and 2 published cases. These lists may overlap. In Knudsen's own case, INR (a clotting test, higher means slower clotting) went from 2.3 to 3.9, then 4.7, after a dose increase. It was 2.6 sixteen days after stopping the supplement and lowering the warfarin.",
    "real_life": "A 71-year-old man had been steady on warfarin for 5 years while taking glucosamine with chondroitin. After he tripled the supplement, his blood became too slow to clot within about 3 weeks, and it got worse even after he cut the dose back. It settled once he stopped the supplement and took less warfarin.",
    "groups": [
     {
@@ -841,8 +1227,32 @@
    ],
    "dose": "3,000 mg a day of glucosamine with 2,400 mg of chondroitin in the published case",
    "duration": "About 3 weeks after the dose went up",
-   "plain_english": "If you take warfarin, don't start glucosamine or change your dose without telling whoever manages your blood tests. A few people have had their blood get too thin after adding it. If you don't take a blood thinner, this warning probably isn't about you.",
+   "plain_english": "If you take warfarin, don't start glucosamine or change your dose without telling whoever manages your blood tests. More than 40 reports describe people whose blood got too slow to clot after adding it, and some of them bled. If you don't take a blood thinner, this warning probably isn't about you.",
    "sources": [
+    {
+     "pmid": "42015979",
+     "doi": "10.2903/j.efsa.2011.2473",
+     "title": "Statement on the safety of glucosamine for patients receiving coumarin anticoagulants.",
+     "first_author": "EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA)",
+     "year": 2011,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "More than 40 case reports have been collected by drug-monitoring agencies",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18363538",
+     "doi": "10.1592/phco.28.4.540",
+     "title": "Potential glucosamine-warfarin interaction resulting in increased international normalized ratio: case report and review of the literature and MedWatch database.",
+     "first_author": "Knudsen JF",
+     "year": 2008,
+     "journal": "Pharmacotherapy",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The World Health Organization (WHO) adverse drug reactions database documented 21 spontaneous reports of increased INR associated with glucosamine use, 17 of which resolved when glucosamine was stopped.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "18363538",
      "doi": "10.1592/phco.28.4.540",
@@ -868,6 +1278,107 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Glucosamine should be used with caution in patients who have shellfish allergies or asthma, and in those taking diabetes medications or warfarin.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "eye-pressure",
+   "claim": "Eye Pressure",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "worsens",
+   "studies": 2,
+   "studies_basis": "Two controlled trials measured eye pressure. Esfandiari 2017 used a placebo. Yuenyongviwat 2019 compared glucosamine plus usual care with usual care alone, so people knew what they were taking.",
+   "counted_trials": [
+    {
+     "pmid": "27768119",
+     "who": "88 adults with arthritis, 3 months, placebo (Esfandiari 2017)",
+     "result": "worse"
+    },
+    {
+     "pmid": "31104873",
+     "who": "42 adults with knee arthritis, 6 months, usual care (Yuenyongviwat 2019)",
+     "result": "none"
+    }
+   ],
+   "participants": 130,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "The two trials disagree. The one with a placebo saw a small rise, and a smaller one without a placebo saw none. Health records also link glucosamine to more glaucoma, but records can't prove the cause.",
+   "safety_label": "May raise eye pressure a bit",
+   "effect_number": "Esfandiari 2017: 12.4 to 13.5 mmHg on glucosamine and 13.0 to 13.0 on placebo over 3 months (P = 0.002). A rise of 2 mmHg or more: 34.1% vs 12.5% (P = 0.023). Yuenyongviwat 2019: no difference over 6 months. FinnGen health records: HR 1.95 for glaucoma (no margin of error in the summary).",
+   "real_life": "Over 3 months, eye pressure went up about 1 point on glucosamine, from 12.4 to 13.5, and stayed at 13 on placebo. About 1 in 3 people on glucosamine had a rise of 2 points or more, against about 1 in 8 on placebo.",
+   "groups": [
+    {
+     "group": "People with glaucoma or high eye pressure",
+     "finding": "This warning is mainly for you. We didn't find a trial done in people who already have glaucoma."
+    },
+    {
+     "group": "Older people",
+     "finding": "In the 3-month trial, the people whose pressure rose were 66 on average. The rest averaged about 58."
+    },
+    {
+     "group": "What health records show",
+     "finding": "In Finnish records, people who had used glucosamine were about twice as likely to get glaucoma. Records like these can't prove glucosamine caused it."
+    }
+   ],
+   "dose": "1,500 mg a day in the 6-month trial",
+   "duration": "3 to 6 months",
+   "plain_english": "If you have glaucoma or high eye pressure, ask your eye doctor before you take glucosamine. In one 3-month trial, eye pressure rose noticeably in about 34% of people on it, against about 13% on placebo. A smaller 6-month trial saw no change. The average rise was small, and nobody knows yet if it harms your eyes.",
+   "sources": [
+    {
+     "pmid": "27768119",
+     "doi": "10.1038/eye.2016.221",
+     "title": "Effect of glucosamine on intraocular pressure: a randomized clinical trial.",
+     "first_author": "Esfandiari H",
+     "year": 2017,
+     "journal": "Eye (London, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "About 34.1% in treatment and 12.5% in the placebo group had clinically significant (defined as ≥ 2 mm Hg) rise in IOP at final follow-up (P=0.023).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38031296",
+     "doi": "10.1097/IJG.0000000000002340",
+     "title": "Effect of Glucosamine on Intraocular Pressure and Risk of Developing Glaucoma.",
+     "first_author": "Lehrer S",
+     "year": 2024,
+     "journal": "Journal of glaucoma",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "It may be prudent for ophthalmologists to elicit any history of glucosamine use from their patients and advise them accordingly.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 6-month trial found no difference in 42 people with normal eye pressure. In UK data, people who already had glaucoma didn't have higher eye pressure if they took glucosamine.",
+   "counter_sources": [
+    {
+     "pmid": "31104873",
+     "doi": "10.1016/j.jfo.2019.03.005",
+     "title": "Effect of glucosamine sulfate on intraocular pressure in patients with knee osteoarthritis: A prospective randomized controlled trial.",
+     "first_author": "Yuenyongviwat V",
+     "year": 2019,
+     "journal": "Journal francais d'ophtalmologie",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in the IOPs between the groups (P>0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38031296",
+     "doi": "10.1097/IJG.0000000000002340",
+     "title": "Effect of Glucosamine on Intraocular Pressure and Risk of Developing Glaucoma.",
+     "first_author": "Lehrer S",
+     "year": 2024,
+     "journal": "Journal of glaucoma",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "no significant association between glucosamine and IOP was detected in subjects with a diagnosis of glaucoma",
      "funding_or_coi": null
     }
    ]
@@ -989,6 +1500,79 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Glucosamine was as safe as placebo in terms of the number of subjects reporting adverse reactions (RR=0.97, 95% CI, 0.88, 1.08).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "kidney-function",
+   "claim": "Kidney Function",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "Case reports only. We found two published cases, and could read only the title of one. The 2-year US trial ran kidney blood tests as a routine check, but its paper doesn't give the results, so it isn't counted.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "We found only two published cases, which is very few for such a popular supplement. But in one of them the kidneys got better after stopping and worse again after restarting, which points to glucosamine.",
+   "safety_label": "Rare kidney injury reports",
+   "effect_number": "Two case reports. In one, kidney filtering (GFR) fell from 86 to 46 mL/min within 3 months, rose to 60 three weeks after stopping, and fell to 53 three weeks after restarting.",
+   "real_life": "A 67-year-old had taken 1,200 mg a day for 3 years for knee pain. Their kidney function dropped by almost half within 3 months. It partly came back after they stopped, then slipped again when they restarted.",
+   "groups": [
+    {
+     "group": "People with kidney disease",
+     "finding": "We found no trial showing it's safe for you, so ask your doctor first."
+    },
+    {
+     "group": "UK adults",
+     "finding": "In a study of 436,200 people, users had less protein leaking into their urine, which is a good sign for kidneys. A study like that can't prove glucosamine was the reason."
+    }
+   ],
+   "dose": "1,200 mg a day in one case",
+   "duration": "3 years in one case",
+   "plain_english": "Kidney trouble from glucosamine looks very rare, but it has been reported. In one case, the kidneys got better after stopping and worse again after restarting. If you have kidney disease, ask your doctor before you take it.",
+   "sources": [
+    {
+     "pmid": "27397418",
+     "doi": "10.5414/cn108781",
+     "title": "Chronic tubulointerstitial nephropathy induced by glucosamine: a case report and literature review.",
+     "first_author": "Gueye S",
+     "year": 2016,
+     "journal": "Clinical nephrology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Reintroduction of glucosamine resulted in loss of kidney function after 3 weeks, with GFR reduced from 60 to 53 mL/ min.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16504980",
+     "doi": "10.1093/ndt/gfl025",
+     "title": "Acute interstitial nephritis induced by glucosamine.",
+     "first_author": "Audimoolam VK",
+     "year": 2006,
+     "journal": "Nephrology, dialysis, transplantation : official publication of the European Dialysis and Transplant Association - European Renal Association",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A UK study of 436,200 people linked glucosamine to a healthier result on a urine test for kidney damage. Its authors say they can't tell if glucosamine was the reason.",
+   "counter_sources": [
+    {
+     "pmid": "41271412",
+     "doi": "10.1136/bmjopen-2024-096344",
+     "title": "Association between glucosamine use and albuminuria in the UK: a cohort and Mendelian randomisation study.",
+     "first_author": "Hayward SJ",
+     "year": 2025,
+     "journal": "BMJ open",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "whether this relationship is causal or confounded remains unclear",
      "funding_or_coi": null
     }
    ]
@@ -1239,8 +1823,20 @@
   },
   {
    "form": "With chondroitin",
-   "what_we_know": "A common pairing. The big US trial saw a hint in people with worse pain, but it didn't show up again over 2 years. In a later 164-person trial the mix did worse than placebo. Don't pay extra for it.",
+   "what_we_know": "A common pairing. In a review of 10 big trials, the pair came out 5 points ahead of placebo on a 100-point pain scale, and it takes about 10 to notice. Chondroitin by itself came out 3 points ahead. The big US trial saw a hint in people with worse pain, but it didn't show up again over 2 years. Don't pay extra for the mix.",
    "sources": [
+    {
+     "pmid": "20847017",
+     "doi": "10.1136/bmj.c4675",
+     "title": "Effects of glucosamine, chondroitin, or placebo in patients with osteoarthritis of hip or knee: network meta-analysis.",
+     "first_author": "Wandel S",
+     "year": 2010,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the overall difference in pain intensity compared with placebo was -0.4 cm (95% credible interval -0.7 to -0.1 cm) for glucosamine, -0.3 cm (-0.7 to 0.0 cm) for chondroitin, and -0.5 cm (-0.9 to 0.0 cm) for the combination.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "16495392",
      "doi": "10.1056/NEJMoa052771",
@@ -1348,7 +1944,7 @@
  ],
  "safety": {
   "upper_limit": "We found no official upper limit. The usual 1,500 mg a day has been used in trials for up to 3 years, with side effects about as common as on placebo. Up to 2,000 mg a day has been tested for 12 to 16 weeks. Above that, we know little.",
-  "side_effects": "Most people do fine. Across trials, side effects were about as common on glucosamine as on placebo. Eye pressure is an open question: in one 3-month trial of 88 people, about 34% on glucosamine had a clear rise and about 13% on placebo did. A smaller 6-month trial found no change. Rare problems include liver injury and allergic reactions. Two published cases describe kidney damage, and in one the kidneys got better after stopping and worse again after restarting.",
+  "side_effects": "Most people do fine. Across trials, side effects were about as common on glucosamine as on placebo. It may raise eye pressure a little in some people. Rare problems include liver injury, kidney injury and allergic reactions.",
   "interactions": "Warfarin is the main one, because reports describe blood getting too thin. If you take diabetes medicine, check your sugar more often when you start. Trials don't show a rise, but people close to diabetes haven't been studied well. Glucosamine itself didn't come up as a banned substance in our reading, but we couldn't open the official anti-doping list. Any supplement can be contaminated or badly labeled, so if you're drug tested, check the current list and buy one certified by a sport testing program.",
   "talk_to_clinician_first": "Ask first if you take warfarin or another blood thinner, or have diabetes, glaucoma or high eye pressure, kidney or liver disease, asthma, or a shellfish allergy. If you have glaucoma, tell your eye doctor you take it. If you're pregnant or breastfeeding, leave it alone: we searched and found no study showing it's safe then. Labels aren't always right either. One lab found the amounts matched in products that paired it with chondroitin, but the glucosamine wasn't the sulfate kind the label promised.",
   "sources": [
@@ -1525,7 +2121,7 @@
  "myths": [
   {
    "claim": "It rebuilds your cartilage",
-   "reality": "Not shown. In two 3-year trials paid for by the maker, the gap in the knee joint shrank less on glucosamine, by about a quarter of a millimeter. The US trial and a Dutch hip trial, neither paid for by a maker, saw no clear difference over 2 years. Slower wear on an X-ray isn't the same as growing cartilage back.",
+   "reality": "No trial we found shows that. The best result so far is slightly slower wear on X-rays, in two trials the maker paid for. Big US, Dutch and Australian trials found no clear difference over 2 years when glucosamine was taken alone.",
    "sources": [
     {
      "pmid": "11214126",
@@ -1559,9 +2155,9 @@
      "year": 2008,
      "journal": "Arthritis and rheumatism",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "No statistically significant difference in mean JSW loss was observed in any treatment group compared with the placebo group.",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by the US National Institutes of Health."
     },
     {
      "pmid": "18283204",
@@ -1574,12 +2170,24 @@
      "read": "abstract",
      "finding_quote": "Joint space narrowing also did not differ after 24 months",
      "funding_or_coi": "Funded by Erasmus Medical Center, according to Wandel 2010."
+    },
+    {
+     "pmid": "24395557",
+     "doi": "10.1136/annrheumdis-2013-203954",
+     "title": "Glucosamine and chondroitin for knee osteoarthritis: a double-blind randomised placebo-controlled clinical trial evaluating single and combination regimens.",
+     "first_author": "Fransen M",
+     "year": 2015,
+     "journal": "Annals of the rheumatic diseases",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant structural effect for the single treatment allocations was detected",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "Lifters should take it to protect their knees",
-   "reality": "There's no good evidence for that. In 43 college soccer players with healthy joints, 16 weeks lowered a urine marker of cartilage breakdown, but nobody showed that means fewer sore or damaged knees. In 407 overweight women, it didn't clearly prevent knee arthritis. In the same study, losing about 5% of body weight went with much lower odds of getting it.",
+   "reality": "There's no good evidence for that. In 43 college soccer players with healthy joints, 16 weeks lowered a urine marker of cartilage breakdown, but nobody showed that means fewer sore or damaged knees. In 407 overweight women, it didn't clearly prevent knee arthritis, though a second look done with the maker's staff found fewer worn joints. In the same study, losing about 5% of body weight went with much lower odds of getting it.",
    "sources": [
     {
      "pmid": "30132529",
@@ -1604,6 +2212,18 @@
      "read": "abstract",
      "finding_quote": "No significant main effects of the diet-and-exercise program and of glucosamine sulfate were found on incident knee osteoarthritis.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "26806185",
+     "doi": "10.1016/j.semarthrit.2015.11.001",
+     "title": "The role of diet and exercise and of glucosamine sulfate in the prevention of knee osteoarthritis: Further results from the PRevention of knee Osteoarthritis in Overweight Females (PROOF) study.",
+     "first_author": "Runhaar J",
+     "year": 2016,
+     "journal": "Seminars in arthritis and rheumatism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Conversely, there was no decrease in risk with the DEP.",
+     "funding_or_coi": "Several authors worked for Rottapharm Biotech, part of the maker of the product tested."
     },
     {
      "pmid": "28431145",
@@ -1669,7 +2289,7 @@
   },
   {
    "claim": "It raises your blood sugar",
-   "reality": "Not in the trials so far. Ten placebo-controlled trials checked, some for 3 years, and none found a clear rise at normal doses. The one gap is people who are close to diabetes, who've barely been tested.",
+   "reality": "Not in the trials so far. Twelve placebo-controlled trials checked, some for 3 years, and none found a clear rise in blood sugar at normal doses. One of them, with just 15 people, did see insulin go up. The main gap is people who are close to diabetes, who've barely been tested.",
    "sources": [
     {
      "pmid": "28011309",
@@ -1710,26 +2330,45 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Cartilage Loss",
-   "why": "The other main reason people buy it. Trials measured the joint gap on X-rays for 2 to 3 years: two maker-funded trials found less narrowing, while GAIT and the Dutch hip trial found no clear difference. For now it's covered in myths."
-  },
-  {
-   "name": "Eye Pressure",
-   "why": "Two controlled trials that disagree (88 and 42 people) plus UK and Finnish data linking use to glaucoma. For now it's in the safety text."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
   "Scite check pending: the daily limit was used up. OpenAlex matched every DOI checked and flagged no retractions. Entries with no DOI (PMIDs 28790224, 34602400, 12463294, 18756654, 7023675) were confirmed in PubMed only.",
-  "Joint Pain could be argued down to D. The best single number, 4 points out of 100 in large trials, is below the 5-point line for trivial. We kept mixed because the prescription brand's trials and the newest umbrella review point the other way.",
+  "Joint Pain sits on a line. The newest pool of all trials is about 9 points of 100 by our conversion (SMD times 25, the spread Wandel 2010 used), but it touches zero and vanishes once corrected for small trials. The large trials give 4 points, under our 5-point line. The lead ruled small effect, low consistency, C. The reviewer had argued for D.",
+  "Cartilage Loss: Knapik 2018, Durmus 2012, Fransen 2015, Runhaar 2016 and Landsmeer 2016 were read as abstracts only.",
+  "EFSA 2011 was read as an abstract only. We don't know which reports it shares with the FDA and WHO lists.",
+  "Kidney Function was added after the review so kidneys are treated like liver. Only the title of the 2006 case (PMID 16504980) could be read.",
   "We read Eriksen 2014 only as an abstract, so we couldn't check which recent trials are among its 25.",
   "GAIT's result for glucosamine alone in people with moderate to severe pain isn't in the abstract, and we couldn't open the full paper. We only say the abstract doesn't report a win.",
-  "Six of the 10 blood sugar trials come from a review partly paid for by a glucosamine maker. The four we read directly agree with it.",
+  "Seven of the 12 blood sugar trials come from a review partly paid for by a glucosamine maker. The five we read directly agree with it.",
   "We couldn't open the WADA banned list from here, so the drug-testing advice stays general.",
   "Wang 2022 (PMID 35924114) was left out because it's been retracted."
  ],
  "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "glucosamine AND (joint space OR cartilage) AND (meta-analysis OR systematic review) AND osteoarthritis",
+   "results": "34"
+  },
+  {
+   "tool": "PubMed",
+   "query": "glucosamine AND (joint space width OR joint space narrowing OR cartilage volume OR MRI) AND randomized controlled trial[Publication Type]",
+   "results": "30"
+  },
+  {
+   "tool": "PubMed",
+   "query": "glucosamine AND warfarin AND (INR OR international normalized ratio OR hemorrhage) AND (case report OR interaction)",
+   "results": "6"
+  },
+  {
+   "tool": "PubMed",
+   "query": "glucosamine AND (athletes OR runners OR military OR soldiers OR \"chronic knee pain\") AND randomized controlled trial[Publication Type]",
+   "results": "28"
+  },
+  {
+   "tool": "PubMed",
+   "query": "glucosamine AND (chronic kidney disease OR kidney function OR nephritis OR nephropathy OR creatinine) AND (use OR supplement) AND humans AND (cohort OR Biobank OR trial OR case report)",
+   "results": "56, first 40 listed"
+  },
   {
    "tool": "PubMed",
    "query": "glucosamine[Title] AND meta-analysis",
@@ -1887,8 +2526,8 @@
   },
   {
    "tool": "OpenAlex resolve_references",
-   "query": "75 DOIs and PMIDs",
-   "results": "70 matched, 0 retracted, 5 without a DOI not found"
+   "query": "75 DOIs and PMIDs, then 13 more after the review",
+   "results": "83 matched, 0 retracted, 5 without a DOI not found"
   }
  ]
 }

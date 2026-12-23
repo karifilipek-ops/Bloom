@@ -1,20 +1,20 @@
 {
  "slug": "curcumin",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "It's worth trying for knee arthritis, where it should take my pain from a 6 to a 4 or 5; it won't do much for a healthy lifter, and there is a small chance it hurts my liver.",
+ "right_conclusion": false,
  "blind_grades": [
   {
    "claim": "Joint Pain",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "moderate, knee arthritis only",
    "my_studies": "About 10 placebo trials (Feng 2022: 15 trials, 10 with placebo). Main number: pain -1.77 on 0-10 (about 18 on 0-100), clearly past the 10 line. Moderate consistency (I2 87%), some concerns.",
-   "why_if_different": null
+   "why_if_different": "Same letter, but neither of us had the November 2026 Cochrane review when we graded (F1). It finds 0.72 points on 0-10, so the effect should be small, not moderate."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "About 35 trials for CRP inside a 66-trial review. Main number: CRP -0.58 mg/L, nearly all in ill people. Trials in healthy people (Santos-Parker 2017, runners 2025) found nothing. No cut-off line exists for CRP.",
@@ -22,15 +22,15 @@
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": "About 18 hand-counted trials; 12 pooled. Main number: Liu 2024 -0.61 on 0-10, under the 0.7 line. Oxley 2024 found nothing clear at any time point. Later days alone (-0.8 to -1.2) sit over the line.",
-   "why_if_different": null
+   "why_if_different": "Ours is C (mixed). The main pooled number, -0.61, is clear and under the 0.7 line, so the rubric says trivial, D, even when single trials disagree (F4)."
   },
   {
    "claim": "Muscle Damage",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "About 18 trials. Overall CK falls (-137 IU/L) but no single time point is clear, nothing in trained people, Oxley none, most single trials none.",
@@ -38,7 +38,7 @@
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "About 11 trials of strength, jump or sprint recovery: 3 or 4 benefit, 4 split, 3 none; Oxley strength result not clear.",
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate, very shaky",
    "my_studies": "About 19 to 26 trials. Main number: SMD -0.76 in diagnosed depression (8 trials), -0.53 for symptoms; the Hamilton scale result is not clear; 5 of 7 depression trials high risk of bias. Serious concerns and low consistency.",
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Anxiety",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "large on paper, very shaky",
    "my_studies": "8 to 15 trials. SMD -1.56 to -1.67 with I2 about 96%; size not believable; best single trials show a trend or nothing.",
@@ -62,7 +62,7 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "10 trials (Yu 2025). Overall not clear (0.14, -0.78 to 1.07); working memory better; Wang 2025 says benefit but on doubtful data.",
@@ -70,39 +70,39 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "B",
    "my_effect": "small to moderate, people with high blood sugar only",
    "my_studies": "34 trials, -10.15 mg/dL in diabetes or prediabetes. All adults: -4.60, under the 5 line. Healthy people: no change.",
-   "why_if_different": null
+   "why_if_different": "Ours grades everyone (D). The rubric's Blood Glucose rule grades people with high blood sugar: 34 trials, about -10 mg/dL, B (F5)."
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "small, low consistency",
    "my_studies": "72 trials for all blood fats. -5.84 mg/dL (-11.63 to -0.05), I2 98%, just over the 5 line; other wide review -4.89, just under. Not clear once high-risk trials are removed; nothing in healthy people.",
-   "why_if_different": null
+   "why_if_different": "Ours calls -5.84 trivial. It is just over the 5 line and other pools land just under, which the rubric names as small with low consistency, C (F6)."
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": "72 trials for all blood fats. -13.15 mg/dL (-17.31 to -8.98); holds without the high-risk trials; nothing in healthy people. No cut-off line exists.",
-   "why_if_different": null
+   "why_if_different": "Ours is right. I had missed the 10 mg/dL line. One pool is over it (-13.15) and another under (-6.69), so small with low consistency, C."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": "Up to 35 trials. Top number -2.02 mmHg, right on the 2 line (range -2.85 to -1.18).",
-   "why_if_different": null
+   "why_if_different": "Ours is right. I hadn't seen the 2023 review that found no change (-0.06), which conflicts with the -2.02 one."
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": "Up to 50 to 60 trials. -0.59 to -0.82 kg, under the 1 kg line.",
@@ -110,7 +110,7 @@
   },
   {
    "claim": "Liver Enzymes",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "Up to 31 trials. ALT -4.09, AST -3.81, mostly fatty liver; not clear in diabetes (10 trials) or with piperine. No cut-off line exists.",
@@ -118,7 +118,7 @@
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "rare, can be serious",
    "my_studies": "Case reports only for the harm itself: 10 US network cases (1 death), 7 in Tuscany, others. Controlled trials checked liver tests and saw no injury.",
@@ -126,15 +126,15 @@
   },
   {
    "claim": "Bleeding",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "only with blood thinners",
    "my_studies": "1 controlled trial (PMID 28732813, 25 healthy people, with and without aspirin): no effect on clotting. Case reports of raised INR on warfarin-type drugs.",
-   "why_if_different": null
+   "why_if_different": "Same grade, but our count of 0 is wrong: there is one placebo-controlled trial (F3)."
   },
   {
    "claim": "Kidney Stones",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "people prone to stones, turmeric powder",
    "my_studies": "1 small feeding trial (11 healthy people) of urinary oxalate, never of stones; 1 case report of oxalate kidney damage (38427579).",
@@ -142,14 +142,288 @@
   },
   {
    "claim": "Heavy Metals",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "lead in some turmeric powder",
    "my_studies": "0 trials. Market surveys of kitchen turmeric in South Asia, not of supplements.",
    "why_if_different": null
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Joint Pain, one-liner, dosing",
+   "problem": "The page misses the November 2026 Cochrane review (PMID 43051256). It screened trials for trustworthiness, kept 4 placebo trials (349 people for pain) and found pain only 0.72 points lower on 0 to 10 (95% CI 1.39 to 0.06), short of its 1.5-point mark for a difference that matters. It concludes little to no improvement, with low certainty. Our row uses -1.77 from 2022, calls the effect moderate, says it helps 'by enough to notice', and promises 6 becomes 4 or 5. The -0.86 outside Asia already hinted at the smaller size. Our 15 also mixes 10 placebo trials with 5 drug-comparison trials behind a placebo-only number.",
+   "fix": "Make Cochrane the main number: 0.72 on 0-10 is over our trivial line (0.5) and under the noticeable line (1), so effect 'small'. B can stand under the rubric if consistency stays moderate; if the gap between the reviews is read as low, it's C. Rewrite: 'It may ease knee arthritis pain a little. The most careful review found less than 1 point on a 10-point scale more than a dummy pill.' Real life: 6 might become about 5. Change the one-liner to 'May ease knee arthritis pain a little'. Keep -1.77 as the higher estimate, and count placebo trials separately. The Cochrane full text wasn't available to me, so check which trials it left out.",
+   "evidence_pmids": [
+    "43051256",
+    "36261810"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Forms (95% curcuminoid extract), Liver Injury, golden milk myth",
+   "problem": "The page calls plain extract 'a sensible place to start, because most of the liver worries center on boosted products'. That reassurance has no liver source (its two sources are absorption studies), and the cases cut against it. The one US-network death was a 62-year-old on plain turmeric root extract, 500 mg a day, no pepper, for 14 months. Another US-network case was plain 500 mg for 2 to 3 weeks. 4 of the 7 US products tested had no piperine. One of the 2024 deaths was in someone taking half a teaspoon of ground turmeric as a daily remedy (cause rated only 'possible', and they had other illness and medicines). The advice to watch for symptoms 'in the first few months' would have missed the 14-month death.",
+   "fix": "Say every supplement form has caused cases, plain extract included, though boosted products turn up a lot. Drop the liver reason from the 95% extract entry. Change 'in the first few months' to 'at any time, most often in the first 1 to 4 months'. Put 'skip black pepper and high-absorption products' in the Liver Injury row itself; it is correct and sourced (Tuscany, Australia, France, Germany) but the 'skip it' sits only under Forms. For food: 'Normal amounts in cooking are considered safe. Daily spoonfuls, teas or shots taken as a remedy have been linked to a few cases.'",
+   "evidence_pmids": [
+    "36252717",
+    "42364655",
+    "39036565",
+    "32656820"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Bleeding",
+   "problem": "The row says 'we found no controlled trial' and that the only study finding no problem had no comparison group. There is a randomized, double-blind, placebo-controlled trial (PMID 28732813): 25 healthy volunteers per herb took turmeric for 3 weeks, alone and with aspirin. It found no relevant effect on platelets or clotting, no added effect with aspirin and no significant bleeding.",
+   "fix": "Set studies to 1, remove both statements and add the trial: 'One 3-week placebo trial in healthy adults found no effect on clotting, even with aspirin. Nobody has run one in people on warfarin.' Keep Caution because of the warfarin cases.",
+   "evidence_pmids": [
+    "28732813"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "Muscle Soreness",
+   "problem": "Wrong grade by today's rubric. The main pooled number is -0.61 on 0 to 10 (-0.81 to -0.41): clear, but under the 0.7 line. The rule makes that trivial even when single trials disagree. The other main review found nothing clear at any time point. The row already says the gain is 'hard to notice' while showing Mixed and C.",
+   "fix": "Set effect to trivial, grade D. Mention inside the row that days 2 to 4 looked better in that review (about -0.8 to -1.2).",
+   "evidence_pmids": [
+    "39008500",
+    "37408367"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "high",
+   "where": "Blood Glucose",
+   "problem": "Breaks today's Blood Glucose rule. 34 trials in prediabetes or type 2 diabetes show about -10 mg/dL and healthy trials show nothing, so the row should grade that group. The first two sentences also never say it doesn't replace medicine. And 'a fasting glucose of 95 would land around 90' contradicts 'if your blood sugar is normal, curcumin won't do anything useful'.",
+   "fix": "applies_to 'People with high blood sugar', effect small, 34 trials, -10.15 mg/dL. That gives B. The review rates certainty low and results vary a lot; if consistency is set to low it is C. Open with 'If your blood sugar is normal, don't expect a change. If it's high, this may lower it a little, but it doesn't replace medicine.' Delete the 95 to 90 example.",
+   "evidence_pmids": [
+    "42005325",
+    "37748368"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "LDL Cholesterol",
+   "problem": "The rubric names curcumin LDL as its example of small with low consistency (C), because one pool is just over 5 mg/dL (-5.84) and another just under (-4.89). The page has trivial, D. The page's reason (under 4 and unclear without the weak trials) is fair, but it isn't what the rubric says, and green tea and L-carnitine are treated the other way.",
+   "fix": "Follow the rubric (small, low consistency, C), or change the rubric example and re-check green tea and L-carnitine the same way.",
+   "evidence_pmids": [
+    "40044446",
+    "37748368"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Whole page",
+   "problem": "The page never says that many trials come from one country, mainly Iran. That sits only in the hidden 'unsure' notes; the nearest visible hint is 'outside Asia' under Joint Pain. Weak trials are mentioned for depression, LDL and triglycerides, but not for blood glucose or body weight. About 20 of 38 glucose comparisons are Iranian, 33 of 72 lipid trials and 21 of 50 weight trials are at high risk of bias, and the 26-trial mood review is mainly Iranian.",
+   "fix": "Add one plain sentence near the top or in each blood-test and mood row: 'Many of these trials come from a few research groups, mostly in Iran, and a lot were weak. Better trials tend to find less.'",
+   "evidence_pmids": [
+    "42005325",
+    "40044446",
+    "42859601"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Inflammation, Forms, Myth 1",
+   "problem": "'In healthy people, careful trials found nothing' is too strong. Salehi 2021, in healthy women, found lower CRP than placebo. Grafeneder 2022 compared two curcumin forms with no placebo (15 people, 7 days), so it can't show curcumin does nothing.",
+   "fix": "Say 'Most placebo trials in healthy people found no change.' Add Salehi as the exception, and stop using Grafeneder as a placebo trial.",
+   "evidence_pmids": [
+    "34584659",
+    "36101515",
+    "26909743"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Muscle Soreness, Muscle Damage (counts)",
+   "problem": "The counts leave out trials known only from reviews, but the rubric now counts them when the review gives a between-group result. Nakhostin-Roohi 2016 (10 people) qualifies for soreness and Ghojazadeh 2022 (18 people) for muscle damage. The 2026 review behind '3 of 7 trials' is quoted but isn't in the sources.",
+   "fix": "Add both, marked '(from a review)', re-tally, and add PMID 42356379 to the sources. The Recovery count of 11 matched mine.",
+   "evidence_pmids": [
+    "39008500",
+    "42356379"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Muscle Soreness, Muscle Damage, Recovery",
+   "problem": "The three rows draw on mostly the same trials with nearly the same dose text and all say C, Mixed. A visitor won't know which one answers 'will I feel better after leg day?'. Muscle Damage is a blood test nobody feels.",
+   "fix": "Fold Muscle Damage into Recovery (this needs claims.json changed). If it stays, start it with 'This is a blood test, not how sore you feel.'",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Heavy Metals",
+   "problem": "The row leads with dyed spice powder in South Asia, but the reader is buying capsules. Its supplement source tested 30 turmeric capsules, all low in lead; the page calls it a survey of turmeric products.",
+   "fix": "Lead with 'In one check of 30 turmeric capsules, all were low in lead. The bad cases are mostly loose spice powder from South Asia.' Keep Caution and the outside-lab advice.",
+   "evidence_pmids": [
+    "39614547"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "Kidney Stones",
+   "problem": "Misses a published case of oxalate kidney failure in a 69-year-old on long-term turmeric supplements (with antibiotics and diarrhea also in play). The row only mentions stones.",
+   "fix": "Add the case to grade_reason and say 'stones or, rarely, kidney damage'.",
+   "evidence_pmids": [
+    "38427579"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "medium",
+   "where": "Liver Enzymes, Blood Pressure",
+   "problem": "Both miss a newer 2026 review in prediabetes and diabetes: ALT and AST showed no clear change (10 trials), and top-number blood pressure fell 2.69 (15 trials). Liver Enzymes next to Liver Injury also reads as 'good for the liver' beside 'can injure the liver'.",
+   "fix": "Add both reviews. Consider folding Liver Enzymes into Liver Injury and Blood Pressure into another row's groups.",
+   "evidence_pmids": [
+    "41695557",
+    "41388744"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Joint Pain",
+   "our_grade": "B",
+   "their_grade": "B",
+   "their_view": "Osteoarthritis symptoms: moderate improvement. The separate pain line shows no grade.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Inflammation",
+   "our_grade": "C",
+   "their_grade": "B to C",
+   "their_view": "C-reactive protein: small decrease, letter varies by condition.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Listed with no grade. One article says it likely eases soreness; its summary of a 2023 review reports no effect.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Damage",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Creatine kinase: small decrease. We have mixed, C, because most single trials found no difference.",
+   "agree": "no"
+  },
+  {
+   "claim": "Recovery",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing seen for strength recovery.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Says it seems better than placebo but calls for larger, stricter studies.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Anxiety",
+   "our_grade": "C",
+   "their_grade": "A",
+   "their_view": "Large improvement. The trials don't support an A: sizes are not believable, results vary hugely (I2 about 96%) and the better single trials show little.",
+   "agree": "no"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Small improvement. We found trials that disagree.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "B",
+   "their_view": "Small improvement, mainly in people with metabolic disease. Matches my blind grade.",
+   "agree": "no"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "D",
+   "their_grade": "C",
+   "their_view": "Small improvement, seen in one condition's table only.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Triglycerides",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Listed; two searches disagreed on whether a letter shows.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No grade seen.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No grade for weight itself. Body fat is B or C with a small decrease.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Liver Enzymes",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No grade seen. Study summaries point both ways.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "No letter; rated possible and severe, rare, higher risk with high-absorption forms.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Bleeding",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Says interaction research with blood thinners is mixed.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Kidney Stones",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing seen.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Heavy Metals",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Says lead is a common contaminant but rarely over the limit.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 6,
+  "clarity": 8,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }
