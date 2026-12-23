@@ -321,5 +321,138 @@
   "clarity": 8.5,
   "organization": 7.5,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Added a Choking row (Caution, 0 trials), first of the safety rows, resting on the 2007 FDA rule and 8 people in 6 case papers. The top line now says why the full glass of water matters.",
+   "evidence_pmids": [
+    "17450664",
+    "43181281",
+    "35321163",
+    "12681118",
+    "2814636",
+    "29085697",
+    "30321826"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The Choking row gives emergency signs for the throat and the bowel, and Dose and safety now just points to it. The page doesn't say what the FDA requires on labels, because the rule's text couldn't be opened; that is listed for a pre-launch check.",
+   "evidence_pmids": [
+    "17450664",
+    "30321826",
+    "29085697"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Both are psyllium against placebo, so the count is now 8: 6 benefit, 1 split (Cheskin 1995), 1 none (Cheng 2019). Ashraf 1997 is marked 'from a review' because only a Cochrane review calls it a placebo comparison. The 'only the low dose failed' line is gone. Grade stays B.",
+   "evidence_pmids": [
+    "7775727",
+    "9399219",
+    "24420006",
+    "31117218"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Now reads 'In one 2-week trial, a MiraLAX-type powder worked better than 7 g of psyllium a day', and the row says everyone knew what they were taking.",
+   "evidence_pmids": [
+    "17523718"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The row and the Ozempic myth both give 2 to 4 kg (5 to 8 lb), only in people who are overweight. The page says the 2 kg review was written by the company that makes Metamucil. Grade stays C.",
+   "evidence_pmids": [
+    "37163454",
+    "37778464",
+    "30880409"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Changed to -2.22. The full text gives -2.22 (95% CI -2.82 to -1.63) in the results and key message.",
+   "evidence_pmids": [
+    "32066221"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Now says it is a borderline result from a single trial at a small dose, and about polyps, not cancer. Cochrane 2017 is cited, and the advice to ask first stays.",
+   "evidence_pmids": [
+    "11073017",
+    "28064440"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The normal blood sugar group and the myth now rest on Gibb 2015 only. The FDA's 1 of 6 studies appears only in the counter-evidence.",
+   "evidence_pmids": [
+    "26561625",
+    "31968119"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The page calls the 2-hour gap standard label advice, not a tested number, and adds the digoxin and levothyroxine results. Lithium stays named; its two case letters have no abstract, so they are noted in 'unsure' and not cited.",
+   "evidence_pmids": [
+    "3038494",
+    "9737361"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Delargy 1997 added as 'none', so 5 of 8 trials found less hunger. Grade stays C.",
+   "evidence_pmids": [
+    "9093551"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The myth now says '9 people given a laxative on purpose', and the medicine group reads 1 of 3 trials found a benefit.",
+   "evidence_pmids": [
+    "8385040"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The row says the Cochrane review lumped psyllium in with other fibers, and '14 trials' is gone from the wheat bran line and the IBS myth.",
+   "evidence_pmids": [
+    "21833945",
+    "25070054"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Added about 3 to 4 servings of powder, or roughly 20 to 30 capsules. Two studies support the capsule math (0.5 g and 0.43 g each), and the page tells people to check their own label.",
+   "evidence_pmids": [
+    "22848584",
+    "34950688"
+   ]
+  },
+  {
+   "id": "Constipation",
+   "action": "fixed",
+   "what": "Same grade (B). The count moves from 6 to 8, matching the reviewer's combined list.",
+   "evidence_pmids": [
+    "7775727",
+    "9399219"
+   ]
+  }
+ ]
 }

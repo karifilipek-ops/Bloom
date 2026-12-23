@@ -90,7 +90,7 @@
     },
     {
      "group": "Who supplied it",
-     "finding": "At least 4 of the 9 trials used a company's own commercial powder. We often couldn't see who paid for the study."
+     "finding": "At least 6 of the 9 trials used a powder made by a company. For most of them, we couldn't see who paid for the study."
     }
    ],
    "dose": "10 to 60 g a day in most trials",
@@ -123,7 +123,7 @@
     },
     {
      "pmid": "12923655",
-     "doi": null,
+     "doi": "10.1007/s00394-003-0410-x",
      "title": "Concentrated bovine colostrum protein supplementation reduces the incidence of self-reported symptoms of upper respiratory tract infection in adult males.",
      "first_author": "Brinkworth GD",
      "year": 2003,
@@ -276,7 +276,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Six of ten small trials found a less leaky gut. Two found nothing, one helped in only one of its two groups, and one found the gut got leakier. These are lab readings, and nobody has shown you'd feel a difference.",
+   "grade_reason": "Six of ten small trials found a less leaky or less damaged gut. Two found nothing, one helped in only one of its two groups, and one found the gut got leakier. These are lab readings, and nobody has shown you'd feel a difference.",
    "safety_label": null,
    "effect_number": "Leakiness score after exercise: 273% of resting on placebo against 148% on colostrum (18 men). Gut damage marker after an hour's run in the heat: 407% against 311% of resting (12 men). Pooled lactulose to rhamnose ratio, patients included: -0.24 (95% CI -0.43 to -0.04).",
    "real_life": "After an hour's run at 30 °C (86 °F), a gut damage marker in the blood rose to about 4 times normal on placebo and 3 times on colostrum. That's a lab reading, not a calmer stomach.",
@@ -937,7 +937,7 @@
    ],
    "dose": "3 to 60 g a day",
    "duration": "6 to 10 weeks",
-   "plain_english": "Maybe a little, but don't count on it. The studies are small and most compared it with whey, which already helps you recover. It didn't make people less sore. Food, sleep and enough protein come first.",
+   "plain_english": "Maybe a little, but don't count on it. The studies are small and don't agree with each other. In the one that asked about soreness, it didn't help. Food, sleep and enough protein come first.",
    "sources": [
     {
      "pmid": "12188088",
@@ -1060,7 +1060,7 @@
    ],
    "dose": "38 to 60 g a day",
    "duration": "8 to 12 weeks",
-   "plain_english": "There's a hint of slightly better jumps and short bursts, about a centimeter in one trial. Only four small studies looked, and they split two and two. They used 38 to 60 g a day, which would empty most tubs in a week or two.",
+   "plain_english": "There's a hint of slightly better jumps and short bursts, about a centimeter in one trial. Only four small studies looked, and they split two and two. They used 38 to 60 g a day, far more than a normal scoop.",
    "sources": [
     {
      "pmid": "12848392",
@@ -1166,7 +1166,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Seven trials, and none found clearly more fat loss than the comparison. A 2026 review rates the evidence as very weak, partly because nobody was on a diet.",
+   "grade_reason": "Seven trials, and none found clearly more fat loss than the comparison. A 2026 review rates the evidence as very weak.",
    "safety_label": null,
    "effect_number": "Older adults, 8 weeks at 60 g a day: body fat down 0.4% on colostrum and 0.4% on whey. Field hockey players: down 0.2 kg in both groups.",
    "real_life": "Field hockey players lost 0.2 kg (half a pound) of fat in 8 weeks, on colostrum or on whey.",
@@ -1275,7 +1275,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only two trials of ordinary colostrum in adults. One was in people with HIV who already had diarrhea, and people knew what they were getting. The other was in healthy students and found no difference.",
+   "grade_reason": "Only two trials of ordinary colostrum in adults. One was in people with HIV who already had diarrhea, with no placebo drink and only partial blinding. The other was in healthy students and found no difference.",
    "safety_label": null,
    "effect_number": "Adults with HIV: daily stools fell 79% (from 7.5 to 1.3) with colostrum added, against 58% on standard care alone. Healthy students: a median of 1 day of diarrhea against 0 over 107 days (p = 0.24).",
    "real_life": "There's no good evidence that a scoop of ordinary colostrum prevents or stops diarrhea in healthy adults.",
@@ -1541,7 +1541,7 @@
   }
  ],
  "dosing": {
-  "typical": "There's no proven dose. Most trials used 10 to 60 g a day, and popular powders suggest about 1 to 3 g. So most of the results on this page come from 5 to 20 times a normal scoop. Only a few small trials tested 0.5 to 3.2 g a day.",
+  "typical": "There's no proven dose. Most trials used 10 to 60 g a day, and popular powders suggest about 1 to 3 g. So most results on this page come from doses several times bigger than a normal scoop. Only a few trials tested 0.5 to 3.2 g a day.",
   "timing": "Trials used it once or twice a day for weeks, usually 2 to 12. We found no good study showing that an empty stomach or first thing in the morning works better.",
   "with_food": "Trials mixed it with water or milk. We found no comparison of taking it with or without food.",
   "sources": [
@@ -1705,7 +1705,7 @@
   }
  ],
  "safety": {
-  "upper_limit": "No official limit that we found. Trials went up to 60 g a day for 8 to 12 weeks without serious problems being reported, but side effects were often poorly tracked. We found no trials that ran for a year or more.",
+  "upper_limit": "No official limit that we found. Several trials used 60 g a day for 8 to 12 weeks, and we didn't see serious problems reported. Side effects were often poorly tracked, though. We found no trials that ran for a year or more.",
   "side_effects": "Usually mild: gas, bloating, nausea or loose stools, mostly at the start and at big doses. A few people quit one 60 g a day trial over reflux, gas or bloating, but that happened on whey too. At about 1 g a day, 158 students had no more stomach trouble than on placebo.",
   "interactions": "We found no research on colostrum with common medicines, which doesn't prove it's safe with them. Tested athletes: colostrum naturally contains the growth factor IGF-1, and published papers say the World Anti-Doping Agency (WADA) advises athletes against taking it. Most studies found it doesn't raise IGF-1 in the blood, but one did. Ask your anti-doping agency first, and only use a product tested by an outside lab.",
   "talk_to_clinician_first": "Talk to a doctor first if you're pregnant or breastfeeding: we found no trials in either group. The same goes if you have had a cancer that responds to hormones or growth factors, have a weak immune system, or have a gut disease. The cancer worry is about IGF-1 and is only a theory, with no human data for or against it. Skip it completely with a milk allergy.",
@@ -1870,7 +1870,7 @@
   },
   {
    "claim": "It works like a growth hormone",
-   "reality": "Colostrum does contain a growth factor called IGF-1. But in the largest test, 20 g a day for 12 weeks didn't raise IGF-1 in the blood. One small 2002 study did see a rise, and found that swallowed IGF-1 gets broken down.",
+   "reality": "Colostrum does contain a growth factor called IGF-1. But in one trial, 20 g a day for 12 weeks didn't raise IGF-1 in the blood. One small 2002 study did see a rise, and found that swallowed IGF-1 gets broken down.",
    "sources": [
     {
      "pmid": "31123862",
@@ -1928,7 +1928,7 @@
   }
  ],
  "unsure": [
-  "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted. Brinkworth 2003, Playford 2001 and Lindbaek 2004 have no DOI in PubMed.",
+  "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted. The DOI for Brinkworth 2003 comes from OpenAlex, not PubMed. Lindbaek 2004 has no DOI.",
   "Respiratory Infections: the 2016 and 2022 pooled results would be 'moderate' under the 20% line (0.56 to 0.64). We graded it small because the interval for separate illnesses nearly touches no effect (0.99) and the three newest trials (214 people) aren't in either pool and found no overall benefit. The letter is C either way.",
   "Hałasa 2022: only the abstract was available, so its list of 7 trials is unknown. Its authors later ran trials with sachets from Genactiv.",
   "WADA and USADA pages couldn't be opened from this session. Search previews suggest colostrum isn't named on the banned list but that athletes are told to use it at their own risk. The page only says what published papers report. Someone should open the current WADA and USADA pages before this goes public.",
@@ -1936,7 +1936,7 @@
   "Funding wasn't visible in the abstracts of most trials, so 'who paid' is only partly answered. Known product suppliers: Neovite (Jones 2014, March 2017 and 2019), NZMP (Crooks 2006 and 2010), Numico (Shing 2007 and 2013), Genactiv (the student trial, Hałasa 2017 and 2020).",
   "Raymond Playford and Tania Marchbank, authors of early gut trials, were listed at Pantheryx, a colostrum company, on a 2020 paper. We didn't see whether they had ties when the 2001, 2011 and 2016 trials ran.",
   "Muscle Mass and Muscle Strength: Kerksick 2007 compared colostrum with casein and whey in a 4-group trial of 49 people, so each group was only about 12.",
-  "Statements with no source of their own: capsule sizes, that many labels don't say when colostrum was collected, how long a tub lasts at 38 to 60 g a day, that whey helps recovery, that newborns need colostrum, how hair changes over time, that lactose intolerance depends on dose, and the pregnancy, immune and gut disease cautions."
+  "Statements with no source of their own: capsule sizes, that many labels don't say when colostrum was collected, that newborns need colostrum, how hair changes over time, that lactose intolerance depends on dose, and the pregnancy, immune and gut disease cautions."
  ],
  "search_log": [
   {
