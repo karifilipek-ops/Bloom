@@ -4,10 +4,9 @@
 // Settings > Your data gets the same two rows (a settings list is a list of rows).
 // Shown only when photos and measurements are switched on for this host (A.photos from F1; until then the test site).
 (function () {
-  // 12 x 12 pixel glyphs drawn at 24px, the same family as the Your stats icons (profile.js STAT_IC)
-  var CAMERA = "M3 2h4v1h-4zM1 3h10v1h-10zM0 4h4v1h-4zM8 4h4v1h-4zM0 5h3v1h-3zM4 5h4v1h-4zM9 5h3v1h-3zM0 6h3v1h-3zM4 6h4v1h-4zM9 6h3v1h-3zM0 7h3v1h-3zM4 7h4v1h-4zM9 7h3v1h-3zM0 8h4v1h-4zM8 8h4v1h-4zM0 9h12v1h-12zM1 10h10v1h-10z";
-  var RULER = "M0 3h12v1h-12zM0 4h3v1h-3zM4 4h2v1h-2zM7 4h2v1h-2zM10 4h2v1h-2zM0 5h3v1h-3zM4 5h2v1h-2zM7 5h2v1h-2zM10 5h2v1h-2zM0 6h6v1h-6zM7 6h5v1h-5zM0 7h12v1h-12zM0 8h12v1h-12zM0 9h12v1h-12z";
-  function glyph(d, cls) { return '<svg class="pf-sic' + (cls ? " " + cls : "") + '" viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + d + '"/></svg>'; }
+  // the tool icon family (assets/icons; P12), drawn inline by BMMembers.lic: a camera, and the tape-measure ruler
+  // (muscle.svg, the Body Measurements icon). 26 px in a settings row, as beside them; 24 px on the keys, as before.
+  function glyph(name, size) { return window.BMMembers && window.BMMembers.lic ? window.BMMembers.lic(name, size || 26) : ""; }
   function chev() { return (window.BMMembers && window.BMMembers.ICON.chev) || ""; }
   function on(A) { return !!A && (A.photos === true || (A.photos === undefined && !!A.staging)); }
 
@@ -16,8 +15,8 @@
   var D2 = {
     at: { weight: function () {
       return '<div class="a9a-2" data-a9a="2" role="group" aria-label="Your body">' +
-        '<a class="mb-btn mb-ghost" href="/progress-photos/">' + glyph(CAMERA) + "<span>Photos</span></a>" +
-        '<button type="button" class="mb-btn mb-ghost" data-act="measure">' + glyph(RULER) + "<span>Measure</span></button></div>";
+        '<a class="mb-btn mb-ghost" href="/progress-photos/">' + glyph("camera", 24) + "<span>Photos</span></a>" +
+        '<button type="button" class="mb-btn mb-ghost" data-act="measure">' + glyph("muscle", 24) + "<span>Measure</span></button></div>";
     } }
   };
 
@@ -34,8 +33,8 @@
     settingsRows: function (ctx) {
       if (!on(ctx.A)) return "";
       // after "Weight log & export", so the two exports sit together
-      return '<button type="button" class="mb-row" data-act="measure" data-view="history" data-a9a-set="1">' + glyph(RULER) + '<span class="mb-rl">Measurements &amp; export</span>' + chev() + "</button>" +
-        '<a class="mb-row" href="/progress-photos/" data-a9a-set="1">' + glyph(CAMERA) + '<span class="mb-rl">Progress photos</span>' + chev() + "</a>";
+      return '<button type="button" class="mb-row" data-act="measure" data-view="history" data-a9a-set="1">' + glyph("muscle") + '<span class="mb-rl">Measurements &amp; export</span>' + chev() + "</button>" +
+        '<a class="mb-row" href="/progress-photos/" data-a9a-set="1">' + glyph("camera") + '<span class="mb-rl">Progress photos</span>' + chev() + "</a>";
     }
   };
 })();

@@ -17,9 +17,10 @@ import { fileURLToPath } from "url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(ROOT, "assets/icons"), OUT = path.join(ROOT, "assets/js/line-icons.js");
-// Icons the shared member header needs on every page that loads members.js (home and the calculators get it from
-// layout.js, without line-icons.js): kept inline in members.js between the line-icons:embed markers, from the same files.
-const EMBED = ["gear"], MEMBERS = path.join(ROOT, "assets/js/members.js");
+// Icons members.js draws itself (the header gear; the date row of the weigh-in sheet). Home, the calculators, Weight
+// and Habits load members.js without line-icons.js, so these stay inline in members.js between the line-icons:embed
+// markers, from the same files.
+const EMBED = ["gear", "calendar"], MEMBERS = path.join(ROOT, "assets/js/members.js");
 const MARK = /\/\* line-icons:embed \*\/[^\n]*?\/\* \/line-icons:embed \*\//;
 const PRESENT = /^(fill|fill-rule|stroke|stroke-[a-z-]+|opacity)$/;   // root attributes that style the art
 

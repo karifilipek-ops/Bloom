@@ -17,15 +17,10 @@
     weight: px("M0 0h8v8h-8zM1 1v6h6v-6zM2 2h4v2h-4zM3 3h2v-1h-2z"),
     habits: px("M0 1h6v1h-5v5h5v-3h1v4h-7zM7 0h1v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h1v1h1v-1h1v-1h1v-1h1z"),
     calc: px("M1 0h6v8h-6zM2 1v2h4v-2zM2 4v1h1v-1zM4 4v1h1v-1zM5 4v1h1v-1zM2 6v1h1v-1zM4 6v1h1v-1zM5 6v1h1v-1z"),
-    // a 12-pixel gear (clear teeth, open centre), drawn at 24px: 2 screen pixels per art pixel, so every tooth is even
-    gear: '<svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h4v1h-4zM4 1h4v1h-4zM1 2h2v1h-2zM4 2h4v1h-4zM9 2h2v1h-2zM1 3h10v1h-10zM2 4h3v1h-3zM7 4h3v1h-3zM0 5h4v1h-4zM8 5h4v1h-4zM0 6h4v1h-4zM8 6h4v1h-4zM2 7h3v1h-3zM7 7h3v1h-3zM1 8h10v1h-10zM1 9h2v1h-2zM4 9h4v1h-4zM9 9h2v1h-2zM4 10h4v1h-4zM4 11h4v1h-4z"/></svg>',
-    lock: '<svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h4v1h-4zM3 1h1v1h-1zM8 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM9 4h1v1h-1zM1 5h10v1h-10zM1 6h10v1h-10zM1 7h4v1h-4zM7 7h4v1h-4zM1 8h4v1h-4zM7 8h4v1h-4zM1 9h5v1h-5zM7 9h4v1h-4zM1 10h10v1h-10zM1 11h10v1h-10z"/></svg>',
     back: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>',
     close: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
     chev: '<svg class="mb-chev" viewBox="0 0 12 18" aria-hidden="true"><path d="M3 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
-    tick: '<svg class="mb-tick" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6e5eae"/><path d="M7.5 13.5l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6"/></svg>',
-    cal: px("M1 1h6v6h-6zM2 3v3h4v-3zM2 0h1v1h-1zM5 0h1v1h-1z", 24),
-    pencil: px("M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z", 20)
+    tick: '<svg class="mb-tick" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6e5eae"/><path d="M7.5 13.5l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6"/></svg>'
   };
 
   // Tab bar glyphs: the tool icon family (assets/icons/*.svg: rounded line icons on a 992-unit box, an 80-unit stroke
@@ -48,7 +43,7 @@
   // tools/build-line-icons.mjs; pages that draw row icons link it before this file) or, for the icons the shared header
   // needs on every page, from LIC_EMBED (the same generator keeps it in step; tests/icons.test.js checks both).
   // An unknown name draws an empty box of the same size, so a row stays aligned.
-  var LIC_EMBED = /* line-icons:embed */{"gear":"<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M402.1 251.4L418.4 159.8A345 345 0 0 1 573.6 159.8L589.9 251.4A262 262 0 0 1 660.9 292.4L748.3 260.7A345 345 0 0 1 825.9 395.1L754.8 455A262 262 0 0 1 754.8 537L825.9 596.9A345 345 0 0 1 748.3 731.3L660.9 699.6A262 262 0 0 1 589.9 740.6L573.6 832.2A345 345 0 0 1 418.4 832.2L402.1 740.6A262 262 0 0 1 331.1 699.6L243.7 731.3A345 345 0 0 1 166.1 596.9L237.2 537A262 262 0 0 1 237.2 455L166.1 395.1A345 345 0 0 1 243.7 260.7L331.1 292.4A262 262 0 0 1 402.1 251.4Z\"/><circle cx=\"496\" cy=\"496\" r=\"100\"/></g>"}/* /line-icons:embed */;
+  var LIC_EMBED = /* line-icons:embed */{"gear":"<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M402.1 251.4L418.4 159.8A345 345 0 0 1 573.6 159.8L589.9 251.4A262 262 0 0 1 660.9 292.4L748.3 260.7A345 345 0 0 1 825.9 395.1L754.8 455A262 262 0 0 1 754.8 537L825.9 596.9A345 345 0 0 1 748.3 731.3L660.9 699.6A262 262 0 0 1 589.9 740.6L573.6 832.2A345 345 0 0 1 418.4 832.2L402.1 740.6A262 262 0 0 1 331.1 699.6L243.7 731.3A345 345 0 0 1 166.1 596.9L237.2 537A262 262 0 0 1 237.2 455L166.1 395.1A345 345 0 0 1 243.7 260.7L331.1 292.4A262 262 0 0 1 402.1 251.4Z\"/><circle cx=\"496\" cy=\"496\" r=\"100\"/></g>","calendar":"<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"176\" y=\"226\" width=\"640\" height=\"620\" rx=\"100\"/><path d=\"M176 426h640M356 146v160M636 146v160\"/></g>"}/* /line-icons:embed */;
   function lic(name, size, cls) {
     var art = (window.BMLineIcons && window.BMLineIcons[name]) || LIC_EMBED[name] || "", s = size || 24;
     return '<svg class="mb-lic' + (cls ? " " + cls : "") + '" data-ic="' + esc(name) + '" viewBox="0 0 992 992" width="' + s + '" height="' + s + '" aria-hidden="true" focusable="false">' + art + "</svg>";
@@ -77,7 +72,7 @@
       document.body.insertBefore(head, document.body.firstChild);
     }
     if (head && !head.querySelector(".mb-gear")) {
-      var g = document.createElement("a"); g.className = "mb-hbtn mb-gear"; g.href = "/profile/?view=settings"; g.setAttribute("aria-label", "Settings"); setHTML(g, ICON.gear);
+      var g = document.createElement("a"); g.className = "mb-hbtn mb-gear"; g.href = "/profile/?view=settings"; g.setAttribute("aria-label", "Settings"); setHTML(g, lic("gear", 24));   // the tool icon family's gear (P12), 24 px in the 48 px button
       head.appendChild(g);
     }
     return head;
@@ -497,7 +492,7 @@
     }
     function dayShort(iso) { return P.day(new Date(iso + "T12:00:00")); }
     var html = '<form class="mb-logform" novalidate>' +
-      '<label class="mb-daterow">' + ICON.cal + '<span>Date</span><span class="mb-dv"><span class="mb-dtext">' + esc(dayWords(date)) + "</span>" + ICON.chev + "</span>" +
+      '<label class="mb-daterow">' + lic("calendar", 24) + '<span>Date</span><span class="mb-dv"><span class="mb-dtext">' + esc(dayWords(date)) + "</span>" + ICON.chev + "</span>" +
       '<input type="date" name="date" value="' + esc(date) + '" max="' + esc(P.todayISO()) + '" aria-label="Date"></label>' +
       '<div class="mb-wl"><span id="mb-wlab">Weight</span><div class="mb-seg" role="group" aria-label="Units">' +
       '<button type="button" data-u="lb" aria-pressed="' + (unit === "lb") + '">lb</button><button type="button" data-u="kg" aria-pressed="' + (unit === "kg") + '">kg</button></div></div>' +
