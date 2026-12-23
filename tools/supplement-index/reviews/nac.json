@@ -1,0 +1,123 @@
+{
+ "slug": "nac",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Bronchitis",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 12,
+   "why_if_different": null
+  },
+  {
+   "claim": "OCD Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cravings",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 11,
+   "why_if_different": null
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 12,
+   "why_if_different": null
+  },
+  {
+   "claim": "PCOS Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Sperm Quality",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 2,
+   "why_if_different": null
+  },
+  {
+   "claim": "Liver Enzymes",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 4,
+   "why_if_different": null
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Recovery",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Fatigue",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 1,
+   "why_if_different": null
+  },
+  {
+   "claim": "Bleeding",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "IV signal in heart surgery only; no pill trials",
+   "my_studies": 2,
+   "why_if_different": null
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": null
+}
