@@ -197,7 +197,7 @@
     var from = done[id] && done[id].from;
     if (from) { A.units = from.units; A.sex = from.sex; A.by[id] = Object.assign({}, from.entry); if (test.kind === "height" || test.kind === "ffmi") A.height = from.height; }
     $("rk-icon").src = test.icon; $("sec-entry").textContent = test.name;
-    entry.querySelector(".bf-guide").open = false;
+    owing = null; foldNow();
     drawEntry(); sheets.entry.open(still); entry.querySelector(".rk-bottom-body").scrollTop = 0;
   }
   // Closed without "See where I rank": a result keeps the answers it came from. A test without one keeps what was typed so far.
@@ -386,7 +386,7 @@
     if (fatFor !== A.sex) {      // no pictures until there is a sex: a woman would be shown men (Dec 2026)
       var first = fatFor === ""; fatFor = A.sex; $("bf-sex").hidden = !!A.sex; $("bf-cards").hidden = !A.sex;
       $("bf-hint").textContent = A.sex ? "Tap the one that looks most like you. Close enough is fine." : "Choose male or female to see the pictures.";
-      if (A.sex) fat.render(A.sex);
+      if (A.sex) { fat.render(A.sex); $("bf-cards").querySelectorAll("img").forEach(function (i) { i.loading = "eager"; }); }      // here before they are asked for: they opened as blank cards and popped in
       if (first && A.sex && !calm.matches && $("bf-cards").animate && $("bf-cards").offsetHeight) {      // they open up from where the two buttons were, so what's below slides instead of jumping
         var tall = $("bf-cards").offsetHeight, shut = "inset(0 -8px -6px)";
         $("bf-cards").animate([{ height: "48px", clipPath: shut }, { height: tall + "px", clipPath: shut }], { duration: 300, easing: EASE });
@@ -420,7 +420,31 @@
   $("bf-sex").addEventListener("click", function (e) {      // the same choice as the one at the top of the form
     var b = e.target.closest("button"); if (!b) return;
     seg("sex").querySelector('[data-value="' + b.dataset.value + '"]').click();
-    hush(700); $("bf-hint").focus({ preventScroll: true });      // the pictures took the buttons' place: neither a second tap nor a held key may pick one
+    trail(320); hush(700); $("bf-hint").focus({ preventScroll: true });      // the pictures took the buttons' place: neither a second tap nor a held key may pick one
+  });
+  // The examples open up under their button and the form moves with them, so the pictures and their percentages are on
+  // screen: on a phone all but the tops of the first row were under "See where I rank" (Dec 2026). They fold away the same way.
+  var guide = entry.querySelector(".bf-guide"), folding = null, trailing = 0;
+  function follow() {              // as much of the pictures as fits, from their button down
+    var area = entry.querySelector(".rk-bottom-body"), a = area.getBoundingClientRect(), g = guide.getBoundingClientRect(), by = Math.min(g.bottom - a.bottom + 8, g.top - a.top - 6);
+    if (by > 0) area.scrollTop += by;
+  }
+  function trail(ms) {
+    var till = performance.now() + (calm.matches ? 0 : ms), me = ++trailing;
+    (function go() { if (me !== trailing || !guide.open) return; follow(); if (performance.now() < till) requestAnimationFrame(go); })();
+  }
+  function foldNow() { if (folding) folding.cancel(); folding = null; trailing++; guide.open = false; guide.classList.remove("rk-folding"); }
+  guide.querySelector("summary").addEventListener("click", function (e) {
+    e.preventDefault();
+    var open = !guide.open || guide.classList.contains("rk-folding"), from = guide.offsetHeight, to, clip = "inset(0 -8px -6px)";
+    if (folding) folding.cancel();
+    folding = null; trailing++; guide.classList.toggle("rk-folding", !open);
+    if (calm.matches || !guide.animate) { guide.classList.remove("rk-folding"); guide.open = open; if (open) follow(); return; }
+    guide.open = true;             // folding away: open until it is shut
+    to = open ? guide.offsetHeight : Math.round(this.getBoundingClientRect().bottom - guide.getBoundingClientRect().top);
+    folding = guide.animate([{ height: from + "px", clipPath: clip }, { height: to + "px", clipPath: clip }], { duration: open ? 340 : 240, easing: EASE });
+    folding.onfinish = function () { folding = null; if (open) follow(); else foldNow(); };
+    if (open) trail(360);
   });
   $("bf-cards").addEventListener("click", function (e) { if (e.target.closest(".bf-card")) setFat(); });      // calc.js has moved the slider by now
   // What the weight and body fat come to, so nobody has to know their lean mass.
@@ -497,6 +521,21 @@
   });
 
   function noHeight() { return new T.Problem("height", "Set your height. If " + $("height").textContent + " is right, tap it."); }
+  // Muscle Mass needs three things. Whatever is still missing is asked for at once, so nobody is told off twice.
+  function missing() {
+    var out = [];
+    if (!(parseFloat($("value").value) > 0)) out.push("value");
+    if (!A.height) out.push("height");
+    if (!mine().fat) out.push("bf");
+    return out;
+  }
+  function askFor(gaps) {
+    var weigh = gaps[0] === "value", tall = $("height").textContent, fat = fatNow() + "%", e;
+    if (gaps.length === 1) e = weigh ? new T.Problem("value", "Enter your weight.") : gaps[0] === "height" ? noHeight() : new T.Problem("bf", "Set your body fat. If " + fat + " is right, tap it.");
+    else if (weigh) e = new T.Problem("value", "Enter your weight, then set your " + (gaps.length === 3 ? "height and body fat." : gaps[1] === "height" ? "height." : "body fat."));
+    else e = new T.Problem("height", "Set your height and body fat. If " + tall + " or " + fat + " is right, tap it.");
+    e.fields = gaps; return e;
+  }
   // The score in its own unit, checked. Throws a T.Problem naming the field to fix.
   function readEntry(ref) {
     var m = mine(), unit = T.unitOf(test, A.units), value = parseFloat($("value").value), field = "value", score, est = false;
@@ -513,9 +552,7 @@
       var tall = heightNow();
       if (test.kind === "height") { if (!A.height) throw noHeight(); field = "height"; score = tall; }
       else {
-        if (!(value > 0)) throw new T.Problem("value", "Enter your weight.");
-        if (!A.height) throw noHeight();
-        if (!m.fat) throw new T.Problem("bf", "Set your body fat. If " + fatNow() + "% is right, tap it.");
+        var gaps = missing(); if (gaps.length) throw askFor(gaps);
         var meters = E.convert(tall, lengthUnit(), "cm") / 100;
         score = T.round(E.convert(value * (1 - fatNow() / 100), weightUnit(), "kg") / (meters * meters), 1); est = true;      // to one decimal, as it is shown
         var fits = T.limits(ref, "kg/m2"); if (score < fits[0] || score > fits[1]) throw new T.Problem("value", "That gives an FFMI of " + score + ", which is outside what we can rank. Check your weight, height and body fat.");
@@ -557,25 +594,37 @@
       return null;
     }
   }
-  function problem(e) {
+  function problem(e, quiet) {     // quiet: the note they are already answering, now shorter. Nothing scrolls under their finger
     var id = e.field;
     B.error(entry, e.message, id);
+    owing = e.fields && (quiet || e.fields.length > 1) ? { test: test.id, note: e.message } : null;
+    (e.fields || []).forEach(function (n) { if (n !== id) { $(n).closest(".field").classList.add("field-invalid"); $(n).setAttribute("aria-invalid", "true"); $(n).setAttribute("aria-describedby", (($(n).getAttribute("aria-describedby") || "") + " rk-error").trim()); } });
     var el = $(id);
     if (!el) return;
     if (el.matches(".seg")) el = el.querySelector("button");
     if (el.tagName === "INPUT" || id === "height") el.setAttribute("aria-invalid", "true");
-    showError(el);
+    showError(el, quiet);
   }
   // The message sits by the button, which is always on screen, and the field scrolls into view above it. Focus stays where
   // it is. It is announced (role=alert) and tied to its field.
-  var errorAt = 0;
-  function showError(el) {
+  var errorAt = 0, owing = null;      // owing: the note that asked for more than one thing. It stays, for what is left, until they are all there
+  function showError(el, quiet) {
     var box = entry.querySelector(".form-error:not([hidden])"); if (!box) return;
     box.id = "rk-error"; box.classList.toggle("rk-again", performance.now() - errorAt < 60); errorAt = 0;      // a second press with something still to fix: the message is already open
     if (el) el.setAttribute("aria-describedby", ((el.getAttribute("aria-describedby") || "") + " rk-error").trim());
-    if (el) (el.closest(".field") || el).scrollIntoView({ block: "nearest" });
+    if (!el || quiet) return;
+    // The note takes its room from the fields as it opens, so they are kept in view until it has: all that it names where they fit, the first one always.
+    var named = [].slice.call(entry.querySelectorAll(".field-invalid")).reverse(), till = performance.now() + (calm.matches ? 0 : 260), me = ++trailing;
+    (function go() {
+      if (me !== trailing) return;
+      named.forEach(function (f, i) { (i < named.length - 1 && f.querySelector("[aria-invalid]") || f).scrollIntoView({ block: "nearest" }); });
+      if (performance.now() < till) requestAnimationFrame(go);
+    })();
   }
   function clearError() {
+    var gaps = owing && owing.test === test.id ? missing() : [], left = gaps.length ? askFor(gaps) : null;
+    if (left && left.message === owing.note) return;
+    owing = null;
     B.error(entry, "");
     entry.querySelectorAll("[aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
     entry.querySelectorAll('[aria-describedby~="rk-error"]').forEach(function (n) {
@@ -583,6 +632,7 @@
       if (rest) n.setAttribute("aria-describedby", rest); else n.removeAttribute("aria-describedby");
     });
     var box = $("rk-error"); if (box) { box.removeAttribute("id"); errorAt = performance.now(); }
+    if (left) problem(left, true);
   }
   entry.addEventListener("input", function (e) { if (e.target !== $("bf")) clearError(); });      // the slider: setFat
 
