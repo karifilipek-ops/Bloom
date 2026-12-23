@@ -199,7 +199,7 @@
     for (var t = Math.ceil(lo / step) * step; t <= hi; t += step) {
       var gl = el("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), class: "wc-grid" }, pl);
       var yl = el("text", { x: padL - 8, y: Y(t) + 5, class: "wc-label", "text-anchor": "end" }, svg);
-      yl.textContent = (+t.toFixed(1)).toFixed(step < 1 ? 1 : 0) + u;
+      yl.textContent = (+t.toFixed(1)).toFixed(step % 1 ? 1 : 0) + u;
       ylab.push([yl, Y(t), Math.round(t / step) % 2 !== 0, gl]);
     }
     var ticks = fu ? [0, todayI, last] : n > 2 ? [0, Math.round((n - 1) / 2), n - 1] : n === 2 ? [0, 1] : [0];
@@ -329,7 +329,7 @@
       pl.setAttribute("transform", k === 1 ? "" : "translate(0 " + (padT * (1 - k)).toFixed(2) + ") scale(1 " + k.toFixed(4) + ")");
       for (var q = 0; q < dotL.length; q++) dotL[q][0].setAttribute("cy", ys(dotL[q][1]).toFixed(1));
       if (on) seat();
-      var crowd = k * stepPx < 30;
+      var crowd = k * stepPx < 20;
       for (q = 0; q < ylab.length; q++) { ylab[q][0].setAttribute("y", (ys(ylab[q][1]) + 5).toFixed(1)); ylab[q][0].classList.toggle("wc-lblhide", crowd && ylab[q][2]); if (o.quiet) ylab[q][3].classList.toggle("wc-lblhide", crowd && ylab[q][2]); }
       svg.classList.toggle("wc-tight", hmin.length > 0 && k * (minorPx || 0) < 7);
       gx.setAttribute("transform", "translate(0 " + (h - H) + ")");
@@ -359,6 +359,8 @@
         });
       };
       var de = document.documentElement;
+      svg.classList.add("wc-new");                             // a fresh chart shows its labels as they belong: they fade only while it grows
+      requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.remove("wc-new"); }); });
       setH(ex.min + (held ? held.g : 0));                      // a redraw: as tall as it was, before anything reads the scroll
       if (!ex.hold && de.scrollHeight - (held ? D : 0) - vh < 24) { setH(H); if (held) held.off(); }    // nothing to scroll: show it full size
       else {

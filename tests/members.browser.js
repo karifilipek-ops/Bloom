@@ -454,23 +454,27 @@ const dbRules = { weight_log: (row, op) => {
     // g) the chart grows with the scroll, its bottom edge still, on the example and on the Weight tab; not with reduced motion
     const size = (p) => p.evaluate(() => { const s = document.querySelector("#wt-chart svg"), r = s.getBoundingClientRect(); return { y: scrollY, h: +s.getAttribute("height"), bottom: r.bottom }; });
     const to = async (p, y) => { await p.evaluate((v) => scrollTo(0, v), y); await sleep(120); return size(p); };
-    for (const [name, o, rest] of [["example", { signedIn: false }, 150], ["Weight tab", { seed: "established" }, 160]]) {
+    for (const [name, o, rest, full] of [["example", { signedIn: false }, 150, 195], ["Weight tab", { seed: "established" }, 160, 208]]) {
       const m = await member(b, o), p = m.page;
       await p.goto(m.BASE + "/trending-weight-tracker/"); await p.waitForSelector("#wt-chart svg"); await sleep(2400);
-      const a = await size(p), c = await to(p, 100), d = await to(p, 900), e = await to(p, 100), f = await to(p, 0);
-      ok(a.h === rest && c.h === rest + 100 && Math.abs(c.bottom - a.bottom) < 1, name + ": 100 px of scroll adds 100 px of chart (" + a.h + " -> " + c.h + "), bottom edge still (" + a.bottom.toFixed(1) + " -> " + c.bottom.toFixed(1) + ")");
-      ok(d.h === 422 && e.h === c.h && f.h === rest, name + ": it stops at half the screen (" + d.h + ") and shrinks back on the way up (" + e.h + ", " + f.h + ")");
+      const a = await size(p), c = await to(p, 30), d = await to(p, 900), e = await to(p, 30), f = await to(p, 0);
+      ok(a.h === rest && c.h === rest + 30 && Math.abs(c.bottom - a.bottom) < 1, name + ": 30 px of scroll adds 30 px of chart (" + a.h + " -> " + c.h + "), bottom edge still (" + a.bottom.toFixed(1) + " -> " + c.bottom.toFixed(1) + ")");
+      ok(d.h === full && e.h === c.h && f.h === rest, name + ": it stops 30% taller (" + d.h + ") and shrinks back on the way up (" + e.h + ", " + f.h + ")");
       // a thumb scroll, frame by frame, read before the page's scripts have caught up with the scroll (what a phone paints
       // first): what is under the chart stays still, down and back up (a chart that only got taller shivered here)
       const cdp = await m.ctx.newCDPSession(p); await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
       await p.evaluate(() => { window.__f = []; (function t() { const r = document.querySelector("#wt-chart svg").getBoundingClientRect(); window.__f.push([scrollY, r.bottom]); requestAnimationFrame(t); })(); });
       const thumb = async (from, by) => { const T = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: 195, y }] }); await T("touchStart", from); for (let i = 1; i <= 25; i++) { await T("touchMove", from + by * i / 25); await sleep(16); } await T("touchEnd"); await sleep(150); };
-      await thumb(700, -230); await thumb(400, 230);
-      const fr = (await p.evaluate(() => window.__f)).filter((x, i, l) => i && x[0] !== l[i - 1][0]), drift = Math.max(...fr.map((x) => Math.abs(x[1] - a.bottom)));
-      ok(fr.length > 10 && Math.max(...fr.map((x) => x[0])) > 150 && drift < 1, name + ": a thumb scroll keeps everything under the chart still in every frame (" + fr.length + " frames, " + drift.toFixed(2) + " px at most)");
-      await to(p, 100); const by = (await p.locator('[data-range="90"]').boundingBox()).y; await p.click('[data-range="90"]'); await sleep(120);
+      await thumb(700, -75); await thumb(400, 90);
+      const fr = (await p.evaluate(() => window.__f)).filter((x, i, l) => i && x[0] !== l[i - 1][0]), grew = fr.filter((x) => x[0] <= full - rest), drift = Math.max(...grew.map((x) => Math.abs(x[1] - a.bottom)));
+      ok(grew.length > 8 && Math.max(...fr.map((x) => x[0])) > full - rest && drift < 1, name + ": a thumb scroll keeps everything under the chart still in every frame it grows (" + grew.length + " frames, " + drift.toFixed(2) + " px at most)");
+      await to(p, 30); const by = (await p.locator('[data-range="90"]').boundingBox()).y; await p.click('[data-range="90"]'); await sleep(120);
       const g = await size(p), ay = (await p.locator('[data-range="90"]').boundingBox()).y;
-      ok(g.y === 100 && g.h === rest + 100 && Math.abs(ay - by) < 1, name + ": a range tap while grown keeps the scroll, the size and the buttons in place (" + (ay - by).toFixed(1) + " px)");
+      ok(g.y === 30 && g.h === rest + 30 && Math.abs(ay - by) < 1, name + ": a range tap while grown keeps the scroll, the size and the buttons in place (" + (ay - by).toFixed(1) + " px)");
+      // a tap that lands right on a daily dot opens that day, like a tap beside it
+      const dt = await p.evaluate(() => { const r = [...document.querySelectorAll("#wt-chart .wc-tip-dot")].slice(5, -5)[20].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      await p.touchscreen.tap(dt[0], dt[1]); await sleep(80);
+      ok(await p.evaluate(() => document.querySelector("#wt-chart .wc-hi-trend").getAttribute("visibility") === "visible"), name + ": a tap right on a daily dot opens that day");
       // the day being read: its dots stay on the line while the chart shrinks under a scroll
       const hb = await p.locator("#wt-chart .wc-hit").boundingBox(); await p.touchscreen.tap(hb.x + hb.width * 0.6, hb.y + hb.height / 2); await sleep(80);
       const off = () => p.evaluate(() => { const l = document.querySelector("#wt-chart path[data-pts]"), M = l.getScreenCTM(), d = document.querySelector("#wt-chart .wc-hi-trend"), r = d.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -479,7 +483,7 @@ const dbRules = { weight_log: (row, op) => {
       ok(Math.max(o1, o2, o3) < 1.5, name + ": a tapped day's dot stays on the line as the chart shrinks and grows (" + [o1, o2, o3].map((v) => v.toFixed(1)).join(", ") + " px)");
       const end = await to(p, 99999); await p.evaluate(() => document.querySelector('[data-range="30"]').click()); await sleep(200);
       const after = await size(p);
-      ok(after.y === end.y && after.h === 422, name + ": a redraw at the end of the page keeps the visitor's place (" + end.y + " -> " + after.y + ")");
+      ok(after.y === end.y && after.h === full, name + ": a redraw at the end of the page keeps the visitor's place (" + end.y + " -> " + after.y + ")");
       await m.ctx.close();
     }
     const m = await member(b, { signedIn: false, reduced: true }), p = m.page;

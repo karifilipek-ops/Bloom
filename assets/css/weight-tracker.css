@@ -96,6 +96,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wc-trend-pt { fill: var(--text, #1d1b2e); }
 .wc-note { fill: var(--accent-lip, #8c80dc); }
 .wc-cross { stroke: var(--ink-soft, #4d5170); stroke-width: 1; stroke-dasharray: 3 3; }
+.wc-tip-dot, .wc-hi-dot, .wc-hi-trend { pointer-events: none; }   /* a tap on a dot is a tap on the chart */
 .wc-hi-dot { fill: var(--paper, #fff); stroke: var(--dim, #8d91ab); stroke-width: 2; }
 .wc-hi-trend { fill: var(--paper, #fff); stroke: var(--text, #1d1b2e); stroke-width: 2; }
 .wc-tip { position: absolute; top: -6px; transform: translateY(-100%); z-index: 3; display: grid; gap: 2px; pointer-events: none; max-width: 240px;
@@ -412,6 +413,7 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 .wc .wc-label { transition: opacity .18s ease; }
 .wc .wc-label.wc-lblhide, .wc .wc-grid.wc-lblhide { opacity: 0; }
 .wc .wc-grid { transition: opacity .18s ease; }
+.wc .wc-new .wc-label, .wc .wc-new .wc-grid, .wc-new .wc-hmin { transition: none; }
 .wc-hmin { transition: opacity .2s ease; }
 .wc-tight .wc-hmin { opacity: 0; }
 

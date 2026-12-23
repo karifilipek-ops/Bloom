@@ -74,13 +74,14 @@
   }
   function dayOf(date) { if (!res) return null; var i = T.dayNum(date) - T.dayNum(res.days[0].date); return res.days[i] || null; }
 
-  // The trend chart's full height: about half the screen (it starts smaller and grows to this as the page scrolls)
-  // Worked out once per screen width: a phone's address bar sliding away changes the window's height, and a range tap
-  // after that would otherwise make the chart jump taller and push its buttons out from under the thumb.
-  var expH = 0, expW = 0;
-  function EXP_H() {
-    if (expW !== window.innerWidth) { expW = window.innerWidth; expH = Math.max(320, Math.min(440, Math.round((window.innerHeight || 800) * 0.5))); }
-    return expH;
+  // The trend chart's starting height without the members card: a bit over a quarter of the screen. Worked out once per
+  // screen width: a phone's address bar sliding away changes the window's height, and a range tap after that would
+  // otherwise make the chart jump and push its buttons out from under the thumb.
+  var GROW = 1.3;                                        // how much taller the chart gets as the page scrolls (Tony, 2026-12-23)
+  var restH = 0, restW = 0;
+  function plainRest() {
+    if (restW !== window.innerWidth) { restW = window.innerWidth; restH = Math.round(Math.max(320, Math.min(440, (window.innerHeight || 800) * 0.5)) * 0.58); }
+    return restH;
   }
 
   // ---------- page ----------
@@ -605,12 +606,12 @@
       var rKg = res.weeklyRate != null ? res.weeklyRate / 7 : lastD.filteredRate;   // kg per day
       var tail = !res.stale && rKg != null && isFinite(rKg) ? { perDay: fromKg(rKg) - fromKg(0) } : null;
       var compact = !!M && (!!root.querySelector(".wt-member") || LAND);   // members beta: the card of mockups 8 and 22
-      // The chart starts small enough for the first screen (rest) and grows to about half the screen as the page scrolls.
-      // With reduced motion it stays at its starting size.
-      var rest = LAND ? 150 : 160, calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // The chart starts small enough for the first screen (rest) and grows by 30% as the page scrolls. With reduced
+      // motion the members card stays at its starting size.
+      var rest = !compact ? plainRest() : LAND ? 150 : 160, full = Math.round(rest * GROW), calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       // members beta: the trend leads (no minor grid, softer weigh-ins, no dashed tail: the forecast has its own card)
       CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: chartLabel(days), fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
-        height: compact && calm ? rest : EXP_H(), expand: compact ? (calm ? null : { min: rest, hold: true, pin: root }) : { min: Math.round(EXP_H() * 0.58), pin: root }, area: compact ? "under" : null,
+        height: compact && calm ? rest : full, expand: compact && calm ? null : { min: rest, hold: compact, pin: root }, area: compact ? "under" : null,
         unitLabel: C.units[unit], startLabel: compact ? "" : C.startAt(fmtW(fromKg(days[0].smoothed))) }));
     }
     var pj = root.querySelector("#wt-proj");
