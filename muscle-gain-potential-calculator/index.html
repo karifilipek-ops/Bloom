@@ -235,8 +235,16 @@
         var lb = metric ? B.num("weight") * B.LB_PER_KG : B.num("weight");
         var tbf = B.num("tbf");
         var missing = !(hIn > 0) ? (metric ? "height-cm" : "height-ft") : !(lb > 0) ? "weight" : !(wIn > 0) ? "wrist" : !(aIn > 0) ? "ankle" : "";
-        if (!B.error(form, missing ? "Please fill in your height, weight, wrist and ankle." :
-            !(tbf >= 3 && tbf <= 40) ? "Enter a target body fat between 3% and 40%." : "", missing || "tbf")) return;
+        // Name the box that's empty; then catch typos, such as centimeters typed while the page is in inches.
+        var wrong = missing || (!metric && B.num("height-in") >= 12 ? "height-in" : hIn < 48 || hIn > 90 ? (metric ? "height-cm" : "height-ft")
+          : lb < 66 || lb > 661.5 ? "weight" : wIn < 4.5 || wIn > 11 ? "wrist" : aIn < 6 || aIn > 15 ? "ankle" : "");
+        var EMPTY = { "height-ft": "Please enter your height.", "height-cm": "Please enter your height.", weight: "Please enter your weight.", wrist: "Please measure and enter your wrist.", ankle: "Please measure and enter your ankle." };
+        var LIMITS = {
+          "height-ft": "height: it should be between 4 and 7.5 feet.", "height-cm": "height: it should be between 122 and 228 cm.", "height-in": "height: inches go from 0 to 11.",
+          weight: "weight: it should be between " + (metric ? "30 and 300 kg." : "66 and 660 lb."),
+          wrist: "wrist: it should be between " + (metric ? "11.5 and 27.5 cm." : "4.5 and 11 inches."), ankle: "ankle: it should be between " + (metric ? "15.5 and 38 cm." : "6 and 15 inches.") };
+        if (!B.error(form, missing ? EMPTY[missing] : wrong ? "Please check your " + LIMITS[wrong] :
+            !(tbf >= 3 && tbf <= 40) ? "Enter a target body fat between 3% and 40%." : "", wrong || "tbf")) return;
 
         var maxLbm = Math.pow(hIn, 1.5) * (Math.sqrt(wIn) / 22.667 + Math.sqrt(aIn) / 17.0104) * (1 + tbf / 224);
         var realLbm = maxLbm * 0.95;
@@ -254,12 +262,15 @@
           : nowLbm < maxLbm ? "You're past the realistic limit. Only " + f1(W(maxLbm - nowLbm)) + wu + " stands between you and the absolute max."
           : "You're at or beyond the model's maximum. Elite genetics (or a body fat estimate worth double-checking).";
 
-        // gauge from 0.7×max to max
+        // gauge from 0.6×max to max
         var start = maxLbm * 0.6, span = maxLbm - start, at = function (v) { return Math.max(0, Math.min(100, (v - start) / span * 100)); };
         document.getElementById("g-now").style.flex = at(nowLbm);
         document.getElementById("g-real").style.flex = Math.max(0, at(realLbm) - at(nowLbm));
         document.getElementById("g-max").style.flex = 100 - Math.max(at(realLbm), at(nowLbm));
-        document.getElementById("g-pin").style.left = at(nowLbm) + "%";
+        ["g-real", "g-max"].forEach(function (id) { var e = document.getElementById(id); e.hidden = parseFloat(e.style.flexGrow) < 0.05; });   // an empty part would only draw a doubled line
+        // The tag stays over the bar: near an end it slides inward while its arrow keeps pointing at your spot.
+        var spot = at(nowLbm), pin = document.getElementById("g-pin");
+        pin.style.left = spot + "%"; pin.style.setProperty("--in", (spot < 20 ? (20 - spot) / 20 : spot > 80 ? (80 - spot) / 20 : 0) * 36 + "%");
         document.getElementById("g-pin-t").textContent = f1(W(nowLbm)) + wu;
 
         var row = function (k, r, m, u) { return "<tr><td>" + k + "</td><td>" + f1(r) + u + "</td><td>" + f1(m) + u + "</td></tr>"; };
@@ -275,7 +286,7 @@
         // timeline: next 5 years, capped at the realistic limit
         var yrs = parseInt(document.getElementById("years").value, 10), scale = s === "f" ? 0.5 : 1;
         var remaining = Math.max(0, left), total = 0, bars = "", biggest = RATE[0] * scale;
-        for (var y = 0; y < 5 && (y === 0 || remaining > 0.05); y++) {
+        for (var y = 0; y < 5 && left > 0.5 && remaining > 0.05; y++) {      // nothing left to plan: no "+0.0" year, just the note
           var g = Math.min(remaining, RATE[Math.min(3, yrs + y)] * scale); remaining -= g; total += g;
           bars += '<div class="tl-row"><span class="tl-y">Year ' + (y + 1) + '</span><span class="tl-bar"><i style="width:' + (g / biggest * 100) + '%"></i></span><span class="tl-v">+' + f1(W(g)) + wu + "</span></div>";
         }

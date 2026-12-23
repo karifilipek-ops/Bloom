@@ -179,6 +179,17 @@ const PAGES = {
       const t = await p.evaluate(() => window.__seen); ok(t && t.done && !t.over.length, "the old page clears before the new one shows " + JSON.stringify(t && [...new Set(t.over)])); ok(await shown(p) && await p.evaluate(() => [...document.querySelectorAll("main.wrap > *")].every((n) => +getComputedStyle(n).opacity === 1)), "and then all of it is there"); await ctx.close();
     },
     async "height is asked for once, in the units picked"() {
+      // Muscle potential: the empty box is named, typos are caught, and the bar's tag stays whole at both ends
+      { const D = { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "9" }, err = async (p) => (await p.locator("#form .error, #form [role=alert]").allInnerTexts()).join(" ");
+        for (const [o, say, m] of [[{ ankle: "" }, "ankle", "an empty ankle"], [{ wrist: "" }, "wrist", "an empty wrist"], [{ weight: "" }, "weight", "an empty weight"], [{ "height-ft": "", "height-in": "" }, "height", "an empty height"],
+          [{ wrist: "17.5" }, "wrist", "a wrist in cm"], [{ ankle: "22.5" }, "ankle", "an ankle in cm"], [{ "height-ft": "9" }, "height", "9 feet tall"], [{ "height-in": "14" }, "inches", "14 inches"], [{ weight: "1000" }, "weight", "1000 lb"]]) {
+          const p = await open("muscle-gain-potential-calculator"); await fill(p, { ...D, ...o }); await go(p); const t = (await err(p)).toLowerCase();
+          ok(t.includes(say) && !await shown(p), "muscle: " + m + " is named, no result (" + t + ")"); await p.context().close(); }
+        for (const w of [320, 390, 1280]) for (const [bf, lb, m] of [["8", "205", "at the maximum"], ["9", "190", "near it"], ["45", "120", "far below"]]) {
+          const p = await open("muscle-gain-potential-calculator", w); await fill(p, { ...D, weight: lb }); await slide(p, "bf", bf); await p.selectOption("#years", "3"); await go(p); await p.waitForTimeout(700);
+          const r = await p.evaluate(() => { const b = (s) => document.querySelector(s).getBoundingClientRect(), t = b("#g-pin span"), R = b("#results"), tag = document.querySelector("#g-pin span");
+            return { one: tag.getClientRects().length === 1 && t.height < 36, inside: t.left >= R.left && t.right <= R.right, clear: b("#g-pin img").top >= b(".big.main").bottom, cut: [...document.querySelectorAll("#gauge em")].filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent), zero: /\+0\.0/.test(document.getElementById("r-timeline").textContent) }; });
+          eq(r, { one: true, inside: true, clear: true, cut: [], zero: false }, "muscle: the bar " + m + " at " + w); await p.context().close(); } }
       for (const pg of ["muscle-gain-potential-calculator"]) { const p = await open(pg), vis = () => p.evaluate(() => [...document.querySelectorAll('[id^="height-"]')].filter((e) => e.offsetParent).map((e) => e.id).join());
         await pick(p, "units", "imperial"); eq(await vis(), "height-ft,height-in", pg + ": feet and inches"); await pick(p, "units", "metric"); eq(await vis(), "height-cm", pg + ": only cm"); await p.context().close(); }
     },
