@@ -55,9 +55,8 @@ console.log("2. The Terms, the privacy page and the consumer health data page st
 
 console.log("3. Sign-in sentences read the age from BMLegal (where present)");
 {
-  // The account age sentence: since 2026-12-23 on the health-data sheet (consent.js), "By tapping I agree, you confirm
-  // you're <MIN_AGE> or older." (the sign-in line keeps only Terms and Privacy). Built in script from BMLegal, so no
-  // literal number may appear in it.
+  // The account age: since 2026-12-23 the health-data sheet's agree button (consent.js, "I'm <MIN_AGE>+ and I agree");
+  // the sign-in line keeps only Terms and Privacy. Built in script from BMLegal, so no literal number may appear in it.
   const files = tracked("assets/js").filter((f) => /\.m?js$/.test(f) && !f.startsWith("assets/js/vendor/"));
   const lines = [];
   for (const f of files) read(f).split("\n").forEach((l, i) => { if (/you confirm you(?:'|\u2019|&rsquo;)re/i.test(l)) lines.push({ f, i: i + 1, l }); });

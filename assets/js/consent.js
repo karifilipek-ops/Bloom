@@ -134,10 +134,10 @@
     function healthSheet(L) {
       return new Promise(function (resolve) {
         var body = '<p class="mb-body" id="bm-hc-text">' + esc(HC_TEXT) + "</p>" +
-          // the account age rule, confirmed here rather than at sign-in (Tony, 2026-12-23): agreeing is the confirmation
-          '<p class="mb-body bm-hc-age" id="bm-hc-age">By tapping I agree, you confirm you&rsquo;re ' + esc(window.BMLegal.MIN_AGE) + " or older.</p>" +   // BMLegal.MIN_AGE
           '<p class="mb-err" data-hc="err" role="alert" hidden></p>' +
-          '<button type="button" class="mb-btn" data-hc="agree">I agree</button>' +
+          // the account age rule is confirmed here, not at sign-in (Tony, 2026-12-23): the agree button itself says it, so
+          // the age is an affirmative action; Not now stores nothing
+          '<button type="button" class="mb-btn" data-hc="agree">I&rsquo;m ' + esc(window.BMLegal.MIN_AGE) + "+ and I agree</button>" +   // BMLegal.MIN_AGE
           '<button type="button" class="mb-btn mb-ghost" data-hc="later">Not now</button>' +
           '<p class="mb-foot bm-hc-foot"><a class="mb-link" href="' + esc(L.HEALTH_DATA_URL) + '" target="_blank" rel="noopener">Health data policy</a></p>';
         var agreed = false, busy = false, opener = document.activeElement;
@@ -149,7 +149,7 @@
             if (opener && opener.focus && document.contains(opener) && (!a || a === document.body)) opener.focus({ preventScroll: true });
           }, 0);
         } }), d = sh.el;
-        d.setAttribute("aria-describedby", "bm-hc-text bm-hc-age");
+        d.setAttribute("aria-describedby", "bm-hc-text");
         d.setAttribute("data-health-sheet", "");
         var err = d.querySelector('[data-hc="err"]'), yes = d.querySelector('[data-hc="agree"]');
         d.addEventListener("click", function (e) {
