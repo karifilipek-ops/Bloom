@@ -1,6 +1,7 @@
 // Films real movement on the site, frame by frame, into one picture per movement: look at these before anything goes live.
 //   python3 -m http.server 8765 (in the repo), then   node tools/motion/film.js <folder for the pictures> [only these] [width]
 //   e.g. node tools/motion/film.js /tmp/film trip:/fiber-calculator/,rank:calculate 390
+// CALM=1 films with reduced motion.
 // trip:<path>, back:<path> and direct:<path> (opened from a shared link, then home) work for every tool on the home page, so a new page can be laid beside an established one.
 const { chromium } = require("playwright");
 const fs = require("fs");
@@ -17,6 +18,8 @@ const SCENES = {
   "rank:menu": { before: openForm, act: (p) => p.click("#rk-pick"), ms: 450 },
   "rank:switch": { before: async (p) => { await openForm(p); await p.click("#rk-pick"); await sleep(p, 400); }, act: (p) => p.click("#rk-to-overhead_press"), ms: 800 },
   "rank:calculate": { before: async (p) => { await openForm(p); await fill(p); }, act: (p) => p.click("#rk-submit"), ms: 2300 },
+  "rank:calculate-scrolled": { size: [390, 664], before: async (p) => { await openForm(p); await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 213); }); await sleep(p, 200); }, act: (p) => p.click("#rk-submit"), ms: 900 },
+  "rank:crowd-then-drag": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24, x = (f) => b.x + 12 + (b.width - 24) * f; await p.click("#rk-who button:last-child"); await p.mouse.move(x(0.5), y); await p.mouse.down(); for (let i = 0; i <= 30; i++) await p.mouse.move(x(0.5 - 0.3 * i / 30), y); await p.mouse.up(); }, ms: 300 },
   "rank:switch-from-result": { before: async (p) => { await openResult(p); await p.click("#rk-pick"); await sleep(p, 400); }, act: (p) => p.click("#rk-to-deadlift"), ms: 800 },
   "rank:crowd": { before: openResult, act: (p) => p.click("#rk-who button:last-child"), ms: 600 },
   "rank:slider": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24; const x = (f) => b.x + 12 + (b.width - 24) * f; await p.mouse.move(x(0.82), y); await p.mouse.down(); for (let i = 0; i <= 70; i++) await p.mouse.move(x(0.95 - 0.8 * i / 70), y); await p.mouse.up(); }, ms: 300 },
@@ -32,7 +35,7 @@ const scene = (n) => { const m = n.match(/^(trip|back|direct):(\/.*)$/); if (!m)
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch(), names = ONLY || Object.keys(SCENES).concat("trip:" + RANK, "trip:/1-rep-max-calculator/", "back:" + RANK, "back:/1-rep-max-calculator/");
   const one = async (name) => {
-    const s = scene(name), ctx = await browser.newContext({ viewport: { width: WIDTH, height: WIDTH > 700 ? 900 : 844 }, hasTouch: false }), p = await ctx.newPage(); p.on("pageerror", (e) => console.log(name, "ERROR", e.message));
+    const s = scene(name), ctx = await browser.newContext({ viewport: s.size ? { width: s.size[0], height: s.size[1] } : { width: WIDTH, height: WIDTH > 700 ? 900 : 844 }, reducedMotion: process.env.CALM ? "reduce" : "no-preference" }), p = await ctx.newPage(); p.on("pageerror", (e) => console.log(name, "ERROR", e.message));
     await p.route(/supabase|ingest/, (r) => r.abort());
     await s.before(p);
     const cdp = await ctx.newCDPSession(p), shots = [];

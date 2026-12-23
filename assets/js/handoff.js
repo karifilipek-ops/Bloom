@@ -477,8 +477,11 @@
       play(n, function (r) {
         var x = R.left + (r.panel.left + r.panel.width / 2 - bx), y = R.top + (r.panel.top - base.top) + (home_ ? -12 * (1 - r.grid) : 42 * (1 - r.fields));
         var k = { transform: tr(x, y), opacity: String(home_ ? r.grid : r.fields) };
+        // The outline does nothing to see. It keeps the browser from running the move and the clip on two clocks, which
+        // let the leaving tiles hang out below the panel for a few frames.
+        k.outlineOffset = (r.offset * 3).toFixed(3) + "px";
         if (clip) {
-          var top = Math.max(0, r.panel.top - y), bot = Math.max(0, y + R.height - (r.panel.top + r.panel.height));
+          var top = Math.max(0, r.panel.top - y), bot = Math.max(-8, y + R.height - (r.panel.top + r.panel.height));      // -8: the main button's lip hangs below its box
           var lt = Math.max(-40, r.panel.left - x), rt = Math.max(-40, x + R.width - r.panel.left - r.panel.width);      // on a wide screen the panel is still widening: nothing sticks out of its sides
           k.clipPath = "polygon(" + px(lt) + " " + px(top) + ", calc(100% - " + px(rt) + ") " + px(top) + ", calc(100% - " + px(rt) + ") calc(100% - " + px(bot) + "), " + px(lt) + " calc(100% - " + px(bot) + "))";
         }

@@ -472,6 +472,7 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 
 /* ---------- Page transitions (browsers with cross-document view transitions) ---------- */
 @view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }      /* a clean cut: without this both pages showed at once for two frames */
 #sky { view-transition-name: sky; }
 .brand h1, .brand-mark { view-transition-name: brand; }
 .site-header .nav { view-transition-name: navtab; }

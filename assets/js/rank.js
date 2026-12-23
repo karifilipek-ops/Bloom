@@ -37,6 +37,7 @@
       var on = b.dataset.cat === picked.cat;
       b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1;
     });
+    if (turn) return;                        // the last category's buttons are still fading: the new ones come next
     grid.setAttribute("aria-labelledby", "rk-tab-" + picked.cat);
     if (grid.dataset.cat !== picked.cat) {
       grid.dataset.cat = picked.cat;
@@ -73,16 +74,27 @@
     load(id).catch(function () {});
     new Image().src = test.icon;
   }
+  var turn = 0;                    // a change of category under way: its buttons are fading out
   function pickCategory(cat) {     // each tab remembers its last test, and starts on its first
     if (cat === picked.cat) return;
-    var was = grid.offsetHeight;
+    var move = !calm.matches && grid.animate, parts = function () { return [grid.firstChild, $("rk-hint").firstChild]; };
+    if (move && !turn) {
+      turn = setTimeout(arrive, 400);       // the fade says when it is done; this is only for a page too busy to run it
+      Promise.all(parts().map(function (n) { return n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, easing: "ease-in", fill: "forwards" }).finished; })).then(function () { if (turn) arrive(); }, function () {});
+    }
     picked.cat = cat;
-    pick(picked.by[cat] || T.TESTS.filter(function (t) { return t.cat === cat; })[0].id);
-    if (calm.matches || !grid.animate) return;
+    pick(picked.by[cat] || T.TESTS.filter(function (t) { return t.cat === cat; })[0].id);      // the choice counts at once; only the picture follows
+    function arrive() { turnNow(); parts().forEach(function (n) { n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" }); }); }
+  }
+  function turnNow() {             // the new category's buttons, in place of the last one's
+    if (!turn) return;
+    clearTimeout(turn); turn = 0;
+    var was = grid.offsetHeight;
+    [grid.firstChild, $("rk-hint").firstChild].forEach(function (n) { n.getAnimations().forEach(function (a) { a.cancel(); }); });
+    drawPicker();
     // a category with fewer tests closes the gap instead of snapping shut (the clip leaves room for the buttons' lips)
     var is = grid.offsetHeight, clip = "inset(0 -8px -6px)";
-    grid.firstChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
-    if (was !== is) grid.animate([{ height: was + "px", clipPath: clip }, { height: is + "px", clipPath: clip }], { duration: 260, easing: EASE });
+    if (was && was !== is) grid.animate([{ height: was + "px", clipPath: clip }, { height: is + "px", clipPath: clip }], { duration: 260, easing: EASE });
   }
   tabs.addEventListener("click", function (e) { var b = e.target.closest(".rk-tab"); if (b) pickCategory(b.dataset.cat); });
   tabs.addEventListener("keydown", function (e) {
@@ -91,7 +103,7 @@
     if (to == null) return;
     e.preventDefault(); pickCategory(cats[to % n]); $("rk-tab-" + cats[to % n]).focus();
   });
-  grid.addEventListener("click", function (e) { var b = e.target.closest("button[data-test]"); if (b) pick(b.dataset.test); });
+  grid.addEventListener("click", function (e) { var b = e.target.closest("button[data-test]"); if (b && !turn) pick(b.dataset.test); });
   $("rk-go").addEventListener("click", function () { go("entry"); });
 
   // ---------- the dropdown at the top of the later steps: any test in the same category ----------
@@ -218,17 +230,17 @@
   var pending = null, instant = false;
   function settle() { if (pending) pending(); }          // something else is about to happen: finish the change now
   function swap(to, after, stay, quiet) {
-    settle();
-    var head = document.querySelector(".site-header"), hero = document.querySelector("main > .hero"), foot = document.querySelector(".site-footer");
+    settle(); turnNow();
+    var head = document.querySelector(".site-header"), acct = document.querySelector(".bm-acct"), hero = document.querySelector("main > .hero"), foot = document.querySelector(".site-footer");
     var still = quiet || instant || calm.matches || !form.animate || document.hidden, seen = function (n) { return n && n.getBoundingClientRect().bottom > 24; };
-    var keepHero = seen(hero) && view !== "picker" && to !== "picker", held = [], fades = [], outs = [];
+    var keepHero = seen(hero) && seen(head) && view !== "picker" && to !== "picker", held = [], fades = [], outs = [];
     document.documentElement.classList.remove("nav-in");      // the page's own arrival animation has had its turn
     function change() {
       draw(to); window.scrollTo(0, 0);
       if (stay) pickBtn.focus({ preventScroll: true }); else { var h = $("rk-title"); h.tabIndex = -1; h.focus({ preventScroll: true }); }
     }
     if (still) { body.classList.remove("rk-leaving"); change(); if (after) after(0); return; }
-    if (head) (seen(head) ? held : fades).push(head);
+    [head, acct].forEach(function (n) { if (n) (seen(n) ? held : fades).push(n); });      // scrolled off the top, they fade in; the title then fades too, so it never slides across them
     if (keepHero) { held.push(hero); if ($("rk-icon").getAttribute("src") !== test.icon) fades.push($("rk-icon")); } else fades.push(hero);
     fades.push(sub, $("rk-lede"), form); if (foot) fades.push(foot);
     held = held.map(function (n) { return { n: n, y: n.getBoundingClientRect().top }; });
@@ -248,7 +260,10 @@
       if (after) after(120);
     };
     var ready = false, faded = false, both = function () { if (ready && faded) finish(); };
-    timer = setTimeout(function () { faded = true; both(); timer = setTimeout(finish, 420); }, 130);      // a slow connection doesn't hold the page
+    // Wait for the fade itself, not for 130 ms to pass: a busy phone starts it late. Then a slow connection gets 420 ms more.
+    function gone() { if (faded) return; faded = true; clearTimeout(timer); if (pending === finish) { timer = setTimeout(finish, 420); both(); } }
+    timer = setTimeout(gone, 450);
+    Promise.all(outs.map(function (a) { return a.finished; })).then(gone, function () {});
     var icon = new Image(); icon.src = test.icon;
     Promise.all([to === "picker" ? 0 : load(test.id), icon.decode ? icon.decode() : 0]).catch(function () {}).then(function () { ready = true; both(); });
   }
@@ -711,17 +726,19 @@
   function followWhat(v) {         // v: exactly where the slider is, between the steps the words go by
     if (!drawn || !drawn.what || playing || glide.on) return;
     whatAt = v;
-    var was = drawn.what, w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit));
+    var was = drawn.what, w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit), was.side);
     if (w.side !== was.side && !calm.matches) { slip = { on: true, by: was.c - w.c, from: performance.now() }; requestAnimationFrame(slide); }
     placeWhat(w);
   }
   function placeWhat(w) {
-    if (slip.on) { var f = Math.min(1, (performance.now() - slip.from) / 220); if (f < 1) { w.c += slip.by * Math.pow(1 - f, 3); Chart.settle(w, drawn); } else slip.on = false; }
+    var f = Math.min(1, (performance.now() - slip.from) / 220);
+    if (slip.on && f < 1) { w.c += slip.by * (1 - f * f * (3 - 2 * f)); Chart.settle(w, drawn); }      // starts and stops gently
+    else slip.on = false;
     drawn.what = w; Chart.moveGhost(chart, w);
   }
   function slide() {
     if (!slip.on || !drawn || !drawn.what) return;
-    placeWhat(Chart.ghost(drawn, drawn.at(whatAt), drawn.what.text));
+    placeWhat(Chart.ghost(drawn, drawn.at(whatAt), drawn.what.text, drawn.what.side));
     if (slip.on) requestAnimationFrame(slide);
   }
   // A step from the keyboard or a typed What If glides there.
@@ -934,6 +951,7 @@
   range.addEventListener("input", function () {
     var s = shown, a = span(), f = +range.value, raw = a.lo + (a.reversed ? 1 - f : f) * (a.hi - a.lo), v = snap(raw);
     stopReveal(); lean = {};
+    if (glide.on) { glide = {}; paintChart(); }      // the curve was still changing groups: the finger takes over
     range.parentNode.style.setProperty("--p", f.toFixed(4));
     if (v !== s.what) {
       s.what = v; $("rk-what").value = T.show(s.test, v, s.unit); fit($("rk-what")); $("rk-what-u").textContent = T.suffix(s.test, s.unit, v);

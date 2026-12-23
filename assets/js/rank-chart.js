@@ -30,9 +30,13 @@
     var first = line[0], last = line[line.length - 1];
     var out = { width: width, height: HEIGHT, L: L, R: R, line: line, curve: d, area: "M" + first[0].toFixed(2) + " " + BASE + line.map(function (p) { return "L" + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("") + "L" + last[0].toFixed(2) + " " + BASE + "Z" };
     out.guides = [0, 1, 2, 3].map(function (i) { return TOP + i * (BASE - TOP) / 3; });
-    out.ticks = ax.ticks.map(function (t) { return { x: at(t.value), label: t.label }; });
+    // On the way from another plan, numbers on both scales just slide. The old scale's others fade first, then the new one's.
+    var before = m.from ? m.from.ticks : [], late = m.from ? clamp((m.part - 0.35) / 0.65, 0, 1) : 1;
+    function same(list, t) { return list.filter(function (o) { return o.label === t.label; })[0]; }
+    out.ticks = ax.ticks.map(function (t) { var o = same(before, t); return { x: at(t.value), value: t.value, label: t.label, seen: o ? o.seen + (1 - o.seen) * m.part : late }; });
+    before.forEach(function (t) { var o = t.seen * (1 - m.part / 0.35); if (o > 0 && !same(ax.ticks, t)) out.ticks.push({ x: at(t.value), value: t.value, label: t.label, seen: o }); });
     function mark(v) { var x = at(v); return { x: x, y: m.from ? heightAt(line, x) : y(bell.height(m.unitToStored(v))) }; }
-    out.at = at; out.fresh = m.from ? m.part : 1;
+    out.at = at;
 
     var you = mark(m.you);
     you.label = clamp(you.x, 17, width - 17);
@@ -45,13 +49,14 @@
   // The What If: a diamond on the curve with its label above it, both moving in one continuous line as the slider does.
   // `x` is where on the chart it stands. The label sits straight above the diamond, clear of the curve below it, and steps
   // aside for YOU: it waits beside YOU's line until the diamond has passed, and only then changes `side` (rank.js slides
-  // it across). Nothing here depends on where the label was a moment ago, so it can't jump about.
-  function ghost(p, x, text) {
+  // it across). `was` is the side it is on now: within a few pixels of YOU it stays there, so a finger resting on the
+  // spot doesn't send it back and forth.
+  function ghost(p, x, text, was) {
     var y = heightAt(p.line, x), len = text.length * CHAR, half = len / 2, you = p.you, clear = half + 17;
     // Two scores a few pixels apart would draw one mark on top of the other. Neither may move, so the diamond shrinks as
     // it nears YOU's square and is gone when it is inside it: the label still says where the What If is.
     var near = Math.max(Math.abs(x - you.x), Math.abs(y - you.y)), r = near < 7.6 ? 0 : Math.min(5, near - 7.2);
-    var lo = half + 5, hi = p.width - half - 5, side = x >= you.x ? 1 : -1;
+    var lo = half + 5, hi = p.width - half - 5, side = was && Math.abs(x - you.x) < 5 ? was : x >= you.x ? 1 : -1;
     if (side > 0 && you.x + clear > hi) side = -1; else if (side < 0 && you.x - clear < lo) side = 1;
     var c = clamp(x, lo, hi); c = clamp(side > 0 ? Math.max(c, you.x + clear) : Math.min(c, you.x - clear), lo, hi);
     return settle({ x: x, y: y, r: r, side: side, c: c, text: text, len: len }, p);
@@ -96,7 +101,7 @@
       '<rect class="rk-rest" x="' + p.you.x + '" y="' + TOP + '" width="' + (p.width - p.you.x) + '" height="' + (BASE - TOP) + '" fill="url(#rk-r)"/>' +
       '<rect x="0" y="' + TOP + '" width="' + p.width + '" height="' + (BASE - TOP) + '" fill="url(#rk-dots)"/></g></g>' +
       '<path class="rk-line" d="' + p.curve + '" fill="none" stroke="' + C.curve + '" stroke-width="2.4" stroke-linejoin="round"/>';
-    p.ticks.forEach(function (t) { s += '<text class="rk-tick" x="' + t.x + '" y="143.4" text-anchor="middle"' + (p.fresh < 1 ? ' fill-opacity="' + p.fresh.toFixed(3) + '"' : "") + ">" + esc(t.label) + "</text>"; });
+    p.ticks.forEach(function (t) { s += '<text class="rk-tick" x="' + t.x + '" y="143.4" text-anchor="middle"' + (t.seen < 1 ? ' fill-opacity="' + t.seen.toFixed(3) + '"' : "") + ">" + esc(t.label) + "</text>"; });
     s += '<g class="rk-marks">';
     var w = p.what, g = w && ghostParts(w);
     if (w) s += '<g class="rk-ghost"><path class="rk-drop"' + attrs(g[".rk-drop"]) + ' stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/></g>';
