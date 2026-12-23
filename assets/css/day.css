@@ -229,8 +229,8 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 
 /* tables */
 .tbl-wrap { overflow-x: auto; }
-@media (max-width: 380px) { table.tbl.fit th, table.tbl.fit td { padding: 8px 3px; letter-spacing: 0; } }   /* six columns: Elite stays in view on small phones, in kg too */
-@media (max-width: 350px) { table.tbl.fit td { font-size: 16px; } table.tbl.fit th { font-size: 15px; } }
+@media (max-width: 430px) { table.tbl.fit th, table.tbl.fit td { padding: 8px 3px; letter-spacing: 0; } }   /* six columns: Elite stays in view on small phones, in kg too */
+@media (max-width: 365px) { table.tbl.fit td { font-size: 16px; } table.tbl.fit th { font-size: 15px; } }
 table.tbl th { background: var(--lav-soft); color: var(--text); border-color: var(--line); font-size: 16px; }
 table.tbl th, table.tbl td { border-color: var(--line); }
 table.tbl td + td, table.tbl th + th { border-left-color: var(--line); }

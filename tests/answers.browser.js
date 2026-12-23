@@ -22,7 +22,7 @@ const PAGES = {
   const open = async (dir, width, base = BASE) => {
     const ctx = await browser.newContext({ viewport: { width: width || 390, height: 844 }, reducedMotion: "reduce" }), p = await ctx.newPage();
     await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== base || u.pathname.startsWith("/ingest")) return r.abort(); await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
-    p.on("pageerror", (e) => ok(false, dir + ": " + e.message)); await p.goto(base + "/" + dir + "/"); await p.waitForTimeout(700); return p;
+    p.on("pageerror", (e) => ok(false, dir + ": " + e.message)); await p.goto(base + "/" + dir + "/"); await p.waitForTimeout(700); await p.evaluate(() => Promise.all(["16px VT323", "16px Silkscreen"].map((f) => document.fonts.load(f)))); return p;
   };
   const pick = (p, name, v) => p.click(`:is(.seg[data-name="${name}"], #${name}) button[data-value="${v}"]`);
   const fill = async (p, o) => { for (const [k, v] of Object.entries(o)) await p.fill("#" + k, v); };
@@ -59,13 +59,29 @@ const PAGES = {
     await p.reload(); await p.waitForTimeout(1500); eq(await read(p, c.metric), was, dir + ": the same numbers after signing in"); ok(await shown(p), dir + ": and the result with them"); }
     async function fits() { for (const w of [320, 360, 375, 390]) for (const u of ["imperial", "metric"]) {      // no page slides sideways under a result
       const q = await open(dir, w); for (const s of c.set || []) await pick(q, ...s);
-      await fill(q, c.fill); if (dir.startsWith("strength")) await fill(q, { bw: "260", "w-squat": "655" });
+      await fill(q, c.fill); if (dir.startsWith("strength")) await fill(q, { bw: "440", "w-squat": "655" });
       if (u === "metric") await pick(q, "units", u); await go(q);
       ok(await shown(q) && await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll("#results .tbl-wrap")].every((t) => !t.offsetParent || t.scrollWidth <= t.clientWidth + 1)), `${dir}: fits ${w}px in ${u}`); await q.context().close();
     } }
   };
 
+  const FAT = Object.keys(PAGES).filter((d) => fs.readFileSync(path_.join(ROOT, d, "index.html"), "utf8").includes('id="bf"')), at = (p) => p.evaluate(() => [document.getElementById("bf").value, document.getElementById("bf-out").textContent, document.querySelector('.bf-card[aria-pressed="true"]').dataset.val]);
   const others = {
+    async "body fat starts at 20% for men and 28% for women, until it's set"() {
+      ok(FAT.length === 4, "four pages with the slider");
+      for (const d of FAT) { const p = await open(d);
+        eq(await at(p), ["20", "20", "20"], d + ": men"); await pick(p, "sex", "f"); eq(await at(p), ["28", "28", "26"], d + ": women"); await pick(p, "sex", "m"); eq(await at(p), ["20", "20", "20"], d + ": and back");
+        await slide(p, "bf", "35"); await pick(p, "sex", "f"); eq((await at(p))[0], "35", d + ": a set number stays"); await p.context().close();
+        const q = await open(d); await q.evaluate(() => { document.querySelector(".bf-guide").open = true; }); await q.click(".bf-card >> nth=2"); await pick(q, "sex", "f"); eq((await at(q))[0], "10", d + ": so does a tapped picture"); await q.context().close(); }
+    },
+    async "the button always brings the answer into view"() {
+      for (const [d, c] of Object.entries(PAGES)) for (const [w, h] of [[390, 844], [390, 420], [844, 390]]) { const p = await open(d, w); await p.setViewportSize({ width: w, height: h });
+        for (const s of c.set || []) await pick(p, ...s); await fill(p, c.fill); const bad = [];
+        for (const y of [0.15, 0.5, 0.85]) { await p.evaluate((f) => { const b = document.querySelector('#form button[type="submit"]').getBoundingClientRect(); window.scrollBy(0, b.top - innerHeight * f); }, y);
+          await p.evaluate(() => document.querySelector('#form button[type="submit"]').click()); await p.waitForTimeout(80);
+          const v = await p.evaluate(() => { const r = (document.querySelector("#results .big.main .v") || document.querySelector("#results .v")).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }); if (v[0] < 0 || v[1] > v[2]) bad.push([y, ...v]); }
+        ok(!bad.length, `${d}: ${w}x${h} the number is on screen ${JSON.stringify(bad)}`); await p.context().close(); }
+    },
     async "the distance unit on the 12-minute run"() {
       const p = await open("vo2-max-calculator"); await pick(p, "method", "cooper"); await p.fill("#c-d", "1.5"); await pick(p, "distunit", "km"); eq(await p.inputValue("#c-d"), "2.41", "miles to km"); await pick(p, "distunit", "mi"); eq(await p.inputValue("#c-d"), "1.5", "and back"); await p.context().close();
     },
@@ -101,7 +117,7 @@ const PAGES = {
           if (diff !== "At maintenance" && Math.abs(tdee - cal) !== parseInt(diff.replace(/[^\d]/g, ""), 10)) bad.push(["sum", tdee, cal, diff]);
           ok(await shown(p), "TDEE: choosing a goal or pace keeps the result"); } }
       }
-      ok(!/(at your BMR to|right at it)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");
+      ok(!/(at your BMR to|right at it|pace slider)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");
       ok(floors > 5 && !bad.length, `TDEE: 45 targets, ${floors} held at BMR, wrong: ${JSON.stringify(bad.slice(0, 4))}`); await p.context().close();
     },
   };

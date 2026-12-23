@@ -271,8 +271,12 @@ window.Bloom = (function () {
     el.hidden = false;
     hideWhenStale(el);
     countUp(el);
-    if (el.getBoundingClientRect().top > window.innerHeight * 0.75) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Go to the result unless its headline card is already fully in view (a short or sideways screen, a phone keyboard).
+    var main = el.querySelector(".big.main") || el, vv = window.visualViewport;
+    var seen = Math.min(window.innerHeight, vv ? vv.height * vv.scale : Infinity);
+    if (main.getBoundingClientRect().bottom > seen || el.getBoundingClientRect().top > seen * 0.75) {
+      var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
     }
   }
 
@@ -308,9 +312,14 @@ window.Bloom = (function () {
     f: [[12, "10–13%"], [16, "14–17%"], [20, "18–23%"], [26, "24–28%"], [31, "29–33%"], [35, "34–37%"], [40, "38–42%"], [46, "43–49%"], [52, "50%+"]]
   };
 
-  function bodyFat() {
+  // Until the visitor sets it, the slider starts somewhere ordinary for the sex picked and follows a change of sex:
+  // 20% for men, 28% for women (as on Where Do You Rank). One start for both told women they burn too much.
+  var BF_START = { m: 20, f: 28 };
+  function bodyFat(ownStart) {      // ownStart: the page sets the slider itself (Where Do You Rank)
     var bf = document.getElementById("bf"), bfOut = document.getElementById("bf-out");
+    var theirs = ownStart || +bf.value !== BF_START.m && +bf.value !== BF_START.f;      // the browser can put a set slider back by itself
     function renderGuide(s) {
+      if (!theirs) { bf.value = BF_START[s]; bfOut.textContent = bf.value; }
       var wrap = document.getElementById("bf-cards");
       wrap.innerHTML = BF_LEVELS[s].map(function (g) {
         // illustrations live in assets/img/bodyfat/<m|f>-<value>.webp
@@ -319,7 +328,7 @@ window.Bloom = (function () {
           art + '<span class="r">' + g[1] + "</span></button>";
       }).join("");
       $$(".bf-card", wrap).forEach(function (c) {
-        c.addEventListener("click", function () { bf.value = c.dataset.val; bfOut.textContent = bf.value; markGuide(); });
+        c.addEventListener("click", function () { theirs = true; bf.value = c.dataset.val; bfOut.textContent = bf.value; markGuide(); });
       });
       markGuide();
     }
@@ -328,7 +337,7 @@ window.Bloom = (function () {
       cards.forEach(function (c) { var dd = Math.abs(c.dataset.val - v); if (dd < d) { d = dd; best = c; } });
       cards.forEach(function (c) { c.setAttribute("aria-pressed", c === best ? "true" : "false"); });
     }
-    bf.addEventListener("input", function () { bfOut.textContent = bf.value; markGuide(); });
+    bf.addEventListener("input", function () { theirs = true; bfOut.textContent = bf.value; markGuide(); });
     return { render: renderGuide, value: function () { return parseFloat(bf.value); } };
   }
 

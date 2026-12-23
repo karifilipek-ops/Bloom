@@ -439,6 +439,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Section:** [Calculator] Island fill, 1px Quiet Edge, 16px radius, 24px 20px padding, flat.
 - **Next up card:** [Calculator] a flat white card holding only the label "Next up:" and one small button that names what you get ("Get my protein target"). No heading or description (Tony, Dec 23). [Legacy] On the home-style island it is a lavender tile with a lip.
 - **Old answers:** [Calculator] changing any answer, the units included, hides the results until the button is pressed again. Switching units converts the numbers already typed; switching straight back restores them exactly. `calc.js` does both.
+- **Body fat slider:** [Calculator] starts at 20% for men and 28% for women, follows a change of sex, and stays put once it's set. `calc.js` does it.
 - **Info popover:** [Default] a "?" badge opens a Midnight Ink bubble.
 - **Expandable row:** [Default] white, outlined, 48px tall, with a lavender `+` / `−` badge on the left.
 - **FAQ:** [Calculator] a flat accordion with 2px dividers and caps questions.
