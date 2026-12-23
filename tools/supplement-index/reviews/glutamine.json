@@ -295,5 +295,133 @@
   "clarity": 9,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Muscle Mass and Body Fat now count 8 trials each: 5 found nothing and 3 found a benefit, plus a null pooled athlete result, so both are 'none', D. Added Finn 2003, Hakimi 2012 and Thistlethwaite 2005, plus Ghanbarzadeh 2011, Hozoori 2016 and Barari 2015 (fat only) from a second search; the arm-size trial is out. Candow counts for muscle only, because its abstract reports lean mass but no fat result. Hakimi was run at Islamic Azad University and the University of Kurdistan; only the abstract could be opened and it names no funder.",
+   "evidence_pmids": [
+    "24688278",
+    "11822473",
+    "29784526",
+    "25466655",
+    "32007996"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "da Silveira is out of Muscle Strength and stays in Endurance with its real dose (about 2 g a day after week one). Amirato is now 'none' and Abbasalipour (grip, 15 days) was added, so 4 of 5 trials found no clear win and the D holds. Endurance was recounted at 17 trials (10 null), also D.",
+   "evidence_pmids": [
+    "25713653",
+    "33809996",
+    "11822473"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The one-liner and the first sentence of the IBS paragraph now say the big result only covers people whose IBS began after an infection and who tested positive for a leaky gut.",
+   "evidence_pmids": [
+    "30108163"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Added Blood Glucose: mixed, C, 7 trials outside hospitals (1 benefit, 1 split, 5 null). The review's fasting glucose number comes from 9 trials, only 5 of them oral, and 2 of those were one-day surgery trials that we left out.",
+   "evidence_pmids": [
+    "33865313",
+    "25466655",
+    "23021433",
+    "25226827",
+    "30832230",
+    "32007996",
+    "38808890",
+    "28063503",
+    "32729784"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "partly",
+   "what": "doaj.org is blocked in this session, so the DOAJ record was not opened. The full abstract was read in OpenAlex (W2994332355) and matches your numbers: 40 people, 0.1 g/kg, less pain at 24 and 48 hours, no creatine kinase effect. The schema can't hold a source without a DOI or PMID, so the journal link sits in studies_basis of all three rows and the trial still counts.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The myth now says two other small studies found fewer colds, so the question is open, and cites both.",
+   "evidence_pmids": [
+    "8803512",
+    "38193521",
+    "29511657"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Recovery now says the benefit was clear in one of three strength tests, with a second better in men only, and has a men and women line.",
+   "evidence_pmids": [
+    "25811544"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Biniaz 2018 is counted as split in Muscle Soreness (now 7 trials) and Muscle Damage (now 9, with Ramallo 2013 also added). The dose line now says 'two of the trials that worked'. Both rows stay C.",
+   "evidence_pmids": [
+    "25811544",
+    "23997909"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Kidney Function now describes Zhou 2019 and its high cut-off (creatinine over 2.5 mg/dL). It isn't counted, because it only reported whether anyone passed that cut-off. Caution stays.",
+   "evidence_pmids": [
+    "30108163",
+    "19765954",
+    "25412338"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Now 'In one trial that asked runners' and 'Ten trials, nearly all small'.",
+   "evidence_pmids": [
+    "29058112",
+    "34726114",
+    "30108163"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The trade-group affiliation is in funding_or_coi, and the text says 'a 2008 review by a supplement industry group'.",
+   "evidence_pmids": [
+    "18325648"
+   ]
+  },
+  {
+   "id": "Respiratory Infections",
+   "action": "disputed",
+   "what": "Kept D. There are only 3 trials, they disagree and all rely on self-reported symptoms, which is 'too little research' under the 0 to 3 trials rule. The reviewer accepts D.",
+   "evidence_pmids": [
+    "8803512",
+    "38193521",
+    "29511657"
+   ]
+  },
+  {
+   "id": "Body Fat",
+   "action": "fixed",
+   "what": "Same letter, but the effect is now 'none' instead of 'too little research', as the reviewer had it. See F1.",
+   "evidence_pmids": [
+    "24688278",
+    "29784526"
+   ]
+  }
+ ]
 }

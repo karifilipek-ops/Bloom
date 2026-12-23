@@ -61,6 +61,8 @@ Record five inputs; `validate.py` works out the letter from them.
 3. `studies`: how many separate human randomized trials tested this exact claim. Always a number, never null, never the whole review's
    total. Take it from the newest good meta-analysis for this outcome; if none, count the trials yourself. Say which in `studies_basis`.
    For any hand count, list every counted trial in `counted_trials` ([{"pmid","who":"first author year","result":"benefit|none|worse|split"}]).
+   A trial is a "benefit" only if the supplement group beat the comparison group. A before-to-after gain inside the supplement group alone is "none"
+   (or "split" if another matching test did beat placebo). Trials with no placebo or control group aren't counted.
    Count trials, not comparisons or treatment arms, and count each trial once. Count only trials of the supplement itself: mineral water
    isn't a magnesium pill, leucine isn't BCAAs.
    Exception, `pre-workout`: the product is the blend, so count multi-ingredient trials against placebo, and always report separately how the blend did

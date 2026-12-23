@@ -1,0 +1,1559 @@
+{
+ "slug": "electrolytes",
+ "name": "Electrolytes",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Useful after long, hot, sweaty sessions, when salt helps you hold on to the water you drink. For a normal gym workout, water and food are enough. Skip daily packets if your blood pressure is high.",
+ "rows": [
+  {
+   "id": "hydration",
+   "claim": "Hydration",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 30,
+   "studies_basis": "Counted by hand from PubMed: 30 trials that compared sodium or mixed electrolytes with water, a placebo or a low-salt version of the same drink, so sugar can't explain the result. 17 found people held on to more fluid or kept more blood volume, 2 were split and 11 found no difference. Ordinary sports drinks against water are left out, because the sugar affects the result too.",
+   "participants": 884,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "After a big sweat, salty drinks beat plain water again and again, and a 2026 review of 32 studies agrees. It isn't an A because 11 of the 30 trials found no difference, mainly when people drank small or weak doses, sipped during exercise or hadn't sweated much.",
+   "safety_label": null,
+   "effect_number": "After exercise, drinks with over about 740 mg of sodium per liter held 17.5% to 31.4% more fluid than water. Drinks with about 345 to 740 mg per liter held 8.6% to 13.1% more. Those pooled numbers include some drinks with sugar.",
+   "real_life": "In 6 men who had sweated heavily and drank the same amount either way, a drink with almost no salt left them about 23 oz (690 mL) short 5.5 hours later. One with about 1,200 mg of sodium per liter left them roughly even.",
+   "groups": [
+    {
+     "group": "When you also eat",
+     "finding": "A salty drink still held more fluid than water (70% against 50%), but the researchers said water with a meal may be enough."
+    },
+    {
+     "group": "A normal day, not sweating",
+     "finding": "Results are split. In 18 active adults, one electrolyte tablet dose helped them keep a bit more fluid than water. Doubling the dose did no better."
+    },
+    {
+     "group": "Waking up a little dehydrated",
+     "finding": "In 10 active adults, 20 oz (600 mL) of plain water fixed it within 45 minutes. Adding salt made no difference."
+    },
+    {
+     "group": "During exercise",
+     "finding": "Most trials found that salt taken while exercising made little difference to body water."
+    }
+   ],
+   "dose": "About 600 to 1,200 mg of sodium per liter of water",
+   "duration": "One session",
+   "plain_english": "Sodium helps your body hold on to the water you drink instead of peeing it out. That matters after a long, hot, sweaty session, when you need to recover quickly and aren't about to eat. After a normal gym workout, water and your next meal do the job, because food has salt in it.",
+   "sources": [
+    {
+     "pmid": "43179389",
+     "doi": "10.1007/s40279-026-02581-7",
+     "title": "Beverage Composition and Post-exercise Fluid Retention: Evidence from a Rapid Review, Meta-analysis, and Meta-regression of Randomized Controlled Trials",
+     "first_author": "Rezaei",
+     "year": 2026,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "High-sodium (high-Na) (> 32 mmol/L) and moderate-Na (15-32 mmol/L) retained 17.5-31.4% and 8.6-13.1% more fluid than water, respectively (all P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8549573",
+     "doi": "10.1007/BF00240410",
+     "title": "Sodium intake and post-exercise rehydration in man",
+     "first_author": "Maughan",
+     "year": 1995,
+     "journal": "Eur J Appl Physiol Occup Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These results suggest that the fraction of the ingested fluid that was retained was directly related to the sodium concentration.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8897383",
+     "doi": "10.1097/00005768-199610000-00009",
+     "title": "Post-exercise rehydration in man: effects of volume consumed and drink sodium content",
+     "first_author": "Shirreffs",
+     "year": 1996,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A drink volume greater than sweat loss during exercise must be ingested to restore fluid balance, but unless the sodium content of the beverage is sufficiently high this will merely result in an increased urinary output.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28253022",
+     "doi": "10.1123/ijsnem.2016-0196",
+     "title": "A Sodium Drink Enhances Fluid Retention During 3 Hours of Post-Exercise Recovery When Ingested With a Standard Meal",
+     "first_author": "Evans",
+     "year": 2017,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ingestion of plain water may be effective for maintenance of fluid balance when food is consumed in the rehydration period",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33023276",
+     "doi": "10.3390/nu12103030",
+     "title": "Impact of Nuun Electrolyte Tablets on Fluid Balance in Active Men and Women",
+     "first_author": "Pence",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results were similar for both concentrations, suggesting that additional electrolytes are not necessary when in a rested state.",
+     "funding_or_coi": "Paid for by the company that makes the tablets tested."
+    }
+   ],
+   "counter_evidence": "At rest or during exercise the gain often disappears. A mix of electrolytes at sports-drink strength didn't reliably beat water in 19 adults, and three drinks with different salts worked the same after an hour of cycling in the heat.",
+   "counter_sources": [
+    {
+     "pmid": "34578811",
+     "doi": "10.3390/nu13092933",
+     "title": "The Beverage Hydration Index: Influence of Electrolytes, Carbohydrate and Protein",
+     "first_author": "Millard-Stafford",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The addition of electrolytes alone (in the range of sports drinks) did not consistently improve BHI versus water",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42601056",
+     "doi": "10.1123/ijsnem.2026-0016",
+     "title": "Comparing the Effects of Water, Sodium-Potassium, and Potassium-Rich Solutions on Fluid Balance and Thermal Strain Following Exercise in the Heat: A Randomized Triple-Blind Crossover Study",
+     "first_author": "Killick",
+     "year": 2026,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Electrolyte composition did not significantly alter responses when fluid intake was controlled, highlighting the need for further research.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22692114",
+     "doi": "10.1519/JSC.0b013e31826052c7",
+     "title": "The acute effects of fluid intake on urine specific gravity and fluid retention in a mildly dehydrated state",
+     "first_author": "Logan-Sprenger",
+     "year": 2013,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "salt or CES ingestion did not affect fluid retention (W 68%, SW 72%, CES-L 68%, CES 76%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "8549573",
+     "who": "Maughan 1995",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8001531",
+     "who": "Maughan 1994",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9612323",
+     "who": "Shirreffs 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8897383",
+     "who": "Shirreffs 1996",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18463891",
+     "who": "Merson 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28253022",
+     "who": "Evans 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25162651",
+     "who": "James 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29893590",
+     "who": "Maughan 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33023276",
+     "who": "Pence 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11417429",
+     "who": "Sanders 2001",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41373963",
+     "who": "Convit 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25811813",
+     "who": "Morris 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36173481",
+     "who": "Wijering 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17218894",
+     "who": "Sims 2007 (men)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17463297",
+     "who": "Sims 2007 (women)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23253191",
+     "who": "Hamouti 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15776333",
+     "who": "Coles 2005",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23731903",
+     "who": "Cosgrove 2013",
+     "result": "split"
+    },
+    {
+     "pmid": "33072795",
+     "who": "Munson 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "34578811",
+     "who": "Millard-Stafford 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "37944507",
+     "who": "McCubbin 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "1921673",
+     "who": "Barr 1991",
+     "result": "none"
+    },
+    {
+     "pmid": "25729305",
+     "who": "Earhart 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "16505084",
+     "who": "Hew-Butler 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "42601056",
+     "who": "Killick 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "24568225",
+     "who": "Peikert 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "34503773",
+     "who": "Deming 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "42931572",
+     "who": "Prins 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "31450591",
+     "who": "Cousins 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "22692114",
+     "who": "Logan-Sprenger 2013",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "Counted by hand from PubMed: 14 trials that compared sodium or mixed electrolytes with water, a placebo or a low-salt drink and timed a race, a time trial or how long people lasted. 7 found a benefit and 7 didn't. Trials of sports drinks with sugar are left out, because sugar is fuel and helps on its own.",
+   "participants": 556,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The trials split 7 to 7. The wins mostly come from drinking a lot of very salty fluid before hard exercise in the heat. Salt taken during exercise usually changed nothing.",
+   "safety_label": null,
+   "effect_number": "Big salty drink before exercise: time trials about 7% to 9% better in three small trials, and in two hot-weather trials people lasted 96 and 99 minutes against 75 and 79 without it. Salt during exercise: a 171 against 172 minute bike time trial, and a 6.9 against 7.0 minute effort after 2 hours.",
+   "real_life": "In a 15 km run in warm, humid weather, 10 trained men averaged 68.8 minutes with a high-sodium drink and 70.2 without. That gap was small enough to be chance.",
+   "groups": [
+    {
+     "group": "Loading up before a hot session",
+     "finding": "In 6 of the 7 positive trials, people took a large salty drink, or salt with plenty of water, in the 2 hours or so before exercise. 5 of those 6 were done in the heat."
+    },
+    {
+     "group": "Taking it during exercise",
+     "finding": "5 of 6 trials found no change. The exception was 26 triathletes who took salt capsules before and during a half-Ironman."
+    },
+    {
+     "group": "Ironman racers",
+     "finding": "413 athletes finished in about the same time with salt tablets, placebo tablets or nothing."
+    }
+   ],
+   "dose": "Loading trials: roughly 2,400 to 2,900 mg of sodium in 21 to 26 oz of water",
+   "duration": "1 to 2 hours before exercise",
+   "plain_english": "For most runs, rides and classes, electrolytes won't make you faster. A big salty drink before hard exercise in the heat has helped in small studies, but that's a race-day trick with far more sodium than a normal packet. When a sports drink helps you go longer, a lot of that is the sugar.",
+   "sources": [
+    {
+     "pmid": "17463297",
+     "doi": "10.1152/japplphysiol.01203.2006",
+     "title": "Preexercise sodium loading aids fluid balance and endurance for women exercising in the heat",
+     "first_author": "Sims",
+     "year": 2007,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "preexercise ingestion of a concentrated sodium beverage increased PV, reduced thermoregulatory strain, and increased exercise capacity for women",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23253191",
+     "doi": "10.1111/sms.12028",
+     "title": "Ingestion of sodium plus water improves cardiovascular function and performance during dehydrating cycling in the heat",
+     "first_author": "Hamouti",
+     "year": 2014,
+     "journal": "Scand J Med Sci Sports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the salt trials equally improved time-trial performance by 7.4% above CON",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39591960",
+     "doi": "10.1123/ijsnem.2024-0125",
+     "title": "Sodium Hyperhydration Improves Performance With No Change in Thermal and Cardiovascular Strain in Female Cyclists Exercising in the Heat Across the Menstrual Cycle",
+     "first_author": "Convit",
+     "year": 2025,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sodium hyperhydration is a promising heat mitigation strategy for females undertaking prolonged exercise in the heat, especially during MC Phase 4 and when fluid access is limited.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38198662",
+     "doi": "10.1139/apnm-2023-0384",
+     "title": "The effect of pre-exercise oral hyperhydration on endurance exercise performance, heart rate, and thermoregulation: a meta-analytical review",
+     "first_author": "McCubbin",
+     "year": 2024,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "These results suggest pre-exercise hyperhydration provides a small-to-moderate benefit to endurance performance in TTE and TT, but not TW performance tasks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25683094",
+     "doi": "10.1111/sms.12427",
+     "title": "Effects of oral salt supplementation on physical performance during a half-ironman: A randomized controlled trial",
+     "first_author": "Del Coso",
+     "year": 2016,
+     "journal": "Scand J Med Sci Sports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Total race time was lower in the salt group than in the control group (P = 0.04).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Salt taken during exercise made no difference in a 3-hour bike time trial, an Ironman, or 4-hour runs. A 2026 test of a 1,000 mg sodium drink found no clear change in 15 km time.",
+   "counter_sources": [
+    {
+     "pmid": "23731903",
+     "doi": "10.1186/1550-2783-10-30",
+     "title": "Sodium supplementation has no effect on endurance performance during a cycling time-trial in cool conditions: a randomised cross-over trial",
+     "first_author": "Cosgrove",
+     "year": 2013,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Sodium supplements had no effect on time-trial performance (overall time = 171 min sodium vs. 172 min placebo; p = 0.46).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16505084",
+     "doi": "10.1136/bjsm.2005.022418",
+     "title": "Sodium supplementation is not required to maintain serum sodium concentrations during an Ironman triathlon",
+     "first_author": "Hew-Butler",
+     "year": 2006,
+     "journal": "Br J Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ad libitum sodium supplementation was not necessary to preserve serum sodium concentrations in athletes competing for about 12 hours in an Ironman triathlon.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42931572",
+     "doi": "10.3390/sports14100435",
+     "title": "Effects of a High-Sodium, Carbohydrate-Free Multi-Electrolyte Supplement on 15 km Treadmill Time-Trial Performance in Warm and Humid Conditions: A Randomized, Single-Blind, Placebo-Controlled Crossover Trial",
+     "first_author": "Prins",
+     "year": 2026,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the direct paired comparison of final completion time did not reach statistical significance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12893712",
+     "doi": "10.1136/bjsm.37.4.300",
+     "title": "Effects of different sodium concentrations in replacement fluids during prolonged exercise in women",
+     "first_author": "Twerenbold",
+     "year": 2003,
+     "journal": "Br J Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences were found in performance or haematological variables with the three different fluids.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "15776333",
+     "who": "Coles 2005",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17218894",
+     "who": "Sims 2007 (men)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17463297",
+     "who": "Sims 2007 (women)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23253191",
+     "who": "Hamouti 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25811813",
+     "who": "Morris 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39591960",
+     "who": "Convit 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25683094",
+     "who": "Del Coso 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23731903",
+     "who": "Cosgrove 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "25729305",
+     "who": "Earhart 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "16505084",
+     "who": "Hew-Butler 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "18463891",
+     "who": "Merson 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "24568225",
+     "who": "Peikert 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "12893712",
+     "who": "Twerenbold 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "42931572",
+     "who": "Prins 2026",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-cramps",
+   "claim": "Muscle Cramps",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand from PubMed: 2 small trials by the same team, 10 men each, comparing an electrolyte drink with water. The drink also had some sugar, so they don't test electrolytes alone. They triggered cramps with electricity instead of waiting for real ones.",
+   "participants": 20,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two tiny lab studies aren't enough to say, and they didn't measure cramps during real workouts.",
+   "safety_label": null,
+   "effect_number": "After a sweaty downhill run, it took a stronger electrical signal (3.7 to 5.4 Hz more) to set off a cramp with the electrolyte drink. With water it took a weaker one (4.3 to 5.1 Hz less).",
+   "real_life": "Nobody has shown that a packet a day means fewer cramps in the gym.",
+   "groups": [
+    {
+     "group": "People who cramp in races",
+     "finding": "In 210 Ironman racers, those who cramped had the same blood salts as those who didn't. Racing faster and having cramped before were the real clues."
+    }
+   ],
+   "dose": "An oral rehydration drink, during or after exercise",
+   "duration": "One session",
+   "plain_english": "This is a popular reason to buy electrolytes, and it's barely been tested. In two small lab studies an electrolyte drink made cramps harder to trigger than plain water did. But the drink had sugar too, and in race studies, athletes who cramp have about the same blood salts as those who don't.",
+   "sources": [
+    {
+     "pmid": "30899546",
+     "doi": "10.1136/bmjsem-2018-000478",
+     "title": "Water intake after dehydration makes muscles more susceptible to cramp but electrolytes reverse that effect",
+     "first_author": "Lau",
+     "year": 2019,
+     "journal": "BMJ Open Sport Exerc Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These results suggest that water intake after dehydration makes muscles more susceptible to",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33722257",
+     "doi": "10.1186/s12970-021-00414-8",
+     "title": "Effect of oral rehydration solution versus spring water intake during exercise in the heat on muscle cramp susceptibility of young men",
+     "first_author": "Lau",
+     "year": 2021,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These results suggest that ORS intake during exercise decreased muscle cramp susceptibility.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 review of 9 studies (11,274 people) found no steady link between cramps and blood sodium. People who had cramped before were over 4 times as likely to cramp again.",
+   "counter_sources": [
+    {
+     "pmid": "42693659",
+     "doi": "10.1002/mus.70389",
+     "title": "Risk Factors for Exercise-Associated Muscle Cramps: A Systematic Review With Meta-Analysis",
+     "first_author": "Costa",
+     "year": 2026,
+     "journal": "Muscle Nerve",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The current body of evidence does not support a consistent benefit of electrolyte supplementation for preventing EAMC",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21148567",
+     "doi": "10.1136/bjsm.2010.078535",
+     "title": "Increased running speed and previous cramps rather than dehydration or serum sodium changes predict exercise-associated muscle cramping: a prospective cohort study in 210 Ironman triathletes",
+     "first_author": "Schwellnus",
+     "year": 2011,
+     "journal": "Br J Sports Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences between groups in any pre-race-post-race serum electrolyte concentrations and body weight changes.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "30899546",
+     "who": "Lau 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33722257",
+     "who": "Lau 2021",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand from PubMed: 2 trials that compared electrolytes without sugar against water or placebo capsules and tested thinking.",
+   "participants": 198,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two trials, and they don't agree.",
+   "safety_label": null,
+   "effect_number": "After 2 hours of walking in the heat with a heavy pack, people slowed by 422 ms on a color-word test with electrolytes and 463 ms with water, not a clear difference. With electrolytes plus sugar they slowed by 140 ms.",
+   "real_life": "Don't expect a morning packet to sharpen your focus.",
+   "groups": [],
+   "dose": "300 mg salt capsules, or a sugar-free sports drink to thirst",
+   "duration": "2 to 3 hours in the heat",
+   "plain_english": "Being dehydrated can dull your thinking, but it isn't clear that electrolytes fix it better than water. In one heat study only the drink with sugar helped. In another, salt sped up a couple of reaction tests, but even the color of the water changed the results, which hints at a placebo effect.",
+   "sources": [
+    {
+     "pmid": "34503773",
+     "doi": "10.1016/j.jtherbio.2021.103026",
+     "title": "Carbohydrate ingestion attenuates cognitive dysfunction following long-duration exercise in the heat in humans",
+     "first_author": "Deming",
+     "year": 2021,
+     "journal": "J Therm Biol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "compared to W and E, the impairment in SCWT was significantly attenuated in E+C (P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31450591",
+     "doi": "10.3390/nu11092002",
+     "title": "The Effect of Hypo-Hydration on Mood and Cognition Is Influenced by Electrolyte in a Drink and Its Colour: A Randomised Trial",
+     "first_author": "Cousins",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was, however, also evidence of a placebo response",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "34503773",
+     "who": "Deming 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "31450591",
+     "who": "Cousins 2019",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_basis": "Counted by hand from PubMed: 9 trials that compared sodium or electrolytes with water, a placebo or a low-salt drink and asked how hard exercise felt or how tired people were. 6 found no difference, 2 found it felt easier and 1 was split.",
+   "participants": 258,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "6 of 9 trials found people felt just as tired, and there's no pooled result showing a benefit.",
+   "safety_label": null,
+   "effect_number": "Effort rating in a 15 km run: 8.5 out of 10 with a high-sodium drink and 8.5 without. In one tennis trial, effort was 0.42 points lower with the saltiest drink, too small to feel.",
+   "real_life": "A packet won't fix an afternoon slump or make a workout feel easier.",
+   "groups": [
+    {
+     "group": "Hot, hard endurance work",
+     "finding": "8 trained runners said running in the heat felt easier after a big, very salty drink beforehand."
+    }
+   ],
+   "dose": "About 230 to 3,800 mg of sodium per liter",
+   "duration": "One session",
+   "plain_english": "This is about how tired you feel, not how long you last. In most trials people felt just as tired with electrolytes as with plain water. If you're dehydrated, drinking helps, but water does that too.",
+   "sources": [
+    {
+     "pmid": "42931572",
+     "doi": "10.3390/sports14100435",
+     "title": "Effects of a High-Sodium, Carbohydrate-Free Multi-Electrolyte Supplement on 15 km Treadmill Time-Trial Performance in Warm and Humid Conditions: A Randomized, Single-Blind, Placebo-Controlled Crossover Trial",
+     "first_author": "Prins",
+     "year": 2026,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant between-condition differences were observed in measured hydration-related, cardiovascular, metabolic, or perceptual outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37944507",
+     "doi": "10.1123/ijspp.2023-0295",
+     "title": "Effect of Personalized Sodium Replacement on Fluid and Sodium Balance and Thermophysiological Strain During and After Ultraendurance Running in the Heat",
+     "first_author": "McCubbin",
+     "year": 2024,
+     "journal": "Int J Sports Physiol Perform",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No effect of sodium replacement was observed for heart rate, rectal temperature, thermal comfort, perceived exertion, or physiological strain index.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42601056",
+     "doi": "10.1123/ijsnem.2026-0016",
+     "title": "Comparing the Effects of Water, Sodium-Potassium, and Potassium-Rich Solutions on Fluid Balance and Thermal Strain Following Exercise in the Heat: A Randomized Triple-Blind Crossover Study",
+     "first_author": "Killick",
+     "year": 2026,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant differences were observed between hydration strategies (p ≥ .152) for all measures",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two small trials did find exercise felt a bit easier: runners who drank a very salty drink before exercising in the heat, and tennis players on the strongest of three drinks.",
+   "counter_sources": [
+    {
+     "pmid": "17218894",
+     "doi": "10.1249/01.mss.0000241639.97972.4a",
+     "title": "Sodium loading aids fluid balance and reduces physiological strain of trained men exercising in the heat",
+     "first_author": "Sims",
+     "year": 2007,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "involved less thermoregulatory and perceived strain during exercise and increased exercise capacity in warm conditions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33072795",
+     "doi": "10.3389/fnut.2020.549413",
+     "title": "Sodium Ingestion Improves Groundstroke Performance in Nationally-Ranked Tennis Players: A Randomized, Placebo-Controlled Crossover Trial",
+     "first_author": "Munson",
+     "year": 2020,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This was associated with a reduction in RPE (-0.42; p = 0.029)",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "25729305",
+     "who": "Earhart 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "37944507",
+     "who": "McCubbin 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "42931572",
+     "who": "Prins 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "15776333",
+     "who": "Coles 2005",
+     "result": "none"
+    },
+    {
+     "pmid": "1921673",
+     "who": "Barr 1991",
+     "result": "none"
+    },
+    {
+     "pmid": "42601056",
+     "who": "Killick 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "17218894",
+     "who": "Sims 2007 (men)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33072795",
+     "who": "Munson 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31450591",
+     "who": "Cousins 2019",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "headaches",
+   "claim": "Headaches",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "Targeted PubMed searches (electrolytes or sodium with headache, dehydration, hangover and keto) found no trial comparing an electrolyte drink with water for headaches.",
+   "participants": 0,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found no trial that tested it.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": "If a glass of water helps your headache, thirst may have been the cause. No one has shown that adding salt works better.",
+   "groups": [
+    {
+     "group": "Eating less salt",
+     "finding": "In 390 adults, a low-salt month meant about 31% lower odds of a headache than a high-salt month."
+    }
+   ],
+   "dose": null,
+   "duration": null,
+   "plain_english": "We didn't find a study that tested electrolyte drinks for headaches. If anything, the salt evidence points the other way: in two large diet trials, people who cut back on salt had fewer headaches.",
+   "sources": [],
+   "counter_evidence": "Two diet trials found fewer headaches with less salt: one in 390 adults, and one in 975 people aged 60 to 80 with high blood pressure. Neither tested electrolyte drinks.",
+   "counter_sources": [
+    {
+     "pmid": "25500372",
+     "doi": "10.1136/bmjopen-2014-006671",
+     "title": "Effects of dietary sodium and the DASH diet on the occurrence of headaches: results from randomised multicentre DASH-Sodium clinical trial",
+     "first_author": "Amer",
+     "year": 2014,
+     "journal": "BMJ Open",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was a lower risk of headache on the low, compared with high, sodium level",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27077348",
+     "doi": "10.2105/AJPH.2016.303143",
+     "title": "Lower Sodium Intake and Risk of Headaches: Results From the Trial of Nonpharmacologic Interventions in the Elderly",
+     "first_author": "Chen",
+     "year": 2016,
+     "journal": "Am J Public Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The occurrence of headaches was significantly lower in the Na-reduction intervention group (10.5%) compared with control (14.3%)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 195,
+   "studies_basis": "Graudal 2020 Cochrane review: 195 reports of trials that compared a low-salt diet with a high-salt one. Most changed the salt in people's food, not electrolyte packets, but it's the same sodium. We found no trial of daily packets lasting weeks. The closest is a trial of daily sodium capsules, listed in the sources.",
+   "participants": 11835,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Extra sodium raises blood pressure, and the rise is clearly bigger in people whose pressure is already high.",
+   "safety_label": "Can raise high blood pressure",
+   "effect_number": "Top number, high-salt against low-salt diet: about 1.1 mmHg higher with normal blood pressure (95% CI 0.6 to 1.7) and 5.7 mmHg higher with high blood pressure (4.7 to 6.7). The gap was about 3,200 mg of sodium a day.",
+   "real_life": "With high blood pressure, about 3,200 mg of extra sodium a day (roughly 3 high-sodium packets) raises the top number by about 6 points. One packet a day should raise it less.",
+   "groups": [
+    {
+     "group": "Normal blood pressure",
+     "finding": "About 1 point higher on the top number in white adults, 1.5 in Asian adults (not certain) and 4 in Black adults."
+    },
+    {
+     "group": "High blood pressure",
+     "finding": "About 6 points higher in white adults, 7 in Black adults and 8 in Asian adults."
+    },
+    {
+     "group": "Daily sodium capsules",
+     "finding": "In 36 people with raised blood pressure, 3,000 mg of extra sodium a day for 4 weeks pushed the top number up 7.5 points."
+    },
+    {
+     "group": "A single drink",
+     "finding": "One dose of electrolyte tablets didn't change blood pressure over 4 hours in 18 healthy, active adults."
+    }
+   ],
+   "dose": "About 3,200 mg of extra sodium a day",
+   "duration": null,
+   "plain_english": "If your blood pressure is normal, a packet around a sweaty session is unlikely to matter. If it's high, daily high-sodium packets push it the wrong way. Most people already get plenty of salt from food.",
+   "sources": [
+    {
+     "pmid": "33314019",
+     "doi": "10.1002/14651858.CD004022.pub5",
+     "title": "Effects of low sodium diet versus high sodium diet on blood pressure, renin, aldosterone, catecholamines, cholesterol, and triglyceride",
+     "first_author": "Graudal",
+     "year": 2020,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Hypertension: SBP: MD -5.71 mmHg (95% CI: -6.67 to -4.74), 3998 participants,88 trials",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25673113",
+     "doi": "10.1038/jhh.2015.3",
+     "title": "Effects of sodium and potassium supplementation on blood pressure and arterial stiffness: a fully controlled dietary intervention study",
+     "first_author": "Gijsbers",
+     "year": 2015,
+     "journal": "J Hum Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "During sodium supplementation, office BP was significantly increased by 7.5/3.3 mm Hg",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33586450",
+     "doi": "10.1161/CIRCULATIONAHA.120.050371",
+     "title": "Blood Pressure Effects of Sodium Reduction: Dose-Response Meta-Analysis of Experimental Studies",
+     "first_author": "Filippini",
+     "year": 2021,
+     "journal": "Circulation",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the effect of sodium reduction on level of BP was more pronounced in participants with a higher BP level",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "For a normal gym session: none. Water and regular meals cover it. After a long, hot, sweaty session, look for about 600 to 1,200 mg of sodium per liter (roughly a quart). Drink about 20 to 24 oz for each pound of sweat you lost, spread over a few hours. Many high-sodium packets have about 1,000 mg, so one in a full quart of water is in range.",
+  "timing": "It earns its place when you sweat hard for more than about 90 minutes, train in heat you aren't used to, or have to go again the same day. To find your sweat loss, weigh yourself before and after. During exercise, drink when you're thirsty. If you weigh more afterwards than before, you drank too much.",
+  "with_food": "Not needed. A meal with a glass of water already gives you salt and fluid. The drink helps most when you can't eat for a while.",
+  "sources": [
+   {
+    "pmid": "10410838",
+    "doi": "10.1016/s0278-5919(05)70165-4",
+    "title": "Water and electrolyte requirements for exercise",
+    "first_author": "Latzka",
+    "year": 1999,
+    "journal": "Clin Sports Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Electrolyte supplementation is generally not necessary because dietary intake is adequate to offset electrolytes lost in sweat and urine",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35616504",
+    "doi": "10.1080/17461391.2022.2083526",
+    "title": "Modelling sodium requirements of athletes across a variety of exercise scenarios - Identifying when to test and target, or season to taste",
+    "first_author": "McCubbin",
+    "year": 2023,
+    "journal": "Eur J Sport Sci",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Replacing sodium was unnecessary in all realistic scenarios modelled for a soccer match and elite marathon.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8549573",
+    "doi": "10.1007/BF00240410",
+    "title": "Sodium intake and post-exercise rehydration in man",
+    "first_author": "Maughan",
+    "year": 1995,
+    "journal": "Eur J Appl Physiol Occup Physiol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "on trials C [-2(79) ml] and D [+98(67) ml], subjects were approximately euhydrated",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8897383",
+    "doi": "10.1097/00005768-199610000-00009",
+    "title": "Post-exercise rehydration in man: effects of volume consumed and drink sodium content",
+    "first_author": "Shirreffs",
+    "year": 1996,
+    "journal": "Med Sci Sports Exerc",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "A drink volume greater than sweat loss during exercise must be ingested to restore fluid balance",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17277604",
+    "doi": "10.1249/mss.0b013e31802ca597",
+    "title": "American College of Sports Medicine position stand. Exercise and fluid replacement",
+    "first_author": "Sawka",
+    "year": 2007,
+    "journal": "Med Sci Sports Exerc",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Individual sweat rates can be estimated by measuring body weight before and after exercise.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "High-sodium powders",
+   "what_we_know": "Usually around 1,000 mg of sodium a packet, little or no sugar, plus some potassium and magnesium. The dose makes sense after heavy sweating and is a lot for a desk day. In the one race-style test we found, 10 trained men weren't clearly faster over 15 km.",
+   "sources": [
+    {
+     "pmid": "42931572",
+     "doi": "10.3390/sports14100435",
+     "title": "Effects of a High-Sodium, Carbohydrate-Free Multi-Electrolyte Supplement on 15 km Treadmill Time-Trial Performance in Warm and Humid Conditions: A Randomized, Single-Blind, Placebo-Controlled Crossover Trial",
+     "first_author": "Prins",
+     "year": 2026,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the direct paired comparison of final completion time did not reach statistical significance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Sports drinks",
+   "what_we_know": "About 450 to 500 mg of sodium per liter plus sugar. Good for long, hard exercise, because the sugar is fuel. They often beat water in studies, but that doesn't show the electrolytes did it. For a short workout you're mostly drinking sugar.",
+   "sources": [
+    {
+     "pmid": "38116803",
+     "doi": "10.4085/1062-6050-0682.22",
+     "title": "Oral Rehydration Beverages for Treating Exercise-Associated Dehydration: A Systematic Review, Part I. Carbohydrate-Electrolyte Solutions",
+     "first_author": "Borra",
+     "year": 2025,
+     "journal": "J Athl Train",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "A potential beneficial effect of drinking CE drinks compared with water was observed for many of the reviewed outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10410838",
+     "doi": "10.1016/s0278-5919(05)70165-4",
+     "title": "Water and electrolyte requirements for exercise",
+     "first_author": "Latzka",
+     "year": 1999,
+     "journal": "Clin Sports Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "During exercise lasting less than 90 minutes, water alone is sufficient for fluid replacement.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Salt capsules",
+   "what_we_know": "Handy if you hate salty drinks, but you still have to drink enough water with them. In 16 people, salt mixed into the drink held more fluid than the same salt in tablets (about 39 oz against 31 oz). They made no difference in an Ironman or a 3-hour bike time trial.",
+   "sources": [
+    {
+     "pmid": "26849790",
+     "doi": "10.1519/JSC.0000000000001371",
+     "title": "Comparison of Sodium Chloride Tablets-Induced, Sodium Chloride Solution-Induced, and Glycerol-Induced Hyperhydration on Fluid Balance Responses in Healthy Men",
+     "first_author": "Savoie",
+     "year": 2016,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fluid retention was significantly greater with NaCl-SolIH (1150 ± 287 ml) than NaCl-TabIH (905 ± 340 ml)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23731903",
+     "doi": "10.1186/1550-2783-10-30",
+     "title": "Sodium supplementation has no effect on endurance performance during a cycling time-trial in cool conditions: a randomised cross-over trial",
+     "first_author": "Cosgrove",
+     "year": 2013,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Sodium supplements therefore do not improving performance during exercise of approximately 3 h duration in cool conditions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16505084",
+     "doi": "10.1136/bjsm.2005.022418",
+     "title": "Sodium supplementation is not required to maintain serum sodium concentrations during an Ironman triathlon",
+     "first_author": "Hew-Butler",
+     "year": 2006,
+     "journal": "Br J Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences between the sodium, placebo, and no supplementation groups",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Oral rehydration solution",
+   "what_we_know": "Made for diarrhea and vomiting: more salt and less sugar than a sports drink. At rest, people held on to about 50% more of it than water over 2 hours, about the same as milk. It tastes saltier, and people in one exercise study liked it less than a sports drink.",
+   "sources": [
+    {
+     "pmid": "26702122",
+     "doi": "10.3945/ajcn.115.114769",
+     "title": "A randomized trial to assess the potential of different beverages to affect hydration status: development of a beverage hydration index",
+     "first_author": "Maughan",
+     "year": 2016,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean BHI at 2 h was 1.54 ± 0.74 for the ORS, 1.50 ± 0.58 for full-fat milk, and 1.58 ± 0.60 for skimmed milk.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34684314",
+     "doi": "10.3390/nu13103313",
+     "title": "Sensory Perception of an Oral Rehydration Solution during Exercise in the Heat",
+     "first_author": "Kitson",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "overall liking was higher for the TS and PL compared to the ORS (p < 0.05)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Coconut water",
+   "what_we_know": "High in potassium but low in sodium, the main thing you lose in sweat. Three trials found it rehydrates about as well as water, and a newer small one found the same for overall fluid status. Fine if you like it. Some people get an upset stomach, and large amounts are risky with weak kidneys.",
+   "sources": [
+    {
+     "pmid": "38116818",
+     "doi": "10.4085/1062-6050-0686.22",
+     "title": "Oral Rehydration Beverages for Treating Exercise-Associated Dehydration: A Systematic Review, Part II. The Effectiveness of Alternatives to Carbohydrate-Electrolyte Drinks",
+     "first_author": "De Brier",
+     "year": 2025,
+     "journal": "J Athl Train",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Authors of 3 trials showed no differences at multiple times for outcomes related to volume/hydration status after rehydration with fresh coconut water compared with water.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30002937",
+     "doi": "10.1155/2018/6360381",
+     "title": "Acute Ascending Flaccid Paralysis Secondary to Multiple Trigger Factor Induced Hyperkalemia",
+     "first_author": "Hemachandra",
+     "year": 2018,
+     "journal": "Case Rep Neurol Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Coconut water, when consumed in excess, has been reported to cause severe hyperkalemia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41359932",
+     "doi": "10.1519/JSC.0000000000005322",
+     "title": "Rehydration After Exercise-Induced Fluid Losses: Comparing Flavored Water, Coconut Water, and Carbohydrate-Electrolyte Sports Beverage",
+     "first_author": "Bell",
+     "year": 2026,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "fluid status post rehydration was statistically insignificant between all beverages",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22257640",
+     "doi": "10.1186/1550-2783-9-1",
+     "title": "Comparison of coconut water and a carbohydrate-electrolyte sport drink on measures of hydration and physical performance in exercise-trained men",
+     "first_author": "Kalman",
+     "year": 2012,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Little difference is noted between the four tested conditions with regard to markers of hydration or exercise performance in a sample of young, healthy men.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "US guidelines suggest healthy adults stay under 2,300 mg of sodium a day, counting food. The average American already gets about 3,400 mg, and one high-sodium packet can add about 1,000 mg. If you sweat heavily for hours you can need more that day, but that isn't a reason to have packets on rest days.",
+  "side_effects": "The most dangerous mistake is drinking too much, even with electrolytes in it. That can drop your blood sodium to a dangerous level, mostly in long, slow events. Get emergency help for confusion, repeated vomiting, a seizure or collapse during or after exercise. Salty drinks can also make you thirstier. Four marathon runners who got kidney failure had all taken the same anti-cramp electrolyte product along with painkillers, but nobody knows if the product played a part.",
+  "interactions": "Watch the potassium if you take blood pressure or heart pills that raise it, like lisinopril, losartan or spironolactone. A 78-year-old man on two of them, whose kidneys were also failing, was temporarily paralyzed after a week of drinking lots of coconut water. Extra sodium can also work against blood pressure medicine. If you take lithium, don't suddenly change how much salt you have, because it can change your lithium level.",
+  "talk_to_clinician_first": "Anyone with high blood pressure, heart failure or kidney disease, on a low-salt diet, or taking the medicines above. If you're pregnant, ask before using high-sodium packets every day, because we found no good research on that. In a tested sport, plain electrolytes aren't the worry, but any supplement can be contaminated, so pick a batch-tested one.",
+  "sources": [
+   {
+    "pmid": "34092814",
+    "doi": "10.1097/nt.0000000000000375",
+    "title": "Moving the Needle on Hypertension: What Knowledge Is Needed?",
+    "first_author": "Frame",
+    "year": 2019,
+    "journal": "Nutr Today",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The average US daily sodium intake of 3400 mg/d",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32097926",
+    "doi": "10.1159/000493247",
+    "title": "Exercise-Associated Hyponatremia",
+    "first_author": "Hew-Butler",
+    "year": 2019,
+    "journal": "Front Horm Res",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Drinking according to the dictates of thirst is the most individualized strategy to prevent life-threatening dysnatremia during exercise, regardless of sport.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41280657",
+    "doi": "10.2147/OAJSM.S556848",
+    "title": "Exercise-Associated Hyponatremia: Serum Sodium, Symptomatology, Severity, and Sport Specificity",
+    "first_author": "Armstrong",
+    "year": 2025,
+    "journal": "Open Access J Sports Med",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "altered mental status, vomiting, seizure, agitation/restlessness, collapse, and loss of consciousness",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12893712",
+    "doi": "10.1136/bjsm.37.4.300",
+    "title": "Effects of different sodium concentrations in replacement fluids during prolonged exercise in women",
+    "first_author": "Twerenbold",
+    "year": 2003,
+    "journal": "Br J Sports Med",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Exercise induced hyponatraemia in women is likely to develop from fluid overload during prolonged exercise.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22273028",
+    "doi": null,
+    "title": "Acute renal failure in four Comrades Marathon runners ingesting the same electrolyte supplement: coincidence or causation?",
+    "first_author": "Boulter",
+    "year": 2011,
+    "journal": "S Afr Med J",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "All had ingested an analgesic during the run (3 ingested a non-steroidal anti-inflammatory drug) and the same readily available anti-cramp electrolyte supplement.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30002937",
+    "doi": "10.1155/2018/6360381",
+    "title": "Acute Ascending Flaccid Paralysis Secondary to Multiple Trigger Factor Induced Hyperkalemia",
+    "first_author": "Hemachandra",
+    "year": 2018,
+    "journal": "Case Rep Neurol Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "He was on Losartan and Spironolactone for ischemic heart disease. Dietary history revealed excessive intake of king coconut water (Cocos nucifera) over past one week.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41611896",
+    "doi": "10.1038/s41581-026-01053-5",
+    "title": "Potassium and the kidney",
+    "first_author": "Hoorn",
+    "year": 2026,
+    "journal": "Nat Rev Nephrol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "medications that increase the risk of hyperkalaemia, such as renin-angiotensin-aldosterone inhibitors",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27924248",
+    "doi": "10.7759/cureus.859",
+    "title": "Hyperkalemia from Dietary Supplements",
+    "first_author": "Batra",
+    "year": 2016,
+    "journal": "Cureus",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Salt substitutes and dietary supplements are uncommon causes of hyperkalemia, but we propose that they are under-recognized and underdiagnosed causes in patients with chronic kidney disease.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37197970",
+    "doi": "10.5692/clinicalneurol.cn-001835",
+    "title": "[A case of lithium intoxication with reversible parkinsonism]",
+    "first_author": "Ota",
+    "year": 2023,
+    "journal": "Rinsho Shinkeigaku",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "salt reduction at the start of the inpatient diet may be a trigger for intoxication",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10796269",
+    "doi": "10.1002/14651858.CD001687",
+    "title": "Reduced salt intake compared to normal dietary salt, or high intake, in pregnancy",
+    "first_author": "Duley",
+    "year": 2000,
+    "journal": "Cochrane Database Syst Rev",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "these trials are insufficient to provide reliable information about the effects of advice on salt restriction during normal pregnancy",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42639281",
+    "doi": "10.1155/tsm2/5919439",
+    "title": "Reducing the Risk of Unintentional Doping From Supplements: A Practical Guide for Athletes and Support Teams",
+    "first_author": "Mancin",
+    "year": 2026,
+    "journal": "Transl Sports Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Contamination risk is also heterogeneous and is highest for multi-ingredient products, preworkout supplements, weight-loss products",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Everyone needs electrolytes every day",
+   "reality": "You do need sodium and potassium, but food already covers them for most people. The average American gets about 3,400 mg of sodium a day, well over the suggested 2,300. One modeling study found that even soccer players and elite marathon runners didn't need to replace sodium during the event.",
+   "sources": [
+    {
+     "pmid": "34092814",
+     "doi": "10.1097/nt.0000000000000375",
+     "title": "Moving the Needle on Hypertension: What Knowledge Is Needed?",
+     "first_author": "Frame",
+     "year": 2019,
+     "journal": "Nutr Today",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The average US daily sodium intake of 3400 mg/d",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35616504",
+     "doi": "10.1080/17461391.2022.2083526",
+     "title": "Modelling sodium requirements of athletes across a variety of exercise scenarios - Identifying when to test and target, or season to taste",
+     "first_author": "McCubbin",
+     "year": 2023,
+     "journal": "Eur J Sport Sci",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Replacing sodium was unnecessary in all realistic scenarios modelled for a soccer match and elite marathon.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "A cramp means you need electrolytes",
+   "reality": "Usually not. Among 10,533 medical records from the Ironman World Championship, athletes with cramps had about the same blood sodium and potassium as those without. Racing faster and having cramped before were better clues. Dehydration was linked to cramps in those records, so drinking enough still matters.",
+   "sources": [
+    {
+     "pmid": "39405382",
+     "doi": "10.1097/JSM.0000000000001276",
+     "title": "Exercise-Associated Muscle Cramps in Ironman-Distance Triathletes Over 3 Decades",
+     "first_author": "Nilssen",
+     "year": 2026,
+     "journal": "Clin J Sport Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "did not differ in serum sodium and serum potassium compared with those without EAMC",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21148567",
+     "doi": "10.1136/bjsm.2010.078535",
+     "title": "Increased running speed and previous cramps rather than dehydration or serum sodium changes predict exercise-associated muscle cramping: a prospective cohort study in 210 Ironman triathletes",
+     "first_author": "Schwellnus",
+     "year": 2011,
+     "journal": "Br J Sports Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "a history of cramping (in the last 10 races) as the only two independent risk factors for EAMC",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "With electrolytes, you can't drink too much",
+   "reality": "You can, and people have died from drinking too much water. Salt in the drink slows the drop in blood sodium but doesn't stop it. In 4-hour runs, 6 of 13 women drinking a liter an hour still ended with low blood sodium on the saltier drink. Drink to thirst.",
+   "sources": [
+    {
+     "pmid": "12893712",
+     "doi": "10.1136/bjsm.37.4.300",
+     "title": "Effects of different sodium concentrations in replacement fluids during prolonged exercise in women",
+     "first_author": "Twerenbold",
+     "year": 2003,
+     "journal": "Br J Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mild hyponatraemia ([Na(+)](plasma) = 130-135 mmol/l) was observed in only six women (46%) in trial H compared with nine (69%) in trial L, and 12 (92%) in trial W.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34887267",
+     "doi": "10.1136/bmjopen-2020-046539",
+     "title": "Clinical characteristics and outcomes of hyponatraemia associated with oral water intake in adults: a systematic review",
+     "first_author": "Rangan",
+     "year": 2021,
+     "journal": "BMJ Open",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Water intoxication is associated with significant morbidity and mortality",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "They cure hangovers",
+   "reality": "Don't count on it. A hangover isn't just dehydration, and drinking water doesn't do much for one. A small 2026 trial gave drinkers electrolytes plus over-the-counter medicine, and their hangovers were about as bad as those of drinkers who took nothing.",
+   "sources": [
+    {
+     "pmid": "39069212",
+     "doi": "10.1016/j.alcohol.2024.07.006",
+     "title": "Alcohol hangover versus dehydration revisited: The effect of drinking water to prevent or alleviate the alcohol hangover",
+     "first_author": "Mackus",
+     "year": 2024,
+     "journal": "Alcohol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "water consumption was not effective to alleviate the alcohol hangover",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43164255",
+     "doi": "10.61409/V20261",
+     "title": "[Christmas article: Pharmacological over-the-counter treatment for hangovers in a pragmatic, open-label, parallel-group trial]",
+     "first_author": "Bentin",
+     "year": 2026,
+     "journal": "Ugeskr Laeger",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No effect of the investigated over-the-counter pharmacological treatment regimen on hangover severity was demonstrated.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "The more sodium, the better you hydrate",
+   "reality": "Only up to a point. Extra salt helps most when you've lost a lot of sweat. In people who hadn't been exercising, a double dose of electrolyte tablets worked no better than a single one.",
+   "sources": [
+    {
+     "pmid": "33023276",
+     "doi": "10.3390/nu12103030",
+     "title": "Impact of Nuun Electrolyte Tablets on Fluid Balance in Active Men and Women",
+     "first_author": "Pence",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results were similar for both concentrations, suggesting that additional electrolytes are not necessary when in a rested state.",
+     "funding_or_coi": "Paid for by the company that makes the tablets tested."
+    }
+   ]
+  },
+  {
+   "claim": "Sports drink studies prove electrolytes work",
+   "reality": "Those drinks have sugar too, and sugar is fuel. In a 2-hour hot walk, a sugar-free electrolyte drink protected thinking speed no better than water, while the version with sugar did. To judge electrolytes, you need studies where salt is the only thing that changes.",
+   "sources": [
+    {
+     "pmid": "34503773",
+     "doi": "10.1016/j.jtherbio.2021.103026",
+     "title": "Carbohydrate ingestion attenuates cognitive dysfunction following long-duration exercise in the heat in humans",
+     "first_author": "Deming",
+     "year": 2021,
+     "journal": "J Therm Biol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "compared to W and E, the impairment in SCWT was significantly attenuated in E+C (P < 0.05)",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Low Blood Sodium",
+   "why": "The most serious risk around these drinks. Three field studies found salt supplements didn't prevent it in long races, and small lab trials found salty drinks slow the drop when people overdrink. It would be a safety row. For now it's covered in the safety and myth sections."
+  }
+ ],
+ "unsure": [
+  "Hydration has no line in the RUBRIC cut-off table. We called it moderate because high-sodium drinks held 17.5% to 31.4% more fluid than water, but that pool includes drinks with sugar.",
+  "Most trials had 6 to 14 people, and the hand counts depend on abstracts for most of them.",
+  "Participant totals for Hydration and Endurance leave out Morris 2015, whose abstract doesn't give its size.",
+  "Both cramp trials used a rehydration drink with 18 g of sugar per liter, so they don't isolate electrolytes. They are counted because that drink is one of the forms on this page. The grade is D either way.",
+  "The blood pressure row rests mostly on diet trials, plus one 4-week trial of sodium capsules. We found no trial of daily packets lasting weeks.",
+  "We found no trial of electrolytes for lifting performance.",
+  "Scite check pending: its daily limit was used up on 2026-12-23. DOIs were checked with OpenAlex instead."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "sodium or electrolyte drinks and rehydration or fluid balance (trials, reviews and meta-analyses)",
+   "results": "30 trials without a sugar difference counted by hand; 2 reviews used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "sodium supplementation or hyperhydration and endurance performance",
+   "results": "14 trials counted by hand; 1 meta-analysis used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "exercise-associated muscle cramps and electrolytes, sodium or oral rehydration",
+   "results": "2 trials, 1 meta-analysis and 2 large race studies used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "electrolyte or sodium and cognition, mood, fatigue or perceived exertion",
+   "results": "2 cognition trials and 9 fatigue trials counted"
+  },
+  {
+   "tool": "PubMed",
+   "query": "electrolyte or sodium and headache; dehydration and headache trial; electrolyte and hangover; keto, salt and headache",
+   "results": "No trial of an electrolyte drink against water for headache; 2 diet trials and 3 hangover papers read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "sodium intake and blood pressure, Cochrane and dose-response",
+   "results": "2 meta-analyses used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "exercise-associated hyponatremia; high potassium with coconut water, supplements or blood pressure pills; lithium and salt; salt in pregnancy",
+   "results": "Safety sources and case reports"
+  },
+  {
+   "tool": "PubMed",
+   "query": "sodium or electrolyte and resistance exercise, strength or repetitions",
+   "results": "23 titles read, no trial of electrolytes alone for lifting"
+  },
+  {
+   "tool": "Consensus",
+   "query": "electrolyte supplementation without carbohydrate, hydration and performance",
+   "results": "1 search used, as a cross-check"
+  }
+ ]
+}
