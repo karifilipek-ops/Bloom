@@ -51,7 +51,7 @@
           <div class="unit-row solo"><span class="label" id="units-l">Units</span><div class="seg seg-tab" data-name="units" data-remember role="group" aria-labelledby="units-l"><button data-value="imperial" aria-pressed="true">lb / in</button><button data-value="metric">kg / cm</button></div></div>
         </div>
         <div class="field">
-          <span class="label">Sex</span>
+          <span class="label">Gender</span>
           <div class="seg" data-name="sex">
             <button data-value="m" aria-pressed="true">Male</button>
             <button data-value="f">Female</button>
@@ -83,8 +83,8 @@
         </div>
         <div class="field full">
           <label for="bf">Current body fat: <span class="val"><span id="bf-out">20</span>%</span></label>
-          <input type="range" id="bf" min="5" max="60" step="1" value="20">
-          <div class="range-ends"><span>5%</span><span>60%</span></div>
+          <input type="range" id="bf" min="4" max="60" step="1" value="20">
+          <div class="range-ends"><span>4%</span><span>60%</span></div>
           <details class="bf-guide">
             <summary>Not sure? See examples</summary>
             <p class="hint">Tap the one that looks most like you. Close enough is fine.</p>
@@ -103,13 +103,13 @@
           <div class="hint">The body fat you'd want to carry at your best. 10% is a lean, sustainable target for most men; around 20% for most women.</div>
         </div>
         <div class="field">
-          <label for="years">Years of proper training</label>
-          <select id="years">
-            <option value="0">Under 1 year</option>
-            <option value="1">1–2 years</option>
-            <option value="2">2–3 years</option>
-            <option value="3">3+ years</option>
-          </select>
+          <span class="label" id="years-l">Years of proper training</span>
+          <div class="seg" id="years" data-name="years" data-unset role="group" aria-labelledby="years-l">
+            <button data-value="0" aria-label="Under 1 year">Under 1</button>
+            <button data-value="1" aria-label="1 to 2 years">1–2</button>
+            <button data-value="2" aria-label="2 to 3 years">2–3</button>
+            <button data-value="3" aria-label="3 or more years">3+</button>
+          </div>
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
@@ -118,7 +118,7 @@
       <div class="results calc-sec" id="results" hidden aria-live="polite">
         <h2>Your results</h2>
         <div class="big main">
-          <div class="k">% of potential reached</div>
+          <div class="k">% of your absolute max</div>
           <div class="v"><span id="r-pct"></span><small>%</small></div>
           <div class="s" id="r-left"></div>
         </div>
@@ -133,6 +133,8 @@
         </div>
 
         <p class="note" id="r-extra" data-still hidden></p>
+
+        <p class="note" id="r-check" data-still hidden>That's a lot of lean weight for someone new to lifting. If your body fat is higher than you picked, you have more room to grow than this shows.</p>
 
         <h2>Your steroid-free potential</h2>
         <div class="tbl-wrap">
@@ -157,7 +159,7 @@
             <p><strong>Extra body fat:</strong> a heavier body also carries more lean tissue that training didn't build. Above 20% body fat for men, or 30% for women, about a quarter of the extra weight is counted as that instead of as muscle. It's a rough average, and people vary.</p>
           </div>
         </details>
-        <a class="next-card" href="/calorie-calculator-tdee/">
+        <a class="next-card" href="/calorie-calculator-tdee/" data-carry>
           <div class="next-k">Next up:</div>
           <span class="btn next-btn">Get my calories &#9656;</span>
         </a>
@@ -170,7 +172,7 @@
       <details>
         <summary>How much muscle can you gain naturally?</summary>
         <div class="body">
-          <p class="tldr"><span class="tldr-k">Short answer</span>Common estimates put it at roughly 40–50 lbs of muscle over a lifetime of training for men, and about half that for women.</p>
+          <p class="tldr"><span class="tldr-k">Short answer</span>Common estimates put it at roughly 40–50 lb of muscle over a lifetime of training for men, and about half that for women.</p>
           <p>How much depends a lot on your frame. Bigger bone structure can carry more muscle, which is why my calculator uses your height, wrist and ankle size to estimate your personal ceiling.</p>
           <p>Most of it comes in the first few years of proper training. After about 4–5 years, gains get small.</p>
         </div>
@@ -178,16 +180,16 @@
       <details>
         <summary>How much muscle can you gain in a year?</summary>
         <div class="body">
-          <p class="tldr"><span class="tldr-k">Short answer</span>A beginner man can gain about 20–25 lbs of muscle in year one with proper training. Women about half that.</p>
-          <p>Using Lyle McDonald's estimates for men: about 20–25 lbs in year 1, 10–12 lbs in year 2, 5–6 lbs in year 3, then 2–3 lbs a year after that. Women gain at roughly half those rates.</p>
+          <p class="tldr"><span class="tldr-k">Short answer</span>A beginner man can gain about 20–25 lb of muscle in year one with proper training. Women about half that.</p>
+          <p>Using Lyle McDonald's estimates for men: about 20–25 lb in year 1, 10–12 lb in year 2, 5–6 lb in year 3, then 2–3 lb a year after that. Women gain at roughly half those rates.</p>
           <p>“Proper training” is doing a lot of work here: progressive lifting, enough protein, enough calories and enough sleep. Years of spinning your wheels don't count.</p>
         </div>
       </details>
       <details>
         <summary>How much muscle can a woman gain?</summary>
         <div class="body">
-          <p class="tldr"><span class="tldr-k">Short answer</span>In her first year of proper training, a woman can gain about 10–12 lbs of muscle, roughly 1 lb a month.</p>
-          <p>After that it slows: about 5–6 lbs in year 2 and less after that. Women build muscle at roughly half the rate of men, mostly because of lower testosterone.</p>
+          <p class="tldr"><span class="tldr-k">Short answer</span>In her first year of proper training, a woman can gain about 10–12 lb of muscle, roughly 1 lb a month.</p>
+          <p>After that it slows: about 5–6 lb in year 2 and less after that. Women build muscle at roughly half the rate of men, mostly because of lower testosterone.</p>
           <p>Pick female in my calculator to see your own potential and year-by-year timeline.</p>
         </div>
       </details>
@@ -223,6 +225,7 @@
         var t = document.getElementById("tbf"); if (t.value === "10" || t.value === "20") t.value = v === "f" ? 20 : 10;
       });
       var form = document.getElementById("form");
+      var years = B.seg("years", function () { if (document.getElementById("years").closest(".field").classList.contains("field-invalid")) B.error(form, ""); });
 
       // Casey Butt measurements: [label, wrist coef, ankle coef, height coef] (inches)
       var TAPE = [["Chest", 1.6817, 1.3759, 0.3314], ["Biceps", 1.2033, 0, 0.1233], ["Forearms", 0.9626, 0, 0.0989],
@@ -245,13 +248,18 @@
         // Name the box that's empty; then catch typos, such as centimeters typed while the page is in inches.
         var wrong = missing || (!metric && B.num("height-in") >= 12 ? "height-in" : hIn < 48 || hIn > 90 ? (metric ? "height-cm" : "height-ft")
           : lb < 66 || lb > 661.5 ? "weight" : wIn < 4.5 || wIn > 11 ? "wrist" : aIn < 6 || aIn > 15 ? "ankle" : "");
+        var thin = !wrong && lb * (1 - bodyFat.value() / 100) / B.LB_PER_KG / Math.pow(hIn * 0.0254, 2) < 11;      // less lean weight than a body can live on: a typo or a slip of the slider
+        var least = s === "f" ? 8 : 3, low = s === "f" && bodyFat.value() < least;
         var EMPTY = { "height-in": "Please add the inches to your height (0 if there are none).", "height-ft": "Please enter your height.", "height-cm": "Please enter your height.", weight: "Please enter your weight.", wrist: "Please measure and enter your wrist.", ankle: "Please measure and enter your ankle." };
         var LIMITS = {
           "height-ft": "height: it should be between 4 and 7.5 feet.", "height-cm": "height: it should be between 122 and 228 cm.", "height-in": "height: inches go from 0 to 11.",
           weight: "weight: it should be between " + (metric ? "30 and 300 kg." : "66 and 660 lb."),
           wrist: "wrist: it should be between " + (metric ? "11.5 and 27.5 cm." : "4.5 and 11 inches."), ankle: "ankle: it should be between " + (metric ? "15.5 and 38 cm." : "6 and 15 inches.") };
         if (!B.error(form, missing ? EMPTY[missing] : wrong ? "Please check your " + LIMITS[wrong] :
-            !(tbf >= 3 && tbf <= 40) ? "Enter a target body fat between 3% and 40%." : "", wrong || "tbf")) return;
+            thin ? "Please check your weight and body fat: together they leave too little lean weight." :
+            low ? "Please check your body fat: under 8% isn't realistic for women." :
+            !(tbf >= least && tbf <= 40) ? "Please enter a target body fat between " + least + "% and 40%." : !years() ? "Please pick how long you've been training." : "",
+            wrong || (thin ? "weight" : low ? "bf" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
 
         var maxLbm = Math.pow(hIn, 1.5) * (Math.sqrt(wIn) / 22.667 + Math.sqrt(aIn) / 17.0104) * (1 + tbf / 224) * (s === "f" ? WOMEN : 1);
         var realLbm = maxLbm * 0.95;
@@ -266,7 +274,8 @@
         var wu = metric ? " kg" : " lb", lu = metric ? " cm" : " in";
         var f1 = function (x) { return B.fmt(x, 1); };
 
-        document.getElementById("r-pct").textContent = Math.min(100, Math.round(pct));
+        var yrs = parseInt(years(), 10), scale = s === "f" ? 0.5 : 1;
+        document.getElementById("r-pct").textContent = pct > 100.5 ? "100+" : nowLbm < maxLbm ? Math.min(99, Math.round(pct)) : 100;
         document.getElementById("r-left").textContent = left > 0.5
           ? "You could still build about " + f1(W(left)) + wu + " of muscle (" + f1(W(maxLbm - nowLbm)) + wu + " to your absolute max)."
           : left > -0.5 ? "You're right at your realistic limit. " + f1(W(maxLbm - nowLbm)) + wu + " more would be the absolute max."
@@ -284,10 +293,11 @@
         var spot = at(nowLbm), pin = document.getElementById("g-pin");
         pin.style.left = spot + "%"; pin.style.setProperty("--in", (spot < 30 ? (30 - spot) / 30 : spot > 70 ? (70 - spot) / 30 : 0) * 42 + "%");
         document.getElementById("g-tick").textContent = "Realistic limit: " + f1(W(realLbm)) + wu + " lean";
-        document.getElementById("g-pin-t").textContent = f1(W(nowLbm)) + wu + " lean";
+        document.getElementById("g-pin-t").textContent = f1(W(nowLbm)) + wu + (extra >= 0.5 ? " lean*" : " lean");
 
+        document.getElementById("r-check").hidden = !(yrs === 0 && pct >= 82 && nowLbm <= maxLbm * 1.05);
         var extraP = document.getElementById("r-extra"); extraP.hidden = !(extra >= 0.5);
-        extraP.textContent = extraP.hidden ? "" : "About " + f1(W(extra)) + wu + " of your lean weight comes with carrying extra body fat, so it isn't counted as muscle you've built.";
+        extraP.textContent = extraP.hidden ? "" : "*You carry about " + f1(W(nowLbm + extra)) + wu + " of lean weight. About " + f1(W(extra)) + wu + " of it comes with extra body fat, so it isn't counted as muscle you've built.";
 
         var row = function (k, r, m, u) { return "<tr><td>" + k + "</td><td>" + f1(r) + u + "</td><td>" + f1(m) + u + "</td></tr>"; };
         var rows = row("Total weight", W(realLbm / (1 - tbf / 100)), W(maxLbm / (1 - tbf / 100)), wu) +
@@ -300,21 +310,23 @@
         document.getElementById("r-table").innerHTML = rows;
 
         // timeline: next 5 years, capped at the realistic limit
-        var yrs = parseInt(document.getElementById("years").value, 10), scale = s === "f" ? 0.5 : 1;
         // Counted in tenths of the unit on screen, so the rows, the total and what's left always add up
         var ten = function (lbs) { return Math.round(W(lbs) * 10); };
         var remaining = left > 0.5 ? ten(left) : 0, total = 0, bars = "", biggest = ten(RATE[0] * scale);
+        var gains = [];
         for (var y = 0; y < 5 && remaining > 0; y++) {      // nothing left to plan: no "+0.0" year, just the note
-          var g = ten(RATE[Math.min(3, yrs + y)] * scale);
-          if (remaining - g < 5) g = remaining;             // the last crumbs don't get a year of their own
-          remaining -= g; total += g;
-          bars += '<div class="tl-row"><span class="tl-y">' + (y ? "Year " + (y + 1) : "Next year") + '</span><span class="tl-bar"><i style="width:' + Math.min(100, g / biggest * 100) + '%"></i></span><span class="tl-v">+' + f1(g / 10) + wu + "</span></div>";
+          var g = Math.min(remaining, ten(RATE[Math.min(3, yrs + y)] * scale)), crumbs = remaining - g < ten(1) ? remaining - g : 0;
+          gains.push(g); gains[0] += crumbs;                // the last pound goes with the first year: no year of its own, and none bigger than the one before
+          remaining -= g + crumbs; total += g + crumbs;
         }
+        gains.forEach(function (g, i) {
+          bars += '<div class="tl-row"><span class="tl-y">' + (i ? "Year " + (i + 1) : "Next year") + '</span><span class="tl-bar"><i style="width:' + Math.min(100, g / biggest * 100) + '%"></i></span><span class="tl-v">+' + f1(g / 10) + wu + "</span></div>";
+        });
         if (!remaining && left > 0.5) bars += '<div class="tl-done">Realistic potential reached</div>';
         document.getElementById("r-timeline").innerHTML = bars;
         document.getElementById("r-timeline-note").textContent = left > 0.5
-          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that.")
-          : "Gains from here come slowly: think fine-tuning, not big jumps.";
+          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that" + (remaining > ten(RATE[3] * scale) ? ", at about " + f1(ten(RATE[3] * scale) / 10) + wu + " a year." : "."))
+          : nowLbm > maxLbm * 1.05 ? "There's nothing to plan until those numbers are right." : "Gains from here come slowly: think fine-tuning, not big jumps.";
 
         B.show(document.getElementById("results"));
       });

@@ -774,6 +774,8 @@ body.clean .form-error.at-button::before {
   display: grid; place-items: center; font-family: var(--pixel); font-size: 17px; line-height: 1; color: #fff; background: var(--err);
 }
 body.clean .form-error.at-button[hidden] { display: none; }
+.form-error .err-go { font: inherit; color: inherit; background: none; border: 0; padding: 12px 0; margin: -12px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+.form-error .err-go:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; border-radius: 8px; }
 body.clean .field-invalid input { border: 2px solid var(--err); background: #fff8f9; }
 body.clean .field-invalid > label, body.clean .field-invalid > .label { color: var(--err); }
 
