@@ -1,99 +1,286 @@
 {
- "slug": "green-tea-extract",
- "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
- "blind_grades": [
-  {
-   "claim": "Body Weight",
-   "ours": null,
-   "mine": "D",
-   "my_effect": "trivial",
-   "my_studies": "40+ (extract-only review pools 59 trials for all outcomes; exact weight count not in its abstract)",
-   "why_if_different": ""
-  },
-  {
-   "claim": "Body Fat",
-   "ours": null,
-   "mine": "D",
-   "my_effect": "trivial",
-   "my_studies": "about 20 to 30; exact count not visible in the open sources",
-   "why_if_different": ""
-  },
-  {
-   "claim": "Metabolic Rate",
-   "ours": null,
-   "mine": "D",
-   "my_effect": "trivial",
-   "my_studies": "8",
-   "why_if_different": ""
-  },
-  {
-   "claim": "LDL Cholesterol",
-   "ours": null,
-   "mine": "B",
-   "my_effect": "small",
-   "my_studies": "21 capsule comparisons (29 in all forms)",
-   "why_if_different": ""
-  },
-  {
-   "claim": "Blood Pressure",
-   "ours": null,
-   "mine": "D",
-   "my_effect": "trivial",
-   "my_studies": "17 capsule comparisons (36 trials in all forms)",
-   "why_if_different": ""
-  },
-  {
-   "claim": "Blood Glucose",
-   "ours": null,
-   "mine": "D",
-   "my_effect": "trivial",
-   "my_studies": "20 capsule comparisons (27 trials in all forms)",
-   "why_if_different": ""
-  },
-  {
-   "claim": "Endurance",
-   "ours": null,
-   "mine": "D",
-   "my_effect": "none",
-   "my_studies": "7",
-   "why_if_different": ""
-  },
-  {
-   "claim": "Muscle Soreness",
-   "ours": null,
-   "mine": "D",
-   "my_effect": "too_little_research",
-   "my_studies": "3",
-   "why_if_different": ""
-  },
-  {
-   "claim": "Cognition",
-   "ours": null,
-   "mine": "C",
-   "my_effect": "mixed",
-   "my_studies": "5",
-   "why_if_different": ""
-  },
-  {
-   "claim": "Inflammation",
-   "ours": null,
-   "mine": "D",
-   "my_effect": "none",
-   "my_studies": "19 (CRP)",
-   "why_if_different": ""
-  },
-  {
-   "claim": "Liver Injury (safety)",
-   "ours": null,
-   "mine": "Caution",
-   "my_effect": "harm signal at 800 mg EGCG a day and up; rare unpredictable injury at usual doses",
-   "my_studies": "34 (Isomura 2016 review of randomized trials)",
-   "why_if_different": ""
+  "slug": "green-tea-extract",
+  "reviewed": "2026-12-23",
+  "visitor_conclusion": "Don't buy it for fat loss: the average loss is about a pound and a half, the extra calorie burn is really the caffeine, and concentrated extract can hurt your liver at high doses. Drinking green tea is fine.",
+  "right_conclusion": true,
+  "blind_grades": [
+    {
+      "claim": "Body Weight",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "trivial",
+      "my_studies": "40+ (extract-only review pools 59 trials for all outcomes; exact weight count not in its abstract)",
+      "why_if_different": "Same letter and same effect. Their count is a hand count of 21 capsule, powder or chew trials; mine was the 40-plus trials behind the extract-only review (Asbaghi 2024, 59 trials for all outcomes, no per-outcome count in its abstract). Their 21 is a defensible floor but studies_min is not set, and their own basis says more exist."
+    },
+    {
+      "claim": "Body Fat",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "trivial",
+      "my_studies": "about 20 to 30; exact count not visible in the open sources",
+      "why_if_different": "Same letter, same effect. Their 15 is a hand count; I could not get a per-outcome count from Asbaghi 2024 either, so I accept 15 as a floor. Note Asbaghi found no pooled effect on fat mass, which they do quote."
+    },
+    {
+      "claim": "Metabolic Rate",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "trivial",
+      "my_studies": "8",
+      "why_if_different": "Same letter and effect, and we reached it the same way: Hursel 2011 shows catechin plus caffeine (+102 kcal) does no more than the same caffeine alone (+103 kcal), and Kapoor 2017 puts EGCG alone at about 38 kcal, under the 50 kcal line. Their count of 18 is their own hand count; mine was the 8 trials in Kapoor."
+    },
+    {
+      "claim": "LDL Cholesterol",
+      "ours": "B",
+      "mine": "B",
+      "my_effect": "small",
+      "my_studies": "21 capsule comparisons (29 in all forms)",
+      "why_if_different": "Same letter, and I flagged the same borderline. Both of us leaned on Xu 2020's capsule subgroup (-5.28 mg/dL, 21 comparisons) rather than its main pooled result (-4.55 mg/dL, all forms), which sits below the 5 mg/dL trivial line. Having now run compare.py I think B is looser than the same claim elsewhere on this index (l-carnitine -5.5 mg/dL is a C, magnesium -3.2 is a D) and the row should carry a grade_override reason or drop to C. See F5."
+    },
+    {
+      "claim": "Blood Pressure",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "trivial",
+      "my_studies": "17 capsule comparisons (36 trials in all forms)",
+      "why_if_different": "Same letter, same effect, same reasoning (about 1 mmHg against a 2 mmHg trivial line). Their 16 is Xu 2020's capsule subgroup (17 comparisons); I had counted 17 comparisons, so we agree."
+    },
+    {
+      "claim": "Blood Glucose",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "trivial",
+      "my_studies": "20 capsule comparisons (27 trials in all forms)",
+      "why_if_different": "Same letter and effect. Their 19 is Xu 2020's capsule subgroup; I had 19 to 20 from the same source."
+    },
+    {
+      "claim": "Endurance",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": "7",
+      "why_if_different": "Same letter, same effect (none), close counts (9 theirs, 7 mine). I had not counted Sobhani 2020 or Demirli 2025 as performance trials; Demirli belongs, Sobhani does not, because its outcome is VO2max (see F3)."
+    },
+    {
+      "claim": "Muscle Soreness",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too_little_research",
+      "my_studies": "3",
+      "why_if_different": "Same letter, same effect, same count of 3."
+    },
+    {
+      "claim": "Cognition",
+      "ours": "D",
+      "mine": "C",
+      "my_effect": "mixed",
+      "my_studies": "5",
+      "why_if_different": "Letter differs: they grade D 'too little research' on 3 trials; I graded C 'mixed' on about 5. Two placebo-controlled extract trials that fit their own stated inclusion rules are missing (Liu 2018, decaf extract, reading span better in older women but N-back unchanged; Scholey 2012, 300 mg EGCG, no cognitive change). With 4 or more trials and a genuine split the inputs become mixed and low consistency, which is C, and matches how this index grades glycine (4 trials, mixed, C) and l-theanine. See F1."
+    },
+    {
+      "claim": "Inflammation",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": "19 (CRP)",
+      "why_if_different": "Same letter and effect. Their 17 is Dehzad 2025's extract subgroup for CRP; I had recorded 19 CRP trials for all products, so 17 for extract alone is plausible, but I could not re-open the subgroup table to confirm it."
+    },
+    {
+      "claim": "Liver Injury (safety)",
+      "ours": "Caution",
+      "mine": "Caution",
+      "my_effect": "harm signal at 800 mg EGCG a day and up; rare unpredictable injury at usual doses",
+      "my_studies": "34 (Isomura 2016 review of randomized trials)",
+      "why_if_different": "Same grade (Caution) and the same reading of the evidence. We differ on the count: they use EFSA's 38 intervention studies; I settled on 34 randomized trials from Isomura 2016, which is extract-only and controlled. EFSA's 38 includes four green tea infusion studies and several with no control group, which the rubric excludes. See F2."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "where": "Cognition",
+      "problem": "The row counts 3 trials and grades the effect 'too_little_research' ('Only three trials'), but at least two more placebo-controlled trials of green tea extract that meet the row's own stated inclusion rules are missing: Liu 2018 (PMID 29484360, decaffeinated extract, crossover in 20 women; reading span improved in the older group, N-back unchanged, so a split) and Scholey 2012 (PMID 22127270, 300 mg EGCG, randomized crossover; EEG and self-rated calmness changed, cognitive performance did not). Neither is matcha, a drink, a theanine blend or a genetic-condition trial, so the row gives no ground to leave them out. With 4 or more trials and a real split the inputs are mixed plus low consistency, which is C, not D, and the plain-English line 'There's too little to go on' overstates how little has been done.",
+      "fix": "Add both trials to counted_trials (Liu 2018 'split', Scholey 2012 'none'), set studies to 5, effect to mixed, keep consistency low, and regrade to C. Reword grade_reason to say the trials point different ways rather than that only three exist.",
+      "evidence_pmids": [
+        "29484360",
+        "22127270",
+        "40664536",
+        "40272820",
+        "22389082"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "where": "Liver Injury",
+      "problem": "studies is 38 with the basis '38 trials of green tea products that reported liver tests', taken from EFSA 2018. That count breaks two counting rules on the index's most consequential row. Of EFSA's 38, four used traditional green tea infusion (Kim 2006, the tea arm of Basu 2011, Wang 2010, Toolsee 2013), which the page elsewhere is careful to keep apart from extract, and at least four had no control group (Shanafelt 2009 and 2013, McLarty 2009, Kim 2006), which the rubric says not to count. A controlled, extract-only count is about 31 to 32. Isomura 2016 (PMID 27188915) is a cleaner source: 34 randomized controlled trials of green tea extracts assessed for liver-related adverse events, summary OR 2.1 (95% CI 0.5 to 9.8).",
+      "fix": "Set studies to 34 with Isomura 2016 as studies_basis (or to about 32 with studies_min true if EFSA is kept), say in the basis that infusion studies and uncontrolled trials are excluded, and add Isomura 2016 to sources. The Caution grade and the warning text do not change.",
+      "evidence_pmids": [
+        "32625874",
+        "27188915"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "where": "Endurance",
+      "problem": "Sobhani 2020 (PMID 33312479) is counted as a 'benefit' and appears in effect_number as 'a shuttle run in the heat went better'. Its performance outcome is VO2max estimated from a 20 m shuttle run, not a time, a distance or a time to exhaustion, so by the row's own basis ('We left out trials that only measured oxygen use in a lab') it should not count as a performance win; the row counts Richards 2010 as 'none' for exactly that reason (VO2max up, peak work rate unchanged). The reported between-group gap, 44.4 against 34.9 mL/kg/min in 15 men, is also far too large to be a supplement effect and reads like a baseline difference; no baseline-adjusted result is given.",
+      "fix": "Recount Sobhani 2020 as 'none' (or drop it and say why in studies_basis), and remove the shuttle-run clause from effect_number. The row stays effect none, grade D; the count becomes 8 or 9 with 7 of them finding no gain.",
+      "evidence_pmids": [
+        "33312479",
+        "19952844"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "where": "Body Fat",
+      "problem": "The group row says 'Against the same caffeine alone: We found no pill trial that measured body fat this way, so nobody can say how much of any effect is the tea.' That is not right. Diepvens 2005 (PMID 16351782), which this very row already counts as 'none', standardised caffeine intake to 300 mg/day in both arms (green tea capsules supplied 1125 mg catechins plus 225 mg caffeine) and measured fat mass and fat-free mass: the reductions were not different between treatments. Xu 2020's table also shows Frank 2009 used a caffeine-matched placebo in capsule form. The answer to the caffeine question for body fat is 'the one matched trial found nothing', which is stronger and more useful than 'nobody knows'.",
+      "fix": "Replace the group text with the Diepvens result: caffeine was matched at 300 mg/day in both groups and fat loss was the same. Keep the caveat that it is one small trial of 46 women.",
+      "evidence_pmids": [
+        "16351782",
+        "32434539"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "where": "LDL Cholesterol",
+      "problem": "The B rests on a subgroup. The main pooled result in the cited review is -4.55 mg/dL for all forms (Xu 2020), below the 5 mg/dL trivial line; B comes from its capsule subgroup (-5.28 mg/dL, 21 comparisons) and from Zamani 2022 (-5.80), which pools tea drinks and theaflavin-enriched products and reports Egger P = 0.024 for LDL. Zamani's subgroups also show the drop is not significant in normal-weight people, in people with obesity, in type 2 diabetes, or in women-only and men-only analyses, and none of that appears in the row's groups. It is robust to trial quality (Xu: low risk of bias -4.49 in 9 comparisons, high risk -4.56 in 18, with 20 of 31 trials at high risk) but not to who was tested. compare.py shows the same claim graded harder elsewhere: l-carnitine at -5.5 mg/dL is a C, magnesium at -3.2 is a D, berberine at -18 is a C.",
+      "fix": "Either add a grade_override with the reason for B over the index's usual line, or grade C. Either way add a group saying the drop loses significance in normal-weight people, in obesity, in type 2 diabetes and in single-sex analyses, and keep the quality subgroups as reassurance.",
+      "evidence_pmids": [
+        "32434539",
+        "36704803"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "low",
+      "where": "Body Weight and Body Fat",
+      "problem": "Both rows say in studies_basis that the biggest extract review pooled 59 trials and that more trials measured these outcomes ('so there are more'), but studies_min is not set, so the page prints a flat '21 studies' and '15 studies' as if they were complete counts.",
+      "fix": "Set studies_min true on both rows so the page shows 21+ and 15+.",
+      "evidence_pmids": [
+        "38031409"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "low",
+      "where": "Liver Injury",
+      "problem": "effect_number gives '84 cases of raised liver enzymes in 880 people' at 800 mg EGCG/day or more but no comparison group, although EFSA's detailed text gives one: 84 treated against 11 in the control and placebo groups of those studies, with 724 of the 880 treated in the eight studies that found an effect and 156 in the five that did not. Without the 11 a reader cannot see how much of the 9.5% is background.",
+      "fix": "Add 'against 11 cases in the control groups of the same studies' to effect_number.",
+      "evidence_pmids": [
+        "32625874"
+      ]
+    },
+    {
+      "id": "F8",
+      "severity": "low",
+      "where": "Dose and safety, timing",
+      "problem": "Ullmann 2005 (PMID 16008116) is cited for '300 mg of EGCG cut iron absorption by about 27%'. The number and the group (30 women with low iron stores) are right, but the paper is titled 'Epigallocatechin gallate (EGCG) (TEAVIGO) does not impair nonhaem-iron absorption in man' and concludes that supplement doses 'are not expected to have any health relevant effects on iron absorption in subjects with normal iron stores'. Its first author's affiliation is Roche Vitamins, the maker of the Teavigo product tested, and funding_or_coi is null.",
+      "fix": "Keep the 27% but add the authors' own conclusion for people with normal iron stores, and record the Roche affiliation in funding_or_coi. Samman 2001, already cited in interactions, carries the independent version of the same finding.",
+      "evidence_pmids": [
+        "16008116",
+        "11237939"
+      ]
+    },
+    {
+      "id": "F9",
+      "severity": "low",
+      "where": "Body Weight and LDL Cholesterol",
+      "problem": "Suliburska 2012 (PMID 22581111) is counted as a 'benefit' for Body Weight. Its full text gives no body-weight result, only BMI, and the between-group p = 0.03 is a comparison of 3-month values with a 1.4-unit baseline gap (32.07 against 33.45), not of changes. It also looks like the same Poznan cohort as Bogdanski 2012 (46 adults with obesity, 208 mg EGCG, 3 months), which Xu 2020 counts as a separate comparison, so the LDL capsule count of 20 trials may include one trial twice.",
+      "fix": "Recount Suliburska 2012 as 'split' or 'none' with the baseline gap noted, and add a line to the LDL studies_basis that Bogdanski 2012 and Suliburska 2012 may be one trial.",
+      "evidence_pmids": [
+        "22581111",
+        "32434539"
+      ]
+    },
+    {
+      "id": "F10",
+      "severity": "low",
+      "where": "Body Weight and Metabolic Rate",
+      "problem": "Auvichayapat 2008 (PMID 18006026) is counted as a 'benefit' in both rows and is the Body Weight row's counter_evidence ('about 7 lb more loss'). Its abstract never says what form was used, its only MeSH descriptor for the product is 'Tea', and the trial fed subjects a hospital diet with green tea. If it was brewed tea rather than an extract preparation it does not belong in rows whose basis excludes tea drinks, and it is the single most favourable trial in the weight row.",
+      "fix": "Check the form in the full paper or in a review that tabulates it. If it was a beverage, drop it from both hand counts and replace the counter_evidence with an extract trial; if it was extract powder, say so in counted_trials as the Fukino 2008 and Zeng 2024 entries already do.",
+      "evidence_pmids": [
+        "18006026"
+      ]
+    }
+  ],
+  "examine": [
+    {
+      "claim": "Body Weight",
+      "our_grade": "D",
+      "their_grade": "B",
+      "their_view": "Their database grades body mass index B, a small decrease, while a linked FAQ quotes the Cochrane review calling the loss clinically unimportant (under 0.5 kg) and their research breakdown quotes about 1.27 kg from a meta-analysis of trials of 12 weeks or more. Their pages disagree with each other.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Body Fat",
+      "our_grade": "D",
+      "their_grade": "D",
+      "their_view": "Body fat graded D, no effect.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Metabolic Rate",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "No grade in the search results. Their fat-oxidation material says some small trials show more fat burned during exercise while many find nothing and a systematic review found no clear benefit.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "LDL Cholesterol",
+      "our_grade": "B",
+      "their_grade": "not visible",
+      "their_view": "The LDL cell was blank in the results. They describe the lipid evidence as mixed, note effects mostly at 400 to 500 mg EGCG and up, and point out that catechins reduce LDL oxidation, a different outcome from LDL level.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Blood Pressure",
+      "our_grade": "D",
+      "their_grade": "B",
+      "their_view": "Blood pressure graded B, a small improvement, while the same page's numbers are systolic about 1.1 mmHg and diastolic about 1.1 mmHg lower at low certainty, the same numbers we call trivial.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Blood Glucose",
+      "our_grade": "D",
+      "their_grade": "D",
+      "their_view": "Blood glucose graded D, no effect, in type 2 diabetes and prediabetes; they note an EGCG meta-analysis with statistically significant but tiny falls in fasting glucose and HbA1c.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Endurance",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "No grade in the results. They say a 570 mg catechin dose with cycling training raised the ventilatory threshold without changing VO2max, call it a possible mild benefit for sedentary or lightly active people, and note a trial finding no effect on time-trial performance in endurance-trained men.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Cognition",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Their 'Cognitive Improvement' and 'Mild Cognitive Impairment' rows came back blank. The text says a single 270 mg EGCG dose changed neither mood nor cognition and that most memory evidence is from rats; the human work they lean on is a catechin plus L-theanine blend.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Inflammation",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "The CRP row was blank, but their benefits FAQ says meta-analyses found negligible and inconsistent effects on CRP, IL-6 and TNF-alpha at low quality of evidence.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Liver Injury",
+      "our_grade": "Caution",
+      "their_grade": "not visible",
+      "their_view": "No letter (it is a drawback, not a graded outcome). They tie serious liver injury mainly to 800 mg EGCG a day and up, call it rare and idiosyncratic, note many supplements carry up to 1,000 mg, advise people with liver conditions to avoid it and to stop for abdominal pain, dark urine or jaundice, and say taking it with food may reduce side effects, which is what our row and label say.",
+      "agree": "yes"
+    }
+  ],
+  "overall": {
+    "accuracy": 8,
+    "clarity": 9,
+    "organization": 9,
+    "ready": "after fixes"
   }
- ],
- "findings": [],
- "examine": [],
- "overall": {}
 }

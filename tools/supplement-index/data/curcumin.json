@@ -260,7 +260,7 @@
      "journal": "Avicenna J Phytomed",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "there was no significant effect observed linking curcumin and IL-6",
+     "finding_quote": "the use of curcumin supplementation has no statistically significant effect on the anti-inflammatory biomarkers reviewed in this study",
      "funding_or_coi": null
     },
     {
@@ -272,7 +272,7 @@
      "journal": "Complement Ther Med",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Curcumin supplementation in doses of 50-3000 mg/day over 8-12 weeks was associated with significant reductions in levels of FBG, HOMA-IR, TG, TC, LDL, weight and BMI in patients with NAFLD.",
+     "finding_quote": "There was no significant change in HbA1C, plasma insulin, QUICKI, HDL, SBP, DBP, CRP, TNF-α and WC after curcumin therapy.",
      "funding_or_coi": null
     }
    ]
@@ -958,7 +958,7 @@
    "grade_reason": "Pooled trials look good, but the review's own authors say weaker studies drive most of the benefit. On a standard doctor-rated scale there was no clear effect.",
    "safety_label": null,
    "effect_number": "Diagnosed depression: standardized effect -0.76 (95% CI -1.22 to -0.30). Higher-quality studies only: -0.39 (-0.68 to -0.10). Hamilton scale: -0.71 points (-2.79 to 1.36), not a clear change.",
-   "real_life": "In the better trials the gain over placebo was modest, and it took more than a month to show.",
+   "real_life": "In the better trials the gain over placebo was modest. In one of them it took more than a month to show.",
    "groups": [
     {
      "group": "Diagnosed with depression",
@@ -1055,7 +1055,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "On paper the average effect is huge, bigger than you'd expect from a spice extract. Results swing wildly between trials, and most had anxiety as a side question, so we don't trust the size.",
+   "grade_reason": "On paper the average effect is huge, bigger than you'd expect from a spice extract. Results swing wildly between trials, so we don't trust the size.",
    "safety_label": null,
    "effect_number": "Standardized effect -1.67 (95% CI -2.42 to -0.93), 15 trials. In healthy people: -0.83.",
    "real_life": "We can't put an honest number on it. Some trials found much less anxiety and others found nothing.",
@@ -1150,7 +1150,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 10,
-   "studies_basis": "Yu 2025: 10 placebo-controlled trials, two of them in people with Alzheimer's disease and the rest in healthy or overweight adults, most over 60.",
+   "studies_basis": "Yu 2025: 10 placebo-controlled trials, two of them in people with Alzheimer's disease and the rest in healthy or overweight adults, most over 60. Another 2025 review of 9 trials found better overall thinking, but it included people with Alzheimer's, schizophrenia and chemotherapy side effects.",
    "participants": 531,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1657,7 +1657,7 @@
    ],
    "dose": "50 to 3,000 mg a day",
    "duration": "4 to 36 weeks",
-   "plain_english": "Curcumin isn't a fat burner. Across 60 trials people lost under 2 pounds more than with a placebo, and most of them had obesity, diabetes or fatty liver.",
+   "plain_english": "Curcumin isn't a fat burner. Across 60 trials people lost under 2 pounds more than with a placebo, and many of them had obesity, diabetes or fatty liver.",
    "sources": [
     {
      "pmid": "36882287",
@@ -1830,7 +1830,7 @@
    "grade_reason": "Trials don't show liver harm, but they're too small and short to catch something rare. The US liver injury network confirmed 10 cases since 2011, 6 of them since 2017. 5 people were hospitalized and 1 died.",
    "safety_label": "Rare but serious liver injury",
    "effect_number": "US network: 10 of 1,798 confirmed drug or supplement liver injuries since 2004. Typical start 1 to 4 months in. About 11.4 million US adults report taking turmeric in a given month, so the risk per person is low.",
-   "real_life": "Most people who take it will be fine. But if you turn yellow, your urine goes dark, or you feel sick and worn out in the first few months, stop and get a liver test that day.",
+   "real_life": "Most people who take it will be fine. But if you turn yellow, your urine goes dark, or you feel sick and worn out in the first few months, stop taking it and see a doctor right away.",
    "groups": [
     {
      "group": "High-absorption products",
@@ -1849,7 +1849,7 @@
      "finding": "Generally considered safe."
     }
    ],
-   "dose": "No safe dose is known. Cases happened at ordinary label doses",
+   "dose": "No safe dose is known. Rare cases happened even at low doses",
    "duration": "Usually 1 to 4 months after starting",
    "plain_english": "A small number of people get serious hepatitis from turmeric supplements, and nobody can predict who. Reports have climbed as high-absorption and black pepper products took off. It looks more like a rare personal reaction than a simple overdose. Cooking with turmeric isn't the worry.",
    "sources": [
@@ -1971,7 +1971,7 @@
    "grade_reason": "People on warfarin-type drugs have had their blood get dangerously thin after starting turmeric. The only study that found no problem lasted 10 days and had no comparison group.",
    "safety_label": "Risky with blood thinners",
    "effect_number": "One case: INR (a blood clotting test) rose from between 2 and 3 to 6.5 after 5 days of 2.5 g of turmeric a day. Some warfarin users went above 10.",
-   "real_life": "INR is the clotting test people on warfarin get, and the usual target is 2 to 3. At 6.5, a small cut or fall can turn into a serious bleed.",
+   "real_life": "INR is the clotting test people on warfarin get. A higher number means thinner blood. One woman went from her usual 2 to 3 up to 6.5 within 5 days, and it came back down when she stopped.",
    "groups": [
     {
      "group": "On warfarin or a similar drug",
@@ -2284,7 +2284,7 @@
   },
   {
    "form": "With black pepper (piperine)",
-   "what_we_know": "Famous for a \"2,000% boost\" from one small 1998 study, where the bump lasted about an hour. Newer studies found black pepper extract added little or nothing. It can also change how your body handles some medicines, and it has turned up in liver injury cases. We'd skip it.",
+   "what_we_know": "Famous for a \"2,000% boost\" from one small 1998 study, where the bump lasted about an hour. Newer studies found black pepper extract added little or nothing. It may also change how your body handles some medicines, and it has turned up in liver injury cases. We'd skip it.",
    "sources": [
     {
      "pmid": "9619120",
@@ -2338,7 +2338,7 @@
   },
   {
    "form": "Phytosome (Meriva)",
-   "what_we_know": "Curcumin bound to a fat from lecithin. It got about 8 times more curcumin compounds into the blood than plain extract in one study. The amount was still below what lab studies say it needs. After downhill running, it eased pain in the front of the thighs but not elsewhere.",
+   "what_we_know": "Curcumin bound to lecithin, a type of fat. It got about 8 times more curcumin compounds into the blood than plain extract in one study. The amount was still below what lab studies say it needs. After downhill running, it eased pain in the front of the thighs but not elsewhere.",
    "sources": [
     {
      "pmid": "24461029",
@@ -2380,7 +2380,7 @@
   },
   {
    "form": "Theracurmin",
-   "what_we_know": "Curcumin ground into tiny particles. It puts about 36 to 43 times more in the blood than plain powder. In soreness trials at 150 to 180 mg a day, some found a benefit and some found nothing. A year of it after knee surgery didn't beat placebo for pain.",
+   "what_we_know": "Curcumin ground into tiny particles. It puts about 36 to 43 times more in the blood than plain powder. In one trial, two 150 mg doses helped strength come back faster after a hard workout but didn't cut soreness. A year of it after knee surgery didn't beat placebo for pain.",
    "sources": [
     {
      "pmid": "34423771",

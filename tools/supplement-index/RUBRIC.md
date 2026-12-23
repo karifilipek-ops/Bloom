@@ -45,6 +45,7 @@ Record five inputs; `validate.py` works out the letter from them.
    | Muscle Soreness (0 to 10) | 1.4 (Lv 2020) | 0.7 |
    | Depression Symptoms (17-item scale) | 3 points (Eckert 2025, Appleton 2021) | 1.5 |
    | Fasting glucose, LDL, HDL (mg/dL) | house rule | 5 |
+   | Triglycerides (mg/dL) | 30, house rule | 10 |
    | Blood Pressure, top number (mmHg) | 5, house rule | 2 |
    | Body Weight, Body Fat (kg) | 2, house rule | 1 |
    | Muscle Mass (kg lean mass, alongside the standardized effect) | 1.5, house rule | 0.3 |
