@@ -1,68 +1,68 @@
 {
  "slug": "l-carnitine",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Skip it unless you want a small, uncertain help with soreness or a couple of pounds. It isn't a real fat burner, it won't add strength or testosterone, and it raises a blood marker linked to heart disease.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": "7 (Yarizadh 2020 pooled 7 trials of muscle damage; the number measuring soreness is probably lower and isn't in the abstract)",
-   "why_if_different": null
+   "why_if_different": "Rule grade is B and I followed it. Holding it at C is fair, but for a better reason than the one given: no pooled soreness number was found, and the only sized trial shows a 0.4-point gap, below our own 0.7 cut-off for trivial. I accept C."
   },
   {
    "claim": "Muscle Damage",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": "7 at most (Yarizadh 2020, CK/LDH/myoglobin lower at 24 h only)",
-   "why_if_different": null
+   "why_if_different": "Ours sets consistency low because the drop shows only at 24 hours. That is reasonable and I accept C."
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": "unknown, below 43 (43 and 37 are whole-review totals in the abstracts)",
-   "why_if_different": null
+   "why_if_different": "The numbers give B. The override's reason (no loss in lean people) belongs in groups, not the grade. C is still defensible because the range (0.67 to 1.59 kg) reaches below our 1 kg trivial line and the trial count is unknown. Outcome fair, reason needs rewriting."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "unknown, well below 43 (fat mass fell, body fat % did not, high-quality trials did not confirm)",
-   "why_if_different": null
+   "why_if_different": "Same letter. I couldn't find a count; 43 is the whole review."
   },
   {
    "claim": "Metabolic Rate",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
-   "why_if_different": null
+   "why_if_different": "Same letter. I left out trials that only measured which fuel was burned."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 12,
-   "why_if_different": null
+   "why_if_different": "Same letter. I counted 12 because I included the CrossFit trial that ours cites but leaves out."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
-   "why_if_different": null
+   "why_if_different": "Same letter blind, but I've changed my mind since reading the Evans 2017 full text: with that trial recoded the two-thirds rule for 'none' fails, so it should be C mixed. See F3."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
@@ -70,15 +70,15 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
-   "why_if_different": null
+   "why_if_different": "Same letter; one trial apart in the hand count."
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 6,
@@ -86,15 +86,15 @@
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "large",
    "my_studies": 9,
-   "why_if_different": null
+   "why_if_different": "I weighed the large pooled effect. Ours weighs very high disagreement between trials, no clear effect under 60 and likely missing negative trials. I accept C."
   },
   {
    "claim": "Nerve Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 3,
@@ -102,23 +102,23 @@
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "moderate",
    "my_studies": 7,
-   "why_if_different": null
+   "why_if_different": "I used the pooled motility gain. Ours sets consistency low. I accept C, though the quality mark is one step too harsh (see F9)."
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "B",
    "my_effect": "small",
    "my_studies": "47 arms (Askarpour 2019)",
-   "why_if_different": null
+   "why_if_different": "I used the two direct meta-analyses (-5.5 and -6.3 mg/dL), which pass our 5-point line. Ours uses an umbrella review (-4.8). One direct review also found no effect at lower doses, so D is defensible for the usual dose, but the page must show the other results. See F6."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": 38,
@@ -126,7 +126,7 @@
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 22,
@@ -134,22 +134,320 @@
   },
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
-   "why_if_different": null
+   "why_if_different": "Same letter blind, but the count of three is wrong and a rise has been reported in infertile men. Needs regrading. See F2."
   },
   {
    "claim": "Heart Disease",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "TMAO rises; carotid narrowing progressed in one 6-month trial of 157 people with metabolic syndrome",
    "my_studies": 1,
    "why_if_different": null
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "rows: Body Weight and Body Fat, studies",
+   "problem": "Both show 43 studies. That is the total for the whole Askarpour 2020 review, across every obesity measure. Its abstract gives no count for weight or for fat mass. The rubric says never to use the whole review's total. Body Fat's basis line admits it; Body Weight's says '43 trials' as if all measured weight.",
+   "fix": "Get the per-outcome counts from the review's forest plots. If the full text can't be opened, hand count, or use a review that states the count for that outcome. Don't print 43 on either row.",
+   "evidence_pmids": [
+    "31743774",
+    "32359762"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "row: Testosterone (grade_reason, real_life, studies) and the testosterone myth",
+   "problem": "'All three trials found no rise... but only three have checked' is wrong. Higazy 2026, a placebo-controlled trial in infertile men, reports a rise on L-carnitine (4.57 to 4.97, p=0.017; placebo 3.86 to 3.93, p=0.089). A 2022 trial (PMID 35856361) also reports a rise, on an L-carnitine mix compared with CoQ10 plus vitamin E. The 2025 meta-analysis we cite as counter-evidence agrees. 'Your testosterone number stays where it is' is too sure for these men.",
+   "fix": "Recount with these trials and regrade: C mixed looks likely, or keep 'no rise' for healthy men only and say so. Say healthy lifters saw no rise, and infertile men saw a small one that wasn't compared directly with placebo in the paper.",
+   "evidence_pmids": [
+    "41509099",
+    "35856361",
+    "40350672"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "row: Muscle Strength (counted_trials, effect, grade)",
+   "problem": "Evans 2017 is counted as 'none', but its full text says leg strength on L-carnitine alone was significantly greater than placebo (P=0.007), because placebo fell; arm strength didn't differ. That is a split. Stefan 2021 is described in groups (strength bounced back better) but not counted. Only 3 of 6, or 3 of 7, trials are then clean misses, so the two-thirds rule for 'none' fails.",
+   "fix": "Recode Evans as split, count Stefan or say why not, and regrade. By the rubric this is C mixed. Keep the plain message that no trial shows a bigger max lift.",
+   "evidence_pmids": [
+    "28115977",
+    "34684429"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "row: Cognition (plain_english) and the myth 'ALCAR makes healthy people smarter'",
+   "problem": "The page uses 'the two trials in healthy young people' as proof that acetyl-L-carnitine doesn't work. Benton 2004 tested 'carnitine (500 mg/day)', and Cochrane describes both trials as L-carnitine. Neither source we could read says acetyl. This is the form mix-up the page warns buyers about.",
+   "fix": "Say: 'Two trials of L-carnitine in healthy young adults found nothing. We found no trial of the acetyl form in healthy young people.' Label each counted trial by form (Malaguarnera 2007 plain; 2008 and 2022 acetyl).",
+   "evidence_pmids": [
+    "14760514",
+    "28349514",
+    "18065594"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "safety: seizures, fishy smell, blood thinners, IV rule",
+   "problem": "Four safety facts rest on pages nobody opened. The seizure and fishy-smell label facts and the 100 mL IV rule came from search results and have no source entry. The blood-thinner reports were read by title only. My searches agree with all four, but I couldn't open the FDA label either (blocked). The IV line also leaves out that hospital care is exempt.",
+   "fix": "Cite Johri 2022, which is open and lists stomach symptoms, fishy body odour and a seizure as known effects. Open the label and a USADA page, or soften: 'two case reports suggest'. Add the hospital exemption. Tell readers when a fact comes from a page we couldn't open.",
+   "evidence_pmids": [
+    "35366920",
+    "15340883",
+    "8429297"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "row: LDL Cholesterol",
+   "problem": "'51 trials' comes from an umbrella review of 13 overlapping meta-analyses. Its 'half a point at 2 g or less' figure draws on 7 pooled reviews that include kidney and liver patients, so it isn't a clean dose result for a healthy buyer. The page doesn't show that two direct reviews found drops of 5.5 and 6.3, both past our 5-point line.",
+   "fix": "Base the row on a direct review (Askarpour 2019: 47 arms, -5.5, no effect from IV or lower doses), and say why D still holds at the usual dose, or regrade to C small. Mention that the low-dose figure leans on kidney patients.",
+   "evidence_pmids": [
+    "37727632",
+    "31561944",
+    "31470778"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows: Body Weight, Blood Glucose, LDL, Endurance, Fatigue (forms)",
+   "problem": "Our own notes say some pooled trials gave carnitine by IV to dialysis patients or mixed forms. The page never says so. Endurance counts GPLC and tartrate trials with plain carnitine, and Fatigue mixes plain, acetyl and propionyl, also without saying so.",
+   "fix": "Add one line to each row naming the forms and routes in the count. The 43-trial review found no body change in dialysis patients, so say that too.",
+   "evidence_pmids": [
+    "31743774",
+    "31561944"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "forms: Injections",
+   "problem": "'We found no trial showing that shots melt fat in healthy people' hides the closest one. In a 7-day trial, 30 people with metabolic syndrome fasted for 5 days; those on 4 g/day IV carnitine lost 4.6 kg against 3.2 kg on saline (P=0.03), with a smaller waist. A reader selling shots would point to it.",
+   "fix": "Mention it and why it doesn't settle anything: 30 people, one week, single-blind, on a fast, in people with metabolic syndrome, and it didn't show lasting fat loss.",
+   "evidence_pmids": [
+    "25424121"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "row: Sperm Quality",
+   "problem": "8 is the whole review; motility, the headline number, had 7. Quality is set to serious, but the review rates motility and shape low certainty, which our rubric maps to some_concerns. 'Sperm count didn't change' also conflicts with the 2025 meta-analysis and two later trials that found a rise.",
+   "fix": "Use 7, set quality to some_concerns (C still holds on low consistency), and say results on count disagree.",
+   "evidence_pmids": [
+    "40350672",
+    "41509099",
+    "35856361"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "rows: Muscle Soreness and Body Weight, grade_override",
+   "problem": "Both overrides land on a fair letter for a weak reason. Small trials and maker supply are already in the quality mark. No loss in lean people is a subgroup result, which the rubric puts in groups.",
+   "fix": "Soreness: say no pooled size was found and the one sized trial shows a 0.4-point gap, below our 0.7 line. Weight: say the range (0.67 to 1.59 kg) dips under our 1 kg line. If that isn't accepted, make Body Weight B for overweight adults.",
+   "evidence_pmids": [
+    "34684429",
+    "31743774"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "row: Heart Disease",
+   "problem": "The page doesn't say the artery-narrowing result was exploratory: the trial's main outcome was total plaque, which didn't differ. It also leaves out the strongest result the other way: 13 trials, 3,629 people after a heart attack, 27% fewer deaths from any cause.",
+   "fix": "Add both in a sentence. Caution still fits.",
+   "evidence_pmids": [
+    "35366920",
+    "23597877"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "row: Endurance",
+   "problem": "The CrossFit trial (202 against 204 reps) is cited and shown in groups but left out of the count with no reason, though it measured work done.",
+   "fix": "Count it (4 of 12 helped, 8 found nothing) or say why not. C doesn't change.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F13",
+   "severity": "medium",
+   "where": "row: Metabolic Rate",
+   "problem": "The count mixes calorie burn with which fuel was burned. Three of the nine measured only fuel mix. Odo 2020, where 750 mg raised fat burning after exercise without raising calorie burn, is missing.",
+   "fix": "Split the two in the wording and add Odo as counter-evidence. D still fits.",
+   "evidence_pmids": [
+    "32350175"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "medium",
+   "where": "rows: Blood Pressure, Nerve Pain, Muscle Damage",
+   "problem": "18 rows is a lot for a visitor who wants to know about fat, training and energy. Three don't earn a place. Blood Pressure is a no-effect row few would look for. Nerve Pain is a disease use of the acetyl form only. Muscle Damage is a blood marker nobody feels and repeats the soreness story from the same sources. The first two aren't on our own claim list for carnitine.",
+   "fix": "Drop Blood Pressure. Move Nerve Pain into the acetyl form text and keep the chemo warning in safety. Fold Muscle Damage into Muscle Soreness, and take it off the claim list. That leaves 15.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F15",
+   "severity": "low",
+   "where": "sources: corrections and funding",
+   "problem": "Published corrections aren't noted for Askarpour 2019, Kraemer 2006 and Li 2015. Evans 2017 has a Lonza author, and Hathcock 2006, the only basis for the 2 g safety level, comes from a supplement trade group; both have empty funding fields.",
+   "fix": "Fill these in.",
+   "evidence_pmids": [
+    "31561944",
+    "16826026",
+    "25751285",
+    "28115977",
+    "16901595"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "May help after resistance exercise; soreness entry shows no grade. Notes the 2021 trial was maker-funded and its soreness scale unclear.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Damage",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Moderate drop in creatine kinase. We give C because our pooled drop shows only at 24 hours.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Letter is for BMI, not weight: a small decrease. Weight benefit described in people with diabetes or poor glucose tolerance.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "C",
+   "their_grade": "D",
+   "their_view": "Several body-fat entries at D, one marked no effect. We say C mixed because fat mass fell in two reviews while body fat percent didn't.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Metabolic Rate",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "One study described with no change in fat burning.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "D",
+   "their_view": "No effect on aerobic exercise measures. We say C mixed because 4 of 11 counted trials helped; the message is the same.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No agreement that it improves athletic performance; strength rows show no letter.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "C",
+   "their_view": "Small improvement, with a 12-month unblinded dialysis trial as the main support. In our count 5 of 7 trials found nothing, so our D holds for healthy buyers.",
+   "agree": "no"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "C",
+   "their_grade": "C",
+   "their_view": "Letter is for cognitive fatigue: small improvement, acetyl form.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Some benefit in older people with decline, not enough for dementia.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Acetyl form clearly lowered symptoms in a meta-analysis; better studies wanted.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Nerve Pain",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Diabetic neuropathy is listed with no grade or finding shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Sperm Quality",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "May help sperm quality in infertile men; more good trials needed.",
+   "agree": "yes"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "About 4 mg/dL lower in type 2 diabetes; doubts it matters.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "B",
+   "their_view": "Letter is for type 2 diabetes only, with a slight drop. Ours covers all adults.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No effect in a 22-trial meta-analysis.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Testosterone",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No rise in healthy men; a meta-analysis in infertile men reported a rise but is tagged as flawed. Our page should show both.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Heart Disease",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Thinks supplements are unlikely to cause artery disease and cites fewer deaths after heart attack. Newer human data (Johri 2022, the 2025 TMAO study) support keeping our Caution.",
+   "agree": "partly"
+  }
+ ],
+ "overall": {
+  "accuracy": 6,
+  "clarity": 8,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }
