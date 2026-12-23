@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # bodymath.io launch day, production database, in one command (launch runbook Phase 3, steps 3 to 10 and 13, plus S17).
 #
-#   bash tools/launch-db.sh
+#   bash tools/launch-db.sh --schema-only   (A) read only: preflight and the schema fixture; send the fixture to the session
+#   bash tools/launch-db.sh --apply         (C) after the session has replayed the migrations on that fixture: the rest
+#   bash tools/launch-db.sh                 (A) and (C) in one run, if the replay step (B) is skipped
 #
 # It asks for the PRODUCTION connection string ("Session pooler" URI from Supabase > Connect, password filled in) and
 # hides what you paste. Nothing is echoed or logged. Everything it saves goes to ~/bodymath-launch-<date>/, outside the
@@ -27,6 +29,8 @@
 # launch PR is merged.
 # Needs: psql and pg_dump 17 or newer, node, and the Supabase CLI (npx runs it when it isn't installed).
 set -uo pipefail
+MODE=all
+case "${1:-}" in --schema-only) MODE=schema;; --apply) MODE=apply;; "") ;; *) echo "Unknown option ${1}. Use --schema-only, --apply or nothing."; exit 2;; esac
 
 PROD_REF=ibuoklisbfeomrtjedui
 STAGING_REF=ybhxqpeylfomfprdbkud
@@ -88,9 +92,25 @@ preflight() { P -A -F '|' -f supabase/ops/preflight_production.sql; }
 
 # ---- 1: preflight BEFORE ----
 say "1: preflight before (read only)"
-preflight > "$OUT/preflight-before.txt" || fail L7.2 "preflight failed"
-grep -qx 'preflight|transaction_read_only|on' "$OUT/preflight-before.txt" && pass L7.2 "read only, saved to preflight-before.txt" || fail L7.2 "preflight was not read only"
-if grep -qx 'environment marker|bm_private.environment|staging' "$OUT/preflight-before.txt"; then echo "REFUSED: this database is marked staging."; fail L7.2 "marked staging"; fi
+PRE="$OUT/preflight-before.txt"; [ "$MODE" = apply ] && PRE="$OUT/preflight-before-apply.txt"
+preflight > "$PRE" || fail L7.2 "preflight failed"
+grep -qx 'preflight|transaction_read_only|on' "$PRE" && pass L7.2 "read only, saved to $(basename "$PRE")" || fail L7.2 "preflight was not read only"
+if grep -qx 'environment marker|bm_private.environment|staging' "$PRE"; then echo "REFUSED: this database is marked staging."; fail L7.2 "marked staging"; fi
+
+# ---- 3: S17 fixture (schema only, public only). --schema-only writes it; --apply refuses unless production still matches it ----
+say "3: schema fixture"
+PGOPTIONS="-c default_transaction_read_only=on" pg_dump --schema-only --no-owner --schema=public -f "$TMP/raw.sql" "$PROD_DB_URL" || fail S17 "schema dump failed"
+if [ "$MODE" = apply ]; then
+  [ -f "$FIXTURE" ] || fail S17 "no $FIXTURE: run --schema-only first"
+  node tools/normalize-prod-schema.mjs "$TMP/raw.sql" "$TMP/now.sql" >/dev/null || fail S17 "the normaliser refused the dump"
+  h1=$(shasum -a 256 "$FIXTURE" 2>/dev/null || sha256sum "$FIXTURE"); h2=$(shasum -a 256 "$TMP/now.sql" 2>/dev/null || sha256sum "$TMP/now.sql")
+  [ "${h1%% *}" = "${h2%% *}" ] && pass S17 "production's schema still matches the replayed fixture (sha256 ${h1:0:12})" || fail S17 "production's schema changed since --schema-only: run --schema-only again and send the new file. Nothing changed."
+else
+  node tools/normalize-prod-schema.mjs "$TMP/raw.sql" "$FIXTURE" || fail S17 "the normaliser refused the dump"
+  c1=$(grep -c '^CREATE SCHEMA public;' "$FIXTURE"); c2=$(grep -cE '^\\(un)?restrict' "$FIXTURE"); c3=$(grep -c 'COMMENT ON SCHEMA public' "$FIXTURE")
+  [ "$c1$c2$c3" = "000" ] && pass S17 "tests/fixtures/prod-schema.sql written (sha256 $( (shasum -a 256 "$FIXTURE" 2>/dev/null || sha256sum "$FIXTURE") | cut -c1-12))" || fail S17 "fixture checks: $c1 $c2 $c3"
+fi
+if [ "$MODE" = schema ]; then say "Read-only part done. Nothing changed. Send tests/fixtures/prod-schema.sql and this table to the session."; finish 0; fi
 
 # ---- 2: backups (disaster recovery only) ----
 say "2: backups (kept in $OUT, never in the repo)"
@@ -100,13 +120,6 @@ PGOPTIONS="-c default_transaction_read_only=on" pg_dump --data-only --no-owner -
 chmod 600 "$OUT"/prod-*.sql
 head -n 5 "$OUT/prod-schema-$D.sql" | grep -q 'PostgreSQL database dump' && head -n 5 "$OUT/prod-data-$D.sql" | grep -q 'PostgreSQL database dump' \
   && pass L7.1 "prod-schema-$D.sql $(wc -c < "$OUT/prod-schema-$D.sql" | tr -d ' ') bytes, prod-data-$D.sql $(wc -c < "$OUT/prod-data-$D.sql" | tr -d ' ') bytes" || fail L7.1 "a backup has no pg_dump header"
-
-# ---- 3: S17 fixture (schema only, public only, before any change) ----
-say "3: schema fixture"
-PGOPTIONS="-c default_transaction_read_only=on" pg_dump --schema-only --no-owner --schema=public -f "$TMP/raw.sql" "$PROD_DB_URL" || fail S17 "schema dump failed"
-node tools/normalize-prod-schema.mjs "$TMP/raw.sql" "$FIXTURE" || fail S17 "the normaliser refused the dump"
-c1=$(grep -c '^CREATE SCHEMA public;' "$FIXTURE"); c2=$(grep -cE '^\\(un)?restrict' "$FIXTURE"); c3=$(grep -c 'COMMENT ON SCHEMA public' "$FIXTURE")
-[ "$c1$c2$c3" = "000" ] && pass S17 "tests/fixtures/prod-schema.sql written (send it to the session)" || fail S17 "fixture checks: $c1 $c2 $c3"
 
 # ---- the one confirmation: everything above only read ----
 say "Nothing on production has changed yet. The next steps add the new tables and functions (existing data is kept)."
@@ -168,8 +181,8 @@ fi
 say "10: preflight after"
 preflight > "$OUT/preflight-after.txt" || fail L7.7b "preflight after failed"
 lost=""
-while IFS= read -r line; do grep -qxF "$line" "$OUT/preflight-after.txt" || lost="$lost ${line#public table rows|}"; done < <(grep '^public table rows|[a-z_0-9]*|' "$OUT/preflight-before.txt")
-[ -z "$lost" ] && pass L7.7b "every table from before holds the same row count ($(grep -c '^public table rows|[a-z_0-9]*|' "$OUT/preflight-before.txt") tables)" || fail L7.7b "row counts changed:$lost"
+while IFS= read -r line; do grep -qxF "$line" "$OUT/preflight-after.txt" || lost="$lost ${line#public table rows|}"; done < <(grep '^public table rows|[a-z_0-9]*|' "$PRE")
+[ -z "$lost" ] && pass L7.7b "every table from before holds the same row count ($(grep -c '^public table rows|[a-z_0-9]*|' "$PRE") tables)" || fail L7.7b "row counts changed:$lost"
 
 # ---- 11: weight date guard ----
 say "11: weight date guard"
