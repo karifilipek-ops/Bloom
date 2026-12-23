@@ -277,6 +277,7 @@ html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed="true"] { backgr
 .mb-book .mb-tr { color: #1d1b2e; }
 .mb-book td:last-child { width: 48px; text-align: right; }
 .mb-pen { width: 48px; height: 48px; border: 0; background: none; color: var(--mb-ink); cursor: pointer; padding: 0; display: inline-grid; place-items: center; }
+.mb-pen img { width: 22px; height: 22px; }   /* the line pen.svg (P12 icon family) in the logbook's 48 px Edit button */
 html.mb-on .wt-member .mb-wtcard .wt-st b, .wt-example .wt-st b { font-size: 28px; }
 html.mb-on .wt-member .mb-wtcard .wt-st:first-child b, .wt-example .wt-st:first-child b { color: #1d1b2e; }
 .wt-example .wt-th { display: none; }
