@@ -1,0 +1,83 @@
+{
+ "slug": "glucosamine",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Joint Pain",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 17,
+   "why_if_different": null,
+   "my_inputs": "moderate consistency, some_concerns. Large trials pooled: 4 points of 100 (CrI 1 to 7), clear but under the 5-point line. All-trial pools read 9 to 13 points but shrink to about zero after small-study correction. 17 = newest meta-analysis (PMID 43214720); 25 in Eriksen 2014."
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": null,
+   "my_inputs": "One trial of glucosamine alone (Nakamura, rheumatoid arthritis, CRP and ESR flat). One 18-person crossover of glucosamine plus chondroitin saw CRP 23% lower, p=0.048."
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": null,
+   "my_inputs": "Five placebo-controlled trials aimed at sugar, glucosamine alone (Tannis, Muniyappa, Albert, PMID 30375553, Gommans), all null. A floor: several arthritis trials also tracked glucose."
+  },
+  {
+   "claim": "Heart Disease",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": null,
+   "my_inputs": "No trials. Cohorts disagree: UK Biobank HR 0.85, Beijing claims HR 1.10."
+  },
+  {
+   "claim": "All-Cause Mortality",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": null,
+   "my_inputs": "No trials. UK Biobank HR 0.85; NHANES HR 1.02; selection bias can produce the gap."
+  },
+  {
+   "claim": "Bleeding",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "warfarin users: raised INR and some bleeds in case reports",
+   "my_studies": 0,
+   "why_if_different": null,
+   "my_inputs": "40+ case reports (EFSA 2011, PMID 42015979), no controlled trial."
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "rare case reports including one death",
+   "my_studies": 0,
+   "why_if_different": null,
+   "my_inputs": "Case reports of real harm, so not Likely Safe."
+  },
+  {
+   "claim": "Allergic Reactions",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "reactions reported, shellfish link not shown",
+   "my_studies": 1,
+   "why_if_different": null,
+   "my_inputs": "One double-blind challenge in 15 shrimp-allergic people, no reactions (PMID 17083356); 263 reported hypersensitivity reactions in Australia."
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

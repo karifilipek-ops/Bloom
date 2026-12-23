@@ -381,5 +381,242 @@
   "clarity": 9,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Row now counts 7+ controlled trials that tracked rhythm: Zeng 2003, Zhang 2022, Ming 2021 and four trials read through Qiao 2023 that reported heart tracings. The other six trials in Qiao didn't report tracings, so the count is a floor. The 'didn't find a trial' line is gone, and the text says the results in heart patients don't clear healthy people. Stays Caution.",
+   "evidence_pmids": [
+    "12860219",
+    "36178742",
+    "34365978",
+    "37855412"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Recounted to 7+ trials (studies_min), adding Ming 2021 (no clear difference). 'At least 12' isn't used: for Zhang 2008, Perez-Rubio 2013, An 2014, Wang 2016, Ruiz-Herrera 2023, Derosa 2013, Gu 2010 and Wei 2012 we couldn't see a between-group weight or BMI result against placebo, so the rubric leaves them out. They're named in studies_basis. The 'three of the four' line is dropped and Zamani's +0.07 kg is added.",
+   "evidence_pmids": [
+    "34365978",
+    "40740996",
+    "36313096",
+    "37611246",
+    "23441841",
+    "22019891"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Zamani rates LDL, HDL, triglycerides, fasting glucose and HOMA-IR low, and weight moderate, so all six are now some_concerns. LDL becomes a B by the rules, with no override; its first paragraph still says the most careful trial found less than half the average drop. The same table rates CRP very low, so Inflammation is now serious_concerns (still a C).",
+   "evidence_pmids": [
+    "36313096",
+    "36941490",
+    "41543854"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Renamed to Heart Rhythm in the row and the side effects, and added to this supplement's list in claims.json.",
+   "evidence_pmids": [
+    "42488242",
+    "42684237",
+    "42647909"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Softened to 'Most placebo trials found no clear drop'. Both 2026 reviews are cited. The schizophrenia trials' own blood pressure results aren't visible in what we could open, so the count is now 4+ and says so. Stays D.",
+   "evidence_pmids": [
+    "42442701",
+    "42433212",
+    "40740996"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Ha 2024 added to the counter evidence as an add-on result that counts pregnancies, not births. 'In the largest trial' added, and the testosterone pool is labeled as alone and added to medicine together. Stays C.",
+   "evidence_pmids": [
+    "39236662",
+    "27336209",
+    "31915452"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Zhang 2022 counted as a benefit from its summary, which gives no number (now 7 trials, 854 people). A group line names the schizophrenia, heart and COVID patients. Stays C.",
+   "evidence_pmids": [
+    "36178742",
+    "35037116",
+    "22220931",
+    "37654997"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Changed to too little research. 337 people isn't 'very large'. Stays D.",
+   "evidence_pmids": [
+    "41543854",
+    "39042390",
+    "37522683"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The one-liner now ends with 'Skip it if you're pregnant, trying to be, or breastfeeding.'",
+   "evidence_pmids": [
+    "8513024"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "G6PD line added to talk_to_clinician_first, with the dispute.",
+   "evidence_pmids": [
+    "9104069",
+    "11803427"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "IBS Symptoms row added: C, small, 1+ trial (Chen 2015). The acute diarrhea trial sits inside it. A 2026 review of 19 add-on trials is described but not counted, because single results aren't visible and 6 of the 19 gave berberine to both groups.",
+   "evidence_pmids": [
+    "26400188",
+    "3549923",
+    "42877511"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Every quote named was swapped for one about its own claim, including the Lei weight figures (also in the Ozempic myth), Yin on metformin and Zamani on blood pressure. We read Ibi in full for a blood sugar sentence and corrected the text: blood sugar was no better than placebo, and in the 7 women it was lower on placebo.",
+   "evidence_pmids": [
+    "36313096",
+    "40278369",
+    "37654997",
+    "41543854",
+    "18442638"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "The first paragraph now says 'Reviews, some of which mix in barberry, put the average loss at about 2 lb.'",
+   "evidence_pmids": [
+    "36313096",
+    "41310257"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Now four cases, two with other supplements involved. The report was read in full.",
+   "evidence_pmids": [
+    "35607330"
+   ]
+  },
+  {
+   "id": "Body Weight",
+   "action": "fixed",
+   "what": "Same letter (D). The count is now 7+, not 6 and not 21: Zamani's 21 mixes in barberry and blends.",
+   "evidence_pmids": [
+    "36313096"
+   ]
+  },
+  {
+   "id": "Body Fat",
+   "action": "fixed",
+   "what": "Same letter (D). Effect now matches the reviewer's: too little research.",
+   "evidence_pmids": [
+    "41543854"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "fixed",
+   "what": "Now a B, matching the reviewer, under the new Blood Glucose rule. The row is labeled 'People with high blood sugar' and counts 37+ trials in type 2 diabetes (-15 mg/dL, certainty moderate by the authors' rating). It opens by saying people with normal blood sugar shouldn't expect a change.",
+   "evidence_pmids": [
+    "36467075",
+    "39640489",
+    "36313096",
+    "41543854"
+   ]
+  },
+  {
+   "id": "Insulin Sensitivity",
+   "action": "fixed",
+   "what": "Stays C, as the reviewer accepted: the largest trial and the two low-bias trials found nothing. Quality is now some_concerns.",
+   "evidence_pmids": [
+    "37598753",
+    "41543854",
+    "36313096"
+   ]
+  },
+  {
+   "id": "LDL Cholesterol",
+   "action": "fixed",
+   "what": "Now a B, matching the reviewer (see F3).",
+   "evidence_pmids": [
+    "36313096",
+    "36941490"
+   ]
+  },
+  {
+   "id": "Triglycerides",
+   "action": "fixed",
+   "what": "Stays C, as the reviewer accepted: the careful placebo trials found no difference. Quality is now some_concerns.",
+   "evidence_pmids": [
+    "36941490",
+    "41543854",
+    "34444711",
+    "39042390"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "fixed",
+   "what": "Stays D, as the reviewer accepted, with softer wording and a 4+ count (see F5).",
+   "evidence_pmids": [
+    "40740996",
+    "42433212"
+   ]
+  },
+  {
+   "id": "Inflammation",
+   "action": "fixed",
+   "what": "Same letter (C). Hand count of 7 kept instead of Zamani's 9, which mixes in barberry.",
+   "evidence_pmids": [
+    "36313096"
+   ]
+  },
+  {
+   "id": "Testosterone",
+   "action": "fixed",
+   "what": "Same letter (D). Men-only count of 1 kept, which the reviewer says is fine; the women's trial is described in the row.",
+   "evidence_pmids": [
+    "34444711",
+    "42470424"
+   ]
+  },
+  {
+   "id": "Heart Rate",
+   "action": "fixed",
+   "what": "Now Heart Rhythm, still Caution, with 7+ trials instead of 0 (see F1 and F4).",
+   "evidence_pmids": [
+    "12860219",
+    "36178742",
+    "34365978",
+    "37855412"
+   ]
+  }
+ ]
 }

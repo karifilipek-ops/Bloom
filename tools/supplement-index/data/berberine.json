@@ -3,54 +3,60 @@
  "name": "Berberine",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Don't buy it to lose weight. \"Nature's Ozempic\" averages about 2 lb, and the largest careful trial found no loss at all. It can lower blood sugar and cholesterol a bit if yours are high, but it clashes with a lot of medicines.",
+ "status": "reviewed",
+ "one_liner": "Don't buy it to lose weight. \"Nature's Ozempic\" averages about 2 lb, and the largest careful trial found no loss at all. It can lower blood sugar and cholesterol a bit if yours are high, but it clashes with a lot of medicines. Skip it if you're pregnant, trying to be, or breastfeeding.",
  "rows": [
   {
    "id": "body-weight",
    "claim": "Body Weight",
    "effect": "trivial",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Hand count of trials of plain berberine against placebo or the same care without berberine that report weight or BMI between groups. The big reviews pool more (21 trials in Zamani 2022), but by our reading many of those used barberry fruit or juice, mixes or a drug made from berberine, or compared berberine with another medicine, so we didn't use that number. Two of the six reported BMI, not pounds.",
+   "studies": 7,
+   "studies_min": true,
+   "studies_basis": "Hand count of trials of plain berberine against placebo, or the same care without it, where we could see a between-group result for weight or BMI. It's a floor. The big reviews name more, but we couldn't confirm a between-group result for Zhang 2008, Pérez-Rubio 2013, An 2014, Wang 2016, Ruiz-Herrera 2023, Derosa 2013, Gu 2010, Wei 2012, Mei 2016 or Zhang 2023, so they aren't counted. By our reading, many other trials in those reviews used barberry, mixes or a drug made from berberine.",
    "counted_trials": [
     {
      "pmid": "41543854",
-     "who": "Lei 2026",
+     "who": "Lei 2026: 337 adults with obesity and fatty liver, 6 months",
      "result": "none"
     },
     {
      "pmid": "34444711",
-     "who": "Zhao 2021 (BMI)",
+     "who": "Zhao 2021: 84 men with raised cholesterol, 12 weeks (BMI)",
+     "result": "none"
+    },
+    {
+     "pmid": "34365978",
+     "who": "Ming 2021: 148 adults with newly found high blood sugar, 16 weeks",
      "result": "none"
     },
     {
      "pmid": "34931749",
-     "who": "Chan 2022",
+     "who": "Chan 2022: 113 people on antipsychotics, 12 weeks",
      "result": "benefit"
     },
     {
      "pmid": "34773803",
-     "who": "Qiu 2022",
-     "result": "benefit"
-    },
-    {
-     "pmid": "26252777",
-     "who": "Yan 2015",
+     "who": "Qiu 2022: 65 people on antipsychotics, 8 weeks",
      "result": "benefit"
     },
     {
      "pmid": "34961418",
-     "who": "Pu 2021 (BMI)",
+     "who": "Pu 2021: 132 people on an antipsychotic, 12 weeks (BMI)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26252777",
+     "who": "Yan 2015: 124 adults with fatty liver, 16 weeks, no placebo pill",
      "result": "benefit"
     }
    ],
-   "participants": 855,
+   "participants": 1003,
    "consistency": "low",
-   "quality": "serious_concerns",
+   "quality": "some_concerns",
    "grade": "D",
-   "grade_reason": "The average is under 1 kg, too small to matter. The largest careful trial found no weight loss at all, and three of the four trials that did find some were in people taking antipsychotic medicine.",
-   "effect_number": "Pooled: -0.88 kg (95% CI -1.36 to -0.39) in Elahi Vahed 2026; -0.84 kg (-1.34 to -0.34) in Zamani 2022, which includes barberry. Largest placebo trial: +0.05 kg (-0.74 to 0.84) at 6 months. Semaglutide 2.4 mg vs placebo for comparison: -12.7 kg (-13.7 to -11.7) at 68 weeks.",
+   "grade_reason": "The average is under 1 kg (2 lb), too small to matter. Four of the seven trials we could check did find a little more loss, but the largest and most careful one found none. In one review, the four trials with fewer flaws also averaged zero.",
+   "effect_number": "Pooled: -0.88 kg (95% CI -1.36 to -0.39) in Elahi Vahed 2026; -0.84 kg (-1.34 to -0.34) in Zamani 2022, which includes barberry. Zamani's four trials without a high risk of bias: +0.07 kg (-0.76 to 0.91). Largest placebo trial: +0.05 kg (-0.74 to 0.84) at 6 months. Semaglutide 2.4 mg vs placebo for comparison: -12.7 kg (-13.7 to -11.7) at 68 weeks.",
    "real_life": "Berberine averages about 2 lb over a few months. In its main 68-week trial, weekly semaglutide (the drug in Ozempic and Wegovy) took off about 28 lb more than placebo.",
    "groups": [
     {
@@ -62,13 +68,21 @@
      "finding": "About 2 to 6 lb better than placebo in two trials lasting 8 and 12 weeks. These medicines cause weight gain, so this may not carry over to anyone else."
     },
     {
+     "group": "Fatty liver, with diet and exercise coaching",
+     "finding": "About 5 lb better than coaching alone after 16 weeks in one trial. There was no placebo pill, so people knew what they were getting."
+    },
+    {
+     "group": "Newly found high blood sugar",
+     "finding": "About 2 lb more than placebo over 16 weeks in 148 people, which could be chance."
+    },
+    {
      "group": "People at a healthy weight",
      "finding": "We found no good evidence that it makes lean people leaner."
     }
    ],
    "dose": "900 to 1,500 mg a day in most trials",
    "duration": "8 weeks to 6 months",
-   "plain_english": "Berberine is sold as \"nature's Ozempic,\" and it isn't close. Reviews put the average loss at about 2 lb. In the largest careful trial, 337 adults with obesity took it for 6 months and lost no more than people on placebo. If you're buying it to lose weight, save your money.",
+   "plain_english": "Berberine is sold as \"nature's Ozempic,\" and it isn't close. Reviews, some of which mix in barberry, put the average loss at about 2 lb. In the largest careful trial, 337 adults with obesity took it for 6 months and lost no more than people on placebo. If you're buying it to lose weight, save your money.",
    "sources": [
     {
      "pmid": "41543854",
@@ -79,7 +93,7 @@
      "journal": "JAMA network open",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "No significant differences were observed between study arms for VAT area (1.4% [97.5% CI, −2.4% to 5.2%]) or liver fat content",
+     "finding_quote": "Weight, kg 92.3 (15.8) 90.4 (16.3) −1.9 (3.6) 90.8 (15.7) 88.9 (16.0) −1.8 (3.7) 0.05 (−0.74 to 0.84) .90",
      "funding_or_coi": null
     },
     {
@@ -126,8 +140,20 @@
      "year": 2015,
      "journal": "PloS one",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "paralleled with better improvement in body weight, HOMA-IR, and serum lipid profiles",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34365978",
+     "doi": "10.1186/s13073-021-00942-7",
+     "title": "Effectiveness and safety of Bifidobacterium and berberine in human hyperglycemia and their regulatory effect on the gut microbiota: a multi-center, double-blind, randomized, parallel-controlled study",
+     "first_author": "Ming J",
+     "year": 2021,
+     "journal": "Genome medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "BW, kg 66.69 ± 10.12 − 1.29 (− 2.09, − 0.48)",
      "funding_or_coi": null
     },
     {
@@ -214,7 +240,7 @@
   {
    "id": "body-fat",
    "claim": "Body Fat",
-   "effect": "none",
+   "effect": "too_little_research",
    "direction": "neutral",
    "studies": 3,
    "studies_basis": "Hand count of placebo-controlled trials of berberine alone that measured body fat. A trial against another herb with no placebo, a trial of a mix, and studies without random groups aren't counted.",
@@ -239,7 +265,7 @@
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
-   "grade_reason": "Two of the three trials, including by far the largest, found no real difference from placebo. The third found about 2 lb and involved the company that makes the product.",
+   "grade_reason": "Only three trials have tested this. Two, including by far the largest, found no real difference from placebo. The third found about 2 lb and involved the company that makes the product.",
    "effect_number": "Belly (visceral) fat area: +1.4% vs placebo (97.5% CI -2.4 to 5.2) at 6 months in 337 adults. Phytosome trial: total fat -0.95 kg (-1.42 to -0.44) at 60 days in 49 adults.",
    "real_life": "In a 6-month trial, deep belly fat ended up about the same with berberine as with placebo.",
    "groups": [
@@ -320,17 +346,19 @@
   {
    "id": "blood-glucose",
    "claim": "Blood Glucose",
-   "effect": "mixed",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
    "direction": "improves",
-   "studies": 18,
-   "studies_basis": "Trials of berberine against placebo that measured fasting blood sugar, from a 2023 review (Zhao 2023). Most were in people with type 2 diabetes or related problems.",
-   "participants": 1522,
-   "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "C",
-   "grade_reason": "It clearly helps when blood sugar is high and does about nothing when it's normal. Many of the trials are small, from China and poorly controlled.",
-   "effect_number": "Fasting glucose: -0.52 mmol/L, about -9 mg/dL (95% CI -13 to -6), 18 trials. Starting under 100 mg/dL: -1.8 mg/dL (-4.2 to 0.6), 10 trials (Zamani 2022, includes barberry).",
-   "real_life": "If your fasting blood sugar is already under 100 mg/dL, expect no real change. If it's high, the average drop is around 10 mg/dL.",
+   "studies": 37,
+   "studies_min": true,
+   "studies_basis": "Trials in people with type 2 diabetes from a 2022 review (Xie 2022): berberine against placebo or no treatment, or added to a diabetes medicine against the same medicine. The authors rate the certainty as moderate. It's a floor, because newer trials aren't in it. Trials in people with normal blood sugar are described below but not counted.",
+   "participants": 3048,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_reason": "In people with type 2 diabetes the drop shows up again and again, whether berberine is taken alone or with medicine. It isn't an A because the trials vary, few were blinded, and nearly all were done in China.",
+   "effect_number": "Type 2 diabetes, fasting glucose: -0.82 mmol/L, about -15 mg/dL (95% CI -17 to -13), 37 trials, alone and added to medicine together. Alone vs placebo: about -16 mg/dL (-25 to -8). Starting under 100 mg/dL: -1.8 mg/dL (-4.2 to 0.6), 10 trials (Zamani 2022, includes barberry).",
+   "real_life": "A fasting reading of 160 mg/dL might come down to about 145. If yours is already under 100, expect no real change.",
    "groups": [
     {
      "group": "Normal blood sugar",
@@ -342,27 +370,27 @@
     },
     {
      "group": "Type 2 diabetes, berberine on its own",
-     "finding": "Fasting blood sugar about 11 mg/dL lower than without it."
+     "finding": "Fasting blood sugar about 16 mg/dL lower than with placebo. It wasn't clearly better than diabetes medicines."
     },
     {
      "group": "Type 2 diabetes, berberine added to diabetes medicine",
-     "finding": "About 18 mg/dL lower than the medicine alone. That stacking is also how blood sugar can drop too far, so it needs a doctor."
+     "finding": "About 18 mg/dL lower than the medicine alone. Stacking them is also how blood sugar can drop too far, so only do it with your doctor."
     }
    ],
    "dose": "900 to 1,500 mg a day, split up",
-   "duration": "1 to 6 months",
-   "plain_english": "Berberine can lower blood sugar, but mainly in people whose blood sugar is high. If yours is normal, it does next to nothing, so it won't rescue a big carb meal or sharpen your energy. If you have diabetes, it's a conversation with your doctor, not a swap for your medicine.",
+   "duration": "Mostly 2 to 6 months",
+   "plain_english": "If your blood sugar is normal, don't expect berberine to change it. If it's high, berberine can bring it down, but it doesn't replace your medicine. In people with type 2 diabetes, fasting blood sugar fell by about 15 points on a US meter. Taken with diabetes medicine it can push blood sugar too low, so talk to your doctor first.",
    "sources": [
     {
-     "pmid": "37598753",
-     "doi": "10.1016/j.tjnut.2023.08.016",
-     "title": "Overall and Sex-Specific Effect of Berberine on Glycemic and Insulin-Related Traits: a Systematic Review and Meta-Analysis of Randomized Controlled Trials",
-     "first_author": "Zhao JV",
-     "year": 2023,
-     "journal": "The Journal of nutrition",
+     "pmid": "36467075",
+     "doi": "10.3389/fphar.2022.1015045",
+     "title": "Glucose-lowering effect of berberine on type 2 diabetes: A systematic review and meta-analysis",
+     "first_author": "Xie W",
+     "year": 2022,
+     "journal": "Frontiers in pharmacology",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Berberine lowered fasting glucose (-0.52 mmol/L, 95% CI -0.72 to -0.33; 18 studies, n = 1522)",
+     "read": "full_text",
+     "finding_quote": "berberine could reduce FPG (WMD = -0.82 mmol/L, 95% CI (-0.95, -0.70))",
      "funding_or_coi": null
     },
     {
@@ -373,8 +401,8 @@
      "year": 2024,
      "journal": "Frontiers in pharmacology",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "BBR alone significantly reduced fasting plasma glucose (FPG) (MD = -0.59 mmol/L, p = 0.048)",
+     "read": "full_text",
+     "finding_quote": "compared with placebo, the reduction was statistically significant (MD = −0.90 mmol/L, 95% CI (−1.39, −0.42), p < 0.01)",
      "funding_or_coi": null
     },
     {
@@ -398,12 +426,24 @@
      "journal": "Frontiers in nutrition",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "The risk of bias for all the outcomes was a highly serious limitation",
+     "finding_quote": "fasting blood glucose (FBG) (WMD = −7.74 mg/dl; 95%CI −10.79, −4.70; P < 0.001)",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A small placebo-controlled trial in 19 healthy people also found no change in fasting or long-term blood sugar after 30 days on a high-absorption berberine.",
+   "counter_evidence": "Counting every comparison, not just placebo, berberine alone only just beat the control groups (about 11 mg/dL, and it could be close to zero). In 19 healthy people, 30 days on a high-absorption berberine didn't lower blood sugar more than placebo. In the 7 women, it was actually a bit lower on placebo.",
    "counter_sources": [
+    {
+     "pmid": "39640489",
+     "doi": "10.3389/fphar.2024.1455534",
+     "title": "Effects of administering berberine alone or in combination on type 2 diabetes mellitus: a systematic review and meta-analysis",
+     "first_author": "Wang J",
+     "year": 2024,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "BBR’s effect on lowering FPG approached statistical significance (MD = −0.59 mmol/L, 95% CI: −1.18, −0.01, p = 0.048 < 0.05)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "40278369",
      "doi": "10.3390/metabo15040240",
@@ -412,24 +452,11 @@
      "year": 2025,
      "journal": "Metabolites",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "no statistically significant changes in any of the safety markers related to liver or kidney health were detected",
-     "funding_or_coi": "Authors work for Isura, linked to the product tested."
-    },
-    {
-     "pmid": "40740996",
-     "doi": "10.3389/fphar.2025.1572197",
-     "title": "Efficacy and safety of berberine on the components of metabolic syndrome: a systematic review and meta-analysis of randomized placebo-controlled trials",
-     "first_author": "Liu D",
-     "year": 2025,
-     "journal": "Frontiers in pharmacology",
-     "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "berberine does not significantly affect normal values for these indicators",
-     "funding_or_coi": null
+     "finding_quote": "there were no significant differences between the berberine treatment group and the placebo group across both genders, except for fasting blood glucose and HbA1c, which were significantly lower in the female placebo group at 30 days",
+     "funding_or_coi": "Authors work for Isura, linked to the product tested."
     }
    ],
-   "applies_to": null,
    "type": "benefit",
    "grade_override": null,
    "safety_label": null
@@ -443,7 +470,7 @@
    "studies_basis": "Trials of berberine against placebo that measured insulin resistance, from a 2023 review (Zhao 2023).",
    "participants": 1065,
    "consistency": "low",
-   "quality": "serious_concerns",
+   "quality": "some_concerns",
    "grade": "C",
    "grade_reason": "The average result looks good, but the largest careful trial, in people without diabetes, found nothing.",
    "effect_number": "HOMA-IR (a blood-test score of insulin resistance, lower is better): -0.85 (95% CI -1.16 to -0.53), 12 trials. Two low-bias trials in another review: -0.25 (-0.80 to 0.30).",
@@ -532,9 +559,9 @@
    "studies_basis": "Trials of berberine against placebo that measured LDL, from a 2023 review (Blais 2023). Of the review's 18 trials, 15 were done in China or Hong Kong. Two newer placebo trials are described here but not added to the count.",
    "participants": 1447,
    "consistency": "moderate",
-   "quality": "serious_concerns",
-   "grade": "C",
-   "grade_reason": "This is berberine's best result, and a careful 337-person trial backs it up. It isn't a B because most of the trials are weak, nearly all come from one part of the world, and the careful trial found less than half the average drop.",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_reason": "The drop shows up in most trials, and a careful 337-person trial backs it up. It isn't an A because the drop is small, many of the trials are weak, and nearly all come from one part of the world.",
    "effect_number": "-0.46 mmol/L, about -18 mg/dL (95% CI -24 to -12), 14 trials. Largest careful trial: -7.7 mg/dL (-13.1 to -1.9).",
    "real_life": "An LDL of 140 mg/dL might land somewhere between 122 and 132. We found no trial showing that berberine prevents heart attacks.",
    "groups": [
@@ -557,7 +584,7 @@
    ],
    "dose": "900 to 1,500 mg a day",
    "duration": "1 to 6 months",
-   "plain_english": "If your LDL (the \"bad\" cholesterol) is high, berberine can bring it down a bit. The average is about 18 mg/dL, but the best trial found closer to 8. It isn't a substitute for a cholesterol medicine you've been prescribed, and if your LDL is already low there's little to gain.",
+   "plain_english": "If your LDL (the \"bad\" cholesterol) is high, berberine can bring it down a bit. The average is about 18 mg/dL, but the most careful trial found less than half of that, about 8. It isn't a substitute for a cholesterol medicine you've been prescribed, and if your LDL is already low there's little to gain.",
    "sources": [
     {
      "pmid": "36941490",
@@ -569,6 +596,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Berberine reduced LDL cholesterol (- 0.46 mmol/L, 95% CI - 0.62 to - 0.30, 14 studies, n = 1447)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36313096",
+     "doi": "10.3389/fnut.2022.1013055",
+     "title": "The effects of berberine supplementation on cardiovascular risk factors in adults: A systematic review and dose-response meta-analysis",
+     "first_author": "Zamani M",
+     "year": 2022,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "low-density lipoprotein WMD = −9.63 mg/dl; 95%CI, −13.87, −5.39; P < 0.001)",
      "funding_or_coi": null
     },
     {
@@ -625,7 +664,7 @@
    "studies_basis": "Trials of berberine against placebo that measured HDL, from a 2023 review (Blais 2023).",
    "participants": 1471,
    "consistency": "low",
-   "quality": "serious_concerns",
+   "quality": "some_concerns",
    "grade": "D",
    "grade_reason": "The average change is about 2 mg/dL, too small to matter, and other good trials found none.",
    "effect_number": "+0.06 mmol/L, about +2 mg/dL (95% CI 0 to +4), 15 trials.",
@@ -714,7 +753,7 @@
    "studies_basis": "Trials of berberine against placebo that measured triglycerides, from a 2023 review (Blais 2023).",
    "participants": 1661,
    "consistency": "low",
-   "quality": "serious_concerns",
+   "quality": "some_concerns",
    "grade": "C",
    "grade_reason": "The pooled drop is decent, but most of the newer placebo trials we checked, including the largest, found no difference.",
    "effect_number": "-0.34 mmol/L, about -30 mg/dL (95% CI -41 to -20), 18 trials. No clear effect in three low-bias trials of another review: -8.8 mg/dL (-23.0 to 5.4).",
@@ -770,7 +809,7 @@
      "journal": "Frontiers in nutrition",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "The risk of bias for all the outcomes was a highly serious limitation",
+     "finding_quote": "BBR significantly reduced triglyceride (WMD = −23.70 mg/dl; 95%CI −30.16, −17.25; P < 0.001)",
      "funding_or_coi": null
     }
    ],
@@ -824,7 +863,8 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 4,
-   "studies_basis": "Hand count of placebo-controlled trials of berberine alone with a blood pressure result we could check. A fifth (Zhang 2008) is in a pooled result that found no effect, but we couldn't see its own number, so it isn't counted. One 24-person trial saw a drop only from before to after, not against placebo, so it counts as no effect.",
+   "studies_min": true,
+   "studies_basis": "Hand count of placebo-controlled trials of berberine alone with a blood pressure result we could check. It's a floor. Zhang 2008 and three trials in people with schizophrenia are in pooled results that found no clear effect, but we couldn't see their own numbers, so they aren't counted. One 24-person trial saw a drop only from before to after, not against placebo, so it counts as no effect.",
    "counted_trials": [
     {
      "pmid": "41543854",
@@ -851,8 +891,8 @@
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
-   "grade_reason": "None of the four placebo trials we could check showed berberine beating placebo, and neither did a review that pooled three trials.",
-   "effect_number": "Top number vs placebo: -0.9 mmHg (95% CI -7.2 to 5.5), 3 trials, 214 people (Liu 2025). Single trials: -1.5 mmHg (-7.5 to 4.4) in 84 men; -1.1 with berberine vs -1.5 with placebo in 70 adults.",
+   "grade_reason": "None of the four placebo trials we could check showed berberine beating placebo, and neither did two reviews that pooled three trials each.",
+   "effect_number": "Top number vs placebo: -0.9 mmHg (95% CI -7.2 to 5.5), 3 trials, 214 people (Liu 2025). People with schizophrenia: -1.6 mmHg (-3.9 to 0.7), 3 trials (Xie 2026). Single trials: -1.5 mmHg (-7.5 to 4.4) in 84 men; -1.1 with berberine vs -1.5 with placebo in 70 adults.",
    "real_life": "In a 12-week Polish trial, the top number fell about 1 point with berberine and about 1.5 with placebo.",
    "groups": [
     {
@@ -870,7 +910,7 @@
    ],
    "dose": "1,000 to 1,500 mg a day",
    "duration": "3 to 6 months",
-   "plain_english": "Against a real placebo, berberine hasn't lowered blood pressure. You may see claims of a 5-point drop, but that number mixes in barberry juice and extracts, herb blends and trials with no placebo.",
+   "plain_english": "Most placebo trials found no clear drop in blood pressure. You may see claims of a 5-point drop, but that number mixes in barberry juice and extracts, herb blends and trials with no placebo.",
    "sources": [
     {
      "pmid": "40740996",
@@ -882,6 +922,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "The random-effects model showed no significant reduction in SBP (WMD: −0.879 mmHg; 95% CI: −7.223 to 5.464; p = 0.786)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42433212",
+     "doi": "10.3389/fpsyt.2026.1846995",
+     "title": "Adjunctive berberine for schizophrenia with metabolic syndrome: a systematic review and meta-analysis",
+     "first_author": "Xie K",
+     "year": 2026,
+     "journal": "Frontiers in psychiatry",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No significant differences were noted between the two groups regarding SBP (3 RCTs, MD = −1.62, 95% CI: −3.94 to 0.71",
      "funding_or_coi": null
     },
     {
@@ -945,7 +997,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2022 review of 20 trials found the top number about 5.5 points lower. By our reading many of those trials used barberry or mixes, and most were rated high risk of bias. The better-run ones showed about 2 points.",
+   "counter_evidence": "A 2022 review of 20 trials found the top number about 5.5 points lower. By our reading many of those trials used barberry or mixes, and most were rated high risk of bias. The better-run ones showed about 2 points. A 2026 review of supplements for people on antipsychotics also says berberine lowered the top number, though another 2026 review in people with schizophrenia found no clear drop.",
    "counter_sources": [
     {
      "pmid": "36313096",
@@ -956,7 +1008,19 @@
      "journal": "Frontiers in nutrition",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "A total of 20 effect sizes from",
+     "finding_quote": "systolic blood pressure (WMD = −5.46 mmHg; 95%CI −8.17, −2.76; P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42442701",
+     "doi": "10.1055/a-2869-0635",
+     "title": "Efficacy and tolerability of nutraceuticals and phytotherapics for antipsychotic-induced weight gain in schizophrenia spectrum disorders: Systematic review and meta-analysis",
+     "first_author": "Di Francesco A",
+     "year": 2026,
+     "journal": "Pharmacopsychiatry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "berberine reduced systolic blood pressure",
      "funding_or_coi": null
     }
    ],
@@ -978,7 +1042,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_reason": "Hormone numbers improved in some trials, but having a baby, the result that matters most to many of these women, didn't clearly improve.",
-   "effect_number": "Total testosterone: -0.34 (95% CI -0.47 to -0.20) in 8 trials, 577 women; the review's summary gives no unit. Women who ovulated, compared with no treatment: ratio 1.21 (95% CI 0.95 to 1.54), one trial. Live births in the largest trial: 36% letrozole, 34% letrozole plus berberine, 22% berberine.",
+   "effect_number": "Total testosterone: -0.34 (95% CI -0.47 to -0.20) in 8 trials, 577 women, alone and added to medicine together, vs placebo or no treatment; the review's summary gives no unit. Women who ovulated, compared with no treatment: ratio 1.21 (95% CI 0.95 to 1.54), one trial. Live births in the largest trial: 36% letrozole, 34% letrozole plus berberine, 22% berberine.",
    "real_life": "In a trial of 644 women trying to get pregnant, 22% had a baby on berberine and 36% on letrozole. Taking both gave 34%.",
    "groups": [
     {
@@ -987,7 +1051,7 @@
     },
     {
      "group": "Women trying to get pregnant",
-     "finding": "Berberine did worse than letrozole and added nothing to it."
+     "finding": "In the largest trial, berberine did worse than letrozole and added nothing to it."
     },
     {
      "group": "Women doing IVF",
@@ -1023,8 +1087,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A trial of 150 women having IVF found more pregnancies with berberine than with placebo.",
+   "counter_evidence": "A 2024 review of 10 trials (713 women) found more ovulation and about twice as many pregnancies when berberine was added to standard medicine. It counted pregnancies, not births. A trial of 150 women having IVF also found more pregnancies than with placebo.",
    "counter_sources": [
+    {
+     "pmid": "39236662",
+     "doi": "10.1016/j.explore.2024.103040",
+     "title": "Berberine as adjuvant therapy for treating reduced fertility potential in women with polycystic ovary syndrome: A meta-analysis of randomized controlled trials",
+     "first_author": "Ha S",
+     "year": 2024,
+     "journal": "Explore (New York, N.Y.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "ovulation rate (risk ratio [RR] 1.41; 95 % CI 1.26-1.60), and clinical pregnancy rate (RR 1.96; 95 % CI 1.59-2.41) compared to Western medicine alone",
+     "funding_or_coi": null
+    },
     {
      "pmid": "23869585",
      "doi": "10.1111/cen.12294",
@@ -1047,8 +1123,8 @@
    "claim": "Inflammation",
    "effect": "mixed",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Hand count of trials of berberine alone that measured CRP, a blood marker of inflammation, against placebo or the same care without it. Pooled reviews list more, but they mix in barberry. One heart-procedure trial is left out because its summary doesn't say whether the groups differed.",
+   "studies": 7,
+   "studies_basis": "Hand count of trials of berberine alone that measured CRP, a blood marker of inflammation, against placebo or the same care without it. Pooled reviews list more, but they mix in barberry. One heart-procedure trial is left out because its summary doesn't say whether the groups differed. Zhang 2022 (heart bypass) is counted from its summary, which says berberine significantly lowered CRP but gives no number.",
    "counted_trials": [
     {
      "pmid": "41543854",
@@ -1058,6 +1134,11 @@
     {
      "pmid": "35037116",
      "who": "Li 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36178742",
+     "who": "Zhang 2022",
      "result": "benefit"
     },
     {
@@ -1081,17 +1162,21 @@
      "result": "none"
     }
    ],
-   "participants": 654,
+   "participants": 854,
    "consistency": "low",
-   "quality": "some_concerns",
+   "quality": "serious_concerns",
    "grade": "C",
-   "grade_reason": "Two trials found less inflammation than the comparison group and four didn't. The reviews disagree with each other too.",
+   "grade_reason": "Three trials found less inflammation than the comparison group and four didn't. The reviews disagree with each other too.",
    "effect_number": "CRP: -0.72 mg/L (95% CI -1.40 to -0.04) in 337 adults. Pooled reviews: +0.05 mg/L (-0.59 to 0.68, 9 trials), -0.42 (-0.82 to -0.03) and -1.33 mg/L (18 trials with barberry).",
    "real_life": "CRP is only a blood marker. A small drop isn't something you'd feel, and it doesn't mean less soreness after training.",
    "groups": [
     {
      "group": "Obesity and fatty liver",
      "finding": "A small drop of 0.7 mg/L in 337 people, but none in a trial of 70."
+    },
+    {
+     "group": "People with schizophrenia, heart patients and people with COVID",
+     "finding": "CRP fell in a schizophrenia trial and after heart bypass surgery. It wasn't clearly better than usual care after a stent procedure, and it did nothing extra in COVID."
     },
     {
      "group": "Prediabetes",
@@ -1127,6 +1212,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "36178742",
+     "doi": "10.1161/CIRCEP.122.011160",
+     "title": "Preventive Effect of Berberine on Postoperative Atrial Fibrillation",
+     "first_author": "Zhang J",
+     "year": 2022,
+     "journal": "Circulation. Arrhythmia and electrophysiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral berberine significantly decreased lipopolysaccharide, CRP (C-reactive protein), and IL (interleukin)-6 levels.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "41305635",
      "doi": "10.3390/nu17223585",
      "title": "The Influence of Berberine on Vascular Function Parameters, Among Them VEGF, in Individuals with MAFLD: A Double-Blind, Randomized, Placebo-Controlled Trial",
@@ -1159,7 +1256,7 @@
      "journal": "Avicenna journal of phytomedicine",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "there was no significant difference between the berberine and placebo groups in the improvement of clinical symptoms",
+     "finding_quote": "there was no significant difference between the berberine and placebo groups in the improvement of clinical symptoms (cough, shortness of breath, nausea, loss of smell and taste, diarrhea, dizziness, sore throat, stomachache, body aches, and body temperature), quantitative CRP",
      "funding_or_coi": null
     },
     {
@@ -1295,7 +1392,7 @@
      "year": 2025,
      "journal": "Metabolites",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "no statistically significant changes in any of the safety markers related to liver or kidney health were detected",
      "funding_or_coi": "Authors work for Isura, linked to the product tested."
     }
@@ -1400,39 +1497,226 @@
    "counter_sources": []
   },
   {
-   "id": "heart-rate",
-   "claim": "Heart Rate",
-   "type": "safety",
+   "id": "ibs-symptoms",
+   "claim": "IBS Symptoms",
+   "applies_to": "People with diarrhea-type IBS",
    "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_min": false,
+   "studies_basis": "Hand count of trials of berberine against placebo. A 2026 review pooled 19 more trials that combined berberine with probiotics, medicines or herbs, but we couldn't see each trial's own result, and 6 of them gave berberine to both groups, so none are counted.",
+   "counted_trials": [
+    {
+     "pmid": "26400188",
+     "who": "Chen 2015: 132 adults with diarrhea-type IBS, 8 weeks",
+     "result": "benefit"
+    }
+   ],
+   "participants": 132,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "One placebo trial found it helped with diarrhea, belly pain and urgency. That's a good sign, but it's a single trial that nobody has repeated, and its summary doesn't say how big the difference was.",
+   "effect_number": "Better than placebo at 8 weeks for how often people had diarrhea (P = 0.032), belly pain (P < 0.01) and urgency (P < 0.01), 132 randomized. The summary gives no sizes. Added to other treatments: odds of responding 4.19 (95% CI 3.13 to 5.61), 19 trials, low certainty.",
+   "real_life": "In the trial, people on berberine had diarrhea, belly pain and sudden urges less often than people on placebo.",
+   "groups": [
+    {
+     "group": "Diarrhea-type IBS",
+     "finding": "Better than placebo over 8 weeks in 132 people."
+    },
+    {
+     "group": "Berberine added to probiotics or IBS medicine",
+     "finding": "More people improved in 19 small trials, but most weren't blinded and some gave berberine to both groups."
+    },
+    {
+     "group": "Sudden diarrhea from a bug",
+     "finding": "In a trial of 165 adults, one 400 mg dose stopped E. coli diarrhea within a day in 42% of people, against 20% without it. It did little for cholera."
+    },
+    {
+     "group": "Constipation-type IBS",
+     "finding": "We found no trial, and berberine can cause constipation."
+    }
+   ],
+   "dose": "400 mg, given twice a day in the placebo trial",
+   "duration": "8 weeks",
+   "plain_english": "If your IBS is the diarrhea kind, berberine might calm it. One decent placebo trial found less diarrhea, pain and urgency over 8 weeks. That's one trial, so call it promising. If you get constipated easily, it could make things worse.",
+   "sources": [
+    {
+     "pmid": "26400188",
+     "doi": "10.1002/ptr.5475",
+     "title": "A Randomized Clinical Trial of Berberine Hydrochloride in Patients with Diarrhea-Predominant Irritable Bowel Syndrome",
+     "first_author": "Chen C",
+     "year": 2015,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "were significantly more pronounced in the berberine group than the placebo group in the 8 weeks of treatment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42877511",
+     "doi": "10.3389/fphar.2026.1795170",
+     "title": "A meta-analysis of berberine combined with brain-gut axis-targeted agents for diarrhoea-predominant irritable bowel syndrome",
+     "first_author": "Liu N",
+     "year": 2026,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The combination therapy demonstrated significantly greater efficacy than monotherapy (OR = 4.19, 95% CI: 3.13–5.61)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3549923",
+     "doi": "10.1093/infdis/155.5.979",
+     "title": "Randomized controlled trial of berberine sulfate therapy for diarrhea due to enterotoxigenic Escherichia coli and Vibrio cholerae",
+     "first_author": "Rabbani GH",
+     "year": 1987,
+     "journal": "The Journal of infectious diseases",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly more patients who were treated with BS and had ETEC diarrhea stopped having diarrhea as compared with the controls (42% vs 20%, P less than .05)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 19-trial review rates its own evidence as low certainty, and most of the trials weren't blinded.",
+   "counter_sources": [
+    {
+     "pmid": "42877511",
+     "doi": "10.3389/fphar.2026.1795170",
+     "title": "A meta-analysis of berberine combined with brain-gut axis-targeted agents for diarrhoea-predominant irritable bowel syndrome",
+     "first_author": "Liu N",
+     "year": 2026,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the quality of evidence for the primary outcome was rated as low",
+     "funding_or_coi": null
+    }
+   ],
+   "type": "benefit",
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "heart-rhythm",
+   "claim": "Heart Rhythm",
+   "type": "safety",
+   "effect": "mixed",
    "direction": "worsens",
-   "studies": 0,
-   "studies_basis": "Case reports only. We didn't find a trial built to check heart rhythm.",
-   "participants": 3,
+   "studies": 7,
+   "studies_min": true,
+   "studies_basis": "Hand count of controlled trials that tracked heart rhythm or heart tracings: three against placebo, and four in people with extra heartbeats that we read through a 2023 review (Qiao 2023), mostly against heart rhythm drugs. It's a floor: six more trials in that review didn't report tracings. The four published case reports aren't in this number.",
+   "counted_trials": [
+    {
+     "pmid": "12860219",
+     "who": "Zeng 2003: 156 people with heart failure and extra heartbeats, placebo",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36178742",
+     "who": "Zhang 2022: 200 people after heart bypass surgery, placebo",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34365978",
+     "who": "Ming 2021: 148 people with newly found high blood sugar, placebo",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Li & Li 1993: 50 people with extra heartbeats (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Wang 2003: 71 people with extra heartbeats (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Fan 2004: 263 people with extra heartbeats (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Rao & Yu 2010: 72 children with extra heartbeats (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": 960,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
-   "grade_reason": "Three people had a life-threatening heart rhythm while taking berberine, and it looks like berberine was at least part of the cause. It seems rare, but it's too serious to leave out.",
+   "grade_reason": "Four published cases describe a life-threatening heart rhythm in people taking berberine. Two of the four were also taking other supplements that may have played a part. Trials that watched the heart saw no extra dangerous rhythms, but nearly all were in patients under medical care.",
    "safety_label": "Rare dangerous heart rhythm",
-   "effect_number": "Three case reports from 2026 of a dangerous fast rhythm with a long QT interval (a delay in the heart's electrical reset). In one, the QT reading fell from 616 to 454 ms after stopping.",
-   "real_life": "Nobody knows how often this happens. No serious harm was reported in a trial that gave 600 mg a day for up to 2 years, though it wasn't designed to look for this.",
+   "effect_number": "Trials: no dangerous rhythms blamed on berberine in 156 heart failure patients; irregular heartbeat after bypass surgery 20% vs 35% on placebo; abnormal tracing or heart problem 3 of 49 vs 2 of 99 on placebo, no clear difference. Cases: QT readings (the heart's electrical reset time) of 616 and 667 ms, falling to 454 and 413 after stopping.",
+   "real_life": "Nobody knows how often this happens. It looks rare, but the people it happened to were taking berberine on their own, not in a trial.",
    "groups": [
     {
-     "group": "A 36-year-old woman",
-     "finding": "Her heart stopped after several months of berberine bought online. Her heart tracing went back to normal after she quit."
+     "group": "Heart patients in trials",
+     "finding": "No extra dangerous rhythms in people with heart failure, after bypass surgery or with extra heartbeats. In the first two groups, berberine even calmed some rhythm problems. Doctors were watching them closely."
     },
     {
-     "group": "A 61-year-old man",
-     "finding": "Needed a shock to restart a normal rhythm. He took two forms of berberine plus other supplements, and his magnesium was low."
+     "group": "Healthy people taking it on their own",
+     "finding": "We found no trial that properly tested heart rhythm in this group, so the results in heart patients don't clear it."
     },
     {
-     "group": "A 92-year-old man",
-     "finding": "Needed repeated shocks after about 2 weeks on 500 mg a day. He recovered."
+     "group": "The four cases",
+     "finding": "Women aged 36 and 56 and men aged 61 and 92. The 36-year-old's heart stopped after months of berberine bought online. The 56-year-old was also taking up to 6 times the advised dose of hemp oil, and the 61-year-old took several supplements and had low magnesium."
     }
    ],
-   "dose": "500 mg a day in one case; not always reported",
-   "duration": "2 weeks to several months",
-   "plain_english": "A few people taking berberine have had a dangerous heart rhythm, including a 36-year-old. It looks rare, and other factors played a part in at least one case. Skip berberine if you've been told you have a long QT interval or take medicine that affects heart rhythm. If you faint or your heart races, stop taking it and get emergency care.",
+   "dose": "1,000 to 2,000 mg a day in the placebo trials we could check; 250 and 500 mg in the two cases that gave a dose",
+   "duration": "7 days to about 2 years in trials; 2 weeks to several months in the cases",
+   "plain_english": "A few people taking berberine have had a dangerous heart rhythm, including a 36-year-old. In trials that monitored heart patients, it didn't cause extra dangerous rhythms. That's reassuring, but it doesn't clear healthy people taking it unsupervised. Skip berberine if you've been told you have a long QT interval or take medicine that affects heart rhythm. If you faint or your heart races, stop taking it and get emergency care.",
    "sources": [
+    {
+     "pmid": "12860219",
+     "doi": "10.1016/s0002-9149(03)00533-2",
+     "title": "Efficacy and safety of berberine for congestive heart failure secondary to ischemic or idiopathic dilated cardiomyopathy",
+     "first_author": "Zeng XH",
+     "year": 2003,
+     "journal": "The American journal of cardiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Proarrhythmia was not observed, and there were no apparent side effects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36178742",
+     "doi": "10.1161/CIRCEP.122.011160",
+     "title": "Preventive Effect of Berberine on Postoperative Atrial Fibrillation",
+     "first_author": "Zhang J",
+     "year": 2022,
+     "journal": "Circulation. Arrhythmia and electrophysiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The POAF incidence was reduced from 35% to 20% under berberine treatment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34365978",
+     "doi": "10.1186/s13073-021-00942-7",
+     "title": "Effectiveness and safety of Bifidobacterium and berberine in human hyperglycemia and their regulatory effect on the gut microbiota: a multi-center, double-blind, randomized, parallel-controlled study",
+     "first_author": "Ming J",
+     "year": 2021,
+     "journal": "Genome medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Safety assessments were based on monitoring the vital signs, BW and physical examination, laboratory data, 12-lead electrocardiogram, hypoglycemia, and other adverse events.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37855412",
+     "doi": "10.1080/13880209.2023.2248167",
+     "title": "Efficacy and safety of berberine for premature ventricular contractions: a meta-analysis and systematic review of randomized controlled trials",
+     "first_author": "Qiao M",
+     "year": 2023,
+     "journal": "Pharmaceutical biology",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "both the intervention and comparison groups showed no significant change in electrocardiograph after intervention",
+     "funding_or_coi": null
+    },
     {
      "pmid": "42488242",
      "doi": "10.7759/cureus.111276",
@@ -1444,6 +1728,18 @@
      "read": "abstract",
      "finding_quote": "Following discontinuation of berberine, her symptoms and EKG abnormalities resolved completely.",
      "funding_or_coi": "A correction to this paper was published in 2026; we have not read it."
+    },
+    {
+     "pmid": "35607330",
+     "doi": "10.1016/j.hrcr.2022.03.018",
+     "title": "Harmless herbs? A case report of acquired long QT syndrome and torsades de pointes in a patient taking herbal supplements",
+     "first_author": "Déléaval M",
+     "year": 2022,
+     "journal": "HeartRhythm case reports",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "We therefore conclude that the concomitant intake of the berberine supplements and hemp oil caused significant QTc prolongation.",
+     "funding_or_coi": null
     },
     {
      "pmid": "42684237",
@@ -1468,7 +1764,10 @@
      "read": "full_text",
      "finding_quote": "the cardiology team determined berberine supplementation was the most likely cause of the QTc abnormalities and recurrent ventricular tachycardia",
      "funding_or_coi": null
-    },
+    }
+   ],
+   "counter_evidence": "Some lab and review work says berberine can lengthen the QT interval, the delay behind this kind of rhythm. The trials that checked heart tracings didn't see that, but none were built to settle it.",
+   "counter_sources": [
     {
      "pmid": "40248925",
      "doi": "10.2174/0127724328346501250404175826",
@@ -1480,20 +1779,17 @@
      "read": "abstract",
      "finding_quote": "it causes prolonged QT interval, bradycardia, hypotension, and cardiotoxicity",
      "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "A placebo-controlled trial in 1,108 people lasting up to 2 years reported no serious harm at 600 mg a day.",
-   "counter_sources": [
+    },
     {
-     "pmid": "31926918",
-     "doi": "10.1016/S2468-1253(19)30409-1",
-     "title": "Berberine versus placebo for the prevention of recurrence of colorectal adenoma: a multicentre, double-blinded, randomised controlled study",
-     "first_author": "Chen YX",
-     "year": 2020,
-     "journal": "The lancet. Gastroenterology & hepatology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "No serious adverse events were reported.",
+     "pmid": "37855412",
+     "doi": "10.1080/13880209.2023.2248167",
+     "title": "Efficacy and safety of berberine for premature ventricular contractions: a meta-analysis and systematic review of randomized controlled trials",
+     "first_author": "Qiao M",
+     "year": 2023,
+     "journal": "Pharmaceutical biology",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "both the intervention and comparison groups showed no significant change in electrocardiograph after intervention",
      "funding_or_coi": null
     }
    ],
@@ -1515,7 +1811,7 @@
     "journal": "JAMA network open",
     "type": "RCT",
     "read": "full_text",
-    "finding_quote": "No significant differences were observed between study arms for VAT area (1.4% [97.5% CI, −2.4% to 5.2%]) or liver fat content",
+    "finding_quote": "berberine hydrochloride (0.5 g) twice daily or a matching placebo for 6 months",
     "funding_or_coi": null
    },
    {
@@ -1625,7 +1921,7 @@
   },
   {
    "form": "Micellar berberine (LipoMicel)",
-   "what_we_know": "Another high-absorption version. Blood levels were about 6 times higher than regular berberine in 10 healthy people. But after 30 days in 19 healthy people, blood sugar was no different from placebo. Absorbing more hasn't been shown to do more.",
+   "what_we_know": "Another high-absorption version. Blood levels were about 6 times higher than regular berberine in 10 healthy people. But after 30 days in 19 healthy people, it hadn't lowered blood sugar any more than placebo. Absorbing more hasn't been shown to do more.",
    "sources": [
     {
      "pmid": "38004546",
@@ -1647,8 +1943,8 @@
      "year": 2025,
      "journal": "Metabolites",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "no statistically significant changes in any of the safety markers related to liver or kidney health were detected",
+     "read": "full_text",
+     "finding_quote": "there were no significant differences between the berberine treatment group and the placebo group across both genders, except for fasting blood glucose and HbA1c, which were significantly lower in the female placebo group at 30 days",
      "funding_or_coi": "Authors work for Isura, linked to the product tested."
     }
    ]
@@ -1674,9 +1970,9 @@
  ],
  "safety": {
   "upper_limit": "We found no official upper limit. Trials rarely went above 1,500 mg a day, and most lasted under 6 months. The longest good trial used a lower dose, 600 mg a day for up to 2 years, and reported no serious harm.",
-  "side_effects": "Mostly your stomach: constipation, diarrhea, gas, cramps or nausea. In one trial about a third of people had gut trouble, usually early on and temporary. Low blood sugar is rare without diabetes medicine, but an athletic man in his 40s taking it for performance passed out with a dangerously low reading. A dangerous heart rhythm has been reported too (see Heart Rate).",
+  "side_effects": "Mostly your stomach: constipation, diarrhea, gas, cramps or nausea. In one trial about a third of people had gut trouble, usually early on and temporary. Low blood sugar is rare without diabetes medicine, but an athletic man in his 40s taking it for performance passed out with a dangerously low reading. A dangerous heart rhythm has been reported too (see Heart Rhythm).",
   "interactions": "Berberine slows the liver enzymes that clear many common medicines, so they can build up. The clearest case is cyclosporine: in transplant patients, levels ran about 29% higher. In healthy men, 900 mg a day for 2 weeks also slowed the breakdown of losartan (a blood pressure pill), midazolam (a sedative) and dextromethorphan (the DM in cough medicine). Warfarin and some statins use the same enzymes, though the warfarin risk hasn't been tested in people. With diabetes medicine, blood sugar can drop too low.",
-  "talk_to_clinician_first": "Don't take it if you're pregnant, trying to get pregnant or breastfeeding, and never give it to a newborn. In lab and animal tests it pushes up the substance behind jaundice, which can harm a baby's brain. The human evidence is thin, so this is caution, not proof. Ask a doctor or pharmacist first if you take any daily medicine, especially cyclosporine, tacrolimus, a blood thinner, digoxin, diabetes medicine or anything for heart rhythm.",
+  "talk_to_clinician_first": "Don't take it if you're pregnant, trying to get pregnant or breastfeeding, and never give it to a newborn. In lab and animal tests it pushes up the substance behind jaundice, which can harm a baby's brain. The human evidence is thin, so this is caution, not proof. Ask a doctor or pharmacist first if you take any daily medicine, especially cyclosporine, tacrolimus, a blood thinner, digoxin, diabetes medicine or anything for heart rhythm. Ask first too if you or your baby has G6PD deficiency, an inherited blood condition. An older paper says berberine can cause severe breakdown of red blood cells in babies who have it, though a later review found no proof.",
   "sources": [
    {
     "pmid": "31926918",
@@ -1773,6 +2069,30 @@
     "read": "abstract",
     "finding_quote": "there was no association between maternal herb consumption during pregnancy and the incidence or severity of neonatal hyperbilirubinemia",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "9104069",
+    "doi": null,
+    "title": "Traditional Chinese medicine and treatment of neonatal jaundice",
+    "first_author": "Ho NK",
+    "year": 1996,
+    "journal": "Singapore medical journal",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Berberine can cause severe acute hemolysis in babies with G6PD deficiency.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11803427",
+    "doi": "10.1038/sj.jp.7210643",
+    "title": "Neonatal jaundice--traditional Chinese medicine approach",
+    "first_author": "Fok TF",
+    "year": 2001,
+    "journal": "Journal of perinatology : official journal of the California Perinatal Association",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "A thorough search of medical literature also fails to detect any evidence that any of the herbs stated in the G6PD deficiency alert card causes hemolysis in G6PD-deficient subjects.",
+    "funding_or_coi": null
    }
   ]
  },
@@ -1790,7 +2110,7 @@
      "journal": "JAMA network open",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "No significant differences were observed between study arms for VAT area (1.4% [97.5% CI, −2.4% to 5.2%]) or liver fat content",
+     "finding_quote": "Weight, kg 92.3 (15.8) 90.4 (16.3) −1.9 (3.6) 90.8 (15.7) 88.9 (16.0) −1.8 (3.7) 0.05 (−0.74 to 0.84) .90",
      "funding_or_coi": null
     },
     {
@@ -1844,7 +2164,7 @@
      "journal": "Metabolism: clinical and experimental",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "20 (34.5%) patients experienced transient gastrointestinal adverse effects",
+     "finding_quote": "The hypoglycemic effect of berberine was similar to that of metformin.",
      "funding_or_coi": null
     },
     {
@@ -1952,19 +2272,18 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Heart Rhythm",
-   "why": "The safety row here is about a dangerous rhythm, not a fast pulse. \"Heart Rate\" is the closest name on the list, but it undersells the problem."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. Every cited DOI was checked in OpenAlex instead: all matched and none was flagged as retracted.",
+  "Scite check pending: the daily limit was used up. Every cited DOI was checked in OpenAlex instead: all matched and none was flagged as retracted. One 1996 paper (PMID 9104069) has no DOI.",
   "We couldn't confirm berberine's status on the WADA list, so the page doesn't say. Check before publishing.",
-  "LactMed and NCCIH pages couldn't be opened from this session. The pregnancy and breastfeeding advice rests on a 1993 lab and rat study plus the 2001 review by Fok, which found no link between herb use in pregnancy and newborn jaundice.",
+  "LactMed and NCCIH pages couldn't be opened from this session. The pregnancy and breastfeeding advice rests on a 1993 lab and rat study plus the 2001 review by Fok, which found no link between herb use in pregnancy and newborn jaundice. The G6PD warning rests on one line in a 1996 paper's summary, which Fok disputes.",
   "Zamani 2022 pools barberry juice and extracts, mixes, berberine ursodeoxycholate (a different compound) and one trial that was retracted later (Mishra 2022). We judged which trials were which from the review's tables, reference names and doses, not by opening each one.",
   "Elahi Vahed 2026, Blais 2023, Zhao 2023 and Wang 2024 were read as abstracts, so we couldn't check whether they also include barberry or mixed products.",
   "Triglycerides has no cut-off in RUBRIC.md. Mixed was chosen because the careful trials disagree with the pooled result, not because of size.",
+  "Blood Glucose has a trivial line (5 mg/dL) but no middle one. We called a 15 mg/dL drop small, the same as an 18 mg/dL LDL drop. Calling it moderate wouldn't change the B.",
+  "Xie 2022's 37 trials mix berberine alone (7 trials against placebo or no treatment) with berberine added to medicine. Three of them list a dose of 9 g a day, which looks like a typing error in the review.",
+  "IBS: Chen 2015 was read as an abstract. It doesn't say how big the benefit was, or whether 400 mg was the dose or the daily total.",
+  "Zeng 2003 and Zhang 2022 (heart trials) were read as abstracts. Neither says whether the QT interval changed.",
   "Chan 2022 and Williams 2026 have published corrections we haven't read.",
   "Weight hand count: Qiu 2022 and Li 2022 look like two papers from the same schizophrenia trial. Each is counted once, in different rows."
  ],
@@ -2193,6 +2512,61 @@
    "tool": "PubMed",
    "query": "berberine AND (testosterone OR androgen) AND men AND (trial OR randomized)",
    "results": 3
+  },
+  {
+   "tool": "PubMed",
+   "query": "berberine AND irritable bowel syndrome",
+   "results": 36
+  },
+  {
+   "tool": "PubMed",
+   "query": "berberine AND (arrhythmia OR QT OR electrocardiogram OR \"atrial fibrillation\") AND (randomized OR randomised OR placebo)",
+   "results": 6
+  },
+  {
+   "tool": "PubMed",
+   "query": "berberine AND schizophrenia AND (blood pressure OR metabolic syndrome OR randomized)",
+   "results": 14
+  },
+  {
+   "tool": "PubMed",
+   "query": "Derosa G AND berberine",
+   "results": 9
+  },
+  {
+   "tool": "PubMed",
+   "query": "berberine AND (diarrhea OR diarrhoea) AND (randomized OR randomised OR controlled trial)",
+   "results": 19
+  },
+  {
+   "tool": "PubMed",
+   "query": "berberine AND (heart failure OR ventricular OR cardiac) AND clinical trial[Publication Type]",
+   "results": 15
+  },
+  {
+   "tool": "PubMed",
+   "query": "Wang L 2016 berberine hyperlipidemia placebo bifidobacterium OR berberine dyslipidemia placebo crossover 300 mg",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "berberine AND (body weight OR BMI OR obesity) AND placebo AND randomized controlled trial[Publication Type]",
+   "results": 19
+  },
+  {
+   "tool": "PubMed",
+   "query": "berberine AND blood pressure AND randomized controlled trial[Publication Type]",
+   "results": 12
+  },
+  {
+   "tool": "PubMed",
+   "query": "(berberine OR Huangliansu) AND (IBS-D OR \"irritable bowel\") AND (trial OR meta-analysis OR systematic review)",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "berberine AND fasting glucose AND (type 2 diabetes OR prediabetes) AND meta-analysis",
+   "results": 9
   }
  ]
 }

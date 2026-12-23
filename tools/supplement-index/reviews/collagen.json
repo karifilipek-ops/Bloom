@@ -1,0 +1,123 @@
+{
+ "slug": "collagen",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Skin Hydration",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 19,
+   "why_if_different": "Blind reasoning: pooled SMD about 0.44 (0.15 to 0.73) in the newest review, but nothing in trials without company money or in high-quality trials (Myung 2025), and a 2026 re-analysis finds no benefit in 0 of 3 independent trials. Reviews point different ways."
+  },
+  {
+   "claim": "Skin Aging",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 23,
+   "why_if_different": "Blind reasoning: elasticity improves in most pooled results, wrinkles null in the newest review, and no effect in unfunded or high-quality trials."
+  },
+  {
+   "claim": "Joint Pain",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 16,
+   "why_if_different": "Blind reasoning: hydrolyzed peptides only. Pooled SMD about -0.35 (review mixes collagen types); about 6 mm on 100 in active adults; at least three null trials (Bongers 2020, McAlindon 2011, the old three-country trial). Count is a floor."
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 12,
+   "why_if_different": "Blind reasoning: lean mass SMD 0.48, under about 1 kg, against placebos with no protein; newer nulls (Mertz 2021, Nulty 2025); loses to whey on muscle thickness."
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 11,
+   "why_if_different": "Blind reasoning: SMD 0.19, below the 0.2 line, and another review finds 0.08 with no clear effect."
+  },
+  {
+   "claim": "Recovery",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": "Blind reasoning: jump and rate-of-force recovery better in some trials, maximal strength recovery unclear at every time point."
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": "Blind reasoning: pooled soreness unclear at every time point."
+  },
+  {
+   "claim": "Bone Density",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": "Blind reasoning: three small trials in postmenopausal women, one of collagen alone."
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 11,
+   "why_if_different": "Blind reasoning: pooled -1.2 kg fat mass, but body fat percent unclear and about half of trials null."
+  },
+  {
+   "claim": "Hair Growth",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": "Blind reasoning: a few company trials of thickness, shedding or gloss; no hair-count win for collagen alone; blends left out."
+  },
+  {
+   "claim": "Nail Strength",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": "Blind reasoning: the known nail study had no placebo group; the one controlled trial measured colour."
+  },
+  {
+   "claim": "Allergic Reactions",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": null,
+   "my_studies": 0,
+   "why_if_different": "Blind reasoning: real case reports with fish collagen and gelatin, no trial set up to look."
+  },
+  {
+   "claim": "Kidney Stones",
+   "ours": null,
+   "mine": "Unclear",
+   "my_effect": null,
+   "my_studies": 0,
+   "why_if_different": "Blind reasoning: gelatin raises urine oxalate in a small crossover study; nobody has counted stones."
+  },
+  {
+   "claim": "Heavy Metals",
+   "ours": null,
+   "mine": "Unclear",
+   "my_effect": null,
+   "my_studies": 0,
+   "why_if_different": "Blind reasoning: lab tests only; supplements tested were under EU limits; bone broth lead results are another product."
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
