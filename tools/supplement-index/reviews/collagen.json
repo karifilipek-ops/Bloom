@@ -378,5 +378,194 @@
   "clarity": 9,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Percentages removed. The row now gives König's T-scores (spine +0.1 vs -0.03, hip neck +0.09 vs -0.01) and says the spine ended about 0.1 point better, a small change. It says one trial (Elam) slowed bone loss instead of building bone.",
+   "evidence_pmids": [
+    "29337906",
+    "25314004"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The 'independent trials did about as well' line is gone from both grade reasons and the skin myth. It survives only as Skin Aging counter-evidence, with its limits: two trials, one a blend with astaxanthin, and no split by who paid.",
+   "evidence_pmids": [
+    "43047141",
+    "24955642",
+    "40324552"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Both whey comparisons are now in the row, its groups and the protein myth: 22 people (whey grew more) and Zdzieblik 2021 (3.42 vs 2.27 kg, no clear difference, maker-linked team). Whey is now 'the safer buy' in the opening line and the row.",
+   "evidence_pmids": [
+    "35042187",
+    "33946565"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Both skin rows say in the visible text, the groups and studies_basis that some counted trials used blends, and that the 23 covers moisture, elasticity and wrinkles together.",
+   "evidence_pmids": [
+    "43047141",
+    "43047302",
+    "24955642"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Read Grimes and Mahto in full. Its independent-trial counts check out (0 of 2 and 0 of 3 for moisture). Added as a counter source on both skin rows and to the skin myth. Its 'no benefit' result tests for a dose pattern, and the wording says so.",
+   "evidence_pmids": [
+    "43047302"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "Added 37969940, 33564844, 22500661 and 34371963. Two counts differ from the review: Body Fat is 12 and Muscle Mass 19, because Duangjai 2025 also measured body composition against placebo and found no change. Joint Pain is 16: Devasia 2024 was missing (added, a win), and Chen 2023 came out because its product is 18% chondroitin and 11% hyaluronic acid. All three are marked as floors.",
+   "evidence_pmids": [
+    "37969940",
+    "33564844",
+    "22500661",
+    "34371963",
+    "41002783",
+    "38235711",
+    "36918892"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Added Sleep Quality: D, too little research, 1 study.",
+   "evidence_pmids": [
+    "37874350"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added Tendon Health: C, mixed, 9 trials counted by hand (3 wins, 4 split, 2 none). Gut health and cellulite each have a short myth.",
+   "evidence_pmids": [
+    "39060741",
+    "41900537",
+    "37436929",
+    "40623147",
+    "36776971",
+    "39207908",
+    "40100255",
+    "40992424",
+    "30609761",
+    "35403756",
+    "37424319",
+    "35639457",
+    "26561784",
+    "41788055"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Quality now comes from Liang 2024 (moderate certainty, so some_concerns), which gives a B. A grade_override takes it to C for maker ties and what the trials without a visible maker link found. 'Every one' is now 'all four trials it covered', and numbers that mix in UC-II, or may, are labeled.",
+   "evidence_pmids": [
+    "38218227",
+    "37717022",
+    "39212129",
+    "31990581",
+    "42698930"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "partly",
+   "what": "Reilly and Lis are out of the counts and named as blends; 42624827 is in. Disputed: 'still 3 and still D'. A fourth placebo trial of collagen alone exists, Oesser 2020 in Nutrafoods (DOI 10.17470/nf-020-0019, not in PubMed): 44 women, 16 weeks, hair thickness +1.93 vs -0.99 micrometers. Four trials, all ahead of placebo, give C under the rules.",
+   "evidence_pmids": [
+    "39021368",
+    "34808597",
+    "42624827",
+    "41788055",
+    "41002783"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Read the correction: no results change. Funding for Zdzieblik 2015 is filled in, and Body Fat says most of the wins come from one team working with a collagen maker.",
+   "evidence_pmids": [
+    "40859798",
+    "26353786",
+    "33946565",
+    "31010031"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The 34 microgram comparison is gone. The 1.4 micrograms and 'no amount of lead is known to be good for you' stay.",
+   "evidence_pmids": [
+    "40292256"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Added the 191-person trial to the UC-II entry, labeled as the maker's own.",
+   "evidence_pmids": [
+    "26822714"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Now about 1 to 4 lb (0.5 to 1.9 kg).",
+   "evidence_pmids": [
+    "39060741",
+    "31091754"
+   ]
+  },
+  {
+   "id": "Joint Pain",
+   "action": "partly",
+   "what": "Inputs now give the reviewer's B. The grade stays C through a grade_override: at least 7 of 11 winning trials had authors at a collagen company or collagen research institute, and the two trials with no visible maker link found nothing.",
+   "evidence_pmids": [
+    "38218227",
+    "31990581",
+    "42698930"
+   ]
+  },
+  {
+   "id": "Muscle Mass",
+   "action": "disputed",
+   "what": "Stays C, mixed. After the recount 7 of 19 placebo trials won, 1 was split and 11 found nothing. The reviewer accepted C on 18.",
+   "evidence_pmids": [
+    "33564844",
+    "37969940",
+    "41002783"
+   ]
+  },
+  {
+   "id": "Hair Growth",
+   "action": "fixed",
+   "what": "Moves from D to C, the reviewer's blind grade. With Oesser 2020 there are four placebo trials of collagen alone, so 'too little research' no longer applies. Low consistency and serious concerns keep it at C.",
+   "evidence_pmids": [
+    "41788055",
+    "42624827",
+    "41002783"
+   ]
+  },
+  {
+   "id": "Kidney Stones",
+   "action": "disputed",
+   "what": "Stays Caution. A controlled feeding study in people measured 43% more oxalate in urine on 30 g of gelatin than on whey, which is a signal not yet settled. The reviewer accepted this.",
+   "evidence_pmids": [
+    "17021603"
+   ]
+  }
+ ]
 }
