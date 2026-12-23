@@ -137,7 +137,7 @@
    "severity": "medium",
    "where": "Muscle Mass counter-evidence",
    "problem": "The row leaves out positive placebo-controlled trials that this file cites for other claims: Portal 2011 (lean mass +2.3 vs -0.1 kg, teens), Durkalec-Michalski 2017 (+0.8 vs -0.6 kg, p = 0.049) and the untrained men in Gallagher 2000 part I. Body Fat reports the fat result from the same Polish trials, so a careful reader will ask why muscle doesn't.",
-   "fix": "Add one line: 'A few single trials in athletes did find 1 to 2 kg more lean mass, but the pooled result doesn't.' D stands.",
+   "fix": "Add one line: 'A few single trials in athletes did find about 1 to 2.5 kg more lean mass, but the pooled result doesn't.' D stands.",
    "evidence_pmids": [
     "21327797",
     "28708126",
@@ -287,5 +287,122 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "partly",
+   "what": "The '40 to 65' range and 'no single trial' wording are gone; the row and myth now say seven of eight found no clear difference and one 7-per-group rower study leaned higher, and Zhao 2022 is cited with its subgroup rise. Not adopted: the 104 ng/dL conversion, because the paper prints ng/dL and we don't build numbers on a guessed unit. We give percent changes instead (about +14% vs -13%) and log the raw values in unsure.",
+   "evidence_pmids": [
+    "31952174",
+    "29207472",
+    "36171789",
+    "26225130"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Now 2 trials, 53 people, effect none, with Asadi's creatinine numbers. Nissen 2000 is cited in the row and in Safety with its company link. Its full text was blocked, so it isn't counted and the label stays Likely Safe.",
+   "evidence_pmids": [
+    "11128860",
+    "29207472",
+    "10917905",
+    "15080599"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Asadi 2017 is now 'split': its power figure was calculated from jump height and body weight, and jump height didn't clearly differ. The row says 2 of 6 clearly positive.",
+   "evidence_pmids": [
+    "29207472",
+    "28708126",
+    "21327797"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Added the line on single trials that found about 1 to 2.5 kg more lean mass, with three sources, and that the pooled result doesn't back it up.",
+   "evidence_pmids": [
+    "21327797",
+    "28708126",
+    "11128859"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Added an 'Older people, many ill or not lifting' group to Muscle Mass and Muscle Strength, using the 13 lean mass trials and 12 grip trials in the 2025 review rather than its total of 21.",
+   "evidence_pmids": [
+    "40248035"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Nissen 2000 replaces the repeated source as the contrary result, and a group line names who was studied.",
+   "evidence_pmids": [
+    "10917905",
+    "39385778"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "One rule: neither rugby paper is counted anywhere. Power Output drops from 7 to 6 trials and 177 to 158 people.",
+   "evidence_pmids": [
+    "17530933",
+    "12945829"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Changed to 4 to 12 weeks in all three rows.",
+   "evidence_pmids": [
+    "32456217"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The page now opens with what HMB is, and '1 studies' is gone because Kidney Function has 2.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "action": "disputed",
+   "what": "Not a problem in the HMB data, so nothing to change here. It is about visitor.py and is left for the lead.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Power Output",
+   "action": "fixed",
+   "what": "Same letter, C. The count is now 2 clear positives of 6 (see F3 and F7).",
+   "evidence_pmids": [
+    "29207472",
+    "17530933"
+   ]
+  },
+  {
+   "id": "Testosterone",
+   "action": "partly",
+   "what": "Same letter, D. Kept as no effect rather than mixed: seven of eight trials and the 2022 pooled result are null, and the outlier had 7 people per group (see F1).",
+   "evidence_pmids": [
+    "31952174",
+    "36171789"
+   ]
+  },
+  {
+   "id": "Kidney Function",
+   "action": "fixed",
+   "what": "Same label, Likely Safe. Count corrected to 2 and effect to none (see F2).",
+   "evidence_pmids": [
+    "11128860",
+    "29207472"
+   ]
+  }
+ ]
 }

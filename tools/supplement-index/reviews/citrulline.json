@@ -1,0 +1,326 @@
+{
+ "slug": "citrulline",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "Maybe a few extra reps, and nothing for strength, muscle or endurance. Skip it unless you want to try 8 g before lifting.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Muscle Endurance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 20,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons."
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 15,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons."
+  },
+  {
+   "claim": "Power Output",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 13,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons."
+  },
+  {
+   "claim": "Endurance",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 15,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons."
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons."
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons."
+  },
+  {
+   "claim": "Blood Flow",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 17,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons. My count is about 16 to 18, because three trials are missing from ours (see F6)."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 8,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons."
+  },
+  {
+   "claim": "Erectile Function",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons. The count is 0 under the randomized-trials rule, or 1 if the fixed placebo-then-citrulline trial is allowed."
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons."
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": "Same letter. Not a true blind grade: I ran the visitor view first (the brief's order at the time), and it showed our grades and reasons."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Endurance: effect_number",
+   "problem": "Wrong range for race times. The page gives -0.07 (-0.50 to 0.15), copied from the Harnden 2023 abstract. The paper's own results and discussion give -0.39 to 0.26, which is centered on -0.07 as it should be. The abstract's range is not. The conclusion and grade don't change.",
+   "fix": "Change it to -0.07 (-0.39 to 0.26) and note in studies_basis that the abstract and full text disagree.",
+   "evidence_pmids": [
+    "37155582"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Muscle Endurance, Muscle Strength, Power Output: effect_number trial counts",
+   "problem": "Wrong trial counts attached to the pooled numbers. Wang 2026 ran every exercise-type analysis on single-dose trials only, but the page pairs those results with the count of all trials in each category: '20 trials: g 0.15', '15 trials: g 0.10', '6 trials: g 0.28'. The pooled numbers used 45 of 53, 37 of 48 and 18 of 21 results. The Endurance group line ('6 trials', g 0.32) has the same problem (14 of 16 results). The number of trials behind each one isn't given in the text I read.",
+   "fix": "Drop the trial counts from those four numbers and say 'single-dose trials' instead. The studies field can stay, since it counts all trials.",
+   "evidence_pmids": [
+    "42356270"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Endurance: real_life",
+   "problem": "'They were no faster than on placebo' reads as identical times. The citrulline runs averaged 27 seconds quicker (865 vs 892 s), but the gap wasn't statistically clear (P = 0.437).",
+   "fix": "Say 'not clearly faster (865 vs 892 seconds, a gap that could be chance)', or use Schierbauer 2025 instead.",
+   "evidence_pmids": [
+    "39699639",
+    "40980088"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Endurance: sources and plain_english",
+   "problem": "The citrulline malate group line uses Wang 2026 (g 0.32, 0.02 to 0.63, falling to 0.09 without outliers), but Wang isn't listed in this row's sources. The newest review showing a gain at first is the best evidence against our 'none', and it only appears in a group line.",
+   "fix": "Add Wang 2026 to counter_sources and give it one sentence in counter_evidence. Keep the D.",
+   "evidence_pmids": [
+    "42356270"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Blood Flow (Rogers 2020) and the arginine myth (Schwedhelm 2008): funding_or_coi",
+   "problem": "Funding is null where Smeets 2022 lists it: Rogers 2020 (the main positive trial in young adults) was part-funded by Nutrition 21, LLC, and Schwedhelm 2008 by Angiogenix.",
+   "fix": "Fill in funding_or_coi for 32093766 (Blood Flow) and 17662090 (arginine myth), and mention the Rogers funding in the Blood Flow counter_evidence.",
+   "evidence_pmids": [
+    "32093766",
+    "17662090",
+    "34863321"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Blood Flow: effect_number and studies_basis",
+   "problem": "The +0.9 points comes from one trial in people with coronary artery disease (Safi 2017) and one in healthy people that found no gain over baseline (Schwedhelm 2008). The row doesn't say so. Newer pooled results are missing: a 2025 review found about +1.8 points in middle-aged and older adults (only 3 trials measured this), and the citrulline part of Lemos 2026 found +1.62 (0.32 to 2.92). The hand count also leaves out Safi 2017, Kim 2015 (no change) and a type 2 diabetes trial (improved, may overlap with Kang 2025).",
+   "fix": "Say who the +0.9 came from, add the newer pooled result for older adults, and recount. The grade stays C.",
+   "evidence_pmids": [
+    "34863321",
+    "41323997",
+    "43162158",
+    "27648629",
+    "40944179"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Blood Pressure: plain_english",
+   "problem": "'Some of the biggest drops were in people whose pressure was already high' isn't what the row's main review shows. In Yang 2019 the clear top-number drop was in under-30s (-7.5), not over-50s (-2.4), and the authors say the link with starting pressure is unknown. The support comes from single doses of citrulline malate before cardio and from very small trials.",
+   "fix": "Tie the sentence to that evidence, for example 'one dose of citrulline malate before cardio lowered readings in small trials of people with high blood pressure'.",
+   "evidence_pmids": [
+    "31889969",
+    "43097609"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Body Fat: groups and real_life",
+   "problem": "The row leaves out the strongest contrary result in its own main review. At more than 6 g a day, and in people over 40, fat loss was 1.18 kg greater (-2.10 to -0.25, P = 0.012). That is above our 1 kg line, so 'nothing you'd notice' and 'a sliver' are too flat without it. The review also reports publication bias and low certainty.",
+   "fix": "Add a 'More than 6 g a day' group with the number and the caveats. Keep the D, since the overall result is unclear.",
+   "evidence_pmids": [
+    "41097202"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Forms: pre-workout blends",
+   "problem": "It compares about 4 g of listed citrulline with 8 g of citrulline malate. Those aren't the same thing, because 8 g of citrulline malate holds only about 4.2 to 5.3 g of citrulline. The 4 g average also covers only the 48 products that listed an amount.",
+   "fix": "Compare like with like, and say that 18 of the 48 products (37.5%) reached the study's 6 g mark.",
+   "evidence_pmids": [
+    "30678328",
+    "30097067"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Erectile Function: real_life and studies",
+   "problem": "'It was less effective than drugs like Viagra' reads as a test result, but the trial had no drug group. It is the authors' comment. The row also counts 1 study under a rule that counts randomized trials, and this one describes a fixed placebo-then-citrulline order.",
+   "fix": "Say 'the authors say it's weaker than drugs like Viagra, but they didn't test that'. Either set studies to 0 or show on the page that the one trial wasn't randomized. The D stands.",
+   "evidence_pmids": [
+    "21195829"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Missing row: Sprint Performance",
+   "problem": "Creatine, beetroot and beta-alanine all have this row, and citrulline has enough trials to grade. The data file's own notes list them but leave the row off. Results split: 3 days cut the drop-off across repeated sprints (Faria 2024) and a 2026 trial improved repeated 100 m sprints, while a 2022 swimming trial (100 m and 200 m) and a small soccer-test trial (Bezuglov 2022) found no benefit.",
+   "fix": "Add the row. It looks like mixed, C, after a proper count.",
+   "evidence_pmids": [
+    "38874989",
+    "42043075",
+    "36501066",
+    "35457330"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Safety: upper_limit",
+   "problem": "The '29-person trial' of 15 g a day was in people with post-polio syndrome, and only the citrulline group took it, so fewer than 29 people had that dose.",
+   "fix": "Say who was tested and that only part of the group took citrulline.",
+   "evidence_pmids": [
+    "34711479"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Myth: bigger pump",
+   "problem": "It says two leg blood-flow trials but cites one. The other is 31343548. Both report 27 men of the same age from the same lab, so they may be the same people.",
+   "fix": "Cite both, and don't present them as two independent results.",
+   "evidence_pmids": [
+    "31456449",
+    "31343548"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Muscle Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Cites about 3 extra reps, and says the result fades when one trial is removed.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No reliable strength gain. One other search showed no strength grade, so this D was seen once.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Power Output",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No power grade seen. Its FAQ says power output rises, while it gives anaerobic capacity a D, no effect.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "Aerobic exercise metrics: no effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Reports conflicting reviews: lower effort ratings in one, no effect for citrulline malate in another.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "One snippet put a B near soreness, but the grade cell itself was blank. It cites the 40% result and a trial with no benefit.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Flow",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Says artery function improved in middle-aged and older adults (8 trials), but it's too early to recommend. One dose did nothing in 12 young men. It supports F6.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Snippets conflict: an A in one place and a C in another, and the C may be for a rare heart condition. Says it may not work in people with normal pressure.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Erectile Function",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Same single 24-man trial, treated as preliminary.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect in the grade. A study summary notes a small loss that may need 6 g a day or more, which supports F8.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 7.5,
+  "clarity": 8.5,
+  "organization": 8.5,
+  "ready": "after fixes"
+ }
+}

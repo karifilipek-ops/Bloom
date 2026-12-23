@@ -3,8 +3,8 @@
  "name": "HMB",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Most lifters can skip it: if you train and eat enough protein, HMB adds no clear muscle or strength, and the huge gains you may have seen quoted come from trials other scientists publicly questioned.",
+ "status": "reviewed",
+ "one_liner": "Your body makes HMB from leucine, an amino acid in protein. Most lifters can skip the supplement: if you train and eat enough protein, HMB adds no clear muscle or strength, and the huge gains you may have seen quoted come from trials other scientists publicly questioned.",
  "rows": [
   {
    "id": "muscle-mass",
@@ -30,6 +30,10 @@
      "finding": "Adding HMB built no extra muscle across 13 trials (561 people)."
     },
     {
+     "group": "Older people, many ill or not lifting",
+     "finding": "A small gain: about 0.3 kg (just over half a pound) of lean mass across 13 trials. Some used products that mix HMB with vitamin D or amino acids."
+    },
+    {
      "group": "People who eat too little protein",
      "finding": "A review of athletes suspects any small gain only shows up below about 1.6 g of protein per kg of body weight a day. Eating more protein is the simpler fix."
     },
@@ -43,7 +47,7 @@
     }
    ],
    "dose": "3 g a day",
-   "duration": "3 to 12 weeks, about 8 on average",
+   "duration": "4 to 12 weeks, about 8 on average",
    "plain_english": "If you lift and eat enough protein, HMB probably won't build you extra muscle. The average gain across trials is tiny and could be chance. You may have seen claims of 7 kg (16 lb) in 12 weeks. Other scientists publicly questioned that trial, so we don't count it.",
    "sources": [
     {
@@ -117,9 +121,21 @@
      "read": "abstract",
      "finding_quote": "HMB supplementation during acute weight loss may preserve fat-free mass and maintain heart rate response in subsequent simulated matches in well-trained boxers.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "40248035",
+     "doi": "10.3389/fnut.2025.1522287",
+     "title": "Effects of oral supplementation of β -hydroxy-β -methylbutyrate on muscle mass and strength in individuals over the age of 50: a meta-analysis.",
+     "first_author": "Li N",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "lean mass: WMD = 0.28 kg, 95% CI: 0.16-0.41 kg), strength (handgrip strength: WMD = 0.54 kg, 95% CI: 0.04-1.04 kg",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2003 review found that HMB sped up muscle gain (0.28% more a week), but it only covers trials up to 2001. A 2025 review of 21 trials in people over 50 found 0.28 kg more lean mass, but it included people who were ill and products that mixed HMB with other nutrients. One 12-week trial reported 7.4 kg with HMB against 2.1 kg with placebo. Other scientists questioned it in print, the authors replied that nothing was wrong, and we found no retraction.",
+   "counter_evidence": "A few single trials did find about 1 to 2.5 kg more lean mass with HMB: teen volleyball players, combat athletes and beginners on 3 g a day (but not on 6 g). The pooled result doesn't back that up. A 2003 review found faster muscle gain (0.28% more a week), but only covers trials up to 2001. One 12-week trial reported 7.4 kg with HMB against 2.1 kg with placebo. Other scientists questioned it in print, the authors replied that nothing was wrong, and we found no retraction.",
    "counter_sources": [
     {
      "pmid": "12433852",
@@ -134,15 +150,39 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "40248035",
-     "doi": "10.3389/fnut.2025.1522287",
-     "title": "Effects of oral supplementation of β -hydroxy-β -methylbutyrate on muscle mass and strength in individuals over the age of 50: a meta-analysis.",
-     "first_author": "Li N",
-     "year": 2025,
-     "journal": "Frontiers in nutrition",
-     "type": "meta-analysis",
+     "pmid": "21327797",
+     "doi": "10.1007/s00421-011-1855-x",
+     "title": "The effect of HMB supplementation on body composition, fitness, hormonal and inflammatory mediators in elite adolescent volleyball players: a prospective randomized, double-blind, placebo-controlled study.",
+     "first_author": "Portal S",
+     "year": 2011,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
      "read": "abstract",
-     "finding_quote": "lean mass: WMD = 0.28 kg, 95% CI: 0.16-0.41 kg), strength (handgrip strength: WMD = 0.54 kg, 95% CI: 0.04-1.04 kg",
+     "finding_quote": "HMB led to a significant greater increase in FFM by skinfold thickness (56.4 ± 10.2 to 56.3 ± 8.6 vs. 59.3 ± 11.3 to 61.6 ± 11.3 kg in the control and HMB group, respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28708126",
+     "doi": "10.3390/nu9070753",
+     "title": "The Effect of a 12-Week Beta-hydroxy-beta-methylbutyrate (HMB) Supplementation on Highly-Trained Combat Sports Athletes: A Randomised, Double-Blind, Placebo-Controlled Crossover Study.",
+     "first_author": "Durkalec-Michalski K",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Following HMB supplementation, fat-free mass increased (p = 0.049) with a simultaneous reduction of fat mass (p = 0.016) in comparison to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11128859",
+     "doi": "10.1097/00005768-200012000-00022",
+     "title": "Beta-hydroxy-beta-methylbutyrate ingestion, Part I: effects on strength and fat free mass.",
+     "first_author": "Gallagher PM",
+     "year": 2000,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the 38 mg x kg(-1) x d(-1) group exhibited a greater increase in FFM",
      "funding_or_coi": null
     },
     {
@@ -213,10 +253,14 @@
     {
      "group": "Adults over 50",
      "finding": "The biggest review of people who also lift (13 trials) found no strength benefit. A smaller one found a slight, borderline gain in grip strength."
+    },
+    {
+     "group": "Older people, many ill or not lifting",
+     "finding": "A small gain: about 0.5 kg (1 lb) more grip strength across 12 trials. Some used products that mix HMB with other nutrients."
     }
    ],
    "dose": "3 g a day",
-   "duration": "3 to 12 weeks",
+   "duration": "4 to 12 weeks, about 8 on average",
    "plain_english": "Lifting makes you stronger. Adding HMB mostly doesn't make you any stronger than that. If there's a small bonus, it's most likely in your legs when you're brand new to lifting, and that comes from older, smaller trials.",
    "sources": [
     {
@@ -278,9 +322,21 @@
      "read": "abstract",
      "finding_quote": "RT+HMB produced modest and borderline significant improvements in handgrip strength (SMD 0.24; 95% CI 0.00-0.48; p = 0.05)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "40248035",
+     "doi": "10.3389/fnut.2025.1522287",
+     "title": "Effects of oral supplementation of β -hydroxy-β -methylbutyrate on muscle mass and strength in individuals over the age of 50: a meta-analysis.",
+     "first_author": "Li N",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "lean mass: WMD = 0.28 kg, 95% CI: 0.16-0.41 kg), strength (handgrip strength: WMD = 0.54 kg, 95% CI: 0.04-1.04 kg",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In a 12-week trial of 44 trained men, leg press rose 48 kg with free acid HMB and 30 kg with placebo, but bench press didn't differ. A review of people over 50, some of them ill, found 0.54 kg more grip strength. The publicly questioned 2014 trial claimed 77 kg against 25 kg on three lifts combined.",
+   "counter_evidence": "In a 12-week trial of 44 trained men, leg press rose 48 kg with free acid HMB and 30 kg with placebo, but bench press didn't differ. The publicly questioned 2014 trial claimed 77 kg against 25 kg on three lifts combined.",
    "counter_sources": [
     {
      "pmid": "30859862",
@@ -292,18 +348,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "HMB-FA but not HMB-Ca resulted in a statistically significant yet minor improvement on leg press one-repetition maximum.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "40248035",
-     "doi": "10.3389/fnut.2025.1522287",
-     "title": "Effects of oral supplementation of β -hydroxy-β -methylbutyrate on muscle mass and strength in individuals over the age of 50: a meta-analysis.",
-     "first_author": "Li N",
-     "year": 2025,
-     "journal": "Frontiers in nutrition",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "lean mass: WMD = 0.28 kg, 95% CI: 0.16-0.41 kg), strength (handgrip strength: WMD = 0.54 kg, 95% CI: 0.04-1.04 kg",
      "funding_or_coi": null
     },
     {
@@ -353,7 +397,7 @@
     }
    ],
    "dose": "3 g a day",
-   "duration": "3 to 12 weeks",
+   "duration": "4 to 12 weeks, about 8 on average",
    "plain_english": "HMB doesn't look like a fat loss supplement. People who lifted lost about the same amount of fat with it as without it. Two trials in hard-training athletes looked better, but both come from the same research group and need repeating elsewhere.",
    "sources": [
     {
@@ -428,16 +472,48 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Counted by hand, because the only pooled review rests on 2 to 4 HMB trials. Placebo- or control-group trials of HMB alone that measured peak power or jumps after days to weeks of use. Better in 3: Portal 2011, Durkalec-Michalski 2017, Asadi 2017. No difference in 4: Hoffman 2004, O'Connor 2007, Durkalec-Michalski 2015, Teixeira 2019. Left out: Wilson 2014 and Lowery 2016, whose extreme results were publicly questioned, and an 8-person, 3-day judo study we couldn't open.",
-   "participants": 177,
+   "studies": 6,
+   "studies_basis": "Counted by hand, because the only pooled review rests on 2 to 4 HMB trials. Placebo- or control-group trials of HMB alone that measured peak power or jumps after days to weeks of use. Clearly better in 2: Portal 2011, Durkalec-Michalski 2017. Split in 1: Asadi 2017, where jump height didn't differ and power was worked out from jump height plus body weight. No difference in 3: Hoffman 2004, Durkalec-Michalski 2015, Teixeira 2019. Left out: O'Connor 2007 (not clearly randomized), Wilson 2014 and Lowery 2016 (extreme results that were publicly questioned), and an 8-person, 3-day judo study we couldn't open.",
+   "counted_trials": [
+    {
+     "pmid": "21327797",
+     "who": "Portal 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28708126",
+     "who": "Durkalec-Michalski 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29207472",
+     "who": "Asadi 2017",
+     "result": "split"
+    },
+    {
+     "pmid": "15574078",
+     "who": "Hoffman 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "26225130",
+     "who": "Durkalec-Michalski 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "30102677",
+     "who": "Teixeira 2019",
+     "result": "none"
+    }
+   ],
+   "participants": 158,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three of seven small trials found more power and four found no difference. A 2026 review leans in favor of HMB, but only a few trials sit behind it.",
+   "grade_reason": "Two of six small trials clearly found more power, three found no difference and one was split. A 2026 review leans in favor of HMB, but only a few trials sit behind it.",
    "safety_label": null,
-   "effect_number": "3 of 7 trials found a benefit. A 2026 review puts peak power on a bike sprint 65 W higher than placebo (95% range 19 to 111), from 2 trials.",
+   "effect_number": "2 of 6 trials found a clear benefit. A 2026 review puts peak power on a bike sprint 65 W higher than placebo (95% range 19 to 111), from 2 trials.",
    "real_life": "In the largest trial, 42 combat athletes added 97 W to their peak on a 30-second bike sprint with HMB and 19 W with placebo.",
    "groups": [
     {
@@ -454,12 +530,12 @@
     },
     {
      "group": "Men who lift",
-     "finding": "8 weeks of HMB did nothing extra for bike sprint power or jump height."
+     "finding": "8 weeks of HMB did nothing extra for bike sprint power or jump height. In a 6-week study, \"power\" rose more with HMB, but that number was worked out partly from body weight, and people didn't clearly jump higher."
     }
    ],
    "dose": "3 g a day",
    "duration": "10 days to 12 weeks",
-   "plain_english": "This is one of the better cases for HMB, and it's still a coin flip. A few small trials found more power on short, all-out bike sprints. Others, including men doing normal gym training, found nothing.",
+   "plain_english": "This is one of the better cases for HMB, and it's still a coin flip. Two small trials found more power on short, all-out bike sprints. Most of the others, including men doing normal gym training, found nothing clear.",
    "sources": [
     {
      "pmid": "42821324",
@@ -510,7 +586,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Four trials found no difference, including 8 weeks of gym training, 6 weeks in rugby league players and 10 days in football players. The authors of the 2026 review say it can't yet be turned into advice for all trained people.",
+   "counter_evidence": "Three trials found no difference: 8 weeks of gym training, 12 weeks in rowers and 10 days in football players. The authors of the 2026 review say it can't yet be turned into advice for all trained people.",
    "counter_sources": [
     {
      "pmid": "30102677",
@@ -537,18 +613,6 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "17530933",
-     "doi": "10.1519/R-15974.1",
-     "title": "Effects of six weeks of beta-hydroxy-beta-methylbutyrate (HMB) and HMB/creatine supplementation on strength, power, and anthropometry of highly trained athletes.",
-     "first_author": "O'Connor DM",
-     "year": 2007,
-     "journal": "Journal of strength and conditioning research",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Statistical analysis revealed no effect of HMB or HMBCr on any parameter compared with presupplementation measures or the control group.",
-     "funding_or_coi": null
-    },
-    {
      "pmid": "26225130",
      "doi": "10.1186/s12970-015-0092-9",
      "title": "The efficacy of a β-hydroxy-β-methylbutyrate supplementation on physical capacity, body composition and biochemical markers in elite rowers: a randomised, double-blind, placebo-controlled crossover study.",
@@ -570,15 +634,62 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 9,
-   "studies_basis": "Counted by hand, because we found no meta-analysis of HMB and endurance. Randomized trials of HMB alone that measured aerobic fitness, effort thresholds or a running test. Something improved in 6: Vukovich 2001, Lamboley 2007, Robinson 2014, Durkalec-Michalski 2015, 2017 and 2026. No benefit in 2: Portal 2011, Fernández-Landa 2020. Worse in 1: McIntosh 2018. A 2016 paper that reuses the same Polish athletes is not counted twice.",
+   "studies_basis": "Counted by hand, because we found no meta-analysis of HMB and endurance. Randomized trials of HMB alone that measured aerobic fitness, effort thresholds or a running test. Something improved in 6: Vukovich 2001, Lamboley 2007, Robinson 2014, Durkalec-Michalski 2015, 2017 and 2026. No benefit in 2: Portal 2011, Fernández-Landa 2020. Worse in 1: McIntosh 2018. Three of the 6 are marked split because another main measure, such as VO2max or time to exhaustion, didn't beat placebo. A 2016 paper that reuses the same Polish athletes is not counted twice.",
+   "counted_trials": [
+    {
+     "pmid": "17469236",
+     "who": "Lamboley 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26225130",
+     "who": "Durkalec-Michalski 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42441818",
+     "who": "Durkalec-Michalski 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28708126",
+     "who": "Durkalec-Michalski 2017",
+     "result": "split"
+    },
+    {
+     "pmid": "11726262",
+     "who": "Vukovich 2001",
+     "result": "split"
+    },
+    {
+     "pmid": "24782684",
+     "who": "Robinson 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "21327797",
+     "who": "Portal 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "31936727",
+     "who": "Fernández-Landa 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "27820726",
+     "who": "McIntosh 2018",
+     "result": "worse"
+    }
+   ],
    "participants": 267,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Six of nine small trials improved a lab fitness score, but two found nothing, one got worse, and none timed a race. Half of the positive ones come from one research group.",
+   "grade_reason": "Six of nine small trials improved a lab fitness score, but two found nothing and one got worse. HMB didn't clearly help people last longer, and no trial timed a race. Half of the positive ones come from one research group.",
    "safety_label": null,
-   "effect_number": "6 of 9 trials improved at least one lab measure. Best known example: VO2max up 13.4% with HMB vs 8.4% with placebo after 5 weeks of intervals.",
+   "effect_number": "Lasting longer: no clear gain. After 12 weeks, combat athletes lasted 753 seconds on a bike test with HMB and 751 with placebo. Finishing faster: never tested. Lab fitness: 6 of 9 trials improved at least one measure, such as VO2max up 13.4% with HMB vs 8.4% with placebo.",
    "real_life": "In 16 rowers over 12 weeks, VO2max rose by 2.7 points with HMB and fell by 1.0 with placebo. Nobody has shown a faster race time.",
    "groups": [
     {
@@ -596,7 +707,7 @@
    ],
    "dose": "3 g a day in most trials",
    "duration": "2 to 12 weeks",
-   "plain_english": "HMB might nudge up lab fitness scores like VO2max (how much oxygen you can use) when you train hard. But the studies are small, one running test went the wrong way, and nobody has checked if it makes you faster in a race.",
+   "plain_english": "HMB might nudge up lab fitness scores like VO2max (how much oxygen you can use) when you train hard. But it hasn't clearly helped people last longer, one running test went the wrong way, and nobody has checked if it makes you faster in a race. The studies are small too.",
    "sources": [
     {
      "pmid": "17469236",
@@ -669,9 +780,21 @@
      "read": "abstract",
      "finding_quote": "HMB supplementation may have positive affects on performance by increasing the onset of blood lactate accumulation; however, the mechanism is unknown.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "24782684",
+     "doi": "10.1186/1550-2783-11-16",
+     "title": "High-intensity interval training and β-hydroxy-β-methylbutyric free acid improves aerobic power and metabolic thresholds.",
+     "first_author": "Robinson EH",
+     "year": 2014,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improvement over CTL for Tmax, and RCP with no significant difference between the treatment groups",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Elite rugby players got worse on a shuttle run with HMB, teen volleyball players saw no aerobic benefit, and in elite rowers HMB alone did no better than placebo.",
+   "counter_evidence": "One early study of 8 cyclists did find they took longer to hit their limit with HMB. On the other side, elite rugby players got worse on a shuttle run with HMB, teen volleyball players saw no aerobic benefit, and in elite rowers HMB alone did no better than placebo.",
    "counter_sources": [
     {
      "pmid": "27820726",
@@ -720,6 +843,33 @@
    "direction": "neutral",
    "studies": 5,
    "studies_basis": "Counted by hand, because we found no meta-analysis of HMB and soreness. Placebo-controlled trials of HMB alone that rated soreness: Paddon-Jones 2001, Wilson 2009, Tritto 2019, Tsuchiya 2019, Tsuchiya 2021. None reported less soreness. Left out: mixes with other ingredients, and one trial that compared HMB only with whey protein.",
+   "counted_trials": [
+    {
+     "pmid": "11915779",
+     "who": "Paddon-Jones 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "19193206",
+     "who": "Wilson 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "30859862",
+     "who": "Tritto 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "30589391",
+     "who": "Tsuchiya 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32281915",
+     "who": "Tsuchiya 2021",
+     "result": "none"
+    }
+   ],
    "participants": 125,
    "consistency": "high",
    "quality": "some_concerns",
@@ -817,6 +967,48 @@
    "direction": "improves",
    "studies": 8,
    "studies_basis": "Counted by hand, because pooled reviews only cover blood markers. Placebo-controlled trials of HMB alone that measured how strength, work capacity or readiness came back after hard exercise. Better in 4: Wilson 2013, Correia 2018, Tsuchiya 2019, Tsuchiya 2021. No benefit in 4: Paddon-Jones 2001, Wilson 2009, Gonzalez 2014, Tritto 2019. Left out: mixes, and one trial that compared HMB only with whey protein.",
+   "counted_trials": [
+    {
+     "pmid": "23286834",
+     "who": "Wilson 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30589391",
+     "who": "Tsuchiya 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32281915",
+     "who": "Tsuchiya 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29420925",
+     "who": "Correia 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "11915779",
+     "who": "Paddon-Jones 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "19193206",
+     "who": "Wilson 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "24639242",
+     "who": "Gonzalez 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "30859862",
+     "who": "Tritto 2019",
+     "result": "none"
+    }
+   ],
    "participants": 188,
    "consistency": "low",
    "quality": "some_concerns",
@@ -938,6 +1130,88 @@
    "direction": "improves",
    "studies": 16,
    "studies_basis": "Counted by hand, because the only recent pooled review stops at 2017 and covers 10 trials. Randomized trials of HMB alone that measured creatine kinase. Lower in 5: Nissen 1996, Gallagher 2000, Knitter 2000, Jówko 2001, Wilson 2013. No clear difference in 11: Kreider 1999, Panton 2000, Slater 2001, Hoffman 2004, Wilson 2009, Gonzalez 2014, Durkalec-Michalski 2015 and 2017, Teixeira 2019, Fernández-Landa 2020, Tayebi 2026. Left out: Wilson 2014 and Lowery 2016 (publicly questioned) and mixes.",
+   "counted_trials": [
+    {
+     "pmid": "8941534",
+     "who": "Nissen 1996",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11128859",
+     "who": "Gallagher 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11007567",
+     "who": "Knitter 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11448573",
+     "who": "Jówko 2001",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23286834",
+     "who": "Wilson 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10606212",
+     "who": "Kreider 1999",
+     "result": "none"
+    },
+    {
+     "pmid": "10978853",
+     "who": "Panton 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "11599506",
+     "who": "Slater 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "15574078",
+     "who": "Hoffman 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "19193206",
+     "who": "Wilson 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "24639242",
+     "who": "Gonzalez 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "26225130",
+     "who": "Durkalec-Michalski 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "28708126",
+     "who": "Durkalec-Michalski 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "30102677",
+     "who": "Teixeira 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31952174",
+     "who": "Fernández-Landa 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "42084797",
+     "who": "Tayebi 2026",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1024,7 +1298,7 @@
      "year": 2020,
      "journal": "Biomolecules",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "There were no significant differences in the EIMD markers (aspartate aminotransferase, lactate dehydrogenase, and creatine kinase) among groups.",
      "funding_or_coi": null
     },
@@ -1050,15 +1324,57 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 8,
-   "studies_basis": "Counted by hand, because the one meta-analysis mixes in other products and appears to count some of the same athletes more than once. Placebo-controlled trials of HMB alone: Hoffman 2004, Portal 2011, Wilson 2013, Durkalec-Michalski 2015 and 2017, Asadi 2017, Teixeira 2019, Fernández-Landa 2020. None found a clear difference from placebo. Portal tested teenagers, half of them girls.",
+   "studies_basis": "Counted by hand, because the two pooled reviews don't fit: one mixes in other products and appears to count some athletes twice, the other includes a study that wasn't clearly randomized. Placebo-controlled trials of HMB alone: Hoffman 2004, Portal 2011, Wilson 2013, Durkalec-Michalski 2015 and 2017, Asadi 2017, Teixeira 2019, Fernández-Landa 2020. Seven found no clear difference from placebo. Fernández-Landa (7 people per group) leaned higher with HMB, and the paper is unclear on whether that was a real difference. Portal tested teenagers, half of them girls.",
+   "counted_trials": [
+    {
+     "pmid": "15574078",
+     "who": "Hoffman 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "21327797",
+     "who": "Portal 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "23286834",
+     "who": "Wilson 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "26225130",
+     "who": "Durkalec-Michalski 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "28708126",
+     "who": "Durkalec-Michalski 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "29207472",
+     "who": "Asadi 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "30102677",
+     "who": "Teixeira 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31952174",
+     "who": "Fernández-Landa 2020",
+     "result": "split"
+    }
+   ],
    "participants": 192,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "None of the eight trials found a clear rise over placebo. One 2025 review does report an increase when it pools trials, but its own authors call it small and of unclear use.",
+   "grade_reason": "Seven of eight trials found no clear difference, and one tiny rower study leaned higher. Two reviews pooled trials: one found no overall effect, the other a rise its own authors call small.",
    "safety_label": null,
-   "effect_number": "0 of 8 trials found a clear difference. In the three trials that give full numbers, the gap was about 40 to 65 ng/dL, within chance.",
+   "effect_number": "7 of 8 trials found no clear difference. In the two trials with clearly printed units, HMB users ended about 40 and 70 ng/dL above placebo, both within chance.",
    "real_life": "In combat athletes, HMB users ended about 40 ng/dL above placebo. That could be chance, and it's below the 100 ng/dL or so you'd likely notice.",
    "groups": [
     {
@@ -1071,12 +1387,12 @@
     },
     {
      "group": "HMB plus creatine",
-     "finding": "One study of 28 rowers saw higher testosterone with the combo than with placebo or either one alone, but each group had only 7 people."
+     "finding": "One 10-week study of 28 rowers saw higher testosterone with the combo than with placebo or either one alone, but each group had only 7 people."
     }
    ],
    "dose": "3 g a day",
    "duration": "1 day to 12 weeks",
-   "plain_english": "Don't buy HMB to raise testosterone. No single trial we found showed a clear rise over placebo. One review that lumped trials together says it goes up, but the bump is small and the result doesn't match the trials inside it.",
+   "plain_english": "Don't buy HMB to raise testosterone. Seven of eight trials found no clear difference from placebo. One tiny rower study (7 people per group) leaned higher, which isn't enough to count on.",
    "sources": [
     {
      "pmid": "28708126",
@@ -1125,10 +1441,58 @@
      "read": "abstract",
      "finding_quote": "No significant time or group effects were observed in testosterone or myoglobin concentrations.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "29207472",
+     "doi": "10.3390/nu9121316",
+     "title": "Effects of β-Hydroxy-β-methylbutyrate-free Acid Supplementation on Strength, Power and Hormonal Adaptations Following Resistance Training.",
+     "first_author": "Asadi A",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "group × time interactive effects for TEST concentration (p ≥ 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36171789",
+     "doi": "10.1002/fsn3.2887",
+     "title": "Testosterone and cortisol responses to ß-hydroxy ß-methylbutryate consumption and exercise: A meta-analysis.",
+     "first_author": "Zhao L",
+     "year": 2022,
+     "journal": "Food science & nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the meta-analysis generally showed that HMB consumption did not have any effect on the cortisol and testosterone concentration (p > .05)",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2025 meta-analysis of 8 studies found higher testosterone with HMB (SMD 0.82), and a 2023 review called HMB effective for male athletes.",
+   "counter_evidence": "In 7 rowers, testosterone rose about 14% on HMB while it fell about 13% in the 7 on placebo. The paper's units look misprinted, so we only give percentages. The 2022 review found no overall effect, but did find a rise in sports that mix cardio with sprint-type effort. A 2025 meta-analysis of 8 studies found higher testosterone with HMB (SMD 0.82), and a 2023 review called HMB effective for male athletes.",
    "counter_sources": [
+    {
+     "pmid": "31952174",
+     "doi": "10.3390/biom10010140",
+     "title": "Long-Term Effect of Combination of Creatine Monohydrate Plus β-Hydroxy β-Methylbutyrate (HMB) on Exercise-Induced Muscle Damage and Anabolic/Catabolic Hormones in Elite Male Endurance Athletes.",
+     "first_author": "Fernández-Landa J",
+     "year": 2020,
+     "journal": "Biomolecules",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "we observed significant differences in CrM-HMBG with respect to PLG, CrMG, and HMBG on testosterone (p = 0.006",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36171789",
+     "doi": "10.1002/fsn3.2887",
+     "title": "Testosterone and cortisol responses to ß-hydroxy ß-methylbutryate consumption and exercise: A meta-analysis.",
+     "first_author": "Zhao L",
+     "year": 2022,
+     "journal": "Food science & nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "a significant increase in the testosterone concentration in aerobic and anaerobic combined sports (WMD = 1.56; 95% CI: 0.07, 3.05; p = .040)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "40612317",
      "doi": "10.3389/fnut.2025.1582135",
@@ -1169,11 +1533,15 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Trials pooled together show no change at all in LDL cholesterol, and they agree with each other.",
+   "grade_reason": "Trials pooled together show no change at all in LDL cholesterol, and they mostly agree with each other.",
    "safety_label": null,
    "effect_number": "+0.13 mg/dL vs the comparison group (95% CI -3.02 to 3.28).",
    "real_life": "The average difference was about 0.1 mg/dL. A change only starts to matter at around 5 mg/dL.",
    "groups": [
+    {
+     "group": "Who was studied",
+     "finding": "A mix: young men who train, older women, and people with illnesses such as liver disease. Neither the healthy nor the ill groups saw a clear change."
+    },
     {
      "group": "People with high LDL (above 130 mg/dL)",
      "finding": "LDL was 5.6 mg/dL lower with HMB, but that could be chance."
@@ -1196,19 +1564,19 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "People who started with high LDL leaned toward a small drop, but the result was not clear.",
+   "counter_evidence": "A 2000 paper that combined nine early studies found LDL 7.3% lower with HMB than with placebo. That's where the heart-health claim comes from. The 2024 review didn't confirm it. One of the 2000 paper's authors worked for the company that makes HMB.",
    "counter_sources": [
     {
-     "pmid": "39385778",
-     "doi": "10.3389/fnut.2024.1451282",
-     "title": "Effects of β-hydroxy-β-methylbutyrate (HMB) supplementation on lipid profile in adults: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
-     "first_author": "Sadeghi B",
-     "year": 2024,
-     "journal": "Frontiers in nutrition",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "LDL-C (WMD: 0.13 mg/dL; 95%CI: -3.02 to 3.28; mg; p = 0.94)",
-     "funding_or_coi": null
+     "pmid": "10917905",
+     "doi": "10.1093/jn/130.8.1937",
+     "title": "beta-hydroxy-beta-methylbutyrate (HMB) supplementation in humans is safe and may decrease cardiovascular risk factors.",
+     "first_author": "Nissen S",
+     "year": 2000,
+     "journal": "The Journal of nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "a decrease in LDL cholesterol (7.3%, P < 0.01)",
+     "funding_or_coi": "One author worked for the company that makes HMB."
     }
    ]
   },
@@ -1217,18 +1585,30 @@
    "claim": "Kidney Function",
    "type": "safety",
    "applies_to": "Healthy adults at usual doses",
-   "effect": "too_little_research",
+   "effect": "none",
    "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "Only one randomized trial we found set out to check kidneys (Gallagher 2000, 37 men). A 6-week study of 28 rugby players also found no harm in blood tests, but it wasn't clearly randomized, so it isn't counted.",
-   "participants": 37,
-   "consistency": "low",
+   "studies": 2,
+   "studies_basis": "Counted by hand, because no review pools kidney tests for HMB. Randomized trials of HMB alone against placebo that report kidney measures: Gallagher 2000 (37 men, 8 weeks) and Asadi 2017 (16 men, 6 weeks). A 2000 paper combining nine short studies also found no harm in blood tests, but its summary doesn't name kidney tests and we couldn't open the full paper, so it isn't counted. A 6-week rugby study (Crowe 2003) also found no harm but wasn't clearly randomized.",
+   "counted_trials": [
+    {
+     "pmid": "11128860",
+     "who": "Gallagher 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "29207472",
+     "who": "Asadi 2017",
+     "result": "none"
+    }
+   ],
+   "participants": 53,
+   "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "Likely Safe",
    "grade_override": null,
-   "grade_reason": "The one trial that checked found no harm, even at double the usual dose. It isn't a full Safe because it's one 8-week trial.",
+   "grade_reason": "Both placebo-controlled trials that checked found no harm, one of them at double the usual dose. It isn't a full Safe because that's 53 young men for 6 to 8 weeks.",
    "safety_label": "No kidney harm seen",
-   "effect_number": "No difference from placebo in kidney blood and urine tests after 8 weeks at about 3 or 6 g a day.",
+   "effect_number": "No clear difference from placebo in kidney tests. In one trial creatinine stayed at 0.98 mg/dL with HMB and went from 1.01 to 1.06 with placebo.",
    "real_life": "No sign that HMB hurts healthy kidneys.",
    "groups": [
     {
@@ -1241,8 +1621,8 @@
     }
    ],
    "dose": "About 3 or 6 g a day",
-   "duration": "8 weeks",
-   "plain_english": "The one trial that checked healthy young men's kidneys found no problem, even at twice the normal dose. It's a small, short study, so it can't tell us about years of use or people who already have kidney disease.",
+   "duration": "6 to 8 weeks",
+   "plain_english": "The two trials that checked healthy young men's kidneys found no problem, even at twice the normal dose. They were small and lasted only 6 to 8 weeks. So we can't say much about years of use, or about people who already have kidney disease.",
    "sources": [
     {
      "pmid": "11128860",
@@ -1257,6 +1637,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "29207472",
+     "doi": "10.3390/nu9121316",
+     "title": "Effects of β-Hydroxy-β-methylbutyrate-free Acid Supplementation on Strength, Power and Hormonal Adaptations Following Resistance Training.",
+     "first_author": "Asadi A",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No group × time interactive effects or group and time effects were observed for Cr and urea (p ≥ 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10917905",
+     "doi": "10.1093/jn/130.8.1937",
+     "title": "beta-hydroxy-beta-methylbutyrate (HMB) supplementation in humans is safe and may decrease cardiovascular risk factors.",
+     "first_author": "Nissen S",
+     "year": 2000,
+     "journal": "The Journal of nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "HMB did not adversely affect any surrogate marker of tissue health and function.",
+     "funding_or_coi": "One author worked for the company that makes HMB."
+    },
+    {
      "pmid": "39699070",
      "doi": "10.1080/15502783.2024.2434734",
      "title": "International society of sports nutrition position stand: β-hydroxy-β-methylbutyrate (HMB).",
@@ -1269,8 +1673,21 @@
      "funding_or_coi": "Lead author works with the company that makes HMB."
     }
    ],
-   "counter_evidence": "No evidence of kidney harm was found. The weak spot is how little it has been tested.",
-   "counter_sources": []
+   "counter_evidence": "No evidence of kidney harm was found. Blood urea did rise in three trials of a mix of HMB, arginine and glutamine, but creatinine didn't change. The authors think the extra amino acids explain it.",
+   "counter_sources": [
+    {
+     "pmid": "15080599",
+     "doi": "10.1177/014860710402800265",
+     "title": "Supplementation with a combination of beta-hydroxy-beta-methylbutyrate (HMB), arginine, and glutamine is safe and could improve hematological parameters.",
+     "first_author": "Rathmacher JA",
+     "year": 2004,
+     "journal": "JPEN. Journal of parenteral and enteral nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Blood creatinine levels were not changed. However, blood urea nitrogen increased (p = .01) with HMB, arginine, and glutamine supplementation",
+     "funding_or_coi": null
+    }
+   ]
   }
  ],
  "dosing": {
@@ -1464,7 +1881,7 @@
  ],
  "safety": {
   "upper_limit": "We found no official limit. Up to 6 g a day for 8 weeks caused no problems in a trial of 37 young men, and a sports nutrition group says 1.5 to 3 g a day is safe for at least a year. That group's lead author works with the company that makes HMB.",
-  "side_effects": "Very few reported. Blood tests stayed normal in two studies of young men lasting 6 to 8 weeks, and we found no published case of serious harm from HMB. Most studies are short and small, so rare problems could be missed.",
+  "side_effects": "Very few reported. Blood tests stayed normal in studies of young men lasting 6 to 8 weeks, and a 2000 paper covering nine short studies at 3 g a day found no harm either. One of its authors worked for the company that makes HMB. We found no published case of serious harm from HMB. Most studies are short and small, so rare problems could be missed.",
   "interactions": "We found no good studies of HMB with medicines, which doesn't prove it's safe with them. Tested athletes: a 2025 anti-doping lab paper describes HMB as permitted and not on the banned list, but its authors want sports labs to start tracking it. Check the current list, and buy a product tested by an outside lab.",
   "talk_to_clinician_first": "Anyone pregnant or breastfeeding (we found no safety trials), under 18 (we found one 7-week trial in teens), with kidney or liver disease, or taking regular medicine.",
   "sources": [
@@ -1491,6 +1908,18 @@
     "read": "abstract",
     "finding_quote": "HMB and HMBCr were concluded to have no adverse effects on the parameters evaluated in this study when taken orally by highly trained male athletes over a 6-wk period.",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "10917905",
+    "doi": "10.1093/jn/130.8.1937",
+    "title": "beta-hydroxy-beta-methylbutyrate (HMB) supplementation in humans is safe and may decrease cardiovascular risk factors.",
+    "first_author": "Nissen S",
+    "year": 2000,
+    "journal": "The Journal of nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "HMB did not adversely affect any surrogate marker of tissue health and function.",
+    "funding_or_coi": "One author worked for the company that makes HMB."
    },
    {
     "pmid": "39699070",
@@ -1635,7 +2064,7 @@
   },
   {
    "claim": "HMB raises your testosterone",
-   "reality": "None of the 8 trials we counted found a clear rise over placebo. A review that pooled trials says it goes up, but calls the change small and of unclear use.",
+   "reality": "Seven of the 8 trials we counted found no clear difference from placebo. One tiny rower study leaned higher. Of two reviews that pooled trials, one found no overall effect and the other called the rise small and of unclear use.",
    "sources": [
     {
      "pmid": "28708126",
@@ -1647,6 +2076,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "However, when compared to the placebo, no differences were observed in blood marker levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36171789",
+     "doi": "10.1002/fsn3.2887",
+     "title": "Testosterone and cortisol responses to ß-hydroxy ß-methylbutryate consumption and exercise: A meta-analysis.",
+     "first_author": "Zhao L",
+     "year": 2022,
+     "journal": "Food science & nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the meta-analysis generally showed that HMB consumption did not have any effect on the cortisol and testosterone concentration (p > .05)",
      "funding_or_coi": null
     },
     {
@@ -1684,16 +2125,19 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Power Output, Endurance, Muscle Soreness, Recovery, Muscle Damage and Testosterone counts were done by hand, partly from abstracts. Another reader could land one or two higher or lower. The letters wouldn't change.",
+  "Power Output, Endurance, Muscle Soreness, Recovery, Muscle Damage, Testosterone and Kidney Function counts were done by hand, partly from abstracts. Another reader could land one or two higher or lower. The letters wouldn't change.",
   "Wilson 2014 and Lowery 2016 are left out of every count. They were challenged in two published letters (Gentles 2017, Phillips 2017, the second with no abstract, so not cited in the rows) and defended by the authors. PubMed and OpenAlex show no retraction or correction.",
   "Wilson 2013 (short-term recovery) comes from the same lab but was not part of the published critique, so it stays in the Recovery, Muscle Damage and Testosterone counts. Removing it changes no grade.",
   "Endurance could be argued as small improvement: 6 of 9 trials were positive on a lab measure. We chose mixed because the measures differ, half the positives share one lab, one trial went the other way and none timed a race.",
   "Muscle Damage could be argued as small improvement, since the 2018 pooled result is clear. We couldn't open that paper's full text to see which trials it pooled, or whether it includes the challenged ones.",
   "Power, strength and creatine kinase have no cut-off line in the rubric.",
   "Bideshki 2025 (testosterone): its study table lists three papers from the same Polish group, and the 58 athletes in one equal the 42 plus 16 in the other two. The overlap is our reading, not a published criticism.",
-  "O'Connor 2007 and Crowe 2003 describe the same rugby league players and don't clearly say groups were randomized. O'Connor is kept in Power Output, Crowe is not counted.",
+  "O'Connor 2007 and Crowe 2003 describe the same rugby league players and don't clearly say groups were randomized. Neither is counted in any row.",
   "The LDL count of 8 comes from the review's subgroup tables, not a list the authors give.",
-  "Durkalec-Michalski 2015 prints testosterone in mg/dL. The values only make sense as ng/dL, so we read them that way.",
+  "Two trials print testosterone units that look wrong: Durkalec-Michalski 2015 (510 to 552 with HMB, 510 to 487 with placebo, printed as mg/dL) and Fernández-Landa 2020 (4.90 to 5.60 with HMB, 5.22 to 4.56 with placebo, printed as ng/dL). We didn't convert them. If the second is really ng/mL, its gap would pass our 100 ng/dL line.",
+  "Fernández-Landa 2020 says two things about HMB alone and testosterone. The abstract reports a clear rise only for HMB plus creatine, but the Figure 1 text also seems to list HMB alone as different from placebo. We marked it split.",
+  "Kidney Function: Nissen 2000 (nine studies) could lift this to Safe if its full text shows creatinine or urea from at least two more separate trials. The site was blocked here, so only the abstract was read.",
+  "The 2022 testosterone review (Zhao) also lists Slater 2001. Its abstract doesn't mention testosterone and the full paper wasn't opened, so it isn't in our count of 8.",
   "The World Anti-Doping Agency list itself was not opened. The banned-list statement rests on Camuto 2025. Check before launch.",
   "Scite check pending: its limit was used up. DOIs were checked in OpenAlex: all found except Tsuchiya 2019, which PubMed lists.",
   "An 8-person, 3-day judo study (Hung 2010) was not opened."
@@ -1830,9 +2274,14 @@
    "results": "4 hits, 4 returned"
   },
   {
+   "tool": "PubMed search_articles",
+   "query": "(HMB OR methylbutyrate) AND (creatinine OR \"renal function\" OR \"kidney function\") AND (randomized OR placebo) NOT rats",
+   "results": "12 hits, 12 returned"
+  },
+  {
    "tool": "OpenAlex resolve_references",
-   "query": "61 DOIs, all cited ones included",
-   "results": "60 matched, 1 not indexed (Tsuchiya 2019), 0 retracted"
+   "query": "64 DOIs, all cited ones included",
+   "results": "63 matched, 1 not indexed (Tsuchiya 2019), 0 retracted"
   }
  ]
 }

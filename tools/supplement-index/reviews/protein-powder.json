@@ -1,0 +1,372 @@
+{
+ "slug": "protein-powder",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "It helps a little if you lift and don't already eat enough protein. It isn't a fat burner or a soreness fix, it looks safe for healthy kidneys, and I should buy a whey that an outside lab has tested.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Muscle Mass",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 62,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 47,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 93,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 114,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Appetite",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Recovery",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 21,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 22,
+   "why_if_different": "Same letter, different count: I get 22 trials, not 23. See F1."
+  },
+  {
+   "claim": "Endurance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 17,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 34,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 18,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bone Density",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Kidney Function",
+   "ours": "Safe",
+   "mine": "Safe",
+   "my_effect": "none",
+   "my_studies": 28,
+   "why_if_different": "Same label, but I rate the evidence quality lower. See F8."
+  },
+  {
+   "claim": "Heavy Metals",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Acne",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "mixed",
+   "my_studies": 1,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Muscle Soreness: study count",
+   "problem": "The count is 22, not 23. Pearson's Table 1 has 25 studies that measured soreness (all 29 except Baty, Cooke, Dale and West). Taking out the three plain-milk-only studies (Cockburn refs 39 and 64, Rankin) leaves 22.",
+   "fix": "Change 23 to 22 in studies, studies_basis and grade_reason. The grade stays D.",
+   "evidence_pmids": [
+    "36513777"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Recovery and Muscle Soreness: dose",
+   "problem": "'About 56 g a day more protein than the control group' is not a dose. It is the average gap in total daily protein between groups, in only the minority of studies that reported it. A visitor will read it as 'I need 56 g extra'. Most of these trials gave roughly 20 to 40 g per serving around the workout.",
+   "fix": "Replace it with something like 'Usually 20 to 40 g around the workout, sometimes repeated through the day'.",
+   "evidence_pmids": [
+    "36513777"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Endurance: Beginners group",
+   "problem": "'A small fitness gain (VO2max SMD 0.21)' is stated as a real gain, but the 95% CI is -0.01 to 0.43 (p = 0.06).",
+   "fix": "Say 'No clear gain: SMD 0.21 (-0.01 to 0.43)' or drop the group.",
+   "evidence_pmids": [
+    "40851900"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "Heavy Metals: missing tests and missing arsenic",
+   "problem": "Two gaps on a safety row. (1) Consumer Reports' October 2025 test of 23 powders and shakes is missing. News coverage says more than two thirds had more lead in one serving than its 0.5 mcg a day level of concern, plant powders averaged about nine times the lead of dairy ones, and the worst had 7.7 mcg a serving. Many visitors will have seen it, and the row tells them one scoop looks fine without mentioning it. (2) The row names only lead and cadmium, but in both risk papers it cites, the risk score is driven mainly by arsenic and cadmium.",
+   "fix": "Add the Consumer Reports result, and explain that its lead level is a strict one based on California's Prop 65, not a federal limit (there is none). I saw it only in news coverage (https://www.opb.org/article/2025/10/16/consumer-reports-finds-lead-in-popular-protein-powders/), so open the report itself before quoting numbers. Name arsenic beside lead and cadmium, including in the safety label. Caution stays.",
+   "evidence_pmids": [
+    "33005567",
+    "41655677"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Acne: evidence base",
+   "problem": "The row says the worry 'comes from small case reports'. It misses a case-control study of 201 male gym-goers: 47% of those with acne used whey against 27.7% of those without (p = 0.0047), and the link held after adjustment.",
+   "fix": "Add it to the sources and say that gym-goers with acne were also more likely to be using whey, which shows a link but not a cause. Caution stays.",
+   "evidence_pmids": [
+    "38633058"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Muscle Mass and Muscle Strength: trained against new lifters",
+   "problem": "The split most buyers care about is missing. In Morton, trained lifters gained +1.05 kg lean mass (0.61 to 1.50) and +4.27 kg on one-rep max (0.61 to 7.94). Untrained people had no clear gain: +0.15 kg (-0.02 to 0.31) and +0.99 kg (-0.27 to 2.25).",
+   "fix": "Add 'Already trained' and 'New to lifting' groups to both rows.",
+   "evidence_pmids": [
+    "28698222"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Muscle Mass: 'Already above about 1.6 g/kg a day from food' group",
+   "problem": "'Added nothing in Morton 2018 (49 studies)' overstates it. The cutoff comes from 42 study arms and 723 people, was not statistically significant (p = 0.079), and is about total protein, not food alone. It also sits oddly beside the first group, which says 1.6 or more gave the clearest gain.",
+   "fix": "Reword along the lines of: 'Past about 1.6 g/kg in total, more protein didn't clearly add muscle in Morton 2018. That is a best guess from 42 groups of lifters: the range runs from 1.0 to 2.2 g/kg.'",
+   "evidence_pmids": [
+    "28698222",
+    "35187864"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Kidney Function: quality and count",
+   "problem": "Devries' own GRADE rating for the headline number (change in filtration, SMD 0.11) is very low, which our rubric maps to serious_concerns, not some_concerns. That number also comes from 19 comparisons, not all 28 trials. The visitor is never told how weak the evidence is.",
+   "fix": "Set quality to serious_concerns, say the headline number comes from 19 comparisons, and add a plain line such as 'The reviewers rate the certainty as very low'. Safe can stay.",
+   "evidence_pmids": [
+    "30383278"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Muscle Strength: evidence left out",
+   "problem": "The Davis 2026 review is used on the page only for its null lean mass result, but it also found whey clearly improved bench press (mean difference 8.87, 5.95 to 11.79) and squat (9.60, 5.61 to 13.60) in young lifters. The abstract does not give units. Quoting only the null half looks selective. On the other side, Morton found no effect on static strength (SMD 0.04).",
+   "fix": "Mention both in Muscle Strength, after checking the units in the full text. If they are kg, the Davis gains are far larger than in any other review here, so B small still holds.",
+   "evidence_pmids": [
+    "41454445",
+    "28698222"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Muscle Strength: 'showed up best' at 1.6 g/kg",
+   "problem": "This is true for the lower body only. Bench press at 1.6 g/kg or more was not clear: SMD 0.13 (-0.15 to 0.41).",
+   "fix": "Say 'leg strength showed up best...' and add the bench result to that group.",
+   "evidence_pmids": [
+    "35187864"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Forms: whey types",
+   "problem": "Castro compared each whey type with a placebo, not with each other, and no type beat placebo for fat-free mass. The wording reads like a head-to-head.",
+   "fix": "Say 'A 2019 review of 8 trials found no whey type clearly beat a placebo for lean mass, so there's no proven reason to pay extra...'",
+   "evidence_pmids": [
+    "31480653"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Body Fat and Body Weight: quality",
+   "problem": "Mohammadi 2025 rates fat mass and body weight as high certainty, so our rubric gives quality 'good', not some_concerns. Women's fat loss (-1.09 kg) also passes our 1 kg cutoff and isn't shown.",
+   "fix": "Set quality to good on both rows and add a 'Women' group to Body Fat. Both stay D.",
+   "evidence_pmids": [
+    "41470822"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Myths: workout timing",
+   "problem": "The myth quotes only the lean mass result. The same review found leg press improved more with protein before training (SMD 0.70, p = 0.048), though it calls for more research.",
+   "fix": "Add a short clause on the leg press result, or say 'for muscle size' explicitly.",
+   "evidence_pmids": [
+    "40647175"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "Missing row: LDL Cholesterol",
+   "problem": "Magnesium, fish oil, creatine and HMB have this row and protein doesn't, though it has been pooled: whey -0.09 mmol/L (about 3.5 mg/dL) in people with metabolic disease, and -3.45 mg/dL for mixed proteins in overweight adults. Both are under our 5 mg/dL cutoff.",
+   "fix": "Consider an LDL Cholesterol row, likely D trivial, so supplements can be compared.",
+   "evidence_pmids": [
+    "38924998",
+    "42632112"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "B",
+   "their_grade": "B",
+   "their_view": "Small improvement (whey page).",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "No grade in the results. Study summaries show better strength when whey is paired with lifting.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "B",
+   "their_view": "Small decrease, and C for people with obesity. Same direction. Our D comes from size: -0.66 kg is under our 1 kg cutoff, so ours stands.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Row listed, grade blank.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Appetite",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Listed among the B outcomes, effect not shown. Our 8 whey trials disagree with each other, so C stands.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Recovery",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Its summary of a 40-trial review says protein improved recovery. We call it mixed because the gain appears at some time points only and leans on one trial.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Same summary: no improvement in soreness.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing on whey. A plant protein summary reports better endurance than no protein.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "B",
+   "their_view": "Mixed effect. Our source shows -1.83 mg/dL, under our 5 mg/dL cutoff, and its authors call it clinically insignificant, so D stands.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "D",
+   "their_grade": "B",
+   "their_view": "Small improvement. Same direction. -1.54 and -1.99 mmHg are both under our 2 mmHg cutoff, so D stands, but it is borderline.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Bone Density",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Row listed, grade blank.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Kidney Function",
+   "our_grade": "Safe",
+   "their_grade": "not visible",
+   "their_view": "High protein does not appear to harm healthy kidneys. Low protein is still advised in kidney disease.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Heavy Metals",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Flags heavy metal contamination as a quality problem and advises reliable makers.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Acne",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "One trial found no worsening. Calls the dairy link theoretical.",
+   "agree": "partly"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
+}
