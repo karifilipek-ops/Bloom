@@ -55,15 +55,11 @@
     grid.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.test === test.id ? "true" : "false"); });
     setName($("rk-go"), test.cta);
   }
-  // VT323 has no subscript two, so VO₂ is set with a small, lowered 2. Everything else is plain text.
   function setName(el, text) {
     el.textContent = "";
-    String(text).split("\u2082").forEach(function (part, i) {
-      if (i) { var s = document.createElement("sub"); s.className = "rk-two"; s.textContent = "2"; el.appendChild(s); }
-      part.split(/(\w+-\w+)/).forEach(function (bit, n) {        // "push-ups" stays on one line
-        if (n % 2) { var w = document.createElement("span"); w.className = "rk-nw"; w.textContent = bit; el.appendChild(w); }
-        else if (bit) el.appendChild(document.createTextNode(bit));
-      });
+    String(text).split(/(\w+-\w+)/).forEach(function (bit, n) {        // "push-ups" stays on one line
+      if (n % 2) { var w = document.createElement("span"); w.className = "rk-nw"; w.textContent = bit; el.appendChild(w); }
+      else if (bit) el.appendChild(document.createTextNode(bit));
     });
   }
   function pick(id) {
@@ -109,18 +105,17 @@
   // A button and a list of its own, in the site's look, so opening it and changing test is one calm movement.
   var SHUT = "inset(-12px -40px 100%)", OPEN = "inset(-12px -40px -52px)";      // it unrolls and rolls up: a see-through list would mix with the words under it
   var pickBtn = $("rk-pick"), menu = $("rk-menu"), spot = 0, typed = "", typedAt = 0;
-  function plainName(t) { return t.name.replace("\u2082", "2"); }      // the pixel font has no small 2
   function drawSwitch() {
     if (menu.dataset.cat !== test.cat) {
       menu.dataset.cat = test.cat; menu.textContent = "";
       T.TESTS.forEach(function (t) {
         if (t.cat !== test.cat) return;
-        var li = document.createElement("li"); li.id = "rk-to-" + t.id; li.dataset.to = t.id; li.textContent = plainName(t); li.setAttribute("role", "option");
+        var li = document.createElement("li"); li.id = "rk-to-" + t.id; li.dataset.to = t.id; li.textContent = t.name; li.setAttribute("role", "option");
         menu.appendChild(li);
       });
     }
     [].forEach.call(menu.children, function (li) { li.setAttribute("aria-selected", li.dataset.to === test.id ? "true" : "false"); });
-    pickBtn.firstChild.textContent = plainName(test); pickBtn.setAttribute("aria-label", "Switch test: " + plainName(test));
+    pickBtn.firstChild.textContent = test.name; pickBtn.setAttribute("aria-label", "Switch test: " + test.name);
   }
   function point(i) {
     var all = menu.children, n = all.length; spot = Math.max(0, Math.min(n - 1, i));
@@ -632,7 +627,7 @@
     if (b.dataset.among !== c) { b.dataset.among = c; b.textContent = "Vs " + c; }
     strip.querySelectorAll("button").forEach(function (n) { n.setAttribute("aria-pressed", n.dataset.among === among ? "true" : "false"); });
   }
-  function called(t) { return (t.called || t.name).replace("\u2082", "2"); }
+  function called(t) { return t.called || t.name; }
   function fitAxis(s) {            // grows to include a typed score; never shrinks while someone is exploring
     var a = s.axis;
     if (s.score >= a.lo && s.score <= a.hi && s.what >= a.lo && s.what <= a.hi) return;
@@ -681,14 +676,14 @@
   // The two lines of words on their own, without touching the marks or the slider.
   function lines() {
     var s = shown;
-    $("rk-cap").textContent = T.caption(s.test, s.now); drawChange(T.change(s.test, s.ref, s.score, s.what, s.unit)); fitCap();
+    $("rk-cap").textContent = T.caption(s.test, s.now); $("rk-cap").classList.remove("is-note"); drawChange(T.change(s.test, s.ref, s.score, s.what, s.unit)); fitCap();
   }
   function render() {
     stopReveal();
     var s = shown, t = s.test, change = T.change(t, s.ref, s.score, s.what, s.unit);
     $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated, s.from.entry.variant); $("rk-score-u").textContent = T.besideScore(t, s.unit);
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
-    $("rk-cap").textContent = T.caption(t, s.now);
+    $("rk-cap").textContent = T.caption(t, s.now); $("rk-cap").classList.remove("is-note");
     drawChange(change);
     drawWho(); drawStack(); fit($("rk-score")); fitCap(); $("rk-what").style.setProperty("--most", longest.show); fit($("rk-what"));
     // slider: runs the same way as the axis, so a faster time is to the right
@@ -965,7 +960,7 @@
       var s = shown, text = typed || el.value.trim(), n = T.read(s.test, text, s.unit), g = T.limits(s.ref, s.unit);
       if (!text || !typed && n < g[0]) return;                       // probably still typing
       var msg = n >= g[0] && n <= g[1] ? "Whole numbers only" : "Enter " + T.rangeText(s.test, s.ref, s.unit);
-      if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); fitCap(); }
+      if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); $("rk-cap").classList.add("is-note"); fitCap(); }
       else { $("rk-then").textContent = msg; fitCap(); }
       say(msg + ".");
     }
@@ -1071,7 +1066,7 @@
     function box(x, y, w, h, r, fill) { g.fillStyle = fill; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); g.fill(); }
     g.font = font(92); var half = g.measureText("bodymath.io").width / 2;
     text("bodymath", W / 2 - half, 146, 92, "#1d1b2e", "left", "#bcb2f6"); text(".io", W / 2 + half, 146, 92, "#6f7090", "right", "#bcb2f6");
-    text(s.test.name.replace("\u2082", "2"), W / 2, 284, 104, "#1d1b2e", "center", "#bcb2f6", 3);
+    text(s.test.name, W / 2, 284, 104, "#1d1b2e", "center", "#bcb2f6", 3);
     var cx = 48, cy = 372, cw = W - 96, ch = 800;
     box(cx, cy + 16, cw, ch, 42, "#8c80dc"); box(cx, cy, cw, ch, 42, "#1d1b2e");
     text(T.unitLabel(s.test, s.unit, s.estimated, s.from.entry.variant).toUpperCase(), cx + 50, cy + 88, 50, "#d9d5ee", "left", "", 3);

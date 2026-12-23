@@ -26,7 +26,6 @@ body.rank .rk-tab[aria-selected="true"] { background: var(--tab); color: var(--t
 html body.clean.rank main .rk-tests .seg.multi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 html body.clean.rank main .rk-tests .seg.multi button { min-width: 0; min-height: var(--h-choice); padding: 4px 6px; white-space: normal; text-align: center; line-height: 19px; letter-spacing: .012em; }
 html body.clean.rank main .rk-tests .seg.multi button > span { min-width: 0; }
-body.rank .rk-two { font-size: .72em; line-height: 0; vertical-align: baseline; position: relative; top: .16em; letter-spacing: 0; }
 html body.clean.rank main #rk-picker .actions { margin-top: 22px; }
 html body.clean.rank main :is(#rk-picker, #rk-entry) .actions .btn { min-height: 62px; font-size: 31px; letter-spacing: .053em; }
 @media (max-width: 359px) { html body.clean.rank main :is(#rk-picker, #rk-entry) .actions .btn { font-size: 25px; letter-spacing: .02em; padding: 0 10px; } }
@@ -143,6 +142,7 @@ body.rank .rk-youl { font-size: 20px; letter-spacing: .02em; fill: var(--rk-you)
 body.rank .rk-ghost.is-home { opacity: 0; transition-delay: .12s; }
 body.rank .rk-whatl { font-size: 17.5px; fill: var(--rk-what); paint-order: stroke; stroke: #1f1d34; stroke-width: 3px; }
 html body.clean.rank main .rk-cap { margin: 9px 12px 0 25px; color: var(--rk-cyan); font-family: var(--f-type); font-size: 20px; line-height: 20px; letter-spacing: .027em; text-align: left; text-transform: uppercase; white-space: nowrap; }
+html body.clean.rank main .rk-cap .is-note { color: #d9d5ee; }      /* "Enter 10 to 1100 lb" is not a result, so not in the result's cyan */
 body.rank .rk-cap span { display: inline-block; }
 
 body.rank .rk-card > .sky-pane { mix-blend-mode: lighten; opacity: .6; }      /* sky.js paints an opaque night sky; let the card's own gradient through and keep stars off the numbers */

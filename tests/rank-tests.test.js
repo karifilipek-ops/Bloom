@@ -11,7 +11,7 @@ T.TESTS.forEach((t) => { docs[t.id] = JSON.parse(fs.readFileSync(path.join(ROOT,
 const B = T.BY_ID;
 
 // The 18 tests, in the approved order.
-eq(T.TESTS.map((t) => t.name).join("|"), "Bench Press|Squat|Deadlift|Overhead Press|Push-Ups|Pull-Ups|Plank|Grip Strength|VO\u2082 Max|Resting Heart Rate|Mile Time|5K Time|10K Time|Marathon Time|Height|Muscle Mass|Arm Circumference|Waist Circumference", "tests");
+eq(T.TESTS.map((t) => t.name).join("|"), "Bench Press|Squat|Deadlift|Overhead Press|Push-Ups|Pull-Ups|Plank|Grip Strength|VO2 Max|Resting Heart Rate|Mile Time|5K Time|10K Time|Marathon Time|Height|Muscle Mass|Arm Circumference|Waist Circumference", "tests");
 eq(T.CATEGORIES.map((c) => c[1] + T.TESTS.filter((t) => t.cat === c[0]).length).join(" "), "Strength8 Cardio6 Physique4", "categories");
 T.TESTS.forEach((t) => ok(fs.existsSync(path.join(ROOT, t.icon)), "icon for " + t.id));
 
@@ -32,7 +32,7 @@ for (const t of T.TESTS) for (const sex of ["m", "f"]) for (const variant of t.v
         ok(ax.lo <= s + 1e-9 && ax.hi >= s - 1e-9 && ax.ticks.length >= 2 && ax.ticks.length <= 8, who + " axis at " + s + " " + JSON.stringify(ax));
         // the same score by age and by body weight
         const st = T.stack(t, refs[t.id], { sex, variant }, r, s, u); eq([st.age.rows.length, st.weight.rows.length].join(), t.kind === "lift" ? "6,8" : "6,0", who + " rows");
-        for (const by of ["age", "weight"]) for (const [i, row] of st[by].rows.entries()) ok(row.share >= 0 && row.share <= 100 && /^(<1|\d+(\.9)?)%$/.test(row.text) && /^(Up to )?\d/.test(row.label) && !/NaN|undefined|null/.test(row.label + st[by].head) && (!i || row.label !== st[by].rows[i - 1].label), who + " " + by + " row " + JSON.stringify(row));
+        for (const by of ["age", "weight"]) for (const [i, row] of st[by].rows.entries()) ok(row.share >= 0 && row.share <= 100 && /^(<1|\d+(\.9)?)%$/.test(row.text) && /^(Up to |Over )?\d/.test(row.label) && !/NaN|undefined|null/.test(row.label + st[by].head) && (!i || row.label !== st[by].rows[i - 1].label), who + " " + by + " row " + JSON.stringify(row));
         for (const d of [1, -1]) { const b = T.bump(t, r, s, u, d); ok(b >= lim[0] - 1e-6 && b <= lim[1] + 1e-6, who + " bump " + b); }
       }
     }
@@ -100,8 +100,8 @@ for (const id of ["one_mile", "run_5k", "run_10k", "marathon"]) for (const sex o
 const stack = (id, a, v, u) => T.stack(B[id], refs[id], a, T.pickGroup(B[id], refs[id], a), v, u), labels = (l) => l.rows.map((x) => x.label).join("|");
 const bs = stack("bench_press", { sex: "m" }, 253, "lb");
 eq(labels(bs.age), "18\u201329|30\u201339|40\u201349|50\u201359|60\u201369|70+", "ages");
-eq(labels(bs.weight), "Up to 130 lb|130\u2013146 lb|146\u2013163 lb|163\u2013183 lb|183\u2013205 lb|205\u2013231 lb|231\u2013265 lb|265+ lb", "weights in lb");
-eq(labels(stack("bench_press", { sex: "f" }, 60, "kg").weight), "Up to 47 kg|47\u201352 kg|52\u201357 kg|57\u201363 kg|63\u201369 kg|69\u201376 kg|76\u201384 kg|84+ kg", "weights in kg");
+eq(labels(bs.weight), "Up to 130 lb|131\u2013146 lb|147\u2013163 lb|164\u2013183 lb|184\u2013205 lb|206\u2013231 lb|232\u2013265 lb|Over 265 lb", "weights in lb");
+eq(labels(stack("bench_press", { sex: "f" }, 60, "kg").weight), "Up to 47 kg|48\u201352 kg|53\u201357 kg|58\u201363 kg|64\u201369 kg|70\u201376 kg|77\u201384 kg|Over 84 kg", "weights in kg");
 ok(bs.weight.rows.every((x, i, l) => !i || x.share < l[i - 1].share), "the same bench beats fewer of the heavier men");
 eq(bs.age.head, "Better than this % of men", "what the numbers mean");
 // Each row is that group's own rank, and all rows count the same way round as the headline.
@@ -169,6 +169,9 @@ eq(cap("ffmi", { sex: "m" }, 21.5, "kg/m2").replace(/\d+%/, "N%"), "MORE MUSCULA
 ok(/^LOWER THAN 9\d% OF WOMEN$/.test(cap("resting_heart_rate", { sex: "f" }, 62, "bpm")) && /^HIGHER THAN 9\d% OF WOMEN$/.test(cap("resting_heart_rate", { sex: "f" }, 95, "bpm")), "a pulse is lower or higher, never better: " + cap("resting_heart_rate", { sex: "f" }, 62, "bpm"));
 ok(/^SMALLER THAN/.test(cap("waist_circumference", { sex: "m" }, 32, "in")) && /^LARGER THAN/.test(cap("waist_circumference", { sex: "m" }, 48, "in")), "waist says the side with more people");
 eq(cap("pull_ups", { sex: "m" }, 0, "reps").replace(/\d+%/, "N%"), "TIED WITH N% OF MEN", "tied at zero");
+eq(cap("bench_press", { sex: "m", among: "lifters" }, 10, "lb"), "BETTER THAN <1% OF MEN WHO LIFT", "the bottom is said like the rest"); eq(cap("run_5k", { sex: "f", among: "runners" }, 3600, "s"), "FASTER THAN <1% OF WOMEN WHO RUN", "a slow one too");
+eq([["in", 69, 60], ["in", 69, 98], ["cm", 175, 150]].map(([u, a, b]) => T.change(B.height, T.pickGroup(B.height, refs.height, { sex: "m" }), a, b, u).diff).join("|"), "9 in shorter|2'5\" taller|25 cm shorter", "a big height difference is in feet too");
+{ const r = T.pickGroup(B.run_10k, refs.run_10k, { sex: "m", among: "runners" }), ls = T.axis(B.run_10k, r, "s", []).ticks.map((k) => k.label); ok(ls.length > 2 && ls.every((l) => !/^\d\d+:\d\d$/.test(l) || parseInt(l) < 60), "10K times are written like the result: " + ls); }
 // The What If: the difference, then the very words the line under the chart uses (Tony, Dec 2026), on every test, sex and tab.
 const wi = (id, sex, now, then, u, o) => { const r = T.pickGroup(B[id], refs[id], { sex, ...o }); return T.changeText(T.change(B[id], r, now, then, u)).replace(/[\d.]+%/, "N%"); };
 eq([wi("bench_press", "m", 315, 365, "lb"), wi("bench_press", "m", 185, 65, "lb", { among: "lifters" }), wi("run_5k", "m", 1560, 1400, "s", { among: "runners" }), wi("run_5k", "m", 1400, 1445, "s"), wi("plank", "m", 40, 70, "s"), wi("pull_ups", "m", 5, 6, "reps")].join("|"), "50 lb more, Better than N% of men|120 lb less, Better than N% of men who lift|2:40 faster, Faster than N% of men who run|45 sec slower, Faster than N% of men|30 sec longer, Better than N% of men|1 more rep, Better than N% of men", "what if");

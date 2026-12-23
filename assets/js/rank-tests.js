@@ -10,7 +10,7 @@
   // ---------- the tests, in picker order ----------
   // kind: what the entry step shows (lift, weight, reps, time, vo2, bpm, height, ffmi, length).
   // hint: at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
-  // low: that word at the very bottom. card: the name on the result card. crowd: the people who do this, whom a result is ranked against first. Everyone is one tap away.
+  // card: the name on the result card. crowd: the people who do this, whom a result is ranked against first. Everyone is one tap away.
   var TESTS = [
     { id: "bench_press", crowd: "lifters", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85], egF: [95, 42.5] },
@@ -30,24 +30,24 @@
       hint: "Use a reading from a grip tester (dynamometer).", ask: "What if I squeezed", label: "Grip strength", card: "Grip", noun: "grip", eg: [90, 41], egF: [55, 25],
       variant: { name: "How was it measured?", options: [["one", "Best one hand"], ["both", "Both hands added"]] } },
 
-    { id: "vo2_max", cat: "cardio", name: "VO\u2082 Max", icon: "vo2-max", kind: "vo2", step: 0.5, cta: "Enter my VO\u2082 max",
-      hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42], egF: [35, 35] },
+    { id: "vo2_max", cat: "cardio", name: "VO2 Max", icon: "vo2-max", kind: "vo2", step: 0.5, cta: "Enter my VO2 max",
+      hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO2 max was", label: "VO2 max", noun: "VO2 max", eg: [42, 42], egF: [35, 35] },
     { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower",
       hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68], egF: [72, 72] },
-    { id: "one_mile", crowd: "runners", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster", low: "Slowest",
+    { id: "one_mile", crowd: "runners", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster",
       hint: "Use your best mile.", ask: "What if I ran", label: "Mile time", noun: "mile time" },
-    { id: "run_5k", crowd: "runners", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster", low: "Slowest",
+    { id: "run_5k", crowd: "runners", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster",
       hint: "Use your best 5K.", ask: "What if I ran", label: "5K time", noun: "5K time" },
-    { id: "run_10k", crowd: "runners", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", than: "Faster", low: "Slowest",
+    { id: "run_10k", crowd: "runners", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", than: "Faster",
       hint: "Use your best 10K.", ask: "What if I ran", label: "10K time", noun: "10K time" },
-    { id: "marathon", crowd: "marathoners", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", than: "Faster", low: "Slowest",
+    { id: "marathon", crowd: "marathoners", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", than: "Faster",
       hint: "Use your official finish time from a marathon.", ask: "What if I ran", label: "Marathon time", noun: "marathon time" },
 
-    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller", low: "Shortest",
+    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
     { id: "ffmi", crowd: "lifters", cat: "body", name: "Muscle Mass", called: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Find my score", than: "More muscular",
       hint: "How much muscle you carry for your height. Your score is called FFMI.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)" },
-    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger", low: "Smallest",
+    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger",
       hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", card: "Arm", noun: "arm measurement", eg: [14, 35], egF: [12, 30] },
     { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", than: "Larger",
       hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", card: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91], egF: [33, 84] }
@@ -293,7 +293,7 @@
     return { lo: lo, hi: hi, ticks: out };
   }
   function tickLabel(test, v, unit, step) {
-    if (unit === "s") return step >= 3600 ? v / 3600 + "h" : Math.floor(v / 60) + ":" + pad(Math.round(v % 60));   // 75:00 reads better than 1:15:00 here
+    if (unit === "s") return step >= 3600 ? v / 3600 + "h" : clock(v);
     return show(test, v, unit);
   }
 
@@ -306,7 +306,7 @@
     var n = whole(r.percentile), of = alone ? "%" : "% of " + r.among;
     if (r.worseShare === 0 && r.tiedShare > 0) return "Tied with " + whole(100 * r.tiedShare) + of;
     if (test.smaller && r.percentile < 50) return test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
-    if (r.percentile < 0.5) return (test.low || "Lowest") + " 1" + of;
+    if (r.percentile < 0.5) return (test.than || "Better") + " than <1" + of;      // as the rows below say it
     return (test.than || "Better") + " than " + n + of;
   }
   // Which side of YOU on the chart is the people phrase() counts: "left" (lower, or slower), "right", or "" for nobody.
@@ -320,6 +320,7 @@
   // 1560 s to 1400 s on the 5K -> "2:40 faster"
   function difference(test, from, to, unit) {
     var up = to > from, d = round(Math.abs(to - from), 1), k = test.kind;
+    if (k === "height" && unit === "in" && d >= 12) return feet(d) + (up ? " taller" : " shorter");      // heights are in feet everywhere else too
     if (k === "reps") return d + (up ? " more " : " fewer ") + (d === 1 ? "rep" : "reps");
     if (k === "time") return (d < 60 ? Math.round(d) + " sec" : clock(d)) + (test.than === "Faster" ? (up ? " slower" : " faster") : up ? " longer" : " shorter");
     var u = unit === "ml/kg/min" || unit === "kg/m2" ? "" : " " + unit;
@@ -347,10 +348,10 @@
     });
     return out;
   }
-  // "146\u2013163 lb": the class limits (59 kg, 66 kg...) as the body weights they cover
+  // "146\u2013163 lb": the class limits (59 kg, 66 kg...) as the body weights they cover, with no weight in two rows
   function weights(list, i, unit) {
     function edge(r) { return Math.round(E.convert(parseFloat(r.d.group.bodyweight_class.replace(/[^\d.]/g, "")), "kg", unit)); }
-    return (i === 0 ? "Up to " + edge(list[0]) : i === list.length - 1 ? edge(list[i]) + "+" : edge(list[i - 1]) + "\u2013" + edge(list[i])) + " " + unit;
+    return (i === 0 ? "Up to " + edge(list[0]) : i === list.length - 1 ? "Over " + edge(list[i - 1]) : edge(list[i - 1]) + 1 + "\u2013" + edge(list[i])) + " " + unit;
   }
 
   // ---------- where the numbers come from ----------
