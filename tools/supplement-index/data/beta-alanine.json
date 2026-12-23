@@ -1,0 +1,1519 @@
+{
+ "slug": "beta-alanine",
+ "name": "Beta-Alanine",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Worth a look if your training burns: it can help you last a little longer in hard efforts of about 1 to 10 minutes, but it won't make you stronger, bigger or leaner.",
+ "rows": [
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 19,
+   "studies_basis": "Huerta Ojeda 2020 meta-analysis: 19 trials of hard efforts lasting a few minutes or longer (time to exhaustion, time trials, fixed-distance tests). One of the 19 tested a single dose.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Several reviews agree you can keep going a little longer before you have to stop. It isn't an A because the gain is small, race times are less clear, and fitness (VO2max) doesn't change.",
+   "safety_label": null,
+   "effect_number": "Time to exhaustion on one all-out cycling test: +7.7 seconds (95% CrI 1.3 to 14.3). Efforts of 0.5 to 10 minutes: 0.50 (95% CI 0.25 to 0.75) for lasting longer, but 0.11 (-0.20 to 0.42) for race-style tests, as standardized effects.",
+   "real_life": "Roughly 8 extra seconds before you have to quit an all-out cycling test. Don't expect it to clearly cut your 5K time.",
+   "groups": [
+    {
+     "group": "Efforts of 4 to 10 minutes",
+     "finding": "The clearest gain in trained young men: a moderate effect (0.55, 95% CI 0.07 to 1.04)."
+    },
+    {
+     "group": "Efforts under 1 minute",
+     "finding": "No benefit in a 2012 review of 15 papers."
+    },
+    {
+     "group": "Time trials",
+     "finding": "Leaning faster, but not clearly different from placebo when pooled (standardized effect -0.36, 95% CI -0.87 to 0.16)."
+    },
+    {
+     "group": "Women",
+     "finding": "They lasted longer before stopping in 8 trials with 187 women (0.49, 95% CI 0.20 to 0.79). The authors rate that evidence very low."
+    },
+    {
+     "group": "VO2max",
+     "finding": "No clear change (0.17, 95% CI -0.11 to 0.45, 9 trials)."
+    }
+   ],
+   "dose": "4 to 6.4 g/day, split into small doses",
+   "duration": "4 to 10 weeks in most trials",
+   "plain_english": "This is what beta-alanine is best at. If a hard effort lasts about 1 to 10 minutes, it can help you hang on a little longer before you have to stop. Your muscles use it to make carnosine, which helps soak up the acid that builds up when you push. Results on race times are less clear.",
+   "sources": [
+    {
+     "pmid": "27797728",
+     "doi": "10.1136/bjsports-2016-096396",
+     "title": "β-alanine supplementation to improve exercise capacity and performance: a systematic review and meta-analysis",
+     "first_author": "Saunders",
+     "year": 2017,
+     "journal": "Br J Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "greater effect sizes for exercise capacity (0.4998 (95% CI 0.246 to 0.753)) versus performance (0.1078 (95% CI -0.201 to 0.416))",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39032921",
+     "doi": "10.1123/ijsnem.2024-0027",
+     "title": "Effect of Beta-Alanine Supplementation on Maximal Intensity Exercise in Trained Young Male Individuals: A Systematic Review and Meta-Analysis",
+     "first_author": "Georgiou",
+     "year": 2024,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "A significant (p = .01) result was observed with an overall effect size of 0.39 (95% confidence interval [CI] [0.09, 0.69]), in favor of beta-alanine supplementation versus placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34098531",
+     "doi": "10.1123/ijsnem.2021-0038",
+     "title": "Individual Participant Data Meta-Analysis Provides No Evidence of Intervention Response Variation in Individuals Supplementing With Beta-Alanine",
+     "first_author": "Esteves",
+     "year": 2021,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Analyses showed a group effect of BA supplementation on TTE (7.7, 95% credible interval [CrI] [1.3, 14.3] s)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42370349",
+     "doi": "10.3389/fnut.2026.1857513",
+     "title": "Effects of beta-alanine supplementation on exercise performance and related physiological outcomes in women: a systematic review and meta-analysis",
+     "first_author": "Gu",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Beta-alanine supplementation showed a pooled effect in favor of TTE (8 studies, N = 187; SMD = 0.49, 95% CI 0.20 to 0.79; p = 0.001; I^2^ = 0%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22270875",
+     "doi": "10.1007/s00726-011-1200-z",
+     "title": "Effects of β-alanine supplementation on exercise performance: a meta-analysis",
+     "first_author": "Hobson",
+     "year": 2012,
+     "journal": "Amino Acids",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In contrast, there was no benefit of β-alanine on exercise lasting <60 s (P=0.312).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2020 meta-analysis of 19 trials found only small effects that missed statistical significance: time trials -0.36 (95% CI -0.87 to 0.16) and time to exhaustion 0.25 (-0.01 to 0.51). A 2025 network review found no endurance gain in athletes in training, and a 5,000 m running trial found no clear difference.",
+   "counter_sources": [
+    {
+     "pmid": "32824885",
+     "doi": "10.3390/nu12092490",
+     "title": "Effects of Beta-Alanine Supplementation on Physical Performance in Aerobic-Anaerobic Transition Zones: A Systematic Review and Meta-Analysis",
+     "first_author": "Huerta Ojeda",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Figure 5 shows that BA supplementation generates a small and non-significant effect on physical performance in TTT (SMD, −0.36; 95% CI −0.87–0.16; p = 0.18).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41323837",
+     "doi": "10.1002/fsn3.71243",
+     "title": "Dietary Supplement Strategies During Conditioning Training in Athletes: A Network Meta-Analysis of Peak and Mean Anaerobic Power, VO_2_max, and Endurance Performance",
+     "first_author": "Deng",
+     "year": 2025,
+     "journal": "Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No supplement affected VO_2_max.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33305552",
+     "doi": "10.23736/S0022-4707.20.11946-7",
+     "title": "Beta-alanine fails to improve on 5000 m running time despite increasing PAT1 expression in long-distance runners",
+     "first_author": "Franco",
+     "year": 2021,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences were shown for the 5000 m running time in PLA (PRE: 1128±72; POST: 1123±72s) and BA (PRE: 1107±95; POST: 1093±86s).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-endurance",
+   "claim": "Muscle Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 23,
+   "studies_basis": "Counted by hand from PubMed: 23 randomized trials of beta-alanine alone that measured reps to failure, lifting volume, or repeated or held muscle efforts. 11 found a benefit on at least one of those tests and 12 found none.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "A real split. About half of 23 small trials found more reps or volume, and the other half found nothing.",
+   "safety_label": null,
+   "effect_number": "No combined number exists for reps with weights. Best recent result: +17% to +18% reps in drop sets and bi-sets, against -1% to +6% with placebo. Opposite result: a difference of 0.5 to 0.7 reps after 8 weeks, no different from placebo.",
+   "real_life": "When it works, it's a few more reps late in a burning set. Plenty of lifters in these trials got nothing extra.",
+   "groups": [
+    {
+     "group": "High-rep, short-rest lifting",
+     "finding": "This is where most of the wins are: 22% more squat reps over 6 sets of 12 with 90 seconds of rest (8 men), and about 17% more reps in drop sets (22 lifters)."
+    },
+    {
+     "group": "Lifting for 8 to 10 weeks",
+     "finding": "Two trials in young men found no extra gain in reps or muscular endurance."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "No added benefit in the trial that paired it with lifting."
+    }
+   ],
+   "dose": "4.8 to 6.4 g/day, split into small doses",
+   "duration": "4 to 10 weeks",
+   "plain_english": "This could help you squeeze out extra reps, but the trials split about evenly. The wins show up mostly in burning, high-rep work with short rests. For normal sets with long rests, there's little reason to expect a difference.",
+   "sources": [
+    {
+     "pmid": "42413109",
+     "doi": "10.1519/JSC.0000000000005500",
+     "title": "Beta-Alanine Supplementation Improves Isotonic Strength Endurance Performance Without Altering Psychological Responses During Drop-Set and Bi-Set Resistance Exercises in Resistance-Trained Individuals",
+     "first_author": "Colini",
+     "year": 2026,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The total number of repetitions increased with BA in the drop-set (+17.3%, effect size [ES] = 0.74, p = 0.007) and bi-set (+18.2%, ES = 0.98, p < 0.0001) protocols, but not with placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18548362",
+     "doi": "10.1055/s-2008-1038678",
+     "title": "Beta-alanine and the hormonal response to exercise",
+     "first_author": "Hoffman",
+     "year": 2008,
+     "journal": "Int J Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A 22 % (p < 0.05) difference in total number of repetitions performed at the end of 4 weeks of supplementation was seen between beta-alanine (BA) and placebo (PL)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22697405",
+     "doi": "10.1186/1550-2783-9-26",
+     "title": "β-alanine supplementation improves isometric endurance of the knee extensor muscles",
+     "first_author": "Sale",
+     "year": 2012,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "IKET hold-time increased by 9.7 ± 9.4 s (13.2%) and impulse by 3.7 ± 1.3 kN·s-1 (13.9%) following β-alanine supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42127019",
+     "doi": "10.1371/journal.pone.0346898",
+     "title": "Effects of β-alanine supplementation on kickboxing-specific anaerobic performance, neuromuscular power, and strength endurance: A randomized, double-blind, placebo-controlled trial",
+     "first_author": "Küçük",
+     "year": 2026,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant improvements were observed in the BA group for KASTtotal (F(1,26) = 14.49, p < 0.001, ηp² = 0.358), push-ups (F(1,26) = 5.89, p = 0.023, ηp² = 0.185), and pull-ups",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An 8-week lifting trial and a 10-week lifting trial both found no extra muscular endurance, and a 2026 network review found creatine, not beta-alanine, improved upper-body endurance.",
+   "counter_sources": [
+    {
+     "pmid": "36636181",
+     "doi": "10.5114/biolsport.2023.112967",
+     "title": "Does beta-alanine supplementation enhance adaptations to resistance training? A randomized, placebo-controlled, double-blind study",
+     "first_author": "de Camargo",
+     "year": 2023,
+     "journal": "Biol Sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "However, the addition of beta-alanine supplementation did not enhance these adaptive outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18175046",
+     "doi": "10.1007/s00726-007-0008-3",
+     "title": "The effects of 10 weeks of resistance training combined with beta-alanine supplementation on whole body strength, force production, muscular endurance and body composition",
+     "first_author": "Kendrick",
+     "year": 2008,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant effect of beta-ala supplementation on any of the exercise parameters measured, mass or % body fat.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42384726",
+     "doi": "10.1080/15502783.2026.2695133",
+     "title": "Effects of combined versus single supplementation of creatine and beta-alanine on aerobic and anerobic performance: a systematic review and network meta-analysis",
+     "first_author": "Bai",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In contrast, BA supplementation produced non-significant or context-specific effects, and combined Cr + BA showed no synergistic benefits.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "power-output",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 20,
+   "studies_basis": "Counted by hand from PubMed and one Consensus search: 20 randomized trials of beta-alanine alone that measured jumps, sprint-cycling power or lifting power. 11 found a benefit on at least one test and 9 found none. The pooled numbers come from only 4 direct trials (peak power) or a network review (jumps).",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Pooled results lean positive, but only about half of the 20 trials found a benefit and the best-run trials show no clear gain.",
+   "safety_label": null,
+   "effect_number": "Peak power: +41 watts (95% CrI 5 to 77) from 4 direct trials. In low-bias trials only: +18 watts (-37 to 71), not clear. Jumps: SMD 0.41 (95% CI 0.10 to 0.72).",
+   "real_life": "Maybe a slightly higher jump. It isn't something to count on.",
+   "groups": [
+    {
+     "group": "Athletes who jump a lot",
+     "finding": "Volleyball players and alpine skiers improved their jumps in small trials of 20 and 9 people."
+    },
+    {
+     "group": "Women",
+     "finding": "No clear gain in peak power across 4 trials with 86 women (SMD 0.24, 95% CI -0.18 to 0.67)."
+    },
+    {
+     "group": "Kickboxers",
+     "finding": "No jump improvement in a 28-person trial, even though they did more push-ups and pull-ups."
+    }
+   ],
+   "dose": "4.8 to 6.4 g/day, split into small doses",
+   "duration": "4 to 8 weeks",
+   "plain_english": "There might be a small bump in jumps and peak power, but it's shaky. About half of the small trials found one. When reviewers kept only the best-run trials, the gain was no longer clear. Creatine has stronger evidence here.",
+   "sources": [
+    {
+     "pmid": "42821324",
+     "doi": "10.1080/15502783.2026.2740221",
+     "title": "Effects of dietary supplements on lower-limb power and jump performance in physically active individuals and athletes: a systematic review and Bayesian network meta-analysis",
+     "first_author": "Sun",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "HMB and beta-alanine (BALA) showed MDs versus PLA of 64.70 W (95% CrI: 19.15 to 110.50) and 40.96 W (95% CrI: 5.10 to 76.78), respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40717998",
+     "doi": "10.3389/fnut.2025.1636970",
+     "title": "Effects of different dietary supplements combined with conditioning training on muscle strength, jump performance, sprint speed, and muscle mass in athletes: a systematic review and network meta-analysis",
+     "first_author": "Deng",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Both β-alanine (SMD = 0.41, 95% CI 0.10-0.72; SUCRA = 89.0%; moderate-certainty evidence) and creatine (SMD = 0.30, 95% CI 0.07-0.53; SUCRA = 76.06%; moderate-certainty evidence) significantly enhanced jump performance",
+     "funding_or_coi": "Two corrections were published in 2025. Both only fix author affiliations."
+    },
+    {
+     "pmid": "24901210",
+     "doi": "10.1123/ijsnem.2013-0253",
+     "title": "Beta-alanine supplementation improves jumping power and affects severe-intensity performance in professional alpine skiers",
+     "first_author": "Gross",
+     "year": 2014,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Beta-alanine improved maximal (+7 ± 3%, d = 0.9) and mean CMJ power (+7 ± 2%, d = 0.7)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39039103",
+     "doi": "10.1038/s41598-024-67974-y",
+     "title": "Physiological and performance adaptations to beta alanine supplementation and short sprint interval training in volleyball players",
+     "first_author": "Guo",
+     "year": 2024,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BA elicited more significant changes in both vertical and horizontal jumps compared to the placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In low-bias trials the peak power gain was not clear. Pooled trials in women, and a 28-person kickboxing trial, found no clear gain.",
+   "counter_sources": [
+    {
+     "pmid": "42821324",
+     "doi": "10.1080/15502783.2026.2740221",
+     "title": "Effects of dietary supplements on lower-limb power and jump performance in physically active individuals and athletes: a systematic review and Bayesian network meta-analysis",
+     "first_author": "Sun",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "whereas that for BALA was 18.11 W (95% CrI: −36.68 to 70.80)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42370349",
+     "doi": "10.3389/fnut.2026.1857513",
+     "title": "Effects of beta-alanine supplementation on exercise performance and related physiological outcomes in women: a systematic review and meta-analysis",
+     "first_author": "Gu",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "current evidence does not support clear pooled effects on peak power, anaerobic performance, VO₂max and VO₂peak, or body fat percentage",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42127019",
+     "doi": "10.1371/journal.pone.0346898",
+     "title": "Effects of β-alanine supplementation on kickboxing-specific anaerobic performance, neuromuscular power, and strength endurance: A randomized, double-blind, placebo-controlled trial",
+     "first_author": "Küçük",
+     "year": 2026,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant changes were observed in neuromuscular jump performance (CMJ, SJ)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sprint-performance",
+   "claim": "Sprint Performance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 17,
+   "studies_basis": "Liang 2026 meta-analysis: 17 randomized trials of repeated sprints. Its evidence table lists 293 people from 16 of them.",
+   "participants": 293,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "17 trials pooled to almost exactly zero, and dose, length and training level made no difference.",
+   "safety_label": null,
+   "effect_number": "Average sprint performance: SMD -0.02 (95% CI -0.21 to 0.17). Best single sprint: 0.21 (-0.07 to 0.48), not clear.",
+   "real_life": "No faster sprints, and no less slowdown from the first sprint to the last.",
+   "groups": [
+    {
+     "group": "Team sports",
+     "finding": "A 2026 review of 14 trials found a small gain in intermittent endurance tests, but not a clear one in repeated sprints."
+    }
+   ],
+   "dose": "3.2 to 6.4 g/day",
+   "duration": "3 to 10 weeks",
+   "plain_english": "Beta-alanine doesn't make you faster. Sprints are probably over before acid builds up enough to matter, so there's little for it to fix. That held for repeated sprints with short rests too.",
+   "sources": [
+    {
+     "pmid": "41971372",
+     "doi": "10.3389/fnut.2026.1818755",
+     "title": "No ergogeniceffect of β-alanine on repeated sprint ability: a systematic review and multilevel meta-analysis of randomized controlled trials",
+     "first_author": "Liang",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "chronic β-alanine supplementation does not provide a clear improvement in total work capacity, maximal anaerobic power, or fatigue resistance during repeated sprinting",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40717998",
+     "doi": "10.3389/fnut.2025.1636970",
+     "title": "Effects of different dietary supplements combined with conditioning training on muscle strength, jump performance, sprint speed, and muscle mass in athletes: a systematic review and network meta-analysis",
+     "first_author": "Deng",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "By contrast, β-alanine (SMD = −0.23, 95% CI − 0.53 to 0.06; SUCRA = 69.31%) and vitamin D (SMD = 0.13, 95% CI − 0.06 to 0.32; SUCRA = 3.5%) did not significantly affect",
+     "funding_or_coi": "Two corrections were published in 2025. Both only fix author affiliations."
+    }
+   ],
+   "counter_evidence": "A 2026 team-sport review of 14 trials leaned positive on repeated sprints (0.34, 95% CI -0.01 to 0.68) and found a small gain for high-intensity intermittent exercise overall, rated low certainty.",
+   "counter_sources": [
+    {
+     "pmid": "43155808",
+     "doi": "10.1186/s13102-026-02101-0",
+     "title": "Effects of β-alanine supplementation on high-intensity intermittent exercise performance and post-exercise blood lactate responses in team-sport athletes: a systematic review and three-level meta-analysis",
+     "first_author": "Sun",
+     "year": 2026,
+     "journal": "BMC Sports Sci Med Rehabil",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "0.34 (95% CI - 0.01 to 0.68) for repeated-sprint performance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 15,
+   "studies_basis": "Counted by hand from PubMed and one Consensus search: 15 randomized trials of beta-alanine alone that measured 1-rep max, grip or machine-measured strength. 12 found no benefit, 1 was split and 2 found a benefit.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "12 of 15 trials found no extra strength over placebo, including 8 and 10 weeks of lifting.",
+   "safety_label": null,
+   "effect_number": "No combined number exists. In a typical 8-week lifting trial, the difference from placebo was 0.8 kg on bench and 0.1 kg on squat, neither one clear.",
+   "real_life": "Under 2 lb of difference on bench after 8 weeks of lifting, which could easily be chance.",
+   "groups": [
+    {
+     "group": "Older adults",
+     "finding": "No extra strength when it was added to lifting, and no change in grip strength over 10 weeks in 100 adults around 70."
+    }
+   ],
+   "dose": "3.2 to 6.4 g/day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "It won't add much to your max. One 5-week trial did find a bigger squat gain (53 lb against 35 lb with placebo), but most trials found no difference. If strength is the goal, creatine is the better buy.",
+   "sources": [
+    {
+     "pmid": "36636181",
+     "doi": "10.5114/biolsport.2023.112967",
+     "title": "Does beta-alanine supplementation enhance adaptations to resistance training? A randomized, placebo-controlled, double-blind study",
+     "first_author": "de Camargo",
+     "year": 2023,
+     "journal": "Biol Sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant difference between groups was observed for the absolute increase (pre-post intervention) in the 1RM_BENCH_ (mean difference = 0.8 kg; p = 0.679), 1RM_SQUAT_ (mean difference = 0.1 kg; p = 0.992)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18175046",
+     "doi": "10.1007/s00726-007-0008-3",
+     "title": "The effects of 10 weeks of resistance training combined with beta-alanine supplementation on whole body strength, force production, muscular endurance and body composition",
+     "first_author": "Kendrick",
+     "year": 2008,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant effect of beta-ala supplementation on any of the exercise parameters measured, mass or % body fat.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25486294",
+     "doi": "10.1519/JSC.0000000000000665",
+     "title": "Effects of β-Alanine on Body Composition and Performance Measures in Collegiate Women",
+     "first_author": "Outlaw",
+     "year": 2016,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "β-alanine had no additive effects on body composition or maximal strength in collegiate women.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36839281",
+     "doi": "10.3390/nu15040923",
+     "title": "Role of β-Alanine Supplementation on Cognitive Function, Mood, and Physical Function in Older Adults; Double-Blind Randomized Controlled Study",
+     "first_author": "Ostfeld",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were noted in mood scores, GAS, or any of the physical performance measures.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 5-week trial in 30 trained lifters found a bigger squat gain with beta-alanine. A 2025 review of 9 studies counted an even split, but it mixes strength with muscular endurance.",
+   "counter_sources": [
+    {
+     "pmid": "29713250",
+     "doi": "10.1186/s12970-018-0224-0",
+     "title": "Effects of β-alanine supplementation during a 5-week strength training program: a randomized, controlled study",
+     "first_author": "Maté-Muñoz",
+     "year": 2018,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "greater maximal strength gain, or load lifted at 1RM (p = 0.014) (24 kg, 95% CI, 19.45, 28.41 VS. 16 kg, 95% CI, 10.58, 20.25)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40995761",
+     "doi": "10.1080/15502783.2025.2566368",
+     "title": "Dosing strategies for β-alanine supplementation in strength and power performance: a systematic review",
+     "first_author": "Ong",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Five studies reported no significant improvements in strength performance with β-alanine supplementation",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 10,
+   "studies_basis": "Ashtary-Larky 2022 meta-analysis: 10 trials measured lean mass.",
+   "participants": 276,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "10 trials pooled to almost exactly zero, and an 8-week lifting trial that measured muscle thickness agrees.",
+   "safety_label": null,
+   "effect_number": "Lean mass: +0.05 kg (95% CI -0.71 to 0.82)",
+   "real_life": "About 0.1 lb of difference in lean mass. That's nothing.",
+   "groups": [
+    {
+     "group": "People who lift",
+     "finding": "Same result: no extra lean mass when it was combined with lifting."
+    }
+   ],
+   "dose": "1.6 to 6.4 g/day",
+   "duration": "3 to 10 weeks",
+   "plain_english": "It doesn't build muscle, even with lifting. Any extra reps it gives you haven't turned into extra size in these trials, though most lasted only a couple of months.",
+   "sources": [
+    {
+     "pmid": "35813845",
+     "doi": "10.1080/15502783.2022.2079384",
+     "title": "Effects of beta-alanine supplementation on body composition: a GRADE-assessed systematic review and meta-analysis",
+     "first_author": "Ashtary-Larky",
+     "year": 2022,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "beta-alanine supplementation is unlikely to improve body composition indices regardless of supplementation dosage and its combination with exercise training",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36636181",
+     "doi": "10.5114/biolsport.2023.112967",
+     "title": "Does beta-alanine supplementation enhance adaptations to resistance training? A randomized, placebo-controlled, double-blind study",
+     "first_author": "de Camargo",
+     "year": 2023,
+     "journal": "Biol Sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "However, the addition of beta-alanine supplementation did not enhance these adaptive outcomes.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An 8-week 2026 trial found more thigh muscle growth with beta-alanine plus sodium bicarbonate. That was a mix, so it can't be credited to beta-alanine.",
+   "counter_sources": [
+    {
+     "pmid": "42516266",
+     "doi": "10.70252/IJES2026205",
+     "title": "Eight Weeks of Resistance Training Supplemented with Beta-Alanine and Sodium Bicarbonate Increased Muscle Cross-Sectional Area",
+     "first_author": "Pouresmaeili",
+     "year": 2026,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results suggest that co-ingestion of BA and SB may enhance the central segment of the CSA in the quadriceps muscle, possibly by increasing exercise volume.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 16,
+   "studies_basis": "Ashtary-Larky 2022 meta-analysis: 16 trials measured body fat percentage.",
+   "participants": 427,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "16 trials pooled to almost exactly zero, whatever the dose or type of exercise.",
+   "safety_label": null,
+   "effect_number": "Body fat: -0.06 percentage points (95% CI -0.53 to 0.40). Fat mass: -0.24 kg (-1.16 to 0.68), from 6 trials.",
+   "real_life": "On average about half a pound (0.24 kg) less fat, which could easily be chance.",
+   "groups": [
+    {
+     "group": "Women",
+     "finding": "No clear change across 6 trials with 141 women."
+    }
+   ],
+   "dose": "1.6 to 6.4 g/day",
+   "duration": "3 to 10 weeks",
+   "plain_english": "Beta-alanine doesn't burn fat. If a fat burner or pre-workout lists it, it isn't there to make you leaner.",
+   "sources": [
+    {
+     "pmid": "35813845",
+     "doi": "10.1080/15502783.2022.2079384",
+     "title": "Effects of beta-alanine supplementation on body composition: a GRADE-assessed systematic review and meta-analysis",
+     "first_author": "Ashtary-Larky",
+     "year": 2022,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "body fat percentage (BFP) (WMD: -0.06%; 95% CI: -0.53 to 0.40; p = 0.782, I^2^ = 0.0%, p = 0.936)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42370349",
+     "doi": "10.3389/fnut.2026.1857513",
+     "title": "Effects of beta-alanine supplementation on exercise performance and related physiological outcomes in women: a systematic review and meta-analysis",
+     "first_author": "Gu",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "body fat percentage (6 studies, N = 141; SMD = −0.07, 95% CI −0.41 to 0.26; p = 0.67; I^2^ = 1%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: beta-alanine supplementation AND (meta-analysis OR systematic review); beta-alanine[Title] AND (strength OR hypertrophy OR \"body composition\" OR \"lean mass\") AND placebo",
+   "counter_sources": []
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 21,
+   "studies_basis": "Counted by hand from PubMed and one Consensus search: 21 randomized trials of beta-alanine alone that asked people how tired they felt or how hard the exercise felt. 6 found some benefit and 15 found none.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "15 of 21 trials found no change in how tired people felt or how hard exercise felt, and the one pooled number is close to zero.",
+   "safety_label": null,
+   "effect_number": "Effort ratings during exercise: SMD 0.03 (95% CI -0.52 to 0.58), from only 4 trials",
+   "real_life": "Hard sets still feel hard, even in trials where people got more reps.",
+   "groups": [
+    {
+     "group": "College football players",
+     "finding": "They reported less fatigue during a tough preseason camp."
+    },
+    {
+     "group": "Trained lifters",
+     "finding": "Split: a 16-man trial found the training felt slightly easier (effort rated 8.8 against 9.4). A later 22-person trial found no difference."
+    }
+   ],
+   "dose": "3.2 to 12 g/day",
+   "duration": "1 to 10 weeks",
+   "plain_english": "This is about how tired you feel, not how long you last. Most trials found workouts felt just as hard with beta-alanine as without it. Don't expect a caffeine-like kick or a fix for low energy.",
+   "sources": [
+    {
+     "pmid": "32824885",
+     "doi": "10.3390/nu12092490",
+     "title": "Effects of Beta-Alanine Supplementation on Physical Performance in Aerobic-Anaerobic Transition Zones: A Systematic Review and Meta-Analysis",
+     "first_author": "Huerta Ojeda",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "BA supplementation generated a trivial and non-significant effect on RPE (SMD, 0.03; 95% CI −0.52–0.58; p = 0.92)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42413109",
+     "doi": "10.1519/JSC.0000000000005500",
+     "title": "Beta-Alanine Supplementation Improves Isotonic Strength Endurance Performance Without Altering Psychological Responses During Drop-Set and Bi-Set Resistance Exercises in Resistance-Trained Individuals",
+     "first_author": "Colini",
+     "year": 2026,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Perceived exertion increased across sets during drop-set and bi-set protocols (both p < 0.0001), but without between-group differences (both p > 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40981477",
+     "doi": "10.1080/15502783.2025.2564245",
+     "title": "High-dose beta-alanine supplementation for two weeks did not enhance intermittent endurance or sprint performance in trained futsal players",
+     "first_author": "Miraftabi",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither plasma lactate levels nor RPE showed significant main effects of treatment or timepoint (all p > 0.5).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2017 review of 23 trials concluded that effort ratings seem to improve, and two trials in football players and lifters found lower fatigue or effort.",
+   "counter_sources": [
+    {
+     "pmid": "27377257",
+     "doi": "10.23736/S0022-4707.16.06582-8",
+     "title": "Effects of beta-alanine supplementation on performance and muscle fatigue in athletes and non-athletes of different sports: a systematic review",
+     "first_author": "Berti Zanella",
+     "year": 2017,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "BA supplementation seems to improve perceived exertion and biochemical parameters related to muscle fatigue and less evidence was found for improvement in performance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19083385",
+     "doi": "10.1016/j.nutres.2007.11.004",
+     "title": "Short-duration beta-alanine supplementation increases training volume and reduces subjective feelings of fatigue in college football players",
+     "first_author": "Hoffman",
+     "year": 2008,
+     "journal": "Nutr Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In addition, subjective feelings of fatigue were significantly lower for BA than P.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34567355",
+     "doi": "10.70252/LRAM9186",
+     "title": "Beta-alanine Supplementation for Four Weeks Increases Volume Index and Reduces Perceived Effort of Resistance-trained Men: A Pilot Study",
+     "first_author": "DE Camargo",
+     "year": 2021,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "supplementation induced a lower mean RPE (BA: 8.8 ± 0.5 AU vs. PLA: 9.4 ± 0.3 AU, p = 0.02)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand from PubMed: 7 randomized trials of beta-alanine alone with thinking or reaction tests. 5 found no overall benefit and 2 small ones found some. Three papers that appear to describe one 19-person military simulation count as one trial.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "5 of 7 trials, including the largest with 100 people, found no overall benefit.",
+   "safety_label": null,
+   "effect_number": "No combined number exists for thinking overall. In the largest trial, scores on a standard thinking test did not differ from placebo (p = 0.19).",
+   "real_life": "No clear boost in focus or thinking speed.",
+   "groups": [
+    {
+     "group": "Older adults with low-normal scores or below",
+     "finding": "In the 100-person trial, those who started at 26 or below out of 30 improved more than placebo over 10 weeks. It's one subgroup, so it needs repeating."
+    },
+    {
+     "group": "Soldiers",
+     "finding": "One trial found better mental math under stress. An earlier one from the same lead author found no difference."
+    }
+   ],
+   "dose": "2.4 to 12 g/day",
+   "duration": "2 to 14 weeks",
+   "plain_english": "Don't buy it for focus. Most trials found no change in thinking or reaction time. Scans in two studies also found it didn't raise carnosine in the brain, which is how it was supposed to help. One trial hints that older adults with weaker scores might benefit.",
+   "sources": [
+    {
+     "pmid": "36839281",
+     "doi": "10.3390/nu15040923",
+     "title": "Role of β-Alanine Supplementation on Cognitive Function, Mood, and Physical Function in Older Adults; Double-Blind Randomized Controlled Study",
+     "first_author": "Ostfeld",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No difference between groups was noted in MoCA scores (p = 0.19).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25875297",
+     "doi": "10.1371/journal.pone.0123857",
+     "title": "Effects of beta-alanine supplementation on brain homocarnosine/carnosine signal and cognitive function: an exploratory study",
+     "first_author": "Solis",
+     "year": 2015,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "nor did it influence cognitive function before or after exercise in trained cyclists",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39832765",
+     "doi": "10.1055/a-2500-5556",
+     "title": "Fourteen weeks of β-alanine supplementation and HIIT did not improve serum BDNF concentrations and Stroop test performance",
+     "first_author": "Mendonça",
+     "year": 2025,
+     "journal": "Int J Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no improvements in brain-derived neurotrophic factor concentrations or Stroop test performance with either β-alanine or high-intensity intermittent training",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35010566",
+     "doi": "10.3390/ijerph19010307",
+     "title": "Effects of Nutritional Interventions on Accuracy and Reaction Time with Relevance to Mental Fatigue in Sporting, Military, and Aerospace Populations: A Systematic Review and Meta-Analysis",
+     "first_author": "Oliver",
+     "year": 2021,
+     "journal": "Int J Environ Res Public Health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "whilst the use of beta-alanine, carbohydrate, and caffeine had no effect",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An 18-soldier trial found better mental math after 30 days, and the 100-person trial found a gain in people with lower starting scores.",
+   "counter_sources": [
+    {
+     "pmid": "25510839",
+     "doi": "10.1007/s00726-014-1896-7",
+     "title": "β-Alanine ingestion increases muscle carnosine content and combat specific performance in soldiers",
+     "first_author": "Hoffman",
+     "year": 2015,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "increased their performance (p = 0.022) in the SST compared to PL",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36839281",
+     "doi": "10.3390/nu15040923",
+     "title": "Role of β-Alanine Supplementation on Cognitive Function, Mood, and Physical Function in Older Adults; Double-Blind Randomized Controlled Study",
+     "first_author": "Ostfeld",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "participants in BA experienced significant improvements in MOCA scores at MID (13.6%, p = 0.009) and POST (11.8%, p = 0.016), compared to PL",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "kidney-function",
+   "claim": "Kidney Function",
+   "type": "safety",
+   "applies_to": "Healthy adults at usual doses",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand from PubMed: 3 randomized, placebo-controlled trials of beta-alanine alone that ran kidney blood tests.",
+   "participants": 71,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "Likely Safe",
+   "grade_override": null,
+   "grade_reason": "3 of 3 placebo-controlled trials found no kidney harm, but they had only 71 people in total and the longest ran 24 weeks.",
+   "safety_label": "No kidney harm seen",
+   "effect_number": "No difference from placebo in creatinine or estimated kidney function over 24 weeks at 6.4 g/day",
+   "real_life": "No sign of kidney trouble on blood tests for up to 24 weeks.",
+   "groups": [
+    {
+     "group": "High doses",
+     "finding": "15 g/day for 30 days in 10 men: urea, a waste product the kidneys clear, went up a little in both the beta-alanine and placebo groups. Creatinine didn't change."
+    },
+    {
+     "group": "People with kidney disease",
+     "finding": "Not tested, so ask your doctor first."
+    }
+   ],
+   "dose": "4.8 to 15 g/day",
+   "duration": "30 days to 24 weeks",
+   "plain_english": "Nothing points to kidney harm. Three small trials checked blood tests and found no difference from placebo. It gets \"Likely\" because few people were tested and nobody has followed users for years.",
+   "sources": [
+    {
+     "pmid": "30552505",
+     "doi": "10.1007/s00394-018-1881-0",
+     "title": "24-Week β-alanine ingestion does not affect muscle taurine or clinical blood parameters in healthy males",
+     "first_author": "Saunders",
+     "year": 2020,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no effect of treatment, time or any interaction effects on any blood marker (all p > 0.05) and no self-reported side-effects in these participants throughout the study.",
+     "funding_or_coi": "The product was CarnoSyn from Natural Alternatives International (NAI), named in the paper."
+    },
+    {
+     "pmid": "39800667",
+     "doi": "10.1002/oby.24204",
+     "title": "β-alanine supplementation in adults with overweight and obesity: a randomized controlled feasibility trial",
+     "first_author": "Matthews",
+     "year": 2025,
+     "journal": "Obesity (Silver Spring)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In the present study, markers of renal and hepatic function were within normal reference values at baseline and following β‐alanine supplementation.",
+     "funding_or_coi": "Natural Alternatives International, which sells beta-alanine, supplied the product, matched one author's university studentship and paid another author an honorarium. The paper says it had no role in the design or analysis."
+    },
+    {
+     "pmid": "37766731",
+     "doi": "10.3389/fnut.2023.1213105",
+     "title": "Effect of a sustained-release formulation of β-alanine on laboratory parameters and paresthesia in recreational trained men: a randomized double-blind placebo-controlled study",
+     "first_author": "Maestre-Hernández",
+     "year": 2023,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "although there were no differences with the control group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: beta-alanine AND (kidney OR renal OR creatinine OR hepatic) AND supplementation AND randomized; beta-alanine AND (case report OR adverse event OR toxicity OR hepatotoxicity) AND supplement",
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "4 to 6 g a day, every day, split into doses of 2 g or less. Give it at least 4 weeks.",
+  "timing": "Any time of day. It works by slowly filling up your muscles, so taking it right before a workout does nothing special. Stop taking it and the build-up fades over about 12 to 16 weeks.",
+  "with_food": "With meals is a good bet. In one study, taking it with meals raised muscle levels by 64%, against 41% between meals.",
+  "sources": [
+   {
+    "pmid": "26175657",
+    "doi": "10.1186/s12970-015-0090-y",
+    "title": "International society of sports nutrition position stand: Beta-Alanine",
+    "first_author": "Trexler",
+    "year": 2015,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "beta-alanine requires a chronic loading dose of 4 to 6 g daily in divided doses of 2 g or less, for a minimum of two weeks",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23439427",
+    "doi": "10.1249/MSS.0b013e31828ab073",
+    "title": "Meal and beta-alanine coingestion enhances muscle carnosine loading",
+    "first_author": "Stegen",
+    "year": 2013,
+    "journal": "Med Sci Sports Exerc",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the efficiency of carnosine loading is significantly higher when PBA is coingested with a meal (+64%) compared with in between the meals (+41%)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33148972",
+    "doi": "10.1249/MSS.0000000000002559",
+    "title": "Kinetics of Muscle Carnosine Decay after β-Alanine Supplementation: A 16-wk Washout Study",
+    "first_author": "Yamaguchi",
+    "year": 2021,
+    "journal": "Med Sci Sports Exerc",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Carnosine washout takes 12-16 wk to complete, and it can be described either by linear or exponential curves.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42347476",
+    "doi": "10.3390/sports14060252",
+    "title": "Acute Moderate-Dose β-Alanine Improves Exercise Efficiency via Bicarbonate-Related Mechanisms During a Cycling Time Trial",
+    "first_author": "Muñoz-Carrillo",
+    "year": 2026,
+    "journal": "Sports (Basel)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "No significant differences were observed in performance variables (distance, speed, cadence, or heart rate; p ≥ 0.751).",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Instant powder",
+   "what_we_know": "Works fine and is easy to split up. It's also the form that tingles most, usually at more than 0.8 g at once. Smaller doses spread through the day keep it mild.",
+   "sources": [
+    {
+     "pmid": "26175657",
+     "doi": "10.1186/s12970-015-0090-y",
+     "title": "International society of sports nutrition position stand: Beta-Alanine",
+     "first_author": "Trexler",
+     "year": 2015,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "commonly experienced in individuals consuming more than 800 mg of beta-alanine in a non-sustained release form",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22139410",
+     "doi": "10.1007/s00726-011-1169-7",
+     "title": "Effect of slow-release β-alanine tablets on absorption kinetics and paresthesia",
+     "first_author": "Décombaz",
+     "year": 2012,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Symptoms described as \"pins and needles\" were perceived rapidly on the skin of the arms and trunk after REF (Tmax=15 min)",
+     "funding_or_coi": "Authors worked at Nestlé. A correction to the paper has been published."
+    }
+   ]
+  },
+  {
+   "form": "Sustained release",
+   "what_we_know": "Pick this if the tingle bugs you. At 1.6 g, slow-release tablets felt no different from placebo. Whether it loads your muscles better is unsettled: one 39-person study favored it (levels up 50% against 38% with instant), and another found the two about equal.",
+   "sources": [
+    {
+     "pmid": "22139410",
+     "doi": "10.1007/s00726-011-1169-7",
+     "title": "Effect of slow-release β-alanine tablets on absorption kinetics and paresthesia",
+     "first_author": "Décombaz",
+     "year": 2012,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "sensory side-effects that cannot be differentiated from PLA",
+     "funding_or_coi": "Authors worked at Nestlé. A correction to the paper has been published."
+    },
+    {
+     "pmid": "30003336",
+     "doi": "10.1007/s00726-018-2609-4",
+     "title": "Comparison of sustained-release and rapid-release β-alanine formulations on changes in skeletal muscle carnosine and histidine content and isometric performance following a muscle-damaging protocol",
+     "first_author": "Varanoske",
+     "year": 2019,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Symptoms of paresthesia were significantly more frequent in RR compared to SR, the latter of which did not differ from PLA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23439427",
+     "doi": "10.1249/MSS.0b013e31828ab073",
+     "title": "Meal and beta-alanine coingestion enhances muscle carnosine loading",
+     "first_author": "Stegen",
+     "year": 2013,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Finally, the chronic supplementation of SRBA versus PBA seems equally effective.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "In pre-workouts",
+   "what_we_know": "Usually too little. Of 100 top-selling pre-workouts, 87 had it, averaging 2 g a serving. That's half the low end of the daily dose, and you'd need it every day, not just on gym days. Most also had caffeine (254 mg on average), which is likelier to be the kick you feel.",
+   "sources": [
+    {
+     "pmid": "30678328",
+     "doi": "10.3390/nu11020254",
+     "title": "Common Ingredient Profiles of Multi-Ingredient Pre-Workout Supplements",
+     "first_author": "Jagim",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The average amount of beta-alanine per serving size was below the recommended efficacious dose.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30678328",
+     "doi": "10.3390/nu11020254",
+     "title": "Common Ingredient Profiles of Multi-Ingredient Pre-Workout Supplements",
+     "first_author": "Jagim",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Beta-alanine (87%; 2.0 ± 0.8 g), Caffeine (86%; 254.0 ± 79.5 mg)",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No official limit was found. Trials have used up to 6.4 g/day for 24 weeks without harm. One small 30-day trial used 15 g/day of a slow-release form. There's little data past 6 months.",
+  "side_effects": "Tingling, itching or prickly skin, usually on the face, neck and hands. It starts within about 15 minutes, fades in 60 to 90, and there's no evidence it's harmful. It was the only side effect linked to beta-alanine in a review of 101 human studies. One liver blood marker (ALT) rose slightly on average but stayed in the normal range.",
+  "interactions": "No drug interactions turned up in our search, but hardly anyone has looked. Watch the mix more than the beta-alanine: pre-workouts often add a lot of caffeine, and 54% of regular users in one survey reported side effects, including nausea, skin reactions and heart symptoms. Case reports of heart strain and severe muscle breakdown involve mixed products and hard training, so beta-alanine can't be blamed or cleared.",
+  "talk_to_clinician_first": "Anyone pregnant or breastfeeding, under 18, with kidney, liver or heart disease, or taking daily medicine. If you get hives, swelling or trouble breathing, that isn't the normal tingle: get medical help. If you play a tested sport, buy a product with third-party certification, since pre-workouts are among the products most likely to be contaminated.",
+  "sources": [
+   {
+    "pmid": "30980076",
+    "doi": "10.1093/advances/nmy115",
+    "title": "A Systematic Risk Assessment and Meta-Analysis on the Use of Oral β-Alanine Supplementation",
+    "first_author": "Dolan",
+    "year": 2019,
+    "journal": "Adv Nutr",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Paraesthesia was the only reported side effect and had an estimated OR of 8.9 [95% credible interval (CrI): 2.2, 32.6] with supplementation relative to placebo.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26175657",
+    "doi": "10.1186/s12970-015-0090-y",
+    "title": "International society of sports nutrition position stand: Beta-Alanine",
+    "first_author": "Trexler",
+    "year": 2015,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "To date, there is no evidence to support that this tingling is harmful in any way.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30552505",
+    "doi": "10.1007/s00394-018-1881-0",
+    "title": "24-Week β-alanine ingestion does not affect muscle taurine or clinical blood parameters in healthy males",
+    "first_author": "Saunders",
+    "year": 2020,
+    "journal": "Eur J Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "these data provide important evidence to suggest that supplementation with BA at these doses for up to 24 weeks is safe for healthy individuals",
+    "funding_or_coi": "The product was CarnoSyn from Natural Alternatives International (NAI), named in the paper."
+   },
+   {
+    "pmid": "37766731",
+    "doi": "10.3389/fnut.2023.1213105",
+    "title": "Effect of a sustained-release formulation of β-alanine on laboratory parameters and paresthesia in recreational trained men: a randomized double-blind placebo-controlled study",
+    "first_author": "Maestre-Hernández",
+    "year": 2023,
+    "journal": "Front Nutr",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "More studies are required to evaluate the changes in blood parameters that can be caused by high intake of β-alanine during a long period of time.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31014016",
+    "doi": "10.3390/nu11040855",
+    "title": "Common Habits, Adverse Events, and Opinions Regarding Pre-Workout Supplement Use Among Regular Consumers",
+    "first_author": "Jagim",
+    "year": 2019,
+    "journal": "Nutrients",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "over half (54%) of the respondents reported experiencing side-effects following MIPS use, including skin reactions, heart abnormalities, and nausea",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31783721",
+    "doi": "10.1080/02640414.2019.1689598",
+    "title": "PRE-WORKOUT SUPPLEMENT INDUCED CARDIAC ISCHAEMIA IN A YOUNG FEMALE",
+    "first_author": "Wang",
+    "year": 2020,
+    "journal": "J Sports Sci",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This case highlights the possible dangers of pharmacologically active ingredients in pre-workout supplements.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41952948",
+    "doi": "10.7759/cureus.104852",
+    "title": "Exercise-Induced Rhabdomyolysis With Supplements (Creatine, β-Alanine, Citrulline Malate, and β-Ecdysterone)",
+    "first_author": "Chowaniec",
+    "year": 2026,
+    "journal": "Cureus",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This case highlights the potential risk of severe rhabdomyolysis associated with intensive exercise combined with multi-ingredient supplementation.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42639281",
+    "doi": "10.1155/tsm2/5919439",
+    "title": "Reducing the Risk of Unintentional Doping From Supplements: A Practical Guide for Athletes and Support Teams",
+    "first_author": "Mancin",
+    "year": 2026,
+    "journal": "Transl Sports Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Contamination risk is also heterogeneous and is highest for multi-ingredient products, preworkout supplements, weight-loss products",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "The tingling means something is wrong",
+   "reality": "It feels weird, but there's no evidence it hurts you. Beta-alanine switches on itch nerves in your skin, and it's usually gone in 60 to 90 minutes. Take less at a time or switch to slow release if you hate it.",
+   "sources": [
+    {
+     "pmid": "26175657",
+     "doi": "10.1186/s12970-015-0090-y",
+     "title": "International society of sports nutrition position stand: Beta-Alanine",
+     "first_author": "Trexler",
+     "year": 2015,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "paraesthesia has generally been reported to disappear within 60 to 90 min following supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23077038",
+     "doi": "10.1523/JNEUROSCI.3509-12.2012",
+     "title": "Mechanisms of itch evoked by β-alanine",
+     "first_author": "Liu",
+     "year": 2012,
+     "journal": "J Neurosci",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "These neurons exclusively innervate the skin, respond to β-alanine, heat, and mechanical noxious stimuli but do not respond to histamine.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "The tingling means it's working",
+   "reality": "Nope. The tingle is your skin, not your muscles. In a small test of 8 cyclists, they felt stronger while tingling but weren't clearly faster. Slow-release tablets still load your muscles, with little or no tingle at normal doses.",
+   "sources": [
+    {
+     "pmid": "25636080",
+     "doi": "10.1080/17461391.2015.1005696",
+     "title": "Performance effects of acute β-alanine induced paresthesia in competitive cyclists",
+     "first_author": "Bellinger",
+     "year": 2016,
+     "journal": "Eur J Sport Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute ingestion of β-alanine is not associated with improved 1-km TT performance in competitive cyclists.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30003336",
+     "doi": "10.1007/s00726-018-2609-4",
+     "title": "Comparison of sustained-release and rapid-release β-alanine formulations on changes in skeletal muscle carnosine and histidine content and isometric performance following a muscle-damaging protocol",
+     "first_author": "Varanoske",
+     "year": 2019,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Symptoms of paresthesia were significantly more frequent in RR compared to SR, the latter of which did not differ from PLA.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "The tingling is an allergic reaction",
+   "reality": "Not the normal tingle. When researchers injected it into skin, it itched without the welts an allergy gives, and it works through a different path than histamine. Hives, swelling or trouble breathing are different: get help.",
+   "sources": [
+    {
+     "pmid": "23077038",
+     "doi": "10.1523/JNEUROSCI.3509-12.2012",
+     "title": "Mechanisms of itch evoked by β-alanine",
+     "first_author": "Liu",
+     "year": 2012,
+     "journal": "J Neurosci",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "In humans, intradermally injected β-alanine induced itch but neither wheal nor flare, suggesting that the itch was not mediated by histamine.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "One scoop before the gym does the job",
+   "reality": "One dose doesn't do much. In 85 cyclists, a single 10 g or 20 g dose didn't improve a 10-minute time trial. It has to build up over weeks.",
+   "sources": [
+    {
+     "pmid": "42347476",
+     "doi": "10.3390/sports14060252",
+     "title": "Acute Moderate-Dose β-Alanine Improves Exercise Efficiency via Bicarbonate-Related Mechanisms During a Cycling Time Trial",
+     "first_author": "Muñoz-Carrillo",
+     "year": 2026,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute β-alanine supplementation did not improve performance outcomes but may alter buffering-related physiological responses",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It drains your taurine",
+   "reality": "It can in animals, because the two share the same way into muscle. In people, 24 weeks at 6.4 g/day didn't lower muscle taurine.",
+   "sources": [
+    {
+     "pmid": "30552505",
+     "doi": "10.1007/s00394-018-1881-0",
+     "title": "24-Week β-alanine ingestion does not affect muscle taurine or clinical blood parameters in healthy males",
+     "first_author": "Saunders",
+     "year": 2020,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "24 weeks of BA supplementation at 6.4 g day^-1^ did not significantly affect muscle taurine content",
+     "funding_or_coi": "The product was CarnoSyn from Natural Alternatives International (NAI), named in the paper."
+    },
+    {
+     "pmid": "26175657",
+     "doi": "10.1186/s12970-015-0090-y",
+     "title": "International society of sports nutrition position stand: Beta-Alanine",
+     "first_author": "Trexler",
+     "year": 2015,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "In animal models, beta-alanine has been shown to decrease circulating taurine levels by about 50 %",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You need to stack it with creatine",
+   "reality": "They do different jobs, and you can take both, but a 2026 review of 52 trials found no bonus from combining them. If you only buy one for lifting, make it creatine.",
+   "sources": [
+    {
+     "pmid": "42384726",
+     "doi": "10.1080/15502783.2026.2695133",
+     "title": "Effects of combined versus single supplementation of creatine and beta-alanine on aerobic and anerobic performance: a systematic review and network meta-analysis",
+     "first_author": "Bai",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Co-supplementation of Cr and BA offers no additional advantage beyond Cr monotherapy.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "Endurance could be called mixed (C) instead of small (B): time to exhaustion improves in most reviews, but the 2020 pool of 19 trials just missed significance and time trials are unclear.",
+  "Muscle Endurance, Power Output, Muscle Strength, Fatigue and Cognition counts are hand counts, mostly from abstracts. Several trials report only within-group changes.",
+  "Two trials in the hand counts (Jaffe 2018, Askari 2019) are not in PubMed and were read as Consensus abstracts only. Verity 2024 (Fatigue count) likewise.",
+  "Scite verify_papers could not be run: the account's call limit was reached. Retractions and corrections were checked in PubMed and OpenAlex instead (none retracted).",
+  "Dolan 2019 was read as an abstract only, so the size of the ALT rise in units is not known here.",
+  "Long-term safety past 6 months, pregnancy, teens, and use with medicines: no direct trials found."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine supplementation AND (meta-analysis OR systematic review), newest first",
+   "results": "46 hits; source of most reviews cited here"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine[Title] AND randomized, newest first",
+   "results": "144 hits; used for the hand counts"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine[Title] AND (strength OR hypertrophy OR \"body composition\" OR \"lean mass\") AND placebo, newest first",
+   "results": "48 hits; Muscle Strength, Muscle Mass and Body Fat"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine AND (strength OR \"resistance training\") AND supplementation AND (repetitions OR volume OR endurance), newest first",
+   "results": "63 hits; Muscle Endurance hand count"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine AND (isometric OR isokinetic OR \"contractile\") AND supplementation AND humans[MeSH]",
+   "results": "213 hits, first page screened"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine AND (cycling OR rowing OR swimming OR running) AND (\"time trial\" OR exhaustion) AND placebo, newest first",
+   "results": "41 hits; Endurance"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine[Title] AND (cognition OR cognitive OR \"executive function\" OR mood), newest first",
+   "results": "67 hits; 7 separate trials of beta-alanine alone"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine AND (soldiers OR military) AND (cognitive OR tactical OR marksmanship)",
+   "results": "14 hits; Cognition and Power Output"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine AND (fibromyalgia OR \"perceived exertion\" OR \"subjective fatigue\") AND supplementation, newest first",
+   "results": "22 hits; Fatigue hand count"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine AND (paresthesia OR safety OR \"side effects\" OR \"adverse events\" OR taurine) AND supplementation AND human, newest first",
+   "results": "69 hits; tingling and taurine"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine AND (sustained-release OR slow-release) AND (paresthesia OR carnosine)",
+   "results": "18 hits; Forms"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(beta-alanine[Title]) AND (itch OR MrgprD OR pruritus OR \"absorption\" OR pharmacokinetics) AND human",
+   "results": "41 hits; why it tingles"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine AND (case report OR adverse event OR toxicity OR hepatotoxicity) AND supplement",
+   "results": "99 hits; one relevant case, a stack of supplements after a workout of over 4 hours (Chowaniec 2026)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine AND (label accuracy OR contamination OR adulteration OR content analysis) AND dietary supplements",
+   "results": "79 hits; no contamination test of plain beta-alanine products seen on the first page"
+  },
+  {
+   "tool": "PubMed",
+   "query": "pre-workout supplements AND (ingredient OR beta-alanine) AND (label OR dose OR contamination OR safety)",
+   "results": "32 hits; Jagim 2019 (two papers) and one case report (Wang 2020)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(beta-alanine OR carnosine) AND (pregnancy OR drug interaction OR taurine depletion) AND human supplementation",
+   "results": "36 hits; no pregnancy or drug interaction study of beta-alanine on the first page"
+  },
+  {
+   "tool": "PubMed",
+   "query": "beta-alanine AND (kidney OR renal OR creatinine OR hepatic) AND supplementation AND randomized",
+   "results": "27 hits; no trial showing harm on the first page"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(beta-alanine OR \"pre-workout\") AND (retracted publication[pt] OR hasretractionin OR hasexpressionofconcernin)",
+   "results": "26 hits, none cited here"
+  },
+  {
+   "tool": "Consensus",
+   "query": "beta-alanine supplementation meta-analysis exercise performance strength body composition",
+   "results": "1 of 3 searches used; added Jaffe 2018, Askari 2019 and Verity 2024 to the counts"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on the cited DOIs",
+   "results": "All matched exactly, 0 retracted"
+  },
+  {
+   "tool": "Scite",
+   "query": "verify_papers on the cited DOIs",
+   "results": "Not run: account call limit reached"
+  }
+ ]
+}

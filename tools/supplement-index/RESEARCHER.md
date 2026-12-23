@@ -22,6 +22,8 @@ Lessons from the first five, each one a mistake that got caught:
 - `applies_to` is null unless RUBRIC.md allows it.
 - Real-world safety: tested-sport bans, medication interactions, pregnancy, and product quality where known.
 
+Scite has a daily limit. If it is used up, check DOIs with OpenAlex `resolve_references` (load it with ToolSearch; it flags retractions) and add "Scite check pending" to `unsure`.
+
 `status` is "draft". Build the JSON with a script in your own scratch folder `/tmp/claude-0/s/911949272955/scratchpad/work-<slug>/`. Touch no other repo file. No git.
 No subagents. `cd /home/user/Bloom/tools/supplement-index && python3 validate.py <slug>` must print OK. Then run `python3 visitor.py <slug>` and read it as a
 stranger; fix what sounds clunky, contradictory or unexplained. Run `python3 compare.py` and check your rows against the same claims on other supplements.
