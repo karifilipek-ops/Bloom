@@ -716,20 +716,20 @@
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
-   "applies_to": null,
-   "effect": "mixed",
+   "applies_to": "People with high blood sugar",
+   "effect": "moderate",
    "direction": "improves",
-   "studies": 22,
-   "studies_basis": "Chehregosha 2025 meta-analysis: 22 trials of fasting blood sugar, giving 27 results: 22 in people with type 2 diabetes, 2 in healthy people and 3 in people with other conditions.",
+   "studies": 17,
+   "studies_basis": "At least 17 trials in people with type 2 diabetes. The Chehregosha 2025 meta-analysis has 22 trials of fasting blood sugar giving 27 results: 22 results in people with type 2 diabetes, 2 in healthy people and 3 in people with other conditions. Taking those other 5 away leaves at least 17 trials.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Fasting blood sugar drops in people with type 2 diabetes. In healthy people there are only two results, and together they show no drop. The trials disagree wildly on how much it helps, and many are small or poorly run.",
+   "grade_reason": "Fasting blood sugar drops in people with type 2 diabetes. It isn't higher than a C because the trials disagree wildly on how much it helps, and many are small or poorly run. In healthy people there are only two results, and together they show no drop.",
    "safety_label": null,
    "effect_number": "Healthy people: 3 mg/dL higher (95% CI 3 lower to 9 higher), no clear change. Type 2 diabetes: 21 mg/dL lower (13 to 30). At 1 g a day or less: 5 lower, not clear.",
-   "real_life": "Healthy people who took 5 g of seed powder a day for 3 months saw no change in blood sugar.",
+   "real_life": "About 21 mg/dL lower fasting blood sugar in people with type 2 diabetes, on average. Healthy people who took 5 g of seed powder a day for 3 months saw no change.",
    "groups": [
     {
      "group": "People with type 2 diabetes",
@@ -750,7 +750,7 @@
    ],
    "dose": "5 g or more a day of seed powder; up to 1 g a day showed no clear effect",
    "duration": "4 to 12 weeks in most trials",
-   "plain_english": "The drops you see quoted are in people with type 2 diabetes, usually eating spoonfuls of seed powder. In healthy people, fenugreek hasn't been shown to change fasting blood sugar. If you take diabetes medicine, ask your doctor first, because the two together could drop you too low.",
+   "plain_english": "If your blood sugar is normal, don't expect fenugreek to change it. In people with type 2 diabetes it does come down, usually with spoonfuls of seed powder a day, but it doesn't replace your medicine. If you take diabetes medicine, ask your doctor first, because the two together could drop you too low.",
    "sources": [
     {
      "pmid": "41509111",
@@ -851,7 +851,8 @@
      "finding_quote": "No differences were observed for area under the curve (AUC) for blood glucose among treatments.",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   },
   {
    "id": "ldl-cholesterol",

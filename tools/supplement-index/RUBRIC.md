@@ -98,6 +98,9 @@ grade covers ("Healthy adults at usual doses"), or to stop a blood-test row read
 Grade the typical buyer: a generally healthy adult. If a claim only makes sense in a group (joint pain in rheumatoid arthritis, migraines),
 name it in `applies_to`. If only a subgroup benefits, grade the general result and put the subgroup in `groups` with its own numbers.
 Never let a result in deficient or ill people read as a result for everyone.
+Blood Glucose, same rule on every supplement: when 4 or more trials pooled in people with diabetes or high blood sugar show a clear drop and people with
+normal blood sugar see little or nothing, set `applies_to` to "People with high blood sugar", grade that group's result and count that group's
+trials. The first two sentences must say people with normal blood sugar shouldn't expect a change, and that it doesn't replace medicine.
 
 ## Safety rows (`type: safety`)
 The studies number counts controlled trials that checked for the harm, never case reports, record studies or lab tests. If there are none it is 0, which the page shows as a
