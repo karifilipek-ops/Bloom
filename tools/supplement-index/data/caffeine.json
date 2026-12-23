@@ -4,7 +4,7 @@
  "updated": "2026-12-23",
  "rubric": "1.3",
  "status": "reviewed",
- "one_liner": "The most reliable performance supplement there is, cheap and well studied, as long as you can live with what it does to your sleep.",
+ "one_liner": "Good for a small, dependable boost in endurance, gym performance and alertness, at about 200 to 400 mg (2 to 4 cups of coffee) an hour before. The catch is sleep: a pre-workout dose can cost you sleep even 13 hours later.",
  "rows": [
   {
    "id": "endurance",
@@ -20,27 +20,31 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Forty-eight randomized trials point the same way, which is as consistent as this index gets. The gain in finishing time is about 2.2%, only just past our 2% line, and the overall standardized effect across time trials is 0.28, so we call the size small and grade B. Only about a fifth of the trials, 11 of 48, were rated low risk of bias.",
+   "grade_reason": "The 48 trials point the same way. The gain is small, though, and only 11 of the 48 got the top rating for how carefully they were run.",
    "safety_label": null,
    "effect_number": "Time trials about 2.2% faster: 2.18% at 4 to 6 mg per kg and 2.14% at 3 mg per kg or less. Standardized effect 0.28 overall (44 trials), -0.52 (95% CI -0.77 to -0.28) at 4 to 6 mg per kg and -0.27 (95% CI -0.44 to -0.11) at 3 mg per kg or less. Time to exhaustion also longer, standardized effect 0.41.",
-   "real_life": "On a 40 minute time trial, roughly 50 seconds. Small, but in a race that is the gap between places, and it is the most dependable gain any legal supplement offers.",
+   "real_life": "On a 40-minute time trial, 2% is about 50 seconds.",
    "groups": [
     {
      "group": "Women",
-     "finding": "19 cycling trials in 235 women found a small benefit, standardized effect 0.21 (95% CI 0.11 to 0.29), rated high certainty."
+     "finding": "19 cycling trials in 235 women found a small gain."
     },
     {
-     "group": "Trained and highly trained",
-     "finding": "Both groups improved at 4 to 6 mg per kg, standardized effect -0.81 and -0.94, with no clear difference between them."
+     "group": "Trained athletes",
+     "finding": "Trained and highly trained people both got faster at about 280 to 420 mg, with no clear difference between them."
     },
     {
      "group": "Low doses",
-     "finding": "Even 1.3 to 3 mg per kg cut completion time by about 2.14%, with no disagreement between those 16 trials."
+     "finding": "About 210 mg (3 mg per kg) or less still cut finishing time by about 2.1%, across 16 trials."
+    },
+    {
+     "group": "Very high doses",
+     "finding": "Three small rowing trials tested about 630 mg (9 mg per kg) for a 154 lb person. Rowers finished about 1% faster than on placebo, which was the same as 420 mg in one trial and slightly better in two. Two small trials in the heat found no gain. In the newest rowing trial, the high dose brought more headaches, stomach trouble and lost sleep."
     }
    ],
-   "dose": "3 to 6 mg per kg of body weight",
-   "duration": "single dose, 45 to 60 minutes before",
-   "plain_english": "This is the one caffeine claim nobody serious argues with. Across 48 trials people finished time trials about 2% faster, and that held at 3 mg per kg as well as at 4 to 6. The standardized effect is bigger in the 4 to 6 mg per kg trials, but the actual time saved is almost the same, and the authors warn that a bigger standardized effect does not mean a bigger real-world gain. Going above 6 mg per kg has never been tested in a time trial, and it brings more side effects.",
+   "dose": "About 210 to 420 mg (3 to 6 mg per kg), or 2 to 4 cups of coffee",
+   "duration": "One dose, 45 to 60 minutes before",
+   "plain_english": "Caffeine helps you finish faster. Across 48 trials, people finished timed races and rides about 2% quicker. You don't need much: 210 mg (3 mg per kg) or less worked almost as well as 280 to 420 mg. Doses near 630 mg (9 mg per kg, about 6 cups of coffee) have only been tried in a handful of small trials, with mixed results and more side effects.",
    "sources": [
     {
      "pmid": "42356375",
@@ -113,9 +117,45 @@
      "read": "abstract",
      "finding_quote": "The pooled analysis revealed a small and significant ergogenic effect of caffeine supplementation on cycling performance for females (standardized mean difference = 0.21; 95% confidence interval [0.11, 0.29]), with high certainty of evidence.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "11079528",
+     "doi": "10.1097/00005768-200011000-00021",
+     "title": "Enhancement of 2000-m rowing performance after caffeine ingestion.",
+     "first_author": "Bruce",
+     "year": 2000,
+     "journal": "Medicine and Science in Sports and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both doses of caffeine had a similar ergogenic effect relative to placebo: performance time decreased by a mean of 1.2% (95% likely range 0.4-1.9%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11099373",
+     "doi": "10.1123/ijsnem.10.4.464",
+     "title": "Improved 2000-meter rowing performance in competitive oarswomen after caffeine ingestion.",
+     "first_author": "Anderson",
+     "year": 2000,
+     "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We concluded that caffeine produces a worthwhile enhancement of performance in a controlled laboratory setting, primarily by improving the first 500 m of a 2,000-m row.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41477315",
+     "doi": "10.3389/fnut.2025.1659220",
+     "title": "Varying doses of evening caffeine ingestion have different effects on rowing ergometer performance, sleep quality, and wakefulness scores.",
+     "first_author": "Karakulak",
+     "year": 2025,
+     "journal": "Frontiers in Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "time-trial completion time improved by 1.03, 0.75, and 0.48% in the HDC, MDC, and LDC conditions, respectively",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Southward's review found two trials where people were actually slower and five with lower mean power, so a minority get nothing. In the newest review 37 of 48 trials were at unclear risk of bias and 8 at high risk for blinding, and the authors note the gap between the dose groups was partly driven by two studies.",
+   "counter_evidence": "An earlier review of 44 trials found two where people were slower on caffeine and five where they put out less power, so not everyone gains. In the newest review, most trials didn't report enough detail to judge how carefully they were run. Its authors say two studies drove part of the gap between low and medium doses.",
    "counter_sources": [
     {
      "pmid": "30094798",
@@ -140,6 +180,42 @@
      "read": "full_text",
      "finding_quote": "Eleven trials (22.92%) were classified as having a low risk of bias, with clear descriptions of the methodological domains evaluated",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "8781869",
+     "doi": "10.1007/BF02425499",
+     "title": "Effects of caffeine ingestion on endurance racing in heat and humidity.",
+     "first_author": "Cohen",
+     "year": 1996,
+     "journal": "European Journal of Applied Physiology and Occupational Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Race times were not significantly different among the races or caffeine doses, with the average times within 1.1% of each other.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19020291",
+     "doi": "10.1152/ajpregu.90812.2008",
+     "title": "No effect of nutritional adenosine receptor antagonists on exercise performance in the heat.",
+     "first_author": "Cheuvront",
+     "year": 2009,
+     "journal": "American Journal of Physiology: Regulatory, Integrative and Comparative Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation did not affect total work performed (Groups P: 153.5 +/- 28.3, C: 157.3 +/- 28.9, and Q: 151.1 +/- 31.6 kJ; P > 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41477315",
+     "doi": "10.3389/fnut.2025.1659220",
+     "title": "Varying doses of evening caffeine ingestion have different effects on rowing ergometer performance, sleep quality, and wakefulness scores.",
+     "first_author": "Karakulak",
+     "year": 2025,
+     "journal": "Frontiers in Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "High-dose caffeine (HDC) significantly increased the incidence of increased urine output, headache, gastrointestinal problems, and insomnia compared to both placebo (p < 0.05) and low-dose caffeine",
+     "funding_or_coi": null
     }
    ]
   },
@@ -157,27 +233,27 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Several pooled analyses agree on a small gain, standardized 0.18 to 0.20, but the dedicated strength review found it only in the knee extensors, and the capsule review found it clear in men and not in women.",
+   "grade_reason": "Several reviews agree on a small gain. But it shows up in some muscles and not others, and it's clearer in men than in women.",
    "safety_label": null,
    "effect_number": "Standardized effect 0.19 across 27 maximum contraction trials, 0.18 (95% CI 0.14 to 0.21) across 9 meta-analyses, and 0.20 (95% CI 0.08 to 0.32) in 14 team-sport trials; bench press one-rep max 2.01 kg higher (95% CI 0.20 to 3.80, 7 trials)",
-   "real_life": "About 7% more force in a knee extension test, or roughly 2 kg on a bench press max. Real, but you will not notice it as a new personal best.",
+   "real_life": "About 4 lb (2 kg) more on your bench press max, averaged across 7 trials. The leg press trials found no clear gain.",
    "groups": [
     {
      "group": "Women",
-     "finding": "In the capsule review the gain was clear in men and not statistically clear in women."
+     "finding": "In the capsule trials, the gain was clear in men and not clear in women."
     },
     {
      "group": "Muscle group",
-     "finding": "Knee extensors improved by about 7% (effect size 0.37); forearm and knee flexor strength did not improve at all."
+     "finding": "The muscles that straighten the knee got about 7% stronger. The forearm and the muscles that bend the knee didn't improve."
     },
     {
      "group": "Lower body",
-     "finding": "Legs responded more than arms in the capsule trials as well."
+     "finding": "In the capsule trials, legs gained more than arms. In a separate review, 3 leg press trials found no clear gain."
     }
    ],
-   "dose": "3 to 6 mg per kg, with 6 mg per kg working best in the capsule trials",
-   "duration": "single dose, 45 to 60 minutes before",
-   "plain_english": "Caffeine adds a little to maximum strength, not a lot. The pooled gain is about 2 kg on a bench press max and roughly 7% in knee extension. The dedicated strength review found the benefit only in the knee extensors, and the capsule trials found it clear in men but not in women, mostly because far fewer women have been tested.",
+   "dose": "About 210 to 420 mg (3 to 6 mg per kg), or 2 to 4 cups of coffee. The high end worked best in the capsule trials",
+   "duration": "One dose, 45 to 60 minutes before",
+   "plain_english": "Caffeine adds a little to your max, not a lot. The clearest gain is in the muscles that straighten your knee, at about 7%. Forearm and hamstring strength didn't improve. In trials of caffeine capsules, the gain was clear in men but not in women.",
    "sources": [
     {
      "pmid": "20019636",
@@ -252,7 +328,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Warren's older 34-study meta-analysis found no clear benefit outside the knee extensors, so the gain may be limited to certain muscle groups and test types.",
+   "counter_evidence": "The older review of 27 strength trials found the gain almost only in the muscles that straighten the knee. So caffeine may help some lifts and not others.",
    "counter_sources": [
     {
      "pmid": "20019636",
@@ -282,19 +358,19 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "A consistent small gain across 23 trials and several pooled analyses, but it showed up only in open end-point tests, and leg press repetitions did not improve.",
+   "grade_reason": "Trials mostly agree on a small gain. But it depends on the kind of test, and leg press didn't clearly improve.",
    "safety_label": null,
    "effect_number": "Standardized effect 0.28 across 23 trials, and 0.30 (95% CI 0.21 to 0.38) across 9 meta-analyses; bench press 0.87 more repetitions (95% CI 0.33 to 1.41, 15 trials); open end-point tests about 18% better (effect size 0.37)",
-   "real_life": "About one extra rep before failure on a set you were already taking close to the limit.",
+   "real_life": "On bench press, about one extra rep per set taken to failure, averaged across 15 trials.",
    "groups": [
     {
      "group": "Leg press",
-     "finding": "In the exercise-specific review, leg press repetitions did not improve, only bench press did."
+     "finding": "8 trials found no clear gain in reps."
     }
    ],
-   "dose": "3 to 6 mg per kg",
-   "duration": "single dose, 45 to 60 minutes before",
-   "plain_english": "You get about one more rep on a set taken near failure, which adds up over a session as extra total volume. The gain shows up in tests where you go until you cannot do another rep, and not in tests with a fixed end point. Leg press repetitions have not improved in the pooled trials, so do not expect it everywhere.",
+   "dose": "About 210 to 420 mg (3 to 6 mg per kg), or 2 to 4 cups of coffee",
+   "duration": "One dose, 45 to 60 minutes before",
+   "plain_english": "Caffeine helps you squeeze out about one more rep when you take a set close to failure. The gain shows up in tests where you keep going until you can't. It doesn't show up in tests that stop at a set point. Leg press reps didn't clearly improve.",
    "sources": [
     {
      "pmid": "20019636",
@@ -369,7 +445,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Warren found the benefit only in open end-point tests, not fixed end-point ones. The exercise-specific review found no improvement in leg press repetitions, and the 2026 team-sport review found no clear effect on muscle endurance at all (4 studies, g = 0.44, 95% CI -0.04 to 0.92).",
+   "counter_evidence": "The gain appears only in tests done to failure. Leg press reps didn't clearly improve, and 4 trials in team-sport athletes found no clear gain in muscle endurance.",
    "counter_sources": [
     {
      "pmid": "32551869",
@@ -411,19 +487,19 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Two meta-analyses of different tests both find a small, consistent gain in power, around 3 to 4%.",
+   "grade_reason": "Two reviews of different tests, bike sprints and lifting, both found a gain. It's a small one, around 3 to 4%.",
    "safety_label": null,
    "effect_number": "Wingate mean power +3% (standardized effect 0.18, 95% CI 0.05 to 0.31) and peak power +4% (0.27, 95% CI 0.08 to 0.47); resistance-exercise mean power 0.21 (95% CI 0.12 to 0.30)",
-   "real_life": "A few percent more power on a 30 second all-out effort or a loaded jump. Worth having if you compete, hard to feel in a normal session.",
+   "real_life": "If you average 500 watts in a 30-second bike sprint, 3% more is 15 watts. You'd see it on the screen before you'd feel it.",
    "groups": [
     {
      "group": "Bar speed in the gym",
-     "finding": "Mean lifting velocity improved more than power, standardized effect 0.42, and most in men and in people who drink little caffeine day to day."
+     "finding": "Bar speed improved more than power did. The gain was bigger in men, and in people who usually have less than about 210 mg of caffeine a day."
     }
    ],
-   "dose": "3 to 6 mg per kg",
-   "duration": "single dose, 45 to 60 minutes before",
-   "plain_english": "Caffeine gives you a small bump in power, about 3 to 4% on a bike sprint test. Bar speed in the gym improves a bit more than raw power does. People who rarely drink caffeine get more out of it than habitual users in these trials.",
+   "dose": "About 210 to 420 mg (3 to 6 mg per kg), or 2 to 4 cups of coffee",
+   "duration": "One dose, 45 to 60 minutes before",
+   "plain_english": "Caffeine gives you a small bump in power. On a 30-second all-out bike sprint, people put out about 3 to 4% more. In the gym, it also helps you move the bar a bit faster.",
    "sources": [
     {
      "pmid": "29087785",
@@ -446,11 +522,11 @@
      "journal": "Frontiers in Nutrition",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Twelve studies comprising 230 participants were included. Caffeine significantly improved mean velocity (SMD = 0.42) and mean power output (SMD = 0.21, 95% CI: 0.12-0.30, p < 0.05, I2 = 14%) during resistance exercises.",
+     "finding_quote": "Caffeine significantly improved mean velocity (SMD = 0.42, 95% CI: 0.19-0.65, p < 0.05, I2 = 85%) and mean power output (SMD = 0.21, 95% CI: 0.12-0.30, p < 0.05, I2 = 14%) during resistance exercises.",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Heterogeneity for lifting velocity was high (I-squared 85%), and in the resistance trials the benefit was much smaller in women (0.22 versus 0.56).",
+   "counter_evidence": "The lifting trials disagreed a lot on how much bar speed improves, and the gain was much smaller in women than in men.",
    "counter_sources": [
     {
      "pmid": "41127092",
@@ -461,7 +537,7 @@
      "journal": "Frontiers in Nutrition",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Twelve studies comprising 230 participants were included. Caffeine significantly improved mean velocity (SMD = 0.42) and mean power output (SMD = 0.21, 95% CI: 0.12-0.30, p < 0.05, I2 = 14%) during resistance exercises.",
+     "finding_quote": "Caffeine significantly improved mean velocity (SMD = 0.42, 95% CI: 0.19-0.65, p < 0.05, I2 = 85%) and mean power output (SMD = 0.21, 95% CI: 0.12-0.30, p < 0.05, I2 = 14%) during resistance exercises.",
      "funding_or_coi": null
     }
    ]
@@ -480,27 +556,27 @@
    "quality": "good",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "The newest and largest review finds the same small gain in one-off and repeated sprints, with little disagreement between trials, and rates the single-sprint evidence high certainty. Two earlier reviews found nothing at all for repeated sprints, so this is a B and not better.",
+   "grade_reason": "The biggest and newest review found a small gain in single sprints and rated that evidence strong. Two older reviews found nothing for repeated sprints, which holds it at B.",
    "safety_label": null,
-   "effect_number": "One-off sprints: standardized effect -0.34 (95% CI -0.49 to -0.19), 17 studies, I-squared 19%. Repeated sprints: -0.34 (95% CI -0.45 to -0.23), 18 studies. Peak power in repeated sprints 5.28 W higher (95% CI 2.49 to 8.07), and 6.67 W at 6 mg per kg or more against 2.16 W (not significant) below that.",
-   "real_life": "A sprint a few hundredths of a second quicker, and a few watts more peak power held across a set of repeats. You would see it on a timing gate, not in how the run feels.",
+   "effect_number": "One-off sprints: standardized effect -0.34 (95% CI -0.49 to -0.19), 17 studies, I-squared 19%. Repeated sprints: -0.34 (95% CI -0.45 to -0.23), 18 studies. Peak power in repeated sprints 5.28 W higher (95% CI 2.49 to 8.07), and 6.67 W at 6 mg per kg or more against 2.16 W (95% CI -2.87 to 7.19, not clear) below that.",
+   "real_life": "Expect a small edge at best. The biggest review doesn't say how many hundredths of a second you'd gain.",
    "groups": [
     {
      "group": "Cycling and running",
-     "finding": "Peak power rose in both, 8.77 W in cycling trials and 4.56 W in running protocols."
+     "finding": "Peak power in repeated sprints rose in both, by about 9 watts on a bike and 5 watts running."
     },
     {
      "group": "Women",
-     "finding": "Clear in women too, 4.03 W (95% CI 1.10 to 6.97), with no significant sex difference in the pooled analysis."
+     "finding": "Women gained too, by about 4 watts of peak power in repeated sprints."
     },
     {
      "group": "Dose",
-     "finding": "In the repeated-sprint review, doses under 6 mg per kg gave no clear benefit (2.16 W, 95% CI -2.87 to 7.19)."
+     "finding": "In the repeated-sprint review, less than about 420 mg (6 mg per kg) gave no clear gain."
     }
    ],
-   "dose": "3 to 6 mg per kg; in the repeated-sprint review only 6 mg per kg or more reached significance",
-   "duration": "single dose before the session",
-   "plain_english": "Caffeine helps both kinds of sprint test, and the honest summary is: a little. A single all-out sprint is about a third of a standard deviation quicker, which is the best supported sprint result we have. For repeated sprints the reviews disagree: the two newest find a small gain, two older ones found none, and in one of the positive reviews the benefit only appeared at 6 mg per kg or more.",
+   "dose": "About 210 to 420 mg (3 to 6 mg per kg), or 2 to 4 cups of coffee",
+   "duration": "One dose before the session",
+   "plain_english": "Caffeine makes you a little faster in a single sprint. For repeated sprints, reviews disagree: the two newest found a small gain and two older ones found none. In one of the newer reviews, only doses of about 420 mg (6 mg per kg) or more clearly helped.",
    "sources": [
     {
      "pmid": "43101109",
@@ -551,7 +627,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Lopes-Silva's review of 7 caffeine trials found no gain in total work, best sprint or last sprint. A soccer-specific review of 16 trials found repeated sprint times unchanged (-0.02 seconds, 95% CI -0.09 to 0.04) on very low to low certainty evidence. The 2025 repeated-sprint review also had a visibly asymmetric funnel plot and converted running times into watts with a formula.",
+   "counter_evidence": "An older review of 7 caffeine trials found no gain in total work, best sprint or last sprint. A review of soccer players found repeated sprint times didn't change. The 2025 review that found a gain may be missing some negative trials, and it worked out running power from a formula.",
    "counter_sources": [
     {
      "pmid": "31036532",
@@ -605,23 +681,23 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Thirty-one trials agree that caffeine sharpens attention in rested adults, but the pooled effect is small. It is clearly bigger when you are short on sleep.",
+   "grade_reason": "31 trials agree that caffeine sharpens attention in rested adults, but the gain is small.",
    "safety_label": null,
    "effect_number": "Accuracy on attention tests g = 0.27 and reaction time g = 0.28; vigilance under sleep loss standardized effect 0.73 (95% CI 0.50 to 0.96)",
-   "real_life": "In a rested person, a small sharpening you might not notice. After a bad night, the difference is obvious.",
+   "real_life": "After a good night, you may barely notice it. After a bad one, caffeine clearly helped people stay focused on long, boring tasks.",
    "groups": [
     {
      "group": "People short on sleep",
-     "finding": "Seven military trials found a moderate boost to vigilance, standardized effect 0.73, with no variation between trials."
+     "finding": "7 military trials found a medium-sized boost in staying alert, and the trials agreed closely."
     },
     {
-     "group": "Daily coffee drinkers",
-     "finding": "In one large trial caffeine lifted alertness in medium to high consumers but did little beyond reducing sleepiness in people who rarely drink it."
+     "group": "Daily caffeine users",
+     "finding": "In a trial of 369 people, caffeine made regular users more alert. In people who have little or no caffeine, it made them less sleepy but not sharper."
     }
    ],
-   "dose": "100 to 200 mg; 200 mg or more worked better than less in the pooled trials",
-   "duration": "single dose, effects within an hour",
-   "plain_english": "Caffeine does make you more alert, and the effect is biggest when you are tired. In rested people the gain on attention tests is small but reliable. A long-running argument says that for daily drinkers much of the lift is just undoing overnight withdrawal, and a 379 person trial of caffeine withdrawal supports that, although the pooled analysis found habitual intake did not change the size of the effect.",
+   "dose": "100 to 200 mg (1 to 2 cups of coffee). 200 mg or more worked better than less",
+   "duration": "One dose, felt within about an hour",
+   "plain_english": "Caffeine makes you more alert. If you're rested, the gain is small. If you're short on sleep, it's bigger. For daily coffee drinkers, part of the lift may just be undoing overnight withdrawal, and studies disagree on how much.",
    "sources": [
     {
      "pmid": "40335666",
@@ -660,7 +736,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Rogers' 379 person trial found caffeine failed to lift mental alertness above normal in people who rarely drink it, and raised anxiety and jitteriness in that group instead, which is the withdrawal-reversal case.",
+   "counter_evidence": "In a 369-person trial, caffeine didn't make light users mentally sharper. It made them more anxious and jittery instead. That fits the idea that regular users are partly just reversing withdrawal.",
    "counter_sources": [
     {
      "pmid": "23108937",
@@ -690,19 +766,19 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Reaction time speeds up consistently across 31 trials, with a clear dose-response, but the effect is small and the athlete trials that found a bigger one were rated very low certainty.",
+   "grade_reason": "31 trials agree that caffeine speeds up your reactions, but the gain is small. Trials in athletes found a bigger one, but that evidence was rated very weak.",
    "safety_label": null,
    "effect_number": "Reaction time g = 0.28 in rested adults; -0.62 (95% CI -0.94 to -0.30) in 24 athlete trials of very low certainty",
-   "real_life": "Tens of milliseconds on a simple response. It matters in a start gate or a race car, much less when you are answering email.",
+   "real_life": "It could help you react to a start signal. It won't help you pick the right play.",
    "groups": [
     {
      "group": "Higher doses",
-     "finding": "Reaction time kept improving as the dose rose, unlike accuracy, which improved up to a point and then fell back."
+     "finding": "Reactions kept getting faster as the dose rose. Accuracy got better, then worse."
     }
    ],
-   "dose": "200 mg or more in the pooled trials",
-   "duration": "single dose",
-   "plain_english": "This is the most consistent thing caffeine does to your brain: it makes you respond faster. Accuracy improves too, but only up to a point, and then it starts to slip at higher doses. Faster responses are not the same as better decisions, which is a point the athlete review makes directly.",
+   "dose": "200 mg (about 2 cups of coffee) or more worked best",
+   "duration": "One dose",
+   "plain_english": "Caffeine helps you react faster, and more caffeine keeps speeding you up. Accuracy is different: it improves up to a point, then starts to slip as the dose climbs. Faster also doesn't mean better decisions.",
    "sources": [
     {
      "pmid": "40335666",
@@ -729,7 +805,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The athlete review rated its own evidence very low certainty, with heterogeneity of 85% and a prediction interval crossing zero, and found no clear effect on accuracy or task scores.",
+   "counter_evidence": "The review of 24 athlete trials rated its own evidence very weak. The trials disagreed a lot, and accuracy didn't clearly improve.",
    "counter_sources": [
     {
      "pmid": "43140073",
@@ -759,19 +835,19 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Caffeine reliably speeds attention and reaction, and reliably does nothing for working memory. Pooling those into one verdict gives a split answer.",
+   "grade_reason": "It's a split answer. Attention improves a little, and working memory doesn't clearly change across 21 trials.",
    "safety_label": null,
    "effect_number": "Working memory standardized effect 0.09 (95% CI -0.03 to 0.21), no clear change; attention accuracy g = 0.27",
-   "real_life": "You will be quicker and more switched on, but no better at holding a list of numbers in your head.",
+   "real_life": "You'll feel more switched on, but don't expect to remember more.",
    "groups": [
     {
      "group": "People short on sleep",
-     "finding": "Complex cognitive performance improved under sleep loss, standardized effect 0.54 (95% CI 0.16 to 0.93)."
+     "finding": "Harder thinking tasks improved in military trials of people who'd lost sleep."
     }
    ],
-   "dose": "100 to 200 mg",
-   "duration": "single dose",
-   "plain_english": "Caffeine is not a smart drug. It wakes up the parts of thinking that depend on being alert, and does nothing measurable for working memory in 21 trials of healthy adults. If you are sleep deprived, harder thinking tasks improve too, but that is caffeine giving you back what the missing sleep took.",
+   "dose": "100 to 200 mg (1 to 2 cups of coffee)",
+   "duration": "One dose",
+   "plain_english": "Caffeine isn't a smart drug. It helps with attention, which depends on being awake. It didn't clearly improve working memory, the kind you use to hold a phone number in your head. If you're short on sleep, it can help with harder thinking too.",
    "sources": [
     {
      "pmid": "43208605",
@@ -810,7 +886,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The working memory review notes it may have been underpowered to detect small effects, and one subgroup of women did improve, though unstably.",
+   "counter_evidence": "The memory review says it may have been too small to spot a slight gain. Women did improve in one part of it, but that result didn't hold up when rechecked.",
    "counter_sources": [
     {
      "pmid": "43208605",
@@ -840,19 +916,19 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Perceived effort during exercise drops by about 5.6% across 21 studies and the same drop shows up in a separate review of submaximal exercise, but two reviews of lifting and of team sports found no change in how hard the work felt.",
+   "grade_reason": "Two reviews found that steady exercise feels a little easier. Two others, on lifting and on team sports, found no change in how hard it felt.",
    "safety_label": null,
    "effect_number": "Perceived exertion 5.6% lower during exercise (effect size -0.47, 95% CI -0.35 to -0.59); -0.8 points on the 6 to 20 scale in the submaximal review",
-   "real_life": "A given pace feels about one point easier on the standard 6 to 20 effort scale, which is part of why you can hold it longer.",
+   "real_life": "A pace that feels like 14 on the standard effort scale (6 is rest, 20 is all-out) feels closer to 13.",
    "groups": [
     {
-     "group": "At the point of exhaustion",
-     "finding": "No effect at all once exercise ends in exhaustion (effect size 0.00), so caffeine does not raise the ceiling, it just makes the climb feel easier."
+     "group": "At your limit",
+     "finding": "When people exercised until they couldn't go on, they rated the end just as hard with caffeine as without it."
     }
    ],
-   "dose": "3 to 6 mg per kg",
-   "duration": "single dose before exercise",
-   "plain_english": "Work feels easier on caffeine. The same pace registers about 5% lower on the effort scale, and how much effort dropped explained roughly 29% of the variation between trials in how much performance improved, which the authors read as a partial explanation rather than a share of the benefit. Note that at the moment you hit exhaustion, caffeine makes no difference to how terrible it feels.",
+   "dose": "About 210 to 420 mg (3 to 6 mg per kg), or 2 to 4 cups of coffee",
+   "duration": "One dose, 30 to 90 minutes before",
+   "plain_english": "Exercise feels a bit easier on caffeine. At the same pace, people rated their effort about 6% lower. That may be part of why they can keep going longer. Once you hit your limit, it feels just as hard as it would without caffeine.",
    "sources": [
     {
      "pmid": "15773860",
@@ -891,7 +967,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The exercise-specific review of strength training found no clear effect on perceived exertion in the bench press, and a 2026 review of 36 team-sport studies found no effect on perceived fatigue at all (g = -0.08, 95% CI -0.23 to 0.06) on very low certainty evidence.",
+   "counter_evidence": "A review of lifting trials found bench press sets didn't clearly feel easier. A 2026 review of 36 team-sport studies found no change in how tired players felt, though it rated that evidence very weak.",
    "counter_sources": [
     {
      "pmid": "32551869",
@@ -902,7 +978,7 @@
      "journal": "Critical Reviews in Food Science and Nutrition",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "In the bench press exercise, caffeine supplementation improved strength resistance (WMD 0.87 (95% confidence interval (CI): 0.33, 1.41) repetitions, P = 0.001; 15 studies), and maximum strength (WMD 2.01 (95% CI: 0.20, 3.80) kg, P = 0.02; 7 studies)",
+     "finding_quote": "but showed no effect in RPE (SMD -0.45 (95% CI: -1.40, 0.48), P = 0.34, 7 studies)",
      "funding_or_coi": null
     },
     {
@@ -933,23 +1009,23 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The pooled analysis found more fat lost at higher caffeine intakes, but it reports a slope rather than kilograms, the trials disagreed enormously (I-squared 94%), and the implied change is under a kilogram. We grade that trivial, the same way we grade a sub-kilogram fat change on any other supplement.",
+   "grade_reason": "The review found a link between more caffeine and more fat loss, but the trials were far apart and no one can say how many pounds it adds up to. We treat it as too small to matter until a trial shows otherwise.",
    "safety_label": null,
    "effect_number": "Doubling caffeine intake lined up with about 28% more fat mass lost (pooled Beta 0.36 on a double-log scale, 95% CI 0.24 to 0.48, I-squared 94%); the matching figure for body weight was 22% (Beta 0.29, 95% CI 0.19 to 0.40)",
-   "real_life": "There is no absolute number here, only a slope. If someone were losing 3 kg of fat, the arithmetic puts the extra at well under a kilogram, so treat it as a nudge on top of whatever is already making you lose fat.",
+   "real_life": "In one trial, 36 college students ran three times a week for 8 weeks. Adding about 200 mg of caffeine a day did nothing for their weight or body fat.",
    "groups": [
     {
-     "group": "Body weight rather than fat",
-     "finding": "Doubling intake lined up with about 22% more weight lost (Beta 0.29, 95% CI 0.19 to 0.40), and 17% more BMI reduction."
+     "group": "Body weight",
+     "finding": "People who took more caffeine lost more weight too. The review doesn't give that in pounds either."
     },
     {
-     "group": "Without a diet change",
-     "finding": "Eight weeks of caffeine with endurance training changed body weight, body fat and fat-free weight not at all."
+     "group": "Training without a diet",
+     "finding": "8 weeks of caffeine plus running changed body weight and body fat no more than placebo plus running."
     }
    ],
-   "dose": "Trials used a wide range; the analysis modelled intake rather than one dose",
-   "duration": "weeks to months",
-   "plain_english": "Caffeine is in nearly every fat burner, and the honest answer is that it adds a nudge to people who are already losing weight. The trials behind that conclusion disagree wildly with each other, and the result is a dose-response slope rather than kilograms lost. When caffeine was added to training without a diet change for eight weeks, body composition did not budge.",
+   "dose": "No clear dose. Trials used a wide range",
+   "duration": "Weeks to months",
+   "plain_english": "Caffeine is a common fat burner ingredient, but don't count on it to burn much fat. A review of 13 trials found that people who took more caffeine lost more fat, but it never says how many pounds. The trials also disagreed a lot.",
    "sources": [
     {
      "pmid": "30335479",
@@ -988,7 +1064,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An eight-week randomized trial of caffeine plus endurance training found no change in body weight, percent fat or fat-free weight, and the pooled analysis reports only a dose-response slope rather than kilograms lost.",
+   "counter_evidence": "An 8-week trial of caffeine plus running found no change in body weight or body fat. The review of 13 trials gives only a trend, not pounds lost.",
    "counter_sources": [
     {
      "pmid": "17149989",
@@ -1018,19 +1094,19 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Caffeine clearly raises energy expenditure for a few hours and the 24 hour pooled effect is consistent, but there are only six studies and the size is small.",
+   "grade_reason": "The trials agree that caffeine raises calorie burn. But there are only 6 studies, and the effect is small.",
    "safety_label": null,
-   "effect_number": "24 hour energy expenditure 429 kJ higher, about 103 kcal, a 4.8% rise (p < 0.001); 0.4 to 0.5 kJ per mg of caffeine",
-   "real_life": "Roughly 100 extra calories a day at a few hundred mg, which is about a banana, and only if you do not eat it back.",
+   "effect_number": "24 hour energy expenditure 429 kJ higher on average across trials, about 103 kcal, a 4.8% rise (p < 0.001). Dose slope for caffeine alone 0.44 kJ per mg, which works out to about 21 kcal at 200 mg and 42 kcal at 400 mg",
+   "real_life": "At 200 to 400 mg a day, that's fewer calories than a small snack. In one trial, people took 100 mg every 2 hours all day. Lean people burned about 150 extra calories, and people who used to have obesity burned about 80.",
    "groups": [
     {
      "group": "Small doses",
-     "finding": "Even 50 mg raised the metabolic rate by 6% over four hours in one trial, and 100 mg raised it 3 to 4% over 150 minutes in another."
+     "finding": "50 mg raised calorie burn by 6% over 4 hours in one trial, which is about 17 calories. 100 mg raised it 3 to 4% over two and a half hours in another."
     }
    ],
-   "dose": "Dose dependent, roughly 0.4 to 0.5 kJ burned per mg taken",
-   "duration": "single dose, measured over 4 to 24 hours",
-   "plain_english": "This part is real and easy to measure: caffeine makes you burn a bit more. About 100 extra calories a day at a typical supplement dose, scaling with the dose. It is small enough that one snack cancels it, which is why the fat loss results are so much weaker than the metabolism results.",
+   "dose": "More caffeine burns more. About 10 extra calories for every 100 mg",
+   "duration": "Measured over 4 to 24 hours",
+   "plain_english": "Caffeine makes you burn a few more calories, and more caffeine burns more. At a normal dose of 200 to 400 mg, the main review's numbers work out to only about 20 to 40 extra calories a day. The average across its trials was higher, at about 100.",
    "sources": [
     {
      "pmid": "21366839",
@@ -1042,6 +1118,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "In conclusion, catechin-caffeine mixtures or a caffeine-only supplementation stimulates daily energy expenditure dose-dependently by 0.4-0.5 kJ mg(-1) administered.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21366839",
+     "doi": "10.1111/j.1467-789X.2011.00862.x",
+     "title": "The effects of catechin rich teas and caffeine on energy expenditure and fat oxidation: a meta-analysis.",
+     "first_author": "Hursel",
+     "year": 2011,
+     "journal": "Obesity Reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "(P < 0.05) for catechin-caffeine mixtures and 0.44 kJ mg(-1) (P < 0.001) and 0.01 g mg(-1) (P < 0.05) for caffeine-only",
      "funding_or_coi": null
     },
     {
@@ -1069,7 +1157,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Caffeine alone did not significantly raise 24 hour fat oxidation in the same meta-analysis (9.5 g, p = 0.11); only catechin and caffeine mixtures did.",
+   "counter_evidence": "Caffeine alone didn't clearly raise the amount of fat burned over 24 hours in the same review. Only green tea compounds plus caffeine did.",
    "counter_sources": [
     {
      "pmid": "21366839",
@@ -1099,14 +1187,14 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Four of the five trials we found measured appetite or food eaten and saw no real change. The one exception was a single lab meal, and the effect was gone by the end of the day.",
+   "grade_reason": "Four of the five trials found no clear change. They were small and lasted a day or less.",
    "safety_label": null,
    "effect_number": "No clear change in energy intake; one trial found about 10% less eaten at a single lab breakfast after 1 mg per kg",
-   "real_life": "If caffeine blunts your appetite, it does not show up as eating less over a day.",
+   "real_life": "In that one trial, about 70 mg of caffeine cut breakfast by about 70 calories. A dose three times bigger did nothing.",
    "groups": [],
-   "dose": "Trials used 1 to 3 mg per kg, or 50 to 100 mg",
-   "duration": "single dose, measured over hours",
-   "plain_english": "Appetite suppression is the main selling point of caffeine in fat burners, and the trials do not back it. Four of five randomized trials found no change in how much people ate, and the one that did was limited to a single lab breakfast with no effect for the rest of the day. A review of this literature called the appetite evidence equivocal.",
+   "dose": "50 to 420 mg (up to 6 mg per kg) in the trials",
+   "duration": "One day or less",
+   "plain_english": "Caffeine is sold as an appetite killer, but the trials don't back that up. Four of five found no clear change in how much people ate or how hungry they felt. The fifth found people ate a little less at one breakfast, with no difference the rest of the day.",
    "sources": [
     {
      "pmid": "30033159",
@@ -1117,7 +1205,7 @@
      "journal": "Journal of the Academy of Nutrition and Dietetics",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Out of the laboratory, neither total intake nor appetite was significantly different by caffeine treatment. These results suggest caffeine has weak, transient effects on energy intake",
+     "finding_quote": "Out of the laboratory, neither total intake nor appetite was significantly different by caffeine treatment.",
      "funding_or_coi": null
     },
     {
@@ -1153,7 +1241,7 @@
      "journal": "Journal of Applied Physiology",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "A trend for reduced energy and fat intake compared with CON (-718 kJ; -8 g) (P = 0.055) was observed. Caffeine also led to exercise being perceived as less difficult and more enjoyable (P < 0.05).",
+     "finding_quote": "A trend for reduced energy and fat intake compared with CON (-718 kJ; -8 g) (P = 0.055) was observed.",
      "funding_or_coi": null
     },
     {
@@ -1181,7 +1269,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2017 review concluded that caffeine taken 0.5 to 4 hours before a meal may suppress acute energy intake, and one trial around exercise found a near-significant 718 kJ reduction.",
+   "counter_evidence": "A 2017 review says caffeine taken up to 4 hours before a meal may cut how much you eat. In one trial, people who had caffeine around a workout ate about 170 fewer calories than on a rest day, but that gap wasn't clear.",
    "counter_sources": [
     {
      "pmid": "28446037",
@@ -1204,7 +1292,7 @@
      "journal": "Journal of Applied Physiology",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "A trend for reduced energy and fat intake compared with CON (-718 kJ; -8 g) (P = 0.055) was observed. Caffeine also led to exercise being perceived as less difficult and more enjoyable (P < 0.05).",
+     "finding_quote": "A trend for reduced energy and fat intake compared with CON (-718 kJ; -8 g) (P = 0.055) was observed.",
      "funding_or_coi": null
     }
    ],
@@ -1250,23 +1338,23 @@
    "quality": "some_concerns",
    "grade": "F",
    "grade_override": null,
-   "grade_reason": "Two meta-analyses of measured sleep agree that caffeine cuts total sleep time by about half an hour to three quarters of an hour and reduces deep sleep. This is the clearest downside caffeine has.",
+   "grade_reason": "F means it makes sleep worse. Two reviews of sleep lab trials agree: less total sleep and less deep sleep.",
    "safety_label": null,
    "effect_number": "Total sleep time 34.67 minutes shorter and sleep efficiency 4.74% lower (22 trials); 45 minutes shorter and 7% lower in the 2023 review",
-   "real_life": "Half an hour to three quarters of an hour of sleep, every night you take it late. That is a real cost against a 2% gain in a time trial.",
+   "real_life": "If you go to bed at 11 pm, that means your last coffee by about 2 pm and your last pre-workout by about 10 am. In one trial of healthy adults, people slept 36 minutes less on their coffee days.",
    "groups": [
     {
-     "group": "Late or large doses",
-     "finding": "400 mg within 12 hours of bed delayed sleep and changed its structure; 100 mg four hours before bed did not."
+     "group": "Big or late doses",
+     "finding": "400 mg within 12 hours of bed made it harder to fall asleep and changed how people slept. 100 mg taken 4 hours before bed didn't."
     },
     {
      "group": "After hard exercise",
-     "finding": "In the recovery meta-analysis caffeine was linked to clearly worse sleep, standardized effect 0.751."
+     "finding": "4 trials found caffeine around hard exercise made sleep worse."
     }
    ],
-   "dose": "Any dose can do it; 400 mg is where it gets reliable",
-   "duration": "Same night, for hours after the dose",
-   "plain_english": "Caffeine takes sleep away, and it does it even when you do not notice. Pooled sleep lab trials show about 35 to 45 fewer minutes of sleep and less deep sleep. The cut-off that matters: coffee at least 8.8 hours before bed, and a pre-workout serve at least 13.2 hours before, if you want your total sleep time untouched. People in these trials were bad at telling how much caffeine had affected their sleep.",
+   "dose": "400 mg (about 4 cups of coffee) hurt sleep even 12 hours before bed. 100 mg (about 1 cup) 4 hours before bed didn't clearly hurt it in one trial of 23 men",
+   "duration": "The same night",
+   "plain_english": "Caffeine costs you sleep. In sleep lab trials, people slept about 35 to 45 minutes less and got a bit less deep sleep. To protect your sleep, have your last cup of coffee about 9 hours before bed, and your last pre-workout about 13 hours before. You may not notice the damage, because people were poor at judging it.",
    "sources": [
     {
      "pmid": "41124973",
@@ -1315,9 +1403,21 @@
      "read": "abstract",
      "finding_quote": "Coffee (107 mg per 250 mL) should be consumed at least 8.8 h prior to bedtime and a standard serve of pre-workout supplement (217.5 mg) should be consumed at least 13.2 h prior to bedtime.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "36947466",
+     "doi": "10.1056/NEJMoa2204737",
+     "title": "Acute Effects of Coffee Consumption on Health among Ambulatory Adults.",
+     "first_author": "Marcus",
+     "year": 2023,
+     "journal": "New England Journal of Medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "397 and 432 minutes of nightly sleep (mean difference, 36; 95% CI, 25 to 47)",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the dose and timing trial, 100 mg taken four hours before bed did not disturb sleep at all, so the damage is about dose and timing, not caffeine as such.",
+   "counter_evidence": "In a trial of 23 men, 100 mg taken 4 hours before bed didn't clearly hurt sleep. So dose and timing matter a lot. But the review of 22 trials did find low doses cut sleep too.",
    "counter_sources": [
     {
      "pmid": "39377163",
@@ -1347,19 +1447,19 @@
    "quality": "some_concerns",
    "grade": "F",
    "grade_override": null,
-   "grade_reason": "Both meta-analyses of measured sleep find that caffeine adds 8 to 9 minutes to the time it takes to fall asleep. Consistent, and small enough to be the least of caffeine's sleep problems.",
+   "grade_reason": "F means it makes this worse. Two reviews of sleep lab trials agree on the direction, and the delay is small.",
    "safety_label": null,
    "effect_number": "Sleep onset latency 8.35 minutes longer (22 trials); 9 minutes longer in the 2023 review of 24 studies",
-   "real_life": "Nine extra minutes staring at the ceiling. Less of a problem than the sleep you lose later in the night.",
+   "real_life": "If you usually fall asleep in 15 minutes, expect closer to 25 after caffeine.",
    "groups": [
     {
-     "group": "Late high doses",
-     "finding": "400 mg within 12 hours of bedtime significantly delayed sleep initiation; 100 mg four hours before did not."
+     "group": "Big or late doses",
+     "finding": "400 mg within 12 hours of bed delayed sleep. 100 mg taken 4 hours before bed didn't clearly do it."
     }
    ],
-   "dose": "Any dose late in the day",
-   "duration": "Same night",
-   "plain_english": "Caffeine makes you take about nine minutes longer to drop off. That is the smallest of its sleep effects, and the one people usually worry about most. The bigger problems are waking up more and getting less deep sleep.",
+   "dose": "400 mg (about 4 cups of coffee) hurt sleep even 12 hours before bed. 100 mg (about 1 cup) 4 hours before bed didn't clearly hurt it in one trial of 23 men",
+   "duration": "The same night",
+   "plain_english": "Caffeine adds about 8 or 9 minutes to the time it takes to fall asleep. That's the smaller problem. The bigger one is the sleep you lose later in the night.",
    "sources": [
     {
      "pmid": "41124973",
@@ -1386,7 +1486,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 100 mg dose up to four hours before bed did not significantly delay sleep onset in the dose and timing trial.",
+   "counter_evidence": "In a trial of 23 men, 100 mg taken up to 4 hours before bed didn't clearly delay sleep.",
    "counter_sources": [
     {
      "pmid": "39377163",
@@ -1410,29 +1510,33 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 12,
-   "studies_basis": "16 anxiety comparisons from 12 randomized trials in the 2026 meta-analysis; 11 of those comparisons, from 10 publications, were acute trials in people without a psychiatric diagnosis.",
-   "participants": 668,
+   "studies_basis": "16 anxiety comparisons from 12 randomized trials in the 2026 meta-analysis; 11 of those comparisons, from 10 publications, were acute trials in people without a psychiatric diagnosis. The review's 668 participants cover its depression and anxiety results together, so we give no participant count for anxiety alone.",
+   "participants": null,
    "consistency": "moderate",
    "quality": "serious_concerns",
    "grade": "F",
    "grade_override": null,
-   "grade_reason": "Anxiety scores were higher on caffeine across 12 trials and the athlete side-effect review found the same, with a stark dose split: above 200 mg the effect is large, at or below 200 mg there is nothing. Certainty was rated very low, and in people without a psychiatric diagnosis the pooled estimate stops just short of significance.",
+   "grade_reason": "F means it makes this worse. Trials on average found more anxiety, and a review in athletes agreed. But the evidence was rated very weak, and in people with no mental health condition the rise wasn't quite clear.",
    "safety_label": null,
    "effect_number": "Anxiety scores standardized effect 0.51 (95% CI 0.12 to 0.89) across 16 comparisons; above 200 mg 0.97 (95% CI 0.55 to 1.39), at or below 200 mg -0.05. In the 11 acute comparisons in people without a psychiatric diagnosis, 0.38 (95% CI -0.02 to 0.79)",
-   "real_life": "One or two cups is fine for most people. Four at once is where the jitters and the racing thoughts come from.",
+   "real_life": "One cup of coffee is a very different thing from a strong pre-workout with 300 mg. If you feel jittery, cut the dose first.",
    "groups": [
     {
-     "group": "At or below 200 mg",
-     "finding": "No increase at all (standardized effect -0.05, 95% CI -0.41 to 0.30)."
+     "group": "200 mg or less",
+     "finding": "No rise in anxiety."
     },
     {
-     "group": "Athletes in trials",
-     "finding": "Self-reported anxiety odds were higher on caffeine and rose with the dose."
+     "group": "People with panic disorder",
+     "finding": "In 9 studies, about half of 237 people with panic disorder had a panic attack after a big dose of caffeine, and none did after placebo. Doses were 400 to 750 mg."
+    },
+    {
+     "group": "Athletes",
+     "finding": "Athletes reported more anxiety on caffeine than on placebo, and more as the dose rose."
     }
    ],
-   "dose": "The split sits at about 200 mg in a single dose",
-   "duration": "Hours after the dose",
-   "plain_english": "Caffeine makes anxiety worse, but almost entirely above 200 mg in one go. Below that the pooled trials show no change. In healthy adults alone the pooled estimate is smaller and just misses significance, so the strongest signal is at high doses and in people already prone to anxiety, where higher doses have reliably triggered symptoms in panic disorder.",
+   "dose": "Mostly over 200 mg at once (about 2 cups of coffee)",
+   "duration": "Hours after a dose",
+   "plain_english": "Caffeine can make you anxious, and the risk climbs with the dose. In pooled trials, doses over 200 mg (about 2 cups of coffee) raised anxiety a lot, and smaller doses didn't. That cut-off is a rough guide, not a proven line. If you get panic attacks, be careful: big doses often set them off.",
    "sources": [
     {
      "pmid": "43022033",
@@ -1457,9 +1561,21 @@
      "read": "abstract",
      "finding_quote": "Caffeine intake in athletes increases the likelihood of side effects in a dose-dependent manner, with tachycardia, insomnia, abdominal discomfort, and anxiety being the most consistent.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "34871964",
+     "doi": "10.1016/j.genhosppsych.2021.11.005",
+     "title": "Effects of caffeine on anxiety and panic attacks in patients with panic disorder: A systematic review and meta-analysis.",
+     "first_author": "Klevebrant",
+     "year": 2022,
+     "journal": "General Hospital Psychiatry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The 9 studies investigating panic attacks included 237 patients, of which 51.1% had a panic attack following caffeine, but none after placebo.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The evidence was graded very low certainty, heterogeneity was high, the prediction interval crossed zero, small-study effects were detected, and the estimate restricted to acute trials in people without a psychiatric diagnosis was 0.38 with a confidence interval crossing null.",
+   "counter_evidence": "The trials disagreed a lot, and the review rated its own evidence very weak. When it looked only at single doses in people with no mental health condition, the rise in anxiety was smaller and not quite clear.",
    "counter_sources": [
     {
      "pmid": "43022033",
@@ -1478,38 +1594,42 @@
   {
    "id": "blood-pressure",
    "claim": "Blood Pressure",
-   "type": "benefit",
+   "type": "safety",
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 7,
-   "studies_basis": "7 caffeine-only trials of at least a week, median 410 mg a day, pooled separately from coffee trials in the 2005 meta-analysis. The 2023 review of 8 supplement trials is the newer pool and is reported inside the row.",
+   "studies": 8,
+   "studies_basis": "8 randomized trials (11 effect sizes) of caffeine supplements in the 2023 meta-analysis, the newest pool. The 2005 meta-analysis pooled caffeine on its own separately from coffee, taken for a week or more at a median 410 mg a day, and counts 7, though its unit is study strata, so that may be fewer than 7 separate trials.",
    "participants": null,
    "consistency": "high",
    "quality": "some_concerns",
-   "grade": "F",
+   "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "People buying caffeine here are buying pills, and the pill-specific pooled estimate is a systolic rise of 4.16 mmHg, above our 2 mmHg trivial line, so this counts as a small worsening. Both reviews point the same way; they differ in size because one pooled caffeine taken for weeks and the other mixed shorter supplement trials.",
-   "safety_label": null,
-   "effect_number": "Caffeine on its own, taken for a week or more at a median 410 mg a day: systolic 4.16 mmHg higher (95% CI 2.13 to 6.20) and diastolic 2.41 mmHg higher (95% CI 0.98 to 3.84). The newer pool of 8 supplement trials: systolic 1.94 mmHg (95% CI 0.52 to 3.35) and diastolic 1.66 mmHg (95% CI 0.75 to 2.57)",
-   "real_life": "About 4 points on the top number from daily caffeine pills, which is roughly what a few hundred milligrams of salt a day does. Not a crisis, but not nothing if your blood pressure is already high.",
+   "grade_reason": "Both reviews found a small rise, so it's a real effect. They disagree on the size: about 4 points in 2005 and about 2 points in 2023.",
+   "safety_label": "Raises it a little",
+   "effect_number": "Top number, two pools of caffeine on its own: 1.94 mmHg higher (95% CI 0.52 to 3.35) in the 2023 review of 8 trials, and 4.16 mmHg higher (95% CI 2.13 to 6.20) in the 2005 review at a median 410 mg a day. Bottom number: 1.66 (0.75 to 2.57) and 2.41 (0.98 to 3.84) mmHg higher.",
+   "real_life": "If your top number is usually 120, think 122 to 124. If yours is already high or you take medicine for it, check it at home and ask your doctor before taking caffeine every day.",
    "groups": [
     {
-     "group": "Coffee rather than pills",
-     "finding": "Coffee trials found only 1.22 mmHg (95% CI 0.52 to 1.92) on the top number, much less than caffeine on its own."
+     "group": "Coffee instead of pills",
+     "finding": "Coffee raised the top number by about 1 point."
     },
     {
      "group": "Energy drinks during exercise",
-     "finding": "Systolic pressure during exercise was 9.02 mmHg higher (95% CI 4.25 to 13.79)."
+     "finding": "During exercise, the top number was about 9 points higher with a caffeinated energy drink than without one."
+    },
+    {
+     "group": "Men and women",
+     "finding": "The rise was bigger in men than in women."
     },
     {
      "group": "People with high blood pressure",
-     "finding": "Not tested separately in these pooled trials, which were mostly in healthy adults, so the size of the rise in treated hypertension is unknown."
+     "finding": "Neither review summary gives a separate result for people whose blood pressure is already high, so we don't know how big their rise is."
     }
    ],
-   "dose": "Median 410 mg a day in the caffeine-only trials; the newer review found doses above 400 mg a day mattered most",
-   "duration": "A week or more of daily use; single doses raise it for a few hours",
-   "plain_english": "Caffeine pushes blood pressure up. Taken as pills for a week or more it adds about 4 mmHg to the top number, while coffee adds only about 1, and the newest pool of supplement trials sits in between at about 2. Energy drinks taken before exercise push it up far more. If you have high blood pressure, take a blood pressure medicine, or are over 400 mg a day, this is the row to raise with your doctor. If your readings are normal, a few points is unlikely to change anything.",
+   "dose": "About 410 mg a day in the 2005 review. Over 400 mg a day mattered most in the 2023 one",
+   "duration": "A week or more of daily use",
+   "plain_english": "Caffeine raises blood pressure a little. Both reviews of caffeine taken on its own found a rise, about 2 to 4 points on the top number. It's more likely to matter if yours is already high or you take over 400 mg a day (about 4 cups of coffee). Coffee raised it less, by about 1 point.",
    "sources": [
     {
      "pmid": "15834273",
@@ -1544,31 +1664,18 @@
      "journal": "Applied Physiology, Nutrition, and Metabolism",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Significant increase in systolic blood pressure (SBP) (MD, 9.02 mm Hg, 95% CI, 4.25-13.79 mm Hg, I2 = 0%, p = 0.0002) with consumption of CEDs, compared with controls, but diastolic blood pressure was similar",
+     "finding_quote": "systolic blood pressure (SBP) (MD, 9.02 mm Hg, 95% CI, 4.25-13.79 mm Hg, I2 = 0%, p = 0.0002) with consumption of CEDs, compared with controls, but diastolic blood pressure was similar",
      "funding_or_coi": "Authors from Health Canada"
     }
    ],
-   "counter_evidence": "The newest and most directly relevant pool, 8 supplement trials from 2023, found only 1.94 mmHg systolic, which by our table is trivial and would make this a D. Effects also fade somewhat with regular use, and no trial has followed hard outcomes such as heart attacks.",
-   "counter_sources": [
-    {
-     "pmid": "38057002",
-     "doi": "10.1016/j.clnesp.2023.09.923",
-     "title": "The effects of caffeine supplementation on blood pressure in adults: A systematic review and dose-response meta-analysis.",
-     "first_author": "Abbas-Hashemi",
-     "year": 2023,
-     "journal": "Clinical Nutrition ESPEN",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "The pooled of 11 effect sizes analysis of 8 studies demonstrated significant increases in SBP (WMD:1.94 mmHg; 95%CI:0.52, 3.35; p = 0.007) and DBP (WMD:1.66 mmHg; 95% CI:0.75, 2.57; p = 0.000) after caffeine supplementation.",
-     "funding_or_coi": null
-    }
-   ]
+   "counter_evidence": null,
+   "counter_sources": []
   },
   {
    "id": "heart-rate",
    "claim": "Heart Rate",
    "type": "safety",
-   "applies_to": "Healthy adults at usual doses",
+   "applies_to": null,
    "effect": "small",
    "direction": "worsens",
    "studies": 26,
@@ -1578,23 +1685,23 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Measured heart rate and heart rate variability do not change on caffeine, but self-reported palpitations are its most consistent side effect and rise steadily with dose. A real but unsettled signal is a caution, not harm.",
-   "safety_label": "Palpitations at higher doses",
+   "grade_reason": "Measured heart rate stays about the same, but a racing heart is one of the most common complaints on caffeine and gets more likely as the dose rises. That deserves care, but it isn't proof of harm.",
+   "safety_label": "Can make your heart race",
    "effect_number": "No change in heart rate during steady exercise (p = 0.99, 207 participants) and no change in heart rate variability after exercise (7 trials, moderate certainty); against that, self-reported tachycardia at more than fourfold the odds on placebo (log odds ratio 1.47), rising with dose",
-   "real_life": "Your heart rate measured on a monitor stays about the same. What changes is how often people say they can feel it.",
+   "real_life": "Your watch may show the same number while your chest feels different. If your heart pounds, flutters or skips after caffeine, take less. Get help right away if you also feel faint or have chest pain.",
    "groups": [
     {
-     "group": "6 mg per kg or less",
-     "finding": "The review found low to moderate doses carry a lower risk of side effects than doses above 6 mg per kg."
+     "group": "About 420 mg (6 mg per kg) or less",
+     "finding": "Doses in this range seem to bring fewer side effects than bigger ones."
     },
     {
      "group": "Energy drinks before exercise",
-     "finding": "Heart rate changes were modest but systolic pressure during exercise rose 9.02 mmHg."
+     "finding": "Heart rate during exercise was about 3 beats a minute higher, and the top blood pressure number was about 9 points higher."
     }
    ],
-   "dose": "Risk rises with dose above about 6 mg per kg",
+   "dose": "More likely as the dose rises, above all past about 420 mg (6 mg per kg)",
    "duration": "Hours after a dose",
-   "plain_english": "Caffeine does not really change your heart rate, and it does not change heart rate variability either. What changes is how often people feel their heartbeat: athletes on caffeine were over four times as likely to report a racing heart, and the odds climbed with the dose. The serious rhythm problems on record come from overdoses and stimulant combinations, not from a couple of cups of coffee.",
+   "plain_english": "During steady exercise, caffeine didn't change people's measured heart rate. But athletes on caffeine were much more likely to say their heart was racing, and bigger doses made it more likely. The life-threatening cases we found involved an overdose or caffeine mixed with another drug, not a couple of cups of coffee.",
    "sources": [
     {
      "pmid": "28872376",
@@ -1653,7 +1760,7 @@
      "journal": "Applied Physiology, Nutrition, and Metabolism",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Significant increase in systolic blood pressure (SBP) (MD, 9.02 mm Hg, 95% CI, 4.25-13.79 mm Hg, I2 = 0%, p = 0.0002) with consumption of CEDs, compared with controls, but diastolic blood pressure was similar",
+     "finding_quote": "systolic blood pressure (SBP) (MD, 9.02 mm Hg, 95% CI, 4.25-13.79 mm Hg, I2 = 0%, p = 0.0002) with consumption of CEDs, compared with controls, but diastolic blood pressure was similar",
      "funding_or_coi": "Authors from Health Canada"
     },
     {
@@ -1681,7 +1788,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A meta-analysis of submaximal exercise found no effect of caffeine on measured heart rate at all, so the complaint is about perception rather than a measured change. The serious cases on record are overdoses and stimulant combinations: a cardiac arrest at a blood concentration of 181 mg/L, and a ventricular fibrillation arrest in an 18 year old who had taken kratom with caffeine.",
+   "counter_evidence": "A review of 26 trials found no change in measured heart rate during steady exercise. The serious cases we found were a cardiac arrest after an overdose, and one in an 18-year-old who had taken caffeine with kratom.",
    "counter_sources": [
     {
      "pmid": "28872376",
@@ -1701,7 +1808,7 @@
    "id": "atrial-fibrillation",
    "claim": "Atrial Fibrillation",
    "type": "safety",
-   "applies_to": "Healthy adults at usual doses",
+   "applies_to": null,
    "effect": "none",
    "direction": "neutral",
    "studies": 2,
@@ -1711,23 +1818,23 @@
    "quality": "some_concerns",
    "grade": "Likely Safe",
    "grade_override": null,
-   "grade_reason": "The randomized trials found no increase in atrial arrhythmia, and in people with existing atrial fibrillation drinking coffee actually cut recurrence. Only two randomized trials have looked, so this is likely safe rather than settled.",
+   "grade_reason": "Two randomized trials found no added risk, and a review of 7 studies that followed people over time agreed. Two trials is a short list, and both used coffee, not pills.",
    "safety_label": "No extra risk found",
    "effect_number": "Premature atrial contractions rate ratio 1.09 (95% CI 0.98 to 1.20); recurrence hazard ratio 0.61 (95% CI 0.42 to 0.89) with about one cup a day",
-   "real_life": "Nothing in the trials supports the idea that coffee sets off an irregular heartbeat.",
+   "real_life": "In a trial of 200 coffee drinkers who'd been treated for it, 47% of those who kept drinking about a cup a day had it come back. Among those who quit, 64% did. If you have it, ask your doctor before you change anything.",
    "groups": [
     {
-     "group": "People with atrial fibrillation",
-     "finding": "In a 200 patient trial, drinking coffee rather than abstaining was followed by less recurrence, 47% against 64%."
+     "group": "People who already have it",
+     "finding": "47% had it come back with coffee, against 64% without."
     },
     {
-     "group": "Extra ventricular beats",
-     "finding": "The healthy adult trial did find more premature ventricular contractions on coffee days, rate ratio 1.51 (95% CI 1.18 to 1.94)."
+     "group": "A different kind of extra beat",
+     "finding": "Healthy adults had about 50% more extra beats from the lower part of the heart on coffee days (154 a day against 102). That's a separate finding, and it hasn't been studied much."
     }
    ],
-   "dose": "One cup a day in the trial; coffee drinkers in the healthy adult trial drank to their own habit",
-   "duration": "Two weeks to six months",
-   "plain_english": "The old advice to cut out coffee to protect your heart rhythm has not held up. A randomized trial in healthy adults found no increase in the atrial beats that precede atrial fibrillation, and a 2026 trial in people who already had it found fewer recurrences in the coffee group. What the healthy adult trial did find was more extra ventricular beats, which is a different and less studied signal.",
+   "dose": "About 1 cup of coffee a day in the trial of people who had it",
+   "duration": "2 weeks to 6 months",
+   "plain_english": "Atrial fibrillation is an irregular heartbeat, and people used to be told to avoid coffee because of it. The trials don't back that up. In healthy adults, coffee didn't clearly add the kind of extra beats linked to it. In people who already had it, those who kept drinking coffee had fewer repeat episodes than those who quit.",
    "sources": [
     {
      "pmid": "36947466",
@@ -1766,7 +1873,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The same coffee trial found 1.51 times as many premature ventricular contractions on coffee days, which has not been explained, and both trials studied coffee rather than caffeine pills.",
+   "counter_evidence": "The trial in healthy adults did find more extra beats from the lower part of the heart on coffee days. Both trials used coffee, not caffeine pills, so they say little about large doses.",
    "counter_sources": [
     {
      "pmid": "36947466",
@@ -1777,7 +1884,7 @@
      "journal": "New England Journal of Medicine",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "The consumption of caffeinated coffee was associated with 58 daily premature atrial contractions as compared with 53 daily events on days when caffeine was avoided (rate ratio, 1.09; 95% confidence interval [CI], 0.98 to 1.20; P = 0.10).",
+     "finding_quote": "associated with 154 and 102 daily premature ventricular contractions, respectively (rate ratio, 1.51; 95% CI, 1.18 to 1.94)",
      "funding_or_coi": null
     }
    ]
@@ -1786,7 +1893,7 @@
    "id": "insulin-sensitivity",
    "claim": "Insulin Sensitivity",
    "type": "safety",
-   "applies_to": "Healthy adults without diabetes",
+   "applies_to": null,
    "effect": "large",
    "direction": "worsens",
    "studies": 7,
@@ -1796,23 +1903,23 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "All seven trials show insulin sensitivity falling in the hours after a dose and the pooled effect is large, but they are small and short, and habitual coffee drinking points the other way, so this is a flag rather than a finding of harm.",
+   "grade_reason": "All 7 trials found the same short dip, and it was large. But they had 70 people in total and lasted hours, so nobody has shown lasting harm.",
    "safety_label": "Short dip after a dose",
    "effect_number": "Insulin sensitivity index standardized effect -2.06 (95% CI -2.67 to -1.44) in the hours after a dose",
-   "real_life": "Blood sugar handling takes a short hit after a strong coffee, measured in a handful of small trials. Whether that matters for anything is unknown.",
+   "real_life": "If you're healthy, we don't know that this short dip matters. If you track your blood sugar, don't be surprised by a higher reading after a strong coffee and a meal.",
    "groups": [
     {
      "group": "Who was tested",
-     "finding": "Six of the seven trials were in men only, six in people with a BMI of 25 or less, and the trials ran from 7 to 12 participants each."
+     "finding": "70 people without diabetes, 7 to 12 in each trial. Nearly all were men, and most were lean and young."
     },
     {
-     "group": "Long term coffee drinking",
-     "finding": "No trial followed the dip beyond a few hours, and the authors say long-term trials are needed to square it with coffee's link to lower diabetes risk."
+     "group": "Long-term coffee drinking",
+     "finding": "No trial followed the dip past a few hours. The authors say longer trials are needed to square it with coffee drinkers' lower diabetes risk."
     }
    ],
-   "dose": "Doses used in the trials were in the usual supplement range",
-   "duration": "Hours after a single dose",
-   "plain_english": "This is an odd one. Caffeine clearly makes cells less responsive to insulin for a few hours, and the effect is big in the short-term trials. Those trials are tiny though: 7 trials, 70 people in total, almost all lean young men, one of them giving caffeine by drip and three comparing coffee with decaf. Meanwhile people who drink coffee regularly have less type 2 diabetes, not more. If you have diabetes or prediabetes, ask your clinician rather than reading harm into this.",
+   "dose": "About 210 to 420 mg (3 to 6 mg per kg)",
+   "duration": "Hours after one dose",
+   "plain_english": "For a few hours after a dose, caffeine makes your body respond less well to insulin, the hormone that clears sugar from your blood. All 7 trials found this, but they were tiny. Over the long run, people who drink coffee get type 2 diabetes less often, not more. If you have diabetes or prediabetes, ask your doctor what this means for you.",
    "sources": [
     {
      "pmid": "28031026",
@@ -1851,7 +1958,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "No long-term trial has shown worse glucose control from habitual caffeine, and observational work on coffee drinking points the other way, which the review itself flags as the open question.",
+   "counter_evidence": "People who drink coffee regularly get type 2 diabetes less often. The authors say long-term trials are needed to explain the gap.",
    "counter_sources": [
     {
      "pmid": "28031026",
@@ -1862,7 +1969,7 @@
      "journal": "Nutrition Journal",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "The search yielded 7 RCTs in which caffeine intake was the single variant. Compared with placebo, caffeine intake significantly decreased the insulin sensitivity index, with a standardized mean difference of -2.06",
+     "finding_quote": "Long-term trials investigating the role of caffeine in the anti-diabetic effect of coffee are needed.",
      "funding_or_coi": null
     }
    ]
@@ -1876,28 +1983,32 @@
    "direction": "neutral",
    "studies": 20,
    "studies_basis": "20 randomized double-blind studies in the Cochrane review of caffeine added to a painkiller, where headache is one of the three main conditions studied (4262 participants in the caffeine analyses). The dose-related rise in headaches comes from a subset of the 2026 side-effect review's 38 trials that it does not number, and the withdrawal evidence is a 2026 randomized trial plus a review of 57 withdrawal experiments.",
-   "participants": 940,
+   "participants": 4262,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Caffeine causes headaches and relieves them, depending on the situation. Taking a dose raises the odds of a headache, adding it to a painkiller helps a little, and stopping after regular use brings one on.",
+   "grade_reason": "It cuts both ways. Caffeine helps painkillers a little, but higher doses and quitting suddenly both bring headaches on.",
    "safety_label": null,
    "effect_number": "Adding 100 mg or more to a painkiller helped 5% to 10% more people to good pain relief, number needed to treat about 14, across 20 studies; separately, headache odds on caffeine were higher than placebo in athlete trials (log odds ratio 0.74) and rose with dose",
-   "real_life": "If caffeine gives you headaches, the dose is the likely culprit. If you get one on a day without coffee, that is withdrawal, and it usually starts 12 to 24 hours after your last cup.",
+   "real_life": "Skip your usual coffee and the headache tends to start 12 to 24 hours after your last cup. It can last 2 to 9 days. For about 1 person in 14, adding caffeine to a painkiller turns so-so relief into good relief.",
    "groups": [
     {
-     "group": "Stopping after regular use",
-     "finding": "Headache showed up in about half of people in withdrawal experiments, starting 12 to 24 hours after the last dose and lasting 2 to 9 days."
+     "group": "Stopping after daily use",
+     "finding": "About half of people in withdrawal experiments got a headache. Even 100 mg a day, about 1 cup, was enough to cause withdrawal."
     },
     {
      "group": "With a painkiller",
-     "finding": "100 mg or more added to paracetamol or ibuprofen gave a small but real increase in good pain relief, high quality evidence."
+     "finding": "100 mg or more added to acetaminophen or ibuprofen gave 5 to 10% more people good relief. The evidence was rated strong."
+    },
+    {
+     "group": "Regular coffee drinkers",
+     "finding": "A 2026 randomized trial found that skipping caffeine likely adds to headaches."
     }
    ],
-   "dose": "Headache risk rose with dose; 100 mg or more is the useful add-on dose with a painkiller",
-   "duration": "Hours for a dose, days for withdrawal",
-   "plain_english": "Caffeine sits on both sides of this one. A dose raises the odds of a headache in trials, and higher doses raise them more. Added to a standard painkiller it gives a small genuine boost in pain relief. And if you drink it daily and then stop, a headache is the most common withdrawal symptom, turning up in about half of people. A randomized coffee trial in 2026 confirmed that the days people skipped caffeine were the days they got headaches.",
+   "dose": "100 mg or more (about 1 cup of coffee) alongside a painkiller. Headache risk rises with the dose",
+   "duration": "Hours after a dose, or days after you stop",
+   "plain_english": "Caffeine can both cause headaches and help treat them. Athletes on caffeine got more headaches than on placebo, and more as the dose rose. Adding 100 mg or more to a painkiller like ibuprofen gives a little extra relief. And if you have it every day and stop, a headache is the most common result.",
    "sources": [
     {
      "pmid": "42033594",
@@ -1948,7 +2059,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The Cochrane review notes about 25 further studies with 12,500 participants whose data it could not obtain, and that the added effect stays statistically significant but clinically less important even in the worst case.",
+   "counter_evidence": "About 25 more painkiller studies exist, but their data couldn't be obtained. If all of them had found nothing, the extra relief would still be there but smaller.",
    "counter_sources": [
     {
      "pmid": "25502052",
@@ -1978,14 +2089,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The soreness trials themselves are split: 4 of the 6 found less soreness at 24 to 48 hours and 2 found no effect or a worse response. That is a real disagreement between trials, not a weak average, so it stays mixed rather than becoming a confident no.",
+   "grade_reason": "The trials disagree, 4 to 2. A newer review that looked at how recovered people felt also found no clear benefit.",
    "safety_label": null,
    "effect_number": "Perceptual recovery g = -0.161 (95% CI -0.528 to 0.205), no clear effect; 4 of 6 soreness trials reported reductions at 24 to 48 hours",
-   "real_life": "Some people are less sore the next day. On average, across trials, it is a coin toss.",
+   "real_life": "Don't take caffeine just for soreness. If you already have it before training, you might be a little less sore the next day.",
    "groups": [],
-   "dose": "3 to 6 mg per kg in the trials",
-   "duration": "Around the session, measured 24 to 48 hours later",
-   "plain_english": "Caffeine might take the edge off next-day soreness, and it might not. Of the six trials that measured soreness, four found less of it at 24 to 48 hours and two found none or worse, and when the wider recovery literature was pooled properly the perceptual benefit vanished. Blood markers of muscle damage did not improve either.",
+   "dose": "About 210 to 420 mg (3 to 6 mg per kg), or 2 to 4 cups of coffee",
+   "duration": "Measured 1 to 2 days after the workout",
+   "plain_english": "Caffeine might take the edge off soreness the day after a hard workout, but it's not reliable. Four of six trials found less soreness a day or two later. The other two found no help or a worse result.",
    "sources": [
     {
      "pmid": "43012808",
@@ -2012,7 +2123,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The three-level meta-analysis of 7 perceptual recovery studies found no clear benefit and rated the evidence very low certainty. If that pooled result is read as the main answer, this row would be a D. We keep it mixed because the underlying soreness trials genuinely disagree.",
+   "counter_evidence": "A 2026 review pooled 7 studies of how recovered people felt and found no clear benefit. It rated that evidence very weak.",
    "counter_sources": [
     {
      "pmid": "42823978",
@@ -2042,19 +2153,19 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Performance during recovery sessions was slightly better on caffeine across 9 studies, rated moderate certainty, but the prediction interval crossed zero and significance came and went in the sensitivity analyses.",
+   "grade_reason": "9 studies found a small boost in performance, but the result was shaky and got weaker when the authors rechecked it in different ways.",
    "safety_label": null,
    "effect_number": "Functional performance during recovery g = -0.208 (95% CI -0.393 to -0.023), prediction interval -0.444 to 0.028",
-   "real_life": "A tired athlete performs a little better in the next session on caffeine, which may be the stimulant talking rather than genuine recovery.",
+   "real_life": "It can help you get through a second session. It doesn't replace the sleep you need to recover.",
    "groups": [
     {
-     "group": "Sleep after",
-     "finding": "The same analysis found clearly worse sleep on caffeine, standardized effect 0.751, which works against recovery."
+     "group": "Sleep",
+     "finding": "4 studies found worse sleep with caffeine, which works against recovery."
     }
    ],
-   "dose": "Doses in the included trials ranged across the usual 3 to 6 mg per kg",
+   "dose": "We don't have a best dose. The review couldn't tell whether dose mattered",
    "duration": "Hours to days after hard exercise",
-   "plain_english": "If you take caffeine before a session the day after a hard one, you will probably perform slightly better. Whether anything has actually recovered is another matter, and the same review found caffeine makes the sleep you need for recovery worse. Treat this as caffeine masking fatigue rather than fixing it.",
+   "plain_english": "If you train again while you're still tired, caffeine may help you perform slightly better. That may just be the stimulant covering up your fatigue. The same review found no clear change in how recovered people felt, and caffeine made their sleep worse.",
    "sources": [
     {
      "pmid": "42823978",
@@ -2069,7 +2180,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The same meta-analysis found no clear effect on perceptual or physiological recovery and clearly worse sleep, and the functional result lost significance in some sensitivity analyses.",
+   "counter_evidence": "The same review found no clear change in how recovered people felt or in body measures of recovery. It also found worse sleep.",
    "counter_sources": [
     {
      "pmid": "42823978",
@@ -2087,9 +2198,9 @@
   }
  ],
  "dosing": {
-  "typical": "3 to 6 mg per kg of body weight for performance, which is about 200 to 400 mg for a 70 kg person. For alertness, 100 to 200 mg. Doses above 6 mg per kg add side effects without adding benefit, and no time-trial study above that dose even met the inclusion criteria of the newest dose-response review.",
-  "timing": "45 to 60 minutes before exercise for capsules. Gum works within 15 minutes, so it is taken much closer to the start. For sleep, stop at least 8.8 hours before bed for coffee and at least 13.2 hours before for a pre-workout serve.",
-  "with_food": "Food is not needed. Caffeine on an empty stomach upsets some people, and abdominal discomfort was one of the more common side effects in trials.",
+  "typical": "For performance: about 210 to 420 mg for a 154 lb (70 kg) person, which is 3 to 6 mg per kg, or 2 to 4 cups of coffee. Start at the low end, since it works almost as well for endurance. For alertness: 100 to 200 mg. There's no good reason to go past 420 mg. About 630 mg (9 mg per kg) has only been tried in a handful of small time trials. Gains were the same as at 420 mg or slightly bigger, two trials in the heat found none, and side effects went up.",
+  "timing": "Take pills or coffee 45 to 60 minutes before you train. Gum works faster, so chew it within 15 minutes of starting. To protect your sleep, have your last cup of coffee about 9 hours before bed and your last pre-workout about 13 hours before.",
+  "with_food": "Either is fine as far as we know. We didn't find a trial that compared caffeine with food against caffeine on an empty stomach. Stomach trouble was a common side effect, so if caffeine bothers yours, take less or have it with food.",
   "sources": [
    {
     "pmid": "33388079",
@@ -2138,13 +2249,109 @@
     "read": "full_text",
     "finding_quote": "Fourteen studies fulfilled the inclusion criteria. The acute ingestion of caffeine capsules significantly improved muscle strength (WMD, 7.09, p < 0.00001) and muscle endurance (WMD, 1.37; p < 0.00001)",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "11079528",
+    "doi": "10.1097/00005768-200011000-00021",
+    "title": "Enhancement of 2000-m rowing performance after caffeine ingestion.",
+    "first_author": "Bruce",
+    "year": 2000,
+    "journal": "Medicine and Science in Sports and Exercise",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Both doses of caffeine had a similar ergogenic effect relative to placebo: performance time decreased by a mean of 1.2% (95% likely range 0.4-1.9%)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11099373",
+    "doi": "10.1123/ijsnem.10.4.464",
+    "title": "Improved 2000-meter rowing performance in competitive oarswomen after caffeine ingestion.",
+    "first_author": "Anderson",
+    "year": 2000,
+    "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "We concluded that caffeine produces a worthwhile enhancement of performance in a controlled laboratory setting, primarily by improving the first 500 m of a 2,000-m row.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41477315",
+    "doi": "10.3389/fnut.2025.1659220",
+    "title": "Varying doses of evening caffeine ingestion have different effects on rowing ergometer performance, sleep quality, and wakefulness scores.",
+    "first_author": "Karakulak",
+    "year": 2025,
+    "journal": "Frontiers in Nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "time-trial completion time improved by 1.03, 0.75, and 0.48% in the HDC, MDC, and LDC conditions, respectively",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41477315",
+    "doi": "10.3389/fnut.2025.1659220",
+    "title": "Varying doses of evening caffeine ingestion have different effects on rowing ergometer performance, sleep quality, and wakefulness scores.",
+    "first_author": "Karakulak",
+    "year": 2025,
+    "journal": "Frontiers in Nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "High-dose caffeine (HDC) significantly increased the incidence of increased urine output, headache, gastrointestinal problems, and insomnia compared to both placebo (p < 0.05) and low-dose caffeine",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8781869",
+    "doi": "10.1007/BF02425499",
+    "title": "Effects of caffeine ingestion on endurance racing in heat and humidity.",
+    "first_author": "Cohen",
+    "year": 1996,
+    "journal": "European Journal of Applied Physiology and Occupational Physiology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Race times were not significantly different among the races or caffeine doses, with the average times within 1.1% of each other.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19020291",
+    "doi": "10.1152/ajpregu.90812.2008",
+    "title": "No effect of nutritional adenosine receptor antagonists on exercise performance in the heat.",
+    "first_author": "Cheuvront",
+    "year": 2009,
+    "journal": "American Journal of Physiology: Regulatory, Integrative and Comparative Physiology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Supplementation did not affect total work performed (Groups P: 153.5 +/- 28.3, C: 157.3 +/- 28.9, and Q: 151.1 +/- 31.6 kJ; P > 0.05)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42033594",
+    "doi": "10.1007/s40279-026-02441-4",
+    "title": "Caffeine Use in Sport: A Systematic Review and Meta-analysis of Acute Side Effects and Implications for Athlete Health and Safety.",
+    "first_author": "Negaresh",
+    "year": 2026,
+    "journal": "Sports Medicine",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Compared with placebo, athletes who ingested caffeine self-reported significantly higher odds of headache (Log OR = 0.74, p < 0.001), abdominal discomfort (Log OR = 1.12, p < 0.001)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35239468",
+    "doi": "10.1080/17461391.2022.2049885",
+    "title": "Effects of caffeine chewing gum supplementation on exercise performance: A systematic review and meta-analysis.",
+    "first_author": "Barreto",
+    "year": 2022,
+    "journal": "European Journal of Sport Science",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Caff-gum was ergogenic when consumed within 15 min prior to initiating exercise (SMD = 0.27, 95%CI: 0.07-0.4; p = 0.01), but not when provided >15 min prior",
+    "funding_or_coi": null
    }
   ]
  },
  "forms": [
   {
    "form": "Caffeine anhydrous (capsules and powder)",
-   "what_we_know": "The form in nearly every trial on this page. Cheap, exact dosing, and the only form with dozens of randomized trials behind it. Effective at 3 to 6 mg per kg, 45 to 60 minutes before.",
+   "what_we_know": "Plain, dry caffeine. This is what most trials used, and it's the easiest way to know your dose. Take it 45 to 60 minutes before training. Choose capsules over loose powder, because a small measuring mistake with powder can be a dangerous dose.",
    "sources": [
     {
      "pmid": "38674836",
@@ -2174,7 +2381,7 @@
   },
   {
    "form": "Coffee",
-   "what_we_know": "Works as well as pills when the dose is matched. A crossover trial gave 5 mg per kg as coffee or as caffeine and both produced about 5% faster time trials, while decaf and placebo did nothing. The catch is dosing: a 250 mL cup averages about 107 mg, and real cups vary a lot.",
+   "what_we_know": "It can work as well as pills if you get the same amount of caffeine. In a trial of 8 cyclists, about 350 mg (5 mg per kg) made them roughly 5% faster, whether it came from coffee or plain caffeine. Decaf did nothing. The hard part is knowing your dose: a cup (8.5 oz) has about 107 mg on average, and yours may be stronger or weaker.",
    "sources": [
     {
      "pmid": "23573201",
@@ -2185,7 +2392,7 @@
      "journal": "PLoS One",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Performance times during the TT were significantly faster (~5.0%) for both caffeine and coffee when compared to placebo and decaf. The significantly faster performance times were similar for both caffeine and coffee.",
+     "finding_quote": "Performance times during the TT were significantly faster (~5.0%) for both caffeine and coffee when compared to placebo and decaf",
      "funding_or_coi": null
     },
     {
@@ -2199,12 +2406,24 @@
      "read": "abstract",
      "finding_quote": "Coffee (107 mg per 250 mL) should be consumed at least 8.8 h prior to bedtime and a standard serve of pre-workout supplement (217.5 mg) should be consumed at least 13.2 h prior to bedtime.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "23573201",
+     "doi": "10.1371/journal.pone.0059561",
+     "title": "The metabolic and performance effects of caffeine compared to coffee during endurance exercise.",
+     "first_author": "Hodgson",
+     "year": 2013,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The significantly faster performance times were similar for both caffeine and coffee.",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Caffeine gum",
-   "what_we_know": "Absorbed through the cheek, so it acts fast. Pooled across 14 studies the benefit was small (standardized effect 0.21) and showed up in trained people, at 3 mg per kg or more, chewed within 15 minutes of starting. Taken earlier than that it did not work.",
+   "what_we_know": "Good if you're short on time. Across 14 studies, it gave trained people a small boost when they chewed it within 15 minutes of starting. Chewed earlier than that, it didn't clearly help. Aim for about 210 mg (3 mg per kg), since smaller doses didn't clearly work.",
    "sources": [
     {
      "pmid": "35239468",
@@ -2234,7 +2453,7 @@
   },
   {
    "form": "Energy drinks",
-   "what_we_know": "They work, and they bring a bigger cardiovascular response: systolic pressure during exercise was 9.02 mmHg higher than control in pooled randomized trials. Caffeine content varies widely between products, which makes dosing by body weight hard.",
+   "what_we_know": "They can improve performance too, but they push your blood pressure up during exercise. In pooled trials, the top number was about 9 points higher than without one. Read the can for the caffeine in mg, and count it toward your 400 mg a day.",
    "sources": [
     {
      "pmid": "35358397",
@@ -2245,7 +2464,7 @@
      "journal": "Applied Physiology, Nutrition, and Metabolism",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Significant increase in systolic blood pressure (SBP) (MD, 9.02 mm Hg, 95% CI, 4.25-13.79 mm Hg, I2 = 0%, p = 0.0002) with consumption of CEDs, compared with controls, but diastolic blood pressure was similar",
+     "finding_quote": "systolic blood pressure (SBP) (MD, 9.02 mm Hg, 95% CI, 4.25-13.79 mm Hg, I2 = 0%, p = 0.0002) with consumption of CEDs, compared with controls, but diastolic blood pressure was similar",
      "funding_or_coi": "Authors from Health Canada"
     },
     {
@@ -2257,14 +2476,14 @@
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "guideline",
      "read": "abstract",
-     "finding_quote": "Alternative sources of caffeine such as caffeinated chewing gum, mouth rinses, energy gels and chews have been shown to improve performance, primarily in aerobic exercise.",
+     "finding_quote": "Energy drinks and pre-workout supplements containing caffeine have been demonstrated to enhance both anaerobic and aerobic performance.",
      "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Paraxanthine",
-   "what_we_know": "A caffeine metabolite sold as a gentler alternative. Two small crossover trials, 12 and 13 people, reported better attention and reaction time at 200 mg, including against caffeine itself after a 10 km run. Both were run with authors employed by the company that sells the ingredient, and nothing independent exists yet.",
+   "what_we_know": "This is what your body turns most caffeine into, and it's sold as a caffeine alternative. Two small trials (12 and 13 people) found 200 mg helped with attention and reaction time. People who work for the company that sells it helped run both, and we found no independent trial.",
    "sources": [
     {
      "pmid": "34836235",
@@ -2294,10 +2513,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "Up to 400 mg a day in healthy adults is not linked to adverse effects in the largest safety review, which also keeps Health Canada's comparators of 300 mg a day in pregnancy, 2.5 mg per kg a day in children and adolescents, and 10 g as the lethal dose. That review was funded through an industry body and written largely by consultants.",
-  "side_effects": "Dose dependent and common: a racing heart, insomnia, stomach discomfort, more urine, nervousness and anxiety. In pooled athlete trials every one of these got more likely as the dose rose, and doses at or below 6 mg per kg carried less risk than higher ones. Stopping after regular use brings headache, fatigue and low mood, starting 12 to 24 hours later and lasting 2 to 9 days.",
-  "interactions": "Caffeine is cleared by the liver enzyme CYP1A2, and drugs that block it can make a normal dose behave like a much larger one. The reviewed list includes fluvoxamine, mexiletine, clozapine, theophylline and the quinolone antibiotic enoxacin.",
-  "talk_to_clinician_first": "Pregnancy, any diagnosed heart rhythm problem, uncontrolled high blood pressure, anxiety or panic disorder, and anyone taking a medicine that blocks CYP1A2. Teenagers and children are a separate case with much lower limits.",
+  "upper_limit": "Up to 400 mg a day (about 4 cups of coffee) isn't linked to harm in healthy adults, according to the largest safety review. The same review uses 300 mg a day in pregnancy and about 1.1 mg per lb (2.5 mg per kg) a day for kids and teens. It lists 10 g as a deadly dose. That's 25 times the daily limit, and loose powder makes a measuring mistake easy. An industry group helped pay for the review.",
+  "side_effects": "A racing heart, trouble sleeping, stomach trouble, headaches, more trips to the bathroom, jitters and anxiety. Most get more likely as the dose goes up, above all past about 420 mg (6 mg per kg). If you have it every day and stop suddenly, expect a headache, tiredness and low mood. That starts 12 to 24 hours later and lasts 2 to 9 days.",
+  "interactions": "Some medicines slow down how your body clears caffeine, so a normal dose can hit much harder. They include fluvoxamine (for depression and OCD), mexiletine (for heart rhythm), clozapine (for schizophrenia), theophylline (for asthma) and the antibiotic enoxacin. Don't stack caffeine with other stimulants.",
+  "talk_to_clinician_first": "Ask first if you're pregnant, or if you have a heart rhythm problem, high blood pressure, diabetes, or anxiety or panic attacks. Also ask if you take any of the medicines above. Kids and teens have a much lower limit.",
   "sources": [
    {
     "pmid": "28438661",
@@ -2344,15 +2563,27 @@
     "journal": "Clinical Pharmacokinetics",
     "type": "systematic review",
     "read": "abstract",
-    "finding_quote": "A number of drugs, including certain selective serotonin reuptake inhibitors (particularly fluvoxamine), antiarrhythmics (mexiletine), antipsychotics (clozapine), bronchodilators (furafylline and theophylline) and quinolones (enoxacin), have been reported to be potent inhibitors of this isoenzyme.",
+    "finding_quote": "including certain selective serotonin reuptake inhibitors (particularly fluvoxamine), antiarrhythmics (mexiletine), antipsychotics (clozapine), psoralens, idrocilamide and phenylpropanolamine, bronchodilators (furafylline and theophylline) and quinolones (enoxacin), have been reported to be potent inhibitors of this isoenzyme",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34871964",
+    "doi": "10.1016/j.genhosppsych.2021.11.005",
+    "title": "Effects of caffeine on anxiety and panic attacks in patients with panic disorder: A systematic review and meta-analysis.",
+    "first_author": "Klevebrant",
+    "year": 2022,
+    "journal": "General Hospital Psychiatry",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "The 9 studies investigating panic attacks included 237 patients, of which 51.1% had a panic attack following caffeine, but none after placebo.",
     "funding_or_coi": null
    }
   ]
  },
  "myths": [
   {
-   "claim": "Caffeine dehydrates you, so coffee does not count towards your fluids.",
-   "reality": "Across 16 studies caffeine added about 109 mL of urine, which is half a cup, and the effect disappeared during exercise. The authors concluded that worry about fluid loss is unwarranted.",
+   "claim": "Caffeine dehydrates you, so coffee doesn't count as fluid",
+   "reality": "Not really. Across 16 studies, about 300 mg of caffeine made people pee about 4 oz more. During exercise, even that small effect went away.",
    "sources": [
     {
      "pmid": "25154702",
@@ -2369,38 +2600,62 @@
    ]
   },
   {
-   "claim": "You have to cycle off caffeine or tolerance kills the performance benefit.",
-   "reality": "In the 31-trial attention meta-analysis the size of the effect was unrelated to how much caffeine people usually drank. The performance trials keep finding benefits in habitual users. Where habitual intake does matter is bar speed in the gym, where low consumers gained more.",
+   "claim": "You have to cycle off caffeine or it stops working",
+   "reality": "Probably not. In a trial of 40 cyclists, about 420 mg helped heavy and light caffeine users about equally. In another trial of 12 cyclists, a 4-day break didn't make caffeine work any better. It isn't fully settled: in two small trials, taking it every day for 3 to 4 weeks shrank the boost or wiped it out.",
    "sources": [
     {
-     "pmid": "40335666",
-     "doi": "10.1007/s00213-025-06775-1",
-     "title": "A systematic review and meta-analysis of the acute effect of caffeine on attention.",
-     "first_author": "Klove",
-     "year": 2025,
-     "journal": "Psychopharmacology",
-     "type": "meta-analysis",
+     "pmid": "28495846",
+     "doi": "10.1152/japplphysiol.00260.2017",
+     "title": "Dispelling the myth that habitual caffeine consumption influences the performance response to acute caffeine supplementation.",
+     "first_author": "Gonçalves",
+     "year": 2017,
+     "journal": "Journal of Applied Physiology",
+     "type": "RCT",
      "read": "abstract",
-     "finding_quote": "The effect of caffeine was not related to differences in habitual caffeine consumption, task complexity, or which attention network was taxed.",
+     "finding_quote": "Performance effects of acute caffeine supplementation during an ~30-min cycling TT performance were not influenced by the level of habitual caffeine consumption.",
      "funding_or_coi": null
     },
     {
-     "pmid": "41127092",
-     "doi": "10.3389/fnut.2025.1686283",
-     "title": "Effects of acute caffeine intake on muscular power during resistance exercise: a systematic review and meta-analysis.",
-     "first_author": "Xiao",
-     "year": 2025,
-     "journal": "Frontiers in Nutrition",
-     "type": "meta-analysis",
+     "pmid": "21279864",
+     "doi": "10.1080/02640414.2010.541480",
+     "title": "Caffeine withdrawal and high-intensity endurance cycling performance.",
+     "first_author": "Irwin",
+     "year": 2011,
+     "journal": "Journal of Sports Sciences",
+     "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Twelve studies comprising 230 participants were included. Caffeine significantly improved mean velocity (SMD = 0.42) and mean power output (SMD = 0.21, 95% CI: 0.12-0.30, p < 0.05, I2 = 14%) during resistance exercises.",
+     "finding_quote": "caffeine significantly improves exercise performance irrespective of whether a 4-day withdrawal period is imposed on habitual caffeine users",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27762662",
+     "doi": "10.1080/02640414.2016.1241421",
+     "title": "Chronic ingestion of a low dose of caffeine induces tolerance to the performance benefits of caffeine.",
+     "first_author": "Beaumont",
+     "year": 2017,
+     "journal": "Journal of Sports Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This performance benefit was no longer apparent after 4 weeks of caffeine supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30673725",
+     "doi": "10.1371/journal.pone.0210275",
+     "title": "Time course of tolerance to the performance benefits of caffeine.",
+     "first_author": "Lara",
+     "year": 2019,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These results show a continued ergogenic effect with the daily ingestion of caffeine for 15-18 days; however, the changes in the magnitude of this effect suggest progressive tolerance.",
      "funding_or_coi": null
     }
    ]
   },
   {
-   "claim": "Coffee is not a real pre-workout, you need pills.",
-   "reality": "Matched at 5 mg per kg, coffee and caffeine anhydrous both produced about 5% faster time trials, with no difference between them. Decaf did nothing, which tells you it is the caffeine doing the work.",
+   "claim": "Coffee isn't a real pre-workout, you need pills",
+   "reality": "Coffee can do the job. In a trial of 8 cyclists, the same dose of caffeine from coffee or on its own made them about 5% faster, with no difference between the two. Decaf did nothing.",
    "sources": [
     {
      "pmid": "23573201",
@@ -2411,14 +2666,26 @@
      "journal": "PLoS One",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Performance times during the TT were significantly faster (~5.0%) for both caffeine and coffee when compared to placebo and decaf. The significantly faster performance times were similar for both caffeine and coffee.",
+     "finding_quote": "Performance times during the TT were significantly faster (~5.0%) for both caffeine and coffee when compared to placebo and decaf",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23573201",
+     "doi": "10.1371/journal.pone.0059561",
+     "title": "The metabolic and performance effects of caffeine compared to coffee during endurance exercise.",
+     "first_author": "Hodgson",
+     "year": 2013,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The significantly faster performance times were similar for both caffeine and coffee.",
      "funding_or_coi": null
     }
    ]
   },
   {
-   "claim": "People with an irregular heartbeat should give up coffee.",
-   "reality": "A randomized trial in people with atrial fibrillation found fewer recurrences in the group told to drink coffee, 47% against 64%. A trial in healthy adults found no increase in the atrial beats that lead to it, and a meta-analysis of 7 observational studies found no raised risk.",
+   "claim": "People with an irregular heartbeat should give up coffee",
+   "reality": "The best trial points the other way. Among people treated for atrial fibrillation, it came back in 47% of those who kept drinking coffee and 64% of those who quit. That was about 1 cup a day, not high-dose pills. Ask your doctor about your own case.",
    "sources": [
     {
      "pmid": "41206802",
@@ -2459,8 +2726,8 @@
    ]
   },
   {
-   "claim": "More caffeine means more performance.",
-   "reality": "No time-trial study above 6 mg per kg even met the inclusion criteria of the newest dose-response review, and 4 to 6 mg per kg produced the most consistent effect. Side effects, on the other hand, climb steadily with dose.",
+   "claim": "More caffeine means more performance",
+   "reality": "Only up to a point. For endurance, 210 mg or less worked almost as well as 280 to 420 mg. In three small rowing trials, about 630 mg gave the same gain as 420 mg or slightly more. Two small trials in the heat found no gain at that dose. Side effects keep climbing as the dose goes up.",
    "sources": [
     {
      "pmid": "42356375",
@@ -2497,12 +2764,84 @@
      "read": "abstract",
      "finding_quote": "Caffeine intake in athletes increases the likelihood of side effects in a dose-dependent manner, with tachycardia, insomnia, abdominal discomfort, and anxiety being the most consistent.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "11079528",
+     "doi": "10.1097/00005768-200011000-00021",
+     "title": "Enhancement of 2000-m rowing performance after caffeine ingestion.",
+     "first_author": "Bruce",
+     "year": 2000,
+     "journal": "Medicine and Science in Sports and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both doses of caffeine had a similar ergogenic effect relative to placebo: performance time decreased by a mean of 1.2% (95% likely range 0.4-1.9%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11099373",
+     "doi": "10.1123/ijsnem.10.4.464",
+     "title": "Improved 2000-meter rowing performance in competitive oarswomen after caffeine ingestion.",
+     "first_author": "Anderson",
+     "year": 2000,
+     "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We concluded that caffeine produces a worthwhile enhancement of performance in a controlled laboratory setting, primarily by improving the first 500 m of a 2,000-m row.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41477315",
+     "doi": "10.3389/fnut.2025.1659220",
+     "title": "Varying doses of evening caffeine ingestion have different effects on rowing ergometer performance, sleep quality, and wakefulness scores.",
+     "first_author": "Karakulak",
+     "year": 2025,
+     "journal": "Frontiers in Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "time-trial completion time improved by 1.03, 0.75, and 0.48% in the HDC, MDC, and LDC conditions, respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41477315",
+     "doi": "10.3389/fnut.2025.1659220",
+     "title": "Varying doses of evening caffeine ingestion have different effects on rowing ergometer performance, sleep quality, and wakefulness scores.",
+     "first_author": "Karakulak",
+     "year": 2025,
+     "journal": "Frontiers in Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "High-dose caffeine (HDC) significantly increased the incidence of increased urine output, headache, gastrointestinal problems, and insomnia compared to both placebo (p < 0.05) and low-dose caffeine",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8781869",
+     "doi": "10.1007/BF02425499",
+     "title": "Effects of caffeine ingestion on endurance racing in heat and humidity.",
+     "first_author": "Cohen",
+     "year": 1996,
+     "journal": "European Journal of Applied Physiology and Occupational Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Race times were not significantly different among the races or caffeine doses, with the average times within 1.1% of each other.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19020291",
+     "doi": "10.1152/ajpregu.90812.2008",
+     "title": "No effect of nutritional adenosine receptor antagonists on exercise performance in the heat.",
+     "first_author": "Cheuvront",
+     "year": 2009,
+     "journal": "American Journal of Physiology: Regulatory, Integrative and Comparative Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation did not affect total work performed (Groups P: 153.5 +/- 28.3, C: 157.3 +/- 28.9, and Q: 151.1 +/- 31.6 kJ; P > 0.05)",
+     "funding_or_coi": null
     }
    ]
   },
   {
-   "claim": "Caffeine burns fat, so a fat burner will do the work for you.",
-   "reality": "The metabolism part is real and small, about 100 extra calories a day. The appetite part is not: four of five randomized trials found no change in how much people ate. Eight weeks of caffeine with training changed body composition not at all.",
+   "claim": "Caffeine melts fat",
+   "reality": "It barely moves the needle. At 200 to 400 mg a day, it burns roughly 20 to 40 extra calories. Four of five trials found no clear drop in how much people ate. In an 8-week running program, adding about 200 mg a day did nothing for body fat.",
    "sources": [
     {
      "pmid": "21366839",
@@ -2525,7 +2864,7 @@
      "journal": "Journal of the Academy of Nutrition and Dietetics",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Out of the laboratory, neither total intake nor appetite was significantly different by caffeine treatment. These results suggest caffeine has weak, transient effects on energy intake",
+     "finding_quote": "Out of the laboratory, neither total intake nor appetite was significantly different by caffeine treatment.",
      "funding_or_coi": null
     },
     {
@@ -2554,36 +2893,38 @@
   }
  ],
  "unsure": [
-  "Endurance is now B, not A. Under the written rules the main pooled result is what counts: about 2.2% faster time trials and a standardized 0.28 overall, which is small rather than clearly moderate, even though 48 trials agree. The blind reviewer landed on B too before deciding A was defensible on volume alone. If the lead wants A it needs a grade_override, not a moderate effect label.",
-  "Blood Pressure moved from D to F. We now grade the caffeine-pill estimate (systolic +4.16 mmHg over a week or more at a median 410 mg a day, 7 trials) rather than the newer mixed supplement pool (+1.94 mmHg, 8 trials), because this page is about people taking caffeine on purpose. Both numbers are in the row. On the 1.94 figure it would be a D.",
+  "Endurance is B, small, as signed off: about 2.2% faster time trials and a standardized 0.28 overall.",
+  "Blood Pressure is a safety row graded Caution, by the lead's decision. The two pools of caffeine on its own disagree on size (4.16 mmHg in 2005, 1.94 in 2023), on either side of our 2 mmHg line.",
+  "Metabolic Rate: an earlier draft said a typical dose burns about 100 extra calories a day. That is the average across the review's trials. The review's own slope for caffeine alone, 0.44 kJ per mg, gives about 20 to 40 kcal at 200 to 400 mg. We kept small and B on the pooled 4.8%, but at a normal dose this could fairly be called trivial, which would make it a D. The rubric has no cut-off for this outcome.",
+  "Doses above 6 mg per kg: the five time trials at 9 mg per kg had 7 to 13 people each. One more (Acta Cir Bras 2005, 8 cyclists in the heat, no clear difference) has no DOI, so it is not cited.",
+  "Three benefit rows carry an F (Sleep Quality, Falling Asleep, Anxiety). That is what the rules give for anything that worsens an outcome by more than a trivial amount.",
+  "Scite check pending: its free call limit was reached until 2026-12-24. All cited DOIs were instead resolved through OpenAlex, which matched every one exactly and flagged no retractions.",
   "Sprint Performance stays B, now on the 2026 team-sport review: one-off sprints standardized -0.34 across 17 studies at high certainty, repeated sprints -0.34 across 18. Two older reviews found nothing for repeated sprints, so consistency is moderate. A reviewer who weights those nulls more heavily would grade C.",
-  "Four rows carry an F (Sleep Quality, Falling Asleep, Anxiety, Blood Pressure). That is what the rules give for anything that worsens an outcome by more than a trivial amount. It is honest for caffeine, but a page with four red rows and no A may read oddly next to the other supplements.",
   "Heart Rate counts 26 trials, from the submaximal exercise review whose heart rate analysis covered 207 participants. Neither that review nor the side-effect review reports how many trials contributed to each specific outcome, so no exact per-outcome count for palpitations exists in the literature we could open.",
   "Alertness and Reaction Time both count 31. The attention meta-analysis pooled one composite accuracy effect and one composite reaction time effect across the same 31 trials, so this is a per-outcome count, not a review total used twice. Sleep Quality and Falling Asleep both count 22 for the same reason: the sleep lab review pooled every measure from one set of 22 trials and gives no count per measure.",
   "Muscle Soreness stays C. The six soreness trials split 4 to 2, which is a real disagreement, but the newer pooled perceptual result is flat and very low certainty. On the pooled result alone this would be a D, which is how creatine's unclear soreness result is graded.",
   "Body Fat is D, not C. The 13-trial dose-response meta-analysis is significant but reports only a slope (28% more fat mass lost per doubling of intake) with I-squared of 94%, and the implied change is under a kilogram. Protein powder's measured -0.66 kg is graded D on this index.",
-  "We dropped the Hydration row. It said the same thing as the first myth, in the same words, from the same single meta-analysis, and the honest finding (about half a cup more urine, nothing during exercise) is advice not to worry rather than a claim anyone buys caffeine for. The myth keeps the evidence where buyers meet the idea.",
-  "We could not check DOIs through Scite: the connector reported its free call limit reached until 2026-12-24. All 60 cited DOIs were instead resolved through OpenAlex, which matched every one exactly and flagged no retractions. Scite check pending."
+  "We dropped the Hydration row. It said the same thing as the first myth, in the same words, from the same single meta-analysis, and the honest finding (about half a cup more urine, nothing during exercise) is advice not to worry rather than a claim anyone buys caffeine for. The myth keeps the evidence where buyers meet the idea."
  ],
  "search_log": [
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine endurance performance meta-analysis dose response",
+   "query": "caffeine[Title] AND endurance AND (meta-analysis[Title] OR umbrella review[Title]) ; then: Southward[Author] AND caffeine AND endurance AND meta-analysis",
    "results": "Found the 2026 48-study dose-response review, Southward's corrected 2018 review, the females-only three-level review and the graded exercise test review"
   },
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine muscle strength endurance meta-analysis capsules",
+   "query": "caffeine[Title] AND (strength OR resistance) AND meta-analysis[Title] ; then: caffeine[Title] AND \"maximal strength\" AND meta-analysis[Publication Type]",
    "results": "Found the 2024 capsule meta-analysis, the 2024 umbrella review of 9 meta-analyses, Warren 2010 and the strength-training exercise review"
   },
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine power output Wingate sprint meta-analysis",
+   "query": "caffeine[Title] AND (sprint OR Wingate OR jump OR power) AND meta-analysis[Title] ; then: caffeine[Title] AND Wingate AND meta-analysis ; then: (caffeine[Title] OR caffeinated[Title]) AND sprint[Title] AND (meta-analysis OR systematic review)",
    "results": "Found the Wingate meta-analysis, the 2025 resistance-exercise power review and the 2025 repeated-sprint review"
   },
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine attention cognition reaction time working memory meta-analysis",
+   "query": "caffeine[Title] AND (cognition OR attention OR \"reaction time\" OR alertness OR vigilance) AND (meta-analysis[Title] OR systematic review[Title]) ; then: caffeine[Title] AND (alertness OR sleepiness) AND (habitual OR withdrawal OR rested) AND placebo-controlled",
    "results": "Found the 31-trial attention review, the 24-trial athlete reaction time review and the 21-trial working memory review"
   },
   {
@@ -2593,17 +2934,17 @@
   },
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine sleep polysomnography meta-analysis timing dose",
+   "query": "caffeine[Title] AND sleep AND (meta-analysis[Title] OR systematic review[Title])",
    "results": "Found the 22-trial sleep lab meta-analysis, Gardiner's 24-study review and the dose and timing crossover trial"
   },
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine anxiety depression randomized meta-analysis",
+   "query": "(caffeine[Title] OR coffee[Title]) AND (anxiety OR panic) AND (meta-analysis[Title] OR systematic review[Title])",
    "results": "Found the 2026 15-trial RCT meta-analysis and two earlier reviews including panic disorder trials"
   },
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine blood pressure heart rate arrhythmia atrial fibrillation",
+   "query": "(caffeine[Title] OR coffee[Title]) AND \"blood pressure\" AND (meta-analysis[Title] OR systematic review[Title]) ; then: caffeine[Title] AND (\"heart rate\" OR arrhythmia OR palpitations OR \"atrial fibrillation\") AND (meta-analysis OR systematic review OR randomized) ; then: (caffeine[Title] OR coffee[Title] OR caffeinated[Title]) AND (atrial fibrillation OR ectopy OR arrhythmia) AND (randomized[Title/Abstract] OR meta-analysis[Title])",
    "results": "Found the 2023 dose-response blood pressure review, Noordzij 2005, the CRAVE and DECAF trials and the atrial fibrillation meta-analysis"
   },
   {
@@ -2623,22 +2964,22 @@
   },
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine gum coffee energy drink paraxanthine form comparison",
+   "query": "(paraxanthine OR \"caffeine gum\" OR \"caffeinated chewing gum\" OR \"energy drinks\") AND performance AND (randomized OR meta-analysis) ; then: caffeine[Title] AND (paraxanthine OR \"coffee\" ) AND (anhydrous OR capsules) AND performance AND randomized ; then: paraxanthine AND (randomized OR crossover) AND (cognitive OR exercise OR safety) ; then: coffee[Title] AND caffeine AND (anhydrous OR capsules) AND exercise performance",
    "results": "Found the gum meta-analysis, the coffee versus caffeine crossover trial, the energy drink cardiovascular review and the two paraxanthine trials"
   },
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine muscle soreness recovery exercise-induced muscle damage",
+   "query": "caffeine[Title] AND \"muscle soreness\" AND (meta-analysis OR randomized)",
    "results": "Found the 2026 three-level recovery meta-analysis and the 2026 muscle damage systematic review"
   },
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine withdrawal headache analgesic adjuvant",
+   "query": "caffeine AND headache AND (meta-analysis[Title] OR systematic review[Title] OR Cochrane) ; then: caffeine withdrawal[Title] AND headache ; then: caffeine[Title] AND analgesic adjuvant AND (Cochrane OR meta-analysis)",
    "results": "Found the Cochrane analgesic review, Juliano's withdrawal review and the 2026 randomized coffee withdrawal trial"
   },
   {
    "tool": "PubMed search_articles",
-   "query": "caffeine diuresis hydration insulin sensitivity drug interactions",
+   "query": "caffeine[Title] AND (diuresis OR hydration OR urine) AND meta-analysis ; then: caffeine[Title] AND \"insulin sensitivity\" AND (meta-analysis[Title] OR systematic review[Title]) ; then: caffeine[Title] AND (pharmacokinetic interaction OR drug interactions) AND review",
    "results": "Found the diuresis meta-analysis, the 7-trial insulin sensitivity meta-analysis and the CYP1A2 interaction review"
   },
   {
@@ -2675,6 +3016,66 @@
    "tool": "OpenAlex resolve_references",
    "query": "The 5 DOIs added while answering the review",
    "results": "5 of 5 matched exactly, 0 retracted"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(caffeine[Title] OR coffee[Title]) AND (weight OR fat OR \"energy expenditure\" OR appetite OR \"energy intake\") AND (meta-analysis[Title] OR systematic review[Title]) ; then: caffeine[Title] AND \"energy expenditure\" AND (thermogenesis OR \"metabolic rate\") AND humans ; then: caffeine[Title] AND (weeks OR chronic) AND (resistance training OR training) AND (\"fat mass\" OR \"body composition\" OR \"body fat\") AND randomized",
+   "results": "Body Fat and Metabolic Rate sources"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine[Title] AND (\"perceived exertion\" OR fatigue) AND (meta-analysis[Title] OR systematic review[Title]) ; then: caffeine[Title] AND \"perceived exertion\" AND meta-analysis[Title]",
+   "results": "Fatigue sources"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine AND \"9 mg\" AND (time trial OR time-trial) AND performance",
+   "results": "22 hits. Sign-off check on doses above 6 mg per kg: found rowing time trials at 9 mg per kg (Bruce 2000, Anderson 2000, Karakulak 2025) and a heat trial (Cheuvront 2009)"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine[Title] AND \"time trial\" AND dose AND (6 AND 9) AND cycling",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine[Title] AND \"high dose\" AND (rowing OR cycling OR running) AND time trial",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine[Title] AND (Bruce CR[Author] OR Cohen BS[Author] OR Anderson ME[Author]) AND performance",
+   "results": "4 hits, including Cohen 1996, a 21 km race in the heat at 5 and 9 mg per kg"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine AND \"mg/kg\" AND (\"9 mg\" OR \"10 mg\" OR \"13 mg\") AND (rowing OR cycling OR running OR swimming) AND (race OR \"time trial\" OR 2000-m)",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine[Title] AND (soreness[Title] OR \"delayed onset muscle soreness\"[Title] OR DOMS) AND placebo",
+   "results": "7 hits. Individual trials split, which supports the mixed Muscle Soreness row"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine[Title] AND (habitual[Title] OR habituation[Title] OR tolerance[Title] OR withdrawal[Title]) AND performance[Title]",
+   "results": "28 hits. Found the tolerance trials now in the cycling-off myth"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine[Title/Abstract] AND (\"energy expenditure\"[Title/Abstract] OR thermogenesis[Title/Abstract] OR \"metabolic rate\"[Title/Abstract]) AND placebo[Title/Abstract] AND (\"24 h\" OR \"24-h\" OR resting) AND (healthy OR volunteers) NOT exercise[Title]",
+   "results": "15 hits. No newer meta-analysis of caffeine alone found"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine[Title] AND (fasted[Title/Abstract] OR fed[Title/Abstract] OR \"pre-exercise meal\"[Title/Abstract] OR breakfast[Title/Abstract]) AND performance[Title] AND placebo[Title/Abstract]",
+   "results": "11 hits, 4 opened. None compared caffeine with food against caffeine without it"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "The 10 DOIs added at sign-off",
+   "results": "10 of 10 matched exactly, 0 retracted"
   }
  ]
 }

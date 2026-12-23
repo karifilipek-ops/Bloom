@@ -321,7 +321,7 @@
    "grade_override": null,
    "grade_reason": "When reviews pool the trials, people end up about 1 kg lighter. But 12 of the 17 trials we could check found no clear loss on their own.",
    "safety_label": null,
-   "effect_number": "1.1 kg lighter than placebo (95% CI 0.7 to 1.6) in a review of 43 trials in total. An earlier review of 37 trials: 1.2 kg (0.7 to 1.7). Trial by trial, 3 of 17 helped, 2 were split and 12 found nothing.",
+   "effect_number": "1.1 kg lighter than placebo (95% CI 0.7 to 1.6) in a review of 43 trials in total. An earlier review of 37 trials: 1.2 kg (0.7 to 1.7), which held up in the better-run trials. Trial by trial, 3 of 17 helped, 2 were split and 12 found nothing.",
    "real_life": "About 2.5 lb more than placebo over a few months, if you have weight to lose.",
    "groups": [
     {
@@ -754,7 +754,7 @@
    ],
    "dose": "About 2 g a day",
    "duration": "8 to 30 weeks",
-   "plain_english": "This is what most people buy it for, and the results don't line up. Pooled together, trials show a couple of pounds of fat lost, but waist size and body fat percentage barely move. Trials in healthy, active people found nothing. Food and training do nearly all the work here.",
+   "plain_english": "This is what most people buy it for, and the results don't line up. Pooled together, trials show a couple of pounds of fat lost, but waist size and body fat percentage barely move. The two trials in people who lift found nothing. Food and training do nearly all the work here.",
    "sources": [
     {
      "pmid": "31743774",
@@ -971,7 +971,7 @@
    "grade_reason": "3 of 4 trials found no extra calories burned. The one that did gave carnitine with 160 g of carbs a day for 12 weeks.",
    "safety_label": null,
    "effect_number": "3 of 4 trials saw no change in calories burned. In the other, 12 weeks of carnitine plus 80 g of carbs twice a day raised calorie burn during easy exercise by 6%.",
-   "real_life": "No extra calories burned at rest or on a run at normal doses.",
+   "real_life": "No extra calories burned, at rest or during easy exercise, at normal doses.",
    "groups": [
     {
      "group": "Taken alone",
@@ -987,8 +987,8 @@
     }
    ],
    "dose": "1.8 to 4 g a day",
-   "duration": "One dose to 24 weeks",
-   "plain_english": "Your muscles do need carnitine to burn fat, and that's where the \"fat burner\" label comes from. But you already make enough, and swallowing more barely reaches the muscle. A few trials shifted people toward burning more fat, but almost none saw them burn more calories.",
+   "duration": "30 days to 25 weeks",
+   "plain_english": "Your muscles do need carnitine to burn fat, and that's where the \"fat burner\" label comes from. But you already make enough, and swallowing more barely reaches the muscle. A few trials shifted people toward burning more fat, but only one small trial saw them burn more calories.",
    "sources": [
     {
      "pmid": "20414546",
@@ -1454,7 +1454,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "3 of 7 trials found nothing, 3 were split and 1 helped. The gains were in things like leg press volume, or losing less strength. None showed a bigger max lift.",
+   "grade_reason": "3 of 7 trials found nothing, 3 were split and 1 helped. The gains were in things like leg press volume, or losing less strength. None showed a bigger one-rep max.",
    "safety_label": null,
    "effect_number": "1 of 7 trials helped, 3 were split and 3 found nothing. In 23 lifters on 2 g a day for 9 weeks, leg press volume went up (p = 0.01) but bench press did not clearly beat placebo.",
    "real_life": "Don't expect more weight on the bar.",
@@ -1465,7 +1465,7 @@
     },
     {
      "group": "After a hard session",
-     "finding": "In a 73-person trial of the tartrate form, strength dropped less in the days after a brutal workout. Overall strength was no different."
+     "finding": "In a 73-person trial of the tartrate form, strength held up better in the days after a brutal workout. Looking across the whole trial, the two groups were about the same."
     },
     {
      "group": "Healthy adults 55 to 70",
@@ -1482,7 +1482,7 @@
    ],
    "dose": "1 to 2 g a day",
    "duration": "3 to 24 weeks",
-   "plain_english": "A few trials found small wins, like more leg press reps or losing less strength after a hard session. Just as many found nothing, and none showed a bigger max. If you want strength from a tub, get creatine.",
+   "plain_english": "A few trials found small wins, like more leg press reps or losing less strength after a hard session. Just as many found nothing, and none showed a bigger one-rep max. If you want strength from a tub, get creatine.",
    "sources": [
     {
      "pmid": "28115977",
@@ -2336,7 +2336,7 @@
    "groups": [
     {
      "group": "Sperm count",
-     "finding": "Not settled. Two reviews found no rise. A 2025 review of 4 placebo trials and a 2025 trial did find one."
+     "finding": "Not settled. Two reviews found no rise. A 2025 review of 4 placebo trials and a separate 2025 trial reported one."
     },
     {
      "group": "Pregnancy",
@@ -2889,7 +2889,7 @@
  "dosing": {
   "typical": "About 2 g of carnitine a day, which covers most of the soreness and weight trials. Check the label: 3 g of L-carnitine L-tartrate holds only about 2 g of carnitine. For acetyl-L-carnitine, the depression trials used 1 to 3 g a day.",
   "timing": "We found no trial testing one time of day against another. The soreness trials had people take it for 2 to 5 weeks before the hard workout. A single dose before training hasn't reliably helped.",
-  "with_food": "Taken alone, it raises the carnitine in your blood but barely changes your muscles. The trials that did raise it in muscle paired each dose with about 80 g of carbs, twice a day, for 12 to 24 weeks. That's roughly 640 extra calories a day, so we don't think it's worth it for most people.",
+  "with_food": "Taken alone, it raises the carnitine in your blood but barely changes your muscles. Most trials that did raise it in muscle paired each dose with about 80 g of carbs, twice a day, for 12 to 24 weeks. That's roughly 640 extra calories a day. One trial in older men managed it with a smaller drink, 44 g of carbs and 14 g of protein once a day, but it took 25 weeks. We don't think it's worth it for most people.",
   "sources": [
    {
     "pmid": "32359762",
@@ -2986,6 +2986,18 @@
     "read": "full_text",
     "finding_quote": "The trial achieved its two primary objectives. Both serum creatine kinase levels and Perceived Recovery Status and Soreness Scale results were significantly different between groups.",
     "funding_or_coi": "Supplement made by Lonza, which sells the Carnipure carnitine tartrate tested."
+   },
+   {
+    "pmid": "33464721",
+    "doi": "10.1111/acel.13303",
+    "title": "Increasing skeletal muscle carnitine content in older individuals increases whole-body fat oxidation during moderate-intensity exercise.",
+    "first_author": "Chee C",
+    "year": 2021,
+    "journal": "Aging cell",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Placebo ingestion had no effect on muscle carnitine content or total fat oxidation during exercise",
+    "funding_or_coi": "The carnitine tested was Carnipure, made by Lonza."
    }
   ]
  },
@@ -3380,7 +3392,7 @@
   },
   {
    "claim": "Take a scoop before the gym and feel it work",
-   "reality": "Unlikely. A scoop on its own barely changes the carnitine in your muscles, even after weeks. Getting it in there took months of big carb drinks.",
+   "reality": "Unlikely. A scoop on its own barely changes the carnitine in your muscles, even after weeks. Getting it in there took months of taking it with carb drinks.",
    "sources": [
     {
      "pmid": "7987362",

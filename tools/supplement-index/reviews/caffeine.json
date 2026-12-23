@@ -464,7 +464,7 @@
     {
       "id": "F5",
       "action": "partly",
-      "what": "Disputed in part: Rogers 2013 was already cited in the row, as counter_sources, which is where evidence against our grade belongs. The sentence now names it as a 379 person withdrawal trial so a reader can see what it is.",
+      "what": "Disputed in part: Rogers 2013 was already cited in the row, as counter_sources, which is where evidence against our grade belongs. The sentence now names it as a 369 person withdrawal trial so a reader can see what it is.",
       "evidence_pmids": [
         "23108937",
         "40335666"
@@ -507,7 +507,7 @@
     {
       "id": "F10",
       "action": "fixed",
-      "what": "Blood Pressure moves to F on the caffeine-pill estimate (4.16 mmHg systolic, 7 trials, median 410 mg a day for a week or more), with the 2023 supplement pool kept in the row and in counter_evidence, and a sentence on who should care. Muscle Soreness stays C, and the row now explains why: the six soreness trials split 4 to 2, a real disagreement, while the pooled perceptual result is flat; we say in counter_evidence that on the pooled result alone it would be a D.",
+      "what": "Blood Pressure is now a safety row graded Caution, by the lead's decision at sign-off (it was briefly F). Two pools of caffeine on its own both found a rise, 1.94 mmHg in 2023 and 4.16 in 2005, on either side of our 2 mmHg line. Muscle Soreness stays C: the six soreness trials split 4 to 2, a real disagreement, while the pooled perceptual result is flat; we say in counter_evidence that on the pooled result alone it would be a D.",
       "evidence_pmids": [
         "15834273",
         "38057002",
@@ -564,7 +564,7 @@
     {
       "id": "Blood Pressure",
       "action": "fixed",
-      "what": "Moved to F, your blind grade. The pill-specific estimate of 4.16 mmHg systolic is above our 2 mmHg trivial line and is what this page's readers are actually taking.",
+      "what": "Now a safety row graded Caution, by the lead's decision at sign-off, matching the Electrolytes page. Both reviews found a rise, about 2 to 4 points on the top number, and they disagree on the size.",
       "evidence_pmids": [
         "15834273",
         "38057002"

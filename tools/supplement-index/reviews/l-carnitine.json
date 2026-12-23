@@ -449,5 +449,226 @@
   "clarity": 8,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "43 is gone from both rows. No open review gives a count per outcome, so both are hand counts of oral trials compared with a control: Body Weight 17 (3 helped, 2 split, 12 nothing), Body Fat 9 (4 helped, 5 nothing). Samimi 2016 (positive) is left out because its journal published an expression of concern.",
+   "evidence_pmids": [
+    "31743774",
+    "32359762",
+    "26666519",
+    "36852455"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "The row now covers men without fertility problems (3 trials, no rise, D too little research). Infertile men are a separate group with the Higazy numbers and the 2025 review. Not regraded to C mixed: Higazy never compares carnitine directly with placebo, Ma 2022 had no placebo group, and neither tested healthy buyers. The myth and real_life are softened.",
+   "evidence_pmids": [
+    "41509099",
+    "35856361",
+    "40350672",
+    "12930169",
+    "16826026",
+    "15072869"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Evans 2017 recoded as split, Stefan 2021 added as split. Now 7 trials: 3 nothing, 3 split, 1 helped. Muscle Strength moves from D (none) to C (mixed).",
+   "evidence_pmids": [
+    "28115977",
+    "34684429"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Text and myth now say the two young-adult trials used plain L-carnitine and that we found no trial of the acetyl form in healthy young people. Every counted trial is labelled by form.",
+   "evidence_pmids": [
+    "14760514",
+    "28349514",
+    "18065594",
+    "17658628",
+    "36043711"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Fishy smell and seizures now rest on Johri 2022 (full text). Blood thinners now read 'two case reports suggest', and name acenocoumarol, the drug in both. The label claim and the IV volume rule are cut, because no label or anti-doping page would open.",
+   "evidence_pmids": [
+    "35366920",
+    "15340883",
+    "8429297"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "The row now rests on Askarpour 2019 (47 comparisons, at least 44 trials) and shows both the 5.5 and 6.3 point drops. D is kept for the usual dose, where that review found no effect from lower doses. The text says the low-dose figure leans on kidney and liver patients.",
+   "evidence_pmids": [
+    "31561944",
+    "31470778",
+    "37727632"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Body Weight, Body Fat, Blood Glucose, LDL, Endurance, Fatigue and Cognition now name the forms. The weight and LDL rows flag IV and dialysis trials in the pooled numbers. No hand count includes an IV trial.",
+   "evidence_pmids": [
+    "31743774",
+    "31561944",
+    "43229263"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The 7-day IV fasting trial is now in the Injections text, with why it can't show lasting fat loss.",
+   "evidence_pmids": [
+    "25424121"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Studies is 7, quality is some_concerns, and a new group says reviews and trials disagree on sperm count. C holds on low consistency.",
+   "evidence_pmids": [
+    "35128424",
+    "33906513",
+    "40350672",
+    "41509099"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Soreness override rewritten around the 0.4-point gap and the missing pooled size. The Body Weight override is gone: with 12 of 17 trials finding nothing, consistency is low and the rules give C.",
+   "evidence_pmids": [
+    "34684429",
+    "31743774"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The row now says narrowing was a side measure and plaque, the main one, didn't differ. The 13-trial heart attack review is added with its death and repeat heart attack results.",
+   "evidence_pmids": [
+    "35366920",
+    "23597877"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The CrossFit trial is counted: 4 of 12 helped, 8 found nothing. It stays mixed because the gains were in lab tests, not races. Wall 2011 stays a benefit on its abstract and a 2021 review.",
+   "evidence_pmids": [
+    "40944177",
+    "21224234",
+    "34959912"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "The count now covers only trials that measured calories: 4, of which 3 found nothing. Fat burning is its own group, and Odo 2020 is counter-evidence. Chee 2021 is added. Still D.",
+   "evidence_pmids": [
+    "32350175",
+    "33464721",
+    "23818692"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "partly",
+   "what": "Blood Pressure is dropped. Nerve Pain and Muscle Damage stay on the lead's ruling. Nerve Pain now opens by saying it is the acetyl form only, in diabetic nerve pain. Muscle Damage is now a hand count of 7.",
+   "evidence_pmids": [
+    "31201734",
+    "32154768"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Corrections noted for Askarpour 2019, Kraemer 2006 and Li 2015. Funding noted for Evans 2017 (Lonza author) and Hathcock 2006 (supplement trade group), and the safety text names the trade group.",
+   "evidence_pmids": [
+    "31561944",
+    "16826026",
+    "25751285",
+    "28115977",
+    "16901595"
+   ]
+  },
+  {
+   "id": "Muscle Soreness",
+   "action": "disputed",
+   "what": "Kept at C by override. No pooled size was found, and the only sized trial shows a 0.4-point gap, under our 0.7 line. The reviewer accepts C.",
+   "evidence_pmids": [
+    "32154768",
+    "34684429"
+   ]
+  },
+  {
+   "id": "Muscle Damage",
+   "action": "disputed",
+   "what": "Kept at C. The pooled drop shows only at 24 hours, so consistency is low. The reviewer accepts C.",
+   "evidence_pmids": [
+    "32154768",
+    "8803503"
+   ]
+  },
+  {
+   "id": "Body Weight",
+   "action": "disputed",
+   "what": "Kept at C, now by the rules instead of an override: 12 of 17 trials we could check found no clear loss, so consistency is low. The reviewer accepts C.",
+   "evidence_pmids": [
+    "31743774",
+    "10861338",
+    "17042889"
+   ]
+  },
+  {
+   "id": "Muscle Strength",
+   "action": "fixed",
+   "what": "Now C mixed. The blind D came before the reviewer read Evans 2017 in full; see F3.",
+   "evidence_pmids": [
+    "28115977",
+    "34684429"
+   ]
+  },
+  {
+   "id": "Depression Symptoms",
+   "action": "disputed",
+   "what": "Kept at C. The effect is large on average, but trials disagree widely, adults under 60 saw no clear gain and negative trials look missing. The reviewer accepts C.",
+   "evidence_pmids": [
+    "29076953",
+    "42261369"
+   ]
+  },
+  {
+   "id": "Sperm Quality",
+   "action": "disputed",
+   "what": "Kept at C on low consistency, with quality raised to some_concerns as asked. The reviewer accepts C.",
+   "evidence_pmids": [
+    "35128424",
+    "33906513",
+    "40350672"
+   ]
+  },
+  {
+   "id": "LDL Cholesterol",
+   "action": "disputed",
+   "what": "Kept at D for the usual dose. All doses pooled give 5.5 to 6.3 points, but Askarpour 2019 found no effect from lower doses or IV. If graded on the all-dose average, it would be C small (low consistency), not B.",
+   "evidence_pmids": [
+    "31561944",
+    "31470778",
+    "37727632"
+   ]
+  }
+ ]
 }
