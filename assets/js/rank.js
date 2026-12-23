@@ -652,14 +652,18 @@
     oneLine($("rk-cap"), 20); oneLine($("rk-then"), thenSize());
     var k = $("rk-stack-k"); k.style.fontSize = ""; oneLine(k, parseFloat(getComputedStyle(k).fontSize), 34);      // 34: the box's sides
   }
-  // The What If line keeps one size while the slider moves: the one its longest wording on this scale needs.
+  // The What If line keeps one size while the slider moves and on both Who tabs: the one its longest wording needs.
   var longest = {};
   function thenSize() {
-    var s = shown, room = $("rk-then").parentNode.clientWidth, key = [s.ref.id, s.score, s.unit, s.axis.lo, s.axis.hi].join(), g = T.limits(s.ref, s.unit), st = T.stepOf(s.test, s.unit);
+    var s = shown, t = s.test, room = $("rk-then").parentNode.clientWidth, refs = files[t.id].refs, key = [t.id, s.from.sex, s.from.entry.variant, s.score, s.what > s.axis.hi || s.what < s.axis.lo ? s.what : "", s.unit].join();
     if (longest.key !== key) {
       longest = { key: key, em: 0, show: 1 };       // show: the most characters the What If field needs, so the question around it stands still
-      var lo = Math.max(g[0], s.axis.lo), hi = Math.min(g[1], s.axis.hi), by = st * Math.max(1, Math.ceil((hi - lo) / st / 120));
-      for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(s.test, s.ref, s.score, T.round(v, 4), s.unit); longest.show = Math.max(longest.show, T.show(s.test, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * ((c.diff ? c.diff.length + 3 : 0) + c.to.length)); }
+      (t.crowd ? [t.crowd, ""] : [""]).forEach(function (among) {
+        var ref = among === s.among ? s.ref : T.pickGroup(t, refs, { sex: s.from.sex, variant: s.from.entry.variant, among: among });
+        var ax = ref === s.ref ? s.axis : T.axis(t, ref, s.unit, [s.score, s.what]), g = T.limits(ref, s.unit), st = T.stepOf(t, s.unit);
+        var lo = Math.max(g[0], ax.lo), hi = Math.min(g[1], ax.hi), by = st * Math.max(1, Math.ceil((hi - lo) / st / 120));
+        for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(t, ref, s.score, T.round(v, 4), s.unit); longest.show = Math.max(longest.show, T.show(t, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * ((c.diff ? c.diff.length + 3 : 0) + c.to.length)); }
+      });
     }
     return Math.max(11, Math.min(20.5, Math.floor((room - 6) / longest.em * 2) / 2));
   }
