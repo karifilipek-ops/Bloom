@@ -155,7 +155,7 @@
    ],
    "dose": "Mostly 300 to 850 mg of EGCG a day",
    "duration": "4 weeks to 12 months, often 12 weeks",
-   "plain_english": "You might lose a pound or two, and most single trials didn't show even that. The loss mainly shows up when the extract has caffeine in it. Without caffeine, trials found no clear weight loss.",
+   "plain_english": "You might lose a pound or two, and most single trials didn't show even that. The loss mainly shows up when the extract has caffeine in it. Without caffeine, trials found no clear weight loss. One older review did find about 3 lb more loss than the same caffeine alone, but that wasn't from pills alone.",
    "sources": [
     {
      "pmid": "40326418",
@@ -361,7 +361,7 @@
    ],
    "dose": "Mostly 300 to 850 mg of EGCG a day",
    "duration": "4 weeks to 12 months",
-   "plain_english": "This is what it's sold for, and it barely does it. In the longest trial, women took a strong decaf extract for a year and lost no more fat than women on a dummy pill. \"Burns more fat\" on a label usually means your body used a bit more fat as fuel for a few hours, not that you end up leaner.",
+   "plain_english": "This is what it's sold for, and it barely does it. In the longest trial, women took a strong decaf extract for a year and lost no more fat than women on a dummy pill. Adding caffeine back helped only some people, and we found no pill trial that checked it against the same caffeine alone. \"Burns more fat\" on a label usually means your body used a bit more fat as fuel for a few hours, not that you end up leaner.",
    "sources": [
     {
      "pmid": "38031409",
@@ -566,7 +566,7 @@
    ],
    "dose": "About 270 to 600 mg of EGCG a day, with or without caffeine",
    "duration": "One dose to 12 weeks",
-   "plain_english": "Any extra calorie burn is mostly the caffeine. When a review lined them up, green tea with caffeine and caffeine by itself both added about 100 calories a day. If that's what you want, coffee does the same job without the liver risk.",
+   "plain_english": "Any extra calorie burn is mostly the caffeine. When a review lined them up, green tea with caffeine and caffeine by itself both added about 100 calories a day. EGCG without caffeine adds only about 38. If you want the 100, coffee does the same job without the liver risk.",
    "sources": [
     {
      "pmid": "21366839",
@@ -740,7 +740,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The drop is real in three reviews, but it is about 1 point. Our line for a change that matters is 2.",
+   "grade_reason": "Two reviews agree the drop is real, but it is only about 1 point. Our line for a change that matters is 2.",
    "safety_label": null,
    "effect_number": "Top number: 1.17 mmHg lower (95% CI 0.16 to 2.18, 24 trials) and 1.08 lower (0.18 to 1.98, 36 trials). Bottom number: about 1 lower in both.",
    "real_life": "A reading of 130 becomes about 129.",
@@ -933,7 +933,7 @@
    "grade_override": null,
    "grade_reason": "6 of 9 trials found no gain, including 3 of the 4 that timed or measured a set effort. All were small, with 8 to 40 people.",
    "safety_label": null,
-   "effect_number": "Finishing faster: 3 of 4 trials found no gain, for example 25:38 against 26:08 minutes (p = 0.75). The fourth: distance in 40 minutes up 10.9% with decaf. Lasting longer: 1 of 3 trials found a gain, and only at room temperature. No pooled number exists.",
+   "effect_number": "Finishing faster: 3 of 4 trials found no gain, for example 25:38 against 26:08 minutes (p = 0.75). The fourth: distance in 40 minutes up 10.9% with decaf. Lasting longer: 1 of 3 trials found a gain, and only at room temperature. Other tests: top power on a bike was the same, and a shuttle run in the heat went better. No pooled number exists.",
    "real_life": "In a race-style bike test, 15 men averaged 25:38 on extract and 26:08 on placebo. That gap was small enough to be chance.",
    "groups": [
     {
@@ -943,6 +943,10 @@
     {
      "group": "Recreational exercisers",
      "finding": "One trial of 14 men found they rode about 11% farther in 40 minutes after 4 weeks of decaf extract. Nobody has repeated it."
+    },
+    {
+     "group": "Fitness scores",
+     "finding": "In 19 adults, EGCG raised VO2max (how much oxygen you can use) by about 4%, but their top power didn't change."
     },
     {
      "group": "Extract against caffeine",
@@ -1877,7 +1881,7 @@
   },
   {
    "claim": "It boosts your metabolism in a way caffeine can't",
-   "reality": "Not on average. In the main review, green tea with caffeine added about 102 calories a day and caffeine alone added about 103. One small 1999 trial did find an extra effect, and marketing has leaned on it ever since.",
+   "reality": "Not on average. In the main review, green tea with caffeine added about 102 calories a day and caffeine alone added about 103. One small 1999 trial, in 10 men, did find something extra.",
    "sources": [
     {
      "pmid": "21366839",
@@ -2001,7 +2005,7 @@
   }
  ],
  "unsure": [
-  "Scite check pending: its limit was used up. All cited DOIs were checked in OpenAlex instead.",
+  "Scite check pending: its limit was used up. All 67 cited DOIs matched in OpenAlex and none were flagged as retracted.",
   "LiverTox and the EFSA and Wiley sites were blocked. The EFSA opinion and the US Pharmacopeia review were read in full on PubMed Central. LiverTox was not opened and is not cited.",
   "Metabolic Rate: extract with caffeine averages about 102 kcal a day, which would be \"small\" by our cut-offs. We graded what the extract adds beyond its caffeine (0 to 38 kcal), so it is trivial. Caffeine's own row is a B.",
   "LDL sits right on the 5 mg/dL line: 5.3 for capsules, 4.55 for all products. A stricter reader would call it trivial (D).",
