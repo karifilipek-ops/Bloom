@@ -1150,9 +1150,9 @@
   // (one art pixel, every 520 ms), a blink every few seconds, now and then a smile, and a cheer after a check-in.
   // Off for reduced motion. Each render mounts it again and restarts its timers.
   var charT = [];
-  // members (H9 polish): the character is the panel's hero on Today and Progress, 176 px tall: Tiny's 48 x 88 art at
-  // 2 CSS px per art pixel (4 screen pixels at 2x, 6 at 3x), so every art pixel stays whole on 1x, 2x and 3x screens
-  var HERO_H = 176;
+  // members: the character is the panel's hero on Today and Progress, 88 px tall (Tony, 2026-12-23: 176 was too big):
+  // Tiny's 48 x 88 art at 1 CSS px per art pixel (2 screen pixels at 2x, 3 at 3x), so every art pixel stays whole
+  var HERO_H = 88;
   function mountChar(small) {
     charT.forEach(clearTimeout); charT = [];
     var el = root.querySelector("#hb-char"), C = window.BMCharacters;

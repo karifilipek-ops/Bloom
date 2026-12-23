@@ -1714,8 +1714,8 @@ const PM_SPY = () => {
   }
 
   console.log("22. H9 polish: Tiny is the aura card's hero, whole pixels on 1x, 2x and 3x screens; a done row is one line");
-  // his art is 48 x 88 (assets/js/characters.js): on every screen density the hero shows him 176 CSS px tall, a whole
-  // number of screen pixels per art pixel (2 at 1x, 4 at 2x, 6 at 3x), on Today and on Progress
+  // his art is 48 x 88 (assets/js/characters.js): on every screen density the hero shows him 88 CSS px tall (Tony,
+  // 2026-12-23: 176 was too big), a whole number of screen pixels per art pixel (1 at 1x, 2 at 2x, 3 at 3x)
   for (const [width, dpr] of [[360, 1], [390, 2], [360, 3], [1280, 1]]) {
     const m = await open(b, { sample: false, width, dpr }); const p = m.page; const got = [];
     for (const v of ["", "?view=progress"]) {
@@ -1723,8 +1723,8 @@ const PM_SPY = () => {
       got.push(await p.evaluate(() => { const c = document.querySelector("#hb-char canvas.bm-char"), r = c.getBoundingClientRect();
         return { h: r.height, w: r.width, k: r.height * devicePixelRatio / c.height, art: c.width + "x" + c.height }; }));
     }
-    ok(got.every((t) => t.art === "48x88" && Math.abs(t.h - 176) < 0.01 && Math.abs(t.w - 96) < 0.01 && Math.abs(t.k - 2 * dpr) < 0.01),
-      width + " px at " + dpr + "x: Tiny is 96 x 176 on Today and Progress, " + 2 * dpr + " screen pixels per art pixel " + JSON.stringify(got));
+    ok(got.every((t) => t.art === "48x88" && Math.abs(t.h - 88) < 0.01 && Math.abs(t.w - 48) < 0.01 && Math.abs(t.k - dpr) < 0.01),
+      width + " px at " + dpr + "x: Tiny is 48 x 88 on Today and Progress, " + dpr + " screen pixels per art pixel " + JSON.stringify(got));
     // check one off: its row stays one line, Undo beside the check, and the list below doesn't jump by a line of links
     const before = await p.goto(m.BASE + "/habits/").then(() => p.waitForSelector(".hb-daypanel")).then(() => sleep(300)).then(() => p.evaluate(() => document.querySelector(".hb-row").getBoundingClientRect().height));
     await tap(p, row(p, "Take creatine").locator(".hb-check")); await settle(m, 400);

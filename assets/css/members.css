@@ -777,10 +777,10 @@ body.hb-member .hb-wk::before { content: ""; position: absolute; left: -8px; rig
 body.hb-member .hb-wk:disabled { opacity: .35; cursor: default; }
 body.hb-member .hb-wk:focus-visible { outline: 3px solid #bcb2f6; outline-offset: 2px; }
 body.hb-member .hb-dayhero { display: block; margin: 0; text-align: center; }
-body.hb-member .hb-dayhero .hb-ministage { height: 186px; margin: 0; }   /* 176 px of Tiny + 8 px to his feet + 2 */
-body.hb-member .hb-game .hb-stage::after { left: calc(50% - 72px); right: calc(50% - 72px); bottom: 2px; height: 16px; }
-body.hb-member .hb-game .hb-stage .hb-ripple { left: calc(50% - 72px); right: calc(50% - 72px); bottom: 2px; height: 16px; }
-body.hb-member .hb-game .hb-beam { left: calc(50% - 104px); right: calc(50% - 104px); }
+body.hb-member .hb-dayhero .hb-ministage { height: 98px; margin: 0; }   /* 88 px of Tiny + 8 px to his feet + 2 */
+body.hb-member .hb-game .hb-stage::after { left: calc(50% - 44px); right: calc(50% - 44px); bottom: 2px; height: 12px; }
+body.hb-member .hb-game .hb-stage .hb-ripple { left: calc(50% - 44px); right: calc(50% - 44px); bottom: 2px; height: 12px; }
+body.hb-member .hb-game .hb-beam { left: calc(50% - 60px); right: calc(50% - 60px); }
 body.hb-member .hb-game .hb-char { margin-bottom: 8px; }
 body.hb-member .hb-dayhero .hb-lv { margin: 12px 0 0; font-size: 19px; line-height: 24px; letter-spacing: .1em; }
 body.hb-member .hb-game .hb-lv { transform-origin: center; }
