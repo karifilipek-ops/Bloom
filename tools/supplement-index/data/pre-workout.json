@@ -3,7 +3,7 @@
  "name": "Pre-Workout",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Most of what you feel is the caffeine. In 8 small trials against plain caffeine, 6 found no clear difference, so coffee or a caffeine pill does nearly the same job for less. If you still want one, pick a tub that lists every dose, and skip it in the evening.",
  "rows": [
   {
@@ -88,7 +88,7 @@
     },
     {
      "pmid": null,
-     "who": "Prins 2018 (J Exercise and Nutrition)",
+     "who": "Prins 2018 (Journal of Exercise and Nutrition, abstract read, no DOI)",
      "result": "split"
     },
     {
@@ -264,7 +264,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No changes in EKG-corrected QT interval were observed, and no serious adverse events were reported.",
-     "funding_or_coi": "Funded by Driven Sports, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     },
     {
      "pmid": "38321990",
@@ -506,7 +506,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "14 of 22 trials found no strength gain over placebo, 6 found it on one lift or test only, and 2 found a clear gain.",
+   "grade_reason": "14 of 22 trials found no strength gain over placebo, 6 found it on one lift or test only, and 2 found a clear gain. The one review that pooled these trials called most results inconclusive.",
    "safety_label": null,
    "effect_number": "No usable pooled number. Lowery 2013: bench +18.4% vs +9.6% over 8 weeks, leg press not different (p = .08). Schwarz 2019: squat +23.9 vs +14.2 kg over 4 weeks. Jung 2017 (80 men, 8 weeks): no overall difference.",
    "real_life": "In the biggest trial, 80 men lifted for 8 weeks. Those on a pre-workout ended up about as strong as those on placebo.",
@@ -522,12 +522,28 @@
     {
      "group": "Against the same caffeine",
      "finding": "Over 6 weeks, bench max went up about 21 lb with the mix and 19 lb with a drink that had the same caffeine. That gap could easily be chance."
+    },
+    {
+     "group": "Why plain caffeine grades higher",
+     "finding": "On our caffeine page, caffeine alone gets a B for strength, power, sprints and endurance because far more trials have tested it. That doesn't mean the other ingredients cancel it out. The likely reasons are fewer and smaller trials here, and less caffeine for body size in some of them."
     }
    ],
    "dose": "One scoop. The average top seller has about 254 mg of caffeine, and about half contain creatine, usually under 3 g",
    "duration": "One dose, or daily for up to 14 weeks",
    "plain_english": "Don't expect a bigger max from a pre-workout. Most trials found nothing extra, whether people took one scoop or used it for weeks. If you want strength, 3 to 5 g of creatine a day has a far better record, and it's cheaper to buy by itself.",
    "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1519/ssc.0000000000000537",
+     "title": "A Systematic Review and Meta-analysis of the Effect of Multi-ingredient Preworkout Supplementation on Strength, Exercise Volume, and Anaerobic Capacity in Healthy Resistance-Trained Individuals",
+     "first_author": "Bobos",
+     "year": 2020,
+     "journal": "Strength Cond J",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "most results were inconclusive, and the results showing improvements were presented in low-quality studies",
+     "funding_or_coi": null
+    },
     {
      "pmid": "28096757",
      "doi": "10.1186/s12970-016-0158-3",
@@ -562,7 +578,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "lean body mass (3.15 kg, 95% CI, 1.80 kg, 4.49 kg vs. 0.89 kg, 95% CI, - 0.14 kg, 1.93 kg)",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc.; one author has been paid by the company to speak"
+     "funding_or_coi": "Funded by the maker; one author has been paid by the company to speak"
     },
     {
      "pmid": "19656392",
@@ -574,7 +590,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+     "funding_or_coi": "University grant; product donated by the maker, which had paid the lead researcher"
     },
     {
      "pmid": "22050827",
@@ -586,7 +602,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
-     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
+     "funding_or_coi": "Funded by a research grant from the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "23153110",
@@ -598,7 +614,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Both groups increased upper and lower body 1RM strength to a similar degree.",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     },
     {
      "pmid": "30761195",
@@ -682,7 +698,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No changes in EKG-corrected QT interval were observed, and no serious adverse events were reported.",
-     "funding_or_coi": "Funded by Driven Sports, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     }
    ],
    "counter_evidence": "Spillane 2011 and Kaczka 2020 found clear gains. Shelmadine 2009, Lowery 2013 and Schwarz 2019 found gains on one lift over 4 to 8 weeks, with mixes that contain creatine.",
@@ -697,7 +713,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
-     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
+     "funding_or_coi": "Funded by a research grant from the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "33182295",
@@ -721,7 +737,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+     "funding_or_coi": "University grant; product donated by the maker, which had paid the lead researcher"
     },
     {
      "pmid": "24107586",
@@ -745,7 +761,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "lean body mass (3.15 kg, 95% CI, 1.80 kg, 4.49 kg vs. 0.89 kg, 95% CI, - 0.14 kg, 1.93 kg)",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc.; one author has been paid by the company to speak"
+     "funding_or_coi": "Funded by the maker; one author has been paid by the company to speak"
     }
    ]
   },
@@ -754,9 +770,9 @@
    "claim": "Power Output",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 26,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 27,
    "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Ormsbee 2012 is counted as no difference because its gain was inside the supplement group only.",
    "counted_trials": [
     {
@@ -782,6 +798,11 @@
     {
      "pmid": "32569125",
      "who": "Beckner 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35519437",
+     "who": "Panayi 2022",
      "result": "benefit"
     },
     {
@@ -891,19 +912,23 @@
     }
    ],
    "studies_min": true,
-   "participants": 571,
-   "consistency": "low",
+   "participants": 589,
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "5 of 26 trials found more power, 4 found it on one test only and 17 found nothing. Wins show up more on all-out bike tests and bar speed than on jumps.",
+   "grade_reason": "17 of 27 trials found no extra power, 6 found a gain and 4 found it on one test only. Pooled results don't show a clear gain either. One review saw better upper-body power but rated its evidence low quality. Another found slightly higher jumps, but not when it kept only the better-run trials.",
    "safety_label": null,
-   "effect_number": "No usable pooled number. Martinez 2016, 30-second bike test: peak 782 vs 722 W, average 569 vs 535 W; jump, throw and bench max unchanged. Bobos 2020: upper-body power improved, low quality.",
+   "effect_number": "No clear pooled gain. Sun 2026: jump +1.79 cm (95% interval 0.33 to 3.24, 3 trials, not all pre-workouts), but 0.91 cm (-2.81 to 4.57) in the better-run trials; peak power not clear. Bobos 2020: upper-body power improved, low quality, interval not seen. Single trials: Martinez 2016 peak 782 vs 722 W, average 569 vs 535 W; Panayi 2022 peak 886 vs 854 W (p = 0.01).",
    "real_life": "In 13 people, one scoop raised average power in a 30-second all-out bike test from 535 to 569 watts. Their jump didn't change.",
    "groups": [
     {
+     "group": "All-out bike tests",
+     "finding": "Many of the gains came from these. In two of the trials, peak power was 4% and 8% higher than on placebo. Other bike trials found nothing."
+    },
+    {
      "group": "Jumping",
-     "finding": "Most trials found no change in jump height."
+     "finding": "Most trials found no change in jump height. A 2026 review pooled 3 trials of mixes and got about 0.7 inches more, but the gain was no longer clear when it kept only the better-run trials."
     },
     {
      "group": "Against plain caffeine",
@@ -912,7 +937,7 @@
    ],
    "dose": "One scoop. The average top seller has about 254 mg of caffeine",
    "duration": "One dose, 20 to 45 minutes before",
-   "plain_english": "A scoop might help on an all-out bike sprint or make the bar move a bit faster. It probably won't make you jump higher. Plain caffeine gives a similar small bump, so this isn't a reason to pay for the whole mix.",
+   "plain_english": "Don't expect much more power. Most trials found no difference, and it probably won't make you jump higher. A few saw a bit more power on an all-out bike sprint. Plain caffeine has better proof here, so this isn't a reason to pay for the whole mix.",
    "sources": [
     {
      "pmid": null,
@@ -927,6 +952,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "42821324",
+     "doi": "10.1080/15502783.2026.2740221",
+     "title": "Effects of dietary supplements on lower-limb power and jump performance in physically active individuals and athletes: a systematic review and Bayesian network meta-analysis",
+     "first_author": "Sun",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The MD in CMJ for multi-ingredient supplements was 1.79 cm (95% CrI: 0.33–3.24).",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "27429596",
      "doi": "10.1186/s12970-016-0138-7",
      "title": "The effect of acute pre-workout supplementation on power and strength performance",
@@ -936,6 +973,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No improvements were observed in upper and lower body power or upper body strength.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35519437",
+     "doi": "10.70252/NVMJ5392",
+     "title": "Acute Ingestion of a Commercially Available Pre-workout Supplement Improves Anaerobic Power Output and Reduces Muscular Fatigue",
+     "first_author": "Panayi",
+     "year": 2022,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute ingestion of a pre-workout supplement significantly improves anaerobic power output and attenuates muscular fatigue during repeated sprint cycling.",
      "funding_or_coi": null
     },
     {
@@ -1023,54 +1072,78 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "17 of 26 trials found no gain in power.",
+   "counter_evidence": "Six trials found more power, including three on all-out bike tests.",
    "counter_sources": [
     {
-     "pmid": "33467333",
-     "doi": "10.3390/jfmk4020018",
-     "title": "Effects of Supplementation of a Pre-workout on Power Maintenance in Lower Body and Upper Body Tasks in Women",
-     "first_author": "Lane",
-     "year": 2019,
-     "journal": "J Funct Morphol Kinesiol",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Supplementation with a pre-workout supplement or placebo with caffeine 20 min prior to participation showed no positive benefits to performance in female participants.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "35458131",
-     "doi": "10.3390/nu14081569",
-     "title": "Acute Effect of Caffeine-Based Multi-Ingredient Supplement on Reactive Agility and Jump Height in Recreational Handball Players",
-     "first_author": "Kaczka",
+     "pmid": "35519437",
+     "doi": "10.70252/NVMJ5392",
+     "title": "Acute Ingestion of a Commercially Available Pre-workout Supplement Improves Anaerobic Power Output and Reduces Muscular Fatigue",
+     "first_author": "Panayi",
      "year": 2022,
-     "journal": "Nutrients",
+     "journal": "Int J Exerc Sci",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "None of the supplements improved countermovement jump height (p = 0.06).",
+     "finding_quote": "Acute ingestion of a pre-workout supplement significantly improves anaerobic power output and attenuates muscular fatigue during repeated sprint cycling.",
      "funding_or_coi": null
     },
     {
-     "pmid": "28096758",
-     "doi": "10.1186/s12970-016-0159-2",
-     "title": "Effects of acute ingestion of a pre-workout dietary supplement with and without p-synephrine on resting energy expenditure, cognitive function and exercise performance",
-     "first_author": "Jung",
-     "year": 2017,
-     "journal": "J Int Soc Sports Nutr",
+     "pmid": "38853269",
+     "doi": "10.1186/s13102-024-00918-1",
+     "title": "Acute effects of multi-ingredient pre-workout dietary supplement on anaerobic performance in untrained men: a randomized, crossover, single blind study",
+     "first_author": "Drwal",
+     "year": 2024,
+     "journal": "BMC Sports Sci Med Rehabil",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "limited to no effects on muscular endurance",
-     "funding_or_coi": "Funded by Nutrabolt, whose clinical science director helped with design, analysis and interpretation"
+     "finding_quote": "MIPS was found to be effective in improving peak power (p = 0.009, ES = 0.77) and mean power (p = 0.04, ES = 0.62) in the Wingate test.",
+     "funding_or_coi": null
     },
     {
-     "pmid": "20459623",
-     "doi": "10.1186/1550-2783-7-16",
-     "title": "Comparison of pre-workout nitric oxide stimulating dietary supplements on skeletal muscle oxygen saturation, blood nitrate/nitrite, lipid peroxidation, and upper body exercise performance in resistance trained men",
-     "first_author": "Bloomer",
-     "year": 2010,
-     "journal": "J Int Soc Sports Nutr",
+     "pmid": "33182295",
+     "doi": "10.3390/ijerph17218262",
+     "title": "Effects of Pre-Workout Multi-Ingredient Supplement on Anaerobic Performance: Randomized Double-Blind Crossover Study",
+     "first_author": "Kaczka",
+     "year": 2020,
+     "journal": "Int J Environ Res Public Health",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "the tested products are ineffective in terms of increasing blood flow and improving acute upper body exercise performance",
+     "finding_quote": "Mean 3-RM was significantly greater in supplemented condition (p = 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38321990",
+     "doi": "10.3389/fnut.2024.1323408",
+     "title": "A single dose multi-ingredient pre-workout supplement enhances upper body resistance exercise performance",
+     "first_author": "Beyer",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "total number of repetitions completed significantly increased (p = 0.003) during the MIPS (96.90 ± 21.31 repetitions) trial compared to PLA (89.50 ± 18.37 repetitions)",
+     "funding_or_coi": "Funded by SHIFTED LLC; one author is its Chief Scientific Officer"
+    },
+    {
+     "pmid": "24149870",
+     "doi": null,
+     "title": "Effect of a pre-workout energy supplement on acute multi-joint resistance exercise",
+     "first_author": "Gonzalez",
+     "year": 2011,
+     "journal": "J Sports Sci Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ingestion of supplement did not have any significant effect on subjective measures of fatigue, energy and focus.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32569125",
+     "doi": "10.1519/JSC.0000000000003660",
+     "title": "Effects of Multi-ingredient Preworkout Supplements on Physical Performance, Cognitive Performance, Mood State, and Hormone Concentrations in Recreationally Active Men and Women",
+     "first_author": "Beckner",
+     "year": 2022,
+     "journal": "J Strength Cond Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no effect of supplement on mood states.",
      "funding_or_coi": null
     }
    ]
@@ -1082,8 +1155,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 10,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Smith 2010 and Kendall 2014 measured fitness (VO2max) over weeks of training, not race or endurance results, so they are not counted.",
+   "studies": 11,
+   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Smith 2010 and Kendall 2014 measured fitness (VO2max) over weeks of training, not race or endurance results, so they are not counted. The abstract for Gallien 2017 does not give its size, so it is not in the participant total.",
    "counted_trials": [
     {
      "pmid": "32232597",
@@ -1134,6 +1207,11 @@
      "pmid": "37242187",
      "who": "Douligeris 2023",
      "result": "none"
+    },
+    {
+     "pmid": "28429998",
+     "who": "Gallien 2017 (caffeine-free vegan mix)",
+     "result": "none"
     }
    ],
    "participants": 193,
@@ -1141,9 +1219,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "5 of 10 trials found a benefit, 1 found it at some speeds only and 4 found none. In the 3 trials where people raced the clock, only 1 found a gain.",
+   "grade_reason": "5 of 11 trials found a benefit, 1 found it at some speeds only and 5 found none. In the 3 trials where people raced the clock, only 1 found a gain.",
    "safety_label": null,
-   "effect_number": "Time trials: +5% work in 15 minutes when taken 35 minutes before (Davenport 2020); 5 km run 23.62 vs 23.51 min (Lutsch 2019); 4 km bike no difference (Collins 2017). Time to exhaustion: 20.1 vs 17 min (Figueiredo 2020); +8.3 to 9.8% (Kackley 2020); +154 s, 95% interval -167 to 465 (Fye 2021).",
+   "effect_number": "Time trials: +5% work in 15 minutes when taken 35 minutes before (Davenport 2020); 5 km run 23.62 vs 23.51 min (Lutsch 2019); 4 km bike no difference (Collins 2017). Time to exhaustion: 20.1 vs 17 min (Figueiredo 2020); +8.3 to 9.8% (Kackley 2020); +154 s, 95% interval -167 to 465 (Fye 2021); 482 vs 496 s with a caffeine-free mix (Gallien 2017).",
    "real_life": "In a 5 km run, 20 recreational runners averaged 23 minutes 37 seconds on a pre-workout and 23 minutes 31 seconds on placebo.",
    "groups": [
     {
@@ -1152,7 +1230,7 @@
     },
     {
      "group": "Lasting longer",
-     "finding": "3 of 5 trials that timed people until they gave up found they lasted longer, and one more found it only at the faster speeds."
+     "finding": "3 of 6 trials that timed people until they gave up found they lasted longer, and one more found it only at the faster speeds. A caffeine-free vegan mix didn't help."
     }
    ],
    "dose": "About 200 mg of caffeine plus the rest of the mix in the trial that helped",
@@ -1220,6 +1298,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "28429998",
+     "doi": "10.1080/19390211.2017.1310780",
+     "title": "The Efficacy of a Pre-Workout Vegan Supplement on High-Intensity Cycling Performance in Healthy College-Aged Males",
+     "first_author": "Gallien",
+     "year": 2017,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Consumption of the vegan supplement did not significantly improve performance compared to an isocaloric and zero-calorie supplement (F = 0.12, p =.89).",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "32569125",
      "doi": "10.1519/JSC.0000000000003660",
      "title": "Effects of Multi-ingredient Preworkout Supplements on Physical Performance, Cognitive Performance, Mood State, and Hormone Concentrations in Recreationally Active Men and Women",
@@ -1256,7 +1346,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Lutsch 2019, Collins 2017 and Douligeris 2023 found no endurance gain, and the gain in Fye 2021 could be chance.",
+   "counter_evidence": "Lutsch 2019, Collins 2017, Gallien 2017 and Douligeris 2023 found no endurance gain, and the gain in Fye 2021 could be chance.",
    "counter_sources": [
     {
      "pmid": "31523345",
@@ -1280,6 +1370,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No significant differences were observed between treatments in cycling TT performance, hemodynamic assessment, fasting blood panels, or self-reported side effects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28429998",
+     "doi": "10.1080/19390211.2017.1310780",
+     "title": "The Efficacy of a Pre-Workout Vegan Supplement on High-Intensity Cycling Performance in Healthy College-Aged Males",
+     "first_author": "Gallien",
+     "year": 2017,
+     "journal": "J Diet Suppl",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Consumption of the vegan supplement did not significantly improve performance compared to an isocaloric and zero-calorie supplement (F = 0.12, p =.89).",
      "funding_or_coi": null
     },
     {
@@ -1315,12 +1417,17 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 8,
+   "studies": 9,
    "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. 30-second all-out bike tests are counted under Power Output, not here.",
    "counted_trials": [
     {
      "pmid": "26962303",
      "who": "Jagim 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35519437",
+     "who": "Panayi 2022",
      "result": "benefit"
     },
     {
@@ -1359,14 +1466,14 @@
      "result": "none"
     }
    ],
-   "participants": 169,
+   "participants": 187,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "1 of 8 trials found better sprints, 3 found a gain on some measures only and 4 found none.",
+   "grade_reason": "2 of 9 trials found better sprints, 3 found a gain on some measures only and 4 found none.",
    "safety_label": null,
-   "effect_number": "No pooled number. Goodwin 2026: 741 vs 682 W average sprint power (p = .30). Magee 2023: men better on 1 of 10 sprints, women on none. Lockwood 2025: peak power +5.4%, but a bigger drop-off across sprints.",
+   "effect_number": "No pooled number. Panayi 2022, six 6-second bike sprints: peak power 886 vs 854 W (p = 0.01), drop-off score 3.31 vs 4.39 (p = 0.01). Goodwin 2026: 741 vs 682 W average sprint power (p = .30). Magee 2023: men better on 1 of 10 sprints, women on none. Lockwood 2025: peak power +5.4%, but a bigger drop-off across sprints.",
    "real_life": "In 38 people doing ten 6-second bike sprints, men did better on one sprint out of ten and women on none.",
    "groups": [
     {
@@ -1376,7 +1483,7 @@
    ],
    "dose": "One scoop. The average top seller has about 254 mg of caffeine",
    "duration": "One dose, 20 to 60 minutes before",
-   "plain_english": "There's no good sign it makes you faster. A few small trials saw people hold their power a bit better across repeated sprints, but more saw no difference. For repeated sprints, creatine has better proof.",
+   "plain_english": "It might help a little with repeated all-out sprints, but the trials don't agree. A few small ones saw people push harder or fade less from sprint to sprint. About as many saw no difference. Creatine has better proof for repeated sprints.",
    "sources": [
     {
      "pmid": null,
@@ -1388,6 +1495,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "An acute dose of MIPS does not appear to improve repeated sprint ability nor muscle excitability in men and women.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35519437",
+     "doi": "10.70252/NVMJ5392",
+     "title": "Acute Ingestion of a Commercially Available Pre-workout Supplement Improves Anaerobic Power Output and Reduces Muscular Fatigue",
+     "first_author": "Panayi",
+     "year": 2022,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute ingestion of a pre-workout supplement significantly improves anaerobic power output and attenuates muscular fatigue during repeated sprint cycling.",
      "funding_or_coi": null
     },
     {
@@ -1451,8 +1570,20 @@
      "funding_or_coi": "Authors declare no financial interest; product obtained independently"
     }
    ],
-   "counter_evidence": "Jagim 2016 found more average power in a sprint test, and Gonzalez 2020 found people held their power better across repeated sprints.",
+   "counter_evidence": "Panayi 2022 found more power and less drop-off across six bike sprints, Jagim 2016 found more average power in a sprint test, and Gonzalez 2020 found people held their power better across repeated sprints.",
    "counter_sources": [
+    {
+     "pmid": "35519437",
+     "doi": "10.70252/NVMJ5392",
+     "title": "Acute Ingestion of a Commercially Available Pre-workout Supplement Improves Anaerobic Power Output and Reduces Muscular Fatigue",
+     "first_author": "Panayi",
+     "year": 2022,
+     "journal": "Int J Exerc Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute ingestion of a pre-workout supplement significantly improves anaerobic power output and attenuates muscular fatigue during repeated sprint cycling.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "26962303",
      "doi": "10.1186/s12970-016-0122-2",
@@ -1570,7 +1701,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "10 of 15 trials found no extra muscle over placebo. All 5 that found some used mixes with creatine, and at least 3 of those also had protein.",
+   "grade_reason": "10 of 15 trials found no extra muscle over placebo. All 5 that found some used mixes with creatine, at least 3 of those also had protein, and 4 of the 5 trials were linked to the same company.",
    "safety_label": null,
    "effect_number": "No pooled number. Lean mass gained in the five positive trials: +3.2 vs +0.9 kg (Schwarz 2019), +2.5 vs +1.0 kg (Shelmadine 2009), +2.1 vs +0.6 kg (Spillane 2011), +2.8 vs +1.3 kg (Ormsbee 2012), 7.8% vs 3.6% (Lowery 2013). Jung 2017 (n = 80), Nelson 2019, Kreipke 2021 and Puente-Fernández 2025: no difference.",
    "real_life": "In 43 middle-aged adults who lifted for 6 weeks, the pre-workout group gained 2.0 lb of lean mass. The group on plain carbs gained 1.8 lb.",
@@ -1614,7 +1745,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Both groups increased upper and lower body 1RM strength to a similar degree.",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     },
     {
      "pmid": "31744521",
@@ -1626,7 +1757,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "lean body mass (3.15 kg, 95% CI, 1.80 kg, 4.49 kg vs. 0.89 kg, 95% CI, - 0.14 kg, 1.93 kg)",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc.; one author has been paid by the company to speak"
+     "funding_or_coi": "Funded by the maker; one author has been paid by the company to speak"
     },
     {
      "pmid": "24107586",
@@ -1650,7 +1781,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+     "funding_or_coi": "University grant; product donated by the maker, which had paid the lead researcher"
     },
     {
      "pmid": "22050827",
@@ -1662,7 +1793,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
-     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
+     "funding_or_coi": "Funded by a research grant from the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "30761195",
@@ -1746,7 +1877,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No changes in EKG-corrected QT interval were observed, and no serious adverse events were reported.",
-     "funding_or_coi": "Funded by Driven Sports, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     },
     {
      "pmid": "35799580",
@@ -1761,7 +1892,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Five trials lasting 4 to 8 weeks found more lean mass than placebo, all with creatine in the mix. All five had ties to a supplement company.",
+   "counter_evidence": "Five trials lasting 4 to 8 weeks found more lean mass than placebo, all with creatine in the mix. All five had ties to a supplement company, 4 of them to the same one.",
    "counter_sources": [
     {
      "pmid": "23153110",
@@ -1773,7 +1904,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Both groups increased upper and lower body 1RM strength to a similar degree.",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     },
     {
      "pmid": "31744521",
@@ -1785,7 +1916,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "lean body mass (3.15 kg, 95% CI, 1.80 kg, 4.49 kg vs. 0.89 kg, 95% CI, - 0.14 kg, 1.93 kg)",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc.; one author has been paid by the company to speak"
+     "funding_or_coi": "Funded by the maker; one author has been paid by the company to speak"
     },
     {
      "pmid": "24107586",
@@ -1809,7 +1940,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+     "funding_or_coi": "University grant; product donated by the maker, which had paid the lead researcher"
     },
     {
      "pmid": "22050827",
@@ -1821,7 +1952,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
-     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
+     "funding_or_coi": "Funded by a research grant from the maker; the lead researcher had been a paid consultant for it"
     }
    ]
   },
@@ -1983,7 +2114,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "lean body mass (3.15 kg, 95% CI, 1.80 kg, 4.49 kg vs. 0.89 kg, 95% CI, - 0.14 kg, 1.93 kg)",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc.; one author has been paid by the company to speak"
+     "funding_or_coi": "Funded by the maker; one author has been paid by the company to speak"
     },
     {
      "pmid": "31242635",
@@ -2058,7 +2189,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
-     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
+     "funding_or_coi": "Funded by a research grant from the maker; the lead researcher had been a paid consultant for it"
     }
    ]
   },
@@ -2214,7 +2345,7 @@
      "year": 2022,
      "journal": "Cureus",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "reaction time: treatment: 286 ± 28 ms, placebo: 306 ± 46 ms, p=0.0371",
      "funding_or_coi": null
     },
@@ -2363,7 +2494,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 10,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Includes self-rated energy, focus and alertness.",
+   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Includes self-rated energy, focus and alertness. Kedia 2014 compared the mix with the same caffeine, not placebo, so it is reported but not counted.",
    "counted_trials": [
     {
      "pmid": "26962303",
@@ -2423,7 +2554,7 @@
    "grade_override": null,
    "grade_reason": "5 of 10 trials found people felt more alert or energetic, 1 found better focus only and 4 found no difference.",
    "safety_label": null,
-   "effect_number": "No pooled number. Spradley 2012: alertness 4.0 vs 3.5 out of 5. Lutsch 2020: alertness 4.0 with the blend, 3.6 with caffeine, 3.5 with placebo.",
+   "effect_number": "No pooled number. Spradley 2012: alertness 4.0 vs 3.5 out of 5. Lutsch 2020: alertness 4.0 with the blend, 3.6 with caffeine, 3.5 with placebo. Kedia 2014, 6 weeks against the same caffeine: energy higher at week 3 (p = 0.006 and 0.024) and week 6 (p = 0.008), concentration higher (p = 0.034 to 0.041).",
    "real_life": "On a 5-point scale, 12 men rated their alertness 4.0 after a pre-workout and 3.5 after placebo.",
    "groups": [
     {
@@ -2433,6 +2564,10 @@
     {
      "group": "Against plain caffeine",
      "finding": "12 men rated their alertness slightly higher on the mix than on caffeine, but the gap was small enough to be chance."
+    },
+    {
+     "group": "Over 6 weeks, against the same caffeine",
+     "finding": "The mix came out ahead here. 43 people started, and those on the mix rated their energy and concentration higher than those on caffeine alone. Focus and tiredness were no different. The maker paid for the trial. Another lab found a stimulant never studied in people in other batches of that product. The trial says its own batch was tested and clean."
     }
    ],
    "dose": "One scoop. The average top seller has about 254 mg of caffeine",
@@ -2461,6 +2596,30 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "the preworkout supplement increased energy expenditure and measures of gas exchange to the same extent as 6 mg·kg^-1^ of caffeine",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24465156",
+     "doi": "10.7150/ijms.7073",
+     "title": "Effects of a pre-workout supplement on lean mass, muscular performance, subjective workout experience and biomarkers of safety",
+     "first_author": "Kedia",
+     "year": 2014,
+     "journal": "Int J Med Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No changes in EKG-corrected QT interval were observed, and no serious adverse events were reported.",
+     "funding_or_coi": "Funded by the maker, which also donated the product"
+    },
+    {
+     "pmid": "24124092",
+     "doi": "10.1002/dta.1578",
+     "title": "A methamphetamine analog (N,α-diethyl-phenylethylamine) identified in a mainstream dietary supplement",
+     "first_author": "Cohen",
+     "year": 2014,
+     "journal": "Drug Test Anal",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "N,α-DEPEA has never been studied in humans.",
      "funding_or_coi": null
     },
     {
@@ -2641,7 +2800,7 @@
      "year": 2022,
      "journal": "Cureus",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "reaction time: treatment: 286 ± 28 ms, placebo: 306 ± 46 ms, p=0.0371",
      "funding_or_coi": null
     },
@@ -2723,162 +2882,13 @@
    ]
   },
   {
-   "id": "mood",
-   "claim": "Mood",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. ",
-   "counted_trials": [
-    {
-     "pmid": "35702476",
-     "who": "Curtis 2022",
-     "result": "split"
-    },
-    {
-     "pmid": null,
-     "who": "Conejos 2025 (conference abstract, compared with water)",
-     "result": "split"
-    },
-    {
-     "pmid": "28096758",
-     "who": "Jung 2017, single dose",
-     "result": "split"
-    },
-    {
-     "pmid": null,
-     "who": "Curtis 2022 (J Sports Neuroscience)",
-     "result": "none"
-    },
-    {
-     "pmid": "32569125",
-     "who": "Beckner 2022",
-     "result": "none"
-    },
-    {
-     "pmid": "25302053",
-     "who": "Outlaw 2014",
-     "result": "none"
-    }
-   ],
-   "participants": 124,
-   "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "3 of 6 trials found better scores on one or two parts of a mood test. The other 3 found no difference.",
-   "safety_label": null,
-   "effect_number": "No pooled number. Curtis 2022: vigor 15.2 vs 9.7 and fatigue 1.0 vs 3.3, other mood scores no different. Conejos 2025: total mood no different, tension 16.7% higher.",
-   "real_life": "In one trial of 18 veterans who already used strong pre-workouts, they felt less tired but more tense, and overall mood came out the same.",
-   "groups": [
-    {
-     "group": "Against plain caffeine",
-     "finding": "In 14 trained adults, mood was no different between the mix and a drink with the same caffeine."
-    }
-   ],
-   "dose": "One scoop. The average top seller has about 254 mg of caffeine",
-   "duration": "One dose, or 8 days in one trial",
-   "plain_english": "You may feel more pumped up, but it doesn't reliably put you in a better mood. The strong ones can also leave you tense or on edge.",
-   "sources": [
-    {
-     "pmid": "35702476",
-     "doi": "10.7759/cureus.24877",
-     "title": "The Effects of a Pre-workout Supplement on Measures of Alertness, Mood, and Lower-Extremity Power",
-     "first_author": "Curtis",
-     "year": 2022,
-     "journal": "Cureus",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "reaction time: treatment: 286 ± 28 ms, placebo: 306 ± 46 ms, p=0.0371",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "25302053",
-     "doi": "10.1186/s12970-014-0040-0",
-     "title": "Acute effects of a commercially-available pre-workout supplement on markers of training: a double-blind study",
-     "first_author": "Outlaw",
-     "year": 2014,
-     "journal": "J Int Soc Sports Nutr",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "There was no significant difference in mood states between groups or over time.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "32569125",
-     "doi": "10.1519/JSC.0000000000003660",
-     "title": "Effects of Multi-ingredient Preworkout Supplements on Physical Performance, Cognitive Performance, Mood State, and Hormone Concentrations in Recreationally Active Men and Women",
-     "first_author": "Beckner",
-     "year": 2022,
-     "journal": "J Strength Cond Res",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "There was no effect of supplement on mood states.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "28096758",
-     "doi": "10.1186/s12970-016-0159-2",
-     "title": "Effects of acute ingestion of a pre-workout dietary supplement with and without p-synephrine on resting energy expenditure, cognitive function and exercise performance",
-     "first_author": "Jung",
-     "year": 2017,
-     "journal": "J Int Soc Sports Nutr",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "limited to no effects on muscular endurance",
-     "funding_or_coi": "Funded by Nutrabolt, whose clinical science director helped with design, analysis and interpretation"
-    },
-    {
-     "pmid": null,
-     "doi": "10.46743/1540-580x/2019.1764",
-     "title": "Effects of Pre-Workout Supplements on Strength, Endurance, and Mood",
-     "first_author": "Ellerbroek",
-     "year": 2019,
-     "journal": "Internet J Allied Health Sci Pract",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Caffeine alone cannot explain effect on muscular endurance since the placebo also contained caffeine.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Outlaw 2014 and Beckner 2022 found no change in mood.",
-   "counter_sources": [
-    {
-     "pmid": "25302053",
-     "doi": "10.1186/s12970-014-0040-0",
-     "title": "Acute effects of a commercially-available pre-workout supplement on markers of training: a double-blind study",
-     "first_author": "Outlaw",
-     "year": 2014,
-     "journal": "J Int Soc Sports Nutr",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "There was no significant difference in mood states between groups or over time.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "32569125",
-     "doi": "10.1519/JSC.0000000000003660",
-     "title": "Effects of Multi-ingredient Preworkout Supplements on Physical Performance, Cognitive Performance, Mood State, and Hormone Concentrations in Recreationally Active Men and Women",
-     "first_author": "Beckner",
-     "year": 2022,
-     "journal": "J Strength Cond Res",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "There was no effect of supplement on mood states.",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
    "id": "blood-pressure",
    "claim": "Blood Pressure",
    "type": "safety",
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 18,
+   "studies": 19,
    "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. For safety, Kedia 2014 (compared with the same caffeine) and Vogel 2015 (compared with no supplement) are also counted. In Goodwin 2026 some readings were higher but not after correcting for repeat testing. Kendall's size is not in the abstract, so it is not in the participant total.",
    "counted_trials": [
     {
@@ -2904,6 +2914,11 @@
     {
      "pmid": "32148617",
      "who": "Blake 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "35702476",
+     "who": "Curtis 2022",
      "result": "none"
     },
     {
@@ -2972,19 +2987,19 @@
      "result": "none"
     }
    ],
-   "participants": 397,
+   "participants": 411,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "4 of 18 trials saw blood pressure go up, all within hours of a dose. None of the trials that ran for about a week or longer found a lasting rise.",
+   "grade_reason": "4 of 19 trials saw blood pressure go up, all within hours of a dose. None of the trials that ran for about a week or longer found a lasting rise.",
    "safety_label": "Can raise it for a few hours",
    "effect_number": "Kedia 2014: top number +3.4 to +5.4 mmHg vs -1.2 to 0 with the same caffeine. Erickson 2020: 110 mmHg after two scoops, 106 after one, 104 on placebo. Conejos 2025: +8.3 / +4.2 mmHg. Jung 2017, Nelson 2019, Kendall 2014: no change in resting pressure over 4 to 8 weeks.",
    "real_life": "In 12 women, the top number averaged 104 on placebo, 106 after one scoop and 110 after two.",
    "groups": [
     {
      "group": "For a few hours after a dose",
-     "finding": "4 of 12 trials saw a rise. Where the top number went up, it was by about 3 to 8 points."
+     "finding": "4 of 13 trials saw a rise. Where the top number went up, it was by about 3 to 8 points."
     },
     {
      "group": "After weeks of daily use",
@@ -3021,7 +3036,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No changes in EKG-corrected QT interval were observed, and no serious adverse events were reported.",
-     "funding_or_coi": "Funded by Driven Sports, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     },
     {
      "pmid": "29311763",
@@ -3108,7 +3123,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "14 of 18 trials found no change in blood pressure.",
+   "counter_evidence": "15 of 19 trials found no change in blood pressure.",
    "counter_sources": [
     {
      "pmid": "28096757",
@@ -3167,8 +3182,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 21,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. For safety, Kedia 2014 (compared with the same caffeine) and Vogel 2015 (compared with no supplement) are also counted. Case reports are not counted: a 2023 review lists 30 reports in 35 people. Kendall's size is not in the abstract, so it is not in the participant total.",
+   "studies": 22,
+   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. For safety, Kedia 2014 (compared with the same caffeine) and Vogel 2015 (compared with no supplement) are also counted. Case reports are not counted: a 2023 review lists 30 reports in 35 people, and 2 more describe strokes. Kendall's size is not in the abstract, so it is not in the participant total.",
    "counted_trials": [
     {
      "pmid": "24465156",
@@ -3183,6 +3198,11 @@
     {
      "pmid": "32148617",
      "who": "Blake 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "35702476",
+     "who": "Curtis 2022",
      "result": "none"
     },
     {
@@ -3276,12 +3296,12 @@
      "result": "none"
     }
    ],
-   "participants": 449,
+   "participants": 463,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Only 2 of 21 trials measured a faster heart rate than with the comparison drink. But a pounding or racing heart is a common complaint among users, and there are rare case reports of heart attacks and dangerous rhythms.",
+   "grade_reason": "Only 2 of 22 trials measured a faster heart rate than with the comparison drink. But a pounding or racing heart is a common complaint among users, and there are rare case reports of heart attacks and dangerous rhythms, plus 2 of bleeding strokes.",
    "safety_label": "Can make your heart race",
    "effect_number": "Kedia 2014: 5 to 6 beats a minute higher than with the same caffeine, 1 to 2 hours after a dose, because it dropped on caffeine and held steady on the blend. Survey of 872 users: 23.4% reported heart symptoms such as palpitations. 2023 review: 30 case reports covering 35 patients.",
    "real_life": "In a survey of 872 regular users, about 1 in 4 said they'd had a racing or pounding heart or something similar.",
@@ -3289,6 +3309,10 @@
     {
      "group": "Serious heart cases",
      "finding": "A 2023 review found 30 published reports covering 35 people who got sick on products with the stimulant synephrine. Chest pain, pounding heart and fainting were the usual signs. The authors couldn't rule out the caffeine or other causes."
+    },
+    {
+     "group": "Strokes",
+     "finding": "Two case reports describe bleeding strokes in healthy men, aged 24 and 25, who used pre-workouts. Two cases can't prove the powder was the cause."
     },
     {
      "group": "How to read that",
@@ -3301,7 +3325,7 @@
    ],
    "dose": "More likely with two scoops, or with other caffeine on top",
    "duration": "Hours after a dose",
-   "plain_english": "Most trials found no change in measured heart rate, but many users say their heart pounds or races. Serious heart trouble looks rare, and many of the reports involve strong stimulants or several at once. Get help right away for chest pain, fainting or a heartbeat that won't settle.",
+   "plain_english": "Most trials found no change in measured heart rate, but many users say their heart pounds or races. Serious heart trouble looks rare, and many of the reports involve strong stimulants or several at once. Get help right away for chest pain, fainting, a heartbeat that won't settle, a sudden severe headache, weakness on one side or trouble speaking.",
    "sources": [
     {
      "pmid": "31014016",
@@ -3325,7 +3349,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No changes in EKG-corrected QT interval were observed, and no serious adverse events were reported.",
-     "funding_or_coi": "Funded by Driven Sports, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     },
     {
      "pmid": "32992830",
@@ -3349,6 +3373,30 @@
      "type": "systematic review",
      "read": "abstract",
      "finding_quote": "we cannot exclude a role of possible confounding factors such as caffeine",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32467394",
+     "doi": "10.1097/JSM.0000000000000842",
+     "title": "Preworkout Supplement Induced Hemorrhagic Stroke: A Case Report",
+     "first_author": "Amatto",
+     "year": 2021,
+     "journal": "Clin J Sport Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This case report outlines an incident involving a previously healthy 24-year-old man with no apparent risk factors apart from consumption of preworkout supplementation who developed a hemorrhagic stroke.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28885973",
+     "doi": "10.7205/MILMED-D-17-00013",
+     "title": "Hemorrhagic Stroke in a Young Healthy Male Following Use of Pre-Workout Supplement Animal Rage XL",
+     "first_author": "Harris",
+     "year": 2017,
+     "journal": "Mil Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Hemorrhagic stroke occurring in a healthy 25-year-old male with no risk factors is exceedingly rare.",
      "funding_or_coi": null
     },
     {
@@ -3412,7 +3460,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "19 of 21 trials found no change in measured heart rate. Two trials that also recorded the heart's electrical signal found no problem.",
+   "counter_evidence": "20 of 22 trials found no change in measured heart rate. Two trials that also recorded the heart's electrical signal found no problem.",
    "counter_sources": [
     {
      "pmid": "28096758",
@@ -3436,7 +3484,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No changes in EKG-corrected QT interval were observed, and no serious adverse events were reported.",
-     "funding_or_coi": "Funded by Driven Sports, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     },
     {
      "pmid": "34071868",
@@ -3448,6 +3496,131 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "There were no differences in HR or RPE between trials.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 2,
+   "studies_basis": "The 2 trials of a full mix that gave a result for tension or anxiety, counted by hand. Trials that only reported mood overall (Outlaw 2014, Beckner 2022) are not counted. The 200 mg line comes from a 2026 review of caffeine and anxiety.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Conejos 2025 (conference abstract, compared with water)",
+     "result": "worse"
+    },
+    {
+     "pmid": "35702476",
+     "who": "Curtis 2022",
+     "result": "none"
+    }
+   ],
+   "participants": 32,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Only 2 small trials of a full pre-workout measured tension. One found more of it and one found no clear change. The rest of the proof comes from caffeine, where doses over 200 mg raised anxiety and smaller doses didn't. That evidence was rated very weak.",
+   "safety_label": "More anxiety over 200 mg",
+   "effect_number": "Conejos 2025: tension 16.7% higher than with water. Curtis 2022: tension score 8.6 vs 5.9 on placebo (p = 0.13). From caffeine trials: standardized effect 0.97 (95% CI 0.55 to 1.39) above 200 mg, -0.05 at or below 200 mg.",
+   "real_life": "The average top seller has 254 mg of caffeine in a scoop, so one scoop already takes you past 200 mg.",
+   "groups": [
+    {
+     "group": "If you get panic attacks",
+     "finding": "Be careful. In 9 studies, about half of 237 people with panic disorder had a panic attack after 400 to 750 mg of caffeine, and none did after placebo."
+    },
+    {
+     "group": "People used to strong pre-workouts",
+     "finding": "18 veterans who already used them felt less tired but more tense after a dose than after water. Overall mood came out the same."
+    },
+    {
+     "group": "Against the same caffeine",
+     "finding": "Over 6 weeks, 2 of 22 people on a pre-workout said they felt slightly jittery. On plain caffeine, 1 of 21 felt nervous."
+    }
+   ],
+   "dose": "Mostly over 200 mg of caffeine at once",
+   "duration": "Hours after a dose",
+   "plain_english": "A strong scoop can leave you tense or jittery. Most of the proof comes from caffeine: doses over 200 mg (about 2 cups of coffee) raised anxiety a lot, and smaller doses didn't. Only two small trials checked this with a full pre-workout, and one of them found more tension. If it makes you jittery, try half a scoop.",
+   "sources": [
+    {
+     "pmid": "43022033",
+     "doi": "10.3389/fnut.2026.1950050",
+     "title": "Effects of caffeine intake on depressive and anxiety symptoms: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Zhang",
+     "year": 2026,
+     "journal": "Frontiers in Nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Anxiety scores were higher on average after caffeine exposure [SMD = 0.51, 95% CI: (0.12, 0.89); I 2 = 90.30%], although the 95% PI crossed the null (-0.95, 1.96).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34871964",
+     "doi": "10.1016/j.genhosppsych.2021.11.005",
+     "title": "Effects of caffeine on anxiety and panic attacks in patients with panic disorder: A systematic review and meta-analysis.",
+     "first_author": "Klevebrant",
+     "year": 2022,
+     "journal": "General Hospital Psychiatry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The 9 studies investigating panic attacks included 237 patients, of which 51.1% had a panic attack following caffeine, but none after placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35702476",
+     "doi": "10.7759/cureus.24877",
+     "title": "The Effects of a Pre-workout Supplement on Measures of Alertness, Mood, and Lower-Extremity Power",
+     "first_author": "Curtis",
+     "year": 2022,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "reaction time: treatment: 286 ± 28 ms, placebo: 306 ± 46 ms, p=0.0371",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24465156",
+     "doi": "10.7150/ijms.7073",
+     "title": "Effects of a pre-workout supplement on lean mass, muscular performance, subjective workout experience and biomarkers of safety",
+     "first_author": "Kedia",
+     "year": 2014,
+     "journal": "Int J Med Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No changes in EKG-corrected QT interval were observed, and no serious adverse events were reported.",
+     "funding_or_coi": "Funded by the maker, which also donated the product"
+    },
+    {
+     "pmid": "30678328",
+     "doi": "10.3390/nu11020254",
+     "title": "Common Ingredient Profiles of Multi-Ingredient Pre-Workout Supplements",
+     "first_author": "Jagim",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Nearly half (44.3%) of all ingredients were included as part of a proprietary blend with undisclosed amounts of each ingredient.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Curtis 2022 found no clear change in tension in 14 people.",
+   "counter_sources": [
+    {
+     "pmid": "35702476",
+     "doi": "10.7759/cureus.24877",
+     "title": "The Effects of a Pre-workout Supplement on Measures of Alertness, Mood, and Lower-Extremity Power",
+     "first_author": "Curtis",
+     "year": 2022,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "reaction time: treatment: 286 ± 28 ms, placebo: 306 ± 46 ms, p=0.0371",
      "funding_or_coi": null
     }
    ]
@@ -3478,7 +3651,7 @@
    ],
    "dose": "About 220 mg of caffeine or more, which most scoops have",
    "duration": "Lasts up to about 13 hours",
-   "plain_english": "An evening scoop can cost you sleep. Researchers worked out that a typical serving, about 220 mg of caffeine, needs about 13 hours to stop cutting into your night. Many scoops have more than that.",
+   "plain_english": "An evening scoop can cost you sleep. The proof comes from caffeine, because we found no trial that measured sleep after a full pre-workout. Researchers worked out that a typical serving, about 220 mg of caffeine, needs about 13 hours to stop cutting into your night. Many scoops have more than that.",
    "sources": [
     {
      "pmid": "36870101",
@@ -3517,7 +3690,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No changes in EKG-corrected QT interval were observed, and no serious adverse events were reported.",
-     "funding_or_coi": "Funded by Driven Sports, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     }
    ]
   },
@@ -3663,7 +3836,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+     "funding_or_coi": "University grant; product donated by the maker, which had paid the lead researcher"
     },
     {
      "pmid": "22050827",
@@ -3675,7 +3848,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
-     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
+     "funding_or_coi": "Funded by a research grant from the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "31744521",
@@ -3687,7 +3860,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "lean body mass (3.15 kg, 95% CI, 1.80 kg, 4.49 kg vs. 0.89 kg, 95% CI, - 0.14 kg, 1.93 kg)",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc.; one author has been paid by the company to speak"
+     "funding_or_coi": "Funded by the maker; one author has been paid by the company to speak"
     },
     {
      "pmid": "28763003",
@@ -3873,7 +4046,7 @@
  "forms": [
   {
    "form": "Powder with every dose listed",
-   "what_we_know": "The one to buy, if you buy one. Compare the label with doses that have worked: 200 to 400 mg of caffeine, about 8 g of citrulline malate, 3 to 5 g of creatine a day, 4 to 6 g of beta-alanine a day and 2.5 g of betaine a day. In 100 top sellers, the averages were 254 mg, 4 g, 2.1 g, 2 g and 1.9 g. Our pages on each one cover whether it's worth taking.",
+   "what_we_know": "The one to buy, if you buy one. Compare the label with doses that have worked: 200 to 400 mg of caffeine, about 8 g of citrulline malate (or about 5 g of plain L-citrulline), 3 to 5 g of creatine a day, 4 to 6 g of beta-alanine a day and 2.5 g of betaine a day. In 100 top sellers, the averages were 254 mg of caffeine, 4 g of citrulline, 2.1 g of creatine, 2 g of beta-alanine and 1.9 g of betaine. Our pages on each one cover whether it's worth taking.",
    "sources": [
     {
      "pmid": "30678328",
@@ -4012,9 +4185,9 @@
  ],
  "safety": {
   "upper_limit": "There's no official limit for pre-workout itself, so count the caffeine: up to 400 mg a day from everything you drink and take. An average scoop has 254 mg, so a cup and a half of coffee on top gets you there. In a survey of 872 users, 14% took two or more scoops at a time and about a third combined it with other caffeine.",
-  "side_effects": "54% of 872 regular users said they'd had side effects. The most common were skin reactions such as tingling (34%), nausea (26%) and heart symptoms such as a racing heart (23%). The tingles come from beta-alanine and there's no evidence they're harmful. Jitters, feeling tense and poor sleep come with the caffeine. Hives, swelling or trouble breathing isn't the tingles: get help.",
+  "side_effects": "54% of 872 regular users said they'd had side effects. The most common were skin reactions such as tingling (34%), nausea (26%) and heart symptoms such as a racing heart (23%). The tingles come from beta-alanine and there's no evidence they're harmful. Jitters, feeling tense and poor sleep come with the caffeine. Hives, swelling or trouble breathing isn't the tingles: get help. Two case reports describe bleeding strokes in healthy men in their 20s who used pre-workouts. That can't prove the cause, but get help right away for a sudden severe headache, weakness on one side, trouble speaking, chest pain, fainting or a heartbeat that won't settle.",
   "interactions": "Don't stack it with energy drinks, fat burners or other stimulants. Some medicines slow how your body clears caffeine, including fluvoxamine, mexiletine, clozapine, theophylline and enoxacin. Be careful with blood pressure, heart and ADHD medicine too. Tested athletes: of 192 doping cases in Norway from 2003 to 2020, 27 were backed up as coming from a supplement, and 20 of the high-risk products were pre-workouts. Only use a batch certified for sport.",
-  "talk_to_clinician_first": "Skip it, or ask first, if you have a heart problem, high blood pressure, liver or kidney disease, anxiety or panic attacks, or if you take medicine every day. In pregnancy the caffeine limit is 300 mg a day, and the rest of the mix hasn't been shown to be safe, so leave it out. Kids and teens shouldn't use it: their caffeine limit is about 1.1 mg per lb (2.5 mg per kg) a day, so one scoop can go over it.",
+  "talk_to_clinician_first": "Skip it, or ask first, if you have a heart problem, high blood pressure, liver or kidney disease, anxiety or panic attacks, if you're breastfeeding, or if you take medicine every day. If you're pregnant, leave it out. US obstetricians advise staying under 200 mg of caffeine a day (one large review used 300 mg), and the rest of the mix hasn't been shown to be safe. Kids and teens shouldn't use it. An average scoop is over the daily limit for almost any teen: a 130 lb teen's limit is about 150 mg of caffeine.",
   "sources": [
    {
     "pmid": "28438661",
@@ -4027,6 +4200,18 @@
     "read": "abstract",
     "finding_quote": "400 mg/day for adults [10 g for lethality], 300 mg/day for pregnant women, and 2.5 mg/kg/day for children and adolescents",
     "funding_or_coi": "Supported by the Institute for the Advancement of Food and Nutrition Sciences; several authors work for a consulting firm"
+   },
+   {
+    "pmid": "20664420",
+    "doi": "10.1097/AOG.0b013e3181eeb2a1",
+    "title": "ACOG CommitteeOpinion No. 462: Moderate caffeine consumption during pregnancy",
+    "first_author": "ACOG",
+    "year": 2010,
+    "journal": "Obstet Gynecol",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Moderate caffeine consumption (less than 200 mg per day) does not appear to be a major contributing factor in miscarriage or preterm birth.",
+    "funding_or_coi": null
    },
    {
     "pmid": "31014016",
@@ -4075,13 +4260,37 @@
     "read": "abstract",
     "finding_quote": "High risk products were predominantly multi-ingredient pre-workout supplements (n = 20) and fat-burning products (n = 4).",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "32467394",
+    "doi": "10.1097/JSM.0000000000000842",
+    "title": "Preworkout Supplement Induced Hemorrhagic Stroke: A Case Report",
+    "first_author": "Amatto",
+    "year": 2021,
+    "journal": "Clin J Sport Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This case report outlines an incident involving a previously healthy 24-year-old man with no apparent risk factors apart from consumption of preworkout supplementation who developed a hemorrhagic stroke.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28885973",
+    "doi": "10.7205/MILMED-D-17-00013",
+    "title": "Hemorrhagic Stroke in a Young Healthy Male Following Use of Pre-Workout Supplement Animal Rage XL",
+    "first_author": "Harris",
+    "year": 2017,
+    "journal": "Mil Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Hemorrhagic stroke occurring in a healthy 25-year-old male with no risk factors is exceedingly rare.",
+    "funding_or_coi": null
    }
   ]
  },
  "myths": [
   {
    "claim": "A pre-workout beats plain caffeine",
-   "reality": "Usually not. We found 8 small trials that tested performance both ways, usually with the same caffeine dose. Six found no clear difference. One found more bench reps with the mix, and one found one more rep with plain caffeine. Those trials had 10 to 43 people each, so a small edge could be missed.",
+   "reality": "Usually not. We found 8 small trials that tested performance both ways, usually with the same caffeine dose. Six found no clear difference. One found more bench reps with the mix, and one found one more rep with plain caffeine. Those trials had 10 to 39 people each, so a small edge could be missed.",
    "sources": [
     {
      "pmid": "35565718",
@@ -4165,7 +4374,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No changes in EKG-corrected QT interval were observed, and no serious adverse events were reported.",
-     "funding_or_coi": "Funded by Driven Sports, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     }
    ]
   },
@@ -4267,7 +4476,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Both groups increased upper and lower body 1RM strength to a similar degree.",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     },
     {
      "pmid": "31744521",
@@ -4279,7 +4488,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "lean body mass (3.15 kg, 95% CI, 1.80 kg, 4.49 kg vs. 0.89 kg, 95% CI, - 0.14 kg, 1.93 kg)",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc.; one author has been paid by the company to speak"
+     "funding_or_coi": "Funded by the maker; one author has been paid by the company to speak"
     },
     {
      "pmid": "24107586",
@@ -4303,7 +4512,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+     "funding_or_coi": "University grant; product donated by the maker, which had paid the lead researcher"
     },
     {
      "pmid": "22050827",
@@ -4315,7 +4524,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
-     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
+     "funding_or_coi": "Funded by a research grant from the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "30678328",
@@ -4405,7 +4614,7 @@
   },
   {
    "claim": "The studies prove it works",
-   "reality": "Check who paid. All 5 trials that found extra muscle had ties to a supplement company. In three, the maker paid for the study. In one, the maker gave the product and had paid the lead researcher. In one, two authors worked for a supplement company. A company-funded trial can still be honest: the biggest one, with 80 men, was paid for by the maker and found no lasting benefit. But a head-to-head with no outside funding found plain caffeine did slightly better.",
+   "reality": "Check who paid. All 5 trials that found extra muscle had ties to a supplement company, and 4 of the 5 were linked to the same company. In three, the maker paid for the study. In one, the maker gave the product and had paid the lead researcher. In one, two authors worked for a supplement company. A company-funded trial can still be honest: the biggest one, with 80 men, was paid for by the maker and found no lasting benefit. But a head-to-head with no outside funding found plain caffeine did slightly better.",
    "sources": [
     {
      "pmid": "23153110",
@@ -4417,7 +4626,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Both groups increased upper and lower body 1RM strength to a similar degree.",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc., which also donated the product"
+     "funding_or_coi": "Funded by the maker, which also donated the product"
     },
     {
      "pmid": "31744521",
@@ -4429,7 +4638,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "lean body mass (3.15 kg, 95% CI, 1.80 kg, 4.49 kg vs. 0.89 kg, 95% CI, - 0.14 kg, 1.93 kg)",
-     "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc.; one author has been paid by the company to speak"
+     "funding_or_coi": "Funded by the maker; one author has been paid by the company to speak"
     },
     {
      "pmid": "22050827",
@@ -4441,7 +4650,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
-     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
+     "funding_or_coi": "Funded by a research grant from the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "19656392",
@@ -4453,7 +4662,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+     "funding_or_coi": "University grant; product donated by the maker, which had paid the lead researcher"
     },
     {
      "pmid": "24107586",
@@ -4496,13 +4705,13 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. All 75 DOIs cited as sources were checked with OpenAlex instead: every one matched and none is marked retracted.",
+  "Scite check pending: the daily limit was used up. All 84 DOIs cited as sources were checked with OpenAlex instead: every one matched and none is marked retracted. One source has a PMID but no DOI.",
   "Winkels 2026 (doi 10.1016/j.cdnut.2026.109330) compared a pre-workout with coffee and placebo. We could only open its aims, not its results, so it is not in the caffeine comparison. Read it before publishing.",
-  "Prins 2018, one of the 8 caffeine comparisons, has no DOI or PMID, so it is counted but cannot be listed as a source. It found the pre-workout and 150 mg of caffeine equally good on leg press.",
+  "Prins 2018, one of the 8 caffeine comparisons, has no DOI or PMID, so the format cannot list it as a source. Its abstract was read through Consensus: more leg press reps than placebo with both drinks, and no difference between the pre-workout and the same 150 mg of caffeine. Its page (journalofexerciseandnutrition.com, article 31) could not be opened from here. Check the link before launch.",
   "In most of the 8 caffeine comparisons the caffeine dose was matched. The Snyder 2024 abstract does not say how much caffeine each drink had. In Kaczka 2022 the comparison drink was caffeine plus guarana.",
-  "Muscle Strength and Muscle Mass are D under the two-thirds rule (14 of 22 and 10 of 15 found nothing), but only just. An expert could argue for a C, because trials of 4 to 8 weeks using mixes with creatine did find gains.",
-  "Sleep Quality is a safety row here but an F letter row on the caffeine page, because no trial measured sleep after a full mix. Decide if the two pages should match.",
-  "One product tested against caffeine (Kedia 2014) was later found by another lab to contain an untested stimulant related to methamphetamine (Cohen 2014, doi 10.1002/dta.1578). The trial paper says its own batch was tested and had none. The product and this history are not named on the page.",
+  "Muscle Strength, Power Output and Muscle Mass are D under the two-thirds rule (14 of 22, 17 of 27 and 10 of 15 found nothing), but only just. For power, the full text of Bobos 2020 is behind a paywall. If its interval for upper-body power is clear of zero, Power Output goes back to C. An expert could argue for a C, for strength and muscle, because trials of 4 to 8 weeks using mixes with creatine did find gains.",
+  "One product tested against caffeine (Kedia 2014) was later found by another lab to contain an untested stimulant related to methamphetamine (Cohen 2014, doi 10.1002/dta.1578). The trial paper says its own batch was tested and had none. The page mentions this in one neutral sentence and does not name the product.",
+  "Four of the 5 trials with a muscle gain (Shelmadine 2009, Spillane 2011, Ormsbee 2012, Schwarz 2019) were linked to the same company, going by their funding statements. The page does not name it.",
   "Kraemer 2007 (doi 10.1007/s00421-007-0535-3, 9 people, 7 days) found more reps and jump power from a multi-nutrient mix. It is left out because the abstract does not say it is a pre-workout.",
   "Most trials were read as abstracts, so funding is known only for those where we could open the statement.",
   "DMAA wording: the 2013 US ban comes from Foley 2014, not from an FDA page."
@@ -4564,9 +4773,24 @@
    "results": "9 hits, added Spillane 2011 and Köhne 2016"
   },
   {
+   "tool": "PubMed",
+   "query": "pre-workout AND stroke AND case report",
+   "results": "5 hits, 2 of them bleeding strokes in pre-workout users"
+  },
+  {
+   "tool": "PubMed",
+   "query": "pre-workout or multi-ingredient AND caffeine AND (tension OR anxiety OR nervousness) AND placebo",
+   "results": "1 hit, a low-caffeine energy supplement, not a pre-workout"
+  },
+  {
+   "tool": "Consensus",
+   "query": "pooled effect of pre-workout mixes on power",
+   "results": "Added Sun 2026. Bobos 2020 is not open access, so its intervals were not seen"
+  },
+  {
    "tool": "OpenAlex",
-   "query": "75 cited DOIs checked with resolve_references",
-   "results": "75 exact matches, 0 retracted"
+   "query": "84 cited DOIs checked with resolve_references",
+   "results": "84 exact matches, 0 retracted"
   }
  ]
 }

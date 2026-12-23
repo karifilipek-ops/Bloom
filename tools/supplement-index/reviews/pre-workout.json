@@ -1,396 +1,540 @@
 {
-  "slug": "pre-workout",
-  "reviewed": "2026-12-23",
-  "visitor_conclusion": "A pre-workout is mostly caffeine with extras. It may give a few more reps and make you feel more awake, but it rarely beats plain caffeine and doesn't build strength or muscle by itself. Buy caffeine or coffee plus daily creatine. If you still want a tub, pick one that lists every dose, take one scoop, and don't take it in the evening.",
-  "right_conclusion": true,
-  "blind_grades": [
-    {
-      "claim": "Muscle Endurance",
-      "ours": "C",
-      "mine": "C",
-      "my_effect": "mixed",
-      "my_studies": 20,
-      "why_if_different": null
-    },
-    {
-      "claim": "Muscle Strength",
-      "ours": "D",
-      "mine": "D",
-      "my_effect": "none",
-      "my_studies": 22,
-      "why_if_different": null
-    },
-    {
-      "claim": "Power Output",
-      "ours": "C",
-      "mine": "C",
-      "my_effect": "mixed",
-      "my_studies": 20,
-      "why_if_different": null
-    },
-    {
-      "claim": "Endurance",
-      "ours": "C",
-      "mine": "C",
-      "my_effect": "mixed",
-      "my_studies": 10,
-      "why_if_different": null
-    },
-    {
-      "claim": "Sprint Performance",
-      "ours": "C",
-      "mine": "C",
-      "my_effect": "mixed",
-      "my_studies": 8,
-      "why_if_different": null
-    },
-    {
-      "claim": "Muscle Mass",
-      "ours": "D",
-      "mine": "D",
-      "my_effect": "none",
-      "my_studies": 16,
-      "why_if_different": null
-    },
-    {
-      "claim": "Body Fat",
-      "ours": "D",
-      "mine": "D",
-      "my_effect": "none",
-      "my_studies": 12,
-      "why_if_different": null
-    },
-    {
-      "claim": "Fatigue",
-      "ours": "C",
-      "mine": "C",
-      "my_effect": "mixed",
-      "my_studies": 14,
-      "why_if_different": null
-    },
-    {
-      "claim": "Alertness",
-      "ours": "C",
-      "mine": "B",
-      "my_effect": "moderate",
-      "my_studies": 11,
-      "why_if_different": "I graded B from 11 trials with a moderate effect. Their list shows 5 of 10 with a benefit, 1 split and 4 with none, which is low consistency, so C follows RUBRIC.md. I now think C is right."
-    },
-    {
-      "claim": "Reaction Time",
-      "ours": "B",
-      "mine": "B",
-      "my_effect": "small",
-      "my_studies": 6,
-      "why_if_different": null
-    },
-    {
-      "claim": "Mood",
-      "ours": "C",
-      "mine": "D",
-      "my_effect": "none",
-      "my_studies": 5,
-      "why_if_different": "I hold D. The three 'split' trials (Curtis, Jung, Conejos) moved only on fatigue or vigor, which this page already counts under Fatigue and Alertness. Overall mood changed in 0 of 6 trials. Read literally, 3 of 6 with nothing is short of two thirds, so C can be argued."
-    },
-    {
-      "claim": "Blood Pressure",
-      "ours": "Caution",
-      "mine": "Caution",
-      "my_effect": "Raises it a few points",
-      "my_studies": 20,
-      "why_if_different": null
-    },
-    {
-      "claim": "Heart Rate",
-      "ours": "Caution",
-      "mine": "Caution",
-      "my_effect": "Heart problems reported, trials mostly see no rise",
-      "my_studies": 15,
-      "why_if_different": null
-    },
-    {
-      "claim": "Sleep Quality",
-      "ours": "Caution",
-      "mine": "Caution",
-      "my_effect": "Hurts sleep if taken late",
-      "my_studies": 1,
-      "why_if_different": null
-    },
-    {
-      "claim": "Liver Injury",
-      "ours": "Caution",
-      "mine": "Caution",
-      "my_effect": "Rare cases, mostly banned ingredients",
-      "my_studies": 9,
-      "why_if_different": null
-    }
-  ],
-  "findings": [
-    {
-      "id": "F1",
-      "severity": "high",
-      "where": "Safety and Heart Rate row",
-      "problem": "Stroke is never mentioned. Two published cases describe bleeding strokes in healthy men aged 24 and 25 who used pre-workouts. The search log shows stroke was searched. Liver Injury gets a whole row on the strength of two single workout-supplement cases plus clusters from other products, so leaving out stroke is out of proportion. The 'get help right away' line lists only chest pain, fainting and a heartbeat that won't settle.",
-      "fix": "Add one sentence to the Heart Rate groups or side effects: two case reports of bleeding strokes in healthy men in their 20s, which can't prove the cause. Add a sudden severe headache, weakness on one side and trouble speaking to the 'get help right away' line.",
-      "evidence_pmids": [
-        "32467394",
-        "28885973"
-      ]
-    },
-    {
-      "id": "F2",
-      "severity": "medium",
-      "where": "Alertness and Fatigue, 'Against plain caffeine'; one-liner",
-      "problem": "The only multi-week trial with the same caffeine in both drinks (Kedia 2014, 43 people starting, 6 weeks) found the blend ahead on self-rated energy (week 3 p = 0.006 and 0.024, week 6 p = 0.008) and concentration (p = 0.034 to 0.041). The page read this paper in full and uses it for strength, muscle and heart rate, but never reports this result. It cuts against 'Most of what you feel is the caffeine'.",
-      "fix": "Add it to the Alertness caffeine group with its caveats: maker funded, and another lab later reported an undeclared stimulant in that product, although the paper says its own batch tested clean. The one-liner can stay.",
-      "evidence_pmids": [
-        "24465156"
-      ]
-    },
-    {
-      "id": "F3",
-      "severity": "medium",
-      "where": "Missing row: Anxiety",
-      "problem": "RUBRIC.md says Anxiety is a safety row on every page where the supplement raises it, with the dose in the label. Caffeine and yohimbine have one. Here the average scoop (254 mg) is over the caffeine page's 200 mg line, and Conejos 2025 found tension 16.7% higher, but anxiety appears only in the small print and the Mood row.",
-      "fix": "Add an Anxiety safety row, Caution, 'More anxiety over 200 mg of caffeine', and say the evidence is mainly from caffeine. Add it to claims.json for pre-workout.",
-      "evidence_pmids": []
-    },
-    {
-      "id": "F4",
-      "severity": "medium",
-      "where": "Mood",
-      "problem": "The three 'split' trials moved only on fatigue or vigor scores. Curtis's fatigue score is also a win under Fatigue, Conejos is a win under Fatigue, and Jung's energy score is a win under Alertness. Without those, no trial improved mood, which fits D, not C.",
-      "fix": "Count only overall mood here and grade it D, or drop the row and move the tension finding to the new Anxiety row.",
-      "evidence_pmids": [
-        "35702476",
-        "28096758",
-        "25302053",
-        "32569125"
-      ]
-    },
-    {
-      "id": "F5",
-      "severity": "medium",
-      "where": "Muscle Strength, Power Output, Sprint Performance, Endurance, Fatigue",
-      "problem": "Plain caffeine is B for all five on its own page. Pre-workout, whose main active ingredient is caffeine, is D for strength and C for the rest. The page never says why, so a visitor could think the extras cancel out the caffeine. The likely reasons are fewer and smaller trials, and doses under 3 mg per kg in some of them.",
-      "fix": "Add one line, best in Muscle Strength: 'Caffeine alone gets a B because far more trials have tested it. That doesn't mean the other ingredients cancel it out.' Give the reasons as likely, not proven.",
-      "evidence_pmids": []
-    },
-    {
-      "id": "F6",
-      "severity": "medium",
-      "where": "Power Output v Muscle Strength",
-      "problem": "17 of 26 power trials found nothing (65%) and the row is C. 14 of 22 strength trials found nothing (64%) and the row is D. The page gives no reason for the difference. A pooled gain for upper-body power (Bobos 2020, low quality) is the only thing that supports C under the 'no clear pooled benefit' rule, and grade_reason doesn't mention it.",
-      "fix": "Name the pooled result in the Power Output grade_reason. If it isn't a clear pooled benefit, both rows should be D.",
-      "evidence_pmids": []
-    },
-    {
-      "id": "F7",
-      "severity": "medium",
-      "where": "Power Output and Sprint Performance, counted trials",
-      "problem": "Panayi 2022 is missing: 18 people, blend v placebo, six 6-second bike sprints. Peak power was 886 v 854 W (p = 0.01) and drop-off was smaller (p = 0.01). It isn't anywhere in the data file. The letters don't change (Power 6 of 27, Sprint 2 of 9), but the omission is a positive trial. Gallien 2017, a stimulant-free vegan mix, found no gain in time to exhaustion and is also missing from Endurance.",
-      "fix": "Add Panayi to Power Output and Sprint Performance and update the counts and wording. Add Gallien to Endurance, or say in studies_basis why it is left out.",
-      "evidence_pmids": [
-        "35519437",
-        "28429998"
-      ]
-    },
-    {
-      "id": "F8",
-      "severity": "medium",
-      "where": "Muscle Mass and the 'who paid' myth",
-      "problem": "The page says all 5 positive muscle trials had company ties, but not that 4 of the 5 tie back to one company, VPX (Vital Pharmaceuticals): Shelmadine, Spillane, Ormsbee 2012 and Schwarz 2019. That makes the five wins far less independent than they look.",
-      "fix": "Say '4 of the 5 were linked to the same company' without naming it, in the myth and in the Muscle Mass row.",
-      "evidence_pmids": [
-        "19656392",
-        "22050827",
-        "23153110",
-        "31744521",
-        "24107586"
-      ]
-    },
-    {
-      "id": "F9",
-      "severity": "medium",
-      "where": "Safety, talk to a clinician first (teens)",
-      "problem": "'One scoop can go over it' understates the risk. At 2.5 mg per kg, the average 254 mg scoop is over the daily limit for anyone under about 224 lb (102 kg), so for nearly every teenager.",
-      "fix": "Write: 'An average scoop is over the daily limit for almost any teen: a 130 lb teen's limit is about 150 mg.'",
-      "evidence_pmids": [
-        "28438661",
-        "30678328"
-      ]
-    },
-    {
-      "id": "F10",
-      "severity": "medium",
-      "where": "Safety, pregnancy",
-      "problem": "The page calls 300 mg 'the caffeine limit' in pregnancy. The US obstetricians' group (ACOG) uses less than 200 mg a day. It matches our caffeine page, so both need the same fix. Breastfeeding isn't mentioned.",
-      "fix": "On both pages, say US obstetricians advise staying under 200 mg and that one large review used 300 mg. Add breastfeeding to the 'ask first' list.",
-      "evidence_pmids": [
-        "20664420",
-        "28438661"
-      ]
-    },
-    {
-      "id": "F11",
-      "severity": "medium",
-      "where": "Forms, 'Powder with every dose listed'",
-      "problem": "The page tells buyers to look for 8 g of citrulline malate, then compares it with a 4 g label average for 'citrulline'. Many tubs list plain L-citrulline, and our citrulline page says about 5 g of that is a fair swap. A visitor would wrongly reject a tub with 6 g of L-citrulline. The label survey itself used 6 g as its bar.",
-      "fix": "Write 'about 8 g of citrulline malate, or about 5 g of plain L-citrulline'.",
-      "evidence_pmids": [
-        "30678328"
-      ]
-    },
-    {
-      "id": "F12",
-      "severity": "low",
-      "where": "Sleep Quality",
-      "problem": "The same harm is an F letter row on caffeine and a Caution safety row here with 0 trials. RUBRIC.md read literally points to Unclear ('nobody has measured it directly'). Caution, clearly credited to caffeine, serves the visitor better.",
-      "fix": "Lead to decide. I'd keep Caution and add a RUBRIC.md line for harms carried over from a main ingredient.",
-      "evidence_pmids": [
-        "36870101"
-      ]
-    },
-    {
-      "id": "F13",
-      "severity": "low",
-      "where": "Prins 2018 in the caffeine comparison",
-      "problem": "The notes say this trial can't be cited because it has no DOI, but it has a public page: https://www.journalofexerciseandnutrition.com/index.php/JEN/article/view/31. A visitor can't check one of the 8 trials behind the headline.",
-      "fix": "Link that page if the format allows a URL.",
-      "evidence_pmids": []
-    },
-    {
-      "id": "F14",
-      "severity": "low",
-      "where": "Myth 1 v Muscle Endurance group",
-      "problem": "'10 to 43 people each' uses Kedia's starters (43). '147 people in total' only adds up with Kedia's finishers (39).",
-      "fix": "Write '10 to 39 people each', or change the total to 151.",
-      "evidence_pmids": [
-        "24465156"
-      ]
-    },
-    {
-      "id": "F15",
-      "severity": "low",
-      "where": "Blood Pressure and Heart Rate counts",
-      "problem": "Curtis 2022 measured both 45 minutes after a dose (heart rate 80 v 79, top number 138 v 136, no difference) but isn't in either count.",
-      "fix": "Add it as 'none' to both rows: Blood Pressure 19, Heart Rate 22. The grades don't change.",
-      "evidence_pmids": [
-        "35702476"
-      ]
-    }
-  ],
-  "examine": [
-    {
-      "claim": "Muscle Endurance",
-      "our_grade": "C",
-      "their_grade": "not visible",
-      "their_view": "Single-study summaries visible, no overall grade shown. One crossover trial in trained women: no better than caffeine, and neither beat placebo. Another trial found better upper-body training performance.",
-      "agree": "yes"
-    },
-    {
-      "claim": "Muscle Strength",
-      "our_grade": "D",
-      "their_grade": "not visible",
-      "their_view": "One summary: caffeinated and caffeine-free versions gave similar maximal force results. No overall verdict visible.",
-      "agree": "cannot tell"
-    },
-    {
-      "claim": "Power Output",
-      "our_grade": "C",
-      "their_grade": "not visible",
-      "their_view": "One summary: better Wingate power than placebo in untrained men. In basketball players, no anaerobic gain.",
-      "agree": "yes"
-    },
-    {
-      "claim": "Endurance",
-      "our_grade": "C",
-      "their_grade": "not visible",
-      "their_view": "One summary: daily use improved one aerobic measure in basketball players.",
-      "agree": "partly"
-    },
-    {
-      "claim": "Sprint Performance",
-      "our_grade": "C",
-      "their_grade": "not visible",
-      "their_view": "Only the basketball summary: no effect on anaerobic performance.",
-      "agree": "partly"
-    },
-    {
-      "claim": "Muscle Mass",
-      "our_grade": "D",
-      "their_grade": "not visible",
-      "their_view": "Nothing for pre-workout blends visible in search results.",
-      "agree": "cannot tell"
-    },
-    {
-      "claim": "Body Fat",
-      "our_grade": "D",
-      "their_grade": "not visible",
-      "their_view": "Nothing for pre-workout blends visible in search results.",
-      "agree": "cannot tell"
-    },
-    {
-      "claim": "Fatigue",
-      "our_grade": "C",
-      "their_grade": "not visible",
-      "their_view": "Nothing for pre-workout blends visible in search results.",
-      "agree": "cannot tell"
-    },
-    {
-      "claim": "Alertness",
-      "our_grade": "C",
-      "their_grade": "not visible",
-      "their_view": "Nothing specific to pre-workout blends visible.",
-      "agree": "cannot tell"
-    },
-    {
-      "claim": "Reaction Time",
-      "our_grade": "B",
-      "their_grade": "not visible",
-      "their_view": "Nothing for pre-workout blends visible in search results.",
-      "agree": "cannot tell"
-    },
-    {
-      "claim": "Mood",
-      "our_grade": "C",
-      "their_grade": "not visible",
-      "their_view": "Nothing for pre-workout blends visible in search results.",
-      "agree": "cannot tell"
-    },
-    {
-      "claim": "Blood Pressure",
-      "our_grade": "Caution",
-      "their_grade": "not visible",
-      "their_view": "Nothing for blends. Their caffeine pages say it raises both numbers.",
-      "agree": "partly"
-    },
-    {
-      "claim": "Heart Rate",
-      "our_grade": "Caution",
-      "their_grade": "not visible",
-      "their_view": "Nothing for blends. Their caffeine page lists a faster heart rate as a common side effect.",
-      "agree": "partly"
-    },
-    {
-      "claim": "Sleep Quality",
-      "our_grade": "Caution",
-      "their_grade": "not visible",
-      "their_view": "Nothing for blends. For caffeine, they say it impairs sleep; the search text reported an F for sleep duration.",
-      "agree": "partly"
-    },
-    {
-      "claim": "Liver Injury",
-      "our_grade": "Caution",
-      "their_grade": "not visible",
-      "their_view": "Nothing for pre-workout blends visible in search results.",
-      "agree": "cannot tell"
-    }
-  ],
-  "overall": {
-    "accuracy": 8,
-    "clarity": 8,
-    "organization": 8,
-    "ready": "after fixes"
+ "slug": "pre-workout",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "A pre-workout is mostly caffeine with extras. It may give a few more reps and make you feel more awake, but it rarely beats plain caffeine and doesn't build strength or muscle by itself. Buy caffeine or coffee plus daily creatine. If you still want a tub, pick one that lists every dose, take one scoop, and don't take it in the evening.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Muscle Endurance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 20,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 22,
+   "why_if_different": null
+  },
+  {
+   "claim": "Power Output",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 20,
+   "why_if_different": null
+  },
+  {
+   "claim": "Endurance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 10,
+   "why_if_different": null
+  },
+  {
+   "claim": "Sprint Performance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 16,
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 12,
+   "why_if_different": null
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 14,
+   "why_if_different": null
+  },
+  {
+   "claim": "Alertness",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 11,
+   "why_if_different": "I graded B from 11 trials with a moderate effect. Their list shows 5 of 10 with a benefit, 1 split and 4 with none, which is low consistency, so C follows RUBRIC.md. I now think C is right."
+  },
+  {
+   "claim": "Reaction Time",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Mood",
+   "ours": "C",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": "I hold D. The three 'split' trials (Curtis, Jung, Conejos) moved only on fatigue or vigor, which this page already counts under Fatigue and Alertness. Overall mood changed in 0 of 6 trials. Read literally, 3 of 6 with nothing is short of two thirds, so C can be argued."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "Raises it a few points",
+   "my_studies": 20,
+   "why_if_different": null
+  },
+  {
+   "claim": "Heart Rate",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "Heart problems reported, trials mostly see no rise",
+   "my_studies": 15,
+   "why_if_different": null
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "Hurts sleep if taken late",
+   "my_studies": 1,
+   "why_if_different": null
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "Rare cases, mostly banned ingredients",
+   "my_studies": 9,
+   "why_if_different": null
   }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Safety and Heart Rate row",
+   "problem": "Stroke is never mentioned. Two published cases describe bleeding strokes in healthy men aged 24 and 25 who used pre-workouts. The search log shows stroke was searched. Liver Injury gets a whole row on the strength of two single workout-supplement cases plus clusters from other products, so leaving out stroke is out of proportion. The 'get help right away' line lists only chest pain, fainting and a heartbeat that won't settle.",
+   "fix": "Add one sentence to the Heart Rate groups or side effects: two case reports of bleeding strokes in healthy men in their 20s, which can't prove the cause. Add a sudden severe headache, weakness on one side and trouble speaking to the 'get help right away' line.",
+   "evidence_pmids": [
+    "32467394",
+    "28885973"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Alertness and Fatigue, 'Against plain caffeine'; one-liner",
+   "problem": "The only multi-week trial with the same caffeine in both drinks (Kedia 2014, 43 people starting, 6 weeks) found the blend ahead on self-rated energy (week 3 p = 0.006 and 0.024, week 6 p = 0.008) and concentration (p = 0.034 to 0.041). The page read this paper in full and uses it for strength, muscle and heart rate, but never reports this result. It cuts against 'Most of what you feel is the caffeine'.",
+   "fix": "Add it to the Alertness caffeine group with its caveats: maker funded, and another lab later reported an undeclared stimulant in that product, although the paper says its own batch tested clean. The one-liner can stay.",
+   "evidence_pmids": [
+    "24465156"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Missing row: Anxiety",
+   "problem": "RUBRIC.md says Anxiety is a safety row on every page where the supplement raises it, with the dose in the label. Caffeine and yohimbine have one. Here the average scoop (254 mg) is over the caffeine page's 200 mg line, and Conejos 2025 found tension 16.7% higher, but anxiety appears only in the small print and the Mood row.",
+   "fix": "Add an Anxiety safety row, Caution, 'More anxiety over 200 mg of caffeine', and say the evidence is mainly from caffeine. Add it to claims.json for pre-workout.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Mood",
+   "problem": "The three 'split' trials moved only on fatigue or vigor scores. Curtis's fatigue score is also a win under Fatigue, Conejos is a win under Fatigue, and Jung's energy score is a win under Alertness. Without those, no trial improved mood, which fits D, not C.",
+   "fix": "Count only overall mood here and grade it D, or drop the row and move the tension finding to the new Anxiety row.",
+   "evidence_pmids": [
+    "35702476",
+    "28096758",
+    "25302053",
+    "32569125"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Muscle Strength, Power Output, Sprint Performance, Endurance, Fatigue",
+   "problem": "Plain caffeine is B for all five on its own page. Pre-workout, whose main active ingredient is caffeine, is D for strength and C for the rest. The page never says why, so a visitor could think the extras cancel out the caffeine. The likely reasons are fewer and smaller trials, and doses under 3 mg per kg in some of them.",
+   "fix": "Add one line, best in Muscle Strength: 'Caffeine alone gets a B because far more trials have tested it. That doesn't mean the other ingredients cancel it out.' Give the reasons as likely, not proven.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Power Output v Muscle Strength",
+   "problem": "17 of 26 power trials found nothing (65%) and the row is C. 14 of 22 strength trials found nothing (64%) and the row is D. The page gives no reason for the difference. A pooled gain for upper-body power (Bobos 2020, low quality) is the only thing that supports C under the 'no clear pooled benefit' rule, and grade_reason doesn't mention it.",
+   "fix": "Name the pooled result in the Power Output grade_reason. If it isn't a clear pooled benefit, both rows should be D.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Power Output and Sprint Performance, counted trials",
+   "problem": "Panayi 2022 is missing: 18 people, blend v placebo, six 6-second bike sprints. Peak power was 886 v 854 W (p = 0.01) and drop-off was smaller (p = 0.01). It isn't anywhere in the data file. The letters don't change (Power 6 of 27, Sprint 2 of 9), but the omission is a positive trial. Gallien 2017, a stimulant-free vegan mix, found no gain in time to exhaustion and is also missing from Endurance.",
+   "fix": "Add Panayi to Power Output and Sprint Performance and update the counts and wording. Add Gallien to Endurance, or say in studies_basis why it is left out.",
+   "evidence_pmids": [
+    "35519437",
+    "28429998"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Muscle Mass and the 'who paid' myth",
+   "problem": "The page says all 5 positive muscle trials had company ties, but not that 4 of the 5 tie back to one company, VPX (Vital Pharmaceuticals): Shelmadine, Spillane, Ormsbee 2012 and Schwarz 2019. That makes the five wins far less independent than they look.",
+   "fix": "Say '4 of the 5 were linked to the same company' without naming it, in the myth and in the Muscle Mass row.",
+   "evidence_pmids": [
+    "19656392",
+    "22050827",
+    "23153110",
+    "31744521",
+    "24107586"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Safety, talk to a clinician first (teens)",
+   "problem": "'One scoop can go over it' understates the risk. At 2.5 mg per kg, the average 254 mg scoop is over the daily limit for anyone under about 224 lb (102 kg), so for nearly every teenager.",
+   "fix": "Write: 'An average scoop is over the daily limit for almost any teen: a 130 lb teen's limit is about 150 mg.'",
+   "evidence_pmids": [
+    "28438661",
+    "30678328"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Safety, pregnancy",
+   "problem": "The page calls 300 mg 'the caffeine limit' in pregnancy. The US obstetricians' group (ACOG) uses less than 200 mg a day. It matches our caffeine page, so both need the same fix. Breastfeeding isn't mentioned.",
+   "fix": "On both pages, say US obstetricians advise staying under 200 mg and that one large review used 300 mg. Add breastfeeding to the 'ask first' list.",
+   "evidence_pmids": [
+    "20664420",
+    "28438661"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Forms, 'Powder with every dose listed'",
+   "problem": "The page tells buyers to look for 8 g of citrulline malate, then compares it with a 4 g label average for 'citrulline'. Many tubs list plain L-citrulline, and our citrulline page says about 5 g of that is a fair swap. A visitor would wrongly reject a tub with 6 g of L-citrulline. The label survey itself used 6 g as its bar.",
+   "fix": "Write 'about 8 g of citrulline malate, or about 5 g of plain L-citrulline'.",
+   "evidence_pmids": [
+    "30678328"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Sleep Quality",
+   "problem": "The same harm is an F letter row on caffeine and a Caution safety row here with 0 trials. RUBRIC.md read literally points to Unclear ('nobody has measured it directly'). Caution, clearly credited to caffeine, serves the visitor better.",
+   "fix": "Lead to decide. I'd keep Caution and add a RUBRIC.md line for harms carried over from a main ingredient.",
+   "evidence_pmids": [
+    "36870101"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Prins 2018 in the caffeine comparison",
+   "problem": "The notes say this trial can't be cited because it has no DOI, but it has a public page: https://www.journalofexerciseandnutrition.com/index.php/JEN/article/view/31. A visitor can't check one of the 8 trials behind the headline.",
+   "fix": "Link that page if the format allows a URL.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "Myth 1 v Muscle Endurance group",
+   "problem": "'10 to 43 people each' uses Kedia's starters (43). '147 people in total' only adds up with Kedia's finishers (39).",
+   "fix": "Write '10 to 39 people each', or change the total to 151.",
+   "evidence_pmids": [
+    "24465156"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "low",
+   "where": "Blood Pressure and Heart Rate counts",
+   "problem": "Curtis 2022 measured both 45 minutes after a dose (heart rate 80 v 79, top number 138 v 136, no difference) but isn't in either count.",
+   "fix": "Add it as 'none' to both rows: Blood Pressure 19, Heart Rate 22. The grades don't change.",
+   "evidence_pmids": [
+    "35702476"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Muscle Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Single-study summaries visible, no overall grade shown. One crossover trial in trained women: no better than caffeine, and neither beat placebo. Another trial found better upper-body training performance.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "One summary: caffeinated and caffeine-free versions gave similar maximal force results. No overall verdict visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Power Output",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "One summary: better Wingate power than placebo in untrained men. In basketball players, no anaerobic gain.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "One summary: daily use improved one aerobic measure in basketball players.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Sprint Performance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Only the basketball summary: no effect on anaerobic performance.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing for pre-workout blends visible in search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing for pre-workout blends visible in search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing for pre-workout blends visible in search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Alertness",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing specific to pre-workout blends visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Reaction Time",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Nothing for pre-workout blends visible in search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing for blends. Their caffeine pages say it raises both numbers.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Heart Rate",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing for blends. Their caffeine page lists a faster heart rate as a common side effect.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Anxiety",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing for pre-workout blends visible in search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Sleep Quality",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing for blends. For caffeine, they say it impairs sleep; the search text reported an F for sleep duration.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing for pre-workout blends visible in search results.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Both stroke cases are in the Heart Rate row and side effects, with a line saying two cases can't prove the cause. The stroke signs are in the get-help-right-away lines.",
+   "evidence_pmids": [
+    "32467394",
+    "28885973"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added the 6-week energy and concentration result to Alertness, with who paid. The lab report on the untested stimulant was opened (abstract), so one neutral sentence covers it with no brand name, next to the trial's own clean batch test.",
+   "evidence_pmids": [
+    "24465156",
+    "24124092"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Added an Anxiety safety row, Caution, 'More anxiety over 200 mg', and said most of the proof comes from caffeine. Only 2 trials gave a result for tension: Conejos 2025 (worse) and Curtis 2022 (none, 8.6 vs 5.9, p = 0.13). claims.json updated.",
+   "evidence_pmids": [
+    "35702476",
+    "43022033",
+    "34871964"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Dropped the Mood row and moved the tension finding to Anxiety. Outlaw 2014 and Beckner 2022 only report mood overall, so they are not counted there.",
+   "evidence_pmids": [
+    "35702476",
+    "25302053",
+    "32569125"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "One line in Muscle Strength says why plain caffeine grades higher and gives the reasons as likely.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Power Output moved from C to D. With Panayi 2022 in, 17 of 27 trials found nothing (63%). The Bobos 2020 interval sits behind a paywall and its abstract calls the evidence low quality. Sun 2026 pooled 3 trials of mixes (not all pre-workouts): jump +1.79 cm (0.33 to 3.24), but 0.91 cm (-2.81 to 4.57) in the low-bias trials. Neither shows a clear pooled gain. Muscle Strength (14 of 22) and Muscle Mass (10 of 15) stay D under the same rule.",
+   "evidence_pmids": [
+    "42821324",
+    "35519437"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Panayi 2022 added to Power Output (6 of 27) and Sprint Performance (2 of 9). Gallien 2017 added to Endurance as no difference (5 of 11).",
+   "evidence_pmids": [
+    "35519437",
+    "28429998"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The myth and the Muscle Mass row say 4 of the 5 trials were linked to the same company. The company is not named, and funding notes now say 'the maker'.",
+   "evidence_pmids": [
+    "19656392",
+    "22050827",
+    "23153110",
+    "31744521",
+    "24107586"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Math checked: 254 mg at 2.5 mg per kg is the limit at 102 kg (224 lb), and a 130 lb teen's limit is 147 mg. Wording changed as suggested.",
+   "evidence_pmids": [
+    "28438661",
+    "30678328"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Both pages now say US obstetricians advise staying under 200 mg a day and that one large review used 300 mg. ACOG's record was opened and added as a source on both. Breastfeeding is on the ask-first list here.",
+   "evidence_pmids": [
+    "20664420",
+    "28438661"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Now reads about 8 g of citrulline malate, or about 5 g of plain L-citrulline, and the label averages name each ingredient.",
+   "evidence_pmids": [
+    "30678328"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Stays Caution under the new RUBRIC.md rule. The row says the proof comes from caffeine and that no trial measured sleep after a full pre-workout.",
+   "evidence_pmids": [
+    "36870101"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "partly",
+   "what": "The format has no URL field and the page would not open from here. The trial's own abstract was opened through Consensus: no difference between the pre-workout and the same 150 mg of caffeine. It stays in the 8 trials, and the link check is in the unsure list.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Now '10 to 39 people each', which matches 147 in total.",
+   "evidence_pmids": [
+    "24465156"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Curtis 2022 added as no difference to Blood Pressure (19) and Heart Rate (22). Full text: 80 vs 79 beats, 138 vs 136 top number.",
+   "evidence_pmids": [
+    "35702476"
+   ]
+  },
+  {
+   "id": "Alertness",
+   "action": "fixed",
+   "what": "No change needed. The reviewer now agrees with C: 5 of 10 with a benefit is low consistency.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Mood",
+   "action": "fixed",
+   "what": "Row dropped, see F4.",
+   "evidence_pmids": []
+  }
+ ]
 }
