@@ -353,7 +353,9 @@
 
   // ---------- height: one "- 5'9" +" bar, an inch (or a centimeter) a step, as on the Fiber Calculator ----------
   // It starts at the average for the sex picked (CDC: men about 5'9", women about 5'4") and follows a change of sex
-  // until the visitor moves it.
+  // until the visitor moves it. Until they do it is only a suggestion, grey like an example in the other fields, and
+  // doesn't count: nobody gets a rank for a height they never entered (every first-time visitor did, Dec 2026). Someone
+  // who is exactly that tall taps the number, or presses Enter on it.
   var AVG = { imperial: { m: 69, f: 64, "": 67 }, metric: { m: 175, f: 162, "": 170 } }, TALLEST = { "in": { m: [40, 107], f: [40, 97] }, cm: { m: [101, 272], f: [101, 246] } };      // up to the tallest man and woman on record
   function tallest(u) { return TALLEST[u][A.sex === "f" ? "f" : "m"]; }
   function heightNow() { var u = lengthUnit(); return !A.height ? AVG[A.units][A.sex] : A.height.unit === u ? parseFloat(A.height.text) : Math.round(E.convert(parseFloat(A.height.text), A.height.unit, u)); }
@@ -361,8 +363,11 @@
     var h = $("height"), v = heightNow(), u = lengthUnit(), ft = Math.floor(v / 12), inch = T.round(v - ft * 12, 1);
     h.textContent = u === "cm" ? v + " cm" : T.feet(v);
     h.setAttribute("aria-valuenow", v); h.setAttribute("aria-valuemin", tallest(u)[0]); h.setAttribute("aria-valuemax", tallest(u)[1]);
-    h.setAttribute("aria-valuetext", u === "cm" ? v + " centimeters" : ft + " feet " + inch + (inch === 1 ? " inch" : " inches"));
+    h.setAttribute("aria-valuetext", (u === "cm" ? v + " centimeters" : ft + " feet " + inch + (inch === 1 ? " inch" : " inches")) + (A.height ? "" : ", not set yet"));
+    h.classList.toggle("is-unset", !A.height);
   }
+  function keepHeight() { if (!A.height) { A.height = { text: String(heightNow()), unit: lengthUnit() }; drawHeight(); clearError(); } }      // "yes, that's me"
+  $("height").addEventListener("click", keepHeight);
   function stepHeight(dir) {
     var u = lengthUnit(), v = heightNow(), to = dir > 0 ? Math.floor(v + 1e-6) + dir : Math.ceil(v - 1e-6) + dir;
     A.height = { text: String(Math.max(tallest(u)[0], Math.min(tallest(u)[1], to))), unit: u };
@@ -371,14 +376,22 @@
   $("height").addEventListener("keydown", function (e) {
     var d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 3, PageDown: -3 }[e.key];
     if (d) { e.preventDefault(); stepHeight(d); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); keepHeight(); }
   });
   entry.querySelectorAll(".rk-hb").forEach(function (b) { holdable(b, function () { stepHeight(+b.dataset.dir); }); });
-  // a tap is one step, holding keeps going
+  // A tap is one step, holding keeps going. A finger's first step waits for the tap or the hold: a scroll that starts on
+  // the button is neither, and must not set a height nobody chose. (`held`: the click after this press is already counted.)
   function holdable(b, tick) {
     var timer = 0, held = false;
     function stop() { clearTimeout(timer); clearInterval(timer); timer = 0; }
-    b.addEventListener("pointerdown", function (e) { if (e.button) return; held = true; tick(); stop(); timer = setTimeout(function () { timer = setInterval(tick, 90); }, 420); });
+    b.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      stop(); held = e.pointerType !== "touch"; if (held) tick();
+      timer = setTimeout(function () { held = true; tick(); timer = setInterval(tick, 90); }, 420);
+    });
     ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
+    b.addEventListener("pointercancel", function () { held = false; });
+    b.addEventListener("pointerleave", function (e) { if (e.buttons) held = false; });      // dragged off: no click will follow
     b.addEventListener("click", function () { if (held) { held = false; return; } tick(); });      // keyboard and assistive tech
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
@@ -467,6 +480,7 @@
     });
   });
 
+  function noHeight() { return new T.Problem("height", "Set your height. If " + $("height").textContent + " is right, tap it."); }
   // The score in its own unit, checked. Throws a T.Problem naming the field to fix.
   function readEntry(ref) {
     var m = mine(), unit = T.unitOf(test, A.units), value = parseFloat($("value").value), field = "value", score, est = false;
@@ -481,9 +495,10 @@
       score = (+h || 0) * 3600 + (+min || 0) * 60 + (+s || 0);
     } else if (test.kind === "height" || test.kind === "ffmi") {
       var tall = heightNow();
-      if (test.kind === "height") { field = "height"; score = tall; }
+      if (test.kind === "height") { if (!A.height) throw noHeight(); field = "height"; score = tall; }
       else {
         if (!(value > 0)) throw new T.Problem("value", "Enter your weight.");
+        if (!A.height) throw noHeight();
         var meters = E.convert(tall, lengthUnit(), "cm") / 100;
         score = T.round(E.convert(value * (1 - fatNow() / 100), weightUnit(), "kg") / (meters * meters), 1); est = true;      // to one decimal, as it is shown
         var fits = T.limits(ref, "kg/m2"); if (score < fits[0] || score > fits[1]) throw new T.Problem("value", "That gives an FFMI of " + score + ", which is outside what we can rank. Check your weight, height and body fat.");
@@ -532,7 +547,7 @@
     var el = $(id);
     if (!el) return;
     if (el.matches(".seg")) el = el.querySelector("button");
-    if (el.tagName === "INPUT") el.setAttribute("aria-invalid", "true");
+    if (el.tagName === "INPUT" || id === "height") el.setAttribute("aria-invalid", "true");
     showError(el);
   }
   // The message sits under the button. Like the Fiber form, focus stays where it is: jumping to the field would

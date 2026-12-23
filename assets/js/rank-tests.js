@@ -191,9 +191,10 @@
   }
   // Whom a result is ranked against, as the page says it. Always their own sex, so it says so ("women", not "people":
   // every first-time visitor tripped over that, and Tony asked for it, Dec 2026). "Women who run marathons" would need
-  // letters too small to read on a phone.
+  // letters too small to read on a phone. Everyone else is "men worldwide": a 5'9" American is taller than 80% of them,
+  // and thought the page was broken when it only said "men" (every tester again; Tony said yes, Dec 2026).
   var WHOM = { lifters: ["men who lift", "women who lift"], runners: ["men who run", "women who run"], marathoners: ["male marathoners", "female marathoners"] };
-  function whom(ref) { var g = ref.d.group; return (WHOM[g.among] || ["men", "women"])[g.sex === "male" ? 0 : 1]; }
+  function whom(ref) { var g = ref.d.group; return (WHOM[g.among] || ["men worldwide", "women worldwide"])[g.sex === "male" ? 0 : 1]; }
   // The next step up or down, landing on round numbers (279 goes to 280, not 284). dir: +1 or -1 on the number itself.
   function bump(test, ref, score, unit, dir) {
     var step = stepOf(test, unit), g = limits(ref, unit), k = score / step;
@@ -304,7 +305,7 @@
   // ---------- percentiles in words ----------
   // Never 100: nobody beats the whole group, themselves included.
   function whole(p) { return p >= 99.9 ? 99.9 : p <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(p))); }
-  // The line under the chart: "Better than 65% of women", or "of women who lift". Tony wants it this plain on every test;
+  // The line under the chart: "Better than 65% of women worldwide", or "of women who lift". Tony wants it this plain on every test;
   // "Data & method" says who they are. `alone` leaves them out, for the chart's spoken description.
   function phrase(test, r, alone) {
     var n = whole(r.percentile), of = alone ? "%" : "% of " + r.among;

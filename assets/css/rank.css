@@ -75,6 +75,11 @@ html body.clean.rank main .rk-hval {
   flex: 1 1 auto; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; outline: 0; cursor: default; white-space: nowrap; -webkit-user-select: none; user-select: none;
   color: var(--text); font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num);
 }
+/* not theirs yet: grey like the "e.g. 180" in the other fields. A tap on it means "yes, that's me". */
+html body.clean.rank main .rk-hval { position: relative; }
+html body.clean.rank main .rk-hval::before { content: ""; position: absolute; inset: -6px 0; }      /* a tap anywhere in the bar's height counts */
+html body.clean.rank main .rk-hval.is-unset { color: #757575; cursor: pointer; }
+html body.clean.rank main .field-invalid > .unit-row .label { color: var(--err); }
 body.rank .rk-time { display: flex; gap: 10px; }
 body.rank .rk-time > .unit-wrap { flex: 1 1 0; min-width: 0; }
 html body.clean.rank main .rk-time input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 44px 0 14px; border: 1px solid #c9cad2; border-radius: 12px; background: #fff; box-shadow: none; color: var(--text); font-family: var(--f-type); font-size: 24px; }
