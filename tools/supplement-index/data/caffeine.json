@@ -1411,9 +1411,33 @@
      "read": "abstract",
      "finding_quote": "Significant increase in systolic blood pressure (SBP) (MD, 9.02 mm Hg, 95% CI, 4.25-13.79 mm Hg, I2 = 0%, p = 0.0002) with consumption of CEDs, compared with controls, but diastolic blood pressure was similar",
      "funding_or_coi": "Authors from Health Canada"
+    },
+    {
+     "pmid": "39139851",
+     "doi": "10.1093/ehjcr/ytae364",
+     "title": "Ventricular fibrillation during football training as a consequence of kratom and caffeine use in an adolescent: case report.",
+     "first_author": "Dodulik",
+     "year": 2024,
+     "journal": "European Heart Journal Case Reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "An 18-year-old man collapsed during football training and required cardiopulmonary resuscitation; the initial rhythm was ventricular fibrillation managed by defibrillation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41672440",
+     "doi": "10.1080/15563650.2026.2624591",
+     "title": "Caffeine clearance in severe intoxication: a comparative case series of hemodialysis, hemoadsorption, and continuous kidney replacement therapy.",
+     "first_author": "Izutani",
+     "year": 2026,
+     "journal": "Clinical Toxicology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A 20-year-old man with a concentration of 181 mg/L experienced cardiopulmonary arrest and underwent veno-arterial extracorporeal membrane oxygenation.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A meta-analysis of submaximal exercise found no effect of caffeine on measured heart rate at all, so the complaint is about perception rather than a measured change.",
+   "counter_evidence": "A meta-analysis of submaximal exercise found no effect of caffeine on measured heart rate at all, so the complaint is about perception rather than a measured change. The serious cases on record are overdoses and stimulant combinations: a cardiac arrest at a blood concentration of 181 mg/L, and a ventricular fibrillation arrest in an 18 year old who had taken kratom with caffeine.",
    "counter_sources": [
     {
      "pmid": "28872376",
@@ -2311,7 +2335,7 @@
   "Three rows carry an F (Sleep Quality, Falling Asleep, Anxiety). That is what the rules give for anything that worsens an outcome by more than a trivial amount, and we think it is honest for caffeine, but a page with three red rows and an A may read oddly next to the other supplements.",
   "The Alertness and Reaction Time rows both take their study count from the same 31-trial attention meta-analysis, for different outcomes within it. If the reviewer dislikes that, the alternative bases are the 7-trial military sleep-loss review for Alertness and the 24-trial athlete review for Reaction Time, which would move Reaction Time to C.",
   "Insulin Sensitivity is flagged Caution on a large short-term effect with no long-term follow-up and observational data pointing the other way. It could reasonably be Unclear instead.",
-  "We could not check DOIs through Scite: the connector reported its free call limit reached until 2026-12-24. All 53 cited DOIs were instead resolved through OpenAlex, which matched every one exactly and flagged no retractions.",
+  "We could not check DOIs through Scite: the connector reported its free call limit reached until 2026-12-24. All 55 cited DOIs were instead resolved through OpenAlex, which matched every one exactly and flagged no retractions.",
   "Muscle Soreness pools a 6-trial count from a 2026 narrative systematic review against a newer three-level meta-analysis that found nothing. A reviewer may prefer D over C."
  ],
  "search_log": [
@@ -2392,13 +2416,18 @@
   },
   {
    "tool": "OpenAlex resolve_references",
-   "query": "All 45 cited DOIs in three batches",
-   "results": "45 of 45 matched exactly, 0 retracted. Used because Scite verify_papers refused with a free-tier call limit until 2026-12-24"
+   "query": "All 55 cited DOIs in three batches",
+   "results": "55 of 55 matched exactly, 0 retracted. Used because Scite verify_papers refused with a free-tier call limit until 2026-12-24"
   },
   {
    "tool": "Scite verify_papers",
    "query": "First batch of 20 cited DOIs",
    "results": "Refused: free trial call limit reached, resets 2026-12-24. No DOIs verified through Scite"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "caffeine overdose arrhythmia case report energy drink adolescents",
+   "results": "Found a ventricular fibrillation case report in a teenager who combined kratom with caffeine, a severe intoxication case series with a cardiac arrest at 181 mg/L, and a review of arrhythmia in adolescents using energy drinks"
   }
  ]
 }

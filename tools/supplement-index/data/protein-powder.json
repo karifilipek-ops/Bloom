@@ -1144,7 +1144,7 @@
    "effect": "trivial",
    "direction": "improves",
    "studies": 15,
-   "studies_basis": "Amirani 2020 meta-analysis: 15 trials of whey measured LDL. It is the only review of protein against a control group that we could open with a separate LDL count. Newer reviews pooled 20 to 65 trials for all blood fats, but their summaries don't say how many measured LDL.",
+   "studies_basis": "Amirani 2020 meta-analysis: 15 trials of whey measured LDL. It is the only review of protein against a control group that we could open with a separate LDL count. Newer reviews pooled 20 to 65 trials for all blood fats, but their summaries don't say how many measured LDL. A few of the 15 used very small whey doses or food instead of a scoop of powder, so the true count for powder is slightly lower.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -2110,7 +2110,8 @@
   "Scite check pending: its daily limit was used up. Every source was checked with OpenAlex and PubMed instead, and no retractions were found.",
   "Funding was not visible for many abstracts. An empty funding field means not seen, never none.",
   "Hidden doping substances in protein powder were not researched in depth. Athletes who are drug-tested need certified products.",
-  "LDL Cholesterol: the study count (15) comes from Amirani 2020 and the headline number from Khosravi 2026, because Khosravi's summary doesn't give a separate LDL count. Soy against other proteins (-4.76 mg/dL) sits just under the 5 mg/dL cutoff."
+  "LDL Cholesterol: the study count (15) comes from Amirani 2020 and the headline number from Khosravi 2026, because Khosravi's summary doesn't give a separate LDL count. Soy against other proteins (-4.76 mg/dL) sits just under the 5 mg/dL cutoff.",
+  "LDL Cholesterol: Amirani 2020's 15 trials include two 4.3 g whey mixed diets, a fortified yogurt and 70 mg whey pills. Recount powder-only trials before publishing; the D doesn't depend on it."
  ],
  "search_log": [
   {

@@ -1,0 +1,258 @@
+{
+  "slug": "protein-powder",
+  "grades": [
+    {
+      "claim": "Muscle Mass",
+      "effect": "small",
+      "direction": "improves",
+      "consistency": "high",
+      "quality": "some_concerns",
+      "studies": 66,
+      "grade": "B",
+      "why": "Nunes 2022: SMD 0.22 (0.15-0.29), 66 trials, I2 7%, about 0.5-0.7 kg extra lean mass, GRADE moderate. Mohammadi 2025: LBM +0.41 kg (56 RCTs), FFM +0.67 kg (34). Morton 2018: FFM +0.30 kg. All between 0.3 and 1.5 kg, so small. Contrary: Al-Rawhani 2024 found nothing for lean mass in adults 60+ (11 trials); without lifting the effect isn't clear.",
+      "pmids": [
+        "35187864",
+        "41470822",
+        "28698222",
+        "39303495"
+      ]
+    },
+    {
+      "claim": "Muscle Strength",
+      "effect": "small",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 50,
+      "grade": "B",
+      "why": "Nunes 2022: lower body SMD 0.20 (50 trials), bench 0.20 (34 trials), low certainty; 0.40 for lower body at 1.6 g/kg or more. Morton: 1RM +2.49 kg. Right on the small/trivial line. Handgrip unclear; Zhao 2026 pooled strength in athletes just misses (0.31, -0.01 to 0.64) and only energy-unmatched trials were positive.",
+      "pmids": [
+        "35187864",
+        "28698222",
+        "41433039",
+        "41228181",
+        "39303495"
+      ]
+    },
+    {
+      "claim": "Body Fat",
+      "effect": "trivial",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "good",
+      "studies": 93,
+      "grade": "D",
+      "why": "Mohammadi 2025: fat mass -0.66 kg (-0.91 to -0.41), 93 trials, I2 42%, high certainty. Belfield 2026 (dieting) -0.69 kg. Both under the 1 kg cut-off. Xiao 2025 and older-adult reviews: no clear change.",
+      "pmids": [
+        "41470822",
+        "43119536",
+        "40851900",
+        "39303495"
+      ]
+    },
+    {
+      "claim": "Body Weight",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "moderate",
+      "quality": "good",
+      "studies": 114,
+      "grade": "D",
+      "why": "Mohammadi 2025: -0.22 kg (-0.52 to 0.09), 114 trials, high certainty. Xiao 2025 also none.",
+      "pmids": [
+        "41470822",
+        "40851900"
+      ]
+    },
+    {
+      "claim": "Appetite",
+      "effect": "mixed",
+      "direction": "improves",
+      "consistency": "low",
+      "quality": "some_concerns",
+      "studies": 8,
+      "grade": "C",
+      "why": "Right after a serving, protein cuts hunger about 7 mm and raises fullness 10 mm of 100 (Kohanmoo 2020, 49 acute papers, protein in general), but whey did not beat carbs short term (Mollahosseini, -0.39 mm), long-term results are -4 mm in 3 whey trials against no effect in Kohanmoo's 19 long-term papers, and daily intake does not fall in older adults (2021 review, PMID 33037427). Count is whey-only publications from Mollahosseini.",
+      "pmids": [
+        "32768415",
+        "29072167",
+        "33037427"
+      ]
+    },
+    {
+      "claim": "Recovery",
+      "effect": "mixed",
+      "direction": "improves",
+      "consistency": "low",
+      "quality": "some_concerns",
+      "studies": 20,
+      "grade": "C",
+      "why": "Pearson 2023: isokinetic strength loss is blunted at 24-72 h (0.45-0.64) but two of three results vanish when one trial is removed; isometric strength shows no clear effect until 96 h. Zhao 2026: no clear effect on fatigue recovery (43 studies, 0.16, -0.01 to 0.33, very low certainty). About 20 trials measured strength after damage (counted from Pearson's table).",
+      "pmids": [
+        "36513777",
+        "41433039"
+      ]
+    },
+    {
+      "claim": "Muscle Soreness",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 25,
+      "grade": "D",
+      "why": "Pearson 2023: no overall effect at any time point up to 96 h (11-32 comparisons); about 25 separate studies in its table measured soreness. Dropping one trial gives a trivial 0.23 at 72 h only.",
+      "pmids": [
+        "36513777"
+      ]
+    },
+    {
+      "claim": "Endurance",
+      "effect": "mixed",
+      "direction": "improves",
+      "consistency": "low",
+      "quality": "some_concerns",
+      "studies": 15,
+      "grade": "C",
+      "why": "Xiao 2025: time to exhaustion up (0.45, 5 trials), time trials flat (-0.02, 10 trials). Lin 2021 found time trials 29 s faster. Zhao 2026: 0.21 overall, gone when calories are matched. House rule: only time to exhaustion improves = mixed.",
+      "pmids": [
+        "40851900",
+        "33358231",
+        "41433039"
+      ]
+    },
+    {
+      "claim": "Blood Glucose",
+      "effect": "trivial",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 34,
+      "grade": "D",
+      "why": "Mohammadi 2023: fasting glucose -1.83 mg/dL (34 trials), HbA1c unchanged; authors call it clinically insignificant. Whey just before a meal does cut the spike clearly (Smedegaard 2023, peak -1.4 mmol/L, 16 crossover trials, high certainty), but that is a one-meal effect.",
+      "pmids": [
+        "37798798",
+        "37536867",
+        "41228181",
+        "39019167"
+      ]
+    },
+    {
+      "claim": "Blood Pressure",
+      "effect": "trivial",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 18,
+      "grade": "D",
+      "why": "Whey -1.54 mmHg (18 trials, Vajdi 2023), milk proteins -1.99 (Mohammadi 2026): both just under 2. Around -2.2 to -2.7 in people with metabolic disease or high blood pressure (Zhou 2024). Diastolic unchanged.",
+      "pmids": [
+        "37419751",
+        "40471664",
+        "38924998"
+      ]
+    },
+    {
+      "claim": "LDL Cholesterol",
+      "effect": "trivial",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 41,
+      "grade": "D",
+      "why": "Soy -4.76 mg/dL (41 trials, Blanco Mejia 2019), just under 5. Milk proteins no significant change (Mohammadi 2026). -3.45 across proteins in overweight adults, weaker without high-risk trials (Khosravi 2026). -8.5 for whey in metabolic syndrome only (Amirani 2020).",
+      "pmids": [
+        "31006811",
+        "40471664",
+        "42632112",
+        "32958070"
+      ]
+    },
+    {
+      "claim": "Bone Density",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "high",
+      "quality": "some_concerns",
+      "studies": 10,
+      "grade": "D",
+      "why": "Hidayat 2023: no effect at any site (spine 10 trials, whole body 7). Contrary: higher protein diets +0.52% at the spine only (Shams-White 2017, 5 trials).",
+      "pmids": [
+        "37526672",
+        "28404575",
+        "31301138"
+      ]
+    },
+    {
+      "claim": "Kidney Function",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "high",
+      "quality": "some_concerns",
+      "studies": 28,
+      "grade": "Safe",
+      "why": "Devries 2018: 28 trials, change in GFR no different (0.11, -0.05 to 0.27). Van Elswyk 2018 agrees; mostly under 6 months and diets rather than powders. Not for people with kidney disease.",
+      "pmids": [
+        "30383278",
+        "30032227"
+      ]
+    },
+    {
+      "claim": "Heavy Metals",
+      "effect": "mixed",
+      "direction": "worsens",
+      "consistency": "low",
+      "quality": "some_concerns",
+      "studies": 0,
+      "grade": "Caution",
+      "why": "Metals found in every sample tested by Chen 2026, plant powders about three times more lead. Bandara 2020: hazard index under 1 at 1-3 servings. Chen: 95th percentile 1.28 at heavy use. No human trials. A product and heavy-use concern, not proven harm.",
+      "pmids": [
+        "41655677",
+        "33005567",
+        "40773863",
+        "41239695"
+      ]
+    },
+    {
+      "claim": "Acne",
+      "effect": "mixed",
+      "direction": "worsens",
+      "consistency": "low",
+      "quality": "serious_concerns",
+      "studies": 1,
+      "grade": "Caution",
+      "why": "One small RCT (49 men, 6 months) found no worsening, but 16 case reports, some with acne clearing after stopping and returning on restart, and a case-control study (47% vs 28% users) point the other way. Rubric: case reports of real harm = Caution.",
+      "pmids": [
+        "38291989",
+        "38633058",
+        "22988649",
+        "23257731",
+        "28326292"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "claim": "Muscle Soreness",
+      "ours": "D, 20 studies",
+      "mine": "D, 25 studies",
+      "who_is_right": "ours",
+      "why": "Same letter. My 25 counted every soreness study in Pearson's table, including 3 plain-milk trials and 2 mixed products. The rubric says count only the supplement itself, so 20 is right.",
+      "pmids": [
+        "36513777"
+      ]
+    },
+    {
+      "claim": "LDL Cholesterol",
+      "ours": "D, 15 studies",
+      "mine": "D, 41 studies",
+      "who_is_right": "unsure",
+      "why": "Same letter. My 41 are trials of soy against other proteins, which test the type of protein and not adding protein powder, so 41 is the wrong count. Their 15 fits the claim better, but Amirani's table includes trials that aren't protein powder: two multi-ingredient diets with 4.3 g whey, a yogurt with calcium and vitamin D, and 70 mg whey pills. By the rubric's 'supplement itself' rule the true count may be a little under 15, all in people with metabolic problems.",
+      "pmids": [
+        "32958070",
+        "31006811",
+        "42632112"
+      ]
+    }
+  ]
+}
