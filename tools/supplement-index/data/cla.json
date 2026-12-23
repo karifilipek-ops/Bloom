@@ -48,7 +48,7 @@
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
-   "grade_reason": "CLA beats placebo by only about 1 lb of fat, half of our 2.2 lb line for a loss that matters. In the best-run trials the gap shrinks to about 0.2 lb, which could be chance.",
+   "grade_reason": "CLA beats placebo by only about 1 lb of fat, less than half of our 2.2 lb line for a loss that matters. In the best-run trials the gap shrinks to about 0.2 lb, which could be chance.",
    "effect_number": "Fat mass 0.44 kg lower than placebo (95% CI 0.23 to 0.66), 49 comparisons. High-quality trials only: 0.09 kg lower (0.57 lower to 0.39 higher), 11 comparisons. Under 12 weeks 0.45 kg; 12 weeks or more 0.44 kg. Body fat percentage 0.77 points lower (0.45 to 1.09); high-quality trials 0.45 (1.06 lower to 0.14 higher).",
    "real_life": "About 1 lb (0.44 kg) less fat than people on a placebo. You would not see it in the mirror.",
    "groups": [
@@ -152,7 +152,7 @@
     {
      "pmid": null,
      "doi": "10.2903/j.efsa.2015.3953",
-     "title": "Scientific Opinion on the substantiation of a health claim related to an equimolar mixture of the CLA isomers c9,t11 and t10,c12 marketed as Clarinol® and Tonalin® and “contributes to a reduction in body fat mass” pursuant to Article 13(5) of Regulation (EC) No 1924/2006",
+     "title": "Scientific Opinion on the substantiation of a health claim related to an equimolar mixture of the CLA isomers c9,t11 and t10,c12 (marketed as Clarinol® and Tonalin®) and “contributes to a reduction in body fat mass” pursuant to Article 13(5) of Regulation (EC) No 1924/2006",
      "first_author": "EFSA NDA Panel",
      "year": 2015,
      "journal": "EFSA Journal",
@@ -220,7 +220,7 @@
    ],
    "dose": "3 g or more of CLA a day",
    "duration": "4 weeks to 1 year",
-   "plain_english": "Don't expect the scale to say much. Across dozens of trials, people on CLA ended up less than 1 lb lighter than people on placebo. If you're overweight it's closer to 1.5 lb, and if you're already lean it's basically nothing.",
+   "plain_english": "Don't expect the scale to say much. Across dozens of trials, people on CLA ended up less than 1 lb lighter than people on placebo. If you're overweight it's a bit over 1 lb, and if you're already lean it's basically nothing.",
    "sources": [
     {
      "pmid": "37671495",
@@ -551,7 +551,7 @@
    ],
    "dose": "0.9 to 5.6 g a day",
    "duration": "One dose up to 8 weeks",
-   "plain_english": "CLA doesn't give you more stamina. The biggest trial gave it to 80 men for 8 weeks and saw no change at all. The claim that it boosts endurance leans mostly on mice that swam or ran longer.",
+   "plain_english": "CLA doesn't give you more stamina. The biggest trial gave it to 80 men for 8 weeks and saw no change at all. The endurance claim comes largely from mice, which ran about 26% longer on it.",
    "sources": [
     {
      "pmid": "26003683",
@@ -622,7 +622,7 @@
      "journal": "Journal of medicinal food",
      "type": "other",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "The maximum running time in CLA-fed mice was significantly longer, by 26%, compared to that of the control mice.",
      "funding_or_coi": null
     }
    ]
@@ -1006,7 +1006,7 @@
     },
     {
      "group": "Overweight, usual 50/50 mix",
-     "finding": "No change after 6 months, using the most accurate lab test there is (49 people)."
+     "finding": "No change after 6 months, using the standard lab test for insulin sensitivity (49 people)."
     },
     {
      "group": "Type 2 diabetes",
@@ -1019,7 +1019,7 @@
    ],
    "dose": "3 to 4 g a day",
    "duration": "4 weeks to 1 year",
-   "plain_english": "With the usual mixed pills, most trials found insulin works about the same as on placebo. The worry is one half of the mix. Taken alone, the t10,c12 form made insulin resistance clearly worse in men with obesity. If you have diabetes or prediabetes, this is not the pill for you.",
+   "plain_english": "With the usual mixed pills, most trials found insulin works about the same as on placebo. The worry is the two halves of the mix on their own. Each made insulin work less well in men with obesity, and the t10,c12 half did it most clearly. If you have diabetes or prediabetes, this is not the pill for you.",
    "sources": [
     {
      "pmid": "37794481",
@@ -1305,7 +1305,7 @@
    "participants": null,
    "grade_override": null,
    "safety_label": "Rare liver injury reports",
-   "counter_evidence": "In a one-year trial of a high dose (6 g a day) in people with obesity, liver blood tests were part of the safety checks and the CLA group had no more side effects than placebo.",
+   "counter_evidence": "In people with obesity who took a high dose, 6 g a day, for up to a year, lab tests showed no harm. Only the first 28 weeks had a placebo group to compare with.",
    "counter_sources": [
     {
      "pmid": "15354322",
@@ -1316,7 +1316,7 @@
      "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "Laboratory tests showed no adverse effects of CLA.",
      "funding_or_coi": null
     }
    ],
@@ -1455,7 +1455,7 @@
    {
     "pmid": null,
     "doi": "10.2903/j.efsa.2012.2700",
-    "title": "Statement on the safety of the “conjugated linoleic acid (CLA)-rich oils” Clarinol® and Tonalin® TG 80 as Novel Food ingredients",
+    "title": "Statement on the safety of the “conjugated linoleic acid (CLA) rich oils” Clarinol® and Tonalin® TG 80 as Novel Food ingredients",
     "first_author": "EFSA NDA Panel",
     "year": 2012,
     "journal": "EFSA Journal",
@@ -1649,7 +1649,7 @@
   }
  ],
  "safety": {
-  "upper_limit": "Europe cleared two brand-name CLA oils at 3 to 3.5 g of CLA a day for up to 6 months. Beyond 6 months, or if you have type 2 diabetes, its reviewers said safety has not been shown. One trial gave people with obesity 6 g a day and saw no more side effects than on placebo.",
+  "upper_limit": "Europe cleared two brand-name CLA oils at 3 to 3.5 g of CLA a day for up to 6 months. Beyond 6 months, or if you have type 2 diabetes, its reviewers said safety has not been shown. One trial gave people with obesity 6 g a day for up to a year and saw no harm, but only the first 28 weeks had a placebo group.",
   "side_effects": "Mostly stomach stuff: diarrhea, soft stools, nausea, constipation. In a Spanish survey of 1,235 people using CLA foods, about 2% reported a side effect. In trials, people on CLA dropped out or complained about as often as people on placebo. Rarer but serious: three reports of liver injury. One 12-week trial also found arteries relaxed a little less well, though a later trial did not see that.",
   "interactions": "In people with high blood pressure, CLA made the blood pressure drug ramipril work more strongly, so ask before mixing them. It can nudge blood sugar up, which works against diabetes medicine. We found no studies on mixing it with blood thinners or statins. That means nobody has checked, not that it's safe.",
   "talk_to_clinician_first": "Skip it if you have liver disease, or if you have type 2 diabetes or prediabetes. Don't take it while pregnant: we found no safety trials of CLA alone, and one study of 70 births linked more CLA in the baby's blood to a shorter pregnancy. That doesn't prove CLA was the cause. Avoid it while breastfeeding too. It passes into milk, and one of three small trials found it lowered the fat in the milk. Don't give it to children: in one trial, kids on CLA built less bone than kids on placebo.",
@@ -1657,7 +1657,7 @@
    {
     "pmid": null,
     "doi": "10.2903/j.efsa.2012.2700",
-    "title": "Statement on the safety of the “conjugated linoleic acid (CLA)-rich oils” Clarinol® and Tonalin® TG 80 as Novel Food ingredients",
+    "title": "Statement on the safety of the “conjugated linoleic acid (CLA) rich oils” Clarinol® and Tonalin® TG 80 as Novel Food ingredients",
     "first_author": "EFSA NDA Panel",
     "year": 2012,
     "journal": "EFSA Journal",
@@ -1881,7 +1881,7 @@
   },
   {
    "claim": "It's a natural fat, so it can't hurt you",
-   "reality": "Pills hold about 30 times what one group of UK adults got from food, and half of it is a form that food barely contains. That form, taken alone, made insulin resistance worse in men with obesity. Three people have also had liver injury after taking CLA.",
+   "reality": "A usual 3 g dose is about 30 times what one group of UK adults got from food, and about half of it is a form that food barely contains. That form, taken alone, made insulin resistance worse in men with obesity. Three people have also had liver injury after taking CLA.",
    "sources": [
     {
      "pmid": "19968893",
@@ -1989,13 +1989,15 @@
   }
  ],
  "unsure": [
+  "Scite check pending: the daily limit was used up. All 61 DOIs were matched in OpenAlex on 2026-12-23 with no retractions. Four papers have no DOI and were checked only in PubMed (PMIDs 12173945, 17119522, 33815928, 22345346).",
   "Trial counts for Body Fat (23), Body Weight (57), Muscle Mass (19) and LDL (49) are lower bounds worked out from comparisons minus extra arms. The reviews do not print trial counts per outcome.",
   "Asbaghi 2024 includes a couple of trials that mixed CLA with other ingredients and some repeat papers on the same people. They could not be taken out of the pooled numbers.",
   "Muscle Mass is a close call: 0.27 kg sits just under the 0.3 kg line, and the high-quality trials show 0.65 kg.",
   "Insulin Sensitivity could be argued as a harm (Caution) because of the pure t10,c12 result. Few people buy that form, so the row stays on the usual mix and the harm is in the groups, forms and safety text.",
   "For three insulin trials (Eyjolfson 2004, Bulut 2013, Esmaeili Shahmirzadi 2019) the summary only gives a before and after change, so they count as no difference from placebo.",
+  "Nazare 2007 (Metabolic Rate) reports a rise in resting burn within the CLA group only, so it counts as no difference from placebo.",
   "Pina 2016 and Hung 2012 are not in PubMed. They were read as summaries in Consensus.",
-  "We could not see funding for most single trials. Several of the positive long trials (Gaullier 2004, 2005 and 2007) used maker-branded oils."
+  "We could not see funding for most single trials. The 6-month trial behind Gaullier 2007 and Syvertsen 2007 used Clarinol, a branded oil."
  ],
  "search_log": [
   {

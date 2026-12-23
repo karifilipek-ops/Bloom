@@ -1,0 +1,131 @@
+{
+ "slug": "melatonin",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Falling Asleep",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 17,
+   "why_if_different": "Pooled SOL about -7 min (Ferracioli-Oda 2013, fixed; -10 min random), Brzezinski 2005 -4 min, Maruani 2023 PR melatonin -6.3 min subjective / -5.1 objective. Cut-off table: 10 min noticeable, 5 trivial, so small. 15-19 trials, consistent direction, low-to-moderate trial quality. Much bigger in delayed sleep phase (-23 min, van Geijlswijk 2010) which belongs in groups, not the headline."
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 23,
+   "why_if_different": "Fatemeh 2022 pooled PSQI -1.24 (23 RCTs, I2 81%) is below the 1.5-point trivial line in RUBRIC's table; Ferracioli-Oda SMD 0.22 sits right on the small/trivial boundary. Rubric says judge real-life units first, so trivial -> D. Honestly borderline: a defensible C if the SMD is treated as the main result. Subgroups are disease populations (respiratory -2.20, metabolic -2.74), not healthy buyers."
+  },
+  {
+   "claim": "Jet Lag",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 10,
+   "why_if_different": "Only evidence is Cochrane Herxheimer 2001 (10 trials, 9 usable, search last updated 2008, no new trials found). 8 of 10 trials positive, NNT 2, but every outcome is a subjective jet-lag rating and there is no modern replication or GRADE rating. Consistent but old and soft, so B rather than A."
+  },
+  {
+   "claim": "Anxiety",
+   "ours": null,
+   "mine": "A",
+   "my_effect": "moderate",
+   "my_studies": 18,
+   "why_if_different": "Cochrane Madsen 2020: preoperative anxiety VAS -11.69 (95% CI -13.80 to -9.59), 18 trials, 1264 participants, moderate certainty; postoperative much smaller (-5.04). Crosses the 10-point noticeable line on a 0-100 scale. Mechanically A. But this is a hospital premedication claim, 50-120 min after a tablet before surgery, not everyday anxiety."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 23,
+   "why_if_different": "Mohammadi 2025 SBP -2.34 mmHg (95% CI -4.13 to -0.55, 23 trials, I2 70%, GRADE low), DBP null. Just over the 2 mmHg trivial line and well under the 5 mmHg noticeable line. Grossman 2011 found -6.1 for controlled-release only and nothing for fast-release; Lee 2022 asleep SBP -3.57 with CI crossing zero; Lauritzen 2026 (n=15, T2D) null. Borderline C."
+  },
+  {
+   "claim": "Migraines",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 9,
+   "why_if_different": "Two 2026 meta-analyses of the same ~9 RCTs disagree: PMID 41627537 reports -1.54 headache days and response rate RR 1.38, while the network meta-analysis PMID 41139810 finds no significant difference vs placebo. Trials split too: Goncalves 2016 positive vs placebo, Alstadhaug 2010 Class I negative, Ebrahimi-Monfared 2017 only as add-on. Real split -> mixed -> C."
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": "Guo 2026 pooled endurance SMD 0.58, but its own split shows time-to-exhaustion 0.62 (p=0.008) and time trials 0.38 (p=0.4, I2 65%). RUBRIC's endurance rule: if only time to exhaustion improves, the row is mixed with low consistency. Drummond 2024 found nothing for time trial or VO2. Trials are tiny (10-30 people, 266 across 19 studies)."
+  },
+  {
+   "claim": "Recovery",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 7,
+   "why_if_different": "Guo 2026 CK SMD 0.59 (7 trials, I2 0%) with funnel asymmetry flagged by the authors; LDH 0.45 non-significant. Drummond 2024 concludes melatonin is not ergogenic but may aid recovery. Nearly all from one Tunisian group, n=10-20 soccer players, mostly adolescents, biomarker-led rather than soreness or performance in ordinary lifters."
+  },
+  {
+   "claim": "Alertness",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 11,
+   "why_if_different": "Direction depends entirely on timing. Sumsuzzman 2021: daytime melatonin cut accuracy in healthy adults (SMD -0.74, 95% CI -1.03 to -0.45); Atkinson 2005 lowered alertness and short-term memory; Suhner 1998 flagged subjective sleepiness while driving. Against that, PR melatonin improved next-morning alertness in 55+ insomnia patients (Lemoine 2007 -15.7 vs -6.8 mm; Wade 2007 responder 26% vs 15%). Genuinely two-directional -> C."
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 7,
+   "why_if_different": "Guo 2026: CK SMD 0.59 (95% CI 0.29 to 0.89, 7 trials, I2 0%), LDH 0.45 non-significant, ASAT 0.99 with I2 80%. Authors report funnel asymmetry for LDH and ASAT and caution on CK. Under 10 trials so not A; 4 or more and one direction so not C. A blood marker, so the row should say plainly that it is not soreness or strength."
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 27,
+   "why_if_different": "The newest dedicated review, Dias 2026 (31 RCTs, 27 for fasting glucose), found no significant reduction in fasting glucose; Lauritzen 2021 also null (g -0.07, 95% CI -0.22 to 0.08). Mohammadi 2025's -11.63 mg/dL is the outlier and is driven by cardiometabolic-disease trials with high heterogeneity and GRADE low. Two of three pooled results null -> none -> D."
+  },
+  {
+   "claim": "Natural Melatonin",
+   "ours": null,
+   "mine": "Likely Safe",
+   "my_effect": "none",
+   "my_studies": 3,
+   "why_if_different": "Few trials measured own production directly. Wright 1986 (2 mg, 3-4 weeks) found no change in LH, GH, T4, testosterone or cortisol, and endogenous melatonin onset advanced 1-3 h in 5 of 12 people, a timing shift rather than shutdown. Lemoine 2007 found no rebound insomnia or withdrawal after 3 weeks of PR 2 mg. Nagl 2026 describes a dose-dependent phase shift, not suppression. 1-3 direct measurements and nothing long-term -> Likely Safe, not Safe."
+  },
+  {
+   "claim": "Heart Failure",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": "A real but unsettled signal: Nnadi et al., AHA Scientific Sessions 2025, TriNetX records of 130,828 adults with insomnia, melatonin a year or longer, heart failure 4.6% vs 2.7%, HR 1.89 (95% CI 1.78-2.00), plus more HF hospitalisation and double all-cause death. Conference abstract, not peer reviewed, confounding by indication, no insomnia severity. NHANES (Khan 2026) found no association (HF aOR 0.88, 95% CI 0.43 to 1.80) but captures only 30-day use and prevalent disease. Conflicting, so Caution, not Unclear and not Harm. No randomised evidence either way."
+  },
+  {
+   "claim": "Birth Outcomes",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "No trial of ordinary supplement doses in healthy pregnancy. Nagl 2026 reports melatonin crosses the placenta unchanged and reaches breast milk, that a phase I trial of 30 mg/day in early-onset preeclampsia saw more small-for-gestational-age babies than historical controls, and that a 10-60 mg intrapartum trial saw more special care nursery admissions, with no breastfeeding pharmacokinetic or safety trials at all. German BfR advises avoidance. Caution on a precautionary basis, with the reason stated."
+  },
+  {
+   "claim": "Serotonin Syndrome",
+   "ours": null,
+   "mine": "Unclear",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": "Nobody has measured this directly. Erland 2017 found undeclared serotonin in 8 of 31 products at 1-75 micrograms, which is a labelling problem rather than a demonstrated interaction, and my searches found no case report of melatonin-induced serotonin syndrome. Fluvoxamine raises melatonin levels (a CYP1A2 interaction, drowsiness), which is not the same thing. Unclear, never orange, and I doubt this row earns a place on the page."
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
