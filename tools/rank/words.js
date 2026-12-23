@@ -1,4 +1,4 @@
-// Prints every line of words a result can show, on all 18 tests, side by side, to be read before a launch: node tools/rank/words.js
+// Prints every line of words a result can show, on every test, side by side, to be read before a launch: node tools/rank/words.js
 // Look for one thing said two ways, a unit written two ways, or a word used nowhere else on the page.
 const fs=require('fs'),R=require('path').join(__dirname,'../../')+'/',E=global.BodymathRank=require(R+'assets/js/rank-engine.js'),T=require(R+'assets/js/rank-tests.js');
 for(const t of T.TESTS){const refs=E.load(JSON.parse(fs.readFileSync(R+'where-do-you-rank/data/'+t.id+'.json')));

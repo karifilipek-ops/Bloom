@@ -26,6 +26,7 @@ body.rank .rk-tab[aria-selected="true"] { background: var(--tab); color: var(--t
 html body.clean.rank main .rk-tests .seg.multi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 html body.clean.rank main .rk-tests .seg.multi button { min-width: 0; min-height: var(--h-choice); padding: 4px 6px; white-space: normal; text-align: center; line-height: 19px; letter-spacing: .012em; }
 html body.clean.rank main .rk-tests .seg.multi button > span { min-width: 0; }
+html body.clean.rank main .rk-tests .seg.multi button:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* five strength tests: the last one fills its row */
 html body.clean.rank main #rk-picker .actions { margin-top: 22px; }
 html body.clean.rank main :is(#rk-picker, #rk-entry) .actions .btn { min-height: 62px; font-size: 31px; letter-spacing: .053em; }
 @media (max-width: 359px) { html body.clean.rank main :is(#rk-picker, #rk-entry) .actions .btn { font-size: 25px; letter-spacing: .02em; padding: 0 10px; } }

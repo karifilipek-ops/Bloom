@@ -1,4 +1,4 @@
-// The 18 tests of "Where Do You Rank?" (/where-do-you-rank/): what each one asks for, how its numbers read, and
+// The 13 tests of "Where Do You Rank?" (/where-do-you-rank/): what each one asks for, how its numbers read, and
 // the words around them. No DOM, so tests/rank-tests.test.js can load it. Percentiles come from rank-engine.js.
 (function (root, factory) {
   var api = factory(typeof module === "object" && module.exports ? require("./rank-engine.js") : root.BodymathRank);
@@ -18,17 +18,10 @@
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I squatted", noun: "squat", eg: [275, 125], egF: [135, 60] },
     { id: "deadlift", crowd: "lifters", cat: "strength", name: "Deadlift", icon: "deadlift", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I deadlifted", noun: "deadlift", eg: [315, 145], egF: [185, 85] },
-    { id: "overhead_press", crowd: "lifters", cat: "strength", name: "Overhead Press", icon: "overhead-press", kind: "lift", cta: "Enter my lift",
-      hint: "Use a strict press for up to 12 reps. No need to test your max.", ask: "What if I pressed", noun: "overhead press", eg: [115, 52.5], egF: [65, 30] },
     { id: "push_ups", crowd: "lifters", cat: "strength", name: "Push-Ups", icon: "push-ups", kind: "reps", cta: "Enter my reps",
       hint: "Use the most push-ups you can do in one set.", ask: "What if I did", eg: [25, 25], egF: [10, 10] },
     { id: "pull_ups", crowd: "lifters", cat: "strength", name: "Pull-Ups", icon: "pull-ups", kind: "reps", cta: "Enter my reps",
       hint: "Use the most strict pull-ups you can do in one set.", ask: "What if I did", eg: [6, 6], egF: [1, 1] },
-    { id: "plank", cat: "strength", name: "Plank", icon: "plank", kind: "time", hours: false, step: 5, cta: "Enter my time",
-      hint: "Use your longest forearm plank before your hips drop.", ask: "What if I held", label: "Longest plank", noun: "plank time" },
-    { id: "grip_strength", cat: "strength", name: "Grip Strength", icon: "grip-strength", kind: "weight", steps: { imperial: 2, metric: 1 }, cta: "Enter my grip",
-      hint: "Use a reading from a grip tester (dynamometer).", ask: "What if I squeezed", label: "Grip strength", card: "Grip", noun: "grip", eg: [90, 41], egF: [55, 25],
-      variant: { name: "How was it measured?", options: [["one", "Best one hand"], ["both", "Both hands added"]] } },
 
     { id: "vo2_max", cat: "cardio", name: "VO2 Max", icon: "vo2-max", kind: "vo2", step: 0.5, cta: "Enter my VO2 max",
       hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO2 max was", label: "VO2 max", noun: "VO2 max", eg: [42, 42], egF: [35, 35] },
@@ -38,10 +31,6 @@
       hint: "Use your best mile.", ask: "What if I ran", label: "Mile time", noun: "mile time" },
     { id: "run_5k", crowd: "runners", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster",
       hint: "Use your best 5K.", ask: "What if I ran", label: "5K time", noun: "5K time" },
-    { id: "run_10k", crowd: "runners", cat: "cardio", name: "10K Time", icon: "run-10k", kind: "time", hours: true, step: 30, cta: "Enter my time", than: "Faster",
-      hint: "Use your best 10K.", ask: "What if I ran", label: "10K time", noun: "10K time" },
-    { id: "marathon", crowd: "marathoners", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", than: "Faster",
-      hint: "Use your official finish time from a marathon.", ask: "What if I ran", label: "Marathon time", noun: "marathon time" },
 
     { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
@@ -101,11 +90,10 @@
     return h ? h + ":" + pad(m) + ":" + pad(s % 60) : m + ":" + pad(s % 60);
   }
   // "24:30", "1:02:03" or plain digits read from the right ("2430" = 24:30). Returns seconds or NaN.
-  // With `test`, a lone "3" or "25" means what a person would mean by it: 3 hours for a marathon, 25 minutes for a run, and
-  // for a plank 3 minutes but 45 seconds.
+  // With `test`, a lone "25" means what a person would mean by it: 25 minutes.
   function readClock(text, test) {
     var t = String(text).trim().replace(/[.\s]+/g, ":");
-    if (test && /^\d{1,2}$/.test(t)) return +t * (test.id === "marathon" && +t < 10 ? 3600 : test.than === "Faster" || +t <= 10 ? 60 : 1);
+    if (test && /^\d{1,2}$/.test(t)) return +t * 60;
     if (/^\d{1,6}$/.test(t)) t = t.length < 3 ? "0:" + t : t.replace(/(\d{1,2})(\d{2})$/, "$1:$2").replace(/^(\d+)(\d{2}):/, "$1:$2:");
     if (!/^\d{1,3}(:\d{1,2}){1,2}$/.test(t)) return NaN;
     try { return E.parseTime(t); } catch (e) { return NaN; }
@@ -139,7 +127,7 @@
   function read(test, text, unit) {   // what someone typed -> a number, or NaN
     if (unit === "s") {
       var s = readClock(text, test);
-      return test.hours && s < (test.id === "marathon" ? 7000 : 1500) ? s * 60 : s;      // "3:30" or "330" is hours and minutes for a marathon, and "1:05" is for a 10K
+      return test.hours && s < 1500 ? s * 60 : s;      // for a run that takes hours, "1:05" is hours and minutes
     }
     if (test.kind === "height" && unit === "in") return readFeet(text);
     var t = String(text).replace(/,(?=\d{3}(\D|$))/g, "").replace(",", ".").replace(/[a-z\/\u00b2]+\d?\s*$/i, "").trim();
@@ -188,10 +176,9 @@
     return r;
   }
   // Whom a result is ranked against, as the page says it. Always their own sex, so it says so ("women", not "people":
-  // every first-time visitor tripped over that, and Tony asked for it, Dec 2026). "Women who run marathons" would need
-  // letters too small to read on a phone. Everyone else is "men worldwide": a 5'9" American is taller than 80% of them,
+  // every first-time visitor tripped over that, and Tony asked for it, Dec 2026). Everyone else is "men worldwide": a 5'9" American is taller than 80% of them,
   // and thought the page was broken when it only said "men" (every tester again; Tony said yes, Dec 2026).
-  var WHOM = { lifters: ["men who lift", "women who lift"], runners: ["men who run", "women who run"], marathoners: ["male marathoners", "female marathoners"] };
+  var WHOM = { lifters: ["men who lift", "women who lift"], runners: ["men who run", "women who run"] };
   function whom(ref) { var g = ref.d.group; return (WHOM[g.among] || ["men worldwide", "women worldwide"])[g.sex === "male" ? 0 : 1]; }
   // The next step up or down, landing on round numbers (279 goes to 280, not 284). dir: +1 or -1 on the number itself.
   function bump(test, ref, score, unit, dir) {
@@ -204,24 +191,18 @@
   var TICKS = { plain: [1, 2, 5, 10, 20, 25, 50, 100, 150, 200, 250, 300, 500, 1000, 2000], "in": [1, 2, 4, 6, 12, 24], s: [15, 30, 60, 120, 180, 300, 600, 900, 1200, 1800, 3600, 7200, 14400] };
   // How far the What If and the chart go: the best (or tallest, or leanest) any human is on record for, as of December
   // 2026, rounded to the next step, so nobody knows a real person who is off the end (Tony). [lowest, highest] for men
-  // and women, null where the curve's own end is far enough. Records that are about not stopping (10,507 push-ups, a
-  // 9-hour plank) are left out: those tests stop at a great single effort. Sources: tools/rank/README.md.
+  // and women, null where the curve's own end is far enough. Records that are about not stopping
+  // (10,507 push-ups) are left out: those tests stop at a great single effort. Sources: tools/rank/README.md.
   var REACH = {
     bench_press: { lb: [[null, 785], [null, 460]], kg: [[null, 355], [null, 210]] },
     squat: { lb: [[null, 1160], [null, 730]], kg: [[null, 525], [null, 332.5]] },
     deadlift: { lb: [[null, 1130], [null, 720]], kg: [[null, 512.5], [null, 325]] },
-    overhead_press: { lb: [[null, 530], [null, 275]], kg: [[null, 240], [null, 125]] },
     push_ups: { reps: [[null, 240], [null, 190]] },
     pull_ups: { reps: [[null, 90], [null, 55]] },
-    plank: { s: [[null, 1800], [null, 1800]] },
-    grip_strength_both: { lb: [[null, 760], [null, 460]], kg: [[null, 344], [null, 208]] },
-    grip_strength_one: { lb: [[null, 394], [null, 230]], kg: [[null, 178], [null, 104]] },
     vo2_max: { "ml/kg/min": [[null, 97.5], [null, 82]] },
     resting_heart_rate: { bpm: [[25, null], [25, null]] },
     one_mile: { s: [[222, null], [246, null]] },
     run_5k: { s: [[755, null], [834, null]] },
-    run_10k: { s: [[1571, null], [1726, null]] },
-    marathon: { s: [[7170, null], [7796, null]] },
     height: { "in": [[40, 107], [40, 97]], cm: [[102, 272], [102, 246]] },
     ffmi: { "kg/m2": [[null, 42], [null, 32]] },
     arm_circumference: { "in": [[null, 25], [null, 22]], cm: [[null, 64], [null, 56]] },
@@ -355,14 +336,11 @@
   var LIFTERS = "Nobody has tested a random sample of the world on this lift. We count about 6% of men and 3% of women as people who lift regularly. Everyone else is counted at what they\u2019d lift with little or no training, and some, mostly older people, as not able to do it at all.";
   function runners(men, women, time) { return "Hardly anyone has an official time, so we worked these out from fitness tests, walking speeds and timed test runs. We estimate " + men + " men and " + women + " women would take longer than " + time + " or couldn\u2019t finish."; }
   var ABOUT = {
-    bench_press: LIFTERS, squat: LIFTERS, deadlift: LIFTERS, overhead_press: LIFTERS,
+    bench_press: LIFTERS, squat: LIFTERS, deadlift: LIFTERS,
     push_ups: "We estimate about 3 in 10 men and 8 in 10 women can\u2019t do a full push-up. The studies are mostly of younger adults, so older ages are rougher.",
     pull_ups: "We estimate about 7 in 10 men and 98% of women can\u2019t do a strict pull-up. The studies are mostly of younger adults, so older ages are rougher.",
-    plank: "This is one of our rougher estimates. The studies are small and mostly of younger adults.",
-    grip_strength: "This is one of our stronger estimates. Grip has been tested on millions of people in dozens of countries.",
     vo2_max: "Based on treadmill and bike tests from richer and poorer countries. People with serious health problems are rarely tested, so we allowed for them.",
-    one_mile: runners("1 in 18", "1 in 7", "25 minutes"), run_5k: runners("1 in 12", "1 in 9", "an hour and a half"), run_10k: runners("1 in 10", "1 in 6", "3 hours"),
-    marathon: runners("88% of", "96% of", "8 hours") + " This is one of our rougher estimates.",
+    one_mile: runners("1 in 18", "1 in 7", "25 minutes"), run_5k: runners("1 in 12", "1 in 9", "an hour and a half"),
     height: "This is one of our strongest estimates. Height has been measured in national surveys all over the world.",
     ffmi: "Based on body scans from several countries and how body size differs around the world. Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift.",
     arm_circumference: "Based on tape measurements and body scans from several parts of the world, and how body size differs around the world. A bigger arm isn\u2019t always a more muscular one.",
@@ -373,16 +351,13 @@
   // The second group: who they are and how we know. The shares and counts are the model's own, checked by the same test.
   var CROWD = {
     lifters: { m: "Men around the world who train with weights every week, about 1 in 17 men.", f: "Women around the world who train with weights every week, about 1 in 30 women.", and: " That\u2019s every age and every level, from a few months in to competitors. People who don\u2019t lift are left out." },
-    runners: { m: "Men around the world who run every week, about 6% of men.", f: "Women around the world who run every week, about 3% of women.", and: " That\u2019s every age and every level. Most of them never race. People who don\u2019t run are left out." },
-    marathoners: { m: "Men who finish a marathon in a year, about 900,000 worldwide.", f: "Women who finish a marathon in a year, about 400,000 worldwide.", and: " People who\u2019ve never run one are left out." }
+    runners: { m: "Men around the world who run every week, about 6% of men.", f: "Women around the world who run every week, about 3% of women.", and: " That\u2019s every age and every level. Most of them never race. People who don\u2019t run are left out." }
   };
   function crowdWho(test, sex) { var c = CROWD[test.crowd]; return c[sex] + c.and; }
   function crowdHow(test) {
-    if (test.crowd === "marathoners") return "Mostly based on published finish times from the world\u2019s biggest marathons. Smaller races are harder to find results for, so it\u2019s still an estimate.";
     if (test.crowd === "runners") return "Race times are easy to find, but most people who run every week never race. We started from race times and adjusted for that.";
     if (test.kind !== "lift") return "This is one of our rougher estimates. The studies of people who train are small." + (test.id === "ffmi" ? " Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift." : "");
-    return "Nobody has tested a random sample of lifters. Gym members who\u2019ve been tested are a little weaker than most, and people who log their lifts online are stronger than most, so we put lifters between the two." +
-      (test.id === "overhead_press" ? "" : " We also checked it against our Strength Standards calculator: an intermediate lifter there beats roughly 8 in 10 lifters their size here.");
+    return "Nobody has tested a random sample of lifters. Gym members who\u2019ve been tested are a little weaker than most, and people who log their lifts online are stronger than most, so we put lifters between the two. We also checked it against our Strength Standards calculator: an intermediate lifter there beats roughly 8 in 10 lifters their size here.";
   }
 
   return {

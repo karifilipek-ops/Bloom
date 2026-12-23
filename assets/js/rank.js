@@ -101,7 +101,7 @@
   grid.addEventListener("click", function (e) { var b = e.target.closest("button[data-test]"); if (b && !turn) pick(b.dataset.test); });
   $("rk-go").addEventListener("click", function () { go("entry"); });
 
-  // ---------- the dropdown at the top of the later steps: all 18 tests, under their categories ----------
+  // ---------- the dropdown at the top of the later steps: every test, under their categories ----------
   // A button and a list of its own, in the site's look, so opening it and changing test is one calm movement.
   var SHUT = "inset(-12px -40px 100%)", OPEN = "inset(-12px -40px -52px)";      // it unrolls and rolls up: a see-through list would mix with the words under it
   var pickBtn = $("rk-pick"), menu = $("rk-menu"), opts = [], spot = 0, typed = "", typedAt = 0;
@@ -374,7 +374,7 @@
     // height, time
     drawHeight(); if (work) drawFat();
     $("t-h-wrap").hidden = !test.hours;
-    var t = m.time || {}, egs = { plank: ["", 2, "00"], one_mile: ["", 8, "30"], run_5k: ["", 28, "00"], run_10k: ["", 58, "00"], marathon: [4, 15, "00"] }[test.id] || [];
+    var t = m.time || {}, egs = { one_mile: ["", 8, "30"], run_5k: ["", 28, "00"] }[test.id] || [];
     ["h", "m", "s"].forEach(function (k, i) { $("t-" + k).value = t[k] || ""; $("t-" + k).placeholder = egs[i] === "" ? "0" : egs[i]; });
     if (test.kind === "time") $("time-l").textContent = test.label;
     drawHow();
@@ -1117,7 +1117,7 @@
       "Near the middle, your rank could be off by " + (canFail ? "10 points or more" : "5 to 10 points") + ". Near the top, the share of people ahead of you could be two or three times bigger or smaller."
     ]);
     part("How to do the test", [s.test.kind === "ffmi" ? "Enter your weight, height and body fat. A body scan is the most accurate way to get your body fat. A scale, calipers or a photo can be several points off." // where the line under the title says the main thing and the note only adds to it, both
-      : (["height", "waist_circumference", "arm_circumference", "plank"].indexOf(s.test.id) >= 0 ? s.test.hint + " " : "") + p.user_instruction, facts([["Doesn\u2019t count", p.invalid_if]])]);
+      : (["height", "waist_circumference", "arm_circumference"].indexOf(s.test.id) >= 0 ? s.test.hint + " " : "") + p.user_instruction, facts([["Doesn\u2019t count", p.invalid_if]])]);
     part("How your rank is worked out", [
       s.now.worseShare === 0 && s.now.tiedShare > 0 ? "The percentage is the share of " + them + " who got the same result as you. Nobody got a lower one." : "The line under the chart gives the share of " + them + " " + side + (T.best(s.test, s.now).same ? ". The number in the corner is the same share." : ". The number in the corner is the rest: 100 minus that.") + (s.ref.kind === "count" || s.ref.resolution ? " Anyone who tied with you isn\u2019t counted as beaten." : ""),
       s.test.kind === "lift" ? "If you did more than one rep, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
