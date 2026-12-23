@@ -352,5 +352,160 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Full text read: depression scores fell 34% on the vitamins and 39% on placebo, with no treatment-by-time effect for depression or anxiety. Lewis 2013 is now none in both rows (Depression 7 none, 3 split, 1 benefit), and every line that leaned on it was rewritten, including the methylated form.",
+   "evidence_pmids": [
+    "23738221"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "White 2015 read in full and added as none for Stress, Anxiety and Fatigue and split for Mood, the same marks as the Multivitamin page. Stress is now 4 of 5 and Anxiety 3 of 6. No letter moved.",
+   "evidence_pmids": [
+    "26529011"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The row now says about 46 against 51 in 1,000 over 1 to 7 years, and studies_basis says we worked it out from the pooled result. The raw totals are gone, including from the source quote.",
+   "evidence_pmids": [
+    "28816346"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "All three pools were opened and cited (two abstracts, one full text). US readers are told plainly that trials in countries with fortified flour found no drop. Small, C stays: two pools clear the 5% line at 10%, three are not clear of no effect, and the drop is missing in fortified countries.",
+   "evidence_pmids": [
+    "38432716",
+    "38824900",
+    "41830012"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Each of the six rows now has one short line, worded differently, on what was tested. CSPPT is named as folic acid alone.",
+   "evidence_pmids": [
+    "28816346",
+    "25771069"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Dosing says to start at least a month before trying. The doctor section names an earlier baby with spina bifida or a similar defect, diabetes and seizure medicine as reasons to ask about a higher dose.",
+   "evidence_pmids": [
+    "42942903",
+    "14608448",
+    "37526713"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "Phenytoin added, plus a general line for any seizure medicine. B6 with phenytoin or phenobarbital is not on the page: the only report found is a 1976 letter with no readable text, noted in unsure.",
+   "evidence_pmids": [
+    "8520091",
+    "55569"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "US adult limit of 1,000 mcg a day added, from a CDC paper that states it.",
+   "evidence_pmids": [
+    "27043623"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The 2.4-point average now comes first, then the range in big trials. Both pages say the averages come from different groups of people.",
+   "evidence_pmids": [
+    "41615824",
+    "37495210"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Both pages now count seven trials (three saw more cancer, four no clear difference), with one entry on each explaining Caution here and Unclear there. The unsure note now says the lung cancer link was at least as strong for B12 as for B6.",
+   "evidence_pmids": [
+    "19920236",
+    "28829668"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The row uses the direct fatigue result from the full text: 0.8 points worse (95% CI -0.5 to 2.0). The funding note, corrected to say Hevert supplied the pills free and is listed as a funder, shows on the source.",
+   "evidence_pmids": [
+    "42964321"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Added to Mood as a benefit. The 2019 review lists its general well-being score as better than placebo, and the people were stressed but had no diagnosis, so it fits the Mood definition.",
+   "evidence_pmids": [
+    "11234653",
+    "31527485"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Both herb trials are now mentioned: the 60-person one that found less strain and the 6-month one in 108 people that found no treatment effect.",
+   "evidence_pmids": [
+    "21905094",
+    "31612139"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "The myth now says almost 3 years, and that women without symptoms took about the same dose for less time.",
+   "evidence_pmids": [
+    "3630649"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "partly",
+   "what": "The Chan full text is quoted for 50 mg and Staiger for 200 mg. The regulator's own notice would not open, so it is in unsure for a pre-launch check, though Chan gives its date and contents.",
+   "evidence_pmids": [
+    "42503003",
+    "42903915"
+   ]
+  },
+  {
+   "id": "Fatigue",
+   "action": "disputed",
+   "what": "Stays D. With White 2015 added, 4 of 5 trials found no benefit (3 none, 1 worse), and the one win was mental tiredness around a lab test.",
+   "evidence_pmids": [
+    "42964321",
+    "26529011",
+    "29665762",
+    "20454891",
+    "10907676"
+   ]
+  },
+  {
+   "id": "Anxiety",
+   "action": "disputed",
+   "what": "Stays C. The pool finds no change, but 3 of the 6 trials found less anxiety, 1 was split and 2 found nothing, so fewer than half are clear nulls and the rubric calls that mixed.",
+   "evidence_pmids": [
+    "31527485",
+    "23738221",
+    "26529011"
+   ]
+  }
+ ]
 }

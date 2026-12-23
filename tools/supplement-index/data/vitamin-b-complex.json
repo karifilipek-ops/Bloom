@@ -3,7 +3,7 @@
  "name": "Vitamin B-Complex",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "If you eat normally, it probably won't give you more energy. It lowers homocysteine, but that hasn't meant fewer heart attacks. Check the label for B6: too much for months can damage your nerves.",
  "rows": [
   {
@@ -13,9 +13,9 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 4,
+   "studies": 5,
    "studies_min": true,
-   "studies_basis": "Our own count: Carroll 2000, Schlebusch 2000, Kennedy 2010 and Kaplan 2015. The first three tested Berocca (B vitamins plus vitamin C and minerals) and are also counted on the Multivitamin page. Only Kaplan used B vitamins alone. Stough 2011 is left out because its pills also had herbs.",
+   "studies_basis": "Our own count: Carroll 2000, Schlebusch 2000, Kennedy 2010, White 2015 and Kaplan 2015. The first four tested Berocca (B vitamins plus vitamin C and minerals) and are also counted on the Multivitamin page. Only Kaplan used B vitamins alone. Stough 2011 and Downey 2019 are left out because their pills also had herbs.",
    "counted_trials": [
     {
      "pmid": "10907676",
@@ -33,24 +33,29 @@
      "result": "benefit"
     },
     {
+     "pmid": "26529011",
+     "who": "White 2015",
+     "result": "none"
+    },
+    {
      "pmid": "26154816",
      "who": "Kaplan 2015",
      "result": "benefit"
     }
    ],
-   "participants": 633,
+   "participants": 691,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "All four trials found less stress, but three tested a formula with extra vitamin C and minerals. The only one with B vitamins alone was tiny and compared them with vitamin D, not a dummy pill. A bigger pool finds a small gain, and trials disagree.",
+   "grade_reason": "Four of five trials found less stress, but three of those tested Berocca, which also has vitamin C and minerals, and another Berocca trial found nothing. The only trial of B vitamins alone was tiny and compared them with vitamin D, not a dummy pill.",
    "safety_label": null,
    "effect_number": "Pool of high-B multivitamins and B vitamins (Young 2019): SMD 0.23 (95% CI 0.02 to 0.45), 958 people, 6 of 10 trials positive, I2 60%. Only 2 of the 18 studies in that review used B vitamins alone.",
    "real_life": "Don't expect to feel like a different person. When researchers pooled 958 people, the average gain was small, and 4 of 10 trials saw nothing.",
    "groups": [
     {
      "group": "High-B formulas like Berocca",
-     "finding": "Three trials, 595 people, about a month each. All three found less stress than a dummy pill. These same trials are on our Multivitamin page."
+     "finding": "Four trials, 653 people, about a month each. Three found less stress than a dummy pill. The fourth, in 58 young adults, found no difference. The same trials are on our Multivitamin page."
     },
     {
      "group": "B vitamins alone",
@@ -58,7 +63,7 @@
     },
     {
      "group": "B-complex with added herbs",
-     "finding": "60 people took one for 90 days and felt less strain at work, but the herbs could be the reason. We didn't count it."
+     "finding": "In one trial, 60 people felt less strain at work after 90 days. In a later one, 108 people took it or a dummy pill for 6 months, and both groups felt equally less stressed. The herbs muddy both, so we didn't count them."
     }
    ],
    "dose": "High-B formulas, one tablet a day",
@@ -126,8 +131,44 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The pool is made up mostly of multivitamins, and its range nearly touches zero. Four of its 10 stress trials found nothing.",
+   "counter_evidence": "Four of the 10 stress trials in the pool found nothing, including one of Berocca in 58 young adults. Most of the pool tested multivitamins, not B vitamins alone.",
    "counter_sources": [
+    {
+     "pmid": "26529011",
+     "doi": "10.3390/nu7115451",
+     "title": "Effects of Four-Week Supplementation with a Multi-Vitamin/Mineral Preparation on Mood and Blood Biomarkers in Young Adults: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "White",
+     "year": 2015,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no significant effect of treatment on other POMS subscales, nor total mood disturbance, nor the PSS",
+     "funding_or_coi": "The tablets (Berocca) and dummy pills were made by Bayer."
+    },
+    {
+     "pmid": "21905094",
+     "doi": "10.1002/hup.1229",
+     "title": "The effect of 90 day administration of a high dose vitamin B-complex on work stress",
+     "first_author": "Stough",
+     "year": 2011,
+     "journal": "Hum Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the vitamin B complex treatment groups reported significantly lower personal strain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31612139",
+     "doi": "10.3389/fnut.2019.00156",
+     "title": "Increased Posterior Cingulate Functional Connectivity Following 6-Month High-Dose B-Vitamin Multivitamin Supplementation: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Downey",
+     "year": 2019,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Linear mixed models revealed no significant treatment effect for either of the work-related stress indices, or secondary psychometric measures",
+     "funding_or_coi": "The tablets were made by Blackmores, which sells them. One author worked for a nutrition company."
+    },
     {
      "pmid": "31527485",
      "doi": "10.3390/nu11092232",
@@ -149,13 +190,18 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 3,
+   "studies": 5,
    "studies_min": true,
-   "studies_basis": "Our own count: Carroll 2000, Kennedy 2010 and Hallert 2009. The first two tested Berocca and are also counted on the Multivitamin page.",
+   "studies_basis": "Our own count: Carroll 2000, Schlebusch 2000, Kennedy 2010, White 2015 and Hallert 2009. The first four tested Berocca and are on the Multivitamin page too, where Schlebusch is counted for stress only. We took its well-being result from the 2019 review.",
    "counted_trials": [
     {
      "pmid": "10907676",
      "who": "Carroll 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11234653",
+     "who": "Schlebusch 2000",
      "result": "benefit"
     },
     {
@@ -164,24 +210,37 @@
      "result": "benefit"
     },
     {
+     "pmid": "26529011",
+     "who": "White 2015",
+     "result": "split"
+    },
+    {
      "pmid": "19154566",
      "who": "Hallert 2009",
      "result": "benefit"
     }
    ],
-   "participants": 360,
+   "participants": 718,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three small trials each saw something, but two tested Berocca and one was in people with celiac disease. In a larger review, one mood questionnaire often improved and another never did.",
+   "grade_reason": "Four of five trials saw a gain and one was split. But four tested Berocca, and the other was in people with celiac disease. In a larger review, one mood questionnaire often improved and another never did.",
    "safety_label": null,
-   "effect_number": "Young 2019: 3 of 5 trials positive on the General Health Questionnaire, 0 of 5 on total POMS score (mostly multivitamins). Hallert 2009: well-being better, P < 0.01.",
+   "effect_number": "Young 2019: 3 of 5 trials positive on the General Health Questionnaire, 0 of 5 on total POMS score (mostly multivitamins). White 2015: low-mood subscale better (P = 0.018), total mood no different. Hallert 2009: well-being better, P < 0.01.",
    "real_life": "The men in one trial reported more get-up-and-go after 33 days on Berocca. That's a rating on a form, not a changed life.",
    "groups": [
     {
      "group": "Healthy men",
      "finding": "Two Berocca trials, 295 men, about a month each. Both saw better scores for general well-being. Both are also on our Multivitamin page."
+    },
+    {
+     "group": "Very stressed adults",
+     "finding": "300 South Africans took Berocca or a dummy pill for 30 days. Both groups felt better, and the Berocca group improved more."
+    },
+    {
+     "group": "Young adults",
+     "finding": "In 58 people, 4 weeks of Berocca improved a score for low mood but not mood overall."
     },
     {
      "group": "People with celiac disease",
@@ -227,6 +286,30 @@
      "read": "abstract",
      "finding_quote": "participants registered more somatic symptoms following placebo than following Berocca.",
      "funding_or_coi": "Tested the brand Berocca. One author worked for Roche, which sold it."
+    },
+    {
+     "pmid": "11234653",
+     "doi": null,
+     "title": "A double-blind, placebo-controlled, double-centre study of the effects of an oral multivitamin-mineral combination on stress",
+     "first_author": "Schlebusch",
+     "year": 2000,
+     "journal": "S Afr Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The degree of improvement was statistically significant and greatest in group 1 for all psychometric instruments",
+     "funding_or_coi": "Tested the brand Berocca Calmag."
+    },
+    {
+     "pmid": "26529011",
+     "doi": "10.3390/nu7115451",
+     "title": "Effects of Four-Week Supplementation with a Multi-Vitamin/Mineral Preparation on Mood and Blood Biomarkers in Young Adults: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "White",
+     "year": 2015,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "MVM treatment was associated with significantly lower scores on the depression/dejection subscale of the POMS, compared to placebo",
+     "funding_or_coi": "The tablets (Berocca) and dummy pills were made by Bayer."
     }
    ],
    "counter_evidence": "In a 2019 review, none of the five trials that used the main mood checklist found a better total score.",
@@ -252,9 +335,9 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 4,
+   "studies": 5,
    "studies_min": true,
-   "studies_basis": "Our own count: Carroll 2000, Kennedy 2010, Adventure-Heart 2018 and Gágyor 2026. The first two tested Berocca and are also counted on the Multivitamin page. A trial of B vitamins plus magnesium (Ramezani 2026) is left out.",
+   "studies_basis": "Our own count: Carroll 2000, Kennedy 2010, White 2015, Adventure-Heart 2018 and Gágyor 2026. The first three tested Berocca and are also counted on the Multivitamin page. A trial of B vitamins plus magnesium (Ramezani 2026) is left out.",
    "counted_trials": [
     {
      "pmid": "10907676",
@@ -267,6 +350,11 @@
      "result": "benefit"
     },
     {
+     "pmid": "26529011",
+     "who": "White 2015",
+     "result": "none"
+    },
+    {
      "pmid": "29665762",
      "who": "Adventure-Heart 2018",
      "result": "worse"
@@ -277,19 +365,19 @@
      "result": "none"
     }
    ],
-   "participants": 705,
+   "participants": 763,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Of the four trials we found, one saw a benefit, two didn't, and in one people woke up more tired. The one win was less mental tiredness around a hard brain test, not more energy through the day.",
+   "grade_reason": "Of the five trials we found, one saw a benefit, three didn't, and in one people woke up more tired. The one win was less mental tiredness around a hard brain test, not more energy through the day.",
    "safety_label": null,
-   "effect_number": "Gágyor 2026 (long COVID, 310 people): symptom score -0.1 points (95% CI -1.2 to 1.0), where 3 points is noticeable. Carroll 2000: a tendency only. Kennedy 2010: less mental tiredness around a hard mental test. Adventure-Heart 2018: more tired on waking.",
-   "real_life": "In 310 people with long COVID, four weeks of B1, B6 and B12 moved a symptom score that includes tiredness by 0.1 points. It takes about 3 points to notice.",
+   "effect_number": "Gágyor 2026 (long COVID, 310 people): Chalder fatigue score +0.8 points (95% CI -0.5 to 2.0; higher is worse). Carroll 2000: a tendency only. White 2015: no difference. Kennedy 2010: less mental tiredness around a hard mental test. Adventure-Heart 2018: more tired on waking.",
+   "real_life": "In 310 people with long COVID, four weeks of B1, B6 and B12 didn't ease tiredness. Scores started around 25 points, and the vitamin group ended up 0.8 points worse off, a gap small enough to be chance.",
    "groups": [
     {
-     "group": "Healthy men",
-     "finding": "On Berocca, 215 men felt less mentally tired around an hour of hard brain work. In an earlier trial of 80 men the difference was only a hint. Both are also on our Multivitamin page."
+     "group": "Healthy people on Berocca",
+     "finding": "215 men felt less mentally tired around an hour of hard brain work. In 80 men the difference was only a hint, and in 58 young adults there was none. All three trials are also on our Multivitamin page."
     },
     {
      "group": "Taken right before bed",
@@ -316,9 +404,9 @@
      "year": 2026,
      "journal": "EClinicalMedicine",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "B vitamins showed no statistically significant or clinically meaningful difference compared with no B vitamins (adjusted mean difference (MD), -0·1 points; 95% CI, -1·2 to +1·0; p = 0·85).",
-     "funding_or_coi": "Part-funded by Hevert, a vitamin maker, along with public and foundation money."
+     "read": "full_text",
+     "finding_quote": "Therapy with vitamins B1, B6, and B12 did not demonstrate any efficacy.",
+     "funding_or_coi": "Hevert, a vitamin maker, supplied the pills free and is listed as a funder, along with public and foundation money."
     },
     {
      "pmid": "10907676",
@@ -355,6 +443,18 @@
      "read": "abstract",
      "finding_quote": "participants in the B complex group showed significantly lower self-rated sleep quality and significantly higher tiredness on waking.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "26529011",
+     "doi": "10.3390/nu7115451",
+     "title": "Effects of Four-Week Supplementation with a Multi-Vitamin/Mineral Preparation on Mood and Blood Biomarkers in Young Adults: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "White",
+     "year": 2015,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no significant effect of treatment on other POMS subscales, nor total mood disturbance, nor the PSS",
+     "funding_or_coi": "The tablets (Berocca) and dummy pills were made by Bayer."
     }
    ],
    "counter_evidence": "A 2026 trial in bowel disease found less tiredness, but its pills also had magnesium. Kennedy 2010 found less mental tiredness on Berocca.",
@@ -437,7 +537,7 @@
     {
      "pmid": "23738221",
      "who": "Lewis 2013",
-     "result": "benefit"
+     "result": "none"
     }
    ],
    "participants": null,
@@ -445,7 +545,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "6 of 11 trials found nothing, 3 were split and 2 found a benefit. When the trials are pooled, the result can't be told apart from no effect.",
+   "grade_reason": "7 of 11 trials found nothing, 3 were split and 1 found a benefit. When the trials are pooled, the result can't be told apart from no effect.",
    "safety_label": null,
    "effect_number": "Young 2019: SMD 0.15 (95% CI -0.01 to 0.32), mostly multivitamins. Almeida 2015, short-term add-on to antidepressants: SMD -0.12 (-0.45 to 0.22), 5 trials; relapse OR 0.33 (0.12 to 0.94), 1 trial. L-methylfolate add-on (Maruf 2022): SMD -0.38 (-0.59 to -0.17), 4 trials.",
    "real_life": "In a long trial of older women, 524 became depressed. The risk was about the same on B vitamins as on a dummy pill.",
@@ -453,6 +553,10 @@
     {
      "group": "People on an antidepressant",
      "finding": "In 153 adults, adding B vitamins didn't help more by week 12. Over a year, those who had recovered were less likely to slip back."
+    },
+    {
+     "group": "An actual B-complex",
+     "finding": "60 adults with depression took one for 60 days. Their scores fell 34%, against 39% on a dummy pill."
     },
     {
      "group": "After a stroke",
@@ -465,7 +569,7 @@
    ],
    "dose": "400 to 2,500 mcg folic acid with B12, often with B6",
    "duration": "1 month to 7 years",
-   "plain_english": "For most people, a B-complex doesn't lift or prevent depression. It may help some people on an antidepressant stay well, but that needs better trials. Don't use it in place of treatment, and don't stop your medicine for it.",
+   "plain_english": "For most people, B vitamins don't lift or prevent depression. Most trials tested folic acid with B12, not a full B-complex. That mix may help some people on an antidepressant stay well, but that needs better trials. Don't use it in place of treatment, and don't stop your medicine for it.",
    "sources": [
     {
      "pmid": "25573400",
@@ -514,9 +618,21 @@
      "read": "abstract",
      "finding_quote": "B vitamins did not increase the 12-week efficacy of antidepressant treatment, but enhanced and sustained antidepressant response over 1 year.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "23738221",
+     "doi": "10.1155/2013/621453",
+     "title": "The effect of methylated vitamin B complex on depressive and anxiety symptoms and quality of life in adults with depression",
+     "first_author": "Lewis",
+     "year": 2013,
+     "journal": "ISRN Psychiatry",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "but the effect for time by randomization was nonsignificant",
+     "funding_or_coi": "Tested the brand Max Stress B. Its maker knew who got which pill."
     }
    ],
-   "counter_evidence": "After a stroke, B vitamins cut the risk of major depression in one trial. A small trial of a branded B-complex also eased symptoms in 60 adults with depression.",
+   "counter_evidence": "After a stroke, B vitamins cut the risk of major depression in one trial. A few trials of methylfolate added to an antidepressant saw a small gain.",
    "counter_sources": [
     {
      "pmid": "20976769",
@@ -529,18 +645,6 @@
      "read": "abstract",
      "finding_quote": "random assignment to B-vitamins was associated with a lower hazard of major depression compared with placebo (18.4% vs 23.3%",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "23738221",
-     "doi": "10.1155/2013/621453",
-     "title": "The effect of methylated vitamin B complex on depressive and anxiety symptoms and quality of life in adults with depression",
-     "first_author": "Lewis",
-     "year": 2013,
-     "journal": "ISRN Psychiatry",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Max Stress B showed significant and more continuous improvements in depressive and anxiety symptoms, compared to placebo.",
-     "funding_or_coi": "Tested the brand Max Stress B."
     },
     {
      "pmid": "34794190",
@@ -563,9 +667,9 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 5,
+   "studies": 6,
    "studies_min": true,
-   "studies_basis": "Our own count. Carroll 2000 and Schlebusch 2000 tested Berocca, which also has vitamin C and minerals; those same trials are on the Multivitamin page. The other three used B vitamins alone.",
+   "studies_basis": "Our own count. Carroll 2000, Schlebusch 2000 and White 2015 tested Berocca, which also has vitamin C and minerals; those same trials are on the Multivitamin page. The other three (Kaplan 2015, Lewis 2013 and Hallert 2009) used B vitamins alone.",
    "counted_trials": [
     {
      "pmid": "10907676",
@@ -583,9 +687,14 @@
      "result": "benefit"
     },
     {
+     "pmid": "26529011",
+     "who": "White 2015",
+     "result": "none"
+    },
+    {
      "pmid": "23738221",
      "who": "Lewis 2013",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "19154566",
@@ -593,19 +702,23 @@
      "result": "split"
     }
    ],
-   "participants": 535,
+   "participants": 593,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "4 of the 5 trials we counted found less anxiety, but they're small, short or in stressed or ill people. A larger pool, mostly of multivitamins, found no change at all.",
+   "grade_reason": "3 of the 6 trials we counted found less anxiety, 2 found nothing and 1 was split. A larger pool, mostly of multivitamins, found no change at all.",
    "safety_label": null,
    "effect_number": "Young 2019: SMD 0.03 (95% CI -0.13 to 0.20), 562 people, mostly multivitamins.",
    "real_life": "In the pool of 562 people, the vitamins and the dummy pills came out almost dead even.",
    "groups": [
     {
-     "group": "People under heavy stress or with depression",
-     "finding": "Three of the good results come from here: stressed adults, flood survivors, and adults with depression."
+     "group": "People under heavy stress",
+     "finding": "Two of the three good results come from here: 300 very stressed adults and 38 flood survivors."
+    },
+    {
+     "group": "People with depression",
+     "finding": "60 adults took a branded B-complex for 60 days. Their anxiety didn't ease more than on a dummy pill."
     },
     {
      "group": "Students on high-dose B6",
@@ -614,7 +727,7 @@
    ],
    "dose": "One high-B tablet a day",
    "duration": "1 to 6 months",
-   "plain_english": "Small trials say yes and the bigger pool says no, so don't buy a B-complex for anxiety. Be careful with high-dose B6 sold for calm. The dose that looked promising is one that can damage nerves over time.",
+   "plain_english": "Small trials disagree and the bigger pool says no, so don't buy a B-complex for anxiety. Be careful with high-dose B6 sold for calm. The dose that looked promising is one that can damage nerves over time.",
    "sources": [
     {
      "pmid": "31527485",
@@ -641,18 +754,6 @@
      "funding_or_coi": "Tested the brand Berocca. One author worked for Roche, which sold it."
     },
     {
-     "pmid": "23738221",
-     "doi": "10.1155/2013/621453",
-     "title": "The effect of methylated vitamin B complex on depressive and anxiety symptoms and quality of life in adults with depression",
-     "first_author": "Lewis",
-     "year": 2013,
-     "journal": "ISRN Psychiatry",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Max Stress B showed significant and more continuous improvements in depressive and anxiety symptoms, compared to placebo.",
-     "funding_or_coi": "Tested the brand Max Stress B."
-    },
-    {
      "pmid": "35851507",
      "doi": "10.1002/hup.2852",
      "title": "High-dose Vitamin B6 supplementation reduces anxiety and strengthens visual surround suppression",
@@ -665,7 +766,7 @@
      "funding_or_coi": "Tablets donated by a supplement company."
     }
    ],
-   "counter_evidence": "The largest pool found no effect on anxiety.",
+   "counter_evidence": "The largest pool found no effect on anxiety. Neither did a Berocca trial in 58 young adults or a B-complex trial in 60 adults with depression.",
    "counter_sources": [
     {
      "pmid": "31527485",
@@ -678,6 +779,30 @@
      "read": "abstract",
      "finding_quote": "there was no effect on anxiety (n = 562, SMD = 0.03, 95% CI = -0.13, 0.20, p = 0.71)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "26529011",
+     "doi": "10.3390/nu7115451",
+     "title": "Effects of Four-Week Supplementation with a Multi-Vitamin/Mineral Preparation on Mood and Blood Biomarkers in Young Adults: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "White",
+     "year": 2015,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no significant effect of treatment on other POMS subscales, nor total mood disturbance, nor the PSS",
+     "funding_or_coi": "The tablets (Berocca) and dummy pills were made by Bayer."
+    },
+    {
+     "pmid": "23738221",
+     "doi": "10.1155/2013/621453",
+     "title": "The effect of methylated vitamin B complex on depressive and anxiety symptoms and quality of life in adults with depression",
+     "first_author": "Lewis",
+     "year": 2013,
+     "journal": "ISRN Psychiatry",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "but the effects for randomization and time by randomization were nonsignificant",
+     "funding_or_coi": "Tested the brand Max Stress B. Its maker knew who got which pill."
     }
    ]
   },
@@ -823,7 +948,7 @@
    ],
    "dose": "400 to 2,500 mcg folic acid with B12, often with B6",
    "duration": "3 months to 7 years",
-   "plain_english": "A B-complex won't make you noticeably sharper, and it hasn't been shown to prevent dementia. Older people who are low, or who have high homocysteine, might get a little out of it. If your memory is slipping, get your B12 checked instead of guessing.",
+   "plain_english": "B vitamins won't make you noticeably sharper, and they haven't been shown to prevent dementia. That comes from trials of folic acid with B12, B6 or both, not a full B-complex. Older people who are low, or who have high homocysteine, might get a little out of it. If your memory is slipping, get your B12 checked instead of guessing.",
    "sources": [
     {
      "pmid": "40966571",
@@ -910,7 +1035,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 11,
-   "studies_basis": "Guo 2026, a meta-analysis in people with heart disease; 11 of its 13 studies measured homocysteine.",
+   "studies_basis": "Guo 2026, a meta-analysis in people with heart disease; 11 of its 13 studies measured homocysteine. The Vitamin B12 page uses a pool of other people, so the two averages can't be compared.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -919,7 +1044,7 @@
    "grade_reason": "The drop shows up in trial after trial. It isn't an A because the average is small in the newest pool, and the size varies a lot from study to study.",
    "safety_label": null,
    "effect_number": "-2.36 µmol/L (95% CI -3.09 to -1.62), I2 95%. Single large trials against placebo: 3.8 (SEARCH, 28%), 4.4 (McMahon 2006), 4.8 (House 2010), 2.3 (WAFACS).",
-   "real_life": "Expect about 2 to 5 points off, and more if you start high or low in folate or B12. A typical level is around 10 to 12. You won't feel it.",
+   "real_life": "About 2.4 points off on average, in people with heart disease. Big trials ranged from about 2 to 5, and the drop is larger if you start high or low in folate or B12. A typical level is around 10 to 12. You won't feel it.",
    "groups": [
     {
      "group": "Big, long trials",
@@ -931,12 +1056,12 @@
     },
     {
      "group": "B12 on its own",
-     "finding": "It works too, mostly in people who are low. See our Vitamin B12 page."
+     "finding": "It works too, mostly in people who are low. Our Vitamin B12 page shows a bigger average, but it comes from a different group of people, so it doesn't mean B12 beats the mix."
     }
    ],
    "dose": "400 to 2,500 mcg folic acid with 20 to 1,000 mcg B12, with or without B6",
    "duration": "A few weeks to years",
-   "plain_english": "Homocysteine is something in your blood that's linked to heart disease when it runs high. B vitamins lower it, and folic acid and B12 do most of the work. But a better number hasn't meant fewer heart attacks, so don't take it as proof that your heart is safer.",
+   "plain_english": "Homocysteine is something in your blood that's linked to heart disease when it runs high. Folic acid and B12 lower it, and those two, often with B6, are what the trials gave. But a better number hasn't meant fewer heart attacks, so don't take it as proof that your heart is safer.",
    "sources": [
     {
      "pmid": "41615824",
@@ -1080,12 +1205,12 @@
    "grade_override": null,
    "grade_reason": "10 of 12 trials, with over 50,000 people, found no fewer heart problems. One small trial looked good, and one small trial looked bad.",
    "safety_label": null,
-   "effect_number": "Heart attack: RR 1.02 (95% CI 0.95 to 1.10), 12 trials, 46,699 people (Cochrane 2017). Major vascular events: RR 1.01 (0.97 to 1.05), 8 trials, 37,485 people, 5 years (Clarke 2010). SEARCH: 25.5% vs 24.8% over 6.7 years.",
+   "effect_number": "Heart attack: RR 1.02 (95% CI 0.95 to 1.10), 12 trials, 46,699 people (Cochrane 2017); 0.97 (0.91 to 1.03), 10 trials, 53,483 people (Ren 2026). Major vascular events: RR 1.01 (0.97 to 1.05), 8 trials, 37,485 people, 5 years (Clarke 2010). SEARCH: 25.5% vs 24.8% over 6.7 years.",
    "real_life": "In 12,064 heart attack survivors followed for almost 7 years, about 255 in 1,000 had another heart attack, stroke or artery procedure on the vitamins, against 248 in 1,000 on the dummy pill.",
    "groups": [
     {
      "group": "People who already have heart disease",
-     "finding": "Most trials were done here, where a benefit should be easiest to spot. There wasn't one."
+     "finding": "Most trials were done here, where a benefit should be easiest to spot. There wasn't a clear one."
     },
     {
      "group": "People with diabetic kidney disease",
@@ -1093,12 +1218,12 @@
     },
     {
      "group": "Strokes",
-     "finding": "Slightly fewer in some trials. See the Stroke row."
+     "finding": "Slightly fewer in some trials, but not where flour has folic acid added. See the Stroke row."
     }
    ],
    "dose": "Mostly 800 to 2,500 mcg folic acid with B12, often with B6",
    "duration": "1 to 7 years",
-   "plain_english": "B vitamins lower homocysteine, so people hoped they'd prevent heart attacks. Big trials tested that, and they don't. If your heart is the reason you're buying a B-complex, save your money and work on blood pressure, cholesterol and smoking.",
+   "plain_english": "B vitamins lower homocysteine, so people hoped they'd prevent heart attacks. Big trials of folic acid with B12, most with B6 too, tested that idea, and it failed. If your heart is the reason you're buying a B-complex, save your money and work on blood pressure, cholesterol and smoking.",
    "sources": [
     {
      "pmid": "28816346",
@@ -1147,10 +1272,34 @@
      "read": "abstract",
      "finding_quote": "high doses of B vitamins compared with placebo resulted in a greater decrease in GFR and an increase in vascular events.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41830012",
+     "doi": "10.3390/nu18050842",
+     "title": "Complex Effects of B-Vitamin Combinations on Cardiovascular Diseases: A Systematic Review and Meta-Analysis of Randomized Controlled Trials over Three Decades",
+     "first_author": "Ren",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "our comprehensive meta-analysis demonstrated that B-vitamin combinations do not offer benefit for major cardiovascular outcomes.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One Swiss trial of 553 people who had just had an artery opened saw fewer problems in the first year, mainly fewer repeat procedures. Larger trials since haven't backed it up.",
+   "counter_evidence": "One Swiss trial of 553 people who had just had an artery opened saw fewer problems in the first year, mainly fewer repeat procedures. Larger trials since haven't backed it up. A 2026 pool saw slightly fewer combined events in people who already had heart disease, but no fewer heart attacks.",
    "counter_sources": [
+    {
+     "pmid": "41830012",
+     "doi": "10.3390/nu18050842",
+     "title": "Complex Effects of B-Vitamin Combinations on Cardiovascular Diseases: A Systematic Review and Meta-Analysis of Randomized Controlled Trials over Three Decades",
+     "first_author": "Ren",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "A modest reduction in MACE was also observed in secondary prevention populations (RR 0.91, 95% CI 0.83-0.99).",
+     "funding_or_coi": null
+    },
     {
      "pmid": "12190367",
      "doi": "10.1001/jama.288.8.973",
@@ -1173,24 +1322,24 @@
    "effect": "small",
    "direction": "improves",
    "studies": 10,
-   "studies_basis": "Cochrane review 2017: 10 trials that compared B vitamins with placebo and counted strokes. It allowed folic acid, B6 or B12 alone or together.",
+   "studies_basis": "Cochrane review 2017: 10 trials that compared B vitamins with placebo and counted strokes. It allowed folic acid, B6 or B12 alone or together. We worked out the numbers per 1,000 people ourselves from the pooled result (10% fewer than 51 in 1,000).",
    "participants": 44224,
    "consistency": "low",
    "quality": "good",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The best review finds slightly fewer strokes. Two other pools can't rule out no effect, and two of the big trials saw no drop, so we're only fairly sure.",
+   "grade_reason": "Two good reviews find about 10% fewer strokes, but three others can't rule out no effect. The drop also disappears in countries that add folic acid to flour, so this is far from certain.",
    "safety_label": null,
-   "effect_number": "RR 0.90 (95% CI 0.82 to 0.99), 4.3% vs 5.1%, 10 trials (Cochrane 2017). Other pools: 0.96 (0.87 to 1.06; Clarke 2010) and 0.91 (0.82 to 1.01; Zhang 2013). HOPE-2: HR 0.75 (0.59 to 0.97). SEARCH: 1.02 (0.86 to 1.21). Folic acid alone in China (CSPPT): HR 0.79 (0.68 to 0.93).",
-   "real_life": "About 43 in 1,000 people had a stroke on the vitamins, against 51 in 1,000 on a dummy pill, over 1 to 7 years.",
+   "effect_number": "RR 0.90 (95% CI 0.82 to 0.99), 10 trials (Cochrane 2017); 0.90 (0.83 to 0.98), 21 folic acid trials, 115,559 people (2024). Folic acid + B12 + B6, 14 trials, by country (2024): 0.66 (0.50 to 0.86) with no folic acid in flour, 0.89 (0.79 to 1.00) with some, 1.04 (0.94 to 1.16) where it is required. Pools not clear of no effect: 0.91 (0.81 to 1.04; Ren 2026), 0.96 (0.87 to 1.06; Clarke 2010), 0.91 (0.82 to 1.01; Zhang 2013). Folic acid alone in China (CSPPT): HR 0.79 (0.68 to 0.93).",
+   "real_life": "Over 1 to 7 years, about 46 in 1,000 people had a stroke on the vitamins, against 51 in 1,000 on a dummy pill. In countries that add folic acid to flour, like the US, there was no drop.",
    "groups": [
     {
      "group": "Places without folic acid in flour",
-     "finding": "The benefit looks larger here. In China, 20,000 adults with high blood pressure took a blood pressure pill with or without folic acid. Over 4.5 years, 27 in 1,000 had a stroke with it and 34 in 1,000 without."
+     "finding": "The benefit looks larger here. In China, 20,000 adults with high blood pressure took a blood pressure pill, with or without folic acid (no other B vitamins). Over 4.5 years, 27 in 1,000 had a stroke with it and 34 in 1,000 without."
     },
     {
      "group": "The US and other places with fortified flour",
-     "finding": "You already get extra folic acid from bread and cereal, so expect less, maybe nothing."
+     "finding": "Trials in these countries found no drop in strokes. You already get extra folic acid from bread and cereal."
     },
     {
      "group": "People who already had a stroke",
@@ -1199,7 +1348,7 @@
    ],
    "dose": "400 to 2,500 mcg folic acid with B12, often with B6",
    "duration": "1 to 7 years",
-   "plain_english": "Stroke is the one place B vitamins might help, and folic acid seems to be the part that matters. The effect is small, and it shows up mostly where flour isn't fortified. Controlling your blood pressure matters far more. Don't swap your medicine for vitamins.",
+   "plain_english": "If you live in the US, don't take B vitamins to prevent a stroke: flour there already has folic acid added, and trials in countries like that found no benefit. Elsewhere, folic acid may cut the risk a little. Most trials gave it with B12 and B6, not as a full B-complex. Controlling your blood pressure matters far more, so don't swap your medicine for vitamins.",
    "sources": [
     {
      "pmid": "28816346",
@@ -1210,19 +1359,31 @@
      "journal": "Cochrane Database Syst Rev",
      "type": "systematic review",
      "read": "abstract",
-     "finding_quote": "homocysteine-lowering interventions were associated with reduced stroke outcome (homocysteine-lowering = 4.3% versus comparator = 5.1%, RR 0.90, 95% CI 0.82 to 0.99",
+     "finding_quote": "In terms of stroke, this review found a small difference in effect favouring to homocysteine-lowering interventions",
      "funding_or_coi": null
     },
     {
-     "pmid": "19228852",
-     "doi": "10.1161/STROKEAHA.108.529503",
-     "title": "Homocysteine-lowering therapy and stroke risk, severity, and disability: additional findings from the HOPE 2 trial",
-     "first_author": "Saposnik",
-     "year": 2009,
-     "journal": "Stroke",
-     "type": "RCT",
+     "pmid": "38824900",
+     "doi": "10.1016/j.clnu.2024.05.034",
+     "title": "Folic acid supplementation for stroke prevention: A systematic review and meta-analysis of 21 randomized clinical trials worldwide",
+     "first_author": "Zhang",
+     "year": 2024,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "stroke occurred in 258 (4.7%) individuals during a mean of 5 years of follow-up.",
+     "finding_quote": "folic acid supplementation significantly reduced the risk of stroke by 10% (RR 0.90, 95%CI 0.83 to 0.98).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38432716",
+     "doi": "10.1016/j.ajcnut.2023.12.021",
+     "title": "Dosage exploration of combined B-vitamin supplementation in stroke prevention: a meta-analysis and systematic review",
+     "first_author": "Zhang",
+     "year": 2024,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In contrast, no benefit of combined supplementation was found in fortified areas (RR: 1.04; 95% CI: 0.94, 1.16).",
      "funding_or_coi": null
     },
     {
@@ -1250,8 +1411,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two other pools, and the two large trials SEARCH and WAFACS, found no clear drop in strokes.",
+   "counter_evidence": "Three other pools, one of them from 2026, and the large trials SEARCH and WAFACS found no clear drop in strokes.",
    "counter_sources": [
+    {
+     "pmid": "41830012",
+     "doi": "10.3390/nu18050842",
+     "title": "Complex Effects of B-Vitamin Combinations on Cardiovascular Diseases: A Systematic Review and Meta-Analysis of Randomized Controlled Trials over Three Decades",
+     "first_author": "Ren",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "B-vitamin combinations were associated with a nonsignificant reduction in stroke",
+     "funding_or_coi": null
+    },
     {
      "pmid": "24282609",
      "doi": "10.1371/journal.pone.0081577",
@@ -1427,7 +1600,7 @@
    "grade_override": null,
    "grade_reason": "Doctors and regulators agree that too much B6 can damage nerves. Hundreds of cases have been reported, and symptoms usually ease after stopping. We found no controlled trial of the harm, and the lowest harmful dose isn't known.",
    "safety_label": "Too much B6 can cause it",
-   "effect_number": "No trials. Upper limits for adults: US 100 mg a day, EU 12 mg a day (EFSA 2023, reference point 50 mg a day divided by 4). 1987 series: average 117 mg a day for 2.9 years in 103 women with symptoms. US labels: 139 of 597 B-complex products at 100 mg a day or more, median 50 mg.",
+   "effect_number": "No trials. Upper limits for adults: US 100 mg a day, Australia 50 mg a day, EU 12 mg a day (EFSA 2023, reference point 50 mg a day divided by 4). 1987 series: average 117 mg a day for 2.9 years in 103 women with symptoms. US labels: 139 of 597 B-complex products at 100 mg a day or more, median 50 mg.",
    "real_life": "Food gives you about 2 mg of B6 a day. The typical US B-complex adds 50 mg, and almost 1 in 4 tells you to take 100 mg or more.",
    "groups": [
     {
@@ -1440,7 +1613,7 @@
     },
     {
      "group": "Australia",
-     "finding": "From June 2027, products over 50 mg a day will be sold only by a pharmacist. Over 200 mg needs a prescription."
+     "finding": "The adult limit is 50 mg a day. From June 2027, products with more than that will be sold only by a pharmacist. Over 200 mg a day needs a prescription."
     },
     {
      "group": "Lower doses",
@@ -1535,8 +1708,20 @@
      "year": 2026,
      "journal": "Intern Med J",
      "type": "observational",
-     "read": "abstract",
-     "finding_quote": "prompting recent regulatory action to reschedule products containing ≥50 mg pyridoxine to schedule 3 (pharmacist only).",
+     "read": "full_text",
+     "finding_quote": "products with a daily dose greater than 50 mg and less than 200 mg will be rescheduled as Pharmacist Only Medicines (schedule 3).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42903915",
+     "doi": "10.7759/cureus.118244",
+     "title": "Vitamin B6 Doses on United States Dietary Supplement Labels Relative to the Tolerable Upper Intake Level: A Census of the National Institutes of Health Dietary Supplement Label Database",
+     "first_author": "Staiger",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "exceeded the 200 mg/day above which Australia requires a prescription",
      "funding_or_coi": null
     },
     {
@@ -1576,7 +1761,7 @@
    "effect": "mixed",
    "direction": "worsens",
    "studies": 7,
-   "studies_basis": "Seven trials of folic acid with B12 (most with B6) that tracked cancer. Two Norwegian trials were analyzed together, so there are six results. The Vitamin B12 page describes the same trials but does not count them, because none tested B12 alone.",
+   "studies_basis": "Seven trials of folic acid with B12 (some with B6) that tracked cancer. Two Norwegian trials were analyzed together, so there are six results. The Vitamin B12 page describes the same seven trials but does not count them, because none tested B12 alone.",
    "counted_trials": [
     {
      "pmid": "19920236",
@@ -1619,7 +1804,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Three of seven trials saw more cancer and four didn't. A separate study linked years of high-dose B6 and B12 to lung cancer in men, most of all in smokers. It isn't settled, but smokers have a reason to be careful.",
+   "grade_reason": "Three of seven trials of folic acid with B12, some with B6 too, saw more cancer and four didn't. A separate study linked years of high-dose B6 or B12 to lung cancer in men, most of all in smokers. It isn't settled, but smokers have a reason to be careful.",
    "safety_label": "Possible risk for smokers",
    "effect_number": "Any cancer: HR 1.21 (95% CI 1.03 to 1.41; two Norwegian trials), 1.25 (1.00 to 1.53; B-PROOF), 0.97 (0.79 to 1.18; WAFACS), RR 0.86 (0.70 to 1.07; VITATOPS), HR 1.15 (0.85 to 1.55; SU.FOL.OM3), 11.2% vs 10.6% (SEARCH). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). Lung cancer in men, 10 years: B6 over 20 mg a day HR 1.82 (1.25 to 2.65), B12 over 55 mcg a day HR 1.98 (1.32 to 2.97).",
    "real_life": "In the two Norwegian trials, 100 in 1,000 people got cancer on folic acid and B12, against 84 in 1,000 without, over about 6 years. Pool 13 folic acid trials and the gap shrinks to 77 against 73 in 1,000, which could be chance.",
@@ -1635,6 +1820,10 @@
     {
      "group": "Multivitamins",
      "finding": "The lung cancer link came from separate high-dose B vitamins, not from ordinary multivitamins."
+    },
+    {
+     "group": "Why our Vitamin B12 page says Unclear",
+     "finding": "It covers the same trials. They tested the mix, never B12 on its own, so they're a caution about B-complexes but can't settle anything about B12 alone."
     },
     {
      "group": "Lung cancer in the trials",
@@ -1760,7 +1949,7 @@
   }
  ],
  "dosing": {
-  "typical": "Most people don't need one. If you want one, pick a basic pill close to 100% of the daily value, not a B-50 or B-100. Adults need only about 1.3 mg of B6 and 2.4 mcg of B12 a day, and a normal diet usually covers it. Look for 10 mg of B6 or less. If you could become pregnant, what matters is 400 to 800 mcg of folic acid a day.",
+  "typical": "Most people don't need one. If you want one, pick a basic pill close to 100% of the daily value, not a B-50 or B-100. Adults need only about 1.3 mg of B6 and 2.4 mcg of B12 a day, and a normal diet usually covers it. Look for 10 mg of B6 or less. If you could become pregnant, what matters is 400 to 800 mcg of folic acid a day, starting at least a month before you try.",
   "timing": "Morning is a sensible pick. In a small study, people who took a B-complex right before bed slept worse and woke up more tired. We didn't find a trial comparing morning with evening.",
   "with_food": "Either way is fine. In one small study, a multivitamin's folate was absorbed about 15% less with porridge than without, which is too little to worry about. If the pill upsets your stomach, take it with a meal.",
   "sources": [
@@ -1786,6 +1975,18 @@
     "type": "guideline",
     "read": "abstract",
     "finding_quote": "take a daily supplement containing 0.4 to 0.8 mg (400 to 800 μg) of folic acid.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42942903",
+    "doi": "10.3390/nu18203332",
+    "title": "Folic Acid Supplementation Adherence During Pregnancy: Evidence from a Cross-Sectional Survey in Italy",
+    "first_author": "Licata",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "starting at least one month before conception and continuing through the first two to three months of pregnancy.",
     "funding_or_coi": null
    },
    {
@@ -1865,7 +2066,7 @@
   },
   {
    "form": "Methylated or \"active\" B-complex",
-   "what_we_know": "Swaps folic acid for methylfolate and often uses methyl-B12. Methylfolate works. In 144 women it lowered homocysteine about as much as folic acid, not more. The one trial of a methylated B-complex for depression was small and used a branded product. Check the B6 here too, because the \"active\" kind (P5P) is still B6.",
+   "what_we_know": "Swaps folic acid for methylfolate and often uses methyl-B12. Methylfolate works. In 144 women it lowered homocysteine about as much as folic acid, not more. The one trial of a methylated B-complex for depression, in 60 adults, found it no better than a dummy pill. Check the B6 here too, because the \"active\" kind (P5P) is still B6.",
    "sources": [
     {
      "pmid": "14985224",
@@ -1887,9 +2088,9 @@
      "year": 2013,
      "journal": "ISRN Psychiatry",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "we showed modest utility of Max Stress B to improve mood symptoms and mental health quality of life in adults with depression.",
-     "funding_or_coi": "Tested the brand Max Stress B."
+     "read": "full_text",
+     "finding_quote": "the placebo group demonstrated greater improvement on the BDI",
+     "funding_or_coi": "Tested the brand Max Stress B. Its maker knew who got which pill."
     }
    ]
   },
@@ -1913,7 +2114,7 @@
   },
   {
    "form": "Stress and energy formulas",
-   "what_we_know": "Think Berocca: high B vitamins plus vitamin C and minerals. Most of the small wins for stress come from these. We cover them on the Multivitamin page as well, and it's the same trials, not extra proof.",
+   "what_we_know": "Think Berocca: high B vitamins plus vitamin C and minerals. Most of the small wins for stress come from these, though a trial in 58 young adults found nothing. We cover them on the Multivitamin page as well, and it's the same trials, not extra proof.",
    "sources": [
     {
      "pmid": "20454891",
@@ -1997,10 +2198,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "B6: 100 mg a day in the US, 12 mg in Europe. The UK advises no more than 10 mg from supplements. Folic acid and methylfolate: 1,000 mcg a day in Europe, counted together. Niacin that causes flushing: 35 mg a day in the US, 10 mg in Europe. Add up everything you take, including multivitamins, magnesium blends and energy drinks.",
+  "upper_limit": "B6: 100 mg a day in the US, 50 mg in Australia, 12 mg in Europe. The UK advises no more than 10 mg from supplements. Folic acid: 1,000 mcg a day for adults in the US, from pills and fortified food together. Europe has the same limit and counts methylfolate too. Niacin that causes flushing: 35 mg a day in the US, 10 mg in Europe. Add up everything you take, including multivitamins, magnesium blends and energy drinks.",
   "side_effects": "Bright yellow pee is normal. It's extra riboflavin (B2) leaving your body. Niacin can cause a hot, red, itchy flush, and some people get an upset stomach. Very high doses of niacin can harm your liver. Numbness, tingling or burning isn't a normal side effect: stop and see a doctor.",
-  "interactions": "Levodopa for Parkinson's: more than 50 mg of B6 a day may make it work less well. Levodopa with carbidopa can also run your B6 low, so let your neurologist decide. Methotrexate: folic acid is often prescribed with it, so follow your doctor's plan and don't add your own. Biotin (B7) can throw off blood tests, most often for the thyroid. Tell the lab and your doctor before a test.",
-  "talk_to_clinician_first": "Diabetic kidney disease: avoid high-dose B vitamins unless your doctor says so. In 238 patients, they sped up kidney decline, and heart attacks, strokes, artery procedures and deaths combined were about twice as common. Ask first if you already have numbness or nerve pain, take medicine for Parkinson's, or smoke and want high doses. Vegan, over 60 or on metformin? Get your B12 tested first, because high-dose folic acid can hide a shortage while your nerves suffer. Planning a pregnancy? Take folic acid, and ask before using a high-dose B-complex.",
+  "interactions": "Levodopa for Parkinson's: more than 50 mg of B6 a day may make it work less well. Levodopa with carbidopa can also run your B6 low, so let your neurologist decide. Methotrexate: folic acid is often prescribed with it, so follow your doctor's plan and don't add your own. Phenytoin for seizures: folic acid can lower the drug in your blood, and seizures can break through. With any seizure medicine, don't start or stop B vitamins without your doctor. Biotin (B7) can throw off blood tests, most often for the thyroid. Tell the lab and your doctor before a test.",
+  "talk_to_clinician_first": "Diabetic kidney disease: avoid high-dose B vitamins unless your doctor says so. In 238 patients, they sped up kidney decline, and heart attacks, strokes, artery procedures and deaths combined were about twice as common. Ask first if you already have numbness or nerve pain, take medicine for Parkinson's, or smoke and want high doses. Vegan, over 60 or on metformin? Get your B12 tested first, because high-dose folic acid can hide a shortage while your nerves suffer. Planning a pregnancy? Take folic acid, and ask before using a high-dose B-complex. If an earlier baby had spina bifida or a similar defect, or you have diabetes or take seizure medicine, see your doctor before you try, because you may need a higher dose.",
   "sources": [
    {
     "pmid": "37207271",
@@ -2024,6 +2225,54 @@
     "type": "guideline",
     "read": "abstract",
     "finding_quote": "The ULs apply to the combined intake of folic acid, (6S)-5-methyltetrahydrofolic acid glucosamine and l-5-methyltetrahydrofolic acid calcium salts",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27043623",
+    "doi": "10.3390/nu8040195",
+    "title": "Characteristics of U.S. Adults with Usual Daily Folic Acid Intake above the Tolerable Upper Intake Level: National Health and Nutrition Examination Survey, 2003-2010",
+    "first_author": "Orozco",
+    "year": 2016,
+    "journal": "Nutrients",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "The Institute of Medicine established the tolerable upper intake level (UL) for folic acid (1000 µg/day for adults) in 1998.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42503003",
+    "doi": "10.1111/imj.70589",
+    "title": "Vitamin B6: too much, too little, too late? An analysis of sales trends in Australia from 2023 to 2025",
+    "first_author": "Chan",
+    "year": 2026,
+    "journal": "Intern Med J",
+    "type": "observational",
+    "read": "full_text",
+    "finding_quote": "an upper level of intake (UL) set at 50 mg/day for adults, including during pregnancy and lactation",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8520091",
+    "doi": "10.1177/106002809502907-816",
+    "title": "Phenytoin-folic acid interaction",
+    "first_author": "Lewis",
+    "year": 1995,
+    "journal": "Ann Pharmacother",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "usually leading to lower serum phenytoin concentrations and possible seizure breakthrough.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "14608448",
+    "doi": "10.1016/s1701-2163(16)30248-1",
+    "title": "The use of folic acid for the prevention of neural tube defects and other congenital anomalies",
+    "first_author": "Wilson",
+    "year": 2003,
+    "journal": "J Obstet Gynaecol Can",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Women in intermediate- to high-risk categories for NTDs (NTD-affected previous pregnancy, family history, insulin-dependent diabetes, epilepsy treatment with valproic acid or carbamazepine) should be advised that high-dose folic acid",
     "funding_or_coi": null
    },
    {
@@ -2139,7 +2388,7 @@
  "myths": [
   {
    "claim": "B vitamins give you energy",
-   "reality": "They help your body use the energy in food, but they contain none themselves. If you aren't low, more doesn't speed anything up. In 310 people with long COVID, B1, B6 and B12 did no better than a dummy pill.",
+   "reality": "They help your body use the energy in food, but they contain none themselves. If you aren't low, more doesn't speed anything up. In 310 people with long COVID, four weeks of B1, B6 and B12 didn't ease tiredness.",
    "sources": [
     {
      "pmid": "37786445",
@@ -2161,15 +2410,15 @@
      "year": 2026,
      "journal": "EClinicalMedicine",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "B vitamins showed no statistically significant or clinically meaningful difference compared with no B vitamins",
-     "funding_or_coi": "Part-funded by Hevert, a vitamin maker, along with public and foundation money."
+     "read": "full_text",
+     "finding_quote": "Therapy with vitamins B1, B6, and B12 did not demonstrate any efficacy.",
+     "funding_or_coi": "Hevert, a vitamin maker, supplied the pills free and is listed as a funder, along with public and foundation money."
     }
    ]
   },
   {
    "claim": "You pee out the extra, so you can't take too much",
-   "reality": "Not true for B6. Too much for months or years can damage your nerves. In one group of 103 women with symptoms, the average dose was 117 mg a day, about what a B-100 gives you.",
+   "reality": "Not true for B6. Too much for months or years can damage your nerves. In one group of 103 women with symptoms, the average was 117 mg a day for almost 3 years, close to what a B-100 gives you. Women without symptoms took about the same dose for less time, so how long you take it matters too.",
    "sources": [
     {
      "pmid": "3630649",
@@ -2259,7 +2508,7 @@
   },
   {
    "claim": "Lower homocysteine means a safer heart",
-   "reality": "It sounds logical, but it failed the test. In 12,064 heart attack survivors, folic acid and B12 cut homocysteine by 28%, and they had just as many heart attacks. Strokes may drop a little.",
+   "reality": "It sounds logical, but it failed the test. In 12,064 heart attack survivors, folic acid and B12 cut homocysteine by 28%, and they had just as many heart attacks. Strokes may drop a little, but not in countries like the US that add folic acid to flour.",
    "sources": [
     {
      "pmid": "20571015",
@@ -2298,15 +2547,44 @@
   "Cancer Risk (safety row): added because trials measured it and buyers ask about lung cancer in smokers. The name is already in the vocabulary."
  ],
  "unsure": [
-  "Fatigue: graded No effect because 3 of 4 trials saw no gain, but the trials conflict and an expert could call it mixed.",
+  "Fatigue: graded No effect because 4 of 5 trials saw no gain, but the trials conflict and an expert could call it mixed.",
   "Homocysteine: the newest pool (heart patients) gives -2.36, so it is Small here, while the Vitamin B12 page says Moderate (-4.15). Large single trials fall between 2.3 and 4.8. The letter is the same.",
-  "Cancer Risk: Caution here and Unclear on the Vitamin B12 page, from the same trials. The difference is that B-complex trials tested the mix itself, and the B6 link in male smokers applies to this product.",
-  "Australian and UK B6 limits come from Staiger 2026 and Chan 2026. We couldn't open the Australian regulator's own notice (tga.gov.au).",
+  "Stroke: kept at small, C. Two pools clear the 5% line (both 10% fewer), three can't rule out no effect, and the drop is missing where flour is fortified. For US readers alone it would be No effect. The 2026 pool says its own exploratory check didn't confirm the flour difference.",
+  "Mood: Schlebusch 2000 is counted here but only under Stress on the Multivitamin page. The two pages should be matched.",
+  "Cancer Risk: Caution here and Unclear on the Vitamin B12 page, from the same seven trials, because they tested the mix and never B12 alone. In the US study of men, the lung cancer link was at least as strong for B12 as for B6.",
+  "Australian and UK B6 limits come from the full texts of Chan 2026 and Staiger 2026. The regulator's final notice (25 November 2025) turned up only in search results: tga.gov.au doesn't open for us. Check it before launch.",
+  "Vitamin B6 may also lower phenytoin and phenobarbital levels. The only report we found is a 1976 letter with no readable text (PMID 55569), so the page doesn't say it.",
+  "Pregnancy: the advice to start at least a month before comes from the US task force, as quoted in a 2026 paper. We couldn't open the task force's own page.",
   "Endurance: Read 1983 (PMID 6632856) tested a B-complex on endurance but has no readable abstract, so it is not counted.",
   "Scite check pending: its daily limit was used up on 2026-12-23. All DOIs were checked with OpenAlex instead: every one matched, none flagged as retracted.",
   "Several trials were read as abstracts only, including most of the heart and cognition trials."
  ],
  "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "After review: full texts of Lewis 2013, White 2015, Gágyor 2026, Chan 2026, Downey 2019 and Ren 2026; abstracts of two 2024 stroke pools",
+   "results": "Lewis changed to none; White added to four rows; three stroke pools added"
+  },
+  {
+   "tool": "PubMed",
+   "query": "folic acid tolerable upper intake level 1000 United States",
+   "results": "9 results; Orozco 2016 gives the US limit"
+  },
+  {
+   "tool": "PubMed",
+   "query": "pyridoxine serum concentration phenytoin phenobarbitone Hansson",
+   "results": "1 result, no abstract"
+  },
+  {
+   "tool": "PubMed",
+   "query": "folic acid[Title] AND neural tube defects AND (antiepileptic OR diabetes) AND \"high risk\" AND (guideline OR recommendations)",
+   "results": "4 results; Wilson 2003 used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"one month before conception\" folic acid recommendation women neural tube",
+   "results": "18 results; Licata 2026 used"
+  },
   {
    "tool": "PubMed",
    "query": "(B vitamin[Title] OR B vitamins[Title] OR B-vitamin[Title] OR \"vitamin B complex\"[Title] OR \"B complex\"[Title]) AND (stress OR mood OR anxiety) AND (meta-analysis OR systematic review)",

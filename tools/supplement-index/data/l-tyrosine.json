@@ -15,7 +15,7 @@
    "direction": "improves",
    "studies": 28,
    "studies_min": true,
-   "studies_basis": "Our own count of placebo-controlled trials of tyrosine on its own that tested attention, processing speed or executive tasks in healthy adults. No meta-analysis of tyrosine and thinking has been published; we searched PubMed for one. The three published reviews (Jongkees 2015, Hase 2015, Attipoe 2015) describe the trials without pooling them, and a 2026 pooled analysis is registered but has no results yet. Memory-only trials are counted in the Memory row instead. A 2017 trial that reported a gain (Jongkees, Cortex) has since been retracted and is left out.",
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine on its own that tested attention, processing speed or executive tasks in healthy adults. No meta-analysis of tyrosine and thinking has been published; we searched PubMed for one. The three published reviews (Jongkees 2015, Hase 2015, Attipoe 2015) describe the trials without pooling them, and a 2026 pooled analysis is registered but has no results yet. Memory-only trials are counted in the Memory row instead. A 2017 trial that reported a gain (Jongkees, Cortex) has since been retracted and is left out. This row is one outcome taken from the same body of 33 trials, most of which measured several outcomes at once, so the counts on the thinking rows overlap heavily and should not be added together.",
    "counted_trials": [
     {
      "pmid": "2736402",
@@ -343,7 +343,7 @@
    "direction": "improves",
    "studies": 12,
    "studies_min": true,
-   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone with a memory test as an outcome (delayed matching to sample, running memory, N-back, reference-back) in healthy adults. No meta-analysis covers this outcome. The retracted 2017 Cortex trial, which reported better N-back scores, is excluded.",
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone with a memory test as an outcome (delayed matching to sample, running memory, N-back, reference-back) in healthy adults. No meta-analysis covers this outcome. The retracted 2017 Cortex trial, which reported better N-back scores, is excluded. This row is one outcome taken from the same body of 33 trials, most of which measured several outcomes at once, so the counts on the thinking rows overlap heavily and should not be added together. Hase 2019 is counted from its abstract; its publisher file would not open from here.",
    "counted_trials": [
     {
      "pmid": "8029265",
@@ -392,7 +392,7 @@
     },
     {
      "pmid": null,
-     "who": "Hase 2019",
+     "who": "Hase 2019 (from the abstract)",
      "result": "none"
     },
     {
@@ -539,7 +539,7 @@
    "direction": "improves",
    "studies": 9,
    "studies_min": true,
-   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone that reported a reaction time measure in healthy adults. No meta-analysis covers it.",
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone that reported a reaction time measure in healthy adults. No meta-analysis covers it. This row is one outcome taken from the same body of 33 trials, most of which measured several outcomes at once, so the counts on the thinking rows overlap heavily and should not be added together. Kishore 2021 and Hase 2019 have no PubMed record and their publisher files would not open from here, so both are counted from their abstracts, which do give the result against placebo. Kishore 2021 comes from the same laboratory and the same heat paradigm as Kishore 2013 and may share its sample.",
    "counted_trials": [
     {
      "pmid": "12887140",
@@ -568,7 +568,7 @@
     },
     {
      "pmid": null,
-     "who": "Kishore 2021",
+     "who": "Kishore 2021 (from the abstract)",
      "result": "benefit"
     },
     {
@@ -592,7 +592,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Five of nine trials found faster responses and four found none. Two of the positive ones come from the same lab testing people in 45 C heat, and the largest reported gain, 10 to 15 percent faster, is far bigger than anything else in this field and has not been repeated.",
+   "grade_reason": "Five of nine trials found faster responses and four found none. Two of the positive ones come from one laboratory testing people in 45 C (113 F) heat, and we could only read the second of those two as an abstract, so the heat evidence may rest on one group of volunteers. The largest reported gain, 10 to 15 percent faster, is far bigger than anything else in this field and has not been repeated.",
    "effect_number": "No pooled estimate exists. Of 9 trials, 5 found faster reaction times and 4 found no change. The reported gains range from a few hundredths of a second to a claimed 10 to 15 percent in one 2026 trial.",
    "safety_label": null,
    "real_life": "One dose made no difference to how fast cyclists hit a button after an hour of mental work. Where it has helped, people were in the heat or had just been drained by a long task.",
@@ -663,7 +663,7 @@
      "journal": "European Journal of Sport Science",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+     "finding_quote": "No significant main effect of condition was found between TYR and PLA conditions for response time ... Both groups showed a similar decline in response time following the Stroop task.",
      "funding_or_coi": null
     }
    ],
@@ -690,7 +690,7 @@
      "journal": "European Journal of Sport Science",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+     "finding_quote": "No significant main effect of condition was found between TYR and PLA conditions for response time ... Both groups showed a similar decline in response time following the Stroop task.",
      "funding_or_coi": null
     },
     {
@@ -716,7 +716,7 @@
    "direction": "improves",
    "studies": 6,
    "studies_min": true,
-   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone with a vigilance or alertness outcome in healthy adults. No meta-analysis covers it.",
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone with a vigilance or alertness outcome in healthy adults. No meta-analysis covers it. This row is one outcome taken from the same body of 33 trials, most of which measured several outcomes at once, so the counts on the thinking rows overlap heavily and should not be added together.",
    "counted_trials": [
     {
      "pmid": "7794222",
@@ -852,7 +852,7 @@
      "journal": "European Journal of Sport Science",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+     "finding_quote": "No significant main effect of condition was found between TYR and PLA conditions for response time ... Both groups showed a similar decline in response time following the Stroop task.",
      "funding_or_coi": null
     }
    ]
@@ -865,7 +865,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 6,
-   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone that measured how stressed people felt or their stress hormones, in healthy adults. No meta-analysis covers it.",
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone that measured how stressed people felt or their stress hormones, in healthy adults. No meta-analysis covers it. Hase 2019 is counted from its abstract; its publisher file would not open from here.",
    "counted_trials": [
     {
      "pmid": "2736402",
@@ -889,7 +889,7 @@
     },
     {
      "pmid": null,
-     "who": "Hase 2019",
+     "who": "Hase 2019 (from the abstract)",
      "result": "none"
     },
     {
@@ -1023,7 +1023,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Four of six trials found no mood change at all. The one clear improvement took 12 g a day through an Antarctic winter, three times the highest dose anyone has checked for safety, and another trial found more anger under severe stress.",
+   "grade_reason": "Three of six trials found no mood change, and a fourth found one only in the people who reacted most to cold and thin air. The one clear improvement took 12 g a day through an Antarctic winter, three times the highest dose anyone has checked for safety, and another trial found more anger under severe stress.",
    "effect_number": "4 of 6 trials found no change in mood. One found a 47 percent improvement in mood scores over an Antarctic winter at 12 g a day; one found higher anger ratings during mock captivity.",
    "safety_label": null,
    "real_life": "Cadets, students under noise and soldiers in the cold all rated their mood the same on tyrosine as on a dummy drink.",
@@ -1303,7 +1303,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "One placebo-controlled trial of tyrosine alone measured strength: Sutton 2005, 20 men, handgrip after a loaded treadmill march. We searched for others (tyrosine[Title] with resistance exercise, strength training, 1RM, bench press, squat) and found none of tyrosine on its own.",
+   "studies_basis": "One placebo-controlled trial of tyrosine alone measured strength: Sutton 2005, 20 men, handgrip after a loaded treadmill march. We searched for others (tyrosine[Title] with resistance exercise, strength training, 1RM, bench press, squat) and found none of tyrosine on its own. Bilgin 2026 is cited here but deliberately not counted: its outcome is all-out cycling power on a Wingate test, which is not the strength claim, and in that trial tyrosine alone did not beat placebo on peak or average power.",
    "counted_trials": [
     {
      "pmid": "16089275",
@@ -1317,13 +1317,13 @@
    "grade": "D",
    "grade_override": null,
    "grade_reason": "One trial of 20 men, and it measured grip rather than a lift. That is not enough to say anything either way.",
-   "effect_number": "One trial: no difference in maximal or submaximal handgrip, pull-ups or weighted stair stepping after 150 mg per kg.",
+   "effect_number": "One counted trial: no difference in maximal or submaximal handgrip, pull-ups or weighted stair stepping after 150 mg per kg. In the uncounted 2026 cycling power test, tyrosine alone raised peak power 3.8 percent, which was not a clear gain over placebo, while the carnosine it was paired with was.",
    "safety_label": null,
-   "real_life": "Nothing suggests more weight on the bar. No trial has tested a squat, bench press or deadlift on tyrosine alone.",
+   "real_life": "Nothing here suggests more weight on the bar.",
    "groups": [],
    "dose": "150 mg per kg, about 11 g for a 75 kg person, 30 minutes before.",
    "duration": "Single dose.",
-   "plain_english": "Barely tested. The one trial gave 20 men a large dose before a two-hour loaded march and found no difference in grip strength, pull-ups or stair stepping. A 2026 trial in footballers found tyrosine on its own did not raise peak power either, though the carnosine it was paired with did. D here means not studied, not disproven.",
+   "plain_english": "Barely tested. The one trial gave 20 men a large dose before a two-hour loaded march and found no difference in grip strength, pull-ups or stair stepping. No trial has tested a squat, bench press or deadlift. D here means not studied, not disproven.",
    "sources": [
     {
      "pmid": "16089275",
@@ -1346,11 +1346,11 @@
      "journal": "Frontiers in Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Compared to placebo, L-TYR reduced reaction times in the neutral, congruent, and incongruent conditions by approximately 15, 7, and 10%, respectively. Additionally, error rates decreased significantly",
+     "finding_quote": "values were significantly higher under L-CAR and under the combined L-CAR+L-TYR condition than under PLA ... Time to peak power was significantly shorter under all three supplementation conditions than under PLA",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: tyrosine[Title] AND (resistance exercise OR strength training OR 1RM OR bench press OR squat OR Wingate); tyrosine AND strength AND placebo AND randomized. The only related result is the 2026 football trial, where tyrosine alone did not beat placebo on peak or average power.",
+   "counter_evidence": "none found after searching: tyrosine[Title] AND (resistance exercise OR strength training OR 1RM OR bench press OR squat OR Wingate); tyrosine AND strength AND placebo AND randomized. The nearest result is the 2026 football trial, an all-out cycling power test rather than a strength test, where tyrosine alone did not beat placebo on peak or average power.",
    "counter_sources": [
     {
      "pmid": "42676602",
@@ -1361,7 +1361,7 @@
      "journal": "Frontiers in Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Compared to placebo, L-TYR reduced reaction times in the neutral, congruent, and incongruent conditions by approximately 15, 7, and 10%, respectively. Additionally, error rates decreased significantly",
+     "finding_quote": "values were significantly higher under L-CAR and under the combined L-CAR+L-TYR condition than under PLA ... Time to peak power was significantly shorter under all three supplementation conditions than under PLA",
      "funding_or_coi": null
     }
    ]
@@ -1370,45 +1370,70 @@
    "id": "blood-pressure",
    "claim": "Blood Pressure",
    "type": "safety",
-   "applies_to": "Healthy adults at usual doses",
+   "applies_to": "Healthy adults, resting readings",
    "effect": "none",
    "direction": "neutral",
-   "studies": 7,
-   "studies_basis": "Seven controlled trials measured blood pressure or heart rate on tyrosine, counted by hand. No case report of a blood pressure emergency on a tyrosine supplement turned up in our searches.",
+   "studies": 12,
+   "studies_basis": "Hand count of controlled trials that measured blood pressure or heart rate on tyrosine, and the count is a floor: several more trials list blood pressure among their measures without reporting the result, so we could not confirm them. The usual-dose healthy-adult evidence is Matsumoto 2026 (1 to 4 g a day for 4 weeks), Deijen 1999 (2 g a day for 5 days), Belza 2009 (400 mg), Colzato 2013 and Mathar 2022 (2 g). The rest are single doses of 100 to 150 mg per kg, which is 7 to 11 g for a 75 kg (165 lb) person, or people being treated for high blood pressure or Parkinson's disease. No case report of a blood pressure emergency on a tyrosine supplement turned up in our searches.",
    "counted_trials": [
     {
-     "pmid": "8293316",
-     "who": "Deijen 1994",
+     "pmid": "42356406",
+     "who": "30 healthy men, 1 to 4 g a day for 4 weeks (Matsumoto 2026): no change in blood pressure or heart rate",
      "result": "none"
     },
     {
      "pmid": "10230711",
-     "who": "Deijen 1999",
+     "who": "21 cadets, 2 g a day for 5 days (Deijen 1999): top number lower than the control drink",
      "result": "none"
     },
     {
-     "pmid": "3891616",
-     "who": "Sole 1985",
+     "pmid": "17882140",
+     "who": "12 healthy men, 400 mg (Belza 2009): blood pressure and heart rate hourly for 4 hours, no difference",
      "result": "none"
     },
     {
-     "pmid": "30363894",
-     "who": "DiFrancisco-Donoghue 2014",
+     "pmid": "24379768",
+     "who": "22 healthy women, 2 g (Colzato 2013): blood pressure and heart rate unchanged",
+     "result": "none"
+    },
+    {
+     "pmid": "36548401",
+     "who": "28 healthy men, 2 g (Mathar 2022): resting heart rate lower than placebo, no harm seen",
+     "result": "none"
+    },
+    {
+     "pmid": "8293316",
+     "who": "16 healthy adults, 100 mg per kg (Deijen 1994): bottom number lower at 15 minutes, no rise",
+     "result": "none"
+    },
+    {
+     "pmid": "32084218",
+     "who": "29 older adults, 150 mg per kg (Frobose 2020): top number lower than placebo at the peak",
+     "result": "none"
+    },
+    {
+     "pmid": "30094335",
+     "who": "24 older adults, 150 mg per kg (Bloemendaal 2018): no effect on blood pressure or heart rate",
      "result": "none"
     },
     {
      "pmid": "28477375",
-     "who": "Lang 2017",
+     "who": "22 adults, 150 mg per kg (Lang 2017): no change in blood pressure or heart rate, stronger clamp-down to cold",
      "result": "none"
     },
     {
-     "pmid": null,
-     "who": "Hase 2019",
+     "pmid": "7716196",
+     "who": "20 men, 100 mg per kg (Dollins 1995): resting readings unchanged, pulse pressure higher under orthostatic stress",
+     "result": "split"
+    },
+    {
+     "pmid": "3891616",
+     "who": "13 people with mild high blood pressure, 7.5 g a day for 2 weeks (Sole 1985): nothing changed",
      "result": "none"
     },
     {
-     "pmid": "42356406",
-     "who": "Matsumoto 2026",
+     "pmid": "30363894",
+     "who": "36 people with Parkinson's on levodopa, 1 g a day for 7 days (DiFrancisco-Donoghue 2014): no effect on blood pressure",
      "result": "none"
     }
    ],
@@ -1417,23 +1442,31 @@
    "quality": "some_concerns",
    "grade": "Safe",
    "grade_override": null,
-   "grade_reason": "Seven controlled trials measured blood pressure and none found a harmful rise, including 4 g a day for 4 weeks and single doses of 150 mg per kg. Two found it slightly lower, not higher. All were short, in healthy adults or treated patients, so nothing is known beyond 4 weeks.",
+   "grade_reason": "Five trials at doses a buyer would actually take, including 4 g a day for 4 weeks, found no harmful change in resting blood pressure, which is what the Safe grade needs. Seven more at much larger single doses or in patients agree, and two found it slightly lower. One trial found the pulse pressure gap widened while volunteers were tipped toward fainting, which is the body working, not a rise at rest. Nothing is known beyond 4 weeks.",
    "safety_label": "No harmful change",
-   "effect_number": "No rise in any of the 7 trials. Cadets on 2 g a day for 5 days had lower top numbers; one trial found the bottom number down briefly at 15 minutes. Blood pressure, heart rate and lab work were unchanged on 1 to 4 g a day for 4 weeks.",
-   "real_life": "Despite being a building block for adrenaline, tyrosine has not pushed blood pressure up in any trial that measured it.",
+   "effect_number": "No rise in resting blood pressure in any of the 12 trials. Cadets on 2 g a day for 5 days and older adults on 150 mg per kg had lower top numbers than placebo; one trial found the bottom number down briefly at 15 minutes. Under orthostatic stress, Dollins 1995 found a wider gap between the top and bottom numbers than on placebo.",
+   "real_life": "Despite being a building block for adrenaline, tyrosine has not pushed resting blood pressure up in any trial that measured it.",
    "groups": [
     {
      "group": "People with mildly high blood pressure",
-     "finding": "2.5 g three times a day for 2 weeks changed nothing: not the top or bottom number, not heart rate, not blood norepinephrine, in 13 untreated patients."
+     "finding": "2.5 g three times a day for 2 weeks changed nothing: not the top or bottom number, not heart rate, not blood norepinephrine, in 13 untreated patients in 1985. That is the only trial in this group, and it is small and old."
+    },
+    {
+     "group": "Older adults",
+     "finding": "Three trials at 150 mg per kg, which is about 11 g for a 75 kg (165 lb) person, found no change in blood pressure or heart rate. One found the body clamping down harder on blood vessels during whole-body cooling, which is a temperature response, not a pressure rise."
+    },
+    {
+     "group": "Under stress that drops your blood pressure",
+     "finding": "In a 1995 trial that pooled blood in the legs to mimic standing up and fainting, the gap between the top and bottom numbers held up better on tyrosine than on placebo. Resting readings were unchanged."
     },
     {
      "group": "People on MAOI antidepressants",
      "finding": "Never tested. These drugs leave people open to a dangerous blood pressure spike from tyramine, a relative of tyrosine, so this is the one group that should not experiment."
     }
    ],
-   "dose": "1 to 4 g a day in the longer trials, 150 mg per kg as a single dose, 2.5 g three times a day in the blood pressure trial.",
+   "dose": "400 mg to 4 g a day in the usual-dose trials, and single doses of 100 to 150 mg per kg, which is 7 to 11 g for a 75 kg (165 lb) person, in the rest.",
    "duration": "Single dose up to 4 weeks. Nothing longer has been measured.",
-   "plain_english": "It reads as safe for blood pressure in healthy adults. Seven trials measured it, including four weeks at up to 4 g a day, and none found a harmful change. If anything it drifted down: cadets on 2 g a day for 5 days had slightly lower readings. What nobody has tested is tyrosine alongside MAOI antidepressants, which is the one combination to avoid.",
+   "plain_english": "It reads as safe for blood pressure in healthy adults. Twelve trials measured it, including four weeks at up to 4 g a day, and none found a harmful change at rest. If anything it drifted down. What nobody has tested is tyrosine alongside MAOI antidepressants, the one combination to avoid.",
    "sources": [
     {
      "pmid": "42356406",
@@ -1448,15 +1481,27 @@
      "funding_or_coi": "Three authors are employees of Ajinomoto Co., a manufacturer of amino acids; one author is at the University of British Columbia"
     },
     {
-     "pmid": "3891616",
-     "doi": "10.1161/01.hyp.7.4.593",
-     "title": "Chronic dietary tyrosine supplements do not affect mild essential hypertension",
-     "first_author": "Sole",
-     "year": 1985,
-     "journal": "Hypertension",
+     "pmid": "17882140",
+     "doi": "10.1038/sj.ejcn.1602901",
+     "title": "The effect of caffeine, green tea and tyrosine on thermogenesis and energy intake",
+     "first_author": "Belza",
+     "year": 2009,
+     "journal": "European Journal of Clinical Nutrition",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "No difference in systolic, diastolic, or mean blood pressure, heart rate, or plasma norepinephrine levels were seen between the beginning and end of each period or between groups.",
+     "finding_quote": "Treatments were administered as tablets of 500 mg GTE, 400 mg tyrosine, 50 mg caffeine, or placebo ... No significant difference in haemodynamics was observed between treatments.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24379768",
+     "doi": "10.3389/fnbeh.2013.00200",
+     "title": "Working memory reloaded: tyrosine repletes updating in the N-back task",
+     "first_author": "Colzato",
+     "year": 2013,
+     "journal": "Frontiers in Behavioral Neuroscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "HR ... BPD ... BPS ... and mood ... did not significantly change after the intake of TYR, F's < 1.",
      "funding_or_coi": null
     },
     {
@@ -1472,6 +1517,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "30094335",
+     "doi": "10.1523/ENEURO.0035-17.2018",
+     "title": "Neuro-Cognitive Effects of Acute Tyrosine Administration on Reactive and Proactive Response Inhibition in Healthy Older Adults",
+     "first_author": "Bloemendaal",
+     "year": 2018,
+     "journal": "eNeuro",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No effects of tyrosine administration or age were observed on systolic and diastolic blood pressure or heart rate during the baseline corrected therapeutic window (T1 - T0).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3891616",
+     "doi": "10.1161/01.hyp.7.4.593",
+     "title": "Chronic dietary tyrosine supplements do not affect mild essential hypertension",
+     "first_author": "Sole",
+     "year": 1985,
+     "journal": "Hypertension",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No difference in systolic, diastolic, or mean blood pressure, heart rate, or plasma norepinephrine levels were seen between the beginning and end of each period or between groups.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "28477375",
      "doi": "10.1113/EP086329",
      "title": "Oral l-tyrosine supplementation augments the vasoconstriction response to whole-body cooling in older adults",
@@ -1482,22 +1551,22 @@
      "read": "abstract",
      "finding_quote": "l-Tyrosine supplementation did not affect blood pressure or heart rate responses to exercise or postexercise ischaemia. However, the blunted vasoconstriction response to whole-body cooling in older adults ... was augmented after l-tyrosine supplementation",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "30363894",
-     "doi": "10.1002/mdc3.12082",
-     "title": "Effects of Tyrosine on Parkinson's Disease: A Randomized, Double-Blind, Placebo-Controlled Trial",
-     "first_author": "DiFrancisco-Donoghue",
-     "year": 2014,
-     "journal": "Movement Disorders Clinical Practice",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "l-tyrosine at 1,000 mg (500 mg/2x day) for 7 days is safe and well tolerated in PD. Our results were inconclusive as to whether an increase in plasma tyrosine has an effect on OH in subjects with PD.",
-     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The one physiological effect worth knowing is directional, not harmful: in older adults, 150 mg per kg strengthened the blood vessel clamp-down response to whole-body cooling, without changing blood pressure or heart rate. Another trial found tyrosine lowered resting heart rate slightly. Searched: tyrosine AND blood pressure AND supplementation AND trial; tyrosine supplement AND (case report OR adverse event OR toxicity).",
+   "counter_evidence": "Dollins 1995 is the one trial pointing the other way: at 100 mg per kg, under lower body negative pressure, which pools blood in the legs to mimic fainting, pulse pressure rose where that stress normally lowers it. Resting readings were not raised. In older adults, 150 mg per kg also strengthened the blood vessel clamp-down to whole-body cooling without changing blood pressure or heart rate, and one trial found resting heart rate slightly lower. Searched: tyrosine AND blood pressure AND supplementation AND trial; tyrosine supplement AND (case report OR adverse event OR toxicity).",
    "counter_sources": [
+    {
+     "pmid": "7716196",
+     "doi": "10.1016/0031-9384(94)00278-d",
+     "title": "L-tyrosine ameliorates some effects of lower body negative pressure stress",
+     "first_author": "Dollins",
+     "year": 1995,
+     "journal": "Physiology and Behavior",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The detected effects of tyrosine include an overall increase in pulse pressure (LBNP typically reduces pulse pressure) and an increase in auditory event related potential amplitude (P300-N300)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "28477375",
      "doi": "10.1113/EP086329",
@@ -1522,7 +1591,8 @@
      "finding_quote": "Across tasks, tyrosine consistently reduced participants' RTs without deteriorating task-performance ... Tyrosine supplementation reduced physiological arousal as revealed by increases in pupil dilation variability and reductions in heart rate.",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   }
  ],
  "dosing": {
@@ -1613,7 +1683,7 @@
   },
   {
    "form": "N-acetyl-L-tyrosine, also sold as NALT or acetyl-L-tyrosine",
-   "what_we_know": "Sold as the better-absorbed version, and we could find no human trial of it taken by mouth for anything, cognition included. What exists is drip-feed research from hospital nutrition, and it is discouraging: 35 to 56 percent of the dose came straight out in urine unchanged, and blood tyrosine did not rise at all in two of those studies. Until someone tests the capsules, plain L-tyrosine is the form with the evidence.",
+   "what_we_know": "Sold as the better absorbed version, and we could find no human trial of it taken by mouth for anything, cognition included. What exists is drip-feed research from hospital nutrition, and it is not encouraging: when 5 g went straight into a vein, blood tyrosine rose only about 25 percent while 56 percent of the dose came out in urine unchanged, and a second study found no rise in blood tyrosine at all, with 60 percent lost in urine. A third found about 35 percent lost that way, but judged that enough was kept to cover daily needs in drip feeding. Until someone tests the capsules, plain L-tyrosine is the form with the evidence.",
    "sources": [
     {
      "pmid": "2507878",
@@ -1693,8 +1763,8 @@
  "safety": {
   "upper_limit": "There is no official limit. The one dose-ranging safety trial took 30 healthy men up to 4 g a day for 4 weeks, with blood work, blood pressure and side effects no different from placebo, and called 4 g a day the highest intake with no observed problems. Single doses up to 400 mg per kg, about 30 g for a 75 kg person, have been given in exercise trials without reported harm. The 12 g a day used for an Antarctic winter is far above anything that has been checked properly.",
   "side_effects": "Mild and uncommon in the trials that asked. In the 4-week dose trial, the number of side effects on tyrosine matched placebo and none were serious. Cyclists given 300 mg per kg reported no more stomach upset, heartburn or nausea than on placebo. The one repeated psychological finding is that under severe stress, in a mock captivity trial, people on tyrosine rated themselves angrier.",
-  "interactions": "Levodopa for Parkinson's disease: tyrosine competes with levodopa for the same carrier out of the gut and into the brain, which is why protein timing matters for people on that medicine, so ask the neurologist before adding a supplement version. MAOI antidepressants such as phenelzine or tranylcypromine: never tested with tyrosine, and because these drugs leave people open to a blood pressure crisis from tyramine, a compound closely related to tyrosine, don't combine them without your prescriber. Thyroid medicine: tyrosine is the backbone the body builds thyroid hormone from, and in the Antarctic trial 12 g a day lowered thyroid stimulating hormone by about a quarter and nudged free T3 up, so anyone on levothyroxine or with an overactive thyroid should ask first. Any supplement can also be contaminated, so tested athletes should pick a batch certified for sport and check the current prohibited list themselves.",
-  "talk_to_clinician_first": "Anyone with thyroid disease or on thyroid medicine, anyone with Parkinson's disease on levodopa, and anyone on an MAOI antidepressant. Also ask if you are pregnant or breastfeeding, because no trial has looked. Adults over 60 should know that the two trials in their age group found thinking got worse, not better, and worse at higher doses. Kidney or liver disease is worth a mention too: the people who clear tyrosine slowly in the drip-feed studies were patients with failing livers or on dialysis.",
+  "interactions": "Levodopa for Parkinson's disease: tyrosine competes with levodopa for the same carrier out of the gut and into the brain, which is why protein timing matters for people on that medicine, so ask the neurologist before adding a supplement version. MAOI antidepressants such as phenelzine or tranylcypromine: never tested with tyrosine, and because these drugs leave people open to a blood pressure crisis from tyramine, a compound closely related to tyrosine, don't combine them without your prescriber. Thyroid medicine: tyrosine is the backbone the body builds thyroid hormone from, and in the Antarctic trial 12 g a day lowered thyroid stimulating hormone by about a quarter and nudged free T3 up, so anyone on levothyroxine or with an overactive thyroid should ask first. Hereditary tyrosinemia: this is the one condition where tyrosine is restricted on purpose, with a diet built to keep blood levels down, so a supplement works against the treatment. Any supplement can also be contaminated, so tested athletes should pick a batch certified for sport and check the current prohibited list themselves.",
+  "talk_to_clinician_first": "Anyone with thyroid disease or on thyroid medicine, anyone with Parkinson's disease on levodopa, and anyone on an MAOI antidepressant. Anyone with hereditary tyrosinemia, or on a tyrosine-restricted diet or nitisinone for it, should not take it at all without their metabolic team: in that condition tyrosine has to be kept down, not added. Also ask if you are pregnant or breastfeeding, because no trial has looked. Adults over 60 should know that the two trials in their age group found thinking got worse, not better, and worse at higher doses. Kidney or liver disease is worth a mention too: the people who cleared tyrosine slowly in the drip-feed studies were patients with failing livers or on dialysis.",
   "sources": [
    {
     "pmid": "42356406",
@@ -1791,6 +1861,18 @@
     "read": "abstract",
     "finding_quote": "Urinary excretion of NAT and NAC in 4 hours accounted for 56% and 11% of the infused amount, respectively ... the usefulness of NAT and NAC as precursors for the corresponding amino acids in humans is not apparent.",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "28755197",
+    "doi": "10.1007/978-3-319-55780-9_18",
+    "title": "Dietary Considerations in Tyrosinemia Type I",
+    "first_author": "van Spronsen",
+    "year": 2017,
+    "journal": "Advances in Experimental Medicine and Biology",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "the main objective of dietary therapy in HT1 is to provide adequate nutrition allowing normal growth and development while strictly controlling tyrosine levels in blood (and tissues)",
+    "funding_or_coi": null
    }
   ]
  },
@@ -1833,6 +1915,36 @@
      "type": "systematic review",
      "read": "abstract",
      "finding_quote": "TYR does seem to effectively enhance cognitive performance, particularly in short-term stressful and/or cognitively demanding situations. We conclude that TYR is an effective enhancer of cognition, but only when neurotransmitter function is intact and DA and/or NE is temporarily depleted.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It works like ADHD medicine",
+   "reality": "It doesn't. Both trials that tried it for attention deficit disorder came up empty: in 12 adults, 8 seemed better for two weeks and then the effect wore off by week six, and in 7 children nothing improved at all. Both are small and from the 1980s, and no proper placebo trial has been run since. Never swap or stop prescribed treatment for it.",
+   "sources": [
+    {
+     "pmid": "3300376",
+     "doi": "10.1176/ajp.144.8.1071",
+     "title": "An open trial of L-tyrosine in the treatment of attention deficit disorder, residual type",
+     "first_author": "Reimherr",
+     "year": 1987,
+     "journal": "The American Journal of Psychiatry",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Eight showed marked to moderate clinical response in 2 weeks; at 6 weeks these eight developed tolerance, suggesting that L-tyrosine is not useful in attention deficit disorder, residual type.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3284877",
+     "doi": null,
+     "title": "Effect of tyrosine on attention deficit disorder with hyperactivity",
+     "first_author": "Eisenberg",
+     "year": 1988,
+     "journal": "The Journal of Clinical Psychiatry",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "None of the subjects, however, showed any significant improvement with tyrosine.",
      "funding_or_coi": null
     }
    ]
@@ -1899,7 +2011,7 @@
   },
   {
    "claim": "N-acetyl-L-tyrosine is the upgraded version",
-   "reality": "There's no human evidence for the capsules at all. The only human data come from hospital drip feeding, where 35 to 56 percent of the dose was lost in urine unchanged and blood tyrosine didn't rise in two studies. The researchers concluded it wasn't a useful way to deliver tyrosine.",
+   "reality": "There's no human evidence for the capsules at all. The only human data come from hospital drip feeding, where blood tyrosine rose about 25 percent in one study and not at all in another, while a third to half of the dose was lost in urine. Two of those research teams concluded it wasn't a useful way to deliver tyrosine.",
    "sources": [
     {
      "pmid": "2507878",
@@ -1914,15 +2026,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "14621123",
-     "doi": "10.1177/0148607103027006419",
-     "title": "N-acetyl-L-tyrosine as a tyrosine source in adult parenteral nutrition",
-     "first_author": "Hoffer",
-     "year": 2003,
-     "journal": "Journal of Parenteral and Enteral Nutrition",
+     "pmid": "1996632",
+     "doi": "10.1152/ajpendo.1991.260.2.E280",
+     "title": "Utilization of tyrosine dipeptides and acetyltyrosine in normal and uremic humans",
+     "first_author": "Druml",
+     "year": 1991,
+     "journal": "American Journal of Physiology",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "Approximately 35% of administered NAT was excreted unchanged in the urine, with no important effect of infusion rate, N balance, or level of renal function on this value.",
+     "finding_quote": "Plasma Tyr did not increase with NAc-Tyr in either group. Urinary loss of peptides was neglible, but 60% of NAc-Tyr infused was excreted by CON.",
      "funding_or_coi": null
     }
    ]

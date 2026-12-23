@@ -1,131 +1,381 @@
 {
  "slug": "coq10",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "If I'm healthy I can skip CoQ10. It's worth asking a doctor about for migraines, it's a coin flip for statin aches, and I shouldn't touch it on warfarin without a blood test.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Muscle Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 9,
-   "why_if_different": ""
+   "why_if_different": "Same grade, effect and count. The tally inside the count is off by one: see F5."
   },
   {
    "claim": "Heart Failure",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate",
    "my_studies": 11,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted the 11 trials that reported deaths; ours counts all 32 in Xu 2024. Neither changes the grade. See F4: by RUBRIC.md this shouldn't be a row."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 43,
-   "why_if_different": ""
+   "why_if_different": "Same. Ours takes out one double-counted report, which is right."
   },
   {
    "claim": "Migraines",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "Ours is right. I leaned on pools of 5 trials that include a mix and reports that may overlap. Counting CoQ10-alone trials leaves 3 (2 helped adults, 1 found nothing in children), and under 4 trials means C."
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 10,
-   "why_if_different": ""
+   "why_if_different": "Same grade, effect and count."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
-   "why_if_different": ""
+   "why_if_different": "Same grade, effect and count."
   },
   {
    "claim": "Muscle Damage",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I had 8 trials, ours 7. The 100-firefighter trial (37371923) is missing from ours: see F1."
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "Same letter, different effect. I had mixed, ours has small on 3 trials. A fourth trial that fits our own rule (36906826) was missed: see F3."
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": 50,
-   "why_if_different": ""
+   "why_if_different": "Same. My 50 counted comparisons, not trials. Ours (42 trials) is the right way to count."
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": 42,
-   "why_if_different": ""
+   "why_if_different": "Same. My 42 counted comparisons, not trials. Ours (36 trials) is the right way to count."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 18,
-   "why_if_different": ""
+   "why_if_different": "Ours is defensible and I'd accept it. 17 of the 20 trials were at high risk of bias, bad results may be missing, and the drop isn't clear past 12 weeks. The review itself rates it low certainty."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 15,
-   "why_if_different": ""
+   "why_if_different": "Ours is defensible and I'd accept it. Both pools (0.44 and 0.35 mg/L) sit just over our 0.3 line, their ranges reach well under it, and every trial was in people with a health condition."
   },
   {
    "claim": "Blood Flow",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 10,
-   "why_if_different": ""
+   "why_if_different": "Ours is defensible. I went by two positive pools, but the authors of the larger one say single trials conflict."
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 6,
-   "why_if_different": ""
+   "why_if_different": "Same letter and effect. One trial apart in the count."
   },
   {
    "claim": "Blood Clots",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "safety: one null warfarin RCT, case reports of weaker warfarin",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "Same. The badge names only one direction: see F10."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": null
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Muscle Damage: count, grade reason, main text",
+   "problem": "The biggest trial is missing. In 2023, 100 trained firefighters took 200 mg of ubiquinol or placebo for 2 weeks (double-blind, full text free). Creatine kinase and myoglobin were lower on ubiquinol after the second hard session. The capsules and placebo came from Kaneka, which makes ubiquinol. So '7 trials', '3 of the 7 helped, and 4 found no difference' and '164 people' are wrong. The main text also says a lower number 'hasn't turned into better performance', but this trial reported more weight and reps as a general trend, with only some time points clear.",
+   "fix": "Count 8 trials: 4 helped, 4 found no difference, 264 people. Keep mixed and C. Say the largest positive trial used a ubiquinol maker's capsules. Change the performance line to something like 'One company-supplied trial also saw a bit more lifting, but it isn't settled.' Its two sister papers (27193497, 32041223) appear to report the same trial, so don't count them again.",
+   "evidence_pmids": [
+    "37371923",
+    "27193497",
+    "32041223"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Myth: 'Ubiquinol is worth the extra money'",
+   "problem": "It says trials of ubiquinol for exercise 'found no benefit'. That isn't true of the two biggest. In 100 German athletes, 300 mg a day for 6 weeks raised cycling power 0.08 W/kg more than placebo (p<0.03). The 100-firefighter trial was also positive. The first was funded by Kaneka and Capsugel and the second used Kaneka's capsules. The German trial isn't mentioned anywhere on the page.",
+   "fix": "Say the exercise trials are split: two 100-person trials with ties to a ubiquinol maker found small gains, while smaller ones (Bloomer, 15 people; Acton, 54 men) found none. No trial shows better health results than plain ubiquinone, so 'not shown' still stands.",
+   "evidence_pmids": [
+    "23627788",
+    "37371923",
+    "22966414",
+    "42249931"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Sperm Quality: count, grade reason, effect",
+   "problem": "A trial that fits our own counting rule was missed. In 2023 in Iran, 60 infertile men took CoQ10 100 mg alone or placebo for 12 weeks, double-blind, with 51 analysed. Sperm count (P=0.28) and movement (P=0.33) were no different. Only normal shape was better (100% vs 78.3%, P=0.01). So '3 trials' and '2 of 3 usable trials' are wrong. The pooled numbers we quote aren't clear either, so 'small' reads too kindly.",
+   "fix": "Count 4 trials: 2 helped, 1 split, 1 found nothing. Set the effect to mixed; it stays a C. Also mention the 2025 review of 50 trials, which found better movement but no effect on pregnancy or live birth.",
+   "evidence_pmids": [
+    "36906826",
+    "40431450"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Heart Failure row",
+   "problem": "RUBRIC.md says medical uses in serious illness aren't rows and belong in talk_to_clinician_first, but claims.json lists Heart Failure for CoQ10. The two conflict. The row is worded carefully. Two details need care if it stays. The note on the main trial says 'deaths and hospital stays were lower by the end', but its later European paper gives heart failure hospital stays as 8% vs 14%, P=0.067, against P=0.033 in the 2014 abstract. And the 32 trials include one that used nasal drops and many Chinese trials of about 30 mg a day with no placebo.",
+   "fix": "Follow the rubric: remove the row and put two sentences in talk_to_clinician_first (one main trial saw fewer deaths, Cochrane isn't convinced, add-on only, never change heart medicine on your own). Otherwise the lead should write an exception into the rubric, say the hospital result isn't firm, and add 'many had no placebo' to the count note.",
+   "evidence_pmids": [
+    "25282031",
+    "30835327",
+    "35608922",
+    "39462324"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "high",
+   "where": "Muscle Pain: tally, grade reason, sources",
+   "problem": "Skarlovnik 2014 (50 people) is counted as split, but it beat placebo: both pain scores fell more on CoQ10 (P<0.05). So '3 of 9 beat the comparison group, 1 was split and 5 didn't' is wrong. 'The only trial that first checked the statin was really causing the pain found nothing' is wrong too: Skarlovnik also took people off the statin and put them back on before the trial. Taylor is the only one that checked blind. Company ties are also missing on positive trials: Tóth used a Pharma Nord product, Derosa a branded Q10 product, and Skarlovnik got its pills from a manufacturer.",
+   "fix": "Change the tally to 4 helped, 5 didn't, and add Skarlovnik to the trials named in the counter-evidence. Write 'the only trial that checked this without people knowing which pill they had found nothing'. Fill in funding_or_coi for those three. Update the Caso note in 'unsure' (it would become 5 of 9). Mixed and C stay.",
+   "evidence_pmids": [
+    "25375075",
+    "25545331",
+    "41158831"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Endurance: evidence, 'No faster runs, no longer rides'",
+   "problem": "The D is fair, but the row leaves out the 100-athlete German trial, which found a small gain in cycling power at a set lactate level (an endurance measure), and Deng 2025's note that gains in trained people became consistent once outliers were removed. 'No faster runs, no longer rides' rests on a lab fitness score and one time-to-exhaustion trial, not on races.",
+   "fix": "Keep D. Add the German trial and its Kaneka funding to the counter-evidence, plus the paper's own admission that the result slightly missed significance in percent terms. Change the line to 'No clear gain in fitness or in how long you last.'",
+   "evidence_pmids": [
+    "23627788",
+    "41457257",
+    "42249931",
+    "22966414",
+    "18318910"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Fatigue: healthy people and fibromyalgia",
+   "problem": "The page cites Deng 2025 for Endurance but not here, where it found a hint of less tiredness in healthy adults that got more consistent once outliers were removed. Also, 'the best results in fibromyalgia' is shaky: one tiny trial (10 per group) was very positive (g -1.41) and the other wasn't (g -0.29), while trials in heart failure and multiple sclerosis also showed large effects.",
+   "fix": "Add one sentence on Deng. Change the group note to 'The biggest effects came from a few tiny trials.' C stays.",
+   "evidence_pmids": [
+    "41457257",
+    "36091835"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Blood Glucose: the 2022 review's numbers",
+   "problem": "The 5.2 and 13.1 mg/dL figures come from Liang 2022, which pools a trial that was later retracted (Gholnari 2018) and one under an Expression of Concern (Samimi 2017). The page doesn't say so. The main review, with 18 trials, lists neither, so the count and grade hold.",
+   "fix": "Drop the 2022 numbers or say the pool includes a retracted trial. Note it in 'unsure'.",
+   "evidence_pmids": [
+    "29111905",
+    "38984775",
+    "27911471",
+    "36852465",
+    "42642774"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Safety: IVF sentence, and the empty proposed_claims",
+   "problem": "It cites one trial with 'no clear rise in births'. Two reviews say more. A 2024 review (6 trials, 1,529 women with low egg reserve) found more pregnancies (OR 1.84, 1.33 to 2.53). A 2023 network review found more pregnancies (OR 2.22, 1.05 to 4.71) and live births (OR 2.36, 1.07 to 5.38). The 2024 authors warn that the trials describe their methods poorly. A fertility trial in women with PCOS has been retracted (El Refaeey 2014).",
+   "fix": "Add a Fertility row for women with low egg reserve having IVF, at most a C, once the single trials are hand-counted. Or update the safety sentence. Don't stretch it to men or to couples trying naturally. Leave out the retracted trial.",
+   "evidence_pmids": [
+    "39129455",
+    "37464357",
+    "29587861",
+    "24813752",
+    "37683569"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Blood Clots badge",
+   "problem": "The row itself is fair in both directions (weaker warfarin in case reports, more reported bleeding in 171 users, no change in the one trial). The badge 'May weaken warfarin' and the main text mention only the clot side.",
+   "fix": "Change the badge to 'May change how warfarin works' and add 'or more bleeding' to the main text.",
+   "evidence_pmids": [
+    "12772396"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Migraines: children's trial",
+   "problem": "'120 took 100 mg a day or placebo ... no difference at the end' hides a large dropout. Only 50 of the 120 were analysed at the end. It's the only trial against, so it matters.",
+   "fix": "Add 'but only 50 were left at the end'. C stays.",
+   "evidence_pmids": [
+    "21586650"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "Page layout: too many rows",
+   "problem": "15 rows is a lot for a supplement most readers can skip. Triglycerides, Blood Flow, Depression Symptoms and Blood Clots aren't on the CoQ10 list in claims.json. LDL and Triglycerides tell the reader the same thing (no change that matters). Blood Flow is a lab measure nobody can feel. Depression rests on 5 small trials in people already ill.",
+   "fix": "Drop Triglycerides, Blood Flow and Depression Symptoms, or fold them into one line. Move Heart Failure as in F4. Keep Blood Clots, because it's a safety warning. That leaves 11 rows, or 12 with Fertility.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Forms, dosing: price and timing",
+   "problem": "'Cheaper form' and 'usually sold at a higher price' have no source, and only the 'unsure' list admits it. 'It builds up slowly' has none listed either.",
+   "fix": "Say 'we didn't check prices' or cite one. Cite a blood-level study for the timing or cut the reason.",
+   "evidence_pmids": [
+    "27128225"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Small improvement. We stay at C because the drop isn't clear in healthy people and Cochrane's strict pool found none.",
+   "agree": "partly"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "D",
+   "their_grade": "C",
+   "their_view": "Small improvement. Our cut-off calls anything under 5 mg/dL too small to matter, and the pools show 3 to 4.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Heart Failure",
+   "our_grade": "C",
+   "their_grade": "C (for a heart-size measure only)",
+   "their_view": "No grade seen for deaths or hospital stays.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Described only as a B or C among several outcomes.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Pain",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Not generally recommended for statin muscle pain.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Migraines",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "About 1.9 fewer attacks a month; unclear for how bad or how long they are.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Mainly helps people with conditions that cause fatigue.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sperm Quality",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Benefit held for mixes but not for CoQ10 alone; pregnancy evidence is early.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Little to no benefit for exercise.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Damage",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Blood markers were lower across 17 trials.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Moderate, but not the same on every scale.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Flow",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "A study summary says it may improve how arteries widen.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Clots",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Mixed on warfarin: case reports against one trial with no effect.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }

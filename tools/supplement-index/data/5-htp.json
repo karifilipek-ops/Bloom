@@ -3,7 +3,7 @@
  "name": "5-HTP",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Your body turns it straight into serotonin, a brain chemical tied to mood, sleep and appetite. The proof that it helps is thin and mostly old. The bigger issue is mixing: don't take it with antidepressants, tramadol or cough medicine with dextromethorphan.",
  "rows": [
   {
@@ -88,7 +88,7 @@
     },
     {
      "group": "People with Parkinson's",
-     "finding": "50 mg a day for 4 weeks beat placebo on one depression scale (25 people)."
+     "finding": "50 mg a day for 4 weeks beat placebo on one depression scale (25 people). Ask your doctor first: Parkinson's medicines with carbidopa can make 5-HTP much stronger."
     },
     {
      "group": "People not being treated for depression",
@@ -277,9 +277,9 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "4 of 5 small trials found no lift in mood over placebo. The one that did picked people who already felt low, and its summary doesn't give the 5-HTP group's scores.",
+   "grade_reason": "4 of 5 small trials found no lift in mood over placebo. The one that did picked people who already felt low. We could only open its summary, which leaves out the 5-HTP group's scores.",
    "safety_label": null,
-   "effect_number": "Venter 2026: DASS-21 fell 2.35 (capsule) and 1.75 (bar) points on placebo; the 5-HTP groups did better (p < 0.001) but their numbers aren't in the summary.",
+   "effect_number": "Venter 2026: DASS-21 fell 2.35 (capsule) and 1.75 (bar) points on placebo; the 5-HTP groups did better (p < 0.001), but the summary doesn't give their numbers. The DASS-21 total adds up depression, anxiety and stress.",
    "real_life": "In 46 students, a 100 mg dose didn't change how they felt. It did make their early choices in a gambling game worse.",
    "groups": [
     {
@@ -356,7 +356,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "significant differences between each active 5-HTP group and its format-matched placebo group (p < 0.001)",
-     "funding_or_coi": null
+     "funding_or_coi": "Not checked. Only the summary could be opened, and it does not mention funding."
     }
    ]
   },
@@ -365,10 +365,10 @@
    "claim": "Anxiety",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Counted by hand: controlled trials of 5-HTP on its own that used an anxiety scale or a panic test.",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: controlled trials of 5-HTP on its own that used an anxiety scale or a panic test. Maron 2004 counts as no effect because its main comparison wasn't clear.",
    "counted_trials": [
     {
      "pmid": "3312397",
@@ -379,6 +379,11 @@
      "pmid": "12559480",
      "who": "Schruers 2002 (one dose; fewer panic symptoms in people with panic disorder, no change in healthy people)",
      "result": "split"
+    },
+    {
+     "pmid": "15260907",
+     "who": "Maron 2004 (32 healthy people, one dose before a panic test; a clearer effect in women only)",
+     "result": "none"
     },
     {
      "pmid": "35940251",
@@ -396,15 +401,15 @@
      "result": "none"
     }
    ],
-   "participants": 308,
+   "participants": 340,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "There's a split. The 2 trials in people with anxiety or panic disorder hint at some help. The 3 in everyone else, including the biggest, found none.",
+   "grade_reason": "4 of 6 trials found no clear effect, including the biggest. The other 2, in people with an anxiety or panic disorder, found some help, but not on every measure.",
    "safety_label": null,
-   "effect_number": "No pooled number. The Kahn 1987 summary calls the drop on two scales (SCL-90 and state anxiety) moderate, without figures. Truyens 2022: anxiety scores comparable with placebo (166 people).",
-   "real_life": "In one trial, people with panic disorder breathed a gas that can set off panic. Those given 200 mg of 5-HTP first had fewer attacks than those given placebo.",
+   "effect_number": "No pooled number. Kahn 1987 calls the drop on two scales (SCL-90 and state anxiety) moderate, without figures. Maron 2004: panic in 19% on 5-HTP vs 44% on placebo (p = 0.13). Truyens 2022: anxiety scores comparable with placebo (166 people).",
+   "real_life": "In a lab test, healthy people got a drug that can set off panic. About 2 in 10 panicked after 200 mg of 5-HTP and about 4 in 10 after placebo. With only 32 people, that gap could be chance.",
    "groups": [
     {
      "group": "People with an anxiety disorder",
@@ -415,41 +420,18 @@
      "finding": "One 200 mg dose eased panic set off in a lab. Nobody has shown it prevents attacks in daily life."
     },
     {
+     "group": "Healthy people in a panic test",
+     "finding": "No clear difference overall in 32 people. Women did better on 5-HTP, which needs a bigger test."
+    },
+    {
      "group": "Everyone else",
      "finding": "No change in 3 trials."
     }
    ],
    "dose": "100 to 200 mg a day in most trials",
    "duration": "One dose to 12 weeks",
-   "plain_english": "Two small trials hint it may take the edge off for people with an anxiety or panic disorder. For ordinary nerves, trials found nothing. Many anxiety medicines clash with it, so talk to your doctor first.",
+   "plain_english": "For everyday nerves, don't expect much. Most trials found no clear effect. Two small ones hint it may take the edge off for people with an anxiety or panic disorder. Many anxiety medicines clash with it, so talk to your doctor first.",
    "sources": [
-    {
-     "pmid": "3312397",
-     "doi": "10.1097/00004850-198701000-00003",
-     "title": "Effect of a serotonin precursor and uptake inhibitor in anxiety disorders; a double-blind comparison of 5-hydroxytryptophan, clomipramine and placebo",
-     "first_author": "Kahn",
-     "year": 1987,
-     "journal": "International clinical psychopharmacology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "5-HTP showed a moderate reduction of the symptomatology on the 90-item symptoms checklist (SCL-90) and the State Scale of the Spielberger State-Trait Anxiety Inventory.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "12559480",
-     "doi": "10.1016/s0165-1781(02)00262-7",
-     "title": "Acute L-5-hydroxytryptophan administration inhibits carbon dioxide-induced panic in panic disorder patients",
-     "first_author": "Schruers",
-     "year": 2002,
-     "journal": "Psychiatry research",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "L-5-Hydroxytryptophan significantly reduced the reaction to the panic challenge in panic disorder patients, regarding subjective anxiety, panic symptom score and number of panic attacks, as opposed to placebo.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "The 166-person trial saw no difference in anxiety scores, and healthy older adults who took 100 mg a day for 12 weeks didn't change.",
-   "counter_sources": [
     {
      "pmid": "35940251",
      "doi": "10.1053/j.gastro.2022.07.052",
@@ -463,6 +445,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "15260907",
+     "doi": "10.1177/0269881104042619",
+     "title": "The effect of 5-hydroxytryptophan on cholecystokinin-4-induced panic attacks in healthy volunteers",
+     "first_author": "Maron",
+     "year": 2004,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results showed a nonsignificant difference between the groups in panic rate (19% after 5-HTP and 44% after placebo, p = 0.13)",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "40944161",
      "doi": "10.3390/nu17172773",
      "title": "The Impact of 5-Hydroxytryptophan Supplementation on Cognitive Function and Mood in Singapore Older Adults: A Randomized Controlled Trial",
@@ -472,6 +466,33 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "However, no effects on GAI and other biomarkers were observed.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "People with panic disorder who took one 200 mg dose had fewer attacks in a lab test than those on placebo. People with an anxiety disorder improved on two scales.",
+   "counter_sources": [
+    {
+     "pmid": "12559480",
+     "doi": "10.1016/s0165-1781(02)00262-7",
+     "title": "Acute L-5-hydroxytryptophan administration inhibits carbon dioxide-induced panic in panic disorder patients",
+     "first_author": "Schruers",
+     "year": 2002,
+     "journal": "Psychiatry research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-5-Hydroxytryptophan significantly reduced the reaction to the panic challenge in panic disorder patients, regarding subjective anxiety, panic symptom score and number of panic attacks, as opposed to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3312397",
+     "doi": "10.1097/00004850-198701000-00003",
+     "title": "Effect of a serotonin precursor and uptake inhibitor in anxiety disorders; a double-blind comparison of 5-hydroxytryptophan, clomipramine and placebo",
+     "first_author": "Kahn",
+     "year": 1987,
+     "journal": "International clinical psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "5-HTP showed a moderate reduction of the symptomatology on the 90-item symptoms checklist (SCL-90) and the State Scale of the Spielberger State-Trait Anxiety Inventory.",
      "funding_or_coi": null
     }
    ]
@@ -517,9 +538,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The trials are small and point different ways: one clear win, one partial win and three without a clear edge. The clear win is a single new study.",
+   "grade_reason": "The trials are small and point different ways: one clear win, one partial win and three without a clear edge. The clear win is a single new study, and without it this would be a D.",
    "safety_label": null,
-   "effect_number": "Venter 2026: PSQI fell 1.60 points in both placebo groups; both 5-HTP groups did better (p < 0.001), figures not in the summary. Sutanto 2024: poor sleepers on 5-HTP −2.80 ± 1.10 (against their own start). Meloni 2022: sleep efficiency 70.1% vs 72% on placebo, no clear difference.",
+   "effect_number": "Venter 2026: PSQI fell 1.60 points in both placebo groups; both 5-HTP groups did better (p < 0.001), but we could only open the summary, which leaves out their figures. Sutanto 2024: poor sleepers on 5-HTP −2.80 ± 1.10 (against their own start). Meloni 2022: sleep efficiency 70.1% vs 72% on placebo, no clear difference.",
    "real_life": "Older adults who slept badly said their sleep got better on 100 mg a day. But they knew if they were taking it, because the other group got no pill.",
    "groups": [
     {
@@ -537,7 +558,7 @@
    ],
    "dose": "50 to 150 mg a day",
    "duration": "3 to 12 weeks",
-   "plain_english": "It might help a little if you already sleep badly. If you sleep fine, don't bother. The studies are small, and some had no placebo pill, which matters a lot when you're asking people how they slept.",
+   "plain_english": "It might help a little if you already sleep badly. If you sleep fine, don't bother. That \"might\" rests on one new study of 80 young adults, and most of the others found no clear benefit.",
    "sources": [
     {
      "pmid": null,
@@ -549,7 +570,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Daily supplementation with 150 mg/day of 5-HTP is associated with significant improvement in mood and sleep quality in young adults",
-     "funding_or_coi": null
+     "funding_or_coi": "Not checked. Only the summary could be opened, and it does not mention funding."
     },
     {
      "pmid": "38309227",
@@ -612,7 +633,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No changes in GSS and other subjective and objective measures of sleep quality were detected.",
-     "funding_or_coi": "NUS iHealthtech Microbiome in Health, Disease and Ageing"
+     "funding_or_coi": "NUS iHealthtech Microbiome in Health, Disease and Aging"
     }
    ]
   },
@@ -661,7 +682,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Older adults had poor sleep quality and 5-HTP supplementation helped reduce sleep latency for up to 8 weeks. Prolonged effects were not observed",
-     "funding_or_coi": "NUS iHealthtech Microbiome in Health, Disease and Ageing"
+     "funding_or_coi": "NUS iHealthtech Microbiome in Health, Disease and Aging"
     },
     {
      "pmid": "19417589",
@@ -850,7 +871,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "There were no changes in food intake (i.e. total energy intake or grams of macronutrients) between or within groups.",
-     "funding_or_coi": "Tested a branded product, CLEANMOOD."
+     "funding_or_coi": "The 5-HTP (CLEANMOOD) was provided by a company, NURA, according to the trial registry record NCT05216406. We could not confirm who paid for the trial."
     },
     {
      "pmid": "25214830",
@@ -871,7 +892,7 @@
    "claim": "Body Weight",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "mixed",
    "direction": "improves",
    "studies": 5,
    "studies_basis": "Counted by hand: placebo-controlled trials of 5-HTP on its own that reported body weight or BMI. Evans 2023 isn't counted because its summary gives body fat, not weight.",
@@ -907,9 +928,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "All 5 trials favored 5-HTP, but together they're only about 106 people, from two Italian teams, for 12 weeks at most. We couldn't open the papers' own numbers, so we can't tell you how much weight people lost.",
+   "grade_reason": "All 5 trials favored 5-HTP, but together they're only about 106 people, from two Italian teams, for 12 weeks at most. We couldn't open the papers' own numbers, so we can't say how much weight people lost or if it was enough to matter.",
    "safety_label": null,
-   "effect_number": "The summaries report a clear loss against placebo (Cangiano 1992, 1998) or a lower BMI (Rondanelli 2009, 2012) without giving kilograms. Labeled small because no usable size is available.",
+   "effect_number": "The summaries report a clear loss against placebo (Cangiano 1992, 1998) or a lower BMI (Rondanelli 2009, 2012) without giving kilograms. Labeled mixed, not small, because small needs a size and we have none.",
    "real_life": "In the longest trial, 20 people took 900 mg a day. They lost weight for 6 weeks with no diet, then more over 6 weeks on about 1,200 calories a day.",
    "groups": [
     {
@@ -927,7 +948,7 @@
    ],
    "dose": "750 to 900 mg a day, or a mouth spray",
    "duration": "2 to 12 weeks",
-   "plain_english": "People lost weight in a few tiny trials, mostly at about 8 times a normal dose. No one has checked if the weight stays off. A normal 100 mg capsule hasn't been shown to do this.",
+   "plain_english": "People lost weight in a few tiny trials, mostly at about 8 times a normal dose. How much isn't known, and no one has checked if it stays off. At 100 mg, one trial found no change in body fat percentage and only a slight dip in fat mass.",
    "sources": [
     {
      "pmid": "1384305",
@@ -990,7 +1011,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In 48 people who train, 100 mg a day for 8 weeks didn't change lean mass or body fat percentage.",
+   "counter_evidence": "In 48 people who train, 100 mg a day for 8 weeks didn't change lean mass or body fat percentage. Fat mass fell slightly more than on placebo, but only just clear of chance.",
    "counter_sources": [
     {
      "pmid": "35583055",
@@ -1002,7 +1023,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Lean body mass, total body water, and % body fat did not change significantly in either group.",
-     "funding_or_coi": "Tested a branded product, CLEANMOOD."
+     "funding_or_coi": "The 5-HTP (CLEANMOOD) was provided by a company, NURA, according to the trial registry record NCT05216406. We could not confirm who paid for the trial."
     }
    ]
   },
@@ -1368,8 +1389,8 @@
    "grade_override": null,
    "grade_reason": "Only two trials, and they disagree. The bigger one found no difference.",
    "safety_label": null,
-   "effect_number": "Truyens 2022: stress scores comparable with placebo at 200 mg a day. Venter 2026: DASS-21 total better than placebo at 150 mg a day (p < 0.001); 5-HTP figures not in the summary.",
-   "real_life": "Don't expect to feel calmer under pressure. A single dose taken with a helper drug raised the stress hormone cortisol in 15 healthy men.",
+   "effect_number": "Truyens 2022: stress scores comparable with placebo at 200 mg a day. Venter 2026: DASS-21 total better than placebo at 150 mg a day (p < 0.001); the summary doesn't give the 5-HTP figures. That total adds up depression, anxiety and stress.",
+   "real_life": "The stress hormone cortisol gives no clear answer either. It fell in the young adults after 25 days of 5-HTP. In 15 healthy men, a single dose with a helper drug raised it.",
    "groups": [
     {
      "group": "Young adults with low mood and poor sleep",
@@ -1382,7 +1403,7 @@
    ],
    "dose": "150 to 200 mg a day",
    "duration": "25 days to 8 weeks",
-   "plain_english": "We can't say it helps with stress. One trial of stressed-out young adults says yes, and a bigger one in people with bowel disease says no.",
+   "plain_english": "We can't say it helps with stress. One trial of young adults with low mood and poor sleep says yes, but its score mixes mood, worry and stress. A bigger one in people with bowel disease says no.",
    "sources": [
     {
      "pmid": "35940251",
@@ -1406,10 +1427,10 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Both active 5-HTP groups demonstrated improvements in DASS-21, PSQI, and salivary cortisol outcomes by Day 25.",
-     "funding_or_coi": null
+     "funding_or_coi": "Not checked. Only the summary could be opened, and it does not mention funding."
     }
    ],
-   "counter_evidence": "With a helper drug, single doses of 100 to 300 mg raised cortisol, the opposite of what you'd hope for.",
+   "counter_evidence": "With a helper drug, single doses of 100 to 300 mg raised cortisol, the opposite of what the young-adult trial saw.",
    "counter_sources": [
     {
      "pmid": "18308795",
@@ -1496,8 +1517,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 4,
-   "studies_basis": "Counted by hand: controlled trials of 5-HTP on its own that tested thinking or attention. Two tested a single dose. Blends are left out.",
+   "studies": 5,
+   "studies_basis": "Counted by hand: controlled trials of 5-HTP on its own that tested thinking or attention. Three tested a single dose. Blends are left out.",
    "counted_trials": [
     {
      "pmid": "40944161",
@@ -1515,17 +1536,22 @@
      "result": "worse"
     },
     {
+     "pmid": "23609610",
+     "who": "Gendle 2013 (68 students, one 150 mg dose; slower on a planning test, no more accurate)",
+     "result": "worse"
+    },
+    {
      "pmid": null,
      "who": "Sanyaolu 2026 (66 medical students; better only against their own start; DOI 10.23880/beba-16000248)",
      "result": "none"
     }
    ],
-   "participants": 254,
+   "participants": 322,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "None of the 4 trials showed a clear gain over the comparison group, and one found slightly worse decisions.",
+   "grade_reason": "None of the 5 trials showed a clear gain over the comparison group. One found worse early decisions and one found slower planning.",
    "safety_label": null,
    "effect_number": "Li 2025: MoCA 26.6 to 27.6 out of 30 with 5-HTP, no clear gap between groups. Jackson 2026: no benefit on distraction tests; 19.6% of the 5-HTP group had tiredness, nausea or vomiting.",
    "real_life": "In the trial that included adults with ADHD traits, one dose didn't make anyone less distractible. About 1 in 5 people on 5-HTP felt tired or sick.",
@@ -1539,9 +1565,9 @@
      "finding": "A 1-point rise on a 30-point test, with no clear lead over the group that took nothing."
     }
    ],
-   "dose": "50 to 100 mg in most trials",
+   "dose": "50 to 150 mg in most trials",
    "duration": "One dose to 12 weeks",
-   "plain_english": "It isn't a focus supplement. No trial showed it clearly sharpens thinking, and one found it made people's early decisions a bit worse.",
+   "plain_english": "It isn't a focus supplement. No trial showed it clearly sharpens thinking. One found it made people's early decisions a bit worse, and one found it slowed them down on a planning puzzle.",
    "sources": [
     {
      "pmid": "42160304",
@@ -1565,6 +1591,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "the 5-HTP group performed more poorly than the placebo group during the first 20 trials of the IGT but did not differ from the placebo group on trials 21-100",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23609610",
+     "doi": "10.1002/hup.2314",
+     "title": "Effects of oral 5-hydroxytryptophan on a standardized planning task: insight into possible dopamine/serotonin interactions in the forebrain",
+     "first_author": "Gendle",
+     "year": 2013,
+     "journal": "Human psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "5-HTP significantly lengthened the average time needed to complete each of the 10 trials of the TOL. 5-HTP did not affect accuracy on this task.",
      "funding_or_coi": null
     }
    ],
@@ -1604,16 +1642,16 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No controlled trial that we found set out to check for this. We found one published human case involving 5-HTP (Patel 2017), after searches in PubMed, Consensus and the web. A 2016 review counts more than 250 people given 5-HTP with a medicine that raises serotonin, with no serious problems reported. Those were mostly small trials under doctors' care.",
+   "studies_basis": "No controlled trial that we found set out to check for this. We found two published human cases involving 5-HTP, after searches in PubMed, Consensus and the web: Patel 2017, read in full, and Ostabal Artigas 2015, where only the title and index record could be opened. A 2016 review counts more than 250 people given 5-HTP with a medicine that raises serotonin, with no serious problems reported. Those were mostly small trials under doctors' care.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "We found one published human case, and that man was also on an antidepressant and more than 20 other supplements. So it looks rare. But 5-HTP turns straight into serotonin, the reaction can kill, and it's avoidable.",
+   "grade_reason": "We found two published human cases, one with the antidepressant sertraline and one with the antibiotic linezolid. We could read only the first in full. That's few, but mild cases are easy to miss. The reaction can kill, and it's avoidable.",
    "safety_label": "Risky with some medicines",
-   "effect_number": "Published human cases with 5-HTP: 1 (Patel 2017, with sertraline). Reported use alongside a serotonin-raising medicine: more than 250 people, no serious adverse events (Jacobsen 2016, by authors developing a 5-HTP drug). In general, about 60% of serotonin syndrome cases start within 6 hours of the trigger.",
-   "real_life": "A 28-year-old man took sertraline, 5-HTP and a pile of other supplements, then worked out hard. He ended up in emergency surgery on his legs and forearms. He recovered fully.",
+   "effect_number": "Published human cases with 5-HTP: 2 (Patel 2017, with sertraline; Ostabal Artigas 2015, with linezolid, record only). Reported use alongside a serotonin-raising medicine: more than 250 people, no serious adverse events (Jacobsen 2016, by authors developing a 5-HTP drug). In general, about 60% of serotonin syndrome cases start within 6 hours of the trigger.",
+   "real_life": "A 28-year-old man took sertraline, 5-HTP and a pile of other supplements, then worked out hard. He ended up in emergency surgery on his legs and right forearm. He recovered fully.",
    "groups": [
     {
      "group": "Antidepressants",
@@ -1625,16 +1663,20 @@
     },
     {
      "group": "Others",
-     "finding": "St. John's wort, lithium, buspirone, tryptophan, the antibiotic linezolid, methylene blue, and drugs like MDMA."
+     "finding": "St. John's wort, lithium, buspirone, tryptophan, the antibiotic linezolid, methylene blue, the muscle relaxant cyclobenzaprine (Flexeril), and drugs like MDMA."
+    },
+    {
+     "group": "Parkinson's medicines with carbidopa",
+     "finding": "Carbidopa keeps 5-HTP from being broken down early. In 12 healthy men, it raised the amount in the blood about 15 times."
     },
     {
      "group": "Warning signs",
      "finding": "Shaking, sweating, restlessness, confusion, a racing heart, diarrhea, twitching or stiff muscles, fever. They often start within hours."
     }
    ],
-   "dose": "100 mg tablets in the one case, exact intake unclear",
+   "dose": "100 mg tablets in one case, exact intake unclear; not known in the other",
    "duration": "Usually within hours",
-   "plain_english": "Don't take 5-HTP with an antidepressant or anything else that raises serotonin unless your doctor says so. Too much serotonin can make you shaky, sweaty, confused and feverish, and it can turn deadly. If that happens, stop taking it and call 911 or go to the ER. Don't stop a prescribed medicine to make room for 5-HTP.",
+   "plain_english": "Don't take 5-HTP with an antidepressant or anything else that raises serotonin unless your doctor says so. Too much serotonin can make you shaky, sweaty, confused and feverish, with a racing heart and twitchy or stiff muscles. It can turn deadly. If that happens, stop taking it and call 911 or go to the ER. Don't stop a prescribed medicine to make room for 5-HTP.",
    "sources": [
     {
      "pmid": "28839121",
@@ -1646,6 +1688,42 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "He developed serotonin syndrome with rhabdomyolysis, which rapidly progressed to acute compartment syndrome.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25978918",
+     "doi": "10.1016/j.medcli.2015.03.010",
+     "title": "Serotoninergic syndrome due to interaction between linezolid and 5-hydroxytryptophan",
+     "first_author": "Ostabal Artigas",
+     "year": 2015,
+     "journal": "Medicina clinica",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Serotoninergic syndrome due to interaction between linezolid and 5-hydroxytryptophan",
+     "funding_or_coi": "Only the title and index record could be opened, not the letter itself."
+    },
+    {
+     "pmid": "11910264",
+     "doi": "10.1097/00004714-200204000-00012",
+     "title": "Placebo-controlled comparison of three dose-regimens of 5-hydroxytryptophan challenge test in healthy volunteers",
+     "first_author": "Gijsman",
+     "year": 2002,
+     "journal": "Journal of clinical psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The last regimen resulted in a doubling of the elimination half-life, an apparent clearance at least 14 times smaller, and a 15.4 times greater area under the curve compared with 5-HTP 100 mg without carbidopa.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31075831",
+     "doi": "10.3390/ijms20092288",
+     "title": "The Serotonin Syndrome: From Molecular Mechanisms to Clinical Practice",
+     "first_author": "Francescangeli",
+     "year": 2019,
+     "journal": "International Journal of Molecular Sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Mild symptoms may easily be overlooked, and may manifest as little more than diarrhea and flu-like symptoms.",
      "funding_or_coi": null
     },
     {
@@ -1678,7 +1756,7 @@
      "title": "Association of Coprescription of Triptan Antimigraine Drugs and Selective Serotonin Reuptake Inhibitor or Selective Norepinephrine Reuptake Inhibitor Antidepressants With Serotonin Syndrome",
      "first_author": "Orlova",
      "year": 2018,
-     "journal": "JAMA Neurology",
+     "journal": "JAMA neurology",
      "type": "observational",
      "read": "abstract",
      "finding_quote": "The risk of serotonin syndrome associated with concomitant use of triptans and SSRIs or SNRIs was low.",
@@ -1832,7 +1910,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No statistically significant differences in clinical response were observed between the active capsule and functional food bar delivery formats for DASS-21 or PSQI outcomes.",
-     "funding_or_coi": null
+     "funding_or_coi": "Not checked. Only the summary could be opened, and it does not mention funding."
     }
    ]
   },
@@ -1898,10 +1976,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official safe limit. Trials have gone to 900 mg a day for 12 weeks, in 20 people or fewer. One man took 10 times the suggested dose of a powder by mistake, lost much of his memory for a while and was off work for 2 months. Weigh powders carefully or stick to capsules.",
-  "side_effects": "Nausea is the main one, along with stomach cramps, vomiting and diarrhea. It gets worse with bigger doses. In a 2026 trial, about 1 in 5 people had tiredness, nausea or vomiting after a single dose. It can also tip some people into feeling wired, sleepless and reckless (hypomania), as in one man after about a week on 5-HTP and SAMe. Keep it away from pets: of 21 dogs that swallowed some, 19 got sick and 3 died.",
-  "interactions": "Don't mix it with antidepressants (SSRIs, SNRIs, tricyclics, trazodone or MAOIs), tramadol, methadone, fentanyl, meperidine, cough medicine with dextromethorphan, lithium, buspirone, linezolid, methylene blue, tryptophan or St. John's wort. If you use a triptan for migraine, ask first. Before surgery, tell your team you take it, because some drugs used around an operation raise serotonin. Ask at least 2 weeks ahead when to stop.",
-  "talk_to_clinician_first": "Anyone on the medicines above, or with bipolar disorder. Skip it if you're pregnant or breastfeeding: we searched and found no human safety studies. See a doctor for muscle pain, swelling or thick, tight skin that starts after you begin taking it. If you have depression, get care first. 5-HTP isn't a replacement for treatment.",
+  "upper_limit": "We couldn't confirm an official limit. Trials have gone to 900 mg a day for 12 weeks, in 20 people or fewer. One man took 10 times the suggested dose of a powder by mistake, lost much of his memory for a while and was off work for 2 months. Weigh powders carefully or stick to capsules.",
+  "side_effects": "Nausea is the main one, along with stomach cramps, vomiting and diarrhea. It gets worse with bigger doses. In a 2026 trial, about 1 in 5 people had tiredness, nausea or vomiting after a single dose. It can also tip some people into feeling wired, sleepless and reckless (hypomania), as in one man after about a week on 5-HTP and SAMe. Another man, on the MAOI phenelzine, added 300 mg of 5-HTP, became manic in under two weeks and needed a hospital stay. He'd also been taking steroids, which may have played a part. Keep it away from pets: of 21 dogs that swallowed some, 19 got sick and 3 died.",
+  "interactions": "Don't mix it with antidepressants (SSRIs, SNRIs, tricyclics, trazodone or MAOIs), tramadol, methadone, fentanyl, meperidine, cough medicine with dextromethorphan, lithium, buspirone, linezolid, methylene blue, the muscle relaxant cyclobenzaprine, Parkinson's medicines with carbidopa, tryptophan or St. John's wort. If you use a triptan for migraine, ask first. Before surgery, the general advice for any supplement applies: tell your team what you take, about 2 weeks ahead, and ask when to stop. We found no study that tested this for 5-HTP. It can also throw off a 24-hour urine test for a rare tumor (the 5-HIAA test), so tell your doctor before you take one.",
+  "talk_to_clinician_first": "Anyone on the medicines above, or with bipolar disorder or scleroderma, a disease that hardens the skin. One patient on 5-HTP with carbidopa developed something like it. Skip it if you're pregnant or breastfeeding: we searched and found no human safety studies. See a doctor for muscle pain, swelling or thick, tight skin that starts after you begin taking it. If you have depression, get care first. 5-HTP isn't a replacement for treatment.",
   "sources": [
    {
     "pmid": "27692695",
@@ -1997,6 +2075,54 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "A scleroderma-like illness developed in a patient treated with L-5 hydroxytryptophan (L-5HTP) and carbidopa for intention myoclonus.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21963353",
+    "doi": "10.1016/j.genhosppsych.2011.08.014",
+    "title": "Mania following addition of hydroxytryptophan to monoamine oxidase inhibitor",
+    "first_author": "Pardo",
+    "year": 2012,
+    "journal": "General hospital psychiatry",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Less than two weeks later, the spouse called to report she believed the patient was manic.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11910264",
+    "doi": "10.1097/00004714-200204000-00012",
+    "title": "Placebo-controlled comparison of three dose-regimens of 5-hydroxytryptophan challenge test in healthy volunteers",
+    "first_author": "Gijsman",
+    "year": 2002,
+    "journal": "Journal of clinical psychopharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "a 15.4 times greater area under the curve compared with 5-HTP 100 mg without carbidopa",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28839121",
+    "doi": "10.12659/ajcr.904375",
+    "title": "Dietary Supplement-Drug Interaction-Induced Serotonin Syndrome Progressing to Acute Compartment Syndrome",
+    "first_author": "Patel",
+    "year": 2017,
+    "journal": "The American journal of case reports",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "it can interact with 5-HTP to potentially cause serotonin syndrome",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23086978",
+    "doi": "10.1258/acb.2012.012041",
+    "title": "'Sweet Dreams', 'Happy Days' and elevated 24-h urine 5-hydroxyindoleacetic acid excretion",
+    "first_author": "Hallin",
+    "year": 2013,
+    "journal": "Annals of clinical biochemistry",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We report two patients with markedly elevated 24-h urine 5-hydroxyindoleacetic acid (5-HIAA) excretion due to over-the-counter (OTC) self-medication with 5-hydroxytryptophan (5-HTP).",
     "funding_or_coi": null
    }
   ]
@@ -2166,7 +2292,7 @@
   },
   {
    "claim": "It melts fat",
-   "reality": "The weight loss came from people eating less, at 750 to 900 mg a day, in trials of 20 or so people. At 100 mg a day, people who train ate the same amount and kept the same body fat percentage over 8 weeks.",
+   "reality": "The weight loss came from people eating less, at 750 to 900 mg a day, in trials of 20 or so people. At 100 mg a day, people who train ate the same amount and kept the same body fat percentage over 8 weeks. Their fat mass dipped slightly more than on placebo, a borderline result, and a company supplied the 5-HTP for that trial.",
    "sources": [
     {
      "pmid": "35583055",
@@ -2177,8 +2303,20 @@
      "journal": "Journal of dietary supplements",
      "type": "RCT",
      "read": "abstract",
+     "finding_quote": "Moreover, changes in fat mass were significantly different between the 5-HTP and placebo group (p = 0.048).",
+     "funding_or_coi": "The 5-HTP (CLEANMOOD) was provided by a company, NURA, according to the trial registry record NCT05216406. We could not confirm who paid for the trial."
+    },
+    {
+     "pmid": "35583055",
+     "doi": "10.1080/19390211.2022.2076760",
+     "title": "The Effects of 5-HTP on Body Composition: An 8-Week Preliminary RCT",
+     "first_author": "Evans",
+     "year": 2023,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
      "finding_quote": "Lean body mass, total body water, and % body fat did not change significantly in either group.",
-     "funding_or_coi": "Tested a branded product, CLEANMOOD."
+     "funding_or_coi": "The 5-HTP (CLEANMOOD) was provided by a company, NURA, according to the trial registry record NCT05216406. We could not confirm who paid for the trial."
     },
     {
      "pmid": "1384305",
@@ -2197,17 +2335,20 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the day's Scite limit was used up. DOIs were checked in OpenAlex instead (55 of 55 matched, none marked retracted). Eight PubMed-only papers have no DOI to check.",
+  "Scite check pending: the day's Scite limit was used up. DOIs were checked in OpenAlex instead (61 of 61 matched, none marked retracted). Eight PubMed-only papers have no DOI to check.",
   "Turner 2006, the main review of placebo-controlled depression trials, could only be read as a summary because its free copy is on a site this session can't reach. Search snippets say it lists 27 studies, 11 of them double-blind with placebo, 7 favoring 5-HTP but only 5 clearly, and no serotonin syndrome in about 870 people. Not cited for those numbers. Reading it could raise the depression count.",
-  "Body Weight and Appetite: the kilograms lost in the Italian trials aren't in the summaries. A secondary web page gives about 3.7 lb in the first 6 weeks and 7.3 lb in the second for Cangiano 1992, not confirmed against the paper. The \"small\" size is our label, not a measured one.",
+  "Body Weight and Appetite: the kilograms lost in the Italian trials aren't in the summaries. A secondary web page gives about 3.7 lb in the first 6 weeks and 7.3 lb in the second for Cangiano 1992, not confirmed against the paper. Body Weight is labeled mixed because of that. Getting the full papers could change it.",
   "van Praag 1982 is counted from a table in Jacobsen 2016, so its entry carries that review's PMID.",
-  "Venter 2026 and Sanyaolu 2026 are in small journals not in PubMed and were read only as summaries. Venter is the only clear benefit for Mood, Stress and Sleep Quality, so those rows would change if it doesn't hold up.",
+  "Venter 2026 and Sanyaolu 2026 are in small journals not in PubMed and were read only as summaries. Venter is the only clear benefit for Mood, Stress and Sleep Quality. Sleep Quality would be a D without it; Mood and Stress stay a D either way.",
+  "Before launch: open the Venter 2026 paper (free at doi.org/10.17352/jfsnt.000059, but its site can't be reached from this session). Check who paid for it and any conflicts, and add its real scores. A reviewer saw search snippets giving day 25 DASS-21 totals of 19.28 and 19.73 on 5-HTP against 25.33 and 25.31 on placebo, and PSQI of 6.52 and 6.72. Not confirmed, so not on the page.",
+  "Before launch: check Health Canada's 5-HTP monograph. Its page couldn't be opened. A reviewer's search results suggest it sets daily ranges, a 300 mg cap on a single dose in one version, and says not to use it with scleroderma. Not confirmed, so not on the page.",
+  "Evans 2023: the trial registry (NCT05216406) says NURA provided the 5-HTP. A reviewer saw a university page saying NURA also paid for the trial through a grant. We couldn't open that page, so the page only says a company supplied it.",
   "Falling Asleep rests on a conference summary of 20 people. The full 2024 paper (30 people) may give a different result for minutes to fall asleep; only its summary was available.",
   "Mendlewicz 1980 and van Praag 1982 both gave a decarboxylase blocker only to the 5-HTP groups. We count them because the review and summary treat 5-HTP as the active part.",
   "Tincu 2022 (10.31925/farmacia.2022.2.18, 5-HTP in intensive care) says placebo in its summary but no treatment in its methods, and some percentages are impossible. Left out.",
-  "Cummings 2021 (stopping supplements before surgery): we read only the summary, so we haven't seen its line on 5-HTP itself. The 2-week figure is when that visit usually happens, not a tested stopping time.",
-  "Preshaw 2008 (PMID 18390939) reports 5-HTP disturbing a urine test used to look for a rare tumor. We couldn't read its text, so it isn't on the page.",
-  "The one serotonin syndrome case doesn't state how much 5-HTP the man took that day. An older 1986 report of delirium with 5-HTP (PMID 3486678) has no readable summary."
+  "Cummings 2021 (stopping supplements before surgery): we read only the summary, so we haven't seen whether it covers 5-HTP. The surgery line is general advice for supplements. The 2-week figure is when that visit usually happens, not a tested stopping time.",
+  "Preshaw 2008 (PMID 18390939) reports 5-HTP disturbing a urine test used to look for a rare tumor. We couldn't read its text, so the page cites Hallin 2013 instead, two cases with a readable summary.",
+  "The sertraline case (Patel 2017) doesn't state how much 5-HTP the man took that day. The linezolid case (Ostabal Artigas 2015, PMID 25978918) is a letter in Spanish with no summary. We saw only its title and index record, so we can't say how sure the link was or how the patient did. An older 1986 report of delirium with 5-HTP (PMID 3486678) has no readable summary."
  ],
  "search_log": [
   {
@@ -2258,7 +2399,7 @@
   {
    "tool": "PubMed",
    "query": "(5-hydroxytryptophan OR 5-HTP) AND (\"serotonin syndrome\" OR \"serotonin toxicity\") AND (case OR patient OR reports), and two broader versions",
-   "results": "One human case (Patel 2017); the rest were dogs, rodents or general reviews"
+   "results": "Two human cases: Patel 2017, and Ostabal Artigas 2015 with linezolid (missed at first, found in review); the rest were dogs, rodents or general reviews"
   },
   {
    "tool": "Consensus",
@@ -2268,7 +2409,7 @@
   {
    "tool": "Consensus",
    "query": "case report serotonin syndrome or adverse event from 5-HTP (5-hydroxytryptophan) supplement in a human patient",
-   "results": "No further human serotonin syndrome case"
+   "results": "No other human serotonin syndrome case"
   },
   {
    "tool": "WebSearch",

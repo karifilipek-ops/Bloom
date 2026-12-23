@@ -1045,8 +1045,8 @@
    "grade_override": null,
    "grade_reason": "21 trials pooled show a clear drop. It isn't an A because results vary: people who start low on B12 drop a lot, and others barely move.",
    "safety_label": null,
-   "effect_number": "-4.15 µmol/L (95% CI -4.86 to -3.45) vs control. After folic acid: 7% further drop (3% to 10%). B-vitamin mixes, 15 trials: heart attack RR 1.02 (0.95 to 1.10), death 1.01 (0.96 to 1.06), stroke 0.90 (0.82 to 0.99).",
-   "real_life": "About 4 points on average. Expect the bigger drops if you start low, and less if your level is typical. You wouldn't feel it.",
+   "effect_number": "-4.15 µmol/L (95% CI -4.86 to -3.45) vs control. After folic acid: 7% further drop (3% to 10%). B-vitamin mixes, 15 trials: heart attack RR 1.02 (0.95 to 1.10), death 1.01 (0.96 to 1.06), stroke 0.90 (0.82 to 0.99), which we turned into 46 vs 51 per 1,000.",
+   "real_life": "About 4 points on average. Expect the bigger drops if you start low, and less if your level is typical. You wouldn't feel it. Our Vitamin B-Complex page shows a smaller average, but it comes from a different group of people, so it doesn't mean B12 alone beats the mix.",
    "groups": [
     {
      "group": "People low in B12",
@@ -1058,7 +1058,7 @@
     },
     {
      "group": "Heart attacks and strokes",
-     "finding": "Across 15 trials of B-vitamin mixes, heart attacks and deaths didn't change. Strokes were slightly lower (about 4 in 100 people against 5), and B12 alone can't take credit."
+     "finding": "Across 15 trials of B-vitamin mixes, heart attacks and deaths didn't change. Strokes were slightly lower (about 46 in 1,000 people against 51, over 1 to 7 years), and B12 alone can't take credit."
     }
    ],
    "dose": "2 to 1,000 mcg a day; bigger drops above 500 mcg",
@@ -1659,20 +1659,20 @@
    "effect": "mixed",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "We found no trial of B12 alone that tracked cancer. Six studies of B12 with folic acid did (about 37,500 people; one of them combines two Norwegian trials), so they are described here but not counted.",
+   "studies_basis": "We found no trial of B12 alone that tracked cancer. Seven trials of B12 with folic acid did (about 37,500 people; the two Norwegian ones were analyzed together), so they are described here but not counted.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Unclear",
    "grade_override": null,
-   "grade_reason": "We found no trial that tested B12 by itself for this. Two of the six studies we found that mixed it with folic acid saw more cancer. Four saw no clear difference.",
+   "grade_reason": "We found no trial that tested B12 by itself for this. Three of the seven trials we found that mixed it with folic acid saw more cancer. Four saw no clear difference.",
    "safety_label": "Not settled",
-   "effect_number": "Folic acid + B12: HR 1.21 (95% CI 1.03 to 1.41; Ebbing 2009), HR 1.25 (1.00 to 1.53; B-PROOF), HR 0.97 (0.79 to 1.18; with B6, WAFACS), RR 0.86 (0.70 to 1.07; with B6, VITATOPS), HR 1.15 (0.85 to 1.55; with B6, SU.FOL.OM3), 11.2% vs 10.6% (SEARCH). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). Cohort, men over 55 mcg a day: HR 1.98 (1.32 to 2.97) for lung cancer.",
-   "real_life": "Put 13 folic acid trials together (49,621 people, many also taking B12) and 77 in 1,000 got cancer on the vitamins, against 73 in 1,000 on placebo. A gap that small could be chance. One of the two worse-looking studies saw about 10 in 100 against 8 in 100.",
+   "effect_number": "Folic acid + B12: HR 1.21 (95% CI 1.03 to 1.41; two Norwegian trials, Ebbing 2009), HR 1.25 (1.00 to 1.53; B-PROOF), HR 0.97 (0.79 to 1.18; with B6, WAFACS), RR 0.86 (0.70 to 1.07; with B6, VITATOPS), HR 1.15 (0.85 to 1.55; with B6, SU.FOL.OM3), 11.2% vs 10.6% (SEARCH). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). Cohort, men over 55 mcg a day: HR 1.98 (1.32 to 2.97) for lung cancer.",
+   "real_life": "Put 13 folic acid trials together (49,621 people, many also taking B12) and 77 in 1,000 got cancer on the vitamins, against 73 in 1,000 on placebo. A gap that small could be chance. The two Norwegian trials, analyzed together, saw about 10 in 100 against 8 in 100.",
    "groups": [
     {
      "group": "Trials of B12 with folic acid",
-     "finding": "Two of six studies found more cancer. The other four, including the two biggest, found no clear difference. Nobody can say which vitamin was behind it."
+     "finding": "Three of seven trials found more cancer. The other four, including the two biggest, found no clear difference. Our Vitamin B-Complex page says Caution because they tested that mix, but they can't show what B12 does alone, so it's Unclear here."
     },
     {
      "group": "Men who smoke",
@@ -1736,7 +1736,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Four studies of B12 with folic acid found no clear difference in cancer, including the two biggest (12,064 and 8,164 people). So did the pool of 13 folic acid trials.",
+   "counter_evidence": "Four trials of B12 with folic acid found no clear difference in cancer, including the two biggest (12,064 and 8,164 people). So did the pool of 13 folic acid trials.",
    "counter_sources": [
     {
      "pmid": "20571015",
@@ -2713,7 +2713,7 @@
   "Scite check pending: the daily limit was used up. DOIs were checked with OpenAlex instead.",
   "Ellis & Nasser 1973 has no abstract on PubMed. Its result was read from the abstract shown by Consensus, so there is no quote.",
   "Martínez-Noguera 2026 was read as an abstract through OpenAlex; the journal's site (mdpi.com) was blocked.",
-  "Cancer Risk is Unclear because no trial tested B12 alone. Of six studies of folic acid mixes, two saw more cancer and four saw no clear difference. HOPE-2 and HOST also recorded cancer, but we could only see them inside the 13-trial folic acid pool. In VITATOPS, people with diabetes had more cancer on the vitamins and people without it had less, in an unplanned analysis.",
+  "Cancer Risk is Unclear because no trial tested B12 alone. Of seven trials of folic acid mixes, three saw more cancer and four saw no clear difference. HOPE-2 and HOST also recorded cancer, but we could only see them inside the 13-trial folic acid pool. In VITATOPS, people with diabetes had more cancer on the vitamins and people without it had less, in an unplanned analysis.",
   "Blood B12 is not in the cut-off table. Homocysteine is graded by the house line (3 is clearly noticeable): 4.15, with the whole range above 3, so moderate.",
   "Hill 2013, Kwok 2017 and Yaqub 1992 were read as abstracts only.",
   "Insin 2026 reports p = 0.008 for 1 of 20 vs 4 of 20, which does not fit those counts.",
