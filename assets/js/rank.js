@@ -522,6 +522,9 @@
   });
   $("reps").addEventListener("input", function () { mine().reps = $("reps").value; drawHow(); });      // the advice differs for a true max
   // Time boxes: pasting or typing 24:30 into one box fills them all, and a full box moves on to the next.
+  // `run`: the seconds carry straight on from the minutes, so the digits read as one number: 830 is 8:30, 9000 is 90:00.
+  var run = false;
+  $("t-s").addEventListener("blur", function () { run = false; });
   ["t-h", "t-m", "t-s"].forEach(function (id) {
     $(id).addEventListener("input", function (e) {
       var el = $(id), text = el.value;
@@ -546,10 +549,15 @@
         return;
       }
       el.value = text.replace(/\D/g, "").slice(0, 3);
-      if (id === "t-s" && test.id === "one_mile" && e.data && el.value.length === 1 && +$("t-m").value >= 60 && $("t-m").value.length === 2) {      // "830" is 8:30: nobody's mile takes 83 minutes
-        el.value = $("t-m").value.charAt(1) + el.value; $("t-m").value = $("t-m").value.charAt(0);
+      if (!e.data) run = false;
+      if (id === "t-s" && run && !test.hours) {
+        var all = $("t-m").value + el.value, n = all.length;
+        if (el.value.length === 1 && test.id === "one_mile" && +$("t-m").value >= 60 || el.value.length === 3) {      // "83" and "0": 8:30, until one more digit makes it 83:00
+          if (+all.slice(0, n - 2) > 180) all = all.slice(0, --n);      // no such time: the extra digit is a slip
+          $("t-m").value = all.slice(0, n - 2); el.value = all.slice(n - 2);
+        }
       }
-      if (id === "t-m" && el.value.length === 2 && document.activeElement === el) $("t-s").focus();
+      if (id === "t-m" && el.value.length === 2 && document.activeElement === el) { $("t-s").focus(); run = !$("t-s").value; }
     });
   });
 

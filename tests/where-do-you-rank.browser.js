@@ -273,13 +273,15 @@ const CASES = {
 
   async "times typed key by key, with colons"() {
     const t = await open(), p = t.page;
-    for (const [id, box, keys, want] of [["run_5k", "#t-m", "24:30", ",24,30"], ["one_mile", "#t-m", "7:45", ",7,45"], ["run_5k", "#t-m", "52.10", ",52,10"], ["run_5k", "#t-m", "2430", ",24,30"], ["run_5k", "#t-m", "1:05:00", ",65,00"], ["run_5k", "#t-m", "105:20", ",105,20"], ["run_5k", "#t-m", "65:00", ",65,00"], ["one_mile", "#t-m", "830", ",8,30"], ["one_mile", "#t-m", "1030", ",10,30"], ["one_mile", "#t-m", "10:05", ",10,05"]]) {
+    for (const [id, box, keys, want] of [["run_5k", "#t-m", "24:30", ",24,30"], ["one_mile", "#t-m", "7:45", ",7,45"], ["run_5k", "#t-m", "52.10", ",52,10"], ["run_5k", "#t-m", "2430", ",24,30"], ["run_5k", "#t-m", "1:05:00", ",65,00"], ["run_5k", "#t-m", "105:20", ",105,20"], ["run_5k", "#t-m", "65:00", ",65,00"], ["one_mile", "#t-m", "830", ",8,30"], ["one_mile", "#t-m", "1030", ",10,30"], ["one_mile", "#t-m", "10:05", ",10,05"], ["one_mile", "#t-m", "9000", ",90,00"], ["one_mile", "#t-m", "6230", ",62,30"], ["run_5k", "#t-m", "10500", ",105,00"], ["run_5k", "#t-m", "24305", ",24,30"]]) {
       await t.start(id); for (const b of ["#t-h", "#t-m", "#t-s"]) if (await p.isVisible(b)) await p.fill(b, "");
       await p.focus(box); await p.keyboard.type(keys); eq((await Promise.all(["#t-h", "#t-m", "#t-s"].map((b) => p.inputValue(b)))).join(), want, id + " " + keys); await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker");
     }
     for (const [text, want] of [["2430", "24,30"], ["24:30", "24,30"], ["1:05:00", "65,00"], ["10500", "65,00"]]) {      // pasted into the first box
       await t.start("run_5k"); await p.fill("#t-m", ""); await p.fill("#t-s", ""); await p.focus("#t-m"); await p.evaluate((x) => { const e = document.getElementById("t-m"); e.value = x; e.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertFromPaste" })); }, text);
       eq([await p.inputValue("#t-m"), await p.inputValue("#t-s")].join(), want, text + " pasted"); await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); }
+    // Going to the seconds on purpose: what is typed there stays there.
+    for (const [m, s, want] of [["90", "00", "90,00"], ["90", "5", "90,5"], ["8", "30", "8,30"], ["24", "30", "24,30"]]) { await t.start(m > 60 || m === "8" ? "one_mile" : "run_5k"); await p.fill("#t-m", ""); await p.fill("#t-s", ""); await p.focus("#t-m"); await p.keyboard.type(m); await p.click("#sex [data-value=f]"); await p.click("#t-s"); await p.keyboard.type(s); eq([await p.inputValue("#t-m"), await p.inputValue("#t-s")].join(), want, m + " then " + s); await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); }
     await t.done("typed times");
   },
   async "typing a score: half-typed numbers leave nothing behind"() {
