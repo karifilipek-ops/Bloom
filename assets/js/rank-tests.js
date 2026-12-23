@@ -9,37 +9,37 @@
 
   // ---------- the tests, in picker order ----------
   // kind: what the entry step shows (lift, weight, reps, time, vo2, bpm, height, ffmi, length).
-  // hint: at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
-  // card: the name on the result card. crowd: the people who do this, whom a result is ranked against first. Everyone is one tap away.
+  // hint: the note under the fields, at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
+  // crowd: the people who do this, whom a result is ranked against first. Everyone is one tap away.
   var TESTS = [
-    { id: "bench_press", crowd: "lifters", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift", cta: "Enter my lift",
-      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85], egF: [95, 42.5] },
-    { id: "squat", crowd: "lifters", cat: "strength", name: "Squat", icon: "squat", kind: "lift", cta: "Enter my lift",
-      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I squatted", noun: "squat", eg: [275, 125], egF: [135, 60] },
-    { id: "deadlift", crowd: "lifters", cat: "strength", name: "Deadlift", icon: "deadlift", kind: "lift", cta: "Enter my lift",
-      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I deadlifted", noun: "deadlift", eg: [315, 145], egF: [185, 85] },
-    { id: "push_ups", crowd: "lifters", cat: "strength", name: "Push-Ups", icon: "push-ups", kind: "reps", cta: "Enter my reps",
+    { id: "bench_press", crowd: "lifters", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift",
+      hint: "Use any set of 1\u201312 reps.", ask: "What if I benched", noun: "bench press", eg: [185, 85], egF: [95, 42.5] },
+    { id: "squat", crowd: "lifters", cat: "strength", name: "Squat", icon: "squat", kind: "lift",
+      hint: "Use any set of 1\u201312 reps.", ask: "What if I squatted", noun: "squat", eg: [275, 125], egF: [135, 60] },
+    { id: "deadlift", crowd: "lifters", cat: "strength", name: "Deadlift", icon: "deadlift", kind: "lift",
+      hint: "Use any set of 1\u201312 reps.", ask: "What if I deadlifted", noun: "deadlift", eg: [315, 145], egF: [185, 85] },
+    { id: "push_ups", crowd: "lifters", cat: "strength", name: "Push-Ups", icon: "push-ups", kind: "reps",
       hint: "Use the most push-ups you can do in one set.", ask: "What if I did", eg: [25, 25], egF: [10, 10] },
-    { id: "pull_ups", crowd: "lifters", cat: "strength", name: "Pull-Ups", icon: "pull-ups", kind: "reps", cta: "Enter my reps",
+    { id: "pull_ups", crowd: "lifters", cat: "strength", name: "Pull-Ups", icon: "pull-ups", kind: "reps",
       hint: "Use the most strict pull-ups you can do in one set.", ask: "What if I did", eg: [6, 6], egF: [1, 1] },
 
-    { id: "vo2_max", cat: "cardio", name: "VO2 Max", icon: "vo2-max", kind: "vo2", step: 0.5, cta: "Enter my VO2 max",
+    { id: "vo2_max", cat: "cardio", name: "VO2 Max", icon: "vo2-max", kind: "vo2", step: 0.5,
       hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO2 max was", label: "VO2 max", noun: "VO2 max", eg: [42, 42], egF: [35, 35] },
-    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower",
+    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, than: "Higher", smaller: "Lower",
       hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68], egF: [72, 72] },
-    { id: "one_mile", crowd: "runners", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster",
+    { id: "one_mile", crowd: "runners", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, than: "Faster",
       hint: "Use your best mile.", ask: "What if I ran", label: "Mile time", noun: "mile time" },
-    { id: "run_5k", crowd: "runners", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster",
+    { id: "run_5k", crowd: "runners", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, than: "Faster",
       hint: "Use your best 5K.", ask: "What if I ran", label: "5K time", noun: "5K time" },
 
-    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller",
+    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, than: "Taller",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
-    { id: "ffmi", crowd: "lifters", cat: "body", name: "Muscle Mass", called: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Find my score", than: "More muscular",
+    { id: "ffmi", crowd: "lifters", cat: "body", name: "Muscle Mass", called: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, than: "More muscular",
       hint: "How much muscle you carry for your height. Your score is called FFMI.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)" },
-    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger",
-      hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", card: "Arm", noun: "arm measurement", eg: [14, 35], egF: [12, 30] },
-    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", than: "Larger",
-      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", card: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91], egF: [33, 84] }
+    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, than: "Larger",
+      hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", noun: "arm measurement", eg: [14, 35], egF: [12, 30] },
+    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, than: "Larger",
+      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91], egF: [33, 84] }
   ];
   TESTS.forEach(function (t) { t.icon = "/assets/icons/rank/" + t.icon + ".svg"; });
   var BY_ID = {};
@@ -133,16 +133,12 @@
     var t = String(text).replace(/,(?=\d{3}(\D|$))/g, "").replace(",", ".").replace(/[a-z\/\u00b2]+\d?\s*$/i, "").trim();
     return /^\d+(\.\d*)?$|^\.\d+$/.test(t) ? parseFloat(t) : NaN;
   }
-  // The label over the score: EST 1RM, LB, REPS, TIME...
-  function unitLabel(test, unit, estimated, variant) {
-    if (test.kind === "lift") return estimated ? "Est 1RM" : "1RM";      // the unit sits beside the number
-    if (test.kind === "ffmi") return estimated ? "Est FFMI" : "FFMI";
-    if (test.card) return test.card + (test.variant ? variant === "one" ? ", one hand" : ", both hands" : "");
-    if (test.kind === "height") return "Height";
-    return { lb: "lb", kg: "kg", "in": "in", cm: "cm", reps: "reps", s: "time", bpm: "bpm", "ml/kg/min": "ml/kg/min" }[unit];
-  }
-
-  function besideScore(test, unit) { return test.kind === "lift" || test.card || unit === "cm" ? unit : ""; }      // the unit next to the big number, where the label above it is a name
+  // The label over the score names the test they're on: "Bench Press · 1RM", "Resting Heart Rate". The unit sits beside the number.
+  function measure(test, estimated) { return test.kind === "lift" ? (estimated ? "Est 1RM" : "1RM") : test.kind === "ffmi" ? (estimated ? "Est FFMI" : "FFMI") : ""; }
+  function cardLabel(test, estimated) { var k = measure(test, estimated); return test.name + (k ? " \u00b7 " + k : ""); }
+  function shareLabel(test, estimated) { var k = measure(test, estimated); return test.name + (k ? " " + k : ""); }      // on the share cards: "Squat 1RM", "Muscle Mass Est FFMI"
+  function beside(test, unit, score) { return test.kind === "ffmi" ? "FFMI" : suffix(test, unit, score); }      // the small word after the number, where nothing else says what it is
+  function labelled(test, score, unit) { var u = beside(test, unit, score); return show(test, score, unit) + (u ? " " + u : ""); }      // under a test's name in the picker: "185 lb", "21.5 FFMI"
 
   // ---------- one-rep max: Brzycki, the same formula as the 1-Rep Max and Strength Standards calculators ----------
   function oneRepMax(weight, reps) { return weight * (36 / (37 - reps)); }
@@ -293,12 +289,6 @@
     if (test.smaller && r.percentile < 50) return test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
     return (test.than || "Better") + " than " + n + of;
   }
-  // Which side of YOU on the chart is the people phrase() counts: "left" (lower, or slower), "right", or "" for nobody.
-  function beaten(test, r) {
-    if (r.worseShare === 0 && r.tiedShare > 0) return "";
-    if (test.smaller && r.percentile < 50) return "right";
-    return r.worseShare > 0 ? "left" : "";
-  }
   // The upper right of the card. From the middle up it is what the line under the chart leaves over, in the test's own
   // word: "Top 19%" with "Better than 81%", "Fastest 14%", "Tallest 20%". Below the middle "Top 88%" would read as a great
   // score, so it is the line's own number there: "Ahead of 12%", or "Taller than 24%" where nobody is ahead (Tony, Dec 2026).
@@ -362,10 +352,10 @@
 
   return {
     TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, Problem: Problem,
-    whom: whom, groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, besideScore: besideScore, oneRepMax: oneRepMax,
+    whom: whom, groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, cardLabel: cardLabel, shareLabel: shareLabel, beside: beside, labelled: labelled, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach,
-    whole: whole, phrase: phrase, beaten: beaten, best: best, caption: caption, onYou: onYou, thenLine: thenLine, thenSaid: thenSaid,
+    whole: whole, phrase: phrase, best: best, caption: caption, onYou: onYou, thenLine: thenLine, thenSaid: thenSaid,
     SOURCE_LINE: SOURCE_LINE, about: about, crowdWho: crowdWho, crowdHow: crowdHow, round: round
   };
 });

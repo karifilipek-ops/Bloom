@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T15:25:39+00:00",
+  "generatedAt": "2026-12-23T16:56:01+00:00",
   "title": "Design System: Bodymath.io",
   "extensions": {
     "colorMeta": {
@@ -1181,7 +1181,7 @@
       },
       {
         "name": "The No-Blur Rule",
-        "body": "[Principle] Ordinary interfaces get no soft drop shadows, glows, glassmorphism or decorative gradients. The open nav menu's float is the single interface exception, because it really does sit over the page.",
+        "body": "[Principle] Ordinary interfaces get no soft drop shadows, glows, glassmorphism or decorative gradients. The open nav menu's float is one interface exception, because it really does sit over the page. The other is the page behind a bottom sheet, which blurs and dims (Tony's approved share mockup, Dec 2026).",
         "section": "elevation"
       }
     ],

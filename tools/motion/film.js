@@ -9,25 +9,30 @@ const BASE = process.env.BASE || "http://localhost:8765", OUT = process.argv[2],
 const RANK = "/where-do-you-rank/";
 const sleep = (p, ms) => p.waitForTimeout(ms);
 const openHome = async (p, path) => { await p.goto(BASE + "/"); await sleep(p, 2500); await p.locator(`main.home .tiles a.tile[href="${path}"]`).scrollIntoViewIfNeeded(); await sleep(p, 300); };
-const openForm = async (p) => { await p.goto(BASE + RANK); await sleep(p, 1200); await p.click("[data-test=squat]"); await p.click("#rk-go"); await sleep(p, 900); };
-const fill = async (p) => { await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.fill("#reps", "1"); await p.locator("#rk-submit").scrollIntoViewIfNeeded(); await sleep(p, 200); };
+const openTool = async (p) => { await p.goto(BASE + RANK); await sleep(p, 2600); };
+const openForm = async (p, id = "squat", cat = "strength") => { await openTool(p); if (cat !== "strength") { await p.click("#rk-tab-" + cat); await sleep(p, 500); } await p.click(`[data-test=${id}]`); await sleep(p, 700); };
+const fill = async (p) => { await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.fill("#reps", "1"); await sleep(p, 200); };
 const openResult = async (p) => { await openForm(p); await fill(p); await p.click("#rk-submit"); await sleep(p, 2600); };
+const openTwo = async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 600); await p.fill("#value", "405"); await p.fill("#reps", "1"); await p.click("#rk-submit"); await sleep(p, 2600); };
 const SCENES = {
-  "rank:pick": { before: async (p) => { await p.goto(BASE + RANK); await sleep(p, 1200); }, act: (p) => p.click("#rk-go"), ms: 700 },
-  "rank:category": { before: async (p) => { await p.goto(BASE + RANK); await sleep(p, 1200); }, act: (p) => p.click("#rk-tab-body"), ms: 500 },
-  "rank:menu": { before: openForm, act: (p) => p.click("#rk-pick"), ms: 450 },
-  "rank:switch": { before: async (p) => { await openForm(p); await p.click("#rk-pick"); await sleep(p, 400); }, act: (p) => p.click("#rk-to-squat"), ms: 800 },
-  "rank:calculate": { before: async (p) => { await openForm(p); await fill(p); }, act: (p) => p.click("#rk-submit"), ms: 2300 },
-  "rank:calculate-scrolled": { size: [390, 664], before: async (p) => { await openForm(p); await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.fill("#reps", "1"); await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 213); }); await sleep(p, 200); }, act: (p) => p.click("#rk-submit"), ms: 900 },
+  "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
+  "rank:sheet": { before: openTool, act: (p) => p.click("[data-test=squat]"), ms: 700 },
+  "rank:close": { before: openForm, act: (p) => p.click("#rk-entry .rk-x"), ms: 600 },
+  "rank:category": { before: openTool, act: (p) => p.click("#rk-tab-body"), ms: 500 },
+  "rank:error": { before: openForm, act: (p) => p.click("#rk-submit"), ms: 500 },
+  "rank:calculate": { before: async (p) => { await openForm(p); await fill(p); }, act: (p) => p.click("#rk-submit"), ms: 2500 },
+  "rank:calculate-scrolled": { size: [390, 600], before: async (p) => { await openTool(p); await p.evaluate(() => scrollTo(0, 260)); await p.click("[data-test=pull_ups]"); await sleep(p, 700); await p.click("#sex [data-value=m]"); await p.fill("#value", "12"); await sleep(p, 200); }, act: (p) => p.click("#rk-submit"), ms: 1200 },
+  "rank:next-test": { before: async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 700); await p.fill("#value", "405"); await p.fill("#reps", "1"); }, act: (p) => p.click("#rk-submit"), ms: 2500 },
+  "rank:result-to-result": { before: openTwo, act: (p) => p.click("[data-test=squat]"), ms: 800 },
+  "rank:result-category": { before: openResult, act: (p) => p.click("#rk-tab-cardio"), ms: 500 },
   "rank:crowd-then-drag": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24, x = (f) => b.x + 12 + (b.width - 24) * f; await p.click("#rk-who button:last-child"); await p.mouse.move(x(0.5), y); await p.mouse.down(); for (let i = 0; i <= 30; i++) await p.mouse.move(x(0.5 - 0.3 * i / 30), y); await p.mouse.up(); }, ms: 300 },
-  "rank:switch-from-result": { before: async (p) => { await openResult(p); await p.click("#rk-pick"); await sleep(p, 400); }, act: (p) => p.click("#rk-to-deadlift"), ms: 800 },
-  "rank:switch-category": { before: async (p) => { await openResult(p); await p.click("#rk-pick"); await sleep(p, 400); await p.evaluate(() => { document.getElementById("rk-menu").scrollTop = 400; }); await sleep(p, 100); }, act: (p) => p.click("#rk-to-run_5k"), ms: 800 },
-  "rank:fat-ask": { before: async (p) => { await p.goto(BASE + RANK); await sleep(p, 1200); await p.click("#rk-tab-body"); await sleep(p, 500); await p.click("[data-test=ffmi]"); await p.click("#rk-go"); await sleep(p, 900); await p.click(".bf-guide summary"); await sleep(p, 300); await p.locator("#bf-sex").scrollIntoViewIfNeeded(); await sleep(p, 200); }, act: (p) => p.click("#bf-sex [data-value=f]"), ms: 700 },
   "rank:crowd": { before: openResult, act: (p) => p.click("#rk-who button:last-child"), ms: 600 },
   "rank:slider": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24; const x = (f) => b.x + 12 + (b.width - 24) * f; await p.mouse.move(x(0.82), y); await p.mouse.down(); for (let i = 0; i <= 70; i++) await p.mouse.move(x(0.95 - 0.8 * i / 70), y); await p.mouse.up(); }, ms: 300 },
-  "rank:height": { before: async (p) => { await p.goto(BASE + RANK); await sleep(p, 1200); await p.click("#rk-tab-body"); await sleep(p, 500); await p.click("[data-test=height]"); await p.click("#rk-go"); await sleep(p, 900); await p.click("#sex [data-value=m]"); await sleep(p, 300); }, act: async (p) => { await p.click("#rk-submit"); await sleep(p, 500); await p.click("#height"); await sleep(p, 300); await p.click("#rk-submit"); }, ms: 2000 },      // asked for it, "yes, that's me", ranked
-  "rank:fat": { before: async (p) => { await p.goto(BASE + RANK); await sleep(p, 1200); await p.click("#rk-tab-body"); await sleep(p, 500); await p.click("[data-test=ffmi]"); await p.click("#rk-go"); await sleep(p, 900); await p.click("#sex [data-value=m]"); await p.fill("#value", "180"); await p.click("#height"); await sleep(p, 300); }, act: async (p) => { await p.click("#rk-submit"); await sleep(p, 500); await p.click("label[for=bf]"); await sleep(p, 300); await p.click("#rk-submit"); }, ms: 2000 },      // asked for it, "yes, that's me", ranked
-  "rank:back": { before: openForm, act: (p) => p.click(".rk-back"), ms: 700 },
+  "rank:fat-ask": { before: async (p) => { await openForm(p, "ffmi", "body"); await p.click(".bf-guide summary"); await sleep(p, 300); await p.locator("#bf-sex").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: (p) => p.click("#bf-sex [data-value=m]"), ms: 900 },
+  "rank:height": { before: async (p) => { await openForm(p, "height", "body"); await p.click("#sex [data-value=m]"); await p.click('.rk-hb[data-dir="1"]'); await sleep(p, 300); }, act: (p) => p.click("#rk-submit"), ms: 2300 },
+  "rank:share": { before: openResult, act: (p) => p.click("#rk-share"), ms: 800 },
+  "rank:share-tabs": { before: async (p) => { await openResult(p); await p.click("#rk-share"); await sleep(p, 900); }, act: (p) => p.click("#rk-kind-sticker"), ms: 600 },
+  "rank:all-tests": { before: openResult, act: (p) => p.click("#rk-back"), ms: 1000 },
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
 const scene = (n) => { const m = n.match(/^(trip|back|direct):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];
