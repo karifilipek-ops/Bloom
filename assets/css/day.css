@@ -1138,6 +1138,7 @@ html body.clean main .lvl-fields .field-invalid select { border: 2px solid var(-
 body.clean .lvl details.method { margin-top: 16px; }
 body.clean .lvl details.method + details.method { margin-top: 0; border-top: 0; }
 body.clean .lvl .method .tbl-wrap { margin: 0 -4px; }      /* the table is as wide as the section: six columns */
+@media (max-width: 440px) { .lvl-ladder .kg small { display: none; } }      /* "102.5+" needs the room; the unit is on the line above */
 @media (max-width: 360px) {
   body.clean .lvl table.tbl.fit th, body.clean .lvl table.tbl.fit td { padding: 8px 2px; font-size: 15px; }
   .lvl-card { padding-inline: 10px; }
