@@ -1,10 +1,12 @@
 {
  "slug": "shilajit",
  "reviewed": "2026-12-23",
+ "visitor_conclusion": "Shilajit might nudge testosterone up a little, but the proof is thin and mostly from brands, and lead is a real worry, so only buy a jar with a lab report.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, improves; low-to-moderate consistency, serious concerns",
    "my_studies": 3,
@@ -12,7 +14,7 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (one preprint positive, Keller 2019 found no whole-group effect)",
    "my_studies": 2,
@@ -20,15 +22,15 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (one preprint in men with erectile dysfunction measured fatigue directly)",
    "my_studies": 1,
-   "why_if_different": null
+   "why_if_different": "Same letter, different count: ours is 2, mine was 1. Ours also counts effort ratings in the lifters' trial. Other Fatigue rows (caffeine, beta-alanine, citrulline) do that too, so ours is consistent and I accept it."
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (one exploratory subset of a preprint; Biswas 2010 had no control group)",
    "my_studies": 1,
@@ -36,7 +38,7 @@
   },
   {
    "claim": "Bone Density",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (one trial, women past menopause with osteopenia; fracture healing is not bone density)",
    "my_studies": 1,
@@ -44,7 +46,7 @@
   },
   {
    "claim": "Erectile Function",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (one preprint, men with diagnosed erectile dysfunction)",
    "my_studies": 1,
@@ -52,7 +54,7 @@
   },
   {
    "claim": "Libido",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (desire not significant in men with ED; one 48-woman trial positive on total score)",
    "my_studies": 2,
@@ -60,7 +62,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (VO2max +3.8% vs +2.9% in lifters; one 7-day 24-person trial)",
    "my_studies": 2,
@@ -68,11 +70,179 @@
   },
   {
    "claim": "Heavy Metals",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "Caution: raw and some finished products carry metals; tested products can be low",
    "my_studies": 0,
    "why_if_different": null
   }
- ]
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "row: Heavy Metals (grade_reason, effect_number, real_life, groups 'Purified shilajit'); forms: Powder and capsules; myth: Purified means it's safe",
+   "problem": "The 170 ppm lead figure is the page's main safety evidence, stated as fact in six places. The doubt about it ('could be a reporting error') sits only in `unsure`, which visitors never see. The number is copied correctly: Patil 2023 prints 0.017 ± 0.0015%. Is it plausible? At 1,000 mg a day it means 170 mcg of lead a day. That is physically possible: my rough estimate is about 7 mcg/dL added to blood lead over time, which would cause no symptoms in a 30-day trial, so 'no side effects' doesn't disprove it. But it is an outlier: 17 times the 10 ppm limit, about 16 times the lead Saper 2008 measured in a US-made shilajit (10.5 ppm), and far above the 12 samples in Kamgar 2026. The authors never comment on it. One uncommented table cell can't carry a safety row.",
+   "fix": "Take 170 ppm and 170 mcg out of all visitor text until the authors confirm it. Keep it in `unsure`. Use Saper 2008 (Table 3) instead: a US-made shilajit whose maker claimed good manufacturing practice had 10.5 ppm of lead, just over the 10 ppm limit, or about 5 mcg a day at 500 mg. Caution still stands without the 170 figure. For the 'Purified' myth, use the GMP result and 'purified is not a lab result'.",
+   "evidence_pmids": [
+    "18728265",
+    "42364294"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "row: Heavy Metals (real_life)",
+   "problem": "'The FDA's benchmark for women who could get pregnant is 12.5 mcg a day' is out of date. The FDA lowered it to 8.8 mcg a day in 2022 (2.2 for children).",
+   "fix": "Change to 8.8 mcg a day and cite Flannery 2022, DOI 10.1016/j.yrtph.2022.105202, in place of the 2020 paper.",
+   "evidence_pmids": [
+    "35690180"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "row: Testosterone (real_life); myth: It's natural testosterone therapy",
+   "problem": "'Men went from about 484 to 583 ng/dL... right around the size of rise you might notice' is the shilajit group's own before-to-after change. The rubric says that isn't an effect. The visitor isn't told here that the placebo group started at 582, so the shilajit group only ended where placebo began, and that placebo then fell to 445 for no clear reason. That is only inside 'Numbers and studies'. Calling it noticeable also clashes with the row's own label, 'Small'. This is the line most likely to sell the product.",
+   "fix": "Say something like: 'In the first trial, the shilajit group rose from 484 to 583 ng/dL. But the placebo group started at 582 and dropped, so we can't say how much was shilajit.' Delete 'the size of rise you might notice'. Fix the myth the same way.",
+   "evidence_pmids": [
+    "26395129"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "row: Testosterone (plain_english, grade)",
+   "problem": "C is earned under the rubric: three trials, all beating placebo, serious concerns, under four studies. It is a bottom-of-the-range C, and I reached C blind. The visible 'Why C' does say two trials tested one brand's resin and haven't been peer reviewed. But the plain summary only says 'three trials of branded products', so someone who reads just that misses it. The two preprints also share a corresponding author.",
+   "fix": "Keep C. Change the summary to: 'just three trials, and two of them haven't been peer reviewed and test the same brand'.",
+   "evidence_pmids": [
+    "26395129"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "row: Testosterone (groups, counted_trials)",
+   "problem": "Groups are mostly kept apart: infertile men appear only under Sperm Quality, women after menopause only under Bone Density, and lifters separately. The gap is the erection trial. Its +46.1% vs +10.0% is the biggest number in the row, but it has no group entry, and nothing in the row says those men were also picked for signs of low testosterone. So two of the three trials were in men with low-testosterone symptoms, not typical buyers.",
+   "fix": "Add a group: 'Men with erection problems and low-testosterone symptoms: +46.1% vs +10.0% over 90 days. It may not carry over to healthy men.' Say in the row that only the lifters' trial was in men without symptoms.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "row: Heavy Metals (grade_reason, groups)",
+   "problem": "The row isn't quite fair to tested products. 'Other tests came back clean' has no visible detail. The 12 samples below safety limits are filed under 'Raw shilajit'. The mercury result (0.7 ppm) was under the limit but is listed among the bad news. The thallium was under 0.1 mcg a pill. No group covers purified and lab-tested products, though the 28-day resin pilot reported metals within limits.",
+   "fix": "Split the groups three ways: raw; purified but no lab report; batch-tested. Say the mercury result was under its limit. Say clearly that a tested batch can be low, and that this is what the lab report is for.",
+   "evidence_pmids": [
+    "42364294"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "forms: Gummies and blends",
+   "problem": "The product cited (6 to 12 mg) was a chromium and amla blend, not a gummy. Two placebo-controlled trials of a real shilajit gummy exist and aren't mentioned (ShilAbsorb, 2025, DOI 10.22271/27069567.2025.v7.i4a.679 and 10.5281/zenodo.17735001). One abstract claims a 25% testosterone rise. The gummies also contain ashwagandha, so leaving them out of the counts is right, but gummy buyers will meet this claim.",
+   "fix": "Add: 'One brand's gummies raised testosterone in a 2025 trial, but they also contain ashwagandha, so shilajit can't take the credit.' I read abstracts only, so open both papers first.",
+   "evidence_pmids": [
+    "40573153"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "dosing: typical",
+   "problem": "'Trials ranged from 200 to 1,000 mg a day' leaves out Sharma 2003, a paper this file cites, which gave 2,000 mg a day for 45 days against placebo.",
+   "fix": "Say 200 to 2,000 mg a day, with most at 500.",
+   "evidence_pmids": [
+    "22557121"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "row: Libido (real_life)",
+   "problem": "The 29 vs 22 score is from day 90, a month after the women stopped the 60-day course. The text reads as if they were still taking it.",
+   "fix": "Add 'a month after they stopped taking it'.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "all rows with one trial",
+   "problem": "The page shows '1 studies'.",
+   "fix": "Show '1 study'. This is in the page script, not the data file.",
+   "evidence_pmids": []
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Testosterone",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Calls it preliminary, based on one or two trials that need confirming. Cites the 23.5% rise in infertile men, which had no placebo group. Their page shows C for 4 outcomes and D for 1, but not which.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on this showed in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on this showed in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Sperm Quality",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Might support male fertility, but trials are few and low quality.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Bone Density",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "May help bone density, based on a single trial in women after menopause with low bone density.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Erectile Function",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on this showed in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Libido",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on this showed in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on this showed in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Heavy Metals",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Some products sold online contained lead, mercury and arsenic. Products aren't standardized.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 6,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }
