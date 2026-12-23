@@ -131,6 +131,13 @@ const PAGES = {
       await p.click("#lvl-go"); await p.click(".next-card"); await p.waitForURL("**/muscle-gain-potential-calculator/"); await p.waitForTimeout(500); await p.goBack(); await p.waitForTimeout(900);
       eq([await shown(p), await part(), await p.innerText("#r-1rm"), await p.innerText("#r-level"), await p.inputValue("#weight")], [true, "lvl-out", "253", "Beginner", "225"], "1RM: Back brings the result back");
       await p.reload(); await p.waitForTimeout(900); eq([await shown(p), await part(), await p.innerText("#lvl-who")], [true, "lvl-out", "Male, 180 lb, under 35"], "1RM: a reload keeps it too");
+      await p.evaluate(() => scrollTo(0, 60)); await p.click("#reps [data-value=\"3\"]"); await go(p); await p.waitForTimeout(900);
+      ok(await p.evaluate(() => { const r = document.getElementById("lvl-card").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), "1RM: calculating again brings the level into view too");
+      await p.click("#lvl-edit"); await p.fill("#bw", "66"); await p.click("#lvl-go"); eq(await part(), "lvl-out", "strength: 66 lb, the smallest it names, is allowed");
+      await p.click("#lvl-edit"); await p.fill("#bw", "180"); await p.selectOption("#age", "0.74"); await p.click("#lvl-go"); await p.click("#reps [data-value=\"1\"]"); await p.fill("#weight", "500"); await go(p);
+      eq([await p.innerText("#r-level"), await p.innerText("#r-level-m")], ["Elite", "About the top 10% of drug-free competitive powerlifters, adjusted for your age"], "strength: an older lifter's level says it's adjusted for age");
+      await p.click("#lvl-edit"); await p.fill("#bw", "180"); await p.selectOption("#age", "1"); await p.click("#lvl-go"); await pick(p, "units", "metric"); await pick(p, "lift", "bench"); await p.fill("#weight", "100"); await go(p);
+      eq(await p.evaluate(() => [...document.querySelectorAll("#lvl-rungs li")].filter((l) => { const w = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }; return w(l.lastChild).left - w(l.firstChild).right < 6; }).map((l) => l.textContent)), [], "strength: a level's name and weight never touch, in kg");
       await p.context().close();
     },
     async "TDEE adds up: BMR + steps + workouts + food"() {
@@ -170,6 +177,10 @@ const PAGES = {
         e.viewTransition.ready.then(() => { const f = () => { look(); if (!t.done) requestAnimationFrame(f); }; f(); }, () => {}); e.viewTransition.finished.then(() => { t.done = true; }); }));
       await p.goto(BASE + "/calorie-calculator-tdee/"); await p.waitForTimeout(1500); await p.fill("#weight", "150"); await go(p); await p.waitForTimeout(1200); await p.click("a.next-card"); await p.waitForTimeout(1800); await p.goBack(); await p.waitForTimeout(1800);
       const t = await p.evaluate(() => window.__seen); ok(t && t.done && !t.over.length, "the old page clears before the new one shows " + JSON.stringify(t && [...new Set(t.over)])); ok(await shown(p) && await p.evaluate(() => [...document.querySelectorAll("main.wrap > *")].every((n) => +getComputedStyle(n).opacity === 1)), "and then all of it is there"); await ctx.close();
+    },
+    async "height is asked for once, in the units picked"() {
+      for (const pg of ["muscle-gain-potential-calculator"]) { const p = await open(pg), vis = () => p.evaluate(() => [...document.querySelectorAll('[id^="height-"]')].filter((e) => e.offsetParent).map((e) => e.id).join());
+        await pick(p, "units", "imperial"); eq(await vis(), "height-ft,height-in", pg + ": feet and inches"); await pick(p, "units", "metric"); eq(await vis(), "height-cm", pg + ": only cm"); await p.context().close(); }
     },
     async "TDEE: no target below BMR"() {
       const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => { const e = document.getElementById(i); return parseInt((e.dataset.final || e.textContent).replace(/[^\d]/g, ""), 10); }, id), t = (id) => p.innerText("#" + id);
