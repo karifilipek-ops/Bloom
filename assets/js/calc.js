@@ -24,13 +24,15 @@ window.Bloom = (function () {
     } catch (e) { return null; }
   }
 
+  var refilling = false;      // true while the answers are being put back (see "Coming back to a calculator"): nothing animates or scrolls
+
   // Workout-hour tiles: Tiny's build progression, or Kiki's when Female is picked. Each tile image carries
   // Kiki's file and size in data-f / data-fw / data-fh; Tiny's are read from the markup the first time.
   // Swapping Tiny and Kiki: each figure sinks into its tile's floor and the other rises out of it, left to
   // right. Exit 140ms, entrance 280ms (exits faster than entrances). Instant on page load and with reduced motion.
   function buildFigures(sex) {
     var f = sex === "f";
-    var still = !Element.prototype.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var still = refilling || !Element.prototype.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     $$(".hr-tiles img[data-f]").forEach(function (img, i) {
       var d = img.dataset;
       if (!d.m) {
@@ -270,7 +272,7 @@ window.Bloom = (function () {
   function show(el, stay) {                            // stay: put back as it was (Back button), so no count-up and no scrolling
     el.hidden = false;
     hideWhenStale(el);
-    if (stay) return;
+    if (stay || refilling) return;
     countUp(el);
     // Go to the result unless its headline card is already fully in view (a short or sideways screen, a phone keyboard).
     var main = el.querySelector(".big.main") || el, vv = window.visualViewport;
@@ -280,6 +282,43 @@ window.Bloom = (function () {
       el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
     }
   }
+
+  // Coming back to a calculator (Back, Forward or a refresh). The browser puts typed numbers and sliders back by itself but
+  // knows nothing of the buttons or the result, so the page showed one set of answers and worked out another. The answers
+  // are kept in this tab as the page is left, and put back through the page's own handlers, with the result if it was up.
+  // Arriving by a link starts fresh. Not on Fiber (it promises to store nothing), 1-Rep Max or Where Do You Rank (they keep their own).
+  var KEEP = "bm.answers:" + location.pathname;
+  function keeps() { return document.getElementById("form") && document.getElementById("results") && !window.BloomFiber && !window.BMSaveSource; }
+  window.addEventListener("pagehide", function () {
+    if (!keeps()) return;
+    var form = document.getElementById("form"), a = { shown: !document.getElementById("results").hidden, choices: {}, fields: {} };
+    $$(".seg[data-name]", form).forEach(function (g) { a.choices[g.dataset.name] = g.dataset.value; });
+    $$("input[id], select[id]", form).forEach(function (e) { a.fields[e.id] = e.value; });
+    try { sessionStorage.setItem(KEEP, JSON.stringify(a)); } catch (e) {}
+  });
+  document.addEventListener("DOMContentLoaded", function () {      // after the page's own script
+    var a = null, nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    try {
+      a = JSON.parse(sessionStorage.getItem(KEEP)); sessionStorage.removeItem(KEEP);
+      if (localStorage.getItem("bm.resume")) return;                // back from signing in: auth.js puts the answers back
+    } catch (e) {}
+    if (!a || !keeps() || !nav || !/^(back_forward|reload)$/.test(nav.type)) return;
+    var form = document.getElementById("form");
+    refilling = true;
+    try {
+      $$(".seg[data-name]", form).forEach(function (g) {            // choices first: units and sex rewrite numbers
+        var v = a.choices[g.dataset.name];
+        if (g.dataset.value !== v) $$("button", g).forEach(function (b) { if (b.dataset.value === v) b.click(); });
+      });
+      $$("input[id], select[id]", form).forEach(function (e) {
+        var v = a.fields[e.id], out = document.getElementById(e.id + "-out");
+        if (v == null || (e.value === v && (!out || out.textContent === v))) return;      // already right, a slider nobody has set included
+        e.value = v;
+        ["input", "change"].forEach(function (ev) { e.dispatchEvent(new Event(ev, { bubbles: true })); });
+      });
+      if (a.shown) form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));    // not a new calculation: analytics.js skips it
+    } finally { refilling = false; }
+  });
 
   // An error message. Given the id of the field it's about, that field is outlined red and the message sits
   // right under the Calculate button (where you are when you tap it); otherwise it goes above the button as before.

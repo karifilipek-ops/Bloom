@@ -184,7 +184,7 @@
         <div class="part">
           <div class="part-top"><i style="background:#e2e2e8"></i><span class="part-k">TEF</span><span class="part-share">10&ndash;15%</span></div>
           <div class="part-name">Thermic effect of food</div>
-          <p>TEF is what you burn digesting food: about 10&ndash;15% of your TDEE, the 3rd biggest chunk. Pretty cool, huh? Protein costs the most to digest (eat 100 calories, burn 20&ndash;30), fat the least (about 0&ndash;3).</p>
+          <p>TEF is what you burn digesting food: about 10&ndash;15% of your TDEE, the 3rd biggest chunk. My calculator uses 10%. Pretty cool, huh? Protein costs the most to digest (eat 100 calories, burn 20&ndash;30), fat the least (about 0&ndash;3).</p>
         </div>
         <div class="part">
           <div class="part-top"><i style="background:#242424"></i><span class="part-k">EAT</span><span class="part-share">&asymp;5%</span></div>
@@ -274,6 +274,9 @@
       // Calories from walking scale with body weight: ~0.0005 cal per kg per step
       // (about 0.04 cal/step at 175 lb, so ~400 cal for 10,000 steps).
       function stepCals(n, kgs) { return n * 0.0005 * kgs; }
+      // TDEE = BMR + NEAT + EAT + TEF. Digesting food (TEF) is 10% of the whole, so the other three are the remaining 90%.
+      var TEF = 0.1;
+      function withFood(cals) { return cals / (1 - TEF); }
 
       // Sneaker trail: a pair of pixel sneakers stands at the start and the
       // footprints march out to the right as the step count goes up.
@@ -466,12 +469,12 @@
         document.querySelector(".goal-target").classList.toggle("low", cals < 1200);
         // Low targets: under 1,500 (while eating below maintenance) suggest moving more first;
         // under 1,200 also show the full warning.
-        var tip = document.getElementById("g-tip"), more = stepCals(3000, goalState.kgs) + goalState.bmr * 0.125; // +3,000 steps/day and +2 workout hrs/week
+        var tip = document.getElementById("g-tip"), more = withFood(stepCals(3000, goalState.kgs) + goalState.bmr * 0.125); // +3,000 steps/day and +2 workout hrs/week
         var tipOn = floored || cals < 1500 && cals < T;           // only when eating below maintenance
         reveal(tip, tipOn);
         reveal(document.getElementById("g-note"), cals < 1200);
         var moreCals = B.fmt(Math.round(more / 10) * 10);
-        if (floored) tip.innerHTML = "<strong>Want to lose faster? Move more instead of eating less.</strong> An extra 3,000 steps a day plus 2 more hours of workouts a week burns roughly " +
+        if (floored && cals >= 1200) tip.innerHTML = "<strong>Want to lose faster? Move more instead of eating less.</strong> An extra 3,000 steps a day plus 2 more hours of workouts a week burns roughly " +
           moreCals + " more calories a day for you.";
         else if (tipOn) tip.innerHTML = "<strong>Try moving more first.</strong> Your target is on the low side. If you can, add movement before cutting more food. An extra 3,000 steps a day (about a 30-minute walk) plus 2 more hours of workouts a week burns roughly " +
           moreCals + " more calories a day for you, so you could eat that much more and still lose at the same pace.";
@@ -509,17 +512,12 @@
         var lbs = u === "metric" ? w * B.LB_PER_KG : w;
         var kgs = lbs / B.LB_PER_KG;
         var neat = stepCals(+stepsEl.value, kgs);                        // NEAT from steps
-        var tdee = bmr * parseFloat(hours()) + neat;
+        var eat = bmr * (parseFloat(hours()) - 1);                       // EAT from workout hours
+        var tdee = withFood(bmr + neat + eat);
 
-        // Breakdown: BMR, NEAT (steps), EAT (exercise multiplier), TEF.
-        // The formula has no separate TEF term, so TEF is set at 10% of TDEE
-        // and the other three share the remaining 90% in proportion.
-        var eat = bmr * (parseFloat(hours()) - 1);
-        var parts = [["BMR", bmr, "#9d91be", "#242424"], ["NEAT", neat, "#e9e6f3", "#242424"], ["EAT", eat, "#242424", "#e9e6f3"]];
-        var base = bmr + neat + eat;
-        parts = parts.map(function (p) { return [p[0], p[1] / base * 90, p[2], p[3]]; });
-        parts.splice(2, 0, ["TEF", 10, "#e2e2e8", "#242424"]);
-        parts.forEach(function (p) { p[1] = Math.round(p[1]); });
+        // Breakdown: each part's share of that total.
+        var parts = [["BMR", bmr, "#9d91be", "#242424"], ["NEAT", neat, "#e9e6f3", "#242424"], ["TEF", tdee * TEF, "#e2e2e8", "#242424"], ["EAT", eat, "#242424", "#e9e6f3"]];
+        parts.forEach(function (p) { p[1] = Math.round(p[1] / tdee * 100); });
         parts[0][1] += 100 - parts.reduce(function (t, p) { return t + p[1]; }, 0);   // keep total at 100%
         var NAMES = { BMR: "Basal metabolic rate", NEAT: "Steps & daily movement", TEF: "Digesting food", EAT: "Exercise" };
         document.getElementById("r-stack").innerHTML = parts.filter(function (p) { return p[1] > 0.05; }).map(function (p) {
@@ -542,7 +540,7 @@
           ["Some activity", 9000, 4, "&asymp;9,000 steps &middot; 4 hrs working out a week"],
           ["A lot of activity", 12000, 6, "&asymp;12,000 steps &middot; 6 hrs working out a week"],
           ["A TON of activity", 15000, 8, "15,000+ steps &middot; 8+ hrs working out a week"]
-        ].map(function (l) { return { name: l[0], sub: l[3], cal: bmr * (1 + 0.0625 * l[2]) + stepCals(l[1], kgs) }; });
+        ].map(function (l) { return { name: l[0], sub: l[3], cal: withFood(bmr * (1 + 0.0625 * l[2]) + stepCals(l[1], kgs)) }; });
         var near = 0;
         LEVELS.forEach(function (l, i) { if (Math.abs(l.cal - tdee) < Math.abs(LEVELS[near].cal - tdee)) near = i; });
         document.getElementById("r-ifs").innerHTML = LEVELS.map(function (l, i) {
