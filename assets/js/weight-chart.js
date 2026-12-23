@@ -159,7 +159,9 @@
     }
     function Y(v) { return padT + (H - padT - padB) * (hi - v) / (hi - lo); }
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", height: H, role: "img", "aria-label": o.label || "Weight chart", preserveAspectRatio: "none" }, host);
-    // opts.expand {min}: the chart starts at min height and grows to H as the page scrolls (see the end of this function).
+    // opts.expand {min, hold}: the chart starts at min height and grows to H as the page scrolls (see the end of this
+    // function). hold: on a page too short to scroll it stays at min instead of showing full size.
+    // pin: the element to hold still meanwhile (see hold() below).
     // The plot is drawn once at full height inside .wc-plot and squeezed with a transform; dots and labels are kept
     // outside it and moved, so nothing gets stretched.
     var pl = el("g", { class: "wc-plot" }, svg), k = 1, ylab = [], dotL = [], hmin = [];
@@ -195,10 +197,10 @@
       var minorPx = minor * ppv;
     }
     for (var t = Math.ceil(lo / step) * step; t <= hi; t += step) {
-      el("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), class: "wc-grid" }, pl);
+      var gl = el("line", { x1: padL, x2: W - padR, y1: Y(t), y2: Y(t), class: "wc-grid" }, pl);
       var yl = el("text", { x: padL - 8, y: Y(t) + 5, class: "wc-label", "text-anchor": "end" }, svg);
-      yl.textContent = (+t.toFixed(1)).toFixed(step < 1 ? 1 : 0) + u;
-      ylab.push([yl, Y(t), Math.round(t / step) % 2 !== 0]);
+      yl.textContent = (+t.toFixed(1)).toFixed(step % 1 ? 1 : 0) + u;
+      ylab.push([yl, Y(t), Math.round(t / step) % 2 !== 0, gl]);
     }
     var ticks = fu ? [0, todayI, last] : n > 2 ? [0, Math.round((n - 1) / 2), n - 1] : n === 2 ? [0, 1] : [0];
     var tickLabel = function (i) { return fu && i === todayI ? fu.todayLabel : fu && i === last ? fu.endLabel : o.fmtDay(days[i].date); };
@@ -293,12 +295,15 @@
     var dotT = el("circle", { r: 4.5, class: "wc-hi-trend", visibility: "hidden" }, svg);
     var tip = document.createElement("div"); tip.className = "wc-tip"; tip.hidden = true; host.appendChild(tip);
     var hit = el("rect", { x: padL, y: 0, width: (tl ? W - padR : X(n - 1) + 4) - padL, height: H, fill: "transparent", class: "wc-hit" }, pl);
+    var on = null;                                       // the day being read (its dots follow the chart as it grows)
+    function seat() { dotT.setAttribute("cy", ys(Y(conv(on.smoothed)))); if (on.weighin != null) dotW.setAttribute("cy", ys(Y(conv(on.weighin)))); }
     function show(clientX) {
       var box = svg.getBoundingClientRect(), x = (clientX - box.left) * W / box.width;
-      var i = Math.max(0, Math.min(n - 1, Math.round((x - padL) / pastW * (fu ? n - 1 : last)))), d = days[i];
+      var i = Math.max(0, Math.min(n - 1, Math.round((x - padL) / pastW * (fu ? n - 1 : last)))), d = on = days[i];
+      seat();
       cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
-      dotT.setAttribute("cx", X(i)); dotT.setAttribute("cy", ys(Y(conv(d.smoothed)))); dotT.setAttribute("visibility", "visible");
-      if (d.weighin != null) { dotW.setAttribute("cx", X(i)); dotW.setAttribute("cy", ys(Y(conv(d.weighin)))); dotW.setAttribute("visibility", "visible"); }
+      dotT.setAttribute("cx", X(i)); dotT.setAttribute("visibility", "visible");
+      if (d.weighin != null) { dotW.setAttribute("cx", X(i)); dotW.setAttribute("visibility", "visible"); }
       else dotW.setAttribute("visibility", "hidden");
       var c = o.copy;
       tip.innerHTML = "<b>" + esc(o.fmtDay(d.date, true)) + "</b><span>" + esc(c.tipWeighin) + ": " + esc(d.weighin != null ? o.fmtW(conv(d.weighin)) : c.tipNoWeighin) + "</span>" +
@@ -307,7 +312,7 @@
       var px = X(i) / W * box.width, tw = tip.offsetWidth;
       tip.style.left = Math.max(0, Math.min(box.width - tw, px - tw / 2)) + "px";
     }
-    function hide() { cross.setAttribute("visibility", "hidden"); dotW.setAttribute("visibility", "hidden"); dotT.setAttribute("visibility", "hidden"); tip.hidden = true; }
+    function hide() { on = null; cross.setAttribute("visibility", "hidden"); dotW.setAttribute("visibility", "hidden"); dotT.setAttribute("visibility", "hidden"); tip.hidden = true; }
     hit.addEventListener("pointermove", function (e) { show(e.clientX); });
     hit.addEventListener("pointerdown", function (e) { show(e.clientX); });
     hit.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
@@ -323,19 +328,26 @@
       svg.setAttribute("height", h); svg.setAttribute("viewBox", "0 0 " + W + " " + h);
       pl.setAttribute("transform", k === 1 ? "" : "translate(0 " + (padT * (1 - k)).toFixed(2) + ") scale(1 " + k.toFixed(4) + ")");
       for (var q = 0; q < dotL.length; q++) dotL[q][0].setAttribute("cy", ys(dotL[q][1]).toFixed(1));
-      var crowd = k * stepPx < 30;
-      for (q = 0; q < ylab.length; q++) { ylab[q][0].setAttribute("y", (ys(ylab[q][1]) + 5).toFixed(1)); ylab[q][0].classList.toggle("wc-lblhide", crowd && ylab[q][2]); }
+      if (on) seat();
+      var crowd = k * stepPx < 20;
+      for (q = 0; q < ylab.length; q++) { ylab[q][0].setAttribute("y", (ys(ylab[q][1]) + 5).toFixed(1)); ylab[q][0].classList.toggle("wc-lblhide", crowd && ylab[q][2]); if (o.quiet) ylab[q][3].classList.toggle("wc-lblhide", crowd && ylab[q][2]); }
       svg.classList.toggle("wc-tight", hmin.length > 0 && k * (minorPx || 0) < 7);
       gx.setAttribute("transform", "translate(0 " + (h - H) + ")");
       if (sg) sg.setAttribute("transform", "translate(0 " + (ys(y0) - y0).toFixed(1) + ")");
     }
     var ex = o.expand, still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (ex && ex.min < H && !still) {
-      var D = H - ex.min, ticking = false;
-      var prog = function () {
-        var r = host.getBoundingClientRect(), vh = window.innerHeight || 800, sy = window.scrollY || window.pageYOffset;
-        var s0 = Math.max(0, r.top + sy - vh * 0.75);          // starts once the chart is in the lower part of the screen
-        return Math.max(0, Math.min(1, (sy - s0) / D));
+      var D = H - ex.min, ticking = false, vh = window.innerHeight || 800, held = ex.pin ? hold(ex.pin, svg, D) : null;
+      var y0c = function (sy) {                               // the chart's top on the page before any growth
+        var r = host.getBoundingClientRect();
+        return held ? held.top() + r.top - ex.pin.getBoundingClientRect().top : r.top + sy;
+      };
+      var grow = function () {
+        var sy = window.scrollY || window.pageYOffset;
+        var s0 = Math.max(0, y0c(sy) - vh * 0.75);             // starts once the chart is in the lower part of the screen
+        var g = Math.round(Math.max(0, Math.min(D, sy - s0)) * 2) / 2;
+        setH(ex.min + g);
+        if (held) held.move(g, s0);
       };
       var onScroll = function () {
         if (ticking) return;
@@ -343,14 +355,17 @@
         requestAnimationFrame(function () {
           ticking = false;
           if (!svg.isConnected) { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); return; }
-          setH(ex.min + D * prog());
+          grow();
         });
       };
-      setH(ex.min + D * prog());
       var de = document.documentElement;
-      if (de.scrollHeight - (window.innerHeight || 800) < 24) setH(H);    // nothing to scroll: show it full size
+      svg.classList.add("wc-new");                             // a fresh chart shows its labels as they belong: they fade only while it grows
+      requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.remove("wc-new"); }); });
+      setH(ex.min + (held ? held.g : 0));                      // a redraw: as tall as it was, before anything reads the scroll
+      if (!ex.hold && de.scrollHeight - (held ? D : 0) - vh < 24) { setH(H); if (held) held.off(); }    // nothing to scroll: show it full size
       else {
         de.style.overflowAnchor = "none";                                    // the browser mustn't "correct" the scroll as it grows
+        grow();
         window.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", onScroll);
       }
@@ -394,6 +409,36 @@
   function addDays(iso, k) {                              // "YYYY-MM-DD" + k days, on the calendar (no clocks)
     var p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) + k * 864e5);
     return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+  }
+  // Holding the page still while a chart grows with the scroll (opts.expand.pin: the element that holds the whole screen,
+  // the only child of its parent). A phone paints a scroll before scripts hear about it, so a chart that only got taller
+  // to match left everything under it a frame behind: it shivered. Instead the element is sticky for the D px of growth,
+  // so the browser keeps it in place, and each frame moves what is above the chart up by g and makes the chart g taller
+  // in one paint. A spacer after it holds the D px of scroll; past them the page scrolls on as usual.
+  // A redraw keeps the same hold: letting go for a moment would shorten the page and lose the visitor's place near its end.
+  function hold(el, svg, D) {
+    var h = el._wcHold, st = el.style;
+    if (h) { h.svg = svg; h.gap.style.height = D + "px"; h.move(Math.min(h.g, D), h.s0); return h; }
+    var box = el.parentElement, cs = getComputedStyle(el), mt = parseFloat(cs.marginTop) || 0, mb = parseFloat(cs.marginBottom) || 0;
+    h = el._wcHold = {
+      svg: svg, g: 0, s0: 0, gap: document.createElement("div"),
+      top: function () { return box.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) + mt; },
+      move: function (g, s0) {
+        h.g = g;
+        if (s0 !== h.s0 || !st.top) { h.s0 = s0; st.position = "sticky"; st.top = (h.top() - s0) + "px"; }
+        st.transform = g ? "translateY(" + -g + "px)" : ""; st.marginBottom = (mb - g) + "px";      // its own box keeps its size
+      },
+      off: function () {
+        el._wcHold = null; seen.disconnect(); h.gap.remove();
+        st.position = st.top = st.transform = st.marginBottom = "";
+      }
+    };
+    h.gap.setAttribute("aria-hidden", "true"); h.gap.style.height = D + "px";
+    box.insertBefore(h.gap, el.nextSibling);
+    // another screen drawn in its place (no growing chart): let go before the next paint
+    var seen = new MutationObserver(function () { if (!h.svg.isConnected) h.off(); });
+    seen.observe(el, { childList: true, subtree: true });
+    return h;
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 

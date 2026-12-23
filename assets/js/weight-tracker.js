@@ -74,11 +74,25 @@
   }
   function dayOf(date) { if (!res) return null; var i = T.dayNum(date) - T.dayNum(res.days[0].date); return res.days[i] || null; }
 
-  // The trend chart's full height: about half the screen (it starts at 58% of this and grows as the page scrolls)
-  function EXP_H() { return Math.max(320, Math.min(440, Math.round((window.innerHeight || 800) * 0.5))); }
+  // The trend chart's starting height without the members card: a bit over a quarter of the screen. Worked out once per
+  // screen width: a phone's address bar sliding away changes the window's height, and a range tap after that would
+  // otherwise make the chart jump and push its buttons out from under the thumb.
+  var GROW = 1.3;                                        // how much taller the chart gets as the page scrolls (Tony, 2026-12-23)
+  var restH = 0, restW = 0;
+  function plainRest() {
+    if (restW !== window.innerWidth) { restW = window.innerWidth; restH = Math.round(Math.max(320, Math.min(440, (window.innerHeight || 800) * 0.5)) * 0.58); }
+    return restH;
+  }
 
   // ---------- page ----------
+  // While the chart is held in place (weight-chart.js), a redraw keeps the page's height until the new screen is in, so
+  // the browser doesn't move someone who is near the end of the page.
   function render() {
+    var box = root._wcHold && root.parentElement;
+    if (box) box.style.minHeight = box.offsetHeight + "px";
+    try { drawPage(); } finally { if (box) box.style.minHeight = ""; }
+  }
+  function drawPage() {
     if (!A || !A.enabled) {
       root.innerHTML = '<div class="pf-box pf-center"><p>' + esc(C.notAvailable) + "</p></div>";   // the header's "Back to all tools" is the way back
       return;
@@ -211,10 +225,24 @@
 
   // a. demo (no data yet)
   var DEMO = null;
+  // The example's weigh-ins before its last 30 days: n made-up mornings (lb), the same on every visit. A steady loss, a
+  // flat stretch, a small regain, then down again to where the last 30 days start.
+  function demoYear(n) {
+    var turns = [[0, 226], [0.33, 215.6], [0.45, 215], [0.55, 216.8], [0.78, 211.6], [0.86, 211.4], [1, 207.7]], r = 11, out = [];
+    function rnd() { r = (r * 16807) % 2147483647; return r / 2147483647; }
+    for (var i = 0; i < n; i++) {
+      var at = i / n, k = 1;
+      while (turns[k][0] < at) k++;
+      var a = turns[k - 1], b = turns[k], level = a[1] + (b[1] - a[1]) * (at - a[0]) / (b[0] - a[0]);
+      out.push(Math.round((level + (rnd() + rnd() + rnd() - 1.5) * 1.7) * 10) / 10);
+    }
+    return out;
+  }
   function demoDays() {
     if (DEMO) return DEMO;
     if (M) {
       var lb = [207.8, 207.2, 206.6, 208.3, 206.8, 206.1, 207.8, 207.1, 207.0, 207.2, 206.6, 206.2, 205.6, 206.9, 206.1, 205.3, 205.8, 206.6, 205.7, 206.7, 206.2, 205.3, 205.1, 204.3, 206.5, 205.1, 204.8, 205.2, 204.9, 205.6];
+      lb = demoYear(365 - lb.length).concat(lb);         // a year of weigh-ins, so 90D and 1Y have something to show
       var t1 = T.dayNum(today()) - lb.length + 1;
       DEMO = T.compute(lb.map(function (v, i) { return { date: T.dateStr(t1 + i), kg: v * LB }; }), { today: today() });
       return DEMO;
@@ -236,14 +264,15 @@
       '<div class="wt-chart" id="wt-demo-chart"></div><p class="pf-note">' + esc(C.demoCaption) + "</p></section>";
   }
 
+  function rangeWords() { return ui.range === "365" ? "1 year" : ui.range + " days"; }   // the range shown, in words
   // The example's caption, from the numbers on screen (the range shown, the unit picked): the biggest one-day jump
   // between two weigh-ins and how far the trend fell over the same days. Only said when the data shows both.
   function exampleLine() {
     var dd = rangeDays(), jump = 0, u = C.units[unit];
     for (var i = 1; i < dd.length; i++) if (dd[i].weighin != null && dd[i - 1].weighin != null) jump = Math.max(jump, fromKg(dd[i].weighin) - fromKg(dd[i - 1].weighin));
-    var fell = fromKg(dd[0].smoothed) - fromKg(dd[dd.length - 1].smoothed), span = dd.length;
-    if (!(jump >= 0.5 && fell >= 0.2 && span >= 7)) return C.demoCaption;
-    return "The scale jumped " + fmt(jump) + " " + u + " in a day. The trend fell " + fmt(fell) + " " + u + " in " + span + " days.";
+    var fell = fromKg(dd[0].smoothed) - fromKg(dd[dd.length - 1].smoothed);
+    if (!(jump >= 0.5 && fell >= 0.2 && dd.length >= 7)) return C.demoCaption;
+    return "The scale jumped " + fmt(jump) + " " + u + " in a day. The trend fell " + fmt(fell) + " " + u + " in " + rangeWords() + ".";
   }
   // a2. the landing page: what it is, why it helps, the real chart on example data, what it does, sign up
   function landing() {
@@ -254,7 +283,7 @@
     var card = trendCard().replace('<section class="pf-box wt-trend">', '<section class="pf-box wt-trend wt-example" aria-label="' + esc(C.landExample) + '"><p class="wt-extag">' + esc(C.landExample) + "</p>");
     if (M) {                                              // members beta: the preview (mockup 22)
       var line = exampleLine();
-      card = card.replace('<p class="wt-extag">' + esc(C.landExample) + "</p>", '<div class="mb-kline mb-exhead"><h2 class="mb-k">' + esc(C.landExample) + '</h2><span class="mb-small">30 days</span></div>');
+      card = card.replace('<p class="wt-extag">' + esc(C.landExample) + "</p>", '<div class="mb-kline mb-exhead"><h2 class="mb-k">' + esc(C.landExample) + '</h2><span class="mb-small">' + esc(rangeWords()) + "</span></div>");
       return '<header class="wt-head wt-hero"><h1>' + esc(C.title) + '</h1><p class="wt-hook">' + esc(C.landHook) + ".</p></header>" + (inApp() ? whereNote() : "") + card +
         '<p class="wt-hook wt-caption">' + esc(line) + "</p>" +
         '<div class="wt-ctabox"><button type="button" class="btn pf-log wt-cta" data-act="start">Start tracking free</button><p class="wt-ctanote">' + esc(C.landCtaNoteFree) + "</p>" +
@@ -576,10 +605,13 @@
       var days = rangeDays(), m = goalMode(), lastD = res.days[res.days.length - 1];
       var rKg = res.weeklyRate != null ? res.weeklyRate / 7 : lastD.filteredRate;   // kg per day
       var tail = !res.stale && rKg != null && isFinite(rKg) ? { perDay: fromKg(rKg) - fromKg(0) } : null;
-      var compact = !!M && (!!root.querySelector(".wt-member") || LAND);   // members beta: the card of mockups 8 and 22, no scroll growth
+      var compact = !!M && (!!root.querySelector(".wt-member") || LAND);   // members beta: the card of mockups 8 and 22
+      // The chart starts small enough for the first screen (rest) and grows by 30% as the page scrolls. With reduced
+      // motion the members card stays at its starting size.
+      var rest = !compact ? plainRest() : LAND ? 150 : 160, full = Math.round(rest * GROW), calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       // members beta: the trend leads (no minor grid, softer weigh-ins, no dashed tail: the forecast has its own card)
       CH.drawTrend(big, Object.assign({}, base, { days: days, notes: notes, goodBelow: compact ? null : m === "lose" ? true : m === "gain" ? false : null, label: chartLabel(days), fineGrid: true, quiet: compact, softDots: compact, tail: compact ? null : tail,
-        height: compact ? (LAND ? 150 : 160) : EXP_H(), expand: compact ? null : { min: Math.round(EXP_H() * 0.58) }, area: compact ? "under" : null,
+        height: compact && calm ? rest : full, expand: compact && calm ? null : { min: rest, hold: compact, pin: root }, area: compact ? "under" : null,
         unitLabel: C.units[unit], startLabel: compact ? "" : C.startAt(fmtW(fromKg(days[0].smoothed))) }));
     }
     var pj = root.querySelector("#wt-proj");
@@ -1004,7 +1036,7 @@
     // a field marked invalid (the log form, past rows, the goal form) is unmarked as soon as it is changed
     if (e.target.getAttribute && e.target.getAttribute("aria-invalid")) { e.target.removeAttribute("aria-invalid"); e.target.removeAttribute("aria-describedby"); }
   });
-  var lastW = 0;
+  var lastW = window.innerWidth;                           // so the first address-bar resize doesn't redraw the chart mid-scroll
   window.addEventListener("resize", function () { if (Math.abs(window.innerWidth - lastW) > 30 && res) { lastW = window.innerWidth; afterRender(); } });
 
   // ---------- start ----------
