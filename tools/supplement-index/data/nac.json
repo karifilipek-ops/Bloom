@@ -1,0 +1,2495 @@
+{
+ "slug": "nac",
+ "name": "NAC (N-Acetylcysteine)",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Worth asking your doctor about if you have chronic bronchitis or COPD, where it slightly cuts flare-ups. For lifting, hangovers or \"liver detox,\" save your money. It's a real hospital medicine for acetaminophen (Tylenol) overdose, but an overdose needs the emergency room, not a supplement.",
+ "rows": [
+  {
+   "id": "bronchitis",
+   "claim": "Bronchitis",
+   "type": "benefit",
+   "applies_to": "People with chronic bronchitis or COPD",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 12,
+   "studies_min": true,
+   "studies_basis": "The 11 placebo-controlled trials pooled for flare-ups in Cai 2026 (searched to February 2026), plus Zhou 2024, a 968-person trial it missed. It's a floor: Papi 2024 and Cazzola 2015 include some older trials that Cai left out.",
+   "participants": 3577,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_reason": "Most reviews find somewhat fewer flare-ups, and the pooled range stays on the helpful side. It isn't an A because the gain is small, one review found none, and the newest big trial, in people with milder COPD, only found a clear drop in the more serious flare-ups.",
+   "effect_number": "At least one flare-up: RR 0.87 (95% CI 0.79 to 0.96), 11 trials, 2,609 people (Cai 2026). Largest recent trial: 0.65 vs 0.72 flare-ups per person a year, RR 0.90 (0.80 to 1.02); moderate or severe ones 0.34 vs 0.45, RR 0.76 (0.64 to 0.90) (Zhou 2024). Per 1,000 people a year, that is about 650 vs 720 flare-ups.",
+   "real_life": "In a 2-year trial of 968 people with mild to moderate COPD, every 100 people had about 65 flare-ups a year on NAC and 72 on placebo. That gap could be chance. Counting only the moderate and severe ones, it was 34 against 45, which was a clear difference.",
+   "groups": [
+    {
+     "group": "Mild to moderate COPD",
+     "finding": "The largest recent trial (968 people, 2 years) missed its main goal, but moderate and severe flare-ups fell by about a quarter."
+    },
+    {
+     "group": "Chronic bronchitis without clear COPD",
+     "finding": "About 19% fewer flare-ups in one 2024 review."
+    },
+    {
+     "group": "Lung function",
+     "finding": "No clear change in how much air people can blow out."
+    },
+    {
+     "group": "A normal chest cold",
+     "finding": "These trials don't cover it. They're about long-term lung disease."
+    }
+   ],
+   "dose": "600 to 1,200 mg a day in most trials",
+   "duration": "5 months to 3 years in most trials",
+   "plain_english": "This is the best reason to take NAC as a pill. In people with chronic bronchitis or COPD, taking it daily for months slightly cuts the number of flare-ups. It doesn't improve lung function, and it goes alongside your inhalers, not in place of them. None of this is about a normal chest cold.",
+   "sources": [
+    {
+     "pmid": "42473447",
+     "doi": "10.7717/peerj.21448",
+     "title": "The efficacy of N-acetylcysteine in the management of chronic obstructive pulmonary disease: a systematic review and meta-analysis",
+     "first_author": "Cai X",
+     "year": 2026,
+     "journal": "PeerJ",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NAC was associated with a reduced incidence of acute exacerbations in patients with COPD (risk ratio (RR) = 0.87, 95% confidence interval (CI) [0.79-0.96], P = 0.006)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39349461",
+     "doi": "10.1038/s41467-024-51079-1",
+     "title": "Effect of high-dose N-acetylcysteine on exacerbations and lung function in patients with mild-to-moderate COPD: a double-blind, parallel group, multicentre randomised clinical trial",
+     "first_author": "Zhou Y",
+     "year": 2024,
+     "journal": "Nature communications",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "neither significantly reduced the annual rate of total exacerbations nor improved lung function in patients with mild-to-moderate COPD",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38555190",
+     "doi": "10.1016/j.arbres.2024.03.010",
+     "title": "N-acetylcysteine Treatment in Chronic Obstructive Pulmonary Disease (COPD) and Chronic Bronchitis/Pre-COPD: Distinct Meta-analyses",
+     "first_author": "Papi A",
+     "year": 2024,
+     "journal": "Archivos de bronconeumologia",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "NAC treated patients showed a significant reduction of the incidence of exacerbations as compared to placebo both in COPD (IRR=0.76; 95% confidence interval (CI) 0.59-0.99) and CB/pre-COPD (IRR=0.81; 95% CI 0.69-0.95)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31107966",
+     "doi": "10.1002/14651858.CD001287.pub6",
+     "title": "Mucolytic agents versus placebo for chronic bronchitis or chronic obstructive pulmonary disease",
+     "first_author": "Poole P",
+     "year": 2019,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "more recent studies show less benefit of treatment than was reported in earlier studies in this review",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Huang 2023 pooled 9 trials published since 2000 and found no clear benefit on staying free of flare-ups, lung function or quality of life. Cochrane notes that newer trials of mucus-thinning drugs show less benefit than older ones.",
+   "counter_sources": [
+    {
+     "pmid": "36927162",
+     "doi": "10.1177/17534666231158563",
+     "title": "The efficacy of N-acetylcysteine in chronic obstructive pulmonary disease patients: a meta-analysis",
+     "first_author": "Huang C",
+     "year": 2023,
+     "journal": "Therapeutic advances in respiratory disease",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "We hypothesize that chronic obstructive pulmonary disease patients receiving regular oral NAC therapy do not achieve improved clinical outcomes",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "ocd-symptoms",
+   "claim": "OCD Symptoms",
+   "type": "benefit",
+   "applies_to": "People with OCD",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "Hand count of placebo-controlled trials in people diagnosed with OCD. Seven are in the table of Kishi 2022; Askari 2026 is newer. Trials of hair pulling, skin picking and nail biting are listed under groups and not counted.",
+   "counted_trials": [
+    {
+     "pmid": "23131885",
+     "who": "Afshar 2012: adults whose medicine wasn't enough, 12 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26374743",
+     "who": "Sarris 2015: 44 adults, 16 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "26931055",
+     "who": "Paydary 2016: adults starting fluvoxamine, 10 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28617566",
+     "who": "Costa 2017: 40 adults whose medicine wasn't enough, 16 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "28659986",
+     "who": "Ghanizadeh 2017: 34 children and teens, 10 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31800306",
+     "who": "Li 2020: 11 children, stopped early",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35304155",
+     "who": "Sarris 2022: 98 adults, 20 weeks, the largest",
+     "result": "none"
+    },
+    {
+     "pmid": "42260157",
+     "who": "Askari 2026: 35 adults on sertraline, 12 weeks",
+     "result": "benefit"
+    }
+   ],
+   "participants": 356,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "Five small trials favored NAC and three didn't, including the largest and longest one. When the largest trial finds nothing, the smaller wins are less convincing.",
+   "effect_number": "Y-BOCS (0 to 40 scale), largest trial: 0.53 points in favor of placebo at 20 weeks (95% CI 2.18 in favor of NAC to 3.23 in favor of placebo) (Sarris 2022). Pooled in adults: helpful at 5 to 8 weeks (p = 0.05), no clear difference beyond 12 weeks (6 trials, 195 people; Eghdami 2024).",
+   "real_life": "In the largest trial, 98 adults took NAC or a placebo on top of their usual treatment for 20 weeks. Their scores ended up about half a point apart on a 40-point scale, which is no real difference.",
+   "groups": [
+    {
+     "group": "Hair pulling, adults",
+     "finding": "1 trial of 50 people: 56% were much better on NAC and 16% on placebo."
+    },
+    {
+     "group": "Hair pulling, children",
+     "finding": "1 trial of 39: no benefit. 25% improved on NAC and 21% on placebo."
+    },
+    {
+     "group": "Skin picking, adults",
+     "finding": "1 trial of 66: 47% of those who finished were much better on NAC and 19% on placebo."
+    },
+    {
+     "group": "Nail biting, children and teens",
+     "finding": "1 trial of 42: a gain after one month was gone by two."
+    }
+   ],
+   "dose": "2,000 to 3,000 mg a day, added to usual treatment",
+   "duration": "10 to 20 weeks",
+   "plain_english": "NAC has only been tested as an extra on top of normal OCD treatment, and the results are split. The biggest trial found nothing. For hair pulling there are just two trials: one in adults looked good and one in children showed no benefit. Talk to whoever treats you before adding it, and don't stop or swap your therapy or medicine.",
+   "sources": [
+    {
+     "pmid": "35304155",
+     "doi": "10.1016/j.pnpbp.2022.110550",
+     "title": "N-acetyl cysteine (NAC) augmentation in the treatment of obsessive-compulsive disorder: A phase III, 20-week, double-blind, randomized, placebo-controlled trial",
+     "first_author": "Sarris J",
+     "year": 2022,
+     "journal": "Progress in neuro-psychopharmacology & biological psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We found no evidence supporting the efficacy of the adjunctive use of NAC in OCD",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39376972",
+     "doi": "10.3389/fpsyt.2024.1421150",
+     "title": "The safety and efficacy of N-acetylcysteine as an augmentation in the treatment of obsessive-compulsive disorder in adults: a systematic review and meta-analysis of randomized clinical trials",
+     "first_author": "Eghdami S",
+     "year": 2024,
+     "journal": "Frontiers in psychiatry",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "no significant difference was observed for durations shorter than five weeks or longer than 12 weeks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35764619",
+     "doi": "10.1038/s41398-022-02026-5",
+     "title": "Mitochondrial modulators for obsessive-compulsive and related disorders: a systematic review and meta-analysis",
+     "first_author": "Kishi T",
+     "year": 2022,
+     "journal": "Translational psychiatry",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Neither pooled nor individual MMs outperformed placebo in improving response to treatment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19581567",
+     "doi": "10.1001/archgenpsychiatry.2009.60",
+     "title": "N-acetylcysteine, a glutamate modulator, in the treatment of trichotillomania: a double-blind, placebo-controlled study",
+     "first_author": "Grant JE",
+     "year": 2009,
+     "journal": "Archives of general psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fifty-six percent of patients \"much or very much improved\" with N-acetylcysteine use compared with 16% taking placebo (P = .003)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23452680",
+     "doi": "10.1016/j.jaac.2012.12.020",
+     "title": "N-Acetylcysteine in the treatment of pediatric trichotillomania: a randomized, double-blind, placebo-controlled add-on trial",
+     "first_author": "Bloch MH",
+     "year": 2013,
+     "journal": "Journal of the American Academy of Child and Adolescent Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We observed no benefit of NAC for the treatment of children with trichotillomania",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27007062",
+     "doi": "10.1001/jamapsychiatry.2016.0060",
+     "title": "N-Acetylcysteine in the Treatment of Excoriation Disorder: A Randomized Clinical Trial",
+     "first_author": "Grant JE",
+     "year": 2016,
+     "journal": "JAMA psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "15 of the 32 participants (47%) receiving N-acetylcysteine were much or very much improved compared with 4 of the 21 participants (19%) receiving placebo (P = .03)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23651231",
+     "doi": "10.2174/1871523011312030003",
+     "title": "N-acetylcysteine versus placebo for treating nail biting, a double blind randomized placebo controlled clinical trial",
+     "first_author": "Ghanizadeh A",
+     "year": 2013,
+     "journal": "Anti-inflammatory & anti-allergy agents in medicinal chemistry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no difference after two months was observed",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Kishi 2022 pooled 10 NAC trials in OCD and related conditions and did find better symptom scores overall, though people were no more likely to respond to treatment. Askari 2026 also favored NAC, but its reported response rates (100% against 92.6%) don't fit its group sizes.",
+   "counter_sources": [
+    {
+     "pmid": "35764619",
+     "doi": "10.1038/s41398-022-02026-5",
+     "title": "Mitochondrial modulators for obsessive-compulsive and related disorders: a systematic review and meta-analysis",
+     "first_author": "Kishi T",
+     "year": 2022,
+     "journal": "Translational psychiatry",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "overall symptoms were better improved by N-acetylcysteine (p < 0.01) and lithium (p = 0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42260157",
+     "doi": "10.1038/s43856-026-01711-6",
+     "title": "Clinical symptoms and cognitive functioning following adjunctive N-acetylcysteine in obsessive-compulsive disorder: a double-blind, placebo-controlled trial",
+     "first_author": "Askari S",
+     "year": 2026,
+     "journal": "Communications medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Adjunctive NAC may enhance early clinical response in OCD, particularly for obsessions, when added to high-dose SSRI (Sertraline) treatment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23131885",
+     "doi": "10.1097/JCP.0b013e318272677d",
+     "title": "N-acetylcysteine add-on treatment in refractory obsessive-compulsive disorder: a randomized, double-blind, placebo-controlled trial",
+     "first_author": "Afshar H",
+     "year": 2012,
+     "journal": "Journal of clinical psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "52.6% were full responders at the end of the study, which was significantly higher than 15% of the patients in the placebo group (P = 0.013)",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "cravings",
+   "claim": "Cravings",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 11,
+   "studies_min": true,
+   "studies_basis": "The 11 trials that measured craving in Cuocina 2024. It's a floor: we also found four placebo-controlled craving trials it doesn't include. Harlivasari 2024 (smoking) found less craving; Schulte 2017 (smoking), Engeli 2024 (cocaine) and Back 2025 (alcohol and PTSD, 182 people) found no difference.",
+   "participants": 446,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_reason": "Two reviews from the same year disagree: one found less craving and the other found no clear benefit. Most trials were small and short, and the larger ones that also tracked drug or alcohol use mostly found no benefit.",
+   "effect_number": "SMD -0.61 (95% CI -1.17 to -0.06), 11 trials, 446 people, low certainty (Cuocina 2024). Against that: SMD 0.189 in favor of NAC (-0.015 to 0.393), not clear, 9 trials (Winterlind 2024).",
+   "real_life": "In 302 adults trying to quit cannabis, about 22% of drug tests came back clean with NAC and about 22% with placebo. Both groups were also getting a behavior program.",
+   "groups": [
+    {
+     "group": "Methamphetamine",
+     "finding": "The best trial (153 people, 12 weeks) found no change in craving or use."
+    },
+    {
+     "group": "Cannabis",
+     "finding": "No benefit on quitting in 302 adults or in 192 young people."
+    },
+    {
+     "group": "Alcohol",
+     "finding": "No benefit in 182 adults who also had PTSD, or in the main result of a trial of 126 young people."
+    },
+    {
+     "group": "Smoking",
+     "finding": "Small trials disagree about craving."
+    },
+    {
+     "group": "Food cravings",
+     "finding": "These trials are about drugs, alcohol and nicotine, not food."
+    }
+   ],
+   "dose": "Mostly 2,400 mg a day",
+   "duration": "A few days to 12 weeks",
+   "plain_english": "NAC gets talked up for cutting cravings for drugs, alcohol and nicotine. Small early trials looked hopeful, but most of the bigger ones found no benefit over a placebo. It isn't a treatment for addiction, and it shouldn't delay or replace one. If you're struggling, a doctor can offer treatments with better proof behind them.",
+   "sources": [
+    {
+     "pmid": "39309000",
+     "doi": "10.3389/fphar.2024.1462612",
+     "title": "Effect of N-acetylcysteine on craving in substance use disorders (SUD): a meta-analysis of randomized controlled trials",
+     "first_author": "Cuocina M",
+     "year": 2024,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NAC seem to reduce craving rating in SUD patients, but evidence is weak",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39556483",
+     "doi": "10.1111/adb.70001",
+     "title": "N-acetylcysteine as a treatment for substance use cravings: A meta-analysis",
+     "first_author": "Winterlind EL",
+     "year": 2024,
+     "journal": "Addiction biology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NAC did not significantly outperform placebo in reducing symptoms of craving in the meta-analysis (SMD = 0.189, 95% CI = -0.015-0.393)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34308314",
+     "doi": "10.1016/j.eclinm.2021.101005",
+     "title": "N-acetylcysteine (NAC) for methamphetamine dependence: A randomised controlled trial",
+     "first_author": "McKetin R",
+     "year": 2021,
+     "journal": "EClinicalMedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC did not significantly reduce craving, severity of dependence, withdrawal, suicidality, depression, hostility or psychotic symptoms relative to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28623823",
+     "doi": "10.1016/j.drugalcdep.2017.04.020",
+     "title": "A randomized placebo-controlled trial of N-acetylcysteine for cannabis use disorder in adults",
+     "first_author": "Gray KM",
+     "year": 2017,
+     "journal": "Drug and alcohol dependence",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "22.3% of urine cannabinoid tests in the NAC group were negative, compared with 22.4% in the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39910268",
+     "doi": "10.1038/s41386-025-02061-y",
+     "title": "N-acetylcysteine for youth cannabis use disorder: randomized controlled trial main findings",
+     "first_author": "Gray KM",
+     "year": 2025,
+     "journal": "Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "N-acetylcysteine is not efficacious for youth cannabis use disorder when not paired with contingency management",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40875537",
+     "doi": "10.4088/JCP.25m15803",
+     "title": "N-Acetylcysteine for the Treatment of Co-Occurring Posttraumatic Stress Disorder and Alcohol Use Disorder: A Double-Blind, Randomized Controlled Trial",
+     "first_author": "Back SE",
+     "year": 2025,
+     "journal": "The Journal of clinical psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "it was not more effective than placebo in improving symptoms of PTSD or AUD when added to individual CBT for AUD",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41016625",
+     "doi": "10.1016/j.jaac.2025.09.025",
+     "title": "A Randomized Controlled Trial of N-acetylcysteine for Adolescent and Young Adult Alcohol Use Disorder",
+     "first_author": "Squeglia LM",
+     "year": 2026,
+     "journal": "Journal of the American Academy of Child and Adolescent Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "N-acetylcysteine did not show superiority over placebo in the primary study analyses",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Harlivasari 2024 found lower craving scores in smokers taking 2,400 mg twice a day.",
+   "counter_sources": [
+    {
+     "pmid": "38500894",
+     "doi": "10.7759/cureus.54322",
+     "title": "The Role of Twice-Daily N-acetylcysteine (NAC) 2400 mg in Smoking Cessation: A Randomized, Placebo-Controlled Trial in Indonesia",
+     "first_author": "Harlivasari AD",
+     "year": 2024,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the craving score (6 (2-29) vs 12 (6-31); p=0.04) in the NAC group was significantly lower",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28922968",
+     "doi": "10.1177/0269881117730660",
+     "title": "The effect of N-acetylcysteine on brain glutamate and gamma-aminobutyric acid concentrations and on smoking cessation: A randomized, double-blind, placebo-controlled trial",
+     "first_author": "Schulte M",
+     "year": 2017,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no treatment effects on dorsal anterior cingulate cortex neurotransmitter concentrations, smoking cessation, craving, or withdrawal symptoms",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40083914",
+     "doi": "10.3389/fpsyt.2024.1489194",
+     "title": "N-acetylcysteine reduces prefrontal reactivity to cocaine cues in individuals with cocaine use disorder",
+     "first_author": "Engeli EJE",
+     "year": 2024,
+     "journal": "Frontiers in psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "N-acetylcysteine showed no impact on subjectively rated cocaine craving",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": "People with depression",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "Peng 2024, which pooled 12 placebo-controlled trials of NAC in people with depression, including bipolar depression. Kishi 2020 pooled 7 trials.",
+   "participants": 904,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "The newest review finds a small benefit, but an earlier careful one found none, and some of the larger single trials missed their main goal.",
+   "effect_number": "SMD -0.24 (95% CI -0.44 to -0.05), 12 trials, 904 people (Peng 2024). Kishi 2020: SMD -0.12 (-0.38 to 0.14), no clear difference, 7 trials.",
+   "real_life": "Single trials are all over the place. One from 2008 in bipolar disorder found scores about 8 points better than placebo on a 60-point scale. A 2019 trial of 80 people found a gap of half a point.",
+   "groups": [
+    {
+     "group": "Bipolar depression",
+     "finding": "Six trials pooled in 2021 favored NAC overall, even though two of the larger ones found no difference from placebo."
+    },
+    {
+     "group": "Major depression",
+     "finding": "The main trial saw no clear difference at 12 weeks, its main test point."
+    }
+   ],
+   "dose": "1,000 to 3,000 mg a day, added to usual treatment",
+   "duration": "8 to 24 weeks",
+   "plain_english": "Added to normal treatment, NAC may help depression a little, but the evidence is shaky. It hasn't been shown to work as a replacement for antidepressants, mood stabilizers or therapy, so don't use it as one. If you're depressed, start with a doctor or therapist, and tell them if you want to add NAC.",
+   "sources": [
+    {
+     "pmid": "39504621",
+     "doi": "10.1016/j.genhosppsych.2024.10.018",
+     "title": "Efficacy of N-acetylcysteine for patients with depression: An updated systematic review and meta-analysis",
+     "first_author": "Peng TR",
+     "year": 2024,
+     "journal": "General hospital psychiatry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "A significant difference was noted between NAC and placebo in terms of the change in mean depression score from baseline to treatment conclusion (standardized mean difference = -0.24; 95 % confidence interval (CI) = -0.44 to -0.05",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32767039",
+     "doi": "10.1007/s00213-020-05629-2",
+     "title": "N-acetylcysteine as an adjunctive treatment for bipolar depression and major depressive disorder: a systematic review and meta-analysis of double-blind, randomized placebo-controlled trials",
+     "first_author": "Kishi T",
+     "year": 2020,
+     "journal": "Psychopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "N-acetylcysteine did not improve depressive symptoms compared with placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18534556",
+     "doi": "10.1016/j.biopsych.2008.04.022",
+     "title": "N-acetyl cysteine for depressive symptoms in bipolar disorder--a double-blind randomized placebo-controlled trial",
+     "first_author": "Berk M",
+     "year": 2008,
+     "journal": "Biological psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC treatment caused a significant improvement on the MADRS (least squares mean difference [95% confidence interval]: -8.05 [-13.16, -2.95], p = .002)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30699846",
+     "doi": "10.1016/j.jad.2018.10.083",
+     "title": "The efficacy of adjunctive N-acetylcysteine in acute bipolar depression: A randomized placebo-controlled study",
+     "first_author": "Ellegaard PK",
+     "year": 2019,
+     "journal": "Journal of affective disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the between-group difference (NAC vs. placebo) was 0.5, which was statistically non-significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33354859",
+     "doi": "10.1111/bdi.13039",
+     "title": "N-acetylcysteine as an adjunctive treatment for bipolar depression: A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Nery FG",
+     "year": 2021,
+     "journal": "Bipolar disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Treatment augmentation with NAC showed a moderate effect size favoring NAC over placebo (d = 0.45, 95% C.I.: 0.06-0.84)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25004186",
+     "doi": "10.4088/JCP.13m08454",
+     "title": "The efficacy of adjunctive N-acetylcysteine in major depressive disorder: a double-blind, randomized, placebo-controlled trial",
+     "first_author": "Berk M",
+     "year": 2014,
+     "journal": "The Journal of clinical psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the study provides only limited support for the role of NAC as a novel adjunctive therapy for MDD",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Berk 2019 tested 2,000 mg a day in 181 people with bipolar depression and found no difference from placebo at 16 weeks, with more stomach trouble on NAC.",
+   "counter_sources": [
+    {
+     "pmid": "30678686",
+     "doi": "10.1186/s12916-019-1257-1",
+     "title": "A randomised controlled trial of a mitochondrial therapeutic target for bipolar depression: mitochondrial agents, N-acetylcysteine, and placebo",
+     "first_author": "Berk M",
+     "year": 2019,
+     "journal": "BMC medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No between-group differences were found for the rate of change between baseline and 16 weeks on any of the clinical and functioning variables",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "pcos-symptoms",
+   "claim": "PCOS Symptoms",
+   "type": "benefit",
+   "applies_to": "Women with PCOS",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_min": true,
+   "studies_basis": "Hand count of trials that compared NAC with placebo or no NAC and that still stand. It's a floor. Left out: three PCOS trials that journals have retracted (Nasr 2010, Maged 2015, El Sharkwy 2019), one with a 2021 editor's note (Badawy 2007), and trials that only compared NAC with metformin.",
+   "counted_trials": [
+    {
+     "pmid": "15705376",
+     "who": "Rizk 2005: 150 women who hadn't responded to clomiphene (ovulation)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22540635",
+     "who": "Salehpour 2012: 180 women on clomiphene (ovulation, pregnancy)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30050888",
+     "who": "Mostajeran 2018: 130 women on letrozole (ovulation, pregnancy)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25482371",
+     "who": "Cheraghi 2016: 60 women in four groups having fertility treatment (hormones, egg quality)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39415242",
+     "who": "Fang 2024: 230 women on fertility medicine, no placebo pill (pregnancy)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 750,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_reason": "Single trials look good, but the reviews don't agree with them: hormones didn't clearly change against placebo. Several trials behind the good headlines have been retracted, and in two head-to-head trials metformin did far better.",
+   "effect_number": "Against placebo: testosterone SMD 0.43 (95% CI -0.20 to 1.07), and no clear change in FSH, LH or estradiol (Viña 2025, 22 studies). Pregnancy OR 1.55 (0.98 to 2.47), ovulation OR 1.77 (0.76 to 4.14) (Devi 2020). The 2025 review includes trials that have been retracted.",
+   "real_life": "In 192 women who hadn't ovulated on clomiphene alone, adding metformin got 69% to ovulate. Adding NAC got 20% there.",
+   "groups": [
+    {
+     "group": "Added to fertility medicine, against placebo",
+     "finding": "Three placebo trials found more ovulation, and all three found more pregnancies too."
+    },
+    {
+     "group": "Against metformin",
+     "finding": "Worse in two trials: 20% against 69% ovulated in one, and 7% against 52% in the other."
+    },
+    {
+     "group": "Periods, acne and extra hair",
+     "finding": "A 2015 review found no clear change."
+    }
+   ],
+   "dose": "1,200 to 1,800 mg a day",
+   "duration": "5 days a cycle, or up to about 6 weeks or three treatment cycles",
+   "plain_english": "NAC might help a bit when it's added to ovulation medicine, but don't pick it over standard treatment. Metformin clearly beat it in two head-to-head trials of women who hadn't responded to clomiphene. The research also has a trust problem, because several of the trials have been retracted. If you want to get pregnant, see a fertility doctor first.",
+   "sources": [
+    {
+     "pmid": "39861414",
+     "doi": "10.3390/nu17020284",
+     "title": "Efficacy of N-Acetylcysteine in Polycystic Ovary Syndrome: Systematic Review and Meta-Analysis",
+     "first_author": "Viña I",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NAC should not be considered a first-line treatment for PCOS",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20939675",
+     "doi": "10.1089/jwh.2009.1920",
+     "title": "N-acetyl cysteine plus clomiphene citrate versus metformin and clomiphene citrate in treatment of clomiphene-resistant polycystic ovary syndrome: a randomized controlled trial",
+     "first_author": "Abu Hashim H",
+     "year": 2010,
+     "journal": "Journal of women's health (2002)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "women in group B had significantly higher ovulation and pregnancy rates compared with women in group A (69.1% vs. 20.0%, p = 0.002, and 22.7% vs. 5.3%, p = 0.020, respectively)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17335818",
+     "doi": "10.1016/j.fertnstert.2006.11.173",
+     "title": "N-acetyl cysteine vs. metformin in treatment of clomiphene citrate-resistant polycystic ovary syndrome: a prospective randomized controlled study",
+     "first_author": "Elnashar A",
+     "year": 2007,
+     "journal": "Fertility and sterility",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the rate of ovulation was 51.6% (16/31), vs. 6.7% (2/30) in the N-acetyl cysteine group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15705376",
+     "doi": "10.1016/j.fertnstert.2004.07.960",
+     "title": "N-acetyl-cysteine is a novel adjuvant to clomiphene citrate in clomiphene citrate-resistant patients with polycystic ovary syndrome",
+     "first_author": "Rizk AY",
+     "year": 2005,
+     "journal": "Fertility and sterility",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Combination of CC and NAC significantly increased both ovulation rate and PR in women with CC-resistant PCOS (49.3% vs. 1.3% and 21.3% vs. 0%, respectively)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30050888",
+     "doi": "10.4103/abr.abr_157_17",
+     "title": "N-Acetylcysteine as an Adjuvant to Letrozole for Induction of Ovulation in Infertile Patients with Polycystic Ovary Syndrome",
+     "first_author": "Mostajeran F",
+     "year": 2018,
+     "journal": "Advanced biomedical research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The ovulation and pregnancy rates were also significantly higher in the letrozole + NAC group (P = 0.045)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34592079",
+     "doi": "10.1515/jbcpp-2020-0107",
+     "title": "N-acetyl-cysteine as adjuvant therapy in female infertility: a systematic review and meta-analysis",
+     "first_author": "Devi N",
+     "year": 2020,
+     "journal": "Journal of basic and clinical physiology and pharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "NAC was found less efficacious and safe than metformin in all outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25653680",
+     "doi": "10.1155/2015/817849",
+     "title": "N-acetylcysteine for polycystic ovary syndrome: a systematic review and meta-analysis of randomized controlled clinical trials",
+     "first_author": "Thakker D",
+     "year": 2015,
+     "journal": "Obstetrics and gynecology international",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference in rates of the miscarriage, menstrual regulation, acne, hirsutism, and adverse events",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37422702",
+     "doi": "10.1002/ijgo.14995",
+     "title": "Retraction",
+     "first_author": " ",
+     "year": 2023,
+     "journal": "International journal of gynaecology and obstetrics: the official organ of the International Federation of Gynaecology and Obstetrics",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the journal is issuing this retraction due to continued concerns regarding the integrity of the data",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41206153",
+     "doi": "10.1016/j.rbmo.2025.105286",
+     "title": "Retraction notice to .ÇÿEffect of N-acetyl-cysteine after ovarian drilling in clomiphene citrate-resistant PCOS women: a pilot study.ÇÖ",
+     "first_author": "Nasr A",
+     "year": 2025,
+     "journal": "Reproductive biomedicine online",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Effect of N-acetyl-cysteine after ovarian drilling in clomiphene citrate-resistant PCOS women: a pilot study",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41391099",
+     "doi": "10.1080/09513590.2025.2600208",
+     "title": "Statement of Retraction: The adjuvant effect of metformin and N-acetylcysteine to clomiphene citrate in induction of ovulation in patients with Polycystic Ovary Syndrome",
+     "first_author": " ",
+     "year": 2025,
+     "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Statement of Retraction: The adjuvant effect of metformin and N-acetylcysteine to clomiphene citrate in induction of ovulation in patients with Polycystic Ovary Syndrome",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two small trials found NAC did about as well as metformin on extra hair and irregular periods, or better on blood sugar and cholesterol. So metformin's lead is clearest for ovulation.",
+   "counter_sources": [
+    {
+     "pmid": "26654154",
+     "doi": "10.3109/09513590.2015.1115974",
+     "title": "A comparison between the effects of metformin and N-acetyl cysteine (NAC) on some metabolic and endocrine characteristics of women with polycystic ovary syndrome",
+     "first_author": "Javanmanesh F",
+     "year": 2016,
+     "journal": "Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC can improve lipid profile and fasting blood sugar (FBS) and fasting blood insulin better than metformin",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21831508",
+     "doi": "10.1016/j.ejogrb.2011.07.005",
+     "title": "Clinical, endocrine and metabolic effects of metformin vs N-acetyl-cysteine in women with polycystic ovary syndrome",
+     "first_author": "Oner G",
+     "year": 2011,
+     "journal": "European journal of obstetrics, gynecology, and reproductive biology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Metformin and NAC appear to have comparable effects on hyperandrogenism, hyperinsulinaemia and menstrual irregularity in women with PCOS",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "sperm-quality",
+   "claim": "Sperm Quality",
+   "type": "benefit",
+   "applies_to": "Men with fertility problems",
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 2,
+   "studies_min": true,
+   "studies_basis": "Hand count of randomized trials we'd rely on. Left out: Safarinejad 2009, the largest at 468 men, which has carried a formal Expression of Concern from its journal since 2023, and Jannatifar 2019, which had no comparison group. A 2021 pooled review used both.",
+   "counted_trials": [
+    {
+     "pmid": "19428083",
+     "who": "Ciftci 2009: 120 men, 3 months (movement and volume better; count and shape no different)",
+     "result": "split"
+    },
+    {
+     "pmid": "27123209",
+     "who": "Barekat 2016: 35 men after varicocele surgery, no placebo pill (sperm DNA better; count, movement and shape no different)",
+     "result": "split"
+    }
+   ],
+   "participants": 155,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "Only two trials hold up, and both are split: a few sperm measures improved and others didn't. Some reviews report bigger gains, but one we checked used a trial under a formal warning and one with no comparison group.",
+   "effect_number": "Syarif 2025 (5 studies): concentration +4.43 million/mL (95% CI 1.50 to 7.36), total motility +9.69 percentage points (6.61 to 12.77). We don't rely on this number, because the abstract doesn't name its 5 studies and few NAC trials here are clean.",
+   "real_life": "In a 120-man trial, sperm moved better after 3 months on NAC, but there were no more of them than with placebo. We found no solid proof that it leads to more pregnancies.",
+   "groups": [
+    {
+     "group": "Compared with other supplements",
+     "finding": "In a 2022 review of 18 trials, CoQ10 did best for sperm count and carnitine for movement."
+    }
+   ],
+   "dose": "600 mg a day",
+   "duration": "3 months",
+   "plain_english": "NAC might help sperm move better, but the proof is thin. The largest trial has a formal warning on it from the journal that published it, so we left it out. If you and your partner are having trouble conceiving, get tested first, because a pill won't fix many of the causes.",
+   "sources": [
+    {
+     "pmid": "19428083",
+     "doi": "10.1016/j.urology.2009.02.034",
+     "title": "Effects of N-acetylcysteine on semen parameters and oxidative/antioxidant status",
+     "first_author": "Ciftci H",
+     "year": 2009,
+     "journal": "Urology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences were found in the number or morphology of the sperm between the 2 groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27123209",
+     "doi": "10.22074/ijfs.2016.4777",
+     "title": "A Preliminary Study: N-acetyl-L-cysteine Improves Semen Quality following Varicocelectomy",
+     "first_author": "Barekat F",
+     "year": 2016,
+     "journal": "International journal of fertility & sterility",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Only percentage of protamine deficiency and DNA fragmentation significantly differed between the NAC and control groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36626340",
+     "doi": "10.1097/JU.0000000000003113",
+     "title": "Expression of Concern: Efficacy of Selenium and/or N-Acetyl-Cysteine for Improving Semen Parameters in Infertile Men: A Double-Blind, Placebo Controlled, Randomized Study",
+     "first_author": "Safarinejad MR",
+     "year": 2023,
+     "journal": "The Journal of urology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Expression of Concern: Efficacy of Selenium and/or N-Acetyl-Cysteine for Improving Semen Parameters in Infertile Men",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38686842",
+     "doi": "10.1177/15579883241249109",
+     "title": "Comments on \"A Meta-Analysis of the Efficacy of L-Carnitine/L-Acetyl-Carnitine or N-Acetyl-Cysteine in Men with Idiopathic Asthenozoospermia\"",
+     "first_author": "Hamsho M",
+     "year": 2024,
+     "journal": "American journal of men's health",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "included pretreatment status values as a control group in the meta-analysis study",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33906513",
+     "doi": "10.1177/15579883211011371",
+     "title": "A Meta-Analysis of the Efficacy of L-Carnitine/L-Acetyl-Carnitine or N-Acetyl-Cysteine in Men With Idiopathic Asthenozoospermia",
+     "first_author": "Wei G",
+     "year": 2021,
+     "journal": "American journal of men's health",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "were used to show the efficacy of LC/LAC and NAC in men with idiopathic asthenozoospermia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34694345",
+     "doi": "10.1093/advances/nmab127",
+     "title": "Effect of Antioxidants on Sperm Quality Parameters in Subfertile Men: A Systematic Review and Network Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Su L",
+     "year": 2022,
+     "journal": "Advances in nutrition (Bethesda, Md.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "for subfertile men, CoQ10 and carnitine interventions showed better effectiveness in increasing sperm concentration and sperm motility, respectively",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two 2025 reviews conclude that NAC improves sperm count, movement and shape.",
+   "counter_sources": [
+    {
+     "pmid": "40126496",
+     "doi": "10.4081/aiua.2025.13750",
+     "title": "Unlocking the potential of antioxidant supplementation with n-acetylcysteine to improve seminal parameters and analysis of its safety: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Syarif S",
+     "year": 2025,
+     "journal": "Archivio italiano di urologia, andrologia : organo ufficiale [di] Societa italiana di ecografia urologica e nefrologica",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "We found NAC supplementation significantly improves seminal parameters and has a favorable safety profile",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "liver-enzymes",
+   "claim": "Liver Enzymes",
+   "type": "benefit",
+   "applies_to": "People with fatty liver",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Hand count of trials of NAC by mouth in fatty liver disease that measured ALT or AST against a comparison group. Trials of products that mix NAC with other nutrients are left out, and so are trials in other liver problems (see groups).",
+   "counted_trials": [
+    {
+     "pmid": "41431629",
+     "who": "MASLD trial 2025: 69 adults, placebo-controlled, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "42587287",
+     "who": "Ramadan 2026: 60 adults, no placebo pill, 3 months",
+     "result": "none"
+    },
+    {
+     "pmid": "31460584",
+     "who": "Oliveira 2019: 53 adults, NAC added to metformin or another drug, 48 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "38973318",
+     "who": "2024 pilot: 13 children, placebo-controlled, 16 weeks",
+     "result": "benefit"
+    }
+   ],
+   "participants": 195,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "Three of four trials found no difference in liver blood tests, including the largest placebo trial. The one that did had only 13 children.",
+   "effect_number": "No clear difference from placebo for ALT (p = 0.28) or AST (p = 0.21) after 1,800 mg a day for 8 weeks in 69 adults. In Ramadan 2026, median ALT after 3 months was 23 U/L on NAC and 21 without it.",
+   "real_life": "In one 3-month trial, ALT, a common liver blood test, was 22 at the start and 23 at the end with NAC. Without NAC it went from 22.5 to 21.",
+   "groups": [
+    {
+     "group": "Healthy, trained adults",
+     "finding": "No change in liver blood tests after a week of 1,200 mg a day, in 77 people."
+    },
+    {
+     "group": "People on tuberculosis medicine",
+     "finding": "This is where it looks useful: in one trial of 60, 12 people had liver injury without NAC and none had it with NAC. That's for the treating doctor to decide."
+    },
+    {
+     "group": "Acute viral hepatitis",
+     "finding": "No faster recovery in 41 patients."
+    },
+    {
+     "group": "Cirrhosis",
+     "finding": "Liver blood tests improved in one trial of 60."
+    }
+   ],
+   "dose": "1,200 to 2,400 mg a day in adults",
+   "duration": "8 to 48 weeks",
+   "plain_english": "Hospitals use NAC to save livers after an acetaminophen (Tylenol) overdose, but that doesn't make it a daily liver tonic. In people with fatty liver, most trials found no change in liver blood tests. In healthy, trained adults it didn't change them either. If you have fatty liver, guidelines put losing some weight through food and exercise first.",
+   "sources": [
+    {
+     "pmid": "41431629",
+     "doi": "10.34172/ahj.1667",
+     "title": "Efficacy of N-Acetylcysteine on Liver Function and Metabolic Profiles in Patients with Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD): A Double-Blind, Randomized Controlled Trial",
+     "first_author": "Sinaeinejad M",
+     "year": 2025,
+     "journal": "Addiction & health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC administration in patients with MASLD does not significantly impact hepatic steatosis, liver enzymes, or lipid profiles",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42587287",
+     "doi": "10.1186/s12876-026-05157-x",
+     "title": "Effect of high dose N-acetyl cysteine supplementation on markers of oxidative stress and insulin resistance in non-diabetic patients with metabolic dysfunction associated steatotic liver disease: a randomized controlled trial",
+     "first_author": "Ramadan AM",
+     "year": 2026,
+     "journal": "BMC gastroenterology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Current clinical guidelines for MASLD management prioritize a 7-10% reduction in body weight achieved through dietary and exercise interventions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31460584",
+     "doi": "10.1590/S0004-2803.201900000-36",
+     "title": "N-ACETYLCYSTEINE AND/OR URSODEOXYCHOLIC ACID ASSOCIATED WITH METFORMIN IN NON-ALCOHOLIC STEATOHEPATITIS: AN OPEN-LABEL MULTICENTER RANDOMIZED CONTROLLED TRIAL",
+     "first_author": "Oliveira CP",
+     "year": 2019,
+     "journal": "Arquivos de gastroenterologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences in biochemical and histologic parameters were found between these the three groups after 48 weeks of treatment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42506456",
+     "doi": "10.3390/metabo16070505",
+     "title": "The Effects of Short-Term N-Acetylcysteine Supplementation on Biochemical Parameters in Endurance-Trained Adults: A Randomized Clinical Trial",
+     "first_author": "Sadowski M",
+     "year": 2026,
+     "journal": "Metabolites",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We did not observe any significant changes in rGSH, lipid profile, or liver enzyme activities",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 13-child pilot found lower liver enzymes and less liver fat. NAC also protected the liver in trials of people on tuberculosis medicine.",
+   "counter_sources": [
+    {
+     "pmid": "38973318",
+     "doi": "10.1002/jpn3.12312",
+     "title": "Effect of N-acetyl cysteine in children with metabolic dysfunction-associated steatotic liver disease-A pilot study",
+     "first_author": "Babu Balagopal P",
+     "year": 2024,
+     "journal": "Journal of pediatric gastroenterology and nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "reduced liver enzymes, LFF and LS",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20461008",
+     "doi": "10.1097/MEG.0b013e32833aa11b",
+     "title": "Protective effect of N-acetylcysteine on antituberculosis drug-induced hepatotoxicity",
+     "first_author": "Baniasadi S",
+     "year": 2010,
+     "journal": "European journal of gastroenterology & hepatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC protects against anti-TB drug-induced hepatotoxicity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14669316",
+     "doi": "10.3748/wjg.v9.i12.2698",
+     "title": "N-acetyl cysteine therapy in acute viral hepatitis",
+     "first_author": "Gunduz H",
+     "year": 2003,
+     "journal": "World journal of gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "we could not suggest NAC for the treatment of icteric AVH cases",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38313355",
+     "doi": "10.22037/ghfbb.v16i4.2443",
+     "title": "The effects of N-acetylcysteine on hepatic, hematologic, and renal parameters in cirrhotic patients: a randomized controlled trial",
+     "first_author": "Hatami B",
+     "year": 2023,
+     "journal": "Gastroenterology and hepatology from bed to bench",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC significantly improved hepatic profiles by decreasing ALT, AST, and ALP in the liver enzymes between the intervention and control groups",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 12,
+   "studies_basis": "Hand count of placebo-controlled trials of NAC by mouth in healthy or trained people that tested a time trial, a run or ride to exhaustion, or VO2max. Trials that gave NAC by vein aren't counted. The pooled number comes from Rhodes and Braakhuis 2017, which had 7 studies.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Sadowski 2026: 77 trained adults, 60-minute time trial, the largest",
+     "result": "none"
+    },
+    {
+     "pmid": "36759944",
+     "who": "Tan 2022: 16 active men, ride to exhaustion",
+     "result": "none"
+    },
+    {
+     "pmid": "35674828",
+     "who": "Quinn 2022: 20 trained women, 1 km time trial",
+     "result": "none"
+    },
+    {
+     "pmid": "31030296",
+     "who": "Christensen 2019: 11 trained cyclists, two 4-minute tests",
+     "result": "none"
+    },
+    {
+     "pmid": "29958049",
+     "who": "Rhodes 2019: 17 rugby players, total running time",
+     "result": "none"
+    },
+    {
+     "pmid": "29431536",
+     "who": "Crum 2018: 8 cyclists, 5-minute time trial",
+     "result": "none"
+    },
+    {
+     "pmid": "24195622",
+     "who": "Trewin 2013: 9 trained cyclists, 10-minute time trial",
+     "result": "worse"
+    },
+    {
+     "pmid": "29233792",
+     "who": "Paschalis 2018: 36 men, better only if their glutathione was low",
+     "result": "split"
+    },
+    {
+     "pmid": "21740986",
+     "who": "Corn 2011: 7 men, longer at one of four intensities",
+     "result": "split"
+    },
+    {
+     "pmid": "21904641",
+     "who": "Leelarungrayub 2011: 29 inactive men, VO2max rose from their own start",
+     "result": "split"
+    },
+    {
+     "pmid": "24576857",
+     "who": "Slattery 2014: 10 triathletes, sprints in a race simulation",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22089305",
+     "who": "Cobley 2011: 12 men, repeated shuttle runs across several days",
+     "result": "benefit"
+    }
+   ],
+   "participants": 252,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Seven of 12 trials found no gain, including the largest, and one of those seven got slower. The pooled result is about a third of 1%, which could easily be zero.",
+   "effect_number": "Performance +0.29% (95% CI -0.67 to 1.25), 7 studies. Largest trial (77 people): no change in distance over a 60-minute time trial.",
+   "real_life": "On a 40-minute 10K, a gain of 0.3% would be about 7 seconds, and it may be nothing. In one trial of trained cyclists, power in a 10-minute test was about 5% lower on NAC.",
+   "groups": [
+    {
+     "group": "Repeated hard efforts over several days",
+     "finding": "Two small trials found a benefit, so a tournament or stage race is where it might help."
+    },
+    {
+     "group": "People with low glutathione",
+     "finding": "In a 36-man trial, only the men who started low improved. You can't tell which group you're in without a special blood test."
+    }
+   ],
+   "dose": "From about 1 g a day to a single dose of about 5 g",
+   "duration": "One dose to 30 days",
+   "plain_english": "NAC doesn't reliably make you faster or fitter. The largest trial gave it to 77 trained people for a week, and they covered no more distance in an hour. The eye-catching results came from a drip into a vein, which isn't what a capsule does. It might help you hold up across several hard events in a row, but that rests on tiny trials.",
+   "sources": [
+    {
+     "pmid": "28102488",
+     "doi": "10.1007/s40279-017-0677-3",
+     "title": "Performance and Side Effects of Supplementation with N-Acetylcysteine: A Systematic Review and Meta-Analysis",
+     "first_author": "Rhodes K",
+     "year": 2017,
+     "journal": "Sports medicine (Auckland, N.Z.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The mean increase in performance was 0.29% (95% confidence interval -0.67 to 1.25)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1038/s41598-026-70683-3",
+     "title": "The effect of acute NAC supplementation on sport performance outcomes may depend on sex and genetic polymorphism in trained endurance adults: a randomized clinical trial",
+     "first_author": "Sadowski M",
+     "year": 2026,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Short-term NAC supplementation does not improve covered distance in 60TT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31030296",
+     "doi": "10.1007/s00421-019-04132-7",
+     "title": "N-Acetyl cysteine does not improve repeated intense endurance cycling performance of well-trained cyclists",
+     "first_author": "Christensen PM",
+     "year": 2019,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "appear to gain no benefit from oral NAC supplementation on acute and subsequent performance following short-term recovery",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24195622",
+     "doi": "10.1139/apnm-2012-0482",
+     "title": "N-acetylcysteine alters substrate metabolism during high-intensity cycle exercise in well-trained humans",
+     "first_author": "Trewin AJ",
+     "year": 2013,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC decreased mean power output 4.9%",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29233792",
+     "doi": "10.1016/j.freeradbiomed.2017.12.007",
+     "title": "N-acetylcysteine supplementation increases exercise performance and reduces oxidative stress only in individuals with low levels of glutathione",
+     "first_author": "Paschalis V",
+     "year": 2018,
+     "journal": "Free radical biology & medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the 30-day supplementation period did not affect performance and redox state of the moderate and high glutathione groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36759944",
+     "doi": "10.1080/02640414.2023.2176052",
+     "title": "Physiological and performance effects of dietary nitrate and N-acetylcysteine supplementation during prolonged heavy-intensity cycling",
+     "first_author": "Tan R",
+     "year": 2022,
+     "journal": "Journal of sports sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no effect of supplementation on subsequent TTE",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Fernández-Lázaro 2023 reviewed 16 trials in men and concluded that NAC improves performance, but it didn't pool the results and it includes trials that gave NAC by vein. One of those (Medved 2004) let 8 cyclists last about 26% longer.",
+   "counter_sources": [
+    {
+     "pmid": "37299425",
+     "doi": "10.3390/nu15112463",
+     "title": "Influence of N-Acetylcysteine Supplementation on Physical Performance and Laboratory Biomarkers in Adult Males: A Systematic Review of Controlled Trials",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Participants supplemented with NAC showed significant improvements in exercise performance, antioxidant capacity, and glutathione homeostasis",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15194675",
+     "doi": "10.1152/japplphysiol.00371.2004",
+     "title": "N-acetylcysteine enhances muscle cysteine and glutathione availability and attenuates fatigue during prolonged exercise in endurance-trained individuals",
+     "first_author": "Medved I",
+     "year": 2004,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC was intravenously infused",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22089305",
+     "doi": "10.1123/ijsnem.21.6.451",
+     "title": "N-Acetylcysteine's attenuation of fatigue after repeated bouts of intermittent exercise: practical implications for tournament situations",
+     "first_author": "Cobley JN",
+     "year": 2011,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC treatment resulted in a significant preservation of YIRT-L1 performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24576857",
+     "doi": "10.1249/MSS.0000000000000222",
+     "title": "Effect of N-acetylcysteine on cycling performance after intensified training",
+     "first_author": "Slattery KM",
+     "year": 2014,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC improved sprint performance during the cycle ergometer race simulation",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "recovery",
+   "claim": "Recovery",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Hand count of placebo-controlled trials of NAC by mouth that tracked strength in the days after hard or muscle-damaging exercise.",
+   "counted_trials": [
+    {
+     "pmid": "23719546",
+     "who": "Michailidis 2013: 10 men, 8 days (stronger for 2 days, then slower to fully recover)",
+     "result": "split"
+    },
+    {
+     "pmid": "42838266",
+     "who": "Papanikolaou 2026: 24 men, 8 days (better if muscle glutathione was low, slower if it was high)",
+     "result": "split"
+    },
+    {
+     "pmid": "19967420",
+     "who": "Kerksick 2010: men, 3 days, NAC or placebo groups",
+     "result": "none"
+    },
+    {
+     "pmid": "22089305",
+     "who": "Cobley 2011: 12 men, several days",
+     "result": "none"
+    }
+   ],
+   "participants": 66,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "Two trials found no difference in strength and two pointed both ways. All four are tiny.",
+   "effect_number": "No pooled number for strength. Michailidis 2013 (10 men): less strength loss for the first 2 days on NAC, but full recovery by day 8 only on placebo.",
+   "real_life": "In one trial, 10 men did 300 hard lowering reps. On NAC they lost less strength over the next 2 days, but after 8 days only the placebo round was back to full strength.",
+   "groups": [
+    {
+     "group": "Low muscle glutathione",
+     "finding": "NAC helped repair and strength come back in one 2026 trial."
+    },
+    {
+     "group": "High muscle glutathione",
+     "finding": "NAC slowed repair in the same trial."
+    }
+   ],
+   "dose": "About 1,200 to 1,800 mg a day",
+   "duration": "6 days to about 2 weeks",
+   "plain_english": "NAC may help you bounce back for a day or two and then slow the deeper repair. It seems to quiet some of the signals that tell muscle to rebuild after hard training. We found no study showing that it costs you muscle over months, but it's a poor bet for everyday lifting. If you use it at all, save it for back-to-back events.",
+   "sources": [
+    {
+     "pmid": "23719546",
+     "doi": "10.3945/ajcn.112.049163",
+     "title": "Thiol-based antioxidant supplementation alters human skeletal muscle signaling and attenuates its inflammatory response and recovery after intense eccentric exercise",
+     "first_author": "Michailidis Y",
+     "year": 2013,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Performance was completely recovered only in the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42838266",
+     "doi": "10.1016/j.freeradbiomed.2026.10.010",
+     "title": "Evidence of a redox-dependent regulation of satellite cell activity and regeneration in human skeletal muscle following aseptic injury: a randomized controlled trial",
+     "first_author": "Papanikolaou K",
+     "year": 2026,
+     "journal": "Free radical biology & medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC supplementation propagated an aberrant Nrf2 response, resulting in compromised satellite cell kinetics and delayed skeletal muscle repair",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19967420",
+     "doi": "10.1007/s00726-009-0432-7",
+     "title": "Intramuscular adaptations to eccentric exercise and antioxidant supplementation",
+     "first_author": "Kerksick CM",
+     "year": 2010,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "All groups experienced significantly reduced peak torque production after 6 and 24 h",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22089305",
+     "doi": "10.1123/ijsnem.21.6.451",
+     "title": "N-Acetylcysteine's attenuation of fatigue after repeated bouts of intermittent exercise: practical implications for tournament situations",
+     "first_author": "Cobley JN",
+     "year": 2011,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this deterioration was not influenced by treatment group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Nejati 2022 pooled blood and lab markers of recovery (not strength) and found no real effect in either direction.",
+   "counter_sources": [
+    {
+     "pmid": "35261035",
+     "doi": "10.1111/jfbc.14116",
+     "title": "The effects of N-acetylcysteine on recovery biomarkers: A systematic review and meta-analysis of controlled trials",
+     "first_author": "Nejati M",
+     "year": 2022,
+     "journal": "Journal of food biochemistry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No considerable effect of NAC on recovery was found",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "The 6 trials that measured soreness in Sadowski 2024.",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "The average gain is less than half a point out of 10, which you wouldn't notice. It may be a bit larger the day after, but single trials disagree and the review rates the evidence as low.",
+   "effect_number": "0.43 points less on a 10-point scale (95% CI 0.04 to 0.81), 6 trials. At 24 hours: 0.84 less (0.34 to 1.35). Right after exercise: no difference.",
+   "real_life": "If your legs are a 5 out of 10 the day after squats, NAC might make them a 4. Averaged over all the times tested, the gain was less than half a point.",
+   "groups": [
+    {
+     "group": "Several hard days in a row",
+     "finding": "In 17 rugby players, soreness was lower at first and then higher after the second hard session."
+    }
+   ],
+   "dose": "About 1,000 to 1,800 mg a day",
+   "duration": "6 days to 3 weeks",
+   "plain_english": "NAC takes a tiny edge off soreness, mostly on the day after a hard session. You probably wouldn't notice it. In one trial of rugby players it flipped, and they were more sore after the second hard session than the placebo group.",
+   "sources": [
+    {
+     "pmid": "39632267",
+     "doi": "10.1111/jcmm.70198",
+     "title": "The impact of N-acetylcysteine on lactate, biomarkers of oxidative stress, immune response, and muscle damage: A systematic review and meta-analysis",
+     "first_author": "Sadowski M",
+     "year": 2024,
+     "journal": "Journal of cellular and molecular medicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NAC supplementation significantly diminishes both muscle soreness (p = 0.03; the mean difference (MD) of NAC's effect was -0.43 with a 95% confidence interval (CI), -0.81, -0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29958049",
+     "doi": "10.1080/19390211.2018.1470129",
+     "title": "Acute Effect of Oral N-Acetylcysteine on Muscle Soreness and Exercise Performance in Semi-Elite Rugby Players",
+     "first_author": "Rhodes KM",
+     "year": 2019,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "reduced muscle soreness after one bout of damaging exercise, but increased soreness following the second bout",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19967420",
+     "doi": "10.1007/s00726-009-0432-7",
+     "title": "Intramuscular adaptations to eccentric exercise and antioxidant supplementation",
+     "first_author": "Kerksick CM",
+     "year": 2010,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with even greater soreness levels 24 h after exercise in PLC when compared to EGCG and NAC (P < 0.05)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The next-day result in the same review was larger, 0.84 points, which would count as a small effect if you only care about day one.",
+   "counter_sources": [
+    {
+     "pmid": "39632267",
+     "doi": "10.1111/jcmm.70198",
+     "title": "The impact of N-acetylcysteine on lactate, biomarkers of oxidative stress, immune response, and muscle damage: A systematic review and meta-analysis",
+     "first_author": "Sadowski M",
+     "year": 2024,
+     "journal": "Journal of cellular and molecular medicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Subgroup analysis demonstrated a significant reduction in muscle soreness 24 h after exercise (MD = -0.84, 95% CI, -1.35, -0.34, p = 0.001",
+     "funding_or_coi": null
+    }
+   ],
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "muscle-damage",
+   "claim": "Muscle Damage",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "The trials that measured creatine kinase in Sadowski 2024 (6 trials across its time points). Nejati 2022 pooled more broadly and also found nothing.",
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "Two reviews pooled this and neither found an effect. Single trials point both ways, and the evidence is rated very low.",
+   "effect_number": "Creatine kinase: SMD 0.10 (95% CI -0.29 to 0.49), 6 trials (Sadowski 2024); SMD -0.04 (-0.36 to 0.29) with daily use (Nejati 2022).",
+   "real_life": "Creatine kinase is a protein that leaks out of worked muscle into your blood. On average it rose about as much with NAC as without.",
+   "groups": [],
+   "dose": "About 1,000 to 1,800 mg a day",
+   "duration": "One dose to 3 weeks",
+   "plain_english": "NAC doesn't clearly protect your muscles from hard training. Blood markers of muscle damage come out about the same with or without it. One small trial found them lower and another found them higher.",
+   "sources": [
+    {
+     "pmid": "39632267",
+     "doi": "10.1111/jcmm.70198",
+     "title": "The impact of N-acetylcysteine on lactate, biomarkers of oxidative stress, immune response, and muscle damage: A systematic review and meta-analysis",
+     "first_author": "Sadowski M",
+     "year": 2024,
+     "journal": "Journal of cellular and molecular medicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "we saw no significant effect of NAC on TNF-α, CK or GSSG concentrations",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35261035",
+     "doi": "10.1111/jfbc.14116",
+     "title": "The effects of N-acetylcysteine on recovery biomarkers: A systematic review and meta-analysis of controlled trials",
+     "first_author": "Nejati M",
+     "year": 2022,
+     "journal": "Journal of food biochemistry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No considerable effect of NAC on recovery was found",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22089305",
+     "doi": "10.1123/ijsnem.21.6.451",
+     "title": "N-Acetylcysteine's attenuation of fatigue after repeated bouts of intermittent exercise: practical implications for tournament situations",
+     "first_author": "Cobley JN",
+     "year": 2011,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Plasma creatine kinase values increased significantly over time (p = .002) and were significantly greater in the NAC group than in the placebo group (p = .029)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Michailidis 2013 found a smaller rise in creatine kinase on NAC in 10 men.",
+   "counter_sources": [
+    {
+     "pmid": "23719546",
+     "doi": "10.3945/ajcn.112.049163",
+     "title": "Thiol-based antioxidant supplementation alters human skeletal muscle signaling and attenuates its inflammatory response and recovery after intense eccentric exercise",
+     "first_author": "Michailidis Y",
+     "year": 2013,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC attenuated the elevation of inflammatory markers of muscle damage (creatine kinase activity, C-reactive protein, proinflammatory cytokines)",
+     "funding_or_coi": null
+    }
+   ],
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo-controlled trials that asked people how tired they felt or how hard exercise felt. Tests of how long a muscle holds out belong under Endurance.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Sadowski 2026: 77 trained adults (exercise felt easier for men, not for women)",
+     "result": "split"
+    },
+    {
+     "pmid": "33675156",
+     "who": "Krysko 2021: 15 people with multiple sclerosis",
+     "result": "none"
+    },
+    {
+     "pmid": "22549432",
+     "who": "Lai 2012: 36 people with lupus (better than their own start at the higher doses, not at 1,200 mg)",
+     "result": "split"
+    }
+   ],
+   "participants": 128,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "Only three trials asked, in three very different groups, and they don't agree. Two of the three are in people with a serious illness.",
+   "effect_number": "Multiple sclerosis: fatigue score fell 11 points on NAC and 18 on placebo over 4 weeks (p = 0.33). Trained adults: lower effort ratings in men only.",
+   "real_life": "We found no trial in healthy people that tested whether NAC fixes everyday tiredness. In people with multiple sclerosis, fatigue scores fell by 11 points on NAC and 18 on placebo.",
+   "groups": [
+    {
+     "group": "Trained men",
+     "finding": "An hour of hard cycling felt a bit easier, but they went no farther."
+    },
+    {
+     "group": "Lupus",
+     "finding": "Scores improved at 2,400 to 4,800 mg a day compared with their own start. At 4,800 mg, a third of people felt sick to their stomach."
+    }
+   ],
+   "dose": "1,200 to 4,800 mg a day",
+   "duration": "1 week to 3 months",
+   "plain_english": "There's little proof that NAC gives you energy. One trial found hard exercise felt a bit easier for men but not for women. In a small trial of people with multiple sclerosis it did no better than a placebo.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1038/s41598-026-70683-3",
+     "title": "The effect of acute NAC supplementation on sport performance outcomes may depend on sex and genetic polymorphism in trained endurance adults: a randomized clinical trial",
+     "first_author": "Sadowski M",
+     "year": 2026,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RPEs were lower after NAC, but only in men",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33675156",
+     "doi": "10.1002/acn3.51325",
+     "title": "A pilot study of oxidative pathways in MS fatigue: randomized trial of N-acetyl cysteine",
+     "first_author": "Krysko KM",
+     "year": 2021,
+     "journal": "Annals of clinical and translational neurology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "reduction in fatigue on NAC was similar to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22549432",
+     "doi": "10.1002/art.34502",
+     "title": "N-acetylcysteine reduces disease activity by blocking mammalian target of rapamycin in T cells from systemic lupus erythematosus patients: a randomized, double-blind, placebo-controlled trial",
+     "first_author": "Lai ZW",
+     "year": 2012,
+     "journal": "Arthritis and rheumatism",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "NAC up to 2.4 gm/day was tolerated by all patients, while 33% of those receiving 4.8 gm/day had reversible nausea",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "respiratory-infections",
+   "claim": "Respiratory Infections",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "One long prevention trial found (De Flora 1997). Trials that used NAC to treat people already sick with COVID-19 or pneumonia are a different question and aren't counted.",
+   "counted_trials": [
+    {
+     "pmid": "9230243",
+     "who": "De Flora 1997: 262 mostly older adults, 6 months over winter",
+     "result": "benefit"
+    }
+   ],
+   "participants": 262,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "It's one trial from the 1990s. The result was striking, but we didn't find a repeat.",
+   "effect_number": "Of the people infected with that winter's flu strain, 25% on NAC got symptoms against 79% on placebo. Infection rates were similar.",
+   "real_life": "In 262 mostly older people, just as many caught the flu virus with NAC. But only 1 in 4 of those infected felt ill, against about 3 in 4 on placebo.",
+   "dose": "600 mg twice a day",
+   "duration": "6 months",
+   "plain_english": "One older trial found that NAC didn't stop people from catching the flu virus but made them much less likely to feel sick from it. That sounds great, but a single trial of mostly older adults isn't enough to count on. It doesn't replace a flu shot.",
+   "sources": [
+    {
+     "pmid": "9230243",
+     "doi": "10.1183/09031936.97.10071535",
+     "title": "Attenuation of influenza-like symptomatology and improvement of cell-mediated immunity with long-term N-acetylcysteine treatment",
+     "first_author": "De Flora S",
+     "year": 1997,
+     "journal": "The European respiratory journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "only 25% of virus-infected subjects under NAC treatment developed a symptomatic form, versus 79% in the placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": null,
+   "counter_sources": [],
+   "groups": []
+  },
+  {
+   "id": "bleeding",
+   "claim": "Bleeding",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 2,
+   "studies_basis": "Two placebo-controlled trials that measured bleeding or clotting, both in surgery patients given large doses by vein. We found no trial of the capsules that measured bleeding.",
+   "counted_trials": [
+    {
+     "pmid": "19384218",
+     "who": "Wijeysundera 2009: 177 heart surgery patients with weak kidneys, by vein",
+     "result": "worse"
+    },
+    {
+     "pmid": "16607076",
+     "who": "Niemi 2006: 20 patients having surgery on the main artery, by vein",
+     "result": "worse"
+    }
+   ],
+   "participants": 197,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "safety_label": "Seen with high doses by vein",
+   "grade_reason": "High doses by vein slowed clotting, and in heart surgery patients they led to more bleeding. We found no trial that checked whether capsules do this, so be careful if you bleed easily.",
+   "effect_number": "By vein: clotting tests (INR) 15% to 30% higher across 19 studies. In heart surgery: 261 mL more blood loss (95% CI 93 to 488), and a higher chance of needing 5 or more units of blood (RR 1.85, 1.06 to 3.21).",
+   "real_life": "In 177 heart surgery patients, those given NAC by vein lost about 9 oz (261 mL) more blood in the first day. A normal capsule puts far less into your blood.",
+   "dose": "Large hospital doses by vein",
+   "duration": "During treatment",
+   "plain_english": "High hospital doses of NAC can slow blood clotting. We don't know if a normal capsule does too, because we found no trial that checked. If you take warfarin or another blood thinner, ask your doctor first. Tell your surgeon you take it before any operation.",
+   "sources": [
+    {
+     "pmid": "19384218",
+     "doi": "10.1097/CCM.0b013e31819ffed4",
+     "title": "N-acetylcysteine is associated with increased blood loss and blood product utilization during cardiac surgery",
+     "first_author": "Wijeysundera DN",
+     "year": 2009,
+     "journal": "Critical care medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "experienced a mean 24-hour chest-tube blood loss that was 261 mL higher",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39878294",
+     "doi": "10.1080/15563650.2025.2451642",
+     "title": "The effect of acetylcysteine on the prothrombin time and international normalized ratio: a narrative review",
+     "first_author": "Nazar M",
+     "year": 2025,
+     "journal": "Clinical toxicology (Philadelphia, Pa.)",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Acetylcysteine caused a 15-30% increase in prothrombin time and international normalized ratio",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16607076",
+     "doi": "10.1097/01.mbc.0000195922.26950.89",
+     "title": "The effect of N-acetylcysteine on blood coagulation and platelet function in patients undergoing open repair of abdominal aortic aneurysm",
+     "first_author": "Niemi TT",
+     "year": 2006,
+     "journal": "Blood coagulation & fibrinolysis : an international journal in haemostasis and thrombosis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC has anticoagulant and platelet-inhibiting properties in patients undergoing major vascular surgery",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2025 review notes that studies in surgery patients conflict, and that a slightly raised clotting test during NAC treatment doesn't always mean harm.",
+   "counter_sources": [
+    {
+     "pmid": "39878294",
+     "doi": "10.1080/15563650.2025.2451642",
+     "title": "The effect of acetylcysteine on the prothrombin time and international normalized ratio: a narrative review",
+     "first_author": "Nazar M",
+     "year": 2025,
+     "journal": "Clinical toxicology (Philadelphia, Pa.)",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Studies in surgical patients treated with acetylcysteine showed conflicting results",
+     "funding_or_coi": null
+    }
+   ],
+   "grade_override": null,
+   "groups": []
+  }
+ ],
+ "dosing": {
+  "typical": "Most trials used 600 mg once or twice a day for lungs, and 2,000 to 3,000 mg a day as an add-on for mental health. No dose is proven for healthy people. Never use supplement capsules to treat an acetaminophen (Tylenol) overdose. Call 911, or Poison Control at 1-800-222-1222 in the US, right away, even if you feel fine.",
+  "timing": "For lungs it's a daily habit: trials ran for months to years, and time of day wasn't the point. If you lift to build muscle, there's no good reason to take it around your workouts, because it may quiet some of the signals that rebuild muscle.",
+  "with_food": "We found no trial that settles this. The usual complaint is an upset stomach, so taking it with a meal and splitting larger doses are sensible things to try.",
+  "sources": [
+   {
+    "pmid": "39349461",
+    "doi": "10.1038/s41467-024-51079-1",
+    "title": "Effect of high-dose N-acetylcysteine on exacerbations and lung function in patients with mild-to-moderate COPD: a double-blind, parallel group, multicentre randomised clinical trial",
+    "first_author": "Zhou Y",
+    "year": 2024,
+    "journal": "Nature communications",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "treatment with N-acetylcysteine (600 mg, twice daily) or matched placebo for two years",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39504621",
+    "doi": "10.1016/j.genhosppsych.2024.10.018",
+    "title": "Efficacy of N-acetylcysteine for patients with depression: An updated systematic review and meta-analysis",
+    "first_author": "Peng TR",
+    "year": 2024,
+    "journal": "General hospital psychiatry",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "The daily dose of NAC in the included studies ranged from 1000 to 3000 mg",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37552484",
+    "doi": "10.1001/jamanetworkopen.2023.27739",
+    "title": "Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement",
+    "first_author": "Dart RC",
+    "year": 2023,
+    "journal": "JAMA network open",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "The panel developed guidelines for emergency department management of single or repeated ingestion of acetaminophen",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23719546",
+    "doi": "10.3945/ajcn.112.049163",
+    "title": "Thiol-based antioxidant supplementation alters human skeletal muscle signaling and attenuates its inflammatory response and recovery after intense eccentric exercise",
+    "first_author": "Michailidis Y",
+    "year": 2013,
+    "journal": "The American journal of clinical nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "NAC also blunted the increase in phosphorylation of protein kinase B, mammalian target of rapamycin, p70 ribosomal S6 kinase",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Plain NAC capsules or tablets",
+   "what_we_know": "The standard choice, usually 600 mg each, and the kind of dose used in the lung trials. In a small test of 10 people, only about 6 to 10% of a dose got into the blood as NAC. That's one reason results from a drip don't carry over to a capsule.",
+   "sources": [
+    {
+     "pmid": "3803419",
+     "doi": "10.1007/BF00606662",
+     "title": "Pharmacokinetics of N-acetylcysteine in man",
+     "first_author": "Borgström L",
+     "year": 1986,
+     "journal": "European journal of clinical pharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The oral availability of N-acetylcysteine varied between 6 and 10%, with the slow-release tablet having the lowest and the fast dissolving tablet the highest availability",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Fast-dissolving or fizzy tablets",
+   "what_we_know": "Same ingredient, dissolved in water first. In that same 10-person test, a fast-dissolving tablet got the most NAC into the blood, but the edge was small. Good if you hate swallowing big capsules. We found nothing showing it works better.",
+   "sources": [
+    {
+     "pmid": "3803419",
+     "doi": "10.1007/BF00606662",
+     "title": "Pharmacokinetics of N-acetylcysteine in man",
+     "first_author": "Borgström L",
+     "year": 1986,
+     "journal": "European journal of clinical pharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the other three oral formulations were rapidly absorbed",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Slow-release",
+   "what_we_know": "Sounds like an upgrade, but it isn't clearly one. It spread the dose out over more hours and got the least NAC into the blood. Don't pay extra for it.",
+   "sources": [
+    {
+     "pmid": "3803419",
+     "doi": "10.1007/BF00606662",
+     "title": "Pharmacokinetics of N-acetylcysteine in man",
+     "first_author": "Borgström L",
+     "year": 1986,
+     "journal": "European journal of clinical pharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The slow-release tablet resulted in a flattened plasma concentration-time curve typical of slow release formulations",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "NACET (NAC ethyl ester)",
+   "what_we_know": "A newer version sold as better absorbed. In rats it raised glutathione, one of the body's main antioxidants, in most tissues when plain NAC didn't. We searched and found no human trial showing it helps with anything, so you'd be paying more for a rat study.",
+   "sources": [
+    {
+     "pmid": "23000913",
+     "doi": "10.1016/j.bcp.2012.09.010",
+     "title": "N-Acetylcysteine ethyl ester (NACET): a novel lipophilic cell-permeable cysteine derivative with an unusual pharmacokinetic feature and remarkable antioxidant potential",
+     "first_author": "Giustarini D",
+     "year": 2012,
+     "journal": "Biochemical pharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "After oral treatment, NACET (but not NAC) was able to increase significantly the glutathione content of most tissues examined, brain included",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "GlyNAC (glycine plus NAC)",
+   "what_we_know": "A mix aimed at healthy aging. In one 16-week trial of 24 older adults, it improved a long list of aging markers against placebo. That's promising but tiny, and it can't tell you what NAC does alone. We didn't count it in any grade here.",
+   "sources": [
+    {
+     "pmid": "35975308",
+     "doi": "10.1093/gerona/glac135",
+     "title": "Supplementing Glycine and N-Acetylcysteine (GlyNAC) in Older Adults Improves Glutathione Deficiency, Oxidative Stress, Mitochondrial Dysfunction, Inflammation, Physical Function, and Aging Hallmarks: A Randomized Clinical Trial",
+     "first_author": "Kumar P",
+     "year": 2023,
+     "journal": "The journals of gerontology. Series A, Biological sciences and medical sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "GlyNAC (and not placebo) supplementation in OA improved/corrected these defects",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Hospital NAC (drip or prescription liquid)",
+   "what_we_know": "The same molecule used as a medicine, at far higher doses and with blood tests to guide it. It's the standard antidote for acetaminophen overdose. A bottle of capsules isn't a home version of it.",
+   "sources": [
+    {
+     "pmid": "23687539",
+     "doi": "10.5811/westjem.2012.4.6885",
+     "title": "Oral and Intravenous Acetylcysteine for Treatment of Acetaminophen Toxicity: A Systematic Review and Meta-analysis",
+     "first_author": "Green JL",
+     "year": 2013,
+     "journal": "The western journal of emergency medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Studies report similar rates of hepatotoxicity for oral and IV acetylcysteine, but direct comparisons are lacking",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "myths": [
+  {
+   "claim": "NAC pills can treat a Tylenol overdose at home",
+   "reality": "No. An overdose is an emergency, even if you feel fine. In hospital, NAC works well by mouth or by drip: in 16 studies of 5,164 patients, about 13% had serious liver damage either way. But those were large, measured doses with blood tests, and waiting longer meant more liver damage. Don't lose time with capsules. Call 911, or Poison Control at 1-800-222-1222 in the US.",
+   "sources": [
+    {
+     "pmid": "23687539",
+     "doi": "10.5811/westjem.2012.4.6885",
+     "title": "Oral and Intravenous Acetylcysteine for Treatment of Acetaminophen Toxicity: A Systematic Review and Meta-analysis",
+     "first_author": "Green JL",
+     "year": 2013,
+     "journal": "The western journal of emergency medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Treatment delays are associated with a higher rate of hepatotoxicity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37552484",
+     "doi": "10.1001/jamanetworkopen.2023.27739",
+     "title": "Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement",
+     "first_author": "Dart RC",
+     "year": 2023,
+     "journal": "JAMA network open",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It detoxes your liver",
+   "reality": "Its hospital use is real, and marketing stretches it. NAC helps the liver survive one specific poison. In people with fatty liver, three of four trials found no change in liver blood tests, and in 77 healthy trained adults it changed nothing. We found no good evidence that it cleans out a normal liver or cancels out drinking.",
+   "sources": [
+    {
+     "pmid": "41431629",
+     "doi": "10.34172/ahj.1667",
+     "title": "Efficacy of N-Acetylcysteine on Liver Function and Metabolic Profiles in Patients with Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD): A Double-Blind, Randomized Controlled Trial",
+     "first_author": "Sinaeinejad M",
+     "year": 2025,
+     "journal": "Addiction & health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC administration in patients with MASLD does not significantly impact hepatic steatosis, liver enzymes, or lipid profiles",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42506456",
+     "doi": "10.3390/metabo16070505",
+     "title": "The Effects of Short-Term N-Acetylcysteine Supplementation on Biochemical Parameters in Endurance-Trained Adults: A Randomized Clinical Trial",
+     "first_author": "Sadowski M",
+     "year": 2026,
+     "journal": "Metabolites",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We did not observe any significant changes in rGSH, lipid profile, or liver enzyme activities",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Take it before drinking and skip the hangover",
+   "reality": "Two placebo trials tested exactly this, and neither found milder hangovers overall. One had 49 people drink beer on two separate nights, and the other followed 40 students. Women did a little better in the first trial, but that was a side finding. Drinking less is still the only sure way.",
+   "sources": [
+    {
+     "pmid": "34183702",
+     "doi": "10.1038/s41598-021-92676-0",
+     "title": "The use of N-acetylcysteine in the prevention of hangover: a randomized trial",
+     "first_author": "Coppersmith V",
+     "year": 2021,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant difference was found in the general distribution of total hangover scores (P = .45)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39195687",
+     "doi": "10.3390/toxics12080585",
+     "title": "N-Acetylcysteine Ineffective in Alleviating Hangover from Binge Drinking: A Clinical Study",
+     "first_author": "Podobnik B",
+     "year": 2024,
+     "journal": "Toxics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC had no effect on sodium, urea and 8-OHdG levels or the symptoms of veisalgia",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "The FDA banned it",
+   "reality": "No, but its status is odd. NAC was approved as a drug first, so under US law it doesn't officially count as a supplement. Since 2022 the FDA has said it generally won't go after NAC sold as one. FDA scientists reviewed its safety in 2026 and called it reasonably safe, and in November 2026 the agency proposed a rule to make it official. That rule wasn't final when we checked in December 2026.",
+   "sources": [
+    {
+     "pmid": "43037423",
+     "doi": "10.1093/toxsci/kfag149",
+     "title": "Safety assessment for ingested N-acetylcysteine exposure: a systematic review",
+     "first_author": "Steen LT",
+     "year": 2026,
+     "journal": "Toxicological sciences : an official journal of the Society of Toxicology",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Currently, NAC is excluded from the statutory definition of a dietary supplement because of its approved drug status",
+     "funding_or_coi": "Written by FDA staff"
+    }
+   ]
+  },
+  {
+   "claim": "More antioxidants means better gains",
+   "reality": "It may work against you. Some of the stress from training is the signal to adapt. In 10 men, NAC dulled several muscle-building signals after hard exercise, and only the placebo round fully recovered by day 8. We found no study long enough to show lost muscle, so treat it as a warning sign and not as proof.",
+   "sources": [
+    {
+     "pmid": "23719546",
+     "doi": "10.3945/ajcn.112.049163",
+     "title": "Thiol-based antioxidant supplementation alters human skeletal muscle signaling and attenuates its inflammatory response and recovery after intense eccentric exercise",
+     "first_author": "Michailidis Y",
+     "year": 2013,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "it disrupts the skeletal muscle inflammatory response and repair capability",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42838266",
+     "doi": "10.1016/j.freeradbiomed.2026.10.010",
+     "title": "Evidence of a redox-dependent regulation of satellite cell activity and regeneration in human skeletal muscle following aseptic injury: a randomized controlled trial",
+     "first_author": "Papanikolaou K",
+     "year": 2026,
+     "journal": "Free radical biology & medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "highlighting the need for personalized antioxidant therapies that optimize skeletal muscle regeneration and recovery in humans",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's a natural way to beat OCD or addiction",
+   "reality": "Please don't swap treatment for it. The OCD trials added NAC to normal care, and the largest one found nothing. In addiction, the bigger trials in cannabis, methamphetamine and alcohol mostly found no benefit. If you want to try it, do it with the person treating you.",
+   "sources": [
+    {
+     "pmid": "35304155",
+     "doi": "10.1016/j.pnpbp.2022.110550",
+     "title": "N-acetyl cysteine (NAC) augmentation in the treatment of obsessive-compulsive disorder: A phase III, 20-week, double-blind, randomized, placebo-controlled trial",
+     "first_author": "Sarris J",
+     "year": 2022,
+     "journal": "Progress in neuro-psychopharmacology & biological psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We found no evidence supporting the efficacy of the adjunctive use of NAC in OCD",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28623823",
+     "doi": "10.1016/j.drugalcdep.2017.04.020",
+     "title": "A randomized placebo-controlled trial of N-acetylcysteine for cannabis use disorder in adults",
+     "first_author": "Gray KM",
+     "year": 2017,
+     "journal": "Drug and alcohol dependence",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was not statistically significant evidence that the NAC and placebo groups differed in cannabis abstinence",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34308314",
+     "doi": "10.1016/j.eclinm.2021.101005",
+     "title": "N-acetylcysteine (NAC) for methamphetamine dependence: A randomised controlled trial",
+     "first_author": "McKetin R",
+     "year": 2021,
+     "journal": "EClinicalMedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "take-home oral NAC has no significant effect on methamphetamine use",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's a proven fertility booster",
+   "reality": "The proof is shakier than it looks. At least four NAC fertility trials in women have been retracted, and the biggest one in men carries a formal warning. In women with PCOS, metformin clearly beat it in two head-to-head trials. It may help when added to ovulation medicine, so bring it up with your fertility doctor and don't go it alone.",
+   "sources": [
+    {
+     "pmid": "37422702",
+     "doi": "10.1002/ijgo.14995",
+     "title": "Retraction",
+     "first_author": " ",
+     "year": 2023,
+     "journal": "International journal of gynaecology and obstetrics: the official organ of the International Federation of Gynaecology and Obstetrics",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the journal is issuing this retraction due to continued concerns regarding the integrity of the data",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37517847",
+     "doi": "10.1016/j.fertnstert.2023.06.016",
+     "title": "Retraction notice to \"Clomiphene citrate plus N-acetyl cysteine versus clomiphene citrate for augmenting ovulation in the management of unexplained infertility: a randomized double-blind controlled trial\"",
+     "first_author": " ",
+     "year": 2023,
+     "journal": "Fertility and sterility",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Retraction notice to \"Clomiphene citrate plus N-acetyl cysteine versus clomiphene citrate for augmenting ovulation in the management of unexplained infertility",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36626340",
+     "doi": "10.1097/JU.0000000000003113",
+     "title": "Expression of Concern: Efficacy of Selenium and/or N-Acetyl-Cysteine for Improving Semen Parameters in Infertile Men: A Double-Blind, Placebo Controlled, Randomized Study",
+     "first_author": "Safarinejad MR",
+     "year": 2023,
+     "journal": "The Journal of urology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Expression of Concern: Efficacy of Selenium and/or N-Acetyl-Cysteine",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17335818",
+     "doi": "10.1016/j.fertnstert.2006.11.173",
+     "title": "N-acetyl cysteine vs. metformin in treatment of clomiphene citrate-resistant polycystic ovary syndrome: a prospective randomized controlled study",
+     "first_author": "Elnashar A",
+     "year": 2007,
+     "journal": "Fertility and sterility",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Metformin alone is an effective drug in inducing ovulation in clomiphene citrate-resistant polycystic ovary syndrome, whereas N-acetyl cysteine alone is not",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official upper limit. Trials have used 600 mg a day for up to 3 years and 1,200 mg a day for 2 years. A 2026 review by FDA scientists found few added side effects in good studies, even at much higher doses. Still, at 4,800 mg a day, a third of people in one lupus trial felt sick to their stomach.",
+  "side_effects": "Mostly your stomach, such as nausea or belly pain. In one trial of young people taking 2,400 mg a day, 64% had stomach trouble against 39% on placebo. Allergic-type reactions are mainly a problem with the hospital drip, at about 7% in one large study. Still, get emergency help for swelling of the face, trouble breathing or widespread hives.",
+  "interactions": "Nitroglycerin: be careful, because together they can cause severe headaches. In a heart trial, 35% of people on both had side effects, mainly unbearable headaches, almost twice the rate with nitroglycerin alone. Blood thinners: high doses by vein slow clotting, and capsules haven't been properly checked, so ask first if you take warfarin or similar. Before surgery, tell your surgeon you take it.",
+  "talk_to_clinician_first": "Anyone with asthma: a drip caused a fatal reaction in one man with severe asthma. Two small trials of NAC by mouth in asthma saw no harm and no benefit, but start only with your doctor's OK. Also ask first if you take nitroglycerin or a blood thinner, are pregnant or breastfeeding, or have had cancer, because NAC sped up lung tumors and helped melanoma spread in mice. If you're being treated for a mental health condition or addiction, keep your treatment going. In a crisis, call or text 988 in the US.",
+  "sources": [
+   {
+    "pmid": "43037423",
+    "doi": "10.1093/toxsci/kfag149",
+    "title": "Safety assessment for ingested N-acetylcysteine exposure: a systematic review",
+    "first_author": "Steen LT",
+    "year": 2026,
+    "journal": "Toxicological sciences : an official journal of the Society of Toxicology",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "The remaining high-quality studies found no corresponding increase in AEs with high doses (up to 9,000 mg/d) and long durations (up to 3 yr)",
+    "funding_or_coi": "Written by FDA staff"
+   },
+   {
+    "pmid": "42473447",
+    "doi": "10.7717/peerj.21448",
+    "title": "The efficacy of N-acetylcysteine in the management of chronic obstructive pulmonary disease: a systematic review and meta-analysis",
+    "first_author": "Cai X",
+    "year": 2026,
+    "journal": "PeerJ",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "NAC was also not associated with an increased risk of adverse events compared with the control group",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22549432",
+    "doi": "10.1002/art.34502",
+    "title": "N-acetylcysteine reduces disease activity by blocking mammalian target of rapamycin in T cells from systemic lupus erythematosus patients: a randomized, double-blind, placebo-controlled trial",
+    "first_author": "Lai ZW",
+    "year": 2012,
+    "journal": "Arthritis and rheumatism",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "33% of those receiving 4.8 gm/day had reversible nausea",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39910268",
+    "doi": "10.1038/s41386-025-02061-y",
+    "title": "N-acetylcysteine for youth cannabis use disorder: randomized controlled trial main findings",
+    "first_author": "Gray KM",
+    "year": 2025,
+    "journal": "Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "More N-acetylcysteine than placebo treated participants reported gastrointestinal adverse events (63/98 versus 37/94",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28617566",
+    "doi": "10.4088/JCP.16m11101",
+    "title": "Randomized, Double-Blind, Placebo-Controlled Trial of N-Acetylcysteine Augmentation for Treatment-Resistant Obsessive-Compulsive Disorder",
+    "first_author": "Costa DLC",
+    "year": 2017,
+    "journal": "The Journal of clinical psychiatry",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "abdominal pain being more frequently reported in the NAC group",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19556028",
+    "doi": "10.1016/j.annemergmed.2009.05.010",
+    "title": "Comparison of the 20-hour intravenous and 72-hour oral acetylcysteine protocols for the treatment of acute acetaminophen poisoning",
+    "first_author": "Yarema MC",
+    "year": 2009,
+    "journal": "Annals of emergency medicine",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Anaphylactoid reactions to intravenous acetylcysteine were reported in 148 of 2,086 patients (7.1%",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9120179",
+    "doi": "10.1016/s0735-1097(97)00005-3",
+    "title": "Effect of transdermal nitroglycerin or N-acetylcysteine, or both, in the long-term treatment of unstable angina pectoris",
+    "first_author": "Ardissino D",
+    "year": 1997,
+    "journal": "Journal of the American College of Cardiology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The combination of nitroglycerin and N-acetylcysteine was associated with a high incidence of side effects (35%), mainly intolerable headache, which was almost twice as frequent as in patients receiving nitroglycerin alone",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1505148",
+    "doi": "10.1038/clpt.1992.121",
+    "title": "N-acetylcysteine enhances nitroglycerin-induced headache and cranial arterial responses",
+    "first_author": "Iversen HK",
+    "year": 1992,
+    "journal": "Clinical pharmacology and therapeutics",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "N-Acetylcysteine potentiated the headache response (median headache score, 3 versus 1)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39878294",
+    "doi": "10.1080/15563650.2025.2451642",
+    "title": "The effect of acetylcysteine on the prothrombin time and international normalized ratio: a narrative review",
+    "first_author": "Nazar M",
+    "year": 2025,
+    "journal": "Clinical toxicology (Philadelphia, Pa.)",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Acetylcysteine caused a 15-30% increase in prothrombin time and international normalized ratio",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12421803",
+    "doi": "10.1136/emj.19.6.594",
+    "title": "Fatal anaphylactoid reaction to N-acetylcysteine: caution in patients with asthma",
+    "first_author": "Appelboam AV",
+    "year": 2002,
+    "journal": "Emergency medicine journal : EMJ",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the case of a 40 year old brittle asthmatic patient who died after treatment with intravenous N-acetylcysteine",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "3305057",
+    "doi": null,
+    "title": "No influence of acetylcysteine on gas exchange and spirometry in chronic asthma",
+    "first_author": "Bylin G",
+    "year": 1987,
+    "journal": "European journal of respiratory diseases",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "NAC medication had no effect on any spirometric, lung mechanic or gas exchange variable, nor on the frequency of pulmonary symptoms",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20683104",
+    "doi": null,
+    "title": "Effects of N-acetylcysteine on asthma exacerbation",
+    "first_author": "Aliyali M",
+    "year": 2010,
+    "journal": "Iranian journal of allergy, asthma, and immunology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "addition of N-acetylcysteine to usual asthma medication has no significant effect in treatment of asthma exacerbation",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24477002",
+    "doi": "10.1126/scitranslmed.3007653",
+    "title": "Antioxidants accelerate lung cancer progression in mice",
+    "first_author": "Sayin VI",
+    "year": 2014,
+    "journal": "Science translational medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "markedly increases tumor progression and reduces survival in mouse models of B-RAF- and K-RAS-induced lung cancer",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26446958",
+    "doi": "10.1126/scitranslmed.aad3740",
+    "title": "Antioxidants can increase melanoma metastasis in mice",
+    "first_author": "Le Gal K",
+    "year": 2015,
+    "journal": "Science translational medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "administration of N-acetylcysteine (NAC) increases lymph node metastases in an endogenous mouse model of malignant melanoma",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "proposed_claims": [
+  {
+   "name": "Hangovers",
+   "why": "One of the top reasons people buy NAC, and two placebo trials (49 and 40 people) found no overall benefit. There's no matching name in the list, so it sits in Myths. It would also fit electrolytes."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: the daily limit was used up. Cited DOIs were checked in OpenAlex instead (see search log).",
+  "FDA status: www.fda.gov and public-inspection.federalregister.gov couldn't be opened from this session. The 2022 policy and the November 2026 proposed rule (Federal Register document 2026-23351, docket FDA-2025-N-2699) come from web search results, not from pages we read. Sources disagreed on the comment deadline (January 16 or 19, 2027), so the page doesn't give one. Recheck before publishing, because a final rule would change the FDA myth.",
+  "The Poison Control, 911 and 988 numbers are standard US numbers added from general knowledge, not from a cited paper.",
+  "Bronchitis count: Cai 2026 pooled 11 trials for flare-ups but its text doesn't say which of its 14 trials those are. Two reviews contain older trials it left out, so 12 is a floor.",
+  "Liver Enzymes has no cut-off in RUBRIC.md. It was graded on whether trials beat their comparison group. Counting every liver condition together would give about 4 trials with a benefit and 5 without, which would be Mixed and C.",
+  "OCD, Cravings and PCOS Symptoms have no cut-off in RUBRIC.md either, so the standardized effect rule was used.",
+  "Barekat 2016 and Fang 2024 had no placebo pill. Ramadan 2026 and Oliveira 2019 were open-label.",
+  "Badawy 2007 (PCOS) carries a 2021 editor's note whose text we couldn't read, so it was left out and not called retracted.",
+  "Sadowski 2026 in Scientific Reports has no PubMed ID that we could find. It was read as an abstract through OpenAlex and Consensus.",
+  "Whether NAC is allowed under current WADA rules wasn't confirmed, so the page doesn't say."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "(N-acetylcysteine OR \"N-acetyl cysteine\" OR acetylcysteine) AND (\"chronic fatigue syndrome\" OR \"myalgic encephalomyelitis\" OR \"long COVID\" OR \"post-COVID\" OR \"perceived exertion\")",
+   "results": 22
+  },
+  {
+   "tool": "PubMed",
+   "query": "(retraction OR \"expression of concern\" OR \"editor's note\") AND (N-acetyl cysteine OR N-acetylcysteine) AND (polycystic OR ovulation OR clomiphene)",
+   "results": 10
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"NACET\" OR \"N-acetylcysteine ethyl ester\" human oral glutathione",
+   "results": 6
+  },
+  {
+   "tool": "PubMed",
+   "query": "N-acetylcysteine dietary supplement FDA regulation drug exclusion",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "N-acetylcysteine platelet function coagulation intravenous volunteers OR aortic surgery Niemi OR Jepsen prothrombin complex",
+   "results": 12
+  },
+  {
+   "tool": "PubMed",
+   "query": "(N-acetyl cysteine OR N-acetylcysteine) varicocelectomy OR varicocele semen infertile men trial",
+   "results": 105
+  },
+  {
+   "tool": "PubMed",
+   "query": "(acetylcysteine[Title] OR \"N-acetylcysteine\"[Title] OR \"N-acetyl cysteine\"[Title]) AND (pregnancy OR pregnant) AND (safety OR randomized)",
+   "results": 43
+  },
+  {
+   "tool": "PubMed",
+   "query": "(LaRowe OR Knackstedt OR Schmaal OR Yoon) AND N-acetylcysteine AND (craving OR cigarette OR cocaine) AND placebo",
+   "results": 7
+  },
+  {
+   "tool": "Consensus",
+   "query": "N-acetylcysteine supplementation blunts training adaptation muscle strength or endurance in humans",
+   "results": 20
+  },
+  {
+   "tool": "Consensus",
+   "query": "oral N-acetylcysteine effect on ratings of perceived exertion or fatigue symptoms placebo-controlled trial",
+   "results": 20
+  },
+  {
+   "tool": "WebSearch",
+   "query": "FDA proposed rule November 2026 N-acetyl-L-cysteine lawful dietary supplement ingredient enforcement discretion status comments",
+   "results": 10
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on the cited DOIs (all matched, none flagged as retracted; the retracted trials are cited only through their notices)",
+   "results": 94
+  }
+ ]
+}
