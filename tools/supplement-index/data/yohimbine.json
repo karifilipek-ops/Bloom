@@ -340,7 +340,7 @@
      "journal": "The Journal of urology",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "yohimbine does not appear to be effective for organic erectile dysfunction and, thus, it should not be recommended as t",
+     "finding_quote": "yohimbine does not appear to be effective for organic erectile dysfunction and, thus, it should not be recommended as treatment for the standard patient",
      "funding_or_coi": null
     },
     {
@@ -790,7 +790,7 @@
    ],
    "dose": "2.5 to 22 mg, or 0.8 mg per kg",
    "duration": "A single dose",
-   "plain_english": "A small dose may make you feel more awake. Two small trials found that, and a third found a very big dose made people drowsy instead. We found no trial that tested it head to head with coffee for this at normal doses.",
+   "plain_english": "A small dose may make you feel more awake. Two small trials found that, and a third found a very big dose made people drowsy instead.",
    "sources": [
     {
      "pmid": "10867980",
@@ -813,7 +813,7 @@
      "journal": "Nutraceuticals",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "lertness",
+     "finding_quote": "alertness was only higher for YHM-AM compared to PL-AM",
      "funding_or_coi": null
     },
     {
@@ -1094,7 +1094,7 @@
    "grade_reason": "Seven of 10 trials found a rise, mostly at 20 mg or more. At 18 mg a day or less, most found little or nothing in healthy people. The dangerous spikes come from single cases, where the real dose often wasn't known.",
    "safety_label": "Raises it, sometimes a lot",
    "effect_number": "People with untreated high blood pressure, 21.6 mg once: average pressure up 5 mmHg after 1 hour (Grossman 1993, no placebo). Case reports: 198/93 with a brain bleed on clonidine and two antidepressants, and 259/107 after 5 g.",
-   "real_life": "One 39-year-old woman took a sexual enhancement supplement labeled as having yohimbine. Within about an hour she was in the emergency room at 198/93 with a bleed in her brain. She was also on a blood pressure medicine and two antidepressants, and nobody tested the product.",
+   "real_life": "One 39-year-old woman took a sexual enhancement supplement labeled as having yohimbine. An hour later she was in the emergency room with blood pressure of 198/93, and a scan found a bleed in her brain. She was also on a blood pressure medicine and two antidepressants, and nobody tested the product.",
    "groups": [
     {
      "group": "Healthy people",
@@ -1469,7 +1469,7 @@
     "journal": "Nutraceuticals",
     "type": "RCT",
     "read": "full_text",
-    "finding_quote": "20 min prior",
+    "finding_quote": "treatment 20 min prior to the first blood sample",
     "funding_or_coi": null
    },
    {
@@ -1517,7 +1517,7 @@
     "journal": "International journal of molecular sciences",
     "type": "review",
     "read": "full_text",
-    "finding_quote": "insomnia",
+    "finding_quote": "Common side effects reported at therapeutic doses include anxiety, nervousness, insomnia, increased heart rate, and elevated blood pressure",
     "funding_or_coi": null
    }
   ]
@@ -1651,8 +1651,8 @@
   }
  ],
  "safety": {
-  "upper_limit": "No official safe daily amount exists. Europe's food safety authority looked at yohimbe bark in 2013 and said it couldn't set one. A 2024 review puts the most used as a medicine at about 30 mg a day. More is dangerous: a bodybuilder who took 5 g had seizures and stopped breathing on his own, and at least three deaths have been blamed on yohimbine.",
-  "side_effects": "Common ones are anxiety, a racing heart, nausea, trouble sleeping, shaking, sweating or chills, headache and needing to pee more. California's poison center logged 238 cases from 2000 to 2006, nearly all from herbal products. They were about 6 times as likely to end badly as the average call. One man needed surgery for an erection that wouldn't go down. Get emergency help for chest pain, a severe headache, confusion or a seizure.",
+  "upper_limit": "No official safe daily amount exists. Europe's food safety authority looked at yohimbe bark in 2013 and said it couldn't set one. A 2024 review gives about 30 mg a day as the suggested medical maximum. Overdoses can kill: we found three deaths blamed on yohimbine. A bodybuilder who took 5 g (5,000 mg) had seizures and needed a breathing tube.",
+  "side_effects": "Common ones are anxiety, a racing heart, nausea, trouble sleeping, shaking, chills, headache and needing to pee more. California's poison center logged 238 cases from 2000 to 2006, nearly all from herbal products. They were about 6 times as likely to end badly as the average call. One man needed surgery for an erection that wouldn't go down. Get emergency help for chest pain, a severe headache, confusion or a seizure.",
   "interactions": "Don't mix it with antidepressants. Older ones (tricyclics) can push blood pressure up with it, and one of them, clomipramine, raised yohimbine levels by about 37%. It works against clonidine, a blood pressure medicine. Mixing it with other stimulants adds strain: adding it to ephedrine and caffeine raised blood pressure and heart rate in women. It can also bring on withdrawal in people on methadone. Where it's restricted: yohimbe bark is banned from food and supplements across the EU, and yohimbine HCl is restricted in Australia. Tested athletes: it wasn't on the World Anti-Doping Agency's banned list in 2024. Check the current list, and only buy a batch certified for sport.",
   "talk_to_clinician_first": "Skip it if you have high blood pressure, heart disease, panic attacks, anxiety or bipolar disorder. Skip it too if you take an antidepressant, a blood pressure medicine or any stimulant. Don't take it if you're pregnant or breastfeeding: we found no human safety research. If you want it for erection problems, see a doctor first, since they can check the cause.",
   "sources": [
@@ -2149,7 +2149,7 @@
   {
    "tool": "OpenAlex",
    "query": "yohimbine obesity, fat, weight, exercise; DOI check with resolve_references",
-   "results": "No further readable human trials. All 71 DOIs matched, none flagged as retracted"
+   "results": "No further readable human trials. All DOIs matched, none flagged as retracted"
   }
  ]
 }

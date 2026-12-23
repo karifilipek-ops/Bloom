@@ -1176,28 +1176,13 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "worsens",
-   "studies": 4,
-   "studies_basis": "4 published reports covering 5 people. These are case reports, not trials. We read the full paper for one and only the abstract for the other three (Reddy, Santos and Assis), so the dose isn't known for three people. Two placebo-controlled trials also ran liver blood tests: a liver test (AST) rose in Valentová 2008, and Honma 2022 found nothing worrying.",
+   "studies": 1,
+   "studies_basis": "One placebo-controlled trial of maca on its own ran liver blood tests (Honma 2022) and found nothing worrying. A second (Valentová 2008) saw one liver test (AST) rise, but it gave maca mixed with silymarin, so it isn't counted. The caution comes from 4 published case reports covering 5 people, not from trials. We read the full paper for one report and only the abstract for the other three (Reddy, Santos and Assis).",
    "counted_trials": [
     {
-     "pmid": "29237937",
-     "who": "Xiao 2017: man, 30, after a maca liquor",
-     "result": "worse"
-    },
-    {
      "pmid": null,
-     "who": "Reddy 2024: woman, 34, on maca pills (conference abstract). Link: https://doi.org/10.14309/01.ajg.0001046332.54354.55",
-     "result": "worse"
-    },
-    {
-     "pmid": null,
-     "who": "Santos 2022: one person, liver failure and transplant (read from its abstract). Link: https://doi.org/10.20513/2447-6595.2022v62n1e62596p1-5",
-     "result": "worse"
-    },
-    {
-     "pmid": null,
-     "who": "Assis 2026: man, 29, and woman, 50, both on other supplements too (read from its abstract). Link: https://doi.org/10.33448/rsd-v15i12.52183",
-     "result": "worse"
+     "who": "Honma 2022: 60 tired women, 4 weeks, blood tests. Link: https://doi.org/10.31989/ffhd.v12i4.912",
+     "result": "none"
     }
    ],
    "participants": 5,

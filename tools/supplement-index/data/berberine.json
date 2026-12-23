@@ -12,7 +12,7 @@
    "effect": "trivial",
    "direction": "improves",
    "studies": 6,
-   "studies_basis": "Hand count of trials of plain berberine against placebo or the same care without berberine that report weight or BMI between groups. The big reviews pool more (21 trials in Zamani 2022), but by our reading more than half of those used barberry fruit or juice, mixes, a drug made from berberine, or compared berberine with another medicine, so we didn't use that number. Two of the six reported BMI, not pounds.",
+   "studies_basis": "Hand count of trials of plain berberine against placebo or the same care without berberine that report weight or BMI between groups. The big reviews pool more (21 trials in Zamani 2022), but by our reading many of those used barberry fruit or juice, mixes or a drug made from berberine, or compared berberine with another medicine, so we didn't use that number. Two of the six reported BMI, not pounds.",
    "counted_trials": [
     {
      "pmid": "41543854",
@@ -445,7 +445,7 @@
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
-   "grade_reason": "The average result looks good, but the larger careful trial in people without diabetes found nothing.",
+   "grade_reason": "The average result looks good, but the largest careful trial, in people without diabetes, found nothing.",
    "effect_number": "HOMA-IR (a blood-test score of insulin resistance, lower is better): -0.85 (95% CI -1.16 to -0.53), 12 trials. Two low-bias trials in another review: -0.25 (-0.80 to 0.30).",
    "real_life": "This is a lab score. A better score can mean your body needs less insulin, but nobody has shown you'd feel it or train better for it.",
    "groups": [
@@ -716,7 +716,7 @@
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
-   "grade_reason": "The pooled drop is decent, but two of the three most recent careful trials found no difference from placebo.",
+   "grade_reason": "The pooled drop is decent, but most of the newer placebo trials we checked, including the largest, found no difference.",
    "effect_number": "-0.34 mmol/L, about -30 mg/dL (95% CI -41 to -20), 18 trials. No clear effect in three low-bias trials of another review: -8.8 mg/dL (-23.0 to 5.4).",
    "real_life": "On average, triglycerides of 200 mg/dL would fall to about 170. In the better trials, the drop often didn't show up.",
    "groups": [
@@ -785,7 +785,7 @@
      "journal": "JAMA network open",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Berberine did not have a significant effect on glycated hemoglobin A1_c_, fasting plasma glucose, 2-hour postprandial plasma glucose, homeostatic model assessment of insulin resistance",
+     "finding_quote": "vs placebo, but not other secondary outcomes",
      "funding_or_coi": null
     },
     {
@@ -945,7 +945,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2022 review of 20 trials found the top number about 5.5 points lower. By our reading at least half of those trials used barberry or mixes, and most were rated high risk of bias. The better-run ones showed about 2 points.",
+   "counter_evidence": "A 2022 review of 20 trials found the top number about 5.5 points lower. By our reading many of those trials used barberry or mixes, and most were rated high risk of bias. The better-run ones showed about 2 points.",
    "counter_sources": [
     {
      "pmid": "36313096",
@@ -977,9 +977,9 @@
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
-   "grade_reason": "Hormone numbers improved in some trials, but the outcomes women care about most, ovulation and having a baby, didn't clearly improve.",
-   "effect_number": "Total testosterone: -0.34 (8 trials, 577 women). Ovulation vs placebo: ratio 0.98, so no difference. Live births in the largest trial: 36% letrozole, 34% letrozole plus berberine, 22% berberine.",
-   "real_life": "In a trial of 644 women trying to get pregnant, 22% had a baby on berberine and 36% on letrozole, the standard ovulation medicine. Taking both gave 34%.",
+   "grade_reason": "Hormone numbers improved in some trials, but having a baby, the result that matters most to many of these women, didn't clearly improve.",
+   "effect_number": "Total testosterone: -0.34 (95% CI -0.47 to -0.20) in 8 trials, 577 women; the review's summary gives no unit. Women who ovulated, compared with no treatment: ratio 1.21 (95% CI 0.95 to 1.54), one trial. Live births in the largest trial: 36% letrozole, 34% letrozole plus berberine, 22% berberine.",
+   "real_life": "In a trial of 644 women trying to get pregnant, 22% had a baby on berberine and 36% on letrozole. Taking both gave 34%.",
    "groups": [
     {
      "group": "Hormones",
@@ -996,7 +996,7 @@
    ],
    "dose": "About 1,500 mg a day",
    "duration": "3 to 6 months",
-   "plain_english": "Berberine may nudge hormone and insulin numbers the right way in PCOS. It hasn't been shown to bring back ovulation or help women have a baby better than standard treatment. Because it isn't considered safe in pregnancy, don't take it while trying to conceive unless your doctor is managing it.",
+   "plain_english": "Berberine may nudge hormone and insulin numbers the right way in PCOS. It hasn't been shown to help women have a baby, and letrozole, the standard ovulation medicine, works better. Because it isn't considered safe in pregnancy, don't take it while trying to conceive unless your doctor is managing it.",
    "sources": [
     {
      "pmid": "31915452",
@@ -1212,9 +1212,9 @@
    "claim": "Liver Enzymes",
    "effect": "mixed",
    "direction": "improves",
-   "studies": 11,
-   "studies_basis": "Eight trials in people with fatty liver that measured ALT, from a 2024 review (Nie 2024), plus three newer placebo-controlled trials we read ourselves (Koperska 2024, Lei 2026, Zhao 2026). In many of the eight, berberine was added to other treatment and people knew what they were taking.",
-   "participants": 1227,
+   "studies": 12,
+   "studies_basis": "Eight trials in people with fatty liver that measured ALT, from a 2024 review (Nie 2024), plus four newer placebo-controlled trials we checked ourselves (Koperska 2024, Ibi 2025, Lei 2026, Zhao 2026). In many of the eight, berberine was added to other treatment and people knew what they were taking.",
+   "participants": 1246,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
@@ -1229,6 +1229,10 @@
     {
      "group": "Women with raised cholesterol",
      "finding": "No change after 12 weeks, in 100 women."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "No difference from placebo after 30 days on a high-absorption berberine, in 19 people."
     }
    ],
    "dose": "1,000 to 1,500 mg a day",
@@ -1282,6 +1286,18 @@
      "read": "full_text",
      "finding_quote": "ALT and AST remained stable at both 8 and 12 weeks.",
      "funding_or_coi": "Paid for by a Hong Kong government health research fund."
+    },
+    {
+     "pmid": "40278369",
+     "doi": "10.3390/metabo15040240",
+     "title": "A 30-Day Randomized Crossover Human Study on the Safety and Tolerability of a New Micellar Berberine Formulation with Improved Bioavailability",
+     "first_author": "Ibi A",
+     "year": 2025,
+     "journal": "Metabolites",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no statistically significant changes in any of the safety markers related to liver or kidney health were detected",
+     "funding_or_coi": "Authors work for Isura, linked to the product tested."
     }
    ],
    "counter_evidence": "Two broader reviews found no clear change in liver enzymes.",

@@ -95,6 +95,9 @@ name it in `applies_to`. If only a subgroup benefits, grade the general result a
 Never let a result in deficient or ill people read as a result for everyone.
 
 ## Safety rows (`type: safety`)
+The studies number counts controlled trials that checked for the harm, never case reports, record studies or lab tests. If there are none it is 0, which the page shows as a
+dash. Say how many case reports there are in `grade_reason` and `studies_basis`.
+
 Real worries people have or that trials measured (kidneys, heart rhythm, hair loss, stomach). Grades are words:
 - `Safe`: 4+ trials at usual doses in healthy people, and no sign of real harm. Effect column: "No harm found". Always add who it covers, and
   what isn't known (long-term, existing disease) in `groups` or `plain_english`. A harmless test quirk (creatinine on creatine) is not harm.
