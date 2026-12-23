@@ -4,7 +4,7 @@
  "updated": "2026-12-23",
  "rubric": "1.3",
  "status": "draft",
- "one_liner": "Most healthy people can skip it: it won't make you fitter, and it hasn't clearly given healthy people more energy. It's worth a talk with your doctor if you get migraines or have heart failure. For statin muscle pain, the best trials are split.",
+ "one_liner": "Most healthy people can skip it: it won't make you fitter, and it hasn't clearly given healthy people more energy. It's worth a talk with your doctor if you get migraines or have heart failure. For statin muscle pain, the trials disagree and the most careful one found nothing.",
  "rows": [
   {
    "id": "muscle-pain",
@@ -87,7 +87,7 @@
    ],
    "dose": "100 to 600 mg a day",
    "duration": "4 weeks to 3 months",
-   "plain_english": "Statins lower your body's own CoQ10, so topping it up sounds logical. The trials don't agree: some found about 1 point less pain out of 10, and the most careful one found nothing. If your muscles ache, tell your doctor and don't stop the statin on your own. Changing the dose or the type of statin is their call.",
+   "plain_english": "Statins lower the CoQ10 in your blood, so topping it up sounds logical. The trials don't agree: some found about 1 point less pain out of 10, and the most careful one found nothing. If your muscles ache, tell your doctor and don't stop the statin on your own. Changing the dose or the type of statin is their call.",
    "sources": [
     {
      "pmid": "41158831",
@@ -259,7 +259,7 @@
    "groups": [
     {
      "group": "Q-SYMBIO, the big one",
-     "finding": "420 people took 300 mg a day or placebo for 2 years, on top of their usual care. Nothing changed in the first months, but deaths and hospital stays were lower by the end. It finished with 420 people, few enough that luck could play a part. The capsules came from Pharma Nord, which sells CoQ10."
+     "finding": "420 people took 300 mg a day or placebo for 2 years, on top of their usual care. Nothing changed in the first months, but deaths and hospital stays were lower by the end. With 420 people, luck could still play a part. The capsules came from Pharma Nord, which sells CoQ10."
     },
     {
      "group": "Smaller careful trials",
@@ -276,7 +276,7 @@
    ],
    "dose": "100 mg, three times a day",
    "duration": "2 years in the main trial. It didn't show in the first months",
-   "plain_english": "This is the most serious research CoQ10 has. In people with heart failure who added it to their normal medicine, fewer died or ended up in the hospital. Most of that rests on one trial, though, and Cochrane says it isn't convincing yet. It's an add-on to talk over with your heart doctor, never a replacement for your medicine.",
+   "plain_english": "This is the most serious research CoQ10 has. In people with heart failure who added it to their normal medicine, fewer died or ended up in the hospital. The proof on deaths rests mostly on one trial, though, and Cochrane says it isn't convincing yet. It's an add-on to talk over with your heart doctor, never a replacement for your medicine.",
    "sources": [
     {
      "pmid": "25282031",
@@ -420,7 +420,7 @@
     },
     {
      "group": "High blood pressure, in the strictest review",
-     "finding": "Cochrane trusted only two trials with 50 people in all, and found no clear drop. Older claims of 16 or 17 points came from looser studies."
+     "finding": "Cochrane trusted only two trials with 50 people in all, and found no clear drop. An older claim of up to 17 points leaned heavily on trials with no placebo group."
     },
     {
      "group": "Adults over 60",
@@ -465,6 +465,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "ubiquinol supplementation did not facilitate group differences",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17287847",
+     "doi": "10.1038/sj.jhh.1002138",
+     "title": "Coenzyme Q10 in the treatment of hypertension: a meta-analysis of the clinical trials.",
+     "first_author": "Rosenfeldt FL",
+     "year": 2007,
+     "journal": "Journal of human hypertension",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "coenzyme Q10 has the potential in hypertensive patients to lower systolic blood pressure by up to 17 mm Hg",
      "funding_or_coi": null
     },
     {
@@ -527,9 +539,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two small trials in adults helped and one in children and teens didn't. The reviews also lean on mixes, and one of them found no clear drop in monthly attacks.",
+   "grade_reason": "Two small trials in adults helped and one in children and teens didn't. The biggest review also counts one mix and three papers from one team that may share the same people.",
    "safety_label": null,
-   "effect_number": "Newest full review, 5 trials, 259 people (2 of the 5 tested mixes): 1.5 fewer attacks a month (95% CI 0.65 to 2.4). An earlier review: 1.9 fewer (95% CI 1.1 to 2.7). A 2019 review: no clear drop (P = 0.08). Best adult trial, 42 people: attacks at least halved in 48% on CoQ10 and 14% on placebo.",
+   "effect_number": "Newest full review, 5 trials, 259 people (1 tested a mix, and 3 came from one team and may overlap): 1.5 fewer attacks a month (95% CI 0.65 to 2.4). An earlier review: 1.9 fewer (95% CI 1.1 to 2.7). A 2019 review: no clear drop (P = 0.08). Best adult trial, 42 people: attacks at least halved in 48% on CoQ10 and 14% on placebo.",
    "real_life": "Maybe one or two fewer attacks a month for an adult who gets them often.",
    "groups": [
     {
@@ -545,7 +557,7 @@
      "finding": "Reviews disagree on whether attacks hurt less or end sooner."
     }
    ],
-   "dose": "300 to 400 mg a day for adults, split with meals",
+   "dose": "300 to 400 mg a day for adults, split through the day",
    "duration": "About 3 months before you judge it",
    "plain_english": "If you get migraines, this is one of the better reasons to try CoQ10. Small trials in adults found one or two fewer attacks a month at 300 to 400 mg a day. It didn't beat placebo in kids and teens. It's a slow preventer, not something that stops an attack, so ask your doctor how it fits with what you already take.",
    "sources": [
@@ -763,8 +775,8 @@
      "finding": "A 2026 review found a hint of better fitness, but not a clear one."
     }
    ],
-   "dose": "90 to 600 mg a day",
-   "duration": "One dose to 12 weeks",
+   "dose": "90 to 300 mg a day in the trials we could open",
+   "duration": "6 to 8 weeks in the trials we could open",
    "plain_english": "Your muscles use CoQ10 to turn food into energy, but a healthy body already makes its own. Taking more raises the amount in your blood and does nothing clear for your fitness. If you train for a race, spend the money elsewhere.",
    "sources": [
     {
@@ -1177,8 +1189,8 @@
      "finding": "A 2026 review of 20 trials found no clear change."
     }
    ],
-   "dose": "100 to 400 mg a day",
-   "duration": "8 weeks to 6 months",
+   "dose": "Mostly 100 to 200 mg a day",
+   "duration": "4 weeks to 6 months",
    "plain_english": "CoQ10 nudges LDL, the \"bad\" cholesterol, down by 3 or 4 points. That's too little to matter. It's no stand-in for a statin.",
    "sources": [
     {
@@ -1239,7 +1251,7 @@
    "grade_reason": "Two big reviews both landed under our 10-point line for a change that matters.",
    "safety_label": null,
    "effect_number": "5.7 mg/dL lower (95% CI 0.8 to 10.6), 42 comparisons. A second review: 9.1 mg/dL lower (95% CI 4.1 to 14.0). People with diabetes or prediabetes: 19 mg/dL lower (95% CI 8 to 31), 12 trials.",
-   "real_life": "6 to 9 points, on a test where under 150 counts as normal.",
+   "real_life": "6 to 9 points on a blood test. You'd never know.",
    "groups": [
     {
      "group": "People with diabetes or prediabetes",
@@ -1250,9 +1262,9 @@
      "finding": "No clear change."
     }
    ],
-   "dose": "100 to 400 mg a day",
-   "duration": "8 weeks to 6 months",
-   "plain_english": "Triglycerides are fats in your blood, and CoQ10 barely moves them. People with diabetes may see more, but the trials behind that are weak. Fish oil has a far better record here.",
+   "dose": "Mostly 100 to 200 mg a day",
+   "duration": "4 weeks to 6 months",
+   "plain_english": "Triglycerides are fats in your blood, and CoQ10 barely moves them. People with diabetes may see more, but the trials behind that are weak. If yours are high, see our Fish Oil page for something that lowers them more.",
    "sources": [
     {
      "pmid": "42192187",
@@ -1489,8 +1501,8 @@
      "finding": "111 people over 60 took 200 mg of ubiquinol or placebo for 90 days, with no difference in heart and blood vessel measures."
     }
    ],
-   "dose": "100 to 300 mg a day",
-   "duration": "8 weeks or more",
+   "dose": "Not given in the summaries we could read",
+   "duration": "About 8 weeks before it showed",
    "plain_english": "Doctors can measure how well your arteries open when blood rushes in, and CoQ10 seems to help that a little. Don't read it as a gym pump. It's an early sign, and one newer trial in older adults found nothing.",
    "sources": [
     {
@@ -1562,8 +1574,8 @@
      "finding": "Two small trials, 101 people, no clear change."
     }
    ],
-   "dose": "100 to 300 mg a day",
-   "duration": "About 6 to 8 weeks",
+   "dose": "100 to 200 mg a day",
+   "duration": "6 to 8 weeks",
    "plain_english": "A handful of small trials suggest CoQ10 may ease low mood in people living with another illness. The two reviews don't fully agree, and nothing shows it lifts mood in healthy people. Don't swap it for treatment, and talk to your doctor before adding it.",
    "sources": [
     {
@@ -1641,7 +1653,7 @@
    ],
    "dose": "Seen at everyday doses, about 100 mg a day",
    "duration": "Within weeks",
-   "plain_english": "If you take warfarin, check with your doctor before touching CoQ10. A few patients had their warfarin work less well on it, which can mean a clot. One small, careful trial found no change, so nobody knows how common this is. Starting or stopping CoQ10 without a blood test is the risky part.",
+   "plain_english": "If you take warfarin, check with your doctor before touching CoQ10. There are reports of warfarin working less well with it, which can mean a clot. One small, careful trial found no change, so nobody knows how common this is. Starting or stopping CoQ10 without a blood test is the risky part.",
    "sources": [
     {
      "pmid": "12772396",
@@ -1881,10 +1893,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official limit. Two safety reviews put the level with good safety evidence at 1,200 mg a day. That's far more than you'd need.",
+  "upper_limit": "We found no official limit. Two safety reviews, one written by a CoQ10 maker, put the level with good safety evidence at 1,200 mg a day. That's far more than you'd need.",
   "side_effects": "Few. In a review of 13 trials, 1 of 602 people on it dropped out with stomach trouble. A trial of up to 900 mg a day for 4 weeks in 88 healthy adults, run with a CoQ10 maker's own product, saw nothing worse than colds, stomach aches and soft stools. Cochrane isn't sure whether side effects are slightly more common in people with heart failure.",
   "interactions": "Warfarin is the big one: see Blood Clots above. If you take blood pressure or diabetes medicine, tell your doctor, since CoQ10 may lower both a little. Chemo: in a study of women with breast cancer, taking antioxidant pills, CoQ10 included, before and during treatment went with a possible rise in the cancer coming back. It isn't proof, but ask your cancer team first.",
-  "talk_to_clinician_first": "Ask first if you take warfarin or another blood thinner, have heart failure, are having chemo, or are about to have surgery. Pregnant? One trial of 235 women at high risk of preeclampsia, a dangerous rise in blood pressure, saw fewer cases on 200 mg a day (14% against 26%), but it hasn't been confirmed, so don't start it on your own. For IVF, one trial found better embryos but no clear rise in births. If you compete in a tested sport, pick a batch-tested brand.",
+  "talk_to_clinician_first": "Ask first if you take warfarin or another blood thinner, have heart failure, or are having chemo. Pregnant? One trial of 235 women at high risk of preeclampsia, a dangerous rise in blood pressure, saw fewer cases on 200 mg a day (14% against 26%), but it hasn't been confirmed, so don't start it on your own. For IVF, one trial found better embryos but no clear rise in births. If you compete in a tested sport, pick a batch-tested brand.",
   "sources": [
    {
     "pmid": "16814438",
@@ -1908,7 +1920,7 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "the observed safety level (OSL) for CoQ10 is 1200 mg/day/person",
-    "funding_or_coi": null
+    "funding_or_coi": "Written by staff of Kaneka, which makes CoQ10."
    },
    {
     "pmid": "16431002",
@@ -2153,7 +2165,7 @@
      "year": 2013,
      "journal": "Journal of assisted reproduction and genetics",
      "type": "meta-analysis",
-     "read": "full_text",
+     "read": "abstract",
      "finding_quote": "None of the included trials provided any data regarding live births.",
      "funding_or_coi": null
     }
@@ -2434,7 +2446,7 @@
   {
    "tool": "OpenAlex",
    "query": "resolve_references on every cited DOI and PMID",
-   "results": "see unsure"
+   "results": "86 of 86 matched, none marked retracted"
   }
  ]
 }
