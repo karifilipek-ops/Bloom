@@ -993,7 +993,7 @@
      "journal": "Journal of psychiatric research",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Panic provocation tests have been widely used to investigate the biological underpinnings of panic disorder (PD).",
+     "finding_quote": "yohimbine (7.87, 95% CI 1.12-55.13, GRADE certainty = Very low)",
      "funding_or_coi": null
     }
    ],
@@ -1446,7 +1446,7 @@
  "dosing": {
   "typical": "No dose has been proven for fat loss, and we don't suggest one. The weight and fat trials used 18 to 43 mg a day. The gym trials used far less: 2.5 mg of yohimbine HCl, once. The same dose hits people very differently, because some bodies absorb far more or clear it much more slowly.",
   "timing": "Gym trials gave it 20 minutes before exercise. We found no trial longer than 6 months. It can keep you awake, so late in the day is a bad idea.",
-  "with_food": "A high-fat meal cuts how much you absorb, so the same capsule can feel much stronger on an empty stomach.",
+  "with_food": "A high-fat meal cuts how much you absorb, so the same capsule can hit harder on an empty stomach.",
   "sources": [
    {
     "pmid": "1960007",
@@ -1525,7 +1525,7 @@
  "forms": [
   {
    "form": "Yohimbine HCl",
-   "what_we_know": "The purified version, with a known dose per pill. Nearly every trial on this page used yohimbine itself, not bark. In the US it's classed as a prescription drug, yet it still turns up in supplements.",
+   "what_we_know": "The purified version, with a set dose per pill, at least on paper. Nearly every trial on this page used yohimbine itself, not bark. In the US it's classed as a prescription drug, yet it still turns up in supplements.",
    "sources": [
     {
      "pmid": "25905738",
@@ -1585,7 +1585,7 @@
   },
   {
    "form": "Fat burners and pre-workouts",
-   "what_we_know": "Often yohimbine or bark mixed with caffeine and other stimulants. That's where it gets riskier: one blend with caffeine and yohimbe bark raised the top blood pressure number by about 12 points in healthy young adults. A 2025 test of 12 sports supplements, some listing yohimbine, found none with an accurate label.",
+   "what_we_know": "Often yohimbine or bark mixed with caffeine and other stimulants. That's where it gets riskier: one dose of a blend with caffeine, higenamine (another stimulant) and yohimbe bark raised the top blood pressure number by about 12 points in healthy young adults. An 8-week trial of the same three ingredients saw no lasting change. A 2025 test of 12 sports supplements, some listing yohimbine, found none with an accurate label.",
    "sources": [
     {
      "pmid": "24139127",
@@ -1597,6 +1597,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "The same supplement results in a moderate increase in heart rate (~3 bpm) and systolic blood pressure (~12 mmHg)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25591969",
+     "doi": "10.1177/0960327114565490",
+     "title": "Clinical safety assessment of oral higenamine supplementation in healthy, young men.",
+     "first_author": "Bloomer RJ",
+     "year": 2015,
+     "journal": "Human & experimental toxicology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not result in a statistically significant change in any of the measured outcome variables",
      "funding_or_coi": null
     },
     {
@@ -1615,7 +1627,7 @@
   },
   {
    "form": "Rauwolscine (alpha-yohimbine)",
-   "what_we_know": "A close relative that's also found in the bark and sold in pre-workouts. It isn't the same compound, so yohimbine trials don't prove it works. Don't stack the two.",
+   "what_we_know": "A close relative that's also found in the bark and sold in pre-workouts. It isn't the same compound, so yohimbine trials don't prove it works. In one trial of 12 men, it didn't improve bike sprints. Don't stack the two.",
    "sources": [
     {
      "pmid": "26391406",
@@ -1628,12 +1640,24 @@
      "read": "abstract",
      "finding_quote": "quantity of three alkaloids found in P. johimbe (yohimbine, rauwolscine, and corynanthine)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.9741/2766-2187.1046",
+     "title": "The Effects of Acute Rauwolscine (α-Yohimbine) Ingestion on Repeated Wingate Sprint Performance in Healthy Males",
+     "first_author": "Barnes ME",
+     "year": 2023,
+     "journal": "Topics in Exercise Science and Kinesiology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Acute RW supplementation does not result in the enhancement of repeated anaerobic sprint performance.",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Creams",
-   "what_we_know": "Sold for thighs and belly. In small tests on women's thighs, a yohimbine ointment was the only treatment that didn't beat placebo.",
+   "what_we_know": "Sold for thighs and belly. The research is two small reports on women's thighs from the same lead researcher, and they clash. A 1987 one said treated thighs shrank more, with yohimbine cream among several treatments. In a 1995 one, yohimbine ointment was the only treatment that didn't beat placebo.",
    "sources": [
     {
      "pmid": "8697059",
@@ -1645,6 +1669,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "All trials except yohimbine ointment gave significantly more girth loss from the treated thigh",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2894247",
+     "doi": null,
+     "title": "Regional fat loss from the thigh in obese women after adrenergic modulation.",
+     "first_author": "Greenway FL",
+     "year": 1987,
+     "journal": "Clinical therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The treated thighs lost significantly more girth after treatment, both by injection and by cream.",
      "funding_or_coi": null
     }
    ]
@@ -1925,7 +1961,7 @@
  "myths": [
   {
    "claim": "It melts stubborn fat",
-   "reality": "The idea is that it unlocks belly, hip and thigh fat. When a 6-month trial in men actually scanned where their fat was, nothing had changed. A yohimbine ointment rubbed on women's thighs didn't beat placebo either.",
+   "reality": "The idea is that it unlocks belly, hip and thigh fat. When a 6-month trial in men actually scanned where their fat was, nothing had changed. And in a 1995 test on women's thighs, a yohimbine ointment didn't beat placebo.",
    "sources": [
     {
      "pmid": "1960007",
@@ -2103,7 +2139,7 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched every DOI and flagged no retractions. Papers with only a PMID (Kucio 1991, Sax 1991, Berlin 1986, Berlan 1991, Kennedy 1995, Henauer 1984) weren't checked for retraction.",
+  "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched every DOI and flagged no retractions. Papers with only a PMID (Greenway 1987, Kucio 1991, Sax 1991, Berlin 1986, Berlan 1991, Kennedy 1995, Henauer 1984) weren't checked for retraction.",
   "Anxiety is a Caution safety row, not an F, because the harm shows in people with panic disorder and at big doses. Healthy people at about 20 mg mostly showed no clear rise. Caffeine's Anxiety row is an F.",
   "Phillips 2000 rated anxiety, but its summary only lists what changed, so it is counted as no change.",
   "Erectile Function: Susset 1989 and Sonda 1990 don't state a test against placebo in their summaries. Susset is counted as a benefit (34% responded, 3 men responded to placebo) and Sonda as none.",
