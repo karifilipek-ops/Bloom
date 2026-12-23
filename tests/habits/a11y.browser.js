@@ -630,6 +630,75 @@ const VIEWS = [
     await m.ctx.close();
   }
 
+  console.log("8. H9 polish (Tony's review): the aura card's hero and grid, the rows' type and controls, the picker's labels");
+  // Tiny is 48 x 88 art (assets/js/characters.js). The hero shows him at least 160 px tall at a whole number of screen
+  // pixels per art pixel; the card's blocks stack top to bottom without touching; its padding is the same on each side
+  // (within 1 px) and top and bottom; a row's name is the big text and its status the smaller; the check and + stay
+  // 48 x 48 to a tap while drawn smaller, and a done row's Undo sits on the row's line beside its check, also 48 tall.
+  const TINY_MIN = 160;
+  const tinyOn = (p) => p.evaluate(() => { const c = document.querySelector("#hb-char canvas.bm-char"); if (!c) return null; const r = c.getBoundingClientRect();
+    return { w: r.width, h: r.height, nw: c.width, nh: c.height, k: r.height * devicePixelRatio / c.height, kw: r.width * devicePixelRatio / c.width, dpr: devicePixelRatio }; });
+  const wholeTiny = (t) => !!t && t.nh === 88 && t.nw === 48 && t.h >= TINY_MIN && Math.abs(t.k - Math.round(t.k)) < 0.01 && Math.abs(t.kw - t.k) < 0.01;
+  for (const width of WIDTHS) {
+    const m = await open(b, { width }); const p = m.page;
+    const t = await tinyOn(p);
+    ok(wholeTiny(t), width + " Today: Tiny is at least " + TINY_MIN + " px tall, at a whole-pixel scale of his 48 x 88 art " + JSON.stringify(t));
+    const card = await p.evaluate(() => {
+      const panel = document.querySelector(".hb-daypanel"), pr = panel.getBoundingClientRect(), cs = getComputedStyle(panel);
+      const parts = [".mb-hbdate", ".hb-ministage", ".hb-dayhero .hb-lv", ".hb-dayhero .hb-xp", ".hb-dayhero .hb-xptext", ".hb-dxp", ".hb-sum", ":scope > .hb-bar", ".hb-week", ".hb-weeknav"]
+        .map((sel) => { const e = panel.querySelector(sel); if (!e) return { sel, missing: true }; const r = e.getBoundingClientRect(); return { sel, top: r.top, bottom: r.bottom, left: r.left, right: r.right }; });
+      const bw = parseFloat(cs.borderLeftWidth), inL = pr.left + bw, inR = pr.right - bw, inT = pr.top + bw, inB = pr.bottom - bw;
+      const xp = parts[3], first = parts[0], last = parts[parts.length - 1];
+      return { parts, pad: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(parseFloat),
+        sides: xp.missing ? null : { left: xp.left - inL, right: inR - xp.right }, ends: first.missing || last.missing ? null : { top: first.top - inT, bottom: inB - last.bottom } };
+    });
+    const missing = card.parts.filter((x) => x.missing).map((x) => x.sel), clash = [];
+    for (let i = 1; i < card.parts.length; i++) { const a = card.parts[i - 1], c = card.parts[i]; if (!a.missing && !c.missing && c.top < a.bottom - 0.5) clash.push(a.sel + " / " + c.sel); }
+    ok(!missing.length && !clash.length, width + " Today: the card's blocks run top to bottom (date, Tiny, level, XP bar, XP, Daily XP, n / m done, bar, week, Earlier / Later) without overlapping" +
+      (missing.length ? " (missing " + missing.join(", ") + ")" : "") + (clash.length ? " (overlap: " + clash.join("; ") + ")" : ""));
+    const [pt, prr, pb, pl] = card.pad;
+    ok(card.sides && card.ends && Math.abs(pl - prr) <= 1 && Math.abs(pt - pb) <= 1 && Math.abs(card.sides.left - card.sides.right) <= 1 && Math.abs(card.ends.top - card.ends.bottom) <= 1,
+      width + " Today: the card's padding is the same left and right, top and bottom, within 1 px (padding " + card.pad.join("/") + ", content inset " + JSON.stringify(card.sides && card.ends && { l: Math.round(card.sides.left * 10) / 10, r: Math.round(card.sides.right * 10) / 10, t: Math.round(card.ends.top * 10) / 10, b: Math.round(card.ends.bottom * 10) / 10 }) + ")");
+    // a done row and a row still to do: the name reads first, the controls are drawn smaller than their 48 x 48 hit area
+    await tap(p, row(p, "Take creatine").locator(".hb-check")); await p.waitForSelector('.hb-row.done [data-act=undo]', { timeout: 5000 }); await sleep(400);
+    const rows = await p.evaluate(() => [...document.querySelectorAll(".hb-list .hb-row")].map((r) => {
+      const n = r.querySelector(".hb-name"), mt = r.querySelector(".hb-meta"), c = r.querySelector(".hb-check, .hb-plus"), u = r.querySelector("[data-act=undo]");
+      const box = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, cy: b.top + b.height / 2 }; };
+      return { name: n.textContent, done: r.classList.contains("done"), nameFs: parseFloat(getComputedStyle(n).fontSize), metaFs: parseFloat(getComputedStyle(mt).fontSize), h: r.getBoundingClientRect().height, ctrl: box(c), undo: box(u), ctrlSel: c ? (c.matches(".hb-check") ? ".hb-check" : ".hb-plus") : null };
+    }));
+    const typeBad = rows.filter((r) => !(r.nameFs >= 24 && r.nameFs >= r.metaFs * 1.2));
+    ok(rows.length >= 4 && !typeBad.length, width + " Today rows: the name is the big text (at least 24 px, at least 1.2 times the status) " + JSON.stringify(rows.map((r) => r.nameFs + "/" + r.metaFs)));
+    const bin = rows.filter((r) => r.ctrlSel === ".hb-check"), cre = rows.find((r) => r.name === "Take creatine");
+    ok(bin.length >= 3 && bin.every((r) => r.ctrl.w <= 40.5 && r.ctrl.h <= 40.5), width + " Today rows: the check is drawn at 40 px or less, in proportion to the words " + JSON.stringify(bin.map((r) => Math.round(r.ctrl.w) + "x" + Math.round(r.ctrl.h))));
+    ok(!!cre && cre.done && !!cre.undo && Math.abs(cre.undo.cy - cre.ctrl.cy) <= 1 && cre.undo.x + cre.undo.w <= cre.ctrl.x && cre.h <= 80,
+      width + " Today: a done row is one line, its Undo beside its check (centres " + (cre && cre.undo && Math.round(cre.undo.cy) + " / " + Math.round(cre.ctrl.cy)) + ", row " + (cre && Math.round(cre.h)) + " px tall)");
+    const hits = [];
+    for (const sel of ['.hb-row:has-text("Take creatine") .hb-check', '.hb-row:has-text("Take creatine") [data-act=undo]', '.hb-row:has-text("Read") .hb-check', ".hb-row .hb-plus"]) {
+      const el = await p.$(sel); const hb = el ? await hitbox(p, el) : null; hits.push({ sel, w: hb && Math.round(hb.w), h: hb && Math.round(hb.h) });
+    }
+    ok(hits.every((x) => x.h >= 48 && x.w >= 48), width + " Today rows: the check, + and Undo keep 48 x 48 hit areas " + JSON.stringify(hits));
+    await p.goto(m.BASE + "/habits/?view=progress"); await p.waitForSelector(".hb-counters", { timeout: 15000 }); await sleep(400);
+    const tp = await tinyOn(p);
+    ok(wholeTiny(tp), width + " Progress: Tiny is at least " + TINY_MIN + " px tall, at a whole-pixel scale of his art " + JSON.stringify(tp));
+    ok(!m.errors.length, width + " polish checks: no page errors" + (m.errors.length ? " (" + m.errors.join(" | ") + ")" : ""));
+    await m.ctx.close();
+  }
+  // the picker: a label that wraps sets 20 px lines, balanced; the tiles in a row share one height
+  for (const width of [360, 375, 390, 1280]) {
+    const m = await open(b, { width, qs: "?view=new", wait: ".mb-tpl" }); const p = m.page;
+    const r = await p.evaluate(() => {
+      const tiles = [...document.querySelectorAll(".mb-tpl")].map((t) => { const s = t.querySelector("span:last-child"), b = t.getBoundingClientRect(), cs = getComputedStyle(s);
+        const rg = document.createRange(); rg.selectNodeContents(s); const lines = new Set([...rg.getClientRects()].map((x) => Math.round(x.top))).size;
+        return { t: s.textContent, top: Math.round(b.top), h: b.height, lines, lh: cs.lineHeight, sh: s.getBoundingClientRect().height, wrap: cs.textWrapStyle || cs.textWrap }; });
+      const rowsBy = {}; tiles.forEach((x) => (rowsBy[x.top] = rowsBy[x.top] || []).push(x.h));
+      return { tiles, uneven: Object.entries(rowsBy).filter(([, hs]) => Math.max(...hs) - Math.min(...hs) > 0.5) };
+    });
+    const wrapped = r.tiles.filter((x) => x.lines > 1), badLh = wrapped.filter((x) => x.lh !== "20px" || Math.abs(x.sh - x.lines * 20) > 1 || !/balance/.test(x.wrap || ""));
+    ok(r.tiles.length >= 10 && !r.uneven.length, width + ": the template tiles in each row share one height" + (r.uneven.length ? " " + JSON.stringify(r.uneven) : ""));
+    ok((width >= 1280 || wrapped.length >= 2) && !badLh.length, width + ": a wrapped template name sets balanced 20 px lines (" + wrapped.length + " wrapped)" + (badLh.length ? " -> " + JSON.stringify(badLh.slice(0, 3)) : ""));
+    await m.ctx.close();
+  }
+
   if (unknown.length) console.log("\nUnlisted findings:\n  " + unknown.join("\n  "));
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);

@@ -15,6 +15,7 @@
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const { member, standIn, SEEDS } = require("../members-harness");
+const { hitbox } = require("../lib/hitbox");
 const L = require(path.join(__dirname, "..", "..", "assets/js/habits/logic.js"));
 
 let pass = 0, fail = 0;
@@ -1665,12 +1666,17 @@ const PM_SPY = () => {
       await p.goto(m.BASE + "/habits/" + v); await p.waitForSelector(v === "?view=new" ? ".mb-tpl" : v ? ".hb-counters" : ".hb-daypanel", { timeout: 15000 }); await sleep(400);
       const r = await p.evaluate(() => {
         const over = document.documentElement.scrollWidth > innerWidth + 1;
-        const small = [...document.querySelectorAll("#habits button, #habits a, #habits input, #habits select")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== "hidden" && e.offsetParent && !e.disabled && b.height < 47.5 && !e.matches(".hb-row .hb-name, .hb-card h3 > button"); }).map((e) => (e.className || e.tagName) + ":" + Math.round(e.getBoundingClientRect().height));
+        // (a control drawn under 48 px is marked here and measured below with its ::before hit area, as the a11y suite does)
+        const small = [...document.querySelectorAll("#habits button, #habits a, #habits input, #habits select")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== "hidden" && e.offsetParent && !e.disabled && b.height < 47.5 && !e.matches(".hb-row .hb-name, .hb-card h3 > button"); }).map((e, i) => { e.dataset.small48 = String(i); return i; });
         const tiny = [...document.querySelectorAll("#habits *")].filter((e) => e.offsetParent && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12).map((e) => e.className);
         return { over, small, tiny };
       });
       if (r.over) bad.push((v || "Today") + " overflows");
-      if (r.small.length) bad.push((v || "Today") + " small targets " + r.small.slice(0, 4).join(","));
+      const small = [];
+      for (const i of r.small) { const el = await p.$('[data-small48="' + i + '"]'); const hb = await hitbox(p, el);
+        if (hb.h < 47.5) small.push((await el.evaluate((e) => e.className || e.tagName)) + ":" + Math.round(hb.w) + "x" + Math.round(hb.h)); }
+      await p.evaluate(() => document.querySelectorAll("[data-small48]").forEach((e) => delete e.dataset.small48));
+      if (small.length) bad.push((v || "Today") + " small targets " + small.slice(0, 4).join(","));
       if (r.tiny.length) bad.push((v || "Today") + " tiny text " + r.tiny.slice(0, 3).join(","));
     }
     ok(!bad.length, name + " px: no sideways scroll, targets 48 px tall, no tiny text" + (bad.length ? " (" + bad.join("; ") + ")" : ""));
@@ -1701,6 +1707,29 @@ const PM_SPY = () => {
   {
     const m = await open(b, { sample: false, width: 390, reduced: true }); const p = m.page;
     ok(await p.evaluate(() => document.getAnimations().length === 0), "reduced motion: nothing animates on Today");
+    await m.ctx.close();
+  }
+
+  console.log("22. H9 polish: Tiny is the aura card's hero, whole pixels on 1x, 2x and 3x screens; a done row is one line");
+  // his art is 48 x 88 (assets/js/characters.js): on every screen density the hero shows him 176 CSS px tall, a whole
+  // number of screen pixels per art pixel (2 at 1x, 4 at 2x, 6 at 3x), on Today and on Progress
+  for (const [width, dpr] of [[360, 1], [390, 2], [360, 3], [1280, 1]]) {
+    const m = await open(b, { sample: false, width, dpr }); const p = m.page; const got = [];
+    for (const v of ["", "?view=progress"]) {
+      if (v) { await p.goto(m.BASE + "/habits/" + v); await p.waitForSelector(".hb-counters", { timeout: 15000 }); await sleep(300); }
+      got.push(await p.evaluate(() => { const c = document.querySelector("#hb-char canvas.bm-char"), r = c.getBoundingClientRect();
+        return { h: r.height, w: r.width, k: r.height * devicePixelRatio / c.height, art: c.width + "x" + c.height }; }));
+    }
+    ok(got.every((t) => t.art === "48x88" && Math.abs(t.h - 176) < 0.01 && Math.abs(t.w - 96) < 0.01 && Math.abs(t.k - 2 * dpr) < 0.01),
+      width + " px at " + dpr + "x: Tiny is 96 x 176 on Today and Progress, " + 2 * dpr + " screen pixels per art pixel " + JSON.stringify(got));
+    // check one off: its row stays one line, Undo beside the check, and the list below doesn't jump by a line of links
+    const before = await p.goto(m.BASE + "/habits/").then(() => p.waitForSelector(".hb-daypanel")).then(() => sleep(300)).then(() => p.evaluate(() => document.querySelector(".hb-row").getBoundingClientRect().height));
+    await tap(p, row(p, "Take creatine").locator(".hb-check")); await settle(m, 400);
+    const r = await p.evaluate(() => { const rw = [...document.querySelectorAll(".hb-row.done")].find((x) => /Take creatine/.test(x.textContent)); if (!rw) return null;
+      const u = rw.querySelector("[data-act=undo]"), c = rw.querySelector(".hb-check"), ub = u && u.getBoundingClientRect(), cb = c.getBoundingClientRect();
+      return { h: rw.getBoundingClientRect().height, undoInCtrl: !!(u && u.closest(".hb-ctrl")), rowact: !!rw.querySelector(".hb-rowact"), dy: ub ? Math.abs((ub.top + ub.bottom) / 2 - (cb.top + cb.bottom) / 2) : null }; });
+    ok(!!r && r.undoInCtrl && !r.rowact && r.dy <= 1 && Math.abs(r.h - before) <= 1, width + " px at " + dpr + "x: the done row keeps its height (" + Math.round(before) + " -> " + (r && Math.round(r.h)) + "), Undo beside its check " + JSON.stringify(r));
+    noErrors(m, width + " px at " + dpr + "x hero");
     await m.ctx.close();
   }
 
