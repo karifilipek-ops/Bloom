@@ -142,10 +142,10 @@ const PAGES = {
     },
     async "TDEE adds up: BMR + steps + workouts + food"() {
       const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => parseInt(document.getElementById(i).textContent.replace(/[^\d]/g, ""), 10), id);
-      // [sex, lb, body fat, steps, hours]: worked out here from the formula on its own, digesting food being 10% of the total.
+      // [sex, lb, body fat, steps, hours]: worked out here from the formula on its own, everyday movement being 15% of BMR and digesting food 10% of the total.
       for (const [sex, w, bf, steps, tile, hrs] of [["m", 175, 20, 7000, "0.5", 0.5], ["m", 175, 20, 1000, "0.5", 0.5], ["f", 150, 28, 9000, "3", 3], ["m", 200, 10, 12000, "7.5", 7.5], ["m", 300, 42, 7000, "5.5", 5.5]]) {
         await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", await p.evaluate((h) => [...document.querySelectorAll(".seg[data-name=hours] button")][["0.5", "3", "5.5", "7.5"].indexOf(h)].dataset.value, tile)); await go(p);
-        const bmr = 370 + 9.82 * w * (1 - bf / 100), neat = steps * 0.0005 * w / 2.20462, eat = bmr * 0.0625 * hrs, want = (bmr + neat + eat) / 0.9, who = `TDEE ${sex} ${w} lb ${tile} h`;
+        const bmr = 370 + 9.82 * w * (1 - bf / 100), neat = bmr * 0.15 + steps * 0.0005 * w / 2.20462, eat = bmr / 32 * hrs, want = (bmr + neat + eat) / 0.9, who = `TDEE ${sex} ${w} lb ${tile} h`;
         ok(Math.abs(await n("r-tdee") - want) <= 1, `${who}: ${await n("r-tdee")}, want ${Math.round(want)}`);
         const bar = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#r-legend strong")].map((e) => [e.textContent.split(" ")[0], parseInt(e.textContent.split(" ")[1], 10)])));
         ok(Math.abs(bar.BMR - await n("r-bmr") / await n("r-tdee") * 100) <= 1.6 && bar.TEF === 10 && Object.values(bar).reduce((a, b) => a + b) === 100, `${who}: the bar agrees with the numbers above it ${JSON.stringify(bar)}`);
