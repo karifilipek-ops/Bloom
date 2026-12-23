@@ -753,32 +753,67 @@ html.mb-on body.hb-member .site-header:has(.mb-testchip) { --mb-headtop: max(22p
 /* ---------- H9 polish: the Pixel aura card, the rows and the habit picker (Tony's screenshot review) ----------
    Spacing from DESIGN.md's phone scale (8 / 16 / 24), type from its scale (title 28, body 21, label 19), no new
    colours: every colour here is one habits.css already uses. */
-/* the day card: a stacked hero. The date on top, Tiny centred on his stage at 2 CSS px per art pixel (176 px tall),
-   his level as a nameplate under him, then today: Daily XP, n / m done, the bar, the week. 16 px padding all round. */
-body.hb-member .hb-daypanel { padding: 16px; }
+/* the day card: a stacked hero, sized so a habit shows on a phone's first screen (H9 fold). The date line sits over the
+   stage's top corners with the week controls; Tiny centred on his stage at 2 CSS px per art pixel (176 px tall); his
+   level as a nameplate under him; then today on one line (n / m done, Daily XP), the bar and the week strip. */
+body.hb-member .hb-daypanel { padding: 12px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; }
+body.hb-member .hb-daypanel > * { grid-column: 1 / -1; }
+body.hb-member .hb-daypanel > .hb-dayhero { grid-row: 1; }
+body.hb-member .hb-daypanel > .hb-sum { grid-row: 2; grid-column: 1; }
+body.hb-member .hb-daypanel > .hb-dxp { grid-row: 2; grid-column: 2; }
+body.hb-member .hb-daypanel > .hb-bar { grid-row: 3; }
+body.hb-member .hb-daypanel > .hb-week { grid-row: 4; }
+body.hb-member .hb-daypanel > .hb-weeknav { grid-row: 5; }
+/* the date line over the stage: the date on the left, the previous / next week controls on the right (phones) */
+body.hb-member .hb-dnav { position: absolute; z-index: 3; top: 12px; left: 16px; right: 16px; height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
+body.hb-member .hb-dnav > * { pointer-events: auto; }
 body.hb-member .hb-daypanel .hb-pdate { margin: 0; line-height: 24px; }
+body.hb-member .hb-wkbtns { display: flex; gap: 16px; }
+body.hb-member .hb-wk { position: relative; width: 32px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: none; color: #ece6fa; display: grid; place-items: center; cursor: pointer; }
+body.hb-member .hb-wk::before { content: ""; position: absolute; left: -8px; right: -8px; top: -12px; bottom: -12px; }
+body.hb-member .hb-wk:disabled { opacity: .35; cursor: default; }
+body.hb-member .hb-wk:focus-visible { outline: 3px solid #bcb2f6; outline-offset: 2px; }
 body.hb-member .hb-dayhero { display: block; margin: 0; text-align: center; }
-body.hb-member .hb-dayhero .hb-ministage { height: 200px; margin: 0; }   /* 176 px of Tiny + 8 px to his feet + the platform */
+body.hb-member .hb-dayhero .hb-ministage { height: 186px; margin: 0; }   /* 176 px of Tiny + 8 px to his feet + 2 */
 body.hb-member .hb-game .hb-stage::after { left: calc(50% - 72px); right: calc(50% - 72px); bottom: 2px; height: 16px; }
 body.hb-member .hb-game .hb-stage .hb-ripple { left: calc(50% - 72px); right: calc(50% - 72px); bottom: 2px; height: 16px; }
 body.hb-member .hb-game .hb-beam { left: calc(50% - 104px); right: calc(50% - 104px); }
-body.hb-member .hb-game .hb-char { margin-bottom: 10px; }
-body.hb-member .hb-dayhero .hb-lv { margin: 16px 0 0; font-size: 19px; line-height: 24px; letter-spacing: .1em; }
+body.hb-member .hb-game .hb-char { margin-bottom: 8px; }
+body.hb-member .hb-dayhero .hb-lv { margin: 12px 0 0; font-size: 19px; line-height: 24px; letter-spacing: .1em; }
 body.hb-member .hb-game .hb-lv { transform-origin: center; }
 body.hb-member .hb-dayhero .hb-xpmini { margin: 8px 0 0; }
 body.hb-member .hb-dayhero .hb-xpmini i { height: 12px; }
 /* "260 / 900 XP" and "640 XP to level 4" on one line under the bar, at its two ends */
-body.hb-member .hb-dayhero .hb-xptext { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: 19px; line-height: 20px; text-align: left; }
+body.hb-member .hb-dayhero .hb-xptext { display: flex; justify-content: space-between; gap: 8px; margin: 6px 0 0; font-size: 19px; line-height: 20px; text-align: left; }
 body.hb-member .hb-dayhero .hb-xptext br { display: none; }
-/* today, under the hero: one 16 px step from it, 8 px inside each group */
-body.hb-member .hb-daypanel .hb-dxp { margin: 24px 0 0; min-height: 40px; padding: 0 12px; box-sizing: border-box; }
-body.hb-member .hb-daypanel .hb-dxp b { font-size: 21px; }
-body.hb-member .hb-daypanel .hb-sum { margin: 16px 0 8px; gap: 8px; min-height: 0; }
-body.hb-member .hb-daypanel .hb-count { font-size: 21px; line-height: 28px; }
+/* today on one line: n / m done on the left, Daily XP on the right (no box of its own) */
+body.hb-member .hb-daypanel .hb-sum { margin: 12px 0 0; gap: 8px; min-height: 28px; flex-wrap: nowrap; }
+body.hb-member .hb-daypanel .hb-count { font-size: 21px; line-height: 28px; white-space: nowrap; }
 body.hb-member .hb-daypanel .hb-count b { font-size: 28px; }
-body.hb-member .hb-daypanel > .hb-bar { margin: 0; }
-body.hb-member .hb-daypanel .hb-week { margin-top: 16px; padding-bottom: 8px; }
+body.hb-member .hb-daypanel .hb-dxp { margin: 12px 0 0; min-height: 28px; padding: 0; border: 0; background: none; justify-content: flex-end; gap: 8px; }
+body.hb-member .hb-daypanel .hb-dxp b { margin-left: 0; font-size: 21px; white-space: nowrap; }
+body.hb-member .hb-daypanel > .hb-bar { margin: 8px 0 0; }
+body.hb-member .hb-daypanel .hb-week { margin-top: 12px; padding-bottom: 4px; }
+body.hb-member .hb-game .hb-day { min-height: 52px; }
 body.hb-member .hb-daypanel .hb-weeknav { margin: 0; min-height: 48px; }
+/* wider screens: Earlier / Later under the strip, as before; phones: the date line's controls instead, and the row
+   only comes back to hold "Back to today" when another day is open */
+@media (min-width: 481px) { body.hb-member .hb-wkbtns { display: none; } }
+@media (max-width: 480px) {
+  body.hb-member .hb-weeknav .hb-wprev, body.hb-member .hb-weeknav .hb-wnext { display: none; }
+  body.hb-member .hb-weeknav { justify-content: center; }
+  body.hb-member .hb-weeknav.hb-ontoday { display: none; }
+  body.hb-member .hb-daypanel:has(.hb-weeknav.hb-ontoday) .hb-week { border-bottom: 0; padding-bottom: 0; }   /* the strip ends the card */
+}
+/* the peek cue (small phones): a label on the card's bottom edge says the habits are just below */
+body.hb-member .hb-peek { display: none; }
+body.hb-member .hb-peek + .hb-sec { margin-top: 16px; }   /* the first list heading: one 16 px step under the card */
+@media (max-width: 380px) {
+  body.hb-member .hb-peek { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; width: fit-content; margin: -14px auto 0; padding: 2px 12px; box-sizing: border-box;
+    min-height: 28px; border: 2px solid #1d1b2e; border-radius: 999px; background: #f7f8fd; color: #1d1b2e; font-family: var(--vt-native, VT323), monospace; font-size: 17px; line-height: 20px; letter-spacing: .06em; }
+  body.hb-member .hb-peek svg { transform: rotate(90deg); }
+  body.hb-member .hb-peek + .hb-sec, body.hb-member .hb-peek + .hb-older { margin-top: 8px; }
+}
 
 /* Progress: the same hero size, beside the level (its big number keeps the side-by-side layout) */
 body.hb-member .hb-pgame { padding: 16px; }

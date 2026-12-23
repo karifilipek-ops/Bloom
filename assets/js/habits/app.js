@@ -391,7 +391,12 @@
     var pl = level();
     var M = !!S.member;
     // members: the date line sits in the panel (long, or short at 390 px and below: D46)
-    var dline = M ? '<p class="hb-lv hb-pdate mb-hbdate"><span class="mb-dlong">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.longDate(date)) + '</span><span class="mb-dshort">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.dayDate(date)) + "</span></p>" : "";
+    // the week before and after: on phones (480 px and below) these two controls in the date line are the way to other
+    // weeks (no row of their own, so a habit shows on the first screen); wider screens keep Earlier / Later under the strip
+    var canPrev = !S.histFrom || L.addDays(ws, -7) >= S.histFrom, canNext = L.addDays(ws, 7) <= L.addDays(S.today, 7);
+    var wkBtn = function (on, d, name, ic) { return '<button type="button" class="hb-wk" data-act="day" data-d="' + d + '" aria-label="' + name + '"' + (on ? "" : " disabled") + ">" + icon(ic, 20) + "</button>"; };
+    var dline = M ? '<div class="hb-dnav"><p class="hb-lv hb-pdate mb-hbdate"><span class="mb-dlong">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.longDate(date)) + '</span><span class="mb-dshort">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.dayDate(date)) + "</span></p>" +
+      '<span class="hb-wkbtns">' + wkBtn(canPrev, L.addDays(ws, -7), "Earlier week", "back") + wkBtn(canNext, L.addDays(ws, 7), "Later week", "next") + "</span></div>" : "";
     if (M) main = "";                                   // (the members title row replaces "Your habits.")
     main += '<section class="hb-game hb-daypanel" aria-label="' + esc(L.longDate(date)) + ": " + sum.done + " of " + sum.total + ' done">' + dline + '<div class="hb-dayhero"><div class="hb-stage hb-ministage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level ' + pl.lvl + " · " + titleFor(pl.lvl) + "</p>" + blocks(pl.max ? 1 : pl.into / pl.span, "hb-xp hb-xpmini") +
@@ -399,9 +404,10 @@
       '<div class="hb-sum"><span class="hb-count"><b>' + sum.done + "</b> / " + sum.total + " done</span>" + reminderChip() + "</div>" +
       '<div class="hb-bar" role="progressbar" aria-label="Daily habits done" aria-valuemin="0" aria-valuemax="' + sum.total + '" aria-valuenow="' + sum.done + '"><i style="width:' + pct + '%"></i></div>' +
       '<ol class="hb-week" aria-label="Choose a day">' + strip + "</ol>" +
-      '<div class="hb-weeknav">' + (!S.histFrom || L.addDays(ws, -7) >= S.histFrom ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, -7) + '">' + icon("back", 16) + " Earlier</button>" : "<span></span>") +
-      (isToday ? "" : '<button type="button" class="hb-link" data-act="day" data-d="' + S.today + '">Back to today</button>') +
-      (L.addDays(ws, 7) <= L.addDays(S.today, 7) ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div></section>";
+      '<div class="hb-weeknav' + (isToday ? " hb-ontoday" : "") + '">' + (canPrev ? '<button type="button" class="hb-link hb-wprev" data-act="day" data-d="' + L.addDays(ws, -7) + '">' + icon("back", 16) + " Earlier</button>" : "<span></span>") +
+      (isToday ? "" : '<button type="button" class="hb-link hb-wtoday" data-act="day" data-d="' + S.today + '">Back to today</button>') +
+      (canNext ? '<button type="button" class="hb-link hb-wnext" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div></section>" +
+      (M ? '<p class="hb-peek" aria-hidden="true">' + (pending.length ? "Up next" : "Your habits") + icon("next", 16) + "</p>" : "");
     if (M && ws <= editFrom()) main += '<p class="hb-small hb-older">' + esc(COPY_OLDER) + "</p>";   // the oldest week that can be changed
     if (M) main += tzCard();
     if (date > S.today) main += '<p class="hb-banner"><span>Planned for ' + esc(rel.toLowerCase() === "tomorrow" ? "tomorrow" : L.longDate(date)) + ". You can check these off on the day.</span></p>";
@@ -1126,11 +1132,11 @@
     at(1500, function () {                                                                          // celebrate
       S.cheerUntil = Date.now() + 2400; if (S.charM) S.charM.express("happy");
       stage.classList.add("hb-celebrate");
-      var head = panel.querySelector(".hb-lv");                                 // the heading says it, like the mockup
+      var head = panel.querySelector(".hb-dayhero .hb-lv, .hb-hero .hb-lv");      // the heading says it, like the mockup (never the date line)
       if (head) { head.textContent = "Level up!"; head.classList.add("hb-lvupnow"); }
     });
     at(2900, function () {                                                                          // new level
-      var head = panel.querySelector(".hb-lv"); if (head) { head.classList.remove("hb-lvupnow"); if (!panel.querySelector(".hb-dayhero")) head.textContent = "Level"; }
+      var head = panel.querySelector(".hb-dayhero .hb-lv, .hb-hero .hb-lv"); if (head) { head.classList.remove("hb-lvupnow"); if (!panel.querySelector(".hb-dayhero")) head.textContent = "Level"; }
       showLevel(pl.lvl, true); setFill(0); glow(0.25, 500);
     });
     at(3700, function () {                                                                          // ready
