@@ -358,8 +358,24 @@ const CASES = {
       await t.start("run_5k"); await p.fill("#t-m", ""); await p.fill("#t-s", ""); await p.focus("#t-m"); await p.evaluate((x) => { const e = document.getElementById("t-m"); e.value = x; e.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertFromPaste" })); }, text);
       eq([await p.inputValue("#t-m"), await p.inputValue("#t-s")].join(), want, text + " pasted"); await t.back(); }
     // Going to the seconds on purpose: what is typed there stays there.
+    for (const [m, s] of [["60", "0"], ["90", "0"], ["83", "5"]]) { await t.start("one_mile"); await p.fill("#t-m", ""); await p.fill("#t-s", ""); await p.focus("#t-m"); await p.keyboard.type(m); eq(await p.evaluate(() => document.activeElement.id), "t-s", "two digits move on to the seconds"); await p.click("#t-s"); await p.keyboard.type(s); eq([await p.inputValue("#t-m"), await p.inputValue("#t-s")].join(), m + "," + s, `mile: ${m}, a tap on the seconds, then ${s}`); await t.back(); }
     for (const [m, s, want] of [["90", "00", "90,00"], ["90", "5", "90,5"], ["8", "30", "8,30"], ["24", "30", "24,30"]]) { await t.start(m > 60 || m === "8" ? "one_mile" : "run_5k"); await p.fill("#t-m", ""); await p.fill("#t-s", ""); await p.focus("#t-m"); await p.keyboard.type(m); await p.click("#sex [data-value=f]"); await p.click("#t-s"); await p.keyboard.type(s); eq([await p.inputValue("#t-m"), await p.inputValue("#t-s")].join(), want, m + " then " + s); await t.back(); }
     await t.done("typed times");
+  },
+  async "the numbers under the graph stay inside the card and apart"() {
+    await Promise.all([320, 390, 1280].map(async (width) => {
+      const t = await open({ context: { viewport: { width, height: 844 }, reducedMotion: "reduce" } }), p = t.page;
+      for (const [id, v] of [["run_5k", ["60", "00"]], ["run_5k", ["120", "00"]], ["run_5k", ["14", "00"]], ["one_mile", ["90", "00"]], ["one_mile", ["4", "10"]], ["bench_press", "700"], ["waist_circumference", "78"], ["vo2_max", "95"]]) {
+        await t.start(id); await p.click("#sex [data-value=m]"); if (Array.isArray(v)) { await p.fill("#t-m", v[0]); await p.fill("#t-s", v[1]); } else await p.fill("#value", v); if (await p.isVisible("#reps")) await p.fill("#reps", "1"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(150);
+        for (const vs of ["first", "last"]) {
+          const tab = p.locator("#rk-who button")[vs](); if (await tab.isVisible().catch(() => false)) { await tab.click(); await p.waitForTimeout(250); }
+          const r = await p.evaluate(() => { const c = document.querySelector("#rk-chart svg").getBoundingClientRect(), b = [...document.querySelectorAll("#rk-chart .rk-tick")].map((e) => e.getBoundingClientRect()).sort((x, y) => x.left - y.left); return { n: b.length, edge: Math.min(b[0].left - c.left, c.right - b[b.length - 1].right), gap: Math.min(...b.slice(1).map((x, i) => x.left - b[i].right)) }; });
+          ok(r.n > 2 && r.edge >= 5 && r.gap >= 5, `${width} ${id} ${v} ${vs}: ` + JSON.stringify(r));
+        }
+        await t.back();
+      }
+      await t.done("numbers under the graph " + width);
+    }));
   },
   async "typing a score: half-typed numbers leave nothing behind"() {
     const t = await open(), p = t.page, ticks = () => p.evaluate(() => [...document.querySelectorAll("#rk-chart .rk-tick")].map((e) => e.textContent + "@" + Math.round(e.getAttribute("x"))).join()); await t.bench(315);

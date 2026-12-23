@@ -39,8 +39,10 @@
     // On the way from another plan, numbers on both scales just slide. The old scale's others fade first, then the new one's.
     var before = m.from ? m.from.ticks : [], late = m.from ? clamp((m.part - 0.35) / 0.65, 0, 1) : 1;
     function same(list, t) { return list.filter(function (o) { return o.label === t.label; })[0]; }
-    out.ticks = ax.ticks.map(function (t) { var o = same(before, t); return { x: at(t.value), value: t.value, label: t.label, seen: o ? o.seen + (1 - o.seen) * m.part : late }; });
-    before.forEach(function (t) { var o = t.seen * (1 - m.part / 0.35); if (o > 0 && !same(ax.ticks, t)) out.ticks.push({ x: at(t.value), value: t.value, label: t.label, seen: o }); });
+    // A long number at the very end ("1:00:00") stops short of the card's edge. The share cards see to their own.
+    function under(t) { var half = t.label.length * 6.3 / 2 + 8; return frame ? at(t.value) : clamp(at(t.value), half, width - half); }
+    out.ticks = ax.ticks.map(function (t) { var o = same(before, t); return { x: under(t), value: t.value, label: t.label, seen: o ? o.seen + (1 - o.seen) * m.part : late }; });
+    before.forEach(function (t) { var o = t.seen * (1 - m.part / 0.35); if (o > 0 && !same(ax.ticks, t)) out.ticks.push({ x: under(t), value: t.value, label: t.label, seen: o }); });
     function mark(v) { var x = at(v); return { x: x, y: m.from ? heightAt(line, x) : y(bell.height(m.unitToStored(v))) }; }
     out.at = at;
 
