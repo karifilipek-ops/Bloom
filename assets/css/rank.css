@@ -27,11 +27,6 @@ html body.clean.rank main .rk-tests .seg.multi { display: grid; grid-template-co
 html body.clean.rank main .rk-tests .seg.multi button { min-width: 0; min-height: var(--h-choice); padding: 4px 6px; white-space: normal; text-align: center; line-height: 19px; letter-spacing: .012em; }
 html body.clean.rank main .rk-tests .seg.multi button > span { min-width: 0; }
 body.rank .rk-two { font-size: .72em; line-height: 0; vertical-align: baseline; position: relative; top: .16em; letter-spacing: 0; }
-html body.clean.rank main .rk-hint {
-  margin: 18px 0 0; padding: 13px 14px; min-height: 76px; box-sizing: border-box; display: flex; align-items: center;
-  background: var(--tile); border: 1px solid var(--tile-edge); border-radius: 12px; color: var(--text); text-align: left;
-  font-family: var(--f-type); font-size: 18.5px; letter-spacing: .01em; line-height: 24px;
-}
 html body.clean.rank main #rk-picker .actions { margin-top: 22px; }
 html body.clean.rank main :is(#rk-picker, #rk-entry) .actions .btn { min-height: 62px; font-size: 31px; letter-spacing: .053em; }
 @media (max-width: 359px) { html body.clean.rank main :is(#rk-picker, #rk-entry) .actions .btn { font-size: 25px; letter-spacing: .02em; padding: 0 10px; } }

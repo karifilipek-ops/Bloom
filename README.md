@@ -92,14 +92,14 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **Who people are ranked against: every adult on Earth of their sex** (Tony, Dec 2026), including people who never train, older
   people and people who can't do the test. The first version ranked against each study's own people, so a 315 squat "beat 9%":
   9% of competitive powerlifters. Never go back to ranking against a study's sample.
-- **The second tab: "Vs lifters", "Vs runners" or "Vs marathoners"** next to "Vs gen pop" (Tony's names, Dec 2026). Below, Everyone means the "Vs gen pop" tab. Next to everyone on Earth a 315 and a 405 squat are both "99%", so
+- **The first tab: "Vs lifters", "Vs runners" or "Vs marathoners"**, before "Vs gen pop" (Tony's names and order, Dec 2026). Below, Everyone means the "Vs gen pop" tab. Next to everyone on Earth a 315 and a 405 squat are both "99%", so
   tests with an obvious crowd (`crowd` in `rank-tests.js`) also rank against people who do it: the lifts, push-ups, pull-ups and Muscle Mass
-  against lifters, the mile, 5K and 10K against runners, the marathon against people who finished one that year. Every new result opens on Everyone.
-  Height, waist, arm, pulse, grip, plank and VO2 max have no second tab. For the barbell lifts, lifters are the trained part of the same world
+  against lifters, the mile, 5K and 10K against runners, the marathon against people who finished one that year. Every new result opens on that crowd.
+  Height, waist, arm, pulse, grip, plank and VO2 max have no tabs: only Everyone. For the barbell lifts, lifters are the trained part of the same world
   model, so the two tabs can't contradict each other; the others have a `"crowd"` block in `world-params.json`. Where lifters sit was set
   between gym members who were tested and people who log lifts online, then checked against the Strength Standards calculator's levels:
   its intermediate lifter beats roughly 8 in 10 lifters their size (68% to 88%, by lift and sex; held by `tests/rank-tests.test.js`). These are estimates too.
-  At every age no more people reach a mark on the second tab than on Everyone, and it is never the easier crowd; the test holds both.
+  At every age no more people of a crowd reach a mark than on Everyone, and it is never the easier crowd; the test holds both.
 - **The ranks are estimates, not measurements.** Nobody has tested the whole world. For each test the model starts from published
   studies of real people, corrects for who took part, splits people by age (and into untrained, trained and advanced for strength),
   allows for people who can't do it, and adds everyone up with the UN's count of adults by single year of age (2025).
@@ -121,11 +121,17 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
 - **The form never asks who to compare with.** "How you stack up" under the result ranks the same score
   inside each age band and, for the lifts, each weight class (`stack()` in `rank-tests.js`), with the classes written as body weights in the visitor's unit.
+  It has its own "Vs lifters" and "Vs gen pop" tabs, which follow the ones on top when those change.
+- **How to do a test is shown once the test is open**, never on the picker (Tony, Dec 2026).
 - **Switching tests.** On the form and the result the title is a dropdown of the tests in that category (`#rk-pick` and its list `#rk-menu`); the real `h1` stays for screen readers.
 - **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell to each group, so walkers and lifters don't leave lumps.
   Where most people score zero (pull-ups, women's push-ups) the hill peaks at zero with a short foot below it, because the real
-  shape is a wall. Percentiles never use the drawing. The scale always runs until the bell is down on both sides.
-- **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of people" on every test ("of lifters" or "of runners" on the second tab), with
+  shape is a wall. Percentiles never use the drawing. The scale runs until the bell is down on both sides, and on to `REACH`.
+- **How far the What If goes** (`REACH` in `rank-tests.js`): to the best people in the world, just past the records as of December 2026, for men and
+  women, in both units, on both tabs. Men's bench 550, squat 850 and deadlift 1,000 lb are Tony's own numbers. Endless-set stunts (10,507 push-ups,
+  a 9-hour plank) are left out, so push-ups, pull-ups and the plank stop at a great single effort. A bigger typed result still stretches the scale.
+  The first What If stays a next step (`own` in `axis()`), not a share of the longer scale. Sources: `tools/rank/README.md`.
+- **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of people" on every test ("of lifters" or "of runners" on that tab), with
   no group name, no asterisk and nothing above the graph (Tony, Dec 2026). Who the people are is in "Data & method" only.
   It is always one line: `fitCap()` sizes it to the card.
 - **One movement between steps** (`swap()` in `rank.js`): fade out, change, rise in, with the header and dropdown held still. The first screen is written out in the HTML because

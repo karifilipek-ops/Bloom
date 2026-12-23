@@ -10,7 +10,7 @@
   // ---------- the tests, in picker order ----------
   // kind: what the entry step shows (lift, weight, reps, time, vo2, bpm, height, ffmi, length).
   // hint: at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
-  // toward: which way the first What If goes. crowd: the second group a result can be ranked against, after everyone.
+  // toward: which way the first What If goes. crowd: the people who do this, whom a result is ranked against first. Everyone is one tap away.
   var TESTS = [
     { id: "bench_press", crowd: "lifters", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85] },
@@ -58,8 +58,8 @@
   var CATEGORIES = [["strength", "Strength"], ["cardio", "Cardio"], ["body", "Physique"]];
 
   // ---------- who a score is ranked against ----------
-  // Every adult in the world of the same sex: that is what a result opens on. Lifts, reps, muscle and runs can also be
-  // ranked among people who lift or run (test.crowd), one tap away. The data holds both groups by age too and, for the
+  // Lifts, reps, muscle and runs open on the people who lift or run (test.crowd), with every adult in the world of the
+  // same sex one tap away (Tony, Dec 2026). The other tests only have everyone. The data holds both groups by age too and, for the
   // barbell lifts, by body weight, for "How you stack up".
   function Problem(field, message) { this.field = field; this.message = message; }   // an entry the page has to explain
 
@@ -135,6 +135,8 @@
     return unit === "reps" ? (score === 1 ? "rep" : "reps") : unit;
   }
   function full(test, score, unit) { var u = suffix(test, unit, score); return show(test, score, unit) + (u ? " " + u : ""); }
+  // The same on the graph, where there is little room: whole minutes of a marathon as 3:45h, like the 4h and 8h under it.
+  function brief(test, score, unit) { return full(test, score, unit).replace(/^(\d+:\d\d):00$/, test.step === 60 ? "$1h" : "$&"); }
   function read(test, text, unit) {   // what someone typed -> a number, or NaN
     if (unit === "s") return readClock(text);
     if (test.kind === "height" && unit === "in") return readFeet(text);
@@ -184,13 +186,46 @@
 
   // ---------- the axis, shared by the chart and the slider ----------
   var TICKS = { plain: [1, 2, 5, 10, 20, 25, 50, 100, 150, 200, 250, 300, 500, 1000, 2000], "in": [1, 2, 4, 6, 12, 24], s: [15, 30, 60, 120, 180, 300, 600, 900, 1200, 1800, 3600, 7200, 14400] };
-  // Runs until the drawn hill has come down on both sides, so no curve is ever cut off, and always includes the scores in `include`.
+  // How far the What If and the chart go: what the best (or tallest, or leanest) people in the world really reach, just past
+  // the record as of December 2026, so nobody knows a real person who is off the end. [lowest, highest] for men and women,
+  // null where the curve's own end is far enough. Bench, squat and deadlift for men are Tony's own numbers. Endless-set
+  // stunts (10,507 push-ups, a 9-hour plank) are left out: these are one hard set. Sources: tools/rank/README.md.
+  var REACH = {
+    bench_press: { lb: [[null, 550], [null, 460]], kg: [[null, 250], [null, 210]] },
+    squat: { lb: [[null, 850], [null, 730]], kg: [[null, 385], [null, 335]] },
+    deadlift: { lb: [[null, 1000], [null, 660]], kg: [[null, 455], [null, 300]] },
+    overhead_press: { lb: [[null, 480], [null, 275]], kg: [[null, 220], [null, 125]] },
+    push_ups: { reps: [[null, 250], [null, 200]] },
+    pull_ups: { reps: [[null, 100], [null, 60]] },
+    plank: { s: [[null, 1200], [null, 1200]] },
+    grip_strength_both: { lb: [[null, 530], [null, 400]], kg: [[null, 240], [null, 180]] },
+    grip_strength_one: { lb: [[null, 264], [null, 200]], kg: [[null, 120], [null, 90]] },
+    vo2_max: { "ml/kg/min": [[null, 100], [null, 85]] },
+    resting_heart_rate: { bpm: [[25, 110], [25, 110]] },
+    one_mile: { s: [[220, null], [245, null]] },
+    run_5k: { s: [[750, null], [830, null]] },
+    run_10k: { s: [[1560, null], [1710, null]] },
+    marathon: { s: [[7140, null], [7740, null]] },
+    height: { "in": [[48, 99], [46, 89]], cm: [[122, 252], [117, 226]] },
+    ffmi: { "kg/m2": [[null, 42], [null, 30]] },
+    arm_circumference: { "in": [[null, 23], [null, 20]], cm: [[null, 58], [null, 51]] },
+    waist_circumference: { "in": [[24, 75], [22, 75]], cm: [[61, 190], [56, 190]] }
+  };
+  function reach(ref, unit) { var r = REACH[ref.d.protocol_id][unit][ref.d.group.sex === "male" ? 0 : 1]; return [r[0] === null ? Infinity : r[0], r[1] === null ? -Infinity : r[1]]; }
+
+  // Runs from the slowest or lightest to the best in the world, never cuts the drawn hill off, and always includes the scores in `include`.
   function axis(test, ref, unit, include) {
+    var own = scale(test, ref, unit, include, [Infinity, -Infinity]), all = scale(test, ref, unit, include, reach(ref, unit));
+    all.own = own.hi - own.lo;       // the width of the hill itself, for the size of the first What If
+    return all;
+  }
+  function scale(test, ref, unit, include, far) {
     var slowFirst = ref.direction === "lower_better";
     var bell = ref.bell(), end = function (side) { return E.convert(bell.edge(0.02, side), ref.unit, unit); };
     var lo = end(-1), hi = end(1), low = Infinity, high = -Infinity;
     (include || []).forEach(function (v) { if (isFinite(v)) { low = Math.min(low, v); high = Math.max(high, v); } });
-    lo = Math.min(lo, low); hi = Math.max(hi, high);
+    var ends = [far[0] < Math.min(lo, low), far[1] > Math.max(hi, high)];      // the scale stops exactly at the best in the world, not at the next round number
+    lo = Math.min(lo, low, far[0]); hi = Math.max(hi, high, far[1]);
     var list = unit === "s" ? TICKS.s : unit === "in" && test.kind === "height" ? TICKS["in"] : TICKS.plain, most = unit === "s" ? 5 : 6, step, a, b;
     for (var i = 0; i < list.length; i++) {
       step = list[i]; a = unit === "s" ? Math.ceil(lo / step) : Math.max(0, Math.round(lo / step)); b = unit === "s" ? Math.floor(hi / step) : Math.round(hi / step);
@@ -201,6 +236,8 @@
     while ((b + 0.25) * step < high) b++;
     var from = Math.min(lo, Math.max(0, (a - 0.25) * step)), to = Math.max(hi, (b + 0.25) * step), ticks = [];
     if (unit === "s") { from = Math.min(lo, Math.max(0, low - (hi - lo) * 0.03)); to = Math.max(hi, high + (hi - lo) * 0.03); }      // round hours are too far apart to start and end on
+    if (ends[0]) from = lo;
+    if (ends[1]) to = hi;
     for (var k = a; k <= b; k++) if (k * step >= from - 1e-9 && k * step <= to + 1e-9) ticks.push({ value: k * step, label: tickLabel(test, k * step, unit, step) });
     if (ticks.length > most + 2) ticks = ticks.filter(function (t, n) { return n % 2 === 0; });
     return { lo: from, hi: to, ticks: ticks, reversed: slowFirst };
@@ -213,8 +250,10 @@
   // The first What If: 11% of the axis toward a better score, or along the scale when neither way is better. A run
   // is 10% faster instead: the walkers' long tail would make 11% of the axis an absurd jump.
   function firstWhatIf(test, ref, ax, score, unit) {
-    var step = stepOf(test, unit), way = test.toward || (ref.direction === "lower_better" ? -1 : 1), g = limits(ref, unit);
-    var move = Math.max(step, ref.direction === "lower_better" ? score * 0.1 : (ax.hi - ax.lo) * 0.11), v = Math.round((score + way * move) / step) * step;
+    var step = stepOf(test, unit), way = test.toward || (ref.direction === "lower_better" ? -1 : 1), g = limits(ref, unit), far = reach(ref, unit);
+    if (way > 0 && score <= far[1]) g[1] = Math.min(g[1], far[1]);
+    if (way < 0 && score >= far[0] && isFinite(far[0])) g[0] = Math.max(g[0], far[0]);      // never past the best in the world
+    var move = Math.max(step, ref.direction === "lower_better" ? score * 0.1 : ax.own * 0.11), v = Math.round((score + way * move) / step) * step;
     if (v > g[1] || v < g[0]) v = Math.round((score - way * move) / step) * step;   // no room that way: go the other way
     return round(Math.min(g[1], Math.max(g[0], v)), 4);
   }
@@ -331,8 +370,8 @@
   return {
     TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, Problem: Problem,
     groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, oneRepMax: oneRepMax,
-    clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
-    limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, firstWhatIf: firstWhatIf,
+    clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, brief: brief, suffix: suffix, read: read,
+    limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach, firstWhatIf: firstWhatIf,
     ordinal: ordinal, whole: whole, percentileText: percentileText, phrase: phrase, caption: caption, change: change, changeText: changeText,
     SOURCE_LINE: SOURCE_LINE, about: about, crowdWho: crowdWho, crowdHow: crowdHow, round: round
   };

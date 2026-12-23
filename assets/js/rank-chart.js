@@ -13,7 +13,7 @@
   // m: { ref, ax, unitToStored(v), you, what, whatText, from, part }   what may be null (the shared image shows the real
   // result only). from: another plan the curve is on its way from, and part (0 to 1) how far it has come.
   function plan(m, width) {
-    var L = INSET, R = width - INSET, W = R - L, ax = m.ax, bell = m.ref.bell(), n = 180;
+    var L = INSET, R = width - INSET, W = R - L, ax = m.ax, bell = m.ref.bell(), n = 420;      // the scale runs to the best in the world, so the hill can be a small part of it
     function at(v) {                 // on the way from another plan the scale itself slides, so every mark keeps its order
       var f = clamp((v - ax.lo) / (ax.hi - ax.lo), 0, 1), x = L + (ax.reversed ? 1 - f : f) * W;
       return m.from ? m.from.at(v) * (1 - m.part) + x * m.part : x;
@@ -57,15 +57,22 @@
     // it nears YOU's square and is gone when it is inside it: the label still says where the What If is.
     var near = Math.max(Math.abs(x - you.x), Math.abs(y - you.y)), r = near < 7.6 ? 0 : Math.min(5, near - 7.2);
     var lo = half + 5, hi = p.width - half - 5, side = was && Math.abs(x - you.x) < 5 ? was : x >= you.x ? 1 : -1;
-    if (side > 0 && you.x + clear > hi) side = -1; else if (side < 0 && you.x - clear < lo) side = 1;
+    if (side > 0 ? you.x + clear > hi : you.x - clear < lo) {
+      // Little room between YOU and the edge of the card: low on the curve the label fits beside the line itself, under the
+      // word YOU. Otherwise it goes to the other side.
+      var snug = half + 6, at = you.x + side * snug, fits = side > 0 ? at <= hi : at >= lo;
+      if (fits && settle({ x: x, y: y, r: r, c: at, len: len }, p).box.t > 24) clear = snug; else side = -side;
+    }
     var c = clamp(x, lo, hi); c = clamp(side > 0 ? Math.max(c, you.x + clear) : Math.min(c, you.x - clear), lo, hi);
     return settle({ x: x, y: y, r: r, side: side, c: c, text: text, len: len }, p);
   }
   // Fills in what follows from where the label is across the card (w.c), including while it slides past YOU.
   function settle(w, p) {
-    var half = w.len / 2, crest = p.line.reduce(function (a, q) { return q[1] < a[1] ? q : a; });
-    var top = heightAt(p.line, clamp(crest[0], w.c - half - 3, w.c + half + 3));      // the highest the curve gets under the label
-    w.ly = Math.max(10, Math.min(top - 13, w.y - 25));
+    // Clear of the curve under the label, and of the diamond. Next to a steep hill it starts to climb early, so a dragged
+    // label rises over it at a steady pace instead of hopping.
+    var half = w.len / 2, y = w.y - 25;
+    p.line.forEach(function (q) { y = Math.min(y, q[1] - 13 + 2.6 * Math.max(0, Math.abs(q[0] - w.c) - half - 3), q[1] - 25 + 2.6 * Math.abs(q[0] - w.x)); });
+    w.ly = Math.max(10, y);
     w.box = { a: w.c - half, b: w.c + half, t: w.ly - 9, u: w.ly + 7 }; w.textX = w.box.a; w.textY = w.ly + 5.2;
     var foot = clamp(w.x, w.c - Math.max(0, half - 8), w.c + Math.max(0, half - 8));
     w.leader = [[w.x, w.y - w.r - 1.5], [foot, w.ly + 9.5]];

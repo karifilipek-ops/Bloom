@@ -140,6 +140,14 @@ eq(T.whole(100), 99.9, "never 100th"); eq(T.whole(99.6), 99, "99.6 is not rounde
 const five = T.pickGroup(B.run_5k, refs.run_5k, { sex: "m" });
 ok(T.rank(five, 1200, "s").percentile > T.rank(five, 1500, "s").percentile && /^FASTER THAN/.test(T.caption(B.run_5k, T.rank(five, 1500, "s"))), "faster is better");
 ok(T.axis(B.run_5k, five, "s", [1500]).reversed, "faster is to the right");
+// Tony, Dec 2026: the What If only went to 215 lb on a 185 bench. It has to reach the best people in the world on every test, for
+// men and women, in both units, whoever they are ranked against. His own numbers for the three big lifts; the rest are records.
+{ const far = (id, sex, units, among) => { const t = B[id], r = T.pickGroup(t, refs[id], { sex, among: among || "" }), u = T.unitOf(t, units); return { t, r, u, ax: T.axis(t, r, u, []) }; };
+  for (const among of ["", "lifters"]) for (const [id, lb, kg] of [["bench_press", 550, 250], ["deadlift", 1000, 455], ["squat", 850, 385]]) eq([far(id, "m", "imperial", among).ax.hi, far(id, "m", "metric", among).ax.hi].join(), lb + "," + kg, id + " tops out where Tony set it, " + (among || "everyone"));
+  const BEST = { bench_press: [0, 457.5], squat: [0, 728], deadlift: [0, 658], overhead_press: [478, 0], push_ups: [240, 190], pull_ups: [90, 55], vo2_max: [96.7, 78.6], resting_heart_rate: [27, 30], one_mile: [222.66, 247.64], run_5k: [755.36, 834], run_10k: [1571, 1726], marathon: [7170, 7796], height: [98.8, 88], ffmi: [41, 29], arm_circumference: [22, 18] };
+  for (const id in BEST) BEST[id].forEach((best, i) => { if (!best) return; for (const among of ["", B[id].crowd]) { if (among === undefined) continue; const { r, t, u, ax } = far(id, i ? "f" : "m", "imperial", among); ok(best >= ax.lo && best <= ax.hi, id + (i ? " women" : " men") + ": the best in the world is on the slider: " + best + " in " + ax.lo + " to " + ax.hi); } });
+  const { r, t, u } = far("bench_press", "m", "imperial", "lifters"), ax = T.axis(t, r, u, [185]), w = T.firstWhatIf(t, r, ax, 185, u); ok(w >= 200 && w <= 240, "the longer slider still opens on a next step, not a record: " + w);
+  eq(T.axis(t, r, u, [700]).hi >= 700, true, "a bigger typed score still fits"); }
 
 // The line under the chart says "people" on every test (Tony, Dec 2026).
 const cap = (id, a, v, u) => { const r = T.pickGroup(B[id], refs[id], a); return T.caption(B[id], T.rank(r, v, u)); };
