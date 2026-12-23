@@ -416,18 +416,6 @@
      "read": "abstract",
      "finding_quote": "Daily supplementation with MVM or CE compared to placebo did not affect two-year changes in NfL, NT1, and oAβ.",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "25996285",
-     "doi": "10.3390/nu7053796",
-     "title": "Improved blood biomarkers but no cognitive effects from 16 weeks of multivitamin supplementation in healthy older adults.",
-     "first_author": "Harris",
-     "year": 2015,
-     "journal": "Nutrients",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "No cognitive improvements were observed after supplementation with either formula",
-     "funding_or_coi": null
     }
    ]
   },
@@ -633,15 +621,15 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 13,
-   "studies_basis": "8 trials in the Long and Benton 2013 review plus 5 later trials: White 2015 (one mood subscale better), and Pipingas 2013, Docherty 2025, Ford 2019 and Oliver-Baxter 2018 (no gain on the main mood scores). Trials that added herbs, omega-3 or CoQ10 are left out. The abstract of the 2013 review doesn't give its total number of people.",
+   "studies": 12,
+   "studies_basis": "8 trials in the Long and Benton 2013 review plus 4 later trials: White 2015 (one of its mood scores better), and Docherty 2025, Ford 2019 and Oliver-Baxter 2018 (no gain on the main mood scores). Later trials of pills with herbs, omega-3 or CoQ10 are left out, including the Swisse trial (Pipingas 2013). Some of the 8 older trials may have used mixes too. The abstract of the 2013 review doesn't give its total number of people.",
    "studies_min": true,
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "A review of 8 older trials found a small lift. Of the 5 trials since then, 4 found no gain on their main mood scores.",
+   "grade_reason": "A review of 8 older trials found a small lift. Of the 4 trials since then, 3 found no gain and 1 found a gain on just one of its mood scores.",
    "safety_label": null,
    "effect_number": "8 trials: mild mental health symptoms 0.30 standard deviations better (95% CI 0.18 to 0.43); depression score 0.20 (-0.03 to 0.42, not clear).",
    "real_life": "In a 6-month trial, 108 adults felt better whether they got the vitamins or the dummy pill.",
@@ -683,25 +671,13 @@
      "year": 2015,
      "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "MVM treatment was also associated with significantly improved mood, as measured by reduced scores on the \"depression-dejection\" subscale of the Profile of Mood States (p = 0.018).",
-     "funding_or_coi": null
+     "read": "full_text",
+     "finding_quote": "MVM treatment was associated with significantly lower scores on the depression/dejection subscale of the POMS, compared to placebo",
+     "funding_or_coi": "The tablets (Berocca) and dummy pills were made by Bayer."
     }
    ],
-   "counter_evidence": "Four later trials found no gain on their main mood scores. In a larger trial of adults at risk of depression, a multivitamin with omega-3 was linked to slightly worse mood scores.",
+   "counter_evidence": "Three later trials found no gain on their main mood scores. In a larger trial of adults at risk of depression, a multivitamin with omega-3 was linked to slightly worse mood scores.",
    "counter_sources": [
-    {
-     "pmid": "23727255",
-     "doi": "10.1016/j.appet.2013.05.016",
-     "title": "The effects of multivitamin supplementation on mood and general well-being in healthy young adults. A laboratory and at-home mobile phone assessment.",
-     "first_author": "Pipingas",
-     "year": 2013,
-     "journal": "Appetite",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "No significant treatment effects were found for any chronic laboratory mood measures.",
-     "funding_or_coi": null
-    },
     {
      "pmid": "39363110",
      "doi": "10.1038/s41430-024-01517-6",
@@ -759,26 +735,26 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 12,
-   "studies_basis": "8 trials in the Long and Benton 2013 review plus 4 later trials that measured felt stress: White 2015, Pipingas and Camfield 2013 (one trial, two papers), Ford 2019 and Docherty 2025. None of the 4 found a gain on the main stress scale. Not every one of the 8 older trials may have measured stress, and the abstract doesn't say.",
+   "studies": 11,
+   "studies_basis": "8 trials in the Long and Benton 2013 review plus 3 later trials that measured felt stress: White 2015, Ford 2019 and Docherty 2025. None of the 3 found a gain on the main stress scale. The Swisse trial (Camfield 2013) is left out because its pills had herbs too; it found no gain either. Not every one of the 8 older trials may have measured stress, and the abstract doesn't say.",
    "studies_min": true,
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The older trials found people felt a little less stressed. The 4 since then found no gain on the main stress questionnaire, so it isn't settled.",
+   "grade_reason": "The older trials found people felt a little less stressed. The 3 since then found no gain on the main stress questionnaire, so it isn't settled.",
    "safety_label": null,
    "effect_number": "8 trials: 0.35 standard deviations less stress (95% CI 0.22 to 0.47).",
-   "real_life": "The clearest wins came from fizzy or high-dose B vitamin formulas such as Berocca, taken for about a month. Don't expect the same from a basic multivitamin.",
+   "real_life": "Two of the older wins came from Berocca, a high-dose B vitamin tablet, taken for about a month. Don't expect the same from a basic multivitamin.",
    "groups": [
     {
      "group": "High-B formulas",
      "finding": "In 215 working men, about a month of Berocca lowered stress scores and raised vigor."
     },
     {
-     "group": "Adults aged 20 to 50",
-     "finding": "In 138 adults, 16 weeks of a high-B multivitamin didn't change the main stress score, though weekly phone ratings were a bit better."
+     "group": "Young adults",
+     "finding": "In 58 adults aged 18 to 40, 4 weeks of Berocca didn't change their stress score."
     },
     {
      "group": "Men over 70",
@@ -787,7 +763,7 @@
    ],
    "dose": "One tablet a day, usually a high-B formula",
    "duration": "4 weeks to 6 months",
-   "plain_english": "Formulas with a lot of B vitamins may take the edge off a little. The older studies say yes, the newer ones mostly say no. A plain once-a-day multivitamin is less likely to do much here.",
+   "plain_english": "Formulas with a lot of B vitamins may take the edge off a little. The older studies say yes, the newer ones say no. A plain once-a-day multivitamin is less likely to do much here.",
    "sources": [
     {
      "pmid": "23362497",
@@ -823,22 +799,22 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "treatment with Berocca was associated with consistent and statistically significant reductions in anxiety and perceived stress.",
-     "funding_or_coi": "Tested the brand Berocca. Funding not seen in the abstract."
+     "funding_or_coi": "Tested the brand Berocca. One author is listed in OpenAlex at the drug company Hoffmann-La Roche."
     }
    ],
    "counter_evidence": "Every later trial we found missed on the main stress scale. In one of them, both groups felt less stressed by the end.",
    "counter_sources": [
     {
-     "pmid": "24284609",
-     "doi": "10.3390/nu5114429",
-     "title": "The effects of multivitamin supplementation on diurnal cortisol secretion and perceived stress.",
-     "first_author": "Camfield",
-     "year": 2013,
+     "pmid": "26529011",
+     "doi": "10.3390/nu7115451",
+     "title": "Effects of Four-Week Supplementation with a Multi-Vitamin/Mineral Preparation on Mood and Blood Biomarkers in Young Adults: A Randomised, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "White",
+     "year": 2015,
      "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "No significant differences in PSS were found between groups, with PSS increasing in both groups across the course of the study.",
-     "funding_or_coi": null
+     "read": "full_text",
+     "finding_quote": "There was no significant effect of treatment on other POMS subscales, nor total mood disturbance, nor the PSS",
+     "funding_or_coi": "The tablets (Berocca) and dummy pills were made by Bayer."
     },
     {
      "pmid": "31612139",
@@ -873,8 +849,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Counted by hand: 7 trials. 2 found a benefit, 4 found none and 1 was split. A floor, because some trials in the Long and Benton 2013 review aren't named in its abstract. The Physicians' Health Study II counted fatigue as a possible side effect and makes up most of the people.",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 trials. 2 found a benefit and 4 found none. A floor, because some trials in the Long and Benton 2013 review aren't named in its abstract. The Physicians' Health Study II counted fatigue as a possible side effect and makes up most of the people. The Swisse trial (Pipingas 2013) is left out because its pills had herbs too; its results were split.",
    "counted_trials": [
     {
      "pmid": "10907676",
@@ -890,11 +866,6 @@
      "pmid": "20737518",
      "who": "Haskell 2010",
      "result": "benefit"
-    },
-    {
-     "pmid": "23727255",
-     "who": "Pipingas 2013",
-     "result": "split"
     },
     {
      "pmid": "26529011",
@@ -913,12 +884,12 @@
     }
    ],
    "studies_min": true,
-   "participants": 15376,
+   "participants": 15438,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Of 7 trials, 2 found people less tired, 4 found no clear difference and 1 was split. Both wins were for mental tiredness during long lab tests.",
+   "grade_reason": "Of 6 trials, 2 found people less tired and 4 found no clear difference. Both wins were for mental tiredness during long lab tests.",
    "safety_label": null,
    "effect_number": "Long and Benton 2013 review: 0.27 standard deviations less tired (95% CI 0.15 to 0.40).",
    "real_life": "Among 14,641 men who took a multivitamin or a dummy pill for about 11 years, the two groups reported tiredness about equally often.",
@@ -977,7 +948,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The longest trial found no difference in fatigue, and a Swiss study of 1,361 adults found no link between taking vitamins and feeling less tired.",
+   "counter_evidence": "The longest trial found no difference in fatigue, a trial in young adults found the pills didn't make mental work less tiring, and a Swiss study of 1,361 adults found no link between taking vitamins and feeling less tired.",
    "counter_sources": [
     {
      "pmid": "23162860",
@@ -992,16 +963,16 @@
      "funding_or_coi": "Funded by the US National Institutes of Health, BASF, Pfizer and DSM Nutritional Products. Pfizer made the multivitamin (Centrum Silver)."
     },
     {
-     "pmid": "23727255",
-     "doi": "10.1016/j.appet.2013.05.016",
-     "title": "The effects of multivitamin supplementation on mood and general well-being in healthy young adults. A laboratory and at-home mobile phone assessment.",
-     "first_author": "Pipingas",
-     "year": 2013,
-     "journal": "Appetite",
+     "pmid": "26529011",
+     "doi": "10.3390/nu7115451",
+     "title": "Effects of Four-Week Supplementation with a Multi-Vitamin/Mineral Preparation on Mood and Blood Biomarkers in Young Adults: A Randomised, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "White",
+     "year": 2015,
+     "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "No significant treatment effects were found for any chronic laboratory mood measures.",
-     "funding_or_coi": null
+     "read": "full_text",
+     "finding_quote": "MVM treatment was not associated with any change in this response to cognitive assessment.",
+     "funding_or_coi": "The tablets (Berocca) and dummy pills were made by Bayer."
     },
     {
      "pmid": "40053071",
@@ -1258,14 +1229,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "All 3 trials point to slightly fewer cataracts, but 3 is a short list. In one of them, a less common type of cataract became more common.",
+   "grade_reason": "All 3 trials point to slightly fewer cataracts, but 3 is a short list. In one of them, cataracts at the back of the lens became more common.",
    "safety_label": null,
    "effect_number": "Physicians' Health Study II: hazard ratio 0.91 (95% CI 0.83 to 0.99). Italian-American trial: 0.82 (0.68 to 0.98) for any lens change; 0.66 (0.50 to 0.88) for cataracts in the center of the lens; 2.00 (1.35 to 2.98) for those at the back.",
    "real_life": "In the men's trial, about 119 of every 1,000 men got a cataract over 11 years on the multivitamin, against about 129 of every 1,000 on the dummy pill.",
    "groups": [
     {
      "group": "Center of the lens",
-     "finding": "This common type fell by about a third in two trials."
+     "finding": "Cataracts here fell by about a third in two trials."
     },
     {
      "group": "Back of the lens",
@@ -1273,11 +1244,11 @@
     },
     {
      "group": "Poor diets",
-     "finding": "One of the trials was in rural China, where diets were short on many nutrients. People aged 65 to 74 gained most."
+     "finding": "One of the trials was in Linxian, China, where diets were poor. The gain was in people aged 65 to 74."
     }
    ],
    "dose": "One standard tablet a day",
-   "duration": "5 to 11 years",
+   "duration": "9 to 11 years in the two longest trials",
    "plain_english": "This is one of the few places a multivitamin seems to do something. Older adults who took one for years got slightly fewer cataracts. It's a small edge, and it didn't mean fewer cataract operations in the trial that checked.",
    "sources": [
     {
@@ -1618,7 +1589,7 @@
    ],
    "dose": "One standard tablet a day",
    "duration": "8 weeks to 2 years",
-   "plain_english": "A multivitamin won't make you stronger or fitter if you already eat enough. Trials in lifters, athletes and older adults all came up empty. Protein, creatine and training do far more here.",
+   "plain_english": "A multivitamin won't make you stronger or fitter if you already eat enough. Trials in lifters, athletes and older adults all came up empty.",
    "sources": [
     {
      "pmid": "1602947",
@@ -1711,7 +1682,7 @@
    "quality": "good",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "All 5 trials together show about 69% fewer of these birth defects, and US experts call the benefit certain. It's a B only because there are 5 trials. No one would run more now, because a dummy pill would be unethical.",
+   "grade_reason": "All 5 trials together show about 69% fewer of these birth defects, and US experts are highly certain it works. It's a B only because an A needs at least 10 trials.",
    "safety_label": null,
    "effect_number": "Relative risk 0.31 (95% CI 0.17 to 0.58) for defects of the brain and spine, rated high quality by Cochrane.",
    "real_life": "In a Hungarian trial, 6 of 2,052 pregnancies without the vitamins had one of these defects. With a multivitamin containing folic acid, it was 0 of 2,104.",
@@ -1722,12 +1693,12 @@
     },
     {
      "group": "Too much vitamin A does the opposite",
-     "finding": "Among women who took more than 10,000 IU a day of preformed vitamin A in pills, about 1 baby in 57 had a birth defect caused by it."
+     "finding": "Among women who took more than 10,000 IU a day of preformed vitamin A in pills, the researchers blamed it for birth defects in about 1 baby in 57."
     }
    ],
    "dose": "A tablet with 400 to 800 mcg of folic acid a day",
    "duration": "From at least a month before pregnancy through the first two months",
-   "plain_english": "This is the strongest reason to take one. If you could become pregnant, a daily tablet with folic acid greatly lowers the chance of serious defects of the baby's brain and spine. Start before you're pregnant, because these form in the first weeks. Pick one with little or no preformed vitamin A.",
+   "plain_english": "This is the strongest reason to take one. If you could become pregnant, a daily tablet with folic acid greatly lowers the chance of serious defects of the baby's brain and spine. Start at least a month before you're pregnant, like the women in the trial did. Pick one with little or no preformed vitamin A.",
    "sources": [
     {
      "pmid": "26662928",
@@ -1811,7 +1782,7 @@
    "grade_reason": "Iron pills have killed small children, though rarely, and deaths fell in the 1990s. For adults the worry is mainly hemochromatosis, a condition that makes the body store too much iron.",
    "safety_label": "Keep iron away from kids",
    "effect_number": "US child deaths from iron peaked at 10 in 1991 and fell to 2 in 1995.",
-   "real_life": "At a poison center in Illinois, most of 459 iron cases in young children were from multivitamins. None was severe. Strong iron pills are the bigger danger.",
+   "real_life": "At a poison center in Illinois, most of 459 iron cases in young children were from multivitamins. None was severe. Strong adult iron pills are the bigger danger.",
    "groups": [
     {
      "group": "Small children",
@@ -1822,7 +1793,7 @@
      "finding": "Their body already stores too much iron, mainly in the liver, so pick a formula without it."
     }
    ],
-   "dose": "Depends on body weight; prenatal pills and iron tablets hold the most",
+   "dose": "Depends on the child's weight and how much iron is in each pill",
    "duration": "One accidental swallow can be enough",
    "plain_english": "Some multivitamins have iron, and that's a real danger to a small child who swallows a handful. Lock them up, gummies included. If you have hemochromatosis, buy one with no iron. If you don't know whether you need iron, a blood test can tell you.",
    "sources": [
@@ -1848,6 +1819,18 @@
      "type": "guideline",
      "read": "abstract",
      "finding_quote": "Haemochromatosis is characterised by elevated transferrin saturation (TSAT) and progressive iron loading that mainly affects the liver.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16601499",
+     "doi": "10.1097/01.mop.0000193275.62366.98",
+     "title": "Iron: not a benign therapeutic drug.",
+     "first_author": "Madiwale",
+     "year": 2006,
+     "journal": "Curr Opin Pediatr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Evidence-based consensus guidelines have determined that the threshold for referral to a healthcare facility is 40 mg/kg of elemental iron in the form of adult iron formulations.",
      "funding_or_coi": null
     }
    ],
@@ -1953,7 +1936,7 @@
    ],
    "dose": "One standard tablet a day",
    "duration": "3.6 to 11.2 years",
-   "plain_english": "Nobody is sure whether a multivitamin affects bleeding. The two big trials got a mix of slightly more and slightly less, depending on the kind. The people running them saw no safety concerns overall.",
+   "plain_english": "Nobody is sure whether a multivitamin affects bleeding. The two big trials got a mix of slightly more and slightly less, depending on the kind. The researchers behind one said it looked like chance, and the other team saw no safety concerns.",
    "sources": [
     {
      "pmid": "35294969",
@@ -1998,7 +1981,7 @@
   }
  ],
  "dosing": {
-  "typical": "One standard tablet a day, with most nutrients near 100% of the daily value. More isn't better, so skip formulas with several times that. If you could become pregnant, check that it has 400 to 800 mcg of folic acid. On a GLP-1 medicine and eating a lot less, a basic one can help cover gaps, but ask for blood tests too: in one review, more than 60% of users got too little calcium and iron from food.",
+  "typical": "One standard tablet a day, with most nutrients near 100% of the daily value. More isn't better, so skip formulas with several times that. If you could become pregnant, check that it has 400 to 800 mcg of folic acid. On a GLP-1 medicine and eating a lot less, a basic one is a reasonable way to cover gaps, though we found no trial testing that. More than 60% of users in one review got too little calcium and iron, so ask about blood tests.",
   "timing": "Any time of day you'll remember. If you take thyroid medicine or an antibiotic, keep them apart, because minerals in the tablet can block them. For pregnancy, start at least a month before trying.",
   "with_food": "Take it with your main meal and a glass of water. That's how one recent 12-week trial had people take it.",
   "sources": [
@@ -2036,7 +2019,7 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "Multivitamins are recommended to address micronutrient insufficiencies as determined by individual deficiencies and suboptimal intake.",
-    "funding_or_coi": null
+    "funding_or_coi": "All four authors are listed in OpenAlex as working for GNC, which sells supplements."
    },
    {
     "pmid": "39363110",
@@ -2091,7 +2074,7 @@
      "type": "observational",
      "read": "abstract",
      "finding_quote": "MVM use was associated with higher nutrient intake and lower prevalence of inadequacies of almost all micronutrients examined",
-     "funding_or_coi": null
+     "funding_or_coi": "Three authors work for Pfizer Consumer Healthcare, which made Centrum."
     },
     {
      "pmid": "35294969",
@@ -2151,7 +2134,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "exhibited similar Vitamin C absorption and bioavailability to a comparator caplet in healthy adults and were considered bioequivalent.",
-     "funding_or_coi": null
+     "funding_or_coi": "Three authors are listed in OpenAlex as working for Church & Dwight, which makes the gummy."
     },
     {
      "pmid": "31067745",
@@ -2241,7 +2224,7 @@
   },
   {
    "form": "Eye formulas (AREDS)",
-   "what_we_know": "High doses of zinc, vitamin C and vitamin E, sold for macular degeneration. They slow it in people who already have a moderate case. They aren't multivitamins, and there's no reason to take one for healthy eyes.",
+   "what_we_know": "High doses of zinc, vitamin C and vitamin E, sold for macular degeneration. They slow it in people who already have a moderate case. The original had beta-carotene, so smokers should ask for a version without it. These aren't multivitamins, and they aren't for healthy eyes.",
    "sources": [
     {
      "pmid": "11594942",
@@ -2358,7 +2341,7 @@
     "type": "observational",
     "read": "abstract",
     "finding_quote": "increased the proportion exceeding the tolerable upper intake level of folic acid.",
-    "funding_or_coi": null
+    "funding_or_coi": "Three authors work for Pfizer Consumer Healthcare, which made Centrum."
    }
   ]
  },
@@ -2581,6 +2564,9 @@
   "Mood and Stress: the abstract of the Long and Benton 2013 review doesn't list its 8 trials or their size, so the counts are floors and the number of people is blank.",
   "Quality of Life sits at too small to matter because the two biggest trials found nothing or about a third of a point. The 2026 review, with authors from the maker of Centrum, is more positive.",
   "Memory: the older review's gain for recall right away (0.32) is above our small cut-off. We went with the two biggest trials.",
+  "Fatigue: 4 of 6 trials found nothing, which is close to no effect. We kept it mixed because the older pooled number is clear (0.27).",
+  "Ford 2019 tested Blackmores Executive B Stress Formula. We couldn't see its full ingredient table, so check for herbs before counting it for good.",
+  "Scite check pending: the daily limit was used up on 2026-12-23. All 73 DOIs matched exactly in OpenAlex, none marked retracted.",
   "Funding for the older eye trials (CTNS, Linxian) wasn't in the abstracts.",
   "Heston 2026 is a one-author check of Amazon labels in a small journal. It's used only for what labels say.",
   "We found no trial showing that people on GLP-1 medicines do better with a multivitamin. The advice rests on two reviews of shortfalls."
@@ -2594,12 +2580,12 @@
   {
    "tool": "PubMed",
    "query": "multivitamin and cognition, memory or dementia (COSMOS, PHS II, reviews)",
-   "results": "COSMOS sub-studies, PHS II, 1 meta-analysis and 3 smaller trials used"
+   "results": "COSMOS sub-studies, PHS II, 1 meta-analysis and 2 smaller trials used"
   },
   {
    "tool": "PubMed",
    "query": "multivitamin and mood, stress, anxiety, fatigue or quality of life",
-   "results": "2 reviews and 11 trials used; trials with herbs, CoQ10 or omega-3 left out"
+   "results": "2 reviews and 9 trials used; trials with herbs, CoQ10 or omega-3 left out"
   },
   {
    "tool": "PubMed",
