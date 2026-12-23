@@ -25,11 +25,11 @@
    "comparator": "placebo or control oil",
    "verdict": "works",
    "evidence_grade": "A",
-   "grade_reason": "90 RCTs with a clear dose-response, and Cochrane independently rates the triglyceride effect high-certainty. The dose-response paper found signs of small-study bias, but the direction is not in doubt.",
+   "grade_reason": "86 RCTs with a clear dose-response, and Cochrane independently rates the triglyceride effect high-certainty. The dose-response paper found signs of small-study bias, but the direction is not in doubt. The participant count is for the whole 90-trial review.",
    "effect_size": "moderate",
    "effect_number": "At 2 g/day EPA+DHA: -42.6 mg/dL (95% CI -53.4 to -31.8). At 1 g/day: -19.2 mg/dL (-32.0 to -6.4). At 3 g/day: -68.9 mg/dL (-98.4 to -39.4).",
    "absolute_meaning": "At 2 g/day, about 50 mg/dL lower in people with high blood fats and about 27 mg/dL lower in people without. A lab number moving is not the same thing as fewer heart attacks.",
-   "trials": 90,
+   "trials": 86,
    "participants": 72598,
    "dose_studied": "EPA+DHA about 1 to 4 g/day. The useful drops show up at 2 g/day and up; AHA describes 4 g/day of prescription product for high triglycerides.",
    "duration_studied": "Median about 13 weeks",
@@ -56,7 +56,7 @@
      "journal": "The Cochrane database of systematic reviews",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "increasing LCn3 slightly reduces risk of coronary heart disease mortality and events, and reduces serum triglycerides (evidence mainly from supplement trials)",
+     "finding_quote": "increasing LCn3 reduced triglycerides by ˜15% in a dose-dependent way (high-certainty evidence)",
      "funding_or_coi": null
     },
     {
@@ -115,7 +115,7 @@
      "journal": "The Cochrane database of systematic reviews",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "increasing LCn3 slightly reduces risk of coronary heart disease mortality and events, and reduces serum triglycerides (evidence mainly from supplement trials)",
+     "finding_quote": "cardiovascular events (RR 0.96, 95% CI 0.92 to 1.01; 140,482 participants; 17,619 people experienced events in 43 RCTs; high-certainty evidence)",
      "funding_or_coi": null
     },
     {
@@ -141,18 +141,6 @@
      "read": "abstract",
      "finding_quote": "there was no significant difference in the risk of serious vascular events between those who were assigned to receive n-3 fatty acid supplementation and those who were assigned to receive placebo",
      "funding_or_coi": "British Heart Foundation and others (per abstract)"
-    },
-    {
-     "pmid": "34932079",
-     "doi": "10.1001/jama.2021.21187",
-     "title": "Effect of Long-term Supplementation With Marine Omega-3 Fatty Acids vs Placebo on Risk of Depression or Clinically Relevant Depressive Symptoms and on Change in Mood Scores: A Randomized Clinical Trial",
-     "first_author": "Okereke",
-     "year": 2021,
-     "journal": "JAMA",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "These findings do not support the use of omega-3 supplements in adults to prevent depression.",
-     "funding_or_coi": "Includes NIH research support (PubMed publication type)"
     }
    ],
    "counter_evidence": "The best case for it: a 38-trial meta-analysis found a small drop in major events (RR 0.95, 95% CI 0.92 to 0.98) and nonfatal heart attack (RR 0.87, 0.81 to 0.93), though it mixes in high-dose prescription trials. In VITAL, total heart attacks were lower (HR 0.72, 0.59 to 0.90), but that was a secondary result. A 2025 Bayesian re-analysis of VITAL argues the coronary benefit is real (HR 0.88 to 0.93) while stroke does not change.",
@@ -187,17 +175,17 @@
    "id": "heart-events-prescription",
    "outcome": "Preventing heart events (prescription high dose)",
    "kind": "felt",
-   "population": "High-risk patients already on statins, most with heart disease or diabetes and raised triglycerides. Prescription products only, not store-bought fish oil.",
-   "comparator": "placebo oils that differ by trial",
+   "population": "High-risk patients already on statins. REDUCE-IT and STRENGTH picked people with raised triglycerides; RESPECT-EPA picked people with heart disease and low blood EPA. Prescription products only, not store-bought fish oil.",
+   "comparator": "mineral oil (REDUCE-IT), corn oil (STRENGTH), or no placebo at all (RESPECT-EPA, open-label)",
    "verdict": "mixed",
-   "evidence_grade": "B",
-   "grade_reason": "Two very large, well-run trials directly disagree (HR 0.75 vs 0.99). They used different omega-3s and different placebo oils, so size alone cannot settle it. A third, open question is whether mineral oil made the placebo group worse.",
+   "evidence_grade": "C",
+   "grade_reason": "Two very large trials directly disagree (HR 0.75 vs 0.99), and a third, open-label one landed on the line (P = 0.055). They used different omega-3s, doses and comparison groups, and it is still open whether mineral oil made one placebo group worse. When good evidence conflicts like this, the answer could change, so C.",
    "effect_size": "unclear",
    "effect_number": "REDUCE-IT (purified EPA vs mineral oil): HR 0.75 (95% CI 0.68 to 0.83). STRENGTH (EPA+DHA vs corn oil): HR 0.99 (0.90 to 1.09). RESPECT-EPA: HR 0.79 (0.62 to 1.00, P=0.055).",
    "absolute_meaning": "REDUCE-IT: 17.2% vs 22.0% had an event over about 5 years, roughly 5 fewer per 100. STRENGTH: 12.0% vs 12.2%, basically nothing.",
-   "trials": null,
-   "participants": null,
-   "dose_studied": "4 g/day of prescription omega-3 in REDUCE-IT and STRENGTH. RESPECT-EPA also used purified EPA (dose not re-checked here).",
+   "trials": 3,
+   "participants": 23763,
+   "dose_studied": "4 g/day of prescription omega-3 in REDUCE-IT and STRENGTH; 1.8 g/day of purified EPA in RESPECT-EPA",
    "duration_studied": "About 5 years in REDUCE-IT and RESPECT-EPA; STRENGTH was stopped early for low chance of benefit",
    "plain_english": "This is the famous fish oil fight. One huge trial of a purified EPA drug cut heart events by a quarter. Another huge trial of an EPA+DHA drug did nothing. One twist: the winning trial used mineral oil as placebo, and inflammation and LDL went up in that group. So the drug may look better than it is. Either way, this is a prescription decision and says nothing about a drugstore bottle.",
    "sources": [
@@ -320,7 +308,7 @@
      "journal": "The Cochrane database of systematic reviews",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "increasing LCn3 slightly reduces risk of coronary heart disease mortality and events, and reduces serum triglycerides (evidence mainly from supplement trials)",
+     "finding_quote": "Increasing LCn3 and ALA had little or no effect on serious adverse events, adiposity, lipids and blood pressure",
      "funding_or_coi": null
     }
    ]
@@ -333,7 +321,7 @@
    "comparator": "placebo",
    "verdict": "mixed",
    "evidence_grade": "C",
-   "grade_reason": "Many trials, but Cochrane rates the evidence very low-certainty and suspects bias toward a positive result. A December 2026 analysis limited to better-masked trials found almost nothing. C is one step above the papers' own rating because the pool is large.",
+   "grade_reason": "Many trials, but Cochrane rates the evidence very low-certainty and suspects bias toward a positive result. A December 2026 analysis limited to better-masked trials found almost nothing. Very low certainty means C or D; C because the pool is large.",
    "effect_size": "small",
    "effect_number": "Cochrane: SMD -0.40 (95% CI -0.64 to -0.16). Better-masked trials only (2026): Hedges g -0.08 (-0.48 to 0.32).",
    "absolute_meaning": "About 2.5 points on a depression scale where 3 points is the smallest change people tend to notice.",
@@ -755,7 +743,7 @@
      "journal": "The Cochrane database of systematic reviews",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "increasing LCn3 slightly reduces risk of coronary heart disease mortality and events, and reduces serum triglycerides (evidence mainly from supplement trials)",
+     "finding_quote": "Increasing LCn3 and ALA had little or no effect on serious adverse events, adiposity, lipids and blood pressure",
      "funding_or_coi": null
     }
    ],
@@ -779,19 +767,19 @@
    "id": "afib",
    "outcome": "Irregular heartbeat (atrial fibrillation)",
    "kind": "safety",
-   "population": "Mostly people at high heart risk; the risk rises with dose",
+   "population": "People at high heart risk taking more than 1.5 g/day of EPA+DHA. The rise was not significant at lower doses or in lower-risk people",
    "comparator": "placebo",
-   "verdict": "possible_harm",
+   "verdict": "harm",
    "evidence_grade": "B",
-   "grade_reason": "Moved up from safety notes in v0.2. PROVISIONAL: reviewer to confirm.",
+   "grade_reason": "35 randomized trials, 114,592 people. The rise is clear in the 12 trials (25,603 people) that gave high-risk patients more than 1.5 g/day, and an earlier meta-analysis and individual large trials point the same way. B, not A, because the effect sits in one of four subgroups and the reviews disagree about low doses.",
    "effect_size": "small",
-   "effect_number": "Over 1,500 mg/day in high-risk patients: OR 1.43 (95% CI 1.14 to 1.79). An earlier meta-analysis at 1 g/day or less: HR 1.12 (1.03 to 1.22)",
+   "effect_number": "High-risk patients on more than 1,500 mg/day: OR 1.43 (95% CI 1.14 to 1.79), absolute +0.8 percentage points (0.4 to 1.1). Other three groups not significant (OR 1.03 to 1.07). Earlier meta-analysis: HR 1.12 (1.03 to 1.22) at 1 g/day or less, HR 1.49 (1.04 to 2.15) above 1 g/day",
    "absolute_meaning": "About 8 extra cases per 1,000 high-risk people on high doses",
    "trials": 35,
-   "participants": null,
-   "dose_studied": null,
-   "duration_studied": null,
-   "plain_english": "High doses of fish oil can raise the odds of an irregular heartbeat, mostly in people who already have heart risks. At regular capsule doses it's less clear: one big analysis saw a small bump, a newer one didn't. If you have any heart rhythm history, ask your doctor first.",
+   "participants": 114592,
+   "dose_studied": "600 to 4,000 mg/day EPA+DHA",
+   "duration_studied": "12 to 88.8 months",
+   "plain_english": "High doses of fish oil (more than about 1.5 grams of EPA+DHA a day) raise the odds of an irregular heartbeat in people who already have heart risks: about 8 extra cases per 1,000. At regular capsule doses it's less clear: one big analysis saw a small bump, a newer one didn't. If you have any heart rhythm history, talk to your doctor before taking it.",
    "sources": [
     {
      "pmid": "42517224",
@@ -803,7 +791,7 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "high-dose EPA/DHA treatment is associated with an increased risk of AF in patients at high cardiovascular disease risk, whereas low-dose EPA/DHA does not appear to increase AF risk",
-     "funding_or_coi": "One author is Chief Medical Officer of CardioTabs, which sells omega-3; another holds stock in OmegaQuant, a fatty acid testing lab (stated in full text)"
+     "funding_or_coi": "One author is Chief Medical Officer of CardioTabs, which sells omega-3; another holds stock in OmegaQuant, a fatty acid testing lab (stated in full text). The first author received a research award from GOED, the omega-3 trade body."
     },
     {
      "pmid": "34612056",
@@ -818,7 +806,7 @@
      "funding_or_coi": "Includes NIH research support (PubMed publication type)"
     }
    ],
-   "counter_evidence": "The two meta-analyses disagree on whether 1 g/day or less carries any risk.",
+   "counter_evidence": "The two meta-analyses disagree on whether 1 g/day or less carries any risk. Cochrane 2020 found no clear effect on irregular heartbeats overall (RR 0.99, 95% CI 0.92 to 1.06), at low certainty and across all doses. Authors of the newer analysis have omega-3 industry ties.",
    "counter_sources": []
   }
  ],
@@ -1076,7 +1064,7 @@
      "journal": "The Cochrane database of systematic reviews",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "increasing LCn3 slightly reduces risk of coronary heart disease mortality and events, and reduces serum triglycerides (evidence mainly from supplement trials)",
+     "finding_quote": "There is little evidence of effects of eating fish.",
      "funding_or_coi": null
     }
    ]
@@ -1139,7 +1127,7 @@
  ],
  "safety": {
   "upper_limit": "EFSA (Europe): not enough data to set a formal upper limit, but up to 5 g/day EPA+DHA combined, or 1.8 g/day EPA alone, raises no safety concern for adults. FDA (US): up to 3 g/day EPA+DHA is treated as generally recognized as safe (read second-hand in a 2026 paper, not on the FDA site).",
-  "side_effects": "Common: diarrhea and a fishy or odd taste. Heart rhythm: atrial fibrillation risk goes up with dose. A 2026 meta-analysis of 35 trials found the increase only in high-risk heart patients on more than 1,500 mg/day (OR 1.43, 95% CI 1.14 to 1.79; about 8 extra cases per 1,000 people). An earlier one also saw a smaller rise at 1 g/day or less (HR 1.12, 1.03 to 1.22). Bleeding: no overall increase (RR 1.09, 0.91 to 1.31), but about 0.6 percentage points more with high-dose purified EPA.",
+  "side_effects": "Common: diarrhea and a fishy or odd taste. Heart rhythm: a 2026 meta-analysis of 35 trials found more atrial fibrillation only in high-risk heart patients on more than 1,500 mg/day (OR 1.43, 95% CI 1.14 to 1.79; about 8 extra cases per 1,000 people). An earlier one also saw a smaller rise at 1 g/day or less (HR 1.12, 1.03 to 1.22). Bleeding: reviews disagree. One of 11 large trials found no overall increase (RR 1.09, 0.91 to 1.31), but about 0.6 percentage points more with high-dose purified EPA. Another, of 90 trials, found slightly higher odds of bleeding tendency (OR 1.26).",
   "interactions": "Warfarin: one case report of clotting time (INR) going from 2.8 to 4.3 after a patient doubled their fish oil. That is weak evidence, but worth a check. In pooled trials, bleeding risk was not tied to antiplatelet drugs.",
   "talk_to_clinician_first": "Anyone with atrial fibrillation or heart disease, on blood thinners, heading into surgery, pregnant, treating high triglycerides, or planning more than about 1.5 g/day. Fish allergy too: a tiny study (6 people) found two fish oils were tolerated, but that is not enough to call it safe.",
   "sources": [
@@ -1247,11 +1235,11 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "B"
   },
   {
    "claim": "Fish oil fixes dry eyes",
-   "reality": "The biggest careful trial gave 3,000 mg/day for a year and it did not beat placebo (-1.9 points on a 100-point symptom scale, 95% CI -5.0 to 1.1). A 2026 review put the average gain at 4.4 points, under the 7 that matters. One 2023 review of 19 trials disagrees and recommends it.",
+   "reality": "The biggest careful trial gave 3,000 mg/day for a year and it did not beat placebo (-1.9 points on a 100-point symptom scale, 95% CI -5.0 to 1.1). A 2026 review put the average gain at 4.4 points, not statistically clear (95% CI -9.0 to 0.2) and under the 7 that matters. One 2023 review of 19 trials disagrees and recommends it.",
    "sources": [
     {
      "pmid": "29652551",
@@ -1302,11 +1290,11 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "B"
   },
   {
    "claim": "Fish or krill oil fixes creaky knees",
-   "reality": "For osteoarthritis the evidence is shaky. A 2024 JAMA trial of krill oil (262 people, 24 weeks) found no difference in pain (-0.3 on a 100-point scale, 95% CI -6.9 to 6.4). An earlier 235-person trial at double the dose found a modest benefit.",
+   "reality": "For osteoarthritis the evidence is shaky. A 2024 JAMA trial of krill oil (262 people, 24 weeks) found no difference in pain (-0.3 on a 100-point scale, 95% CI -6.9 to 6.4). An earlier 235-person trial at double the dose found a modest benefit. A 2025 review of 5 krill trials (730 people) split too: better on one pain questionnaire, no better on a simple pain scale.",
    "sources": [
     {
      "pmid": "38776073",
@@ -1357,7 +1345,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "Taking omega-3 protects you from getting depressed",
@@ -1388,7 +1376,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "B"
   },
   {
    "claim": "Flaxseed oil does the same job",
@@ -1407,7 +1395,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   }
  ],
  "surprises": [
@@ -1531,7 +1519,7 @@
   {
    "finding": "A 5-year trial in 18,353 adults found slightly more depression with omega-3 than placebo (13.9 vs 12.3 cases per 1,000 people per year).",
    "why_it_is_surprising": "Fish oil is widely sold as brain and mood support. The extra risk is small and mood scores did not differ.",
-   "hook_angle": "They gave thousands of people fish oil to prevent depression. It went the other way.",
+   "hook_angle": "They gave thousands of people fish oil to see if it prevents depression. It didn't.",
    "sources": [
     {
      "pmid": "34932079",
@@ -1568,8 +1556,8 @@
   }
  ],
  "unsure": [
-  "Dry eye and knee osteoarthritis sit in myths to respect the 6 to 10 outcome cap. If given rows, I would grade dry eye probably_no_effect, B, and knee osteoarthritis (krill or fish oil) mixed, C.",
-  "General heart events: Cochrane rates the null on all events high-certainty but also reports slightly fewer coronary events (low certainty). Tony may prefer \"probably_no_effect, with a small maybe for heart attacks\" in the wording.",
+  "Dry eye and knee osteoarthritis are covered under myths rather than as their own benefits.",
+  "General heart events: Cochrane rates the null on all events high-certainty but also reports slightly fewer coronary events (low certainty). The wording keeps a small \"maybe\" for heart attacks.",
   "Prescription EPA: whether mineral oil inflated REDUCE-IT is still argued. The JSON takes no side.",
   "Soreness could fairly be called mixed. It hangs on whether 1 point out of 10 counts as a benefit.",
   "Atrial fibrillation at low doses: the 2026 analysis says no increase, a 2021 one says a small increase. Two authors of the 2026 paper have omega-3 industry ties.",

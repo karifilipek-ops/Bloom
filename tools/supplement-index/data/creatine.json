@@ -23,13 +23,13 @@
    "population": "Healthy adults who lift, mostly young men, comparing lifting plus creatine with lifting alone",
    "comparator": "lifting without creatine",
    "verdict": "works",
-   "evidence_grade": "A",
-   "grade_reason": "63 trials and 1,489 people in the newest meta-analysis, and the benefit survives correction for missing studies (upper body g drops from 0.54 to 0.36, still clearly above zero). Held at A despite real blemishes: Egger tests found small-study bias, prediction intervals cross zero, the paper's own GRADE ratings across outcomes ran low to moderate (the strength rating sits in an appendix I could not open), and an umbrella review found no creatine review with high AMSTAR-2 confidence.",
+   "evidence_grade": "B",
+   "grade_reason": "31 upper-body trials (1,273 people) and 34 lower-body trials (1,094 people) all lean the same way, and the benefit survives correction for missing studies (upper body g drops from 0.54 to 0.36). Held at B because the newest meta-analysis rates its evidence low to moderate (GRADE), found small-study bias, and has prediction intervals that cross zero. An umbrella review found no creatine review with high AMSTAR-2 confidence.",
    "effect_size": "small",
-   "effect_number": "Upper body g = 0.54 (95% CI 0.37 to 0.71), 0.36 (0.21 to 0.51) after bias correction. Lower body g = 0.55 (0.38 to 0.71), 0.35 (0.21 to 0.50) after correction. In kg (separate meta-analysis): bench/chest press +1.43 kg (0.53 to 2.34); squat +5.64 kg (3.87 to 7.40)",
-   "absolute_meaning": "On average about 3 extra lb on your bench and about 12 extra lb on your squat, on top of what lifting alone gives you. Rated small because the kilos are modest even though the raw SMD reads as moderate.",
-   "trials": 63,
-   "participants": 1489,
+   "effect_number": "Upper body g = 0.54 (95% CI 0.37 to 0.71), 0.36 (0.21 to 0.51) after bias correction. Lower body g = 0.66 (0.47 to 0.85); 0.55 (0.38 to 0.71) with outliers removed, 0.35 (0.21 to 0.50) after bias correction. In kg, trials that included lifting (separate meta-analysis): bench/chest press +2.16 kg (1.13 to 3.18); squat +5.23 kg (3.25 to 7.22)",
+   "absolute_meaning": "On average about 5 extra lb on your bench and about 11 or 12 extra lb on your squat, on top of what lifting alone gives you. Rated small because the kilos are modest even though the raw SMD reads as moderate.",
+   "trials": 31,
+   "participants": 1273,
    "dose_studied": "Loading, loading plus maintenance, and maintenance-only plans, at or below and above 5 g/day; the plan did not clearly change results",
    "duration_studied": "Training programs of 4 to 12 weeks",
    "plain_english": "This is what creatine is best at. If you lift, it helps you get a bit stronger than lifting alone. Think a few extra pounds on the bar, not a new body. The training still does most of the work.",
@@ -55,11 +55,11 @@
      "journal": "Nutrients",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "main effect increases in squat strength [WMD = 5.64 kg (95% CI: 3.87 to 7.40), p < 0.001]",
+     "finding_quote": "WMD = 5.23 kg (95% CI: 3.25 to 7.22), p = 0.001, 21 interventions",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Kazeminasab 2025 found no significant gain for leg press (+3.13 kg, CI -0.74 to 7.00) or handgrip, and none in women or older adults as subgroups. Almeida 2026 (umbrella review) warns that the same trials are reused across reviews and that review quality is poor.",
+   "counter_evidence": "Kazeminasab 2025 found no significant gain for leg press (+3.13 kg, CI -0.74 to 7.00) or handgrip, none in older adults, and no clear squat gain in women (+1.63 kg, CI -2.54 to 5.80). Women's bench gain was significant but tiny (+0.15 kg, CI 0.002 to 0.30). Almeida 2026 (umbrella review) warns that the same trials are reused across reviews and that review quality is poor.",
    "counter_sources": [
     {
      "pmid": "43092893",
@@ -95,12 +95,12 @@
    "comparator": "placebo or no creatine",
    "verdict": "works",
    "evidence_grade": "A",
-   "grade_reason": "143 trials, 3,655 people, no detected heterogeneity, and the paper's own GRADE rating for fat-free mass is high. The A covers the lean mass number on a body scan. It does NOT cover how much of that is new muscle tissue: that part would be a B or C (10 imaging trials with an interval that touches zero, plus one trial where the whole edge appeared in week one).",
+   "grade_reason": "95 comparisons pooled with no detected heterogeneity, and the paper's own GRADE rating for fat-free mass is high. A second 2026 meta-analysis agrees (44 trials, 1,175 people, g = 0.30, 95% CI 0.18 to 0.41), and the trial and people counts shown are from that one. The A covers the lean mass number on a body scan, water included. It does not cover new muscle tissue, which is graded separately.",
    "effect_size": "small",
-   "effect_number": "Fat-free mass +0.82 kg (95% CI 0.57 to 1.06) overall; +0.99 kg (0.64 to 1.35) with resistance training. Muscle size measured directly by scan or ultrasound: standardized effect 0.11 (95% credible interval -0.02 to 0.25)",
-   "absolute_meaning": "About 2 lb more lean mass on a scan. Measured directly, muscles were only about 1 to 1.6 mm thicker than with lifting alone. Some of the scan number is water held in the body with creatine.",
-   "trials": 143,
-   "participants": 3655,
+   "effect_number": "Fat-free mass +0.82 kg (95% CI 0.57 to 1.06) overall; +0.99 kg (0.64 to 1.35) with resistance training",
+   "absolute_meaning": "About 2 lb more lean mass on a scan. Some of that is water held in the body with creatine, not new muscle.",
+   "trials": 44,
+   "participants": 1175,
    "dose_studied": "Mostly creatine monohydrate; at or below 5 g/day and higher doses both studied",
    "duration_studied": "Both 30 days or less and longer than 30 days",
    "plain_english": "Creatine reliably adds around 2 pounds of lean mass when you lift. But lean mass isn't the same thing as muscle: it counts water too. When researchers measure the muscle itself, the extra growth is tiny. In one 2025 trial the whole advantage showed up in the first week, before anyone started lifting.",
@@ -142,7 +142,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Desai 2025 (63 people): +0.51 kg after one week of 5 g/day, then no difference in lean mass growth over 12 weeks of lifting. Caveats: the control group got no placebo, and the authors say the week-one change is within their scanner's measurement error. Sales 2020 also found no lean mass gain over 2 years at 3 g/day without a training program in older women. No study I opened gives a clean percentage for how much of the early gain is water.",
+   "counter_evidence": "Desai 2025 (63 people): +0.51 kg after one week of 5 g/day, then no difference in lean mass growth over 12 weeks of lifting. Caveat: the control group got no placebo. Sales 2020 found that 3 g/day for 2 years added no extra lean mass beyond placebo in older women who had no training program (both groups gained some). No study I opened gives a clean percentage for how much of the early gain is water.",
    "counter_sources": [
     {
      "pmid": "40292479",
@@ -174,18 +174,18 @@
    "id": "muscle-growth",
    "outcome": "Muscle growth (measured directly)",
    "kind": "felt",
-   "population": "Healthy adults who lift",
+   "population": "Healthy adults who lift. 6 of the 10 trials were in older adults (57 to 72), 4 in young adults, and only 2 in people who already lifted",
    "comparator": "lifting plus placebo",
    "verdict": "probably_helps",
    "evidence_grade": "C",
-   "grade_reason": "Split out of lean mass in v0.2. PROVISIONAL: reviewer to confirm verdict, grade and trial counts.",
+   "grade_reason": "10 trials with direct scans or ultrasound. There is a 96% chance the effect is above zero but only a 9% chance it reaches even a small size (0.2), the interval touches zero, and heterogeneity was substantial. 6 of the 10 trials were in older adults and only 2 used people who already lifted. Null-touching interval plus heterogeneity = C.",
    "effect_size": "small",
    "effect_number": "Muscle size by scan or ultrasound: standardized effect 0.11 (95% credible interval -0.02 to 0.25)",
    "absolute_meaning": "Muscles about 1 to 1.6 mm thicker than with lifting alone",
    "trials": 10,
    "participants": null,
-   "dose_studied": "Mostly creatine monohydrate; at or below 5 g/day and higher doses both studied",
-   "duration_studied": "Both 30 days or less and longer than 30 days",
+   "dose_studied": "Mostly 0.1 to 0.15 g/kg/day (about 8 to 12 g for an 80 kg person); one trial loaded 20 g/day for 5 days then took 5 g/day",
+   "duration_studied": "6 to 52 weeks",
    "plain_english": "This is the honest version of the muscle claim. When researchers measure the muscle itself instead of total lean weight, creatine's extra growth is tiny, and it might be zero. You still get stronger. Just don't expect it to show in the mirror on its own.",
    "sources": [
     {
@@ -201,7 +201,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Desai 2025 found the whole lean mass edge appeared in the first week, before lifting began, then no difference in growth over 12 weeks.",
+   "counter_evidence": "Desai 2025 measured lean mass by body scan, not muscle size: the whole edge appeared in the first week, before lifting began, then growth was the same over 12 weeks. In Burke 2023 the effect was clearer in young adults (0.23, 0.01 to 0.44) than in older adults (0.06, -0.10 to 0.21).",
    "counter_sources": [
     {
      "pmid": "40292479",
@@ -231,8 +231,8 @@
    "absolute_meaning": "A bit more peak power in a 30-second all-out bike test, and about half an inch on a jump.",
    "trials": null,
    "participants": null,
-   "dose_studied": "Often about 20 g/day for a week, sometimes followed by a smaller daily dose",
-   "duration_studied": "Often 1 week; longer trials included",
+   "dose_studied": "Mixed: in the main meta-analysis 44 studies used 8 g/day or less and 29 used more, some with a loading phase first",
+   "duration_studied": "At least 2 weeks in the athlete meta-analysis; most trials in the other one ran under 8 weeks",
    "plain_english": "Creatine helps refill your quick-burst energy, so repeated short, hard efforts usually get a little better. It shows up well in lab bike tests. In real sport it's less of a sure thing: in swimmers, the average benefit was basically zero.",
    "sources": [
     {
@@ -369,7 +369,7 @@
    "evidence_grade": "C",
    "grade_reason": "16 small trials and 492 people, but the headline pooling counted several tests from the same people as if they were separate. The authors rated memory as GRADE moderate; I went lower because EFSA and a 2026 commentary both flag that error, and a corrected re-run of an earlier memory meta-analysis reportedly lost significance outside older adults.",
    "effect_size": "unclear",
-   "effect_number": "Memory SMD 0.31 (95% CI 0.18 to 0.44), disputed statistics. No significant change in overall cognitive function or executive function",
+   "effect_number": "Memory SMD 0.31 (95% CI 0.18 to 0.44), disputed statistics. Attention time SMD -0.31 (-0.58 to -0.03) and processing speed time SMD -0.51 (-1.01 to -0.01), lower is faster, both low certainty. No significant change in overall cognitive function or executive function",
    "absolute_meaning": "Nothing you can count on noticing. In the largest single trial (123 people, 6 weeks each on creatine and placebo) the working-memory result just missed significance.",
    "trials": 16,
    "participants": 492,
@@ -521,7 +521,7 @@
    "comparator": "lifting without creatine",
    "verdict": "probably_helps",
    "evidence_grade": "B",
-   "grade_reason": "11 trials with a tight interval and the paper's own GRADE rating of moderate would allow an A. Marked B because the biggest long trial (237 women, 2 years, mean age 59) found no strength gain and another meta-analysis found no significant gain in over-50s on the main lifts. Muscle mass and daily function were not significant.",
+   "grade_reason": "The paper's own GRADE rating is moderate, which is a B: 11 trials with a tight interval. The biggest long trial (237 women, 2 years, mean age 59) found no extra strength over training plus placebo, and another meta-analysis found no significant gain in older adults on the main lifts. Muscle mass and daily function were not significant, and the authors say not to apply this to frail people.",
    "effect_size": "small",
    "effect_number": "Strength g = 0.31 (95% CI 0.18 to 0.45), GRADE moderate. Muscle mass g = 0.35 (-0.09 to 0.78), GRADE low. Physical function g = 0.47 (-0.08 to 1.03), GRADE very low",
    "absolute_meaning": "A small bump on top of lifting. In postmenopausal women, leg press max was about 7.5 kg (17 lb) higher in 3 small trials (95% CI 2.2 to 12.8).",
@@ -529,7 +529,7 @@
    "participants": null,
    "dose_studied": "Varied; in postmenopausal women benefits showed at 5 g/day or more with lifting, not at 3 g/day or less without it",
    "duration_studied": "Postmenopausal trials ran 12 to 104 weeks",
-   "plain_english": "If you're over 60 and lifting, creatine probably adds a little extra strength. Without the lifting, don't expect much: women who took it for 2 years with no training program didn't gain muscle or get stronger. The weights are the main event.",
+   "plain_english": "If you're over 60 and lifting, creatine probably adds a little extra strength. Without the lifting, don't expect much: women who took it for 2 years with no training program did no better on muscle or strength than women on a placebo. The weights are the main event.",
    "sources": [
     {
      "pmid": "42712402",
@@ -662,13 +662,13 @@
    "population": "Adults, mostly healthy, with or without lifting",
    "comparator": "placebo or no creatine",
    "verdict": "probably_no_effect",
-   "evidence_grade": "A",
-   "grade_reason": "62 comparisons pooled to almost exactly zero with a tight interval, no heterogeneity, and the paper's own GRADE rating of moderate for fat mass. A second 2026 meta-analysis agrees. Kept at 'probably' because one smaller review in under-50s did find a loss.",
+   "evidence_grade": "B",
+   "grade_reason": "62 comparisons pooled to almost exactly zero with a tight interval and no heterogeneity. The paper's own GRADE rating for fat mass is moderate, so B. A second 2026 meta-analysis (35 trials, 904 people) also found no significant change, though it turned slightly in favour of fat loss after bias correction, and a smaller review of lifters under 50 did find a loss.",
    "effect_size": "none",
    "effect_number": "Fat mass +0.05 kg (95% CI -0.24 to 0.35), p = 0.703. Body fat percentage -0.28 points (-0.47 to -0.09)",
    "absolute_meaning": "No real change in fat. Body fat percentage dips by about a quarter of a point, mostly what you'd expect when lean mass goes up and fat stays put.",
-   "trials": 143,
-   "participants": 3655,
+   "trials": 35,
+   "participants": 904,
    "dose_studied": "At or below 5 g/day and higher doses; mostly monohydrate",
    "duration_studied": "Both 30 days or less and longer than 30 days",
    "plain_english": "Creatine doesn't burn fat. It doesn't make you fat either. The scale may go up a pound or two, but that's lean mass and water, not fat.",
@@ -801,19 +801,19 @@
    "id": "kidneys",
    "outcome": "Kidney safety",
    "kind": "safety",
-   "population": "Healthy adults",
+   "population": "Healthy, physically active adults aged 18 to 45",
    "comparator": "placebo or no creatine",
    "verdict": "no_harm_seen",
    "evidence_grade": "C",
-   "grade_reason": "Moved up from myths in v0.2. A 2026 meta-analysis calls the evidence largely indirect and of low certainty. PROVISIONAL: reviewer to confirm.",
+   "grade_reason": "12 randomized trials in healthy active adults (356 people), and the authors rate certainty low to very low. Only one small trial, which lost 43% of its people, measured filtration without relying on creatinine, and 32 of the 46 reports the authors looked for could not be retrieved. No harm seen, but that is not the same as proven safe.",
    "effect_size": "none",
-   "effect_number": "Serum creatinine +0.14 mg/dL (95% CI 0.05 to 0.22), with no change when filtration was measured directly",
+   "effect_number": "Healthy active adults: serum creatinine +12.10 µmol/L (95% CI 8.42 to 15.79), about +0.14 mg/dL. Filtration measured directly: standardized effect 0.13 (-0.61 to 0.88), one trial",
    "absolute_meaning": "The blood test can look a bit worse without the kidneys being worse",
-   "trials": null,
-   "participants": null,
-   "dose_studied": null,
-   "duration_studied": null,
-   "plain_english": "No sign of harm in healthy people so far, but 'proven safe' is a stretch. Creatine breaks down into creatinine, the thing kidney blood tests measure, so the test can look worse without damage. When filtration was measured a different way, nothing changed. The catch: in healthy active adults that better test was used in just one small trial with lots of dropouts.",
+   "trials": 12,
+   "participants": 356,
+   "dose_studied": "Loading and daily dosing both studied; exact doses not given in the abstract",
+   "duration_studied": "Not given in the abstract. In a wider review of 26 trials, only 4 ran longer than 6 months",
+   "plain_english": "No sign of harm in healthy people so far, but 'proven safe' is a stretch. Creatine breaks down into creatinine, the thing kidney blood tests measure, so the test can look worse without damage. The catch: in healthy active adults, only one small trial checked filtration a better way. It found no change, but it lost a lot of its people.",
    "sources": [
     {
      "pmid": "42507286",
@@ -840,7 +840,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Raihan 2026 says the evidence does not establish kidney safety. People with kidney disease were mostly not studied.",
+   "counter_evidence": "Raihan 2026 says the evidence does not establish kidney safety. In a wider review that mixes healthy people and kidney patients (de Souza Almeida 2026), filtration estimated from creatinine fell by 10.75 mL/min (95% CI -17.48 to -4.02), which the authors read as a testing quirk because directly measured filtration did not fall. People with kidney disease who are not on dialysis have barely been studied.",
    "counter_sources": []
   }
  ],
@@ -1139,7 +1139,7 @@
  "myths": [
   {
    "claim": "Creatine wrecks your kidneys",
-   "reality": "No sign of harm in healthy people so far, but 'proven safe' is a stretch. Creatine breaks down into creatinine, the thing kidney blood tests measure, so the test can look worse without damage. When filtration was measured a different way, nothing changed. The catch: in healthy active adults that better test was used in just one small trial with lots of dropouts.",
+   "reality": "No sign of harm in healthy people so far, but 'proven safe' is a stretch. Creatine breaks down into creatinine, the thing kidney blood tests measure, so the test can look worse without damage. The catch: in healthy active adults, only one small trial checked filtration a better way. It found no change, but it lost a lot of its people.",
    "sources": [
     {
      "pmid": "42507286",
@@ -1166,7 +1166,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "Creatine makes your hair fall out",
@@ -1197,11 +1197,11 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "D"
   },
   {
    "claim": "Creatine dehydrates you and causes cramps",
-   "reality": "Controlled trials of exercise in the heat found no problems at normal doses. For cramps, a slightly higher share of creatine studies mentioned them (2.9% vs 0.9%), but the difference went away when counting people instead of studies.",
+   "reality": "Controlled trials of exercise in the heat found no problems at normal doses. For cramps, a slightly higher share of creatine studies mentioned them (2.9% vs 0.9%). Counting people instead of studies, cramps were rare in both groups (0.52% vs 0.07%) and the gap was not statistically clear.",
    "sources": [
     {
      "pmid": "19295968",
@@ -1228,11 +1228,11 @@
      "funding_or_coi": "Disclosure statement could not be read (full text restricted in Scite). Worth checking before publishing."
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "B"
   },
   {
    "claim": "Creatine makes you puffy and bloated",
-   "reality": "You do hold more water. But in a 32-person study using proper water-tracing methods, it was spread through the body in the normal way, not piling up in one place. Small and old study, so treat it as decent, not final.",
+   "reality": "You do hold more water. But in a 32-person study using proper water-tracing methods, it was spread through the body in the normal way, not piling up in one place. Small and old study, so treat it as a clue, not proof.",
    "sources": [
     {
      "pmid": "12937471",
@@ -1247,7 +1247,7 @@
      "funding_or_coi": "No DOI in PubMed, so Scite could not verify it. Record taken from PubMed only."
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "D"
   },
   {
    "claim": "You have to do a loading phase",
@@ -1266,7 +1266,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "Caffeine cancels out creatine",
@@ -1297,7 +1297,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   }
  ],
  "surprises": [
@@ -1321,7 +1321,7 @@
    ]
   },
   {
-   "finding": "A well-known 'creatine boosts memory' meta-analysis counted the same people more than once. A 2026 commentary reports that when the authors re-ran it properly, the overall benefit was no longer significant, except in older adults.",
+   "finding": "Two 'creatine boosts memory' meta-analyses counted the same people more than once. A 2026 commentary reports that when the authors of the first one (2023) re-ran it properly, the overall benefit was no longer significant, except in older adults. The better-known 2024 one has not been re-run.",
    "why_it_is_surprising": "A meta-analysis sounds like the final word, but a counting mistake can create a result.",
    "hook_angle": "The study behind 'creatine makes you smarter' counted people twice.",
    "sources": [
@@ -1402,7 +1402,7 @@
      "year": 2025,
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "37 studies (60.7%) received partial or complete industry sponsorship",
      "funding_or_coi": "The review counted funding of its 61 included trials: 37 (60.7%) had partial or complete industry sponsorship (read as a Scite full-text excerpt)."
     }
@@ -1410,11 +1410,10 @@
   }
  ],
  "unsure": [
-  "Lean mass gets an A for the scan number, but the part people care about (new muscle tissue) would be a B or C with a very small effect. Tony should decide whether to split it into two outcomes; I kept one to stay within 10.",
+  "Lean mass (A) and muscle measured directly (C) are separate outcomes. The A is only for the number on a body scan, water included.",
   "No clean figure for how much of the early gain is water was found. Do not quote a percentage.",
-  "Strength is an A by trial count, yet the paper's GRADE ratings run low to moderate, small-study bias was detected, and many trials had industry money. A stricter reader would say B.",
-  "Pashayee-Khamene 2024 reports 3,655 participants but its two arms add to 3,991 (2,069 + 1,922), probably because crossover participants count twice. I used 3,655. The 143 trials cover all body composition outcomes, not just lean mass or fat.",
-  "Wang 2026's trial count (63) and participant total (1,489) cover all its outcomes; 1,273 people were in the upper-body strength analysis and 1,094 in the lower-body one.",
+  "Strength was drafted as an A and lowered to B in review: the newest meta-analysis rates its own evidence low to moderate, found small-study bias, and many trials had industry money.",
+  "Strength shows the upper-body count (31 trials, 1,273 people). Lower body was 34 trials and 1,094 people.",
   "Women: 21 trials and 424 participants are the whole quantitative analysis, not performance alone.",
   "The corrected memory re-analysis is known here only through the 2026 commentary. The authors' own reply (10.1093/nutrit/nuac111) is paywalled and has no abstract.",
   "Kidney meta-analyses partly disagree: creatinine-based filtration fell by 10.75 mL/min in de Souza Almeida 2026 but was not significantly lower in Tsiaras 2026 (10.1053/j.jrn.2026.04.010). Both read it as a testing quirk. Naeini 2025 (10.1186/s12882-025-04558-6) prints its creatinine rise in units that look wrong, so it was not used.",

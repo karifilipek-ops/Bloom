@@ -25,7 +25,7 @@
    "evidence_grade": "C",
    "grade_reason": "Only a few small trials tested real BCAA powder during weeks of training: n=19 and n=30 found nothing, and one n=100 trial found a benefit but has reporting problems (see counter-evidence). Five leucine-only trials back the null, but they test one ingredient, not the blend. No meta-analysis pools BCAA and muscle gain. Counting the leucine trials as direct evidence would push this to B.",
    "effect_size": "none",
-   "effect_number": "No pooled number exists. Leucine 10 g/day for 12 weeks: thigh muscle size +8.0% vs +8.4% with placebo (P = 0.77). BCAA 9 g on training days for 8 weeks: no group difference in fat-free mass.",
+   "effect_number": "No pooled number exists. BCAA 9 g on training days for 8 weeks (19 people): no group difference in body composition. For context, leucine alone at 10 g/day for 12 weeks: thigh muscle size +8.0% vs +8.4% with placebo (P = 0.77).",
    "absolute_meaning": "In the cleanest trial, both groups grew about 8%. For contrast, extra protein as a whole adds about 0.30 kg of fat-free mass over a training program (95% CI 0.09 to 0.52).",
    "trials": null,
    "participants": null,
@@ -93,7 +93,7 @@
      "journal": "Sports (Basel, Switzerland)",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "muscle mass (increase of 2.1 ± 1.7 kg in the BCAA group and loss of 0.2 ± 2.7 kg in the placebo group, p < 0.001, by Tukey HSD)",
+     "finding_quote": "Muscle mass 2.2 ± 1.3 −0.6 ± 2.3 (Table 2, whole group: change in kg, BCAA then placebo)",
      "funding_or_coi": null
     },
     {
@@ -227,8 +227,8 @@
    "evidence_grade": "C",
    "grade_reason": "The training trials are small and mostly null, and several test leucine alone. The newest systematic review calls the strength evidence inconsistent and did not pool it because of bias. One larger trial is positive but has reporting problems.",
    "effect_size": "none",
-   "effect_number": "No pooled number exists. Leucine 10 g/day for 12 weeks: leg press max +19.0% vs +21.0% with placebo (P = 0.31).",
-   "absolute_meaning": "Both groups got about a fifth stronger on leg press. The supplement didn't add to that.",
+   "effect_number": "No pooled number exists. BCAA 9 g on training days for 8 weeks (19 people): no group difference in muscle performance. For context, leucine alone at 10 g/day for 12 weeks: leg press max +19.0% vs +21.0% with placebo (P = 0.31).",
+   "absolute_meaning": "In the leucine trial both groups got about a fifth stronger on leg press. The supplement didn't add to that.",
    "trials": null,
    "participants": null,
    "dose_studied": "BCAA 5 to 9 g/day; leucine alone 3 to 10 g/day",
@@ -295,7 +295,7 @@
      "journal": "Sports (Basel, Switzerland)",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "significant differences were noted in 1-RM squat (increment of 11.2 ± 3.5 kg in the BCAA group and 6.5 ± 0.8 kg in the placebo group, p < 0.001, by Tukey HSD)",
+     "finding_quote": "1-RM squat 9.4 ± 3.3 6.4 ± 1.7 (Table 3, whole group: change in kg, BCAA then placebo)",
      "funding_or_coi": null
     },
     {
@@ -319,16 +319,16 @@
    "population": "Healthy, mostly male, trained and untrained adults, 1 to 4 days after a hard or damaging session, compared with placebo or control. Daily diet was mostly not reported",
    "comparator": "placebo or control",
    "verdict": "probably_helps",
-   "evidence_grade": "B",
-   "grade_reason": "Several meta-analyses agree on less soreness, the main one with 18 small trials (13 rated high quality). Held at B because results vary a lot between trials (I2 69 to 85% from 24 to 72 h), effects were larger in single-blinded trials, protein intake was mostly unreported, and an older meta-analysis and some trials found nothing.",
-   "effect_size": "moderate",
+   "evidence_grade": "C",
+   "grade_reason": "The main meta-analysis pools 18 small trials and finds clearly less soreness, and a second one agrees with a much smaller effect. C because results vary a lot between trials (I2 69 to 85% from 24 to 72 h), effects were larger in single-blinded trials, protein intake was mostly unreported, and two earlier meta-analyses found no effect. The 18 trials and 331 people cover muscle damage markers too, not soreness alone.",
+   "effect_size": "unclear",
    "effect_number": "Hedges' g -1.34 at 24 h (95% CI -1.93 to -0.74), -1.75 at 48 h (-2.70 to -0.81), -1.82 at 72 h (-2.76 to -0.87). An earlier meta-analysis found smaller effects: SMD -0.28 to -0.61 at 24 h and -0.41 to -0.92 at 48 h.",
-   "absolute_meaning": "Less sore for a few days, but not measurably stronger or more powerful any sooner. The pooled numbers look large, but we call it moderate because the reviews disagree on size and none of the ones we opened converts it to points on a pain scale.",
+   "absolute_meaning": "Possibly less sore for a few days, but not measurably stronger or more powerful any sooner. The reviews disagree widely on size and none of the ones we opened converts it to points on a pain scale, so we can't say how much you'd notice.",
    "trials": 18,
    "participants": 331,
    "dose_studied": "3.15 to 29.3 g/day",
    "duration_studied": "1 to 28 days",
-   "plain_english": "This is the best reason to take BCAAs. People tend to feel less sore a day or more after a hard session. But their muscles don't bounce back faster, and most studies didn't check whether people were already eating enough protein. So it may be a fix for a gap you don't have.",
+   "plain_english": "This is the best reason to take BCAAs, and it's still shaky. In small trials, people tended to feel less sore a day or more after a hard session, but some reviews found nothing. Their muscles didn't bounce back faster, and most studies didn't check whether people were already eating enough protein. So it may be a fix for a gap you don't have.",
    "sources": [
     {
      "pmid": "38625669",
@@ -413,9 +413,9 @@
    "kind": "felt",
    "population": "Endurance athletes and active adults, compared with placebo or carbohydrate drinks",
    "comparator": "placebo or carbohydrate",
-   "verdict": "mixed",
+   "verdict": "probably_no_effect",
    "evidence_grade": "C",
-   "grade_reason": "Two recent systematic reviews read the field differently. Del Guerra 2026 (15 studies in endurance athletes) found no consistent gain. Julea 2025 counted 7 of 10 studies with some significant endurance measure, often effort ratings rather than performance. Trials are tiny (often 7 to 18 people) and quality is low.",
+   "grade_reason": "The newest review of endurance athletes (Del Guerra 2026, 15 studies) found no meaningful performance gain. Julea 2025 counted 7 of 10 studies with some significant endurance measure, but often effort ratings rather than performance. Trials are tiny (often 7 to 18 people) and quality is low, so C.",
    "effect_size": "unclear",
    "effect_number": "No pooled number. Single trials range from no change in time to exhaustion (10 trained men cycling, BCAAs on top of a sugar drink) to 153.1 vs 137.0 minutes in the heat (13 people, P < 0.05).",
    "absolute_meaning": "Some people rate the effort as a little easier. Going faster or longer is not reliably shown.",
@@ -710,7 +710,7 @@
    "comparator": "placebo or other protein",
    "verdict": "no_harm_seen",
    "evidence_grade": "C",
-   "grade_reason": "Here 'no effect' means no harm was seen. Three supplement trials (n = 12, 36 and 132) saw no worsening, but they are small or short and can't measure who develops diabetes. The link between high blood BCAA levels and diabetes is strong, but it is observational, so it would be D as proof that supplements cause diabetes.",
+   "grade_reason": "Three supplement trials (n = 12, 36 and 132) saw no worsening, but they are small or short and can't measure who develops diabetes. The link between high blood BCAA levels and diabetes is strong, but it is observational, so it would be D as proof that supplements cause diabetes.",
    "effect_size": "none",
    "effect_number": "20 g/day for 4 weeks in prediabetes: glucose response -3.3% vs +10.0% with low-BCAA protein (P = 0.08). Separately, higher blood leucine goes with higher odds of later type 2 diabetes: OR 2.25 (95% CI 1.76 to 2.87).",
    "absolute_meaning": "Supplements didn't push blood sugar up in these short trials. The scary-looking number is about BCAA levels in people's blood, not about taking a supplement.",
@@ -859,7 +859,7 @@
  ],
  "dosing": {
   "typical": "There's no proven best dose. Soreness trials used 3.15 to 29.3 g a day, and training trials mostly used 5 to 9 g a day. The 2:1:1 mix of leucine, isoleucine and valine was the most common.",
-  "loading_or_timing": "Not settled. The main soreness review suggests that starting days before the hard session may work better than taking it only that day. One small trial (24 men) found that taking it after training beat taking it before for soreness at 48 hours.",
+  "loading_or_timing": "Not settled. In the main soreness review, more days of BCAAs went with a bigger drop in a muscle damage marker (creatine kinase), while for soreness only the daily dose mattered. One small trial (24 men) found that taking it after training beat taking it before for soreness at 48 hours.",
   "with_food": "No good comparison found. Complete protein already contains BCAAs, so stacking them on a protein-rich meal probably adds little.",
   "sources": [
    {
@@ -1016,7 +1016,7 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Protein supplementation beyond total protein intakes of 1.62 g/kg/day resulted in no further RET-induced gains in FFM.",
-     "funding_or_coi": null
+     "funding_or_coi": "A 2020 correction discloses that co-author Brad Schoenfeld was on the advisory board of Dymatize Nutrition, a supplement maker, at the time. Numbers unchanged."
     },
     {
      "pmid": "31250889",
@@ -1191,7 +1191,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "You need BCAAs to protect muscle during fasted workouts",
@@ -1210,7 +1210,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "D"
   },
   {
    "claim": "BCAAs help you keep muscle on a cut",
@@ -1229,7 +1229,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "BCAA supplements cause diabetes",
@@ -1260,7 +1260,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   }
  ],
  "surprises": [
@@ -1284,7 +1284,7 @@
    ]
   },
   {
-   "finding": "BCAAs cut soreness, but strength and power don't come back any faster.",
+   "finding": "BCAAs may cut soreness, but strength and power don't come back any faster.",
    "why_it_is_surprising": "We tend to treat 'less sore' and 'recovered' as the same thing.",
    "hook_angle": "You feel recovered. Your muscles disagree.",
    "sources": [
@@ -1411,11 +1411,11 @@
  "unsure": [
   "Muscle growth: C or B? Treating leucine-only trials as evidence about BCAAs would support B. We kept C because direct BCAA trials are few, small and not unanimous.",
   "Muscella 2024 is the strongest pro-BCAA trial, but its full text has internal inconsistencies (same bench press gain in both groups next to p < 0.001, n = 100 vs n = 80, placebo group losing muscle, zero dropouts). These are our observations, not a published critique. Don't accuse the authors in public copy without asking them first.",
-  "Soreness size: pooled effects look very large, older reviews show small to moderate. We chose moderate as a judgment call.",
-  "Endurance: 'mixed' vs 'probably no effect' is close. The review of endurance athletes leans null, the broader one counts more positive results.",
+  "Soreness size: the reviews range from small to implausibly large, and none converts to points on a pain scale, so we list the size as unclear.",
+  "Endurance: 'probably no effect' was a close call over 'mixed'. The review of endurance athletes leans null; the broader one counts more positive results, mostly effort ratings.",
   "Liver: C follows the Cochrane low-certainty rating. Trial counts alone would suggest B.",
   "Side effects in healthy people are poorly reported. Kidney disease, pregnancy and drug interactions beyond levodopa were not covered by the sources opened here.",
-  "PubMed lists published corrections for Rahimi 2017, De Andrade 2020 and Morton 2018. Scite showed no notices for them. We did not open the corrections, so check them before publishing those numbers.",
+  "PubMed lists published corrections for Rahimi 2017 and De Andrade 2020 that we could not open. Check them before publishing those numbers. The Morton 2018 correction only adds a conflict of interest.",
   "Most sources were read as abstracts. Full texts read in whole or in part: Salem 2024 (soreness meta-analysis), Julea 2025, Muscella 2024, Jackman 2017 and the Dieter 2016 letter."
  ],
  "search_log": [
