@@ -314,7 +314,7 @@
   {
    "id": "F3",
    "action": "fixed",
-   "what": "Asadi 2017 is now 'split': its power figure was calculated from jump height and body weight, and jump height didn't clearly differ. The row says 2 of 6 clearly positive.",
+   "what": "Asadi 2017 is now 'split': its power figure was calculated from jump height and body weight, and jump height didn't clearly differ. The row says 2 of 7 clearly positive.",
    "evidence_pmids": [
     "29207472",
     "28708126",
@@ -351,7 +351,7 @@
   {
    "id": "F7",
    "action": "fixed",
-   "what": "One rule: neither rugby paper is counted anywhere. Power Output drops from 7 to 6 trials and 177 to 158 people.",
+   "what": "One rule: no paper on those rugby league players is counted anywhere. O'Connor 2007 is out of Power Output. A missed randomized trial (Abad-Colil 2017, 16 soccer players, no benefit) was found later and added, so Power Output is 7 trials, 174 people.",
    "evidence_pmids": [
     "17530933",
     "12945829"
@@ -380,7 +380,7 @@
   {
    "id": "Power Output",
    "action": "fixed",
-   "what": "Same letter, C. The count is now 2 clear positives of 6 (see F3 and F7).",
+   "what": "Same letter, C. The count is now 2 clear positives of 7 (see F3 and F7).",
    "evidence_pmids": [
     "29207472",
     "17530933"
@@ -402,6 +402,27 @@
    "evidence_pmids": [
     "11128860",
     "29207472"
+   ]
+  },
+  {
+   "id": "Blind re-grade: Endurance",
+   "action": "fixed",
+   "what": "The row wrongly said no meta-analysis existed. Fernández-Landa 2024 and the 2025 network review are now cited with their numbers. The count is 10 separate trials, not the review's 11, because its reference list points to double-counted athletes and a rugby study that wasn't clearly randomized. C holds: the reviews disagree and no race result was found.",
+   "evidence_pmids": [
+    "38090973",
+    "41323837",
+    "26849784",
+    "12629464",
+    "27820726",
+    "42441818"
+   ]
+  },
+  {
+   "id": "Blind re-grade: LDL Cholesterol",
+   "action": "disputed",
+   "what": "8 stands. The review has 10 trials and 13 HMB groups, but only 12 groups are in the LDL result, and its sex breakdown shows the missing one is a single-group trial. That leaves 9, minus Crowe 2003, which wasn't clearly randomized.",
+   "evidence_pmids": [
+    "39385778"
    ]
   }
  ]

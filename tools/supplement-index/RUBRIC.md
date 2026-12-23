@@ -92,6 +92,8 @@ Real worries people have or that trials measured (kidneys, heart rhythm, hair lo
   what isn't known (long-term, existing disease) in `groups` or `plain_english`. A harmless test quirk (creatinine on creatine) is not harm.
 - `Caution`: harm at high doses, in some people, or a signal not yet settled. The effect column says what.
 - `Harm`: harm at usual doses in ordinary users.
+- A harm that shows up only above the usual dose is a `Caution` safety row with the dose in the label ("Raises LDL at 6 g a day"), never an F.
+  F is for making things worse at the dose people actually take. This applies to blood markers too (betaine and LDL).
 - `Likely Safe`: 1 to 3 trials measured it directly and none found harm (hair loss on creatine). Label says what was seen: "No hair loss seen".
   Say inside the row how short or small the research is. Not for a worry with case reports of real harm: that is `Caution`.
 - `Unclear`: nobody has measured it directly, or the few results conflict. Never orange: missing research isn't a warning.

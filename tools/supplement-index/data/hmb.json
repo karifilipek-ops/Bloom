@@ -472,8 +472,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Counted by hand, because the only pooled review rests on 2 to 4 HMB trials. Placebo- or control-group trials of HMB alone that measured peak power or jumps after days to weeks of use. Clearly better in 2: Portal 2011, Durkalec-Michalski 2017. Split in 1: Asadi 2017, where jump height didn't differ and power was worked out from jump height plus body weight. No difference in 3: Hoffman 2004, Durkalec-Michalski 2015, Teixeira 2019. Left out: O'Connor 2007 (not clearly randomized), Wilson 2014 and Lowery 2016 (extreme results that were publicly questioned), and an 8-person, 3-day judo study we couldn't open.",
+   "studies": 7,
+   "studies_basis": "Counted by hand, because the 2026 review that pools bike sprint power rests on 2 to 4 HMB trials, and a 2025 review doesn't list its HMB trials in the main paper. Placebo- or control-group trials of HMB alone that measured peak power or jumps after days to weeks of use. Clearly better in 2: Portal 2011, Durkalec-Michalski 2017. Split in 1: Asadi 2017, where jump height didn't differ and power was worked out from jump height plus body weight. No difference in 4: Hoffman 2004, Durkalec-Michalski 2015, Abad-Colil 2017, Teixeira 2019. Left out: O'Connor 2007 (not clearly randomized), Wilson 2014 and Lowery 2016 (extreme results that were publicly questioned), and an 8-person, 3-day judo study we couldn't open.",
    "counted_trials": [
     {
      "pmid": "21327797",
@@ -504,16 +504,21 @@
      "pmid": "30102677",
      "who": "Teixeira 2019",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Abad-Colil 2017",
+     "result": "none"
     }
    ],
-   "participants": 158,
+   "participants": 174,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two of six small trials clearly found more power, three found no difference and one was split. A 2026 review leans in favor of HMB, but only a few trials sit behind it.",
+   "grade_reason": "Two of seven small trials clearly found more power, four found no difference and one was split. Two newer reviews lean in favor of HMB, but only a few trials sit behind them.",
    "safety_label": null,
-   "effect_number": "2 of 6 trials found a clear benefit. A 2026 review puts peak power on a bike sprint 65 W higher than placebo (95% range 19 to 111), from 2 trials.",
+   "effect_number": "2 of 7 trials found a clear benefit. A 2025 review pooled peak power at SMD 0.60 (0.28 to 0.94). A 2026 review puts peak power on a bike sprint 65 W higher than placebo (95% range 19 to 111), from 2 trials.",
    "real_life": "In the largest trial, 42 combat athletes added 97 W to their peak on a 30-second bike sprint with HMB and 19 W with placebo.",
    "groups": [
     {
@@ -547,6 +552,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "The HMB-versus-placebo comparisons for both PP and RPP were rated as moderate certainty.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41323837",
+     "doi": "10.1002/fsn3.71243",
+     "title": "Dietary Supplement Strategies During Conditioning Training in Athletes: A Network Meta-Analysis of Peak and Mean Anaerobic Power, VO_2_max, and Endurance Performance.",
+     "first_author": "Deng B",
+     "year": 2025,
+     "journal": "Food science & nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "HMB (0.60; 0.28-0.94; 60.7%; moderate)",
      "funding_or_coi": null
     },
     {
@@ -586,7 +603,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Three trials found no difference: 8 weeks of gym training, 12 weeks in rowers and 10 days in football players. The authors of the 2026 review say it can't yet be turned into advice for all trained people.",
+   "counter_evidence": "Four trials found no difference: 8 weeks of gym training, 12 weeks in rowers, 4 weeks in soccer players and 10 days in football players. The authors of the 2026 review say it can't yet be turned into advice for all trained people.",
    "counter_sources": [
     {
      "pmid": "30102677",
@@ -623,6 +640,18 @@
      "read": "full_text",
      "finding_quote": "in relation to the placebo, no differences were observed in anaerobic adaptation or blood marker levels.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5114/hm.2017.73625",
+     "title": "Effects of beta-hydroxy-beta-methylbutyrate supplementation on physical performance of young players during an intensified soccer-training period: a short report",
+     "first_author": "Abad-Colil F",
+     "year": 2017,
+     "journal": "Human Movement",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "HMB supplementation did not add further adaptive changes related to maximal-intensity and endurance performance in young male soccer players.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -633,8 +662,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 9,
-   "studies_basis": "Counted by hand, because we found no meta-analysis of HMB and endurance. Randomized trials of HMB alone that measured aerobic fitness, effort thresholds or a running test. Something improved in 6: Vukovich 2001, Lamboley 2007, Robinson 2014, Durkalec-Michalski 2015, 2017 and 2026. No benefit in 2: Portal 2011, Fernández-Landa 2020. Worse in 1: McIntosh 2018. Three of the 6 are marked split because another main measure, such as VO2max or time to exhaustion, didn't beat placebo. A 2016 paper that reuses the same Polish athletes is not counted twice.",
+   "studies": 10,
+   "studies_basis": "Counted by hand, even though a 2024 review pooled 11 studies (279 people). We could only read its summary. Going by its reference list, it seems to count the same Polish athletes twice (the 58 in a 2016 paper look like the 16 and 42 in the 2015 and 2017 papers) and to include a rugby study that wasn't clearly randomized. It also misses McIntosh 2018 and Durkalec-Michalski 2026. Our count: randomized trials of HMB alone that measured aerobic fitness, effort thresholds or a running test. Something improved in 6: Vukovich 2001, Lamboley 2007, Robinson 2014, Durkalec-Michalski 2015, 2017 and 2026. No benefit in 3: Portal 2011, Abad-Colil 2017, Fernández-Landa 2020. Worse in 1: McIntosh 2018. Three of the 6 are marked split because another main measure, such as VO2max or time to exhaustion, didn't beat placebo.",
    "counted_trials": [
     {
      "pmid": "17469236",
@@ -677,20 +706,25 @@
      "result": "none"
     },
     {
+     "pmid": null,
+     "who": "Abad-Colil 2017",
+     "result": "none"
+    },
+    {
      "pmid": "27820726",
      "who": "McIntosh 2018",
      "result": "worse"
     }
    ],
-   "participants": 267,
+   "participants": 283,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Six of nine small trials improved a lab fitness score, but two found nothing and one got worse. HMB didn't clearly help people last longer, and no trial timed a race. Half of the positive ones come from one research group.",
+   "grade_reason": "Two reviews disagree: one from 2024 found a moderate gain, one from 2025 found no clear gain. Six of the 10 small trials we counted improved a lab fitness score, but HMB didn't clearly help people last longer, and we found no race results.",
    "safety_label": null,
-   "effect_number": "Lasting longer: no clear gain. After 12 weeks, combat athletes lasted 753 seconds on a bike test with HMB and 751 with placebo. Finishing faster: never tested. Lab fitness: 6 of 9 trials improved at least one measure, such as VO2max up 13.4% with HMB vs 8.4% with placebo.",
-   "real_life": "In 16 rowers over 12 weeks, VO2max rose by 2.7 points with HMB and fell by 1.0 with placebo. Nobody has shown a faster race time.",
+   "effect_number": "Lasting longer: no clear gain. After 12 weeks, combat athletes lasted 753 seconds on a bike test with HMB and 751 with placebo. In the biggest trial (90 men, 6 weeks), trained men added 24 seconds with HMB and 5 with placebo, not a clear difference start to finish. Finishing faster: no trial we found reports it. All endurance tests pooled: SMD 0.58 (95% CI 0.28 to 0.87) in the 2024 review, or 0.38 without the studies that looked out of line. The 2025 review got 0.29 (-0.44 to 1.03), which could be chance.",
+   "real_life": "In 16 rowers over 12 weeks, VO2max rose by 2.7 points with HMB and fell by 1.0 with placebo. We found no study showing a faster race time.",
    "groups": [
     {
      "group": "College students doing intervals",
@@ -707,8 +741,20 @@
    ],
    "dose": "3 g a day in most trials",
    "duration": "2 to 12 weeks",
-   "plain_english": "HMB might nudge up lab fitness scores like VO2max (how much oxygen you can use) when you train hard. But it hasn't clearly helped people last longer, one running test went the wrong way, and nobody has checked if it makes you faster in a race. The studies are small too.",
+   "plain_english": "HMB might nudge up lab fitness scores like VO2max (how much oxygen you can use) when you train hard. One review says it helps endurance and a newer one says it doesn't clearly do that. We found no study showing it makes you faster in a race, and in one running test people did worse with it.",
    "sources": [
+    {
+     "pmid": "38090973",
+     "doi": "10.1519/JSC.0000000000004690",
+     "title": "Effects of HMB on Endurance Performance in a Healthy Population: A Systematic Review and Meta-Analysis.",
+     "first_author": "Fernández-Landa J",
+     "year": 2024,
+     "journal": "Journal of strength and conditioning research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The results displayed a significant improvement on endurance performance (pooled standardized mean difference [SMD] = 0.58 [0.28-0.87])",
+     "funding_or_coi": null
+    },
     {
      "pmid": "17469236",
      "doi": "10.1123/ijsnem.17.1.56",
@@ -753,7 +799,7 @@
      "year": 2026,
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Supplementation of high HMB dose combined with HIFT increases aerobic fitness and capacity, especially RCP and AT indices.",
      "funding_or_coi": null
     },
@@ -794,8 +840,32 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One early study of 8 cyclists did find they took longer to hit their limit with HMB. On the other side, elite rugby players got worse on a shuttle run with HMB, teen volleyball players saw no aerobic benefit, and in elite rowers HMB alone did no better than placebo.",
+   "counter_evidence": "The 2025 review compared six supplements and found no clear endurance or VO2max gain from HMB. Elite rugby players got worse on a shuttle run with HMB, teen volleyball players and young soccer players saw no endurance benefit, and in elite rowers HMB alone did no better than placebo. On the other side, one early study of 8 cyclists found they took longer to hit their limit with HMB. In the 2026 trial, trained men on HMB also gained more time to exhaustion in the last 3 weeks, but not over the full 6.",
    "counter_sources": [
+    {
+     "pmid": "41323837",
+     "doi": "10.1002/fsn3.71243",
+     "title": "Dietary Supplement Strategies During Conditioning Training in Athletes: A Network Meta-Analysis of Peak and Mean Anaerobic Power, VO_2_max, and Endurance Performance.",
+     "first_author": "Deng B",
+     "year": 2025,
+     "journal": "Food science & nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "HMB (SMD = 0.29, 95% CI –0.44 to 1.03; SUCRA = 60.0%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5114/hm.2017.73625",
+     "title": "Effects of beta-hydroxy-beta-methylbutyrate supplementation on physical performance of young players during an intensified soccer-training period: a short report",
+     "first_author": "Abad-Colil F",
+     "year": 2017,
+     "journal": "Human Movement",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "HMB supplementation did not add further adaptive changes related to maximal-intensity and endurance performance in young male soccer players.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "27820726",
      "doi": "10.1519/JSC.0000000000001695",
@@ -1527,7 +1597,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 8,
-   "studies_basis": "Sadeghi 2024 meta-analysis. The review has 10 trials, and 9 of them appear to feed the LDL result (counted from its tables). We also took out one that was not clearly randomized.",
+   "studies_basis": "Sadeghi 2024 meta-analysis. The review has 10 trials (13 HMB groups), but only 12 groups feed the LDL result. Its breakdown by sex shows the missing one is a trial with a single HMB group, which leaves 9 trials. We also took out Crowe 2003, which wasn't clearly randomized.",
    "participants": null,
    "consistency": "high",
    "quality": "some_concerns",
@@ -2128,12 +2198,14 @@
   "Power Output, Endurance, Muscle Soreness, Recovery, Muscle Damage, Testosterone and Kidney Function counts were done by hand, partly from abstracts. Another reader could land one or two higher or lower. The letters wouldn't change.",
   "Wilson 2014 and Lowery 2016 are left out of every count. They were challenged in two published letters (Gentles 2017, Phillips 2017, the second with no abstract, so not cited in the rows) and defended by the authors. PubMed and OpenAlex show no retraction or correction.",
   "Wilson 2013 (short-term recovery) comes from the same lab but was not part of the published critique, so it stays in the Recovery, Muscle Damage and Testosterone counts. Removing it changes no grade.",
-  "Endurance could be argued as small improvement: 6 of 9 trials were positive on a lab measure. We chose mixed because the measures differ, half the positives share one lab, one trial went the other way and none timed a race.",
+  "Endurance could be argued as small improvement on the 2024 review alone. We chose mixed because the 2025 review found no clear gain, time to exhaustion didn't clearly beat placebo, and none of the trials report a race time in what we could read.",
+  "The 2024 endurance review (Fernández-Landa) was read as an abstract only: the free copy is on a site blocked here. Its 11 trials are our guess from its reference list: Knitter 2000, Vukovich 2001, O'Connor 2003, Lamboley 2007, Portal 2011, Robinson 2014, Durkalec-Michalski 2015, 2016 and 2017, Abad-Colil 2017, Fernández-Landa 2020. Check that list, and whether Knitter reports VO2max or a 20 km time.",
+  "Not counted in Endurance: Miramonti 2016 (a fatigue threshold rose more with HMB) has the same design and lab as Robinson 2014, so the people probably overlap. A small kayak trial (Ferreira) wasn't opened.",
   "Muscle Damage could be argued as small improvement, since the 2018 pooled result is clear. We couldn't open that paper's full text to see which trials it pooled, or whether it includes the challenged ones.",
   "Power, strength and creatine kinase have no cut-off line in the rubric.",
   "Bideshki 2025 (testosterone): its study table lists three papers from the same Polish group, and the 58 athletes in one equal the 42 plus 16 in the other two. The overlap is our reading, not a published criticism.",
-  "O'Connor 2007 and Crowe 2003 describe the same rugby league players and don't clearly say groups were randomized. Neither is counted in any row.",
-  "The LDL count of 8 comes from the review's subgroup tables, not a list the authors give.",
+  "O'Connor 2007 and Crowe 2003 describe the same rugby league players (so does O'Connor 2003) and don't clearly say groups were randomized. None is counted in any row.",
+  "The LDL count of 8 (not the review's 10) is worked out from its tables, not a list the authors give: all 7 men-only and both women-only groups are in the LDL result, so the missing group belongs to one of the four mixed-sex trials.",
   "Two trials print testosterone units that look wrong: Durkalec-Michalski 2015 (510 to 552 with HMB, 510 to 487 with placebo, printed as mg/dL) and Fernández-Landa 2020 (4.90 to 5.60 with HMB, 5.22 to 4.56 with placebo, printed as ng/dL). We didn't convert them. If the second is really ng/mL, its gap would pass our 100 ng/dL line.",
   "Fernández-Landa 2020 says two things about HMB alone and testosterone. The abstract reports a clear rise only for HMB plus creatine, but the Figure 1 text also seems to list HMB alone as different from placebo. We marked it split.",
   "Kidney Function: Nissen 2000 (nine studies) could lift this to Safe if its full text shows creatinine or urea from at least two more separate trials. The site was blocked here, so only the abstract was read.",
@@ -2279,9 +2351,24 @@
    "results": "12 hits, 12 returned"
   },
   {
+   "tool": "PubMed search_articles",
+   "query": "(HMB[tiab] OR methylbutyrate[tiab] OR methylbutyric[tiab]) AND (endurance OR VO2max OR \"aerobic capacity\" OR \"oxygen consumption\" OR \"time to exhaustion\" OR \"time trial\" OR running) AND (placebo OR randomized) NOT (rats OR mice)",
+   "results": "30 hits, 30 returned"
+  },
+  {
+   "tool": "OpenAlex list_citations",
+   "query": "Reference list of Fernández-Landa 2024 (10.1519/JSC.0000000000004690)",
+   "results": "48 hits, 48 returned"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "Effects of HMB on Endurance Performance in a Healthy Population systematic review meta-analysis included studies time to exhaustion VO2max",
+   "results": "10 hits, 10 returned"
+  },
+  {
    "tool": "OpenAlex resolve_references",
-   "query": "64 DOIs, all cited ones included",
-   "results": "63 matched, 1 not indexed (Tsuchiya 2019), 0 retracted"
+   "query": "67 DOIs, all cited ones included",
+   "results": "66 matched, 1 not indexed (Tsuchiya 2019), 0 retracted"
   }
  ]
 }

@@ -194,5 +194,111 @@
         "35140991"
       ]
     }
+  ],
+  "differences": [
+    {
+      "claim": "Power Output",
+      "ours": "C, mixed, 13 studies",
+      "mine": "B, small, 27 studies",
+      "who_is_right": "ours",
+      "why": "Reviews really do split. Positive: Cai 2026 (0.43), Poon peak power, Coggan, Meng. Null: Eroglu 2026 on beetroot juice (peak 0.19, mean 0.22) and Xie 2026 in athletes. The two newest beetroot-only reviews disagree, and that is the rubric's mixed. 13 is beetroot-only; my 27 was nitrate from any source.",
+      "pmids": [
+        "42445795",
+        "42588136",
+        "42931603",
+        "40085422"
+      ]
+    },
+    {
+      "claim": "Muscle Soreness",
+      "ours": "C, low consistency",
+      "mine": "B, moderate consistency",
+      "who_is_right": "ours",
+      "why": "Close call. The pooled intervals are clear of zero, which is why I said moderate. But Xu 2026 loses significance when sport-specific exercise models are excluded and when limited to lab muscle-damage models, and in untrained people. A 2026 volleyball crossover not in ours also found no difference in rated soreness.",
+      "pmids": [
+        "42959749",
+        "28165768",
+        "42899516"
+      ]
+    },
+    {
+      "claim": "Recovery",
+      "ours": "C, small, low consistency, 6 studies",
+      "mine": "B, moderate, moderate consistency, 7 studies",
+      "who_is_right": "ours",
+      "why": "Abstracts of the five Beba trials I opened show a clear strength benefit in one (Daab) and none in the four Clifford trials; jump clearly improved in three of five. Beba also says significance changed when single trials were dropped. Counting trials, not the pooled average, supports low. The seventh trial measured only a blood marker, so 6 is right.",
+      "pmids": [
+        "42583675",
+        "32125249",
+        "26537365",
+        "28165768",
+        "27548212",
+        "28719765"
+      ]
+    },
+    {
+      "claim": "Muscle Endurance",
+      "ours": "16 studies",
+      "mine": "22 studies",
+      "who_is_right": "ours",
+      "why": "Same letter. 16 is beetroot products only (Evangelista); my 22 is nitrate from any source (Poon). The rubric counts the supplement itself. Effect is small in one and near moderate in the other; both give B.",
+      "pmids": [
+        "37167368",
+        "40085422"
+      ]
+    },
+    {
+      "claim": "Endurance",
+      "ours": "42 studies",
+      "mine": "56 studies",
+      "who_is_right": "ours",
+      "why": "Same letter. 42 is the time-trial count, the outcome that decides the row. My 56 mixed several endurance outcomes from nitrate-rich foods, so it is closer to a whole-review total.",
+      "pmids": [
+        "40085422",
+        "34965876"
+      ]
+    },
+    {
+      "claim": "Muscle Strength",
+      "ours": "18 studies",
+      "mine": "27 studies",
+      "who_is_right": "ours",
+      "why": "Same letter. 18 is beetroot only; 27 is nitrate from any source.",
+      "pmids": [
+        "37167368",
+        "40085422"
+      ]
+    },
+    {
+      "claim": "Fatigue",
+      "ours": "13 studies",
+      "mine": "20 studies",
+      "who_is_right": "ours",
+      "why": "Same letter. 13 is beetroot juice only and newer (Eroglu 2026); 20 is nitrate from any source (Gao 2021).",
+      "pmids": [
+        "42588136",
+        "34243756"
+      ]
+    },
+    {
+      "claim": "Blood Flow",
+      "ours": "37 studies",
+      "mine": "6 studies",
+      "who_is_right": "ours",
+      "why": "Same letter. I counted only the beetroot trials inside Celik 2026. Ours lists 37 trials by PMID. My own PubMed search returned most of them, and the 10 abstracts I opened match the results given.",
+      "pmids": [
+        "40679494",
+        "31414959",
+        "41704173",
+        "43207350",
+        "23395779",
+        "32240013",
+        "39367530",
+        "40457872",
+        "42810600",
+        "41897467",
+        "42309820"
+      ]
+    }
   ]
 }

@@ -1,99 +1,261 @@
 {
  "slug": "betaine",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Most lifters can skip betaine: it might add a little leg strength or a few reps, it doesn't clearly build muscle or burn fat, and 4 g a day or more can raise LDL.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 8,
-   "why_if_different": ""
+   "why_if_different": "Same grade and effect. Ours counts 9 trials, I counted 8. No effect on the grade."
   },
   {
    "claim": "Power Output",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 10,
-   "why_if_different": ""
+   "why_if_different": "Same grade and effect. Ours counts 11 trials, I counted 10."
   },
   {
    "claim": "Muscle Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 7,
-   "why_if_different": ""
+   "why_if_different": "Same grade and effect. Ours counts 9 trials, I counted 7 (I had not found all the training-volume trials)."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 8,
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 8,
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same grade and effect. Ours counts 5 trials, I counted 4."
   },
   {
    "claim": "Homocysteine",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 8,
-   "why_if_different": ""
+   "why_if_different": "Same grade and effect. I counted 8; ours counts 6 because it leaves out kidney failure and mixed-ingredient trials. Ours is the better count."
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "F",
    "mine": "F",
    "my_effect": "small, worsens",
    "my_studies": 7,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I called the effect small and ours says moderate (+10.3 mg/dL). The rubric gives no upper cut-off for LDL, and 10.3 is twice the 5 mg/dL floor, so moderate is defensible. I counted 7 trials, ours 10. See F1 on one of them."
   },
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 6,
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Liver Enzymes",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "where": "LDL Cholesterol: grade_reason, studies, counted_trials",
+   "problem": "McGregor 2002 is counted as one of the four trials with a clear LDL rise. It tested people with chronic kidney failure, the comparison was folic acid plus B6 rather than a placebo, and its abstract only says 'small increases in lipids' (the +10.3% comes second-hand from Zawieja 2022). The Homocysteine row leaves kidney failure out, so the two rows count trials by different rules. It is also the only published trial behind 'all four used 4 g a day or more'; the other three all used 6 g.",
+   "fix": "Drop it from the count: 9 trials, 3 with a clear rise, all at 6 g a day. The F still holds on the pooled result. Rewrite the reason as '3 of the 9 trials saw a clear rise, all at 6 g a day'. The 4 g warning can rest on the EFSA review, which says 4 g and above may raise LDL.",
+   "evidence_pmids": [
+    "11849459",
+    "36005603",
+    "15916468",
+    "12399266",
+    "32625349"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "LDL Cholesterol: effect_number and real_life, and the closed row",
+   "problem": "The closed row shows F and a moderate rise with no dose, and real_life says 'Roughly 10 points higher on a cholesterol test' as if that applies to everyone. The page tells readers to take 2.5 g, where no trial showed a clear rise. The review behind the 10-point figure says up to 4 g a day may not hurt blood fats. A buyer at the usual dose would be misled until they open the row.",
+   "fix": "Put the dose in real_life: 'At 4 g a day or more, roughly 10 points higher on a cholesterol test. At 2.5 g, no clear rise so far.' If the closed row can carry a dose, add '4 g or more' there. Keep the F: I also graded it F blind.",
+   "evidence_pmids": [
+    "33764214",
+    "36005603",
+    "31809615"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Liver Enzymes: plain_english and the fatty liver group",
+   "problem": "The text says the promising fatty liver trials gave nobody a placebo. That is true of betaine alone, but a double-blind placebo trial in 191 people with fatty liver disease (Miglio 2000) reported lower ALT, AST and GGT on a betaine glucuronate mix. A careful reader who knows it, or who sees Examine rate liver enzymes higher than we do, will think we missed it.",
+   "fix": "Leave it out of the count because the product had other active ingredients, but say so: 'One placebo trial in 191 people with fatty liver did see liver tests improve, but it used a mix, so we can't credit betaine.' The D stands for a generally healthy buyer.",
+   "evidence_pmids": [
+    "10994156",
+    "40758380",
+    "19824078"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "low",
+   "where": "Safety: upper_limit",
+   "problem": "Only the 2017 European opinion is cited. EFSA looked at betaine again in 2019 and kept the same safe level (6 mg per kg, about 400 mg a day). The text is still right, but it looks out of date.",
+   "fix": "Add the 2019 opinion as a source and say 'It kept the same limit in 2019.'",
+   "evidence_pmids": [
+    "32626284",
+    "32625349"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "low",
+   "where": "Homocysteine: Compared with folic acid",
+   "problem": "'In one trial folic acid lowered it more' undersells the point. A second trial already used on this page found the same: 2.0 with folic acid against 1.2 with betaine.",
+   "fix": "Change to 'In two trials folic acid lowered it more' and give both, or keep the one number and say a second trial agreed.",
+   "evidence_pmids": [
+    "12730412",
+    "16871332"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "low",
+   "where": "One-liner",
+   "problem": "It calls the fat loss results 'shaky', but the Body Fat row is a D with no effect and says it 'doesn't hold up'. Shaky fits strength (C), not fat loss.",
+   "fix": "'Most lifters can skip it: any strength gain is small and unreliable, it doesn't clearly burn fat, and at 4 g a day or more it can raise your LDL cholesterol.'",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "Muscle Mass: Trained men who lift",
+   "problem": "The 2.4 kg gain matches the trial's change column, but its own before and after averages (69.5 to 71.2 kg) give 1.7 kg. The trial contradicts itself.",
+   "fix": "Keep 2.4 kg, since that is the reported change, and add the mismatch to the unsure notes.",
+   "evidence_pmids": [
+    "23967897"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Most studies find it does not raise maximal strength.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Power Output",
+   "our_grade": "C",
+   "their_grade": "D",
+   "their_view": "Anaerobic capacity shown as D, no effect; power benefit described as unreliable. Not the same outcome as our jump data, which is why we stay at C.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Endurance",
+   "our_grade": "C",
+   "their_grade": "D",
+   "their_view": "Shown as no effect, with mixed hints in high-volume training. Five of our 9 trials saw a gain on at least one test, so mixed fits our rules.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing specific shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Homocysteine",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Lowers it reliably, about 1.3 µmol/L; not shown to prevent heart events.",
+   "agree": "yes"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "F",
+   "their_grade": "not visible",
+   "their_view": "Appears to raise total and LDL cholesterol above 4 g a day, about 10 mg/dL on average; up to 4 g may be fine.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Testosterone",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Only the small teenage handball trial came up; no overall view shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Inflammation",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "CRP showed no significant change in the 2022 review it summarizes.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Liver Enzymes",
+   "our_grade": "D",
+   "their_grade": "B",
+   "their_view": "One search summary showed B, small improvement; a second search could not confirm it. Its evidence is fatty liver patients, including a pilot study and a mixed product. The review it summarizes found no change. We grade healthy buyers, so D stands. See F3.",
+   "agree": "no"
+  }
+ ],
+ "overall": {
+  "accuracy": 8.5,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
