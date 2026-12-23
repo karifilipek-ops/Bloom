@@ -371,9 +371,9 @@
   },
   {
    "claim": "Vaginal Infections",
-   "our_grade": "no row",
+   "our_grade": "C",
    "their_grade": "not visible",
-   "their_view": "Study summaries on bacterial vaginosis returning are favorable; our page calls it not proven.",
+   "their_view": "Study summaries on bacterial vaginosis returning are favorable; our page finds mixed results and says most of the evidence is for products used in the vagina, not pills.",
    "agree": "partly"
   },
   {
@@ -389,5 +389,140 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Checked in the full text: 16 triathletes rode to exhaustion after a race, 1,998 vs 898 seconds. The probiotic group already lasted longer at the start (2,142 vs 1,608), so the page says that too. It now says no race or time trial improved. The C stays.",
+   "evidence_pmids": [
+    "30736479"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added a children group: about 80 vs 190 per 1,000, with the warning for very ill children. The 42 trials are now labeled as adults.",
+   "evidence_pmids": [
+    "31039287"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Added about 50 fewer per 1,000 adults and 16 vs 32 per 1,000 for C. difficile, and moved the low-risk line into the main text. B still follows: the average is clear, but the 6 most careful trials and the biggest trial are not, so consistency is moderate and quality is some concerns.",
+   "evidence_pmids": [
+    "34385227",
+    "40931979",
+    "23932219"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The row, the timing advice and the myth now say \"within 2 days\" was tested for C. difficile in hospital adults, and that stopping when the antibiotics end is a judgment call.",
+   "evidence_pmids": [
+    "28192108",
+    "35794520",
+    "34385227"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Swapped the quote for the review's own conclusion, reworded the first myth, and said the review rates the evidence low certainty.",
+   "evidence_pmids": [
+    "43010964"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Regraded for what's in the bottle: 16 capsule and powder trials, 0.93 points lower, which could be chance and is under the 2-point line. That makes it a D, not the C the review allowed. Dairy products (8 trials, 3.2 points) are shown apart.",
+   "evidence_pmids": [
+    "36655084"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Replaced the myth with a Vaginal Infections row, graded C. It keeps bacterial apart from yeast, and products used in the vagina apart from pills, and cites the review that found nothing.",
+   "evidence_pmids": [
+    "36204368",
+    "32402161",
+    "32091443",
+    "42611724",
+    "42234392",
+    "41547378",
+    "42879363"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added a Blood Infections row, Caution. It counts at least 41 controlled trials (40 in premature babies, plus 2,650 adults on breathing machines). Case reports and hospital records are described but not counted.",
+   "evidence_pmids": [
+    "34546300",
+    "40360772",
+    "34585799",
+    "36806741",
+    "34287140",
+    "31700189",
+    "37493095"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "partly",
+   "what": "The Cochrane tables and the 11-trial review could not be opened, so per-1,000 numbers come from single trials: 92 vs 49 for preeclampsia (411 women) and about 550 vs 670 for colds (272 adults). Both preeclampsia reviews are shown, plus a review of reviews. The page notes the gap.",
+   "evidence_pmids": [
+    "30659070",
+    "20803023",
+    "41430994",
+    "36001877"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "B. lactis HN019 and Bacillus coagulans MTCC 5856 are now named where they first come up.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The row now opens with \"For people who already have eczema, mostly children in these trials\".",
+   "evidence_pmids": [
+    "40511642"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Added B. longum 35624 at 0.1 to 10 billion a day, and changed the general range to 0.1 to 50 billion \"tested\", not \"worked\".",
+   "evidence_pmids": [
+    "41682832"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "partly",
+   "what": "Added \"sold in China\". The guideline has no summary in PubMed and could not be opened, so the page cites the review whose full text states what it suggests. One correction: the label study found 5 of 17 products wrong, not 5 correct, and the page has it right.",
+   "evidence_pmids": [
+    "34385227",
+    "31261869"
+   ]
+  },
+  {
+   "id": "Eczema",
+   "action": "disputed",
+   "what": "D stands, and the reviewer agrees. The row grades treatment only: about 4 points on a 103-point score, where about 9 matters. Prevention in babies has its own line.",
+   "evidence_pmids": [
+    "40511642"
+   ]
+  }
+ ],
+ "lead_decisions": [
+  "Blood Glucose stays B: checked whether pills alone hold up, as they didn't for blood pressure. Jafarabadi 2021 pooled supplements separately and the drop was clear. Both food-vs-pill reviews added to the row."
+ ]
 }
