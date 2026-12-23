@@ -55,7 +55,7 @@
     // Two scores a few pixels apart would draw one mark on top of the other. Neither may move, so the diamond shrinks as
     // it nears YOU's square and is gone when it is inside it: the label still says where the What If is.
     var near = Math.max(Math.abs(x - you.x), Math.abs(y - you.y)), r = near < 7.6 ? 0 : Math.min(5, near - 7.2);
-    var lo = half + 5, hi = p.width - half - 5, side = was && Math.abs(x - you.x) < 5 ? was : x >= you.x ? 1 : -1;
+    var lo = half + 5, hi = p.width - half - 5, side = was || (x >= you.x ? 1 : -1);
     if (side > 0 ? you.x + clear > hi : you.x - clear < lo) {
       // Little room between YOU and the edge of the card: low on the curve the label fits beside the line itself, under the
       // word YOU. Otherwise it goes to the other side.

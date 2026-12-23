@@ -332,6 +332,16 @@ const CASES = {
     eq(await q.evaluate(() => { const g = document.querySelector("#rk-tests .seg"); return [g.children.length, getComputedStyle(g).opacity, document.querySelector("#rk-tests [aria-pressed=true]").dataset.test].join(); }), "8,1,bench_press", "quick taps through the categories end on the right buttons, fully shown");
     await q.click("#rk-tab-body"); await q.click("#rk-go"); await q.waitForFunction(() => document.body.dataset.view === "entry"); eq(await u.text("#rk-title"), "Height", "and Enter right after a tap opens the new category's test"); await u.done("quick category");
   },
+  async "the What If label is on the side its number belongs on, both ways across YOU"() {
+    const t = await open(), p = t.page;
+    for (const [id, val] of [["bench_press", { "#value": "208" }], ["run_5k", { "#t-m": "26", "#t-s": "00" }]]) {
+      await t.start(id); for (const k in val) await p.fill(k, val[k]); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results();
+      const wrong = await p.evaluate(async () => { const g = document.getElementById("rk-range"), home = +g.value, out = [], read = (s) => { const n = document.querySelector(s); return +n.getAttribute("x"); };
+        for (const way of [1, -1, 1]) for (let d = -0.05; d <= 0.0501; d += 0.0025) { g.value = home + way * d; g.dispatchEvent(new Event("input", { bubbles: true })); if (document.querySelector(".rk-ghost.is-home")) continue; const l = document.querySelector(".rk-whatl"), mid = +l.getAttribute("x") + l.textContent.length * 3.6; if ((mid > read(".rk-sq") + 5) !== (way * d > 0)) out.push(l.textContent); }
+        return out; });
+      eq(wrong.join(), "", id); await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); await p.waitForTimeout(100); }
+    await t.done("label side");
+  },
   async "labels never collide, from the 0.1st to the 99.9th percentile"() {
     const t = await open(), p = t.page; await p.goto(URL_);
     const out = await p.evaluate(async () => {

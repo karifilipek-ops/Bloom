@@ -737,13 +737,15 @@
   var chart = $("rk-chart");
   var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
   // The What If follows the finger: only its marker, its label and its line of words change, so nothing else is redrawn.
-  // When it passes YOU its label slides across to the other side.
+  // When its number passes YOU its label slides across to the other side.
   var slip = { on: false }, whatAt = 0, lean = {}, homeAt = 0;      // homeAt: since when the What If has stood on YOU
   function followWhat(v) {         // v: exactly where the slider is, between the steps the words go by
     if (!drawn || !drawn.what || playing || glide.on) return;
     whatAt = v;
     var was = drawn.what, now = performance.now(), hidden = was.home && now - homeAt > 320;      // it had faded out: it comes back on the side it leaves by
-    var w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit), hidden ? 0 : was.side);
+    // Its label stands on the side the number belongs on: 200 is never written to the right of a 208.
+    var side = atHome(shown) ? was.side : (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1;
+    var w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit), side);
     w.home = atHome(shown); if (w.home && !was.home) homeAt = now;
     if (w.side !== was.side && !hidden && !calm.matches) { slip = { on: true, by: was.c - w.c, from: performance.now() }; requestAnimationFrame(slide); }
     placeWhat(w);
