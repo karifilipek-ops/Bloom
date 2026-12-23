@@ -699,6 +699,33 @@ const VIEWS = [
     await m.ctx.close();
   }
 
+  // the Steps row says its amount once ("6,000 / 8,000 steps"): its status line doesn't repeat the target
+  for (const width of [360, 1280]) {
+    const m = await open(b, { width }); const p = m.page;
+    const st = await p.evaluate(() => { const r = [...document.querySelectorAll(".hb-list .hb-row")].find((x) => /Steps/.test(x.querySelector(".hb-name").textContent));
+      return { meta: r.querySelector(".hb-meta").textContent, amt: r.querySelector(".hb-amt").textContent.replace(/\s+/g, " ").trim(), n: (r.textContent.match(/8,000 steps/g) || []).length }; });
+    ok(st.n === 1 && /6,000 \/ 8,000 steps/.test(st.amt) && !/8,000/.test(st.meta), width + ": the Steps row shows its steps once (" + JSON.stringify(st) + ")");
+    await m.ctx.close();
+  }
+  // every habit badge's icon against its fill, in every category and wherever badges show: 3:1 at least (WCAG 1.4.11)
+  {
+    const m = await open(b, { width: 390 }); const p = m.page; const all = {};
+    const measure = () => p.evaluate(() => {
+      const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+      const out = [];
+      document.querySelectorAll(".hb-ic, .hb-ab").forEach((e) => { const svg = e.querySelector("svg"); if (!svg || !e.getClientRects().length) return;
+        const ink = [...svg.querySelectorAll("*")].map((x) => getComputedStyle(x)).map((cs) => cs.stroke !== "none" ? cs.stroke : cs.fill).find((c) => c && c !== "none" && !/^rgba\(.*, 0\)$/.test(c));
+        const bg = getComputedStyle(e).backgroundColor, a = lum(bg), b2 = lum(ink || bg);
+        out.push({ cat: (e.className.match(/cat-\w+/) || ["?"])[0] + (e.matches(".hb-ab") ? " stat" : ""), ratio: Math.round((Math.max(a, b2) + 0.05) / (Math.min(a, b2) + 0.05) * 100) / 100, opacity: +getComputedStyle(svg).opacity });
+      }); return out; });
+    const add = (xs) => xs.forEach((x) => { const k = x.cat; if (!all[k] || all[k].ratio * all[k].opacity > x.ratio * x.opacity) all[k] = x; });
+    add(await measure());
+    for (const [qs, wait] of [["?view=progress", ".hb-counters"], ["?view=new", ".mb-tpl"], ["?view=habit&habit=h5", ".hb-habitpanel"]]) { await p.goto(m.BASE + "/habits/" + qs); await p.waitForSelector(wait, { timeout: 15000 }); await sleep(300); add(await measure()); }
+    const cats = Object.keys(all), low = cats.filter((k) => !(all[k].ratio >= 3 && all[k].opacity === 1));
+    ok(["cat-move", "cat-fuel", "cat-focus", "cat-own"].every((c) => cats.includes(c)) && !low.length, "every badge category's icon is at least 3:1 against its fill " + JSON.stringify(all));
+    await m.ctx.close();
+  }
+
   if (unknown.length) console.log("\nUnlisted findings:\n  " + unknown.join("\n  "));
   await b.close();
   console.log(`\n${pass} passed, ${fail} failed`);
