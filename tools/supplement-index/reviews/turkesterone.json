@@ -1,11 +1,186 @@
 {
  "slug": "turkesterone",
  "reviewed": "2026-12-23",
+ "visitor_conclusion": "Skip it: it hasn't built muscle in people, most bottles barely contain any, and one person's liver got hurt.",
+ "right_conclusion": true,
  "blind_grades": [
-  {"claim": "Muscle Mass", "ours": null, "mine": "D", "my_effect": "too_little_research", "my_studies": 3, "why_if_different": null},
-  {"claim": "Muscle Strength", "ours": null, "mine": "D", "my_effect": "too_little_research", "my_studies": 2, "why_if_different": null},
-  {"claim": "Testosterone", "ours": null, "mine": "D", "my_effect": "too_little_research", "my_studies": 0, "why_if_different": null},
-  {"claim": "Body Fat", "ours": null, "mine": "D", "my_effect": "too_little_research", "my_studies": 3, "why_if_different": null},
-  {"claim": "Liver Injury", "ours": null, "mine": "Caution", "my_effect": "one case report, in a liver transplant recipient", "my_studies": 1, "why_if_different": null}
- ]
+  {
+   "claim": "Muscle Mass",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "Same grade, effect and count (Antonio 2024, Crisanti 2025, Domingues 2026)."
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Same grade, effect and count. Both are grip strength only."
+  },
+  {
+   "claim": "Testosterone",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": "Same grade, effect and count. My own PubMed, OpenAlex and trial registry searches found no turkesterone trial reporting testosterone."
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "Grade and effect match. I counted 3, ours is 2. The extra one is Domingues 2026, whose abstract says only that 'anthropometric variables' did not differ. Leaving it out until the full text is read is the stricter choice, and I accept it."
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "one case report, in a liver transplant recipient",
+   "my_studies": 1,
+   "why_if_different": "Same grade. The rubric sends a worry with a published case of real harm to Caution. This is the thinnest Caution of the four Liver Injury rows, so the wording has to carry the doubt (see F1)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Liver Injury",
+   "problem": "The row rests on one man, and its visible text never says he was a liver transplant recipient. The main text, 'In real life' and 'Why Caution' call him 'a 39-year-old man' or 'one man'. The transplant appears only in a group note inside the collapsed 'Numbers and studies' box. It is the most important fact in the case (Tan 2025: subfulminant liver failure, transplant in 2011). Also missing: the biopsy fitted either drug injury or autoimmune hepatitis, so it could not settle the cause. Caution itself is fair under the rubric, but a healthy reader is shown a scarier case than the one reported.",
+   "fix": "Put it in the first sentence and in 'In real life', e.g. 'The one reported case is a 39-year-old man who already had a transplanted liver. His doctors strongly suspected turkesterone, but the biopsy also fit an autoimmune liver disease.' Say it in 'Why Caution' too. Keep the Caution grade.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Testosterone",
+   "problem": "With 0 turkesterone studies, the row still says 'Don't expect a change on a blood test' and supports it with an ecdysterone trial. That is a prediction from a different compound, and it breaks the page's own myth ('They're two different compounds'). 'Nobody has tested it' and 'it doesn't work' are different messages, and this row blurs them.",
+   "fix": "Keep the row: buyers look for it, it is in claims.json, and an honest zero is useful. Lead with 'Nobody has tested this in people.' Set 'In real life' to that or to null, and leave the ecdysterone result in groups only, labelled as a different compound.",
+   "evidence_pmids": [
+    "18500969"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Testosterone, ecdysterone group",
+   "problem": "'200 mg a day for 8 weeks' comes from the Wilborn 2006 abstract. The free full text contradicts it: its supplementation section says 100 mg a day of a plant extract standardized for 30 mg of 20-hydroxyecdysone. The file marks this source as abstract only.",
+   "fix": "Read the full text (PMC2129166). Drop the dose, or say the paper gives two: 200 mg in the summary, 30 mg of ecdysterone in the methods. Check any other page that quotes this dose.",
+   "evidence_pmids": [
+    "18500969"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Muscle Mass, Muscle Strength, one-liner",
+   "problem": "The page says most bottles hold almost no turkesterone, but never says what follows: none of the trial papers read in full reports testing its own product, so some volunteers may have swallowed very little. The file admits this weakens the null results, but only in 'unsure', which visitors never see. The same goes for Crisanti 2025: the turkesterone dose is not known and the product may be a blend with ecdysterone.",
+   "fix": "Add one sentence to Muscle Mass, in the text or 'Why D': 'We found no sign the trials checked what was in their capsules, so some people may have taken very little.' Add to the 24-person trial that the turkesterone amount per capsule was not given.",
+   "evidence_pmids": [
+    "37459101",
+    "41976134",
+    "40781783"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Body Fat, In real life",
+   "problem": "'In both trials, the turkesterone group ended with about 0.2 lb more fat than it started with' is a before-and-after figure with no placebo figure. In Antonio 2024 placebo gained more (0.5 kg against 0.1 kg, p = 0.06), so the sentence makes a result that leaned toward turkesterone sound like a loss. The rubric judges against the comparison group.",
+   "fix": "Give both sides: 'In one trial the turkesterone group gained just under 1 lb less fat than placebo. In the other it gained just under 1 lb more. Neither gap was clear.' (Both gaps are 0.4 kg.)",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Dose and safety, side effects",
+   "problem": "'Outside of trials, there's one published case of liver injury' reads as the only published harm. A 2023 Reactions Weekly entry is titled 'Turkesterone: Abdominal cramps, nausea and diarrhoea: case report' (10.1007/s40278-023-32255-y). The file knows about it but leaves it off the page.",
+   "fix": "Add 'and one report of cramps, nausea and diarrhea'. The title alone supports that much. Also open the 2026 thrombocytopenia case (10.1080/09581596.2026.2698168): its full text matched a turkesterone search, but I could not read it, so don't cite it yet.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Missing claim: Libido (and Sleep Quality)",
+   "problem": "A testosterone-booster buyer also wants to know about sex drive, and that one was tested. The Nova Southeastern trial reported no clear difference from placebo in arousal (p = 0.064), orgasm (p = 0.94) or masturbation frequency (p = 0.69) in 30 people. Sleep was tested in both Nova Southeastern trials with no clear effect. The page already counts a symposium abstract from the same trial for grip strength, so leaving these out is uneven.",
+   "fix": "Add a Libido row (D, too little research, 1 study), or put one sentence in the Testosterone row. Sleep Quality is optional.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "Myth: label says 500 mg",
+   "problem": "'Only one matched its label' is our own count across two papers, not a figure either paper reports. The arithmetic holds: Cohen 2023 has 4 of 8 not detected and 4 at 0.01 to 0.1 mg; Todorova 2026 has 54.77, 0.64, 6.23 and 40.03 mg. But two of Cohen's eight labels gave no turkesterone amount, so they had nothing to match.",
+   "fix": "Say 'by our count, only one of the 12 held what its label promised, and two gave no amount to check.'",
+   "evidence_pmids": [
+    "37459101",
+    "41976134"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Muscle Mass, groups and studies basis",
+   "problem": "'In the first, people were told to keep their usual exercise' implies the second trial differed. Crisanti 2025 gave the same instruction. Also, the Domingues 2026 abstract does not say the groups were randomized, which the count requires, and the page does not mention that.",
+   "fix": "Write 'In both, people were told to keep their usual exercise.' Add to 'Studies counted' that the Brazilian trial was read as a summary that doesn't say how people were assigned.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Muscle Strength, counter source",
+   "problem": "The Isenmann 2019 quote on this row is about muscle mass, not strength. The rubric wants a quote about this claim. The same abstract has one: 'significantly more pronounced increases in one-repetition bench press performance were observed'. The row also never mentions that bench press result.",
+   "fix": "Swap the quote and add the bench press gain to the ecdysterone group line.",
+   "evidence_pmids": [
+    "31123801"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No turkesterone page seen, only one for ecdysteroids as a class: muscle mass D, 'No effect'. Not the same compound.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Class page mentions some bench press benefit in one trial of 46 young men, with few human studies. Nothing on turkesterone.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Testosterone",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing seen.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Class page says ecdysterone may reduce abdominal fat after menopause and that more human research is needed.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing seen.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }
