@@ -736,22 +736,18 @@
     $("rk-range").setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.thenSaid(t, s.ref, s.score, s.what, s.unit));
     $("rk-chart").setAttribute("aria-label", "Bell curve of " + T.whom(s.ref) + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + "." + (atHome(s) ? "" : " What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + "."));
   }
-  // ---------- the same score by age and by body weight, underneath it all ----------
-  var stackBy = "age", stacked = "";
+  // ---------- the same score by age, underneath it all ----------
+  var stacked = "";
   function drawStack() {
-    var s = shown, key = [s.ref.id, s.from.entry.variant, s.score, s.unit, stackBy].join("|"), box = $("rk-stack"), tabs = $("rk-stack-tabs");
+    var s = shown, key = [s.ref.id, s.from.entry.variant, s.score, s.unit].join("|"), box = $("rk-stack");
     if (key === stacked) return;             // the What If doesn't change it
     stacked = key;
     var refs = files[s.test.id].refs, group = { sex: s.from.sex, variant: s.from.entry.variant, among: s.among };
     var all = T.stack(s.test, refs, group, T.pickGroup(s.test, refs, group), s.score, s.unit);
     whoTabs($("rk-stack-who"), s.among);
-    var both = all.age.rows.length > 0 && all.weight.rows.length > 0, by = both ? stackBy : all.weight.rows.length ? "weight" : "age", list = $("rk-rows"), rows = all[by].rows;
-    box.hidden = !rows.length; tabs.hidden = !both;
-    tabs.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.by === by ? "true" : "false"); });
-    $("rk-stack-h").textContent = "How you stack up" + (both ? "" : by === "age" ? " by age" : " by body weight");
-    $("rk-stack-h").classList.toggle("rk-long", !both && by === "weight");
-    $("rk-stack-k").textContent = all[by].head;
-    list.classList.toggle("rk-wide", by === "weight");
+    var list = $("rk-rows"), rows = all.rows;
+    box.hidden = !rows.length;
+    $("rk-stack-k").textContent = all.head;
     while (list.children.length > rows.length) list.lastChild.remove();
     while (list.children.length < rows.length) { var li = document.createElement("li"); li.innerHTML = '<span class="rk-rl"></span><span class="rk-bar" aria-hidden="true"><i></i></span><b></b>'; list.appendChild(li); }
     rows.forEach(function (row, i) {
@@ -759,7 +755,6 @@
       li.children[0].textContent = row.label; li.children[1].firstChild.style.width = row.share + "%"; li.children[2].textContent = row.text;
     });
   }
-  $("rk-stack-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.dataset.by !== stackBy) { stackBy = b.dataset.by; drawStack(); } });
 
   // What the slider covers: the chart's scale, minus any part nobody can score (the hill's foot below zero reps).
   // at() and value() go between a score and how far along the slider it is (0 left, 1 right), on the chart's own scale.
@@ -871,13 +866,17 @@
   // Their own result rolls into place, digit by digit. The field holds the real number from the first frame, so its width
   // is reserved and a screen reader only ever finds that. It is see-through while the rolling figures are drawn on top of
   // it (from data-n in rank.css, so they are not text). A colon, a point or the marks in 5'10" stand still.
-  // The percent across from it rolls the same way, on the same clock.
-  function startRoll() { stopRoll(); rollOver($("rk-score"), $("rk-score").value); rollOver($("rk-pct"), $("rk-pct").textContent); }
-  function rollOver(f, text) {
+  // The percent across from it rolls on the same clock. "Top 26%" comes down from 99, so nobody sees Top 1% and then a
+  // worse rank (Tony, Dec 2026). "Ahead of 12%" goes up like the result. A single digit comes down from two: the first is gone before it would read 0.
+  function startRoll() {
+    var down = T.best(shown.test, shown.now).down; stopRoll(); rollOver($("rk-score"), $("rk-score").value); rollOver($("rk-pct"), $("rk-pct").textContent, down);
+  }
+  function rollOver(f, text, down) {
+    var lead = down && !/^\d\d/.test(text) ? 1 : 0; if (lead) text = "0" + text;
     var all = document.createElement("span");
-    all.className = "rk-roll"; all.setAttribute("aria-hidden", "true"); all.style.left = f.offsetLeft + "px"; all.style.top = f.offsetTop + "px";
+    all.className = "rk-roll"; all.setAttribute("aria-hidden", "true"); all.style.left = f.offsetLeft + "px"; all.style.top = f.offsetTop + "px"; if (down) all.dataset.down = "";
     text.split("").forEach(function (c, i) {
-      var col = document.createElement("span"), digit = /\d/.test(c); col.style.left = i + "ch"; if (digit) col.dataset.to = c;
+      var col = document.createElement("span"), digit = /\d/.test(c); col.style.left = i - lead + "ch"; if (digit) col.dataset.to = c; if (lead && !i) col.dataset.lead = "";
       ["rk-shadow", "rk-ink"].forEach(function (k) {
         var lay = document.createElement("span"); lay.className = "rk-lay " + k; lay.innerHTML = digit ? "<i></i><i></i>" : "<i></i>";
         if (!digit) lay.firstChild.dataset.n = c;
@@ -892,8 +891,8 @@
   function rollTo(all, ms) {
     var count = all.querySelectorAll("[data-to]").length, i = 0;
     [].forEach.call(all.children, function (col) {
-      var to = col.dataset.to, at = Chart.roll(ms, +(to || 0), Math.min(i, count - 1), count); if (to) i++;      // the mark after the last digit keeps its pace
-      col.style.opacity = at.opacity; col.firstChild.style.opacity = at.shadow;
+      var to = col.dataset.to, at = Chart.roll(ms, +(to || 0), Math.min(i, count - 1), count, "down" in all.dataset); if (to) i++;      // the mark after the last digit keeps its pace
+      col.style.opacity = at.opacity * ("lead" in col.dataset ? Math.max(0, Math.min(1, 2 * (at.show[0].n - at.show[0].d) - 1)) : 1); col.firstChild.style.opacity = at.shadow;
       if (to) [].forEach.call(col.children, function (lay) {
         [0, 1].forEach(function (k) {
           var el = lay.children[k], f = at.show[k]; el.style.visibility = f ? "" : "hidden"; if (!f) return;
@@ -1073,7 +1072,7 @@
       s.now.worseShare === 0 && s.now.tiedShare > 0 ? "The percentage is the share of " + them + " who got the same result as you. Nobody got a lower one." : "The line under the chart gives the share of " + them + " " + side + (T.best(s.test, s.now).same ? ". The number in the corner is the same share." : ". The number in the corner is the rest: 100 minus that.") + (s.ref.kind === "count" || s.ref.resolution ? " Anyone who tied with you isn\u2019t counted as beaten." : ""),
       s.test.kind === "lift" ? "If you did more than one rep, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
       s.test.kind === "ffmi" ? "The score is your FFMI (fat-free mass index). We take the fat off your weight to get your lean mass, then divide it by your height squared, in kilograms and meters. This is the plain version, without the extra height correction some calculators add. Being 4 points off on body fat moves it by about 1." : "",
-      $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score within each age" + (s.test.kind === "lift" ? " or body weight" : "") + ", from the same estimate.",
+      $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score within each age, from the same estimate.",
       "The curve is a smooth bell, so its shape is simplified. Your rank comes from the full numbers."
     ]);
     part("Main sources", (s.among && doc.crowd_sources || doc.sources).map(function (src) {

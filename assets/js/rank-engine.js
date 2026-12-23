@@ -327,10 +327,6 @@
     }
   };
 
-  // ---------- groups ----------
-  var CLASS_LIMITS = { male: [59, 66, 74, 83, 93, 105, 120], female: [47, 52, 57, 63, 69, 76, 84] };
-  // A lifter exactly on a limit belongs to that class, as at a weigh-in.
-
   // load(doc): one parsed data file -> { ref_id: Reference }.
   function load(doc) {
     var out = {};
@@ -339,7 +335,7 @@
   }
 
   return {
-    Reference: Reference, load: load, CLASS_LIMITS: CLASS_LIMITS,
+    Reference: Reference, load: load,
     convert: convert, parseTime: parseTime, formatScore: formatScore,
     ndtr: ndtr, logNdtr: logNdtr, ndtriExp: ndtriExp, countDistribution: countDistribution
   };

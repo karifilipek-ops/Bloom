@@ -4,8 +4,8 @@ written from its description and not from its code. tests/rank-engine.test.js ch
 Needs nothing but Python 3. Run after a change to world-params.json, then rebuild the data:
   python3 tools/rank/make-golden.py && node tools/rank/build-data.mjs
 
-Every group is counted person by year of age: the share of the world's adults of one sex, one age range (and one weight
-class, for the lifts) who score below a number, and the share who tie with it.
+Every group is counted person by year of age: the share of the world's adults of one sex and one age range who
+score below a number, and the share who tie with it.
 """
 import json
 import math
@@ -16,7 +16,6 @@ ROOT = Path(__file__).resolve().parents[2]
 P = json.loads((ROOT / "tools/rank/world-params.json").read_text("utf8"))
 OUT = ROOT / "tests/fixtures/rank-golden.json"
 AGES = [(18, None), (18, 29), (30, 39), (40, 49), (50, 59), (60, 69), (70, None)]
-CLASSES = {"male": [59, 66, 74, 83, 93, 105, 120], "female": [47, 52, 57, 63, 69, 76, 84]}
 LIFT = [5, 20, 40, 60, 80, 100, 140, 180, 240, 320]
 SCORES = {
     "bench_press": LIFT, "squat": LIFT, "deadlift": LIFT, "overhead_press": [5, 15, 25, 35, 45, 60, 80, 110],
@@ -41,20 +40,18 @@ def people(sex, starts, lo, hi):
     return out
 
 
-def lift(s, w, x, kg, lifters_only=False):
-    size = (kg / s["bodyweight"]) ** 0.6 if kg else 1
-    narrow = (lambda c: math.sqrt(c * c - 0.0144)) if kg else (lambda c: c)
+def lift(s, w, x, lifters_only=False):
     def sqrt_normal(who, i):
-        median = who["median"] * who["age"][i] * size
-        return phi((math.sqrt(x) - math.sqrt(median)) / (0.5 * narrow(who["spread"]) * math.sqrt(median)))
+        median = who["median"] * who["age"][i]
+        return phi((math.sqrt(x) - math.sqrt(median)) / (0.5 * who["spread"] * math.sqrt(median)))
     total = people = 0
     for i, n in enumerate(w):
         t, a = s["trained"]["share"][i], s["advanced"]["share"][i]
         if lifters_only: n, t, a = n * (t + a), t / (t + a), a / (t + a)
         people += n
-        base = s["untrained"]["median"] * s["untrained"]["age"][i] * size
+        base = s["untrained"]["median"] * s["untrained"]["age"][i]
         cannot = phi(math.log(x / (0.2 * base)) / 0.5)
-        strong = phi(math.log(x / (s["advanced"]["median"] * s["trained"]["age"][i] * size)) / narrow(s["advanced"]["spread"]))
+        strong = phi(math.log(x / (s["advanced"]["median"] * s["trained"]["age"][i])) / s["advanced"]["spread"])
         total += n * ((1 - t - a) * (s["unable"][i] * cannot + (1 - s["unable"][i]) * sqrt_normal(s["untrained"], i)) + t * sqrt_normal(s["trained"], i) + a * strong)
     return total / people
 
@@ -110,10 +107,10 @@ def table(t, s, w, everyone, x):
     return share(w, lo)
 
 
-def shares(t, sex, w, everyone, x, kg, crowd):
+def shares(t, sex, w, everyone, x, crowd):
     """(share with a smaller number than x, share with the same number)"""
     s = t[sex]
-    if t["model"] == "lift": return lift(s, w, x, kg, bool(crowd)), 0
+    if t["model"] == "lift": return lift(s, w, x, bool(crowd)), 0
     if t["model"] == "hold":
         no, yes = doers(s, w, x)
         return no * phi(math.log(x / 4) / 0.7) + yes, 0
@@ -137,14 +134,10 @@ for name, world in P["tests"].items():
         for sex in ("male", "female"):
             only = lambda w: [n * s for n, s in zip(w, t[sex]["share"])] if crowd and "share" in t[sex] else w
             everyone = only(people(sex, t["ages"], 18, None))
-            limits = CLASSES[sex]
-            asks = [(f"{lo}plus" if hi is None else f"{lo}-{hi}", lo, hi, None) for lo, hi in AGES]
-            if t["model"] == "lift":
-                mids = [limits[0] * 0.92] + [(a + b) / 2 for a, b in zip(limits, limits[1:])] + [limits[-1] * 1.12]
-                asks += [(n, 18, None, kg) for n, kg in zip([f"to{c}" for c in limits] + [f"over{limits[-1]}"], mids)]
-            for tag, lo, hi, kg in asks:
+            asks = [(f"{lo}plus" if hi is None else f"{lo}-{hi}", lo, hi) for lo, hi in AGES]
+            for tag, lo, hi in asks:
                 w = only(people(sex, t["ages"], lo, hi))
-                rows = [[x * factor, *shares(t, sex, w, everyone, x, kg, crowd)] for x in SCORES[name]]
+                rows = [[x * factor, *shares(t, sex, w, everyone, x, crowd)] for x in SCORES[name]]
                 groups[".".join([name + ("_" + variant if variant else ""), *([crowd] if crowd else []), sex, tag])] = rows
 
 old = json.loads(OUT.read_text("utf8"))      # checks of the normal distribution and of number formats, from SciPy and Python; nothing here changes them

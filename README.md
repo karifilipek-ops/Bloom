@@ -121,7 +121,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   (`bodyFat()` in `calc.js`). It is labelled "Est FFMI", because the people it is compared with had a DXA scan. The slider starts at 20% for men and 28% for women, but like the height it is only a suggestion: grey, and nobody is ranked on it until they move it, tap it or pick a picture.
 - **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
 - **The form never asks who to compare with.** "How you stack up" under the result ranks the same score
-  inside each age band and, for the lifts, each weight class (`stack()` in `rank-tests.js`), with the classes written as body weights in the visitor's unit.
+  inside each age band (`stack()` in `rank-tests.js`). Never by body weight: a lift is ranked against all men or all women (Tony, Dec 2026).
   It repeats the "Vs lifters" and "Vs gen pop" tabs. They are one switch in two places, so the result and the table always agree.
 - **How to do a test is shown once the test is open**, never on the picker (Tony, Dec 2026).
 - **Switching tests.** On the form and the result the title is a dropdown of the tests in that category (`#rk-pick` and its list `#rk-menu`); the real `h1` stays for screen readers.
@@ -150,7 +150,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The reveal** is Tony's "Rise + Glide with rolling digits" (Dec 2026): 1.4 seconds on one clock. The timing is in `rank-chart.js` (`frame()` for the
   chart, `roll()` for the digits), copied from his motion reference; `reveal()` in `rank.js` runs it. The curve rises, YOU glides along it at an even
   pace with the bright side attached, each digit of their own result rolls on its own path (a colon or an inch mark stands still), and its lb or kg fades in over the last 0.4 s without moving.
-  In the reference the digits were a percentile at the top right. Now both numbers roll on the same clock: the result at the left and "Top 19%" at the right.
+  In the reference the digits were a percentile at the top right. Now both numbers roll on the same clock: the result at the left and "Top 19%" at the right. "Top" counts down from 99 and "Ahead of" counts up, so the number only ever gets better on the way.
   It plays when the form is submitted, and never on an edit, the slider, the second tab, Back or a resize. The field holds the finished number from the first
   frame and is see-through while the figures roll over it (drawn from `data-n`, hidden from screen readers). Tapping it mid-roll ends the reveal. With reduced motion the finished card shows at once.
 - **Lifts are entered as weight × reps**, like the 1-Rep Max calculator, with the same formula (Brzycki) and whole-number rounding.
