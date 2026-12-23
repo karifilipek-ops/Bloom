@@ -1,18 +1,20 @@
 {
  "slug": "electrolytes",
  "reviewed": "2026-12-23",
+ "visitor_conclusion": "Skip them for normal gym sessions, because water and food cover it. Use a salty drink (about 600 to 1,200 mg of sodium per liter) after long, hot, sweaty sessions, over about 90 minutes or when training again the same day. They won't fix cramps, tiredness or headaches as far as anyone has shown. Avoid daily packets with high blood pressure.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Hydration",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "moderate, improves (moderate consistency, some concerns)",
    "my_studies": 10,
-   "why_if_different": null
+   "why_if_different": "Same grade. Only the count differs: mine was a rough tally from my own searches, theirs is a full listed count of 30. I accept theirs."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed, low consistency",
    "my_studies": 14,
@@ -20,15 +22,15 @@
   },
   {
    "claim": "Muscle Cramps",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research (threshold-frequency lab proxy only, drinks also contained glucose)",
    "my_studies": 3,
-   "why_if_different": null
+   "why_if_different": "Same grade. My 3 included Jung 2005 (15970952), which compared a carb-electrolyte drink with no fluid at all, so leaving it out of the count is fair."
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
@@ -36,15 +38,15 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
-   "why_if_different": null
+   "why_if_different": "Same grade. They list two more trials than I found; their list is fine."
   },
   {
    "claim": "Headaches",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
@@ -52,11 +54,199 @@
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "raises blood pressure, mainly if already high",
    "my_studies": 195,
    "why_if_different": null
   }
- ]
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Endurance: effect_number",
+   "problem": "'People lasted 96 ... against 75' minutes comes from Sims 2007 in men (8 runners). Those times are only for the runners who ran to exhaustion. Six were stopped at the 39.5 C core temperature safety limit, at 57.9 against 46.4 minutes. So the headline number describes about 2 men, not the trial.",
+   "fix": "Use the six-runner result: 'in one trial, 6 of 8 men reached the heat safety limit after 58 minutes instead of 46; in another, 13 women lasted 99 minutes against 79.'",
+   "evidence_pmids": [
+    "17218894",
+    "17463297"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Cognition: effect_number and myth 'Sports drink studies prove electrolytes work'",
+   "problem": "'Slowed by 422 ms ... 463 ms ... 140 ms' may be wrong. The abstract gives a baseline of 43.6 ms and then lists 463, 422 and 140 ms 'compared to' it, so they could be after-exercise scores rather than the amount slowed (about 419, 378 and 96 ms). The abstract alone can't settle it.",
+   "fix": "Check the full text, or drop the milliseconds: 'Electrolytes alone did no better than water on a color-word test. Adding sugar clearly helped.' The myth wording can stay.",
+   "evidence_pmids": [
+    "34503773"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Hydration: studies_basis (isolation)",
+   "problem": "The page says sugar can't explain the result in the 30 trials. Pence 2020 is one of them, and its tablets have about 2 g of carbohydrate each; it was also single-blind and maker-funded. The headline 17.5% to 31.4% also comes from a pool that includes sugary and protein drinks. That is disclosed for the headline but not for Pence.",
+   "fix": "Say 'so sugar is unlikely to explain the result' and note Pence's small amount of carbohydrate. Lead the effect with a salt-only trial, such as Maughan 1995, and keep the pooled figure second.",
+   "evidence_pmids": [
+    "33023276",
+    "43179389",
+    "8549573"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Endurance: isolation from water",
+   "problem": "Morris 2015 is counted as a win for sodium, but the sodium condition also drank far more (about 1,380 against 815 mL), so it can't separate salt from extra water. Convit 2025 used a sucrose placebo, which isn't sugar-matched, though that works against sodium.",
+   "fix": "Mark Morris 'split' or add a line that in one of the 7 wins people also drank more water. The C stays.",
+   "evidence_pmids": [
+    "25811813",
+    "39591960"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Endurance: counted_trials",
+   "problem": "Baker 2008 is missing. It gave 0, 18 or 30 mmol/L sodium in the same 6% carbohydrate drink, then a run to exhaustion in the heat, and reported that beverage sodium did not affect performance. It fits the page's own rule (only the salt changes).",
+   "fix": "Add it as 'none': 15 trials, 7 benefit and 8 not, and update the '7 to 7' and 'during exercise' lines. The C stays.",
+   "evidence_pmids": [
+    "18450987"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Endurance: dose",
+   "problem": "'Roughly 2,400 to 2,900 mg of sodium in 21 to 26 oz' matches only the two Sims trials. Convit 2025, a listed source, used about 30 mL per kg of fat-free mass at 7.5 g of salt per liter, which is a larger volume and roughly 4,000 mg of sodium or more.",
+   "fix": "Say 'in the two trials that ran people to exhaustion' or widen the range.",
+   "evidence_pmids": [
+    "17218894",
+    "17463297",
+    "39591960"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Muscle Cramps group, and myth 'A cramp means you need electrolytes'",
+   "problem": "'Racing faster ... were the real clues' rests on one study of 210 racers. Costa 2026, which the page cites, pooled 6 studies and about 11,000 people and found no link between finishing time and cramps. Only a history of cramping held up. It also found slightly higher blood potassium in people who cramped, so 'about the same blood salts' is a little loose.",
+   "fix": "Make cramp history the clue and drop or soften speed: 'Having cramped before was the best clue.' Add 'if anything, potassium was slightly higher in those who cramped.'",
+   "evidence_pmids": [
+    "42693659",
+    "21148567",
+    "39405382"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Muscle Cramps: isolation and missing trial",
+   "problem": "Neither counted trial isolates electrolytes: the oral rehydration drink had about 18 g/L of glucose, and the authors say glucose may explain part of the effect. The page says this well. It leaves out Jung 2005, the trial that waited for real cramps: 9 of 13 cramped with a carb-electrolyte drink and 7 of 13 with no fluid, though they started later.",
+   "fix": "Add one line on Jung 2005 to counter_evidence, noting it was compared with no fluid. Don't count it.",
+   "evidence_pmids": [
+    "30899546",
+    "33722257",
+    "15970952"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Blood Pressure: studies",
+   "problem": "195 is every report in the Graudal review, including those used only for hormones and blood fats. The rubric says to count trials of the exact claim, never the review's total. The visible text also doesn't say these were diet trials; that sits only in studies_basis.",
+   "fix": "Use the number of studies in the blood pressure analyses, or label it '195 studies in the review'. Add 'mostly from changing salt in food' to plain_english. The Caution stays.",
+   "evidence_pmids": [
+    "33314019"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Page as a whole: lifting",
+   "problem": "The page never says that electrolytes haven't been tested for lifting. That is in 'unsure', which visitors don't see. My own PubMed searches also found no trial of electrolytes alone for strength or reps. A gym-goer is the main reader.",
+   "fix": "Add to the Endurance plain_english or a myth: 'We found no study testing electrolytes alone for lifting.'",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Muscle Cramps: Lau 2019 finding_quote",
+   "problem": "The quote stops mid-sentence ('more susceptible to').",
+   "fix": "Finish the quote.",
+   "evidence_pmids": [
+    "30899546"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Endurance: effect_number",
+   "problem": "'Time trials about 7% to 9% better' mixes a power gain (Hamouti, 7.4%) with time gains.",
+   "fix": "Say 'better by about 7% to 9% (power or time)'.",
+   "evidence_pmids": [
+    "23253191",
+    "25811813"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Hydration",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "No electrolyte page or grade showed in 7 searches. A study summary on oral rehydration came up by title only.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "A trial summary says a drink with amino acids, vitamins and electrolytes did not improve 5 km time. It's a mix, not electrolytes alone.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Cramps",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "The cramps page says dehydration and electrolyte imbalances can contribute. The same mixed-drink trial summary reports less cramping after the run. Settled from the studies: that drink is a mix, and race data show no steady sodium link.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "A summary, apparently of the Deming trial, credits the added carbohydrate for a roughly 65% smaller drop in thinking. That matches our reading.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on electrolytes and fatigue showed.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Headaches",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on electrolytes and headache showed.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "No grade for sodium itself. Their pages say more salt raises blood pressure, with the evidence firmest in salt-sensitive people. A 'B' showed for potassium lowering blood pressure, which is a different claim.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
