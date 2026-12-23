@@ -18,11 +18,13 @@ const full = (git(["rev-parse", "--is-shallow-repository"]) || "").trim() === "f
 // The merge commit that brought main's hotfix into this branch (X2). Everything below must still hold after it.
 const MERGE_SHA = "189a72dd403e51435396b37a8571494738c3c1a1";
 // md5 of the lines from "// BEGIN Bodymath Tiny V4 calculators" to "// END ..." in assets/js/layout.js, as on main.
-// Main changed the block in a323ccec (PR #9, 2026-12-21: the Creatine calculator retired, so /creatine-calculator
+// Main changed the block in d272794e (2026-12-23: the Strength Standards calculator joined 1-Rep Max, so
+// /strength-standards-calculator left the route list); before that it was d54635d284761115d63aa867ac0e597f.
+// Main changed it in a323ccec (PR #9, 2026-12-21: the Creatine calculator retired, so /creatine-calculator
 // left the route list); before that it was 7d815425510b22f030c4d04dd16df839. Main changed it earlier in e11ed971 (A17, PR #8, 2026-12-20: the footer Tiny holds one still frame with reduced
 // motion, and his shadow sits under his feet); before that it was cb7ed71bc61516756a3abb10dcbecb0e, and before
 // 6fc57b4 (2026-12-18, the Fiber Calculator joins the list and reuses the protein scene) 8eee9a939740385a91fb521b4103c31e.
-const TINY_V4_MD5 = "d54635d284761115d63aa867ac0e597f";
+const TINY_V4_MD5 = "8f5955bec35c023e77a70e1fb56abbbe";
 // git blob id of the weight tile's icon. Decision D5 kept assets/icons/weight.png (blob 0e678230c25b09e16a92fc6fbcd8deb172986fc4);
 // main replaced every tool icon with the line icon set (dc490043, PR #10, 2026-12-21) and deleted the PNGs, so this now
 // pins main's assets/icons/weight.svg, and the home weight tile must use it.
@@ -35,10 +37,11 @@ const handoff = read("assets/js/handoff.js").toString();
 ok(/function sriHead\(/.test(handoff), "the trip knows the Supplement Research Index header (sriHead)");
 ok(/bm-a-sri/.test(handoff) && /st\.k === "sri"/.test(handoff), "the way back from the index sets bm-a-sri");
 ok(/"bmHomeTrip"/.test(handoff) && /activeFilter\(\)/.test(handoff), "the way back remembers the home filter and scroll");
-// The pages the trip runs between: home, the 8 calculators (Fiber included; Creatine retired in PR #9), the index and the two Coming soon teasers.
+// The pages the trip runs between: home, the 8 tools (Fiber included; Creatine retired in PR #9; Strength Standards joined
+// 1-Rep Max and Where Do You Rank? arrived on main, 2026-12-23), the index and the two Coming soon teasers.
 // handoff.js decides the trip before a page's first frame, so it must be a plain script in each page's <head>
 // (site-trips times it too: bm-a-in within 300 ms).
-const CALCS = ["calorie-calculator-tdee", "protein-calculator-1", "1-rep-max-calculator", "vo2-max-calculator", "strength-standards-calculator",
+const CALCS = ["calorie-calculator-tdee", "protein-calculator-1", "1-rep-max-calculator", "vo2-max-calculator", "where-do-you-rank",
   "muscle-gain-potential-calculator", "how-long-should-i-diet-calculator", "fiber-calculator"];
 const page = (p) => read(p.replace(/^\//, "") + "index.html").toString();
 ["/", "/supplement-research-index/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"].concat(CALCS.map((s) => "/" + s + "/")).forEach((p) => {

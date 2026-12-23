@@ -91,9 +91,9 @@
     "/protein-calculator-1/": "protein",
     "/vo2-max-calculator/": "vo2_max",
     "/1-rep-max-calculator/": "one_rep_max",
-    "/strength-standards-calculator/": "strength_standards",
     "/muscle-gain-potential-calculator/": "muscle_gain",
-    "/how-long-should-i-diet-calculator/": "diet_length"
+    "/how-long-should-i-diet-calculator/": "diet_length",
+    "/where-do-you-rank/": "rank"
   };
   var NAME_OK = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 
@@ -289,7 +289,7 @@
   function uploadOnce(extra) {
     // Upload everything queued on this device (plus `extra`, a result saved just now). Idempotent: each result has
     // a client_id, and the database ignores one it already has, so a retry or a second tab can't make duplicates.
-    if (uploading) return uploading.then(function () { return uploadOnce(extra); });
+    if (uploading) { var again = function () { return uploadOnce(extra); }; return uploading.then(again, again); }   // even if that one failed: this result still has to be sent or kept
     var q = mine();
     var rows = toSend(extra, q);
     if (!rows.length || !user) return Promise.resolve({ saved: 0 });
@@ -491,7 +491,11 @@
   document.addEventListener("bm:health-consent", function (e) { if (e.detail && e.detail.on) unblockQueue("consent"); });   // X6's I agree
 
   // ---------- reading a calculation off the page ----------
+  // A page can hand over its own calculation instead (window.BMSaveSource, used by "Where Do You Rank?" and the 1-Rep Max page):
+  // snapshot() -> { inputs, results }, and resume(inputs) -> a promise that settles once the form is refilled.
   function snapshot() {
+    var own = window.BMSaveSource && window.BMSaveSource.snapshot();
+    if (own) return { inputs: fit(own.inputs), results: fit(own.results) };
     var form = document.getElementById("form"), results = document.getElementById("results");
     var inputs = {}, out = {};
     if (window.Bloom && window.Bloom.finishCount) window.Bloom.finishCount();   // never save a number mid count-up
@@ -534,11 +538,11 @@
     tdee: ":scope > #g-note",                   // end of "Find your daily target" (the profile's calorie goal), above the activity table
     protein: ":scope > #r-basis",               // the protein targets and the line under them
     vo2_max: ":scope > #r-method",              // VO2 max, rating meter and stats (before the norms table)
-    one_rep_max: ":scope > .big",               // the 1RM (before the percentage table)
-    strength_standards: ":scope > #r-lifts",    // overall level and each lift (before the standards table)
+    one_rep_max: ":scope > #lvl",               // the 1RM and the strength level (before the percentage table)
     muscle_gain: ":scope > #gauge",             // the potential number and gauge (before the tables and timeline)
     creatine: ":scope > .stats",                // the daily dose and its stats (before the loading tip)
-    diet_length: ":scope > .stats"              // weeks and stats (before the chart)
+    diet_length: ":scope > .stats",             // weeks and stats (before the chart)
+    rank: ":scope > .rk-actions"                // under the page's own Save button, which presses this card's
   };
 
   function makeCard(resume) {
@@ -602,6 +606,7 @@
     return parts.join("&");
   }
   function checkStale() {
+    if (window.BMSaveSource && window.BMSaveSource.ownForm) return;   // its form changes with the test on screen; it says bm:result-changed itself
     var results = document.getElementById("results");
     cards.forEach(function (card) {
       if (!card.isConnected || card._form == null || card.dataset.state === "saving") return;
@@ -653,6 +658,19 @@
   }
   function pendingDeletes() { try { var p = JSON.parse(get(DEL_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
   document.addEventListener("bm:result-changed", function () {
+    if (window.BMSaveSource) {                             // the score (or the strength level) changed on the results page
+      cards.forEach(function (card) {
+        if (!card.isConnected) return;
+        card._snap = snapshot();                           // what a Save sends from now on (a save already under way keeps its own copy)
+        if (card.dataset.state === "local") {              // still only on this device: keep that copy in step
+          var now = card._snap;
+          enqueue({ client_id: card.dataset.cid, calculator: calculator, inputs: now.inputs, results: now.results, calculated_at: card.dataset.at });
+        } else if (card.dataset.state !== "idle") {        // already saved: this is a new result, not saved yet
+          card.dataset.cid = uuid(); card.dataset.at = new Date().toISOString(); card.dataset.state = "idle"; drawCard(card);
+        }
+      });
+      return;
+    }
     if (!GOAL_CARD) return;
     cards.forEach(function (card) {
       if (!card.isConnected) return;
@@ -681,7 +699,7 @@
     if (calculator === "one_rep_max") return (r.r_1rm || "");
     var k = Object.keys(r)[0]; return k ? String(r[k]).slice(0, 40) : "";
   }
-  var ICONS = { tdee: "tdee", protein: "protein", one_rep_max: "1rm", vo2_max: "vo2", strength_standards: "strength", muscle_gain: "muscle", diet_length: "diet" };
+  var ICONS = { tdee: "tdee", protein: "protein", one_rep_max: "1rm", vo2_max: "vo2", strength_standards: "strength", muscle_gain: "muscle", diet_length: "diet", rank: "where-do-you-rank" };
   // The sign-in sheet after Save while signed out (assets/js/signin.js draws it). The result waits in bm.saveQueue.
   function saveSheet(card, row) {
     var w = words();
@@ -807,12 +825,15 @@
       card.dataset.state = "saving"; drawCard(card);
       delete failed[row.client_id];
       upload(row).then(function () {
-        done[row.client_id] = true; card.dataset.state = "saved";
+        done[row.client_id] = true;
+        if (card.dataset.cid !== row.client_id) return;    // a newer result has taken this card's place
+        card.dataset.state = "saved";
         if (GOAL_CARD) card.dataset.key = rowKey(row);
         if (card.dataset.replaces) { var old = card.dataset.replaces; delete card.dataset.replaces; removeSaved(old); toast("Calorie goal updated."); }
         drawCard(card);
       },
         function (e) {
+          if (card.dataset.cid !== row.client_id) return;  // a newer result has taken this card's place
           card.dataset.state = blockedOf(row.client_id) || (isConsentError(e) ? "consent" : "error"); drawCard(card);
           if (isConsentError(e)) setTimeout(function () {          // focus the redrawn button
             var a = document.activeElement, again = card.querySelector("[data-act=save]");
@@ -1019,9 +1040,17 @@
     var r = null;
     try { r = JSON.parse(get(RESUME_KEY) || "null"); } catch (e) {}
     del(RESUME_KEY);
-    if (!r || r.page !== page || !calculator || Date.now() - r.t > RESUME_MAX_AGE || !r.inputs) return;
+    if (!r || r.page !== page || !calculator || Date.now() - r.t > RESUME_MAX_AGE || !r.inputs) {
+      var up = document.getElementById("results");         // calc.js put a result back (browser Back) before this file was here to add its card
+      if (calculator && !window.BMSaveSource && up && !up.hidden && !up.querySelector(".bm-save")) makeCard(null);
+      return;
+    }
     var form = document.getElementById("form");
     if (!form) return;
+    if (window.BMSaveSource) {                           // the page refills itself, then the same submit as below
+      window.BMSaveSource.resume(r.inputs).then(function () { finish(function () {}); }, function () { refreshCards(); });
+      return;
+    }
     var results = document.getElementById("results");
     var inResults = function (e) { return results && results.contains(e); };
     function apply(inside) {
@@ -1044,6 +1073,10 @@
     try {
       apply(false);                                    // the form: choices first, then numbers (unit switches can rewrite numbers)
       apply(false);
+      finish(function () { apply(true); });            // controls inside the result (TDEE goal and pace)
+    } catch (e) { pendingResume = null; }
+    function finish(after) {
+      var results = document.getElementById("results");
       var state = r.queued ? (signingIn || user ? "saving" : "local") : "idle";
       if (state === "saving" && !queue().some(function (x) { return x.client_id === r.cid; }) && !done[r.cid]) {
         done[r.cid] = true;                            // already uploaded (this page beat us to it)
@@ -1052,7 +1085,7 @@
       resuming = GOAL_CARD;                            // the goal and pace inside the result are restored below
       if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
       setTimeout(function () {
-        apply(true);                                   // controls inside the result (TDEE goal and pace)
+        after();
         var card = results && results.querySelector(".bm-save");
         // what a later Save or Try again sends is the restored result, goal and pace included: bm:result-changed leaves
         // the snapshot alone while the card is saving, and on a slow device the restore can land while it still is
@@ -1063,7 +1096,7 @@
           card.scrollIntoView({ block: "center" });
         }
       }, 120);
-    } catch (e) { pendingResume = null; }
+    }
   }
   var pendingResume = null, resumedCid = null;
   // after the return has restored the result: a saved goal that matches the screen says "saved"; only a real change
@@ -1081,8 +1114,10 @@
   }
 
   // ---------- body weight from the weight tracker (members beta; the rules: assets/js/auth-weight.js) ----------
+  // one_rep_max: the bodyweight its "How strong is that?" step asks (it took over the Strength Standards calculator's
+  // bodyweight field, 2026-12-23); its "Weight lifted" (#weight) is never filled.
   var BODY_WEIGHT = { tdee: "weight", protein: "weight", creatine: "weight", diet_length: "weight", muscle_gain: "weight",
-    strength_standards: "bw", vo2_max: "weight" };
+    one_rep_max: "bw", vo2_max: "weight" };
   var bw = { touched: false, filled: null, seq: 0, setting: false }, weightOn = null;
   function bwField() { var id = calculator && BODY_WEIGHT[calculator]; return id ? document.getElementById(id) : null; }
   function fillWeight(uid) {
@@ -1278,6 +1313,12 @@
     supabaseUrl: SUPABASE_URL,                           // the project this page talks to (photos upload to Storage with fetch)
     publishableKey: SUPABASE_KEY,                        // public by design, like the constant above
     signIn: googleSignIn,
+    saveResult: function () {                            // a page's own Save button ("Where Do You Rank?")
+      var results = document.getElementById("results"), card = results && results.querySelector(".bm-save");
+      if (!card && results && !results.hidden) { makeCard(null); card = results.querySelector(".bm-save"); }
+      if (card && (card.dataset.state === "idle" || card.dataset.state === "error")) save(card);
+      return card || null;
+    },
     copyLink: copyLink,
     toast: toast,
     networkCopy: SI.network,                             // P1's approved network line, for other screens' failures

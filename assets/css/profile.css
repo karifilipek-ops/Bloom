@@ -156,7 +156,7 @@
 .pf-extra:hover { background: var(--lav-soft); }
 .pf-extra-l { display: grid; font-family: var(--vt); font-size: 19px; line-height: 1.05; color: var(--ink-soft); }
 .pf-extra-l i { font-style: normal; font-size: 15px; color: var(--muted); }
-.pf-extra b { font-family: var(--pixel); font-weight: 400; font-size: 19px; text-align: right; white-space: nowrap; }
+.pf-extra b { font-family: var(--pixel); font-weight: 400; font-size: 19px; line-height: 1.2; text-align: right; min-width: 0; }
 
 @media (min-width: 768px) { .pf-avatar { min-height: 300px; } }
 
@@ -205,3 +205,6 @@ html body .profile { grid-template-columns: minmax(0, 1fr); }   /* the column is
 /* A3c: the colour and clothing chips and the name field are at least 48px tall (were 42 and 46) */
 .pf-chip { min-height: 48px; box-sizing: border-box; }
 html body .pf-text { min-height: 48px; box-sizing: border-box; }
+/* history entries that are a sentence ("Bench Press: 65th percentile"): the value gets its own line */
+.pf-long .pf-h1 { grid-template-columns: 1fr 32px; }
+.pf-long .pf-v { grid-column: 1 / -1; grid-row: 2; overflow-wrap: normal; }

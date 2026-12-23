@@ -34,6 +34,7 @@ const SHARDS = {
     "tests/signin.browser.js", "tests/weight.browser.js"],
   tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/staging-site.browser.js",
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js",
+    "tests/where-do-you-rank.browser.js", "tests/page-trips.browser.js", "tests/steppers.browser.js", "tests/answers.browser.js",
     "tests/photos-focus.browser.js",
     "tests/photos-delete.browser.js",
     "tests/photos-account-delete.browser.js",

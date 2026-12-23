@@ -48,4 +48,5 @@ git apply -R archive/creatine-calculator/removal.patch
 
 Rehearsed on 2026-12-21: these steps return every site file to exactly what `f805cac` had.
 If `git apply -R` refuses because those files changed since, use `git apply -R --3way`, or redo the list above by
-hand. Then decide where the protein page's "Next up" should point, run `npm test`, and check the page in Playwright.
+hand. Then decide where the protein page's "Next up:" should point, cut the archived page's own "Next up" card down to the
+label and button the other calculators use (its heading and text lost their styles on 2026-12-23), run `npm test`, and check the page in Playwright.

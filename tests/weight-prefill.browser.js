@@ -1,13 +1,15 @@
 // node tests/weight-prefill.browser.js -> a signed-in member's body-weight fields start at their latest weigh-in.
-// Body weight only (never 1RM's weight lifted, the strength lifts, a goal or the trend), in the calculator's units,
+// Body weight only (never 1RM's weight lifted, a goal or the trend), in the calculator's units,
 // never over anything typed or restored, never written to the log, and gone when the account signs out or changes.
 const { chromium } = require("playwright"); const { member, SEEDS, day } = require("./members-harness");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 // The Creatine calculator was retired (main, PR #9, 2026-12-21): its three single-page checks below now run on the
-// Diet length calculator, another body-weight calculator.
+// Diet length calculator, another body-weight calculator. The Strength Standards calculator joined 1-Rep Max (main,
+// 2026-12-23): its bodyweight field is now 1RM's (#bw, in the strength-level step), and its two stepper checks run on the
+// TDEE and Diet length calculators, whose weight fields have steppers.
 const LB = 2.2046226218, r1 = (x) => String(Math.round(x * 10) / 10);
 const BODY = [["/calorie-calculator-tdee/", "weight"], ["/protein-calculator-1/", "weight"], ["/how-long-should-i-diet-calculator/", "weight"],
-  ["/muscle-gain-potential-calculator/", "weight"], ["/strength-standards-calculator/", "bw"], ["/vo2-max-calculator/", "weight"]];
+  ["/muscle-gain-potential-calculator/", "weight"], ["/1-rep-max-calculator/", "bw"], ["/vo2-max-calculator/", "weight"]];
 const latest = (db) => db.weight_log.slice().sort((a, b) => (a.logged_on < b.logged_on ? 1 : -1))[0];
 const unit = (p, v) => p.$eval('.seg[data-name="units"] button[data-value="' + v + '"]', (b) => b.click());   // the units may sit in a later step
 const val = (p, id) => p.$eval("#" + id, (e) => e.value);
@@ -23,8 +25,6 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   console.log("1. every body-weight calculator, lb");
   let m = await member(b, { seed: "established" }); let p = m.page; const want = r1(latest(m.db).weight);
   for (const [path, id] of BODY) { await p.goto(m.BASE + path); await sleep(1600); ok((await val(p, id)) === want, path + " #" + id + " = " + want + " (got " + (await val(p, id)) + ")"); }
-  await p.goto(m.BASE + "/strength-standards-calculator/"); await sleep(1600);
-  ok((await p.$$eval("#w-squat, #w-bench, #w-deadlift", (l) => l.map((e) => e.value).join(""))) === "", "strength standards: the lifted weights stay empty");
   await p.goto(m.BASE + "/how-long-should-i-diet-calculator/"); await sleep(1600);
   ok((await val(p, "goal")) === "15", "diet length: the goal body fat keeps its default");
   await p.goto(m.BASE + "/1-rep-max-calculator/"); await sleep(1600);
@@ -55,7 +55,7 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   await unit(p, "metric"); await sleep(100);
   ok((await val(p, "weight")) === r1(w / LB), "and to kg again: " + r1(w / LB));
   await p.fill("#weight", "90"); await unit(p, "imperial"); await sleep(100);
-  ok((await val(p, "weight")) === "90", "a typed weight is left as typed when the units change (as before)");
+  ok((await val(p, "weight")) === r1(90 * LB), "a typed weight converts with the units, like any typed number (main's calc.js, 2026-12-23): " + r1(90 * LB) + " (got " + (await val(p, "weight")) + ")");
   await m.ctx.close();
   m = await member(b, { seed: seedWith([wl(2, 95.1, "kg"), wl(0, 93.4, "kg")]) }); p = m.page;
   await p.goto(m.BASE + "/vo2-max-calculator/"); await sleep(1600);
@@ -73,8 +73,8 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   ok((await val(p, "weight")) === "", "typed and cleared while loading: stays empty");
   await p.goto(m.BASE + "/how-long-should-i-diet-calculator/"); await sleep(400); await p.focus("#weight"); await sleep(3200);
   ok((await val(p, "weight")) === "", "the field in use (focused) when the weigh-in arrives: left alone");
-  await p.goto(m.BASE + "/strength-standards-calculator/"); await sleep(400); await p.click('.stepper .st-b[data-dir="1"]').catch(() => {}); const stepped = await val(p, "bw"); await sleep(3200);
-  ok(stepped === "" || (await val(p, "bw")) === stepped, "a stepper tap while loading is kept (" + stepped + ")");
+  await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(400); await p.click('.stepper .st-b[data-dir="1"]').catch(() => {}); const stepped = await val(p, "weight"); await sleep(3200);
+  ok(stepped === "" || (await val(p, "weight")) === stepped, "a stepper tap while loading is kept (" + stepped + ")");
   await p.unroute("**/rest/v1/weight_log*");
   await p.goto(m.BASE + "/"); await p.evaluate((pg) => localStorage.setItem("bm.resume", JSON.stringify({ page: pg, t: Date.now(), cid: "c-resume", at: new Date().toISOString(), queued: false, inputs: { units: "imperial", weight: 177 } })), "/protein-calculator-1/");
   await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(2200);
@@ -137,7 +137,7 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   const hint = (p, id) => p.evaluate((id) => { const el = document.getElementById(id), d = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean), h = document.querySelector(".bm-bwfrom");
     return { n: document.querySelectorAll(".bm-bwfrom").length, text: h ? h.textContent : null, linked: !!h && d.includes(h.id) && document.getElementById(h.id) === h, dangling: d.filter((x) => !document.getElementById(x)).length, field: !!h && !!h.closest(".field") && h.closest(".field").contains(el) }; }, id);
   m = await member(b, { seed: seedWith([wl(31, 212.6), wl(40, 214.0)]) }); p = m.page;
-  for (const [path, id] of [["/calorie-calculator-tdee/", "weight"], ["/strength-standards-calculator/", "bw"], ["/vo2-max-calculator/", "weight"]]) {
+  for (const [path, id] of [["/calorie-calculator-tdee/", "weight"], ["/1-rep-max-calculator/", "bw"], ["/vo2-max-calculator/", "weight"]]) {
     await p.goto(m.BASE + path); await sleep(1600);
     const h = await hint(p, id);
     ok((await val(p, id)) === "" && h.n === 0, path + ": latest weigh-in 31 days old: empty, no line (got '" + (await val(p, id)) + "', " + h.n + " lines)");
@@ -163,9 +163,9 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   ok((await hint(p, "weight")).n === 0, "typing more: no line comes back");
   await p.goto(m.BASE + "/muscle-gain-potential-calculator/"); await sleep(1600); h = await hint(p, "weight");
   ok((await val(p, "weight")) === "208.8" && h.n === 1 && h.linked && h.field, "a field without a stepper (muscle gain) gets the line too");
-  await p.goto(m.BASE + "/strength-standards-calculator/"); await sleep(1600);
-  await p.click('.stepper .st-b[data-dir="1"]'); await sleep(100); h = await hint(p, "bw");
-  ok((await val(p, "bw")) === "209.8" && h.n === 0, "a stepper tap counts as an edit: 209.8, no line (got " + (await val(p, "bw")) + ", " + h.n + ")");
+  await p.goto(m.BASE + "/how-long-should-i-diet-calculator/"); await sleep(1600);
+  await p.click('.stepper .st-b[data-dir="1"]'); await sleep(100); h = await hint(p, "weight");
+  ok((await val(p, "weight")) === "209.8" && h.n === 0, "a stepper tap counts as an edit: 209.8, no line (got " + (await val(p, "weight")) + ", " + h.n + ")");
   await p.goto(m.BASE + "/protein-calculator-1/"); await sleep(1600);
   ok((await hint(p, "weight")).n === 1, "protein: the line is there before signing out");
   await p.evaluate(() => window.BMAuth.signOut()); await sleep(800); h = await hint(p, "weight");

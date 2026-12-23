@@ -1,0 +1,225 @@
+// Browser test: what the calculators do with your answers. Switching units converts the numbers, a changed answer clears the
+// old result, the strength levels agree with the table, no calorie target goes below BMR, and no result widens a phone's page.
+//   npm ci, then node tests/answers.browser.js
+const { chromium } = require("playwright");
+const fs = require("fs"), path_ = require("path"), ROOT = path_.join(__dirname, ".."), BASE = "https://www.bodymath.io";
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; if (process.env.VERBOSE) console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), m + (JSON.stringify(a) === JSON.stringify(b) ? "" : ": got " + JSON.stringify(a) + ", want " + JSON.stringify(b)));
+// Each page: what to type to get a result, and what those numbers become in metric. `set` clicks choices first.
+const PAGES = {
+  "1-rep-max-calculator": { set: [["lift", "bench"], ["reps", "1"]], fill: { weight: "225" }, metric: { weight: "102.1" } },
+  "calorie-calculator-tdee": { fill: { weight: "180" }, metric: { weight: "81.6" } },
+  "protein-calculator-1": { fill: { weight: "180" }, metric: { weight: "81.6" } },
+  "how-long-should-i-diet-calculator": { fill: { weight: "200", goal: "15" }, metric: { weight: "90.7", goal: "15" } },
+  "muscle-gain-potential-calculator": { fill: { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "9" }, metric: { "height-cm": "177.8", weight: "81.6", wrist: "17.78", ankle: "22.86" } },
+  "vo2-max-calculator": { set: [["method", "walk6"]], fill: { age: "30", weight: "170", rhr: "15", "w6-d": "0.4" }, metric: { age: "30", weight: "77.1", rhr: "15", "w6-d": "0.64" } },
+  "fiber-calculator": { set: [["mode", "estimate"], ["sex", "male"]], fill: { weight: "180" }, metric: { weight: "81.6" } },
+};
+(async () => {
+  const browser = await chromium.launch();
+  const open = async (dir, width, base = BASE) => {
+    const ctx = await browser.newContext({ viewport: { width: width || 390, height: 844 }, reducedMotion: "reduce" }), p = await ctx.newPage();
+    await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== base || u.pathname.startsWith("/ingest")) return r.abort();
+      // Off the public hosts the launch branch turns accounts on only where /api/habits/env names a (staging) project;
+      // nothing answers for it here (every request off this origin is refused), so only the page's own code runs.
+      if (base !== BASE && u.pathname === "/api/habits/env") return r.fulfill({ contentType: "application/javascript", body: 'window.BM_HABITS_ENV={"enabled":true,"supabaseUrl":"https://bmreview.supabase.co","supabaseKey":"sb_publishable_review"};' });
+      await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
+    p.on("pageerror", (e) => ok(false, dir + ": " + e.message)); await p.goto(base + "/" + dir + "/"); await p.waitForTimeout(700); await p.evaluate(() => Promise.all(["16px VT323", "16px Silkscreen"].map((f) => document.fonts.load(f)))); return p;
+  };
+  const pick = (p, name, v) => p.click(`:is(.seg[data-name="${name}"], #${name}) button[data-value="${v}"]`);
+  const fill = async (p, o) => { for (const [k, v] of Object.entries(o)) await p.fill("#" + k, v); };
+  const read = (p, o) => p.evaluate((ids) => Object.fromEntries(ids.map((i) => [i, document.getElementById(i).value])), Object.keys(o));
+  const go = async (p) => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(60); };
+  const shown = (p) => p.locator("#results").isVisible();
+  const slide = (p, id, v) => p.evaluate(([i, x]) => { const e = document.getElementById(i); e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, [id, v]);
+
+  const page = async ([dir, c]) => {
+    const p = await open(dir); for (const s of c.set || []) await pick(p, ...s);
+    await fill(p, c.fill); await go(p); ok(await shown(p), dir + ": gives a result");
+    await pick(p, "units", "metric"); eq(await read(p, c.metric), c.metric, dir + ": to metric"); ok(!await shown(p), dir + ": switching units clears the old result");
+    await go(p); ok(await shown(p), dir + ": the converted numbers give a result");
+    await pick(p, "units", "imperial"); eq(await read(p, c.fill), c.fill, dir + ": and straight back, exactly as typed");
+    await pick(p, "units", "metric"); eq(await read(p, c.metric), c.metric, dir + ": and to metric again"); await pick(p, "units", "imperial");
+    const box = Object.keys(c.fill).find((k) => /weight|^bw/.test(k));
+    await go(p); await p.fill("#" + box, "190"); ok(!await shown(p), dir + ": typing a new number clears the old result");
+    await go(p); ok(await shown(p), dir + ": and the button brings a new one");
+    await p.fill("#" + box, ""); await go(p); ok(!await shown(p), dir + ": an error never sits above an old result");
+    await fill(p, c.fill);
+    const sex = { "1-rep-max-calculator": ["reps", "5"], "fiber-calculator": ["sex", "female"] }[dir] || ["sex", "f"];
+    await go(p); await pick(p, ...sex); ok(!await shown(p), dir + ": a different choice clears the old result");
+    if (await p.locator("#bf").count()) { await go(p); await slide(p, "bf", "30"); ok(!await shown(p), dir + ": moving the body fat slider clears it"); await go(p); await p.evaluate(() => { document.querySelector(".bf-guide").open = true; }); await p.click(".bf-card >> nth=1"); ok(!await shown(p), dir + ": so does tapping a body fat picture"); }
+    await p.evaluate(() => { document.querySelectorAll("#form input[type=number]").forEach((i) => { i.value = ""; }); }); await pick(p, "units", "metric");
+    eq(await p.evaluate(() => [...document.querySelectorAll("#form input[type=number]")].filter((i) => i.value).map((i) => i.id)), [], dir + ": empty boxes stay empty");
+    // Back from Google sign-in, on a page that starts in the other unit: auth.js replays the answers, and the unit switch must not convert them again.
+    // (Accounts are off on the public address, so this part runs on localhost, with nothing outside it reachable.)
+    await p.context().close(); if (dir.startsWith("fiber")) return fits();
+    const l = await open(dir, 390, "http://localhost"); await resumed(l); await l.context().close(); return fits();
+    async function resumed(p) { for (const s of c.set || []) await pick(p, ...s); await fill(p, c.fill); await pick(p, "units", "metric"); await go(p); const was = await read(p, c.metric);
+    await p.evaluate(() => { const own = window.BMSaveSource && window.BMSaveSource.snapshot(), i = own ? own.inputs : {}, f = document.getElementById("form");
+      if (!own) { f.querySelectorAll(".seg[data-name]").forEach((g) => { if (g.dataset.value != null) i[g.dataset.name] = g.dataset.value; }); f.querySelectorAll("select[id]").forEach((e) => { i[e.id] = e.value; }); f.querySelectorAll("input[id]").forEach((e) => { if (!e.closest(".bm-save") && /number|range/.test(e.type) && e.value !== "") i[e.id] = parseFloat(e.value); }); }
+      localStorage.clear(); localStorage.setItem("bm.resume", JSON.stringify({ page: location.pathname, t: Date.now(), cid: "00000000-0000-4000-8000-000000000001", at: new Date().toISOString(), queued: false, inputs: i })); });
+    await p.reload(); await p.waitForTimeout(1500); eq(await read(p, c.metric), was, dir + ": the same numbers after signing in"); ok(await shown(p), dir + ": and the result with them"); }
+    async function fits() { for (const w of [320, 360, 375, 390]) for (const u of ["imperial", "metric"]) {      // no page slides sideways under a result
+      const q = await open(dir, w); for (const s of c.set || []) await pick(q, ...s);
+      await fill(q, c.fill); const level = dir.startsWith("1-rep"); if (level) { await fill(q, { weight: "655" }); await pick(q, "lift", "deadlift"); }
+      if (u === "metric") await pick(q, "units", u); await go(q);
+      if (level) { await pick(q, "sex", "m"); await q.selectOption("#age", "1"); await q.fill("#bw", u === "metric" ? "199.5" : "440"); await q.click("#lvl-go"); await q.evaluate(() => document.querySelectorAll("#lvl details").forEach((d) => { d.open = true; })); }
+      ok(await shown(q) && await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll("#results .tbl-wrap")].every((t) => !t.offsetParent || t.scrollWidth <= t.clientWidth + 1)), `${dir}: fits ${w}px in ${u}`); await q.context().close();
+    } }
+  };
+
+  const FAT = Object.keys(PAGES).filter((d) => fs.readFileSync(path_.join(ROOT, d, "index.html"), "utf8").includes('id="bf"')), at = (p) => p.evaluate(() => [document.getElementById("bf").value, document.getElementById("bf-out").textContent, document.querySelector('.bf-card[aria-pressed="true"]').dataset.val]);
+  const others = {
+    async "body fat starts at 20% for men and 28% for women, until it's set"() {
+      ok(FAT.length === 4, "four pages with the slider");
+      for (const d of FAT) { const p = await open(d);
+        eq(await at(p), ["20", "20", "20"], d + ": men"); await pick(p, "sex", "f"); eq(await at(p), ["28", "28", "26"], d + ": women"); await pick(p, "sex", "m"); eq(await at(p), ["20", "20", "20"], d + ": and back");
+        await slide(p, "bf", "35"); await pick(p, "sex", "f"); eq((await at(p))[0], "35", d + ": a set number stays"); await p.context().close();
+        const q = await open(d); await q.evaluate(() => { document.querySelector(".bf-guide").open = true; }); await q.click(".bf-card >> nth=2"); await pick(q, "sex", "f"); eq((await at(q))[0], "10", d + ": so does a tapped picture"); await q.context().close(); }
+    },
+    async "the button always brings the answer into view"() {
+      for (const [d, c] of Object.entries(PAGES)) for (const [w, h] of [[390, 844], [390, 420], [844, 390]]) { const p = await open(d, w); await p.setViewportSize({ width: w, height: h });
+        for (const s of c.set || []) await pick(p, ...s); await fill(p, c.fill); const bad = [];
+        for (const y of [0.15, 0.5, 0.85]) { await p.evaluate((f) => { const b = document.querySelector('#form button[type="submit"]').getBoundingClientRect(); window.scrollBy(0, b.top - innerHeight * f); }, y);
+          await p.evaluate(() => document.querySelector('#form button[type="submit"]').click()); await p.waitForTimeout(80);
+          const v = await p.evaluate(() => { const r = (document.querySelector("#results .big.main .v") || document.querySelector("#results .v")).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }); if (v[0] < 0 || v[1] > v[2]) bad.push([y, ...v]); }
+        ok(!bad.length, `${d}: ${w}x${h} the number is on screen ${JSON.stringify(bad)}`); await p.context().close(); }
+    },
+    async "the distance unit on the 12-minute run"() {
+      const p = await open("vo2-max-calculator"); await pick(p, "method", "cooper"); await p.fill("#c-d", "1.5"); await pick(p, "distunit", "km"); eq(await p.inputValue("#c-d"), "2.41", "miles to km"); await pick(p, "distunit", "mi"); eq(await p.inputValue("#c-d"), "1.5", "and back"); await p.context().close();
+    },
+    async "an edit after a switch wins"() {
+      const p = await open("muscle-gain-potential-calculator"); await fill(p, { "height-ft": "5", "height-in": "11", weight: "180" }); await pick(p, "units", "metric"); await fill(p, { "height-cm": "183", weight: "80" }); await pick(p, "units", "imperial");
+      eq(await read(p, { "height-ft": 0, "height-in": 0, weight: 0 }), { "height-ft": "6", "height-in": "0", weight: "176.4" }, "edited height and weight"); await p.context().close();
+    },
+    async "strength: lift what the ladder says and you're at that level"() {
+      const p = await open("1-rep-max-calculator"); let n = 0; const wrong = [];
+      await p.fill("#weight", "225"); await pick(p, "lift", "squat"); await pick(p, "reps", "1"); await go(p);
+      for (const u of ["imperial", "metric"]) { await pick(p, "units", u); await go(p);
+        for (const sex of ["m", "f"]) for (const bw of u === "metric" ? [48, 61, 75, 82, 104.5] : [105, 135, 150, 180, 233]) {
+          const r = await p.evaluate(([sex, bw]) => { const $ = (i) => document.getElementById(i), q = (s) => document.querySelector(s), N = ["Beginner", "Novice", "Intermediate", "Advanced", "Elite"], out = [];
+            const calc = () => q('#form button[type="submit"]').click(); if (!$("lvl-out").hidden) $("lvl-edit").click();
+            q(`[data-name="sex"] [data-value="${sex}"]`).click(); $("bw").value = bw; $("age").value = "1"; $("lvl-go").click();
+            const table = [...document.querySelectorAll("#lvl-table tr")].map((t) => [...t.cells].slice(1).map((x) => parseFloat(x.textContent.replace(/,/g, "")))), kg = q('[data-name="units"]').dataset.value === "metric", near = kg ? -0.5 : 0, under = kg ? -1 : -1;      // near: half a kilo of slack in metric, so 102.1 kg is still 225 lb
+            ["squat", "bench", "deadlift"].forEach((l, k) => { q(`[data-name="lift"] [data-value="${l}"]`).click(); N.forEach((name, i) => [0, near, under].forEach((d) => {
+              $("weight").value = table[k][i] + d; calc(); const lvl = $("r-level").textContent, line = $("r-level-s").textContent, want = d === under ? N[i - 1] || "Untrained" : name;
+              const rungs = [...document.querySelectorAll("#lvl-rungs li")].reverse().map((x) => parseFloat(x.lastChild.textContent.replace(/,/g, ""))).filter((x) => x), me = q("#lvl-rungs .me"), at = +$("lvl").style.getPropertyValue("--at") * (me && me.firstChild.textContent === "Untrained" ? 6 : 5);
+              const step = Math.max(0, N.indexOf(want)), spot = at > step && at < step + 1 && (d !== under || !/^1 lb/.test(line) || at > step + 0.85);      // the "You" tag is inside its own step
+              out.push([lvl === want && !/^0 /.test(line) && (d !== under || line.startsWith(-under + " ")) && String(rungs) === String(table[k]) && (me ? me.firstChild.textContent : "Untrained") === want && spot, l, table[k][i] + d, lvl, line, at]); })); });
+            return out; }, [sex, bw]);
+          r.forEach((x) => { n++; if (!x[0]) wrong.push([u, sex, bw, ...x.slice(1)]); }); } }
+      ok(n === 900 && !wrong.length, `strength: ${n} lifts on and just under the ladder's numbers, ${wrong.length} wrong ${JSON.stringify(wrong.slice(0, 3))}`);
+      const lvl = () => p.innerText("#r-level"); await pick(p, "units", "imperial"); await pick(p, "lift", "squat"); await p.fill("#weight", "225"); await go(p); await p.click("#lvl-edit"); await pick(p, "sex", "m"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go");
+      eq(await lvl(), "Novice", "strength: 225 lb at 180"); await pick(p, "units", "metric"); await go(p); eq(await lvl(), "Novice", "strength: the same lift in kg"); eq(await p.inputValue("#bw"), "81.6", "strength: bodyweight follows the units"); await p.context().close();
+    },
+    async "strength: the questions, the level, and back"() {
+      const p = await open("1-rep-max-calculator"), part = () => p.evaluate(() => ["lvl-none", "lvl-ask", "lvl-out"].filter((i) => !document.getElementById(i).hidden).join());
+      const err = async (sel) => (await p.innerText(sel + " .form-error:not([hidden])")).trim(), F = "#form > .calc-sec";
+      eq(await p.locator('#form [aria-pressed="true"]:not(.seg-tab *)').count(), 0, "strength: nothing is picked before you pick it");
+      await go(p); eq(await err(F), "Please pick your lift.", "1RM: no lift"); await pick(p, "lift", "other"); await go(p); eq(await err(F), "Please enter the weight you lifted.", "1RM: no weight");
+      await p.fill("#weight", "0"); await go(p); eq(await err(F), "Please enter a weight above 0.", "1RM: zero"); await p.fill("#weight", "225"); await go(p); eq(await err(F), "Please pick how many reps you did.", "1RM: no reps");
+      await pick(p, "reps", "5"); await go(p); eq(await part(), "lvl-none", "strength: Other says which lifts have levels");
+      await p.fill("#weight", "9999"); await go(p); ok(/too heavy to be right/.test(await err(F)) && !await shown(p), "1RM: an impossible weight is a typo");
+      for (const l of ["squat", "bench", "deadlift"]) { await pick(p, "lift", l); await p.fill("#weight", "1250"); await go(p); ok(!await shown(p), "1RM: 1,250 lb " + l + " is a typo"); } await pick(p, "lift", "other");
+      const bad = []; for (const [w, r] of [["185", "5"], ["315", "5"], ["405", "2"], ["95", "10"], ["132", "7"]]) { await p.fill("#weight", w); await pick(p, "reps", r); await go(p); const row = await p.innerText("#r-table tr.hl td"); if (row !== w + " lb") bad.push([w, r, row]); }
+      eq(bad, [], "1RM: the table's row for your set says what you lifted");
+      await p.fill("#weight", "225"); await pick(p, "reps", "5"); await pick(p, "lift", "bench"); await go(p); eq([await part(), await p.innerText("#results .big.main .k")], ["lvl-ask", "BENCH 1-REP MAX"], "strength: a lift with levels asks about you");
+      await p.click("#lvl-go"); eq(await err("#lvl"), "Please pick male or female.", "strength: no gender, no level"); await pick(p, "sex", "m");
+      await p.click("#lvl-go"); eq([await part(), await err("#lvl")], ["lvl-ask", "Please enter your bodyweight."], "strength: no bodyweight, no level");
+      for (const x of ["5", "1000"]) { await p.fill("#bw", x); await p.click("#lvl-go"); ok(await part() === "lvl-ask" && /between 66 and 660 lb/.test(await p.innerText("#lvl .form-error")), "strength: " + x + " lb is a typo"); }
+      await p.fill("#bw", "180"); await p.click("#lvl-go"); eq([await part(), await err("#lvl")], ["lvl-ask", "Please pick your age."], "strength: no age, no level"); await p.selectOption("#age", "1");
+      await p.press("#bw", "Enter"); eq([await part(), await p.innerText("#r-level"), await p.innerText("#r-level-s"), await p.innerText("#lvl-who")], ["lvl-out", "Intermediate", "17 lb to Advanced", "Male, 180 lb, under 35"], "strength: Enter gives the level");
+      await pick(p, "lift", "deadlift"); ok(!await shown(p), "strength: another lift clears it"); await go(p); eq([await part(), await p.innerText("#r-lvl-lift"), await p.innerText("#r-level")], ["lvl-out", "Deadlift", "Beginner"], "strength: and it isn't asked again");
+      await p.click("#lvl-edit"); eq([await part(), await p.inputValue("#bw"), await shown(p)], ["lvl-ask", "180", true], "strength: Change keeps the answers");
+      await p.click("#lvl-go"); await p.click(".next-card"); await p.waitForURL("**/muscle-gain-potential-calculator/"); await p.waitForTimeout(500); await p.goBack(); await p.waitForTimeout(900);
+      eq([await shown(p), await part(), await p.innerText("#r-1rm"), await p.innerText("#r-level"), await p.inputValue("#weight")], [true, "lvl-out", "253", "Beginner", "225"], "1RM: Back brings the result back");
+      await p.reload(); await p.waitForTimeout(900); eq([await shown(p), await part(), await p.innerText("#lvl-who")], [true, "lvl-out", "Male, 180 lb, under 35"], "1RM: a reload keeps it too");
+      await p.evaluate(() => scrollTo(0, 60)); await p.click("#reps [data-value=\"3\"]"); await go(p); await p.waitForTimeout(900);
+      ok(await p.evaluate(() => { const r = document.getElementById("lvl-card").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), "1RM: calculating again brings the level into view too");
+      await p.click("#lvl-edit"); await p.fill("#bw", "66"); await p.click("#lvl-go"); eq(await part(), "lvl-out", "strength: 66 lb, the smallest it names, is allowed");
+      await p.click("#lvl-edit"); await p.fill("#bw", "180"); await p.selectOption("#age", "0.74"); await p.click("#lvl-go"); await p.click("#reps [data-value=\"1\"]"); await p.fill("#weight", "500"); await go(p);
+      eq([await p.innerText("#r-level"), await p.innerText("#r-level-m")], ["Elite", "About the top 10% of drug-free competitive powerlifters, adjusted for your age"], "strength: an older lifter's level says it's adjusted for age");
+      await p.click("#lvl-edit"); await p.fill("#bw", "180"); await p.selectOption("#age", "1"); await p.click("#lvl-go"); await pick(p, "units", "metric"); await pick(p, "lift", "bench"); await p.fill("#weight", "100"); await go(p);
+      eq(await p.evaluate(() => [...document.querySelectorAll("#lvl-rungs li")].filter((l) => { const w = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }; return w(l.lastChild).left - w(l.firstChild).right < 6; }).map((l) => l.textContent)), [], "strength: a level's name and weight never touch, in kg");
+      await p.context().close();
+    },
+    async "TDEE adds up: BMR + steps + workouts + food"() {
+      const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => parseInt(document.getElementById(i).textContent.replace(/[^\d]/g, ""), 10), id);
+      // [sex, lb, body fat, steps, hours]: worked out here from the formula on its own, digesting food being 10% of the total.
+      for (const [sex, w, bf, steps, tile, hrs] of [["m", 175, 20, 7000, "0.5", 0.5], ["m", 175, 20, 1000, "0.5", 0.5], ["f", 150, 28, 9000, "3", 3], ["m", 200, 10, 12000, "7.5", 7.5], ["m", 300, 42, 7000, "5.5", 5.5]]) {
+        await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", await p.evaluate((h) => [...document.querySelectorAll(".seg[data-name=hours] button")][["0.5", "3", "5.5", "7.5"].indexOf(h)].dataset.value, tile)); await go(p);
+        const bmr = 370 + 9.82 * w * (1 - bf / 100), neat = steps * 0.0005 * w / 2.20462, eat = bmr * 0.0625 * hrs, want = (bmr + neat + eat) / 0.9, who = `TDEE ${sex} ${w} lb ${tile} h`;
+        ok(Math.abs(await n("r-tdee") - want) <= 1, `${who}: ${await n("r-tdee")}, want ${Math.round(want)}`);
+        const bar = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#r-legend strong")].map((e) => [e.textContent.split(" ")[0], parseInt(e.textContent.split(" ")[1], 10)])));
+        ok(Math.abs(bar.BMR - await n("r-bmr") / await n("r-tdee") * 100) <= 1.6 && bar.TEF === 10 && Object.values(bar).reduce((a, b) => a + b) === 100, `${who}: the bar agrees with the numbers above it ${JSON.stringify(bar)}`);
+      }
+      await p.context().close();
+    },
+    async "Back and refresh: the same answers and the same result"() {
+      const SETS = { "calorie-calculator-tdee": [["sex", "f"], ["hours", 2], ["units", "metric"]], "protein-calculator-1": [["sex", "f"], ["goal", "build"]], "vo2-max-calculator": [["method", "walk6"], ["sex", "f"]] };
+      const all = (p) => p.evaluate(() => { if (window.Bloom) Bloom.finishCount(); const q = (s) => [...document.querySelectorAll(s)]; return JSON.stringify([q("#form .seg[data-name]").map((g) => [g.dataset.name, g.dataset.value, g.querySelectorAll('[aria-pressed="true"]').length]), q("#form input[id], #form select[id]").map((e) => [e.id, e.value]), q('#form [id$="-out"]').map((e) => e.textContent), document.getElementById("results").hidden, document.getElementById("results").hidden ? "" : document.getElementById("results").innerText]); });
+      await Promise.all(Object.entries(PAGES).filter(([d]) => !/^(fiber|1-rep)/.test(d)).map(async ([d, c]) => {
+        const p = await open(d), used = () => p.evaluate(() => scrollY);
+        for (const [k, v] of SETS[d] || [["sex", "f"], ["units", "metric"]]) await (typeof v === "number" ? p.click(`.seg[data-name="${k}"] button >> nth=${v}`) : pick(p, k, v));
+        await fill(p, (await p.evaluate(() => document.querySelector('.seg[data-name="units"]').dataset.value)) === "metric" ? c.metric : c.fill);
+        if (await p.locator("#bf").count()) await slide(p, "bf", "33"); if (await p.locator("#steps").count()) await slide(p, "steps", "11000");
+        await go(p); if (d.startsWith("calorie")) { await pick(p, "goal", "bulk"); await p.click("#g-pace button >> nth=2"); await p.waitForTimeout(700); }
+        ok(await shown(p), d + ": a result to come back to"); await p.evaluate(() => scrollTo(0, document.getElementById("results").getBoundingClientRect().top + scrollY + 60)); const was = await all(p), y = await used();
+        await p.goto(BASE + "/"); await p.goBack(); await p.waitForTimeout(900); eq(await all(p), was, d + ": after Back"); ok(Math.abs(await used() - y) < 3, `${d}: back at the same place ${y} ${await used()}`);
+        await p.reload(); await p.waitForTimeout(900); eq(await all(p), was, d + ": after a refresh");
+        const box = Object.keys(c.fill).find((k) => /weight|^bw/.test(k)); await p.fill("#" + box, "77"); ok(!await shown(p), d + ": a changed answer still clears it"); const now = await all(p);
+        await p.goto(BASE + "/"); await p.goBack(); await p.waitForTimeout(900); eq(await all(p), now, d + ": no result up, none brought back");
+        await p.goto(BASE + "/"); await p.goto(BASE + "/" + d + "/"); await p.waitForTimeout(700); eq([await p.inputValue("#" + box), await shown(p)], ["", false], d + ": arriving by a link starts fresh"); await p.context().close();
+      }));
+    },
+    async "Back between calculators: never two pages of text at once"() {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage();
+      await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== BASE || u.pathname.startsWith("/ingest")) return r.abort(); await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
+      await p.addInitScript(() => addEventListener("pagereveal", (e) => { if (!e.viewTransition) return; const t = window.__seen = { over: [], done: false };
+        const look = () => { const old = document.getAnimations().find((a) => a.effect && /view-transition-old\(page-/.test(a.effect.pseudoElement || "")); if (old && old.playState === "running" && old.effect.getComputedTiming().progress < 0.8) [...document.querySelectorAll("main.wrap > *:not(.hero)")].forEach((n) => { if (+getComputedStyle(n).opacity > 0.15) t.over.push(n.className); }); };
+        e.viewTransition.ready.then(() => { const f = () => { look(); if (!t.done) requestAnimationFrame(f); }; f(); }, () => {}); e.viewTransition.finished.then(() => { t.done = true; }); }));
+      await p.goto(BASE + "/calorie-calculator-tdee/"); await p.waitForTimeout(1500); await p.fill("#weight", "150"); await go(p); await p.waitForTimeout(1200); await p.click("a.next-card"); await p.waitForTimeout(1800); await p.goBack(); await p.waitForTimeout(1800);
+      const t = await p.evaluate(() => window.__seen); ok(t && t.done && !t.over.length, "the old page clears before the new one shows " + JSON.stringify(t && [...new Set(t.over)])); ok(await shown(p) && await p.evaluate(() => [...document.querySelectorAll("main.wrap > *")].every((n) => +getComputedStyle(n).opacity === 1)), "and then all of it is there"); await ctx.close();
+    },
+    async "height is asked for once, in the units picked"() {
+      for (const pg of ["muscle-gain-potential-calculator"]) { const p = await open(pg), vis = () => p.evaluate(() => [...document.querySelectorAll('[id^="height-"]')].filter((e) => e.offsetParent).map((e) => e.id).join());
+        await pick(p, "units", "imperial"); eq(await vis(), "height-ft,height-in", pg + ": feet and inches"); await pick(p, "units", "metric"); eq(await vis(), "height-cm", pg + ": only cm"); await p.context().close(); }
+    },
+    async "TDEE: no target below BMR"() {
+      const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => { const e = document.getElementById(i); return parseInt((e.dataset.final || e.textContent).replace(/[^\d]/g, ""), 10); }, id), t = (id) => p.innerText("#" + id);
+      let floors = 0, greys = 0, seen = 0; const bad = [];
+      const state = () => p.evaluate(() => { const q = (i) => document.getElementById(i), vis = (i) => !q(i).hidden; return { b: [...document.querySelectorAll("#g-pace button")].map((b) => [b.textContent, b.disabled, b.getAttribute("aria-pressed") === "true"]), note: vis("g-low") ? q("g-low").textContent : "", tip: vis("g-tip") ? q("g-tip").textContent : "", rate: q("g-rate").textContent }; });
+      for (const [sex, w, bf, steps, hours] of [["f", 155, 33, 4000, "0.5"], ["m", 185, 22, 8000, "3"], ["m", 200, 9, 14000, "7.5"], ["f", 98, 40, 1000, "0.5"], ["m", 320, 45, 1000, "0.5"], ["m", 180, 20, 7000, "5.5"], ["f", 110, 33, 3000, "0.5"]]) {
+        await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", hours); await go(p); const bmr = await n("r-bmr"), tdee = await n("r-tdee"), who = [sex, w];
+        for (const goal of ["cut", "bulk", "recomp"]) { await pick(p, "goal", goal); const s0 = await state(), low = s0.b.filter((x) => x[1]).map((x) => x[0]), all = low.length === 3;
+          // What each pace asks for: greyed out exactly when that is below BMR.
+          const asks = goal === "cut" ? [0.5, 0.75, 1].map((r) => tdee - w * r / 100 * 500) : (goal === "bulk" ? [1.08, 1.15, 1.3] : [0.92, 1, 1.08]).map((k) => tdee * k);
+          asks.forEach((a, k) => { if (Math.abs(a - bmr) > 2 && s0.b[k][1] !== a < bmr) bad.push(["grey", ...who, goal, k, a, bmr]); });
+          if (!!low.length !== !!s0.note || low.some((l) => !all && !s0.note.includes(l)) || (s0.note && !/an option for you: .*below your BMR/.test(s0.note))) bad.push(["note", ...who, goal, s0.note]);
+          if (s0.b.filter((x) => x[2]).length !== (all ? 0 : 1) || s0.b.some((x) => x[1] && x[2])) bad.push(["picked", ...who, goal, s0.b]);
+          greys += low.length;
+          for (let i = 0; i < 3; i++) { if (s0.b[i][1]) { const was = JSON.stringify(await state()); await p.evaluate((k) => document.querySelectorAll("#g-pace button")[k].click(), i); if (JSON.stringify(await state()) !== was) bad.push(["a grey pace did something", ...who, goal, i]); if (!all) continue; }
+            else await p.click(`#g-pace button >> nth=${i}`);
+            const cal = await n("g-cal"), diff = await t("g-diff"), sub = await t("g-sub"), st = await state(); seen++;
+            if (cal < bmr || (all && (cal !== bmr || !(cal < 1200 ? /Try moving more first/ : /Want to lose faster\? Move more/).test(st.tip) || st.rate !== "At your BMR"))) bad.push(["target", ...who, goal, i, cal, bmr, st.tip, st.rate]);
+            if (all) floors++; else if (!st.b[i][2]) bad.push(["not picked", ...who, goal, i]);
+            if (goal === "cut") { const rate = parseFloat(sub.match(/-([\d.]+) lb/)[1]); if (Math.abs(rate - (tdee - cal) * 7 / 3500) > 0.06) bad.push(["rate", rate, tdee, cal]); }
+            if (diff !== "At maintenance" && Math.abs(tdee - cal) !== parseInt(diff.replace(/[^\d]/g, ""), 10)) bad.push(["sum", tdee, cal, diff]);
+            ok(await shown(p), "TDEE: choosing a goal or pace keeps the result"); } }
+      }
+      ok(floors && greys > 6 && seen > 30 && !bad.length, `TDEE: ${seen} targets, ${greys} paces greyed out, ${floors} at BMR, wrong: ${JSON.stringify(bad.slice(0, 4))}`);
+      // Fast, then answers that make it too low: the fastest that fits takes its place, and Fast comes back when it fits again.
+      const sel = async () => (await state()).b.filter((x) => x[2]).map((x) => x[0])[0] || "none";
+      await pick(p, "sex", "m"); await p.fill("#weight", "180"); await slide(p, "bf", 28); await slide(p, "steps", 1000); await pick(p, "hours", "7.5"); await go(p); await pick(p, "goal", "cut"); await p.click("#g-pace button >> nth=2"); const got = [await sel()];
+      for (const h of ["5.5", "3", "0.5", "7.5"]) { await pick(p, "hours", h); await go(p); got.push(await sel()); }
+      eq(got, ["Fast", "Moderate", "Slow", "none", "Fast"], "TDEE: a pace that stops fitting steps down, and comes back");
+      ok(!/(at your BMR to|right at it|pace slider)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");
+      await p.context().close();
+    },
+  };
+  const only = process.argv[2], jobs = Object.entries(PAGES).map((e) => [e[0], () => page(e)]).concat(Object.entries(others)).filter(([n]) => !only || n.includes(only));
+  const next = async () => { for (let j; (j = jobs.shift());) await j[1]().catch((e) => ok(false, j[0] + ": " + e.message.split("\n")[0])); };
+  await Promise.all([next(), next(), next(), next()]);
+  await browser.close(); console.log(`answers: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})();

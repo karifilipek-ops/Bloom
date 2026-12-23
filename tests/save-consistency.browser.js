@@ -22,9 +22,8 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail+
 const CASES = [
   { path: "/calorie-calculator-tdee/", fill: { weight: "180" }, change: ["weight", "200"], head: "#g-cal" },
   { path: "/protein-calculator-1/", fill: { weight: "180" }, change: ["weight", "200"], head: "#r-opt" },
-  { path: "/1-rep-max-calculator/", fill: { weight: "225" }, seg: { reps: "5" }, change: ["weight", "200"], head: "#r-1rm" },
+  { path: "/1-rep-max-calculator/", fill: { weight: "225" }, seg: { lift: "bench", reps: "5" }, change: ["weight", "200"], head: "#r-1rm" },
   { path: "/vo2-max-calculator/", seg: { method: "resting" }, fill: { age: "30", rhr: "17" }, change: ["age", "40"], head: "#r-vo2" },
-  { path: "/strength-standards-calculator/", fill: { bw: "180", "w-squat": "225", "w-bench": "185", "w-deadlift": "305" }, change: ["bw", "200"], head: "#r-overall" },
   { path: "/muscle-gain-potential-calculator/", fill: { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "8.75" }, change: ["weight", "200"], head: "#r-pct" },
   { path: "/how-long-should-i-diet-calculator/", fill: { weight: "180", goal: "12" }, change: ["weight", "200"], head: "#r-weeks" },
 ];
@@ -85,7 +84,8 @@ const saveBtn = (page) => page.locator('.bm-save button[data-act="save"], .bm-sa
     const before = await page.$eval("#" + c.change[0], (e) => e.value);
     await page.fill("#" + c.change[0], c.change[1]);
     await page.waitForTimeout(300);
-    const btn = saveBtn(page); const can = await btn.count() && await btn.isEnabled();
+    // a Save that can be pressed: main's calc.js hides the whole result when an answer changes (2026-12-23), card included
+    const btn = saveBtn(page); const can = await btn.count() && await btn.isVisible() && await btn.isEnabled();
     if (can) { await btn.click(); await page.waitForTimeout(600); }
     const row = posts.length ? posts[posts.length - 1][0] : null;
     const name = c.path.replace(/\//g, "");

@@ -15,7 +15,7 @@
 //    "FAIL: Postgres required", and every SKIP exit under tests/ comes right after that guard;
 //  - no browser suite hard-codes a port (C20): in the suites and the tests/ modules they load, a localhost port appears
 //    only as the fallback of process.env.BASE or PORT, no fixed port is listened on, no static server is started, and
-//    every suite reads BASE.
+//    every suite reads BASE (or serves the repo itself through Playwright routing, so it contacts no server).
 // Run: node tests/ci/one-ci.test.js
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -267,7 +267,11 @@ const FALLBACK = /process\.env\.(?:BASE|PORT)\s*\|\|\s*(["'`])(?:https?:\/\/)?(?
 const scanned = new Set();
 SUITES.forEach((suite) => {
   const files = [...closure(suite)];
-  ok(files.some((f) => /process\.env\.BASE\b/.test(read(f))), `${suite} reads BASE (directly or through the module that serves it)`);
+  // A suite that serves the repo to the browser itself, answering every request with Playwright routing (ctx.route("**/*",
+  // ...) and r.fulfill({ path })), contacts no server at all, so it has no port to share with another suite and BASE does
+  // not apply to it (main's page-trips, steppers and answers suites, which load the pages under the live address).
+  const selfServed = files.some((f) => /\.route\(\s*["'`]\*\*\/\*["'`]/.test(read(f)) && /\.fulfill\(\s*\{\s*path:/.test(read(f)));
+  ok(selfServed || files.some((f) => /process\.env\.BASE\b/.test(read(f))), `${suite} reads BASE (directly or through the module that serves it), or serves the repo itself through Playwright routing`);
   files.filter((f) => !scanned.has(f)).forEach((f) => {
     scanned.add(f);
     const bad = codeLines(f).filter(({ l }) => HOSTPORT.test(l.replace(FALLBACK, "")) || /\.listen\(\s*[1-9]/.test(l) || /\bhttp\.server\b/.test(l));
