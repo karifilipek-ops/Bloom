@@ -793,6 +793,8 @@ body.clean .calc .sub-h { margin-top: 36px; }
 /* ---------- pace: label, one line, the slider, then the daily target ---------- */
 body.clean .goal { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
 body.clean .goal-pace { text-align: center; }
+body.clean .goal-pace .seg button:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; transform: none; }   /* too low for them: .goal-low says why */
+body.clean .goal-foot.goal-low { margin: 14px 0 0; text-align: center; text-wrap: balance; }
 body.clean .goal-line { margin: 0 0 4px; font-family: var(--vt); font-size: 21px; line-height: 1.2; color: var(--text); }
 body.clean .goal-rate { display: inline; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0;
   font-family: var(--pixel); font-size: 22px; letter-spacing: 0; text-transform: none; color: var(--text); }

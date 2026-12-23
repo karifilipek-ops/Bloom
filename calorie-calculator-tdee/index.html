@@ -123,7 +123,8 @@
         <div class="goal">
           <div class="goal-pace">
             <div class="goal-k" id="g-k">Weight-loss pace</div>
-            <div class="seg pace-seg" id="g-pace" role="group" aria-labelledby="g-k"></div>
+            <div class="seg pace-seg" id="g-pace" aria-describedby="g-low" role="group" aria-labelledby="g-k"></div>
+            <p class="goal-foot goal-low" id="g-low" hidden></p>
             <input type="range" id="g-slider" aria-label="Pace" hidden>
           </div>
           <div class="goal-target">
@@ -412,15 +413,33 @@
         slider.value = b.dataset.value;
         slider.dispatchEvent(new Event("input", { bubbles: true }));
       });
-      function markPace() {
-        Array.prototype.forEach.call(paceBox.children, function (b) { b.setAttribute("aria-pressed", Math.abs(+b.dataset.value - +slider.value) < 1e-6 ? "true" : "false"); });
+      // A pace that would put them below their BMR is greyed out, with a line saying why. The pace they picked is remembered:
+      // if new answers make it too low, the fastest one that isn't takes its place. All three too low: none is picked.
+      var want = null, lowNote = document.getElementById("g-low");
+      function calsAt(v) {
+        var g = GOALS[goal()], T = goalState.tdee;
+        return g.stops ? T * g.stops[Math.round(v)][1] : T - goalState.lbs * v / 100 * 3500 / 7;
+      }
+      function markPaces() {
+        var all = PACES[goal()], ok = all.filter(function (p) { return calsAt(p[1]) >= goalState.bmr; });
+        var low = all.filter(function (p) { return ok.indexOf(p) < 0; }).map(function (p) { return p[0]; });
+        var fits = ok.filter(function (p) { return Math.abs(p[1] - want) < 1e-6; })[0] || (goal() === "cut" ? ok[ok.length - 1] : ok[0]);
+        if (fits) slider.value = fits[1];
+        Array.prototype.forEach.call(paceBox.children, function (b, i) {
+          b.disabled = low.indexOf(all[i][0]) > -1;
+          b.setAttribute("aria-pressed", all[i] === fits ? "true" : "false");
+        });
+        lowNote.hidden = !low.length;
+        lowNote.textContent = !low.length ? "" : !fits ? "All three are too low for you: they would put you below your BMR, so your target stops there."
+          : low.join(" and ") + (low.length > 1 ? " are too low for you: they" : " is too low for you: it") + " would put you below your BMR (" + B.fmt(goalState.bmr) + " cal).";
+        return !fits;                                                  // true: the target stops at their BMR
       }
       var goal = B.seg("goal", function () { if (goal) setupGoal(); }); // fires once during setup, before goal exists
       function setupGoal() {
         var g = GOALS[goal()];
         if (g.stops) { slider.min = 0; slider.max = g.stops.length - 1; slider.step = 1; }
         else { slider.min = g.min; slider.max = g.max; slider.step = g.step; }
-        slider.value = g.start;
+        slider.value = want = g.start;
         var stops = PACES[goal()];
         paceBox.innerHTML = stops.map(function (p) {
           return '<button type="button" data-value="' + p[1] + '" aria-pressed="' + (+p[1] === +slider.value) + '">' + p[0] + "</button>";
@@ -429,17 +448,14 @@
       }
       function renderGoal(animate) {
         if (!goalState) return;
-        var g = GOALS[goal()], v = +slider.value, T = goalState.tdee, cals, rate, sub, floored = false;
+        var floored = markPaces(), g = GOALS[goal()], v = +slider.value, T = goalState.tdee, cals = floored ? goalState.bmr : calsAt(v), rate, sub;
         if (g.stops) {
           var st = g.stops[Math.round(v)];
-          cals = T * st[1]; rate = st[0]; floored = cals < goalState.bmr;
-          if (floored) cals = goalState.bmr;
+          rate = st[0];
           sub = goal() === "recomp" ? st[0] : st[2];                     // short, one line: "Minimum fat gain", "Fat loss focus"
         } else {
-          var perWk = goalState.lbs * v / 100;                          // lb per week
-          cals = T - perWk * 3500 / 7; floored = cals < goalState.bmr;
-          if (floored) { cals = goalState.bmr; perWk = (T - cals) * 7 / 3500; }   // never below BMR, and the weekly loss is what that really gives
-          rate = v < 0.625 ? "Slow" : v < 0.875 ? "Moderate" : "Fast";
+          var perWk = (T - cals) * 7 / 3500;                            // lb per week, from the target itself
+          rate = floored ? "At your BMR" : v < 0.625 ? "Slow" : v < 0.875 ? "Moderate" : "Fast";
           sub = "Est. -" + (goalState.metric ? (perWk / B.LB_PER_KG).toFixed(2) + " kg" : perWk.toFixed(1) + " lb") + "/wk";
         }
         document.getElementById("g-k").textContent = { cut: "Weight-loss pace", bulk: "Weight-gain pace", recomp: "Recomp focus" }[goal()];
@@ -455,7 +471,7 @@
         reveal(tip, tipOn);
         reveal(document.getElementById("g-note"), cals < 1200);
         var moreCals = B.fmt(Math.round(more / 10) * 10);
-        if (floored) tip.innerHTML = "<strong>Your target stops at your BMR.</strong> " + (goal() === "cut" ? "This pace" : "This goal") + " would have you eating less than the " + B.fmt(goalState.bmr) + " calories your body burns at complete rest. " + (goal() === "cut" ? "Want to lose faster? " : "") + "Move more instead: an extra 3,000 steps a day plus 2 more hours of workouts a week burns roughly " +
+        if (floored) tip.innerHTML = "<strong>Want to lose faster? Move more instead of eating less.</strong> An extra 3,000 steps a day plus 2 more hours of workouts a week burns roughly " +
           moreCals + " more calories a day for you.";
         else if (tipOn) tip.innerHTML = "<strong>Try moving more first.</strong> Your target is on the low side. If you can, add movement before cutting more food. An extra 3,000 steps a day (about a 30-minute walk) plus 2 more hours of workouts a week burns roughly " +
           moreCals + " more calories a day for you, so you could eat that much more and still lose at the same pace.";
@@ -477,7 +493,7 @@
         }
         anim = requestAnimationFrame(step);
       }
-      slider.addEventListener("input", function () { markPace(); renderGoal(true); });
+      slider.addEventListener("input", function () { want = +slider.value; renderGoal(true); });
       setupGoal();
 
       form.addEventListener("submit", function (e) {
