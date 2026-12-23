@@ -74,6 +74,16 @@ for (const id of ["bench_press", "squat", "deadlift", "push_ups", "pull_ups", "v
   const x = refs[id + "." + sex + ".18plus"].rankToScore(75) || 1, rank = (t) => refs[id + "." + sex + "." + t].scoreToRank(x).percentile;
   ok(rank("70plus") > rank("60-69") && rank("60-69") > rank("50-59") && rank("50-59") > rank("40-49"), id + " " + sex + " gets rarer with age");
 }
+// VO2 max by age: the middle 90% of each age has to sit about where measured people of that age do. Lowest and highest of the
+// 5th and of the 95th percentiles in China (doi.org/10.3390/jcm11164904) and the US (doi.org/10.1016/j.mayocp.2015.07.026).
+for (const [sex, rows] of Object.entries({
+  male: { "18-29": [19.1, 29, 50.7, 66.3], "30-39": [19, 27.2, 41.6, 59.8], "40-49": [18.9, 24.2, 36.7, 55.6], "50-59": [17.2, 20.9, 33.5, 50.7], "60-69": [14.9, 17.4, 31.9, 43] },
+  female: { "18-29": [20.9, 21.7, 41.7, 56], "30-39": [18.4, 19, 34.2, 45.8], "40-49": [16.7, 17, 32.7, 41.7], "50-59": [16, 16.5, 31, 35.9], "60-69": [12.3, 13.4, 29.2, 29.4] }
+})) for (const [age, [a, b, c, d]] of Object.entries(rows)) {
+  const r = refs["vo2_max." + sex + "." + age], lo = r.rankToScore(5), hi = r.rankToScore(95);
+  ok(lo > a - 2.5 && lo < b + 2.5 && hi > c - 1 && hi < d + 1, `VO2 max ${sex} ${age}: 5th ${lo.toFixed(1)} and 95th ${hi.toFixed(1)} are near the studies'`);
+}
+{ const p = refs["vo2_max.male.60-69"].scoreToRank(44).percentile; ok(p > 98.5 && p < 99.6, "a 44 in a man's sixties is about the top 1%, not the top 0.1%: " + p.toFixed(2)); }
 
 // ---------- times, units, text ----------
 eq(["6:05", "1:02:03", "5:59.5", " 3:00 ", "45", "0:59", 61.5].map(E.parseTime), [365, 3723, 359.5, 180, 45, 59, 61.5], "parseTime");

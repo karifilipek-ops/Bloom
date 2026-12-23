@@ -49,3 +49,11 @@ right (`axis()`). Three kinds of number are not a plain record:
   (<https://en.wikipedia.org/wiki/List_of_tallest_people>).
 
 `limits` in `world-params.json` is what the form accepts. It always reaches at least as far as the record.
+
+# VO2 max by age
+
+Each age is a shifted copy whose weighted average is the worldwide table. A plain bell made the older rows too steep: a 44
+came out as the top 0.1% of men in their sixties. Measured people have a longer top than that, so VO2 max uses `long_top`
+(log-normal) with the same middles and spreads. `tests/rank-engine.test.js` holds the 5th and 95th percentile of each age
+from 18 to 69 to the published ones for China (<https://doi.org/10.3390/jcm11164904>) and the US
+(<https://doi.org/10.1016/j.mayocp.2015.07.026>). The worldwide rank, which the card shows, did not change (December 2026).
