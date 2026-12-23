@@ -57,6 +57,8 @@ if __name__ == "__main__":
                 elif abs(ORD.index(r["grade"]) - ORD.index(L)) > 1: err(i, f"override moves more than one letter (rules give {L})")
                 if r["grade"] == L and r["grade_override"]: err(i, "grade_override set but not needed")
                 if r["effect"] == "none" and r["direction"] != "neutral": err(i, "effect none needs direction neutral")
+            ct = r.get("counted_trials")
+            if ct is not None and len(ct) != r["studies"]: err(i, f"counted_trials lists {len(ct)}, studies says {r['studies']}")
             if r["studies"] and not r["sources"]: err(i, "no sources")
             for k in ("plain_english", "grade_reason", "real_life"):
                 if "—" in (r[k] or ""): err(i, f"em dash in {k}")

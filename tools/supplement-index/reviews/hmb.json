@@ -1,0 +1,291 @@
+{
+ "slug": "hmb",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "If I already lift and eat enough protein, HMB won't do anything I'd notice, so I can skip it.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Muscle Mass",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Power Output",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 7,
+   "why_if_different": "Same letter. I read it as 2 clear positives of 7, not 3 (see F3)."
+  },
+  {
+   "claim": "Endurance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Recovery",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 16,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Testosterone",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": "Same letter, but the numbers and the 'no single trial' wording are wrong (see F1). C/mixed could be argued."
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Kidney Function",
+   "ours": "Likely Safe",
+   "mine": "Likely Safe",
+   "my_effect": "none",
+   "my_studies": "at least 2",
+   "why_if_different": "Same label, wrong count. More than one placebo-controlled trial measured kidney markers (see F2)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Testosterone row (effect_number, real_life, plain_english, grade_reason, basis) and the testosterone myth",
+   "problem": "The page says 'In the three trials that give full numbers, the gap was about 40 to 65 ng/dL' and 'No single trial we found showed a clear rise'. A fourth counted trial, Fernández-Landa 2020, also gives full numbers. HMB alone went from 4.90 to 5.60 and placebo from 5.22 to 4.56 (printed as ng/dL, but the values only make sense as ng/mL). That is an end gap of about 104 ng/dL and a change gap of about 136, above the page's own 100 ng/dL 'you'd likely notice' line. The paper's Figure 1 text also appears to list HMB alone as different from placebo in percent change (the wording is ambiguous, 7 people per group, and the abstract claims a rise only for the creatine plus HMB combo). Asadi 2017 ended 70 apart (611 vs 541), also outside '40 to 65'.",
+   "fix": "Give the range from all four trials (roughly 40 to 105 ng/dL at the end, change gaps up to about 136) and note the unit reading. Replace 'none/no single trial' with something like 'Seven of eight trials found no clear difference. One tiny rower study (7 per group) leaned higher.' Add the rower number to counter_evidence and match the myth to it. Grade can stay D: the rest are null and Zhao 2022 pooled 7 papers with no overall testosterone effect, which is worth citing next to Bideshki 2025. Its aerobic plus anaerobic subgroup did rise, so say that too.",
+   "evidence_pmids": [
+    "31952174",
+    "29207472",
+    "36171789",
+    "40612317"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Kidney Function (studies, participants, basis, grade_reason, plain_english) and Safety side effects",
+   "problem": "'The one trial that checked' is wrong. Asadi 2017, which the file already cites and marks as read in full, is a placebo-controlled randomized trial that measured creatinine and urea over 6 weeks and found no group difference (creatinine 0.98 to 0.98 with HMB, 1.01 to 1.06 with placebo, p = 0.27). Nissen 2000, the main HMB safety paper, pooled blood chemistry from nine 3 to 8 week studies at 3 g a day and found no adverse effect on any marker. It is cited nowhere in the file. The ISSN paper the file cites also says 3 to 6 g trials showed no change in kidney measures.",
+   "fix": "Set studies to at least 2 (Gallagher 2000 and Asadi 2017), change effect to none, update participants, and rewrite the text: 'The few trials that checked found no problem.' Cite Nissen 2000 in this row and in Safety. Its abstract doesn't name kidney markers, so open the full text, check whether four or more separate trials reported creatinine or urea, and only then consider Safe. Keep Likely Safe until that is shown. Also check and state any funding link in Nissen 2000.",
+   "evidence_pmids": [
+    "11128860",
+    "29207472",
+    "10917905",
+    "39699070"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Power Output",
+   "problem": "Asadi 2017 is counted as one of three positive trials and the text says small trials found more power 'on short, all-out bike sprints'. Asadi used a jump test, and its 'peak power' was calculated from jump height plus body weight. Jump height did not differ between groups. The HMB group gained about 3.6 kg against 0.8 kg, so much of the 'power' gain is body weight.",
+   "fix": "Count 2 of 7 as clearly positive, or explain the Asadi result in one line. The text about bike sprints then becomes accurate. C/mixed still fits.",
+   "evidence_pmids": [
+    "29207472",
+    "28708126",
+    "21327797"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Muscle Mass counter-evidence",
+   "problem": "The row leaves out positive placebo-controlled trials that this file cites for other claims: Portal 2011 (lean mass +2.3 vs -0.1 kg, teens), Durkalec-Michalski 2017 (+0.8 vs -0.6 kg, p = 0.049) and the untrained men in Gallagher 2000 part I. Body Fat reports the fat result from the same Polish trials, so a careful reader will ask why muscle doesn't.",
+   "fix": "Add one line: 'A few single trials in athletes did find 1 to 2 kg more lean mass, but the pooled result doesn't.' D stands.",
+   "evidence_pmids": [
+    "21327797",
+    "28708126",
+    "11128859"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Muscle Mass and Muscle Strength groups; top of page",
+   "problem": "HMB's best-known use is slowing muscle loss in older, ill or inactive people. The page only shows 'Adults over 50 who lift' and puts the 21-trial review of older people (+0.28 kg lean mass, +0.54 kg grip, some ill, some on mixes) in the counter-evidence. Someone shopping for a parent won't find the answer, and Examine leads with this group.",
+   "fix": "Add a group line to both rows: 'Older or ill people who don't lift: a small gain across 21 trials, often from products that mix HMB with other nutrients.'",
+   "evidence_pmids": [
+    "40248035",
+    "41934514"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "LDL Cholesterol counter-evidence",
+   "problem": "Counter_sources repeats the row's own main source. The real contrary paper is Nissen 2000: LDL 7.3% lower and total cholesterol 5.8% lower than placebo across nine studies, which is where the heart-health claim comes from. The row also doesn't say that many people in the pool were ill or older.",
+   "fix": "Cite Nissen 2000 as the contrary result, say the larger 2024 review didn't confirm it, and name who was studied. D stands. If the page gets long, this is the row to cut.",
+   "evidence_pmids": [
+    "10917905",
+    "39385778"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Power Output and Kidney Function counts",
+   "problem": "O'Connor 2007 and Crowe 2003 describe the same rugby players. One is counted in Power Output even though it wasn't clearly randomized, while the other is left out of Kidney Function for exactly that reason.",
+   "fix": "Use one rule. Either drop O'Connor (Power becomes 6 trials) or say in both basis notes why they are treated differently. No letter changes.",
+   "evidence_pmids": [
+    "12945829"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "Muscle Mass, Muscle Strength and Body Fat duration",
+   "problem": "'3 to 12 weeks', but the shortest trial in the Jakubowski 2020 table is 4 weeks.",
+   "fix": "Change to 4 to 12 weeks.",
+   "evidence_pmids": [
+    "32456217"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Visitor view",
+   "problem": "The page never says up front what HMB is (it only comes out in the leucine myth), and one row prints '1 studies'.",
+   "fix": "Add 'Your body makes HMB from leucine, an amino acid in protein' near the top and fix the singular.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Reviewer process, not the HMB data",
+   "problem": "visitor.py prints 'Why <grade>: <grade_reason>', so step 1 showed me our grades and reasons before step 2. My grades above were worked out from the sources, but they were not truly blind.",
+   "fix": "Give reviewers a visitor.py mode that hides grades and the 'Why' line.",
+   "evidence_pmids": []
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect for athletes and in its aging category. Text says it may help preserve muscle in older or ill people.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect for athletes, with a small gain noted in older adults with sarcopenia.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect. Possibly useful only with severe calorie cuts.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Power Output",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Power output has no grade. The related outcome, anaerobic capacity, shows D, no effect. Settled from the studies: two sprint trials and a 2026 pooled result keep ours at C/mixed.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Damage",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Moderate decrease. Settled from the studies: the 2018 pooled drop in creatine kinase is real, but most single trials and all the later ones we found are null, so C/mixed holds.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Calls the evidence mixed.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Recovery",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "One study found a benefit after lifting and one downhill running study found none.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "May have an effect on endurance exercise.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Testosterone",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Covers a meta-analysis with a rise in combined training only, and calls the evidence low quality.",
+   "agree": "partly"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No grade seen. Lists Nissen 2000 in its references, which our file leaves out.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Kidney Function",
+   "our_grade": "Likely Safe",
+   "their_grade": "not visible",
+   "their_view": "Up to 3 g a day described as well tolerated, with no kidney changes in the 8-week trial.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
+}

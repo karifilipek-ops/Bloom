@@ -54,9 +54,13 @@ Record five inputs; `validate.py` works out the letter from them.
    | Testosterone (ng/dL, men) | 100, house rule | 50 |
    | Anything reported only as a standardized effect | house rule, 0.5 | 0.2 |
 
+   **Endurance has two kinds of test.** Lasting longer at a set pace (time to exhaustion) and finishing faster (time trials, races). Finishing faster is what a
+   buyer cares about. If only time to exhaustion improves, the row is `mixed` with `low` consistency, on every supplement. Give both numbers.
+
 2. `direction`: `improves` / `worsens` / `neutral`
 3. `studies`: how many separate human randomized trials tested this exact claim. Always a number, never null, never the whole review's
    total. Take it from the newest good meta-analysis for this outcome; if none, count the trials yourself. Say which in `studies_basis`.
+   For any hand count, list every counted trial in `counted_trials` ([{"pmid","who":"first author year","result":"benefit|none|worse|split"}]).
    Count trials, not comparisons or treatment arms, and count each trial once. Count only trials of the supplement itself: mineral water
    isn't a magnesium pill, leucine isn't BCAAs.
 4. `consistency`: `high` (nearly all point the same way, pooled interval clear of zero) / `moderate` (interval clear of zero, but trials
