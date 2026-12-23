@@ -397,7 +397,8 @@
   }
 
   // ---------- body fat, for FFMI: the slider and example pictures from calc.js, as on the Protein Calculator ----------
-  // Like height, it starts somewhere ordinary for the sex picked and follows a change of sex until it is moved.
+  // Like height, it starts somewhere ordinary for the sex picked and follows a change of sex until it is moved, and like
+  // height it is grey and doesn't count until it is theirs: moved, tapped where it stands, or picked from the pictures.
   var fat = B.bodyFat(), fatFor = "", drawing = false;
   function fatNow() { return mine().fat ? +mine().fat : A.sex === "f" ? 28 : 20; }
   function drawFat() {
@@ -405,16 +406,31 @@
     drawing = true; $("bf").min = s === "f" ? 10 : 3; $("bf-lo").textContent = $("bf").min + "%"; $("bf").value = fatNow();      // as low as the leanest picture for that sex
     if (fatFor !== s) { fatFor = s; fat.render(s); }
     $("bf").dispatchEvent(new Event("input", { bubbles: true })); drawing = false;
-    drawLean();
+    drawOurs(); drawLean();
   }
-  function setFat() { if (drawing || test.kind !== "ffmi") return; mine().fat = $("bf").value; drawLean(); clearError(); }
+  function drawOurs() {            // not theirs yet: grey, and no picture picked
+    var set = !!mine().fat, f = $("bf").closest(".field");
+    f.classList.toggle("is-unset", !set);
+    $("bf").setAttribute("aria-valuetext", $("bf").value + "%" + (set ? "" : ", not set yet"));
+    if (!set) f.querySelectorAll(".bf-card").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+  }
+  function setFat() { if (drawing || test.kind !== "ffmi") return; mine().fat = $("bf").value; drawOurs(); drawLean(); clearError(); }
   $("bf").addEventListener("input", setFat);
+  // A tap on it where it stands, or on its label, says "yes, that's me". A scroll that starts on it moves it in passing:
+  // it goes back to where it was.
+  var fatWas = null;
+  function thatsMe() { if (!mine().fat) { setFat(); drawFat(); } }      // drawFat: the matching picture is picked too
+  $("bf").addEventListener("pointerdown", function () { fatWas = { fat: mine().fat }; });
+  $("bf").addEventListener("pointercancel", function () { if (fatWas && test.kind === "ffmi") { mine().fat = fatWas.fat; drawFat(); } fatWas = null; });
+  ["pointerup", "click"].forEach(function (ev) { $("bf").addEventListener(ev, thatsMe); });
+  $("bf").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !mine().fat) { e.preventDefault(); thatsMe(); } });
   $("bf-cards").addEventListener("click", function (e) { if (e.target.closest(".bf-card")) setFat(); });      // calc.js has moved the slider by now
   // What the weight and body fat come to, so nobody has to know their lean mass.
   function drawLean() {
-    var w = parseFloat($("value").value), out = $("rk-lean");
-    out.hidden = !(w > 0);
-    if (w > 0) out.textContent = "That\u2019s about " + Math.round(w * (1 - fatNow() / 100)) + " " + weightUnit() + " of lean mass.";
+    var w = parseFloat($("value").value), out = $("rk-lean"), set = !!mine().fat;
+    out.hidden = set && !(w > 0);
+    if (!set) out.textContent = "Slide to set yours.";      // nothing is worked out from a number that isn't theirs
+    else if (w > 0) out.textContent = "That\u2019s about " + Math.round(w * (1 - fatNow() / 100)) + " " + weightUnit() + " of lean mass.";
   }
   $("value").addEventListener("input", function () { if (test.kind === "ffmi") drawLean(); });
 
@@ -499,6 +515,7 @@
       else {
         if (!(value > 0)) throw new T.Problem("value", "Enter your weight.");
         if (!A.height) throw noHeight();
+        if (!m.fat) throw new T.Problem("bf", "Set your body fat. If " + fatNow() + "% is right, tap it.");
         var meters = E.convert(tall, lengthUnit(), "cm") / 100;
         score = T.round(E.convert(value * (1 - fatNow() / 100), weightUnit(), "kg") / (meters * meters), 1); est = true;      // to one decimal, as it is shown
         var fits = T.limits(ref, "kg/m2"); if (score < fits[0] || score > fits[1]) throw new T.Problem("value", "That gives an FFMI of " + score + ", which is outside what we can rank. Check your weight, height and body fat.");

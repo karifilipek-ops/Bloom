@@ -79,6 +79,10 @@ html body.clean.rank main .rk-hval {
 html body.clean.rank main .rk-hval { position: relative; }
 html body.clean.rank main .rk-hval::before { content: ""; position: absolute; inset: -6px 0; }      /* a tap anywhere in the bar's height counts */
 html body.clean.rank main .rk-hval.is-unset { color: #757575; cursor: pointer; }
+html body.clean.rank main #rk-entry .is-unset :is(.val, #bf-out) { color: #757575; }
+/* a slider has no box of its own to turn red: its number does it */
+html body.clean.rank main .field-invalid input[type="range"] { border: 0; background: transparent; }
+html body.clean.rank main .field-invalid:has(input[type="range"]) label .val { border-color: var(--err); }
 html body.clean.rank main .field-invalid > .unit-row .label { color: var(--err); }
 body.rank .rk-time { display: flex; gap: 10px; }
 body.rank .rk-time > .unit-wrap { flex: 1 1 0; min-width: 0; }

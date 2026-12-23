@@ -187,7 +187,8 @@ window.Bloom = (function () {
 
   // "- value +" steppers around a weight field (<div class="stepper" data-step-lb data-step-kg>): a tap moves the
   // value one step, holding keeps going, and typing in the middle still works. The first tap on an empty field
-  // starts from the example weight.
+  // starts from the example weight. A finger's first step waits for the tap or the hold: a scroll that happens to start
+  // on a button must not change the number. (`held`: the click that follows this press is already counted.)
   $$(".stepper").forEach(function (st) {
     var input = $("input", st), timer = null, held = false;
     function metric() { var g = $('.seg[data-name="units"]'); return !!g && g.dataset.value === "metric"; }
@@ -204,10 +205,12 @@ window.Bloom = (function () {
       var dir = +b.dataset.dir || 1;
       b.addEventListener("pointerdown", function (e) {
         if (e.button) return;
-        held = true; bump(dir); stop();
-        timer = setTimeout(function () { timer = setInterval(function () { bump(dir); }, 90); }, 420);
+        stop(); held = e.pointerType !== "touch"; if (held) bump(dir);
+        timer = setTimeout(function () { held = true; bump(dir); timer = setInterval(function () { bump(dir); }, 90); }, 420);
       });
       ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
+      b.addEventListener("pointercancel", function () { held = false; });
+      b.addEventListener("pointerleave", function (e) { if (e.buttons) held = false; });            // dragged off: no click will follow
       b.addEventListener("click", function () { if (held) { held = false; return; } bump(dir); });   // keyboard (Enter / Space)
       b.addEventListener("contextmenu", function (e) { e.preventDefault(); });                      // a long press isn't a menu
     });

@@ -84,6 +84,7 @@ how many people you beat on a bell curve, then try a What If. Built from Tony's 
 | `tools/rank/make-golden.py` | The same sums written a second time in Python, as a check on the first |
 | `tests/rank-engine.test.js`, `tests/rank-tests.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), and every group, limit and format |
 | `tests/page-trips.browser.js` | Home into every tool and back, piece by piece, with slow scripts too. `tools/motion/film.js` makes frame sheets of the same movements |
+| `tests/steppers.browser.js` | The "- value +" buttons on every calculator: a tap is one step, holding keeps going, and scrolling with a thumb on one changes nothing |
 | `tests/where-do-you-rank.browser.js` | The whole visit in a browser, with a fake Supabase: `node tests/where-do-you-rank.browser.js` |
 
 Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitemap.xml`, `tools/spacing-check.js`,
@@ -117,7 +118,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   The resting pulse survey is a preprint, not yet peer reviewed; its entry says so.
 - **Lean body mass was dropped** (Dec 2026): it overlapped with FFMI, which is the fairer comparison.
 - **"Muscle Mass" is an FFMI.** Tony picked the name; the number and the method text still say FFMI, because the score is lean mass for height, not pounds of muscle. It is worked out from weight, height and body fat, with the same slider and example pictures as the Protein Calculator
-  (`bodyFat()` in `calc.js`). It is labelled "Est FFMI", because the people it is compared with had a DXA scan. The slider starts at 20% for men and 28% for women until it is moved.
+  (`bodyFat()` in `calc.js`). It is labelled "Est FFMI", because the people it is compared with had a DXA scan. The slider starts at 20% for men and 28% for women, but like the height it is only a suggestion: grey, and nobody is ranked on it until they move it, tap it or pick a picture.
 - **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
 - **The form never asks who to compare with.** "How you stack up" under the result ranks the same score
   inside each age band and, for the lifts, each weight class (`stack()` in `rank-tests.js`), with the classes written as body weights in the visitor's unit.
