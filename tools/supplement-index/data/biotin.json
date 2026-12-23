@@ -1,0 +1,1238 @@
+{
+ "slug": "biotin",
+ "name": "Biotin",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Most people can skip it: food covers what you need, and we found no good proof that extra biotin grows hair. If you do take it, stop about 3 days before any blood test, because it can make heart and thyroid results wrong.",
+ "rows": [
+  {
+   "grade_override": null,
+   "safety_label": null,
+   "applies_to": null,
+   "id": "hair-growth",
+   "claim": "Hair Growth",
+   "type": "benefit",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Hand count of controlled trials where biotin was the only difference between groups. Pawlowski 1966 (women with thinning hair) was not opened: Yelich 2024 gives its result against placebo, and PubMed lists it as a controlled trial without saying if it was randomized. Khoso 2025 added biotin to scalp injections of platelet-rich plasma, with no placebo pill. Valentim 2024 compared minoxidil with minoxidil plus biotin and has no placebo; it reports only before-to-after results, so it counts as no benefit. Not counted: Patel 2025, because its capsule was 99.5% other plant material (it reported big gains), other trials of that same extract, hair pill blends, and studies where people were not put into groups at random. The participant number leaves out the 1966 trial, whose size we only saw secondhand.",
+   "counted_trials": [
+    {
+     "pmid": "4223823",
+     "who": "Pawlowski 1966 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Khoso 2025 (doi 10.66344/jpad.v35i3.2930)",
+     "result": "none"
+    },
+    {
+     "pmid": "38688776",
+     "who": "Valentim 2024",
+     "result": "none"
+    }
+   ],
+   "participants": 190,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "None of the 3 trials showed that adding biotin grew more hair. But they're old, short or had no dummy pill, so this is thin evidence, not proof that it can't work.",
+   "effect_number": "Biotin 5 mg a day for 14 days in 10 men: 2.50 to 2.47 mm of growth a week (p = 0.53). Biotin 2.5 mg a day for 6 months added to platelet-rich plasma in 180 men: no difference between groups (p > 0.05).",
+   "real_life": "In 10 healthy men, hair grew about 2.5 mm (a tenth of an inch) a week before biotin and the same after two weeks on 5,000 mcg a day.",
+   "groups": [
+    {
+     "group": "Healthy people without hair loss",
+     "finding": "One trial, in 10 men for two weeks. Biotin alone didn't speed up growth. Growth did rise when they used it together with minoxidil, but that trial had no placebo and never compared the treatments directly."
+    },
+    {
+     "group": "Men with pattern hair loss",
+     "finding": "In 180 men getting platelet injections in the scalp, adding 2,500 mcg of biotin a day for 6 months made no difference."
+    },
+    {
+     "group": "Women with thinning hair",
+     "finding": "A 1966 trial found no difference between biotin and placebo."
+    },
+    {
+     "group": "People on isotretinoin (Accutane)",
+     "finding": "In a study of 60 acne patients, those who also took 10,000 mcg a day had more hairs in the growing phase after 4 months. It only compared before with after, so it needs a proper trial."
+    },
+    {
+     "group": "People who are truly low in biotin",
+     "finding": "Hair loss is a known sign of a real shortage, and fixing the shortage can help. In 18 published cases where biotin helped hair or nails, every patient had an underlying problem."
+    }
+   ],
+   "dose": "2,500 to 5,000 mcg a day in the two newer trials",
+   "duration": "2 weeks to 6 months",
+   "plain_english": "Biotin is the star of most hair vitamins, but we couldn't find a placebo trial showing that plain biotin grows hair. The one that tested it against placebo, back in 1966, found no difference. It can help if you're truly short on biotin, which is rare. If you're losing hair, find out why before you buy gummies.",
+   "sources": [
+    {
+     "pmid": "39148962",
+     "doi": null,
+     "title": "Biotin for Hair Loss: Teasing Out the Evidence.",
+     "first_author": "Yelich A",
+     "year": 2024,
+     "journal": "The Journal of clinical and aesthetic dermatology",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The first study was the highest quality, with a double-blind and placebo-controlled study design, but their results found no difference between the biotin and placebo groups for hair growth.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.66344/jpad.v35i3.2930",
+     "title": "Is the Addition of Oral Biotin to PRP More Beneficial for Treating Male Pattern Hair Loss Compared to PRP Alone? A Randomized Control Trial",
+     "first_author": "Khoso H",
+     "year": 2025,
+     "journal": "Journal of Pakistan Association of Dermatologists",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the combination of Biotin supplements with PRP gives no additional benefits in AGA patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38688776",
+     "doi": "10.1016/j.abd.2023.07.008",
+     "title": "Efficacy of 5% topical minoxidil versus 5 mg oral biotin versus topical minoxidil and oral biotin on hair growth in men: randomized, crossover, clinical trial",
+     "first_author": "de Oliveira Valentim F",
+     "year": 2024,
+     "journal": "Anais Brasileiros de Dermatologia",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the isolated use of both substances did not present a positive result in increasing growth velocity",
+     "funding_or_coi": "No funding and no conflicts declared."
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/dermato6020017",
+     "title": "Effectiveness of Biotin Supplementation for Hair Growth in Patients with Alopecia: A Systematic Review",
+     "first_author": "Moltó-Balado P",
+     "year": 2026,
+     "journal": "Dermato",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "biotin monotherapy did not show consistent benefit on objective hair growth outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28879195",
+     "doi": "10.1159/000462981",
+     "title": "A Review of the Use of Biotin for Hair Loss.",
+     "first_author": "Patel DP",
+     "year": 2017,
+     "journal": "Skin appendage disorders",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "In all cases, patients receiving biotin supplementation had an underlying pathology for poor hair or nail growth.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 placebo trial of a plant extract that contains 0.5% biotin reported hair 48% denser after 90 days, plus thicker and faster-growing hair, with no real change on placebo. The numbers are hard to believe, people who dropped out were left out, and an author works for the maker. Biotin was also linked to more growing hairs in acne patients on isotretinoin, without a proper group comparison.",
+   "counter_sources": [
+    {
+     "pmid": "40896024",
+     "doi": "10.7759/cureus.89118",
+     "title": "The Role of Sesbania grandiflora-Derived Biotin and Bambusa arundinacea-Derived Silica Extracts in Promoting Hair, Skin, and Nail Health: A Randomized, Double-Blind, Placebo-Controlled Clinical Study.",
+     "first_author": "Patel MN",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Hair growth rate increased by 0.55 mm/day (p < 0.0001) in biotin",
+     "funding_or_coi": "One author works at Orgenetics, the company that makes the extract."
+    },
+    {
+     "pmid": "33682085",
+     "doi": "10.1111/ijd.15485",
+     "title": "Evaluation of biophysical skin parameters and hair changes in patients with acne vulgaris treated with isotretinoin, and the effect of biotin use on these parameters.",
+     "first_author": "Aksac SE",
+     "year": 2021,
+     "journal": "International journal of dermatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "In group B, the anagen hair ratio increased (P = 0.034) and the telogen hair ratio decreased significantly (P = 0.003).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "grade_override": null,
+   "safety_label": null,
+   "applies_to": null,
+   "id": "nail-strength",
+   "claim": "Nail Strength",
+   "type": "benefit",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Hand count. Only Chiavetta 2019 put people with brittle nails into groups at random with biotin as the only difference. It counts as split: more people improved by at least half on biotin (80% vs 53%), but the average improvement was close (62% vs 57%), and the groups did not start equal. Floersheim 1989, Colombo 1990, Hochman 1993 and Shemer 2025 had no untreated or placebo group. The 2025 plant extract trial is not counted because the capsule was 99.5% other plant material.",
+   "counted_trials": [
+    {
+     "pmid": "31344296",
+     "who": "Chiavetta 2019",
+     "result": "split"
+    }
+   ],
+   "participants": 50,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "Only one trial compared biotin with going without, and its results were mixed. The famous older studies had no placebo group, so nails that would have improved anyway look like a win.",
+   "effect_number": "Nail severity score at 4 months: down 62% with lacquer plus biotin vs 57% with lacquer alone. At least half better: 80% vs 53% (p = .05). Starting scores were 11.8 vs 8.4.",
+   "real_life": "In the one real trial, about 8 in 10 people taking biotin plus a nail lacquer got at least half better, against about 5 in 10 using the lacquer alone.",
+   "groups": [
+    {
+     "group": "Older studies: 1989",
+     "finding": "41 of 45 people had firmer nails after about 5 and a half months on 2,500 mcg a day. No comparison group, and 26 of the 71 who started were not counted."
+    },
+    {
+     "group": "Older studies: 1990",
+     "finding": "Nails got 25% thicker in 8 people and 7% thicker in 14 others. The \"control\" group was 10 people with normal nails, not people with brittle nails on a dummy pill."
+    },
+    {
+     "group": "Older studies: 1993",
+     "finding": "22 of 35 people said their nails improved and 13 saw no change. Doctors looked back at old records, with no comparison group."
+    },
+    {
+     "group": "People with healthy nails",
+     "finding": "We didn't find a trial of plain biotin in people whose nails were already fine."
+    }
+   ],
+   "dose": "10,000 mcg a day in the trial; 2,500 mcg a day in the best-known older study",
+   "duration": "4 to 6 months",
+   "plain_english": "This is biotin's most promising use, but it's still a maybe. The studies everyone quotes are from 1989 to 1993 and had no placebo group. One newer trial hinted that it helps brittle nails, but everyone in it also used a nail lacquer and nobody got a dummy pill.",
+   "sources": [
+    {
+     "pmid": "31344296",
+     "doi": "10.1111/dth.13028",
+     "title": "Treatment of brittle nail with a hydroxypropyl chitosan-based lacquer, alone or in combination with oral biotin: A randomized, assessor-blinded trial.",
+     "first_author": "Chiavetta A",
+     "year": 2019,
+     "journal": "Dermatologic therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the percentage of subjects with an OGSS reduction of ≥50% in comparison with baseline was 53% in the HPC-NL group and 80% in the HPC-NL + B group (p = .05).",
+     "funding_or_coi": "One author works at Cantabria Labs Difa Cooper, a skin care company."
+    },
+    {
+     "pmid": "2648686",
+     "doi": null,
+     "title": "[Treatment of brittle fingernails with biotin].",
+     "first_author": "Floersheim GL",
+     "year": 1989,
+     "journal": "Zeitschrift fur Hautkrankheiten",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Out of the 45 cases which finally could be evaluated, 41 (91%) showed definite improvement with firmer and harder finger nails after an average treatment of 5.5 +/- 2.3 months.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2273113",
+     "doi": "10.1016/0190-9622(90)70345-i",
+     "title": "Treatment of brittle fingernails and onychoschizia with biotin: scanning electron microscopy.",
+     "first_author": "Colombo VE",
+     "year": 1990,
+     "journal": "Journal of the American Academy of Dermatology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The thickness of the nails in group B increased significantly by 25%. In group C, the increase was 7%.",
+     "funding_or_coi": "Authors worked at Hoffmann-La Roche, a drug company."
+    },
+    {
+     "pmid": "8477615",
+     "doi": null,
+     "title": "Brittle nails: response to daily biotin supplementation.",
+     "first_author": "Hochman LG",
+     "year": 1993,
+     "journal": "Cutis",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Twenty-two of thirty-five (63 percent) showed clinical improvement and thirteen (37 percent) reported no change in their condition.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 review found no solid evidence that vitamin pills improve nails.",
+   "counter_sources": [
+    {
+     "pmid": "41690653",
+     "doi": "10.1016/j.clindermatol.2026.02.012",
+     "title": "Vitamins and nail: In health and diseases.",
+     "first_author": "Singal A",
+     "year": 2026,
+     "journal": "Clinics in dermatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "There is a lack of substantial and robust evidence for the role of vitamin supplementation in improving general nail health or improving the appearance of diseased nails.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "grade_override": null,
+   "safety_label": null,
+   "applies_to": null,
+   "id": "skin-hydration",
+   "claim": "Skin Hydration",
+   "type": "benefit",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We searched PubMed for biotin with skin hydration, dry skin and water loss and found no controlled trial of plain biotin that compared skin moisture between groups. Not counted: Patel 2025 (a plant extract with 0.5% biotin), Aksac 2021 (acne patients on isotretinoin, not stated to be put into groups at random, before-to-after results only) and a collagen drink that also contains biotin.",
+   "counted_trials": [],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "We found no controlled trial of plain biotin for skin moisture. The closest are a plant extract with a little biotin in it and a study of people on acne medicine.",
+   "effect_number": "No countable trial. Plant extract with 0.5% biotin: moisture reading up 25.66% at 90 days, while placebo fell. Isotretinoin patients: moisture fell without biotin (P = 0.001) and did not clearly fall with 10 mg a day (P = 0.43).",
+   "real_life": "Nobody has shown that a biotin pill makes normal skin less dry.",
+   "groups": [
+    {
+     "group": "People on isotretinoin (Accutane)",
+     "finding": "Skin got drier over 4 months in 30 people on the medicine alone, but not clearly in 30 who added 10,000 mcg of biotin a day. Interesting, not proof."
+    },
+    {
+     "group": "Plant extract with a little biotin",
+     "finding": "Skin moisture rose about 26% in 90 days and fell on placebo. The capsule was almost all other plant material, and an author works for the maker."
+    }
+   ],
+   "dose": null,
+   "duration": null,
+   "plain_english": "\"Hair, skin and nails\" is on every bottle, but we didn't find a proper trial of plain biotin for dry skin. A real shortage can cause a scaly rash, but that's rare. If you eat normally, don't expect softer skin.",
+   "sources": [
+    {
+     "pmid": "33682085",
+     "doi": "10.1111/ijd.15485",
+     "title": "Evaluation of biophysical skin parameters and hair changes in patients with acne vulgaris treated with isotretinoin, and the effect of biotin use on these parameters.",
+     "first_author": "Aksac SE",
+     "year": 2021,
+     "journal": "International journal of dermatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Skin hydration decreased significantly in group A (P = 0.001), but there was no significant decrease in group B (P = 0.43).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40896024",
+     "doi": "10.7759/cureus.89118",
+     "title": "The Role of Sesbania grandiflora-Derived Biotin and Bambusa arundinacea-Derived Silica Extracts in Promoting Hair, Skin, and Nail Health: A Randomized, Double-Blind, Placebo-Controlled Clinical Study.",
+     "first_author": "Patel MN",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "skin hydration clinically and significantly increased by 46.72 ± 4.54 or 24.55% (p < 0.001) at day 30",
+     "funding_or_coi": "One author works at Orgenetics, the company that makes the extract."
+    },
+    {
+     "pmid": "34977958",
+     "doi": "10.1007/s00394-021-02756-0",
+     "title": "Revised D-A-CH reference values for the intake of biotin.",
+     "first_author": "Jungert A",
+     "year": 2022,
+     "journal": "European journal of nutrition",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "dermatological symptoms such as seborrheic dermatitis and alopecia",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The plant extract trial and the isotretinoin study both leaned positive, but neither is a clean test of biotin.",
+   "counter_sources": [
+    {
+     "pmid": "33682085",
+     "doi": "10.1111/ijd.15485",
+     "title": "Evaluation of biophysical skin parameters and hair changes in patients with acne vulgaris treated with isotretinoin, and the effect of biotin use on these parameters.",
+     "first_author": "Aksac SE",
+     "year": 2021,
+     "journal": "International journal of dermatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Biotin (10 mg/day) given in addition to isotretinoin treatment decreased telogen and increased anagen hair rates and helped to maintain skin hydration.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "grade_override": null,
+   "safety_label": null,
+   "applies_to": null,
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_min": true,
+   "studies_basis": "Hand count of placebo trials of biotin alone, from the 2022 review by Zhang plus the two abstracts. The review pooled 5 trials, but 2 of them mixed biotin with chromium. A third biotin-only trial (Japan 1993, 28 people, 9 mg a day) is left out because the review never gives its own result against placebo; its introduction only says fasting sugar fell about 45% in a month in a group of 43. So 2 is the least there are.",
+   "counted_trials": [
+    {
+     "pmid": "14749229",
+     "who": "Báez-Saldaña 2004 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "16677798",
+     "who": "Revilla-Monsalve 2006",
+     "result": "none"
+    }
+   ],
+   "participants": 48,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "The two trials we could confirm found no change in blood sugar. A review that pooled five trials called it a win, but its own range includes no effect at all, and two of those trials also used chromium.",
+   "effect_number": "Fasting glucose, 5 pooled trials in type 2 diabetes (2 with chromium added): -1.21 mmol/L (95% CI -2.73 to 0.31), about -22 mg/dL (-49 to +6).",
+   "real_life": "In two 4-week trials, 1,500 mcg and 15,000 mcg a day both left blood sugar about where it was.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "No clear change in two small trials lasting 28 days."
+    },
+    {
+     "group": "People without diabetes",
+     "finding": "No change in either trial. In one, these 15 people had high blood fats."
+    },
+    {
+     "group": "Biotin plus chromium",
+     "finding": "A different product, so those trials are not counted here."
+    }
+   ],
+   "dose": "1,500 to 15,000 mcg a day",
+   "duration": "4 weeks",
+   "plain_english": "If your blood sugar is normal, don't expect biotin to change it. It doesn't replace diabetes medicine either. An older Japanese study saw a big drop, but the two small placebo trials we could check found nothing, so we'd want better trials before believing it.",
+   "sources": [
+    {
+     "pmid": "36386951",
+     "doi": "10.3389/fnut.2022.1046800",
+     "title": "Influence of biotin intervention on glycemic control and lipid profile in patients with type 2 diabetes mellitus: A systematic review and meta-analysis.",
+     "first_author": "Zhang Y",
+     "year": 2022,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "decreased the level of fasting blood glucose (FBG) (MD: -1.21 mmol/L, 95% CI: -2.73 to 0.31)",
+     "funding_or_coi": "University funding, no conflicts declared."
+    },
+    {
+     "pmid": "16677798",
+     "doi": "10.1016/j.biopha.2006.03.005",
+     "title": "Biotin supplementation reduces plasma triacylglycerol and VLDL in type 2 diabetic patients and in nondiabetic subjects with hypertriglyceridemia.",
+     "first_author": "Revilla-Monsalve C",
+     "year": 2006,
+     "journal": "Biomedicine & pharmacotherapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Biotin treatment had no significant effects on cholesterol, glucose and insulin in either the diabetic or nondiabetic subjects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14749229",
+     "doi": "10.1093/ajcn/79.2.238",
+     "title": "Effects of biotin on pyruvate carboxylase, acetyl-CoA carboxylase, propionyl-CoA carboxylase, and markers for glucose and lipid homeostasis in type 2 diabetic patients and nondiabetic subjects.",
+     "first_author": "Báez-Saldaña A",
+     "year": 2004,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant change in glucose, insulin, triacylglycerol, cholesterol, or lactate concentration was observed with the treatment in either the diabetic or the nondiabetic subjects.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2022 review concludes biotin may lower fasting sugar. Its average drop, about 22 mg/dL, would matter if it were real, but the range runs from a big drop to a small rise.",
+   "counter_sources": [
+    {
+     "pmid": "36386951",
+     "doi": "10.3389/fnut.2022.1046800",
+     "title": "Influence of biotin intervention on glycemic control and lipid profile in patients with type 2 diabetes mellitus: A systematic review and meta-analysis.",
+     "first_author": "Zhang Y",
+     "year": 2022,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Biotin supplementation may decrease FBG, TC and TG levels.",
+     "funding_or_coi": "University funding, no conflicts declared."
+    }
+   ]
+  },
+  {
+   "grade_override": null,
+   "safety_label": "Can skew heart, thyroid tests",
+   "applies_to": null,
+   "id": "blood-test-errors",
+   "claim": "Blood Test Errors",
+   "type": "safety",
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 3,
+   "studies_basis": "Three placebo trials in people with multiple sclerosis, pooled by Espiritu 2021, all at 300 mg (300,000 mcg) a day or more, about 30 times a strong hair pill. The abstract does not say how many of the three reported lab errors. At supplement doses the evidence is two small studies without a placebo group (6 and 10 healthy adults), lab tests, and case reports: we read 4, and the FDA had logged 92 suspected cases by 2019.",
+   "participants": 889,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "Caution",
+   "grade_reason": "Doses sold for hair skewed real blood tests in small studies of healthy adults, and high doses did it in placebo trials. The FDA had logged 92 suspected cases by 2019, and it linked one death to a missed heart attack signal. We read 4 case reports.",
+   "effect_number": "300 mg a day or more: lab errors in 31 of 662 people (4.7%) on biotin and none on placebo. 10 mg a day for 7 days in 6 adults: 9 of 23 tests that use biotin were off, against 0 of 14 that do not. Modeled chance of a missed heart attack with one troponin test: 0.026%.",
+   "real_life": "A 64-year-old man on 10,000 mcg a day was treated for an overactive thyroid he didn't have. Five days after he stopped biotin, his results were normal.",
+   "groups": [
+    {
+     "group": "Heart attack test (troponin)",
+     "finding": "Can read falsely low, which could hide a heart attack. In one study, blood from people on 10,000 mcg a day threw off one widely used version of the test. Newer versions resist biotin far better: one handles about 100 times more. The overall odds of a missed heart attack look tiny, about 1 in 4,000 in a study with authors from the test maker."
+    },
+    {
+     "group": "Thyroid tests",
+     "finding": "After a week on 5,000 or 10,000 mcg a day, TSH read falsely low and thyroid hormones falsely high on some machines. That pattern looks just like an overactive thyroid. One of the three machines tested was not affected."
+    },
+    {
+     "group": "Other hormones",
+     "finding": "Testosterone and cortisol can read falsely high, and parathyroid hormone falsely low. One woman was scheduled for surgery over a tumor she did not have."
+    },
+    {
+     "group": "Pregnancy tests",
+     "finding": "Six of 7 urine tests worked fine with 10,000 mcg a day. The other could come out unreadable, with no control line."
+    },
+    {
+     "group": "Hepatitis and HIV tests",
+     "finding": "After a single 100,000 mcg dose, 4 in 10 people wrongly looked unprotected against hepatitis B. HIV and hepatitis C tests also failed in lab samples at that level."
+    },
+    {
+     "group": "What the FDA has said",
+     "finding": "It warned in 2017 that biotin can cause wrong results and wrong diagnoses, and reported the death of someone on high-dose biotin whose troponin test read falsely low."
+    }
+   ],
+   "dose": "From about 5,000 mcg a day",
+   "duration": "Errors faded within about 8 hours to 2 days in healthy adults",
+   "plain_english": "This is the part that matters most. Many lab tests use biotin as part of their chemistry, so a lot of it in your blood can make results come out wrong without anyone noticing. Heart attack and thyroid tests are the big worries. Stop biotin about 3 days before blood work, and in an emergency tell the staff you take it.",
+   "sources": [
+    {
+     "pmid": "34332461",
+     "doi": "10.1016/j.msard.2021.103159",
+     "title": "High-dose biotin for multiple sclerosis: A systematic review and meta-analyses of randomized controlled trials.",
+     "first_author": "Espiritu AI",
+     "year": 2021,
+     "journal": "Multiple sclerosis and related disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "31 patients (4.7%) were found to have laboratory test interference compared to zero event in the pooled placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33222767",
+     "doi": "10.1016/S1474-4422(20)30347-1",
+     "title": "Safety and efficacy of MD1003 (high-dose biotin) in patients with progressive multiple sclerosis (SPI2): a randomised, double-blind, placebo-controlled, phase 3 trial.",
+     "first_author": "Cree BAC",
+     "year": 2020,
+     "journal": "The Lancet. Neurology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Despite use of mitigation strategies, MD1003 led to inaccurate laboratory results for tests using biotinylated antibodies.",
+     "funding_or_coi": "Funded by MedDay Pharmaceuticals, which made the high-dose biotin."
+    },
+    {
+     "pmid": "28973622",
+     "doi": "10.1001/jama.2017.13705",
+     "title": "Association of Biotin Ingestion With Performance of Hormone and Nonhormone Assays in Healthy Adults.",
+     "first_author": "Li D",
+     "year": 2017,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "biotin ingestion-associated interference was found in 9 of the 23 (39%) biotinylated assays compared with none of the 14 nonbiotinylated assays (P = .007).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32118725",
+     "doi": "10.1097/MD.0000000000019232",
+     "title": "Assessment of biotin interference in thyroid function tests",
+     "first_author": "Zhang Y",
+     "year": 2020,
+     "journal": "Medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "10 mg/d biotin interfered with Roche cobas e602 or Beckman UniCel DxI 800 for 1 day or 2 days.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30715102",
+     "doi": "10.1093/ajcp/aqy172",
+     "title": "Susceptibility of Cardiac Troponin Assays to Biotin Interference.",
+     "first_author": "Frame IJ",
+     "year": 2019,
+     "journal": "American journal of clinical pathology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Biotin interference is possible at plasma concentrations achievable by ingestion of over-the-counter supplements that may lead to delayed or missed diagnosis of myocardial injury with the Gen5 cTnT assay.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32419559",
+     "doi": "10.1080/09546634.2020.1770178",
+     "title": "A survey-based study of physician practices regarding biotin supplementation.",
+     "first_author": "Waqas B",
+     "year": 2022,
+     "journal": "The Journal of dermatological treatment",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "A 2017 FDA safety alert warned that biotin can interfere with laboratory testing resulting in incorrect diagnoses and even death.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31473202",
+     "doi": "10.1016/j.clinbiochem.2019.08.012",
+     "title": "Best practices in mitigating the risk of biotin interference with laboratory testing.",
+     "first_author": "Bowen R",
+     "year": 2019,
+     "journal": "Clinical biochemistry",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Since 2016, 92 cases of suspected biotin interference have been reported to the US Food and Drug Administration.",
+     "funding_or_coi": "One author works at Roche Diagnostics, which makes affected tests."
+    },
+    {
+     "pmid": "37370185",
+     "doi": "10.1186/s13256-023-04002-z",
+     "title": "Biotin induced biochemical hyperthyroidism: a case report and review of the literature.",
+     "first_author": "James A",
+     "year": 2023,
+     "journal": "Journal of medical case reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Biotin was discontinued, and five days later his lab results returned to normal values.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29942920",
+     "doi": "10.1210/js.2018-00069",
+     "title": "Suspected Testosterone-Producing Tumor in a Patient Taking Biotin Supplements.",
+     "first_author": "Stieglitz HM",
+     "year": 2018,
+     "journal": "Journal of the Endocrine Society",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Ultimately, after a comprehensive workup including a scheduled surgical procedure, abnormal laboratories were determined due to biotin interference.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31641565",
+     "doi": "10.7759/cureus.5470",
+     "title": "Clinically Significant Lab Errors due to Vitamin B7 (Biotin) Supplementation: A Case Report Following a Recent FDA Warning.",
+     "first_author": "Rosner I",
+     "year": 2019,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Review of the patient's medications revealed daily supplementation with 5 mg of vitamin B7 (biotin).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27362288",
+     "doi": "10.1210/jc.2016-1971",
+     "title": "Factitious Graves' Disease Due to Biotin Immunoassay Interference-A Case and Review of the Literature.",
+     "first_author": "Elston MS",
+     "year": 2016,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Interference is not limited to thyroid tests and has the potential to affect a wide range of analytes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29395091",
+     "doi": "10.1016/j.clinbiochem.2018.01.018",
+     "title": "Assessment of biotin interference with qualitative point-of-care hCG test devices.",
+     "first_author": "Williams GR",
+     "year": 2018,
+     "journal": "Clinical biochemistry",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Six of the seven devices showed no evidence of biotin interference as each device's control line remained clearly detectable at all biotin concentrations tested.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31978405",
+     "doi": "10.1016/j.cca.2020.01.012",
+     "title": "Biotin interferences: Have we neglected the impact on serological markers?",
+     "first_author": "Bayart JL",
+     "year": 2020,
+     "journal": "Clinica chimica acta",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Biotin intake resulted in a false-negative anti-HBs immunological status (<10 mIU/mL) in 40.0% of cases.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The problem is shrinking. Most of 9 troponin tests were not affected at supplement doses, and only 1 of 797 emergency patients had enough biotin in their blood to matter for one test. An earlier Mayo Clinic count, using a stricter cutoff, was 7.4%.",
+   "counter_sources": [
+    {
+     "pmid": "33761581",
+     "doi": "10.1515/cclm-2021-0124",
+     "title": "Independent and combined effects of biotin and hemolysis on high-sensitivity cardiac troponin assays.",
+     "first_author": "Harley K",
+     "year": 2021,
+     "journal": "Clinical chemistry and laboratory medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "a new version showed reduced biotin interference by approximately 100-fold compared to its predecessor",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32804676",
+     "doi": "10.1515/cclm-2019-0962",
+     "title": "Clinical risk assessment of biotin interference with a high-sensitivity cardiac troponin T assay.",
+     "first_author": "Mumma B",
+     "year": 2020,
+     "journal": "Clinical chemistry and laboratory medicine",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Using conservative assumptions, the likelihood of false-negative AMI prediction due to biotin interference was 0.026%",
+     "funding_or_coi": "Some authors work at Roche Diagnostics, which makes the test."
+    },
+    {
+     "pmid": "30036510",
+     "doi": "10.1016/j.clinbiochem.2018.07.004",
+     "title": "Prevalence of biotin supplement usage in outpatients and plasma biotin concentrations in patients presenting to the emergency department.",
+     "first_author": "Katzman BM",
+     "year": 2018,
+     "journal": "Clinical biochemistry",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "7.4% (95% CI, 6.2-8.9%) had concentrations at or above the lowest known threshold (10 ng/mL) for biotin interference in Roche Diagnostics immunoassay tests.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "You probably don't need any. Adults need about 30 mcg a day and food usually covers it: two eggs have roughly 25 mcg. Hair gummies we saw listed 2,500 to 6,000 mcg, about 80 to 200 times what you need. No dose has been shown to grow hair. If you want to try it for brittle nails, the best-known study used 2,500 mcg a day for about 5 to 6 months, with no placebo group.",
+  "timing": "Time of day doesn't matter as far as we know. Blood tests do. Stop about 3 days before one, or ask the lab, since some tests aren't affected. In healthy adults the errors were gone about a day after 5,000 mcg a day, and by about 2 days after 10,000 mcg. One woman's thyroid test stayed off for 2 weeks. Don't delay emergency care to clear it. Just tell the staff.",
+  "with_food": "Either way is fine. The biotin in pills is almost completely absorbed. The exception is raw egg white, which grabs biotin and blocks it. Cooking the egg fixes that.",
+  "sources": [
+   {
+    "pmid": "32118725",
+    "doi": "10.1097/MD.0000000000019232",
+    "title": "Assessment of biotin interference in thyroid function tests",
+    "first_author": "Zhang Y",
+    "year": 2020,
+    "journal": "Medicine",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "The recommended daily intake of biotin is 30 μg/d and biotin deficiency is rare as the majority of diets contain enough biotin for this to be reached.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34977958",
+    "doi": "10.1007/s00394-021-02756-0",
+    "title": "Revised D-A-CH reference values for the intake of biotin.",
+    "first_author": "Jungert A",
+    "year": 2022,
+    "journal": "European journal of nutrition",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "Free biotin is almost completely absorbed",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29942920",
+    "doi": "10.1210/js.2018-00069",
+    "title": "Suspected Testosterone-Producing Tumor in a Patient Taking Biotin Supplements.",
+    "first_author": "Stieglitz HM",
+    "year": 2018,
+    "journal": "Journal of the Endocrine Society",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Many over-the-counter products, particularly those marketed for hair, skin, and nail growth, contain biotin 100-fold of recommended daily intake.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42933321",
+    "doi": "10.1016/j.msard.2026.107974",
+    "title": "The implications of biotin supplementation on multiple sclerosis, hair loss conditions, and thyroid disorders.",
+    "first_author": "Bhimireddy N",
+    "year": 2026,
+    "journal": "Multiple sclerosis and related disorders",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "24-72 hours is often sufficient for over-the-counter doses, whereas longer intervals may be needed for high-dose therapy.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2648686",
+    "doi": null,
+    "title": "[Treatment of brittle fingernails with biotin].",
+    "first_author": "Floersheim GL",
+    "year": 1989,
+    "journal": "Zeitschrift fur Hautkrankheiten",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Out of the 45 cases which finally could be evaluated, 41 (91%) showed definite improvement with firmer and harder finger nails after an average treatment of 5.5 +/- 2.3 months.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Plain biotin pills",
+   "what_we_know": "The only form that tells you anything about biotin itself, and the evidence is weak. Pills sold for hair can hold 5,000 or 10,000 mcg, the same amounts that threw off blood tests in studies. A bigger number on the label isn't a better product.",
+   "sources": [
+    {
+     "pmid": "28973622",
+     "doi": "10.1001/jama.2017.13705",
+     "title": "Association of Biotin Ingestion With Performance of Hormone and Nonhormone Assays in Healthy Adults.",
+     "first_author": "Li D",
+     "year": 2017,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "biotin ingestion-associated interference was found in 9 of the 23 (39%) biotinylated assays compared with none of the 14 nonbiotinylated assays (P = .007).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32360756",
+     "doi": "10.1016/j.jaad.2020.04.123",
+     "title": "Dietary supplements in dermatology: A review of the evidence for zinc, biotin, vitamin D, nicotinamide, and Polypodium.",
+     "first_author": "Thompson KG",
+     "year": 2021,
+     "journal": "Journal of the American Academy of Dermatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Current evidence is insufficient to recommend the use of biotin or zinc supplements in dermatology.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Hair gummies",
+   "what_we_know": "Usually 2,500 to 6,000 mcg, often with other vitamins. One placebo trial in 65 women found a gummy with B vitamins, zinc and plant extracts raised hair density by about 10% in 6 months. Hair strength was no better than placebo. The lead author works for the company, and there's no way to tell which ingredient did it.",
+   "sources": [
+    {
+     "pmid": "39758217",
+     "doi": null,
+     "title": "A Randomized, Placebo-controlled Clinical Study Evaluating a Dietary Supplement for Hair Growth.",
+     "first_author": "Martin-Biggers J",
+     "year": 2024,
+     "journal": "The Journal of clinical and aesthetic dermatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects who consumed the test product showed increased hair density between baseline and 6 months (10.1% increase, p<0.001) as well as compared to placebo (2% decrease) (p<0.001).",
+     "funding_or_coi": "The lead author works at HUM Nutrition, a supplement company."
+    }
+   ]
+  },
+  {
+   "form": "Hair, skin and nail blends",
+   "what_we_know": "Some mixes have beaten placebo. In one trial of 80 people with thinning hair, a daily capsule of saw palmetto, pumpkin seed, an amino acid and vitamins made hair a little denser in 6 months. The company behind it took part, and it says nothing about biotin on its own. Check the biotin amount on the label, because these can skew blood tests too.",
+   "sources": [
+    {
+     "pmid": "39911983",
+     "doi": "10.1159/000540081",
+     "title": "Oral Supplementation with L-Cystine, Serenoa repens, Cucurbita pepo, and Pygeum africanum in Chronic Telogen Effluvium and Androgenetic Alopecia: A Double-Blind, Placebo-Controlled, Randomized Clinical Study.",
+     "first_author": "Piquero-Casals J",
+     "year": 2025,
+     "journal": "Skin appendage disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Hair density increased by 9.9 hairs/cm^2^ after 3 months and 12.3 hairs/cm^2^ after 6 months in the oral supplement group and it is statistically significant when compared to placebo.",
+     "funding_or_coi": "Several authors work at ISDIN, a skin care company."
+    }
+   ]
+  },
+  {
+   "form": "Plant-based biotin (Sesbania extract)",
+   "what_we_know": "Sold as natural biotin, but in the extract used in a 2025 trial only 0.5% was biotin. That trial reported big gains for hair, nails and skin, almost too big to believe: hair 48% denser in 90 days. One of the authors works for the maker, so wait for independent trials.",
+   "sources": [
+    {
+     "pmid": "40896024",
+     "doi": "10.7759/cureus.89118",
+     "title": "The Role of Sesbania grandiflora-Derived Biotin and Bambusa arundinacea-Derived Silica Extracts in Promoting Hair, Skin, and Nail Health: A Randomized, Double-Blind, Placebo-Controlled Clinical Study.",
+     "first_author": "Patel MN",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Hair growth rate increased by 0.55 mm/day (p < 0.0001) in biotin",
+     "funding_or_coi": "One author works at Orgenetics, the company that makes the extract."
+    }
+   ]
+  },
+  {
+   "form": "Multivitamins",
+   "what_we_know": "A regular multivitamin has a low to moderate dose, far less than a hair pill. That's plenty if you want a safety net. Check the label if yours is also sold for hair, since those can have thousands of mcg.",
+   "sources": [
+    {
+     "pmid": "27362288",
+     "doi": "10.1210/jc.2016-1971",
+     "title": "Factitious Graves' Disease Due to Biotin Immunoassay Interference-A Case and Review of the Literature.",
+     "first_author": "Elston MS",
+     "year": 2016,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Low-moderate dose biotin is a common component of multivitamin preparations",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "There's no official upper limit, because there isn't enough research to set one. That's not the same as proven safe at any dose. Up to 20,000 mcg a day hasn't been tied to side effects in people, but blood tests can go wrong from about 5,000 mcg a day.",
+  "side_effects": "Biotin itself is easy on the body. Even at 300,000 mcg a day for over a year, people with multiple sclerosis had about as many side effects as those on placebo (84% against 85%). One 76-year-old woman had a life-threatening fluid buildup around her heart and lungs after two months on biotin and vitamin B5. She recovered after stopping. We found only that one report.",
+  "interactions": "The big one is lab tests, not pills. Tell whoever orders your blood work, above all for thyroid, heart, hormone or pregnancy tests. Long-term seizure medicines (carbamazepine, phenytoin, phenobarbital, primidone) go along with lower biotin levels. If you take one, ask your doctor before adding a supplement.",
+  "talk_to_clinician_first": "Anyone with thyroid disease or heart problems, or being tracked with regular blood tests. The people most likely to be truly low are those with a rare inherited disorder (biotinidase deficiency), long-term seizure medicine, heavy drinking, bowel disease, tube feeding into a vein without added biotin, or a habit of eating raw egg whites. Don't stop biotin a doctor prescribed without asking. If you're pregnant, mild shortfalls seem common, but skip megadoses: very high doses caused birth defects in one animal species.",
+  "sources": [
+   {
+    "pmid": "34977958",
+    "doi": "10.1007/s00394-021-02756-0",
+    "title": "Revised D-A-CH reference values for the intake of biotin.",
+    "first_author": "Jungert A",
+    "year": 2022,
+    "journal": "European journal of nutrition",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "data regarding adverse health effects of very high biotin intake are insufficient to derive a tolerable upper intake level",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33222767",
+    "doi": "10.1016/S1474-4422(20)30347-1",
+    "title": "Safety and efficacy of MD1003 (high-dose biotin) in patients with progressive multiple sclerosis (SPI2): a randomised, double-blind, placebo-controlled, phase 3 trial.",
+    "first_author": "Cree BAC",
+    "year": 2020,
+    "journal": "The Lancet. Neurology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Treatment-emergent adverse events occurred in 277 (84%) of 331 participants in the MD1003 group and in 264 (85%) of 311 in the placebo group.",
+    "funding_or_coi": "Funded by MedDay Pharmaceuticals, which made the high-dose biotin."
+   },
+   {
+    "pmid": "11302404",
+    "doi": "10.1345/aph.10213",
+    "title": "Life-threatening eosinophilic pleuropericardial effusion related to vitamins B5 and H.",
+    "first_author": "Debourdeau PM",
+    "year": 2001,
+    "journal": "The Annals of pharmacotherapy",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "After withdrawal of the vitamins, the patient recovered and the eosinophilia disappeared.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "3925859",
+    "doi": "10.1111/j.1749-6632.1985.tb18447.x",
+    "title": "Biotin status of epileptics.",
+    "first_author": "Krause KH",
+    "year": 1985,
+    "journal": "Annals of the New York Academy of Sciences",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "plasma biotin levels in 404 epileptics under long-term treatment with anticonvulsants were markedly lower than in 112 controls (p less than 0.0005).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28701385",
+    "doi": "10.3945/jn.116.238956",
+    "title": "Biotin: From Nutrition to Therapeutics.",
+    "first_author": "Mock DM",
+    "year": 2017,
+    "journal": "The Journal of nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "some evidence suggests that marginal biotin deficiency occurs spontaneously in a substantial proportion of women during normal human pregnancy",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26699811",
+    "doi": "10.1517/17425255.2016.1136288",
+    "title": "Pharmacokinetics and pharmacodynamics of MD1003 (high-dose biotin) in the treatment of progressive multiple sclerosis.",
+    "first_author": "Peyro Saint Paul L",
+    "year": 2016,
+    "journal": "Expert opinion on drug metabolism & toxicology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "a few important safety concerns were identified: 1) teratogenicity in one species and 2) interference with some biotin-based laboratory immunoassays.",
+    "funding_or_coi": "One author worked at MedDay, which made the high-dose biotin."
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Biotin makes your hair grow faster",
+   "reality": "Not that anyone has shown. In 10 healthy men, two weeks of 5,000 mcg a day changed nothing. In 180 men getting scalp injections for hair loss, adding biotin for 6 months made no difference. A 1966 placebo trial in women with thinning hair found nothing either.",
+   "sources": [
+    {
+     "pmid": "38688776",
+     "doi": "10.1016/j.abd.2023.07.008",
+     "title": "Efficacy of 5% topical minoxidil versus 5 mg oral biotin versus topical minoxidil and oral biotin on hair growth in men: randomized, crossover, clinical trial",
+     "first_author": "de Oliveira Valentim F",
+     "year": 2024,
+     "journal": "Anais Brasileiros de Dermatologia",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the isolated use of both substances did not present a positive result in increasing growth velocity",
+     "funding_or_coi": "No funding and no conflicts declared."
+    },
+    {
+     "pmid": null,
+     "doi": "10.66344/jpad.v35i3.2930",
+     "title": "Is the Addition of Oral Biotin to PRP More Beneficial for Treating Male Pattern Hair Loss Compared to PRP Alone? A Randomized Control Trial",
+     "first_author": "Khoso H",
+     "year": 2025,
+     "journal": "Journal of Pakistan Association of Dermatologists",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the combination of Biotin supplements with PRP gives no additional benefits in AGA patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39148962",
+     "doi": null,
+     "title": "Biotin for Hair Loss: Teasing Out the Evidence.",
+     "first_author": "Yelich A",
+     "year": 2024,
+     "journal": "The Journal of clinical and aesthetic dermatology",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The first study was the highest quality, with a double-blind and placebo-controlled study design, but their results found no difference between the biotin and placebo groups for hair growth.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Losing hair means you need biotin",
+   "reality": "Usually not. In two studies, people with heavy shedding (150 in total) had about the same biotin levels as people without it (110). A Swiss hair clinic did call 38% of its female patients low, but it had no healthy group to compare with, and blood levels can swing a lot from day to day. Iron, thyroid, hormones and stress are worth checking first.",
+   "sources": [
+    {
+     "pmid": "39107936",
+     "doi": "10.1111/jocd.16512",
+     "title": "A comprehensive investigation of biochemical status in patients with telogen effluvium: Analysis of Hb, ferritin, vitamin B12, vitamin D, thyroid function tests, zinc, copper, biotin, and selenium levels.",
+     "first_author": "Durusu Turkoglu IN",
+     "year": 2024,
+     "journal": "Journal of cosmetic dermatology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "There was no difference in Hb, ferritin, vitamin B12, thyroid function tests, vitamin D, Cu levels, serum and urine biotin levels between the two groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32308796",
+     "doi": null,
+     "title": "Biotin Deficiency in Telogen Effluvium: Fact or Fiction?",
+     "first_author": "Abdel Rahman SH",
+     "year": 2020,
+     "journal": "The Journal of clinical and aesthetic dermatology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference in serum biotin levels between cases and controls or between those with acute or chronic telogen effluvium.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27601860",
+     "doi": "10.4103/0974-7753.188040",
+     "title": "Serum Biotin Levels in Women Complaining of Hair Loss",
+     "first_author": "Trüeb RM",
+     "year": 2016,
+     "journal": "International Journal of Trichology",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Biotin deficiency was found in 38% of women complaining of hair loss.",
+     "funding_or_coi": "Supported by Merz Pharma, a drug company."
+    }
+   ]
+  },
+  {
+   "claim": "Studies prove it strengthens nails",
+   "reality": "The famous ones, from 1989 to 1993, had no placebo group. In the biggest, 41 of 45 people had firmer nails, but 26 others who started were never counted. The 1990 study did have \"controls\", but they were people with normal nails, there for comparison under the microscope.",
+   "sources": [
+    {
+     "pmid": "2648686",
+     "doi": null,
+     "title": "[Treatment of brittle fingernails with biotin].",
+     "first_author": "Floersheim GL",
+     "year": 1989,
+     "journal": "Zeitschrift fur Hautkrankheiten",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Out of the 45 cases which finally could be evaluated, 41 (91%) showed definite improvement with firmer and harder finger nails after an average treatment of 5.5 +/- 2.3 months.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2273113",
+     "doi": "10.1016/0190-9622(90)70345-i",
+     "title": "Treatment of brittle fingernails and onychoschizia with biotin: scanning electron microscopy.",
+     "first_author": "Colombo VE",
+     "year": 1990,
+     "journal": "Journal of the American Academy of Dermatology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The thickness of the nails in group B increased significantly by 25%. In group C, the increase was 7%.",
+     "funding_or_coi": "Authors worked at Hoffmann-La Roche, a drug company."
+    },
+    {
+     "pmid": "8477615",
+     "doi": null,
+     "title": "Brittle nails: response to daily biotin supplementation.",
+     "first_author": "Hochman LG",
+     "year": 1993,
+     "journal": "Cutis",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Twenty-two of thirty-five (63 percent) showed clinical improvement and thirteen (37 percent) reported no change in their condition.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's just a vitamin, so extra can't hurt",
+   "reality": "Your body clears the extra, but while it's in your blood it can fool lab tests. People have been treated for thyroid disease they didn't have. The FDA also reported a death after biotin made a heart attack test read falsely low.",
+   "sources": [
+    {
+     "pmid": "37370185",
+     "doi": "10.1186/s13256-023-04002-z",
+     "title": "Biotin induced biochemical hyperthyroidism: a case report and review of the literature.",
+     "first_author": "James A",
+     "year": 2023,
+     "journal": "Journal of medical case reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Biotin was discontinued, and five days later his lab results returned to normal values.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32118725",
+     "doi": "10.1097/MD.0000000000019232",
+     "title": "Assessment of biotin interference in thyroid function tests",
+     "first_author": "Zhang Y",
+     "year": 2020,
+     "journal": "Medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "even reported the death of 1 patient who took supraphysiologic dose of biotin that presents a falsely low troponin test result",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Eating eggs blocks biotin",
+   "reality": "Only raw egg white does. It has a protein that grabs biotin, and heat breaks that protein. Cooked eggs are one of the better food sources, along with liver, nuts and sunflower seeds. If you drink raw whites for protein, cook them.",
+   "sources": [
+    {
+     "pmid": "34977958",
+     "doi": "10.1007/s00394-021-02756-0",
+     "title": "Revised D-A-CH reference values for the intake of biotin.",
+     "first_author": "Jungert A",
+     "year": 2022,
+     "journal": "European journal of nutrition",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "Heat exposure denatures avidin in egg white, preventing the complex formation and thus allowing biotin absorption",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Skipping it the morning of a blood test is enough",
+   "reality": "Not if you take a lot. After a week on 10,000 mcg a day, some thyroid results were still off 26 hours after the last dose. They were back to normal by 50 hours. About 3 days gives you a margin.",
+   "sources": [
+    {
+     "pmid": "32118725",
+     "doi": "10.1097/MD.0000000000019232",
+     "title": "Assessment of biotin interference in thyroid function tests",
+     "first_author": "Zhang Y",
+     "year": 2020,
+     "journal": "Medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Fifty hours after ceasing 5 or 10 mg biotin, all thyroid function tests were not significantly different from the baseline.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42933321",
+     "doi": "10.1016/j.msard.2026.107974",
+     "title": "The implications of biotin supplementation on multiple sclerosis, hair loss conditions, and thyroid disorders.",
+     "first_author": "Bhimireddy N",
+     "year": 2026,
+     "journal": "Multiple sclerosis and related disorders",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "24-72 hours is often sufficient for over-the-counter doses, whereas longer intervals may be needed for high-dose therapy.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "Scite check pending: its limit was used up. All cited DOIs and PMIDs matched in OpenAlex and none were flagged as retracted.",
+  "FDA pages were blocked, so the FDA's words come from papers that describe the 2017 warning. Search results also show a November 2019 update that repeats it and lists the troponin tests whose makers had not fixed the problem. Open the FDA page and add it before publishing.",
+  "The NIH fact sheet was blocked. The 30 mcg figure is sourced from two papers instead.",
+  "Gummy doses (2,500 to 6,000 mcg) come from store listings seen in search results, not from opened labels.",
+  "Pawlowski 1966 was not opened. We know its result from the 2024 review; its dose, length and whether it was randomized are not confirmed.",
+  "Khoso 2025: only the abstract was read, because the journal site was blocked.",
+  "Whether the 2025 plant extract trial (Patel) should count as a biotin trial is a judgment call. Counting it would make Hair Growth 4 trials with 1 benefit, Nail Strength 2 and Skin Hydration 1. All three would still be a D.",
+  "The 1993 Japanese blood sugar trial (Maebashi) was not found in PubMed and its result against placebo is not confirmed.",
+  "Troponin tests keep changing. We do not know how many hospitals still use a version that biotin affects.",
+  "Triglycerides is not a row: one small trial found a clear drop at 15 mg a day, another at 1.5 mg a day found none, and few people buy biotin for that.",
+  "We did not find research on whether biotin causes acne, a common worry online. Our search returned five papers and none tested it."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "biotin hair growth / hair loss / alopecia with randomized, placebo, systematic review",
+   "results": "25 hits on the last run; three controlled trials of biotin itself across all searches, the rest blends, injections or reviews"
+  },
+  {
+   "tool": "PubMed",
+   "query": "biotin AND (brittle nails OR nail strength OR onychoschizia) AND (randomized OR placebo OR controlled)",
+   "results": "3 hits, 1 usable trial (Chiavetta 2019); older uncontrolled studies found by broader searches"
+  },
+  {
+   "tool": "PubMed",
+   "query": "biotin AND (skin hydration OR transepidermal water loss OR dry skin) AND (oral OR supplementation) AND trial",
+   "results": "2 hits: a collagen blend and the plant extract trial"
+  },
+  {
+   "tool": "PubMed",
+   "query": "biotin[Title] AND meta-analysis",
+   "results": "4 hits: Zhang 2022 (blood sugar) and Espiritu 2021 (multiple sclerosis) are relevant"
+  },
+  {
+   "tool": "PubMed",
+   "query": "biotin AND (triglycerides OR lipids OR glucose) AND supplementation AND randomized AND placebo NOT chromium",
+   "results": "4 hits, 1 trial of biotin alone"
+  },
+  {
+   "tool": "PubMed",
+   "query": "biotin interference: troponin, thyroid, hormones, hCG, hepatitis; FDA warning; guidance; washout",
+   "results": "Dozens of lab studies; two small dosing studies in healthy adults (Li 2017, Zhang 2020)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "biotin AND (Graves OR hyperthyroidism) AND (misdiagnosis OR spurious OR false OR mimicking), case reports",
+   "results": "24 hits; 4 case reports of lab errors read across searches"
+  },
+  {
+   "tool": "PubMed",
+   "query": "biotin AND (pleuropericardial effusion OR eosinophilic OR adverse reaction OR toxicity) AND vitamin, case reports",
+   "results": "8 hits, 1 case of direct harm (Debourdeau 2001)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "biotin AND (acne OR acneiform) AND (induced OR breakout OR worsening OR vitamin B7) AND supplements",
+   "results": "5 hits, none tested whether biotin causes acne"
+  },
+  {
+   "tool": "Consensus",
+   "query": "oral biotin and hair growth",
+   "results": "50 papers; added Khoso 2025 and the 2026 systematic review"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "FDA biotin safety communication; NIH biotin fact sheet; gummy biotin content",
+   "results": "Summaries only; fda.gov and ods.od.nih.gov could not be opened"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "all cited DOIs and PMIDs",
+   "results": "All matched, none retracted"
+  }
+ ]
+}

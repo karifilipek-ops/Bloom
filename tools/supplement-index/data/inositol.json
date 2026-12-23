@@ -1,0 +1,1946 @@
+{
+ "slug": "inositol",
+ "name": "Inositol",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Worth asking about if you have PCOS: it may help with periods and insulin, though the trials are small. For mood, sleep and weight, there's little to back it. If you're pregnant or trying, see your doctor before you take it.",
+ "rows": [
+  {
+   "id": "pcos-symptoms",
+   "claim": "PCOS Symptoms",
+   "type": "benefit",
+   "applies_to": "Women with PCOS",
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 6,
+   "studies_min": true,
+   "studies_basis": "Hand count of trials of myo-inositol or D-chiro-inositol against placebo, folic acid or diet alone that reported periods or ovulation. Trials against metformin and trials that only tracked fertility treatment are described in the groups, not counted. Left out: Gerli 2007 (retracted), Gerli 2003 (journal warning) and Benelli 2016 (no direct comparison with placebo in its summary). A floor, because some small trials don't report these results separately.",
+   "counted_trials": [
+    {
+     "pmid": "10219066",
+     "who": "44 women with PCOS and obesity, D-chiro-inositol 1,200 mg a day (Nestler 1999)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15251831",
+     "who": "20 lean women, D-chiro-inositol 600 mg a day (Iuorno 2002)",
+     "result": "none"
+    },
+    {
+     "pmid": "19499845",
+     "who": "42 women, myo-inositol 4 g a day (Costantino 2009)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "43 women on a diet, myo-inositol alone or as a blend (Le Donne 2019, from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30847561",
+     "who": "About 100 women who hadn't responded to a fertility drug, inositol plus folic acid or folic acid (Pourghasem 2019)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "106 teenagers, 40:1 blend with 1.1 g of myo-inositol a day (Khan 2022, from a review)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 355,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "Inositol beat the comparison group in four of six small trials of periods or ovulation. But the 2023 international PCOS guideline called its real-world benefits limited, and several older studies have been retracted or flagged by their journals.",
+   "effect_number": "Irregular periods: 24.0% with inositol vs 50.0% without (odds ratio 0.30, 95% CI 0.12 to 0.73; 2 trials, 149 people, low certainty). Clinical pregnancy during IVF: odds ratio 2.34 (1.07 to 5.11; 3 trials, 164 women, low certainty). Live birth during IVF: odds ratio 2.42 (0.75 to 7.83; 2 trials, 84 women, very low certainty).",
+   "real_life": "In two small 6-month trials, about 24 out of 100 people taking inositol still had irregular periods, against 50 out of 100 not taking it.",
+   "groups": [
+    {
+     "group": "Periods",
+     "finding": "Fewer irregular periods in two small trials, one of them in teenagers."
+    },
+    {
+     "group": "Ovulation",
+     "finding": "Split. D-chiro-inositol got more women ovulating in one 1999 trial (19 of 22, against 6 of 22 on placebo). A smaller follow-up wasn't clear, and a trial in women who hadn't responded to a fertility drug found no difference."
+    },
+    {
+     "group": "Getting pregnant",
+     "finding": "Not settled. Pregnancies may go up a bit during IVF, but a 2026 Cochrane review couldn't tell if more women end up with a baby. If you're trying, see your doctor instead of relying on inositol."
+    },
+    {
+     "group": "Against metformin",
+     "finding": "About the same for periods, ovulation and pregnancy in small trials. Metformin did better on extra body hair. Inositol caused far fewer stomach problems: about 7% of people against 53% in one review."
+    },
+    {
+     "group": "2023 international guideline",
+     "finding": "Inositol can be considered if you want to try it, but expect limited benefit. For fertility it's still called experimental. No type, dose or blend is recommended over another."
+    }
+   ],
+   "dose": "Up to 4 g of myo-inositol a day, usually split in two. The 40:1 blend had about 1.1 g",
+   "duration": "3 to 6 months",
+   "plain_english": "Inositol may help make periods more regular if you have PCOS. The trials are small, and experts still call the benefits limited. Whether it helps you have a baby isn't known. PCOS was renamed PMOS in 2026, so you may see both names.",
+   "sources": [
+    {
+     "pmid": "43091731",
+     "doi": "10.3390/ijms272210101",
+     "title": "Myo-Inositol Versus Inactive Control in Polyendocrine Metabolic Ovarian Syndrome: Systematic Review and Meta-Analysis.",
+     "first_author": "Garzon S",
+     "year": 2026,
+     "journal": "International journal of molecular sciences",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Both RCTs reported statistically significant effects in favor of MI.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37580037",
+     "doi": "10.1093/humrep/dead156",
+     "title": "Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome",
+     "first_author": "Teede HJ",
+     "year": 2023,
+     "journal": "Human reproduction (Oxford, England)",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "Inositol (in any form) could be considered in women with PCOS based on individual preferences and values, noting limited harm, potential for improvement in metabolic measures, yet with limited clinical benefits including in ovulation, hirsutism or weight.",
+     "funding_or_coi": "Funded by the Australian National Health and Medical Research Council, a government body."
+    },
+    {
+     "pmid": "43049177",
+     "doi": "10.1002/14651858.CD012378.pub3",
+     "title": "Inositol for infertile women with polycystic ovary syndrome.",
+     "first_author": "Vercoe MA",
+     "year": 2026,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "We are uncertain whether myo-inositol, compared with no treatment, has an effect on live birth (OR 2.42, 95% CI 0.75 to 7.83; 2 studies, 84 women; very low-certainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38163998",
+     "doi": "10.1210/clinem/dgad762",
+     "title": "Inositol for Polycystic Ovary Syndrome: A Systematic Review and Meta-analysis to Inform the 2023 Update of the International Evidence-based PCOS Guidelines",
+     "first_author": "Fitz V",
+     "year": 2024,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Metformin may improve waist-hip ratio and hirsutism compared to inositol, but there is likely no difference for reproductive outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36703143",
+     "doi": "10.1186/s12958-023-01055-z",
+     "title": "Inositol is an effective and safe treatment in polycystic ovary syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Greff D",
+     "year": 2023,
+     "journal": "Reproductive biology and endocrinology : RB&E",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the inositols showed non-inferiority compared to metformin in this outcome",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10219066",
+     "doi": "10.1056/NEJM199904293401703",
+     "title": "Ovulatory and metabolic effects of D-chiro-inositol in the polycystic ovary syndrome.",
+     "first_author": "Nestler JE",
+     "year": 1999,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Nineteen of the 22 women who received D-chiro-inositol ovulated, as compared with 6 of the 22 women in the placebo group (P<0.001).",
+     "funding_or_coi": "Some authors worked at Insmed, a drug company."
+    }
+   ],
+   "counter_evidence": "A 2019 trial in women who hadn't responded to a fertility drug found no clear difference in ovary function or pregnancy. One often-cited positive trial from 2007 was retracted in 2023.",
+   "counter_sources": [
+    {
+     "pmid": "30847561",
+     "doi": "10.1007/s00404-019-05064-5",
+     "title": "The effectiveness of inositol and metformin on infertile polycystic ovary syndrome women with resistant to letrozole.",
+     "first_author": "Pourghasem S",
+     "year": 2019,
+     "journal": "Archives of gynecology and obstetrics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The ovarian function was not significantly different in those groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37782148",
+     "doi": "10.26355/eurrev_202309_33752",
+     "title": "Retraction Note: Randomized, double blind placebo-controlled trial: effects of Myo-inositol on ovarian function and metabolic factors in women with PCOS.",
+     "first_author": "Gerli S",
+     "year": 2023,
+     "journal": "European review for medical and pharmacological sciences",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The corresponding author admitted that the 2007 paper had been written by an uncredited student, who adapted the 2003 paper and submitted it as novel work without the consent of the authors.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "insulin-sensitivity",
+   "claim": "Insulin Sensitivity",
+   "type": "benefit",
+   "applies_to": "Women with PCOS",
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 4,
+   "studies_min": true,
+   "studies_basis": "The insulin resistance score (HOMA-IR) pool in Garzon 2026, which only kept trials that passed a research honesty check. A floor: other reviews pool more trials but mix in retracted papers or pinitol, a different compound.",
+   "participants": 142,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "The most careful review found a clear drop in insulin resistance, but it rests on four small trials. An earlier review found no clear change, and studies in healthy people show little.",
+   "effect_number": "HOMA-IR (a blood-test score for insulin resistance): -0.97 (95% CI -1.54 to -0.41; 4 trials, 142 women, moderate certainty). An earlier review: -0.23 (-1.19 to 0.72; 3 trials). Against metformin: -0.08 (-0.57 to 0.41; 5 trials).",
+   "real_life": "This shows up on a blood test, not in how you feel. In small trials the drop was about the same as with metformin, but don't swap a prescription for it on your own.",
+   "groups": [
+    {
+     "group": "Women past menopause with metabolic syndrome",
+     "finding": "Better insulin resistance in one 6-month trial of 80 women, all on a diet."
+    },
+    {
+     "group": "People with fatty liver and obesity",
+     "finding": "Better after 8 weeks at 4 g a day in one trial of 48 people."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "Fasting insulin didn't clearly change. The evidence is just two small trials, and one of them used pinitol, a different compound."
+    }
+   ],
+   "dose": "About 1 to 4 g of myo-inositol a day",
+   "duration": "3 to 6 months",
+   "plain_english": "Inositol probably helps the body respond to insulin a bit better if you have PCOS. That's its most believable effect, but only a few small, careful trials back it up. If you're healthy, don't expect much.",
+   "sources": [
+    {
+     "pmid": "43091731",
+     "doi": "10.3390/ijms272210101",
+     "title": "Myo-Inositol Versus Inactive Control in Polyendocrine Metabolic Ovarian Syndrome: Systematic Review and Meta-Analysis.",
+     "first_author": "Garzon S",
+     "year": 2026,
+     "journal": "International journal of molecular sciences",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "MI likely reduced HOMA-IR (MD, -0.972; 95% CI, -1.538 to -0.405; moderate certainty).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41163174",
+     "doi": "10.1186/s13098-025-01980-6",
+     "title": "Inositol supplementation efficacy in improving key cardiometabolic and anthropometric indices: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Delavar MA",
+     "year": 2025,
+     "journal": "Diabetology & metabolic syndrome",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "HOMA-IR (WMD (95%CI):-1.21(-1.58, -0.85), I²=85.0), both with moderate evidence certainty and high heterogeneity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20811299",
+     "doi": "10.1097/gme.0b013e3181e8e1b1",
+     "title": "Effects of myo-inositol supplementation in postmenopausal women with metabolic syndrome: a perspective, randomized, placebo-controlled study.",
+     "first_author": "Giordano D",
+     "year": 2011,
+     "journal": "Menopause (New York, N.Y.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a decrease in diastolic blood pressure (-11%), HOMA index (-75%), and serum triglycerides (-20%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36824177",
+     "doi": "10.3389/fnut.2023.1092544",
+     "title": "Myo-inositol supplementation improves cardiometabolic factors, anthropometric measures, and liver function in obese patients with non-alcoholic fatty liver disease.",
+     "first_author": "Arefhosseini S",
+     "year": 2023,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the reduction in weight (p = 0.049) and systolic blood pressure (p = 0.006) in the MI group was significantly greater than in the placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The review written for the 2023 PCOS guideline called the overall evidence limited and inconclusive, and a 2023 review saw no clear change in this score.",
+   "counter_sources": [
+    {
+     "pmid": "38163998",
+     "doi": "10.1210/clinem/dgad762",
+     "title": "Inositol for Polycystic Ovary Syndrome: A Systematic Review and Meta-analysis to Inform the 2023 Update of the International Evidence-based PCOS Guidelines",
+     "first_author": "Fitz V",
+     "year": 2024,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The evidence supporting the use of inositol in the management of PCOS is limited and inconclusive.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": "Women with PCOS",
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 6,
+   "studies_min": true,
+   "studies_basis": "The total testosterone pool in Garzon 2026, which only kept trials that passed a research honesty check. A floor: a 2026 review with looser rules pooled 9 trials.",
+   "participants": 330,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_reason": "Reviews of nearly the same small trials disagree. Two found a clear drop in testosterone in women with PCOS, and two didn't. The most careful review rated the evidence as very shaky.",
+   "effect_number": "Total testosterone in women with PCOS: -20.4 ng/dL (95% CI -50.5 to 9.8; 6 trials, 330 women, very low certainty). An earlier review: -20.4 ng/dL (-40.1 to -0.7; 6 trials). Free testosterone: -3.9 pg/mL (-7.8 to -0.01; 2 trials).",
+   "real_life": "Total testosterone averaged about 20 ng/dL lower, but the likely range ran from 51 lower to 10 higher. The one trial in that review that measured extra body hair saw no clear change.",
+   "groups": [
+    {
+     "group": "Women with PCOS at a normal weight",
+     "finding": "The clearest drop, in a 2026 review. Women with overweight or obesity saw no clear change."
+    },
+    {
+     "group": "Healthy men",
+     "finding": "We found no placebo-controlled trial that tested this. In one trial of 10 older men with low testosterone, levels rose on D-chiro-inositol, but there was no placebo group, so it proves little."
+    },
+    {
+     "group": "Against metformin",
+     "finding": "No clear difference across four trials."
+    }
+   ],
+   "dose": "About 1 to 4 g of myo-inositol a day",
+   "duration": "3 to 6 months",
+   "plain_english": "In women with PCOS, inositol may bring high testosterone down, but reviews don't agree. It isn't a testosterone booster for men: we found no good trial that tested that.",
+   "sources": [
+    {
+     "pmid": "43091731",
+     "doi": "10.3390/ijms272210101",
+     "title": "Myo-Inositol Versus Inactive Control in Polyendocrine Metabolic Ovarian Syndrome: Systematic Review and Meta-Analysis.",
+     "first_author": "Garzon S",
+     "year": 2026,
+     "journal": "International journal of molecular sciences",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "indicating that the effect of MI on total testosterone compared with no active treatment is very uncertain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36703143",
+     "doi": "10.1186/s12958-023-01055-z",
+     "title": "Inositol is an effective and safe treatment in polycystic ovary syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Greff D",
+     "year": 2023,
+     "journal": "Reproductive biology and endocrinology : RB&E",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "total testosterone (MD = -20.39, CI: -40.12; -0.66)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41947399",
+     "doi": "10.1111/cen.70140",
+     "title": "Metabolic Phenotype Predicts Biochemical Response to Inositol Supplementation in Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis.",
+     "first_author": "Tienforti D",
+     "year": 2026,
+     "journal": "Clinical endocrinology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the largest and most consistent reduction in TT was observed among normal-weight women",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34763665",
+     "doi": "10.1186/s12610-021-00146-4",
+     "title": "D-Chiro-Inositol improves testosterone levels in older hypogonadal men with low-normal testosterone: a pilot study.",
+     "first_author": "Nordio M",
+     "year": 2021,
+     "journal": "Basic and clinical andrology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Ten older men with basal low testosterone levels were enrolled in this study.",
+     "funding_or_coi": "The lead author belongs to an inositol expert group."
+    }
+   ],
+   "counter_evidence": "The review behind the 2023 guideline found no clear change in total testosterone, and the guideline prefers metformin for extra body hair.",
+   "counter_sources": [
+    {
+     "pmid": "37580037",
+     "doi": "10.1093/humrep/dead156",
+     "title": "Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome",
+     "first_author": "Teede HJ",
+     "year": 2023,
+     "journal": "Human reproduction (Oxford, England)",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "inositol for hirsutism and central adiposity, noting that metformin has more gastrointestinal side effects than inositol.",
+     "funding_or_coi": "Funded by the Australian National Health and Medical Research Council, a government body."
+    }
+   ]
+  },
+  {
+   "id": "gestational-diabetes",
+   "claim": "Gestational Diabetes",
+   "type": "benefit",
+   "applies_to": "Pregnant people",
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 13,
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "23340885",
+     "who": "220 women with a family history of diabetes (D'Anna 2013)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23327487",
+     "who": "75 women with raised early blood sugar (Matarrelli 2013)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26241420",
+     "who": "220 women with obesity (D'Anna 2015)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26698911",
+     "who": "220 women with overweight (Santamaria 2016)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28325784",
+     "who": "240 women with a family history of diabetes, low-dose 40:1 blend (Farren 2017)",
+     "result": "none"
+    },
+    {
+     "pmid": "30558466",
+     "who": "Women with raised early blood sugar, four groups (Celentano 2020)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33238798",
+     "who": "223 women with overweight (Vitale 2021)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35686634",
+     "who": "60 women with overweight, 2 g a day (Esmaeilzadeh 2023)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39141124",
+     "who": "200 women, who knew what they were taking (Asimakopoulos 2024)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39803251",
+     "who": "276 women at high risk, D-chiro-inositol 1 g a day (Chen 2025)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40766851",
+     "who": "150 women at high risk (Moini 2025)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40920401",
+     "who": "464 women with PCOS; gestational diabetes, preeclampsia or early birth counted together (van der Wel 2025)",
+     "result": "none"
+    },
+    {
+     "pmid": "41742988",
+     "who": "67 women in Qatar, 43 finished (Okunoye 2026)",
+     "result": "none"
+    }
+   ],
+   "studies_basis": "Hand count of trials that started inositol in pregnancy and compared who got gestational diabetes. The newest review pooled 12 trials. Not counted: NiPPeR 2021 (a mix with probiotics and vitamins, no benefit) and EMmY 2022 (a UK pilot whose summary gives no gestational diabetes result). The number of people leaves out Celentano 2020, whose summary doesn't state it.",
+   "participants": 2415,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "Ten of 13 trials found fewer cases, but most were small, and in several the women knew what they were taking. The newest large trial, which was placebo-controlled, found no benefit in women with PCOS.",
+   "effect_number": "Pooled: 44% lower risk (12 trials, 4,765 women). Cochrane 2023: risk ratio 0.53 (95% CI 0.31 to 0.90; 6 trials, 1,140 women, low to very low certainty). Newest large trial, gestational diabetes, preeclampsia or preterm birth combined: 25.0% vs 26.8%, risk ratio 0.93 (0.68 to 1.28).",
+   "real_life": "In an Italian trial of women with obesity, about 140 in 1,000 got gestational diabetes on inositol, against 336 in 1,000 without it. In the big Dutch trial, 250 in 1,000 on inositol had gestational diabetes, preeclampsia or an early birth, against 268 on placebo. That's no real difference.",
+   "groups": [
+    {
+     "group": "Pregnant women with PCOS",
+     "finding": "No benefit in the newest large trial: 464 women in the Netherlands, 2 g twice a day, against placebo."
+    },
+    {
+     "group": "Pregnant women with overweight, obesity or a family history of diabetes",
+     "finding": "Most of the positive trials are here, and many come from Italy."
+    },
+    {
+     "group": "The low-dose 40:1 blend",
+     "finding": "No benefit in an Irish trial of 240 women: 23% got gestational diabetes on it, against 18% without it."
+    },
+    {
+     "group": "Early birth, large babies and C-sections",
+     "finding": "No clear difference in the newest review. Older, smaller reviews had suggested fewer early births."
+    }
+   ],
+   "dose": "2 g of myo-inositol twice a day in most trials",
+   "duration": "From about 12 weeks of pregnancy until the diabetes test or birth",
+   "plain_english": "Small trials suggest inositol cuts the risk of gestational diabetes. Then a large, careful trial in women with PCOS found it did nothing useful. So this isn't settled. If you're pregnant or trying, ask your doctor before you take it.",
+   "sources": [
+    {
+     "pmid": "42242341",
+     "doi": "10.1016/j.ajog.2026.05.020",
+     "title": "The effect of myo-inositol supplementation on gestational diabetes mellitus prevention: a systematic review and meta-analysis.",
+     "first_author": "Poyatos-León R",
+     "year": 2026,
+     "journal": "American journal of obstetrics and gynecology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Myo-inositol supplementation substantially reduced the risk of gestational diabetes mellitus compared with control groups, corresponding to a 44% risk reduction.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40920401",
+     "doi": "10.1001/jama.2025.13668",
+     "title": "Myo-inositol Supplementation to Prevent Pregnancy Complications in Polycystic Ovary Syndrome: A Randomized Clinical Trial.",
+     "first_author": "van der Wel AWT",
+     "year": 2025,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Myo-inositol supplementation during pregnancy did not reduce the incidence of a composite of gestational diabetes, preeclampsia, or preterm birth in patients with PCOS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36790138",
+     "doi": "10.1002/14651858.CD011507.pub3",
+     "title": "Antenatal dietary supplementation with myo-inositol for preventing gestational diabetes.",
+     "first_author": "Motuhifonua SK",
+     "year": 2023,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "meta-analysis showed that myo-inositol may reduce the incidence of gestational diabetes (risk ratio (RR) 0.53, 95% confidence interval (CI) 0.31 to 0.90; 6 studies, 1140 women)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26241420",
+     "doi": "10.1097/AOG.0000000000000958",
+     "title": "Myo-inositol Supplementation for Prevention of Gestational Diabetes in Obese Pregnant Women: A Randomized Controlled Trial.",
+     "first_author": "D'Anna R",
+     "year": 2015,
+     "journal": "Obstetrics and gynecology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The GDM rate was significantly reduced in the myo-inositol group compared with the control group, 14.0% compared with 33.6%, respectively",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28325784",
+     "doi": "10.2337/dc16-2449",
+     "title": "The Prevention of Gestational Diabetes Mellitus With Antenatal Oral Inositol Supplementation: A Randomized Controlled Trial.",
+     "first_author": "Farren M",
+     "year": 2017,
+     "journal": "Diabetes care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The incidence of GDM was 23.3% (n = 28) in the intervention group compared with 18.3% (n = 22) in the control group (P = 0.34).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 commentary on the newest review says it still isn't clear who should take it, how much, or when to start. A 2023 review that favored inositol has been retracted, so we left it out.",
+   "counter_sources": [
+    {
+     "pmid": "42864184",
+     "doi": "10.1016/j.ajog.2026.09.007",
+     "title": "Myo-inositol to prevent gestational diabetes: \"What do conflicting trials tell clinicians?\".",
+     "first_author": "Lecis S",
+     "year": 2026,
+     "journal": "American journal of obstetrics and gynecology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the available evidence does not establish the optimal target population, supplementation protocol, or timing of treatment initiation",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 5,
+   "studies_min": true,
+   "studies_basis": "The fasting glucose pool in Garzon 2026 (women with PCOS), which only kept trials that passed a research honesty check. A floor: pregnancy trials and broader reviews are described in the row. The broader reviews include pinitol, a related but different compound.",
+   "participants": 352,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "The careful numbers all come out around 2 to 4 mg/dL, which is too small to notice. Bigger drops come from reviews that lean on weaker trials and mix in pinitol, a different compound.",
+   "effect_number": "Fasting glucose in women with PCOS: -2.0 mg/dL (95% CI -5.7 to 1.8; 5 trials, very low certainty); an earlier review -3.1 (-5.8 to -0.5). In pregnancy: -3.2 (-4.5 to -2.0; 7 trials). Healthy people: -2.0 (-5.0 to 1.0; 2 trials).",
+   "real_life": "Fasting blood sugar drops by about 2 to 4 mg/dL. You wouldn't notice that.",
+   "groups": [
+    {
+     "group": "People with type 2 diabetes",
+     "finding": "Unknown for regular inositol. In the 2025 review we read, every type 2 diabetes trial used pinitol. Don't use inositol in place of diabetes medicine."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "No clear change."
+    },
+    {
+     "group": "Pregnant women at high risk of gestational diabetes",
+     "finding": "About 3 to 4 mg/dL lower."
+    }
+   ],
+   "dose": "About 1 to 4 g of myo-inositol a day",
+   "duration": "2 to 6 months",
+   "plain_english": "Inositol barely moves fasting blood sugar. The drop is a few points at most, and it isn't clear at all in healthy people. It doesn't replace diabetes medicine.",
+   "sources": [
+    {
+     "pmid": "43091731",
+     "doi": "10.3390/ijms272210101",
+     "title": "Myo-Inositol Versus Inactive Control in Polyendocrine Metabolic Ovarian Syndrome: Systematic Review and Meta-Analysis.",
+     "first_author": "Garzon S",
+     "year": 2026,
+     "journal": "International journal of molecular sciences",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "indicating that whether MI affects fasting blood glucose levels compared with no active treatment is very uncertain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36703143",
+     "doi": "10.1186/s12958-023-01055-z",
+     "title": "Inositol is an effective and safe treatment in polycystic ovary syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Greff D",
+     "year": 2023,
+     "journal": "Reproductive biology and endocrinology : RB&E",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "glucose (MD = -3.14; CI: -5.75; -0.54) levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37308791",
+     "doi": "10.1007/s00404-023-07100-x",
+     "title": "Inositol supplementation for the prevention and treatment of gestational diabetes mellitus: a meta-analysis of randomized controlled trials.",
+     "first_author": "Li C",
+     "year": 2024,
+     "journal": "Archives of gynecology and obstetrics",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The inositol group had improved fasting glucose oral glucose tolerance test (FG OGTT; mean difference [MD] = - 3.20; 95% CI - 4.45 to - 1.95; P < 0.00001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two broader reviews found drops of about 7 to 8 mg/dL. In the one we read in full, 13 of 18 trials were rated as poorly run or poorly reported, and the drop was no longer clear in the better trials.",
+   "counter_sources": [
+    {
+     "pmid": "41163174",
+     "doi": "10.1186/s13098-025-01980-6",
+     "title": "Inositol supplementation efficacy in improving key cardiometabolic and anthropometric indices: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Delavar MA",
+     "year": 2025,
+     "journal": "Diabetology & metabolic syndrome",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Inositol significantly decreased glucose levels (WMD (95%CI):-7.25 mg/dL(-10.98, -3.52), I²=90.7)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29980312",
+     "doi": "10.1016/j.clnu.2018.06.957",
+     "title": "Effects of inositol on glucose homeostasis: Systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Miñambres I",
+     "year": 2019,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a reduction in fasting plasma glucose (Mean difference (MD) -0.44 mmol/l, 95% CI -0.65, -0.23)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": "People with PCOS or metabolic syndrome",
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 5,
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "10219066",
+     "who": "44 women with PCOS and obesity, D-chiro-inositol (Nestler 1999)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15251831",
+     "who": "20 lean women with PCOS, D-chiro-inositol (Iuorno 2002)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19499845",
+     "who": "42 women with PCOS (Costantino 2009)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20811299",
+     "who": "80 women past menopause with metabolic syndrome (Giordano 2011)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36824177",
+     "who": "48 people with obesity and fatty liver (Arefhosseini 2023)",
+     "result": "benefit"
+    }
+   ],
+   "studies_basis": "Hand count of trials of inositol itself with a result against the comparison group. Two reviews each pooled 7 trials, but one of those reviews includes pinitol trials, so this is a floor. A 12-month trial from the same Italian team as Giordano 2011 (also 80 women) isn't counted separately, because it may be the same group.",
+   "participants": 234,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_reason": "All five small trials point the same way, but they add up to only 234 people. Most trials in the newest review were rated as poorly run or poorly reported, and we found no big one.",
+   "effect_number": "Top number: -5.7 mmHg (95% CI -7.4 to -4.0; 7 trials). A 2025 review: -5.3 (-6.9 to -3.8; 7 trials, 282 people, low certainty).",
+   "real_life": "About 5 points off the top number. That would matter if larger trials confirm it.",
+   "groups": [
+    {
+     "group": "Metabolic syndrome",
+     "finding": "The biggest drops, at 4 g a day for more than 8 weeks."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "Not shown. These trials were in people with a metabolic condition."
+    }
+   ],
+   "dose": "4 g of myo-inositol a day, or 600 to 1,200 mg of D-chiro-inositol",
+   "duration": "6 weeks to 6 months",
+   "plain_english": "In small trials, inositol lowered blood pressure by about 5 points in people with PCOS or metabolic syndrome. That's promising, but the trials are weak. Don't swap it for blood pressure medicine.",
+   "sources": [
+    {
+     "pmid": "34330516",
+     "doi": "10.1016/j.clnesp.2021.06.017",
+     "title": "The effect of inositol supplementation on blood pressure: A systematic review and meta-analysis of randomized-controlled trials.",
+     "first_author": "Hashemi Tari S",
+     "year": 2021,
+     "journal": "Clinical nutrition ESPEN",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "significant decline in both SBP (WMD - 5.69 mmHg; 95% CI - 7.35 to - 4.02, P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41163174",
+     "doi": "10.1186/s13098-025-01980-6",
+     "title": "Inositol supplementation efficacy in improving key cardiometabolic and anthropometric indices: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Delavar MA",
+     "year": 2025,
+     "journal": "Diabetology & metabolic syndrome",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Seven RCTs with a combined total of 282 participants showed that inositol supplementation led to significantly larger reductions in SBP as compared with controls",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20811299",
+     "doi": "10.1097/gme.0b013e3181e8e1b1",
+     "title": "Effects of myo-inositol supplementation in postmenopausal women with metabolic syndrome: a perspective, randomized, placebo-controlled study.",
+     "first_author": "Giordano D",
+     "year": 2011,
+     "journal": "Menopause (New York, N.Y.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Myo-inositol plus diet improved systolic and diastolic blood pressure",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36824177",
+     "doi": "10.3389/fnut.2023.1092544",
+     "title": "Myo-inositol supplementation improves cardiometabolic factors, anthropometric measures, and liver function in obese patients with non-alcoholic fatty liver disease.",
+     "first_author": "Arefhosseini S",
+     "year": 2023,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the reduction in weight (p = 0.049) and systolic blood pressure (p = 0.006) in the MI group was significantly greater than in the placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In pregnancy, the newest review of 12 trials found no clear difference in high blood pressure problems.",
+   "counter_sources": [
+    {
+     "pmid": "42242341",
+     "doi": "10.1016/j.ajog.2026.05.020",
+     "title": "The effect of myo-inositol supplementation on gestational diabetes mellitus prevention: a systematic review and meta-analysis.",
+     "first_author": "Poyatos-León R",
+     "year": 2026,
+     "journal": "American journal of obstetrics and gynecology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant differences were observed in secondary maternal outcomes, including hypertensive disorders and cesarean delivery",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": "People with PCOS or metabolic syndrome",
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "10219066",
+     "who": "44 women with PCOS and obesity, D-chiro-inositol (Nestler 1999)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15251831",
+     "who": "20 lean women with PCOS, D-chiro-inositol (Iuorno 2002)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19499845",
+     "who": "42 women with PCOS (Costantino 2009)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20811299",
+     "who": "80 women past menopause with metabolic syndrome (Giordano 2011)",
+     "result": "benefit"
+    }
+   ],
+   "studies_basis": "Hand count of trials of inositol itself in people with PCOS or metabolic syndrome with a stated triglyceride result against the comparison group. A trial in pregnant women (no difference) is listed as evidence against, not counted. The newest review pooled 12 trials, but some used pinitol, so this is a floor.",
+   "participants": 186,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_reason": "All four small trials found lower triglycerides. But across the newest review, results swing from big drops in PCOS to nothing in fatty liver, and most of its trials were rated as poorly run or poorly reported.",
+   "effect_number": "Triglycerides: -29.8 mg/dL (95% CI -48.2 to -11.4; 12 trials, 622 people, results vary a lot; includes pinitol trials). PCOS: -58.6. Fatty liver: +6.1. LDL: -5.2 (-8.9 to -1.4; 6 trials); in the better trials -3.5 (-8.3 to 1.3).",
+   "real_life": "Triglycerides fell about 30 mg/dL on average across all trials, but the drop was far from even, and some of those trials used a different compound.",
+   "groups": [
+    {
+     "group": "PCOS",
+     "finding": "The biggest drops."
+    },
+    {
+     "group": "Fatty liver",
+     "finding": "No drop."
+    },
+    {
+     "group": "LDL (bad) cholesterol",
+     "finding": "About 5 mg/dL lower overall, but no longer clear once only the better trials are counted."
+    }
+   ],
+   "dose": "4 g of myo-inositol a day, or 600 to 1,200 mg of D-chiro-inositol",
+   "duration": "6 weeks to 6 months",
+   "plain_english": "Inositol may lower triglycerides (a blood fat) if you have PCOS or metabolic syndrome. The trials are small and don't agree on how much. If yours are high, talk to your doctor first.",
+   "sources": [
+    {
+     "pmid": "41163174",
+     "doi": "10.1186/s13098-025-01980-6",
+     "title": "Inositol supplementation efficacy in improving key cardiometabolic and anthropometric indices: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Delavar MA",
+     "year": 2025,
+     "journal": "Diabetology & metabolic syndrome",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Notable reductions in triglycerides (WMD (95%CI):-29.80 mg/dL(-48.16, -11.44), I²=96.0)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20811299",
+     "doi": "10.1097/gme.0b013e3181e8e1b1",
+     "title": "Effects of myo-inositol supplementation in postmenopausal women with metabolic syndrome: a perspective, randomized, placebo-controlled study.",
+     "first_author": "Giordano D",
+     "year": 2011,
+     "journal": "Menopause (New York, N.Y.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a decrease in diastolic blood pressure (-11%), HOMA index (-75%), and serum triglycerides (-20%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10219066",
+     "doi": "10.1056/NEJM199904293401703",
+     "title": "Ovulatory and metabolic effects of D-chiro-inositol in the polycystic ovary syndrome.",
+     "first_author": "Nestler JE",
+     "year": 1999,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "their plasma triglyceride concentrations decreased from 184+/-88 to 110+/-61 mg per deciliter",
+     "funding_or_coi": "Some authors worked at Insmed, a drug company."
+    }
+   ],
+   "counter_evidence": "A trial in 60 pregnant women with overweight found no difference in triglycerides.",
+   "counter_sources": [
+    {
+     "pmid": "35686634",
+     "doi": "10.23736/S2724-606X.22.05036-9",
+     "title": "The effect of myo-inositol supplementation on the prevention of gestational diabetes in overweight pregnant women: a randomized, double-blind, controlled trial.",
+     "first_author": "Esmaeilzadeh S",
+     "year": 2023,
+     "journal": "Minerva obstetrics and gynecology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences between the two groups in terms of fasting blood sugar, fasting insulin, homeostasis model assessment-estimated insulin resistance (HOMA-IR), insulin therapy, and triglyceride.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_min": true,
+   "studies_basis": "The BMI pool in Garzon 2026 (women with PCOS), which only kept trials that passed a research honesty check. A floor: broader reviews pooled 8 to 15 trials, but one includes a retracted trial and one includes pinitol.",
+   "participants": 313,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "The most careful review found no clear change in weight, and the review behind the 2023 PCOS guideline agreed. A few other reviews saw a small drop, but it shrank to nothing in the better trials of the one that checked.",
+   "effect_number": "BMI: -0.35 (95% CI -0.95 to 0.26; 6 trials, 313 women, very low certainty). Broader reviews: -0.41 (-0.78 to -0.04; 15 trials) and -0.57 (-1.10 to -0.03; 10 trials); in the better trials of the second, +0.33 (-0.13 to 0.79).",
+   "real_life": "Even the reviews that did see a drop put it at roughly 2.5 to 3.5 lb for someone 5'5\", over months.",
+   "groups": [
+    {
+     "group": "Women with PCOS",
+     "finding": "No clear change overall. In two small trials of D-chiro-inositol alone, BMI ended up slightly higher than on placebo."
+    },
+    {
+     "group": "Against metformin",
+     "finding": "Metformin may do better on waist-to-hip ratio."
+    }
+   ],
+   "dose": "About 1 to 4 g of myo-inositol a day",
+   "duration": "3 to 6 months",
+   "plain_english": "Don't take inositol to lose weight. The careful reviews found no clear change, even in women with PCOS, where people hope for it most.",
+   "sources": [
+    {
+     "pmid": "43091731",
+     "doi": "10.3390/ijms272210101",
+     "title": "Myo-Inositol Versus Inactive Control in Polyendocrine Metabolic Ovarian Syndrome: Systematic Review and Meta-Analysis.",
+     "first_author": "Garzon S",
+     "year": 2026,
+     "journal": "International journal of molecular sciences",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "current evidence does not support a clear independent effect on weight loss",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38163998",
+     "doi": "10.1210/clinem/dgad762",
+     "title": "Inositol for Polycystic Ovary Syndrome: A Systematic Review and Meta-analysis to Inform the 2023 Update of the International Evidence-based PCOS Guidelines",
+     "first_author": "Fitz V",
+     "year": 2024,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "There were no differences between groups for other outcomes including BMI",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29980312",
+     "doi": "10.1016/j.clnu.2018.06.957",
+     "title": "Effects of inositol on glucose homeostasis: Systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Miñambres I",
+     "year": 2019,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No differences were observed in BMI, HbA1c and % of patients requiring insulin treatment.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review of 15 trials found a small drop, mostly in women with PCOS and people with overweight.",
+   "counter_sources": [
+    {
+     "pmid": "35664247",
+     "doi": "10.1002/osp4.569",
+     "title": "Inositol supplementation and body mass index: A systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Zarezadeh M",
+     "year": 2022,
+     "journal": "Obesity science & practice",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "inositol supplementation significantly decreased BMI scores (WMD = -0.41 kg/m^2^; 95% CI: -0.78, -0.04; p = 0.028)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "counted_trials": [
+    {
+     "pmid": "7793450",
+     "who": "21 people with panic disorder, 12 g a day, each taking inositol and placebo in turn (Benjamin 1995)",
+     "result": "benefit"
+    }
+   ],
+   "studies_basis": "Hand count of placebo-controlled trials in people with an anxiety disorder. Not counted: Palatnik 2001 (against the drug fluvoxamine, no placebo) and a small PTSD trial (Kaplan 1996) whose result we couldn't open. The two OCD trials have their own row. Searches for newer panic or anxiety trials found none.",
+   "participants": 21,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Only one small placebo trial, from 1995, showed fewer panic attacks. A 2014 review that also counted PTSD and OCD trials found no clear benefit.",
+   "effect_number": "No usable pooled number for panic. Against fluvoxamine: 4.0 vs 2.4 fewer panic attacks a week in the first month (20 people).",
+   "real_life": "People in the panic trials took 12 to 18 g a day, 3 to 4.5 times the usual PCOS dose of 4 g. A regular dose hasn't been shown to calm anxiety.",
+   "groups": [
+    {
+     "group": "Panic disorder",
+     "finding": "Fewer and milder attacks on 12 g a day in 21 people. In 20 others, up to 18 g a day did about as well as the drug fluvoxamine."
+    },
+    {
+     "group": "Pregnant women",
+     "finding": "A drink with inositol, probiotics and vitamins had no effect on anxiety in a trial of 630 women. That was a mix, so it isn't counted."
+    }
+   ],
+   "dose": "12 to 18 g a day in the panic trials",
+   "duration": "4 weeks",
+   "plain_english": "Two tiny old trials looked promising for panic attacks, at doses far above a normal scoop. Nobody seems to have followed up with a bigger one. If panic attacks are a problem, talk to a doctor about treatments with better proof.",
+   "sources": [
+    {
+     "pmid": "7793450",
+     "doi": "10.1176/ajp.152.7.1084",
+     "title": "Double-blind, placebo-controlled, crossover trial of inositol treatment for panic disorder.",
+     "first_author": "Benjamin J",
+     "year": 1995,
+     "journal": "The American journal of psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The frequency and severity of panic attacks and the severity of agoraphobia declined significantly more after inositol than after placebo administration.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11386498",
+     "doi": "10.1097/00004714-200106000-00014",
+     "title": "Double-blind, controlled, crossover trial of inositol versus fluvoxamine for the treatment of panic disorder.",
+     "first_author": "Palatnik A",
+     "year": 2001,
+     "journal": "Journal of clinical psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In the first month, inositol reduced the number of panic attacks per week (mean and SD) by 4.0 (2) compared with a reduction of 2.4 (2) with fluvoxamine (p = 0.049).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2014 review of four small trials in panic, PTSD and OCD found no clear effect.",
+   "counter_sources": [
+    {
+     "pmid": "24424706",
+     "doi": "10.1002/hup.2369",
+     "title": "A meta-analysis of inositol for depression and anxiety disorders.",
+     "first_author": "Mukai T",
+     "year": 2014,
+     "journal": "Human psychopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There were no statistically significant effects of inositol on depressive, anxiety, and obsessive-compulsive symptoms",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "counted_trials": [
+    {
+     "pmid": "7726322",
+     "who": "28 people with depression, 12 g a day (Levine 1995)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10023500",
+     "who": "27 people also starting an antidepressant (Levine 1999)",
+     "result": "none"
+    },
+    {
+     "pmid": "10907738",
+     "who": "People whose antidepressant hadn't worked (Nemets 1999)",
+     "result": "none"
+    },
+    {
+     "pmid": "11254020",
+     "who": "24 people with bipolar depression, 12 g a day (Chengappa 2000)",
+     "result": "none"
+    },
+    {
+     "pmid": "12478879",
+     "who": "11 women with severe PMS, 12 g a day (Nemets 2002)",
+     "result": "none"
+    },
+    {
+     "pmid": "16542187",
+     "who": "17 people with bipolar depression, added to lithium or valproate (Eden Evins 2006)",
+     "result": "none"
+    },
+    {
+     "pmid": "22031267",
+     "who": "Women with severe PMS (Carlomagno 2011)",
+     "result": "benefit"
+    }
+   ],
+   "studies_basis": "Hand count of placebo-controlled trials, matching the 7 trials and 242 people in the 2014 review. Not counted: a 2006 bipolar trial that compared inositol with drugs and had no placebo, and a trial of a mix with probiotics.",
+   "participants": 242,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Five of seven small trials found no clear benefit over placebo, and so did two reviews that pooled them. The trials are small and old, so a modest effect could have been missed.",
+   "effect_number": "A 2014 review found no statistically clear effect on depression scores (7 trials, 242 people). Slightly more people responded on inositol than on placebo, but the gap wasn't clear (p = 0.06).",
+   "real_life": "Even at 12 g a day, 3 times the usual PCOS dose, most trials couldn't tell inositol from placebo.",
+   "groups": [
+    {
+     "group": "Added to an antidepressant",
+     "finding": "No extra help in two trials."
+    },
+    {
+     "group": "Bipolar depression",
+     "finding": "No clear benefit on average in two small trials. In one, 2 of the 9 people on inositol got much worse. Don't try it without your doctor."
+    },
+    {
+     "group": "Severe PMS (PMDD)",
+     "finding": "Split: one trial helped, one didn't."
+    }
+   ],
+   "dose": "12 g a day in most trials",
+   "duration": "4 to 6 weeks",
+   "plain_english": "Inositol hasn't been shown to help depression. One small 1995 trial looked good, but most of the ones after it didn't. If you're struggling, talk to a doctor, and don't stop a medicine to try this.",
+   "sources": [
+    {
+     "pmid": "24424706",
+     "doi": "10.1002/hup.2369",
+     "title": "A meta-analysis of inositol for depression and anxiety disorders.",
+     "first_author": "Mukai T",
+     "year": 2014,
+     "journal": "Human psychopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There were no statistically significant effects of inositol on depressive, anxiety, and obsessive-compulsive symptoms",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15106232",
+     "doi": "10.1002/14651858.CD004049.pub2",
+     "title": "Inositol for depressive disorders.",
+     "first_author": "Taylor MJ",
+     "year": 2004,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The trials did not show clear evidence of a therapeutic benefit, nor any evidence of poor acceptability.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16542187",
+     "doi": "10.1111/j.1399-5618.2006.00303.x",
+     "title": "Inositol augmentation of lithium or valproate for bipolar depression.",
+     "first_author": "Eden Evins A",
+     "year": 2006,
+     "journal": "Bipolar disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "on average, inositol was not more effective than placebo as an adjunct for bipolar depression",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 1995 trial of 28 people found a clear benefit at 12 g a day, and a 2011 trial found one in severe PMS. The 2011 trial's authors have links to a company that sells inositol.",
+   "counter_sources": [
+    {
+     "pmid": "7726322",
+     "doi": "10.1176/ajp.152.5.792",
+     "title": "Double-blind, controlled trial of inositol treatment of depression.",
+     "first_author": "Levine J",
+     "year": 1995,
+     "journal": "The American journal of psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The overall improvement in scores on the Hamilton Depression Rating Scale was significantly greater for inositol than for placebo at week 4.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22031267",
+     "doi": "10.1002/hup.1241",
+     "title": "Myo-inositol in the treatment of premenstrual dysphoric disorder.",
+     "first_author": "Carlomagno G",
+     "year": 2011,
+     "journal": "Human psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "we were able to clearly prove the efficacy of myo-inositol in PMDD",
+     "funding_or_coi": "The authors also wrote papers from an address at Lo.Li.Pharma or were named in a journal notice about a role there. That company sells inositol."
+    }
+   ]
+  },
+  {
+   "id": "ocd-symptoms",
+   "claim": "OCD Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "counted_trials": [
+    {
+     "pmid": "8780431",
+     "who": "13 people with OCD, 18 g a day (Fux 1996)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11281989",
+     "who": "10 people with OCD, 18 g a day added to their medicine (Fux 1999)",
+     "result": "none"
+    }
+   ],
+   "studies_basis": "Hand count of placebo-controlled trials in people with OCD. A trial without a placebo group and a trial in hair-pulling disorder (no benefit) aren't counted.",
+   "participants": 23,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Two trials with 23 people in total, and they disagree. That's too little to go on.",
+   "effect_number": "No pooled OCD number large enough to trust. 1996: lower Yale-Brown OCD scores than placebo (13 people). 1999: no clear difference (10 people).",
+   "real_life": "Both trials used 18 g a day, 4.5 times the usual PCOS dose of 4 g. We found no trial of a normal dose for OCD.",
+   "groups": [
+    {
+     "group": "On its own",
+     "finding": "Better than placebo in 13 people."
+    },
+    {
+     "group": "Added to OCD medicine",
+     "finding": "No extra help in 10 people."
+    }
+   ],
+   "dose": "18 g a day",
+   "duration": "6 weeks",
+   "plain_english": "One tiny trial found inositol helped OCD. The next one, in people already taking medicine, found nothing. Both used 18 g a day, way more than a usual scoop. Don't swap it for treatment.",
+   "sources": [
+    {
+     "pmid": "8780431",
+     "doi": "10.1176/ajp.153.9.1219",
+     "title": "Inositol treatment of obsessive-compulsive disorder.",
+     "first_author": "Fux M",
+     "year": 1996,
+     "journal": "The American journal of psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The subjects had significantly lower scores on the Yale-Brown Obsessive Compulsive Scale when taking inositol than when taking placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11281989",
+     "doi": "10.1017/S1461145799001546",
+     "title": "Inositol versus placebo augmentation of serotonin reuptake inhibitors in the treatment of obsessive-compulsive disorder: a double-blind cross-over study.",
+     "first_author": "Fux M",
+     "year": 1999,
+     "journal": "The international journal of neuropsychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant difference was found between the two treatment phases.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2014 review that pooled the small trials found no clear effect on OCD symptoms.",
+   "counter_sources": [
+    {
+     "pmid": "24424706",
+     "doi": "10.1002/hup.2369",
+     "title": "A meta-analysis of inositol for depression and anxiety disorders.",
+     "first_author": "Mukai T",
+     "year": 2014,
+     "journal": "Human psychopharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There were no statistically significant effects of inositol on depressive, anxiety, and obsessive-compulsive symptoms",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "counted_trials": [
+    {
+     "pmid": "32933356",
+     "who": "60 pregnant women in Iran, 2 g a day (Mashayekh-Amiri 2022)",
+     "result": "benefit"
+    }
+   ],
+   "studies_basis": "Hand count. Two searches for inositol and sleep found one controlled trial.",
+   "participants": 60,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "One trial, only in pregnant women, with a small gain that barely counts as clear. Nobody seems to have repeated it.",
+   "effect_number": "Sleep questionnaire (PSQI, 0 to 21, lower is better): -1.5 points against placebo (95% CI -3.05 to -0.02).",
+   "real_life": "Sleep scores improved by about 1.5 points on a 21-point scale. Most people wouldn't clearly notice that.",
+   "groups": [
+    {
+     "group": "Pregnant women",
+     "finding": "Slightly better sleep scores after 10 weeks. Check with your doctor before taking it in pregnancy."
+    },
+    {
+     "group": "Everyone else",
+     "finding": "We found no trial."
+    }
+   ],
+   "dose": "2 g a day",
+   "duration": "10 weeks",
+   "plain_english": "Inositol gets talked up for sleep, but we found just one trial. It was in 60 pregnant women, and the gain was small. For anyone else, it's a guess.",
+   "sources": [
+    {
+     "pmid": "32933356",
+     "doi": "10.1080/14767058.2020.1818225",
+     "title": "The impact of myo-inositol supplementation on sleep quality in pregnant women: a randomized, double-blind, placebo-controlled study.",
+     "first_author": "Mashayekh-Amiri S",
+     "year": 2022,
+     "journal": "The journal of maternal-fetal & neonatal medicine : the official journal of the European Association of Perinatal Medicine, the Federation of Asia and Oceania Perinatal Societies, the International Society of Perinatal Obstetricians",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the mean difference of the total sleep quality score between the two groups was -1.537; 95% CI: -3.050 to -0.024, p = .047)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "We found no trial against it, and none in people with insomnia.",
+   "counter_sources": []
+  },
+  {
+   "id": "sperm-quality",
+   "claim": "Sperm Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "counted_trials": [
+    {
+     "pmid": "25854593",
+     "who": "194 men with unexplained infertility, 3 months (Calogero 2015)",
+     "result": "benefit"
+    }
+   ],
+   "studies_basis": "Hand count of placebo-controlled trials of inositol taken by mouth. A 2024 review covers more studies, but it mixes in sperm treated in a lab, studies without a placebo and products with other ingredients.",
+   "participants": 194,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "One decent placebo trial in men with unexplained infertility. It's a good sign, but one trial isn't enough, and its summary doesn't say if it led to more pregnancies.",
+   "effect_number": "Sperm count and forward movement rose more than with placebo over 3 months (194 men). The summary gives no sizes.",
+   "real_life": "Better sperm test results don't always mean a baby. If you've been trying without luck, both partners should see a doctor.",
+   "groups": [
+    {
+     "group": "Men with unexplained infertility",
+     "finding": "Higher sperm count and better movement than placebo after 3 months."
+    },
+    {
+     "group": "Men without fertility problems",
+     "finding": "We found no trial."
+    }
+   ],
+   "dose": "Myo-inositol powder with folic acid (2 g packets)",
+   "duration": "3 months",
+   "plain_english": "One trial found better sperm count and movement in men with unexplained infertility. That's promising but needs repeating. For men in general, there's no reason to take it for this.",
+   "sources": [
+    {
+     "pmid": "25854593",
+     "doi": "10.1111/andr.12025",
+     "title": "Myoinositol improves sperm parameters and serum reproductive hormones in patients with idiopathic infertility: a prospective double-blind randomized placebo-controlled study.",
+     "first_author": "Calogero AE",
+     "year": 2015,
+     "journal": "Andrology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Myoinositol significantly increased the percentage of acrosome-reacted spermatozoa, sperm concentration, and total count and progressive motility compared to placebo.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "We found no second placebo-controlled trial of inositol pills or powder to confirm it.",
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "For PCOS, the common trial dose is 4 g of myo-inositol a day, often with 400 mcg of folic acid. The 2023 guideline says no dose is proven best. The panic, OCD and depression trials used 12 to 18 g a day, so a normal scoop is nothing like what they tested.",
+  "timing": "Trials usually split it into 2 g twice a day. We found no trial comparing times of day. Give it 3 to 6 months for PCOS, because that's how long the trials ran.",
+  "with_food": "We found no trial of food against no food. Inositol and sugar compete to get absorbed, so researchers suggest not taking it with sugary meals or drinks.",
+  "sources": [
+   {
+    "pmid": "37580037",
+    "doi": "10.1093/humrep/dead156",
+    "title": "Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome",
+    "first_author": "Teede HJ",
+    "year": 2023,
+    "journal": "Human reproduction (Oxford, England)",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "inositol cannot currently be recommended in adults and adolescents with PCOS, due to a lack of quality evidence.",
+    "funding_or_coi": "Funded by the Australian National Health and Medical Research Council, a government body."
+   },
+   {
+    "pmid": "43091731",
+    "doi": "10.3390/ijms272210101",
+    "title": "Myo-Inositol Versus Inactive Control in Polyendocrine Metabolic Ovarian Syndrome: Systematic Review and Meta-Analysis.",
+    "first_author": "Garzon S",
+    "year": 2026,
+    "journal": "International journal of molecular sciences",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "The competition between MI and glucose absorption may reduce the efficacy if MI is co-administered with sugar-rich meals or drinks",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8780431",
+    "doi": "10.1176/ajp.153.9.1219",
+    "title": "Inositol treatment of obsessive-compulsive disorder.",
+    "first_author": "Fux M",
+    "year": 1996,
+    "journal": "The American journal of psychiatry",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Thirteen patients with obsessive-compulsive disorder completed a double-blind, controlled crossover trial of 18 g/day of inositol or placebo for 6 weeks each.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Myo-inositol powder",
+   "what_we_know": "The default pick. It's the form most PCOS and pregnancy trials used, at 4 g a day. Powder makes sense because 4 g is a lot of capsules.",
+   "sources": [
+    {
+     "pmid": "35889788",
+     "doi": "10.3390/nu14142831",
+     "title": "Inositol Nutritional Supplementation for the Prevention of Gestational Diabetes Mellitus: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Wei J",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "4 g myo-inositol (MI) supplementation per day significantly decreased the incidence of GDM",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "40:1 blend (myo-inositol plus D-chiro-inositol)",
+   "what_we_know": "Popular, but not proven better. In a trial of 50 women with PCOS, the blend and plain myo-inositol ended up the same after 6 months. Check the label too: the blend tested in many trials has only about 1.1 g of myo-inositol a day, not 4 g.",
+   "sources": [
+    {
+     "pmid": "22774396",
+     "doi": null,
+     "title": "The combined therapy with myo-inositol and D-chiro-inositol reduces the risk of metabolic disease in PCOS overweight patients compared to myo-inositol supplementation alone.",
+     "first_author": "Nordio M",
+     "year": 2012,
+     "journal": "European review for medical and pharmacological sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "both MI and MI+DCI groups showed an improvement of the metabolic parameters and no significant differences were found.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38163998",
+     "doi": "10.1210/clinem/dgad762",
+     "title": "Inositol for Polycystic Ovary Syndrome: A Systematic Review and Meta-analysis to Inform the 2023 Update of the International Evidence-based PCOS Guidelines",
+     "first_author": "Fitz V",
+     "year": 2024,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "There was no difference between groups in either trial for the critical outcome of HOMA-IR.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "D-chiro-inositol on its own",
+   "what_we_know": "It helped ovulation in one 1999 trial at 1,200 mg a day, but a smaller follow-up at 600 mg wasn't clear. A 2026 review of reviews says to be careful with it when it's taken alone. Not one to pick on your own if you're trying to get pregnant.",
+   "sources": [
+    {
+     "pmid": "10219066",
+     "doi": "10.1056/NEJM199904293401703",
+     "title": "Ovulatory and metabolic effects of D-chiro-inositol in the polycystic ovary syndrome.",
+     "first_author": "Nestler JE",
+     "year": 1999,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Nineteen of the 22 women who received D-chiro-inositol ovulated, as compared with 6 of the 22 women in the placebo group (P<0.001).",
+     "funding_or_coi": "Some authors worked at Insmed, a drug company."
+    },
+    {
+     "pmid": "15251831",
+     "doi": "10.4158/EP.8.6.417",
+     "title": "Effects of d-chiro-inositol in lean women with the polycystic ovary syndrome.",
+     "first_author": "Iuorno MJ",
+     "year": 2002,
+     "journal": "Endocrine practice : official journal of the American College of Endocrinology and the American Association of Clinical Endocrinologists",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Six of the 10 women (60%) in the D-chiro-inositol group ovulated in comparison with 2 of the 10 women (20%) in the placebo group (P = 0.17).",
+     "funding_or_coi": "Some authors worked at Insmed, a drug company."
+    },
+    {
+     "pmid": "41757236",
+     "doi": "10.3389/fendo.2026.1741509",
+     "title": "Effects of inositol in women with polycystic ovary syndrome: an umbrella review of meta-analyses from randomized controlled trials.",
+     "first_author": "Duan M",
+     "year": 2026,
+     "journal": "Frontiers in endocrinology",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "D-chiro-inositol monotherapy should be used with caution in clinical practice",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Pinitol",
+   "what_we_know": "A close cousin, not the same thing. Some reviews lump it in with inositol, which makes inositol's blood sugar results look better than they are. We left pinitol trials out of our counts.",
+   "sources": [
+    {
+     "pmid": "41163174",
+     "doi": "10.1186/s13098-025-01980-6",
+     "title": "Inositol supplementation efficacy in improving key cardiometabolic and anthropometric indices: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Delavar MA",
+     "year": 2025,
+     "journal": "Diabetology & metabolic syndrome",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the interventions encompassed various forms of inositol, including Myo-Inositol-1-Phosphate Synthase, myo-inositol, chiro-inositol, di-chiro-inositol, and pinitol",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official upper limit. Trials have gone up to 18 g a day, but only for about 4 to 6 weeks. Longer trials used about 4 g a day or less. One ran for a year. Many didn't report side effects properly.",
+  "side_effects": "Usually easy to tolerate at 4 g a day or less. At 12 g a day, some people get nausea, gas or diarrhea. It's much gentler on the stomach than metformin. We found no reports of serious harm at normal doses, but side effects weren't always tracked.",
+  "interactions": "Diabetes medicines: inositol may help insulin work better, so ask your doctor about watching for low blood sugar. Lithium and valproate: these are thought to work partly by lowering inositol in the brain, so adding it could in theory work against them. A 6-month study saw no problem at 4 g a day, but it had only 15 people and no comparison group.",
+  "talk_to_clinician_first": "Pregnant, trying to get pregnant or breastfeeding: see your doctor first. The largest trial of inositol on its own found no benefit in pregnant women with PCOS, and safety data in pregnancy are still limited. Bipolar disorder: don't start it alone. Two of nine people got much worse in one trial, and a 1996 case report raised the question of mania. Also ask first if you take diabetes medicine, or if your periods have stopped, because that needs a checkup.",
+  "sources": [
+   {
+    "pmid": "22192068",
+    "doi": "10.3109/13697137.2011.631063",
+    "title": "One-year effects of myo-inositol supplementation in postmenopausal women with metabolic syndrome.",
+    "first_author": "Santamaria A",
+    "year": 2012,
+    "journal": "Climacteric : the journal of the International Menopause Society",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "With the exception of BMI and waist circumference, after 12 months of treatment, all the parameters studied showed a significant improvement in the myo-inositol group compared to the control group.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21845803",
+    "doi": null,
+    "title": "Inositol safety: clinical evidences.",
+    "first_author": "Carlomagno G",
+    "year": 2011,
+    "journal": "European review for medical and pharmacological sciences",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "only the highest dose of myo-inositol (12 g/day) induced mild gastrointestinal side effects such as nausea, flatus and diarrhea",
+    "funding_or_coi": "The first author has published from an email address at Lo.Li.Pharma, a company that sells inositol."
+   },
+   {
+    "pmid": "38163998",
+    "doi": "10.1210/clinem/dgad762",
+    "title": "Inositol for Polycystic Ovary Syndrome: A Systematic Review and Meta-analysis to Inform the 2023 Update of the International Evidence-based PCOS Guidelines",
+    "first_author": "Fitz V",
+    "year": 2024,
+    "journal": "The Journal of clinical endocrinology and metabolism",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Myo-inositol likely causes fewer gastrointestinal adverse events compared with metformin; however, these are typically mild and self-limited.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29980312",
+    "doi": "10.1016/j.clnu.2018.06.957",
+    "title": "Effects of inositol on glucose homeostasis: Systematic review and meta-analysis of randomized controlled trials.",
+    "first_author": "Miñambres I",
+    "year": 2019,
+    "journal": "Clinical nutrition (Edinburgh, Scotland)",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Mention to adverse events was only present in 13 articles with no sign of seriousness.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36263538",
+    "doi": "10.26355/eurrev_202210_29920",
+    "title": "Safety of inositol supplementation in patients taking lithium or valproic acid: a pilot clinical study.",
+    "first_author": "Cantelmi T",
+    "year": 2022,
+    "journal": "European review for medical and pharmacological sciences",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the risk of reducing the effectiveness of pharmacological therapies by raising inositol levels in the CNS, still represents a matter of concern",
+    "funding_or_coi": "One co-author was named in a journal notice about a possible undeclared role at a company that sells inositol."
+   },
+   {
+    "pmid": "42864184",
+    "doi": "10.1016/j.ajog.2026.09.007",
+    "title": "Myo-inositol to prevent gestational diabetes: \"What do conflicting trials tell clinicians?\".",
+    "first_author": "Lecis S",
+    "year": 2026,
+    "journal": "American journal of obstetrics and gynecology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "long-term neonatal outcomes have rarely been reported, and safety data remain limited",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16542187",
+    "doi": "10.1111/j.1399-5618.2006.00303.x",
+    "title": "Inositol augmentation of lithium or valproate for bipolar depression.",
+    "first_author": "Eden Evins A",
+    "year": 2006,
+    "journal": "Bipolar disorders",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Of nine subjects randomized to inositol, two had >50% worsening in HRSD scores at the end of treatment",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8633705",
+    "doi": "10.1176/ajp.153.6.839",
+    "title": "Inositol-induced mania?",
+    "first_author": "Levine J",
+    "year": 1996,
+    "journal": "The American journal of psychiatry",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Inositol-induced mania?",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "40:1 is the proven best ratio",
+   "reality": "Not proven. The main human trial behind it had 8 women per group and no placebo. The 2023 guideline says no type or blend can be recommended over another. And some of the papers promoting 40:1 have ties to Lo.Li.Pharma, an Italian company that sells the blend.",
+   "sources": [
+    {
+     "pmid": "31298405",
+     "doi": "10.26355/eurrev_201906_18223",
+     "title": "The 40:1 myo-inositol/D-chiro-inositol plasma ratio is able to restore ovulation in PCOS patients: comparison with other ratios.",
+     "first_author": "Nordio M",
+     "year": 2019,
+     "journal": "European review for medical and pharmacological sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "fifty-six PCOS patients (8 for each group) were treated by oral route",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37580037",
+     "doi": "10.1093/humrep/dead156",
+     "title": "Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome",
+     "first_author": "Teede HJ",
+     "year": 2023,
+     "journal": "Human reproduction (Oxford, England)",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "inositol cannot currently be recommended in adults and adolescents with PCOS, due to a lack of quality evidence.",
+     "funding_or_coi": "Funded by the Australian National Health and Medical Research Council, a government body."
+    },
+    {
+     "pmid": "25010620",
+     "doi": null,
+     "title": "Inositol: history of an effective therapy for Polycystic Ovary Syndrome.",
+     "first_author": "Bizzarri M",
+     "year": 2014,
+     "journal": "European review for medical and pharmacological sciences",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The physiological ratio of these two isomers is 40:1 (MI/DCI) and seems to be an optimal approach for the treatment of PCOS disorders.",
+     "funding_or_coi": "The contact email for the paper is at Lo.Li.Pharma, a company that sells inositol."
+    },
+    {
+     "pmid": "38163998",
+     "doi": "10.1210/clinem/dgad762",
+     "title": "Inositol for Polycystic Ovary Syndrome: A Systematic Review and Meta-analysis to Inform the 2023 Update of the International Evidence-based PCOS Guidelines",
+     "first_author": "Fitz V",
+     "year": 2024,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Manufactured by Lo.Li.Pharma (Rome, Italy), and each softgel capsule contains 550 mg MI, 13.8 mg DCI",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "The PCOS research is rock solid",
+   "reality": "It's messier than it looks. A well-known 2007 trial was retracted after one of its authors admitted it reused an older paper. In 2025 a journal put a warning on another study because one author's role at an inositol company may not have been disclosed. We didn't use either one.",
+   "sources": [
+    {
+     "pmid": "37782148",
+     "doi": "10.26355/eurrev_202309_33752",
+     "title": "Retraction Note: Randomized, double blind placebo-controlled trial: effects of Myo-inositol on ovarian function and metabolic factors in women with PCOS.",
+     "first_author": "Gerli S",
+     "year": 2023,
+     "journal": "European review for medical and pharmacological sciences",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The corresponding author admitted that the 2007 paper had been written by an uncredited student, who adapted the 2003 paper and submitted it as novel work without the consent of the authors.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40748343",
+     "doi": "10.26355/eurrev_202507_37339",
+     "title": "Expression of Concern.",
+     "first_author": "Editor in Chief",
+     "year": 2025,
+     "journal": "European review for medical and pharmacological sciences",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This expression of concern aims to notify a possible bias arising from an undeclared conflict of interest.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's natural metformin",
+   "reality": "They're not the same. In small trials they did about equally well on periods and insulin, and inositol was easier on the stomach. But metformin has the edge on extra body hair, and it's the one the guideline prefers for that. Don't swap a prescription without your doctor.",
+   "sources": [
+    {
+     "pmid": "38163998",
+     "doi": "10.1210/clinem/dgad762",
+     "title": "Inositol for Polycystic Ovary Syndrome: A Systematic Review and Meta-analysis to Inform the 2023 Update of the International Evidence-based PCOS Guidelines",
+     "first_author": "Fitz V",
+     "year": 2024,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Metformin may improve waist-hip ratio and hirsutism compared to inositol, but there is likely no difference for reproductive outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37580037",
+     "doi": "10.1093/humrep/dead156",
+     "title": "Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome",
+     "first_author": "Teede HJ",
+     "year": 2023,
+     "journal": "Human reproduction (Oxford, England)",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "inositol for hirsutism and central adiposity, noting that metformin has more gastrointestinal side effects than inositol.",
+     "funding_or_coi": "Funded by the Australian National Health and Medical Research Council, a government body."
+    }
+   ]
+  },
+  {
+   "claim": "It'll help you get pregnant",
+   "reality": "Nobody knows yet. The 2023 guideline calls inositol experimental for fertility, and a 2026 Cochrane review couldn't tell if it leads to more babies. If you're trying, see your doctor. There are treatments with better proof.",
+   "sources": [
+    {
+     "pmid": "37580037",
+     "doi": "10.1093/humrep/dead156",
+     "title": "Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome",
+     "first_author": "Teede HJ",
+     "year": 2023,
+     "journal": "Human reproduction (Oxford, England)",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "Inositol in any form alone, or in combination with other therapies, should be considered experimental therapy in women with PCOS with infertility",
+     "funding_or_coi": "Funded by the Australian National Health and Medical Research Council, a government body."
+    },
+    {
+     "pmid": "43049177",
+     "doi": "10.1002/14651858.CD012378.pub3",
+     "title": "Inositol for infertile women with polycystic ovary syndrome.",
+     "first_author": "Vercoe MA",
+     "year": 2026,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "We are uncertain whether myo-inositol, compared with no treatment, has an effect on live birth",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "A scoop a day calms anxiety",
+   "reality": "The panic trials used 12 to 18 g a day, and they had about 20 people each. A usual 2 to 4 g dose hasn't been shown to do anything for anxiety.",
+   "sources": [
+    {
+     "pmid": "7793450",
+     "doi": "10.1176/ajp.152.7.1084",
+     "title": "Double-blind, placebo-controlled, crossover trial of inositol treatment for panic disorder.",
+     "first_author": "Benjamin J",
+     "year": 1995,
+     "journal": "The American journal of psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Twenty-one patients with panic disorder with or without agoraphobia completed a double-blind, placebo-controlled, 4-week, random-assignment crossover treatment trial of 12 g/day of inositol.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It balances everyone's hormones",
+   "reality": "The hormone research is mostly in women with PCOS, plus one trial in men with infertility. We found no placebo-controlled trial showing it helps hormones in healthy women or healthy men. If you don't have PCOS or metabolic syndrome, there's not much reason to take it.",
+   "sources": [
+    {
+     "pmid": "41947399",
+     "doi": "10.1111/cen.70140",
+     "title": "Metabolic Phenotype Predicts Biochemical Response to Inositol Supplementation in Polycystic Ovary Syndrome: A Systematic Review and Meta-Analysis.",
+     "first_author": "Tienforti D",
+     "year": 2026,
+     "journal": "Clinical endocrinology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Inositol supplementation is associated with improvements in biochemical hyperandrogenism in women with PCOS",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Fertility",
+   "why": "Pregnancy and live birth are the main reason many people buy inositol, and the list has no name for them. For now they sit inside PCOS Symptoms."
+  }
+ ],
+ "unsure": [
+  "Costantino 2009 (counted for periods, blood pressure and triglycerides) reports insulin and free testosterone figures that look nearly identical to Iuorno 2002, a different trial. We found no notice from the journal. No grade depends on it, but check it before going public.",
+  "HOMA-IR isn't in the cut-off table. We called about 1 point moderate by judgment.",
+  "Garzon 2026 shows its trial results mainly in figures, so the exact trials behind its testosterone, glucose and BMI pools weren't checked one by one.",
+  "Khan 2022 and Le Donne 2019 were read only through two reviews. One review calls Khan a cohort study, the other calls it a randomized trial.",
+  "The Dutch trial (van der Wel 2025) was read as a summary. Its result for gestational diabetes alone isn't in the summary, so we count its combined result.",
+  "The 1996 mania case report was opened only as a PubMed record, with no summary. All we know is its title and that it was a case letter about a man.",
+  "The number of people in the newest gestational diabetes review (4,765) is much larger than our own trial total, so it may include trials of mixes.",
+  "Asimakopoulos 2024 printed its two rates the wrong way round in the summary. A published correction exists, and we counted it as a benefit.",
+  "Whether high-dose D-chiro-inositol harms eggs is argued both ways. The main paper for harm carries a journal warning, so we left the claim off the page.",
+  "Scite check pending: its daily limit was used up. All cited papers were checked in OpenAlex on 2026-12-23 instead. All matched and none was marked retracted.",
+  "PubMed lists the 2011 severe PMS trial under Gianfranco C. OpenAlex shows the author is Gianfranco Carlomagno, so we used that.",
+  "We didn't find any lab testing of what's inside inositol products."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "inositol AND polycystic ovary syndrome AND (meta-analysis OR systematic review)",
+   "results": "Reviews to November 2026 read; Garzon 2026, Cochrane 2026, Fitz 2024 and Greff 2023 used"
+  },
+  {
+   "tool": "PubMed get_full_text_article",
+   "query": "2023 international PCOS guideline",
+   "results": "Inositol sections 4.7 and 5.8 read in full"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "myo-inositol AND D-chiro-inositol AND ratio AND PCOS (40:1)",
+   "results": "Nordio 2012 and 2019 and the papers promoting 40:1"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "inositol AND (retraction OR expression of concern)",
+   "results": "More than a dozen retracted or flagged papers; none used as evidence of benefit"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "inositol AND gestational diabetes AND (randomized OR meta-analysis)",
+   "results": "13 trials with a usable result; Bertrand 2023 review is retracted"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "inositol AND (panic OR anxiety), AND depression, AND obsessive-compulsive",
+   "results": "No panic or anxiety trial newer than 2001 found"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "inositol AND sleep, two searches",
+   "results": "One controlled trial, in pregnant women"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "inositol AND (men OR healthy OR sperm OR testosterone)",
+   "results": "One clean placebo trial in infertile men; one pilot with no control group in older men"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "inositol AND mania",
+   "results": "One 1996 case letter"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "inositol AND (upper limit OR safety assessment)",
+   "results": "No official upper limit found"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "inositol supplement product label content analysis",
+   "results": "0 hits"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "All cited DOIs, plus PMIDs for papers without a DOI",
+   "results": "All matched, none marked retracted"
+  },
+  {
+   "tool": "Scite verify_papers",
+   "query": "Cited DOIs",
+   "results": "Daily limit reached, not run"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "2 searches on inositol trials",
+   "results": "Nothing extra that changed a grade"
+  }
+ ]
+}

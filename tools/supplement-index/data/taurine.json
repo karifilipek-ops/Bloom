@@ -1,0 +1,2232 @@
+{
+ "slug": "taurine",
+ "name": "Taurine",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Cheap and low risk for most healthy adults, but not a must-buy. It may lower blood pressure a little and might help you last longer in a hard effort, but it won't build strength, burn fat or sharpen your focus.",
+ "rows": [
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 19,
+   "studies_basis": "Counted by hand: placebo-controlled trials that gave taurine without caffeine and measured a time trial, time to exhaustion or a test to the limit. 5 improved, 2 improved only at some doses, 12 found no clear difference. Trials of energy drinks and caffeine mixes count only if they also had a taurine-only group. Zhang 2004 (11 men, before and after, no placebo) is left out. The pooled number is from Waldron 2018, which covered 10 trials.",
+   "counted_trials": [
+    {
+     "pmid": "22855206",
+     "who": "Balshaw 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31482309",
+     "who": "Waldron 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30776254",
+     "who": "Page 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38406865",
+     "who": "Yu 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29549523",
+     "who": "Waldron 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41158650",
+     "who": "Li 2025",
+     "result": "split"
+    },
+    {
+     "pmid": "42245559",
+     "who": "Cheng 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "27380030",
+     "who": "Ward 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "20739720",
+     "who": "Rutherford 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "29082444",
+     "who": "De Carvalho 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "33357070",
+     "who": "Simmonds 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "27109264",
+     "who": "Milioni 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "39419489",
+     "who": "Ghazzagh 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "42268287",
+     "who": "Júnior 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "25389379",
+     "who": "Kammerer 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "28745470",
+     "who": "Galan 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "28979213",
+     "who": "De Carvalho 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "39972259",
+     "who": "Yu 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "39948152",
+     "who": "Liu 2025",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Of 19 trials, 5 found a gain, 2 found one only at certain doses, and 12 found nothing clear. Races against the clock improved in only 1 of 4.",
+   "safety_label": null,
+   "effect_number": "Pooled, 10 trials: g 0.40 (95% CI 0.12 to 0.67). Time to exhaustion only, 7 trials: g 0.43 (0.12 to 0.75). Best single trials: 17.7 vs 16.0 min to exhaustion, and 25.2 vs 22.4 min in the heat. Time trials: 3 km run 1.7% faster (646.6 vs 658.5 s); 4 km cycling 390 vs 388 s, no difference.",
+   "real_life": "In the best race trial, eight trained runners finished 3 km about 12 seconds faster. Cyclists over 4 km gained nothing (390 vs 388 seconds). Most people wouldn't notice a gap that size.",
+   "groups": [
+    {
+     "group": "Racing the clock",
+     "finding": "1 of 4 trials got faster: a 3 km run by 1.7%. A 4 km ride, a longer cycling time trial and a 400 m swim didn't change."
+    },
+    {
+     "group": "Going until you can't",
+     "finding": "In two of the better trials, riders lasted 17.7 minutes instead of 16.0, and 25.2 instead of 22.4 in the heat. Most other trials of this kind found no clear gain."
+    },
+    {
+     "group": "Hot conditions",
+     "finding": "The most promising use. Four small trials in the heat found people lasted longer, though in two of them only some doses worked. A fifth found no clear gain from taurine alone."
+    }
+   ],
+   "dose": "1 to 6 g, most often 1 g or about 50 mg per kg of body weight",
+   "duration": "One dose, 1 to 2 hours before exercise",
+   "plain_english": "Taurine might help you hang on a little longer in a hard effort, but don't count on a faster race. Most trials found no clear gain. When it did work, it was mostly in tests where you ride until you quit, and often in the heat.",
+   "sources": [
+    {
+     "pmid": "29546641",
+     "doi": "10.1007/s40279-018-0896-2",
+     "title": "The Effects of an Oral Taurine Dose and Supplementation Period on Endurance Exercise Performance in Humans: A Meta-Analysis.",
+     "first_author": "Waldron M",
+     "year": 2018,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Taurine ingestion improved overall endurance performance (Hedges' g = 0.40, 95% CI 0.12-0.67, P = 0.004), which was similar in TTE trials",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22855206",
+     "doi": "10.1007/s00726-012-1372-1",
+     "title": "The effect of acute taurine ingestion on 3-km running performance in trained middle-distance runners.",
+     "first_author": "Balshaw TG",
+     "year": 2013,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ingestion of TA significantly improved 3KTT performance (TA 646.6 ± 52.8 s and PL 658.5 ± 58.2 s) (p = 0.013) equating to a 1.7 % improvement",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31482309",
+     "doi": "10.1007/s00726-019-02775-6",
+     "title": "Oral taurine improves critical power and severe-intensity exercise tolerance.",
+     "first_author": "Waldron M",
+     "year": 2019,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "TTE 5% > CP increased (P < 0.05) by 1.7 min after taurine (17.7 min) compared to placebo (16.0 min)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30776254",
+     "doi": "10.1080/17461391.2019.1578417",
+     "title": "Acute taurine supplementation enhances thermoregulation and endurance cycling performance in the heat.",
+     "first_author": "Page LK",
+     "year": 2019,
+     "journal": "Eur J Sport Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Taurine supplementation increased time to exhaustion by 10% (25.16 min vs. 22.43 min, p = 0.040)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41158650",
+     "doi": "10.3389/fnut.2025.1632131",
+     "title": "Dose-response relationship of taurine on endurance cycling performance under hot and humid conditions.",
+     "first_author": "Li X",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute 4 g taurine supplementation enhanced time to exhaustion during graded cycling by improving thermoregulatory responses, whereas 1 g and 6 g doses showed no ergogenic effects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38406865",
+     "doi": "10.1177/19417381241231627",
+     "title": "Effects of Caffeine-Taurine Co-Ingestion on Endurance Cycling Performance in High Temperature and Humidity Environments.",
+     "first_author": "Yu P",
+     "year": 2024,
+     "journal": "Sports Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "All experimental groups improved TTE compared with the placebo group.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Most single trials found no clear gain, including three of the four time trials. A week of taurine also raised blood levels without raising the amount in muscle.",
+   "counter_sources": [
+    {
+     "pmid": "27380030",
+     "doi": "10.1007/s00726-016-2282-4",
+     "title": "The effect of acute taurine ingestion on 4-km time trial performance in trained cyclists.",
+     "first_author": "Ward R",
+     "year": 2016,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a pre-exercise dose of 1000 mg TAU offers no performance advantage during 4-km TT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20739720",
+     "doi": "10.1123/ijsnem.20.4.322",
+     "title": "The effect of acute taurine ingestion on endurance performance and metabolism in well-trained cyclists.",
+     "first_author": "Rutherford JA",
+     "year": 2010,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The acute ingestion of 1.66 g of T before exercise did not enhance TT performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29082444",
+     "doi": "10.1007/s00726-017-2505-3",
+     "title": "Taurine supplementation can increase lipolysis and affect the contribution of energy systems during front crawl maximal effort.",
+     "first_author": "De Carvalho FG",
+     "year": 2018,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute taurine supplementation 120 min before performing a maximal effort did not improve swimmer performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39972259",
+     "doi": "10.1177/19417381251320095",
+     "title": "Effect of Taurine Combined With Creatine on Repeated Sprinting Ability After Exhaustive Exercise Under Hot and Humid Conditions.",
+     "first_author": "Yu P",
+     "year": 2025,
+     "journal": "Sports Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "TTE was significantly higher in the T+C group than in the P group (P = 0.04).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18583380",
+     "doi": "10.1152/japplphysiol.90525.2008",
+     "title": "Seven days of oral taurine supplementation does not increase muscle taurine content or alter substrate metabolism during prolonged exercise in humans.",
+     "first_author": "Galloway SD",
+     "year": 2008,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "seven days of T had no effect on muscle taurine content (mmol/kg dry muscle) at rest",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "power-output",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "Counted by hand: placebo-controlled trials with a taurine-only group that measured peak or average power, sprints or jumps. 5 improved, 4 were split by dose, sex, test or caffeine habit, 4 found no clear difference and 1 was worse. Nearly all gave a single dose.",
+   "counted_trials": [
+    {
+     "pmid": "43203267",
+     "who": "Ozan 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42112616",
+     "who": "Bi̇lgi̇n 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37398976",
+     "who": "Buzdağlı 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28338362",
+     "who": "Warnock 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36297081",
+     "who": "Ozan 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37024995",
+     "who": "Bingöl Diedhiou 2024",
+     "result": "split"
+    },
+    {
+     "pmid": "42245559",
+     "who": "Cheng 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "39948152",
+     "who": "Liu 2025",
+     "result": "split"
+    },
+    {
+     "pmid": "28945675",
+     "who": "Lim 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "42421135",
+     "who": "Köse 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "34941800",
+     "who": "Karayigit 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "39972259",
+     "who": "Yu 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "25389379",
+     "who": "Kammerer 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "29549523",
+     "who": "Waldron 2018",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Of 14 trials, 5 found a clear gain, 4 were split, 4 found nothing and 1 found worse sprints. They were small, and the size of the gain ranged from nothing to more than 13%.",
+   "safety_label": null,
+   "effect_number": "Peak power on a 30-second bike sprint: +13.4% with 6 g in 30 speed skaters; about +3% with 3 g in 20 boxers (653.6 vs 633.0 W); no change with 1 g in female athletes. Pooled single-dose performance of all kinds, 23 trials: g 0.25 (95% CI 0.10 to 0.39), low to very low certainty.",
+   "real_life": "In one trial, 20 boxers hit about 3% more peak power on an all-out bike sprint (654 vs 633 watts). Another trial saw sprints get worse after a hard ride to exhaustion.",
+   "groups": [
+    {
+     "group": "4 to 6 g",
+     "finding": "Where trials found a gain, the dose was usually 3 g or more. In a trial that compared doses, 4 g and 6 g helped and 2 g didn't."
+    },
+    {
+     "group": "If you don't use caffeine",
+     "finding": "In one lab trial, taurine cut best leg power by 8% in people who don't use caffeine, and raised it by 5% in caffeine users who had skipped theirs."
+    }
+   ],
+   "dose": "3 to 6 g in most trials that found a gain",
+   "duration": "One dose, about 1 hour before",
+   "plain_english": "You might get a little more pop in a short, all-out effort, but the trials don't agree. The gains mostly came from trained athletes on a bike sprint test. Nobody has shown it carries over to your lifts.",
+   "sources": [
+    {
+     "pmid": "37398976",
+     "doi": "10.5114/biolsport.2023.119990",
+     "title": "Taurine supplementation enhances anaerobic power in elite speed skaters: A double-blind, randomized, placebo-controlled, crossover study.",
+     "first_author": "Buzdağlı Y",
+     "year": 2023,
+     "journal": "Biol Sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "TAU improved peak (Δ% = 13.41, p < 0.001, d = 1.71), mean (Δ% = 3.95, p = 0.002, d = 1.04), and minimum power output",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37024995",
+     "doi": "10.1080/15438627.2023.2198129",
+     "title": "The effects of taurine ingestion on anaerobic and physiological performance in female rugby players.",
+     "first_author": "Bingöl Diedhiou A",
+     "year": 2024,
+     "journal": "Res Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "LOWTAU did not affect PP, MP, HR, lactate and glucose compared to PLA (p > 0.05), while MODTAU improved MP and HIGHTAU improved PP and MP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36297081",
+     "doi": "10.3390/nu14204399",
+     "title": "Does Single or Combined Caffeine and Taurine Supplementation Improve Athletic and Cognitive Performance without Affecting Fatigue Level in Elite Boxers? A Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Ozan M",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "it was determined that a single dose of TAU, created a significant difference (p < 0.05) in peak power (W/kg)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43203267",
+     "doi": "10.1080/15502783.2026.2779918",
+     "title": "Effects of taurine supplementation at different times of day on anaerobic performance, neuromuscular fatigue, and cognitive function in elite boxers: a randomized double-blind crossover study.",
+     "first_author": "Ozan M",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute taurine improved peak anaerobic power in elite boxers, but its effect did not differ between morning and evening ingestion.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40852891",
+     "doi": "10.1111/sms.70123",
+     "title": "Does One Shot Work? The Acute Impact of a Single Taurine Dose on Exercise Performance: A Meta-Analytic Review.",
+     "first_author": "Deng H",
+     "year": 2025,
+     "journal": "Scand J Med Sci Sports",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "acute taurine ingestion may be associated with small-to-moderate improvements in overall performance (g = 0.25, 95% CI [0.10, 0.39], I^2^ = 61%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 1 g dose did nothing on its own in female athletes, a trial in 9 women found worse repeat sprints, and people who don't use caffeine lost power in one lab trial.",
+   "counter_sources": [
+    {
+     "pmid": "34941800",
+     "doi": "10.3390/sports9120162",
+     "title": "Combined but Not Isolated Ingestion of Caffeine and Taurine Improves Wingate Sprint Performance in Female Team-Sport Athletes Habituated to Caffeine.",
+     "first_author": "Karayigit R",
+     "year": 2021,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CAF and TAU independently failed to augment WAnT performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29549523",
+     "doi": "10.1007/s00726-018-2554-2",
+     "title": "The effects of taurine on repeat sprint cycling after low or high cadence exhaustive exercise in females.",
+     "first_author": "Waldron M",
+     "year": 2018,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "higher peak sprint power in the placebo conditions compared to taurine (sprint 2-6; P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28945675",
+     "doi": "10.1249/MSS.0000000000001432",
+     "title": "The Effect of Acute Taurine Ingestion on Human Maximal Voluntary Muscle Contraction.",
+     "first_author": "Lim ZIX",
+     "year": 2018,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Taurine ingestion is detrimental to maximal voluntary muscle power and both maximal isokinetic and isometric peak torque in noncaffeine consumers",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42421135",
+     "doi": "10.1186/s13102-026-01863-x",
+     "title": "Effects of combined low-dose caffeine and taurine on anaerobic, neuromuscular, and cognitive performance: a double-blind randomized placebo-controlled crossover study.",
+     "first_author": "Köse Y",
+     "year": 2026,
+     "journal": "BMC Sports Sci Med Rehabil",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Taurine supplementation alone did not significantly affect performance outcomes.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials with a taurine-only group that measured strength. 1 improved, 1 improved on one of several measures, 1 was worse in people who don't use caffeine, and 2 found no change in grip strength.",
+   "counted_trials": [
+    {
+     "pmid": "24383513",
+     "who": "da Silva 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29039798",
+     "who": "McLeay 2017",
+     "result": "split"
+    },
+    {
+     "pmid": "28945675",
+     "who": "Lim 2018",
+     "result": "worse"
+    },
+    {
+     "pmid": "42421135",
+     "who": "Köse 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "25389379",
+     "who": "Kammerer 2014",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Five small trials point in different directions: one better, one partly better, one worse and two with no change. None was a training study that tracked lifts.",
+   "safety_label": null,
+   "effect_number": "Leg strength in people who don't use caffeine: best peak torque down 5.0% (P = 0.016) after 40 mg/kg. In caffeine users: no change. Arm strength recovery after hard lowering reps: better on 1 of several measures.",
+   "real_life": "No trial we found shows taurine adds weight to your squat, bench or deadlift. In one lab trial, people who don't use caffeine were about 5% weaker on their best leg effort.",
+   "groups": [
+    {
+     "group": "Recovering from hard lowering reps",
+     "finding": "21 young men who took taurine for three weeks held on to more arm strength after a punishing curl workout than the placebo group did."
+    },
+    {
+     "group": "Grip strength",
+     "finding": "Two trials found no change from a single dose."
+    }
+   ],
+   "dose": "1 g to about 4 g (40 to 100 mg per kg of body weight)",
+   "duration": "One dose in three trials, 3 to 21 days in the other two",
+   "plain_english": "Don't expect taurine to make you stronger. The few trials are small and don't agree, and one even found people got a bit weaker. The best result was about keeping strength after a brutal arm workout, not building it.",
+   "sources": [
+    {
+     "pmid": "28945675",
+     "doi": "10.1249/MSS.0000000000001432",
+     "title": "The Effect of Acute Taurine Ingestion on Human Maximal Voluntary Muscle Contraction.",
+     "first_author": "Lim ZIX",
+     "year": 2018,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant fall in first (-16.1%; P = 0.013) and best peak torque (-5.0%; P = 0.016)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24383513",
+     "doi": "10.1139/apnm-2012-0229",
+     "title": "Effects of taurine supplementation following eccentric exercise in young adults.",
+     "first_author": "da Silva LA",
+     "year": 2014,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The taurine supplementation resulted in increased strength levels and thiol total content and decreased muscle soreness",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29039798",
+     "doi": "10.3390/antiox6040079",
+     "title": "The Effect of Taurine on the Recovery from Eccentric Exercise-Induced Muscle Damage in Males.",
+     "first_author": "McLeay Y",
+     "year": 2017,
+     "journal": "Antioxidants (Basel)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Significant treatment effects were observed only for peak eccentric torque (p < 0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two trials found no change in grip strength from taurine on its own.",
+   "counter_sources": [
+    {
+     "pmid": "42421135",
+     "doi": "10.1186/s13102-026-01863-x",
+     "title": "Effects of combined low-dose caffeine and taurine on anaerobic, neuromuscular, and cognitive performance: a double-blind randomized placebo-controlled crossover study.",
+     "first_author": "Köse Y",
+     "year": 2026,
+     "journal": "BMC Sports Sci Med Rehabil",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Taurine supplementation alone did not significantly affect performance outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25389379",
+     "doi": "10.1186/s12970-014-0044-9",
+     "title": "Effects of energy drink major bioactive compounds on the performance of young adults in fitness and cognitive tests: a randomized controlled trial.",
+     "first_author": "Kammerer M",
+     "year": 2014,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The consumption of caffeine (80 mg) and taurine (1000 mg) or their combination does not increase the physical and cognitive ability in young adults during exercise.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials with a taurine-only group that rated soreness. 2 found less soreness, 1 found no change. Ra 2015 has no abstract, so its result comes from a review (Kurtz 2021). About 68 people were in the taurine and placebo groups.",
+   "counted_trials": [
+    {
+     "pmid": "24383513",
+     "who": "da Silva 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25833543",
+     "who": "Ra 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24195702",
+     "who": "Ra 2013",
+     "result": "none"
+    }
+   ],
+   "participants": 68,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only three small trials, all in young men and all using hard arm exercise. Two found less soreness and one found none, so it could go either way.",
+   "safety_label": null,
+   "effect_number": "No pooled number. da Silva 2014 (21 men, 50 mg/kg a day): less soreness than placebo. Ra 2015 (29 men, 6 g a day): less soreness. Ra 2013 (6 g a day): no difference for taurine without BCAAs.",
+   "real_life": null,
+   "groups": [],
+   "dose": "About 4 to 6 g a day, split up",
+   "duration": "Started 2 weeks before the workout and kept up for days after",
+   "plain_english": "It might take the edge off sore muscles, but three small trials can't settle it. Two found less soreness and one found none. They had people take it every day for two weeks beforehand, so a single scoop after the gym hasn't been shown to work.",
+   "sources": [
+    {
+     "pmid": "24383513",
+     "doi": "10.1139/apnm-2012-0229",
+     "title": "Effects of taurine supplementation following eccentric exercise in young adults.",
+     "first_author": "da Silva LA",
+     "year": 2014,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "decreased muscle soreness, lactate dehydrogenase level, creatine kinase activity, and oxidative damage",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34039357",
+     "doi": "10.1186/s12970-021-00438-0",
+     "title": "Taurine in sports and exercise.",
+     "first_author": "Kurtz JA",
+     "year": 2021,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Muscle soreness during a 4-day recovery period after exercise was attenuated in the participants who consumed taurine",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the third trial, taurine on its own did nothing for soreness. Only taurine plus BCAAs beat placebo.",
+   "counter_sources": [
+    {
+     "pmid": "34039357",
+     "doi": "10.1186/s12970-021-00438-0",
+     "title": "Taurine in sports and exercise.",
+     "first_author": "Kurtz JA",
+     "year": 2021,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "there was no effect of prolonged taurine use, without the combination of BCAA, on soreness",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24195702",
+     "doi": "10.1186/1550-2783-10-51",
+     "title": "Combined effect of branched-chain amino acids and taurine supplementation on delayed onset muscle soreness and muscle damage in high-intensity eccentric exercise.",
+     "first_author": "Ra SG",
+     "year": 2013,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In the combined group, VAS and 8-OHdG two days after exercise",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 9,
+   "studies_min": true,
+   "studies_basis": "Blood pressure trials pooled in Wang 2026, which left out athletes and healthy young people. The reviews that give the mmHg numbers (Nie 2026, 34 trials in total; Tzang 2024, 20 in total) don't say in their text how many measured blood pressure, so 9 is a floor.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Several reviews agree on a drop of about 4 points in the top number, but single trials ranged from nothing to 15 points. In one review, people with diabetes saw no drop.",
+   "safety_label": null,
+   "effect_number": "Top number: -4.0 mmHg (95% CI -7.3 to -0.7; I-squared 85%) in Tzang 2024 and -4.4 (-7.3 to -1.5) in Nie 2026. Bottom number: -1.4 (-2.5 to -0.4) and -2.5 (-4.0 to -1.1).",
+   "real_life": "About 4 points off the top number, such as 128 down to 124. You wouldn't feel it, and it doesn't replace blood pressure medicine.",
+   "groups": [
+    {
+     "group": "Healthy people",
+     "finding": "The top number fell about 3 points, so it isn't only people with high readings."
+    },
+    {
+     "group": "High blood pressure",
+     "finding": "The top number fell about 9 points on average, but the trials varied so much that the true effect could be close to zero."
+    },
+    {
+     "group": "Slightly high blood pressure",
+     "finding": "In 120 adults, 1.6 g a day for 12 weeks lowered the 24-hour top number by 3.8 points, against 0.3 with placebo."
+    },
+    {
+     "group": "Diabetes",
+     "finding": "No drop when trials were pooled. A newer trial in 165 people did find a drop with 2.4 g a day."
+    }
+   ],
+   "dose": "1 to 6 g a day, most often 1.5 to 3 g",
+   "duration": "From a single day to 12 weeks in most trials",
+   "plain_english": "Taurine may lower your blood pressure a little. It isn't only for people with high readings, since healthy people saw a small drop too. The results jump around a lot from trial to trial, so don't bank on it.",
+   "sources": [
+    {
+     "pmid": "39148075",
+     "doi": "10.1186/s12937-024-00995-5",
+     "title": "Insights into the cardiovascular benefits of taurine: a systematic review and meta-analysis.",
+     "first_author": "Tzang CC",
+     "year": 2024,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Taurine significantly reduced SBP in healthy individuals, heart failure patients, and those with other diseases, while significantly lowered DBP in hypertensive patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41275513",
+     "doi": "10.1093/nutrit/nuaf220",
+     "title": "Effects of Oral Taurine Supplementation on Cardiometabolic Risk Factors: A Meta-analysis and Systematic Review of Randomized Clinical Trials.",
+     "first_author": "Nie Z",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "systolic blood pressure (MD, -4.38 mmHg; 95% CI, -7.26 to -1.50), diastolic blood pressure (MD, -2.54 mmHg; 95% CI, -3.97 to -1.11)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41803812",
+     "doi": "10.1186/s12879-026-13009-y",
+     "title": "Taurine supplementation as a therapeutic strategy for cellular senescence and chronic inflammation in long COVID: a systematic review and meta-analysis.",
+     "first_author": "Wang K",
+     "year": 2026,
+     "journal": "BMC Infect Dis",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "There were 9 studies that examined the effect of taurine supplementation on blood pressure",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30006901",
+     "doi": "10.1007/s11906-018-0881-z",
+     "title": "The Effects of Oral Taurine on Resting Blood Pressure in Humans: a Meta-Analysis.",
+     "first_author": "Waldron M",
+     "year": 2018,
+     "journal": "Curr Hypertens Rep",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "mean ~ 3 mmHg reductions in both SBP (range = 0-15 mmHg) and DBP (range = 0-7 mmHg)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26781281",
+     "doi": "10.1161/HYPERTENSIONAHA.115.06624",
+     "title": "Taurine Supplementation Lowers Blood Pressure and Improves Vascular Function in Prehypertension: Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Sun Q",
+     "year": 2016,
+     "journal": "Hypertension",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean ambulatory systolic BP reduction for taurine/placebo was 3.8/0.3 mm Hg",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40546935",
+     "doi": "10.1016/j.isci.2025.112719",
+     "title": "Taurine ameliorates blood pressure and vascular function in patients with type 2 diabetes: Randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Li Y",
+     "year": 2025,
+     "journal": "iScience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Compared to the placebo, taurine led to a significant reduction in systolic BP",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review of taurine in diabetes found no clear blood pressure change.",
+   "counter_sources": [
+    {
+     "pmid": "35769396",
+     "doi": "10.1016/j.fochms.2022.100106",
+     "title": "The effects of taurine supplementation on diabetes mellitus in humans: A systematic review and meta-analysis.",
+     "first_author": "Tao X",
+     "year": 2022,
+     "journal": "Food Chem (Oxf)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "has no significant effect on serum lipids, blood pressure and body composition in diabetic patients",
+     "funding_or_coi": "Funded by the National Natural Science Foundation of China; authors declare no conflict of interest"
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_min": true,
+   "studies_basis": "The 5 diabetes trials pooled for long-term blood sugar (HbA1c) in Tao 2022. Only 2 of them had usable fasting numbers. At least four more diabetes trials exist outside that pool (Maleki 2020, Moludi 2022, Shari 2019, Chauncey 2003), so 5 is a floor.",
+   "participants": 209,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Reviews find a small drop in people with diabetes or obesity, but the diabetes trials split: two found lower fasting sugar than placebo and three didn't.",
+   "safety_label": null,
+   "effect_number": "Diabetes, HbA1c: SMD -0.41 (95% CI -0.74 to -0.09), 5 trials. Overweight or obese adults, some with diabetes: fasting sugar -5.6 mg/dL (-10.1 to -1.1), or -7.1 (-12.5 to -1.7) at 3 g a day; HbA1c -0.37 points (-0.61 to -0.13) at 3 g a day.",
+   "real_life": "At 3 g a day, about 7 mg/dL off fasting sugar in adults who were overweight or obese, some with diabetes. That's like going from 150 to 143.",
+   "groups": [
+    {
+     "group": "Normal blood sugar",
+     "finding": "Little or nothing to gain. In 20 overweight men with a family history of diabetes, 1.5 g a day for 8 weeks didn't change how their insulin worked."
+    },
+    {
+     "group": "Under 3 g a day",
+     "finding": "No clear drop in fasting sugar in the review that split trials by dose."
+    }
+   ],
+   "dose": "3 g a day in the trials that worked",
+   "duration": "8 weeks or more",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If it's high, taurine may bring it down a little, but it doesn't replace your medicine. Of five diabetes trials that compared fasting sugar with placebo, three found no drop.",
+   "sources": [
+    {
+     "pmid": "35769396",
+     "doi": "10.1016/j.fochms.2022.100106",
+     "title": "The effects of taurine supplementation on diabetes mellitus in humans: A systematic review and meta-analysis.",
+     "first_author": "Tao X",
+     "year": 2022,
+     "journal": "Food Chem (Oxf)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "taurine could significantly reduce HbA1c (SMD -0.41[95% CI: -0.74, -0.09], p = 0.01), Fasting Blood Sugar (SMD - 1.28[95% CI: -2.42, -0.14], p = 0.03)",
+     "funding_or_coi": "Funded by the National Natural Science Foundation of China; authors declare no conflict of interest"
+    },
+    {
+     "pmid": "39796489",
+     "doi": "10.3390/nu17010055",
+     "title": "Effect of Long-Term Taurine Supplementation on the Lipid and Glycaemic Profile in Adults with Overweight or Obesity: A Systematic Review and Meta-Analysis.",
+     "first_author": "Sun Q",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the long-term intake of 3 g of taurine significantly improved HbA1c (WMD = -0.37%, 95% CI: -0.61 to -0.13, p = 0.003, I^2^ = 0%) and FPG levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32861603",
+     "doi": "10.1016/j.jcjd.2020.05.004",
+     "title": "The Effects of Taurine Supplementation on Metabolic Profiles, Pentosidine, Soluble Receptor of Advanced Glycation End Products and Methylglyoxal in Adults With Type 2 Diabetes: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Esmaeili F",
+     "year": 2021,
+     "journal": "Can J Diabetes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean serum levels of fasting blood sugar (p=0.01), glycated hemoglobin (p=0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32472292",
+     "doi": "10.1007/s00726-020-02859-8",
+     "title": "The effects of taurine supplementation on glycemic control and serum lipid profile in patients with type 2 diabetes: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Maleki V",
+     "year": 2020,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "taurine supplementation (3000 mg/day) for 8 weeks could improve the glycemic indexes and lipid profiles including TC and LDL-C",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38755142",
+     "doi": "10.1038/s41387-024-00289-z",
+     "title": "Taurine reduces the risk for metabolic syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Tzang CC",
+     "year": 2024,
+     "journal": "Nutr Diabetes",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "This suggests that taurine's impact might be less pronounced in those with normal blood sugar regulation.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An older pooled review of mostly ill adults found no change in fasting sugar at all. Three diabetes trials found no benefit over placebo, including the largest (120 people). And two large population studies found that people who eat more taurine don't get less type 2 diabetes.",
+   "counter_sources": [
+    {
+     "pmid": "32871172",
+     "doi": "10.1016/j.ejphar.2020.173533",
+     "title": "The effects of taurine supplementation on obesity, blood pressure and lipid profile: A meta-analysis of randomized controlled trials.",
+     "first_author": "Guan L",
+     "year": 2020,
+     "journal": "Eur J Pharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "it had no effect on fasting blood glucose (WMD: 0.06 mg/dl)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34836211",
+     "doi": "10.3390/nu13113958",
+     "title": "The Effects of TRX Suspension Training Combined with Taurine Supplementation on Body Composition, Glycemic and Lipid Markers in Women with Type 2 Diabetes.",
+     "first_author": "Samadpour Masouleh S",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "taurine supplementation alone failed to show hypoglycemic and hypolipidemic properties",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35870947",
+     "doi": "10.1186/s12986-022-00684-2",
+     "title": "Protective and therapeutic effectiveness of taurine supplementation plus low calorie diet on metabolic parameters and endothelial markers in patients with diabetes mellitus: a randomized, clinical trial.",
+     "first_author": "Moludi J",
+     "year": 2022,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Taurine supplementation did not improve other metabolic parameters including lipid profiles, glycated hemoglobin, and fasting blood glucose (FBG).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15054439",
+     "doi": "10.1038/sj.ejcn.1601955",
+     "title": "Effect of taurine treatment on insulin secretion and action, and on serum lipid levels in overweight men with a genetic predisposition for type II diabetes mellitus.",
+     "first_author": "Brøns C",
+     "year": 2004,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Daily supplementation with 1.5 g taurine for 8 weeks had no effect on insulin secretion or sensitivity, or on blood lipid levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42697512",
+     "doi": "10.1016/j.tjnut.2026.101818",
+     "title": "Habitual Taurine Intake and Plasma Taurine Concentration Are Not Associated With Risk of Incident Type 2 Diabetes.",
+     "first_author": "Zhang S",
+     "year": 2026,
+     "journal": "J Nutr",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Neither habitual taurine intake nor plasma taurine concentration was associated with risk of incident T2D in population-based settings.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 12,
+   "studies_min": true,
+   "studies_basis": "Triglyceride trials pooled in Wang 2026. The reviews that give mg/dL (Tzang 2024, 25 trials in total; Nie 2026, 34 in total) don't say in their text how many measured triglycerides, so 12 is a floor.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Four reviews found a small drop on average, but several single trials found nothing, and trials in people with diabetes showed no clear change.",
+   "safety_label": null,
+   "effect_number": "-18.3 mg/dL (95% CI -25.6 to -11.0) in Tzang 2024 and -14.4 (-23.6 to -5.3) in Nie 2026. Diabetes only: SMD -0.26 (-0.55 to 0.02), not clear.",
+   "real_life": "About 14 to 18 mg/dL lower. If yours are 150, that's down to roughly 135.",
+   "groups": [
+    {
+     "group": "Diabetes",
+     "finding": "No clear change when trials were pooled."
+    },
+    {
+     "group": "Healthy men on a fatty diet",
+     "finding": "In 22 young men eating a high-fat diet, triglycerides went up with taurine, not down."
+    }
+   ],
+   "dose": "1.5 to 3 g a day in most trials",
+   "duration": "7 weeks or longer",
+   "plain_english": "Taurine may lower triglycerides, a blood fat, by a small amount. The average looks decent, but plenty of single trials found nothing. Most people studied were overweight or ill, so a healthy lifter would likely see less.",
+   "sources": [
+    {
+     "pmid": "38755142",
+     "doi": "10.1038/s41387-024-00289-z",
+     "title": "Taurine reduces the risk for metabolic syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Tzang CC",
+     "year": 2024,
+     "journal": "Nutr Diabetes",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "TG (WMD: -18.315 mg/dL, 95% CI: -25.628 to -11.002, p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41275513",
+     "doi": "10.1093/nutrit/nuaf220",
+     "title": "Effects of Oral Taurine Supplementation on Cardiometabolic Risk Factors: A Meta-analysis and Systematic Review of Randomized Clinical Trials.",
+     "first_author": "Nie Z",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "triglycerides (MD, -14.42 mg/dL; 95% CI, -23.60 to -5.25)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41803812",
+     "doi": "10.1186/s12879-026-13009-y",
+     "title": "Taurine supplementation as a therapeutic strategy for cellular senescence and chronic inflammation in long COVID: a systematic review and meta-analysis.",
+     "first_author": "Wang K",
+     "year": 2026,
+     "journal": "BMC Infect Dis",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "triglycerides (12 studies: SMD -0.50, 95% CI: -0.98 to -0.03)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32871172",
+     "doi": "10.1016/j.ejphar.2020.173533",
+     "title": "The effects of taurine supplementation on obesity, blood pressure and lipid profile: A meta-analysis of randomized controlled trials.",
+     "first_author": "Guan L",
+     "year": 2020,
+     "journal": "Eur J Pharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "triglycerides (WMD: -13.05 mg/dl; 95%CI, -25.88 to -0.22)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15221507",
+     "doi": "10.1007/s00726-003-0059-z",
+     "title": "Beneficial effects of taurine on serum lipids in overweight or obese non-diabetic subjects.",
+     "first_author": "Zhang M",
+     "year": 2004,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Taurine supplementation decreased TG and AI significantly.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The pooled diabetes trials found no clear change, and two diabetes trials and a trial in overweight men each found nothing.",
+   "counter_sources": [
+    {
+     "pmid": "35769396",
+     "doi": "10.1016/j.fochms.2022.100106",
+     "title": "The effects of taurine supplementation on diabetes mellitus in humans: A systematic review and meta-analysis.",
+     "first_author": "Tao X",
+     "year": 2022,
+     "journal": "Food Chem (Oxf)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "TG (SMD -0.26 [95% CI: -0.55, 0.02], p = 0.07), but did not reach statistical significance",
+     "funding_or_coi": "Funded by the National Natural Science Foundation of China; authors declare no conflict of interest"
+    },
+    {
+     "pmid": "35870947",
+     "doi": "10.1186/s12986-022-00684-2",
+     "title": "Protective and therapeutic effectiveness of taurine supplementation plus low calorie diet on metabolic parameters and endothelial markers in patients with diabetes mellitus: a randomized, clinical trial.",
+     "first_author": "Moludi J",
+     "year": 2022,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Taurine supplementation did not improve other metabolic parameters including lipid profiles, glycated hemoglobin, and fasting blood glucose (FBG).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32472292",
+     "doi": "10.1007/s00726-020-02859-8",
+     "title": "The effects of taurine supplementation on glycemic control and serum lipid profile in patients with type 2 diabetes: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Maleki V",
+     "year": 2020,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was no significant changes in HbA1c, triglyceride, HDL-C, anthropometric indicators or dietary intakes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15054439",
+     "doi": "10.1038/sj.ejcn.1601955",
+     "title": "Effect of taurine treatment on insulin secretion and action, and on serum lipid levels in overweight men with a genetic predisposition for type II diabetes mellitus.",
+     "first_author": "Brøns C",
+     "year": 2004,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant effect of taurine supplementation on blood lipid levels as well.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8915402",
+     "doi": "10.1007/978-1-4899-0182-8_68",
+     "title": "Effects of oral taurine supplementation on lipids and sympathetic nerve tone.",
+     "first_author": "Mizushima S",
+     "year": 1996,
+     "journal": "Adv Exp Med Biol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The T-group showed significant increases in VLDL-CHO, VLDL and TG.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 8,
+   "studies_min": true,
+   "studies_basis": "LDL trials pooled in Wang 2026. The reviews that give mg/dL (Tzang 2024, Nie 2026) don't say in their text how many measured LDL, so 8 is a floor.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two reviews found a drop of 5 to 6 mg/dL. A third found a similar number but couldn't rule out zero, and trials in people with diabetes showed no clear change overall.",
+   "safety_label": null,
+   "effect_number": "-5.1 mg/dL (95% CI -8.4 to -1.8) in Nie 2026 and -6.5 (-10.9 to -2.1) in Tzang 2024. HDL: no clear change.",
+   "real_life": "About 5 mg/dL lower. If your LDL is 130, that's about 125. That's too small to treat high cholesterol.",
+   "groups": [
+    {
+     "group": "While losing weight",
+     "finding": "In 38 women with obesity on a diet, those taking 3 g a day lowered their LDL more than those on placebo."
+    }
+   ],
+   "dose": "1.5 to 3 g a day",
+   "duration": "8 weeks or longer",
+   "plain_english": "Taurine may nudge LDL, the \"bad\" cholesterol, down a little. The drop is small enough that you'd only see it on a blood test. It isn't a stand-in for diet changes or medicine.",
+   "sources": [
+    {
+     "pmid": "41275513",
+     "doi": "10.1093/nutrit/nuaf220",
+     "title": "Effects of Oral Taurine Supplementation on Cardiometabolic Risk Factors: A Meta-analysis and Systematic Review of Randomized Clinical Trials.",
+     "first_author": "Nie Z",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "low-density lipoprotein cholesterol (MD, -5.08 mg/dL; 95% CI, -8.35 to -1.81)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41803812",
+     "doi": "10.1186/s12879-026-13009-y",
+     "title": "Taurine supplementation as a therapeutic strategy for cellular senescence and chronic inflammation in long COVID: a systematic review and meta-analysis.",
+     "first_author": "Wang K",
+     "year": 2026,
+     "journal": "BMC Infect Dis",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "low-density lipoprotein (LDL, 8 studies: SMD -0.33, 95% CI: -0.55 to -0.11",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32861603",
+     "doi": "10.1016/j.jcjd.2020.05.004",
+     "title": "The Effects of Taurine Supplementation on Metabolic Profiles, Pentosidine, Soluble Receptor of Advanced Glycation End Products and Methylglyoxal in Adults With Type 2 Diabetes: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Esmaeili F",
+     "year": 2021,
+     "journal": "Can J Diabetes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "low-density lipoprotein cholesterol (p=0.03) significantly were reduced in the taurine group at completion compared with the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32696178",
+     "doi": "10.1007/s00726-020-02876-7",
+     "title": "Effect of weight-loss diet combined with taurine supplementation on body composition and some biochemical markers in obese women: a randomized clinical trial.",
+     "first_author": "Haidari F",
+     "year": 2020,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tau supplementation along with a weight-loss diet may be more effective in improving the lipid profile",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An earlier review found no clear LDL drop, and neither did the pooled diabetes trials.",
+   "counter_sources": [
+    {
+     "pmid": "32871172",
+     "doi": "10.1016/j.ejphar.2020.173533",
+     "title": "The effects of taurine supplementation on obesity, blood pressure and lipid profile: A meta-analysis of randomized controlled trials.",
+     "first_author": "Guan L",
+     "year": 2020,
+     "journal": "Eur J Pharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "it had no effect on fasting blood glucose (WMD: 0.06 mg/dl), HDL-C (WMD: 0.90 mg/dl), LDL-C (WMD: -6.17 mg/dl)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35769396",
+     "doi": "10.1016/j.fochms.2022.100106",
+     "title": "The effects of taurine supplementation on diabetes mellitus in humans: A systematic review and meta-analysis.",
+     "first_author": "Tao X",
+     "year": 2022,
+     "journal": "Food Chem (Oxf)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "has no significant effect on serum lipids, blood pressure and body composition in diabetic patients",
+     "funding_or_coi": "Funded by the National Natural Science Foundation of China; authors declare no conflict of interest"
+    }
+   ]
+  },
+  {
+   "id": "heart-failure",
+   "claim": "Heart Failure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "The heart failure trials of taurine by mouth listed in Tzang 2024 (Nutrition Journal), about 323 people. A tenth trial gave it by drip and isn't counted.",
+   "participants": 323,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The trials are tiny and mostly old. One review found the heart pumped better, another found no clear change, and only one paper was rated high quality. The reviews we read didn't show fewer hospital stays or deaths.",
+   "safety_label": null,
+   "effect_number": "Blood pumped out per beat (ejection fraction): +5.4 points (95% CI 3.0 to 7.8) in Tzang 2024; no clear change in McGurk 2022. Symptom class (NYHA, 1 to 4): -0.38 (-0.68 to -0.09).",
+   "real_life": "In one 2-week trial of 29 patients already on medicine, those given 1.5 g a day could exercise longer than before. The placebo group didn't clearly improve.",
+   "groups": [],
+   "dose": "1 to 6 g a day",
+   "duration": "2 weeks to 12 months",
+   "plain_english": "Small, mostly older trials suggest taurine may ease symptoms for people with heart failure. That's a job for a heart doctor, on top of real treatment. It tells you nothing about protecting a healthy heart.",
+   "sources": [
+    {
+     "pmid": "39148075",
+     "doi": "10.1186/s12937-024-00995-5",
+     "title": "Insights into the cardiovascular benefits of taurine: a systematic review and meta-analysis.",
+     "first_author": "Tzang CC",
+     "year": 2024,
+     "journal": "Nutr J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "taurine had the most significant effect on treating heart failure patients (WMD: 5.370%, 95% CI = 2.982 to 7.757, p = 0.000)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3888464",
+     "doi": "10.1002/clc.4960080507",
+     "title": "Therapeutic effect of taurine in congestive heart failure: a double-blind crossover trial.",
+     "first_author": "Azuma J",
+     "year": 1985,
+     "journal": "Clin Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared with placebo, taurine significantly improved the New York Heart Association functional class (p less than 0.02)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21334852",
+     "doi": "10.1016/j.jjcc.2011.01.007",
+     "title": "Effect of taurine supplementation on exercise capacity of patients with heart failure.",
+     "first_author": "Beyranvand MR",
+     "year": 2011,
+     "journal": "J Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Exercise time, METS, and exercise distance increased significantly in patients who received taurine supplement for 2 weeks",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review couldn't confirm that the heart pumps better, and called for a proper trial.",
+   "counter_sources": [
+    {
+     "pmid": "35855073",
+     "doi": "10.12688/wellcomeopenres.17505.3",
+     "title": "Effect of taurine administration on symptoms, severity, or clinical outcome of dilated cardiomyopathy and heart failure in humans: a systematic review.",
+     "first_author": "McGurk KA",
+     "year": 2022,
+     "journal": "Wellcome Open Res",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "only EF and stroke volume were measured in enough studies to complete a meta-analysis; the association was not significant with all-cause HF",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Seven trials in overweight or obese adults that measured weight, from the study table in Sun 2024. The pooled number for everyone is from Tzang 2024.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The largest pooled numbers show no clear weight loss, and two diet trials found no extra loss with taurine.",
+   "safety_label": null,
+   "effect_number": "-0.64 kg (95% CI -1.49 to 0.21), not clear (Tzang 2024). Another review: -0.47 kg, no effect (Guan 2020).",
+   "real_life": "About 1.4 lb on average, and it could easily be zero.",
+   "groups": [
+    {
+     "group": "On a diet",
+     "finding": "16 women with obesity lost about 3% of their weight over 8 weeks, with or without taurine."
+    },
+    {
+     "group": "Overweight but not obese",
+     "finding": "One review found about 6 lb lost, but that rests on very few trials and could be zero."
+    }
+   ],
+   "dose": "1 to 3 g a day",
+   "duration": "7 to 12 weeks",
+   "plain_english": "Taurine won't help you lose weight. In most trials people on it lost about the same as people on placebo, even when both groups dieted. If a fat burner lists taurine, it isn't the part doing the work.",
+   "sources": [
+    {
+     "pmid": "32871172",
+     "doi": "10.1016/j.ejphar.2020.173533",
+     "title": "The effects of taurine supplementation on obesity, blood pressure and lipid profile: A meta-analysis of randomized controlled trials.",
+     "first_author": "Guan L",
+     "year": 2020,
+     "journal": "Eur J Pharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "as well as on body mass index (WMD: -0.46 kg/m^2^) and body weight (WMD: -0.47 kg) as the anthropometric measures",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38755142",
+     "doi": "10.1038/s41387-024-00289-z",
+     "title": "Taurine reduces the risk for metabolic syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Tzang CC",
+     "year": 2024,
+     "journal": "Nutr Diabetes",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "This suggests that factors like hypocaloric diet and exercise likely have a greater impact on body weight in this context",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24065043",
+     "doi": "10.1007/s00394-013-0586-7",
+     "title": "Oxidative stress and inflammation in obesity after taurine supplementation: a double-blind, placebo-controlled study.",
+     "first_author": "Rosa FT",
+     "year": 2014,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both the placebo and taurine groups showed significant reduction in weight (3%), with no differences between groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39796489",
+     "doi": "10.3390/nu17010055",
+     "title": "Effect of Long-Term Taurine Supplementation on the Lipid and Glycaemic Profile in Adults with Overweight or Obesity: A Systematic Review and Meta-Analysis.",
+     "first_author": "Sun Q",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The final number of studies that met the inclusion criteria was 9 RCTs.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial in 30 overweight students found weight fell with 3 g a day for 7 weeks. A small 2026 trial in men with obesity (11 per group) saw the biggest loss when taurine was added to exercise, but the authors call it preliminary.",
+   "counter_sources": [
+    {
+     "pmid": "15221507",
+     "doi": "10.1007/s00726-003-0059-z",
+     "title": "Beneficial effects of taurine on serum lipids in overweight or obese non-diabetic subjects.",
+     "first_author": "Zhang M",
+     "year": 2004,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body weight also reduced significantly in the taurine group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42514394",
+     "doi": "10.3390/nu18142325",
+     "title": "Combined Aerobic-Resistance Training and Taurine Supplementation Reduce Asprosin and Elevate Spexin in Men with Obesity: A 12-Week Supplement-Blinded, Randomized Controlled Trial.",
+     "first_author": "Saedmocheshi S",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "these findings should be considered preliminary and exploratory",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "The 7 trials pooled in Cao 2025. Most were in older or ill people. Single-dose trials in healthy adults are covered by Moore 2026 (8 trials, only 4 with taurine alone).",
+   "participants": 402,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Seven pooled trials found no clear gain in thinking scores. Single doses in healthy adults did little unless caffeine was in the mix.",
+   "safety_label": null,
+   "effect_number": "Cao 2025, 7 trials: no clear effect on cognitive scores. Wang 2026, 4 trials: SMD 0.07 (95% CI -0.24 to 0.38).",
+   "real_life": "If an energy drink sharpens you up, thank the caffeine.",
+   "groups": [
+    {
+     "group": "Healthy adults, one dose",
+     "finding": "In 48 people given caffeine, taurine or both, caffeine sped up reactions. Taurine slowed them on one kind of test and sped them up on a memory test."
+    },
+    {
+     "group": "People on dementia medicine",
+     "finding": "Adding taurine raised scores by about 3 points on a 30-point memory and thinking test in one part of the review. The overall result still showed no benefit."
+    }
+   ],
+   "dose": "1 to 3 g as a single dose, 1.5 g a day or more in longer trials",
+   "duration": "One dose, or weeks to months",
+   "plain_english": "Taurine doesn't make you think faster or focus better, as far as the trials show. It has a reputation because it sits next to caffeine in most energy drinks. Test the two separately and caffeine does the work.",
+   "sources": [
+    {
+     "pmid": "40320621",
+     "doi": "10.1080/09637486.2025.2499044",
+     "title": "Effects of taurine supplementation on cognitive function: a systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Cao Q",
+     "year": 2025,
+     "journal": "Int J Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Taurine, administered alone or in combination with exercise training, did not exhibit significant effects in cognitive scores.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41750826",
+     "doi": "10.3390/foods15040634",
+     "title": "Cognitive Effects of Taurine and Related Sulphur-Containing Amino Acids: A Systematic Review of Human Trials and Considerations for Plant-Based Dietary Transitions.",
+     "first_author": "Moore JA",
+     "year": 2026,
+     "journal": "Foods",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Trials that combined taurine with caffeine showed more reliable performance benefits, but they did not isolate taurine's independent effects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22819803",
+     "doi": "10.1016/j.pbb.2012.07.004",
+     "title": "Differential cognitive effects of energy drink ingredients: caffeine, taurine, and glucose.",
+     "first_author": "Giles GE",
+     "year": 2012,
+     "journal": "Pharmacol Biochem Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Caffeine, not taurine or glucose, is likely responsible for reported changes in cognitive performance following consumption of energy drinks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41803812",
+     "doi": "10.1186/s12879-026-13009-y",
+     "title": "Taurine supplementation as a therapeutic strategy for cellular senescence and chronic inflammation in long COVID: a systematic review and meta-analysis.",
+     "first_author": "Wang K",
+     "year": 2026,
+     "journal": "BMC Infect Dis",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "SMD 0.07, 95% CI: -0.24 to 0.38",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One part of the 2025 review found better scores when taurine was added to dementia medicine.",
+   "counter_sources": [
+    {
+     "pmid": "40320621",
+     "doi": "10.1080/09637486.2025.2499044",
+     "title": "Effects of taurine supplementation on cognitive function: a systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Cao Q",
+     "year": 2025,
+     "journal": "Int J Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "this combination resulted in significant enhancements in the Mini-Mental State Examination (WMD = 3.09, 95% CI: 2.29-3.90)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cancer-risk",
+   "claim": "Cancer Risk",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "No human trial we found checked cancer with taurine supplements. The concern comes from a 2025 study in mice and human leukemia cells. Searches: taurine with leukemia, and taurine with cancer risk, cohort or diet.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "The warning comes from mice and lab cells, and it's about leukemia that's already there. Nobody has tested whether taurine supplements change cancer risk in people.",
+   "safety_label": "Not settled, leukemia caution",
+   "effect_number": "Mice with aggressive leukemia: about 3 times the risk of death with taurine supplements. Leukemia cells in a dish: 1.2 to 3.3 times more colonies. No human number.",
+   "real_life": "Healthy with no history of blood cancer? Nothing here shows a danger to you. If you have or had leukemia, don't take taurine without asking your cancer doctor.",
+   "groups": [],
+   "dose": "No harmful dose known in people",
+   "duration": "Not known",
+   "plain_english": "A 2025 study found that some leukemia cells feed on taurine, and mice that already had leukemia died sooner when they got extra. It didn't show that taurine causes cancer. For people with blood cancer it's a real reason to avoid it for now.",
+   "sources": [
+    {
+     "pmid": "40369079",
+     "doi": "10.1038/s41586-025-09018-7",
+     "title": "Taurine from tumour niche drives glycolysis to promote leukaemogenesis.",
+     "first_author": "Sharma S",
+     "year": 2025,
+     "journal": "Nature",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Taurine supplements could significantly accelerate disease progression in immunocompetent mice (around threefold higher likelihood of death relative to the controls",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40369079",
+     "doi": "10.1038/s41586-025-09018-7",
+     "title": "Taurine from tumour niche drives glycolysis to promote leukaemogenesis.",
+     "first_author": "Sharma S",
+     "year": 2025,
+     "journal": "Nature",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "it may be of interest to carefully consider the benefits of supplemental taurine in patients with leukaemia",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "People with colorectal cancer tend to have more taurine in their blood, but that could be caused by the cancer. It doesn't show that supplements raise the risk.",
+   "counter_sources": [
+    {
+     "pmid": "39632512",
+     "doi": "10.1002/cam4.70424",
+     "title": "Systematic Review and Meta-Analysis: Taurine and Its Association With Colorectal Carcinoma.",
+     "first_author": "Sinha A",
+     "year": 2024,
+     "journal": "Cancer Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Overall increased taurine concentration are associated with significantly increased odds for CRC.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "1.5 to 3 g a day is the range that worked best for blood pressure, blood sugar and blood fats. For exercise, trials used one dose of 1 to 6 g. A small 250 mL (8.4 oz) energy drink has about 1 g, so one can is at the bottom of that range, and it comes with about 80 mg of caffeine.",
+  "timing": "For training, take it 1 to 2 hours before. For blood pressure or blood sugar the time of day didn't come up in the reviews we read, so just take it daily. Blood sugar and blood fats did better after 8 weeks or more.",
+  "with_food": "We didn't find a trial comparing it with and without food. Take it whichever way sits better with you.",
+  "sources": [
+   {
+    "pmid": "41275513",
+    "doi": "10.1093/nutrit/nuaf220",
+    "title": "Effects of Oral Taurine Supplementation on Cardiometabolic Risk Factors: A Meta-analysis and Systematic Review of Randomized Clinical Trials.",
+    "first_author": "Nie Z",
+    "year": 2026,
+    "journal": "Nutr Rev",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "a daily taurine dose of 1.5-3.0 g was more effective in improving these cardiometabolic risk factors",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40852891",
+    "doi": "10.1111/sms.70123",
+    "title": "Does One Shot Work? The Acute Impact of a Single Taurine Dose on Exercise Performance: A Meta-Analytic Review.",
+    "first_author": "Deng H",
+    "year": 2025,
+    "journal": "Scand J Med Sci Sports",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "ingestion about 1 h before exercise might yield the most favorable outcomes, although this timing effect was not robust in sensitivity analyses",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29546641",
+    "doi": "10.1007/s40279-018-0896-2",
+    "title": "The Effects of an Oral Taurine Dose and Supplementation Period on Endurance Exercise Performance in Humans: A Meta-Analysis.",
+    "first_author": "Waldron M",
+    "year": 2018,
+    "journal": "Sports Med",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Human endurance performance can be improved by orally ingesting a single dose of taurine in varying amounts (1-6 g).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36501132",
+    "doi": "10.3390/nu14235103",
+    "title": "Caffeine, D-glucuronolactone and Taurine Content in Energy Drinks: Exposure and Risk Assessment.",
+    "first_author": "Rubio C",
+    "year": 2022,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Caffeine (generally 32 mg/100 mL) together with a wide variety of other active components such as taurine (usually 4000 mg/L)",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Plain taurine powder",
+   "what_we_know": "The simple choice. It's the same taurine the trials used, and it makes a 3 g dose easy to measure. Get a small scale, because scoops vary.",
+   "sources": []
+  },
+  {
+   "form": "Capsules",
+   "what_we_know": "Same ingredient, just handier. Trials used capsules and drinks, and both seemed to work about the same. Check the size: at 1 g per capsule, 3 g a day is three capsules.",
+   "sources": [
+    {
+     "pmid": "40852891",
+     "doi": "10.1111/sms.70123",
+     "title": "Does One Shot Work? The Acute Impact of a Single Taurine Dose on Exercise Performance: A Meta-Analytic Review.",
+     "first_author": "Deng H",
+     "year": 2025,
+     "journal": "Scand J Med Sci Sports",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Both capsule and beverage formulations appeared effective",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Energy drinks",
+   "what_we_know": "A clumsy way to get taurine, because caffeine and often sugar come along. A 500 mL can (about 17 oz) has around 2 g of taurine and 160 mg of caffeine. To reach 3 g you'd need about 750 mL, with 240 mg of caffeine.",
+   "sources": [
+    {
+     "pmid": "36501132",
+     "doi": "10.3390/nu14235103",
+     "title": "Caffeine, D-glucuronolactone and Taurine Content in Energy Drinks: Exposure and Risk Assessment.",
+     "first_author": "Rubio C",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "caffeine intakes from EDs ranged from 80 to 160 mg",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36501132",
+     "doi": "10.3390/nu14235103",
+     "title": "Caffeine, D-glucuronolactone and Taurine Content in Energy Drinks: Exposure and Risk Assessment.",
+     "first_author": "Rubio C",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A taurine exposure from EDs varied from 1000 to 2000 mg (12.5-50 mg/kg b.w.)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Pre-workouts and fat burners",
+   "what_we_know": "Taurine is often in the blend. If the label doesn't list the amount, assume you can't tell whether it matches the trials. The kick you feel is the caffeine.",
+   "sources": [
+    {
+     "pmid": "22819803",
+     "doi": "10.1016/j.pbb.2012.07.004",
+     "title": "Differential cognitive effects of energy drink ingredients: caffeine, taurine, and glucose.",
+     "first_author": "Giles GE",
+     "year": 2012,
+     "journal": "Pharmacol Biochem Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Caffeine, not taurine or glucose, is likely responsible for reported changes in cognitive performance following consumption of energy drinks",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Magnesium taurate",
+   "what_we_know": "This is mainly a magnesium supplement with some taurine attached. A 2026 study saw blood pressure fall in people taking it with potassium and getting lifestyle advice, but there was no comparison group, so the pill can't take the credit. Don't buy it to get a trial-sized dose of taurine.",
+   "sources": [
+    {
+     "pmid": "42439043",
+     "doi": "10.1684/mrh.2026.0552",
+     "title": "Effects of magnesium taurate-potassium citrate on blood pressure and vascular stiffness in low-risk adults with elevated blood pressure.",
+     "first_author": "Dereli S",
+     "year": 2026,
+     "journal": "Magnes Res",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "As this was a single-arm observational study with routine lifestyle counselling, causal inference was limited",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Food",
+   "what_we_know": "Meat and dairy have it, and seafood is a rich source. Plants have none that a lab test of 48 plant foods could detect. Your body also makes its own: men who had been vegan for years still had taurine in their blood, just less of it than meat eaters.",
+   "sources": [
+    {
+     "pmid": "2352336",
+     "doi": "10.1177/0148607190014002183",
+     "title": "The taurine content of common foodstuffs.",
+     "first_author": "Laidlaw SA",
+     "year": 1990,
+     "journal": "JPEN J Parenter Enteral Nutr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Taurine was detected in meats, dairy products, and infant feeding solutions but not in plant products or adult feeding solutions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3354491",
+     "doi": "10.1093/ajcn/47.4.660",
+     "title": "Plasma and urine taurine levels in vegans.",
+     "first_author": "Laidlaw SA",
+     "year": 1988,
+     "journal": "Am J Clin Nutr",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Plasma taurine levels differed (45 +/- 7 vs 58 +/- 16 mumol/L, respectively).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41738963",
+     "doi": "10.1039/d5fo05581d",
+     "title": "Association between habitual dietary taurine intake and the risk of metabolic dysfunction-associated steatotic liver disease: a prospective cohort study.",
+     "first_author": "Zhang S",
+     "year": 2026,
+     "journal": "Food Funct",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Taurine, an amino sulfonic acid abundant in seafood and meat",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "There's no official limit that we found. A safety review judged up to 3 g a day of supplements fine for healthy adults. Trials have gone up to 6 g a day, but there's less long-term data on that much.",
+  "side_effects": "Trials found no clear difference from placebo. When people did report something, it was mild: an upset stomach, gas, a headache or feeling tired. The heart and blood pressure scares about energy drinks are a different story. In a trial of 38 adults, about 3 to 4 cans' worth of energy drink raised blood pressure and changed the heart's electrical timing. The same drink base with only taurine added didn't raise blood pressure.",
+  "interactions": "We found no trials that tested taurine with common medicines. It can lower blood pressure and blood sugar a little, so be careful if you take medicine for either. Energy drinks are more of a problem, because caffeine clashes with some medicines. Tested athletes: check the current banned list, and buy a batch certified for sport, since powders and blends can be contaminated.",
+  "talk_to_clinician_first": "Skip it unless your cancer doctor says otherwise if you have or had leukemia or another blood cancer. Ask a doctor first if you have kidney disease, because taurine can build up to very high levels in people with kidney failure. The same goes for heart failure and for diabetes or blood pressure medicine. Pregnant or breastfeeding: we found no human trials that settle whether supplements are safe, so leave it out.",
+  "sources": [
+   {
+    "pmid": "18325648",
+    "doi": "10.1016/j.yrtph.2008.01.004",
+    "title": "Risk assessment for the amino acids taurine, L-glutamine and L-arginine.",
+    "first_author": "Shao A",
+    "year": 2008,
+    "journal": "Regul Toxicol Pharmacol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the evidence for the absence of adverse effects is strong for Tau at supplemental intakes up to 3 g/d",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38755142",
+    "doi": "10.1038/s41387-024-00289-z",
+    "title": "Taurine reduces the risk for metabolic syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+    "first_author": "Tzang CC",
+    "year": 2024,
+    "journal": "Nutr Diabetes",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "All reported events were mild and transient, involving primarily gastrointestinal issues, headaches, and fatigue.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30805607",
+    "doi": "10.1093/jn/nxy303",
+    "title": "Energy Drinks Induce Acute Cardiovascular and Metabolic Changes Pointing to Potential Risks for Young Adults: A Randomized Controlled Trial.",
+    "first_author": "Basrai M",
+    "year": 2019,
+    "journal": "J Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Also caffeine, but not taurine or glucuronolactone, caused an increase in BP, but no QTc prolongation.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40806020",
+    "doi": "10.3390/nu17152435",
+    "title": "The Review on Adverse Effects of Energy Drinks and Their Potential Drug Interactions.",
+    "first_author": "Dobrek L",
+    "year": 2025,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the components of EDs (primarily caffeine) may have drug interactions",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40546935",
+    "doi": "10.1016/j.isci.2025.112719",
+    "title": "Taurine ameliorates blood pressure and vascular function in patients with type 2 diabetes: Randomized, double-blind, placebo-controlled trial.",
+    "first_author": "Li Y",
+    "year": 2025,
+    "journal": "iScience",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "patients with end-stage renal disease, taurine supplementation (100 mg/kg per day) lead to extremely high plasma taurine levels",
+    "funding_or_coi": "Taurine supplied by Disha Pharmaceutical"
+   },
+   {
+    "pmid": "40369079",
+    "doi": "10.1038/s41586-025-09018-7",
+    "title": "Taurine from tumour niche drives glycolysis to promote leukaemogenesis.",
+    "first_author": "Sharma S",
+    "year": 2025,
+    "journal": "Nature",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "it may be of interest to carefully consider the benefits of supplemental taurine in patients with leukaemia",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Taurine slows aging",
+   "reality": "Not shown in people. In 2023, a study in Science made headlines: extra taurine helped mice live longer and kept monkeys healthier. The idea was that we age partly because our taurine runs low. But in 2025, researchers followed three groups of people and found taurine stayed the same or went up with age. A study of 137 men aged 20 to 93 found no link between taurine and age, muscle or strength. A 2026 study did find a bit less in older adults, so scientists still disagree. The one finished trial we found that was aimed at aging, in 24 women aged 55 to 70, only raised an antioxidant enzyme in the blood. That's a long way from slower aging.",
+   "sources": [
+    {
+     "pmid": "37289866",
+     "doi": "10.1126/science.abn9257",
+     "title": "Taurine deficiency as a driver of aging.",
+     "first_author": "Singh P",
+     "year": 2023,
+     "journal": "Science",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Clinical trials in humans seem warranted to test whether taurine deficiency might drive aging in humans.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40472098",
+     "doi": "10.1126/science.adl2116",
+     "title": "Is taurine an aging biomarker?",
+     "first_author": "Fernandez ME",
+     "year": 2025,
+     "journal": "Science",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "circulating taurine concentrations increased or remained unchanged with age in three geographically distinct human cohorts",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41061678",
+     "doi": "10.1111/acel.70191",
+     "title": "Experimental Evidence Against Taurine Deficiency as a Driver of Aging in Humans.",
+     "first_author": "Marcangeli V",
+     "year": 2025,
+     "journal": "Aging Cell",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "No association between circulating taurine levels and age, muscle mass, strength, physical performance, or mitochondrial function was observed",
+     "funding_or_coi": "Authors declare no conflict of interest"
+    },
+    {
+     "pmid": "43051097",
+     "doi": "10.1016/j.jnha.2026.101039",
+     "title": "Circulating plasma taurine, GDF-15, and FGF-21 levels as candidate biomarkers of healthy aging.",
+     "first_author": "Boot N",
+     "year": 2026,
+     "journal": "J Nutr Health Aging",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Plasma taurine concentrations were lower in older than in young adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35700594",
+     "doi": "10.1016/j.nut.2022.111706",
+     "title": "Taurine as a possible antiaging therapy: A controlled clinical trial on taurine antioxidant activity in women ages 55 to 70.",
+     "first_author": "Abud GF",
+     "year": 2022,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SOD levels also were higher than in the GC group after supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42201902",
+     "doi": "10.1371/journal.pone.0350389",
+     "title": "Effects of taurine supplementation on metabolic health and biological aging in healthcare workers: A protocol for a triple-blinded, Bayesian-optimized phase II randomized controlled trial.",
+     "first_author": "Chu MHM",
+     "year": 2026,
+     "journal": "PLoS One",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This study aims to assess whether a 6-month oral taurine supplementation program improves blood glucose control and other health parameters",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Taurine is what gives energy drinks their kick",
+   "reality": "It isn't a stimulant. When researchers tested the ingredients one by one, caffeine did the work. In one trial, taurine even took away some of the energy caffeine gave.",
+   "sources": [
+    {
+     "pmid": "22819803",
+     "doi": "10.1016/j.pbb.2012.07.004",
+     "title": "Differential cognitive effects of energy drink ingredients: caffeine, taurine, and glucose.",
+     "first_author": "Giles GE",
+     "year": 2012,
+     "journal": "Pharmacol Biochem Behav",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Taurine reversed the effects of caffeine on vigor and caffeine-withdrawal symptoms.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41750826",
+     "doi": "10.3390/foods15040634",
+     "title": "Cognitive Effects of Taurine and Related Sulphur-Containing Amino Acids: A Systematic Review of Human Trials and Considerations for Plant-Based Dietary Transitions.",
+     "first_author": "Moore JA",
+     "year": 2026,
+     "journal": "Foods",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Trials that combined taurine with caffeine showed more reliable performance benefits",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Energy drink studies prove taurine works",
+   "reality": "They can't. Those drinks also have caffeine and often sugar, so you can't tell what did what. In a trial that split them up, 1 g of taurine, about what's in a small can, did nothing for fitness, strength or focus.",
+   "sources": [
+    {
+     "pmid": "25389379",
+     "doi": "10.1186/s12970-014-0044-9",
+     "title": "Effects of energy drink major bioactive compounds on the performance of young adults in fitness and cognitive tests: a randomized controlled trial.",
+     "first_author": "Kammerer M",
+     "year": 2014,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The consumption of caffeine (80 mg) and taurine (1000 mg) or their combination does not increase the physical and cognitive ability in young adults during exercise.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Taurine causes leukemia",
+   "reality": "No study has shown that. The 2025 research found that leukemia cells already in the body can use taurine as fuel, and that extra taurine sped up the disease in mice. That's a good reason for blood cancer patients to avoid it. It isn't evidence that it gives healthy people cancer.",
+   "sources": [
+    {
+     "pmid": "40369079",
+     "doi": "10.1038/s41586-025-09018-7",
+     "title": "Taurine from tumour niche drives glycolysis to promote leukaemogenesis.",
+     "first_author": "Sharma S",
+     "year": 2025,
+     "journal": "Nature",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "identifies taurine as a key regulator of myeloid malignancies",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More is better",
+   "reality": "Not for endurance. Across the trials, anywhere from 1 to 6 g did about the same. In one trial in the heat, 4 g helped and 6 g didn't. Sprint power may be different, since 4 to 6 g beat 2 g in one small trial.",
+   "sources": [
+    {
+     "pmid": "29546641",
+     "doi": "10.1007/s40279-018-0896-2",
+     "title": "The Effects of an Oral Taurine Dose and Supplementation Period on Endurance Exercise Performance in Humans: A Meta-Analysis.",
+     "first_author": "Waldron M",
+     "year": 2018,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The dose of taurine did not moderate its effect on endurance performance (P > 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41158650",
+     "doi": "10.3389/fnut.2025.1632131",
+     "title": "Dose-response relationship of taurine on endurance cycling performance under hot and humid conditions.",
+     "first_author": "Li X",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "whereas 1 g and 6 g doses showed no ergogenic effects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37024995",
+     "doi": "10.1080/15438627.2023.2198129",
+     "title": "The effects of taurine ingestion on anaerobic and physiological performance in female rugby players.",
+     "first_author": "Bingöl Diedhiou A",
+     "year": 2024,
+     "journal": "Res Sports Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A single dose of taurine (MODTAU or HIGHTAU) 1 h prior to competition or training would provide an ergogenic effect on subsequent power output.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You need to load it like creatine to fill your muscles",
+   "reality": "Taurine doesn't seem to work that way. Seven days at 5 g a day raised taurine in the blood a lot, but not in the muscle.",
+   "sources": [
+    {
+     "pmid": "18583380",
+     "doi": "10.1152/japplphysiol.90525.2008",
+     "title": "Seven days of oral taurine supplementation does not increase muscle taurine content or alter substrate metabolism during prolonged exercise in humans.",
+     "first_author": "Galloway SD",
+     "year": 2008,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "7 days of T does not alter skeletal muscle taurine content or carbohydrate and fat oxidation during exercise",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Inflammation",
+   "why": "Already in the vocabulary. Three pooled reviews find lower CRP in overweight or ill adults (7 trials in Wang 2026), but none gives a clean mg/L number, so it was left out."
+  },
+  {
+   "name": "Muscle Cramps",
+   "why": "One small crossover trial in people with liver disease (Vidot 2018) found fewer cramps. Too narrow for this page now."
+  }
+ ],
+ "unsure": [
+  "How many trials sit behind the mmHg and mg/dL numbers in Nie 2026 and Tzang 2024: the counts are only in figures we could not read. Counts from Wang 2026 are used as floors.",
+  "Ra 2015 (muscle soreness) has no abstract on PubMed; its result comes from the Kurtz 2021 review.",
+  "The European Food Safety Authority opinion on taurine in energy drinks (2009) could not be opened from this session, so it is not cited.",
+  "Whether the heat trials (Page 2019, Yu 2024, Li 2025, Cheng 2026) justify their own grade once larger trials exist.",
+  "Scite check pending: the daily limit was used up, so DOIs were checked with OpenAlex instead.",
+  "Moludi 2022 (blood sugar) has a published correction (10.1186/s12986-022-00697-x) that was not read.",
+  "Kidney failure warning: read through Li 2025, which cites the original dialysis study."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "taurine[Title] AND (meta-analysis OR systematic review)",
+   "results": "33"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND meta-analysis",
+   "results": "123"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine[Title] AND randomized controlled trial[pt]",
+   "results": "125"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine[Title] AND (aging OR leukemia) AND human, from 2023",
+   "results": "39"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND (exercise OR performance) AND placebo",
+   "results": "102"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND placebo AND (blood pressure OR glucose OR lipid OR heart failure OR weight)",
+   "results": "68"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND (case report OR adverse OR toxicity OR interaction) AND supplement AND humans",
+   "results": "136"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND (safety OR upper level)",
+   "results": "48"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND (soreness OR muscle damage)",
+   "results": "16"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND (muscle soreness OR DOMS OR recovery) AND placebo AND humans",
+   "results": "25"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND (strength OR torque OR bench press OR handgrip OR repetitions) AND placebo AND humans",
+   "results": "22"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND leukemia AND (energy drink OR supplement)",
+   "results": "5"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND cancer AND (cohort OR risk) AND (dietary intake OR plasma) AND humans, 2020 to 2026",
+   "results": "22"
+  },
+  {
+   "tool": "PubMed",
+   "query": "energy drinks AND taurine AND content",
+   "results": "24"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine[Title] AND (sleep OR anxiety OR depression) AND trial",
+   "results": "11"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND case reports AND (energy drink OR supplement)",
+   "results": "33"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND pregnancy AND supplementation AND safety",
+   "results": "11"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND kidney disease AND supplementation",
+   "results": "14"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine[Title] AND food content",
+   "results": "98"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium taurate OR magnesium acetyltaurate",
+   "results": "22"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND drug interaction (lithium, antihypertensive, warfarin)",
+   "results": "48"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine[Title] AND diabetes AND randomized AND humans",
+   "results": "24"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine[Title] AND heart failure AND randomized",
+   "results": "12"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine[Title] AND blood pressure AND randomized AND humans",
+   "results": "18"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine supplementation AND randomized AND older adults AND (aging OR biological age OR frailty)",
+   "results": "9"
+  }
+ ]
+}

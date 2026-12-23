@@ -1,0 +1,1871 @@
+{
+ "slug": "psyllium-husk",
+ "name": "Psyllium Husk",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Worth it if you're constipated or your LDL cholesterol is high. You need about 10 g a day, not a few capsules, and always a full glass of water.",
+ "rows": [
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 28,
+   "studies_basis": "Jovanovski 2018, 28 randomized trials with LDL results. Newer reviews agree on direction: Zhu 2024 (29 trials in all) and Gholami 2025 (26 LDL comparisons).",
+   "participants": 1924,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Three separate reviews all find a real drop, and 28 trials is a lot. It isn't an A because the drop is modest, results vary between trials, and low doses didn't clearly work.",
+   "safety_label": null,
+   "effect_number": "LDL -0.33 mmol/L, about -13 mg/dL (95% CI -0.38 to -0.27 mmol/L) at a median 10.2 g a day, 28 trials, moderate certainty. Newest review: -8.55 mg/dL (-12.92 to -4.19). Over 10 g a day: -11.06 (-15.52 to -6.60, 21 comparisons). Under 10 g a day: +1.99 (-1.29 to 5.28, 5 comparisons).",
+   "real_life": "If your LDL is 160, about 10 g a day might bring it to somewhere around 147 to 151.",
+   "groups": [
+    {
+     "group": "Over 10 g a day",
+     "finding": "LDL dropped about 11 points in the newest review."
+    },
+    {
+     "group": "Under 10 g a day",
+     "finding": "No clear change, but that's from only 5 comparisons."
+    },
+    {
+     "group": "People already on a statin",
+     "finding": "In 3 trials, adding psyllium lowered LDL about as much as doubling the statin dose. Most of the authors work for the company that makes Metamucil."
+    }
+   ],
+   "dose": "About 10 g of psyllium a day, split before meals",
+   "duration": "About 4 weeks or more",
+   "plain_english": "Psyllium lowers LDL, the \"bad\" cholesterol, by roughly 9 to 13 points. The catch is the dose: trials typically used about 10 g a day. That's around 3 servings of a typical powder, or about 20 capsules. A few capsules a day is far less than what was tested.",
+   "sources": [
+    {
+     "pmid": "30239559",
+     "doi": "10.1093/ajcn/nqy115",
+     "title": "Effect of psyllium (Plantago ovata) fiber on LDL cholesterol and alternative lipid targets, non-HDL cholesterol and apolipoprotein B: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Jovanovski",
+     "year": 2018,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Supplementation of a median dose of ∼10.2 g psyllium significantly reduced LDL cholesterol (MD = -0.33 mmol/L; 95% CI: -0.38, -0.27 mmol/L; P < 0.00001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41366295",
+     "doi": "10.1186/s12263-025-00786-5",
+     "title": "Psyllium supplementation and lipid profiles: systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Gholami",
+     "year": 2025,
+     "journal": "Genes Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Results showed that psyllium can significantly decrease Low-Density Lipoprotein Cholesterol and total cholesterol, can insignificantly decrease triglyceride, and can insignificantly increase High-Density Lipoprotein Cholesterol following psyllium consumption.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38688104",
+     "doi": "10.1016/j.nutres.2024.03.013",
+     "title": "Plantago consumption significantly reduces total cholesterol and low-density lipoprotein cholesterol in adults: A systematic review and meta-analysis",
+     "first_author": "Zhu",
+     "year": 2024,
+     "journal": "Nutr Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Additionally, TC and LDL-C were significantly lower in participants consuming Plantago husk or psyllium",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30078477",
+     "doi": "10.1016/j.amjcard.2018.06.040",
+     "title": "Meta-Analysis of Usefulness of Psyllium Fiber as Adjuvant Antilipid Therapy to Enhance Cholesterol Lowering Efficacy of Statins",
+     "first_author": "Brum",
+     "year": 2018,
+     "journal": "Am J Cardiol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Adding psyllium fiber resulted in reductions in low-density lipoprotein-cholesterol equivalent to doubling the statin dose.",
+     "funding_or_coi": "Authors work for Procter & Gamble, which makes Metamucil (two co-authors are at Mayo Clinic)"
+    },
+    {
+     "pmid": "7884114",
+     "doi": "10.1111/j.1532-5415.1995.tb07333.x",
+     "title": "Effect of psyllium on absorption of co-ingested calcium",
+     "first_author": "Heaney",
+     "year": 1995,
+     "journal": "J Am Geriatr Soc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "One test meal contained Metamucil, providing 3.4 g psyllium fiber",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The newest review rated nearly every trial at high risk of bias and found no clear drop below 10 g a day. Its average is also smaller than the older ones (about 9 points against 13).",
+   "counter_sources": [
+    {
+     "pmid": "41366295",
+     "doi": "10.1186/s12263-025-00786-5",
+     "title": "Psyllium supplementation and lipid profiles: systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Gholami",
+     "year": 2025,
+     "journal": "Genes Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Results showed that psyllium can significantly decrease Low-Density Lipoprotein Cholesterol and total cholesterol, can insignificantly decrease triglyceride, and can insignificantly increase High-Density Lipoprotein Cholesterol following psyllium consumption.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "constipation",
+   "claim": "Constipation",
+   "type": "benefit",
+   "applies_to": "People with constipation",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 trials of psyllium alone against placebo in people with constipation (the 4 psyllium trials in van der Schoot 2022, plus Noureddin 2018 and Cheng 2019). Left out: Gabrielli 2016 (after bowel surgery, psyllium did better), Götestam 1977 (nursing-home patients not picked for constipation, no difference), Lai 2023 (a mix), and trials against other laxatives or fruit. Participants include people given other treatments in Cheng 2019.",
+   "participants": 520,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "5 of 6 trials beat placebo. The one that didn't was also the one using a low dose, 3.5 g a day. It isn't an A because there are only 6 trials and most are small.",
+   "safety_label": null,
+   "effect_number": "Response to treatment: 1.82 times as likely as control (95% CI 1.51 to 2.20, 3 trials). Bowel movements: +3.08 a week (0.61 to 5.54).",
+   "real_life": "Think about 3 extra bowel movements a week on a proper dose, though that number varies a lot between trials.",
+   "groups": [
+    {
+     "group": "Over 10 g a day for 4 weeks or more",
+     "finding": "This is what worked best across fiber trials."
+    },
+    {
+     "group": "3.5 g a day",
+     "finding": "No better than placebo in a trial of 172 people. Both groups gained about 3 bowel movements."
+    },
+    {
+     "group": "Against stool softeners",
+     "finding": "Psyllium beat docusate in 170 people. The company that makes Metamucil ran that trial."
+    },
+    {
+     "group": "Against MiraLAX-type powders",
+     "finding": "The powder won: it worked for 92% of people, against 73% on psyllium."
+    },
+    {
+     "group": "Against prunes and kiwifruit",
+     "finding": "Prunes beat psyllium in one trial of 40 people. In another trial, prunes, kiwifruit and psyllium worked about equally well."
+    }
+   ],
+   "dose": "More than 10 g a day",
+   "duration": "4 weeks or more",
+   "plain_english": "Yes, this is what psyllium is best known for, and it works. It soaks up water, which makes stool softer, bulkier and easier to pass. Most trials that beat placebo used 10 g a day or more, and one that used a single small serving didn't. It's not the strongest option, though: MiraLAX-type powders work better.",
+   "sources": [
+    {
+     "pmid": "35816465",
+     "doi": "10.1093/ajcn/nqac184",
+     "title": "The Effect of Fiber Supplementation on Chronic Constipation in Adults: An Updated Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "van der Schoot",
+     "year": 2022,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Particularly, psyllium, doses >10 g/d and treatment durations of at least 4 weeks appear optimal, though caution is needed when interpreting the results due to considerable heterogeneity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8824651",
+     "doi": "10.1111/j.1365-2036.1995.tb00433.x",
+     "title": "Effects of psyllium therapy on stool characteristics, colon transit and anorectal function in chronic idiopathic constipation",
+     "first_author": "Ashraf",
+     "year": 1995,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Psyllium increases stool frequency and weight and improves stool consistency in idiopathic constipation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1520545",
+     "doi": null,
+     "title": "[The efficacy of Plantago ovata as a regulator of intestinal transit. A double-blind study compared to placebo]",
+     "first_author": "Tomás-Ridocci",
+     "year": 1992,
+     "journal": "Rev Esp Enferm Dig",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "All patients receiving PO had good results against only one in the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30219432",
+     "doi": "10.1016/j.ctim.2018.07.004",
+     "title": "Effects of psyllium vs. placebo on constipation, weight, glycemia, and lipids: A randomized trial in patients with type 2 diabetes and chronic constipation",
+     "first_author": "Noureddin",
+     "year": 2018,
+     "journal": "Complement Ther Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The psyllium group showed improvement in constipation symptoms, body weight, glucose and lipid values compared with the baseline and the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9663731",
+     "doi": "10.1046/j.1365-2036.1998.00336.x",
+     "title": "Psyllium is superior to docusate sodium for treatment of chronic constipation",
+     "first_author": "McRorie",
+     "year": 1998,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Psyllium is superior to docusate sodium for softening stools by increasing stool water content, and has greater overall laxative efficacy in subjects with chronic idiopathic constipation.",
+     "funding_or_coi": "Authors work for Procter & Gamble, which makes Metamucil (lead authors)"
+    },
+    {
+     "pmid": "34074830",
+     "doi": "10.14309/ajg.0000000000001149",
+     "title": "Exploratory Comparative Effectiveness Trial of Green Kiwifruit, Psyllium, or Prunes in US Patients With Chronic Constipation",
+     "first_author": "Chey",
+     "year": 2021,
+     "journal": "Am J Gastroenterol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Kiwifruit, prunes, and psyllium improve constipation symptoms in patients with CC.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Cheng 2019 found 3.5 g a day no better than placebo. A polyethylene glycol powder and prunes both beat psyllium in head-to-head trials.",
+   "counter_sources": [
+    {
+     "pmid": "31117218",
+     "doi": "10.3390/nu11051130",
+     "title": "Influence of Lactitol and Psyllium on Bowel Function in Constipated Indian Volunteers: A Randomized, Controlled Trial",
+     "first_author": "Cheng",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BMF increased by 3.0 BMs with lactitol, by 2.9 with psyllium, and by 3.1 with the combination, but was not different from placebo (3.7 BMs).",
+     "funding_or_coi": "Several authors work for DuPont, which sells lactitol"
+    },
+    {
+     "pmid": "17523718",
+     "doi": "10.2165/00044011-200424100-00002",
+     "title": "A Randomised, Controlled Comparison of Low-Dose Polyethylene Glycol 3350 plus Electrolytes with Ispaghula Husk in the Treatment of Adults with Chronic Functional Constipation",
+     "first_author": "Wang",
+     "year": 2004,
+     "journal": "Clin Drug Investig",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "low-dose PEG 3350 plus electrolytes is more effective and more rapid in its onset of action than ispaghula husk, and is equally well tolerated.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21323688",
+     "doi": "10.1111/j.1365-2036.2011.04594.x",
+     "title": "Randomised clinical trial: dried plums (prunes) vs. psyllium for constipation",
+     "first_author": "Attaluri",
+     "year": 2011,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Dried plums are safe, palatable and more effective than psyllium for the treatment of mild to moderate constipation, and should be considered as a first line therapy.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "8824651",
+     "who": "Ashraf 1995",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1520545",
+     "who": "Tomás-Ridocci 1992",
+     "result": "benefit"
+    },
+    {
+     "pmid": "3530306",
+     "who": "Fenn 1986 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34081625",
+     "who": "Yang 2021 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30219432",
+     "who": "Noureddin 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31117218",
+     "who": "Cheng 2019",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "Xiao 2020: 8 trials in people with type 2 diabetes.",
+   "participants": 395,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "8 trials in people with diabetes show a clear drop, and a second review agrees. The size of the drop varies a lot between trials, and most were small.",
+   "safety_label": null,
+   "effect_number": "People with diabetes: fasting glucose -31.71 mg/dL (95% CI -50.04 to -13.38), HbA1c -0.91 points (-1.31 to -0.51), 8 trials. A second review: -37.0 mg/dL. Everyone pooled: -6.89 mg/dL (-10.62 to -3.16), 19 trials.",
+   "real_life": "In one 8-week trial of 40 people with diabetes, fasting sugar fell from 163 to 119 in the group that added 10.5 g a day.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "Fasting sugar about 32 points lower, and A1c (a 3-month average) about 0.9 points lower."
+    },
+    {
+     "group": "Prediabetes",
+     "finding": "A modest improvement."
+    },
+    {
+     "group": "Normal blood sugar",
+     "finding": "No clear change. The FDA reviewed 6 usable studies, and psyllium improved blood sugar and insulin in only 1."
+    }
+   ],
+   "dose": "About 10 to 15 g a day, before meals",
+   "duration": "6 to 12 weeks",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If you have type 2 diabetes it can lower it, but it doesn't replace your medicine. The gel slows how fast sugar from a meal gets into your blood. If you take diabetes medicine, talk to your doctor first, because the two together could take you too low.",
+   "sources": [
+    {
+     "pmid": "31919936",
+     "doi": "10.1002/ptr.6609",
+     "title": "The effect of psyllium consumption on weight, body mass index, lipid profile, and glucose metabolism in diabetic patients: A systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Xiao",
+     "year": 2020,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In conclusion, the results demonstrated a significant reduction in triglycerides, low-density lipoprotein, fasting blood sugar, and hemoglobin A1c by psyllium intervention among diabetic patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26561625",
+     "doi": "10.3945/ajcn.115.106989",
+     "title": "Psyllium fiber improves glycemic control proportional to loss of glycemic control: a meta-analysis of data in euglycemic subjects, patients at risk of type 2 diabetes mellitus, and patients being treated for type 2 diabetes mellitus",
+     "first_author": "Gibb",
+     "year": 2015,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant glucose lowering was observed in euglycemic subjects, a modest improvement was observed in subjects with pre-T2DM, and the greatest improvement was observed in subjects who were being treated for T2DM.",
+     "funding_or_coi": "Authors work for Procter & Gamble, which makes Metamucil"
+    },
+    {
+     "pmid": "27733151",
+     "doi": "10.1186/s12937-016-0207-4",
+     "title": "Soluble fibers from psyllium improve glycemic response and body weight among diabetes type 2 patients (randomized control trial)",
+     "first_author": "Abutair",
+     "year": 2016,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Consumption of foods containing moderate amounts of these fibers may improve glucose metabolism and lipid profile in type 2 diabetes patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38844885",
+     "doi": "10.1186/s12902-024-01608-2",
+     "title": "The effect of psyllium on fasting blood sugar, HbA1c, HOMA IR, and insulin control: a GRADE-assessed systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Gholami",
+     "year": 2024,
+     "journal": "BMC Endocr Disord",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Psyllium significantly decreased FBS, HbA1c, and HOMA IR levels, but not insulin levels, as compared to placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The FDA looked at whether psyllium lowers the risk of type 2 diabetes and concluded there is very little scientific evidence for it. The review with the largest drop (Gibb 2015) was written mostly by the company that makes Metamucil.",
+   "counter_sources": [
+    {
+     "pmid": "31968119",
+     "doi": "10.1093/nutrit/nuz103",
+     "title": "Psyllium husk intake and risk of type 2 diabetes: an evidence-based scientific and regulatory review of a qualified health claim conducted by the US Food and Drug Administration",
+     "first_author": "Rivers",
+     "year": 2020,
+     "journal": "Nutr Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Of the 6 studies from which scientific conclusions could be drawn, as identified through FDA's review, psyllium husk significantly improved plasma glucose levels and insulin sensitivity in only 1 study.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ibs-symptoms",
+   "claim": "IBS Symptoms",
+   "type": "benefit",
+   "applies_to": "People with IBS",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Staudacher 2026: 6 randomized psyllium trials among 30 fiber trials (1,904 people for all fibers). The number of people in the psyllium trials alone isn't in the abstract.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "The newest review and the largest trial both favor psyllium. It isn't an A because an older Cochrane review saw no benefit, and pain and quality of life didn't clearly improve.",
+   "safety_label": null,
+   "effect_number": "Response to treatment: 1.53 times as likely as control (95% CI 1.06 to 2.19) for psyllium. All fibers together: 52% responded against 44% on control.",
+   "real_life": "In a trial of 275 people, 57% on psyllium got good relief in the first month, against 35% on placebo. By month 3 the gap was no longer clear, and 40% had dropped out.",
+   "groups": [
+    {
+     "group": "Psyllium",
+     "finding": "The newest review singled it out as a fiber that helped more people respond to treatment."
+    },
+    {
+     "group": "Wheat bran",
+     "finding": "No clear benefit in a review of 14 trials. In the 275-person trial, more people quit bran because it upset their stomach (18 against 7 on psyllium)."
+    },
+    {
+     "group": "Pain",
+     "finding": "Relief is mostly about better bowel habits. Pain didn't clearly improve more than on placebo."
+    }
+   ],
+   "dose": "About 10 g a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "If you have IBS and want to try a fiber, make it this one. Psyllium helped more people feel better overall than placebo did, while wheat bran didn't clearly help. Expect better bathroom habits more than less pain. Start small, because it can make you feel bloated.",
+   "sources": [
+    {
+     "pmid": "42600900",
+     "doi": "10.1053/j.gastro.2026.07.027",
+     "title": "Fiber Supplementation in Irritable Bowel Syndrome: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Staudacher",
+     "year": 2026,
+     "journal": "Gastroenterology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Fiber supplementation, and psyllium specifically, leads to clinical response in IBS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19713235",
+     "doi": "10.1136/bmj.b3154",
+     "title": "Soluble or insoluble fibre in irritable bowel syndrome in primary care? Randomised placebo controlled trial",
+     "first_author": "Bijkerk",
+     "year": 2009,
+     "journal": "BMJ",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Psyllium offers benefits in patients with irritable bowel syndrome in primary care.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25070054",
+     "doi": "10.1038/ajg.2014.195",
+     "title": "The effect of fiber supplementation on irritable bowel syndrome: a systematic review and meta-analysis",
+     "first_author": "Moayyedi",
+     "year": 2014,
+     "journal": "Am J Gastroenterol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The benefit was only seen in RCTs on soluble fiber (RR=0.83; 95% CI 0.73-0.94 with an NNT=7; 95% CI 4-25) with no effect seen with bran (RR=0.90; 95% CI 0.79-1.03).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3322956",
+     "doi": "10.1136/gut.28.11.1510",
+     "title": "Double blind study of ispaghula in irritable bowel syndrome",
+     "first_author": "Prior",
+     "year": 1987,
+     "journal": "Gut",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Global assessment judged treatment to be satisfactory in 82% of patients receiving ispaghula and 53% of the placebo group (p less than 0.02).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8554251",
+     "doi": "10.7326/0003-4819-124-4-199602150-00006",
+     "title": "The relation of passage of gas an abdominal bloating to colonic gas production",
+     "first_author": "Levitt",
+     "year": 1996,
+     "journal": "Ann Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "increase in feelings of abdominal bloating (which the participants perceived as excessive gas in the bowel) was reported with both fiber preparations and with lactulose.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2011 Cochrane review of 12 trials (621 people) found no benefit from bulking fibers for IBS overall or for pain. A 1981 trial found psyllium no better than placebo and put the improvement down to the placebo effect.",
+   "counter_sources": [
+    {
+     "pmid": "21833945",
+     "doi": "10.1002/14651858.CD003460.pub3",
+     "title": "Bulking agents, antispasmodics and antidepressants for the treatment of irritable bowel syndrome",
+     "first_author": "Ruepert",
+     "year": 2011,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "There is no evidence that bulking agents are effective for treating IBS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7018336",
+     "doi": "10.7326/0003-4819-95-1-53",
+     "title": "Psyllium therapy in the irritable bowel syndrome. A double-blind trial",
+     "first_author": "Longstreth",
+     "year": 1981,
+     "journal": "Ann Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A major placebo effect occurs in patients with painful irritable bowel syndrome and is probably responsible for the efficacy of psyllium.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "diarrhea",
+   "claim": "Diarrhea",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Counted by hand: 10 randomized trials of psyllium against placebo or no psyllium for loose stools, diarrhea or bowel leaks. Participants include people given other fibers in some trials. Left out: trials against another drug or diet with no placebo (Menees 2022 and others) and animal trials.",
+   "participants": 850,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "5 of 10 trials found a benefit, 4 found none and 1 is split. They tested very different problems, from bowel leaks to hospital tube feeding.",
+   "safety_label": null,
+   "effect_number": "No pooled number. Bowel leaks: 2.5 a week on psyllium against 5.5 on placebo (189 adults, 16 g of fiber a day). Tube-fed patients: 42.9% had diarrhea on psyllium against 31.7% without, not a clear difference.",
+   "real_life": "In adults who had trouble with bowel leaks, psyllium cut them from about 5.5 a week to 2.5.",
+   "groups": [
+    {
+     "group": "Bowel leaks with loose stools",
+     "finding": "Fewer leaks in 2 trials."
+    },
+    {
+     "group": "Radiation to the pelvis",
+     "finding": "Less diarrhea, and milder, in a small trial of 60 people."
+    },
+    {
+     "group": "Tube-fed hospital patients",
+     "finding": "4 trials: 1 found a benefit, 2 found none and 1 is split. Psyllium also blocked some feeding tubes."
+    },
+    {
+     "group": "Diarrhea caused by a medicine",
+     "finding": "No clear help in 2 trials."
+    }
+   ],
+   "dose": "Usually 7 to 16 g a day",
+   "duration": "Days to a few weeks",
+   "plain_english": "Yes, the same fiber can work in both directions. It holds water in a gel, which softens hard stool and can firm up loose stool. It did best for people with loose stools and bowel leaks. For diarrhea from tube feeding or medicines, it usually didn't help, and we found no good trial for an ordinary stomach bug.",
+   "sources": [
+    {
+     "pmid": "25155992",
+     "doi": "10.1002/nur.21616",
+     "title": "Dietary fiber supplementation for fecal incontinence: a randomized clinical trial",
+     "first_author": "Bliss",
+     "year": 2014,
+     "journal": "Res Nurs Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In intent-to-treat analysis, the number of FI episodes/week after supplementation was estimated to be 5.5 for Placebo, 2.5 for Psyllium, 4.3 for GA, and 6.2 for CMC.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11480529",
+     "doi": "10.1097/00006199-200107000-00004",
+     "title": "Supplementation with dietary fiber improves fecal incontinence",
+     "first_author": "Bliss",
+     "year": 2001,
+     "journal": "Nurs Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with dietary fiber from psyllium or gum arabic was associated with a decrease in the percentage of incontinent stools and an improvement of stool consistency.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8385040",
+     "doi": "10.1016/0016-5085(93)90267-g",
+     "title": "Effect of psyllium, calcium polycarbophil, and wheat bran on secretory diarrhea induced by phenolphthalein",
+     "first_author": "Eherer",
+     "year": 1993,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Psyllium, but not calcium polycarbophil or wheat bran, improves fecal consistency and viscosity in subjects with experimentally-induced secretory diarrhea.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11894282",
+     "doi": "10.5737/1181912x10396100",
+     "title": "Testing control of radiation-induced diarrhea with a psyllium bulking agent: a pilot study",
+     "first_author": "Murphy",
+     "year": 2000,
+     "journal": "Can Oncol Nurs J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Metamucil significantly decreased the incidence (p = 0.049) and severity (p = 0.030) of diarrhea",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1906447",
+     "doi": null,
+     "title": "Effect of a bulk-forming cathartic on diarrhea in tube-fed patients",
+     "first_author": "Heather",
+     "year": 1991,
+     "journal": "Heart Lung",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results of this study suggest that use of a bulk-forming cathartic in tube-fed patients will significantly reduce the diarrhea associated with this type of feeding.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Four trials found no benefit: two in tube-fed patients and two in people whose loose stools came from a medicine.",
+   "counter_sources": [
+    {
+     "pmid": "3141642",
+     "doi": "10.1177/0148607188012005465",
+     "title": "Effect of a fecal bulking agent on diarrhea during enteral feeding in the critically ill",
+     "first_author": "Hart",
+     "year": 1988,
+     "journal": "JPEN J Parenter Enteral Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The addition of fiber in the form of 'Fybogel' to enteral feeds did not affect the occurrence of diarrhea.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30561029",
+     "doi": "10.1002/jpen.1489",
+     "title": "Effect of Psyllium Fiber Supplementation on Diarrhea Incidence in Enteral Tube-Fed Patients: A Prospective, Randomized, and Controlled Trial",
+     "first_author": "Lertpipopmetha",
+     "year": 2019,
+     "journal": "JPEN J Parenter Enteral Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The proportion of patients with ≥1 day of diarrhea (King's stool score ≥15) was comparable (42.9% vs 31.7%; P = 0.41, in PG and CG, respectively).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9348142",
+     "doi": "10.1007/BF02238940",
+     "title": "The moderate intestinal side effects of auranofin do not require prophylactic therapy with a bulkforming agent. Dutch Ridaura Study Group",
+     "first_author": "van Beusekom",
+     "year": 1997,
+     "journal": "Clin Rheumatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In conclusion, these data do not support adjuvant therapy with a bulkforming agent on initiation of auranofin therapy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32236953",
+     "doi": "10.1002/cpt.1840",
+     "title": "Investigation and Management of Stool Frequency and Consistency Associated With SGLT1 Inhibition by Reducing Dietary Carbohydrate: A Randomized Trial",
+     "first_author": "He",
+     "year": 2020,
+     "journal": "Clin Pharmacol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with psyllium 6 g or calcium carbonate 1 g had no effect on stool changes following treatment.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9176691",
+     "doi": "10.1016/s0147-9563(97)90060-1",
+     "title": "The effects of psyllium hydrophilic mucilloid on diarrhea in enterally fed patients",
+     "first_author": "Belknap",
+     "year": 1997,
+     "journal": "Heart Lung",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences in incidence of diarrhea or percentage of days of diarrhea between subjects who did and did not receive PHM.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "25155992",
+     "who": "Bliss 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11480529",
+     "who": "Bliss 2001",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1906447",
+     "who": "Heather 1991",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11894282",
+     "who": "Murphy 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8385040",
+     "who": "Eherer 1993",
+     "result": "benefit"
+    },
+    {
+     "pmid": "3141642",
+     "who": "Hart 1988",
+     "result": "none"
+    },
+    {
+     "pmid": "9348142",
+     "who": "van Beusekom 1997",
+     "result": "none"
+    },
+    {
+     "pmid": "32236953",
+     "who": "He 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "30561029",
+     "who": "Lertpipopmetha 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "9176691",
+     "who": "Belknap 1997",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "appetite",
+   "claim": "Appetite",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 7 randomized trials that measured hunger, fullness or food eaten against a placebo or a low-fiber version of the same meal. Brum 2016 reports two separate trials. The number of people isn't given in every abstract.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "5 of 7 trials found less hunger. But they lasted from one meal to 3 days, were mostly small, and the company that makes Metamucil ran two of them.",
+   "safety_label": null,
+   "effect_number": "No pooled number. In one trial, hunger was 13% lower and calories eaten 17% lower than on placebo.",
+   "real_life": "You might feel a bit fuller between meals. Whether that lasts for weeks hasn't been shown in these trials.",
+   "groups": [
+    {
+     "group": "Before meals",
+     "finding": "6.8 g before breakfast and lunch gave the steadiest results. 3.4 g did less."
+    },
+    {
+     "group": "Baked into a meal",
+     "finding": "One trial saw less hunger 4 to 5 hours later. Another saw about the same appetite as after the plain meal."
+    }
+   ],
+   "dose": "About 7 to 11 g before a meal",
+   "duration": "One meal to 3 days",
+   "plain_english": "Taken before a meal, psyllium can leave you a little less hungry for a few hours. The studies are short, though: one meal to 3 days. Feeling fuller is also not the same as losing weight, and that evidence is shakier.",
+   "sources": [
+    {
+     "pmid": "27166077",
+     "doi": "10.1016/j.appet.2016.04.041",
+     "title": "Satiety effects of psyllium in healthy volunteers",
+     "first_author": "Brum",
+     "year": 2016,
+     "journal": "Appetite",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These results indicate that psyllium supplementation contributes to greater fullness and less hunger between meals.",
+     "funding_or_coi": "Authors work for Procter & Gamble, which makes Metamucil (two co-authors are at universities)"
+    },
+    {
+     "pmid": "9578335",
+     "doi": "10.1038/sj.ejcn.1600518",
+     "title": "Effect of psyllium on gastric emptying, hunger feeling and food intake in normal volunteers: a double blind study",
+     "first_author": "Rigaud",
+     "year": 1998,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After the meal, hunger feelings and energy intake were significantly lower during the psyllium session than during the placebo session (13% and 17% lower respectively; P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1398229",
+     "doi": "10.1136/gut.33.8.1042",
+     "title": "Correlation between echographic gastric emptying and appetite: influence of psyllium",
+     "first_author": "Bergmann",
+     "year": 1992,
+     "journal": "Gut",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "It increased the sensation of satiety and decreased hunger at the sixth hour after the meal.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41078451",
+     "doi": "10.1002/fsn3.71066",
+     "title": "Enrichment of Hamburger Meatballs With Psyllium: Effects on Postprandial Lipidemia, Glycemia, Appetite, and Food Intake in a Triple-Blind Randomized Controlled Crossover Trial",
+     "first_author": "Günal",
+     "year": 2025,
+     "journal": "Food Sci Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Hunger scores were significantly lower at the 4th (p = 0.013) and 5th (p = 0.003) post-meal hours",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7647826",
+     "doi": null,
+     "title": "The effect of a Plantago ovata seed containing preparation on appetite variables, nutrient and energy intake",
+     "first_author": "Turnbull",
+     "year": 1995,
+     "journal": "Int J Obes Relat Metab Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a significant difference in fullness at 1 h post-meal between Plantago and placebo, and also Plantago and water.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Karhunen 2010 gave people a psyllium-rich meal and their hunger ratings were mostly the same as after other meals.",
+   "counter_sources": [
+    {
+     "pmid": "20147463",
+     "doi": "10.3945/jn.109.115436",
+     "title": "A psyllium fiber-enriched meal strongly attenuates postprandial gastrointestinal peptide release in healthy young adults",
+     "first_author": "Karhunen",
+     "year": 2010,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "However, postprandial ratings of appetite were mostly similar after the test meals.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "27166077",
+     "who": "Brum 2016, first trial",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27166077",
+     "who": "Brum 2016, second trial",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9578335",
+     "who": "Rigaud 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1398229",
+     "who": "Bergmann 1992",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41078451",
+     "who": "Günal 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "7647826",
+     "who": "Turnbull 1995",
+     "result": "split"
+    },
+    {
+     "pmid": "20147463",
+     "who": "Karhunen 2010",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 22,
+   "studies_basis": "Darooghegi Mofrad 2020, 22 randomized trials in adults.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The review with the most trials we trust found no weight loss. Two others found a loss of 2 to 4 kg (about 5 to 8 lb) in people who are overweight, and one of those was written by the company that makes Metamucil.",
+   "safety_label": null,
+   "effect_number": "All adults: -0.28 kg (95% CI -0.78 to 0.21), 22 trials. Overweight, taken before meals: -2.1 kg (-2.6 to -1.6), 6 trials, 354 people. A comparison of 18 supplements: -3.70 kg (-5.18 to -2.22).",
+   "real_life": "The best case is about 2 kg (4 to 5 lb) over 5 months, in people who are overweight and take it before meals.",
+   "groups": [
+    {
+     "group": "All adults",
+     "finding": "About 0.3 kg lighter, which could be chance."
+    },
+    {
+     "group": "Overweight, about 11 g a day before meals",
+     "finding": "About 2 kg lighter after 5 months, in 6 trials reviewed by the company that makes Metamucil."
+    },
+    {
+     "group": "Type 2 diabetes",
+     "finding": "No clear change in a review of 8 trials."
+    }
+   ],
+   "dose": "7 to 15 g a day, before meals",
+   "duration": "2 months or more",
+   "plain_english": "Don't buy it as a weight loss supplement. Across 22 trials, people didn't clearly lose weight. If you're overweight and take it before meals you might lose 4 or 5 lb over several months, but the main review saying so came from the company that makes Metamucil.",
+   "sources": [
+    {
+     "pmid": "30880409",
+     "doi": "10.1080/10408398.2018.1553140",
+     "title": "The effects of psyllium supplementation on body weight, body mass index and waist circumference in adults: A systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Darooghegi Mofrad",
+     "year": 2020,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Psyllium supplementation does not reduce body weight, BMI, and WC significantly.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37163454",
+     "doi": "10.1097/JXX.0000000000000882",
+     "title": "Psyllium is a natural nonfermented gel-forming fiber that is effective for weight loss: A comprehensive review and meta-analysis",
+     "first_author": "Gibb",
+     "year": 2023,
+     "journal": "J Am Assoc Nurse Pract",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "was effective for decreasing body weight (MD = -2.1 kg [95% confidence interval [CI]: -2.6 to -1.6]; p < .001)",
+     "funding_or_coi": "Authors work for Procter & Gamble, which makes Metamucil"
+    },
+    {
+     "pmid": "37778464",
+     "doi": "10.1016/j.phrs.2023.106944",
+     "title": "Comparative effects of nutraceuticals on body weight in adults with overweight or obesity: A systematic review and network meta-analysis of 111 randomized clinical trials",
+     "first_author": "Shahinfar",
+     "year": 2023,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "psyllium (MD: -3.70 kg, 95% CI: -5.18, -2.22)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31919936",
+     "doi": "10.1002/ptr.6609",
+     "title": "The effect of psyllium consumption on weight, body mass index, lipid profile, and glucose metabolism in diabetic patients: A systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Xiao",
+     "year": 2020,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no significant change in high-density lipoprotein, body mass index, cholesterol, and weight.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review even reported weight going up by 3.6 kg. We don't trust that number: one unusual study drives it, and waist and BMI didn't change.",
+   "counter_sources": [
+    {
+     "pmid": "41126340",
+     "doi": "10.1186/s41043-025-01103-x",
+     "title": "The effect of psyllium consumption on anthropometric indices: a systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Gholami",
+     "year": 2025,
+     "journal": "J Health Popul Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "In summary, this study found that psyllium significantly increased body weight.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "Gholami 2024, 14 randomized trials.",
+   "participants": 802,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two reviews agree on a drop of about 2 points, which only just counts as noticeable. The older one found it only in people whose blood pressure is already high.",
+   "safety_label": null,
+   "effect_number": "Top number -2.24 mmHg (95% CI -3.13 to -1.35), bottom number +0.04 (-0.52 to 0.61), 14 trials. Second review: -2.04 (-2.82 to -1.63). High blood pressure: -2.31. Normal: +1.27, not clear.",
+   "real_life": "From 140 to about 138. You wouldn't notice it.",
+   "groups": [
+    {
+     "group": "High blood pressure",
+     "finding": "Top number about 2 points lower."
+    },
+    {
+     "group": "Normal or slightly raised blood pressure",
+     "finding": "No clear change."
+    }
+   ],
+   "dose": "About 10 g a day",
+   "duration": "8 weeks or more",
+   "plain_english": "Psyllium may take about 2 points off the top number if your blood pressure is high. If it's normal, don't expect a change. The bottom number didn't move. Treat it as a small bonus, not a reason to buy it.",
+   "sources": [
+    {
+     "pmid": "39479650",
+     "doi": "10.1002/fsn3.3863",
+     "title": "The effect of psyllium consumption on blood pressure: Systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Gholami",
+     "year": 2024,
+     "journal": "Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Results showed a significant decrease in SBP and a non-significant increase in DBP following psyllium consumption.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32066221",
+     "doi": "10.3904/kjim.2019.049",
+     "title": "The effect of psyllium supplementation on blood pressure: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Clark",
+     "year": 2020,
+     "journal": "Korean J Intern Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "However, normotensive and elevated blood pressure groups did not show any significant beneficial effect of psyllium on blood pressure.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2020 review found no benefit in people with normal or slightly raised blood pressure, and the 2024 review saw no change in the bottom number.",
+   "counter_sources": [
+    {
+     "pmid": "32066221",
+     "doi": "10.3904/kjim.2019.049",
+     "title": "The effect of psyllium supplementation on blood pressure: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Clark",
+     "year": 2020,
+     "journal": "Korean J Intern Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "However, normotensive and elevated blood pressure groups did not show any significant beneficial effect of psyllium on blood pressure.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "triglycerides",
+   "claim": "Triglycerides",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 15,
+   "studies_basis": "Gholami 2025 pooled 23 comparisons for triglycerides. That is a floor of 15 separate psyllium trials after taking off up to 7 repeat arms and one trial of a different Plantago plant.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The two newest reviews, one from 2024 and one from 2025, found no clear change in adults overall.",
+   "safety_label": null,
+   "effect_number": "-5.29 mg/dL (95% CI -12.14 to 1.54), 23 comparisons. In type 2 diabetes: -19.18 (-31.76 to -6.60), 8 trials.",
+   "real_life": "If high triglycerides are your problem, psyllium isn't the fix.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "About 19 points lower in a review of 8 trials."
+    },
+    {
+     "group": "HDL, the \"good\" cholesterol",
+     "finding": "No clear change either."
+    }
+   ],
+   "dose": "7 to 25 g a day",
+   "duration": "Mostly 4 to 26 weeks",
+   "plain_english": "Triglycerides are fats in your blood, and psyllium doesn't clearly lower them. It works on LDL cholesterol instead. People with type 2 diabetes did see a drop, so the answer may be different for them.",
+   "sources": [
+    {
+     "pmid": "41366295",
+     "doi": "10.1186/s12263-025-00786-5",
+     "title": "Psyllium supplementation and lipid profiles: systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Gholami",
+     "year": 2025,
+     "journal": "Genes Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Results showed that psyllium can significantly decrease Low-Density Lipoprotein Cholesterol and total cholesterol, can insignificantly decrease triglyceride, and can insignificantly increase High-Density Lipoprotein Cholesterol following psyllium consumption.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38688104",
+     "doi": "10.1016/j.nutres.2024.03.013",
+     "title": "Plantago consumption significantly reduces total cholesterol and low-density lipoprotein cholesterol in adults: A systematic review and meta-analysis",
+     "first_author": "Zhu",
+     "year": 2024,
+     "journal": "Nutr Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Conversely, no substantial effects were observed on high-density lipoprotein cholesterol or triglycerides.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In people with type 2 diabetes, triglycerides fell by about 19 mg/dL. In the 2025 review, 4 comparisons at under 10 g a day also showed a drop of about 12, but higher doses didn't, so it looks like chance.",
+   "counter_sources": [
+    {
+     "pmid": "31919936",
+     "doi": "10.1002/ptr.6609",
+     "title": "The effect of psyllium consumption on weight, body mass index, lipid profile, and glucose metabolism in diabetic patients: A systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Xiao",
+     "year": 2020,
+     "journal": "Phytother Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In conclusion, the results demonstrated a significant reduction in triglycerides, low-density lipoprotein, fasting blood sugar, and hemoglobin A1c by psyllium intervention among diabetic patients.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true
+  },
+  {
+   "id": "allergic-reactions",
+   "claim": "Allergic Reactions",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No controlled trial set out to check for this, so the count is 0. It rests on case reports (1 death and 1 long-lasting asthma case cited here), 20 women who reacted to one cereal, and 2 workplace studies.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Case reports include one death, and 20 women reacted to a single psyllium cereal, most of them nurses. Serious reactions look rare, but breathing in the powder at work raises the risk.",
+   "safety_label": "Rare serious reactions seen",
+   "effect_number": "Care-home workers who handled it: 13.8% had become sensitive and 8.6% had allergy symptoms, against no sensitivity in unexposed workers. Drug-factory workers: 7.6% tested positive.",
+   "real_life": "If you've handled psyllium powder at work for years, be extra careful about eating it.",
+   "groups": [
+    {
+     "group": "Nurses and care-home workers",
+     "finding": "About 1 in 7 who handled it had become sensitive to it."
+    },
+    {
+     "group": "Women who reacted to a psyllium cereal",
+     "finding": "20 were studied, 14 of them nurses. 11 needed emergency room care."
+    }
+   ],
+   "dose": "Any amount if you're allergic",
+   "duration": "Usually soon after contact",
+   "plain_english": "Psyllium can cause real allergic reactions, from hives and wheezing to, very rarely, death. The people most at risk are those who breathed in the dust at work, like nurses. Pour the powder gently and don't inhale it. If you get hives, wheezing or a tight throat, get emergency help and don't take it again.",
+   "sources": [
+    {
+     "pmid": "14700444",
+     "doi": "10.1016/S1081-1206(10)61538-4",
+     "title": "Psyllium-associated anaphylaxis and death: a case report and review of the literature",
+     "first_author": "Khalili",
+     "year": 2003,
+     "journal": "Ann Allergy Asthma Immunol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We present a case of psyllium hypersensitivity that resulted in death.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1890270",
+     "doi": "10.1016/0091-6749(91)90104-v",
+     "title": "Anaphylactic reactions to a psyllium-containing cereal",
+     "first_author": "James",
+     "year": 1991,
+     "journal": "J Allergy Clin Immunol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "It was concluded that individuals sensitized by occupational exposure to psyllium dust are at high risk for allergic reactions to ingested psyllium-containing products.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18564629",
+     "doi": null,
+     "title": "Allergy to laxative compound (Plantago ovata seed) among health care professionals",
+     "first_author": "Bernedo",
+     "year": 2008,
+     "journal": "J Investig Allergol Clin Immunol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The prevalence of sensitization and clinical allergy to P ovata seed in the exposed group was 13.8% and 8.6%, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1952432",
+     "doi": "10.1164/ajrccm/144.5.1065",
+     "title": "Asthma and allergy associated with occupational exposure to ispaghula and senna products in a pharmaceutical work force",
+     "first_author": "Marks",
+     "year": 1991,
+     "journal": "Am Rev Respir Dis",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Skin prick tests with extracts of these components revealed that 7.6% were allergic to ispaghula and 15.3% were allergic to senna.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39398877",
+     "doi": "10.1016/j.rmcr.2024.102110",
+     "title": "Psyllium husk (Metamucil®) induced perennial asthma: A case report",
+     "first_author": "Marwaha",
+     "year": 2024,
+     "journal": "Respir Med Case Rep",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "triggered new onset asthma symptoms in a 44-year-old sensitised nurse after a single inhaled exposure.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A review of over-the-counter constipation trials reported no serious side effects.",
+   "counter_sources": [
+    {
+     "pmid": "33767108",
+     "doi": "10.14309/ajg.0000000000001222",
+     "title": "Efficacy and Safety of Over-the-Counter Therapies for Chronic Constipation: An Updated Systematic Review",
+     "first_author": "Rao",
+     "year": 2021,
+     "journal": "Am J Gastroenterol",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Diarrhea, nausea, bloating, and abdominal pain were common adverse events, but no serious adverse events were reported.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "heavy-metals",
+   "claim": "Heavy Metals",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No trial or case report measures this, so the count is 0. It rests on one lab survey of 432 supplements in Korea (2026, abstract only). ConsumerLab, a US testing company, also reported in February 2024 that every psyllium product it tested contained lead, but that is a web page with no DOI, so it isn't used as a source.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "A lab survey found psyllium husk was the biggest source of lead among the supplements it checked. The amounts were within Korea's limits. We found no case reports of lead poisoning from psyllium.",
+   "safety_label": "Lead found in some products",
+   "effect_number": "432 supplements in Korea: 0.0011 to 0.9750 mg of lead per kg. Psyllium husk made up 55.47% of the estimated daily lead intake.",
+   "real_life": "Psyllium is taken by the spoonful, not the milligram, so even a small trace adds up more than it would in a tiny pill.",
+   "groups": [
+    {
+     "group": "Supplements sold in Korea",
+     "finding": "Psyllium husk made up more than half of the lead people would get from the products tested."
+    }
+   ],
+   "dose": "Rises with every extra serving",
+   "duration": "Builds up with daily use",
+   "plain_english": "Lab tests have found lead in psyllium. In a Korean check of 432 supplements, psyllium husk was the biggest source of lead, although the levels stayed within Korea's limits. If you take it every day, pick a brand that shares a recent outside lab report for lead. That matters most if you're pregnant or giving it to a child.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.13103/jfhs.2026.41.2.89",
+     "title": "Monitoring of Heavy Metals (Lead, Cadmium, Total Mercury) in Health Functional Foods Distributed in Korea",
+     "first_author": "Kim",
+     "year": 2026,
+     "journal": "J Food Hyg Saf",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Psyllium husk contributed 55.47% to Pb CDI, proteins 29.67% to Cd CDI, and polydextrose 33.33% to Hg CDI.",
+     "funding_or_coi": "Funded by Korea's Ministry of Food and Drug Safety"
+    }
+   ],
+   "counter_evidence": "The same survey concluded that the levels were within Korean limits.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.13103/jfhs.2026.41.2.89",
+     "title": "Monitoring of Heavy Metals (Lead, Cadmium, Total Mercury) in Health Functional Foods Distributed in Korea",
+     "first_author": "Kim",
+     "year": 2026,
+     "journal": "J Food Hyg Saf",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Psyllium husk contributed 55.47% to Pb CDI, proteins 29.67% to Cd CDI, and polydextrose 33.33% to Hg CDI.",
+     "funding_or_coi": "Funded by Korea's Ministry of Food and Drug Safety"
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "For cholesterol or constipation, aim for about 10 g of psyllium a day, or a little more. That's about 3 servings of a typical powder, at 3.4 g in a rounded teaspoon. Capsules usually hold only about half a gram each, so check the label and do the math. Start with one serving a day and add more over a week or two, so your gut can get used to it.",
+  "timing": "Mix each serving into at least 8 oz (a full glass) of water and drink it right away, before it turns to gel. Never swallow it dry. Split the day's amount over 2 or 3 servings instead of taking it all at once.",
+  "with_food": "Take it just before meals if you want help with cholesterol, blood sugar or hunger. That's how many of those trials did it. For constipation, any time of day is fine as long as you drink enough.",
+  "sources": [
+   {
+    "pmid": "30239559",
+    "doi": "10.1093/ajcn/nqy115",
+    "title": "Effect of psyllium (Plantago ovata) fiber on LDL cholesterol and alternative lipid targets, non-HDL cholesterol and apolipoprotein B: a systematic review and meta-analysis of randomized controlled trials",
+    "first_author": "Jovanovski",
+    "year": 2018,
+    "journal": "Am J Clin Nutr",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Supplementation of a median dose of ∼10.2 g psyllium significantly reduced LDL cholesterol (MD = -0.33 mmol/L; 95% CI: -0.38, -0.27 mmol/L; P < 0.00001)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35816465",
+    "doi": "10.1093/ajcn/nqac184",
+    "title": "The Effect of Fiber Supplementation on Chronic Constipation in Adults: An Updated Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+    "first_author": "van der Schoot",
+    "year": 2022,
+    "journal": "Am J Clin Nutr",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Particularly, psyllium, doses >10 g/d and treatment durations of at least 4 weeks appear optimal, though caution is needed when interpreting the results due to considerable heterogeneity.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "7884114",
+    "doi": "10.1111/j.1532-5415.1995.tb07333.x",
+    "title": "Effect of psyllium on absorption of co-ingested calcium",
+    "first_author": "Heaney",
+    "year": 1995,
+    "journal": "J Am Geriatr Soc",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "One test meal contained Metamucil, providing 3.4 g psyllium fiber",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29085697",
+    "doi": "10.1155/2017/2702896",
+    "title": "Small Bowel Obstruction Secondary to a Metamucil Bezoar: Case Report and Review of the Literature",
+    "first_author": "Abou Azar",
+    "year": 2017,
+    "journal": "Case Rep Surg",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Usual recommended dosage is one rounded teaspoonful in 8 ounces of liquid.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30078477",
+    "doi": "10.1016/j.amjcard.2018.06.040",
+    "title": "Meta-Analysis of Usefulness of Psyllium Fiber as Adjuvant Antilipid Therapy to Enhance Cholesterol Lowering Efficacy of Statins",
+    "first_author": "Brum",
+    "year": 2018,
+    "journal": "Am J Cardiol",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Adding psyllium fiber resulted in reductions in low-density lipoprotein-cholesterol equivalent to doubling the statin dose.",
+    "funding_or_coi": "Authors work for Procter & Gamble, which makes Metamucil (two co-authors are at Mayo Clinic)"
+   },
+   {
+    "pmid": "37163454",
+    "doi": "10.1097/JXX.0000000000000882",
+    "title": "Psyllium is a natural nonfermented gel-forming fiber that is effective for weight loss: A comprehensive review and meta-analysis",
+    "first_author": "Gibb",
+    "year": 2023,
+    "journal": "J Am Assoc Nurse Pract",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "was effective for decreasing body weight (MD = -2.1 kg [95% confidence interval [CI]: -2.6 to -1.6]; p < .001)",
+    "funding_or_coi": "Authors work for Procter & Gamble, which makes Metamucil"
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Powder",
+   "what_we_know": "The easiest way to reach the amounts used in studies. A typical serving is a rounded teaspoon with about 3.4 g of psyllium. It thickens fast, so stir and drink.",
+   "sources": [
+    {
+     "pmid": "7884114",
+     "doi": "10.1111/j.1532-5415.1995.tb07333.x",
+     "title": "Effect of psyllium on absorption of co-ingested calcium",
+     "first_author": "Heaney",
+     "year": 1995,
+     "journal": "J Am Geriatr Soc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "One test meal contained Metamucil, providing 3.4 g psyllium fiber",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29085697",
+     "doi": "10.1155/2017/2702896",
+     "title": "Small Bowel Obstruction Secondary to a Metamucil Bezoar: Case Report and Review of the Literature",
+     "first_author": "Abou Azar",
+     "year": 2017,
+     "journal": "Case Rep Surg",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Usual recommended dosage is one rounded teaspoonful in 8 ounces of liquid.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Whole husk",
+   "what_we_know": "The same fiber, just less finely ground. It's fluffier, so weigh it instead of trusting a spoon. We didn't find a trial showing that whole husk or powder works better.",
+   "sources": [
+    {
+     "pmid": "30239559",
+     "doi": "10.1093/ajcn/nqy115",
+     "title": "Effect of psyllium (Plantago ovata) fiber on LDL cholesterol and alternative lipid targets, non-HDL cholesterol and apolipoprotein B: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Jovanovski",
+     "year": 2018,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Supplementation of a median dose of ∼10.2 g psyllium significantly reduced LDL cholesterol (MD = -0.33 mmol/L; 95% CI: -0.38, -0.27 mmol/L; P < 0.00001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Capsules",
+   "what_we_know": "Handy, but tiny doses. At about half a gram each, 5 capsules give you around 2.5 g, and matching the cholesterol trials takes about 20 a day. Each dose still needs a full glass of water.",
+   "sources": [
+    {
+     "pmid": "30239559",
+     "doi": "10.1093/ajcn/nqy115",
+     "title": "Effect of psyllium (Plantago ovata) fiber on LDL cholesterol and alternative lipid targets, non-HDL cholesterol and apolipoprotein B: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Jovanovski",
+     "year": 2018,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Supplementation of a median dose of ∼10.2 g psyllium significantly reduced LDL cholesterol (MD = -0.33 mmol/L; 95% CI: -0.38, -0.27 mmol/L; P < 0.00001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Granules",
+   "what_we_know": "The type to avoid. In 2007 the FDA said laxatives made from psyllium granules aren't recognized as safe, after reports of them getting stuck in people's throats. That rule doesn't cover powders, tablets or wafers.",
+   "sources": [
+    {
+     "pmid": "17450664",
+     "doi": null,
+     "title": "Laxative drug products for over-the-counter human use; psyllium ingredients in granular dosage forms. Final rule",
+     "first_author": "FDA",
+     "year": 2007,
+     "journal": "Fed Regist",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "FDA is issuing this final rule after considering reports of esophageal obstruction associated with the use of psyllium laxatives in granular dosage form.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Cookies, cereal and baking",
+   "what_we_know": "Psyllium still counts when it's baked in. One 12-week trial used cookies and constipation improved more than with placebo cookies. Check the label for how many grams you're getting, and for sugar.",
+   "sources": [
+    {
+     "pmid": "30219432",
+     "doi": "10.1016/j.ctim.2018.07.004",
+     "title": "Effects of psyllium vs. placebo on constipation, weight, glycemia, and lipids: A randomized trial in patients with type 2 diabetes and chronic constipation",
+     "first_author": "Noureddin",
+     "year": 2018,
+     "journal": "Complement Ther Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The psyllium group showed improvement in constipation symptoms, body weight, glucose and lipid values compared with the baseline and the placebo group.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "There's no official limit. Trials often used 7 to 20 g a day. In one, 15 g a day for 3 months didn't lower people's vitamin and mineral levels.",
+  "side_effects": "The serious one is choking or a blockage. Psyllium swells into a thick gel, and without enough water it can get stuck in your throat or bowel. It's rare, but it has happened to people with no known illness that would explain it, including a 61-year-old woman after a single dose and a 21-year-old man who didn't drink enough. If you get chest pain or can't swallow after taking it, get emergency help. The common side effects are mild: bloating, gas and feeling full.",
+  "interactions": "Psyllium can keep some medicines from being absorbed fully. Take your pills at least 2 hours before or after it. In a small test with a thyroid medicine (levothyroxine), it made little difference, but few medicines have been checked. Ask your pharmacist if you take one where small changes matter, like lithium or a blood thinner. With diabetes medicine, your sugar could drop too low.",
+  "talk_to_clinician_first": "Don't take it if you have trouble swallowing, a narrowed throat or gut, or a bowel blockage. Ask first if you have Parkinson's disease, take diabetes medicine or have had bowel polyps. In one 3-year trial, polyps came back in 29% of people on 3.5 g of psyllium a day, against 20% on placebo. Also see a doctor about constipation with bleeding, strong pain or weight loss, or that comes on suddenly.",
+  "sources": [
+   {
+    "pmid": "17450664",
+    "doi": null,
+    "title": "Laxative drug products for over-the-counter human use; psyllium ingredients in granular dosage forms. Final rule",
+    "first_author": "FDA",
+    "year": 2007,
+    "journal": "Fed Regist",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "FDA is issuing this final rule after considering reports of esophageal obstruction associated with the use of psyllium laxatives in granular dosage form.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43181281",
+    "doi": "10.7704/kjhugr.2026.0041",
+    "title": "Acute Distal Esophageal Obstruction Caused by a Psyllium-Associated Bezoar in a Previously Healthy Woman",
+    "first_author": "Song",
+    "year": 2026,
+    "journal": "Korean J Helicobacter Up Gastrointest Res",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This case demonstrates that psyllium-associated esophageal obstruction can occur without overt structural or neurologic disease",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30321826",
+    "doi": "10.1016/j.ijscr.2018.10.001",
+    "title": "Intestinal obstruction caused by a laxative drug (Psyllium): A case report and review of the literature",
+    "first_author": "Hefny",
+    "year": 2018,
+    "journal": "Int J Surg Case Rep",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "It is important to instruct patients who are receiving psyllium ingredients to drink a good amount of fluids to avoid the development of bowel obstruction especially in long-term use of such laxatives.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35321163",
+    "doi": "10.12998/wjcc.v10.i7.2336",
+    "title": "Acute esophageal obstruction after ingestion of psyllium seed husk powder: A case report",
+    "first_author": "Shin",
+    "year": 2022,
+    "journal": "World J Clin Cases",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Attention should be paid to using bulk-laxatives, and an appropriate specified regimen will be needed when marketed as a dietary supplement.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29085697",
+    "doi": "10.1155/2017/2702896",
+    "title": "Small Bowel Obstruction Secondary to a Metamucil Bezoar: Case Report and Review of the Literature",
+    "first_author": "Abou Azar",
+    "year": 2017,
+    "journal": "Case Rep Surg",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Usual recommended dosage is one rounded teaspoonful in 8 ounces of liquid.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10675182",
+    "doi": "10.1016/S0140-6736(99)06457-0",
+    "title": "Herb-drug interactions",
+    "first_author": "Fugh-Berman",
+    "year": 2000,
+    "journal": "Lancet",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9737361",
+    "doi": "10.1089/thy.1998.8.667",
+    "title": "Effects of pharmacological fiber supplements on levothyroxine absorption",
+    "first_author": "Chiu",
+    "year": 1998,
+    "journal": "Thyroid",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "neither calcium polycarbophil nor psyllium hydrophilic mucilloid are likely to cause malabsorption of LT4 that could be detected by these methods.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11073017",
+    "doi": "10.1016/s0140-6736(00)02813-0",
+    "title": "Calcium and fibre supplementation in prevention of colorectal adenoma recurrence: a randomised intervention trial. European Cancer Prevention Organisation Study Group",
+    "first_author": "Bonithon-Kopp",
+    "year": 2000,
+    "journal": "Lancet",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Supplementation with fibre as ispaghula husk may have adverse effects on colorectal adenoma recurrence, especially in patients with high dietary calcium intake.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35505399",
+    "doi": "10.1186/s40795-022-00534-7",
+    "title": "Micronutrient status of individuals with overweight and obesity following 3 months' supplementation with PolyGlycopleX (PGX®) or psyllium: a randomized controlled trial",
+    "first_author": "Pal",
+    "year": 2022,
+    "journal": "BMC Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Fibre supplementation is unlikely to compromise the nutritional status of overweight and obese individuals in the short term.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33767108",
+    "doi": "10.14309/ajg.0000000000001222",
+    "title": "Efficacy and Safety of Over-the-Counter Therapies for Chronic Constipation: An Updated Systematic Review",
+    "first_author": "Rao",
+    "year": 2021,
+    "journal": "Am J Gastroenterol",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Diarrhea, nausea, bloating, and abdominal pain were common adverse events, but no serious adverse events were reported.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8554251",
+    "doi": "10.7326/0003-4819-124-4-199602150-00006",
+    "title": "The relation of passage of gas an abdominal bloating to colonic gas production",
+    "first_author": "Levitt",
+    "year": 1996,
+    "journal": "Ann Intern Med",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "increase in feelings of abdominal bloating (which the participants perceived as excessive gas in the bowel) was reported with both fiber preparations and with lactulose.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "A few capsules a day will lower your cholesterol",
+   "reality": "Not likely. Trials typically used about 10 g a day, and the newest review found no clear drop below that. Five capsules have around 2.5 g.",
+   "sources": [
+    {
+     "pmid": "30239559",
+     "doi": "10.1093/ajcn/nqy115",
+     "title": "Effect of psyllium (Plantago ovata) fiber on LDL cholesterol and alternative lipid targets, non-HDL cholesterol and apolipoprotein B: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Jovanovski",
+     "year": 2018,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Supplementation of a median dose of ∼10.2 g psyllium significantly reduced LDL cholesterol (MD = -0.33 mmol/L; 95% CI: -0.38, -0.27 mmol/L; P < 0.00001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41366295",
+     "doi": "10.1186/s12263-025-00786-5",
+     "title": "Psyllium supplementation and lipid profiles: systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Gholami",
+     "year": 2025,
+     "journal": "Genes Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Results showed that psyllium can significantly decrease Low-Density Lipoprotein Cholesterol and total cholesterol, can insignificantly decrease triglyceride, and can insignificantly increase High-Density Lipoprotein Cholesterol following psyllium consumption.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's nature's Ozempic",
+   "reality": "No. Across 22 trials, people didn't clearly lose weight. The best result is about 2 kg over 5 months in people who are overweight, from a review by the company that makes Metamucil.",
+   "sources": [
+    {
+     "pmid": "30880409",
+     "doi": "10.1080/10408398.2018.1553140",
+     "title": "The effects of psyllium supplementation on body weight, body mass index and waist circumference in adults: A systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Darooghegi Mofrad",
+     "year": 2020,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Psyllium supplementation does not reduce body weight, BMI, and WC significantly.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37163454",
+     "doi": "10.1097/JXX.0000000000000882",
+     "title": "Psyllium is a natural nonfermented gel-forming fiber that is effective for weight loss: A comprehensive review and meta-analysis",
+     "first_author": "Gibb",
+     "year": 2023,
+     "journal": "J Am Assoc Nurse Pract",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "was effective for decreasing body weight (MD = -2.1 kg [95% confidence interval [CI]: -2.6 to -1.6]; p < .001)",
+     "funding_or_coi": "Authors work for Procter & Gamble, which makes Metamucil"
+    }
+   ]
+  },
+  {
+   "claim": "It's only for constipation",
+   "reality": "The gel works both ways. It softens hard stool, and it firmed up loose stool in a lab test where wheat bran didn't. It also cut bowel leaks by about half in one trial.",
+   "sources": [
+    {
+     "pmid": "8385040",
+     "doi": "10.1016/0016-5085(93)90267-g",
+     "title": "Effect of psyllium, calcium polycarbophil, and wheat bran on secretory diarrhea induced by phenolphthalein",
+     "first_author": "Eherer",
+     "year": 1993,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Psyllium, but not calcium polycarbophil or wheat bran, improves fecal consistency and viscosity in subjects with experimentally-induced secretory diarrhea.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25155992",
+     "doi": "10.1002/nur.21616",
+     "title": "Dietary fiber supplementation for fecal incontinence: a randomized clinical trial",
+     "first_author": "Bliss",
+     "year": 2014,
+     "journal": "Res Nurs Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In intent-to-treat analysis, the number of FI episodes/week after supplementation was estimated to be 5.5 for Placebo, 2.5 for Psyllium, 4.3 for GA, and 6.2 for CMC.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "All fiber is the same for IBS",
+   "reality": "It isn't. Psyllium-type fiber helped in a review of 14 trials, and wheat bran didn't.",
+   "sources": [
+    {
+     "pmid": "25070054",
+     "doi": "10.1038/ajg.2014.195",
+     "title": "The effect of fiber supplementation on irritable bowel syndrome: a systematic review and meta-analysis",
+     "first_author": "Moayyedi",
+     "year": 2014,
+     "journal": "Am J Gastroenterol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The benefit was only seen in RCTs on soluble fiber (RR=0.83; 95% CI 0.73-0.94 with an NNT=7; 95% CI 4-25) with no effect seen with bran (RR=0.90; 95% CI 0.79-1.03).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It keeps your blood sugar healthy",
+   "reality": "Only if it's already high. In people with normal blood sugar, trials found no clear change.",
+   "sources": [
+    {
+     "pmid": "26561625",
+     "doi": "10.3945/ajcn.115.106989",
+     "title": "Psyllium fiber improves glycemic control proportional to loss of glycemic control: a meta-analysis of data in euglycemic subjects, patients at risk of type 2 diabetes mellitus, and patients being treated for type 2 diabetes mellitus",
+     "first_author": "Gibb",
+     "year": 2015,
+     "journal": "Am J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant glucose lowering was observed in euglycemic subjects, a modest improvement was observed in subjects with pre-T2DM, and the greatest improvement was observed in subjects who were being treated for T2DM.",
+     "funding_or_coi": "Authors work for Procter & Gamble, which makes Metamucil"
+    },
+    {
+     "pmid": "31968119",
+     "doi": "10.1093/nutrit/nuz103",
+     "title": "Psyllium husk intake and risk of type 2 diabetes: an evidence-based scientific and regulatory review of a qualified health claim conducted by the US Food and Drug Administration",
+     "first_author": "Rivers",
+     "year": 2020,
+     "journal": "Nutr Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Of the 6 studies from which scientific conclusions could be drawn, as identified through FDA's review, psyllium husk significantly improved plasma glucose levels and insulin sensitivity in only 1 study.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Choking",
+   "why": "The biggest real danger of psyllium, and glucomannan would need it too. Covers a swallowed gel getting stuck in the throat or bowel when there isn't enough water. Would be a Caution safety row with 0 trials, resting on an FDA rule from 2007 and many case reports. Until then the warning sits in Dose and safety."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: the daily limit was used up. All DOIs were checked with OpenAlex instead and none is retracted. Yang 2021 (counted, not cited) has a published correction we didn't read.",
+  "The capsule size (about 0.5 g each) and the 2-hour gap from medicines come from US product labels seen through web search. dailymed.nlm.nih.gov, fda.gov, govinfo.gov and metamucil.com are blocked in this session, so no label was opened directly.",
+  "Lead: ConsumerLab's February 2024 page reports lead in every psyllium product tested, several over its own limit, but it has no DOI. The only citable source is a Korean survey read as an abstract, which doesn't give lead per psyllium product. An open copy would help.",
+  "Lithium: two 1990 case letters exist (PMID 1968148 and 2399524) but have no abstract, so the page only says to ask a pharmacist.",
+  "LDL at low doses: the 2025 review found no drop under 10 g a day (5 comparisons), while the FDA allows a heart claim from 7 g of soluble fiber from psyllium a day. FDA text seen through web search only.",
+  "Body Weight: an expert could argue for no effect (D), since the largest credible pool found none.",
+  "IBS: the number of people in the 6 psyllium trials isn't in the abstract, and we couldn't list which 6 they are.",
+  "Polyps: one 3-year trial (Bonithon-Kopp 2000) saw more polyps come back on psyllium. It hasn't been repeated as far as we found."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "psyllium AND (cholesterol OR LDL OR triglycerides) AND (meta-analysis OR systematic review)",
+   "results": "Used Jovanovski 2018, Zhu 2024, Gholami 2025, Brum 2018"
+  },
+  {
+   "tool": "PubMed",
+   "query": "psyllium AND (glucose OR diabetes OR HbA1c) AND (meta-analysis OR randomized)",
+   "results": "Used Xiao 2020, Gibb 2015, Gholami 2024, Rivers 2020 (FDA review)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "psyllium AND constipation (reviews, then each trial)",
+   "results": "Used van der Schoot 2022 and 6 placebo trials"
+  },
+  {
+   "tool": "PubMed",
+   "query": "psyllium AND (diarrhea OR diarrhoea OR \"loose stools\" OR \"fecal incontinence\") AND (randomized OR placebo OR controlled)",
+   "results": "44 records, 10 trials counted"
+  },
+  {
+   "tool": "PubMed",
+   "query": "psyllium OR ispaghula AND irritable bowel syndrome (reviews and trials)",
+   "results": "Used Staudacher 2026, Moayyedi 2014, Cochrane 2011, Bijkerk 2009"
+  },
+  {
+   "tool": "PubMed",
+   "query": "psyllium AND (body weight OR obesity OR appetite OR satiety)",
+   "results": "Used Darooghegi Mofrad 2020, Gibb 2023, Shahinfar 2023, Gholami 2025 and 7 appetite trials"
+  },
+  {
+   "tool": "PubMed",
+   "query": "psyllium AND blood pressure AND (meta-analysis OR randomized)",
+   "results": "Used Gholami 2024, Clark 2020"
+  },
+  {
+   "tool": "PubMed",
+   "query": "psyllium AND (choking OR obstruction OR bezoar OR esophageal)",
+   "results": "FDA 2007 rule and about 20 case papers"
+  },
+  {
+   "tool": "PubMed",
+   "query": "psyllium OR ispaghula AND (allergy OR anaphylaxis OR asthma)",
+   "results": "Case reports and workplace studies"
+  },
+  {
+   "tool": "PubMed",
+   "query": "psyllium AND (drug interaction OR absorption OR lithium OR digoxin OR levothyroxine OR calcium)",
+   "results": "Used Fugh-Berman 2000, Chiu 1998, Heaney 1995"
+  },
+  {
+   "tool": "PubMed",
+   "query": "psyllium AND (lead OR heavy metals OR contamination)",
+   "results": "No product study found"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(ispaghula OR psyllium) AND (adenoma OR polyp OR \"colorectal cancer\")",
+   "results": "14 records, used Bonithon-Kopp 2000"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "heavy metals lead psyllium husk supplements; get_work W7162093397",
+   "results": "Used Kim 2026 (432 Korean supplements)"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on 64 DOIs",
+   "results": "All matched, none retracted"
+  },
+  {
+   "tool": "Web",
+   "query": "psyllium capsule grams, label directions, FDA 21 CFR 101.81 and 201.319, ConsumerLab psyllium lead 2024",
+   "results": "Background only, not cited as sources"
+  }
+ ]
+}
