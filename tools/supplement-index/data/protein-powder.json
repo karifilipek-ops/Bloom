@@ -3,7 +3,7 @@
  "name": "Protein Powder",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Handy if you lift and your food leaves you short on protein. If you already eat plenty, another scoop won't do much.",
  "rows": [
   {
@@ -38,8 +38,16 @@
      "finding": "No clear gain, but only 4 trials looked."
     },
     {
-     "group": "Already above about 1.6 g/kg a day from food",
-     "finding": "More protein added nothing in Morton 2018 (49 studies). That cutoff is a best guess: the plausible range runs from 1.0 to 2.2 g/kg."
+     "group": "Past about 1.6 g/kg a day in total",
+     "finding": "More protein didn't clearly add muscle in Morton 2018. That cutoff is a best guess from 42 groups of lifters: the range runs from 1.0 to 2.2 g/kg."
+    },
+    {
+     "group": "Already trained",
+     "finding": "The biggest gain: +1.05 kg (0.61 to 1.50), about 2.3 lb more than lifting alone."
+    },
+    {
+     "group": "New to lifting",
+     "finding": "No clear extra gain: +0.15 kg (-0.02 to 0.31). The training itself does the work early on."
     },
     {
      "group": "People who don't lift",
@@ -140,11 +148,19 @@
    "groups": [
     {
      "group": "Total protein of 1.6 g/kg a day or more",
-     "finding": "A bigger lower-body gain: SMD 0.40 (0.23 to 0.57, 19 trials). That is about 0.7 g per lb of body weight."
+     "finding": "Legs gained more: SMD 0.40 (0.23 to 0.57, 19 trials). Bench press had no clear gain: SMD 0.13 (-0.15 to 0.41, 16 trials). That is about 0.7 g of protein per lb of body weight."
     },
     {
      "group": "Total protein of 1.2 to 1.59 g/kg a day",
      "finding": "No clear lower-body gain: SMD 0.08."
+    },
+    {
+     "group": "Already trained",
+     "finding": "+4.27 kg on a one-rep max (0.61 to 7.94), about 9 lb."
+    },
+    {
+     "group": "New to lifting",
+     "finding": "No clear gain: +0.99 kg (-0.27 to 2.25). The gap between new and trained lifters could still be chance."
     },
     {
      "group": "Age 60 and up, lifting with whey",
@@ -161,7 +177,7 @@
    ],
    "dose": "10 to 30 g a day in most trials, with lifting",
    "duration": "8 to 12 weeks in most trials",
-   "plain_english": "Lifters who added protein ended up a little stronger, around 5 lb on a max lift. It showed up best in people whose total protein reached about 0.7 g per lb of body weight a day (1.6 g/kg). Your training matters far more than your shake.",
+   "plain_english": "Lifters who added protein ended up a little stronger, around 5 lb on a max lift. Leg strength showed up best in people whose total protein reached about 0.7 g per lb of body weight a day (1.6 g/kg). Your training matters far more than your shake.",
    "sources": [
     {
      "pmid": "35187864",
@@ -200,8 +216,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2018 review of healthy older adults found no leg strength gain, even with lifting (SMD 0.03). In a 2025 trial of 30 trained adults, going from 1.0 to 1.6 g/kg of protein a day for 6 weeks did not improve strength.",
+   "counter_evidence": "On the better side, a 2026 review of lifters aged 18 to 30 found whey clearly helped bench press (8.87, 95% CI 5.95 to 11.79) and squat (9.60, 5.61 to 13.60). Its abstract gives no units and we couldn't read the full paper, so we don't lean on it. On the other side, Morton 2018 found no effect on strength measured on a lab machine (SMD 0.04, -0.09 to 0.16), and a 2018 review of healthy older adults found no leg strength gain, even with lifting (SMD 0.03). In a 2025 trial of 30 trained adults, going from 1.0 to 1.6 g/kg of protein a day for 6 weeks did not improve strength.",
    "counter_sources": [
+    {
+     "pmid": "41454445",
+     "doi": "10.1080/19390211.2025.2604679",
+     "title": "The Impact of Whey and Soy Protein Supplementation on Resistance Training in Young Adults: A Systematic Review and Meta-Analysis",
+     "first_author": "Davis",
+     "year": 2026,
+     "journal": "J Diet Suppl",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "whey protein significantly improved bench press (mean difference [MD] 8.87; 95% CI: 5.95-11.79) and squat performance (MD 9.60; 95% CI: 5.61-13.60), with low to no heterogeneity.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "30475963",
      "doi": "10.1093/ajcn/nqy192",
@@ -239,7 +267,7 @@
    "studies_basis": "Mohammadi 2025 meta-analysis of milk proteins (whey, casein and milk protein): 93 trials measured fat mass, with or without exercise.",
    "participants": null,
    "consistency": "moderate",
-   "quality": "some_concerns",
+   "quality": "good",
    "grade": "D",
    "grade_override": null,
    "grade_reason": "93 trials show a real drop in fat, but it averages about 1.5 lb. That is too small for most people to notice.",
@@ -250,6 +278,10 @@
     {
      "group": "People with obesity",
      "finding": "A bigger drop: -1.20 kg (-1.86 to -0.54), about 2.6 lb."
+    },
+    {
+     "group": "Women",
+     "finding": "-1.09 kg (-1.71 to -0.46), about 2.4 lb. Men lost 0.79 kg (0.31 to 1.28)."
     },
     {
      "group": "Age 60 and under",
@@ -308,7 +340,7 @@
    "studies_basis": "Mohammadi 2025 meta-analysis of milk proteins (whey, casein and milk protein): 114 trials measured body weight.",
    "participants": null,
    "consistency": "moderate",
-   "quality": "some_concerns",
+   "quality": "good",
    "grade": "D",
    "grade_override": null,
    "grade_reason": "114 trials found no clear change on the scale, up or down.",
@@ -458,14 +490,14 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 21,
-   "studies_basis": "Counted by hand from the study table in Pearson 2023: 21 trials of protein products that measured strength, power or jumping after a hard session. Trials of plain milk are left out.",
+   "studies": 19,
+   "studies_basis": "Counted by hand from the study table in Pearson 2023: 19 trials of protein products that measured strength, power or jumping after a hard session. Plain milk (3 trials) and two mixes with other ingredients (Bird 2013, Naclerio 2020) are left out, though the pooled result includes them.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Most of the 21 trials found no difference. The pooled strength benefit appears at some time points and not others, and part of it rests on one trial.",
+   "grade_reason": "12 of the 19 trials found no difference. The pooled strength benefit appears at some time points and not others, and part of it rests on one trial.",
    "safety_label": null,
    "effect_number": "Strength at constant speed: g 0.64 at 24 hours (95% CI 0.12 to 1.16, 3 trials), 0.45 at 48 hours (0.10 to 0.79) and 0.57 at 72 hours (0.14 to 1.00). Static strength: no clear benefit until 96 hours, g 0.56 (0.23 to 0.89).",
    "real_life": "You might get your strength back a bit sooner in the 1 to 4 days after a brutal workout. Many people won't notice.",
@@ -483,7 +515,7 @@
      "finding": "Barely tested: 94% of the people were young men."
     }
    ],
-   "dose": "About 56 g a day more protein than the control group",
+   "dose": "Usually 20 to 40 g around the workout, sometimes repeated through the day",
    "duration": "1 to 4 days after a hard session",
    "plain_english": "Protein might help your strength bounce back a little faster after a really hard workout. The evidence is split, though: most trials saw no difference, and the good results depend partly on one study. It doesn't make you less sore.",
    "sources": [
@@ -526,6 +558,103 @@
      "finding_quote": "The effects of protein supplementation on athletic performance and post-exercise recovery appear to be limited.",
      "funding_or_coi": null
     }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "18768358",
+     "who": "Buckley 2010",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Burnley 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "18641722",
+     "who": "Cockburn 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20555370",
+     "who": "Cockburn 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "20860817",
+     "who": "Cooke 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Dale 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "28831951",
+     "who": "Draganidis 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25063205",
+     "who": "Farup 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "31531144",
+     "who": "Gee 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31409363",
+     "who": "Grubic 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "19347247",
+     "who": "Hoffman 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28680370",
+     "who": "Ives 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29114510",
+     "who": "Kim 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "32784847",
+     "who": "Nieman 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "28871832",
+     "who": "Philpott 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "32664290",
+     "who": "Saracino 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "28696380",
+     "who": "West 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18284676",
+     "who": "White 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "11915776",
+     "who": "Wojcik 2001",
+     "result": "none"
+    }
    ]
   },
   {
@@ -535,14 +664,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 23,
-   "studies_basis": "Counted by hand from the study table in Pearson 2023: 23 trials of protein products that measured soreness. Trials of plain milk are left out here, though the pooled result includes them.",
+   "studies": 20,
+   "studies_basis": "Counted by hand from the study table in Pearson 2023: 20 trials of protein products that measured soreness. Plain milk (3 trials) and two mixes with other ingredients (Bird 2013, Naclerio 2020) are left out here, though the pooled result includes them.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "23 trials measured soreness, and the pooled result shows no benefit at any time point.",
+   "grade_reason": "20 trials measured soreness and 16 found no difference. The pooled result shows no benefit at any time point.",
    "safety_label": null,
    "effect_number": "No effect at any time point. Effect sizes ran from 0.00 to 0.20, none statistically clear.",
    "real_life": "Expect to be just as sore.",
@@ -552,7 +681,7 @@
      "finding": "A small benefit showed up at 72 hours only (effect size 0.23)."
     }
    ],
-   "dose": "About 56 g a day more protein than the control group",
+   "dose": "Usually 20 to 40 g around the workout, sometimes repeated through the day",
    "duration": "1 to 4 days after a hard session",
    "plain_english": "A shake after leg day won't save you from being sore. Researchers checked for several days after hard workouts and found no real difference in soreness.",
    "sources": [
@@ -569,7 +698,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two small trials of milk proteins did find less soreness, one of them in 11 trained men. Two whey trials found more.",
+   "counter_evidence": "Two small trials of milk proteins did find less soreness, one of them in 11 trained men. One whey trial found more soreness, and another found more on one day only.",
    "counter_sources": [
     {
      "pmid": "36513777",
@@ -583,6 +712,108 @@
      "finding_quote": "Conflicting data may be due to methodological divergencies between studies.",
      "funding_or_coi": null
     }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "18768358",
+     "who": "Buckley 2010",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Burnley 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "18641722",
+     "who": "Cockburn 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "20555370",
+     "who": "Cockburn 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "28831951",
+     "who": "Draganidis 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25063205",
+     "who": "Farup 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "31531144",
+     "who": "Gee 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31409363",
+     "who": "Grubic 2019",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Hasegawa 2014",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Hirose 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19347247",
+     "who": "Hoffman 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "28680370",
+     "who": "Ives 2017",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Karakus and Akkurt (year not seen)",
+     "result": "worse"
+    },
+    {
+     "pmid": "29114510",
+     "who": "Kim 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "32784847",
+     "who": "Nieman 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "28871832",
+     "who": "Philpott 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "22525650",
+     "who": "Samadi 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "32664290",
+     "who": "Saracino 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "18284676",
+     "who": "White 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "11915776",
+     "who": "Wojcik 2001",
+     "result": "none"
+    }
    ]
   },
   {
@@ -592,21 +823,21 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 17,
-   "studies_basis": "Counted by hand from the study table in Xiao 2025: 17 trials that measured endurance or aerobic fitness during training. Trials of collagen or amino acids only are left out here, though the pooled result includes them.",
+   "studies": 15,
+   "studies_basis": "Counted by hand from the study table in Xiao 2025: 15 trials of protein products that measured endurance or aerobic fitness during training. Collagen, amino acids, chocolate milk and a protein drink with added ribose are left out here, though the pooled result includes them.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The 17 trials disagree. People could keep going longer, but race-style time trials did not improve in the newest review.",
+   "grade_reason": "People lasted longer at a set pace, but they didn't finish time trials any faster in the newest review. 11 of the 15 trials found no difference.",
    "safety_label": null,
-   "effect_number": "Time to exhaustion: SMD 0.45 (95% CI 0.15 to 0.76, 5 trials). Time trials: SMD -0.02 (-0.43 to 0.40, 10 trials). Aerobic fitness (VO2max): SMD 0.10 (-0.07 to 0.27).",
-   "real_life": "You may last a bit longer at a steady effort. Don't expect a faster race.",
+   "effect_number": "Lasting longer (time to exhaustion): SMD 0.45 (95% CI 0.15 to 0.76, 5 trials). Finishing faster (time trials): SMD -0.02 (-0.43 to 0.40, 10 trials). Aerobic fitness (VO2max): SMD 0.10 (-0.07 to 0.27).",
+   "real_life": "You may last a bit longer at a set pace. Don't expect a faster race.",
    "groups": [
     {
      "group": "Beginners",
-     "finding": "A small fitness gain (VO2max SMD 0.21)."
+     "finding": "No clear fitness gain: VO2max SMD 0.21 (-0.01 to 0.43, 10 trials)."
     },
     {
      "group": "When calories were matched",
@@ -614,8 +845,8 @@
     }
    ],
    "dose": "Varied",
-   "duration": "6 to 26 weeks",
-   "plain_english": "Protein isn't an endurance supplement. Some studies found people could keep going a bit longer before quitting, but race times mostly didn't get faster. Part of the benefit may simply be the extra calories.",
+   "duration": "Mostly 6 to 16 weeks",
+   "plain_english": "Protein isn't an endurance supplement. Some studies found people could last a bit longer at a set pace before quitting, but they didn't finish races or time trials any faster in the newest review. Part of the benefit may simply be the extra calories.",
    "sources": [
     {
      "pmid": "40851900",
@@ -667,6 +898,83 @@
      "read": "abstract",
      "finding_quote": "all six included studies reported no effect of protein supplementation on concurrent training-mediated increases in VO_2max/peak_.",
      "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "18426586",
+     "who": "Lockwood 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20975109",
+     "who": "Walker 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "22876725",
+     "who": "Berg 2012",
+     "result": "split"
+    },
+    {
+     "pmid": "25444576",
+     "who": "Gryson 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30200582",
+     "who": "McAdam 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31240303",
+     "who": "Knuiman 2019",
+     "result": "split"
+    },
+    {
+     "pmid": "30676135",
+     "who": "Naclerio 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31525168",
+     "who": "Jonvik 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32141277",
+     "who": "Forbes 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "32894140",
+     "who": "Hansen 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "32757065",
+     "who": "Alghannam 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "34179925",
+     "who": "Hsu 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "34578807",
+     "who": "Röhling 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "34831554",
+     "who": "Li 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "39203849",
+     "who": "Reljic 2024",
+     "result": "none"
     }
    ]
   },
@@ -829,6 +1137,103 @@
    ]
   },
   {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 15,
+   "studies_basis": "Amirani 2020 meta-analysis: 15 trials of whey measured LDL. It is the only review of protein against a control group that we could open with a separate LDL count. Newer reviews pooled 20 to 65 trials for all blood fats, but their summaries don't say how many measured LDL.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The newest review found a drop of about 3 points, under our 5 point cutoff, and it shrank when the weaker trials were taken out. Two other large reviews found no clear change.",
+   "safety_label": null,
+   "effect_number": "LDL: -3.45 mg/dL (95% CI -5.77 to -1.13) with whey, casein, milk or soy protein in overweight adults (Khosravi 2026, 32 trials in the review).",
+   "real_life": "About 3 points off LDL, the bad cholesterol. You wouldn't notice it on a lab report.",
+   "groups": [
+    {
+     "group": "Soy instead of other proteins",
+     "finding": "-4.76 mg/dL (-6.71 to -2.80, 41 trials). This compares soy with other proteins, not with a placebo."
+    },
+    {
+     "group": "People with metabolic syndrome or similar problems, on whey",
+     "finding": "-8.47 mg/dL (-16.59 to -0.36, 15 trials), but the trials varied hugely. Those lasting 12 weeks or more showed no change: +0.22 (-2.09 to 2.52)."
+    }
+   ],
+   "dose": "Varied",
+   "duration": "Varied",
+   "plain_english": "Protein powder might nudge LDL, the bad cholesterol, down by about 3 points. That's tiny, and some big reviews found nothing. Soy does slightly better than other proteins, but don't buy a powder for your cholesterol.",
+   "sources": [
+    {
+     "pmid": "42632112",
+     "doi": "10.1093/nutrit/nuag107",
+     "title": "Effects of High-Quality Protein Supplementation on Lipid and Lipoprotein Profiles in Overweight and Obese Adults: A GRADE-Assessed Systematic Review and Meta-Analysis of 32 Randomized Controlled Trials",
+     "first_author": "Khosravi",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "these effects were attenuated when high-risk-of-bias studies were excluded.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32958070",
+     "doi": "10.1186/s12944-020-01384-7",
+     "title": "Effects of whey protein on glycemic control and serum lipoproteins in patients with metabolic syndrome and related conditions: a systematic review and meta-analysis of randomized controlled clinical trials",
+     "first_author": "Amirani",
+     "year": 2020,
+     "journal": "Lipids Health Dis",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "A significant decrease of LDL-cholesterol occurred in 2 studies",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31006811",
+     "doi": "10.1093/jn/nxz020",
+     "title": "A Meta-Analysis of 46 Studies Identified by the FDA Demonstrates that Soy Protein Decreases Circulating LDL and Total Cholesterol Concentrations in Adults",
+     "first_author": "Blanco Mejia",
+     "year": 2019,
+     "journal": "J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Soy protein at a median dose of 25 g/d during a median follow-up of 6 wk decreased LDL cholesterol by 4.76 mg/dL",
+     "funding_or_coi": "One author works for the Soy Nutrition Institute."
+    }
+   ],
+   "counter_evidence": "A 2026 review of 65 milk protein trials and a 2025 review of 20 whey trials both found no significant effect on LDL.",
+   "counter_sources": [
+    {
+     "pmid": "40471664",
+     "doi": "10.1093/nutrit/nuaf068",
+     "title": "Impacts of Milk Protein Supplementation on Lipid Profile, Blood Pressure, Oxidative Stress, and Liver Enzymes: A Systematic Review and Meta-analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there were no statistically substantial impacts on diastolic blood pressure, serum levels of glutathione, nitric oxide, apolipoprotein (Apo) A, high-density-lipoprotein cholesterol, Apo B, alanine transaminase, malondialdehyde, aspartate transaminase, and low-density-lipoprotein cholesterol.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39939251",
+     "doi": "10.1016/j.numecd.2025.103858",
+     "title": "Impact of whey protein on lipid profiles: A systematic review and meta-analysis",
+     "first_author": "Gataa",
+     "year": 2025,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "We found that WP intake can improve TG and HDL-c significantly without significant effects on TC, and LDL-c levels.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
    "id": "bone-density",
    "claim": "Bone Density",
    "type": "benefit",
@@ -896,12 +1301,12 @@
    "studies_basis": "Devries 2018 meta-analysis: 28 trials (1,358 people without kidney disease) comparing higher and lower protein diets. Only a few used powder, so this is mostly about total protein.",
    "participants": 1358,
    "consistency": "moderate",
-   "quality": "some_concerns",
+   "quality": "serious_concerns",
    "grade": "Safe",
    "grade_override": null,
-   "grade_reason": "28 trials of higher protein diets found no decline in kidney function in people without kidney disease.",
+   "grade_reason": "28 trials of higher protein diets found no decline in kidney function in people without kidney disease. The reviewers call the certainty low to very low, so this means no harm seen, not harm ruled out.",
    "safety_label": "No harm found",
-   "effect_number": "Change in filtration rate, high against lower protein: SMD 0.11 (95% CI -0.05 to 0.27), no difference. Filtration at the end was very slightly higher on high protein, SMD 0.19 (0.07 to 0.31).",
+   "effect_number": "Change in filtration rate, high against lower protein: SMD 0.11 (95% CI -0.05 to 0.27), no difference. That number comes from 19 comparisons, and the reviewers rate its certainty as very low. Filtration at the end was very slightly higher on high protein, SMD 0.19 (0.07 to 0.31).",
    "real_life": "No kidney harm found in people with healthy kidneys.",
    "groups": [
     {
@@ -923,7 +1328,7 @@
    ],
    "dose": "1.5 g/kg a day or more of total protein",
    "duration": "1 week to 2 years",
-   "plain_english": "No harm found if your kidneys are healthy. Your kidneys filter slightly more when you eat more protein, and that looks like normal work, not damage. Most trials lasted under 6 months, and this doesn't cover people who already have kidney disease.",
+   "plain_english": "No harm found if your kidneys are healthy. Your kidneys filter slightly more when you eat more protein, and that looks like normal work, not damage. The reviewers rate the certainty as very low, though, and most trials lasted under 6 months. This doesn't cover people who already have kidney disease.",
    "sources": [
     {
      "pmid": "30383278",
@@ -973,16 +1378,16 @@
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 5,
-   "studies_basis": "No trials exist. These are 5 studies that lab-tested products or used lab results to estimate the risk.",
+   "studies": 0,
+   "studies_basis": "No human trials exist, so the count is 0. The row rests on 5 papers that lab-tested products or used lab results to estimate the risk (Bandara 2020, Bethencourt-Barbuzano 2025, Chen 2026, Horváth 2025, Philips 2025).",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Lab tests keep finding lead and cadmium in some powders, more so in plant-based ones. At one scoop a day the estimated exposure mostly stays under safety limits.",
-   "safety_label": "Lead and cadmium in some",
-   "effect_number": "Average lead in 30 products from China: 0.18 mg/kg in plant powders against 0.06 in dairy ones. Risk score (1 or more is a concern): 0.45 at 30 g a day and 0.90 at 90 g a day. The heaviest-exposure estimate reached 1.28.",
+   "grade_reason": "Lab tests keep finding lead, cadmium and arsenic in some powders. Plant-based ones have more lead and cadmium. At one scoop a day the estimated exposure mostly stays under safety limits.",
+   "safety_label": "Lead, cadmium, arsenic in some",
+   "effect_number": "Average lead in 30 products from China: 0.18 mg/kg in plant powders against 0.06 in dairy ones. Risk score (1 or more is a concern): 0.45 at 30 g a day and 0.90 at 90 g a day. The heaviest-exposure estimate reached 1.28. Arsenic and cadmium drive most of that score.",
    "real_life": "One scoop a day of a tested whey is low risk. Several scoops of an untested plant powder is where it adds up.",
    "groups": [
     {
@@ -1004,7 +1409,7 @@
    ],
    "dose": "Rises with every extra scoop",
    "duration": "Estimated for daily use",
-   "plain_english": "Some protein powders contain small amounts of lead and cadmium. Plant-based ones tend to have more than whey. One scoop a day looks fine for most adults, but pick a brand that gets tested by an outside lab, especially if you use plant protein or several scoops a day.",
+   "plain_english": "Some protein powders contain small amounts of lead, cadmium and arsenic. Plant-based ones tend to have more lead and cadmium than whey. One scoop a day looks fine for most adults, but pick a brand that gets tested by an outside lab, especially if you use plant protein or several scoops a day.",
    "sources": [
     {
      "pmid": "41655677",
@@ -1028,6 +1433,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "the highest HI levels (which approached 1) were found in 'mass gain' type protein powder supplements, whereas the lowest calculated HI levels were in whey protein powders.",
+     "funding_or_coi": "The authors work for a consulting firm (Cardno ChemRisk)."
+    },
+    {
+     "pmid": "33005567",
+     "doi": "10.1016/j.toxrep.2020.08.001",
+     "title": "A human health risk assessment of heavy metal ingestion among consumers of protein powder supplements",
+     "first_author": "Bandara",
+     "year": 2020,
+     "journal": "Toxicol Rep",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We noted that the protein powder HI was mainly driven by the As or Cd content in each product.",
      "funding_or_coi": "The authors work for a consulting firm (Cardno ChemRisk)."
     },
     {
@@ -1091,13 +1508,13 @@
    "effect": "mixed",
    "direction": "worsens",
    "studies": 1,
-   "studies_basis": "One trial (Sompochpruetikul 2024, 49 men with acne). The worry comes from small case reports, such as 5 teens in 2012 and 6 in 2017.",
+   "studies_basis": "One trial (Sompochpruetikul 2024, 49 men with acne). The worry comes from case reports (5 teens in 2012, 6 in 2017) and a 2024 study that compared 201 male gym-goers with and without acne.",
    "participants": 49,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Doctors have reported breakouts in teens after starting whey, but the only trial found no worsening. It was small, so the worry isn't settled.",
+   "grade_reason": "This is a Caution because doctors have reported real breakouts after starting whey, including one that came back when the teen restarted it. The only trial found no worsening, but it was small, so the worry isn't settled.",
    "safety_label": "Breakouts in some whey users",
    "effect_number": "Change in total spots over 6 months: -5.99 with 30 g a day of whey (95% CI -13.18 to 1.19) against -2.18 without it (-11.83 to 7.48).",
    "real_life": "If you break out soon after starting whey, stop and see if it clears.",
@@ -1107,13 +1524,17 @@
      "finding": "Nearly all the case reports. In one report, acne cleared in 4 of 5 teens after they stopped whey."
     },
     {
+     "group": "Male gym-goers",
+     "finding": "47% of those with acne were using whey, against 27.7% of those without (201 people). That shows a link, not that whey was the cause."
+    },
+    {
      "group": "Women",
      "finding": "Not tested in the trial."
     }
    ],
    "dose": "30 g a day in the trial",
    "duration": "6 months in the trial",
-   "plain_english": "Some teens broke out after starting whey and cleared up when they quit. But the one real trial gave men with acne 30 g of whey a day for 6 months, and their skin didn't get worse than the group without it. It was a small trial, so it can't rule out that some people are sensitive.",
+   "plain_english": "Some teens broke out after starting whey and cleared up when they quit, and gym-goers with acne are more likely to be using it. That's a link, not proof. The one real trial gave men with acne 30 g of whey a day for 6 months, and their skin didn't get worse than the group without it. It was small, so some people may still be sensitive.",
    "sources": [
     {
      "pmid": "38291989",
@@ -1125,6 +1546,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "men with acne who undertook WP supplementation showed a noninferior difference in the changes in total acne lesions and severity of facial and truncal acne compared with the non-WP group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38633058",
+     "doi": "10.1155/2024/2158229",
+     "title": "The Effect of Whey Protein Supplements on Acne Vulgaris among Male Adolescents and Young Adults: A Case-Control Study from North of Jordan",
+     "first_author": "Muhaidat",
+     "year": 2024,
+     "journal": "Dermatol Res Pract",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "considerably more participants in the acne group (47%) were taking whey protein supplements than in the control group (27.7%) (p=0.0047).",
      "funding_or_coi": null
     }
    ],
@@ -1154,12 +1587,19 @@
      "finding_quote": "we report 6 healthy male adolescent patients developing acne located only to the trunk after the consumption of whey protein supplements for faster bodybuilding.",
      "funding_or_coi": null
     }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "38291989",
+     "who": "Sompochpruetikul 2024",
+     "result": "none"
+    }
    ]
   }
  ],
  "dosing": {
   "typical": "Start with your daily total, not the scoop. If you lift, aim for about 0.7 g of protein per lb of body weight a day (1.6 g/kg), or around 120 g at 170 lb. Count your food first, then use 20 to 40 g of powder to fill any gap.",
-  "timing": "Whenever it helps you hit your total. Before or after training gave the same lean mass in a 2025 review of 5 studies.",
+  "timing": "Whenever it helps you hit your total. Before or after training gave the same lean mass in a 2025 review of 5 studies. Leg press strength did a bit better with protein before, but that needs more research.",
   "with_food": "With or without food. Whey right before a meal also makes the blood sugar spike after that meal smaller.",
   "sources": [
    {
@@ -1215,7 +1655,7 @@
  "forms": [
   {
    "form": "Whey (concentrate, isolate, hydrolysate)",
-   "what_we_know": "The best-studied kind. A 2019 review of 8 trials found no type of whey that clearly added more lean mass, so there's no proven reason to pay extra for isolate or hydrolysate. If lactose bothers you, check the label: one 80% concentrate was 6.8% lactose, about 2 g per 30 g scoop.",
+   "what_we_know": "The best-studied kind. A 2019 review of 8 trials found that no type of whey clearly beat a placebo for lean mass, so there's no proven reason to pay extra for isolate or hydrolysate. If lactose bothers you, check the label: one 80% concentrate was 6.8% lactose, about 2 g per 30 g scoop.",
    "sources": [
     {
      "pmid": "31480653",
@@ -1561,7 +2001,7 @@
   },
   {
    "claim": "You have to chug it right after your workout",
-   "reality": "No rush. Five studies compared protein before and after training, and lean mass came out the same. Your total for the day matters more.",
+   "reality": "Not for muscle size. Five studies compared protein before and after training, and lean mass came out the same. Leg press strength did a bit better with protein before training, so there's still no case for rushing it after.",
    "sources": [
     {
      "pmid": "40647175",
@@ -1658,15 +2098,19 @@
   "Li 2026 (network meta-analysis, PMID 42625626) reports +1.24 kg lean mass for whey. It was left out because its study table mislabels some trials, such as whey against rice, as placebo-controlled.",
   "Body Fat is a statistically solid result graded D by the house 1 kg cutoff. An expert could argue for C or B. Fat loss in people with obesity (-1.20 kg) is above the cutoff.",
   "Body Fat, Body Weight, Blood Glucose, Blood Pressure and Bone Density rest on milk proteins (whey, casein, milk protein). Plant powders are much less tested for these.",
-  "Recovery (21), Muscle Soreness (23) and Endurance (17) are hand counts from published study tables, with plain milk, collagen and amino acid trials left out. The pooled numbers still include those trials.",
-  "Kidney Function comes from trials of higher protein diets in general. Few of them used powder, and some enrolled people with type 2 diabetes. A Caution for long-term unknowns could be argued.",
-  "Heavy Metals: 5 is the number of product-testing papers opened, not trials. Consumer Reports testing was only seen as described inside Bandara 2020.",
-  "Acne: Caution follows the rule for worries with case reports. Unclear could be argued, since the single trial found no worsening. The trial's control group also took a supplement.",
+  "Recovery (19), Muscle Soreness (20) and Endurance (15) are hand counts from published study tables, listed in counted_trials. Milk drinks, collagen, amino acids and mixes with other active ingredients are left out, but the pooled numbers still include them. Five trials aren't in PubMed (pmid null), so their results come from Pearson's table.",
+  "Endurance: Ormsbee 2018 measured aerobic fitness, but its abstract doesn't give that result, so it is left out of the count.",
+  "Muscle Soreness: Farup 2014 is marked split. Pearson's table shows more soreness with whey at 96 hours, while the trial's own abstract reports no difference.",
+  "Morton 2018 gives two lean mass numbers for trained lifters: 1.05 kg (pooled subgroup, used on the page) and 0.75 kg (from a regression on training status).",
+  "Davis 2026 reports whey gains on bench press (8.87) and squat (9.60) without units in its abstract. Check the full text before using them.",
+  "Kidney Function comes from trials of higher protein diets in general. Few of them used powder, and some enrolled people with type 2 diabetes. Devries 2018 rates the certainty very low for change in filtration and low for the end value. A Caution for long-term unknowns could be argued.",
+  "Heavy Metals: the 5 papers are product tests and risk estimates, so studies is 0. The October 2025 Consumer Reports test of protein powders is missing: the report could not be opened from this session. Open it before this page goes public.",
+  "Acne: Caution follows the rule for case reports of real harm, and a case-control study points the same way. The single trial found no worsening. The trial's control group also took a supplement.",
   "Mohammadi 2023 prints two different totals for the blood sugar pool (1,731 people, and groups adding to 1,847), so no participant number is given.",
   "Scite check pending: its daily limit was used up. Every source was checked with OpenAlex and PubMed instead, and no retractions were found.",
   "Funding was not visible for many abstracts. An empty funding field means not seen, never none.",
   "Hidden doping substances in protein powder were not researched in depth. Athletes who are drug-tested need certified products.",
-  "Soy's LDL effect (-4.76 mg/dL against other proteins, 41 trials) is in Forms rather than a row, since it is soy only and just under the 5 mg/dL cutoff."
+  "LDL Cholesterol: the study count (15) comes from Amirani 2020 and the headline number from Khosravi 2026, because Khosravi's summary doesn't give a separate LDL count. Soy against other proteins (-4.76 mg/dL) sits just under the 5 mg/dL cutoff."
  ],
  "search_log": [
   {
@@ -1750,14 +2194,29 @@
    "results": "4"
   },
   {
+   "tool": "PubMed",
+   "query": "Review round: protein supplements and LDL or lipids, meta-analyses; whey and acne, observational studies and trials",
+   "results": "Khosravi 2026, Gataa 2025, Amirani 2020, Muhaidat 2024 added"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Review round: every trial in the Pearson 2023 and Xiao 2025 study tables, looked up for counted_trials",
+   "results": "All but 5 found and abstracts read"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "Consumer Reports, protein powder lead test, October 2025",
+   "results": "Could not be opened: site not reachable from this session"
+  },
+  {
    "tool": "Scite",
    "query": "verify_papers on all cited DOIs",
    "results": "Refused: limit used up"
   },
   {
    "tool": "OpenAlex",
-   "query": "resolve_references on all 54 cited papers",
-   "results": "54 matched, 0 retracted"
+   "query": "resolve_references on all 58 cited papers",
+   "results": "58 matched, 0 retracted"
   },
   {
    "tool": "PubMed",

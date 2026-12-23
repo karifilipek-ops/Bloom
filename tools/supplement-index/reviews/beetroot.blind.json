@@ -1,0 +1,198 @@
+{
+  "slug": "beetroot",
+  "grades": [
+    {
+      "claim": "Muscle Endurance",
+      "effect": "moderate",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 22,
+      "grade": "B",
+      "why": "Poon 2025: SMD 0.48 (0.23-0.74), 22 trials, I2 55%. Lin 2026 beetroot-only reps g 0.64 (0.37-0.92), low GRADE, prediction interval spans zero. Evangelista 2024 smaller, 0.31.",
+      "pmids": [
+        "40085422",
+        "43157291",
+        "37167368",
+        "37299456"
+      ]
+    },
+    {
+      "claim": "Endurance",
+      "effect": "mixed",
+      "direction": "improves",
+      "consistency": "low",
+      "quality": "some_concerns",
+      "studies": 56,
+      "grade": "C",
+      "why": "Time to exhaustion improves (SMD 0.33, 0.19-0.47, 41 comparisons) but time trials don't (-0.03, -0.14 to 0.09, 42 comparisons) in Poon 2025; Gao 2021 agrees (+25 s; time trial -2 s, not significant). Rubric rule makes this mixed. Study count is d'Unienville 2021's 56 nitrate-food studies (SMD 0.15, none in highly trained).",
+      "pmids": [
+        "40085422",
+        "34243756",
+        "35892115",
+        "34965876",
+        "40619880"
+      ]
+    },
+    {
+      "claim": "Power Output",
+      "effect": "small",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 27,
+      "grade": "B",
+      "why": "Poon 2025 peak power 0.25 (0.10-0.39), 27 studies; mean power 0.14, not significant. Cai 2026 mean power 0.43; Coggan 2021 0.42-0.45. Contrary: Eroglu 2026 and Xie 2026 (athletes) find neither peak nor mean power significant.",
+      "pmids": [
+        "40085422",
+        "42445795",
+        "34625064",
+        "35604074",
+        "42588136",
+        "42931603"
+      ]
+    },
+    {
+      "claim": "Muscle Strength",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 27,
+      "grade": "D",
+      "why": "Poon 2025 0.05 (-0.09 to 0.19), 27 studies; Lin 2026 0.07 and Meng 2025 0.10, both not significant. Contrary: Evangelista 2024 0.26, but only in fatigued muscle.",
+      "pmids": [
+        "40085422",
+        "43157291",
+        "41010367",
+        "37167368"
+      ]
+    },
+    {
+      "claim": "Sprint Performance",
+      "effect": "trivial",
+      "direction": "improves",
+      "consistency": "low",
+      "quality": "some_concerns",
+      "studies": 13,
+      "grade": "D",
+      "why": "Szymocha 2026: 13 repeated-sprint trials, 11 pooled, g 0.09 (0.01-0.17), lost when any one of four trials is dropped, very low certainty; single sprints no benefit. Eroglu 2026 10 m and 20 m times not significant.",
+      "pmids": [
+        "43059093",
+        "42588136",
+        "41010367"
+      ]
+    },
+    {
+      "claim": "Fatigue",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 20,
+      "grade": "D",
+      "why": "Perceived exertion does not move: Gao 2021 -0.11 Borg points, not significant, 20 studies; Eroglu 2026 -0.08, not significant, 13 studies, I2 0%; Xie 2026 not significant.",
+      "pmids": [
+        "34243756",
+        "42588136",
+        "42931603"
+      ]
+    },
+    {
+      "claim": "Muscle Soreness",
+      "effect": "moderate",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 10,
+      "grade": "B",
+      "why": "Xu 2026, 10 beetroot trials: 24 h -0.67 (-1.14 to -0.20), 48 h -1.18 (-1.91 to -0.45), 72 h not significant; low certainty, not significant in untrained people. Contrary: Clifford marathon trial and a 2026 volleyball crossover saw no difference in rated soreness.",
+      "pmids": [
+        "42959749",
+        "34399653",
+        "42583675",
+        "28165768",
+        "42899516"
+      ]
+    },
+    {
+      "claim": "Recovery",
+      "effect": "moderate",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 7,
+      "grade": "B",
+      "why": "Beba 2026, 7 trials: strength +8.9% (I2 81%), jump +4.7%, low to moderate GRADE, 3 trials at high risk of bias. Jones 2022, 6 trials: strength 0.54 at 72 h, jump 0.75-1.32. Contrary: marathon trial null.",
+      "pmids": [
+        "42583675",
+        "34151694",
+        "28165768"
+      ]
+    },
+    {
+      "claim": "Blood Pressure",
+      "effect": "small",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 22,
+      "grade": "B",
+      "why": "Bahadoran 2017: -3.55 mmHg (-4.55 to -2.54), 22 beetroot trials; Gronroos 2024 hypertension -5.31, 11 trials, low GRADE, no 24-hour effect; Norouzzadeh 2025 dose-response agrees. Contrary: Zhang 2023 hypertensive -0.82, not significant. Below the 5 mmHg noticeable mark overall.",
+      "pmids": [
+        "29141968",
+        "39069465",
+        "40128734",
+        "36740972",
+        "35369064"
+      ]
+    },
+    {
+      "claim": "Blood Flow",
+      "effect": "small",
+      "direction": "improves",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 6,
+      "grade": "B",
+      "why": "Celik 2026: flow-mediated dilation +1.48 points (0.70-2.27), 13 nitrate trials, I2 98%, possible publication bias; only 6 of the 13 used beetroot juice, so that is the count. Bahrami 2021 beetroot +0.62. Contrary: Lemos 2026 not significant.",
+      "pmids": [
+        "40679494",
+        "34119659",
+        "26607938",
+        "43162158"
+      ]
+    },
+    {
+      "claim": "Cognition",
+      "effect": "none",
+      "direction": "neutral",
+      "consistency": "moderate",
+      "quality": "some_concerns",
+      "studies": 14,
+      "grade": "D",
+      "why": "Nguyen 2026: 0.10 (-0.02 to 0.22), 14 trials, I2 0%. Liu 2026: 0.007, 11 trials, very low certainty.",
+      "pmids": [
+        "43078359",
+        "43201338"
+      ]
+    },
+    {
+      "claim": "Kidney Stones",
+      "effect": "too_little_research",
+      "direction": "worsens",
+      "consistency": "low",
+      "quality": "serious_concerns",
+      "studies": 0,
+      "grade": "Caution",
+      "why": "No trial has measured stones on beetroot. Beets are one of eight foods shown to raise urine oxalate (Massey 1993; Finch 1981, 9 people), and case reports link heavy mixed juicing to oxalate kidney injury, though none isolates beetroot. A plausible risk for stone formers; Unclear is the arguable alternative.",
+      "pmids": [
+        "8335871",
+        "7249530",
+        "23830537",
+        "29203127",
+        "35140991"
+      ]
+    }
+  ]
+}
