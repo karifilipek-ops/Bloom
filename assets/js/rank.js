@@ -498,7 +498,8 @@
       if (!(value > 0)) throw new T.Problem("value", "Enter the weight you lifted.");
       if (m.reps === "" || $("reps").validity.badInput) throw new T.Problem("reps", "Enter how many reps you did.");
       if (+m.reps !== Math.round(+m.reps)) throw new T.Problem("reps", "Enter whole reps only.");
-      if (!(+m.reps >= 1 && +m.reps <= 12)) throw new T.Problem("reps", "Use a set of 1 to 12 reps. The estimate is too rough past that.");
+      if (+m.reps < 1) throw new T.Problem("reps", "Enter at least 1 rep.");
+      if (!(+m.reps <= 12)) throw new T.Problem("reps", "Use a set of 1 to 12 reps. The estimate is too rough past that.");
       est = +m.reps > 1;
       if (est) score = Math.round(T.oneRepMax(value, +m.reps));      // whole numbers, like the 1-Rep Max calculator
     }
@@ -580,7 +581,7 @@
     var score = got.score, est = got.estimated;
     var s = { test: test, among: among, ref: ref, unit: got.unit, score: score, estimated: est };
     s.axis = T.axis(test, ref, got.unit, [score]);
-    s.what = T.firstWhatIf(test, ref, s.axis, score, got.unit);
+    s.what = score;                   // the What If starts on YOU and moves from there (Tony, Dec 2026)
     fitAxis(s); s.base = s.axis;      // typing measures the axis from here, so half-typed numbers don't stretch it
     // the answers behind this result: the form may be changed again without being submitted
     s.from = { units: A.units, sex: A.sex, height: A.height || { text: String(heightNow()), unit: lengthUnit() }, entry: Object.assign({}, mine()) };
@@ -655,9 +656,9 @@
     if (longest.key !== key) {
       longest = { key: key, em: 0, show: 1 };       // show: the most characters the What If field needs, so the question around it stands still
       var lo = Math.max(g[0], s.axis.lo), hi = Math.min(g[1], s.axis.hi), by = st * Math.max(1, Math.ceil((hi - lo) / st / 120));
-      for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(s.test, s.ref, s.score, T.round(v, 4), s.unit); longest.show = Math.max(longest.show, T.show(s.test, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * (c.diff.length + 3 + c.from.length + c.to.length + (c.tail || "").length)); }
+      for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(s.test, s.ref, s.score, T.round(v, 4), s.unit); longest.show = Math.max(longest.show, T.show(s.test, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * ((c.diff ? c.diff.length + 3 : 0) + c.to.length)); }
     }
-    return Math.max(14, Math.min(20.5, Math.floor((room - 32) / longest.em * 2) / 2));
+    return Math.max(12, Math.min(20.5, Math.floor((room - 6) / longest.em * 2) / 2));
   }
   function oneLine(line, size) {
     var room = line.parentNode.clientWidth;
@@ -665,14 +666,10 @@
     line.style.fontSize = size + "px";
     while (line.offsetWidth > room && size > 11) line.style.fontSize = (size -= 0.5) + "px";
   }
-  // "2:40 faster \u00b7 Top 2% -> Top 1%". The pixel font has no arrow, so it is drawn.
-  var ARROW = '<svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M1.5 5.5h14M11 1.2l4.5 4.3L11 9.8"/></svg><span class="rk-sr"> to </span>';
+  // "2:40 faster \u00b7 Faster than 96% of runners"
   function drawChange(c) {
-    var line = $("rk-then"); line.textContent = c.diff ? c.diff + " \u00b7 " : "";
-    var b = document.createElement("b"); b.textContent = c.from;
-    if (c.from) b.insertAdjacentHTML("beforeend", ARROW);
-    b.appendChild(document.createTextNode(c.to + (c.tail || "")));
-    line.appendChild(b);
+    var line = $("rk-then"), b = document.createElement(c.diff ? "b" : "span");
+    line.textContent = c.diff ? c.diff + " \u00b7 " : ""; b.textContent = c.to; line.appendChild(b);
   }
   // The two lines of words on their own, without touching the marks or the slider.
   function lines() {
@@ -697,7 +694,7 @@
   function describe() {            // the slider and the chart, in words
     var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit);
     $("rk-range").setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.changeText(T.change(t, s.ref, s.score, s.what, s.unit)));
-    $("rk-chart").setAttribute("aria-label", "Bell curve of " + (s.among || "everyone") + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + ". What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + ".");
+    $("rk-chart").setAttribute("aria-label", "Bell curve of " + (s.among || "everyone") + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + "." + (atHome(s) ? "" : " What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + "."));
   }
   // ---------- the same score by age and by body weight, underneath it all ----------
   var stackBy = "age", stacked = "";
@@ -736,23 +733,37 @@
   }
   function model(withWhat) {
     var s = shown;
-    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, bright: T.beaten(s.test, s.now), what: withWhat ? s.what : null, whatText: withWhat ? T.brief(s.test, s.what, s.unit) : "" };
+    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, bright: T.beaten(s.test, s.now), what: withWhat ? s.what : null, home: atHome(s), whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
   }
   var chart = $("rk-chart");
   var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
   // The What If follows the finger: only its marker, its label and its line of words change, so nothing else is redrawn.
-  // When it passes YOU its label slides across to the other side.
-  var slip = { on: false }, whatAt = 0, lean = {};
+  // When its number passes YOU its label slides across to the other side. High on the card the word YOU is in the way:
+  // there it fades out on one side and in on the other.
+  var slip = { on: false }, whatAt = 0, lean = {}, homeAt = 0;      // homeAt: since when the What If has stood on YOU
   function followWhat(v) {         // v: exactly where the slider is, between the steps the words go by
     if (!drawn || !drawn.what || playing || glide.on) return;
     whatAt = v;
-    var was = drawn.what, w = Chart.ghost(drawn, drawn.at(v), T.brief(shown.test, shown.what, shown.unit), was.side);
-    if (w.side !== was.side && !calm.matches) { slip = { on: true, by: was.c - w.c, from: performance.now() }; requestAnimationFrame(slide); }
+    var was = drawn.what, now = performance.now(), hidden = was.home && now - homeAt > 320;      // it had faded out: it comes back on the side it leaves by
+    // Its label stands on the side the number belongs on: 200 is never written to the right of a 208.
+    var side = atHome(shown) ? was.side : (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1;
+    var w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit), side);
+    w.home = atHome(shown); if (w.home && !was.home) homeAt = now;
+    if (w.side !== was.side && !hidden && !calm.matches) {
+      var over = Chart.settle({ x: w.x, y: w.y, r: w.r, len: w.len, c: drawn.you.label }, drawn);
+      slip = { on: true, by: was.c - w.c, from: now, fade: Math.min(was.box.t, w.box.t, over.box.t) <= 24, side: was.side }; requestAnimationFrame(slide);
+    }
     placeWhat(w);
   }
+  function atHome(s) { return s.what === s.score; }
   function placeWhat(w) {
+    if (w.home == null) w.home = drawn.what.home;
     var f = Math.min(1, (performance.now() - slip.from) / 220);
-    if (slip.on && f < 1) { w.c += slip.by * (1 - f * f * (3 - 2 * f)); Chart.settle(w, drawn); }      // starts and stops gently
+    if (slip.on && f < 1 && slip.fade) {
+      var home = w.home, side = w.side;
+      if (f < 0.5) { w = Chart.ghost(drawn, w.x, w.text, slip.side); w.home = home; w.side = side; }
+      w.seen *= Math.abs(1 - 2 * f);
+    } else if (slip.on && f < 1) { w.c += slip.by * (1 - f * f * (3 - 2 * f)); Chart.settle(w, drawn); }      // starts and stops gently
     else slip.on = false;
     drawn.what = w; Chart.moveGhost(chart, w);
   }
@@ -776,7 +787,7 @@
   function paintChart(you, from, part) {
     var w = chart.clientWidth, m; if (!w || !shown) return;
     m = model(true); if (you != null) m.you = you; at = m.you; if (from) { m.from = from; m.part = part; }
-    slip.on = false; whatAt = shown.what;
+    slip.on = false; whatAt = shown.what; homeAt = 0;
     chart.innerHTML = Chart.svg(drawn = Chart.plan(m, w));
     if (playing) showFrame();
   }
@@ -875,8 +886,9 @@
 
   function setScore(v) {
     if (v === shown.score) return;
-    var old = glide.on ? at : shown.score, ax = shown.axis;      // from wherever YOU is on screen
+    var old = glide.on ? at : shown.score, ax = shown.axis, along = atHome(shown);      // from wherever YOU is on screen
     shown.score = v; shown.estimated = false;
+    if (along) { shown.what = v; $("rk-what").value = T.show(shown.test, v, shown.unit); $("rk-what-u").textContent = T.suffix(shown.test, shown.unit, v); }      // a What If nobody has moved stays on YOU
     fitAxis(shown); shown.now = T.rank(shown.ref, v, shown.unit); render(); tell(v);
     if (shown.axis === ax) glideFrom(old);
     say(T.phrase(shown.test, shown.now) + ".");
@@ -971,7 +983,8 @@
     var s = shown, st = T.stepOf(s.test, s.unit), a = span(), lo = a.lo, hi = a.hi, far = T.reach(s.ref, s.unit);
     if (v - lo < st / 2 && lo === far[0]) return lo;      // the record itself, wherever the steps fall
     if (hi - v < st / 2 && hi === far[1]) return hi;
-    return T.round(Math.max(Math.ceil(lo / st - 1e-6) * st, Math.min(Math.floor(hi / st + 1e-6) * st, Math.round(v / st) * st)), 4);
+    var to = T.round(Math.max(Math.ceil(lo / st - 1e-6) * st, Math.min(Math.floor(hi / st + 1e-6) * st, Math.round(v / st) * st)), 4);
+    return Math.abs(v - s.score) < Math.abs(v - to) ? s.score : to;      // an estimated max of 253 sits between two steps: the slider can still come back to it
   }
   function slideTo(v) { setWhatField(snap(v)); $("rk-what").value = T.show(shown.test, shown.what, shown.unit); fit($("rk-what")); }
   // Dragged: the thumb, the bar and the diamond stay under the finger, and the numbers count in the test's own steps.
@@ -988,9 +1001,9 @@
     followWhat(raw);
   });
   range.addEventListener("keydown", function (e) {
-    var a = span(), st = T.stepOf(shown.test, shown.unit) * (a.reversed ? -1 : 1);
+    var a = span(), st = T.stepOf(shown.test, shown.unit);
     var by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
-    if (by) { e.preventDefault(); slideTo(Math.max(a.lo, Math.min(a.hi, shown.what + by * st))); }
+    if (by) { e.preventDefault(); by *= a.reversed ? -1 : 1; slideTo(Math.max(a.lo, Math.min(a.hi, ((by > 0 ? Math.floor(shown.what / st + 1e-6) : Math.ceil(shown.what / st - 1e-6)) + by) * st))); }
     else if (e.key === "Home" || e.key === "End") { e.preventDefault(); slideTo((e.key === "End") !== !!a.reversed ? a.hi : a.lo); }
   });
   $("rk-change").addEventListener("click", function () { if (leaving) return; if (formAt[((history.state || {}).rkDepth || 0) - 1] === shown.test.id) leave(1); else go("entry"); });      // back to this test's form, or a new step if the one behind is another test's
@@ -1112,7 +1125,7 @@
       var more = { variant: m.variant, reps: s.test.kind === "lift" ? m.reps : "", value: q(m.value), time: m.time ? [m.time.h, m.time.m, m.time.s].join(":") : "",
         height: s.test.kind === "height" || s.test.kind === "ffmi" ? q(f.height) : "", body_fat: s.test.kind === "ffmi" ? m.fat || (f.sex === "f" ? "28" : "20") : "" };
       Object.keys(more).forEach(function (k) { if (more[k]) inputs[k] = more[k]; });
-      return { inputs: inputs, results: { r_test: s.test.name, r_score: (s.test.kind === "ffmi" ? "FFMI " : "") + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " est. 1RM" : " 1RM") : s.estimated ? " est." : ""), r_percentile: T.percentileText(s.now), r_among: s.among || "people", r_source: T.SOURCE_LINE, r_ref: s.ref.id } };
+      return { inputs: inputs, results: { r_test: s.test.name, r_score: (s.test.kind === "ffmi" ? "FFMI " : "") + T.full(s.test, s.score, s.unit) + (s.test.kind === "lift" ? (s.estimated ? " est. 1RM" : " 1RM") : s.estimated ? " est." : ""), r_rank: T.phrase(s.test, s.now), r_source: T.SOURCE_LINE, r_ref: s.ref.id } };
     },
     // Back from signing in: put everything back as it was. auth.js submits the form once this resolves.
     resume: function (i) {

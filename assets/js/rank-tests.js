@@ -10,7 +10,7 @@
   // ---------- the tests, in picker order ----------
   // kind: what the entry step shows (lift, weight, reps, time, vo2, bpm, height, ffmi, length).
   // hint: at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
-  // toward: which way the first What If goes. first: how far the first What If goes, for a waist, which then heads for the middle. card: the name on the result card. floor: the lowest it suggests. crowd: the people who do this, whom a result is ranked against first. Everyone is one tap away.
+  // low: that word at the very bottom. card: the name on the result card. crowd: the people who do this, whom a result is ranked against first. Everyone is one tap away.
   var TESTS = [
     { id: "bench_press", crowd: "lifters", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift", cta: "Enter my lift",
       hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85], egF: [95, 42.5] },
@@ -32,7 +32,7 @@
 
     { id: "vo2_max", cat: "cardio", name: "VO\u2082 Max", icon: "vo2-max", kind: "vo2", step: 0.5, cta: "Enter my VO\u2082 max",
       hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42], egF: [35, 35] },
-    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower", top: "Highest", bottom: "Lowest", toward: -1, floor: 40,
+    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower",
       hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68], egF: [72, 72] },
     { id: "one_mile", crowd: "runners", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your best mile.", ask: "What if I ran", label: "Mile time", noun: "mile time" },
@@ -43,14 +43,14 @@
     { id: "marathon", crowd: "marathoners", cat: "cardio", name: "Marathon Time", icon: "marathon", kind: "time", hours: true, step: 60, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your official finish time from a marathon.", ask: "What if I ran", label: "Marathon time", noun: "marathon time" },
 
-    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller", top: "Tallest", low: "Shortest",
+    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, cta: "Enter my height", than: "Taller", low: "Shortest",
       hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
     { id: "ffmi", crowd: "lifters", cat: "body", name: "Muscle Mass", called: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Find my score", than: "More muscular",
       hint: "How much muscle you carry for your height. Your score is called FFMI.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)" },
-    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger", top: "Largest", low: "Smallest",
+    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger", low: "Smallest",
       hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", card: "Arm", noun: "arm measurement", eg: [14, 35], egF: [12, 30] },
-    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", than: "Larger", top: "Largest", bottom: "Smallest",
-      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", card: "Waist", first: { "in": 3, cm: 8 }, noun: "waist measurement", smaller: "Smaller", eg: [36, 91], egF: [33, 84] }
+    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", than: "Larger",
+      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", card: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91], egF: [33, 84] }
   ];
   TESTS.forEach(function (t) { t.icon = "/assets/icons/rank/" + t.icon + ".svg"; });
   var BY_ID = {};
@@ -138,8 +138,6 @@
     return unit === "reps" ? (score === 1 ? "rep" : "reps") : unit;
   }
   function full(test, score, unit) { var u = suffix(test, unit, score); return show(test, score, unit) + (u ? " " + u : ""); }
-  // The same on the graph, where there is little room: whole minutes of a marathon as 3:45h, like the 4h and 8h under it.
-  function brief(test, score, unit) { return full(test, score, unit).replace(/^(\d+:\d\d):00$/, test.step === 60 ? "$1h" : "$&"); }
   function read(test, text, unit) {   // what someone typed -> a number, or NaN
     if (unit === "s") {
       var s = readClock(text, test);
@@ -240,7 +238,7 @@
     }
     var dl = drawn(left, bend), total = dl + wide + drawn(right, bend);
     var ax = {
-      lo: lo, hi: hi, own: wide, reversed: ref.direction === "lower_better",      // own: the hill itself, for the size of the first What If
+      lo: lo, hi: hi, reversed: ref.direction === "lower_better",
       at: function (v) {
         v = Math.max(lo, Math.min(hi, v));
         return (dl + (v < hill.lo ? -drawn(hill.lo - v, bend) : v > hill.hi ? wide + drawn(v - hill.hi, bend) : v - hill.lo)) / total;
@@ -294,34 +292,14 @@
     return show(test, v, unit);
   }
 
-  // The first What If: 11% of the axis toward a better score, or along the scale when neither way is better. A run
-  // is 10% faster instead: the walkers' long tail would make 11% of the axis an absurd jump.
-  function firstWhatIf(test, ref, ax, score, unit) {
-    var step = stepOf(test, unit), way = test.toward || (ref.direction === "lower_better" ? -1 : 1), g = limits(ref, unit), far = reach(ref, unit);
-    if (way > 0 && isFinite(far[1])) g[1] = Math.min(g[1], far[1]);
-    if (way < 0 && isFinite(far[0])) g[0] = Math.max(g[0], far[0]);      // never past the best in the world
-    if (test.first) way = rank(ref, score, unit).percentile < 50 ? 1 : -1;      // a waist: toward the middle, so nobody slim is told to get smaller
-    var move = test.first ? test.first[unit] : Math.max(step, ref.direction === "lower_better" ? score * 0.1 : ax.own * 0.11), v = Math.round((score + way * move) / step) * step;
-    if (test.floor && way < 0 && v < test.floor) return round(score + move, 0);      // a pulse of 30 is no goal
-    var end = way > 0 ? g[1] : g[0];
-    if ((end - score) * way >= (unit === "s" ? 1 : step)) v = way > 0 ? Math.min(v, end) : Math.max(v, end);      // close to the record: the record, not a step back
-    else if (v > g[1] || v < g[0] || (v - end) * way > 0) v = Math.round((score - way * move) / step) * step;   // at it or past it: the only way is back
-    return round(Math.min(g[1], Math.max(g[0], v)), 4);
-  }
-
   // ---------- percentiles in words ----------
-  function ordinal(n) {
-    var t = Math.floor(n) === n ? n % 100 : -1;
-    return n + (t >= 11 && t <= 13 ? "th" : t < 0 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
-  }
-  // Never "100th": nobody beats the whole group, themselves included.
+  // Never 100: nobody beats the whole group, themselves included.
   function whole(p) { return p >= 99.9 ? 99.9 : p <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(p))); }
-  function percentileText(r) { return ordinal(whole(r.percentile)); }
   // The line under the chart: "Better than 65% of people", or "of lifters". Tony wants it this plain on every test;
   // "Data & method" says who they are. `alone` leaves them out, for the chart's spoken description.
   function phrase(test, r, alone) {
     var n = whole(r.percentile), of = alone ? "%" : "% of " + (r.among || "people");
-    if (r.worseShare === 0 && r.tiedShare > 0) return "Tied with " + Math.max(1, Math.round(100 * r.tiedShare)) + of;
+    if (r.worseShare === 0 && r.tiedShare > 0) return "Tied with " + whole(100 * r.tiedShare) + of;
     if (test.smaller && r.percentile < 50) return test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
     if (r.percentile < 0.5) return (test.low || "Lowest") + " 1" + of;
     return (test.than || "Better") + " than " + n + of;
@@ -333,7 +311,7 @@
     return r.worseShare > 0 ? "left" : "";
   }
   function caption(test, r) { return phrase(test, r).toUpperCase(); }
-  // ---------- the What If: how much changes, and what that does to your rank ----------
+  // ---------- the What If: how much changes, and where that would put you ----------
   // 1560 s to 1400 s on the 5K -> "2:40 faster"
   function difference(test, from, to, unit) {
     var up = to > from, d = round(Math.abs(to - from), 1), k = test.kind;
@@ -342,29 +320,13 @@
     var u = unit === "ml/kg/min" || unit === "kg/m2" ? "" : " " + unit;
     return d + u + (k === "lift" || k === "weight" ? (up ? " more" : " less") : k === "height" ? (up ? " taller" : " shorter") : k === "length" ? (up ? " larger" : " smaller") : up ? " higher" : " lower");
   }
-  // Two ranks side by side, both said the same way: "Top 2%" and "Top 1%" in the top half, "Lowest 0.7%" and "3%" near the
-  // bottom (or anywhere in the bottom half where low has a name of its own), otherwise "31st" and "44th" percentile.
-  // Under 1% there is one digit that counts
-  // (0.4%, 0.03%), rounded away from the end, and it stops at 0.01%: past that nobody can say. -> { from, to, tail }
-  function standing(test, now, then) {
-    var high = now.percentile >= 50 && then.percentile >= 50;
-    function share(p) {            // p = how much of the group they are past; the rest is level with them or further out
-      var left = 100 - p;
-      return (left >= 1 ? 100 - whole(p) : p < 99.9 ? Math.max(0.2, Math.ceil(left * 10 - 1e-6) / 10) : Math.max(0.01, Math.ceil(left * 100 - 1e-6) / 100)) + "%";
-    }
-    function past(r) { return 100 * r.betterShare; }
-    var low = !high && (test.bottom ? now.percentile < 50 && then.percentile < 50 : past(now) > 90 && past(then) > 90);
-    if (!low && !high) return { from: ordinal(whole(now.percentile)), to: ordinal(whole(then.percentile)), tail: " percentile" };
-    var word = low ? test.bottom || test.low || "Lowest" : test.top || "Top", a = low ? past(now) : now.percentile, b = low ? past(then) : then.percentile;
-    return { word: word, from: word + " " + share(a), to: (word === "Top" ? "Top " : "") + share(b), tail: "" };      // a longer word is said once
-  }
-  // -> { diff: "2:40 faster", from: "Top 2%", to: "Top 1%" }. `from` is empty when the rank reads the same either way.
+  // -> { diff: "2:40 faster", to: "Faster than 96% of runners" }: the same words as the line under the chart, always
+  // (Tony, Dec 2026). diff is empty while the What If still stands on their own result.
   function change(test, ref, score, what, unit) {
-    if (Math.abs(what - score) < 0.05) return { diff: "", from: "", to: "Same as your result" };
-    var s = standing(test, rank(ref, score, unit), rank(ref, what, unit)), same = s.from.split(" ").pop() === s.to.split(" ").pop();
-    return { diff: difference(test, score, what, unit), from: same ? "" : s.from, to: (same ? "Still " + s.from.replace(/^[A-Z]/, function (c) { return c.toLowerCase(); }) : s.to), tail: s.tail };
+    var here = Math.abs(what - score) < 0.05;
+    return { diff: here ? "" : difference(test, score, what, unit), to: here ? "Slide to see where you\u2019d rank" : phrase(test, rank(ref, what, unit)) };
   }
-  function changeText(c) { return (c.diff ? c.diff + ", " : "") + (c.from ? c.from + " to " : "") + c.to + (c.tail || ""); }
+  function changeText(c) { return c.diff ? c.diff + ", " + c.to : "same as your result"; }
 
   // ---------- the same score against each age band and weight class ----------
   // -> { age: { head, rows }, weight: { head, rows } }, a row being { label, share (0-100), text }.
@@ -427,9 +389,9 @@
   return {
     TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, Problem: Problem,
     groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, besideScore: besideScore, oneRepMax: oneRepMax,
-    clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, brief: brief, suffix: suffix, read: read,
-    limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach, firstWhatIf: firstWhatIf,
-    ordinal: ordinal, whole: whole, percentileText: percentileText, phrase: phrase, beaten: beaten, caption: caption, change: change, changeText: changeText,
+    clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
+    limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach,
+    whole: whole, phrase: phrase, beaten: beaten, caption: caption, change: change, changeText: changeText,
     SOURCE_LINE: SOURCE_LINE, about: about, crowdWho: crowdWho, crowdHow: crowdHow, round: round
   };
 });

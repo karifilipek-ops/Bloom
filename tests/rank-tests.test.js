@@ -27,10 +27,9 @@ for (const t of T.TESTS) for (const sex of ["m", "f"]) for (const variant of t.v
     for (const sys of ["imperial", "metric"]) {
       const u = T.unitOf(t, sys), lim = T.limits(r, u), median = E.convert(r.rankToScore(50), r.unit, u);
       for (const s of [lim[0], median, lim[1]]) {
-        const k = T.rank(r, s, u), ax = T.axis(t, r, u, [s]), w = T.firstWhatIf(t, r, ax, s, u);
-        ok(k.percentile >= 0 && k.percentile <= 100 && !/100th|NaN|undefined/.test(T.percentileText(k) + T.caption(t, k, r) + T.caption(t, k, r, true)), who + " rank at " + s);
+        const k = T.rank(r, s, u), ax = T.axis(t, r, u, [s]);
+        ok(k.percentile >= 0 && k.percentile <= 100 && !/100th|NaN|undefined/.test(T.caption(t, k, r) + T.caption(t, k, r, true)), who + " rank at " + s);
         ok(ax.lo <= s + 1e-9 && ax.hi >= s - 1e-9 && ax.ticks.length >= 2 && ax.ticks.length <= 8, who + " axis at " + s + " " + JSON.stringify(ax));
-        ok(w >= lim[0] - 1e-6 && w <= lim[1] + 1e-6 && w !== s, who + " what if " + w + " at " + s);
         // the same score by age and by body weight
         const st = T.stack(t, refs[t.id], { sex, variant }, r, s, u); eq([st.age.rows.length, st.weight.rows.length].join(), t.kind === "lift" ? "6,8" : "6,0", who + " rows");
         for (const by of ["age", "weight"]) for (const [i, row] of st[by].rows.entries()) ok(row.share >= 0 && row.share <= 100 && /^(<1|\d+(\.9)?)%$/.test(row.text) && /^(Up to )?\d/.test(row.label) && !/NaN|undefined|null/.test(row.label + st[by].head) && (!i || row.label !== st[by].rows[i - 1].label), who + " " + by + " row " + JSON.stringify(row));
@@ -135,7 +134,6 @@ eq(T.bump(B.bench_press, men, 279, "lb", 1), 280, "279 up"); eq(T.bump(B.bench_p
 ok(Math.abs(T.rank(men, 315, "lb").percentile - T.rank(men, 315 * 0.45359237, "kg").percentile) < 1e-6, "lb = kg");
 
 // Words.
-eq([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 99, 99.9].map(T.ordinal).join(" "), "1st 2nd 3rd 4th 11th 12th 13th 21st 22nd 23rd 99th 99.9th", "ordinals");
 eq(T.whole(100), 99.9, "never 100th"); eq(T.whole(99.6), 99, "99.6 is not rounded up to 100"); eq(T.whole(0.2), 1, "low end");
 const five = T.pickGroup(B.run_5k, refs.run_5k, { sex: "m" });
 ok(T.rank(five, 1200, "s").percentile > T.rank(five, 1500, "s").percentile && /^FASTER THAN/.test(T.caption(B.run_5k, T.rank(five, 1500, "s"))), "faster is better");
@@ -156,13 +154,10 @@ ok(T.axis(B.run_5k, five, "s", [1500]).reversed, "faster is to the right");
     let slope = 0; for (let k = 0; k < 300; k++) { const d = ax.value((k + 1) / 300) - ax.value(k / 300); ok(!k || (d / slope < 1.25 && d / slope > 0.8), who + " tightens gradually, no kink: " + d / slope); slope = d; }
     ax.ticks.forEach((k, n) => { const p = ax.ticks[n - 1]; ok(!n || (ax.at(k.value) - ax.at(p.value)) * 236 > (k.label.length + p.label.length) * 7.05 / 2 + 4, who + " numbers don't touch on a small phone: " + ax.ticks.map((q) => q.label).join(" ")); });
     for (const odd of lim) { const far = T.axis(t, r, u, [odd]); far.ticks.forEach((k, n) => { const p = far.ticks[n - 1]; ok(!n || (far.at(k.value) - far.at(p.value)) * 236 > (k.label.length + p.label.length) * 7.05 / 2 + 4, who + " at " + odd + " numbers don't touch: " + far.ticks.map((q) => q.label).join(" ")); }); ok(new Set(far.ticks.map((k) => /h$/.test(k.label))).size === 1, who + " one way of writing times: " + far.ticks.map((q) => q.label).join(" ")); }
-    const end = T.axis(t, r, u, [ax.hi * 0.97]), w = T.firstWhatIf(t, r, end, T.round(ax.hi * 0.9, 0), u); if (!slow && !t.first) ok(w > ax.hi * 0.9 - 1, who + ": someone near the record isn't asked to do less: " + w);
   } });
   eq([far("grip_strength", "m", "imperial", "", "both").ax.hi, far("grip_strength", "f", "metric", "", "both").ax.hi].join(), "760,208", "both hands added goes twice as far");
-  const { r, t, u } = far("bench_press", "m", "imperial", "lifters"), first = (v) => T.firstWhatIf(t, r, T.axis(t, r, u, [v]), v, u); ok(first(185) >= 200 && first(185) <= 240, "the longer slider still opens on a next step, not a record: " + first(185));
-  eq([first(495) > 495, first(770), first(785) < 785].join(), "true,785,true", "up to the record, then back"); eq([["one_mile", 225], ["run_10k", 1590], ["marathon", 7200]].map(([id, v]) => { const f = far(id, "m", "imperial", B[id].crowd); return T.firstWhatIf(f.t, f.r, T.axis(f.t, f.r, "s", [v]), v, "s"); }).join(), "222,1571,7170", "a few seconds off a record: the record");
-  for (const id of ["one_mile", "run_5k", "run_10k", "marathon"]) for (const sex of ["m", "f"]) { const g = T.groups(B[id], refs[id], { sex }); for (let p = 90; p < 99.99; p += 0.05) { const v = g.all.rankToScore(p), a = g.age.slice(1).map((r) => r.scoreToRank(v).percentile); ok(a.every((x, i) => !i || x >= a[i - 1] - 0.02), id + " " + sex + ": a time doesn't rank lower among older people: " + v + " " + a); } } { const g = T.pickGroup(B.resting_heart_rate, refs.resting_heart_rate, { sex: "m" }), pulse = (v) => T.firstWhatIf(B.resting_heart_rate, g, T.axis(B.resting_heart_rate, g, "bpm", [v]), v, "bpm"); ok(pulse(62) < 60 && pulse(42) > 42 && pulse(35) > 35, "a very low pulse isn't given a lower one to chase"); } ok(T.axis(t, r, u, [900]).hi === 900, "a bigger typed score still fits");
-  const waist = (v) => { const g = T.pickGroup(B.waist_circumference, refs.waist_circumference, { sex: "f" }); return T.firstWhatIf(B.waist_circumference, g, T.axis(B.waist_circumference, g, "in", [v]), v, "in"); }; eq([waist(27), waist(42)].join(), "30,39", "nobody slim is asked to get smaller"); }
+  const { r, t, u } = far("bench_press", "m", "imperial", "lifters");
+  for (const id of ["one_mile", "run_5k", "run_10k", "marathon"]) for (const sex of ["m", "f"]) { const g = T.groups(B[id], refs[id], { sex }); for (let p = 90; p < 99.99; p += 0.05) { const v = g.all.rankToScore(p), a = g.age.slice(1).map((r) => r.scoreToRank(v).percentile); ok(a.every((x, i) => !i || x >= a[i - 1] - 0.02), id + " " + sex + ": a time doesn't rank lower among older people: " + v + " " + a); } } ok(T.axis(t, r, u, [900]).hi === 900, "a bigger typed score still fits"); }
 
 // The line under the chart says "people" on every test (Tony, Dec 2026).
 const cap = (id, a, v, u) => { const r = T.pickGroup(B[id], refs[id], a); return T.caption(B[id], T.rank(r, v, u)); };
@@ -173,20 +168,13 @@ eq(cap("ffmi", { sex: "m" }, 21.5, "kg/m2").replace(/\d+%/, "N%"), "MORE MUSCULA
 ok(/^LOWER THAN 9\d% OF PEOPLE$/.test(cap("resting_heart_rate", { sex: "f" }, 62, "bpm")) && /^HIGHER THAN 9\d% OF PEOPLE$/.test(cap("resting_heart_rate", { sex: "f" }, 95, "bpm")), "a pulse is lower or higher, never better: " + cap("resting_heart_rate", { sex: "f" }, 62, "bpm"));
 ok(/^SMALLER THAN/.test(cap("waist_circumference", { sex: "m" }, 32, "in")) && /^LARGER THAN/.test(cap("waist_circumference", { sex: "m" }, 48, "in")), "waist says the side with more people");
 eq(cap("pull_ups", { sex: "m" }, 0, "reps").replace(/\d+%/, "N%"), "TIED WITH N% OF PEOPLE", "tied at zero");
-// The What If: the difference, then the rank before and after.
-const wi = (id, sex, now, then, u, o) => { const r = T.pickGroup(B[id], refs[id], { sex, ...o }); return T.changeText(T.change(B[id], r, now, then, u)); }, N = (x) => x.replace(/[\d.]+(%|st|nd|rd|th)/g, "N$1").replace(/N(st|nd|rd)/g, "Nth");
-eq(N(wi("bench_press", "m", 315, 365, "lb")), "50 lb more, Top N% to Top N%", "what if"); eq(wi("bench_press", "m", 315, 315, "lb"), "Same as your result", "the same score");
-eq(N(wi("run_5k", "m", 1560, 1400, "s")), "2:40 faster, Top N% to Top N%", "26:00 to 23:20"); eq(N(wi("run_5k", "m", 1400, 1445, "s")), "45 sec slower, Top N% to Top N%", "slower"); eq(N(wi("plank", "m", 40, 70, "s")), "30 sec longer, Nth to Nth percentile", "a plank is longer");
-eq(N(wi("bench_press", "m", 185, 65, "lb")), "120 lb less, Nth to Nth percentile", "across the middle"); eq(N(wi("pull_ups", "m", 5, 6, "reps")), "1 more rep, Top N% to Top N%", "one rep"); eq(N(wi("resting_heart_rate", "m", 60, 50, "bpm")), "10 bpm lower, Lowest N% to N%", "a pulse is never better"); eq(N(wi("height", "m", 72, 74, "in")), "2 in taller, Tallest N% to N%", "height"); eq(N(wi("waist_circumference", "f", 30, 28, "in")), "2 in smaller, Smallest N% to N%", "waist");
-eq(wi("bench_press", "m", 700, 760, "lb"), "60 lb more, Still top 0.01%", "nowhere left to go");
-ok(/^40 lb more, Top 0\.\d+% to Top 0\.\d+%$/.test(wi("bench_press", "m", 315, 355, "lb")), "a strong lifter still sees it move: " + wi("bench_press", "m", 315, 355, "lb")); ok(/^40 lb more, Top 0\.\d+% to Top 0\.\d+%$/.test(wi("squat", "m", 405, 445, "lb")), "and on the squat: " + wi("squat", "m", 405, 445, "lb"));
-ok(/^10 lb more, Lowest [\d.]+% to [\d.]+%$/.test(wi("bench_press", "m", 20, 30, "lb")), "the low end: " + wi("bench_press", "m", 20, 30, "lb"));
-// Whatever the two scores, the rank never moves the wrong way, and never says 0% or 100%.
+// The What If: the difference, then the very words the line under the chart uses (Tony, Dec 2026), on every test, sex and tab.
+const wi = (id, sex, now, then, u, o) => { const r = T.pickGroup(B[id], refs[id], { sex, ...o }); return T.changeText(T.change(B[id], r, now, then, u)).replace(/[\d.]+%/, "N%"); };
+eq([wi("bench_press", "m", 315, 365, "lb"), wi("bench_press", "m", 185, 65, "lb", { among: "lifters" }), wi("run_5k", "m", 1560, 1400, "s", { among: "runners" }), wi("run_5k", "m", 1400, 1445, "s"), wi("plank", "m", 40, 70, "s"), wi("pull_ups", "m", 5, 6, "reps")].join("|"), "50 lb more, Better than N% of people|120 lb less, Better than N% of lifters|2:40 faster, Faster than N% of runners|45 sec slower, Faster than N% of people|30 sec longer, Better than N% of people|1 more rep, Better than N% of people", "what if");
+eq([wi("resting_heart_rate", "m", 68, 90, "bpm"), wi("resting_heart_rate", "m", 60, 50, "bpm"), wi("height", "m", 72, 74, "in"), wi("waist_circumference", "f", 30, 28, "in")].join("|"), "22 bpm higher, Higher than N% of people|10 bpm lower, Lower than N% of people|2 in taller, Taller than N% of people|2 in smaller, Smaller than N% of people", "and where neither way is better");
+eq(wi("bench_press", "m", 315, 315, "lb"), "same as your result", "it starts on YOU");
 for (const t of T.TESTS) for (const r of Object.values(refs[t.id])) { const u = T.unitOf(t, "imperial"), qs = [0.1, 0.6, 2, 15, 45, 55, 85, 98, 99.4, 99.9].map((q) => E.convert(r.rankToScore(q), r.unit, u));
-  for (const a of qs) for (const b of qs) { const c = T.change(t, r, a, b, u), num = (x) => parseFloat((x.match(/[\d.]+/) || [])[0]); ok(!/(^| )0%|100%|100th|NaN|undefined/.test(c.from + " " + c.to), r.id + " " + JSON.stringify(c));
-    if (c.from) { const up = T.rank(r, b, u).percentile > T.rank(r, a, u).percentile, w = c.from.split(" ")[0], grows = /^\d/.test(w) || w === (t.bottom || t.low || "Lowest"), card = [a, b].map((x) => T.percentileText(T.rank(r, x, u)));
-      if (c.tail) eq(c.from + "|" + c.to + c.tail, card[0] + "|" + card[1] + " percentile", r.id + " says the percentile"); else if (w === "Top") ok((num(c.from) <= 0.1) === (card[0] === "99.9th") && (num(c.to) <= 0.1) === (card[1] === "99.9th"), r.id + " top 0.1% is the 99.9th: " + JSON.stringify(c) + card);
-      ok((num(c.to) > num(c.from)) === (up === grows), r.id + " moves the right way: " + JSON.stringify(c)); } } }
+  for (const a of qs) for (const b of qs) { if (Math.abs(a - b) < 0.05) continue; const c = T.change(t, r, a, b, u); ok(c.diff && c.to.toUpperCase() === T.caption(t, T.rank(r, b, u)), r.id + " says what the caption would: " + JSON.stringify(c)); ok(!/(^| )0%|100%|percentile|Top |\d(st|nd|rd|th)\b|NaN|undefined/.test(c.diff + " " + c.to), r.id + " " + JSON.stringify(c)); } }
 // The label over the score, and the 1-Rep Max calculator's own formula.
 eq([T.unitLabel(B.squat, "kg", true), T.unitLabel(B.squat, "lb"), T.unitLabel(B.push_ups, "reps"), T.unitLabel(B.grip_strength, "lb", false, "one"), T.unitLabel(B.waist_circumference, "in"), T.besideScore(B.waist_circumference, "in"), T.unitLabel(B.height, "cm"), T.besideScore(B.height, "cm"), T.unitLabel(B.height, "in"), T.besideScore(B.height, "in")].join("|"), "Est 1RM|1RM|reps|Grip, one hand|Waist|in|Height|cm|Height|", "labels"); eq(Math.round(T.oneRepMax(225, 5)), 253, "225 x 5");
 

@@ -130,7 +130,6 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **How far the What If goes** (`REACH` in `rank-tests.js`): to the human record, as of December 2026, for men and women, in both units, on both
   tabs. Endless-set stunts (10,507 push-ups, a 9-hour plank) are left out, so push-ups, pull-ups and the plank (30:00) stop at a great single effort.
   A few have no real record and are estimates. Sources and which are which: `tools/rank/README.md`. A bigger typed result still stretches the scale.
-  The first What If is a next step (`own` in `axis()`), never a step down until someone is at the record.
 - **The chart's scale is not even all the way** (`axis()`): on an even scale a 785 lb bench would squash everyone else into a spike. The hill keeps
   about 70% of the width on an even scale, and past its foot the scale tightens smoothly to the record. `at()` and `value()` convert both ways, and the
   marks, the slider and the numbers under the chart all use them, so nothing is drawn where it isn't. `ticks()` only picks numbers that can't touch.
@@ -140,10 +139,11 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   It is always one line: `fitCap()` sizes it to the card.
 - **One movement between steps** (`swap()` in `rank.js`): fade out, change, rise in, with the header and dropdown held still. The first screen is written out in the HTML because
   the trip from the home page measures it before the scripts have run; a test compares it with what the script draws.
-- **The What If marker is moved, not redrawn** (`ghost()` in `rank-chart.js`): the diamond stands exactly where the slider is, its label straight above it, and the label slides across once the diamond has passed YOU.
-- **The What If shows what changes** (`change()` in `rank-tests.js`): the difference, then the rank before and after ("2:40 faster · Top 9% → Top 4%"),
-  or "Lowest 0.7% → 3%" at the bottom, or percentiles in between. It keeps going past the caption's 99% ("Top 0.07% → 0.03%")
-  so strong lifters still see a change, and stops at 0.01%. Height, pulse, waist and arm say "Tallest" or "Lowest", never "Top".
+- **The What If marker is moved, not redrawn** (`ghost()` in `rank-chart.js`): the diamond stands exactly where the slider is, its label straight above it, always on the side of YOU its number belongs on. It slides across, or fades out and in where the word YOU is in the way.
+- **The What If starts on YOU** (Tony, Dec 2026): the slider opens on their own result with only YOU on the curve, and the white marker and its label come out of YOU when it moves
+  (`is-home`). Editing the result takes an untouched What If along. The slider can always come back to the result, even a 253 between two steps (`snap()`).
+- **The line under the slider says what the line under the chart says** (`change()` in `rank-tests.js`, which calls the same `phrase()`): "2:40 faster · Faster than 96% of runners".
+  Never "percentile" or "Top 4%": one page, one way of saying it. `node tools/rank/words.js` prints every line of words on all 18 tests, to be read side by side.
 - **Typing over the result** waits 0.3 s before re-ranking, so "315" never flashes the rank of 3 or 31.
 - **The reveal** is Tony's "Rise + Glide with rolling digits" (Dec 2026): 1.4 seconds on one clock. The timing is in `rank-chart.js` (`frame()` for the
   chart, `roll()` for the digits), copied from his motion reference; `reveal()` in `rank.js` runs it. The curve rises, YOU glides along it at an even
