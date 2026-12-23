@@ -129,6 +129,18 @@ const B_ID = "99999999-8888-7777-6666-555555555555";
   await m.signInAs("11111111-2222-3333-4444-555555555555", "member@example.com");
   await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1600); await p.goto(m.BASE + "/profile/"); await sleep(1400); await p.goBack(); await sleep(1600);
   ok((await val(p, "weight")) === want, "still signed in, Back to the calculator: " + want);
+  const kept = async (pg, path) => pg.evaluate((k) => { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return "bad"; } }, "bm.answers:" + path);
+  await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1600); await p.goto(m.BASE + "/profile/"); await sleep(1200);
+  const k1 = await kept(p, "/calorie-calculator-tdee/");
+  ok(!!k1 && typeof k1.fields === "object" && !("weight" in k1.fields), "leaving with the untouched weigh-in: the answers kept in the tab leave it out (" + JSON.stringify(k1 && k1.fields) + ")");
+  await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1600); await p.fill("#weight", "201"); await p.goto(m.BASE + "/profile/"); await sleep(1200);
+  const k2 = await kept(p, "/calorie-calculator-tdee/");
+  ok(!!k2 && k2.fields && k2.fields.weight === "201", "a weight the member typed is kept for Back as before (" + JSON.stringify(k2 && k2.fields) + ")");
+  await p.goto(m.BASE + "/muscle-gain-potential-calculator/"); await sleep(1600);
+  const mgHeld = await val(p, "weight");
+  await p.evaluate(() => { const a = document.querySelector("a.next-card[data-carry]"); a.addEventListener("click", (e) => e.preventDefault(), { once: true }); a.click(); });
+  const carried = await p.evaluate(() => { try { return JSON.parse(sessionStorage.getItem("bm.carry") || "null"); } catch (e) { return "bad"; } });
+  ok(mgHeld === want && !!carried && carried.fields && !("weight" in carried.fields), "Next up carries the answers but not the untouched weigh-in (" + JSON.stringify(carried && carried.fields) + ")");
   ok(!m.errors.length, "no page errors " + m.errors.join("; ")); await m.ctx.close();
 
   console.log("7. the age cut-off (30 days) and the 'From your … weigh-in' line");

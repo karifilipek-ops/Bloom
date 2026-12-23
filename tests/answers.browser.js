@@ -12,7 +12,7 @@ const PAGES = {
   "calorie-calculator-tdee": { fill: { weight: "180" }, metric: { weight: "81.6" } },
   "protein-calculator-1": { fill: { weight: "180" }, metric: { weight: "81.6" } },
   "how-long-should-i-diet-calculator": { fill: { weight: "200", goal: "15" }, metric: { weight: "90.7", goal: "15" } },
-  "muscle-gain-potential-calculator": { fill: { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "9" }, metric: { "height-cm": "177.8", weight: "81.6", wrist: "17.78", ankle: "22.86" } },
+  "muscle-gain-potential-calculator": { set: [["years", "0"]], fill: { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "9" }, metric: { "height-cm": "177.8", weight: "81.6", wrist: "17.78", ankle: "22.86" } },
   "vo2-max-calculator": { set: [["method", "walk6"]], fill: { age: "30", weight: "170", rhr: "15", "w6-d": "0.4" }, metric: { age: "30", weight: "77.1", rhr: "15", "w6-d": "0.64" } },
   "fiber-calculator": { set: [["mode", "estimate"], ["sex", "male"]], fill: { weight: "180" }, metric: { weight: "81.6" } },
 };
@@ -146,10 +146,10 @@ const PAGES = {
     },
     async "TDEE adds up: BMR + steps + workouts + food"() {
       const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => parseInt(document.getElementById(i).textContent.replace(/[^\d]/g, ""), 10), id);
-      // [sex, lb, body fat, steps, hours]: worked out here from the formula on its own, digesting food being 10% of the total.
+      // [sex, lb, body fat, steps, hours]: worked out here from the formula on its own, everyday movement being 15% of BMR and digesting food 10% of the total.
       for (const [sex, w, bf, steps, tile, hrs] of [["m", 175, 20, 7000, "0.5", 0.5], ["m", 175, 20, 1000, "0.5", 0.5], ["f", 150, 28, 9000, "3", 3], ["m", 200, 10, 12000, "7.5", 7.5], ["m", 300, 42, 7000, "5.5", 5.5]]) {
         await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", await p.evaluate((h) => [...document.querySelectorAll(".seg[data-name=hours] button")][["0.5", "3", "5.5", "7.5"].indexOf(h)].dataset.value, tile)); await go(p);
-        const bmr = 370 + 9.82 * w * (1 - bf / 100), neat = steps * 0.0005 * w / 2.20462, eat = bmr * 0.0625 * hrs, want = (bmr + neat + eat) / 0.9, who = `TDEE ${sex} ${w} lb ${tile} h`;
+        const bmr = 370 + 9.82 * w * (1 - bf / 100), neat = bmr * 0.15 + steps * 0.0005 * w / 2.20462, eat = bmr / 32 * hrs, want = (bmr + neat + eat) / 0.9, who = `TDEE ${sex} ${w} lb ${tile} h`;
         ok(Math.abs(await n("r-tdee") - want) <= 1, `${who}: ${await n("r-tdee")}, want ${Math.round(want)}`);
         const bar = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#r-legend strong")].map((e) => [e.textContent.split(" ")[0], parseInt(e.textContent.split(" ")[1], 10)])));
         ok(Math.abs(bar.BMR - await n("r-bmr") / await n("r-tdee") * 100) <= 1.6 && bar.TEF === 10 && Object.values(bar).reduce((a, b) => a + b) === 100, `${who}: the bar agrees with the numbers above it ${JSON.stringify(bar)}`);
@@ -157,7 +157,7 @@ const PAGES = {
       await p.context().close();
     },
     async "Back and refresh: the same answers and the same result"() {
-      const SETS = { "calorie-calculator-tdee": [["sex", "f"], ["hours", 2], ["units", "metric"]], "protein-calculator-1": [["sex", "f"], ["goal", "build"]], "vo2-max-calculator": [["method", "walk6"], ["sex", "f"]] };
+      const SETS = { "calorie-calculator-tdee": [["sex", "f"], ["hours", 2], ["units", "metric"]], "protein-calculator-1": [["sex", "f"], ["goal", "build"]], "vo2-max-calculator": [["method", "walk6"], ["sex", "f"]], "muscle-gain-potential-calculator": [["sex", "f"], ["years", "2"], ["units", "metric"]] };
       const all = (p) => p.evaluate(() => { if (window.Bloom) Bloom.finishCount(); const q = (s) => [...document.querySelectorAll(s)]; return JSON.stringify([q("#form .seg[data-name]").map((g) => [g.dataset.name, g.dataset.value, g.querySelectorAll('[aria-pressed="true"]').length]), q("#form input[id], #form select[id]").map((e) => [e.id, e.value]), q('#form [id$="-out"]').map((e) => e.textContent), document.getElementById("results").hidden, document.getElementById("results").hidden ? "" : document.getElementById("results").innerText]); });
       await Promise.all(Object.entries(PAGES).filter(([d]) => !/^(fiber|1-rep)/.test(d)).map(async ([d, c]) => {
         const p = await open(d), used = () => p.evaluate(() => scrollY);
@@ -183,6 +183,40 @@ const PAGES = {
       const t = await p.evaluate(() => window.__seen); ok(t && t.done && !t.over.length, "the old page clears before the new one shows " + JSON.stringify(t && [...new Set(t.over)])); ok(await shown(p) && await p.evaluate(() => [...document.querySelectorAll("main.wrap > *")].every((n) => +getComputedStyle(n).opacity === 1)), "and then all of it is there"); await ctx.close();
     },
     async "height is asked for once, in the units picked"() {
+      // Muscle potential's numbers: women's own ceiling, the lean weight that comes with extra body fat, a bar that says what the percentage says
+      for (const [sex, ft, inch, lb, wr, an, bf, left, note] of [["f", 5, 4, 135, 6, 8.25, 28, "23.1", false], ["f", 5, 6, 150, 6.25, 8.5, 30, "23.2", false], ["f", 4, 11, 95, 5.5, 7.5, 28, "33.3", false], ["f", 5, 5, 200, 6.5, 9, 42, "25.8", true],
+        ["m", 5, 10, 230, 7, 9, 32, "26.5", true], ["m", 6, 0, 300, 7.5, 10, 42, "42.0", true], ["m", 5, 10, 175, 7, 9, 18, "26.8", false], ["m", 5, 10, 175, 7, 9, 20, "30.3", false]]) {
+        const p = await open("muscle-gain-potential-calculator"), who = `muscle: ${sex} ${ft}'${inch} ${lb} lb ${bf}%`; await pick(p, "sex", sex); await fill(p, { "height-ft": "" + ft, "height-in": "" + inch, weight: "" + lb, wrist: "" + wr, ankle: "" + an }); await slide(p, "bf", "" + bf); await pick(p, "years", "0"); await go(p); await p.waitForTimeout(700);
+        const r = await p.evaluate(() => { const t = (i) => document.getElementById(i), b = (i) => t(i).getBoundingClientRect().width, tr = document.querySelector(".gauge-track").getBoundingClientRect().width; const yr = [...t("r-timeline").querySelectorAll(".tl-v")].map((e) => parseFloat(e.textContent)); return { slows: yr.every((v, i) => !i || v <= yr[i - 1]), left: (t("r-left").textContent.match(/build about ([\d.]+)/) || [])[1], note: !t("r-extra").hidden, pct: +t("r-pct").textContent, bar: b("g-now") / tr * 100, line: t("r-timeline-note").textContent, first: t("r-timeline").querySelector(".tl-y").textContent, sum: [...t("r-timeline").querySelectorAll(".tl-v")].reduce((n, e) => n + parseFloat(e.textContent), 0) }; });
+        eq([r.left, r.note, r.first, r.slows], [left, note, "Next year", true], who); ok(Math.abs(r.bar - r.pct) < 2.5, who + `: the bar is as full as the percentage (${r.pct}%, ${r.bar.toFixed(1)}%)`);
+        const rest = +(r.line.match(/The other ([\d.]+)/) || [0, 0])[1]; ok(Math.abs(r.sum + rest - left) < 0.01, who + `: the timeline adds up (${r.sum.toFixed(1)} + ${rest})`); await p.context().close(); }
+      for (const [lb, bf, say] of [["189", "10", "right at your realistic limit"], ["192", "10", "past the realistic limit"], ["198.5", "10", "stands between"], ["202", "10", "Elite genetics"], ["300", "8", "double-check your weight"]]) {
+        const p = await open("muscle-gain-potential-calculator"); await fill(p, { "height-ft": "5", "height-in": "10", weight: lb, wrist: "7", ankle: "9" }); await slide(p, "bf", bf); await pick(p, "years", "3"); await go(p); const t = await p.innerText("#r-left"); ok(t.includes(say), `muscle: ${lb} lb at ${bf}% (${t})`); const n = await p.innerText("#r-pct"); eq(n, { 189: "95", 192: "96", 198.5: "99", 202: "100+", 300: "100+" }[lb], `muscle: the number at ${lb} lb`); await p.context().close(); }
+      // Muscle potential: the empty box is named, typos are caught, and the bar's tag stays whole at both ends
+      { const D = { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "9" }, err = async (p) => (await p.locator("#form .error, #form [role=alert]").allInnerTexts()).join(" ");
+        for (const [o, say, m] of [[{ ankle: "" }, "ankle", "an empty ankle"], [{ wrist: "" }, "wrist", "an empty wrist"], [{ weight: "" }, "weight", "an empty weight"], [{ "height-ft": "", "height-in": "" }, "height", "an empty height"],
+          [{ "height-in": "" }, "inches", "blank inches"], [{ wrist: "17.5" }, "wrist", "a wrist in cm"], [{ ankle: "22.5" }, "ankle", "an ankle in cm"], [{ "height-ft": "9" }, "height", "9 feet tall"], [{ "height-in": "14" }, "inches", "14 inches"], [{ weight: "1000" }, "weight", "1000 lb"], [{}, "training", "no training years"]]) {
+          const p = await open("muscle-gain-potential-calculator"); await fill(p, { ...D, ...o }); if (m !== "no training years") await pick(p, "years", "0"); await go(p); const t = (await err(p)).toLowerCase();
+          ok(t.includes(say) && !await shown(p), "muscle: " + m + " is named, no result (" + t + ")"); await p.context().close(); }
+        for (const w of [320, 390, 1280]) for (const [bf, lb, m] of [["8", "205", "at the maximum"], ["9", "190", "near it"], ["35", "130", "far below"]]) {
+          const p = await open("muscle-gain-potential-calculator", w); await fill(p, { ...D, weight: lb }); await slide(p, "bf", bf); await pick(p, "years", "3"); await go(p); await p.waitForTimeout(700);
+          const r = await p.evaluate(() => { const b = (s) => document.querySelector(s).getBoundingClientRect(), t = b("#g-pin span"), R = b("#results"), tag = document.querySelector("#g-pin span");
+            return { one: tag.getClientRects().length === 1 && t.height < 36, inside: t.left >= R.left + 4 && t.right <= R.right - 4, clear: b("#g-pin img").top >= b(".big.main").bottom && b("#g-pin img").width > 15, cut: [...document.querySelectorAll("#gauge em")].filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent), wide: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth), zero: /\+0\.0/.test(document.getElementById("r-timeline").textContent) }; });
+          eq(r, { one: true, inside: true, clear: true, cut: [], wide: 0, zero: false }, "muscle: the bar " + m + " at " + w); await p.context().close(); } }
+      { const D = { "height-ft": "5", "height-in": "10", weight: "220", wrist: "7", ankle: "9" }, M = "muscle-gain-potential-calculator";
+        let p = await open(M); await fill(p, { ...D, weight: "100" }); await slide(p, "bf", "60"); await pick(p, "years", "0"); await go(p); ok(!await shown(p), "muscle: 100 lb at 60% is questioned"); await p.context().close();
+        p = await open(M); await pick(p, "sex", "f"); await fill(p, { ...D, weight: "150" }); await slide(p, "bf", "4"); await pick(p, "years", "0"); await go(p); ok(!await shown(p), "muscle: a woman at 4% is questioned"); await slide(p, "bf", "25"); await p.fill("#tbf", "5"); await go(p); ok(!await shown(p), "muscle: and a 5% target"); await p.fill("#tbf", "20"); await go(p); ok(await shown(p), "muscle: 25% to 20% is fine"); await p.context().close();
+        for (const [y, bf, want] of [["0", "28", true], ["3", "28", false], ["0", "36", false]]) { p = await open(M); await fill(p, D); await slide(p, "bf", bf); await pick(p, "years", y); await go(p); eq(await p.locator("#r-check").isVisible(), want, `muscle: a heavy beginner is asked about body fat (${y}, ${bf}%)`); await p.context().close(); }
+        // An error about a box that's off the screen offers the way there; one that's in view doesn't
+        p = await open(M); await go(p); await p.click(".err-go"); await p.waitForTimeout(300);
+        eq(await p.evaluate(() => { const r = document.getElementById("height-ft").getBoundingClientRect(); return [r.top > 0 && r.bottom < innerHeight, document.activeElement.id]; }), [true, "height-ft"], "muscle: Show me goes to the empty box");
+        await fill(p, D); await go(p); eq(await p.locator(".err-go").count(), 0, "muscle: no Show me for a question that's in view"); await p.context().close();
+        // "Get my calories" takes the body along, in either unit, and only that once
+        for (const u of ["imperial", "metric"]) { p = await open(M); await pick(p, "units", "imperial"); await fill(p, D); await pick(p, "units", u); await pick(p, "sex", "f"); await slide(p, "bf", "33"); await pick(p, "years", "1"); await go(p); ok(await shown(p), "muscle: a result to carry on from, " + u);
+          await p.click("a.next-card"); await p.waitForURL("**/calorie-calculator-tdee/"); await p.waitForTimeout(900);
+          const got = () => p.evaluate(() => [document.getElementById("weight").value, document.getElementById("bf").value, document.getElementById("bf-out").textContent, document.querySelector('[data-name="sex"]').dataset.value, document.querySelector('[data-name="units"]').dataset.value, document.getElementById("results").hidden]);
+          eq(await got(), [u === "metric" ? "99.8" : "220", "33", "33", "f", u, true], "calories: starts with the same body, " + u);
+          await p.goto(BASE + "/calorie-calculator-tdee/"); await p.waitForTimeout(700); eq((await got())[0], "", "calories: opened by itself, it starts empty"); await p.context().close(); } }
       for (const pg of ["muscle-gain-potential-calculator"]) { const p = await open(pg), vis = () => p.evaluate(() => [...document.querySelectorAll('[id^="height-"]')].filter((e) => e.offsetParent).map((e) => e.id).join());
         await pick(p, "units", "imperial"); eq(await vis(), "height-ft,height-in", pg + ": feet and inches"); await pick(p, "units", "metric"); eq(await vis(), "height-cm", pg + ": only cm"); await p.context().close(); }
     },
@@ -192,18 +226,19 @@ const PAGES = {
       const state = () => p.evaluate(() => { const q = (i) => document.getElementById(i), vis = (i) => !q(i).hidden; return { b: [...document.querySelectorAll("#g-pace button")].map((b) => [b.textContent, b.disabled, b.getAttribute("aria-pressed") === "true"]), note: vis("g-low") ? q("g-low").textContent : "", tip: vis("g-tip") ? q("g-tip").textContent : "", rate: q("g-rate").textContent }; });
       for (const [sex, w, bf, steps, hours] of [["f", 155, 33, 4000, "0.5"], ["m", 185, 22, 8000, "3"], ["m", 200, 9, 14000, "7.5"], ["f", 98, 40, 1000, "0.5"], ["m", 320, 45, 1000, "0.5"], ["m", 180, 20, 7000, "5.5"], ["f", 110, 33, 3000, "0.5"]]) {
         await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", hours); await go(p); const bmr = await n("r-bmr"), tdee = await n("r-tdee"), who = [sex, w];
-        for (const goal of ["cut", "bulk", "recomp"]) { await pick(p, "goal", goal); const s0 = await state(), low = s0.b.filter((x) => x[1]).map((x) => x[0]), all = low.length === 3;
-          // What each pace asks for: greyed out exactly when that is below BMR.
+        for (const goal of ["cut", "bulk", "recomp"]) { await pick(p, "goal", goal); const s0 = await state(), low = s0.b.filter((x) => x[1]).map((x) => x[0]);
+          // What each pace asks for: the slowest is always there and stops at BMR; a faster one is greyed out exactly when it asks for less.
           const asks = goal === "cut" ? [0.5, 0.75, 1].map((r) => tdee - w * r / 100 * 500) : (goal === "bulk" ? [1.08, 1.15, 1.3] : [0.92, 1, 1.08]).map((k) => tdee * k);
-          asks.forEach((a, k) => { if (Math.abs(a - bmr) > 2 && s0.b[k][1] !== a < bmr) bad.push(["grey", ...who, goal, k, a, bmr]); });
-          if (!!low.length !== !!s0.note || low.some((l) => !all && !s0.note.includes(l)) || (s0.note && !/an option for you: .*below your BMR/.test(s0.note))) bad.push(["note", ...who, goal, s0.note]);
-          if (s0.b.filter((x) => x[2]).length !== (all ? 0 : 1) || s0.b.some((x) => x[1] && x[2])) bad.push(["picked", ...who, goal, s0.b]);
+          const stops = asks[0] < bmr - 2;
+          asks.forEach((a, k) => { if (k ? Math.abs(a - bmr) > 2 && s0.b[k][1] !== a < bmr : s0.b[0][1]) bad.push(["grey", ...who, goal, k, a, bmr]); });
+          if (!!low.length !== !!s0.note || low.some((l) => !s0.note.includes(l)) || (s0.note && !(stops ? /^Slow stops at your BMR \([\d,]+ cal\)\. Moderate and Fast would/ : /options? for you: .*below your BMR/).test(s0.note))) bad.push(["note", ...who, goal, s0.note]);
+          if (s0.b.filter((x) => x[2]).length !== 1 || s0.b.some((x) => x[1] && x[2])) bad.push(["picked", ...who, goal, s0.b]);
           greys += low.length;
-          for (let i = 0; i < 3; i++) { if (s0.b[i][1]) { const was = JSON.stringify(await state()); await p.evaluate((k) => document.querySelectorAll("#g-pace button")[k].click(), i); if (JSON.stringify(await state()) !== was) bad.push(["a grey pace did something", ...who, goal, i]); if (!all) continue; }
+          for (let i = 0; i < 3; i++) { if (s0.b[i][1]) { const was = JSON.stringify(await state()); await p.evaluate((k) => document.querySelectorAll("#g-pace button")[k].click(), i); if (JSON.stringify(await state()) !== was) bad.push(["a grey pace did something", ...who, goal, i]); continue; }
             else await p.click(`#g-pace button >> nth=${i}`);
             const cal = await n("g-cal"), diff = await t("g-diff"), sub = await t("g-sub"), st = await state(); seen++;
-            if (cal < bmr || (all && (cal !== bmr || !(cal < 1200 ? /Try moving more first/ : /Want to lose faster\? Move more/).test(st.tip) || st.rate !== "At your BMR"))) bad.push(["target", ...who, goal, i, cal, bmr, st.tip, st.rate]);
-            if (all) floors++; else if (!st.b[i][2]) bad.push(["not picked", ...who, goal, i]);
+            if (cal < bmr || (stops && i === 0 && (cal !== bmr || !(cal < 1200 ? /Try moving more first/ : /Want to lose faster\? Move more/).test(st.tip) || st.rate !== "Slow"))) bad.push(["target", ...who, goal, i, cal, bmr, st.tip, st.rate]);
+            if (stops && i === 0) floors++; if (!st.b[i][2]) bad.push(["not picked", ...who, goal, i]);
             if (goal === "cut") { const rate = parseFloat(sub.match(/-([\d.]+) lb/)[1]); if (Math.abs(rate - (tdee - cal) * 7 / 3500) > 0.06) bad.push(["rate", rate, tdee, cal]); }
             if (diff !== "At maintenance" && Math.abs(tdee - cal) !== parseInt(diff.replace(/[^\d]/g, ""), 10)) bad.push(["sum", tdee, cal, diff]);
             ok(await shown(p), "TDEE: choosing a goal or pace keeps the result"); } }
@@ -213,7 +248,7 @@ const PAGES = {
       const sel = async () => (await state()).b.filter((x) => x[2]).map((x) => x[0])[0] || "none";
       await pick(p, "sex", "m"); await p.fill("#weight", "180"); await slide(p, "bf", 28); await slide(p, "steps", 1000); await pick(p, "hours", "7.5"); await go(p); await pick(p, "goal", "cut"); await p.click("#g-pace button >> nth=2"); const got = [await sel()];
       for (const h of ["5.5", "3", "0.5", "7.5"]) { await pick(p, "hours", h); await go(p); got.push(await sel()); }
-      eq(got, ["Fast", "Moderate", "Slow", "none", "Fast"], "TDEE: a pace that stops fitting steps down, and comes back");
+      eq(got, ["Fast", "Moderate", "Slow", "Slow", "Fast"], "TDEE: a pace that stops fitting steps down, and comes back");
       ok(!/(at your BMR to|right at it|pace slider)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");
       await p.context().close();
     },

@@ -24,7 +24,7 @@ const CASES = [
   { path: "/protein-calculator-1/", fill: { weight: "180" }, change: ["weight", "200"], head: "#r-opt" },
   { path: "/1-rep-max-calculator/", fill: { weight: "225" }, seg: { lift: "bench", reps: "5" }, change: ["weight", "200"], head: "#r-1rm" },
   { path: "/vo2-max-calculator/", seg: { method: "resting" }, fill: { age: "30", rhr: "17" }, change: ["age", "40"], head: "#r-vo2" },
-  { path: "/muscle-gain-potential-calculator/", fill: { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "8.75" }, change: ["weight", "200"], head: "#r-pct" },
+  { path: "/muscle-gain-potential-calculator/", seg: { years: "0" }, fill: { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "8.75" }, change: ["weight", "200"], head: "#r-pct" },
   { path: "/how-long-should-i-diet-calculator/", fill: { weight: "180", goal: "12" }, change: ["weight", "200"], head: "#r-weeks" },
 ];
 

@@ -539,7 +539,7 @@
     protein: ":scope > #r-basis",               // the protein targets and the line under them
     vo2_max: ":scope > #r-method",              // VO2 max, rating meter and stats (before the norms table)
     one_rep_max: ":scope > #lvl",               // the 1RM and the strength level (before the percentage table)
-    muscle_gain: ":scope > #gauge",             // the potential number and gauge (before the tables and timeline)
+    muscle_gain: ":scope > #r-extra",           // the potential number and gauge (before the tables and timeline)
     creatine: ":scope > .stats",                // the daily dose and its stats (before the loading tip)
     diet_length: ":scope > .stats",             // weeks and stats (before the chart)
     rank: ":scope > .rk-actions"                // under the page's own Save button, which presses this card's
@@ -1120,6 +1120,9 @@
     one_rep_max: "bw", vo2_max: "weight" };
   var bw = { touched: false, filled: null, seq: 0, setting: false }, weightOn = null;
   function bwField() { var id = calculator && BODY_WEIGHT[calculator]; return id ? document.getElementById(id) : null; }
+  // calc.js asks this before it keeps answers in the tab (Back) or carries them to the next page: the untouched weigh-in
+  // is never one of them, so the browser keeps no copy of it (the page fills it again for the same member).
+  window.BMWeighinHeld = function (el) { var f = bwField(); return !!f && el === f && !!bw.filled && !bw.touched && el.value === bw.filled.value; };
   function fillWeight(uid) {
     var seq = ++bw.seq;
     if (!BETA || !bwField() || bw.touched) return;

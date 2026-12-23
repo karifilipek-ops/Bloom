@@ -413,7 +413,7 @@ const dbRules = { weight_log: (row, op) => {
       const r = await p.evaluate(() => ({ hl: window.__hl, y: scrollY, left: document.querySelectorAll(".pf-hl").length })); await m.ctx.close(); return r;
     };
     const protein = async (p) => { await p.fill("#weight", "187"); await p.click("#form button[type=submit]"); };
-    const muscle = async (p) => { await p.fill("#height-ft", "5"); await p.fill("#height-in", "10"); await p.fill("#weight", "180"); await p.fill("#wrist", "7"); await p.fill("#ankle", "9"); await p.click("#form button[type=submit]"); };
+    const muscle = async (p) => { await p.fill("#height-ft", "5"); await p.fill("#height-in", "10"); await p.fill("#weight", "180"); await p.fill("#wrist", "7"); await p.fill("#ankle", "9"); await p.click('#years button[data-value="0"]'); await p.click("#form button[type=submit]"); };   // main asks how long you've trained, no default
     const seen = (h) => h && h.top >= 0 && h.bottom <= h.vis;
     let r = await viewSaved({ width: 390, height: 844 }, "/protein-calculator-1/", protein);
     let h = r.hl[0];

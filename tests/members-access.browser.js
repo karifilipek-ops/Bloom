@@ -8,7 +8,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let pass = 0, fail 
 const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
 const CALCS = [["/calorie-calculator-tdee/", { weight: "180" }], ["/protein-calculator-1/", { weight: "180" }], ["/1-rep-max-calculator/", { weight: "225" }, { lift: "bench", reps: "1" }],
   ["/vo2-max-calculator/", { age: "30", rhr: "17" }, { method: "resting" }],
-  ["/muscle-gain-potential-calculator/", { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "8.75" }], ["/how-long-should-i-diet-calculator/", { weight: "180", goal: "12" }]];
+  ["/muscle-gain-potential-calculator/", { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "8.75" }, { years: "0" }]   /* main asks how long you've trained, no default */, ["/how-long-should-i-diet-calculator/", { weight: "180", goal: "12" }]];
 (async () => {
   const b = await chromium.launch();
   console.log("1. Signed out: calculators free, the Weight example only");
