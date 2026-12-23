@@ -276,5 +276,116 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Now says men who started around 190 ng/dL gained about 22 to 30 ng/dL more than men on placebo, and that the group averages stayed in the low range. The same mix-up between a gain and an end gap was fixed for the 6-month trial's training groups.",
+   "evidence_pmids": [
+    "34262417",
+    "36013514"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "One rule everywhere: a trial known only second-hand counts if a paper we opened gives its result against the comparison group, marked '(from a review)'. That adds Hamzah 2003 and Ooi 2015 to Muscle Strength and keeps Lim 2017 in Testosterone. It also adds the cyclist trial to Testosterone and Cortisol, and Hamzah and the women's trial to Muscle Mass. The Hamzah and Ooi comparisons are stated in papers we opened, so we didn't take the suggestion to drop Lim.",
+   "evidence_pmids": [
+    "36013514",
+    "31367282",
+    "23705671"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The main text now says low means under about 300 ng/dL (the cut-off in the 2022 review), and gives the flat results for 109 mostly healthy men and for three small trials in people who train. 'Why C' says the 37% figure is one maker-funded saliva test in stressed adults.",
+   "evidence_pmids": [
+    "36013514",
+    "23243445",
+    "23705671"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The myth now says 11 had the recommended amount, 9 had more and 4 had less.",
+   "evidence_pmids": [
+    "36013514"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Chan thesis is now 'none' and Leitao 2021 'split'. 'Why D' uses the suggested wording. Still D.",
+   "evidence_pmids": [
+    "33541567",
+    "23243445"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Possible DNA damage is now named in the one-liner, and the text says the stomach and upper gut of rats. A DNA Damage row can't be added until the claim is approved in claims.json, so it stays in proposed_claims.",
+   "evidence_pmids": [
+    "34987621"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "The 12-month rat finding is now in the Liver Injury groups, with the quote from the European opinion. NIH LiverTox still couldn't be opened, so it isn't cited and stays in 'unsure' as a check before launch.",
+   "evidence_pmids": [
+    "34987621",
+    "39527684"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Went further than the suggested fix. Talbott 2013 gives the cyclist result against placebo, so under the new rule it is counted: Cortisol is 4 of 6 with no effect. Still No effect, D.",
+   "evidence_pmids": [
+    "23705671"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now 'mostly healthy men' in every row that uses this trial.",
+   "evidence_pmids": [
+    "23243445"
+   ]
+  },
+  {
+   "id": "Erectile Function",
+   "action": "disputed",
+   "what": "Stays D. The rubric calls 0 to 3 trials with no clear answer too little research, and that is checked before mixed. The count is 1 benefit, 1 split, 1 none, and the pooled result isn't clear (0.91 points, 95% CI -1.50 to 3.33). The reviewer's own note agrees.",
+   "evidence_pmids": [
+    "23243445",
+    "33541567",
+    "26365449"
+   ]
+  },
+  {
+   "id": "Muscle Strength",
+   "action": "fixed",
+   "what": "Moved from D to C, agreeing with the blind grade. Ten trials: 2 benefit (Hamzah, Ooi, both from a review), 2 split (Chinnappan, Md Yusof), 6 none (Leitao, Ismail, Chen 2019, Chan thesis, Antonio, Razali). That is 60%, under two thirds, with no pooled result. Leitao went from split to none because its gain was within the group only. Md Yusof went from none to split because the Chan thesis reports better grip than placebo in what looks like the same trial. Close call: counting a second rugby paper on what look like the same 16 players would make it 7 of 11.",
+   "evidence_pmids": [
+    "34262417",
+    "33445146",
+    "23243445",
+    "31367282",
+    "23705671"
+   ]
+  },
+  {
+   "id": "Muscle Mass",
+   "action": "fixed",
+   "what": "Moved from D to C under the same rule. Five trials: 2 benefit (Hamzah and the women's trial, both from a review) and 3 none, which is 60%. This matches the reviewer's working note of a possible C.",
+   "evidence_pmids": [
+    "23705671"
+   ]
+  }
+ ]
 }

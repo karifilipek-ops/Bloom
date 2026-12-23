@@ -1,12 +1,12 @@
 {
  "slug": "ashwagandha",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Worth trying for stress, or sleep that stress is wrecking. Not for muscle or fat loss. Avoid it if pregnant or if you have liver or thyroid problems.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Stress",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "moderate; consistency moderate; some_concerns",
    "my_studies": "about 20",
@@ -14,7 +14,7 @@
   },
   {
    "claim": "Anxiety",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "moderate; consistency moderate; some_concerns",
    "my_studies": "about 15",
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Cortisol",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "moderate fall on a blood test; consistency moderate; some_concerns",
    "my_studies": "about 12",
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "moderate; consistency moderate; some_concerns",
    "my_studies": "about 13",
@@ -38,7 +38,7 @@
   },
   {
    "claim": "Falling Asleep",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small (about 5 to 7 minutes, just over the 5 minute floor); consistency high; some_concerns",
    "my_studies": "4",
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small (about 57 ng/dL, just over the 50 floor); consistency moderate; some_concerns",
    "my_studies": "about 11, about 7 beat placebo",
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small to moderate; consistency low (pooled result not robust); some_concerns",
    "my_studies": "about 7",
@@ -62,7 +62,7 @@
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, mostly tape-measure girths; DEXA trial null; serious_concerns",
    "my_studies": "about 4",
@@ -70,7 +70,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed (VO2max and exhaustion tests up, time trial not); consistency low; some_concerns",
    "my_studies": "about 11",
@@ -78,7 +78,7 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "about 7",
@@ -86,7 +86,7 @@
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "about 6",
@@ -94,7 +94,7 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small; consistency moderate; some_concerns",
    "my_studies": "about 9",
@@ -102,7 +102,7 @@
   },
   {
    "claim": "Memory",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small to moderate; consistency moderate; some_concerns",
    "my_studies": "about 8",
@@ -110,7 +110,7 @@
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small to moderate; consistency low; serious_concerns (very low GRADE)",
    "my_studies": "about 6",
@@ -118,7 +118,7 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed; consistency low; some_concerns",
    "my_studies": "about 8",
@@ -126,7 +126,7 @@
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate; consistency moderate; serious_concerns",
    "my_studies": "3",
@@ -134,7 +134,7 @@
   },
   {
    "claim": "Libido",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate; consistency moderate; serious_concerns (all wins Indian, the outside trial null)",
    "my_studies": "about 6",
@@ -142,7 +142,7 @@
   },
   {
    "claim": "Erectile Function",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research, conflicting",
    "my_studies": "3",
@@ -150,15 +150,15 @@
   },
   {
    "claim": "Menopause Symptoms",
-   "ours": null,
+   "ours": "B",
    "mine": "C",
    "my_effect": "large, looks too good; consistency high; serious_concerns",
    "my_studies": "4",
-   "why_if_different": ""
+   "why_if_different": "Same 4 trials, different trust in them. All 4 are small and Indian, no review pools or GRADE-rates them, and the largest gap (-8.1 vs -1.2 on the MRS) is implausibly big for a trial of 66. I rate that serious_concerns, which gives C. This is a judgment call: with some_concerns it is B."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial (about 3 mg/dL)",
    "my_studies": "about 11",
@@ -166,7 +166,7 @@
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "rare but real case reports, some severe",
    "my_studies": "case reports",
@@ -174,14 +174,336 @@
   },
   {
    "claim": "Thyroid Function",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "T4 rises a little; case reports of overactive thyroid",
    "my_studies": "about 5 plus case reports",
    "why_if_different": ""
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "row: Testosterone (studies, grade_reason, counted_trials, effect_number)",
+   "problem": "The count misses a null trial the file already cites on three other rows. Khanna 2026 measured total testosterone: +80.87 ng/dL vs placebo, 95% CI -50.24 to 211.98, p=0.223; free p=0.099. Neither is a clear difference. So it is 6 of 11, with 4 null and 1 split, not '6 of 10' with 'three' null. Also, the SMD 0.33 (7 trials) sits on a row marked 'Men' but that pool includes Gopal 2021, a trial in women.",
+   "fix": "Add Khanna 2026 as 'none', change to 11 trials, 6 of 11 and four null. Read Khanna in full, not as abstract. Delete the SMD 0.33 or say it includes a women's trial. Grade stays B, but only just.",
+   "evidence_pmids": [
+    "41766918",
+    "42199854",
+    "34553463"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "row: Endurance (counted_trials, grade_reason, groups)",
+   "problem": "Sandhu 2010 is counted as a benefit, but VO2max rose only within the ashwagandha group. The comparison between groups was p=0.128, and the paper says no significant difference on it. That is the within-group mistake the rubric forbids. The trial is also single-blind with 10 people per group and VO2max values around 14.",
+   "fix": "Mark Sandhu 'none'. Say 7 of 12, and 'All 7 positive trials were run in India'. Grade stays C.",
+   "evidence_pmids": [
+    "21170205"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "rows: Cognition (counted_trials, grade_reason) and Memory (counter_evidence)",
+   "problem": "Leonard 2024 is counted as a benefit. Its full text shows no significant group-by-time interaction on any cognitive test; only one reaction time differed, after a single dose on day 0. Gopukumar 2021 is missing, though CANTAB cognition vs placebo was its main outcome and it beat placebo. Memory's 'None found that shows no effect on memory overall' is also wrong, since Leonard is one.",
+   "fix": "Mark Leonard 'split' and add Gopukumar 'benefit': 6 of 11, with 4 split and 1 null. Put Leonard in Memory's counter-evidence. Both grades stay B.",
+   "evidence_pmids": [
+    "38931168",
+    "34858513"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "row: Menopause Symptoms (quality, grade)",
+   "problem": "B is too generous. All 4 trials are small and Indian, read only as abstracts, with no pooled result and no GRADE rating. The headline gap (-8.1 vs -1.2) is very large for 66 women, and every trial wins on almost everything. 'Early results look good' next to a B reads as settled.",
+   "fix": "Set quality to serious_concerns, which gives C, and say why. If you keep some_concerns, first open the 2 papers free on PMC (Vani, Pingali) and record blinding, dropouts and funding.",
+   "evidence_pmids": [
+    "42742071",
+    "34553463",
+    "41561822",
+    "40347163"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "high",
+   "where": "one-line conclusion and row: Liver Injury",
+   "problem": "A skimmer is told to avoid it only 'if you're pregnant or have liver or thyroid problems'. That implies a healthy liver is safe. The review the page cites says the injury is unpredictable, and only 3 of the 25 people are described as having cirrhosis; the transplant patient was 41. The stop signs (yellow skin or eyes, itching) appear only inside row 21 of 22. Dark urine, a common sign in that review, is missing.",
+   "fix": "Add to the one-liner: 'Rarely, it causes serious liver damage, even in healthy people.' Put the stop signs in Dose and safety too: stop at once and see a doctor for yellow skin or eyes, dark urine or bad itching.",
+   "evidence_pmids": [
+    "42367407"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "high",
+   "where": "safety: side_effects; row: Cortisol counter_evidence",
+   "problem": "'There's one report of ... the body making too little cortisol' is wrong. There are at least two. Patel 2024 describes a 37-year-old woman with cortisol of 48 nmol/L and a sodium of 121, a medical emergency.",
+   "fix": "Say 'at least two reports' and cite both. Add the warning signs: vomiting, headache or unexplained weight gain.",
+   "evidence_pmids": [
+    "38941978",
+    "41553875"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "rows: Anxiety and Sleep Quality (counted_trials)",
+   "problem": "Two placebo trials are missing. Majeed 2024 (70 people, 90 days) beat placebo on both anxiety and sleep scales; it uses piperine, but so does Majeed 2023, which is counted. Andrade 2000 (39 people with anxiety disorders) had 88% vs 50% responders. Both are in Marchi 2025, which the file says was read in full.",
+   "fix": "Anxiety becomes 14 of 19 (or 13 of 19 with Andrade as split, since its averages were only trends). Sleep becomes 14 of 16. Grades don't change.",
+   "evidence_pmids": [
+    "37878284",
+    "21407960",
+    "41140145"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "rows: Stress and Anxiety (plain_english, grade_reason)",
+   "problem": "Marchi 2025 found statistical evidence of publication bias for anxiety (Egger p<0.001). Almost every trial in its plot favours ashwagandha. The page says trials are small and industry-tied but never says negative trials may be missing.",
+   "fix": "Add one sentence to Anxiety: 'Trials that found nothing may have gone unpublished.' Adjusting for it barely moved the estimate, so B holds.",
+   "evidence_pmids": [
+    "41140145"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "all nine B rows (quality)",
+   "problem": "Quality check. some_concerns, so B: Stress, Anxiety, Sleep Quality (all rated low certainty in Marchi 2025), Cortisol, Falling Asleep (moderate in Cheah 2021), Testosterone (low to moderate in the 2026 review), Cognition (low to moderate) and Memory (moderate). serious_concerns, so C: Menopause Symptoms only. Shakiest of the eight: Testosterone, then Falling Asleep. None is close to an A.",
+   "fix": "Change Menopause Symptoms. Leave the other eight, with the count fixes above.",
+   "evidence_pmids": [
+    "41140145",
+    "34559859",
+    "42199854"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "row: Testosterone (who was studied)",
+   "problem": "57 ng/dL is the right number and unit, but it comes from an abstract with no range, 7 above our floor. Most wins came from men with low sperm counts, low desire, poor sexual satisfaction, high stress or extra weight, plus one trial of new lifters. The groups list leaves out the fertility, low-desire and stressed men. The older-men trial measured saliva, not blood.",
+   "fix": "Add a group line: 'Men with fertility or sex-drive problems: most of the wins are here.' Say in the text that healthy, trained men have little proof.",
+   "evidence_pmids": [
+    "41740946",
+    "30854916",
+    "35873404",
+    "40582043"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "row: Falling Asleep",
+   "problem": "All 4 trials are Indian, one team ran 2, and 3 used KSM-66. In Langade 2019 the raw gap is 4.9 minutes, and 4.6 counting from the start, just under our 5-minute floor. Movva's 7.4 minutes has implausibly tight spreads. 'About 5 to 7 minutes' is fair, but the grade rests on Movva.",
+   "fix": "Keep B. Add 'one team ran two of the four' to grade_reason. Fix counter-source 42739755, typed 'RCT' but a narrative review.",
+   "evidence_pmids": [
+    "31728244",
+    "42029558",
+    "34559859",
+    "42739755"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "row: Fatigue (counted_trials, plain_english)",
+   "problem": "Kale 2026 (120 people) measured mental fatigue against placebo and isn't counted, though it is counted under Cognition. Its abstract reports the fatigue gain only 'from baseline'. Also, 'It's a coin flip' oversells a row where 2 of 8 clearly won.",
+   "fix": "Read Kale in full and add it: 'none' if the gain is only within the group. Swap 'coin flip' for 'Probably not'.",
+   "evidence_pmids": [
+    "39498904"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "medium",
+   "where": "safety: interactions (alcohol)",
+   "problem": "No source in the file mentions alcohol; the Brendler quote covers sedatives only. The sourced alcohol worry is the liver: the cited liver review names alcohol as a possible added risk, and one of its cases was in a man with alcohol use disorder.",
+   "fix": "Take alcohol out of the drowsiness line. Write: 'Alcohol: go easy. Both can be hard on the liver.' Cite the review and the case.",
+   "evidence_pmids": [
+    "42367407",
+    "38562158"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "medium",
+   "where": "safety: immune medicines",
+   "problem": "The page says it 'may work against' immune-calming medicine but gives no hint of how bad that can be. A kidney transplant patient on stable medicine rejected the kidney after 14 days of ashwagandha and lost it.",
+   "fix": "Add 'Don't take it if you've had an organ transplant' and cite the case.",
+   "evidence_pmids": [
+    "33305135"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "medium",
+   "where": "thyroid wording: one-liner vs row vs safety",
+   "problem": "The one-liner says skip it with any thyroid problem. The Thyroid row and safety text say skip only if overactive, and ask a doctor if on medicine. 'For most healthy people that's nothing to worry about' also softens a Caution row that lists three overactive-thyroid cases.",
+   "fix": "Use one rule everywhere: skip if overactive, ask your doctor first for any other thyroid condition. Replace the soft line with 'Most healthy people see no change, but a few have developed an overactive thyroid.' Add the sign the cases show: a racing heart.",
+   "evidence_pmids": [
+    "41420287"
+   ]
+  },
+  {
+   "id": "F16",
+   "severity": "medium",
+   "where": "22 rows: which to cut",
+   "problem": "Two don't earn a place. Erectile Function is 3 trials and a D that Libido could hold in one line. Blood Glucose is a trivial change few people buy this for. The two safety rows sit last, at 21 and 22.",
+   "fix": "Fold Erectile Function into Libido, move Blood Glucose to the diabetes medicine line, and move Liver Injury and Thyroid Function up if the page order allows.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F17",
+   "severity": "low",
+   "where": "safety: talk_to_clinician_first (pregnancy)",
+   "problem": "'Nobody has shown it's safe' is right, but a 2026 open-label study gave it to 70 pregnant women without reported harm. It had no strength to rule out risk.",
+   "fix": "Keep the advice to avoid it. Note the study in the data file so the line survives a challenge.",
+   "evidence_pmids": [
+    "41767760"
+   ]
+  },
+  {
+   "id": "F18",
+   "severity": "low",
+   "where": "row: Menopause Symptoms (dose)",
+   "problem": "The dose says 300 to 600 mg, but Pingali 2025 used 250 and 500 mg.",
+   "fix": "Write '250 to 600 mg'.",
+   "evidence_pmids": [
+    "40347163"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Stress",
+   "our_grade": "B",
+   "their_grade": "C",
+   "their_view": "Mixed: one pooled review cut cortisol but not perceived stress; other trials improved stress.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Anxiety",
+   "our_grade": "B",
+   "their_grade": "C",
+   "their_view": "Improvement, with low or very low certainty and large differences between trials. A separate Examine page shows A, so their own pages conflict.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Cortisol",
+   "our_grade": "B",
+   "their_grade": "A",
+   "their_view": "Their best-supported effect. We give B because 4 of 15 trials found no change.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Sleep Quality",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Helps various sleep measures, from few studies. A related outcome, sleep disturbance, shows D.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Falling Asleep",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "About 7.5 minutes faster in a pool of 2 insomnia trials.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Testosterone",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Preliminary; calls the evidence not strong. Larger effect in infertile or low-testosterone men.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "C",
+   "their_grade": "A",
+   "their_view": "Moderate improvement on their strength page. We give C because trials disagree and some results are not believable.",
+   "agree": "no"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "C",
+   "their_grade": "D",
+   "their_view": "No effect. Ours is C, mixed.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Moderate improvement in aerobic exercise measures. We give C because real performance did not improve.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Mixed; more likely to help stressed or impaired people.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Memory",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Small gains in one trial of people with memory complaints; little in healthy young adults.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Inconsistent across trials.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sperm Quality",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Better semen measures in infertile men; unclear in fertile men.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Menopause Symptoms",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Says evidence on hormone health in women is limited; cites one perimenopause trial.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "C",
+   "their_view": "Small improvement. We call it trivial.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Rare liver toxicity from case reports, usually within 2 to 12 weeks.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Thyroid Function",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "At least three cases of overactive thyroid; trial results mixed.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 6,
+  "clarity": 8,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }
