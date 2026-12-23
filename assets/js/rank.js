@@ -356,18 +356,20 @@
     if (d) { e.preventDefault(); stepHeight(d); }
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); keepHeight(); }
   });
-  entry.querySelectorAll(".rk-hb").forEach(function (b) { holdable(b, function () { stepHeight(+b.dataset.dir); }); });
+  entry.querySelectorAll(".rk-hb").forEach(function (b) { holdable(b, function () { stepHeight(+b.dataset.dir); }, function () { var was = A.height; return function () { A.height = was; drawHeight(); }; }); });
   // A tap is one step, holding keeps going. A finger's first step waits for the tap or the hold: a scroll that starts on
-  // the button is neither, and must not set a height nobody chose. (`held`: the click after this press is already counted.)
-  function holdable(b, tick) {
-    var timer = 0, held = false;
+  // the button is neither, and must not set a height nobody chose. A busy phone can report the scroll after the hold has begun: then it is put back.
+  // (`held`: the click after this press is already counted. `keep` remembers the value and returns what restores it.)
+  function holdable(b, tick, keep) {
+    var timer = 0, held = false, undo = null, since = 0;
     function stop() { clearTimeout(timer); clearInterval(timer); timer = 0; }
     b.addEventListener("pointerdown", function (e) {
       if (e.button) return;
-      stop(); held = e.pointerType !== "touch"; if (held) tick();
+      stop(); undo = keep(); since = e.timeStamp; held = e.pointerType !== "touch"; if (held) tick();
       timer = setTimeout(function () { held = true; tick(); timer = setInterval(tick, 90); }, 420);
     });
     ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
+    b.addEventListener("pointercancel", function (e) { if (held && undo && e.timeStamp - since < 1000) undo(); held = false; undo = null; });
     b.addEventListener("click", function (e) { if (held && e.detail) { held = false; return; } tick(); });      // no detail: a key or assistive tech, which had no press to count
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
