@@ -12,3 +12,4 @@
 - Creatine Blood Glucose is C/mixed although its pooled result shows no change (SMD 0.05). Recount its 5 trials against the "must beat the comparison group" rule and regrade.
 - Fish oil Inflammation: two reviews added from abstracts (Xie 2024, Kavyani 2022). Xie covers trials of over 100 people per comparison, mostly prescription omega-3; confirm in the full text.
 - Tart cherry: the low and high ends of the juice carbs and calories (25 to 37 g, 100 to 160) come from store labels and USDA figures seen only in search results. Open a label or the USDA entry and confirm.
+- Greens powder: search results mention US Salmonella outbreaks tied to greens and moringa powders (2025 and 2026). The CDC and FDA pages would not open here, so nothing about them is on the page. Open them and decide whether the page needs a line.
