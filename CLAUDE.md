@@ -42,7 +42,8 @@ Tony (Dec 2026): "these mistakes seem obvious to anyone who would look at it and
 1. Start the `fresh-eyes` agent (`.claude/agents/fresh-eyes.md`) with **only the address and one line on what the page is for**. Never tell it what changed or what to look for, and never send a fork, which knows everything you know. If that agent type isn't offered, start a general agent and tell it to read that file and follow it.
 2. Run it on the local version before asking Tony to launch. Fix what's real, and tell him what you left and why.
 3. Run a **new** one on the live address straight after a launch, once the live files match the branch: for the first half minute the new page can load with the old script. Report what it found, even when that's nothing.
-4. When it or Tony finds something no test covers, add a test, and if it's a kind of mistake that could happen again, add it to that file.
+4. Before a launch, also read all the words side by side yourself: one thing said one way everywhere on the page, and nothing that starts at a value the visitor didn't choose. For the rank tool, `node tools/rank/words.js` prints them all.
+5. When it or Tony finds something no test covers, add a test, and if it's a kind of mistake that could happen again, add it to that file.
 
 ## Skills (all three verified working in a cloud session, 2026-12-11)
 Load them with the Skill tool; Tony can also type them as slash commands. A skill counts as used only when it has actually loaded and run, not because its name appears in a prompt.

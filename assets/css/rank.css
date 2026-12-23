@@ -138,6 +138,9 @@ body.rank .rk-chart svg { display: block; overflow: visible; }
 body.rank .rk-chart text { font-family: var(--f-type); }
 body.rank .rk-tick { font-size: 17.5px; fill: #d9d5ee; }
 body.rank .rk-youl { font-size: 20px; letter-spacing: .02em; fill: var(--rk-you); }
+/* The What If starts on YOU and comes out of it. It waits a moment before fading, so sliding past YOU never blinks. */
+@media (prefers-reduced-motion: no-preference) { body.rank .rk-ghost { transition: opacity .18s ease-out; } }
+body.rank .rk-ghost.is-home { opacity: 0; transition-delay: .12s; }
 body.rank .rk-whatl { font-size: 17.5px; fill: var(--rk-what); paint-order: stroke; stroke: #1f1d34; stroke-width: 3px; }
 html body.clean.rank main .rk-cap { margin: 9px 12px 0 25px; color: var(--rk-cyan); font-family: var(--f-type); font-size: 20px; line-height: 20px; letter-spacing: .027em; text-align: left; text-transform: uppercase; white-space: nowrap; }
 body.rank .rk-cap span { display: inline-block; }
@@ -178,7 +181,6 @@ html body.clean.rank main #rk-range:focus-visible::-webkit-slider-thumb { outlin
 html body.clean.rank main #rk-range:focus-visible::-moz-range-thumb { outline: 3px solid #7866d9; outline-offset: 2px; }
 html body.clean.rank main .rk-if .rk-then { color: var(--ink-soft); font-size: 20.5px; line-height: 24px; height: 24px; white-space: nowrap; }
 body.rank #rk-then { display: inline-block; }
-body.rank #rk-then svg { margin: 0 7px; vertical-align: .02em; }
 html body.clean.rank main .rk-then b { font-weight: 400; color: #51428c; }
 
 @media (max-width: 359px) {

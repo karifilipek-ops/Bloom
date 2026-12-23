@@ -41,7 +41,7 @@
     you.label = clamp(you.x, 17, width - 17);
     you.left = m.bright === "left"; you.right = m.bright === "right";       // which side of YOU is the people you beat; neither when it is nobody
     out.you = you;
-    if (m.what != null) out.what = ghost(out, at(m.what), m.whatText);
+    if (m.what != null) { out.what = ghost(out, at(m.what), m.whatText); out.what.home = m.home; }
     return out;
   }
 
@@ -93,6 +93,7 @@
   function moveGhost(el, w) {
     var all = ghostParts(w);
     Object.keys(all).forEach(function (sel) { var n = el.querySelector(sel); if (n) for (var k in all[sel]) n.setAttribute(k, all[sel][k]); });
+    el.querySelectorAll(".rk-ghost").forEach(function (n) { n.classList.toggle("is-home", !!w.home); });
     var t = el.querySelector(".rk-whatl"); if (t && t.textContent !== w.text) t.textContent = w.text;
   }
 
@@ -111,12 +112,12 @@
       '<path class="rk-line" d="' + p.curve + '" fill="none" stroke="' + C.curve + '" stroke-width="2.4" stroke-linejoin="round"/>';
     p.ticks.forEach(function (t) { s += '<text class="rk-tick" x="' + t.x + '" y="143.4" text-anchor="middle"' + (t.seen < 1 ? ' fill-opacity="' + t.seen.toFixed(3) + '"' : "") + ">" + esc(t.label) + "</text>"; });
     s += '<g class="rk-marks">';
-    var w = p.what, g = w && ghostParts(w);
-    if (w) s += '<g class="rk-ghost"><path class="rk-drop"' + attrs(g[".rk-drop"]) + ' stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/></g>';
+    var w = p.what, g = w && ghostParts(w), gg = '<g class="rk-ghost' + (w && w.home ? " is-home" : "") + '">';      // home: the What If still stands on YOU, so only YOU shows
+    if (w) s += gg + '<path class="rk-drop"' + attrs(g[".rk-drop"]) + ' stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/></g>';
     s += '<path class="rk-stem" d="M' + p.you.x + " 24.7V" + BASE + '" stroke="' + C.you + '" stroke-width="2"/>' +
       '<rect x="' + (p.you.x - 5) + '" y="' + (p.you.y - 5) + '" width="10" height="10" fill="' + C.you + '" stroke="' + C.card + '" stroke-width="2" paint-order="stroke" class="rk-sq"/>' +
       '<text class="rk-youl" x="' + p.you.label + '" y="17.2" text-anchor="middle">YOU</text>';
-    if (w) s += '<g class="rk-ghost"><path class="rk-lead"' + attrs(g[".rk-lead"]) + ' fill="none" stroke="' + C.what + '" stroke-width="1.5" stroke-dasharray="4 2.6"/>' +
+    if (w) s += gg + '<path class="rk-lead"' + attrs(g[".rk-lead"]) + ' fill="none" stroke="' + C.what + '" stroke-width="1.5" stroke-dasharray="4 2.6"/>' +
       '<path class="rk-dia"' + attrs(g[".rk-dia"]) + ' fill="' + C.card + '" stroke="' + C.what + '" stroke-width="1.9"/>' +
       '<text class="rk-whatl"' + attrs(g[".rk-whatl"]) + ">" + esc(w.text) + "</text></g>";
     return s + "</g></svg>";
@@ -172,7 +173,6 @@
     set(".rk-stem", { d: "M" + x + " " + (y + (24.7 - y) * mark) + "V" + BASE, opacity: ease(ms, 200, 440) });
     set(".rk-sq", { x: x - 5, y: y - 5, opacity: ease(ms, 140, 290) });
     set(".rk-youl", { opacity: you, transform: "translate(0 " + (-3 * (1 - you)).toFixed(2) + ")" });
-    set(".rk-ghost", { opacity: ease(ms, LONG - 155, LONG) });
     return { cap: ease(ms, LONG - 200, LONG), unit: ease(ms, 1000, LONG), landed: ms >= LONG - 65 };
   }
   // The column for digit `value`, number `i` of `count`: which two figures show, and where. d is in rows, 0 is the resting place.
