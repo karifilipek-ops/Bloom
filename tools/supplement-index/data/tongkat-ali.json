@@ -200,7 +200,7 @@
      "funding_or_coi": "Sponsored by Biotropics, the company that makes Physta."
     }
    ],
-   "counter_evidence": "The 2022 meta-analysis reads the evidence as positive overall. We weigh it lower because its result for healthy men wasn't clear, its trials disagreed a lot, and three later or unpooled trials in athletes found nothing.",
+   "counter_evidence": "The 2022 meta-analysis reads the evidence as positive overall, and a 2024 review calls it possibly effective in healthy men and in men with low testosterone. We weigh that lower because the pooled result for healthy men wasn't clear, the trials disagreed a lot, and three trials in people who train found nothing.",
    "counter_sources": [
     {
      "pmid": "36013514",
@@ -223,14 +223,14 @@
      "journal": "International Journal of Impotence Research",
      "type": "systematic review",
      "read": "abstract",
-     "finding_quote": "Our findings indicate that most fail to increase total testosterone.",
+     "finding_quote": "Eurycoma longifolia and Withania somnifera possibly effective for healthy men",
      "funding_or_coi": null
     },
     {
      "pmid": "42575271",
      "doi": "10.1016/j.phrs.2026.108377",
      "title": "Analysis of androgen modulation by natural products.",
-     "first_author": "Sharma",
+     "first_author": "Sharma K",
      "year": 2026,
      "journal": "Pharmacological Research",
      "type": "other",
@@ -368,7 +368,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "All three small trials lean positive, but the biggest gain over placebo we can check is about 1.4 points on a 30-point score, in men who mostly had no problem. A review that pooled two trials found no clear effect.",
+   "grade_reason": "All three trials lean positive, but the only gain we can check in points is about 1.4 on a 30-point score, in men who mostly had no problem. A review that pooled two trials found no clear effect.",
    "safety_label": null,
    "effect_number": "Pooled: +0.91 points on a 25-point erection score (95% CI -1.50 to 3.33), not clear. Men with worse starting scores: +2.15 (1.03 to 3.27).",
    "real_life": "In the largest trial, the average score went from 25.4 to 26.8 out of 30. Both count as no erection problem.",
@@ -384,7 +384,7 @@
    ],
    "dose": "200 to 600 mg a day of extract",
    "duration": "8 weeks to 6 months",
-   "plain_english": "There are hints of a small benefit, mainly in men who start with low testosterone or weaker erections. Nobody has run a good trial in men who actually have erectile dysfunction. If a tongkat ali pill works fast like Viagra, be suspicious: some have been found with that kind of drug hidden inside.",
+   "plain_english": "There are hints of a small benefit, mainly in men who start with low testosterone or weaker erections. We found no good trial in men picked because they have erectile dysfunction. If a tongkat ali pill works fast like Viagra, be suspicious: some have been found with that kind of drug hidden inside.",
    "sources": [
     {
      "pmid": "26365449",
@@ -514,7 +514,7 @@
      "journal": "Asian Journal of Andrology",
      "type": "observational",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "Follow-up semen analyses in these patients showed significant improvement in all semen parameters.",
      "funding_or_coi": null
     }
    ]
@@ -604,7 +604,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "While there were no significant between-group differences, within-group improvements were observed in the SF-12 QoL, POMS and MMSQ domains.",
-     "funding_or_coi": null
+     "funding_or_coi": "Lead author worked for Biotropics, the company that makes Physta."
     },
     {
      "pmid": null,
@@ -677,7 +677,7 @@
    ],
    "dose": "100 to 400 mg a day of extract",
    "duration": "1 to 12 weeks",
-   "plain_english": "The \"lowers cortisol by 16%\" line on labels comes from one 4-week trial in stressed adults. Every other trial that checked found no change. If you train and feel fine, don't expect a difference.",
+   "plain_english": "The \"lowers cortisol by 16%\" line on labels comes from one 4-week trial in stressed adults. The other four trials that checked found no difference from placebo. If you train and feel fine, don't expect a difference.",
    "sources": [
     {
      "pmid": "34262417",
@@ -727,7 +727,7 @@
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "with reduced cortisol exposure (-16%) and increased testosterone status (+37%)",
      "funding_or_coi": "Funded by Biotropics, the company that makes Physta."
     }
    ]
@@ -1033,7 +1033,7 @@
    ],
    "dose": "50 to 300 mg a day of extract",
    "duration": "4 to 12 weeks",
-   "plain_english": "If you're healthy, don't expect more energy. One trial in older men with low testosterone looked dramatic, almost too good, and nobody else has repeated it.",
+   "plain_english": "If you're healthy, don't expect more energy. One trial in older men with low testosterone looked dramatic, almost too good, and we found no other trial that repeated it.",
    "sources": [
     {
      "pmid": "23705671",
@@ -1083,7 +1083,7 @@
      "journal": "Food & Nutrition Research",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "The AMS and FSS showed significant reduction (P < 0.001) in total scores at all time-points within- and between-group in both Physta® groups.",
      "funding_or_coi": "First two authors list Biotropics, the company that makes Physta, as their employer."
     }
    ]
@@ -1096,7 +1096,7 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 6,
-   "studies_basis": "Six placebo-controlled trials checked liver blood tests and found no harm, for up to 12 weeks. The caution comes from two published case reports, not from the trials.",
+   "studies_basis": "Six placebo-controlled trials checked liver blood tests and found no harm, for up to 12 weeks. The caution comes from two published case reports, not from the trials. A third report (Peri, described in Kaliounji 2024) involved a mix that also held two herbs already linked to liver injury.",
    "counted_trials": [
     {
      "pmid": "34262417",
@@ -1137,7 +1137,7 @@
    "grade_reason": "Liver blood tests stayed normal in all six trials. But two men have been reported with liver injury after taking it, and one spent 4 days in the hospital. Trials of a few hundred people can't rule out something rare.",
    "safety_label": "Rare liver injury reports",
    "effect_number": "Two published cases. Liver enzyme ALT peaked at 876 U/L in one and 236 U/L in the other (normal is roughly under 40).",
-   "real_life": "One 47-year-old man turned yellow about a week after starting it and spent 4 days in the hospital. He got better after stopping.",
+   "real_life": "One 47-year-old man got sick about a week after starting it, then his skin and eyes turned yellow. He spent 4 days in the hospital and got better after stopping.",
    "groups": [
     {
      "group": "People in trials",
@@ -1149,26 +1149,26 @@
     }
    ],
    "dose": "Any dose; the reports don't show a safe cutoff",
-   "duration": "One case began within about a week",
+   "duration": "Symptoms began after about a week in one case",
    "plain_english": "Liver injury looks rare, but it's real enough to know the signs. Stop and see a doctor if your skin or eyes turn yellow, your urine goes dark, or you feel itchy, sick or worn out. Skip it if you already have liver disease.",
    "sources": [
     {
      "pmid": "38646387",
      "doi": "10.7759/cureus.56639",
      "title": "A Rare Case of Tongkat Ali-Induced Liver Injury: A Case Report.",
-     "first_author": "Kaliounji H",
+     "first_author": "Kaliounji A",
      "year": 2024,
      "journal": "Cureus",
      "type": "other",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "The patient exhibited worsening scleral icterus, elevated liver enzymes, and jaundice shortly after initiating Tongkat Ali supplementation, prompting hospitalization and subsequent clinical improvement upon discontinuation of the supplement.",
      "funding_or_coi": null
     },
     {
      "pmid": null,
      "doi": "10.14309/01.ajg.0001151168.36991.a2",
      "title": "A Suspected Case of Drug Induced Liver Injury Due to Tongkat Ali (Eurycoma longifolia)",
-     "first_author": "Behera",
+     "first_author": "Behera B",
      "year": 2025,
      "journal": "American Journal of Gastroenterology (meeting abstract)",
      "type": "other",
@@ -1198,7 +1198,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "there were no significant changes in both the liver and renal functions tests following the supplementation of ElJ",
-     "funding_or_coi": null
+     "funding_or_coi": "One author worked for Biotropics, the company that makes Physta."
     },
     {
      "pmid": "23243445",
@@ -1237,7 +1237,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "there were no significant changes in both the liver and renal functions tests following the supplementation of ElJ",
-     "funding_or_coi": null
+     "funding_or_coi": "One author worked for Biotropics, the company that makes Physta."
     }
    ]
   },
@@ -1321,7 +1321,7 @@
      "journal": "EFSA Journal",
      "type": "other",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "Lead (mg/kg) < 0.10 < 0.10 < 0.10 AAS (Ph. Eu. 2.4.27) Mercury (mg/kg) < 0.01 < 0.01 < 0.01",
      "funding_or_coi": null
     }
    ]
@@ -1365,7 +1365,7 @@
     "journal": "Maturitas",
     "type": "RCT",
     "read": "abstract",
-    "finding_quote": null,
+    "finding_quote": "22 received a 200 mg supplement of Eurycoma longifolia",
     "funding_or_coi": null
    }
   ]
@@ -1388,22 +1388,10 @@
      "funding_or_coi": "First two authors list Biotropics, the company that makes Physta, as their employer."
     },
     {
-     "pmid": "36013514",
-     "doi": "10.3390/medicina58081047",
-     "title": "Eurycoma longifolia (Jack) Improves Serum Total Testosterone in Men: A Systematic Review and Meta-Analysis of Clinical Trials",
-     "first_author": "Leisegang K",
-     "year": 2022,
-     "journal": "Medicina (Kaunas)",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": null,
-     "funding_or_coi": null
-    },
-    {
      "pmid": null,
      "doi": "10.1071/hc22143",
      "title": "Tongkat Ali/Long Jack",
-     "first_author": "Lee",
+     "first_author": "Lee EL",
      "year": 2022,
      "journal": "Journal of Primary Health Care",
      "type": "other",
@@ -1421,19 +1409,19 @@
      "pmid": "41080360",
      "doi": "10.7759/cureus.92024",
      "title": "Tongkat Ali-Induced Atrial Flutter: A Probable Case.",
-     "first_author": "Ali",
+     "first_author": "Ali M",
      "year": 2025,
      "journal": "Cureus",
      "type": "other",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "he had started taking a new herbal supplement, Tongkat Ali (668 mg capsule daily) (Figure 1), just two days before the onset of his symptoms.",
      "funding_or_coi": null
     },
     {
      "pmid": "42575271",
      "doi": "10.1016/j.phrs.2026.108377",
      "title": "Analysis of androgen modulation by natural products.",
-     "first_author": "Sharma",
+     "first_author": "Sharma K",
      "year": 2026,
      "journal": "Pharmacological Research",
      "type": "other",
@@ -1456,7 +1444,7 @@
      "journal": "Evidence-Based Complementary and Alternative Medicine",
      "type": "other",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "Its powdered root has been processed to produce health supplements, but no detailed toxicology report is available.",
      "funding_or_coi": null
     }
    ]
@@ -1499,7 +1487,7 @@
      "pmid": null,
      "doi": "10.1071/hc22143",
      "title": "Tongkat Ali/Long Jack",
-     "first_author": "Lee",
+     "first_author": "Lee EL",
      "year": 2022,
      "journal": "Journal of Primary Health Care",
      "type": "other",
@@ -1512,7 +1500,7 @@
  ],
  "safety": {
   "upper_limit": "No official safe limit exists. In 2021, the European Food Safety Authority reviewed an extract at up to 200 mg a day and said it couldn't confirm that any dose is safe. The extract damaged chromosomes in lab-grown human cells, and very high doses damaged DNA in rats' stomachs. That isn't proof of harm in people, but nobody has ruled it out.",
-  "side_effects": "Trials mostly report mild stomach upset. Insomnia, restlessness and anxiety are also reported. There's one published case of a racing heart rhythm (atrial flutter) in a 71-year-old man two days after starting it. It settled within a day of stopping.",
+  "side_effects": "Trials mostly report mild stomach upset. Insomnia, restlessness and anxiety are also reported. There's one published case of a racing heart rhythm (atrial flutter) in a 71-year-old man two days after starting it. It settled within a day of stopping, with heart rate treatment.",
   "interactions": "Propranolol, a heart and blood pressure drug: one trial found tongkat ali cut the amount reaching the blood by about 29%. Some products contain hidden erection drugs, which can drop your blood pressure dangerously if you take nitrates for chest pain. Tested athletes: we found no sign the root itself is banned, but check the current list. Contamination is the bigger risk, so only use a batch certified for sport.",
   "talk_to_clinician_first": "Anyone with liver disease, a heart rhythm problem, or a hormone-related cancer or condition, or who takes heart, blood pressure or other regular medicine. Don't take it if you're pregnant or breastfeeding: even the maker's European application left those groups out. If you want it for low testosterone or infertility, get tested first.",
   "sources": [
@@ -1544,19 +1532,19 @@
     "pmid": "41080360",
     "doi": "10.7759/cureus.92024",
     "title": "Tongkat Ali-Induced Atrial Flutter: A Probable Case.",
-    "first_author": "Ali",
+    "first_author": "Ali M",
     "year": 2025,
     "journal": "Cureus",
     "type": "other",
     "read": "full_text",
-    "finding_quote": null,
+    "finding_quote": "he had started taking a new herbal supplement, Tongkat Ali (668 mg capsule daily) (Figure 1), just two days before the onset of his symptoms.",
     "funding_or_coi": null
    },
    {
     "pmid": null,
     "doi": "10.1071/hc22143",
     "title": "Tongkat Ali/Long Jack",
-    "first_author": "Lee",
+    "first_author": "Lee EL",
     "year": 2022,
     "journal": "Journal of Primary Health Care",
     "type": "other",
@@ -1568,7 +1556,7 @@
     "pmid": "21054461",
     "doi": "10.1111/j.1365-2710.2009.01147.x",
     "title": "Modification of propranolol's bioavailability by Eurycoma longifolia water-based extract.",
-    "first_author": "Salman SAB",
+    "first_author": "Salman SA",
     "year": 2010,
     "journal": "Journal of Clinical Pharmacy and Therapeutics",
     "type": "RCT",
@@ -1592,12 +1580,12 @@
     "pmid": "29975460",
     "doi": "10.1002/dta.2449",
     "title": "In vitro metabolism of selected bioactive compounds of Eurycoma longifolia root extract to identify suitable markers in doping control.",
-    "first_author": "Bräuer S",
+    "first_author": "Bräuer P",
     "year": 2019,
     "journal": "Drug Testing and Analysis",
     "type": "other",
     "read": "abstract",
-    "finding_quote": null,
+    "finding_quote": "proposed to be the most suitable targets for detection of 9-methoxycanthin-6-one or Tongkat Ali application in urine and serum.",
     "funding_or_coi": null
    }
   ]
@@ -1646,7 +1634,7 @@
      "journal": "Andrologia",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "showed significant interaction and time effects for testosterone (F_1,30_ = 9.04, p = .005)",
      "funding_or_coi": null
     },
     {
@@ -1719,7 +1707,7 @@
   },
   {
    "claim": "It's a natural root, so it's safe",
-   "reality": "European regulators couldn't confirm a safe dose because of possible DNA damage. Two men have been reported with liver injury. In one lab check, 27% of tongkat ali products were adulterated. Natural doesn't settle any of that.",
+   "reality": "European regulators couldn't confirm a safe dose because of possible DNA damage. Two men have been reported with liver injury. In one lab check, 27% of tongkat ali products weren't the pure root they claimed to be. Natural doesn't settle any of that.",
    "sources": [
     {
      "pmid": "34987621",
@@ -1737,19 +1725,19 @@
      "pmid": "38646387",
      "doi": "10.7759/cureus.56639",
      "title": "A Rare Case of Tongkat Ali-Induced Liver Injury: A Case Report.",
-     "first_author": "Kaliounji H",
+     "first_author": "Kaliounji A",
      "year": 2024,
      "journal": "Cureus",
      "type": "other",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "The patient exhibited worsening scleral icterus, elevated liver enzymes, and jaundice shortly after initiating Tongkat Ali supplementation, prompting hospitalization and subsequent clinical improvement upon discontinuation of the supplement.",
      "funding_or_coi": null
     },
     {
      "pmid": null,
      "doi": "10.14309/01.ajg.0001151168.36991.a2",
      "title": "A Suspected Case of Drug Induced Liver Injury Due to Tongkat Ali (Eurycoma longifolia)",
-     "first_author": "Behera",
+     "first_author": "Behera B",
      "year": 2025,
      "journal": "American Journal of Gastroenterology (meeting abstract)",
      "type": "other",
@@ -1784,8 +1772,8 @@
      "journal": "International Journal of Preventive Medicine",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": null,
-     "funding_or_coi": null
+     "finding_quote": "T:E ratio was not significantly different following 6 weeks supplementation of either ElJ or placebo compared with their respective baseline values.",
+     "funding_or_coi": "One author worked for Biotropics, the company that makes Physta."
     },
     {
      "pmid": "31367282",
@@ -1808,19 +1796,19 @@
      "journal": "Journal of Sports Medicine & Doping Studies",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": null,
-     "funding_or_coi": null
+     "finding_quote": "At the end of the study the T/E-ratio in the herbal group ranged from 0.03 to 2.95 and was not significantly different from values at baseline (p=0.49).",
+     "funding_or_coi": "Lead author worked for Biotropics, the company that makes Physta."
     },
     {
      "pmid": "29975460",
      "doi": "10.1002/dta.2449",
      "title": "In vitro metabolism of selected bioactive compounds of Eurycoma longifolia root extract to identify suitable markers in doping control.",
-     "first_author": "Bräuer S",
+     "first_author": "Bräuer P",
      "year": 2019,
      "journal": "Drug Testing and Analysis",
      "type": "other",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "proposed to be the most suitable targets for detection of 9-methoxycanthin-6-one or Tongkat Ali application in urine and serum.",
      "funding_or_coi": null
     }
    ]
@@ -1850,7 +1838,7 @@
   "Singapore's health regulator reported tadalafil in 'XP Tongkat Ali Supreme' in 2009. That's a web notice with no DOI, so it isn't cited. We found no FDA notice naming tongkat ali in two searches.",
   "The World Anti-Doping Agency list was not opened. Check before launch.",
   "We could not confirm that LJ100 and Physta are the same extract. Trade press says LJ100 was made with Biotropics.",
-  "First authors' initials for some papers without a PubMed record should be checked before publishing."
+  "Peri's liver case with a mixed product was read about in Kaliounji 2024 only, not opened."
  ],
  "search_log": [
   {
