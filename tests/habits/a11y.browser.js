@@ -631,11 +631,12 @@ const VIEWS = [
   }
 
   console.log("8. H9 polish (Tony's review): the aura card's hero and grid, the rows' type and controls, the picker's labels");
-  // Tiny is 48 x 88 art (assets/js/characters.js). The hero shows him at least 160 px tall at a whole number of screen
+  // Tiny is 48 x 88 art (assets/js/characters.js). The hero shows him at least 88 px tall (his art's own size; Tony,
+  // 2026-12-23: 176 was too big) at a whole number of screen
   // pixels per art pixel; the card's blocks stack top to bottom without touching; its padding is the same on each side
   // (within 1 px) and top and bottom; a row's name is the big text and its status the smaller; the check and + stay
   // 48 x 48 to a tap while drawn smaller, and a done row's Undo sits on the row's line beside its check, also 48 tall.
-  const TINY_MIN = 160;
+  const TINY_MIN = 88;
   const tinyOn = (p) => p.evaluate(() => { const c = document.querySelector("#hb-char canvas.bm-char"); if (!c) return null; const r = c.getBoundingClientRect();
     return { w: r.width, h: r.height, nw: c.width, nh: c.height, k: r.height * devicePixelRatio / c.height, kw: r.width * devicePixelRatio / c.width, dpr: devicePixelRatio }; });
   const wholeTiny = (t) => !!t && t.nh === 88 && t.nw === 48 && t.h >= TINY_MIN && Math.abs(t.k - Math.round(t.k)) < 0.01 && Math.abs(t.kw - t.k) < 0.01;
