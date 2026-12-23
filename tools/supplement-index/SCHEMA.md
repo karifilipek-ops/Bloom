@@ -1,6 +1,6 @@
-# data/<slug>.json (v1.1, valid JSON, UTF-8, indent 1)
+# data/<slug>.json (v1.2, valid JSON, UTF-8, indent 1)
 {
- "slug","name","updated":"2026-12-23","rubric":"1.1","status":"pilot",
+ "slug","name","updated":"2026-12-23","rubric":"1.2","status":"pilot",
  "one_liner":"one plain sentence: who it's worth it for and why",
  "rows":[{
    "id":"kebab-case","claim":"exact name from claims.json","type":"benefit|safety",

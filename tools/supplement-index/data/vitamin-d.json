@@ -2,7 +2,7 @@
  "slug": "vitamin-d",
  "name": "Vitamin D",
  "updated": "2026-12-23",
- "rubric": "1.1",
+ "rubric": "1.2",
  "status": "pilot",
  "one_liner": "Worth taking if your level is low or you get little sun; if you already have enough, trials show extra vitamin D does very little.",
  "rows": [
@@ -10,7 +10,7 @@
    "id": "vitamin-d-levels",
    "claim": "Vitamin D Levels",
    "type": "benefit",
-   "applies_to": null,
+   "applies_to": "A blood test, not a health benefit",
    "effect": "large",
    "direction": "improves",
    "studies": 49,
@@ -83,8 +83,8 @@
    "claim": "Bone Density",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
+   "effect": "trivial",
+   "direction": "improves",
    "studies": 41,
    "studies_basis": "Bolland 2018 (Lancet Diabetes Endocrinol): 41 of its 81 trials measured bone density. A few compared higher with lower doses instead of placebo.",
    "participants": null,
@@ -159,7 +159,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An earlier pool of 23 trials found a small gain (0.8%) at one hip site only, with signs that positive results were more likely to be published. A trial reanalysis found real benefit in women who started at 30 nmol/L or below.",
+   "counter_evidence": "A 2023 review of 39 trials found small gains at the spine (SMD 0.06) and hip neck (SMD 0.25), nothing at the total hip or whole body, and a loss at the forearm (SMD -0.16). An earlier pool of 23 trials found a small gain (0.8%) at one hip site only. A trial reanalysis found real benefit in women who started at 30 nmol/L or below.",
    "counter_sources": [
     {
      "pmid": "29665087",
@@ -171,6 +171,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "significant treatment effects were apparent at both the spine and hip in those with baseline 25OHD ≤30 nmol/L, but no significant effects were apparent in those with baseline 25OHD above this level",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36308775",
+     "doi": "10.1093/nutrit/nuac068",
+     "title": "Effect of supplemental vitamin D3 on bone mineral density: a systematic review and meta-analysis",
+     "first_author": "Kazemian",
+     "year": 2023,
+     "journal": "Nutrition Reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant effect of vitamin D3 supplementation on whole-body or total hip BMD was observed",
      "funding_or_coi": null
     }
    ]
@@ -1064,16 +1076,16 @@
    "claim": "Cognition",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "trivial",
    "direction": "improves",
    "studies": 24,
    "studies_basis": "Chen 2024: 24 trials, all of which tested some kind of thinking skill, average age 65. Its abstract does not say how many of them fed the overall-thinking number.",
    "participants": 7557,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "One review of 24 trials finds a tiny gain and a smaller one of 9 trials finds a bigger but very uncertain one. The largest trials find none, and another review of 20 trials says there is no good case for it.",
+   "grade_reason": "The largest pool of trials finds a gain far too small to notice, and the biggest trials find none. A smaller review found more, but with huge uncertainty.",
    "safety_label": null,
    "effect_number": "Hedges' g 0.13 (p = 0.008) for overall thinking; no effect on specific skills such as attention",
    "real_life": "Too small to notice day to day.",
@@ -1890,7 +1902,7 @@
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
-   "applies_to": null,
+   "applies_to": "People without diabetes",
    "effect": "trivial",
    "direction": "improves",
    "studies": 40,
@@ -1912,6 +1924,10 @@
     {
      "group": "People with prediabetes",
      "finding": "A somewhat larger drop: SMD -0.38 (-0.59 to -0.16) across 29 studies."
+    },
+    {
+     "group": "People with type 2 diabetes",
+     "finding": "A bigger drop: about 9 mg/dL (0.49 mmol/L) in a 2024 review of 39 trials. But a review of 12 trials from Brazil, Europe and the US found no overall change."
     }
    ],
    "dose": "Median 4,000 IU a day",
@@ -1967,6 +1983,30 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "vitamin D had no effect on glycemic traits at 2 years",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39355942",
+     "doi": "10.1111/dom.15941",
+     "title": "Efficacy of vitamin D supplementation on glycaemic control in type 2 diabetes: An updated systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Chen",
+     "year": 2024,
+     "journal": "Diabetes, Obesity & Metabolism",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Vitamin D supplementation can significantly reduce serum FBG, HbA1c, HOMA-IR and fasting insulin levels in T2D patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38992391",
+     "doi": "10.1016/j.jsbmb.2024.106582",
+     "title": "Effects of vitamin D supplementation on metabolic syndrome parameters in patients with obesity or diabetes in Brazil, Europe, and the United States: A systematic review and meta-analysis",
+     "first_author": "Oliveira",
+     "year": 2024,
+     "journal": "The Journal of Steroid Biochemistry and Molecular Biology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "These results indicate that vitamin D supplementation does not improve patients' metabolic parameters",
      "funding_or_coi": null
     }
    ]
@@ -2540,6 +2580,23 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "high-dose vitamin D supplementation should not be recommended to improve muscle function",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "note": "Autoimmune disease: in one very large US trial of adults over 50, fewer people developed one on vitamin D (123 against 155 over about 5 years, HR 0.78, 95% CI 0.61 to 0.99). It is only one trial, so it is a lead, not a verdict.",
+   "sources": [
+    {
+     "pmid": "35082139",
+     "doi": "10.1136/bmj-2021-066452",
+     "title": "Vitamin D and marine omega 3 fatty acid supplementation and incident autoimmune disease: VITAL randomized controlled trial",
+     "first_author": "Hahn",
+     "year": 2022,
+     "journal": "BMJ",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Vitamin D supplementation for five years, with or without omega 3 fatty acids, reduced autoimmune disease by 22%",
      "funding_or_coi": null
     }
    ]
@@ -3180,7 +3237,6 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Cognition: judged on size alone (g 0.13) this would be trivial, D. We kept C because a second review finds a bigger effect and the large trials find none. Chen 2024's abstract does not say how many of its 24 trials fed the overall-thinking number.",
   "Type 2 Diabetes Risk: grading the newest pool alone gives B. We graded C because none of its 4 trials was clear on its own, VITAL found no clear effect in ordinary adults, and an older pool found nothing. The Tobias 2025 abstract gives 5,205 people for the 4-trial pool; its text gives 25,154, which fits the trials. We used the text figure.",
   "Cancer Mortality: C because reviews disagree, but four of six find no clear drop, so D is arguable. Someone who trusts the daily-dosing subgroup could argue B.",
   "All-Cause Mortality and Blood Pressure: a newer, broader review shows a small benefit for each (OR 0.95 for deaths; -2.79 mmHg systolic). We used the reviews closest to vitamin D alone in ordinary adults. C is arguable for both.",
@@ -3190,13 +3246,14 @@
   "Fractures: the BMJ 2026 abstract gives 92,045 people and its table and text give 92,415. We used the table figure; the quote shows the abstract figure.",
   "High Calcium: participants (12,113) is the sum of the two group sizes given with the 0.21% and 0.63% rates.",
   "Severe deficiency is barely tested. \"No effect\" on this page mostly means \"no effect in people who had enough or were mildly low\".",
-  "Anxiety, cholesterol and inflammation also have trials. They were left out because we did not find a count we trusted for generally healthy adults.",
   "Published corrections exist for these cited papers: Demay 2024, Jolliffe 2025, Zhang 2019, Neale 2022, Burt 2019, Sanders 2010 and Nowak 2016. None is a retraction. We did not read the correction notices, so check them before publishing these numbers.",
   "Ray 2026 (fatigue and mood in 100 perimenopausal women, both better) was left out because Scite lists its journal as predatory.",
   "Abumweis 2026 (used against the Blood Pressure grade and in Blood Glucose) is on PubMed and doi.org, but Scite has no record of it yet, so its status there could not be checked.",
   "Drug interactions rest on one 2013 review covering studies up to 2010. Needs a better source before publication.",
   "The US 4,000 IU limit comes from a 2026 paper describing it, not from the original report.",
-  "Unit conversions (nmol/L to ng/mL, testosterone to ng/dL, glucose to mg/dL, BMI to pounds) are our own arithmetic. So is the \"1 fewer cancer death per 1,000\" figure."
+  "Unit conversions (nmol/L to ng/mL, testosterone to ng/dL, glucose to mg/dL, BMI to pounds) are our own arithmetic. So is the \"1 fewer cancer death per 1,000\" figure.",
+  "Cognition is D because the pooled gain (g 0.13) is too small to notice. People who start out low may gain more (g 0.48), but a 620-person trial in people with low levels found nothing. Chen 2024's abstract does not say how many of its 24 trials fed the overall number.",
+  "Anxiety has no row yet. A 2024 review found no significant effect, but its summary does not say how many trials measured anxiety. Cholesterol and inflammation are missing for the same reason."
  ],
  "search_log": [
   {

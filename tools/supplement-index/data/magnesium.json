@@ -2,9 +2,9 @@
  "slug": "magnesium",
  "name": "Magnesium",
  "updated": "2026-12-23",
- "rubric": "1.1",
+ "rubric": "1.2",
  "status": "pilot",
- "one_liner": "Works for constipation and lowers high blood pressure a little. It does not help night cramps or gym gains, and the proof for sleep and stress is thin.",
+ "one_liner": "Works for constipation and lowers high blood pressure a little. It doesn't help night cramps or gym gains, and the proof for sleep is thin. If your kidneys don't work well, ask a doctor before taking it.",
  "rows": [
   {
    "id": "sleep-quality",
@@ -23,7 +23,7 @@
    "grade_reason": "Twelve trials, but some help and some don't. The reviewers rated the evidence low to very low.",
    "safety_label": null,
    "effect_number": "No overall number: the 12 trials were too different to combine. In the largest glycinate trial, insomnia scores fell 3.9 points with magnesium and 2.3 with placebo (0 to 28 scale).",
-   "real_life": "In that trial the extra gain was 1.6 points. A drop of about 6 is the size people usually notice.",
+   "real_life": "In the largest glycinate trial, magnesium beat placebo by 1.6 points on a 28 point insomnia scale. A drop of about 6 is the size people usually notice.",
    "groups": [
     {
      "group": "Adults who sleep badly",
@@ -527,7 +527,7 @@
    "grade_override": null,
    "grade_reason": "Across 14 trials, magnesium didn't clearly raise strength, power or torque.",
    "safety_label": null,
-   "effect_number": "Strength: +0.87 vs placebo (95% CI -0.12 to 1.86, units not given in the summary), not a clear difference",
+   "effect_number": "14 trials pooled: no clear difference from placebo in strength, power or torque",
    "real_life": "No measurable change in what you can lift.",
    "groups": [
     {
@@ -1048,7 +1048,7 @@
    "grade_reason": "Five small trials that disagree. Some found better mood or less bloating, one found the placebo did better.",
    "safety_label": null,
    "effect_number": null,
-   "real_life": null,
+   "real_life": "The trials used different scales, so there is no single size we can give.",
    "groups": [
     {
      "group": "Magnesium with vitamin B6",
@@ -1140,7 +1140,7 @@
    "grade_override": null,
    "grade_reason": "Fasting sugar drops a little, mostly in people with high blood sugar. It is not higher because results vary a lot, prediabetes trials saw no clear drop, and the 3-month average (HbA1c) barely moves.",
    "safety_label": null,
-   "effect_number": "Fasting blood sugar 3.6 mg/dL lower across all trials (95% CI 1.1 to 6.1), about 10 mg/dL lower in type 2 diabetes. HbA1c 0.15 points lower (0.03 to 0.26, 27 comparisons)",
+   "effect_number": "Type 2 diabetes: fasting blood sugar about 10 mg/dL lower. All trials together: 3.6 mg/dL lower (95% CI 1.1 to 6.1). HbA1c 0.15 points lower (0.03 to 0.26, 27 comparisons)",
    "real_life": "For example 110 down to about 106 mg/dL. A 0.15 point change in HbA1c is too small to replace treatment.",
    "groups": [
     {
@@ -1230,7 +1230,7 @@
    "grade_reason": "One 2026 review found a small improvement. Another 2026 review, in people with diabetes or prediabetes, found none.",
    "safety_label": null,
    "effect_number": "HOMA-IR 0.48 points better (95% CI 0.18 to 0.79)",
-   "real_life": null,
+   "real_life": "Nothing you would feel. This is a blood test result.",
    "groups": [
     {
      "group": "Diabetes or prediabetes",
@@ -1300,7 +1300,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only 1 small trial of magnesium alone measured it, and it found no change.",
+   "grade_reason": "Only 1 trial tested magnesium alone, in 64 women with PCOS, and it found no change.",
    "safety_label": null,
    "effect_number": "No clear change (p = 0.27)",
    "real_life": null,
@@ -1312,7 +1312,7 @@
    ],
    "dose": "250 mg a day",
    "duration": "10 weeks",
-   "plain_english": "ZMA is sold as a natural testosterone booster. In the studies we could open, it didn't raise testosterone in men who train. Save your money if this is the reason you're buying.",
+   "plain_english": "Barely tested. The one trial of magnesium on its own was in women with PCOS and found no change. In men who train, only ZMA (zinc plus magnesium) has been tested, and it didn't raise testosterone. Save your money if this is why you're buying it.",
    "sources": [
     {
      "pmid": "36620514",
@@ -1411,16 +1411,16 @@
    "claim": "Cognition",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "too_little_research",
    "direction": "improves",
    "studies": 3,
    "studies_basis": "Counted by hand: 2 placebo trials of magnesium L-threonate (Liu 2016, Lopresti 2025) and 1 trial of regular magnesium added to an antidepressant (Noor 2026, no placebo). Zhang 2022 is left out because its product had other ingredients.",
    "participants": 184,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three small trials were positive, but two tested the same brand and the third had no placebo.",
+   "grade_reason": "Three small trials looked good, but two tested the same brand and the third had no placebo. That is too little to go on.",
    "safety_label": null,
    "effect_number": "Overall thinking score better than placebo in 100 adults over 6 weeks (p = 0.043). No combined number exists.",
    "real_life": null,
@@ -1568,10 +1568,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "CRP, the main marker, didn't fall across 17 trial comparisons.",
+   "grade_reason": "CRP, the main marker, didn't fall in the newest and largest pool. An older review did find a drop, so this isn't unanimous.",
    "safety_label": null,
    "effect_number": "CRP 0.15 mg/L higher (95% CI 0.01 lower to 0.30 higher), not a clear difference",
-   "real_life": null,
+   "real_life": "Nothing you would feel. This is a blood test result.",
    "groups": [],
    "dose": "Usually 300 mg a day or more",
    "duration": "3 to 52 weeks",
@@ -1590,7 +1590,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the same review, a different marker (IL-6) fell by 1.1 pg/mL across 8 comparisons.",
+   "counter_evidence": "A 2022 review of 17 trials (889 people) found magnesium lowered CRP. In the newest review a different marker, IL-6, fell by 1.1 pg/mL across 8 comparisons.",
    "counter_sources": [
     {
      "pmid": "42588058",
@@ -1602,6 +1602,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "Mg supplementation significantly reduced serum IL-6 levels (WMD: −1.10 pg/mL, 95% CI: −1.93, −0.27) in comparison with the control group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35277037",
+     "doi": "10.3390/nu14030679",
+     "title": "Effect of Magnesium Supplementation on Inflammatory Parameters: A Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Veronese",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Mg supplementation significantly decreased serum C reactive protein (CRP) and increased nitric oxide (NO) levels",
      "funding_or_coi": null
     }
    ]
@@ -1682,7 +1694,7 @@
  ],
  "medical_notes": [
   {
-   "note": "Hospitals give magnesium through a drip for seizures in pregnancy (pre-eclampsia) and for a dangerous heart rhythm. That is medical care and says nothing about pills.",
+   "note": "Pregnancy: hospitals give magnesium through a drip for seizures (pre-eclampsia). Pills have been tested to prevent it, and the results are unclear. One review of 7 trials found lower risk, but not in normal-risk pregnancies, and Cochrane found too little good evidence. This is a question for your doctor.",
    "sources": [
     {
      "pmid": "26069818",
@@ -1694,6 +1706,30 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Magnesium sulphate as an intravenous infusion also has an important established therapeutic role in pregnant women with pre-eclampsia as it decreases the risk of eclamptic seizures by half compared with placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34775542",
+     "doi": "10.1007/s12011-021-02976-9",
+     "title": "Oral Magnesium Supplementation for the Prevention of Preeclampsia: a Meta-analysis or Randomized Controlled Trials",
+     "first_author": "Yuan",
+     "year": 2022,
+     "journal": "Biological Trace Element Research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "oral magnesium supplementation did not significantly reduce the risk of preeclampsia in normal pregnant women (RR: 0.91, 95% CI: 0.67 to 1.25, P = 0.57)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24696187",
+     "doi": "10.1002/14651858.CD000937.pub2",
+     "title": "Magnesium supplementation in pregnancy",
+     "first_author": "Makrides",
+     "year": 2014,
+     "journal": "Cochrane Database of Systematic Reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There is not enough high-quality evidence to show that dietary magnesium supplementation during pregnancy is beneficial.",
      "funding_or_coi": null
     }
    ]
@@ -2547,7 +2583,6 @@
   "Mohammadi 2026 is mostly people with diabetes, high blood pressure or other conditions. About 7 of its 78 trials were in healthy people.",
   "Muscle strength: the 14 trials in Wang 2017 cover strength, power and torque together. Only the abstract could be opened, so the count for strength alone is unknown.",
   "Anxiety could be called mixed (C) instead of no effect (D). Two of 6 trials of magnesium alone were positive, and older trials with vitamin B6 looked good. We relied on the reviews for Saba 2022 and Gendle.",
-  "Blood glucose could be called trivial (D): fasting sugar fell only 3.6 mg/dL overall and HbA1c 0.15 points. We kept small because the drop in type 2 diabetes was about 10 mg/dL.",
   "PMS: Ebrahimi 2012 and Fathizadeh 2010 look like the same trial (same city, same years), so they are counted once. The number of women (about 315) adds up those trials.",
   "Constipation: US guideline authors were less sure about magnesium oxide than the British dietitians, who rated it moderate certainty. Two of the 5 trials counted were in children, and 2 compared magnesium with another laxative, not a placebo.",
   "The migraine count (10 trials) comes from a 2016 review. Newer reviews accept only 3 to 5 of them.",
@@ -2557,7 +2592,8 @@
   "Whether magnesium mainly helps people who eat too little of it. Several trials hint at this, few were designed to test it.",
   "Corrections were published for Mah 2021, Hausenblas 2024, Lopresti 2025 and the headache guideline. We did not find any retraction, but could not read what changed in Hausenblas 2024.",
   "Who paid for several product trials. Where funding is blank, we did not see a statement.",
-  "The percentage of actual magnesium in each form is our own calculation from the chemical formulas."
+  "The percentage of actual magnesium in each form is our own calculation from the chemical formulas.",
+  "Blood Glucose is C. Fasting sugar fell only 3.6 mg/dL overall, but about 10 mg/dL in type 2 diabetes."
  ],
  "search_log": [
   {

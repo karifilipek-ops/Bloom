@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks data/*.json against SCHEMA.md and RUBRIC.md v1.1. Usage: python3 validate.py [--dir DIR] [slug ...]"""
+"""Checks data/*.json against SCHEMA.md and RUBRIC.md v1.2. Usage: python3 validate.py [--dir DIR] [slug ...]"""
 import argparse, json, re, sys, pathlib
 H = pathlib.Path(__file__).parent
 ap = argparse.ArgumentParser(); ap.add_argument("--dir", default=H / "data"); ap.add_argument("slugs", nargs="*"); A = ap.parse_args()

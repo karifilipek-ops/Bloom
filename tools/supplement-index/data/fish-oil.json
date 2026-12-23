@@ -2,9 +2,9 @@
  "slug": "fish-oil",
  "name": "Fish Oil (Omega-3)",
  "updated": "2026-12-23",
- "rubric": "1.1",
+ "rubric": "1.2",
  "status": "pilot",
- "one_liner": "Worth it mainly if your triglycerides are high or you never eat fish; for building muscle, losing fat or getting sharper, the research is weak or says no.",
+ "one_liner": "Worth it mainly if your triglycerides are high. For building muscle, losing fat or getting sharper, the research is weak or says no.",
  "rows": [
   {
    "id": "triglycerides",
@@ -256,7 +256,7 @@
    "id": "heart-attack",
    "claim": "Heart Attack",
    "type": "benefit",
-   "applies_to": null,
+   "applies_to": "Many trials were in high-risk patients",
    "effect": "small",
    "direction": "improves",
    "studies": 20,
@@ -286,7 +286,7 @@
    ],
    "dose": "0.4 to 5.5 g/day EPA+DHA",
    "duration": "1 year or longer, median 2 years",
-   "plain_english": "There is a small but fairly steady sign that omega-3 prevents some heart attacks, even though it does not clearly cut all heart problems combined. For any one person the effect is small. Prescription EPA gives the strongest results, but one very large trial of an ordinary dose in healthy older adults also saw fewer heart attacks.",
+   "plain_english": "There is a small but fairly steady sign that omega-3 prevents some heart attacks, even though it doesn't clearly cut all heart problems combined (that's the Heart Disease row). For any one person the effect is small, and the strongest results come from prescription EPA in high-risk patients.",
    "sources": [
     {
      "pmid": "34505026",
@@ -540,16 +540,16 @@
    "claim": "Muscle Soreness",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
+   "effect": "small",
    "direction": "improves",
    "studies": 12,
    "studies_basis": "Lv 2020 meta-analysis: 12 trials. A 2026 review pooled 9 stricter trials and agreed on direction.",
    "participants": 301,
    "consistency": "moderate",
-   "quality": "some_concerns",
-   "grade": "D",
+   "quality": "serious_concerns",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two reviews agree soreness drops, but by about 1 point out of 10, and 1.4 is the smallest change people tend to notice. The trials are small and often at risk of bias.",
+   "grade_reason": "Two reviews agree soreness drops by about 1 point out of 10. About 1.4 is what people clearly notice, and the trials are small and often at risk of bias.",
    "safety_label": null,
    "effect_number": "-0.93 points on a 0 to 10 soreness scale (95% CI -1.44 to -0.42)",
    "real_life": "About 1 point less sore out of 10. The reviewers say 1.4 is the smallest change people tend to notice.",
@@ -1133,7 +1133,7 @@
    "grade_reason": "Short-term memory looks better in one review, but remembering events and facts does not, and healthy people saw no short-term memory gain.",
    "safety_label": null,
    "effect_number": "Short-term memory: SMD 0.77 (95% CI 0.06 to 1.48). Memory for events and facts: SMD 0.27 (95% CI -0.06 to 0.59).",
-   "real_life": null,
+   "real_life": "If you're healthy, don't expect to notice a difference.",
    "groups": [
     {
      "group": "Healthy adults",
@@ -1315,7 +1315,7 @@
    "grade_reason": "One review finds a benefit around 2 g/day at low to very low certainty, while another with longer trials found anxiety no better, or even slightly worse.",
    "safety_label": null,
    "effect_number": "SMD -0.70 per 1 g/day (95% CI -1.17 to -0.22), rated low to very low certainty. Longer trials: SMD +0.15 (95% CI 0.05 to 0.26), slightly worse.",
-   "real_life": null,
+   "real_life": "For everyday stress, don't expect to notice a difference.",
    "groups": [
     {
      "group": "People with a diagnosed condition",
@@ -1445,7 +1445,7 @@
    "grade_reason": "Thirty trials point to a small drop in pain, and a 2025 review agrees for rheumatoid arthritis. Another review of that group is less convinced, and osteoarthritis results are split.",
    "safety_label": null,
    "effect_number": "SMD -0.24 (95% CI -0.42 to -0.07)",
-   "real_life": "A small easing of pain on average. Many people would not notice it.",
+   "real_life": "A small easing of pain on average. Some people will notice it, many will not.",
    "groups": [
     {
      "group": "Rheumatoid arthritis",
@@ -2796,7 +2796,6 @@
   "LDL Cholesterol: the rise is only about 2 to 3%, so it is graded D (too small to matter), not F. People whose LDL is already high may see it differently. Cochrane reports little or no effect in trials of a year or longer, but a 3-year trial did see a rise.",
   "Heart Disease could be D for ordinary capsules. It is C because prescription trials point different ways.",
   "Muscle Strength could be C. The newest review in healthy adults is flat, but reviews in older adults and exercisers lean positive.",
-  "Muscle Soreness is D because the average drop is under the change people notice. The top of the range (1.44 points) just reaches it, so C is arguable.",
   "Body Fat rests on 8 trials in people dieting with overweight or obesity. We found no pooled fat-mass result for lean adults.",
   "Counts for Triglycerides, LDL and HDL (86, 80, 87) are given as studies in the paper, out of 90 trials. We could not check them trial by trial.",
   "In the 2023 lipid review, the text and the table give different LDL and HDL peaks. We used the table.",
@@ -2805,7 +2804,9 @@
   "The 2024 krill oil trial, the 2018 anxiety review, the 2015 New Zealand label study and the 2022 network review (not cited) carry published corrections. We could not open the correction texts.",
   "Doses or lengths marked \"varies\" were not in the abstract we could read.",
   "Funding is null where we did not see it stated. That means unknown, not independent.",
-  "Depression Symptoms: Cochrane says the average benefit is unlikely to be big enough to matter, so D is arguable. We kept C because its certainty is very low and the range includes a change that would matter."
+  "Depression Symptoms: Cochrane says the average benefit is unlikely to be big enough to matter, so D is arguable. We kept C because its certainty is very low and the range includes a change that would matter.",
+  "Muscle Soreness is C. The 2020 review itself calls the drop too small to matter in practice, so D is arguable.",
+  "Mild cognitive impairment: Examine lists a small benefit in this group. We have not checked those trials yet, so our Cognition row covers healthy and older adults only."
  ],
  "search_log": [
   {

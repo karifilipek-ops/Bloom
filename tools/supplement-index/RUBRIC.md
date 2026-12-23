@@ -1,4 +1,4 @@
-# Supplement Research Index: grading rules (v1.1)
+# Supplement Research Index: grading rules (v1.2)
 
 Status: approved direction (Tony, 2026-12-23), being tested on 5 supplements. Internal; `tools/` never deploys.
 Replaces v0.2, which split "does it help" from "how sure are we" and confused readers.
@@ -36,6 +36,17 @@ Record five inputs; `validate.py` works out the letter from them.
      found nothing and there is no clear pooled benefit. The same goes when every pooled result shows
      no clear effect and at least half of the trials found nothing. `mixed` is for a real split: good trials or reviews point different ways.
    - `too_little_research`: 0 to 3 trials with no clear answer (one very large trial is the exception).
+   **Same cut-off on every supplement.** This table decides `small` against `trivial`. An average is `trivial` below half of the change people
+   clearly notice, `small` from half up to it, and `moderate` once it clearly passes it. These are our house rules, taken from the reviews we cite
+   where one states a value. Add a line here before grading a new shared outcome.
+   | Outcome | Clearly noticeable | Trivial below |
+   |---|---|---|
+   | Muscle Soreness (0 to 10) | 1.4 (Lv 2020) | 0.7 |
+   | Depression Symptoms (17-item scale) | 3 points (Eckert 2025, Appleton 2021) | 1.5 |
+   | Fasting glucose, LDL, HDL (mg/dL) | house rule | 5 |
+   | Blood Pressure, top number (mmHg) | house rule | 2 |
+   | Anything reported only as a standardized effect | house rule, 0.5 | 0.2 |
+
 2. `direction`: `improves` / `worsens` / `neutral`
 3. `studies`: how many separate human randomized trials tested this exact claim. Always a number, never null, never the whole review's
    total. Take it from the newest good meta-analysis for this outcome; if none, count the trials yourself. Say which in `studies_basis`.

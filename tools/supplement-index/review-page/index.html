@@ -36,13 +36,21 @@ dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:12px
 ul{padding-left:1.1em;margin:0 0 10px}li{margin-bottom:5px}
 .dec{background:var(--lav);color:var(--onlav)}.dec article{background:var(--card);color:var(--ink);border-radius:16px;padding:18px}.dec article h3{margin-top:0}
 #calls{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-@media(max-width:620px){.r,.hd{grid-template-columns:minmax(0,1fr) auto minmax(0,88px) 42px;gap:9px;padding-inline:12px}.r::after{display:none}.r .c{font-size:22px}.r .e{font-size:19px}.hd{font-size:18px}.g{min-width:34px;padding:0 7px}.gSafe,.gUnclear,.gCaution,.gHarm{font-size:18px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}#key .g{width:66px}}
+@media(max-width:620px){.r,.hd{grid-template-columns:minmax(0,1fr) auto minmax(0,86px) 50px;gap:9px;padding-inline:12px}.r::after{display:none}.r .c{font-size:22px}.r .e{font-size:19px}.hd{font-size:18px}.g{min-width:34px;padding:0 7px}.gSafe,.gUnclear,.gCaution,.gHarm{font-size:18px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}#key .g{width:66px}}
 </style></head><body>
 <section class="band"><h1>Five supplements, re-graded</h1>
-<p>Private draft for Tony. One row per claim, one color per grade. The grade is how well research backs the claim. Tap a row for the why.</p>
+<p>Private draft for Tony. One row per claim, one color per grade. The grade is how well research backs the claim. Tap a row for the why. <a href="#notes">See what changed from your notes</a>.</p>
 <ul id="key"><li><span class="g gA">A</span>Many studies agree, at least a moderate effect</li><li><span class="g gB">B</span>Good support, but smaller or less consistent</li><li><span class="g gC">C</span>Early, small or conflicting results</li><li><span class="g gD">D</span>Barely studied, or it doesn't work</li><li><span class="g gF">F</span>Makes it worse</li><li><span class="g gSafe">Safe</span>Safety rows use words, not letters: Safe, Unclear, Caution or Harm</li></ul></section>
 <section class="band" style="padding-top:0"><nav role="tablist" aria-label="Supplement" id="tabs"></nav><div id="panel" role="tabpanel"><p>Loading…</p></div></section>
-<!--CALLS-->
+<section class="band dec" id="notes"><h2>Your notes, and what changed</h2><div id="calls">
+<article><h3>Grade and color</h3><p>One scale. The color always matches the letter, and there are no "helps" and "doesn't help" lists.</p></article>
+<article><h3>Claim names</h3><p>Every name comes from one approved list, and a checker rejects anything else. No "lower", no "(lab)", no two things joined together.</p></article>
+<article><h3>One row per claim</h3><p>Blood Pressure shows up once. Lean mass and muscle growth are now just Muscle Mass. Mood and Depression Symptoms are separate.</p></article>
+<article><h3>Kidney Function</h3><p>Green, "Safe", "No harm found", with healthy adults noted under the name.</p></article>
+<article><h3>Missing claims</h3><p>Vitamin D now has Cognition and Quality of Life. "Dying of cancer" is now Cancer Mortality.</p></article>
+<article><h3>Backup reviewer</h3><p>A fact-checker re-opened the studies. Then a brand-new AI reviewer read it like a visitor and compared it with what it could see of Examine.</p></article>
+<article><h3>One call for you</h3><p>A D means two things right now: "tested and it doesn't work" and "barely tested". I'd give barely tested claims a grey question mark instead, so a D always means it doesn't work.</p></article>
+</div></section>
 <script>
 {
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');

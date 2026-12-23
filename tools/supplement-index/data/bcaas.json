@@ -2,7 +2,7 @@
  "slug": "bcaas",
  "name": "BCAAs",
  "updated": "2026-12-23",
- "rubric": "1.1",
+ "rubric": "1.2",
  "status": "pilot",
  "one_liner": "If you already eat enough protein, you can skip these: they don't add muscle or strength, and the best you can expect is feeling a bit less sore.",
  "rows": [
@@ -301,19 +301,19 @@
    "claim": "Muscle Soreness",
    "type": "benefit",
    "applies_to": null,
-   "effect": "moderate",
+   "effect": "small",
    "direction": "improves",
    "studies": 12,
    "studies_basis": "Salem 2024 meta-analysis. The whole review has 18 trials, but only 12 of them measured soreness (counted from its study table).",
    "participants": 201,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Twelve trials pooled, with a clear drop in soreness from 1 to 4 days after exercise. It isn't an A because results vary a lot, trials with weaker blinding looked better, and several trials found nothing.",
+   "grade_reason": "Pooled together, 12 trials show less soreness. But reviews disagree on how much, several trials found nothing, and the better-blinded ones found less.",
    "safety_label": null,
    "effect_number": "SMD -1.34 (95% CI -1.93 to -0.74) at 24 hours and -1.75 (-2.70 to -0.81) at 48 hours. An earlier, larger review found less: about -0.3 to -0.9.",
-   "real_life": "In one typical trial, soreness two days later was 21 out of 100 with BCAAs and 32 out of 100 with placebo. You may notice it, but you'll still be sore.",
+   "real_life": "In one typical trial, soreness two days later was 21 out of 100 with BCAAs and 32 with placebo. That is about 1 point on a 10-point scale, and roughly 1.4 is what people clearly notice.",
    "groups": [
     {
      "group": "People already eating enough protein",
@@ -330,7 +330,7 @@
    ],
    "dose": "3 to 29 g a day",
    "duration": "1 to 28 days",
-   "plain_english": "This is the best reason to take BCAAs. People feel somewhat less sore for a few days after a hard workout, though the best-blinded trials found less of a difference. Strength doesn't come back any faster, and we don't know if BCAAs help when you already eat plenty of protein.",
+   "plain_english": "This is the best case for BCAAs, and it's a modest one. You might feel a bit less sore for a few days after a hard workout. The better-blinded trials found less of a difference, strength doesn't come back faster, and we don't know if BCAAs help at all when you already eat plenty of protein.",
    "sources": [
     {
      "pmid": "38625669",
@@ -889,18 +889,18 @@
    "claim": "Power Output",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
+   "effect": "mixed",
+   "direction": "improves",
    "studies": 17,
    "studies_basis": "Counted by hand from trials that measured power, jumps, throws or explosive force. Some benefit in 8: Schena 1992, Dorrell 2016, Gee 2016, Kephart 2016 (cyclists), Waldron 2017, Manaf 2021, Mor 2022, Zhang 2024. No benefit in 9: Mourier 1997, Howatson 2012, Areces 2014, Ermolao 2017, VanDusseldorp 2018, Estoche 2019, Martín-Martínez 2020, Khemtong 2022, Meng 2025. Dorrell and Mor are counted from a 2025 review's table.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Nine of 17 small trials found nothing, and the pooled result for performance after hard exercise shows no real difference.",
+   "grade_reason": "Seventeen small trials split almost evenly, and nobody has combined them for power itself.",
    "safety_label": null,
-   "effect_number": "8 of 17 trials found a benefit. Pooled strength and power recovery at 24 to 48 hours: SMD 0.08 to 0.21, not significant.",
+   "effect_number": "8 of 17 trials found a benefit. The only pooled number is for strength and power recovery after hard exercise: SMD 0.08 to 0.21, not significant.",
    "real_life": "In a trial that did find a benefit, jump height the day after heavy lifting was 52.8 cm with BCAAs and 50.6 cm with placebo.",
    "groups": [
     {
@@ -914,7 +914,7 @@
    ],
    "dose": "5 to 36 g a day",
    "duration": "Single workouts to 10 weeks",
-   "plain_english": "Don't expect more power. About half of the small trials found slightly better jumps or sprints, the other half found nothing, and when reviewers pooled the recovery trials there was no real difference.",
+   "plain_english": "Results are a coin flip. Some small trials found slightly better jumps or sprint power, and slightly more found nothing, including the largest one. Don't buy BCAAs for this.",
    "sources": [
     {
      "pmid": "34612716",
@@ -1033,7 +1033,7 @@
    "id": "muscle-damage",
    "claim": "Muscle Damage",
    "type": "benefit",
-   "applies_to": null,
+   "applies_to": "A blood marker, not how you feel",
    "effect": "small",
    "direction": "improves",
    "studies": 14,
@@ -1866,12 +1866,12 @@
   "Muscle Strength could be called mixed (C) instead of none (D). Two of six trials were positive. We chose none because one is a 19-person pilot and the other has numbers that don't add up.",
   "Muscella 2024 is the strongest pro-BCAA trial, but its tables have oddities (nearly equal bench press gains called different, group sizes of 100 and 80, a placebo group losing muscle, no dropouts). These are our observations, not a published critique.",
   "Muscella 2024 dose: the paper says five 1 g capsules a day. A 2025 review lists it as 7 to 10 g.",
-  "Muscle Soreness size: reviews range from small to very large. We call it moderate. Few trials checked how much protein people ate.",
   "Participant totals for Endurance, Power Output and Cognition are left blank because some abstracts don't give group sizes. Totals elsewhere are added up from the trials and include every study arm.",
   "Robbins 2025: the abstract says fatigue rose 92% with placebo, but the full text gives a 5% rise (the 91% rise was for depression scores). We used the full text.",
   "Rahimi 2017 has a published correction we could not open.",
   "A 2009 conference abstract (Stoppani) reported large muscle gains from a BCAA product. It never appeared as a full paper that we could find, so it isn't counted.",
-  "Most sources were read as abstracts. Full texts read in whole or part: Salem 2024, Julea 2025, Muscella 2024, Luan 2025, Robbins 2025 and the Dieter 2016 letter."
+  "Most sources were read as abstracts. Full texts read in whole or part: Salem 2024, Julea 2025, Muscella 2024, Luan 2025, Robbins 2025 and the Dieter 2016 letter.",
+  "Muscle Soreness is C and small. Reviews range from small to very large, and few trials checked how much protein people ate."
  ],
  "search_log": [
   {
