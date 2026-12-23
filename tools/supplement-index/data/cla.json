@@ -3,8 +3,8 @@
  "name": "CLA",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Most people can skip it: CLA takes off about 1 lb of fat on average, and in the best-run trials almost none. The big fat loss was in mice. It is usually easy to tolerate, but a few people have had serious liver injuries.",
+ "status": "reviewed",
+ "one_liner": "Most people can skip it: CLA takes off about 1 lb of fat on average, and in the best-run trials almost none. The big fat loss was in mice. A few people have had serious liver injuries. Skip it if you have diabetes or liver trouble.",
  "rows": [
   {
    "id": "body-fat",
@@ -43,12 +43,165 @@
    ],
    "effect": "trivial",
    "direction": "improves",
-   "studies": 23,
-   "studies_basis": "At least 23 trials. The newest review (Asbaghi 2024) pools 49 comparisons for fat mass, but some trials tested several doses. It has 26 more comparisons than trials, so 49 comparisons means 23 trials or more.",
+   "studies": 30,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: 30 trials of CLA on its own that report body fat against a comparison group. 10 of them beat it. There are more, but we couldn't confirm their results. The average comes from a 2024 review (Asbaghi) of 49 comparisons, which also counts extra doses and repeat papers on the same people. A couple of its trials mixed CLA with other ingredients, such as fish oil, and could not be separated out.",
+   "counted_trials": [
+    {
+     "pmid": "11110851",
+     "who": "Blankson 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10941879",
+     "who": "Zambell 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "11725826",
+     "who": "Thom 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "11592727",
+     "who": "Smedman 2001",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12196420",
+     "who": "Risérus 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "12173945",
+     "who": "Kreider 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "15159244",
+     "who": "Gaullier 2004",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15090626",
+     "who": "Malpuech-Brugère 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "15277146",
+     "who": "Risérus 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "15354322",
+     "who": "Whigham 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "16339498",
+     "who": "Taylor 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "16522907",
+     "who": "Larsen 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "16531905",
+     "who": "Pinkoski 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17119522",
+     "who": "Colakoglu 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16924272",
+     "who": "Watras 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17313718",
+     "who": "Gaullier 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17298695",
+     "who": "Nazare 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "17381964",
+     "who": "Lambert 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "19494028",
+     "who": "Raff 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19535429",
+     "who": "Norris 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "19923377",
+     "who": "Sluijs 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "20679151",
+     "who": "Venkatramanan 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "21593349",
+     "who": "Joseph 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "22261578",
+     "who": "Chen 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "23271912",
+     "who": "Carvalho 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "24506387",
+     "who": "López-Plaza 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "26402730",
+     "who": "Ribeiro 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "27586548",
+     "who": "Ebrahimi-Mameghani 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31256599",
+     "who": "Esmaeili Shahmirzadi 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32560516",
+     "who": "Mądry 2020",
+     "result": "benefit"
+    }
+   ],
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
-   "grade_reason": "CLA beats placebo by only about 1 lb of fat, less than half of our 2.2 lb line for a loss that matters. In the best-run trials the gap shrinks to about 0.2 lb, which could be chance.",
+   "grade_reason": "CLA beats placebo by only about 1 lb of fat, less than half of our 2.2 lb line for a loss that matters. In the best-run trials the gap shrinks to about 0.2 lb, which could be chance. Longer trials in overweight people found more than 2.2 lb, but most of them were poorly reported.",
    "effect_number": "Fat mass 0.44 kg lower than placebo (95% CI 0.23 to 0.66), 49 comparisons. High-quality trials only: 0.09 kg lower (0.57 lower to 0.39 higher), 11 comparisons. Under 12 weeks 0.45 kg; 12 weeks or more 0.44 kg. Body fat percentage 0.77 points lower (0.45 to 1.09); high-quality trials 0.45 (1.06 lower to 0.14 higher).",
    "real_life": "About 1 lb (0.44 kg) less fat than people on a placebo. You would not see it in the mirror.",
    "groups": [
@@ -58,7 +211,7 @@
     },
     {
      "group": "Overweight, 6 months or longer",
-     "finding": "A 2012 review of 7 long trials found about 2.9 lb (1.33 kg) less fat. Four of those trials had serious gaps in how they were reported."
+     "finding": "A 2012 review of 7 trials found about 2.9 lb (1.33 kg) less fat than placebo. Four of the 7 were poorly reported, and the authors doubted it matters."
     },
     {
      "group": "Not overweight",
@@ -74,8 +227,8 @@
     }
    ],
    "dose": "3 g or more of CLA a day",
-   "duration": "4 weeks to 1 year; the gap was the same before and after 12 weeks",
-   "plain_english": "This is why people buy it, and it mostly lets them down. On average CLA takes off about 1 lb of fat, and the most careful trials found almost nothing. Taking it for more than 12 weeks did not make the gap bigger. The dramatic fat loss you may have read about was in mice.",
+   "duration": "4 weeks to 1 year",
+   "plain_english": "This is why people buy it, and it mostly lets them down. On average CLA takes off about 1 lb of fat, and the most careful trials found almost nothing. In overweight people, 7 trials of 6 months or more averaged about 2.9 lb, but 4 of them were poorly reported and the review's authors doubted it matters. The dramatic fat loss you may have read about was in mice.",
    "sources": [
     {
      "pmid": "37671495",
@@ -188,8 +341,9 @@
    ],
    "effect": "trivial",
    "direction": "improves",
-   "studies": 57,
-   "studies_basis": "At least 57 trials. Asbaghi 2024 pools 83 comparisons for body weight and has 26 more comparisons than trials, so 83 comparisons means 57 trials or more.",
+   "studies": 41,
+   "studies_min": true,
+   "studies_basis": "At least 41 trials. A 2024 review (Asbaghi) pools 83 comparisons for body weight. We took off 26 extra doses or groups, 10 repeat papers on the same people, 3 trials of foods naturally rich in CLA, 2 that mixed CLA with other ingredients (fish oil, or a rice bran extract) and 1 that mixed it with exercise. The review's average still has all of them in it, because they could not be separated out.",
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
@@ -297,12 +451,100 @@
    ],
    "effect": "trivial",
    "direction": "improves",
-   "studies": 19,
-   "studies_basis": "At least 19 trials. Asbaghi 2024 pools 45 comparisons for lean mass and has 26 more comparisons than trials, so 45 comparisons means 19 trials or more.",
+   "studies": 17,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: 17 trials of CLA on its own that report lean or muscle mass against a comparison group. 6 of them beat it, and 1 was split. There are more, but we couldn't confirm their results. The average comes from a 2024 review (Asbaghi) of 45 comparisons. A couple of its trials mixed CLA with other ingredients, such as fish oil, and could not be separated out.",
+   "counted_trials": [
+    {
+     "pmid": "11110851",
+     "who": "Blankson 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "10941879",
+     "who": "Zambell 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "12173945",
+     "who": "Kreider 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "12821971",
+     "who": "Kamphuis 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15159244",
+     "who": "Gaullier 2004",
+     "result": "split"
+    },
+    {
+     "pmid": "15090626",
+     "who": "Malpuech-Brugère 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "16531905",
+     "who": "Pinkoski 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17119522",
+     "who": "Colakoglu 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17313718",
+     "who": "Gaullier 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "17449580",
+     "who": "Steck 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "17298695",
+     "who": "Nazare 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "17381964",
+     "who": "Lambert 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "19535429",
+     "who": "Norris 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "21593349",
+     "who": "Joseph 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "27586548",
+     "who": "Ebrahimi-Mameghani 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32684362",
+     "who": "Chang 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32560516",
+     "who": "Mądry 2020",
+     "result": "benefit"
+    }
+   ],
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
-   "grade_reason": "The average gain is about 0.6 lb of lean mass, just under our line for a gain that matters. The two lifting trials disagree with each other.",
+   "grade_reason": "The average gain is about 0.6 lb of lean mass, just under our 0.7 lb line for a gain that matters. The best-run trials pass that line, but the two lifting trials disagree with each other.",
    "effect_number": "Fat-free mass 0.27 kg higher than placebo (95% CI 0.09 to 0.45), 45 comparisons. High-quality trials 0.65 kg (0.08 to 1.22). 12 weeks or more 0.39 kg (0.17 to 0.61); shorter trials 0.07 kg, not clear.",
    "real_life": "About 0.6 lb (0.27 kg) more lean mass than placebo. Lean mass also counts water, so not all of that is muscle.",
    "groups": [
@@ -325,7 +567,7 @@
    ],
    "dose": "3 to 6 g of CLA a day",
    "duration": "4 weeks to 1 year",
-   "plain_english": "CLA is not a muscle builder. The average gain is about half a pound of lean mass. One lifting trial looked promising, but when 17 of those people switched over and tried the other pill, little changed. In experienced lifters it did nothing.",
+   "plain_english": "CLA is not a muscle builder. The average gain is about 0.6 lb of lean mass. The best-run trials found more, about 1.4 lb, but that is still small, and lean mass also counts water. One lifting trial looked promising, but when 17 of those people switched over and tried the other pill, little changed. In experienced lifters it did nothing.",
    "sources": [
     {
      "pmid": "37671495",
@@ -635,7 +877,7 @@
    "participants": null,
    "grade_override": null,
    "safety_label": null,
-   "counter_evidence": "One trial after a crash diet found a higher resting burn on CLA, and one small substudy found a difference during sleep.",
+   "counter_evidence": "One trial after a crash diet found a higher resting burn on CLA, and one small substudy found a difference during sleep. A 14-week yogurt trial reported that resting burn rose from where the CLA group started, but did not show it beat placebo.",
    "counter_sources": [
     {
      "pmid": "12821971",
@@ -665,7 +907,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 6,
-   "studies_basis": "Counted by hand: 6 placebo-controlled trials that measured calories burned at rest.",
+   "studies_basis": "Counted by hand: 6 placebo-controlled trials that measured calories burned at rest. A seventh (Steck 2007) measured it too, but its summary gives no result, so it is left out.",
    "counted_trials": [
     {
      "pmid": "10941879",
@@ -788,7 +1030,7 @@
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
-   "applies_to": null,
+   "applies_to": "People at risk of heart disease",
    "participants": null,
    "grade_override": null,
    "safety_label": null,
@@ -814,7 +1056,7 @@
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
-   "grade_reason": "It goes the wrong way, by about 4.5 points. That is just under our 5-point line for a change that matters, and it only shows up in people with health risks.",
+   "grade_reason": "It goes the wrong way, by about 4.5 mg/dL. That is just under our 5 mg/dL line for a change that matters, and it only shows up in people with health risks.",
    "effect_number": "People at risk of heart disease: fasting glucose 4.49 mg/dL higher than placebo (95% CI 2.39 to 6.59), very low certainty. Trials of 12 weeks or more: 6.24 mg/dL higher. HbA1c, the 3-month average: no change. Healthy adults: no change (standardized difference 0.075, 95% CI -0.099 to 0.249).",
    "real_life": "You would not feel it. It could show up on a blood test if your sugar already runs high.",
    "groups": [
@@ -833,7 +1075,7 @@
    ],
    "dose": "About 3 to 4 g a day",
    "duration": "8 weeks or longer",
-   "plain_english": "CLA doesn't help your blood sugar. In healthy people nothing happens. In people with heart risks such as extra weight or diabetes, fasting sugar went up a little, so skip it if yours is already high.",
+   "plain_english": "In people at risk of heart disease, such as those with extra weight or diabetes, CLA pushed fasting blood sugar up a little, about 4.5 mg/dL. In healthy adults it did nothing either way. Skip it if your blood sugar is already high.",
    "sources": [
     {
      "pmid": "37794481",
@@ -1005,6 +1247,10 @@
      "finding": "Insulin sensitivity dropped 15% in 25 men over 3 months."
     },
     {
+     "group": "Men with prediabetes, each form tested",
+     "finding": "In 35 men, pure c9,t11 and the usual mix both improved insulin resistance after meals. Pure t10,c12 made it worse."
+    },
+    {
      "group": "Overweight, usual 50/50 mix",
      "finding": "No change after 6 months, using the standard lab test for insulin sensitivity (49 people)."
     },
@@ -1019,7 +1265,7 @@
    ],
    "dose": "3 to 4 g a day",
    "duration": "4 weeks to 1 year",
-   "plain_english": "With the usual mixed pills, most trials found insulin works about the same as on placebo. The worry is the two halves of the mix on their own. Each made insulin work less well in men with obesity, and the t10,c12 half did it most clearly. If you have diabetes or prediabetes, this is not the pill for you.",
+   "plain_english": "With the usual mixed pills, most trials found insulin works about the same as on placebo. The worry is taking half of the mix on its own. The t10,c12 half made insulin work less well in more than one trial. Results for the c9,t11 half conflict. If you have diabetes or prediabetes, this is not the pill for you.",
    "sources": [
     {
      "pmid": "37794481",
@@ -1133,7 +1379,7 @@
    "effect": "mixed",
    "direction": "neutral",
    "studies": 20,
-   "studies_basis": "20 studies that measured CRP, a common blood marker of inflammation (Rastgoo 2023). The same review pooled 15 studies for IL-6 and 16 for TNF-alpha.",
+   "studies_basis": "20 studies that measured CRP, a common blood marker of inflammation (Rastgoo 2023). The same review pooled 15 studies for IL-6 and 16 for TNF-alpha. A couple of trials in that review mixed CLA with other ingredients, and it does not say whether they are in these numbers.",
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
@@ -1213,7 +1459,7 @@
    "claim": "LDL Cholesterol",
    "type": "benefit",
    "applies_to": null,
-   "participants": 3217,
+   "participants": null,
    "grade_override": null,
    "safety_label": null,
    "counter_evidence": "In a one-year trial of 180 people, LDL rose from the starting point with one type of CLA, and HDL fell with the other.",
@@ -1233,8 +1479,9 @@
    ],
    "effect": "none",
    "direction": "neutral",
-   "studies": 49,
-   "studies_basis": "At least 49 trials. Asbaghi 2022 pools 66 comparisons for LDL and has 17 more comparisons than trials, so 66 comparisons means 49 trials or more.",
+   "studies": 40,
+   "studies_min": true,
+   "studies_basis": "At least 40 trials. A 2022 review (Asbaghi) pools 66 comparisons for LDL. We took off 17 extra doses or groups, 2 repeat papers on the same people, 5 trials of foods naturally rich in CLA, 1 that mixed CLA with a rice bran extract and 1 that mixed it with exercise. The review's average still has all of them in it, because they could not be separated out.",
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
@@ -1322,18 +1569,18 @@
    ],
    "effect": "small",
    "direction": "worsens",
-   "studies": 22,
-   "studies_basis": "22 trials in a 2022 review of liver blood tests, most of which measured ALT and AST. Separately, 3 published case reports of liver injury.",
+   "studies": 15,
+   "studies_basis": "At least 15 trials. A 2022 review (Haghighat) has 19 comparisons for each of the two main liver tests, ALT and AST, but a few trials tested two doses, so the true number is somewhere from 15 to 19. We could not open its trial list. On top of that there are 5 published case reports of liver injury, which are not counted as trials.",
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "Caution",
-   "grade_reason": "Liver blood tests stayed normal on average in trials. But three women have been reported with liver injury soon after starting CLA, and one needed a transplant. A harm that rare can slip past trials this small.",
-   "effect_number": "No change in ALT or AST versus placebo (19 comparisons each). In people at risk of heart disease, AST rose 2.54 IU/L (95% CI 0.06 to 5.01) and ALT did not change. Case reports: 3.",
+   "grade_reason": "Liver blood tests stayed normal on average in trials. But there are 5 published case reports of women with liver injury after taking CLA, and 2 of them needed a transplant. A harm that rare can slip past trials this small.",
+   "effect_number": "No change in ALT or AST versus placebo (19 comparisons each). In people at risk of heart disease, AST rose 2.54 IU/L (95% CI 0.06 to 5.01) and ALT did not change. Case reports: 5, including 2 liver transplants.",
    "real_life": "Most people will be fine. Stop and see a doctor if you get dark urine, yellow skin or eyes, or strong tiredness.",
    "groups": [
     {
-     "group": "The three reports",
-     "finding": "Women aged 26, 46 and 63. Two recovered after stopping it. The 63-year-old had liver failure and needed a transplant."
+     "group": "The five reports",
+     "finding": "Women aged 26, 42, 46, 63 and 77. Three recovered after stopping it. The 42-year-old and the 63-year-old had liver failure and needed a transplant. The 42-year-old also had Gilbert's syndrome, a liver condition that is usually harmless."
     },
     {
      "group": "Overweight adults, liver fat",
@@ -1345,8 +1592,8 @@
     }
    ],
    "dose": "About 3 g a day in trials; the case reports do not all give a dose",
-   "duration": "In the reports, trouble started within about a month",
-   "plain_english": "This one is rare but serious. In trials, liver tests barely move. Outside of trials, three women got liver injury soon after starting CLA, and one ended up needing a new liver. If you already have liver trouble, don't take it.",
+   "duration": "In three of the five reports, trouble started within about a month",
+   "plain_english": "This one is rare but serious. In trials, liver tests barely move. Outside of trials, five women have been reported with liver injury after taking CLA, and two of them needed a new liver. If you already have liver trouble, don't take it.",
    "sources": [
     {
      "pmid": "36270407",
@@ -1385,6 +1632,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "38975608",
+     "doi": "10.1016/j.jceh.2024.101408",
+     "title": "Conjugated Linoleic Acid-induced Hepatotoxicity Requiring Liver Transplant.",
+     "first_author": "Saffran N",
+     "year": 2024,
+     "journal": "Journal of clinical and experimental hepatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "who presented to the hospital with ALF secondary to weight loss supplements, who ultimately required liver transplantation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.14309/01.ajg.0000869388.88023.1f",
+     "title": "Toxic Hepatitis During Self-Medication With Conjugated Linoleic Acid",
+     "first_author": "Thakkar RR",
+     "year": 2022,
+     "journal": "The American Journal of Gastroenterology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the patient revealed that she had recently started consuming CLA-safflower oil to lose weight",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "26240766",
      "doi": "10.1155/2015/807354",
      "title": "Linoleic Acid Induced Acute Hepatitis: A Case Report and Review of the Literature.",
@@ -1393,7 +1664,7 @@
      "journal": "Case reports in hepatology",
      "type": "other",
      "read": "full_text",
-     "finding_quote": "the first case of CLA induced acute hepatitis in the United States and only the third case in the worldwide literature",
+     "finding_quote": "we present the first case of CLA induced acute hepatitis in the United States",
      "funding_or_coi": null
     },
     {
@@ -1420,7 +1691,8 @@
      "finding_quote": "developed lipoatrophy, hyperinsulinemia, and fatty liver",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "studies_min": true
   }
  ],
  "dosing": {
@@ -1529,7 +1801,7 @@
   },
   {
    "form": "Pure t10,c12",
-   "what_we_know": "The form behind the fat loss in mice. In people it is the worrying one: men with obesity who took 3.4 g a day for 12 weeks had 19% worse insulin resistance and higher CRP, a marker of inflammation. In an 18-week trial it took off no more fat than placebo. Avoid it.",
+   "what_we_know": "The form behind the fat loss in mice. In people it is the worrying one: men with obesity who took 3.4 g a day for 12 weeks had 19% worse insulin resistance and higher CRP, a marker of inflammation. It also made insulin resistance worse in 35 men with prediabetes. In an 18-week trial it took off no more fat than placebo. Avoid it.",
    "sources": [
     {
      "pmid": "12196420",
@@ -1556,6 +1828,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "22399314",
+     "doi": "10.1007/s12263-012-0289-3",
+     "title": "Influence of different CLA isomers on insulin resistance and adipocytokines in pre-diabetic, middle-aged men with PPARγ2 Pro12Ala polymorphism.",
+     "first_author": "Rubin D",
+     "year": 2012,
+     "journal": "Genes & nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with c9, t11 CLA and CLA isomer mix improving, but t10, c12 CLA isomer worsening",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "15090626",
      "doi": "10.1038/oby.2004.68",
      "title": "Effects of two conjugated linoleic Acid isomers on body fat mass in overweight humans.",
@@ -1571,7 +1855,7 @@
   },
   {
    "form": "Pure or mostly c9,t11",
-   "what_we_know": "The form found in milk and beef, also called rumenic acid. A mostly c9,t11 pill did nothing for body fat, blood sugar or cholesterol in 401 people over 6 months. In a smaller trial of men with obesity, it made insulin work 15% less well.",
+   "what_we_know": "The form found in milk and beef, also called rumenic acid. A mostly c9,t11 pill did nothing for body fat, blood sugar or cholesterol in 401 people over 6 months. Trials of the pure form disagree on insulin: it worked 15% less well in 25 men with obesity, but better after meals in 35 men with prediabetes.",
    "sources": [
     {
      "pmid": "19923377",
@@ -1595,6 +1879,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "c9,t11 CLA decreased insulin sensitivity by 15% (P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22399314",
+     "doi": "10.1007/s12263-012-0289-3",
+     "title": "Influence of different CLA isomers on insulin resistance and adipocytokines in pre-diabetic, middle-aged men with PPARγ2 Pro12Ala polymorphism.",
+     "first_author": "Rubin D",
+     "year": 2012,
+     "journal": "Genes & nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with c9, t11 CLA and CLA isomer mix improving, but t10, c12 CLA isomer worsening",
      "funding_or_coi": null
     }
    ]
@@ -1650,7 +1946,7 @@
  ],
  "safety": {
   "upper_limit": "Europe cleared two brand-name CLA oils at 3 to 3.5 g of CLA a day for up to 6 months. Beyond 6 months, or if you have type 2 diabetes, its reviewers said safety has not been shown. One trial gave people with obesity 6 g a day for up to a year and saw no harm, but only the first 28 weeks had a placebo group.",
-  "side_effects": "Mostly stomach stuff: diarrhea, soft stools, nausea, constipation. In a Spanish survey of 1,235 people using CLA foods, about 2% reported a side effect. In trials, people on CLA dropped out or complained about as often as people on placebo. Rarer but serious: three reports of liver injury. One 12-week trial also found arteries relaxed a little less well, though a later trial did not see that.",
+  "side_effects": "Mostly stomach stuff: diarrhea, soft stools, nausea, constipation. In a Spanish survey of 1,235 people using CLA foods, about 2% reported a side effect. In trials, people on CLA dropped out or complained about as often as people on placebo. Rarer but serious: five reports of liver injury, two of them ending in a transplant. One 12-week trial also found arteries relaxed a little less well, though a later trial did not see that.",
   "interactions": "In people with high blood pressure, CLA made the blood pressure drug ramipril work more strongly, so ask before mixing them. It can nudge blood sugar up, which works against diabetes medicine. We found no studies on mixing it with blood thinners or statins. That means nobody has checked, not that it's safe.",
   "talk_to_clinician_first": "Skip it if you have liver disease, or if you have type 2 diabetes or prediabetes. Don't take it while pregnant: we found no safety trials of CLA alone, and one study of 70 births linked more CLA in the baby's blood to a shorter pregnancy. That doesn't prove CLA was the cause. Avoid it while breastfeeding too. It passes into milk, and one of three small trials found it lowered the fat in the milk. Don't give it to children: in one trial, kids on CLA built less bone than kids on placebo.",
   "sources": [
@@ -1881,7 +2177,7 @@
   },
   {
    "claim": "It's a natural fat, so it can't hurt you",
-   "reality": "A usual 3 g dose is about 30 times what one group of UK adults got from food, and about half of it is a form that food barely contains. That form, taken alone, made insulin resistance worse in men with obesity. Three people have also had liver injury after taking CLA.",
+   "reality": "A usual 3 g dose is about 30 times what one group of UK adults got from food, and about half of it is a form that food barely contains. That form, taken alone, made insulin resistance worse in men with obesity. Five women have also been reported with liver injury after taking CLA, and two needed a transplant.",
    "sources": [
     {
      "pmid": "19968893",
@@ -1918,12 +2214,36 @@
      "read": "full_text",
      "finding_quote": null,
      "funding_or_coi": null
+    },
+    {
+     "pmid": "38975608",
+     "doi": "10.1016/j.jceh.2024.101408",
+     "title": "Conjugated Linoleic Acid-induced Hepatotoxicity Requiring Liver Transplant.",
+     "first_author": "Saffran N",
+     "year": 2024,
+     "journal": "Journal of clinical and experimental hepatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.14309/01.ajg.0000869388.88023.1f",
+     "title": "Toxic Hepatitis During Self-Medication With Conjugated Linoleic Acid",
+     "first_author": "Thakkar RR",
+     "year": 2022,
+     "journal": "The American Journal of Gastroenterology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "You just need to take it longer",
-   "reality": "Trials longer than 12 weeks found the same 1 lb gap as shorter ones. When people from a one-year trial kept taking it for a second year, they didn't lose any more fat.",
+   "reality": "Maybe a little, but the proof is weak. In overweight people, 7 trials of 6 months or more averaged about 2.9 lb (1.33 kg) of fat, but 4 were poorly reported. A bigger, newer review found the same 1 lb gap before and after 12 weeks. One trial then gave everyone CLA for a second year, with no placebo group. People already on it lost no more fat. People who switched from placebo lost about 3.7 lb (1.7 kg).",
    "sources": [
     {
      "pmid": "37671495",
@@ -1936,6 +2256,18 @@
      "read": "full_text",
      "finding_quote": null,
      "funding_or_coi": "No funding; authors declare no conflicts."
+    },
+    {
+     "pmid": "21990002",
+     "doi": "10.1007/s00394-011-0253-9",
+     "title": "The efficacy of long-term conjugated linoleic acid (CLA) supplementation on body composition in overweight and obese individuals: a systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Onakpoya IJ",
+     "year": 2012,
+     "journal": "European journal of nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
     },
     {
      "pmid": "15795434",
@@ -1989,9 +2321,11 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was used up. All 61 DOIs were matched in OpenAlex on 2026-12-23 with no retractions. Four papers have no DOI and were checked only in PubMed (PMIDs 12173945, 17119522, 33815928, 22345346).",
-  "Trial counts for Body Fat (23), Body Weight (57), Muscle Mass (19) and LDL (49) are lower bounds worked out from comparisons minus extra arms. The reviews do not print trial counts per outcome.",
-  "Asbaghi 2024 includes a couple of trials that mixed CLA with other ingredients and some repeat papers on the same people. They could not be taken out of the pooled numbers.",
+  "Scite check pending: the daily limit was used up. All 63 DOIs were matched in OpenAlex on 2026-12-23 with no retractions. Four papers have no DOI and were checked only in PubMed (PMIDs 12173945, 17119522, 33815928, 22345346).",
+  "Trial counts for Body Fat (30), Body Weight (41), Muscle Mass (17) and LDL (40) are floors. Fat and muscle are hand counts from summaries. Weight and LDL are comparisons minus extra arms, repeat papers, food trials and blends listed in the trial tables, because the reviews do not say which trials measured each outcome.",
+  "Liver Injury: 19 is the number of comparisons for ALT and for AST, so it is a ceiling. The trial table (PMID 36270407) is not open access.",
+  "Two of the five liver case reports were read only as summaries: Saffran 2024 does not say in its summary how long CLA was taken, and Thakkar 2022 is a conference abstract found in Consensus and not in PubMed. It names a CLA-safflower oil product.",
+  "Asbaghi 2024 includes a couple of trials that mixed CLA with other ingredients (Sneddon 2008 with fish oil, Kim 2008 with gamma-oryzanol) and about 10 repeat papers on the same people. They could not be taken out of the pooled numbers.",
   "Muscle Mass is a close call: 0.27 kg sits just under the 0.3 kg line, and the high-quality trials show 0.65 kg.",
   "Insulin Sensitivity could be argued as a harm (Caution) because of the pure t10,c12 result. Few people buy that form, so the row stays on the usual mix and the harm is in the groups, forms and safety text.",
   "For three insulin trials (Eyjolfson 2004, Bulut 2013, Esmaeili Shahmirzadi 2019) the summary only gives a before and after change, so they count as no difference from placebo.",
@@ -2114,6 +2448,21 @@
    "tool": "Consensus",
    "query": "EFSA safety opinion on CLA-rich oils",
    "results": 10
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND hepatitis or liver injury AND case, patient or registry (second search, no new cases after the 2024 one)",
+   "results": 5
+  },
+  {
+   "tool": "Consensus",
+   "query": "CLA supplement liver injury case report (found the 2022 conference case)",
+   "results": 30
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "CLA with exercise in overweight Iranians; CLA with gamma-oryzanol",
+   "results": 3
   }
  ]
 }

@@ -1,52 +1,52 @@
 {
  "slug": "berberine",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "Berberine won't make me lose weight and it's nothing like Ozempic. It might lower my blood sugar or cholesterol a little if they're high, but it clashes with medicines and has rarely caused a dangerous heart rhythm.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial: about 0.85 kg pooled, under the 1 kg line; zero in the best trial (Lei 2026, n=337)",
    "my_studies": 21,
-   "why_if_different": null
+   "why_if_different": "Same letter and effect. Our count of 6 is wrong: see F2."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research: 3 single-ingredient trials, 1 benefit (Rondanelli 2023), 2 null (Lei 2026, Koperska 2024)",
    "my_studies": 3,
-   "why_if_different": null
+   "why_if_different": "Same letter. I had too_little_research, because 3 trials is under the 4 the rubric needs for 'none' (F8)."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small: about 9 mg/dL vs placebo, mostly people with raised sugar; little or nothing at normal sugar",
    "my_studies": 18,
-   "why_if_different": null
+   "why_if_different": "I graded the pooled average (B). C is fair: at normal blood sugar the pool shows nothing (-1.8 mg/dL, not clear) and the 337-person trial found no change, so the typical buyer gets little. I accept C."
   },
   {
    "claim": "Insulin Sensitivity",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small, moderate consistency: HOMA-IR -0.85, metabolic illness; null in Lei 2026",
    "my_studies": 12,
-   "why_if_different": null
+   "why_if_different": "I graded the pooled average (B). C is fair because the largest trial and the two low-bias trials in Zamani 2022 found nothing. I accept C."
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "moderate on Blais (-18 mg/dL, high cholesterol), small on Lei (-8); moderate consistency, some concerns",
    "my_studies": 14,
-   "why_if_different": null
+   "why_if_different": "Still a difference. Effect small and consistency moderate match mine. The C comes only from 'serious_concerns', but the review with a GRADE rating (Zamani 2022) says low, which our rubric calls 'some_concerns'. That gives B (F3)."
   },
   {
    "claim": "HDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial: about 2 mg/dL",
    "my_studies": 15,
@@ -54,23 +54,23 @@
   },
   {
    "claim": "Triglycerides",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small, moderate consistency: about -30 mg/dL in dyslipidemia; null in Lei 2026",
    "my_studies": 18,
-   "why_if_different": null
+   "why_if_different": "I graded the pooled average (B). C is fair: the 337-person, 84-man and 70-person placebo trials and three low-bias trials in Zamani 2022 were all null. I accept C."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed: -5.5 mmHg in a pool with barberry and blends; -0.9 (ns) for purified berberine vs placebo; null in Lei",
    "my_studies": 6,
-   "why_if_different": null
+   "why_if_different": "I had mixed because Zamani 2022 pooled -5.5 mmHg. That pool includes barberry and blends, and purified berberine against placebo is about -0.9, not clear. I accept D, but the wording is too absolute (F5)."
   },
   {
    "claim": "PCOS Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed: hormone blood tests improve, no better live birth vs placebo and worse than letrozole; serious concerns",
    "my_studies": 12,
@@ -78,15 +78,15 @@
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed, low consistency: CRP pools disagree (+0.05 ns to SMD -1.5)",
    "my_studies": 9,
-   "why_if_different": null
+   "why_if_different": "Same letter. My 9 was the Zamani pool, which mixes in barberry. A hand count is better, but one placebo trial is missing (F7)."
   },
   {
    "claim": "Liver Enzymes",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed: falls in open-label fatty liver trials, no change in broader pools or Lei",
    "my_studies": 12,
@@ -94,22 +94,292 @@
   },
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research outside PCOS: 1 trial in men (about +40 ng/dL, below the 50 line), 1 in women",
    "my_studies": 2,
-   "why_if_different": null
+   "why_if_different": "Same letter. I also counted the trial in 100 women. Counting men only is fine."
   },
   {
    "claim": "Heart Rate",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "rare QT/torsades case reports; two placebo-controlled trials with rhythm monitoring (Zeng 2003, Zhang 2022) saw no harm, in heart patients. Wrong name for the claim: it is rhythm, not rate",
    "my_studies": 2,
-   "why_if_different": null
+   "why_if_different": "Same word. My count is 2 against 0; I later found a third trial that reported ECG problems (F1)."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Heart Rate (studies, studies_basis, counter_evidence)",
+   "problem": "The row says 0 studies and 'We didn't find a trial built to check heart rhythm.' Placebo-controlled trials that monitored rhythm exist. Zeng 2003: 156 heart failure patients on 1.2 to 2 g a day, 24-hour heart monitor at entry, rhythm problems tracked, 'Proarrhythmia was not observed'. Zhang 2022: 200 heart bypass patients, double-blind, 7 days of continuous monitoring, atrial fibrillation 20% on berberine against 35% on placebo. Ming 2021 also reported abnormal ECG or heart problems in 3 people on berberine and 2 on placebo (from the safety table in Liu 2025). A 2023 review pooled 10 more randomized trials in people with extra heartbeats, mostly against heart rhythm drugs. The rubric counts controlled trials that checked for the harm, so 0 is wrong, and leaving them out makes the evidence look one-sided.",
+   "fix": "Count the trials that checked (at least 3), list them in counted_trials, and delete the 'didn't find a trial' line. Add a sentence: in trials of heart patients under monitoring, no extra dangerous rhythms were seen, but they weren't in healthy people taking it unsupervised and didn't settle the QT question. Keep Caution.",
+   "evidence_pmids": [
+    "12860219",
+    "36178742",
+    "34365978",
+    "40740996",
+    "37855412"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Body Weight (studies 6, counted_trials)",
+   "problem": "The count misses trials. Liu 2025, which we opened in full, lists 8 trials of purified berberine against placebo that measured BMI. Only 2 of them (Pu 2021, Zhao 2021) are counted. Missing: Zhang 2008, Perez-Rubio 2013, An 2014, Ming 2021, Wang 2016 and Ruiz-Herrera 2023, whose summary also reports a weight drop on berberine. Zamani 2022's weight pool also lists Derosa 2013, a double-blind placebo trial in 144 low-risk adults, the closest to a typical buyer, plus Gu 2010 and Wei 2012. So the true count is at least 12. The line 'three of the four trials that did find some were in people taking antipsychotic medicine' rests on the short list.",
+   "fix": "Recount from Liu 2025 table 1 and Zamani 2022 table 1, counting only plain berberine and only trials with a between-group result we can see. If some can't be confirmed, set studies_min true and say so. Rewrite or drop the 'three of the four' line. The grade stays D. Useful extra support: the four better-run trials in Zamani's weight pool averaged +0.07 kg (-0.76 to 0.91).",
+   "evidence_pmids": [
+    "40740996",
+    "36313096",
+    "37611246",
+    "23441841",
+    "18397984",
+    "23808999",
+    "23869585",
+    "34365978",
+    "22019891"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "LDL Cholesterol (grade C)",
+   "problem": "Effect small, consistency moderate and 14 trials give a B under the rubric. The C comes only from quality 'serious_concerns'. The one review in the file that gives a GRADE rating (Zamani 2022) rates LDL as low, and the rubric maps low to 'some_concerns'; only very low is 'serious'. It also ranks wrongly next to other pages: green tea extract gets a B for about 5 mg/dL, while berberine gets a C for 18 on average and 8 in a careful 337-person placebo trial.",
+   "fix": "Set quality to some_concerns, which makes it a B, and rewrite grade_reason. If the team still wants C, record it as a grade_override with a reason that would also hold for green tea extract. Apply the same quality fix to Blood Glucose, Insulin Sensitivity, HDL and Triglycerides (Zamani rates all of them low); their letters don't change.",
+   "evidence_pmids": [
+    "36313096",
+    "36941490",
+    "41543854"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Heart Rate (claim name)",
+   "problem": "The warning is about a dangerous rhythm (long QT, torsades), not a fast pulse. Under 'Heart Rate' a visitor scanning the list would skip it, and the same name on caffeine, yohimbine and L-theanine means beats per minute.",
+   "fix": "Add 'Heart Rhythm' to claims.json and rename the row. The file already proposes this. Also update 'see Heart Rate' in side effects.",
+   "evidence_pmids": [
+    "42488242",
+    "42684237",
+    "42647909"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Blood Pressure (plain_english, counted trials)",
+   "problem": "'Against a real placebo, berberine hasn't lowered blood pressure' is too absolute. A 2026 review of placebo-controlled trials in people with schizophrenia says berberine lowered the top number and calls it one of its most consistent findings. Another 2026 review of three schizophrenia trials found -1.6 mmHg, not clear. Neither is cited, and those trials aren't in the count of 4.",
+   "fix": "Soften to 'Most placebo trials found no clear drop in blood pressure.' Cite both reviews in the counter evidence, look for the schizophrenia trials' own results, and add them or set studies_min. D still looks right.",
+   "evidence_pmids": [
+    "42442701",
+    "42433212",
+    "40740996"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "PCOS Symptoms (counter_evidence)",
+   "problem": "The newest review on fertility in PCOS is missing. Ha 2024 pooled 10 trials (713 women): berberine added to standard medicine gave more ovulation (ratio 1.41, 1.26 to 1.60) and more pregnancies (1.96, 1.59 to 2.41). The page says berberine 'added nothing' to letrozole, which is true of the 644-woman trial but reads as the whole story. The testosterone figure (-0.34) also mixes berberine alone with berberine added to medicine, and the number line doesn't say so.",
+   "fix": "Add Ha 2024 to the counter evidence, noting it is an add-on result and mostly pregnancies, not births. Say 'in the largest trial it added nothing'. Label the testosterone pool as alone and added to medicine together. C stays.",
+   "evidence_pmids": [
+    "39236662",
+    "27336209",
+    "31915452"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Inflammation (groups, counted_trials)",
+   "problem": "One of the two 'benefit' trials was in people with schizophrenia, and others were in heart procedure and COVID patients, but the row's groups name only fatty liver and prediabetes. A placebo trial is also missing: Zhang 2022 (200 heart bypass patients) reports that berberine significantly lowered CRP and IL-6.",
+   "fix": "Add a group line naming the schizophrenia, heart and COVID patients. Check Zhang 2022 for a between-group CRP result and count it. C stays.",
+   "evidence_pmids": [
+    "35037116",
+    "36178742",
+    "22220931",
+    "37654997"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Body Fat (effect 'No effect')",
+   "problem": "The rubric needs 4 or more trials, or one very large one, for 'none'. This row has 3, one of them positive.",
+   "fix": "Use too_little_research, or argue in studies_basis that the 337-person scan trial counts as very large. The grade stays D either way.",
+   "evidence_pmids": [
+    "41543854",
+    "39042390",
+    "37522683"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "One-liner; Dose and safety (pregnancy)",
+   "problem": "Pregnancy and breastfeeding are only in the last paragraph of the page and, for PCOS, in one row. The one-liner mentions medicines but not pregnancy. Young women looking for weight loss are a main audience here. The advice itself is clear and well worded.",
+   "fix": "Add to the one-liner: 'Skip it if you're pregnant, trying to be, or breastfeeding.'",
+   "evidence_pmids": [
+    "8513024"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Dose and safety (G6PD)",
+   "problem": "There is no mention of G6PD deficiency, a common inherited blood condition. A 1996 review says berberine can cause severe breakdown of red blood cells in babies who have it. The Fok review we cite discusses G6PD and disputes the evidence for herbs in general.",
+   "fix": "Add a short line: 'Ask a doctor first if you or your baby has G6PD deficiency. Older reports link berberine to red blood cell breakdown in babies with it, though the evidence is disputed.'",
+   "evidence_pmids": [
+    "9104069",
+    "11803427"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Missing row: Diarrhea or IBS Symptoms",
+   "problem": "Berberine has long been used for diarrhea and there are controlled trials: 132 people with diarrhea-type IBS were randomized to berberine or placebo for 8 weeks and berberine did better on diarrhea, urgency and pain; a 165-person trial in acute bacterial diarrhea was partly positive. Both names are in the vocabulary, and the page never mentions it.",
+   "fix": "Add an IBS Symptoms or Diarrhea row with a hand count, or note why it was left out. On these two trials it would be a C at most.",
+   "evidence_pmids": [
+    "26400188",
+    "3549923"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "Source quotes in several rows",
+   "problem": "Some quotes don't support the claim they sit under. Blood Glucose and Triglycerides quote Zamani on risk of bias. Blood Glucose quotes Ibi 2025 on liver and kidney markers. Inflammation quotes Omidvar 2023 on COVID symptoms, though the same sentence reports CRP. Body Weight quotes Lei 2026 on belly fat. The metformin myth quotes Yin 2008 on stomach trouble. The Zamani blood pressure quote is a sentence fragment.",
+   "fix": "Swap in the matching sentence. Yin 2008 has 'The hypoglycemic effect of berberine was similar to that of metformin.'",
+   "evidence_pmids": [
+    "36313096",
+    "40278369",
+    "37654997",
+    "41543854",
+    "18442638"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "medium",
+   "where": "Body Weight (plain_english 'Reviews put the average loss at about 2 lb')",
+   "problem": "The visible text doesn't say these averages mix products. Zamani 2022 includes barberry juice, blends and a drug made from berberine, and we only read the summary of Elahi Vahed 2026, so its mix is unknown. Blood Pressure explains this well. Body Weight hides it in the number line and the count note.",
+   "fix": "Add a few words, for example: 'Reviews, some of which mix in barberry, put the average loss at about 2 lb.'",
+   "evidence_pmids": [
+    "36313096",
+    "41310257"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "Heart Rate (number of cases)",
+   "problem": "A fourth published case isn't mentioned: a 56-year-old woman with the same rhythm (QTc 667 ms) while taking berberine 250 mg and up to 6 times the advised dose of hemp oil.",
+   "fix": "Say four cases, and that two had other supplements involved.",
+   "evidence_pmids": [
+    "35607330"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Moderate improvement, in people with metabolic conditions such as type 2 diabetes. Notes the size varies a lot between trials.",
+   "agree": "partly"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "C",
+   "their_grade": "C",
+   "their_view": "Small improvement, shown on their high cholesterol page.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Liver Enzymes",
+   "our_grade": "C",
+   "their_grade": "A",
+   "their_view": "One search result showed an A, but the table was garbled and their own study summary says a pooled analysis found no effect on ALT or AST. Treat the letter as unreliable.",
+   "agree": "no"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Improved, but the effects were fairly small. Rejects the nature's Ozempic label.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Improves insulin resistance in people with metabolic conditions.",
+   "agree": "partly"
+  },
+  {
+   "claim": "HDL Cholesterol",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Changes not consistently found.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Triglycerides",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Lower in people with raised blood lipids, not consistent in fatty liver or heart disease.",
+   "agree": "partly"
+  },
+  {
+   "claim": "PCOS Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "May improve hormones such as testosterone and may support fertility.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Inflammation",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "A modest drop in CRP in pooled analyses.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Listed as an outcome, but nothing readable.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing specific found.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Testosterone",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Only discussed for women with PCOS.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Heart Rate",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "No heart rhythm warning turned up in search.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

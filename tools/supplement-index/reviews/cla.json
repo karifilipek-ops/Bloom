@@ -290,5 +290,147 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Added Saffran 2024, and a new search found a fifth case: a 77-year-old woman whose liver tests normalized after stopping a CLA-safflower oil (Thakkar 2022, conference abstract, DOI 10.14309/01.ajg.0000869388.88023.1f, not in PubMed). Every mention now says five women and two transplants, and \"within about a month\" is limited to the three reports that show it.",
+   "evidence_pmids": [
+    "38975608",
+    "22345346",
+    "18720003",
+    "26240766"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Studies is now 19, the number of comparisons for ALT and for AST. The trial table is not open access, so studies_basis says 19 is a ceiling, the true number could be as low as 15, and the 5 case reports are separate.",
+   "evidence_pmids": [
+    "36270407"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Body Fat (30) and Muscle Mass (17) are now hand counts with every trial listed. Body Weight (41) and LDL (40) are the comparisons minus extra arms, repeat papers, food trials and blends found in the trial tables. All four are floors and set studies_min.",
+   "evidence_pmids": [
+    "37671495",
+    "36438733"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Each pooled row now says in studies_basis that some trials mixed CLA with other ingredients and could not be separated out. The blends are Sneddon 2008 (fish oil) and Kim 2008 (gamma-oryzanol, DOI 10.3746/jfn.2008.13.3.146). Michishita 2010 gave the same amino acids to both groups, so it is not a blend problem.",
+   "evidence_pmids": [
+    "18356842",
+    "20819421",
+    "37671495"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The first paragraph and the \"take it longer\" myth both give 2.9 lb in 7 trials of 6 months or more, with the weakness. The myth also says the second year had no placebo group and that people who switched from placebo lost about 3.7 lb. D stays.",
+   "evidence_pmids": [
+    "21990002",
+    "15795434",
+    "37671495"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "applies_to is now \"People at risk of heart disease\", and the first sentence names them. Healthy adults (no change) stay in the text and groups.",
+   "evidence_pmids": [
+    "37794481",
+    "28176632"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Added a Rubin 2012 group and used the suggested wording. The two single-form entries under Forms now match.",
+   "evidence_pmids": [
+    "22399314",
+    "15277146",
+    "12196420"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The one-liner now ends \"Skip it if you have diabetes or liver trouble.\"",
+   "evidence_pmids": [
+    "15447895",
+    "37794481"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The text now says about 0.6 lb throughout, and gives the 1.4 lb from the best-run trials in the first paragraph.",
+   "evidence_pmids": [
+    "37671495"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "counter_evidence now mentions the yogurt trial: resting burn rose from the starting point, but it was not shown to beat placebo.",
+   "evidence_pmids": [
+    "17298695"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "disputed",
+   "what": "Kept 6. Hung 2012 is in Consensus and OpenAlex (DOI 10.5297/ser.1404.010) but not PubMed. Its summary says CLA after exercise could not improve later endurance performance.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Metabolic Rate",
+   "action": "disputed",
+   "what": "Kept 6. Steck 2007 measured resting energy use, but its summary gives no result, so the rubric leaves it out. studies_basis now says so.",
+   "evidence_pmids": [
+    "17449580"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "partly",
+   "what": "Kept trivial, wrong way and 10 studies, now labeled for people at risk of heart disease. The healthy-adult review does not say how many of its 32 trials measured glucose, so 20 could not be confirmed.",
+   "evidence_pmids": [
+    "37794481",
+    "28176632"
+   ]
+  },
+  {
+   "id": "Insulin Sensitivity",
+   "action": "fixed",
+   "what": "D stays, as the reviewer now accepts: 10 of 15 trials found no difference and none was a clear win.",
+   "evidence_pmids": [
+    "37794481"
+   ]
+  },
+  {
+   "id": "LDL Cholesterol",
+   "action": "partly",
+   "what": "Not 56, which is the whole review. Lowered from 49 to a floor of 40 after removing repeats, food trials, a blend and an exercise mix.",
+   "evidence_pmids": [
+    "36438733"
+   ]
+  },
+  {
+   "id": "Liver Injury",
+   "action": "fixed",
+   "what": "Studies is 19, as the reviewer found. Case reports are now 5, one more than the reviewer had, with 2 transplants.",
+   "evidence_pmids": [
+    "36270407",
+    "38975608"
+   ]
+  }
+ ]
 }
