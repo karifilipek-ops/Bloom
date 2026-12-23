@@ -275,7 +275,9 @@
     var e = L.entryOf(S.ix, h.id, date);
     if (h.kind === "binary") {
       var on = s.status === "done";
-      return '<div class="hb-ctrl' + busy + '"><button type="button" class="hb-check" data-act="done" data-h="' + h.id + '" data-d="' + date + '" aria-pressed="' + on + '"' + shut +
+      // members (H9 polish): a done row's Undo sits beside its check, on the row's one line, instead of a line of its own
+      var undo = S.member && on && !future ? '<button type="button" class="hb-link hb-undo" data-act="undo" data-h="' + h.id + '" data-d="' + date + '">Undo</button>' : "";
+      return '<div class="hb-ctrl' + busy + '">' + undo + '<button type="button" class="hb-check" data-act="done" data-h="' + h.id + '" data-d="' + date + '" aria-pressed="' + on + '"' + shut +
         (future ? ' disabled aria-label="' + esc(h.name) + ': can&rsquo;t be completed early"' : ' aria-label="' + (on ? "Undo " + esc(h.name) + " for " + label : "Mark " + esc(h.name) + " done for " + label) + '"') + ">" +
         (on ? icon("check", 24) : "") + "</button></div>";
     }
@@ -299,7 +301,7 @@
     }
     var acts = [];
     if (!future) {
-      if (h.kind === "binary" && s.status === "done") acts.push('<button type="button" class="hb-link" data-act="undo" data-h="' + h.id + '" data-d="' + date + '">Undo</button>');
+      if (h.kind === "binary" && s.status === "done" && !S.member) acts.push('<button type="button" class="hb-link" data-act="undo" data-h="' + h.id + '" data-d="' + date + '">Undo</button>');
       if (h.kind === "amount" && s.status !== "skipped") acts.push(S.q[k] && S.q[k].inflight
         ? '<button type="button" class="hb-link" data-act="editamt" data-h="' + h.id + '" data-d="' + date + '" aria-disabled="true">Saving&hellip;</button>'
         : '<button type="button" class="hb-link" data-act="editamt" data-h="' + h.id + '" data-d="' + date + '">Edit amount</button>');
@@ -1132,13 +1134,16 @@
   // (one art pixel, every 520 ms), a blink every few seconds, now and then a smile, and a cheer after a check-in.
   // Off for reduced motion. Each render mounts it again and restarts its timers.
   var charT = [];
+  // members (H9 polish): the character is the panel's hero on Today and Progress, 176 px tall: Tiny's 48 x 88 art at
+  // 2 CSS px per art pixel (4 screen pixels at 2x, 6 at 3x), so every art pixel stays whole on 1x, 2x and 3x screens
+  var HERO_H = 176;
   function mountChar(small) {
     charT.forEach(clearTimeout); charT = [];
     var el = root.querySelector("#hb-char"), C = window.BMCharacters;
     if (!el || !C) return;
     var big = window.matchMedia && matchMedia("(min-width: 960px)").matches, m;
     var cheer = S.cheerUntil && Date.now() < S.cheerUntil;
-    try { S.charM = m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
+    try { S.charM = m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: S.member ? HERO_H : small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var later = function (fn, ms) { charT.push(setTimeout(function () { if (el.isConnected) fn(); }, ms)); };
     if (cheer) later(function () { m.express("neutral"); }, S.cheerUntil - Date.now());

@@ -742,3 +742,75 @@ html.mb-on .site-header .mb-testchip { top: calc(var(--mb-headtop) - 18px); }
 /* Habits shows TEST inline after its title and hides the header's chip (H9), so the header keeps the plain inset line
    there: the chip it hides doesn't move the wordmark down */
 html.mb-on body.hb-member .site-header:has(.mb-testchip) { --mb-headtop: max(22px, env(safe-area-inset-top, 0px)); }
+
+/* ---------- H9 polish: the Pixel aura card, the rows and the habit picker (Tony's screenshot review) ----------
+   Spacing from DESIGN.md's phone scale (8 / 16 / 24), type from its scale (title 28, body 21, label 19), no new
+   colours: every colour here is one habits.css already uses. */
+/* the day card: a stacked hero. The date on top, Tiny centred on his stage at 2 CSS px per art pixel (176 px tall),
+   his level as a nameplate under him, then today: Daily XP, n / m done, the bar, the week. 16 px padding all round. */
+body.hb-member .hb-daypanel { padding: 16px; }
+body.hb-member .hb-daypanel .hb-pdate { margin: 0; line-height: 24px; }
+body.hb-member .hb-dayhero { display: block; margin: 0; text-align: center; }
+body.hb-member .hb-dayhero .hb-ministage { height: 200px; margin: 0; }   /* 176 px of Tiny + 8 px to his feet + the platform */
+body.hb-member .hb-game .hb-stage::after { left: calc(50% - 72px); right: calc(50% - 72px); bottom: 2px; height: 16px; }
+body.hb-member .hb-game .hb-stage .hb-ripple { left: calc(50% - 72px); right: calc(50% - 72px); bottom: 2px; height: 16px; }
+body.hb-member .hb-game .hb-beam { left: calc(50% - 104px); right: calc(50% - 104px); }
+body.hb-member .hb-game .hb-char { margin-bottom: 10px; }
+body.hb-member .hb-dayhero .hb-lv { margin: 16px 0 0; font-size: 19px; line-height: 24px; letter-spacing: .1em; }
+body.hb-member .hb-game .hb-lv { transform-origin: center; }
+body.hb-member .hb-dayhero .hb-xpmini { margin: 8px 0 0; }
+body.hb-member .hb-dayhero .hb-xpmini i { height: 12px; }
+/* "260 / 900 XP" and "640 XP to level 4" on one line under the bar, at its two ends */
+body.hb-member .hb-dayhero .hb-xptext { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: 19px; line-height: 20px; text-align: left; }
+body.hb-member .hb-dayhero .hb-xptext br { display: none; }
+/* today, under the hero: one 16 px step from it, 8 px inside each group */
+body.hb-member .hb-daypanel .hb-dxp { margin: 24px 0 0; min-height: 40px; padding: 0 12px; box-sizing: border-box; }
+body.hb-member .hb-daypanel .hb-dxp b { font-size: 21px; }
+body.hb-member .hb-daypanel .hb-sum { margin: 16px 0 8px; gap: 8px; min-height: 0; }
+body.hb-member .hb-daypanel .hb-count { font-size: 21px; line-height: 28px; }
+body.hb-member .hb-daypanel .hb-count b { font-size: 28px; }
+body.hb-member .hb-daypanel > .hb-bar { margin: 0; }
+body.hb-member .hb-daypanel .hb-week { margin-top: 16px; padding-bottom: 8px; }
+body.hb-member .hb-daypanel .hb-weeknav { margin: 0; min-height: 48px; }
+
+/* Progress: the same hero size, beside the level (its big number keeps the side-by-side layout) */
+body.hb-member .hb-pgame { padding: 16px; }
+body.hb-member .hb-pgame .hb-hero { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; }
+body.hb-member .hb-pgame .hb-stage { height: 200px; }
+body.hb-member .hb-pgame .hb-stage::after { left: 8px; right: 8px; }
+body.hb-member .hb-pgame .hb-stage .hb-ripple { left: 8px; right: 8px; }
+body.hb-member .hb-pgame .hb-beam { left: -8px; right: -8px; }
+body.hb-member .hb-pgame .hb-lv { font-size: 17px; line-height: 20px; }
+body.hb-member .hb-pgame .hb-lvnum { margin: 4px 0 0; }
+body.hb-member .hb-pgame .hb-ttl { margin: 8px 0 16px; line-height: 20px; }
+body.hb-member .hb-pgame .hb-xptext { margin: 8px 0 0; font-size: 19px; line-height: 22px; }
+body.hb-member .hb-pgame .hb-dxp { margin: 16px 0 0; min-height: 40px; padding: 0 12px; box-sizing: border-box; }
+body.hb-member .hb-pgame .hb-counters { margin-top: 8px; }
+body.hb-member .hb-pgame .hb-counters div { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 8px 4px; }
+body.hb-member .hb-pgame .hb-counters span { display: block; line-height: 14px; text-wrap: balance; }
+
+/* the rows: the name reads first (VT323 24 px), the status second (19 px, the label step), and the controls are a
+   40 px visual square / 40 px tall + button with an invisible 48 x 48 hit area around them (::before). A done row's
+   Undo sits beside its check on the row's one line. 12 px padding, 12 px between icon, words and controls. */
+body.hb-member .hb-list .hb-row { gap: 4px 12px; padding: 12px; min-height: 72px; box-sizing: border-box; }
+body.hb-member .hb-row .hb-name { font-size: 24px; line-height: 24px; letter-spacing: .02em; padding: 12px 0; margin: -12px 0; }
+body.hb-member .hb-row .hb-meta { font-size: 19px; line-height: 22px; letter-spacing: .03em; margin-top: 2px; }
+body.hb-member .hb-row .hb-ctrl { gap: 4px; }
+body.hb-member .hb-row .hb-check, body.hb-member .hb-row .hb-plus { position: relative; height: 40px; border-radius: 10px; margin: 4px; }
+body.hb-member .hb-row .hb-check { width: 40px; }
+body.hb-member .hb-row .hb-check svg { width: 22px; height: 22px; }
+body.hb-member .hb-row .hb-plus { min-width: 56px; padding: 0 10px; font-size: 21px; }
+body.hb-member .hb-row .hb-check::before, body.hb-member .hb-row .hb-plus::before { content: ""; position: absolute; inset: -7px; }
+body.hb-member .hb-row .hb-undo { min-height: 48px; min-width: 48px; justify-content: center; padding: 0 4px; font-size: 19px; }
+body.hb-member .hb-row .hb-rowact { gap: 0 16px; margin: 0; }
+body.hb-member .hb-row .hb-rowact .hb-link { min-height: 48px; margin: -8px 0 -12px; font-size: 19px; }
+body.hb-member .hb-row .hb-amt { margin-top: 4px; }
+
+/* the habit picker: a label that wraps sets tight, balanced lines (20 px on the 19 px pixel face), centred beside
+   its icon, and the tiles in a row share one height (the grid stretches them). Whole words only. */
+body.hb-member .mb-tplgrid { gap: 8px; align-items: stretch; }
+body.hb-member .mb-tpl { min-height: 56px; padding: 8px 12px; gap: 12px; font-size: 19px; line-height: 20px; letter-spacing: .02em; }
+body.hb-member .mb-tpl span:last-child { text-wrap: balance; line-height: 20px; }
+@media (max-width: 360px) {
+  body.hb-member .mb-tpl { padding: 8px 8px; gap: 8px; font-size: 18px; line-height: 20px; }
+}
