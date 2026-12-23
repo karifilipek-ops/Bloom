@@ -162,7 +162,11 @@
   function oneRepMax(weight, reps) { return weight * (36 / (37 - reps)); }
 
   // ---------- checking and stepping a score ----------
-  function limits(ref, unit) { var g = ref.d.valid_range; return [E.convert(g[0], ref.unit, unit), E.convert(g[1], ref.unit, unit)]; }
+  // [lowest, highest] score a result can be. Never past the human record: a card for a 1,000 lb bench would carry our name.
+  function limits(ref, unit) {
+    var g = ref.d.valid_range, r = REACH[ref.d.protocol_id][unit][ref.d.group.sex === "male" ? 0 : 1], lo = E.convert(g[0], ref.unit, unit), hi = E.convert(g[1], ref.unit, unit);
+    return [r[0] === null ? lo : Math.max(lo, r[0]), r[1] === null ? hi : Math.min(hi, r[1])];
+  }
   function rangeText(test, ref, unit) {      // "10 to 1100 lb"
     var g = limits(ref, unit), step = unit === "s" ? 1 : test.kind === "height" ? 1 : g[1] > 100 ? 5 : 1;
     var lo = Math.ceil(g[0] / step - 1e-9) * step, hi = Math.floor(g[1] / step + 1e-9) * step;
@@ -328,7 +332,7 @@
   // ---------- the line under the What If ----------
   // The very words the line under the chart would use for that score, and nothing else (Tony, Dec 2026: no "97 lb more").
   function onYou(score, what) { return Math.abs(what - score) < 0.05; }
-  function then(test, ref, score, what, unit) { return onYou(score, what) ? "Slide to see where you\u2019d rank" : phrase(test, rank(ref, what, unit)); }
+  function thenLine(test, ref, score, what, unit) { return onYou(score, what) ? "Slide to see where you\u2019d rank" : phrase(test, rank(ref, what, unit)); }
   function thenSaid(test, ref, score, what, unit) { return onYou(score, what) ? "same as your result" : phrase(test, rank(ref, what, unit)); }      // for screen readers
 
   // ---------- the same score against each age band and weight class ----------
@@ -394,7 +398,7 @@
     whom: whom, groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, besideScore: besideScore, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach,
-    whole: whole, phrase: phrase, beaten: beaten, best: best, caption: caption, onYou: onYou, then: then, thenSaid: thenSaid,
+    whole: whole, phrase: phrase, beaten: beaten, best: best, caption: caption, onYou: onYou, thenLine: thenLine, thenSaid: thenSaid,
     SOURCE_LINE: SOURCE_LINE, about: about, crowdWho: crowdWho, crowdHow: crowdHow, round: round
   };
 });

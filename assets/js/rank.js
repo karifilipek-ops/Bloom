@@ -486,7 +486,7 @@
         if (!(value > 0)) throw new T.Problem("value", "Enter your weight.");
         var meters = E.convert(tall, lengthUnit(), "cm") / 100;
         score = T.round(E.convert(value * (1 - fatNow() / 100), weightUnit(), "kg") / (meters * meters), 1); est = true;      // to one decimal, as it is shown
-        if (score < ref.d.valid_range[0] || score > ref.d.valid_range[1]) throw new T.Problem("value", "That gives an FFMI of " + score + ", which is outside what we can rank. Check your weight, height and body fat.");
+        var fits = T.limits(ref, "kg/m2"); if (score < fits[0] || score > fits[1]) throw new T.Problem("value", "That gives an FFMI of " + score + ", which is outside what we can rank. Check your weight, height and body fat.");
       }
     } else score = value;
     if (test.kind === "lift") {
@@ -649,15 +649,16 @@
   }
   // The What If line keeps one size while the slider moves and on both Who tabs: the one its longest wording needs.
   var longest = {};
+  function wide(v) { var u = T.suffix(shown.test, shown.unit, v); return T.show(shown.test, v, shown.unit).length + (u ? u.length + 1.05 : 0); }      // 1.05ch: the .42em before the unit
   function thenSize() {
     var s = shown, t = s.test, room = $("rk-then").parentNode.clientWidth, refs = files[t.id].refs, key = [t.id, s.from.sex, s.from.entry.variant, s.score, s.what > s.axis.hi || s.what < s.axis.lo ? s.what : "", s.unit].join();
     if (longest.key !== key) {
-      longest = { key: key, em: 0.4 * T.then(t, s.ref, s.score, s.score, s.unit).length, show: 1 };       // show: the most characters the What If field needs, so the question around it stands still
+      longest = { key: key, em: 0.4 * T.thenLine(t, s.ref, s.score, s.score, s.unit).length, show: wide(s.score) };       // show: how many characters wide the What If field is at most, so the question around it stands still
       (t.crowd ? [t.crowd, ""] : [""]).forEach(function (among) {
         var ref = among === s.among ? s.ref : T.pickGroup(t, refs, { sex: s.from.sex, variant: s.from.entry.variant, among: among });
         var ax = ref === s.ref ? s.axis : T.axis(t, ref, s.unit, [s.score, s.what]), g = T.limits(ref, s.unit), st = T.stepOf(t, s.unit);
         var lo = Math.max(g[0], ax.lo), hi = Math.min(g[1], ax.hi), by = st * Math.max(1, Math.ceil((hi - lo) / st / 120));
-        for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { longest.show = Math.max(longest.show, T.show(t, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * T.then(t, ref, s.score, T.round(v, 4), s.unit).length); }
+        for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { longest.show = Math.max(longest.show, wide(T.round(v, 4))); longest.em = Math.max(longest.em, 0.4 * T.thenLine(t, ref, s.score, T.round(v, 4), s.unit).length); }
       });
     }
     return Math.max(11, Math.min(20.5, Math.floor((room - 6) / longest.em * 2) / 2));
@@ -671,9 +672,9 @@
   // "Faster than 96% of men who run", for the score the slider is on
   function drawThen(what) {
     var s = shown, line = $("rk-then"), b = document.createElement(T.onYou(s.score, what) ? "span" : "b");
-    b.textContent = T.then(s.test, s.ref, s.score, what, s.unit); line.textContent = ""; line.appendChild(b);
+    b.textContent = T.thenLine(s.test, s.ref, s.score, what, s.unit); line.textContent = ""; line.appendChild(b);
   }
-  function drawBest() { var b = T.best(shown.test, shown.now); $("rk-best-k").textContent = b.word; $("rk-pct").textContent = b.share; }
+  function drawBest() { var b = T.best(shown.test, shown.now); $("rk-best-k").textContent = b.word; $("rk-pct").textContent = b.share; $("rk-pct").closest(".rk-best").style.visibility = ""; }
   // The words on their own, without touching the marks or the slider.
   function lines() {
     var s = shown;
@@ -686,7 +687,7 @@
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
     $("rk-cap").textContent = T.caption(t, s.now); $("rk-cap").classList.remove("is-note"); drawBest();
     drawThen(s.what);
-    drawWho(); drawStack(); fit($("rk-score")); fitCap(); $("rk-what").style.setProperty("--most", longest.show); fit($("rk-what"));
+    drawWho(); drawStack(); fit($("rk-score")); fitCap(); $("rk-what").parentNode.style.setProperty("--most", longest.show); fit($("rk-what"));
     // slider: runs the same way as the axis, so a faster time is to the right
     var r = $("rk-range"), f = span().at(s.what);
     r.min = 0; r.max = 1; r.value = f;
@@ -749,8 +750,9 @@
     whatAt = v;
     var was = drawn.what, now = performance.now();
     // Its label stands on the side the number belongs on: 200 is never written to the right of a 208.
-    var side = atHome(shown) ? was.side : (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1;
-    var w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit), side);
+    // On a test with few steps the marker can be clear of YOU while its number is still theirs: then where it stands decides.
+    var x = drawn.at(v), off = x - drawn.you.x, side = !atHome(shown) ? (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1 : Math.abs(off) > 7.6 ? (off > 0 ? 1 : -1) : was.side;
+    var w = Chart.ghost(drawn, x, T.full(shown.test, shown.what, shown.unit), side);
     if (w.side !== was.side && !calm.matches) {
       var over = Chart.settle({ x: w.x, y: w.y, r: w.r, len: w.len, c: drawn.you.label }, drawn);
       slip = { on: true, by: was.c - w.c, from: now, fade: Math.min(was.box.t, w.box.t, over.box.t) <= 24, side: was.side }; requestAnimationFrame(slide);
@@ -787,7 +789,8 @@
   }
   function paintChart(you, from, part) {
     var w = chart.clientWidth, m; if (!w || !shown) return;
-    m = model(true); if (you != null) m.you = you; at = m.you; if (from) { m.from = from; m.part = part; }
+    m = model(true); if (you != null) { m.you = you; if (atHome(shown)) m.what = you; }      // a What If nobody has moved goes with YOU
+    at = m.you; if (from) { m.from = from; m.part = part; }
     slip.on = false; whatAt = shown.what;
     chart.innerHTML = Chart.svg(drawn = Chart.plan(m, w));
     if (playing) showFrame();
@@ -962,7 +965,7 @@
       var s = shown, text = typed || el.value.trim(), n = T.read(s.test, text, s.unit), g = T.limits(s.ref, s.unit);
       if (!text || !typed && n < g[0]) return;                       // probably still typing
       var msg = n >= g[0] && n <= g[1] ? "Whole numbers only" : "Enter " + T.rangeText(s.test, s.ref, s.unit);
-      if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); $("rk-cap").classList.add("is-note"); fitCap(); }
+      if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); $("rk-cap").classList.add("is-note"); fitCap(); if (!typed) $("rk-pct").closest(".rk-best").style.visibility = "hidden"; }      // no share beside a number that has none
       else { $("rk-then").textContent = msg; fitCap(); }
       say(msg + ".");
     }
@@ -1028,9 +1031,10 @@
       s.among ? "" : T.about(s.test),
       "Near the middle, your rank could be off by " + (canFail ? "10 points or more" : "5 to 10 points") + ". Near the top, the share of people ahead of you could be two or three times bigger or smaller."
     ]);
-    part("How to do the test", [s.test.kind === "ffmi" ? "Enter your weight, height and body fat. A body scan is the most accurate way to get your body fat. A scale, calipers or a photo can be several points off." : p.user_instruction, facts([["Doesn\u2019t count", p.invalid_if]])]);
+    part("How to do the test", [s.test.kind === "ffmi" ? "Enter your weight, height and body fat. A body scan is the most accurate way to get your body fat. A scale, calipers or a photo can be several points off." // where the line under the title says the main thing and the note only adds to it, both
+      : (["height", "waist_circumference", "arm_circumference", "plank"].indexOf(s.test.id) >= 0 ? s.test.hint + " " : "") + p.user_instruction, facts([["Doesn\u2019t count", p.invalid_if]])]);
     part("How your rank is worked out", [
-      s.now.worseShare === 0 && s.now.tiedShare > 0 ? "Your percentage is the share of " + them + " who got the same result as you. Nobody got a lower one." : "Your percentage is the share of " + them + " " + side + "." + (s.ref.kind === "count" || s.ref.resolution ? " Anyone who tied with you isn\u2019t counted as beaten." : ""),
+      s.now.worseShare === 0 && s.now.tiedShare > 0 ? "The percentage is the share of " + them + " who got the same result as you. Nobody got a lower one." : "The line under the chart gives the share of " + them + " " + side + ". The number in the corner is the rest: 100 minus that." + (s.ref.kind === "count" || s.ref.resolution ? " Anyone who tied with you isn\u2019t counted as beaten." : ""),
       s.test.kind === "lift" ? "If you did more than one rep, we estimate your one-rep max with the Brzycki formula: weight \u00d7 36 \u00f7 (37 \u2212 reps). It\u2019s the same one our 1-Rep Max calculator uses." : "",
       s.test.kind === "ffmi" ? "The score is your FFMI (fat-free mass index). We take the fat off your weight to get your lean mass, then divide it by your height squared, in kilograms and meters. This is the plain version, without the extra height correction some calculators add. Being 4 points off on body fat moves it by about 1." : "",
       $("rk-stack").hidden ? "" : "\u201cHow you stack up\u201d ranks the same score within each age" + (s.test.kind === "lift" ? " or body weight" : "") + ", from the same estimate.",

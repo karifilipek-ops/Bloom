@@ -125,7 +125,7 @@ html body.clean.rank main #rk-score {
 html body.clean.rank main .rk-best { flex: none; margin: 0; text-align: right; }
 body.rank .rk-best .rk-k { margin-left: auto; margin-right: -.08em; }
 body.rank .rk-pct { position: relative; display: block; width: fit-content; margin-left: auto; color: #fff; font-family: var(--f-type); font-size: var(--size, 50px); line-height: 44px; height: 44px; letter-spacing: 0; white-space: nowrap; text-shadow: .05em .05em 0 #8077c4; }
-body.rank #rk-pct { display: block; }      /* so the rolling figures lie exactly on it */
+body.rank #rk-pct, body.rank .rk-lay i { display: flex; align-items: center; height: 44px; }      /* so the rolling figures lie exactly on the real ones, at any text size */
 /* tap the number to change it: the dotted line says so */
 body.rank .rk-num { position: relative; display: inline-flex; align-items: baseline; border-radius: 6px; cursor: text; }
 body.rank .rk-num::before { content: ""; position: absolute; inset: -4px auto -4px -8px; width: max(100% + 16px, 60px); }      /* at least 52px to a finger */
@@ -139,7 +139,7 @@ body.rank .rk-chart svg { display: block; overflow: visible; }
 body.rank .rk-chart text { font-family: var(--f-type); }
 body.rank .rk-tick { font-size: 17.5px; fill: #d9d5ee; }
 body.rank .rk-youl { font-size: 20px; letter-spacing: .02em; fill: var(--rk-you); }
-/* The What If starts on YOU and comes out of it. It waits a moment before fading, so sliding past YOU never blinks. */
+/* The What If starts on YOU and comes out of it. */
 body.rank .rk-whatl { font-size: 17.5px; fill: var(--rk-what); paint-order: stroke; stroke: #1f1d34; stroke-width: 3px; }
 html body.clean.rank main .rk-cap { margin: 9px 12px 0 25px; color: var(--rk-cyan); font-family: var(--f-type); font-size: 20px; line-height: 20px; letter-spacing: .027em; text-align: left; text-transform: uppercase; white-space: nowrap; }
 html body.clean.rank main .rk-cap .is-note { color: #d9d5ee; }      /* "Enter 10 to 1100 lb" is not a result, so not in the result's cyan */
@@ -152,7 +152,7 @@ html body.clean.rank main .rk-if { margin: 0 0 18px; padding: 13px 16px 12px; ba
 html body.clean.rank main .rk-if p { margin: 0; color: var(--text); font-family: var(--f-type); font-size: 22px; line-height: 35px; letter-spacing: 0; }
 body.rank .rk-w { display: inline-block; white-space: nowrap; }
 body.rank .rk-field {
-  display: inline-flex; align-items: center; height: 35px; box-sizing: border-box; margin: 0 1px 0 2px; padding: 0 11px; border: 1px solid var(--accent-edge); border-radius: 8px; background: var(--lav-soft); position: relative; top: -2px; vertical-align: middle; cursor: text;
+  display: inline-flex; align-items: center; justify-content: center; min-width: calc(var(--most, 6) * 1ch + 24px); height: 35px; box-sizing: border-box; margin: 0 1px 0 2px; padding: 0 11px; border: 1px solid var(--accent-edge); border-radius: 8px; background: var(--lav-soft); position: relative; top: -2px; vertical-align: middle; cursor: text;
 }
 body.rank .rk-field::before { content: ""; position: absolute; inset: -7px -4px; }                 /* 48px to tap */
 html body.clean.rank main #rk-what, body.rank .rk-u { position: relative; }
@@ -165,7 +165,7 @@ body.rank .rk-u:not(:empty) { margin-left: .42em; }
 /* where the browser can size a field to its text, let it: someone's own text spacing then never cuts a digit off */
 @supports (field-sizing: content) {
   html body.clean.rank main #rk-score { field-sizing: content; width: auto; min-width: calc(var(--len, 1) * 1ch + 2px); margin: 0; padding: 0; }      /* the 2px keeps the last digit's shadow whole */
-  html body.clean.rank main #rk-what { field-sizing: content; width: auto; min-width: calc(var(--most, 2) * 1ch); text-align: right; }
+  html body.clean.rank main #rk-what { field-sizing: content; width: auto; min-width: 1ch; text-align: right; }
 }
 body.rank .rk-slider { position: relative; height: 48px; margin: -3px 0 0; }
 body.rank .rk-slider::before {

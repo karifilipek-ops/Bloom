@@ -127,7 +127,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell to each group, so walkers and lifters don't leave lumps.
   Where most people score zero (pull-ups, women's push-ups) the hill peaks at zero with a short foot below it, because the real
   shape is a wall. Percentiles never use the drawing. The scale runs until the bell is down on both sides, and on to `REACH`.
-- **How far the What If goes** (`REACH` in `rank-tests.js`): to the human record, as of December 2026, for men and women, in both units, on both
+- **How far the What If goes, and the most the form takes** (`REACH` in `rank-tests.js`, `limits()`): to the human record, as of December 2026, for men and women, in both units, on both
   tabs. Endless-set stunts (10,507 push-ups, a 9-hour plank) are left out, so push-ups, pull-ups and the plank (30:00) stop at a great single effort.
   A few have no real record and are estimates. Sources and which are which: `tools/rank/README.md`. A bigger typed result still stretches the scale.
 - **The chart's scale is not even all the way** (`axis()`): on an even scale a 785 lb bench would squash everyone else into a spike. The hill keeps
@@ -142,7 +142,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The What If marker is moved, not redrawn** (`ghost()` in `rank-chart.js`): the diamond stands exactly where the slider is, its label straight above it, always on the side of YOU its number belongs on. It slides across, or fades out and in where the word YOU is in the way.
 - **The What If starts on YOU** (Tony, Dec 2026): the slider opens on their own result, and from the start a white dashed line comes off YOU's mark to a label with their own number.
   The diamond appears once the slider moves away. Editing the result takes an untouched What If along. The slider can always come back to the result, even a 253 between two steps (`snap()`).
-- **The line under the slider says what the line under the chart says** (`then()` in `rank-tests.js`, which calls the same `phrase()`): "Faster than 96% of men who run", and nothing else. Tony took "2:40 faster" out.
+- **The line under the slider says what the line under the chart says** (`thenLine()` in `rank-tests.js`, which calls the same `phrase()`): "Faster than 96% of men who run", and nothing else. Tony took "2:40 faster" out.
   Never "percentile". The one other way a rank is given is the upper right corner (`best()`): "Top 19%", from Tony's mockup, always 100 minus the line under the chart, on the test's own word (Fastest, Tallest, Lowest) or plain Top in the lower half. `node tools/rank/words.js` prints every line of words on all 18 tests, to be read side by side.
 - **Typing over the result** waits 0.3 s before re-ranking, so "315" never flashes the rank of 3 or 31.
 - **The reveal** is Tony's "Rise + Glide with rolling digits" (Dec 2026): 1.4 seconds on one clock. The timing is in `rank-chart.js` (`frame()` for the
