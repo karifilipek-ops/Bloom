@@ -217,6 +217,7 @@ html body.clean.rank main .rk-stack h2 { margin: 0 0 13px; font-family: var(--f-
 html body.clean.rank main .rk-stack .rk-tabs { margin: 0 0 13px; }
 body.rank .rk-tab[aria-pressed="true"] { background: var(--tab); color: var(--text); box-shadow: 0 3px 0 var(--tab-lip); }
 html body.clean.rank main .rk-stack p { margin: 0; color: var(--ink-soft); font-family: var(--f-type); font-size: 18px; line-height: 21px; letter-spacing: .02em; text-align: left; }
+html body.clean.rank main .rk-stack-k { width: max-content; white-space: nowrap; }      /* one row: fitCap() makes it smaller where it has to */
 @media (max-width: 359px) {      /* the smallest phones: the title and its line each stay on one row */
   html body.clean.rank main .rk-stack h2 { font-size: 20px; letter-spacing: 0; }
   html body.clean.rank main .rk-stack h2.rk-long { font-size: 17.5px; }

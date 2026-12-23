@@ -182,9 +182,14 @@
   function rank(ref, score, unit) {
     var g = ref.d.valid_range, x = E.convert(score, unit, ref.unit);
     var r = ref.scoreToRank(Math.min(g[1], Math.max(g[0], x)));   // the edges survive a trip through pounds
-    r.among = ref.d.group.among || "";
+    r.among = whom(ref);
     return r;
   }
+  // Whom a result is ranked against, as the page says it. Always their own sex, so it says so ("women", not "people":
+  // every first-time visitor tripped over that, and Tony asked for it, Dec 2026). "Women who run marathons" would need
+  // letters too small to read on a phone.
+  var WHOM = { lifters: ["men who lift", "women who lift"], runners: ["men who run", "women who run"], marathoners: ["male marathoners", "female marathoners"] };
+  function whom(ref) { var g = ref.d.group; return (WHOM[g.among] || ["men", "women"])[g.sex === "male" ? 0 : 1]; }
   // The next step up or down, landing on round numbers (279 goes to 280, not 284). dir: +1 or -1 on the number itself.
   function bump(test, ref, score, unit, dir) {
     var step = stepOf(test, unit), g = limits(ref, unit), k = score / step;
@@ -295,10 +300,10 @@
   // ---------- percentiles in words ----------
   // Never 100: nobody beats the whole group, themselves included.
   function whole(p) { return p >= 99.9 ? 99.9 : p <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(p))); }
-  // The line under the chart: "Better than 65% of people", or "of lifters". Tony wants it this plain on every test;
+  // The line under the chart: "Better than 65% of women", or "of women who lift". Tony wants it this plain on every test;
   // "Data & method" says who they are. `alone` leaves them out, for the chart's spoken description.
   function phrase(test, r, alone) {
-    var n = whole(r.percentile), of = alone ? "%" : "% of " + (r.among || "people");
+    var n = whole(r.percentile), of = alone ? "%" : "% of " + r.among;
     if (r.worseShare === 0 && r.tiedShare > 0) return "Tied with " + whole(100 * r.tiedShare) + of;
     if (test.smaller && r.percentile < 50) return test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
     if (r.percentile < 0.5) return (test.low || "Lowest") + " 1" + of;
@@ -320,7 +325,7 @@
     var u = unit === "ml/kg/min" || unit === "kg/m2" ? "" : " " + unit;
     return d + u + (k === "lift" || k === "weight" ? (up ? " more" : " less") : k === "height" ? (up ? " taller" : " shorter") : k === "length" ? (up ? " larger" : " smaller") : up ? " higher" : " lower");
   }
-  // -> { diff: "2:40 faster", to: "Faster than 96% of runners" }: the same words as the line under the chart, always
+  // -> { diff: "2:40 faster", to: "Faster than 96% of men who run" }: the same words as the line under the chart, always
   // (Tony, Dec 2026). diff is empty while the What If still stands on their own result.
   function change(test, ref, score, what, unit) {
     var here = Math.abs(what - score) < 0.05;
@@ -335,7 +340,7 @@
     var g = groups(test, refs, a), all = rank(ref, score, unit), tied = all.worseShare === 0 && all.tiedShare > 0, flip = !!test.smaller && all.percentile < 50, out = {};
     var word = tied ? "Tied with" : (flip ? test.smaller : test.than || "Better") + " than";      // zero reps beat nobody: the rows say how many tied, like the card
     ["age", "weight"].forEach(function (by) {
-      out[by] = { head: word + " this % of " + (all.among || "people"), rows: g[by].map(function (r, i) {
+      out[by] = { head: word + " this % of " + all.among, rows: g[by].map(function (r, i) {
         var got = rank(r, score, unit), p = tied ? 100 * got.tiedShare : flip ? 100 * got.betterShare : got.percentile;
         return { label: by === "age" ? ages(r.d.group) : weights(g[by], i, unit), share: Math.max(0, Math.min(100, p)), text: (p < 0.5 ? "<1" : whole(p)) + "%" };
       }) };
@@ -388,7 +393,7 @@
 
   return {
     TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, Problem: Problem,
-    groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, besideScore: besideScore, oneRepMax: oneRepMax,
+    whom: whom, groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, besideScore: besideScore, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach,
     whole: whole, phrase: phrase, beaten: beaten, caption: caption, change: change, changeText: changeText,
