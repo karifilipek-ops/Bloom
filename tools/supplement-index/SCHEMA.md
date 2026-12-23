@@ -8,6 +8,7 @@
    "effect":"large|moderate|small|trivial|mixed|none|too_little_research",
    "direction":"improves|worsens|neutral",
    "studies":int,"studies_basis":"which meta-analysis or how counted","counted_trials":[{"pmid","who","result"}] (hand counts only, else omit),"participants":int|null,
+   "studies_min":true (optional: the count is a floor, so the page shows "57+"),
    "consistency":"high|moderate|low","quality":"good|some_concerns|serious_concerns",
    "grade":"A|B|C|D|F  (safety rows: Safe|Likely Safe|Unclear|Caution|Harm)","grade_override":null|"reason","grade_reason":"one or two sentences",
    "safety_label": null | "safety rows only, max 30 characters, e.g. 'No harm found', 'Raises risk at high doses'",

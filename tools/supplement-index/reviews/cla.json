@@ -1,12 +1,12 @@
 {
  "slug": "cla",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "CLA takes off about a pound of fat at best, does nothing useful for muscle or training, and carries a rare but serious liver risk, so I would skip it.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": null,
@@ -14,7 +14,7 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": null,
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": null,
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
@@ -38,39 +38,39 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
-   "why_if_different": null
+   "why_if_different": "Same grade. I had 5; your sixth is Hung 2012, which I could not find or check."
   },
   {
    "claim": "Metabolic Rate",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
-   "why_if_different": null
+   "why_if_different": "Same grade. I counted 7 because Steck 2007 (17449580) also measured resting energy use, but its abstract gives no result for it. Your 6 is fine unless you can open the paper."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 20,
-   "why_if_different": null
+   "why_if_different": "Same grade, different effect. I used none because the review of healthy adults found no change. You used trivial, wrong way, from a review of at-risk people only. See F6."
   },
   {
    "claim": "Insulin Sensitivity",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 9,
-   "why_if_different": null
+   "why_if_different": "I graded it mixed because one review with exercise found lower insulin resistance (SMD -0.25), another found no clear change, and single forms made it worse. Your hand count settles it: 10 of 15 trials found no difference and the usual mix shows no clear pooled benefit, which the rubric calls none. I now accept D."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 20,
@@ -78,22 +78,217 @@
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 56,
-   "why_if_different": null
+   "why_if_different": "Same grade. My 56 was the whole review's total. Your 49 is a better basis, with the limits in F3."
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "case reports of hepatitis incl. 2 transplants; enzymes flat in 19 trial comparisons",
    "my_studies": 19,
-   "why_if_different": null
+   "why_if_different": "Same grade. I found 4 case reports and 2 transplants, and 19 comparisons for liver tests. See F1 and F2."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Liver Injury row (plain_english, grade_reason, effect_number, studies_basis, the 'three reports' group), the 'natural fat' myth, side_effects",
+   "problem": "The page says three women had liver injury and one needed a transplant. PubMed also has a 2024 US case: a 42-year-old woman with Gilbert's syndrome had acute liver failure and a transplant (doi 10.1016/j.jceh.2024.101408). That makes at least 4 published reports and 2 transplants. The page understates its most serious harm.",
+   "fix": "Change to four women and two transplants everywhere it appears, and add the 2024 source. Update the group line to ages 26, 42, 46 and 63, with two recovering after stopping and two needing transplants. Mention that the 2024 patient had Gilbert's syndrome. Check that 'started within about a month' still holds: it came from the first three cases, and only the abstract of the fourth was readable.",
+   "evidence_pmids": [
+    "38975608",
+    "22345346",
+    "18720003",
+    "26240766"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Liver Injury, studies: 22",
+   "problem": "22 is the review's whole total. It includes trials that only measured a marker of fat damage (MDA). ALT and AST have 19 comparisons each, so no more than 19 trials tested either one. The rubric bars using a review's whole total.",
+   "fix": "Count the trials that measured ALT or AST from the review's table. If the table can't be opened, show no more than 19 and say it is the number of comparisons.",
+   "evidence_pmids": [
+    "36270407"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Studies column for Body Fat (23), Body Weight (57), Muscle Mass (19), LDL (49)",
+   "problem": "These are calculated, not reported by any review, but the row shows them as exact counts. 'At least' appears only inside the Numbers and studies fold. For the three Asbaghi 2024 counts, 'at least' is not guaranteed either: your own unsure list says that pool includes blends and repeat papers on the same people, which would lower the true number of CLA-only trials.",
+   "fix": "Count from the reviews' trial tables if they can be opened. Otherwise show 'about' or '23+' in the row, and say in studies_basis that the figure is our estimate and may include a few blends and repeat papers. Magnesium and L-carnitine use the same method, so apply one display rule to all.",
+   "evidence_pmids": [
+    "37671495",
+    "36438733"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Body Fat, Body Weight, Muscle Mass: pooled numbers",
+   "problem": "The pooled numbers include a couple of trials that mixed CLA with other ingredients. Only the unsure list says so, and the page doesn't show that list.",
+   "fix": "Add a sentence to studies_basis on these three rows: 'A couple of the pooled trials mixed CLA with other ingredients, and they could not be separated out.'",
+   "evidence_pmids": [
+    "37671495"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Body Fat plain_english and duration; the 'You just need to take it longer' myth",
+   "problem": "The visible text says longer use did not make the gap bigger, and the myth says the gap was the same 1 lb. A review of trials lasting 6 months or more found about 2.9 lb (1.33 kg) less fat in overweight people, which passes our own 2.2 lb line. The page has this only inside a fold, and the myth ignores it. The second-year result also came from an open-label extension with no placebo group, and people who switched from placebo to CLA lost about 3.7 lb (1.7 kg) of fat.",
+   "fix": "Add to plain_english: 'In overweight people, 7 trials of 6 months or more averaged closer to 3 lb, but 4 of them were poorly reported and the authors doubted it matters.' Give the same number in the myth, and say everyone took CLA in the second year. The D can stay.",
+   "evidence_pmids": [
+    "21990002",
+    "15795434",
+    "16522907",
+    "37671495"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Blood Glucose: effect, direction and studies",
+   "problem": "The row's headline ('Too small to matter, wrong way', 10 studies) comes only from people at risk of heart disease. The rubric grades a generally healthy adult, and the review of healthy adults found no change. The text explains this, but the row itself reads as a result for everyone.",
+   "fix": "Set the main effect to none for healthy adults and keep the 4.5 mg/dL rise as a clearly labelled at-risk group. Or set applies_to to 'People at risk of heart disease'. Keep the advice to skip it if blood sugar is already high.",
+   "evidence_pmids": [
+    "28176632",
+    "37794481"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Insulin Sensitivity plain_english and groups",
+   "problem": "The text says each half of the mix, taken alone, made insulin work less well. Rubin 2012 tested both halves and the mix in 35 men with prediabetes. After meals, c9,t11 and the mix improved the insulin resistance score and only t10,c12 worsened it. That trial is counted as split, but its result is not described anywhere in the row.",
+   "fix": "Add a group line for Rubin 2012. Reword to: 'The t10,c12 half made it worse in more than one trial. Results for the c9,t11 half conflict.'",
+   "evidence_pmids": [
+    "22399314",
+    "15277146",
+    "12196420"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "One-liner",
+   "problem": "The one-liner gives the liver warning but not the diabetes one, although three parts of the page tell people with diabetes to skip CLA.",
+   "fix": "Add 'Skip it if you have diabetes or liver trouble.'",
+   "evidence_pmids": [
+    "15447895",
+    "37794481"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Muscle Mass plain_english",
+   "problem": "It says 'about half a pound', while the two lines below it say about 0.6 lb. The best-run trials' larger gain (1.4 lb, 0.65 kg), which is above our 0.3 kg line, appears only in the fold.",
+   "fix": "Use 'about 0.6 lb' throughout and add that the best-run trials found about 1.4 lb.",
+   "evidence_pmids": [
+    "37671495"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Metabolic Rate, Nazare 2007 counted as none",
+   "problem": "Counting it as none follows the rubric, because the rise is reported within the CLA group. But the authors say CLA raised resting metabolic rate, and the page never tells readers that.",
+   "fix": "Add a sentence to counter_evidence: one 14-week yogurt trial reported a rise from the starting point, without showing it beat placebo.",
+   "evidence_pmids": [
+    "17298695"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "A weak, unreliable fat burner; shown as no effect. Grade read from a search extract whose table rows may be misaligned.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Weight loss described as small and unreliable.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "B",
+   "their_view": "Lists muscle mass as its only B. Its research text says gains show up in some studies but not others and are not reliable. The grade seems to rate the amount of evidence, not the size of the gain.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Points to a CLA, whey and creatine blend trial for bench press gains. We leave blends out.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Search showed only mouse data.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Metabolic Rate",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Mostly neither raises nor lowers metabolic rate.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "Database shows no effect. Its summary of the 2023 at-risk review says CLA lowered fasting glucose by 4.49 mg/dL, but that paper's abstract reports a 4.49 mg/dL increase (PMID 37794481). Our direction is right.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Trials conflict, most effects are not reliable, and t10,c12 is the form of concern.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Inflammation",
+   "our_grade": "C",
+   "their_grade": "D",
+   "their_view": "Search extract shows C-reactive protein as no effect. We grade C because CRP and the other markers point different ways.",
+   "agree": "partly"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "One 3-week trial with no change was shown; no overall view visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Says liver damage markers did not change. No case reports appeared in the search results.",
+   "agree": "partly"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

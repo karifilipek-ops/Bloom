@@ -6,7 +6,7 @@ cap = {"large":"Large","moderate":"Moderate","small":"Small","trivial":"Too smal
 print(f"# {d['name']}\n{d['one_liner']}\n")
 for r in d["rows"]:
     e = r["safety_label"] if r["type"] == "safety" else cap[r["effect"]] + (", wrong way" if r["direction"] == "worsens" else "")
-    print(f"## {r['claim']}{' (' + r['applies_to'] + ')' if r['applies_to'] else ''} | {r['grade']} | {e} | {r['studies']} {'study' if r['studies'] == 1 else 'studies'}\n{r['plain_english']}")
+    print(f"## {r['claim']}{' (' + r['applies_to'] + ')' if r['applies_to'] else ''} | {r['grade']} | {e} | {r['studies']}{'+' if r.get('studies_min') else ''} {'study' if r['studies'] == 1 else 'studies'}\n{r['plain_english']}")
     if r["real_life"]: print("In real life:", r["real_life"])
     print(f"Why {r['grade']}: {r['grade_reason']}\nDose: {r['dose']} | How long: {r['duration']}\n")
 print("# Forms"); [print(f"- {x['form']}: {x['what_we_know']}") for x in d["forms"]]

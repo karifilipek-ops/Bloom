@@ -67,6 +67,7 @@ Record five inputs; `validate.py` works out the letter from them.
    A trial you can't open still counts if a review you did open gives its result against the comparison group. Mark it "(from a review)" in
    `counted_trials`. If the review only says it was "positive", or names it without a between-group result, leave it out and say so in `studies_basis`.
    A conference abstract counts the same way, if it gives that result. Use this for good news and bad news alike.
+   If the count is a floor (worked out from comparisons, or only the trials we could confirm), set `studies_min: true`; the page then shows "57+".
    Count trials, not comparisons or treatment arms, and count each trial once. Count only trials of the supplement itself: mineral water
    isn't a magnesium pill, leucine isn't BCAAs.
    Exception, `pre-workout`: the product is the blend, so count multi-ingredient trials against placebo, and always report separately how the blend did

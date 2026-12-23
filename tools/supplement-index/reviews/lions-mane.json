@@ -256,5 +256,106 @@
   "clarity": 9,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Daoust 2026 is now a split and the 'any trial' and 'None of the 5' lines are gone. The new tally is 4 of 5 with no gain, so Memory stays no effect, D.",
+   "evidence_pmids": [
+    "43202155"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Read Saitsu 2019 in full. Raw rises match (+0.81 vs +0.80), but the paper does test change between groups (age-adjusted interaction, p = 0.029), so it is a split, not a benefit. Tally: 1 benefit, 3 split, 4 none, so Cognition stays mixed, C. Coded as none it would be 5 of 8 (63%), and a D could be argued. The page now shows both rises and the starting gap, and the 'two trials' line is gone.",
+   "evidence_pmids": [
+    "31413233"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The Cognition row, the opening line and the fruiting body form now say most authors of the 2009 trial work for a mushroom company, and the row says we found no repeat of it.",
+   "evidence_pmids": [
+    "18844328"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Added Allergic Reactions as a Caution row and to claims.json, and dropped Bleeding. The label is 'Rare serious reactions seen', because the suggested one is over the 30-character limit. The work-related skin allergy paper was seen as a title only, so it is noted in `unsure` and not used on the page. Blood thinner advice stays in interactions.",
+   "evidence_pmids": [
+    "14714963",
+    "38141002"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Mood now says weeks of use was tested twice, with the 28-day null and the company-run 8-week trial side by side.",
+   "evidence_pmids": [
+    "38004235",
+    "43202155"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "The full paper couldn't be read: the open copy is only on sciencedirect.com, which this session's network blocks, and Consensus has no text. No review we opened gives its result against placebo. It stays uncounted, and the suggested sentence is in the mycelium form and Cognition's counter evidence.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The 17% figure and the Shroomery paper are cut, so there is no link left to record. The starch line now says 'by our reasoning'. The 34% figure for the Grozier product is cut too.",
+   "evidence_pmids": [
+    "26957216",
+    "36582308"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Both places now say 'Two found no overall gain'.",
+   "evidence_pmids": [
+    "40276537"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The opening line now starts with 'If you're young and healthy, save your money', and tells older readers not to count on it.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Cognition",
+   "action": "fixed",
+   "what": "Count stays 8, as the reviewer agrees: Černelič-Bizjak 2024 has no result against placebo that we could read. Letter and effect match.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Memory",
+   "action": "fixed",
+   "what": "Daoust 2026 recoded to split. Count, effect and letter match the reviewer's.",
+   "evidence_pmids": [
+    "43202155"
+   ]
+  },
+  {
+   "id": "Stress",
+   "action": "disputed",
+   "what": "Ours stays at 3 trials and too little research. Daoust 2026 collected daily stress ratings but never reports the result, so it can't be counted. The reviewer agrees.",
+   "evidence_pmids": [
+    "43202155"
+   ]
+  },
+  {
+   "id": "Bleeding",
+   "action": "fixed",
+   "what": "Row dropped. We found lab work only and no human case, and the blood thinner advice stays in interactions.",
+   "evidence_pmids": []
+  }
+ ]
 }

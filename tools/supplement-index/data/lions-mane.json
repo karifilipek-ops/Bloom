@@ -3,8 +3,8 @@
  "name": "Lion's Mane",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Mostly hype so far. Lion's mane is an edible mushroom sold for focus, memory and nerve growth, but healthy young adults haven't gotten sharper on it overall. The best sign of a benefit is one small trial in older adults with mild memory problems.",
+ "status": "reviewed",
+ "one_liner": "If you're young and healthy, save your money: lion's mane hasn't made people like you sharper overall. If you're older with mild memory problems, one small trial looked hopeful, but most of its authors work for a mushroom company, so don't count on it. The nerve growth claims about this mushroom come from cells and animals.",
  "rows": [
   {
    "id": "cognition",
@@ -14,7 +14,7 @@
    "effect": "mixed",
    "direction": "neutral",
    "studies": 8,
-   "studies_basis": "Hand count of trials with a placebo or control group that tested lion's mane on its own. Mushroom blends are left out. One more placebo trial (33 older adults, Černelič-Bizjak 2024) is left out because the part we could read doesn't say whether lion's mane beat placebo. Two trials tested a single dose, six tested 4 to 49 weeks.",
+   "studies_basis": "Hand count of trials with a placebo or control group that tested lion's mane on its own. Mushroom blends are left out. One more placebo trial (33 older adults, Černelič-Bizjak 2024) is left out because the full paper wouldn't open and neither its abstract nor the reviews we read give a result against placebo. Two trials tested a single dose, six tested 4 to 49 weeks. Saitsu 2019 is a split: its age-adjusted test favors lion's mane (p = 0.029), but its own table shows both groups rising by the same amount.",
    "counted_trials": [
     {
      "pmid": "18844328",
@@ -24,7 +24,7 @@
     {
      "pmid": "31413233",
      "who": "31 healthy adults around 61, 12 weeks (Saitsu 2019)",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "32581767",
@@ -62,10 +62,10 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two of 8 trials beat placebo, two were a split and four found nothing. The trials are small, the clearest wins are in older adults, and a 2026 review of mushroom trials rated this kind of evidence as weak.",
+   "grade_reason": "Only 1 of 8 trials clearly beat placebo, and it had 30 people. Three were split and four found nothing. A 2026 review of mushroom trials rated this kind of evidence as weak.",
    "safety_label": null,
-   "effect_number": "Healthy adults around 61: 30.00 vs 29.53 out of 30 on the MMSE after 12 weeks (p = 0.033). Mild Alzheimer's: 23.2 vs 20.7 out of 30 on the same test after 49 weeks, not a clear difference (p = 0.26). No pooled number exists that we found.",
-   "real_life": "In healthy adults around 61, 12 weeks of lion's mane ended about half a point above placebo on a 30-point thinking test. You wouldn't notice that. If you're young and healthy, don't expect sharper thinking.",
+   "effect_number": "Healthy adults around 61, MMSE out of 30 over 12 weeks: 29.19 to 30.00 on lion's mane and 28.73 to 29.53 on placebo, so +0.81 vs +0.80 (the paper's age-adjusted test: p = 0.029). Mild Alzheimer's: 23.2 vs 20.7 on the same test after 49 weeks, not a clear difference (p = 0.26). No pooled number exists that we found.",
+   "real_life": "In healthy adults around 61, both groups gained about 0.8 points on a 30-point thinking test over 12 weeks. So the people on lion's mane gained no more points than the people on placebo. If you're young and healthy, don't expect sharper thinking.",
    "groups": [
     {
      "group": "Healthy young adults, weeks of use",
@@ -73,28 +73,28 @@
     },
     {
      "group": "One dose",
-     "finding": "Three trials tested one. Two found no gain over placebo, and one found slightly faster answers on a single attention test."
+     "finding": "Three trials tested one. Two found no overall gain over placebo, and one found slightly faster answers on a single attention test."
     },
     {
      "group": "Older adults with mild memory problems",
-     "finding": "One 16-week trial of 30 people beat placebo at 3 g a day. Scores dropped again within 4 weeks of stopping."
+     "finding": "One 16-week trial of 30 people beat placebo at 3 g a day. Scores dropped again within 4 weeks of stopping. Most of its authors work for Hokuto, a mushroom company."
     },
     {
      "group": "Healthy older adults",
-     "finding": "A gain of about half a point on a 30-point test after 12 weeks. Two other tests didn't change."
+     "finding": "Both groups rose by about 0.8 points out of 30 in 12 weeks. The lion's mane group finished half a point ahead, but it also started half a point ahead. The paper calls it a win after adjusting for age."
     },
     {
      "group": "Adults 40 to 75 who feel less sharp",
-     "finding": "One attention game improved more than on placebo over 8 weeks. The overall score didn't."
+     "finding": "One attention game improved more than on placebo over 8 weeks. The overall score didn't. M2 Ingredients, which makes the product, helped run it."
     },
     {
      "group": "People with mild Alzheimer's",
-     "finding": "No clear difference on two thinking tests after 49 weeks. Scores for handling everyday tasks were better than on placebo."
+     "finding": "No clear difference on two thinking tests after 49 weeks. Scores for handling everyday tasks were better than on placebo. Several authors work for Grape King Bio, which makes the product."
     }
    ],
    "dose": "1.8 to 3.2 g a day of powder in most trials",
    "duration": "One dose, or 4 to 49 weeks",
-   "plain_english": "Lion's mane might help a little if you're older and already noticing memory slips, but that rests mainly on one trial of 30 people. In healthy young adults, it hasn't made thinking better overall. The best-known claim, that it grows new brain connections, comes from cells and mice.",
+   "plain_english": "In healthy young adults, lion's mane hasn't made thinking better overall. It might help a little if you're older with mild memory problems, but that rests on one trial of 30 people. Most of that trial's authors work for a mushroom company, and we found no repeat of it.",
    "sources": [
     {
      "pmid": "18844328",
@@ -106,7 +106,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "At weeks 8, 12 and 16 of the trial, the Yamabushitake group showed significantly increased scores on the cognitive function scale compared with the placebo group.",
-     "funding_or_coi": "The authors work for Hokuto, a mushroom company."
+     "funding_or_coi": "Most of the authors work for Hokuto, a Japanese mushroom company."
     },
     {
      "pmid": "31413233",
@@ -117,7 +117,7 @@
      "journal": "Biomedical research (Tokyo, Japan)",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "They did not find any differences in the test between the two groups, either.",
+     "finding_quote": "Total scores of both groups increased by the time, but only the HE group showed the significant increase",
      "funding_or_coi": null
     },
     {
@@ -169,7 +169,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Not every trial came up empty. The 30-person trial beat placebo at weeks 8, 12 and 16, and a small 2024 trial in older adults also reported gains, though we couldn't confirm it beat placebo.",
+   "counter_evidence": "The 30-person trial beat placebo at weeks 8, 12 and 16. A small 2024 trial in older adults also reported gains, though we couldn't confirm it beat placebo.",
    "counter_sources": [
     {
      "pmid": "18844328",
@@ -181,7 +181,19 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "at week 4 after the termination of the 16 weeks intake, the scores decreased significantly.",
-     "funding_or_coi": "The authors work for Hokuto, a mushroom company."
+     "funding_or_coi": "Most of the authors work for Hokuto, a Japanese mushroom company."
+    },
+    {
+     "pmid": "38141002",
+     "doi": "10.1080/21678421.2023.2296557",
+     "title": "ALSUntangled #73: Lion's Mane.",
+     "first_author": "Muhanna M",
+     "year": 2024,
+     "journal": "Amyotrophic lateral sclerosis & frontotemporal degeneration",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "this finding has yet to be replicated",
+     "funding_or_coi": null
     },
     {
      "pmid": null,
@@ -255,8 +267,8 @@
     },
     {
      "pmid": "43202155",
-     "who": "109 adults aged 40 to 75, 8 weeks, Memory Grid (Daoust 2026)",
-     "result": "none"
+     "who": "109 adults aged 40 to 75, 8 weeks: no gain on Memory Grid, gain on Juggle Factor, an attention and working memory game (Daoust 2026)",
+     "result": "split"
     },
     {
      "pmid": "40276537",
@@ -274,9 +286,9 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "None of the 5 trials with a separate memory test beat placebo. In one, the placebo group did better at remembering words. Two of the 5 only tested a single dose.",
+   "grade_reason": "Four of 5 trials found no memory gain, and in one of those the placebo group did better at remembering words. The fifth was a split. Two of the 5 only tested a single dose.",
    "safety_label": null,
-   "effect_number": "Picture memory (Benton test) after 12 weeks: 7.13 vs 7.00 (p = 0.85). Delayed word recall over 28 days: placebo improved and lion's mane didn't (p = 0.027).",
+   "effect_number": "Picture memory (Benton test) after 12 weeks: 7.13 vs 7.00 (p = 0.85). Delayed word recall over 28 days: placebo improved and lion's mane didn't (p = 0.027). Juggle Factor game over 8 weeks: 0.45 standardized units better than placebo (p = 0.001); Memory Grid: no clear difference.",
    "real_life": "Don't expect to remember names, lists or study notes better. On a picture memory test, people taking it for 12 weeks scored 7.13 and the placebo group scored 7.00.",
    "groups": [
     {
@@ -288,8 +300,12 @@
      "finding": "No memory gain in three trials, and one of them saw fewer words recalled right after hearing them."
     },
     {
-     "group": "Older and middle-aged adults",
-     "finding": "No gain on memory tests after 8 or 12 weeks."
+     "group": "Healthy older adults",
+     "finding": "No gain on a picture test or a word-pair test after 12 weeks."
+    },
+    {
+     "group": "Adults 40 to 75 who feel less sharp",
+     "finding": "A game that tests attention and holding things in mind improved more than on placebo over 8 weeks. A separate memory game didn't. M2 Ingredients, which makes the product, helped run the trial."
     },
     {
      "group": "People with mild memory problems",
@@ -298,7 +314,7 @@
    ],
    "dose": "1.8 to 3.2 g a day, or one dose of 1 to 3 g",
    "duration": "One dose, or 4 to 12 weeks",
-   "plain_english": "Lion's mane hasn't beaten placebo on a memory test in any trial we found. That covers young adults, middle-aged adults and healthy people around 61. The memory claims you see mostly come from mice, plus one trial that measured overall thinking in people with mild memory problems.",
+   "plain_english": "Lion's mane probably won't improve your memory. Four of 5 trials found no gain, in young adults and in healthy people around 61. In the fifth, run with the company that makes the product, one game testing attention and short-term memory improved more than on placebo, and a separate memory game didn't.",
    "sources": [
     {
      "pmid": "43202155",
@@ -361,8 +377,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In adults with mild memory and thinking problems, an overall score that includes memory questions rose more than on placebo over 16 weeks.",
+   "counter_evidence": "In the 109-person trial, one attention and memory game improved more than on placebo. In adults with mild memory and thinking problems, an overall thinking score also rose more than on placebo over 16 weeks.",
    "counter_sources": [
+    {
+     "pmid": "43202155",
+     "doi": "10.3389/fnut.2026.1904820",
+     "title": "A randomized, double-blind, placebo-controlled study evaluating the impact of Hericium erinaceus (Lion's mane) on cognitive performance and wellbeing.",
+     "first_author": "Daoust J",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "H. erinaceus was associated with significantly greater improvement in visual attention and working memory (Juggle Factor task)",
+     "funding_or_coi": "Run with M2 Ingredients, the company that makes the product. Some authors work there."
+    },
     {
      "pmid": "18844328",
      "doi": "10.1002/ptr.2634",
@@ -373,7 +401,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "At weeks 8, 12 and 16 of the trial, the Yamabushitake group showed significantly increased scores on the cognitive function scale compared with the placebo group.",
-     "funding_or_coi": "The authors work for Hokuto, a mushroom company."
+     "funding_or_coi": "Most of the authors work for Hokuto, a Japanese mushroom company."
     }
    ]
   },
@@ -433,7 +461,7 @@
    ],
    "dose": "1 to 3 g",
    "duration": "One dose, or 4 to 8 weeks",
-   "plain_english": "Lion's mane probably won't lift your mood in a way you'd feel. A single dose didn't beat placebo for mood in three trials. One longer trial in middle-aged adults looks more hopeful, so weeks of use isn't a closed case.",
+   "plain_english": "Lion's mane probably won't lift your mood in a way you'd feel. A single dose didn't beat placebo in three trials. Weeks of use has been tested twice: 28 days did nothing for mood in young adults, and 8 weeks looked better in middle-aged adults, in a trial run with the company that makes the product.",
    "sources": [
     {
      "pmid": "40276537",
@@ -1101,82 +1129,102 @@
    ]
   },
   {
-   "id": "bleeding",
-   "claim": "Bleeding",
+   "id": "allergic-reactions",
+   "claim": "Allergic Reactions",
    "type": "safety",
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "We searched PubMed for lion's mane with bleeding, platelets and blood thinners. We found test-tube studies but no human trial and no human bleeding case.",
+   "studies_basis": "Based on single published case reports, not trials. We searched PubMed and OpenAlex for lion's mane with allergy, anaphylaxis and lung reactions. No trial was built to measure allergy.",
    "counted_trials": [],
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "Unclear",
+   "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Nobody has measured bleeding in people taking it. One lab study hints at an effect on clotting cells, and another found no change in clotting time.",
-   "safety_label": "Not measured in people",
-   "effect_number": "No human number exists.",
-   "real_life": "We found no published case of someone bleeding because of lion's mane. The caution is mainly for people on blood thinners or about to have surgery.",
+   "grade_reason": "Two serious reactions in people have been published, one of them life-threatening. These are single reports, so nobody knows how often it happens.",
+   "safety_label": "Rare serious reactions seen",
+   "effect_number": "Single case reports, so no rate can be worked out.",
+   "real_life": "A 63-year-old man in Japan ended up on a breathing machine with badly inflamed lungs after taking a lion's mane extract. His blood cells reacted strongly to the product in a lab test. He recovered with steroids.",
    "groups": [
     {
-     "group": "People on blood thinners",
-     "finding": "Untested. A 2026 review suggests caution because the effects could add up."
+     "group": "People allergic to mushrooms",
+     "finding": "Nobody has tested how risky it is for you, so skip it."
     },
     {
-     "group": "Lab tests on human blood",
-     "finding": "One mushroom compound made clotting cells less sticky. A water extract didn't change how long blood took to clot."
+     "group": "Fresh mushroom",
+     "finding": "One severe, whole-body allergic reaction was reported after someone ate it."
+    },
+    {
+     "group": "Extract",
+     "finding": "One life-threatening lung reaction was reported. The authors called it the first of its kind."
+    },
+    {
+     "group": "In trials",
+     "finding": "Serious allergic reactions didn't come up in the trials we read. A skin rash was among the side effects that made three people on lion's mane quit a 49-week trial."
     }
    ],
-   "dose": "Not tested",
-   "duration": "Not tested",
-   "plain_english": "We don't know if lion's mane affects bleeding, because nobody seems to have checked in people. In the lab, one of its compounds stopped blood cells from clumping. If you take blood thinners, ask your doctor or pharmacist before you start.",
+   "dose": "Not known",
+   "duration": "Not known",
+   "plain_english": "Most people take lion's mane without trouble, but serious allergic reactions have happened. We found one after eating the fresh mushroom and one lung reaction after an extract. Get emergency help for swelling, hives or trouble breathing, and don't take it again.",
    "sources": [
     {
-     "pmid": "20637576",
-     "doi": "10.1016/j.phymed.2010.05.004",
-     "title": "Inhibitory effect of hericenone B from Hericium erinaceus on collagen-induced platelet aggregation.",
-     "first_author": "Mori K",
-     "year": 2010,
-     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "pmid": "14714963",
+     "doi": "10.2169/internalmedicine.42.1219",
+     "title": "Hericium erinaceum (yamabushitake) extract-induced acute respiratory distress syndrome monitored by serum surfactant proteins.",
+     "first_author": "Nakatsugawa M",
+     "year": 2003,
+     "journal": "Internal medicine (Tokyo, Japan)",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "we found that collagen-induced aggregation was inhibited by hericenone B in human platelets, similar to in rabbit platelets.",
+     "finding_quote": "This is the first report suggesting a causal relationship between acute respiratory distress syndrome and Hericium erinaceum extract",
      "funding_or_coi": null
     },
     {
-     "pmid": "43030099",
-     "doi": "10.3390/nu18213469",
-     "title": "Potential Benefits and Limitations of Hericium erinaceus Supplementation.",
-     "first_author": "Barišić M",
-     "year": 2026,
-     "journal": "Nutrients",
+     "pmid": "38141002",
+     "doi": "10.1080/21678421.2023.2296557",
+     "title": "ALSUntangled #73: Lion's Mane.",
+     "first_author": "Muhanna M",
+     "year": 2024,
+     "journal": "Amyotrophic lateral sclerosis & frontotemporal degeneration",
      "type": "other",
-     "read": "full_text",
-     "finding_quote": "caution may be appropriate for individuals receiving antiplatelet or anticoagulant medications because of a potential additive effect on bleeding risk",
+     "read": "abstract",
+     "finding_quote": "one anaphylactic case was reported after a patient consumed fresh Lion's Mane mushroom.",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In a lab test of eight edible mushrooms, lion's mane included, none changed how long blood took to clot.",
+   "counter_evidence": "In a 28-day trial in 84 young women, side effects were no more common on the mushroom products than on placebo.",
    "counter_sources": [
     {
-     "pmid": "31842490",
-     "doi": "10.3390/nu11123040",
-     "title": "The Effect of Mushroom Extracts on Human Platelet and Blood Coagulation: In vitro Screening of Eight Edible Species.",
-     "first_author": "Poniedziałek B",
-     "year": 2019,
-     "journal": "Nutrients",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "None of the mushroom extracts altered the monitored coagulation parameters (prothrombin time, prothrombin ratio, and International Normalized Ratio).",
+     "pmid": "42978868",
+     "doi": "10.3389/fnut.2026.1887408",
+     "title": "The effects of four-week supplementation of Lion's mane and a Lion's mane and Reishi blend on prioritised mood and wellbeing measures in young women.",
+     "first_author": "Smith EF",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No statistically significant differences were observed in the frequency of any reported adverse events between treatment groups.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "32581767",
+     "doi": "10.3389/fnagi.2020.00155",
+     "title": "Prevention of Early Alzheimer's Disease by Erinacine A-Enriched Hericium erinaceus Mycelia Pilot Double-Blind Placebo-Controlled Study.",
+     "first_author": "Li IC",
+     "year": 2020,
+     "journal": "Frontiers in aging neuroscience",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "abdominal discomfort, nausea, and skin rash in the EAHE group",
+     "funding_or_coi": "Several authors are paid by Grape King Bio, the company that makes the product."
     }
    ]
   }
  ],
  "dosing": {
-  "typical": "No dose has been proven to work. Trials mostly used 1.8 to 3.2 g a day of powder. The trial with the clearest benefit used 3 g a day, split into three doses, in adults 50 to 80 with mild memory problems. Even 10 g a day did nothing for thinking in college-age adults.",
+  "typical": "No dose has been proven to work. Trials mostly used 1.8 to 3.2 g a day of powder. The one trial with a clear benefit used 3 g a day, split into three doses, in adults 50 to 80 with mild memory problems. Even 10 g a day did nothing for thinking in college-age adults.",
   "timing": "We found no trial comparing times of day. If you try it, give it weeks, not one dose: the 16-week trial saw its gain by week 8, and it faded within 4 weeks of stopping.",
   "with_food": "None of the trials we read compared taking it with food and without. If it upsets your stomach, taking it with a meal is a sensible thing to try.",
   "sources": [
@@ -1190,7 +1238,7 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "At weeks 8, 12 and 16 of the trial, the Yamabushitake group showed significantly increased scores on the cognitive function scale compared with the placebo group.",
-    "funding_or_coi": "The authors work for Hokuto, a mushroom company."
+    "funding_or_coi": "Most of the authors work for Hokuto, a Japanese mushroom company."
    },
    {
     "pmid": "18844328",
@@ -1202,7 +1250,7 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "at week 4 after the termination of the 16 weeks intake, the scores decreased significantly.",
-    "funding_or_coi": "The authors work for Hokuto, a mushroom company."
+    "funding_or_coi": "Most of the authors work for Hokuto, a Japanese mushroom company."
    },
    {
     "pmid": "36582308",
@@ -1233,7 +1281,7 @@
  "forms": [
   {
    "form": "Fruiting body powder",
-   "what_we_know": "This is the actual mushroom, the shaggy white part you'd cook, dried and ground. The two trials with the clearest thinking gains used it, at about 3 g a day in adults over 50. It generally doesn't contain erinacines, the compounds behind many of the nerve growth claims.",
+   "what_we_know": "This is the actual mushroom, the shaggy white part you'd cook, dried and ground. The one trial with a clear thinking gain used it, at 3 g a day, and most of its authors work for Hokuto, a mushroom company. Erinacines, the compounds behind many of the nerve growth claims, are mainly in the mycelium instead.",
    "sources": [
     {
      "pmid": "18844328",
@@ -1245,7 +1293,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "At weeks 8, 12 and 16 of the trial, the Yamabushitake group showed significantly increased scores on the cognitive function scale compared with the placebo group.",
-     "funding_or_coi": "The authors work for Hokuto, a mushroom company."
+     "funding_or_coi": "Most of the authors work for Hokuto, a Japanese mushroom company."
     },
     {
      "pmid": "31413233",
@@ -1256,26 +1304,14 @@
      "journal": "Biomedical research (Tokyo, Japan)",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "While hericenones are abundant in fruiting body of the mushroom, erinacines are mainly contained in mycelia.",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "40181478",
-     "doi": "10.1186/s40694-025-00194-9",
-     "title": "Influences of substrate and tissue type on erinacine production and biosynthetic gene expression in Hericium erinaceus.",
-     "first_author": "Doar E",
-     "year": 2025,
-     "journal": "Fungal biology and biotechnology",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "While H. erinaceus fruit body tissue has its own characteristic secondary metabolites, it generally does not produce detectable amounts of erinacines.",
-     "funding_or_coi": "Most authors work for Fungi Perfecti, a company that sells mushroom mycelium."
     }
    ]
   },
   {
    "form": "Mycelium grown on grain",
-   "what_we_know": "Mycelium is the root-like part. It's often grown on oats or another grain, then dried and ground together with whatever grain is left, so part of the powder can be grain. Mycelium is where the erinacines are. In people, a mycelium product rich in one of them didn't beat placebo on thinking tests in mild Alzheimer's.",
+   "what_we_know": "Mycelium is the root-like part. It's often grown on oats or another grain, then dried and ground with whatever grain is left, so part of the powder can be grain. A version rich in one erinacine didn't beat placebo on thinking tests in mild Alzheimer's, in a trial with authors from Grape King Bio, which makes it. A small trial in older adults reported gains, but we couldn't confirm it beat placebo.",
    "sources": [
     {
      "pmid": "43202155",
@@ -1290,16 +1326,16 @@
      "funding_or_coi": "Run with M2 Ingredients, the company that makes the product. Some authors work there."
     },
     {
-     "pmid": "40181478",
-     "doi": "10.1186/s40694-025-00194-9",
-     "title": "Influences of substrate and tissue type on erinacine production and biosynthetic gene expression in Hericium erinaceus.",
-     "first_author": "Doar E",
-     "year": 2025,
-     "journal": "Fungal biology and biotechnology",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "erinacine biosynthesis was substantially greater in mycelia compared to fruit body tissue in H. erinaceus.",
-     "funding_or_coi": "Most authors work for Fungi Perfecti, a company that sells mushroom mycelium."
+     "pmid": "31413233",
+     "doi": "10.2220/biomedres.40.125",
+     "title": "Improvement of cognitive functions by oral intake of Hericium erinaceus.",
+     "first_author": "Saitsu Y",
+     "year": 2019,
+     "journal": "Biomedical research (Tokyo, Japan)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "While hericenones are abundant in fruiting body of the mushroom, erinacines are mainly contained in mycelia.",
+     "funding_or_coi": null
     },
     {
      "pmid": "32581767",
@@ -1312,6 +1348,18 @@
      "read": "full_text",
      "finding_quote": "Although there were no significant differences in CASI and MMSE between the EAHE and placebo groups",
      "funding_or_coi": "Several authors are paid by Grape King Bio, the company that makes the product."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.jff.2024.106120",
+     "title": "Effect of erinacine A-enriched Hericium erinaceus supplementation on cognition: A randomized, double-blind, placebo-controlled pilot study",
+     "first_author": "Černelič-Bizjak M",
+     "year": 2024,
+     "journal": "Journal of Functional Foods",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In the HE group, a significant improvement in cognitive ability was observed when the corresponding cognitive scores at baseline, CHI3L1 level, age, and gender were considered.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1335,20 +1383,8 @@
   },
   {
    "form": "Beta-glucan content on the label",
-   "what_we_know": "Beta-glucans are a fiber found in mushrooms. One lab measured about 17% in lion's mane. The number tells you something about how much real mushroom you're getting, since leftover grain shows up as starch instead. It doesn't tell you the product works: 10 g a day of a product with about 34% beta-glucans did nothing for thinking in college-age adults.",
+   "what_we_know": "Beta-glucans are a fiber found in mushrooms. Grain is mostly starch, and the usual lab method counts starch separately from beta-glucans. So, by our reasoning, a label that lists both gives you a hint of how much is mushroom and how much is leftover grain. It doesn't tell you the product works: college-age adults took 10 g a day of a mushroom extract with its beta-glucans listed, and their thinking didn't improve.",
    "sources": [
-    {
-     "pmid": "40407020",
-     "doi": "10.1080/14786419.2025.2509142",
-     "title": "Unveiling the glucan profile: a comparative study of Lion's Mane and Shiitake mushrooms.",
-     "first_author": "Keerthana CS",
-     "year": 2026,
-     "journal": "Natural product research",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "which was 1.5-fold higher than HE-TC at 17.442%",
-     "funding_or_coi": null
-    },
     {
      "pmid": "26957216",
      "doi": "10.5740/jaoacint.15-0289",
@@ -1377,7 +1413,7 @@
   },
   {
    "form": "What labels really tell you",
-   "what_we_know": "Often not much. A 2026 check of 578 US labels found that 56% didn't say whether they used the mushroom or the mycelium, and 46% only listed lion's mane inside a blend total. The typical amount was 500 mg a day, while trials used 1,000 mg or more. A company that sells lion's mane did that check, and it read labels only. We found no independent lab test of what's in the bottles.",
+   "what_we_know": "Often not much. YourHealthier, a company that sells lion's mane, went through 578 US labels in 2026. It found that 56% didn't say whether they used the mushroom or the mycelium, and 46% only listed lion's mane inside a blend total. The typical amount was 500 mg a day, well below the 1.8 to 3.2 g most trials used. It only read labels, and we found no independent lab test of what's in the bottles.",
    "sources": [
     {
      "pmid": null,
@@ -1396,9 +1432,9 @@
  ],
  "safety": {
   "upper_limit": "We found no official upper limit. The most tested in the trials we read was 10 g a day for 4 weeks, in 24 young adults. The longest was 49 weeks, at about 1 g a day of mycelium.",
-  "side_effects": "Most people in trials had no trouble. Mild stomach upset and loose stools are the usual complaints, and in one trial they were about as common on placebo (6 of 15 people) as on lion's mane (7 of 15). In a 49-week trial, three people on lion's mane quit over belly pain, nausea or a rash, and one did on placebo. Allergies are the bigger worry: a severe allergic reaction has been reported after eating the fresh mushroom. A 63-year-old man in Japan also needed a breathing machine after taking an extract, and recovered with steroids. Those reports are rare, but stop and get help right away if you have hives, swelling or trouble breathing.",
-  "interactions": "We found no human study on mixing it with medicine. A 2026 review suggests care with blood thinners, because a compound in it makes clotting cells less sticky in the lab. The same review flags diabetes medicine, because it lowered blood sugar in animals.",
-  "talk_to_clinician_first": "Skip it if you're allergic to mushrooms. Ask a doctor first if you have asthma or a lung condition, take blood thinners or diabetes medicine, or have surgery coming up. Ask your care team if you're being treated for a blood disease or nerve pain, because one patient's nerve pain got worse on it. If you're pregnant or breastfeeding, leave the supplements alone: we found one safety study in pregnant rats, which saw no harm, and none in people. New memory problems deserve a proper checkup, not just a mushroom.",
+  "side_effects": "Most people in trials had no trouble. Mild stomach upset and loose stools are the usual complaints, and in one trial they were about as common on placebo (6 of 15 people) as on lion's mane (7 of 15). In a 49-week trial, three people on lion's mane quit over belly pain, nausea or a rash, and one did on placebo. Serious allergic reactions are the bigger worry, though only a couple have been reported. Get emergency help if you have hives, swelling or trouble breathing.",
+  "interactions": "We found no human study on mixing it with medicine. If you take blood thinners, ask your doctor or pharmacist before you start. In the lab, one of its compounds makes clotting cells less sticky, and a 2026 review suggests care because the effects could add up. We found no published case of bleeding from it. The same review flags diabetes medicine, because it lowered blood sugar in animals.",
+  "talk_to_clinician_first": "Skip it if you're allergic to mushrooms. Ask a doctor first if you have asthma, another lung condition or serious allergies, take blood thinners or diabetes medicine, or have surgery coming up. Ask your care team if you're being treated for a blood disease or nerve pain, because one patient's nerve pain got worse on it. If you're pregnant or breastfeeding, leave the supplements alone: we found one safety study, in pregnant rats, which saw no harm but came from a company that makes it. We found none in people. New memory problems deserve a proper checkup, not just a mushroom.",
   "sources": [
    {
     "pmid": "14714963",
@@ -1458,6 +1494,18 @@
     "type": "other",
     "read": "full_text",
     "finding_quote": "caution may be appropriate for individuals receiving antiplatelet or anticoagulant medications because of a potential additive effect on bleeding risk",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20637576",
+    "doi": "10.1016/j.phymed.2010.05.004",
+    "title": "Inhibitory effect of hericenone B from Hericium erinaceus on collagen-induced platelet aggregation.",
+    "first_author": "Mori K",
+    "year": 2010,
+    "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "we found that collagen-induced aggregation was inhibited by hericenone B in human platelets, similar to in rabbit platelets.",
     "funding_or_coi": null
    },
    {
@@ -1531,7 +1579,7 @@
   },
   {
    "claim": "You'll feel sharper after one dose",
-   "reality": "Probably not. Three trials tested a single dose against placebo. Two found no gain, and the third found slightly faster answers on one attention test but fewer words remembered. If your lion's mane coffee perks you up, the caffeine is a more likely reason.",
+   "reality": "Probably not. Three trials tested a single dose against placebo. Two found no overall gain, and the third found slightly faster answers on one attention test but fewer words remembered. If your lion's mane coffee perks you up, the caffeine is a more likely reason.",
    "sources": [
     {
      "pmid": "40276537",
@@ -1573,7 +1621,7 @@
   },
   {
    "claim": "It prevents dementia",
-   "reality": "Nobody has shown that. No trial we found followed healthy people to see who got dementia. A 49-week trial in people who already had mild Alzheimer's found no clear difference on two thinking tests, though everyday tasks looked better.",
+   "reality": "Nobody has shown that. No trial we found followed healthy people to see who got dementia. A 49-week trial in people who already had mild Alzheimer's found no clear difference on two thinking tests. Scores for everyday tasks were better, but several authors work for the company that makes the product.",
    "sources": [
     {
      "pmid": "32581767",
@@ -1597,14 +1645,26 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "at week 4 after the termination of the 16 weeks intake, the scores decreased significantly.",
-     "funding_or_coi": "The authors work for Hokuto, a mushroom company."
+     "funding_or_coi": "Most of the authors work for Hokuto, a Japanese mushroom company."
     }
    ]
   },
   {
    "claim": "Only fruiting body works, mycelium is just filler",
-   "reality": "That fight isn't settled, and much of it is marketing. The two parts contain different compounds, and small trials of each have given mixed results. We found no finished, published trial that compared them directly. Leftover grain in mycelium products is a fair complaint, so look for a label that says which part you're buying.",
+   "reality": "That fight isn't settled, and sellers have a stake in it. One lab study showing that mycelium holds more erinacines came from staff at Fungi Perfecti, which sells mycelium. Small trials of both parts have given mixed results. We found no finished, published trial that compared them directly. Leftover grain in mycelium products is a fair complaint, so look for a label that says which part you're buying.",
    "sources": [
+    {
+     "pmid": "31413233",
+     "doi": "10.2220/biomedres.40.125",
+     "title": "Improvement of cognitive functions by oral intake of Hericium erinaceus.",
+     "first_author": "Saitsu Y",
+     "year": 2019,
+     "journal": "Biomedical research (Tokyo, Japan)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "While hericenones are abundant in fruiting body of the mushroom, erinacines are mainly contained in mycelia.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "40181478",
      "doi": "10.1186/s40694-025-00194-9",
@@ -1630,25 +1690,21 @@
      "funding_or_coi": "Run with M2 Ingredients, the company that makes the product. Some authors work there."
     },
     {
-     "pmid": "43030099",
-     "doi": "10.3390/nu18213469",
-     "title": "Potential Benefits and Limitations of Hericium erinaceus Supplementation.",
-     "first_author": "Barišić M",
-     "year": 2026,
-     "journal": "Nutrients",
-     "type": "other",
+     "pmid": "32581767",
+     "doi": "10.3389/fnagi.2020.00155",
+     "title": "Prevention of Early Alzheimer's Disease by Erinacine A-Enriched Hericium erinaceus Mycelia Pilot Double-Blind Placebo-Controlled Study.",
+     "first_author": "Li IC",
+     "year": 2020,
+     "journal": "Frontiers in aging neuroscience",
+     "type": "RCT",
      "read": "full_text",
-     "finding_quote": null,
-     "funding_or_coi": null
+     "finding_quote": "Although there were no significant differences in CASI and MMSE between the EAHE and placebo groups",
+     "funding_or_coi": "Several authors are paid by Grape King Bio, the company that makes the product."
     }
    ]
   }
  ],
  "proposed_claims": [
-  {
-   "name": "Allergic Reactions",
-   "why": "A severe allergic reaction to the fresh mushroom, a life-threatening lung reaction to an extract and a work-related skin allergy have all been published. It would be a Caution row here, and it would fit bee pollen, ashwagandha and other plant products too."
-  },
   {
    "name": "Hearing",
    "why": "One 80-person, 8-month placebo trial reported better hearing in people 65 and over. Low priority, since few buyers look for it."
@@ -1657,20 +1713,36 @@
  "unsure": [
   "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted.",
   "Grade most open to dispute: Mood D. Three of 4 trials are null, but two of those were single doses. Counting only weeks of use leaves one null and one benefit, which would be Too little research, still D.",
-  "Cognition C could be argued down to D, since 4 of 8 trials found nothing and no healthy young group gained overall. We kept mixed because two placebo trials in older adults were clearly positive and two more were split.",
+  "Cognition tally: 1 benefit (Mori), 3 split (Saitsu, Docherty, Daoust), 4 none (Li, Grozier, La Monica, Surendran). Half found nothing, short of two thirds, so it stays mixed and C. If Saitsu were coded none, it would be 5 of 8 (63%), close enough to 'about two thirds' that a D could be argued.",
   "Mori 2009 was read as an abstract only. Its authors work for a mushroom company.",
-  "Saitsu 2019, Nagano 2010 and Grozier 2022 were read as long full-text passages, not the whole paper.",
-  "Saitsu 2019: the groups started 0.46 points apart (29.19 vs 28.73) and ended 0.47 apart (30.00 vs 29.53), so the 'win' may be mostly the starting gap. The paper's own test of change over time was p = 0.029.",
+  "Nagano 2010 and Grozier 2022 were read as long full-text passages, not the whole paper. Saitsu 2019 was read in full.",
+  "Saitsu 2019: Table 1 shows 29.19 to 30.00 on lion's mane (+0.81) and 28.73 to 29.53 on placebo (+0.80). The paper's age-adjusted test of change over time between groups still gives p = 0.029. We can't square the two, so it is a split.",
   "Menon 2025 reports a combined MMSE gain of 1.17 points from two trials. We didn't use it: it isn't a proper pooled analysis and compares before with after.",
-  "Černelič-Bizjak 2024 (33 older adults, 8 weeks) is left out of the Cognition count because only its abstract was readable and it gives no plain result against placebo. If the full text shows a win, Cognition becomes 9 trials and stays C.",
+  "Černelič-Bizjak 2024 (33 older adults, 8 weeks): the open copy OpenAlex points to is on sciencedirect.com, which this session's network blocks, and Consensus holds no text. The abstract and Barišić 2026 don't give a result against placebo, so it isn't counted. If the full text shows a win, Cognition becomes 9 trials and stays C.",
   "Okamura 2015 (sleep pilot in female students, 10.1016/j.pmu.2015.03.006) has no readable abstract, so it is not counted.",
   "Daoust 2026 collected daily stress and focus ratings but its text reports no result for either.",
   "Finished but unpublished trials found on ClinicalTrials.gov: NCT07405957 (87 adults, fruiting body against fruiting body plus mycelium against placebo, 45 days), NCT07405632 (85 adults aged 30 to 50) and NCT04065061 (68 people, completed 2016). The first would test the fruiting body against mycelium argument directly.",
+  "The severe reactions row rests on two reports. A third paper, on a work-related skin allergy (Maes 1999, 10.1111/j.1600-0536.1999.tb06073.x), was seen as a title only, so the page doesn't use it.",
   "The label study is not peer reviewed and comes from a seller. We found trade press reports of lab tests showing a lot of starch in grain-grown mushroom products, but no paper with a DOI, so the page doesn't give those numbers.",
   "The severe allergic reaction is cited through ALSUntangled 2024. The original meeting abstracts (10.1016/j.anai.2022.08.931 and 10.1016/j.reval.2024.103825) were seen as titles only.",
   "Online posts about lost sex drive: we searched for a human case report and found only animal papers, so the page doesn't mention it."
  ],
  "search_log": [
+  {
+   "tool": "OpenAlex, Consensus full text, WebFetch",
+   "query": "Full text of Černelič-Bizjak 2024, and reviews citing it",
+   "results": "Open copy is only on sciencedirect.com, blocked in this session. No opened review gives its result against placebo"
+  },
+  {
+   "tool": "Consensus full text",
+   "query": "Saitsu 2019",
+   "results": "Whole paper read"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Hericium or lion's mane AND (anaphylaxis OR hypersensitivity pneumonitis) AND mushroom",
+   "results": "0 hits"
+  },
   {
    "tool": "PubMed search_articles",
    "query": "Hericium or lion's mane AND (randomized OR placebo OR volunteers), newest first",

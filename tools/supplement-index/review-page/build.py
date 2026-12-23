@@ -24,7 +24,7 @@ for n in ORDER:
     idx.append({"id": n, "name": d["name"]})
     (H / "s" / f"{n}.json").write_text(json.dumps({"id": n, "name": d["name"], "line": d["one_liner"],
       "rows": [{**{k: r[k] for k in ("id", "claim", "type", "applies_to", "effect", "direction", "studies", "studies_basis", "participants", "grade", "grade_override", "grade_reason",
-        "safety_label", "effect_number", "real_life", "groups", "dose", "duration", "plain_english", "counter_evidence")}, "s": src(r["sources"]), "cs": src(r["counter_sources"])}
+        "safety_label", "effect_number", "real_life", "groups", "dose", "duration", "plain_english", "counter_evidence")}, "min": bool(r.get("studies_min")), "s": src(r["sources"]), "cs": src(r["counter_sources"])}
         for r in sorted(d["rows"], key=lambda r: (r["type"] == "safety", r["effect"] == "too_little_research", "FABCD".find(r["grade"]), -r["studies"]))],
       "dosing": {k: v for k, v in d["dosing"].items() if k != "sources"}, "safety": {k: v for k, v in d["safety"].items() if k != "sources"},
       "forms": [{"f": x["form"], "w": x["what_we_know"], "s": src(x["sources"])} for x in d["forms"]],
