@@ -322,5 +322,136 @@
   "clarity": 8.5,
   "organization": 8.5,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Race-time range is now -0.39 to 0.26, the one in the paper's results and discussion. studies_basis says the abstract disagrees.",
+   "evidence_pmids": [
+    "37155582"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Trial counts are gone from the Wang 2026 numbers, which now say 'single doses only'. The studies field counts all trials by hand with a counted_trials list, and studies_basis says the pool covers only part of them. Muscle Endurance goes from 20 to 23, Muscle Strength from 15 to 16 and Power Output from 13 to 14.",
+   "evidence_pmids": [
+    "42356270",
+    "35010917",
+    "41958907"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "real_life now gives both averages (865 vs 892 seconds) and says the gap could be chance.",
+   "evidence_pmids": [
+    "39699639"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Wang 2026 is in the Endurance counter_sources, with a sentence on the early gain and how it faded. The row also now separates finishing faster (1 of 6 better) from lasting longer (2 of 9 better). Stays D.",
+   "evidence_pmids": [
+    "42356270",
+    "37155582"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Funding filled in for Rogers 2020 and Schwedhelm 2008 from the Smeets 2022 table, and the Rogers funding is named in the Blood Flow counter_evidence.",
+   "evidence_pmids": [
+    "32093766",
+    "17662090",
+    "34863321"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "Added Luo 2025 (+1.8) and Lemos 2026, explained who the +0.9 came from, and added Safi 2017 and Kim 2015. The count stays at 15, not 17: Maharaj 2022, Kang 2022 and Kang 2024 share registration NCT05227781, and Kang 2024 says its data were part of the earlier study. Figueroa 2025 and Kang 2025 share NCT06016478, and Kang 2025 calls it the same cohort. Each trial is counted once.",
+   "evidence_pmids": [
+    "41323997",
+    "43162158",
+    "34863321",
+    "27648629",
+    "26442881",
+    "36297080",
+    "36615732",
+    "38931289",
+    "40944179",
+    "41374029"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The sentence is now tied to single doses of citrulline malate before cardio in small trials, mostly of people with high blood pressure. Added a group line with the under-30 and over-50 results.",
+   "evidence_pmids": [
+    "31889969",
+    "43097609"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Checked in the paper's subgroup table (-1.18 kg, -2.10 to -0.25, P = 0.012). Added the group with its caveats and rewrote real_life and plain_english. The over-6 g and over-40 results are identical, so they are the same trials and the dose can't be separated from age. Stays D.",
+   "evidence_pmids": [
+    "41097202"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The blends entry now gives 48 products with a listed amount, 18 of them at 6 g or more, and says how much citrulline is in 8 g of citrulline malate.",
+   "evidence_pmids": [
+    "30678328",
+    "30097067"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "studies is 0 with an empty counted_trials list. The page says the study wasn't randomized and that the authors didn't test citrulline against Viagra-type drugs, in the row and in the myth. Stays D.",
+   "evidence_pmids": [
+    "21195829"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Added Sprint Performance: mixed, low consistency, C, 10 trials (3 better, 1 split, 6 no clear difference).",
+   "evidence_pmids": [
+    "38874989",
+    "42043075",
+    "40010353",
+    "40469872",
+    "36501066",
+    "26808848",
+    "31860534",
+    "40474881",
+    "35457330"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Now says 29 people with post-polio syndrome, only part of whom took citrulline.",
+   "evidence_pmids": [
+    "34711479"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Both papers are cited, and the myth and the Blood Flow row say they may describe the same 27 men.",
+   "evidence_pmids": [
+    "31456449",
+    "31343548"
+   ]
+  }
+ ]
 }

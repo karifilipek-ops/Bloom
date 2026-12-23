@@ -1,0 +1,2201 @@
+{
+ "slug": "glutamine",
+ "name": "Glutamine",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Most lifters can skip it: it doesn't add muscle or strength, though it may ease soreness a little. The most promising use is IBS with diarrhea that began after a stomach bug.",
+ "rows": [
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: randomized trials of glutamine alone that measured lean mass or arm size. A 2019 meta-analysis pooled lean mass in athletes and also found no change, but its summary doesn't say how many trials that number used. Left out: mixes such as HMB, arginine and glutamine.",
+   "counted_trials": [
+    {
+     "pmid": "11822473",
+     "who": "Candow 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "25466655",
+     "who": "Mansour 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32007996",
+     "who": "Hasan 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "41924221",
+     "who": "Goodarzizadeh 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 116,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Three of four trials found no extra muscle, including the only one that paired it with a proper lifting plan. A review that pooled trials in athletes agrees.",
+   "effect_number": "After 6 weeks of lifting, lean mass rose 2% with glutamine and 1.7% with placebo, no clear difference. We found no combined number in kg.",
+   "real_life": "Six weeks of lifting built the same amount of muscle with a glutamine drink as with a dummy drink.",
+   "groups": [
+    {
+     "group": "People who lift",
+     "finding": "In 31 young adults lifting for 6 weeks on a very high dose (0.9 g per kg of lean mass a day, around 50 g), muscle gain matched placebo."
+    },
+    {
+     "group": "Adults with type 2 diabetes",
+     "finding": "In 53 people taking 30 g a day for 6 weeks, lean mass rose slightly compared with placebo. They weren't on a lifting plan."
+    }
+   ],
+   "dose": "10 to 50 g a day",
+   "duration": "6 weeks to 3 months",
+   "plain_english": "Glutamine doesn't seem to build extra muscle. Your muscles are full of it, which is how it got its reputation, but your body also makes its own. When people lifted for 6 weeks on a big daily dose, they gained no more than people on a placebo.",
+   "sources": [
+    {
+     "pmid": "11822473",
+     "doi": "10.1007/s00421-001-0523-y",
+     "title": "Effect of glutamine supplementation combined with resistance training in young adults.",
+     "first_author": "Candow DG",
+     "year": 2001,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We conclude that glutamine supplementation during resistance training has no significant effect on muscle performance, body composition or muscle protein degradation in young healthy adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29784526",
+     "doi": "10.1016/j.clnu.2018.05.001",
+     "title": "The effect of glutamine supplementation on athletic performance, body composition, and immune function: A systematic review and a meta-analysis of clinical trials.",
+     "first_author": "Ramezani Ahmadi A",
+     "year": 2019,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "glutamine supplementation has no effect on athletics immune system, aerobic performance, and body composition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41924221",
+     "doi": "10.4103/ijpvm.ijpvm_114_23",
+     "title": "The Effects of Calcium and Glutamine Co-supplementation on Body Composition and Bone Mineral Density in Young Female Athletes: A Randomized Clinical Trial.",
+     "first_author": "Goodarzizadeh N",
+     "year": 2026,
+     "journal": "International journal of preventive medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no significant differences in vitamin D_3_, MUAC, body weight, and BMI among the four groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32007996",
+     "doi": "10.1159/000505328",
+     "title": "Can Short Bouts of Exercise (\"Exercise Snacks\") Improve Body Composition in Adolescents with Type 1 Diabetes? A Feasibility Study.",
+     "first_author": "Hasan R",
+     "year": 2019,
+     "journal": "Hormone research in paediatrics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "whereas the change in lean body mass was not significant (p = 0.21)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 6-week trial in adults with type 2 diabetes found slightly more lean mass at 30 g a day (P = 0.03). It wasn't a lifting study.",
+   "counter_sources": [
+    {
+     "pmid": "25466655",
+     "doi": "10.1016/j.nut.2014.05.014",
+     "title": "Effect of glutamine supplementation on cardiovascular risk factors in patients with type 2 diabetes.",
+     "first_author": "Mansour A",
+     "year": 2015,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a tendency for an increase in fat-free mass (P = 0.03), with no change in body weight and body mass index (BMI) was found",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand, because no meta-analysis pools strength. Randomized trials of glutamine alone lasting 4 to 12 weeks that measured maximum strength.",
+   "counted_trials": [
+    {
+     "pmid": "11822473",
+     "who": "Candow 2001",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Thistlethwaite 2005",
+     "result": "none"
+    },
+    {
+     "pmid": "25713653",
+     "who": "da Silveira 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "33809996",
+     "who": "Amirato 2021",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Hakimi 2012",
+     "result": "benefit"
+    }
+   ],
+   "participants": 139,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Only one of five trials found a clear win over placebo. Three found nothing, and one saw gains inside the glutamine groups without showing they beat placebo.",
+   "effect_number": "No combined number exists. In one 7-week trial, total weight lifted rose 16.7% with glutamine and 15.9% with placebo.",
+   "real_life": "In a 6-week lifting trial, both groups added about 30% to their squat and 14% to their bench press.",
+   "groups": [
+    {
+     "group": "Young lifters",
+     "finding": "Three trials of 6 to 8 weeks: two found no difference from placebo. One, in 30 male students taking 0.35 g per kg a day, found bigger strength gains."
+    },
+    {
+     "group": "Women aged 60 to 80",
+     "finding": "After 30 days at 10 g a day, knee strength rose within the glutamine groups, but the paper doesn't report beating placebo."
+    },
+    {
+     "group": "Reps to failure",
+     "finding": "Two tiny tests disagree. One (6 people) found no extra reps. The other (16 people) found 1 to 3 more reps after a week of loading."
+    }
+   ],
+   "dose": "About 10 to 50 g a day",
+   "duration": "30 days to 12 weeks",
+   "plain_english": "Glutamine probably won't make you stronger. Lifting did the work in these studies, and people on a placebo gained just as much in most of them. One small trial in male students did find a benefit, but the others don't back it up.",
+   "sources": [
+    {
+     "pmid": "11822473",
+     "doi": "10.1007/s00421-001-0523-y",
+     "title": "Effect of glutamine supplementation combined with resistance training in young adults.",
+     "first_author": "Candow DG",
+     "year": 2001,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both groups increased their 1 RM squat by approximately 30% and 1 RM bench press by approximately 14%.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/00005768-200505001-00240",
+     "title": "The Effects Of Glutamine On Muscle Strength And Body Composition",
+     "first_author": "Thistlethwaite JR",
+     "year": 2005,
+     "journal": "Medicine & Science in Sports & Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glutamine supplementation does not increase muscle strength or significantly change body composition following resistive training.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25713653",
+     "doi": "10.2478/hukin-2014-0098",
+     "title": "Is long term creatine and glutamine supplementation effective in enhancing physical performance of military police officers?",
+     "first_author": "da Silveira CL",
+     "year": 2014,
+     "journal": "Journal of human kinetics",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "supplementation with creatine and glutamine showed no ergogenic effect on physical performance in military police officers",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33809996",
+     "doi": "10.3390/nu13031025",
+     "title": "L-Glutamine Supplementation Enhances Strength and Power of Knee Muscles and Improves Glycemia Control and Plasma Redox Balance in Exercising Elderly Women.",
+     "first_author": "Amirato GR",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Post-supplementation, Gln subgroups showed higher levels of GSH, GSSG, and torque peak, besides lower D-fructosamine than pre-supplementation values.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11834123",
+     "doi": null,
+     "title": "The effects of high-dose glutamine ingestion on weightlifting performance.",
+     "first_author": "Antonio J",
+     "year": 2002,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in the average number of maximal repetitions performed in the leg press or bench press exercises among the 3 groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An 8-week trial in 30 male students found greater strength and power gains with glutamine, and a small conference study found more reps after a week of loading.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.4100/jhse.2012.74.05",
+     "title": "The effects of glutamine supplementation on performance and hormonal responses in non-athlete male students during eight week resistance training",
+     "first_author": "Hakimi M",
+     "year": 2012,
+     "journal": "Journal of Human Sport and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the GL group showed significantly greater increases in upper and lower body strength, explosive muscular power, blood testosterone, GH and IGF-1 when compared to the PL group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/01.mss.0000476926.81601.be",
+     "title": "The Effects of Glutamine Loading on Strength Performance",
+     "first_author": "King J",
+     "year": 2015,
+     "journal": "Medicine & Science in Sports & Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A seven day regiment of glutamine supplementation permits an increase in the total work load (repetitions)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Counted by hand, because no meta-analysis pools glutamine and soreness. Randomized trials of glutamine alone with a soreness rating. Najarzadeh 2015 (Arak Medical University Journal, in Persian) was read as an abstract and has no DOI or PubMed entry.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Street 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25811544",
+     "who": "Legault 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Najarzadeh 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Mohtadinia 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "23997909",
+     "who": "Rahmani Nia 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "38193521",
+     "who": "Lu 2024",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "Three small trials found clearly less soreness, one was borderline and two found no difference. Nobody has combined them.",
+   "effect_number": "No combined number exists. Soreness ratings 48 hours after hard leg work: 2.6 with glutamine vs 3.9 with placebo in one trial. Average over 4 days in another: 3.6 vs 4.6.",
+   "real_life": "Where it worked, soreness was about 1 point lower on the study's scale for a few days. You might only just notice that.",
+   "groups": [
+    {
+     "group": "Higher doses (0.3 g per kg, about 24 g for an 80 kg person)",
+     "finding": "Two trials with 31 people in total found less soreness for 3 to 4 days after brutal leg workouts."
+    },
+    {
+     "group": "Low doses (0.1 g per kg)",
+     "finding": "Two trials disagree. One found less soreness after a single workout. The other, in 17 men taking it three times a week for 4 weeks, found no difference."
+    }
+   ],
+   "dose": "Best results at 0.3 g per kg a day (about 24 g for an 80 kg person)",
+   "duration": "1 day to 4 weeks",
+   "plain_english": "This is one of the better reasons a lifter might try it, but the evidence is thin. A few small studies found people a bit less sore after a very hard leg session, usually at big doses of around 24 g a day. Others saw no difference.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1016/s1728-869x(12)60007-0",
+     "title": "Glutamine Supplementation in Recovery From Eccentric Exercise Attenuates Strength Loss and Muscle Soreness",
+     "first_author": "Street B",
+     "year": 2011,
+     "journal": "Journal of Exercise Science & Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Muscle soreness was significantly lower over 96 hours with L-glutamine supplementation (Control, 4.6 ± 2.5 units; Glutamine, 3.6 ± 2.5 units, p = 0.03).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25811544",
+     "doi": "10.1123/ijsnem.2014-0209",
+     "title": "The Influence of Oral L-Glutamine Supplementation on Muscle Strength Recovery and Soreness Following Unilateral Knee Extension Eccentric Exercise.",
+     "first_author": "Legault Z",
+     "year": 2015,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-glutamine resulted in lower soreness ratings at 24 (2.8 ± 1.2 vs. 3.4 ± 1.2), 48 (2.6 ± 1.4 vs. 3.9 ± 1.2), and 72 (1.7 ± 1.2 vs. 2.9 ± 1.3) hr postexercise (p < .01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.31661/gmj.v3i4.177",
+     "title": "Effects of Carnitine with and without Glutamine Supplementation on Markers of Muscle Damage and Muscle Soreness among Football Players: A Randomized Controlled Clinical Trial",
+     "first_author": "Mohtadinia J",
+     "year": 2014,
+     "journal": "Galen Medical Journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "these supplements may reduce muscle pain after exercise",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 4-week trial at a low dose found no difference in soreness. In athletes in heavy training, a general soreness score didn't change either.",
+   "counter_sources": [
+    {
+     "pmid": "23997909",
+     "doi": "10.22038/ijbms.2013.999",
+     "title": "Effect of L-glutamine supplementation on electromyographic activity of the quadriceps muscle injured by eccentric exercise.",
+     "first_author": "Rahmani Nia F",
+     "year": 2013,
+     "journal": "Iranian journal of basic medical sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no statistically significant difference between groups in perceived muscle soreness (SOR), ROM and EMG activity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38193521",
+     "doi": "10.1080/15502783.2023.2300259",
+     "title": "Supplementation of L-glutamine enhanced mucosal immunity and improved hormonal status of combat-sport athletes.",
+     "first_author": "Lu TL",
+     "year": 2024,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The scores of general muscle soreness, sleep quality and stress levels showed no significant differences between the two groups.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "id": "recovery",
+   "claim": "Recovery",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: randomized trials of glutamine alone that measured strength, power or movement coming back after hard exercise. Two badminton papers from one group (2021 and 2024) describe the same design and sample size, so we counted them once.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Street 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25811544",
+     "who": "Legault 2015",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Rusdiawan 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Wismanadi 2024 (also 2021)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Najarzadeh 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Piattoly 2005",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23997909",
+     "who": "Rahmani Nia 2013",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_reason": "Most of seven small trials lean positive, but several were weak: one is an unpublished thesis, and two used plain mineral water or no clear placebo, so people could tell what they got.",
+   "effect_number": "No combined number exists. Leg strength over the 4 days after 100 drop jumps averaged 85% of normal with glutamine vs 75% with placebo.",
+   "real_life": "In one double-blind trial, legs were back to 91% of normal strength after 3 days vs 86% on placebo, and only in one of three strength tests.",
+   "groups": [
+    {
+     "group": "After brutal leg sessions",
+     "finding": "In 15 men, leg strength over 4 days held up about 10 percentage points better with 0.3 g per kg a day."
+    },
+    {
+     "group": "Badminton players",
+     "finding": "In 20 male students, jump and smash speed were better at 48 hours. By 72 hours the gap was gone."
+    }
+   ],
+   "dose": "0.3 to 0.4 g per kg a day (about 24 to 32 g for an 80 kg person)",
+   "duration": "3 to 6 days in most trials",
+   "plain_english": "Your strength may come back a little faster after a punishing workout. The studies are tiny, some weren't well blinded, and the workouts were far harder than normal training. If you train sensibly and eat enough protein, we don't know that you'd feel a difference.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1016/s1728-869x(12)60007-0",
+     "title": "Glutamine Supplementation in Recovery From Eccentric Exercise Attenuates Strength Loss and Muscle Soreness",
+     "first_author": "Street B",
+     "year": 2011,
+     "journal": "Journal of Exercise Science & Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-glutamine supplementation resulted in a greater preservation of peak torque over the 96-hour measurement period",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25811544",
+     "doi": "10.1123/ijsnem.2014-0209",
+     "title": "The Influence of Oral L-Glutamine Supplementation on Muscle Strength Recovery and Soreness Following Unilateral Knee Extension Eccentric Exercise.",
+     "first_author": "Legault Z",
+     "year": 2015,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-glutamine resulted in greater relative peak torque at 180°/sec both immediately after (71 ± 8% vs. 66 ± 9%), and 72 hr (91 ± 8% vs. 86 ± 7%) postexercise (all, p < .01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.20473/fmi.v55i4.24399",
+     "title": "Effect of Glutamine Supplement Administration on the Reduction of Muscular Fatigue Post-Eccentric Exercise",
+     "first_author": "Rusdiawan A",
+     "year": 2020,
+     "journal": "Folia Medica Indonesiana",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "glutamine administered with a dose of 0.4 gram/kg BW/day can increase leg muscle strength and knee joint ROM at 72 hours after eccentric activity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.47197/retos.v53.102455",
+     "title": "Glutamine Accelerates Post-Exercise Recovery of Arms Power, Leg Power, and Smash Velocity at 48 Hours for Non-Elite Badminton Athletes",
+     "first_author": "Wismanadi H",
+     "year": 2024,
+     "journal": "Retos",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no difference was observed in the vertical jump, leg power, arm power, and smash velocity (p>0.05) between the Placebo and Glutamine groups 72 hours after the jumping smash activities",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.31390/gradschool_theses.3783",
+     "title": "L-glutamine supplementation: effects on recovery from exercise",
+     "first_author": "Piattoly T",
+     "year": 2005,
+     "journal": "Louisiana State University (thesis)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Participants in the Glu group increased time to exhaustion following 6 days of supplementation, and appeared to recover from exhaustive exercise earlier than the Pla group.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 4-week trial at 0.1 g per kg three times a week found no difference in movement or muscle activity after hard leg work. A 2026 review says the evidence isn't enough to show a clear benefit.",
+   "counter_sources": [
+    {
+     "pmid": "23997909",
+     "doi": "10.22038/ijbms.2013.999",
+     "title": "Effect of L-glutamine supplementation on electromyographic activity of the quadriceps muscle injured by eccentric exercise.",
+     "first_author": "Rahmani Nia F",
+     "year": 2013,
+     "journal": "Iranian journal of basic medical sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The results indicate that L-glutamine supplementation has no significant effect on muscle injury markers in between groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41752728",
+     "doi": "10.3390/medicina62020329",
+     "title": "Glutamine Supplementation and Exercise: A Narrative Review of Biochemical Mechanisms and Timing Strategies.",
+     "first_author": "Djordjevic B",
+     "year": 2026,
+     "journal": "Medicina (Kaunas, Lithuania)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "current evidence remains insufficient to determine clear supplementation benefits or define an optimal timing strategy",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": "A blood marker, not how you feel",
+   "grade_override": null,
+   "safety_label": null,
+   "id": "muscle-damage",
+   "claim": "Muscle Damage",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: controlled trials of glutamine alone that measured creatine kinase or similar enzymes after exercise. One (Sasaki 2013) doesn't say how groups were formed.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Mohtadinia 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34204359",
+     "who": "Cordova-Martinez 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23348981",
+     "who": "Sasaki 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29511657",
+     "who": "Tritto 2018",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Street 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "24868432",
+     "who": "Rahmani-Nia 2014",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Najarzadeh 2015",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "Seven small trials split: three saw lower muscle enzymes in the blood, one was unclear and three saw no difference.",
+   "effect_number": "No combined number exists. 3 of 7 trials found lower creatine kinase, the main muscle enzyme that leaks into blood.",
+   "real_life": "It's a number on a blood test. You wouldn't notice it in the gym.",
+   "groups": [
+    {
+     "group": "Athletes in season",
+     "finding": "In 12 pro basketball players, 6 g a day for 20 days lowered creatine kinase compared with placebo."
+    },
+    {
+     "group": "After one brutal workout",
+     "finding": "Three trials checked creatine kinase after a single hard leg session. None found a difference."
+    }
+   ],
+   "dose": "3 to 30 g a day",
+   "duration": "1 day to 4 weeks",
+   "plain_english": "Hard workouts leak muscle enzymes into your blood. Some studies saw less of that with glutamine and about as many didn't. Either way, it's a lab marker, so don't buy it for this alone.",
+   "sources": [
+    {
+     "pmid": "34204359",
+     "doi": "10.3390/nu13062073",
+     "title": "Effect of Glutamine Supplementation on Muscular Damage Biomarkers in Professional Basketball Players.",
+     "first_author": "Córdova-Martínez A",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The glutamine supplemented group displayed significantly low values of aspartate transaminase, creatine kinase and myoglobin in blood, suggesting less muscle damage compared to the placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23348981",
+     "doi": "10.1002/bio.2474",
+     "title": "Effect of glutamine supplementation on neutrophil function in male judoists.",
+     "first_author": "Sasaki E",
+     "year": 2013,
+     "journal": "Luminescence : the journal of biological and chemical luminescence",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Though myogenic enzymes increased significantly after ULE (P < 0.001), the glutamine group remained unchanged by supplementation during ULE.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.31661/gmj.v3i4.177",
+     "title": "Effects of Carnitine with and without Glutamine Supplementation on Markers of Muscle Damage and Muscle Soreness among Football Players: A Randomized Controlled Clinical Trial",
+     "first_author": "Mohtadinia J",
+     "year": 2014,
+     "journal": "Galen Medical Journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-Carnitine and L-Glutamine supplementation for 21 days significantly decreased Creatine Kinase activity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29511657",
+     "doi": "10.12965/jer.1835154.577",
+     "title": "Effect of rapid weight loss and glutamine supplementation on immunosuppression of combat athletes: a double-blind, placebo-controlled study.",
+     "first_author": "Tritto ACC",
+     "year": 2018,
+     "journal": "Journal of exercise rehabilitation",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "creatine kinase levels were increased in placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three trials of hard leg workouts found no difference in creatine kinase.",
+   "counter_sources": [
+    {
+     "pmid": "24868432",
+     "doi": "10.5812/asjsm.34234",
+     "title": "Surface Electromyography Assessments of the Vastus medialis and Rectus femoris Muscles and Creatine Kinase after Eccentric Contraction Following Glutamine Supplementation.",
+     "first_author": "Rahmani-Nia F",
+     "year": 2014,
+     "journal": "Asian journal of sports medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The difference of CK level between the groups was also not significant.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/s1728-869x(12)60007-0",
+     "title": "Glutamine Supplementation in Recovery From Eccentric Exercise Attenuates Strength Loss and Muscle Soreness",
+     "first_author": "Street B",
+     "year": 2011,
+     "journal": "Journal of Exercise Science & Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-glutamine supplementation did not affect the magnitude or temporal nature of the creatine kinase response.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "id": "endurance",
+   "claim": "Endurance",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 11,
+   "studies_basis": "Counted by hand: controlled trials comparing glutamine (free, alanyl-glutamine or peptide) with a similar drink without it, on a time trial, time to exhaustion or aerobic fitness. A 2019 meta-analysis pooled aerobic fitness in athletes and found no effect, but its summary gives no trial count.",
+   "counted_trials": [
+    {
+     "pmid": "31565753",
+     "who": "Osborne 2019, time trial",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Shehata 2019, time trial",
+     "result": "none"
+    },
+    {
+     "pmid": "18608833",
+     "who": "Marwood 2008, time trial",
+     "result": "none"
+    },
+    {
+     "pmid": "29035687",
+     "who": "Zheng 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "34726114",
+     "who": "Ogden 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "11882393",
+     "who": "Bowtell 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "25713653",
+     "who": "da Silveira 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "20181080",
+     "who": "Hoffman 2010",
+     "result": "split"
+    },
+    {
+     "pmid": "26098280",
+     "who": "McCormack 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "18297203",
+     "who": "Favano 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Piattoly 2005",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Seven of 11 small trials found nothing, including all three that timed a set distance or amount of work. Two others only beat drinking nothing at all.",
+   "effect_number": "Time trials: 20 km in 30.93 vs 31.03 minutes, a 4-minute effort in 242 vs 243 seconds, and another 20 km ride 11 seconds apart (95% range -23 to 44). No real difference in any.",
+   "real_life": "Three trials timed cyclists. Glutamine didn't make them faster in any of them.",
+   "groups": [
+    {
+     "group": "Finishing faster",
+     "finding": "Three cycling time trials (26 people) found no improvement."
+    },
+    {
+     "group": "Lasting longer at a set pace",
+     "finding": "Seven trials: two found people lasted longer, three found nothing, and two beat drinking nothing but showed no clear edge over the same drink without it."
+    },
+    {
+     "group": "Soccer players",
+     "finding": "In 9 players, 3.5 g of glutamine peptide plus carbs lasted 88 minutes in a soccer-style test vs 73 with carbs alone. Nobody has repeated it that we found."
+    }
+   ],
+   "dose": "1 to 60 g before or during exercise, or about 10 to 24 g a day",
+   "duration": "Single workouts to 12 weeks",
+   "plain_english": "Glutamine probably won't help you run or ride faster. When cyclists raced the clock, their times matched placebo almost exactly. A couple of small studies had people lasting longer at a set pace, but most found nothing.",
+   "sources": [
+    {
+     "pmid": "31565753",
+     "doi": "10.1007/s00421-019-04234-2",
+     "title": "Acute glutamine supplementation does not improve 20-km self-paced cycling performance in the heat.",
+     "first_author": "Osborne JO",
+     "year": 2019,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glutamine supplementation does not improve 20TT performance in the heat or preserve neuromuscular function when compared to a placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18608833",
+     "doi": "10.1080/02640410801930200",
+     "title": "No effect of glutamine supplementation and hyperoxia on oxidative metabolism and performance during high-intensity exercise.",
+     "first_author": "Marwood S",
+     "year": 2008,
+     "journal": "Journal of sports sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Overall, the data show no effect of glutamine ingestion either alone or in combination with hyperoxia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.31377/jdrssa.v4i1.548",
+     "title": "GLUTAMINE SUPPLEMENTATION: EFFECTS ON GROWTH HORMONE AND TIME-TRIAL PERFORMANCE AFTER PROLONGED EXERCISE",
+     "first_author": "Shehata AH",
+     "year": 2019,
+     "journal": "DRASSA Journal of Development and Research for Sport Science Activities",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Times (± SEM) to complete the 20-km performance rides were 31.03 ± 0.58 min for the placebo trial and 30.93 ± 0.60 min for the glutamine trial and were not significantly different (P>0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29035687",
+     "doi": "10.1139/apnm-2017-0212",
+     "title": "Acute glutamine ingestion modulates lymphocytic responses to exhaustive exercise in the heat.",
+     "first_author": "Zheng C",
+     "year": 2018,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After exhaustive exercise in the heat (PLA vs. GLN: 42.0 ± 9.5 vs. 39.6 ± 7.8 min, p > 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34726114",
+     "doi": "10.1080/17461391.2021.2001575",
+     "title": "Acute _L_-glutamine supplementation does not improve gastrointestinal permeability, injury or microbial translocation in response to exhaustive high intensity exertional-heat stress.",
+     "first_author": "Ogden HB",
+     "year": 2022,
+     "journal": "European journal of sport science",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Volitional exhaustion occurred after 22:19 ± 2:22 (minutes: seconds) in both conditions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11882393",
+     "doi": "10.1016/s0899-9007(01)00795-x",
+     "title": "Glutamine: an anaplerotic precursor.",
+     "first_author": "Bowtell JL",
+     "year": 2002,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "neither endurance capacity nor the degree of phosphocreatine depletion or lactate accumulation was altered",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29784526",
+     "doi": "10.1016/j.clnu.2018.05.001",
+     "title": "The effect of glutamine supplementation on athletic performance, body composition, and immune function: A systematic review and a meta-analysis of clinical trials.",
+     "first_author": "Ramezani Ahmadi A",
+     "year": 2019,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "glutamine supplementation has no effect on athletics immune system, aerobic performance, and body composition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20181080",
+     "doi": "10.1186/1550-2783-7-8",
+     "title": "Examination of the efficacy of acute L-alanyl-L-glutamine ingestion during hydration stress in endurance exercise.",
+     "first_author": "Hoffman JR",
+     "year": 2010,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "significantly greater times to exhaustion occurred during T4 (130.2 +/- 340.2 sec) and T5 (157.4 +/- 263.1 sec) compared to T2 (455.6 +/- 245.0 sec)",
+     "funding_or_coi": "Funded by Kyowa Hakko USA, which makes the alanyl-glutamine used (Sustamine)."
+    },
+    {
+     "pmid": "26098280",
+     "doi": "10.1080/07315724.2015.1009193",
+     "title": "Effects of l-Alanyl-l-Glutamine Ingestion on One-Hour Run Performance.",
+     "first_author": "McCormack WP",
+     "year": 2015,
+     "journal": "Journal of the American College of Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Time to exhaustion was significantly longer during the LD and HD trials compared to NHY.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two small trials found people lasted longer: soccer players on glutamine peptide plus carbs, and cyclists after 6 days of 0.3 g per kg (an unpublished thesis).",
+   "counter_sources": [
+    {
+     "pmid": "18297203",
+     "doi": "10.1590/s1807-59322008000100006",
+     "title": "Peptide glutamine supplementation for tolerance of intermittent exercise in soccer players.",
+     "first_author": "Favano A",
+     "year": 2008,
+     "journal": "Clinics (Sao Paulo, Brazil)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "total duration of tolerance was 73 +/- 23 min when using CARBO and 88 +/- 24 min when using CARBOGLUT (p<0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.31390/gradschool_theses.3783",
+     "title": "L-glutamine supplementation: effects on recovery from exercise",
+     "first_author": "Piattoly T",
+     "year": 2005,
+     "journal": "Louisiana State University (thesis)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Following supplementation TE improved by 3.16+0.75min in the Glu group compared to no change in the Pla (p=0.001).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: randomized trials of glutamine alone that measured body fat. A 2019 meta-analysis also pooled body fat percentage in athletes and found no change, but its summary gives no trial count. Trials that only weighed people aren't counted.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Thistlethwaite 2005",
+     "result": "none"
+    },
+    {
+     "pmid": "25466655",
+     "who": "Mansour 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32007996",
+     "who": "Hasan 2019",
+     "result": "none"
+    }
+   ],
+   "participants": 77,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Only three small trials measured fat directly. One in people with diabetes found a drop, and the two smaller ones didn't.",
+   "effect_number": "No reliable number for fat loss. In lifters over 7 weeks, body fat went from 10.7% to 10.1% with glutamine and 11.3% to 10.9% with placebo. Pooled athlete trials: weight 1.36 kg lower (95% CI 0.16 to 2.55), but no change in body composition.",
+   "real_life": "Don't expect it to make you leaner.",
+   "groups": [
+    {
+     "group": "Adults with type 2 diabetes",
+     "finding": "In 53 people, 30 g a day for 6 weeks lowered body fat and waist size compared with placebo. Body weight didn't change."
+    },
+    {
+     "group": "Adults with overweight or obesity",
+     "finding": "In 39 people, 30 g a day for 2 weeks didn't change weight. A separate pilot in just 6 women found about 3 kg lost in 4 weeks."
+    },
+    {
+     "group": "Athletes",
+     "finding": "A review that pooled trials found slightly lower weight but no change in body composition."
+    }
+   ],
+   "dose": "20 to 30 g a day",
+   "duration": "6 weeks to 3 months",
+   "plain_english": "There isn't enough research to call glutamine a fat burner. One decent trial in people with type 2 diabetes found less body fat after 6 weeks on 30 g a day. Two smaller ones found no clear effect, and pooled results in athletes show no change in body composition.",
+   "sources": [
+    {
+     "pmid": "25466655",
+     "doi": "10.1016/j.nut.2014.05.014",
+     "title": "Effect of glutamine supplementation on cardiovascular risk factors in patients with type 2 diabetes.",
+     "first_author": "Mansour A",
+     "year": 2015,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After a 6-wk treatment period, a significant difference was observed between the two groups in body fat mass (P = 0.01) and percentage of body fat (P = 0.008).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/00005768-200505001-00240",
+     "title": "The Effects Of Glutamine On Muscle Strength And Body Composition",
+     "first_author": "Thistlethwaite JR",
+     "year": 2005,
+     "journal": "Medicine & Science in Sports & Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body composition also did not differ between the groups (GL: pre-10.7% vs. post-10.1%; Con: pre-11.3% vs. post-10.9%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32007996",
+     "doi": "10.1159/000505328",
+     "title": "Can Short Bouts of Exercise (\"Exercise Snacks\") Improve Body Composition in Adolescents with Type 1 Diabetes? A Feasibility Study.",
+     "first_author": "Hasan R",
+     "year": 2019,
+     "journal": "Hormone research in paediatrics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "were associated with a 2.2% loss of body fat mass when both groups were analyzed together (p = 0.015) after 3 months",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29784526",
+     "doi": "10.1016/j.clnu.2018.05.001",
+     "title": "The effect of glutamine supplementation on athletic performance, body composition, and immune function: A systematic review and a meta-analysis of clinical trials.",
+     "first_author": "Ramezani Ahmadi A",
+     "year": 2019,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "glutamine supplementation has no effect on athletics immune system, aerobic performance, and body composition",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Pooled athlete trials found weight 1.36 kg lower with glutamine, and a 6-woman pilot found weight loss. A larger 2-week trial found no weight change.",
+   "counter_sources": [
+    {
+     "pmid": "29784526",
+     "doi": "10.1016/j.clnu.2018.05.001",
+     "title": "The effect of glutamine supplementation on athletic performance, body composition, and immune function: A systematic review and a meta-analysis of clinical trials.",
+     "first_author": "Ramezani Ahmadi A",
+     "year": 2019,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "glutamine has a significant effect on weight reduction (WMD = -1.36 [95% CI: -2.55 to -0.16], p = 0.02)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25226827",
+     "doi": "10.1038/ejcn.2014.184",
+     "title": "Glutamine supplementation favors weight loss in nondieting obese female patients. A pilot study.",
+     "first_author": "Laviano A",
+     "year": 2014,
+     "journal": "European journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Body weight and waist circumference significantly declined only after glutamine supplementation (85.0±10.4 Kg vs 82.2±10.1 Kg, and 102.7±2.0 cm vs 98.9±2.9 cm, respectively; P=0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30832230",
+     "doi": "10.3390/nu11030536",
+     "title": "Oral Glutamine Supplementation Reduces Obesity, Pro-Inflammatory Markers, and Improves Insulin Sensitivity in DIO Wistar Rats and Reduces Waist Circumference in Overweight and Obese Humans.",
+     "first_author": "Abboud KY",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "it did not change body weight and BMI of overweight and obese subjects",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "id": "gut-barrier",
+   "claim": "Gut Barrier",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Counted by hand: controlled human trials of oral glutamine that measured gut leakiness or gut damage markers, outside hospital care. Most tested healthy people around hard exercise. A 2024 meta-analysis (10 studies, 352 people) covers mainly ill patients, so its number is context only.",
+   "counted_trials": [
+    {
+     "pmid": "24285149",
+     "who": "Zuhl 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25062931",
+     "who": "Zuhl 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29058112",
+     "who": "Pugh 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30489352",
+     "who": "Nava 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30108163",
+     "who": "Zhou 2019 (IBS)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10233193",
+     "who": "Hond 1999",
+     "result": "split"
+    },
+    {
+     "pmid": "11356768",
+     "who": "Lambert 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "31565753",
+     "who": "Osborne 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "36106146",
+     "who": "Ogden 2022a",
+     "result": "none"
+    },
+    {
+     "pmid": "34726114",
+     "who": "Ogden 2022b",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "Ten small trials split. Five found less leakiness or gut damage, three found no difference, one was partly positive and one found it slightly worse.",
+   "effect_number": "No reliable combined number for healthy people. In one positive trial, the leakiness score after an hour's run was 0.027 with glutamine vs 0.060 with placebo. In a negative one it was 0.043 vs 0.034.",
+   "real_life": "In the trials that asked runners about stomach symptoms, a better leakiness score didn't come with a happier stomach.",
+   "groups": [
+    {
+     "group": "Hard exercise, often in the heat",
+     "finding": "This is where most trials were done. Four found a more protected gut and four didn't."
+    },
+    {
+     "group": "IBS after a stomach bug",
+     "finding": "In 106 people with a leaky gut, 15 g a day for 8 weeks brought the leakiness test back to normal. Placebo didn't."
+    },
+    {
+     "group": "Painkillers like indomethacin",
+     "finding": "Taking glutamine for a week beforehand didn't protect the gut. Doses taken close to the painkiller did help."
+    },
+    {
+     "group": "Crohn's disease or ulcerative colitis",
+     "finding": "A review of 7 trials found no effect on gut leakiness, symptoms or the course of the disease."
+    }
+   ],
+   "dose": "About 15 to 60 g a day, or one dose before exercise",
+   "duration": "Single doses to 8 weeks",
+   "plain_english": "Glutamine is a main fuel for the cells that line your gut, so the idea makes sense. Results are split, though. Some small studies found a less leaky gut after hard runs, others found no change, and one found it slightly worse. If you feel fine, there's no good proof you need it for this.",
+   "sources": [
+    {
+     "pmid": "24285149",
+     "doi": "10.1152/japplphysiol.00646.2013",
+     "title": "Effects of oral glutamine supplementation on exercise-induced gastrointestinal permeability and tight junction protein expression.",
+     "first_author": "Zuhl MN",
+     "year": 2014,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Intestinal permeability was higher in the PLA trial compared with baseline and GLN trials (0.0604 ± 0.047 vs. 0.0218 ± 0.008 and 0.0272 ± 0.007, respectively; P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25062931",
+     "doi": "10.1007/s12192-014-0528-1",
+     "title": "The effects of acute oral glutamine supplementation on exercise-induced gastrointestinal permeability and heat shock protein expression in peripheral blood mononuclear cells.",
+     "first_author": "Zuhl M",
+     "year": 2015,
+     "journal": "Cell stress & chaperones",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Permeability increased in the Pla trial compared to that at rest (0.06 ± 0.01 vs. 0.02 ± 0.018) and did not increase in the Gln trial.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29058112",
+     "doi": "10.1007/s00421-017-3744-4",
+     "title": "Glutamine supplementation reduces markers of intestinal permeability during running in the heat in a dose-dependent manner.",
+     "first_author": "Pugh JN",
+     "year": 2017,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "GI symptoms were typically low and there was no effect of supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30489352",
+     "doi": "10.1097/JOM.0000000000001507",
+     "title": "The Effect of Acute Glutamine Supplementation on Markers of Inflammation and Fatigue During Consecutive Days of Simulated Wildland Firefighting.",
+     "first_author": "Nava RC",
+     "year": 2019,
+     "journal": "Journal of occupational and environmental medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Gastrointestinal damage, subjective fatigue, and ratings of perceived exertion were lower after glutamine supplementation compared with placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30108163",
+     "doi": "10.1136/gutjnl-2017-315136",
+     "title": "Randomised placebo-controlled trial of dietary glutamine supplements for postinfectious irritable bowel syndrome.",
+     "first_author": "Zhou Q",
+     "year": 2019,
+     "journal": "Gut",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "'Intestinal hyperpermeability' (elevated urinary lactulose/mannitol ratios) was normalised in the glutamine but not the control group.",
+     "funding_or_coi": "US government research grants (NIH and non-PHS), per PubMed."
+    },
+    {
+     "pmid": "10233193",
+     "doi": "10.1046/j.1365-2036.1999.00523.x",
+     "title": "Effect of glutamine on the intestinal permeability changes induced by indomethacin in humans.",
+     "first_author": "Hond ED",
+     "year": 1999,
+     "journal": "Alimentary pharmacology & therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Pre-treatment with glutamine (3x7 g daily, 1 week before NSAID-dosing) did not prevent the NSAID-induced increase in permeability.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35417467",
+     "doi": "10.1371/journal.pone.0266379",
+     "title": "A systematic review: Role of dietary supplements on markers of exercise-associated gut damage and permeability.",
+     "first_author": "Chantler S",
+     "year": 2022,
+     "journal": "PloS one",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The majority of studies using bovine colostrum and glutamine demonstrated a reduction in selected markers of gut cell damage and permeability compared to placebo conditions.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two 2022 trials of about 20 g before running in the heat found no protection, and one found leakiness slightly worse. A 2024 meta-analysis, mainly in ill people, found no overall effect.",
+   "counter_sources": [
+    {
+     "pmid": "34726114",
+     "doi": "10.1080/17461391.2021.2001575",
+     "title": "Acute _L_-glutamine supplementation does not improve gastrointestinal permeability, injury or microbial translocation in response to exhaustive high intensity exertional-heat stress.",
+     "first_author": "Ogden HB",
+     "year": 2022,
+     "journal": "European journal of sport science",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "GI permeability (serum DSAT) was greater following GLN (0.043 ± 0.020) than PLA (0.034 ± 0.019) (p = 0.02; d = 0.47)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36106146",
+     "doi": "10.1080/23328940.2021.2015227",
+     "title": "No protective benefits of low dose acute L-glutamine supplementation on small intestinal permeability, epithelial injury and bacterial translocation biomarkers in response to subclinical exertional-heat stress: A randomized cross-over trial.",
+     "first_author": "Ogden HB",
+     "year": 2022,
+     "journal": "Temperature (Austin, Tex.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Low-dose acute oral glutamine supplementation does not protect gastrointestinal injury, permeability, or bacterial translocation in response to subclinical exertional heat stress.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11356768",
+     "doi": "10.1152/jappl.2001.90.6.2075",
+     "title": "Gastrointestinal permeability during exercise: effects of aspirin and energy-containing beverages.",
+     "first_author": "Lambert GP",
+     "year": 2001,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "addition of G to the CHO beverage provided no additional benefit in reducing gastroduodenal or intestinal permeability",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39397201",
+     "doi": "10.1007/s00726-024-03420-7",
+     "title": "A systematic review and meta-analysis of clinical trials on the effects of glutamine supplementation on gut permeability in adults.",
+     "first_author": "Abbasi F",
+     "year": 2024,
+     "journal": "Amino acids",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Overall, glutamine supplementation did not significantly affect intestinal permeability (WMD: -0.00, 95% CI -0.04, 0.03).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33745622",
+     "doi": "10.1016/j.clnesp.2020.12.023",
+     "title": "Effects of glutamine supplementation on inflammatory bowel disease: A systematic review of clinical trials.",
+     "first_author": "Severo JS",
+     "year": 2021,
+     "journal": "Clinical nutrition ESPEN",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "glutamine supplementation has no effect on disease course, anthropometric measurements, intestinal permeability and morphology, disease activity, intestinal symptoms",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "id": "ibs-symptoms",
+   "claim": "IBS Symptoms",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Counted by hand: the two placebo-controlled trials of glutamine alone in people with IBS. A trial of a glutamine and herb mix is left out.",
+   "counted_trials": [
+    {
+     "pmid": "30108163",
+     "who": "Zhou 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34977110",
+     "who": "Rastgoo 2021",
+     "result": "benefit"
+    }
+   ],
+   "participants": 156,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "Both trials beat placebo, but there are only two. The bigger one had a surprisingly low placebo response, and other scientists criticized how it counted its results.",
+   "effect_number": "On a 500-point symptom score where 50 points is a meaningful change: 181 vs 301 after 8 weeks in the first trial, and about 128 vs 152 after 6 weeks in the second.",
+   "real_life": "In the first trial, 80% of people felt meaningfully better with glutamine and 6% with placebo. In the second, where everyone also changed their diet, symptoms nearly halved for 88% vs 60%.",
+   "groups": [
+    {
+     "group": "Diarrhea-type IBS that started after a stomach bug, with a leaky gut",
+     "finding": "In 106 people, trips to the bathroom fell from 5.4 to 2.9 a day over 8 weeks. The placebo group didn't change."
+    },
+    {
+     "group": "Any type of IBS, on a low FODMAP diet (fewer hard-to-digest carbs)",
+     "finding": "In 50 people, adding 15 g a day for 6 weeks cut the overall score by 58% vs 46%. Pain and bloating on their own weren't clearly different."
+    },
+    {
+     "group": "IBS with constipation",
+     "finding": "Not tested on its own, so the first trial's result may not apply."
+    }
+   ],
+   "dose": "15 g a day, split into 5 g three times a day in the larger trial",
+   "duration": "6 to 8 weeks",
+   "plain_english": "This is the most promising use, with a catch. In people whose IBS with diarrhea began after a stomach infection, 15 g a day helped a lot. That huge result comes from one trial and needs repeating. A second, smaller trial also found a benefit, but a much smaller one.",
+   "sources": [
+    {
+     "pmid": "30108163",
+     "doi": "10.1136/gutjnl-2017-315136",
+     "title": "Randomised placebo-controlled trial of dietary glutamine supplements for postinfectious irritable bowel syndrome.",
+     "first_author": "Zhou Q",
+     "year": 2019,
+     "journal": "Gut",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The primary endpoint occurred in 43 (79.6%) in the glutamine group and 3 (5.8%) in the placebo group (a 14-fold difference).",
+     "funding_or_coi": "US government research grants (NIH and non-PHS), per PubMed."
+    },
+    {
+     "pmid": "34977110",
+     "doi": "10.3389/fnut.2021.746703",
+     "title": "Glutamine Supplementation Enhances the Effects of a Low FODMAP Diet in Irritable Bowel Syndrome Management.",
+     "first_author": "Rastgoo S",
+     "year": 2021,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Improvement in IBS-severity score of more than 45% was observed in 22 of 25 participants (88%) in the glutamine group, while it was only 15 of 25 participants (60%) in the control group",
+     "funding_or_coi": "University funded; authors report no conflicts."
+    }
+   ],
+   "counter_evidence": "A published letter pointed out that the larger trial only analyzed people who finished it. Its own authors call for large trials to confirm the result.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1136/gutjnl-2018-317438",
+     "title": "Efficacy of glutamine in postinfection IBS",
+     "first_author": "Ford AC",
+     "year": 2018,
+     "journal": "Gut",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the efficacy analysis was per-protocol, rather than intention-to-treat",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30108163",
+     "doi": "10.1136/gutjnl-2017-315136",
+     "title": "Randomised placebo-controlled trial of dietary glutamine supplements for postinfectious irritable bowel syndrome.",
+     "first_author": "Zhou Q",
+     "year": 2019,
+     "journal": "Gut",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Large randomised clinical trials (RCTs) should now be done to validate these findings",
+     "funding_or_coi": "US government research grants (NIH and non-PHS), per PubMed."
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "id": "respiratory-infections",
+   "claim": "Respiratory Infections",
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: controlled trials of glutamine alone in athletes that recorded colds or similar infections. A 1997 paper reports the same runner programme as the 1996 one, so it isn't counted again. The 1996 abstract doesn't say how drinks were assigned.",
+   "counted_trials": [
+    {
+     "pmid": "8803512",
+     "who": "Castell 1996",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38193521",
+     "who": "Lu 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29511657",
+     "who": "Tritto 2018",
+     "result": "none"
+    }
+   ],
+   "participants": 195,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "Only three trials recorded colds, and they don't agree. All relied on athletes reporting their own symptoms, and two were very small.",
+   "effect_number": "Athletes with no infection in the week after a hard event: 81% with glutamine vs 49% with placebo. Fighters cutting weight: 8 of 12 had symptoms with glutamine vs 8 of 11 with placebo.",
+   "real_life": "It might mean fewer colds after a marathon. We found no trial of colds in everyday gym-goers.",
+   "groups": [
+    {
+     "group": "After long races and hard rowing",
+     "finding": "Two drinks after the event went with fewer reported infections over the next week (151 questionnaires)."
+    },
+    {
+     "group": "Combat athletes in hard training",
+     "finding": "In 21 athletes over 3 weeks, there were 5 illnesses with glutamine and 12 with placebo."
+    },
+    {
+     "group": "Fighters cutting weight",
+     "finding": "In 23 athletes, 21 g a day for 10 days didn't prevent symptoms."
+    }
+   ],
+   "dose": "About 10 to 25 g a day, or two drinks after a race",
+   "duration": "1 day to 3 weeks",
+   "plain_english": "Glutamine is sold as immune support for hard training, but the proof is thin. Two studies of athletes found fewer self-reported colds and one found no difference. The most quoted one is from 1996 and relied on questionnaires. Reviews of athletes don't find a clear boost to the immune system.",
+   "sources": [
+    {
+     "pmid": "8803512",
+     "doi": "10.1007/BF00334429",
+     "title": "Does glutamine have a role in reducing infections in athletes?",
+     "first_author": "Castell LM",
+     "year": 1996,
+     "journal": "European journal of applied physiology and occupational physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The percentage of athletes reporting no infections was considerably higher in Group G (81%, n = 72) than in Group P (49%, n = 79, p < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38193521",
+     "doi": "10.1080/15502783.2023.2300259",
+     "title": "Supplementation of L-glutamine enhanced mucosal immunity and improved hormonal status of combat-sport athletes.",
+     "first_author": "Lu TL",
+     "year": 2024,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the incidence of URTI was significantly reduced",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A blinded trial in weight-cutting fighters found no protection, and two reviews of athletes found no clear immune benefit.",
+   "counter_sources": [
+    {
+     "pmid": "29511657",
+     "doi": "10.12965/jer.1835154.577",
+     "title": "Effect of rapid weight loss and glutamine supplementation on immunosuppression of combat athletes: a double-blind, placebo-controlled study.",
+     "first_author": "Tritto ACC",
+     "year": 2018,
+     "journal": "Journal of exercise rehabilitation",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Rapid weight loss increased the frequency and severity of infection symptoms, but this was neither associated with plasma glutamine depletion nor counteracted by glutamine supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29784526",
+     "doi": "10.1016/j.clnu.2018.05.001",
+     "title": "The effect of glutamine supplementation on athletic performance, body composition, and immune function: A systematic review and a meta-analysis of clinical trials.",
+     "first_author": "Ramezani Ahmadi A",
+     "year": 2019,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "glutamine supplementation has no effect on athletics immune system, aerobic performance, and body composition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18806122",
+     "doi": "10.1093/jn/138.10.2045S",
+     "title": "Dosing and efficacy of glutamine supplementation in human exercise and sport training.",
+     "first_author": "Gleeson M",
+     "year": 2008,
+     "journal": "The Journal of nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the glutamine supplementation does not prevent the postexercise changes in several aspects of immune function",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "safety",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": "Small dip at high doses",
+   "id": "kidney-function",
+   "claim": "Kidney Function",
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 3,
+   "studies_basis": "Counted by hand: controlled trials of oral glutamine outside hospital care that ran kidney blood tests. The abstract of the soccer trial (Bassini-Cameron 2008) doesn't say if groups were randomized.",
+   "counted_trials": [
+    {
+     "pmid": "19765954",
+     "who": "Galera 2010",
+     "result": "worse"
+    },
+    {
+     "pmid": "38808890",
+     "who": "Nobrega 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "17984189",
+     "who": "Bassini-Cameron 2008",
+     "result": "none"
+    }
+   ],
+   "participants": 90,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_reason": "One trial in older adults saw a kidney test dip at a high dose. Two lower-dose trials saw nothing. A case report also links 18 g a day to kidney injury in one person.",
+   "effect_number": "Estimated kidney filtration fell 13.3% after 2 weeks at 0.5 g per kg a day (about 31 g) in older adults. It fell 2.9%, not a clear change, on milk protein. At 12.4 g a day for 60 days, creatinine didn't change.",
+   "real_life": "At 12.4 g a day for two months, kidney blood tests in older adults stayed normal.",
+   "groups": [
+    {
+     "group": "Healthy athletes",
+     "finding": "A 2019 review of athletes and bodybuilders found no significant harm at 20 to 30 g within a few hours or 0.4 g per kg a day for 2 weeks."
+    },
+    {
+     "group": "Older adults",
+     "finding": "About 31 g a day for 2 weeks lowered the kidney score 13.3%. The authors didn't think it was dangerous, but advised kidney checks at that dose."
+    },
+    {
+     "group": "Kidney disease",
+     "finding": "An older patient taking 18 g a day developed sudden kidney injury. The doctors advise caution if your kidneys are already weak."
+    }
+   ],
+   "dose": "7 to 31 g a day",
+   "duration": "1 dose to 60 days",
+   "plain_english": "For healthy lifters at normal doses, nothing points to kidney damage. The caution is for older adults on big doses and anyone with weak kidneys. None of these trials lasted longer than two months.",
+   "sources": [
+    {
+     "pmid": "19765954",
+     "doi": "10.1016/j.nut.2009.05.013",
+     "title": "The safety of oral use of L-glutamine in middle-aged and elderly individuals.",
+     "first_author": "Galera SC",
+     "year": 2010,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The eGFR decreased significantly after L-Gln supplementation (-13.3%) but well below the 25% limit for biologic significance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41021436",
+     "doi": "10.1159/000548247",
+     "title": "L-Glutamine-Induced Acute Kidney Injury: A Clinical Observation.",
+     "first_author": "Bhoelan S",
+     "year": 2026,
+     "journal": "Nephron",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We report a case of acute kidney injury (AKI) as a result of tubular damage in a patient who used 18 grams of L-Glutamine on a daily basis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30341034",
+     "doi": "10.1053/j.jrn.2018.08.014",
+     "title": "The Renal Safety of L-Carnitine, L-Arginine, and Glutamine in Athletes and Bodybuilders.",
+     "first_author": "Davani-Davari D",
+     "year": 2019,
+     "journal": "Journal of renal nutrition : the official journal of the Council on Renal Nutrition of the National Kidney Foundation",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "glutamine supplementation in healthy athletes were associated with no significant adverse effects, but it can cause glomerulosclerosis and serum creatinine level elevation in the setting of diabetic nephropathy",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two trials at lower doses found no change in creatinine: 12.4 g a day for 60 days in adults around 78 years old, and 0.1 g per kg in soccer players.",
+   "counter_sources": [
+    {
+     "pmid": "38808890",
+     "doi": "10.1590/1414-431X2024e13468",
+     "title": "Tolerability of glutamine supplementation in older adults: a double-blind placebo-controlled randomized clinical trial.",
+     "first_author": "Nóbrega TCM",
+     "year": 2024,
+     "journal": "Brazilian journal of medical and biological research = Revista brasileira de pesquisas medicas e biologicas",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The results demonstrated that oral glutamine did not induce significant changes in any evaluated parameters, and no adverse effects were reported.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17984189",
+     "doi": "10.1136/bjsm.2007.040378",
+     "title": "Glutamine protects against increases in blood ammonia in football players in an exercise intensity-dependent way.",
+     "first_author": "Bassini-Cameron A",
+     "year": 2008,
+     "journal": "British journal of sports medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Exercise induced similar increases in creatinine as compared to their respective controls in either acute or chronic glutamine administration.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "For IBS, both trials used 15 g a day. For soreness, the trials that worked used about 0.3 g per kg a day, or 24 g for an 80 kg person. A single 5 g scoop is well below both.",
+  "timing": "For IBS, the larger trial split it into 5 g three times a day. For soreness, people took it right after the workout and once a day for the next 3 days. No good study shows one time of day is best.",
+  "with_food": "We found no good comparison of taking it with or without food. It doesn't dissolve well, so big doses turn gritty. Use plenty of water or split the dose.",
+  "sources": [
+   {
+    "pmid": "30108163",
+    "doi": "10.1136/gutjnl-2017-315136",
+    "title": "Randomised placebo-controlled trial of dietary glutamine supplements for postinfectious irritable bowel syndrome.",
+    "first_author": "Zhou Q",
+    "year": 2019,
+    "journal": "Gut",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Eligible adults were randomised to glutamine (5 g/t.i.d.) or placebo for 8 weeks.",
+    "funding_or_coi": "US government research grants (NIH and non-PHS), per PubMed."
+   },
+   {
+    "pmid": "34977110",
+    "doi": "10.3389/fnut.2021.746703",
+    "title": "Glutamine Supplementation Enhances the Effects of a Low FODMAP Diet in Irritable Bowel Syndrome Management.",
+    "first_author": "Rastgoo S",
+    "year": 2021,
+    "journal": "Frontiers in nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Eligible adults were randomized to receive a low FODMAP diet either with glutamine (15 g/day) or a placebo for 6 weeks.",
+    "funding_or_coi": "University funded; authors report no conflicts."
+   },
+   {
+    "pmid": null,
+    "doi": "10.1016/s1728-869x(12)60007-0",
+    "title": "Glutamine Supplementation in Recovery From Eccentric Exercise Attenuates Strength Loss and Muscle Soreness",
+    "first_author": "Street B",
+    "year": 2011,
+    "journal": "Journal of Exercise Science & Fitness",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "an additional 0.3 g · kg−1 L-glutamine (Glutamine) at 0, 24, 48, and 72 hours post-exercise",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32992440",
+    "doi": "10.3390/nu12102953",
+    "title": "Gastrointestinal Tolerance of Low, Medium and High Dose Acute Oral l-Glutamine Supplementation in Healthy Adults: A Pilot Study.",
+    "first_author": "Ogden HB",
+    "year": 2020,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "All beverages were isotonic and contained a dose-dependent number of GLN crystals.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "L-glutamine",
+   "what_we_know": "The plain kind, and the one used in both IBS trials and nearly every lifting and soreness trial. If you try glutamine, start here.",
+   "sources": [
+    {
+     "pmid": "30108163",
+     "doi": "10.1136/gutjnl-2017-315136",
+     "title": "Randomised placebo-controlled trial of dietary glutamine supplements for postinfectious irritable bowel syndrome.",
+     "first_author": "Zhou Q",
+     "year": 2019,
+     "journal": "Gut",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Eligible adults were randomised to glutamine (5 g/t.i.d.) or placebo for 8 weeks.",
+     "funding_or_coi": "US government research grants (NIH and non-PHS), per PubMed."
+    },
+    {
+     "pmid": "25811544",
+     "doi": "10.1123/ijsnem.2014-0209",
+     "title": "The Influence of Oral L-Glutamine Supplementation on Muscle Strength Recovery and Soreness Following Unilateral Knee Extension Eccentric Exercise.",
+     "first_author": "Legault Z",
+     "year": 2015,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplement conditions consisted of isoenergetic placebo (maltodextrin, 0.6 g·kg-1·day-1) and L-glutamine (0.3 g·kg-1·day-1 + 0.3 g·kg-1·day-1 maltodextrin)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Alanyl-glutamine (Sustamine)",
+   "what_we_know": "Glutamine joined to another amino acid, alanine. It gets into the blood better: in 8 men, about twice as much reached the blood as from plain glutamine. That hasn't been shown to give better results. In endurance tests it beat drinking nothing, but not clearly plain water or a sports drink.",
+   "sources": [
+    {
+     "pmid": "22575040",
+     "doi": "10.1016/j.nutres.2012.02.003",
+     "title": "L-glutamine absorption is enhanced after ingestion of L-alanylglutamine compared with the free amino acid or wheat protein.",
+     "first_author": "Harris RC",
+     "year": 2012,
+     "journal": "Nutrition research (New York, N.Y.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean areas under the plasma concentration curve, calculated between 0 and 4 hours, were 127 ± 61, 284 ± 154, and 151 ± 63 μmol∙h∙L⁻¹ for L-Gln, AlaGln, and HWP, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20181080",
+     "doi": "10.1186/1550-2783-7-8",
+     "title": "Examination of the efficacy of acute L-alanyl-L-glutamine ingestion during hydration stress in endurance exercise.",
+     "first_author": "Hoffman JR",
+     "year": 2010,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No other between trial differences were noted.",
+     "funding_or_coi": "Funded by Kyowa Hakko USA, which makes the alanyl-glutamine used (Sustamine)."
+    },
+    {
+     "pmid": "26098280",
+     "doi": "10.1080/07315724.2015.1009193",
+     "title": "Effects of l-Alanyl-l-Glutamine Ingestion on One-Hour Run Performance.",
+     "first_author": "McCormack WP",
+     "year": 2015,
+     "journal": "Journal of the American College of Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improved time to exhaustion during high-intensity exercise compared to a no-hydration trial",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Glutamine peptides",
+   "what_we_know": "Glutamine still bound up in small protein pieces. Some of these come from wheat, so check the label if you avoid it. Only part of the powder is glutamine. In one study, wheat protein was about 15% glutamine by weight. Just one small soccer trial (9 players) found a performance benefit, and most of the gut research is from the lab.",
+   "sources": [
+    {
+     "pmid": "22575040",
+     "doi": "10.1016/j.nutres.2012.02.003",
+     "title": "L-glutamine absorption is enhanced after ingestion of L-alanylglutamine compared with the free amino acid or wheat protein.",
+     "first_author": "Harris RC",
+     "year": 2012,
+     "journal": "Nutrition research (New York, N.Y.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "200 mg/kg of an enzymatically hydrolyzed wheat protein (HWP) with an L-Gln content of 31 mg/kg",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18297203",
+     "doi": "10.1590/s1807-59322008000100006",
+     "title": "Peptide glutamine supplementation for tolerance of intermittent exercise in soccer players.",
+     "first_author": "Favano A",
+     "year": 2008,
+     "journal": "Clinics (Sao Paulo, Brazil)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The CARBOGLUT mixture was more efficient in increasing the distance covered and the length of time for which intermittent exercise was tolerated.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40290078",
+     "doi": "10.3390/nu17061017",
+     "title": "Glutamine Peptides: Preparation, Analysis, Applications, and Their Role in Intestinal Barrier Protection.",
+     "first_author": "Wang J",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "further and intensive investigations are urgently required to address the current challenges pertaining to the structure-activity relationships of glutamine peptides and their transport and absorption mechanism in the gut",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official limit. A 2008 safety review said the evidence is strong up to 14 g a day for healthy adults. Higher doses have been used without clear harm, but there isn't enough long-term data to be sure.",
+  "side_effects": "Usually mild: nausea, burping and stomach discomfort, mostly at very big single doses (around 60 g) in the first 2 hours. At 15 g a day for 8 weeks, side effects matched placebo. One case report links a glutamine powder to serious liver inflammation in a 35-year-old bodybuilder, who recovered after stopping. The doctors called the link possible, and a contaminated product couldn't be ruled out.",
+  "interactions": "We found little research on glutamine with medicines, which doesn't prove it's safe with them. If you use insulin, watch your levels: in 13 teens with type 1 diabetes, low blood sugar overnight happened 17 times with glutamine and 7 without. Tested athletes: we couldn't confirm its status on the current banned list, so check it and pick a product tested by an outside lab.",
+  "talk_to_clinician_first": "Skip it or ask a doctor first if you have liver disease (20 g more than doubled blood ammonia in people with cirrhosis), kidney disease or cancer, or if you use insulin. Also ask if you're pregnant or breastfeeding, because safety there is unknown. In very sick intensive care patients, high doses were linked to more deaths, so never bring it to a hospital stay without telling the team.",
+  "sources": [
+   {
+    "pmid": "18325648",
+    "doi": "10.1016/j.yrtph.2008.01.004",
+    "title": "Risk assessment for the amino acids taurine, L-glutamine and L-arginine.",
+    "first_author": "Shao A",
+    "year": 2008,
+    "journal": "Regulatory toxicology and pharmacology : RTP",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the evidence for the absence of adverse effects is strong for Tau at supplemental intakes up to 3 g/d, Gln at intakes up to 14 g/d",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32992440",
+    "doi": "10.3390/nu12102953",
+    "title": "Gastrointestinal Tolerance of Low, Medium and High Dose Acute Oral l-Glutamine Supplementation in Healthy Adults: A Pilot Study.",
+    "first_author": "Ogden HB",
+    "year": 2020,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Acute oral GLN ingestion in dosages up to 0.9 g·kg·FFM^-1^ are generally well-tolerated.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30108163",
+    "doi": "10.1136/gutjnl-2017-315136",
+    "title": "Randomised placebo-controlled trial of dietary glutamine supplements for postinfectious irritable bowel syndrome.",
+    "first_author": "Zhou Q",
+    "year": 2019,
+    "journal": "Gut",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Adverse events and rates of study-drug discontinuation were low and similar in the two groups.",
+    "funding_or_coi": "US government research grants (NIH and non-PHS), per PubMed."
+   },
+   {
+    "pmid": "32190229",
+    "doi": null,
+    "title": "Glutamine powder-induced hepatotoxicity: it is time to understand the side effects of sports nutritional supplements.",
+    "first_author": "Hatami B",
+    "year": 2020,
+    "journal": "Gastroenterology and hepatology from bed to bench",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "This report describes the first case of glutamine-induced hepatotoxicity.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28063503",
+    "doi": "10.1016/j.nut.2016.09.003",
+    "title": "Does oral glutamine improve insulin sensitivity in adolescents with type 1 diabetes?",
+    "first_author": "Torres-Santiago L",
+    "year": 2017,
+    "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the total number of nocturnal hypoglycemic events (17 versus 7, P = 0.045)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12603080",
+    "doi": "10.1023/a:1021926601907",
+    "title": "Effect of blood ammonia elevation following oral glutamine load on the psychometric performance of cirrhotic patients.",
+    "first_author": "Masini A",
+    "year": 2003,
+    "journal": "Metabolic brain disease",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Blood ammonia increased significantly after glutamine (from 79 +/- 34 to 211 +/- 66 microg/dL) but not after placebo",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41021436",
+    "doi": "10.1159/000548247",
+    "title": "L-Glutamine-Induced Acute Kidney Injury: A Clinical Observation.",
+    "first_author": "Bhoelan S",
+    "year": 2026,
+    "journal": "Nephron",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We advise cautious use of L-Glutamine supplements in elderly patient with an already compromised kidney function.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24803474",
+    "doi": "10.1177/0148607114529994",
+    "title": "Glutamine and antioxidants in the critically ill patient: a post hoc analysis of a large-scale randomized trial.",
+    "first_author": "Heyland DK",
+    "year": 2015,
+    "journal": "JPEN. Journal of parenteral and enteral nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "early provision of high-dose glutamine administered separately from artificial nutrition was not beneficial and may be associated with increased mortality",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19936817",
+    "doi": "10.1007/s00394-009-0082-2",
+    "title": "Glutamine as indispensable nutrient in oncology: experimental and clinical evidence.",
+    "first_author": "Kuhn KS",
+    "year": 2010,
+    "journal": "European journal of nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "An objective evaluation whether supplemental glutamine supports tumor growth in vivo is, however, still lacking.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30108163",
+    "doi": "10.1136/gutjnl-2017-315136",
+    "title": "Randomised placebo-controlled trial of dietary glutamine supplements for postinfectious irritable bowel syndrome.",
+    "first_author": "Zhou Q",
+    "year": 2019,
+    "journal": "Gut",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "the unknown effects of glutamine on the developing fetus and young children",
+    "funding_or_coi": "US government research grants (NIH and non-PHS), per PubMed."
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Glutamine builds muscle",
+   "reality": "It's the most common amino acid in your muscles, so it sounds logical. But 6 weeks of lifting on a big daily dose built no more muscle than a placebo, and adding it to a post-workout drink didn't raise muscle building.",
+   "sources": [
+    {
+     "pmid": "11822473",
+     "doi": "10.1007/s00421-001-0523-y",
+     "title": "Effect of glutamine supplementation combined with resistance training in young adults.",
+     "first_author": "Candow DG",
+     "year": 2001,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We conclude that glutamine supplementation during resistance training has no significant effect on muscle performance, body composition or muscle protein degradation in young healthy adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17111006",
+     "doi": "10.1139/h06-028",
+     "title": "Addition of glutamine to essential amino acids and carbohydrate does not enhance anabolism in young human males following exercise.",
+     "first_author": "Wilkinson SB",
+     "year": 2006,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the addition of glutamine did not affect whole-body protein synthesis post-exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24868432",
+     "doi": "10.5812/asjsm.34234",
+     "title": "Surface Electromyography Assessments of the Vastus medialis and Rectus femoris Muscles and Creatine Kinase after Eccentric Contraction Following Glutamine Supplementation.",
+     "first_author": "Rahmani-Nia F",
+     "year": 2014,
+     "journal": "Asian journal of sports medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-glutamine is the most abundant amino acid found in human muscle",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Everyone needs glutamine to heal a leaky gut",
+   "reality": "The best result is in people with IBS and a proven leaky gut after a stomach infection. In healthy people, trials during hard exercise are split, and a better leakiness score didn't mean fewer stomach symptoms.",
+   "sources": [
+    {
+     "pmid": "30108163",
+     "doi": "10.1136/gutjnl-2017-315136",
+     "title": "Randomised placebo-controlled trial of dietary glutamine supplements for postinfectious irritable bowel syndrome.",
+     "first_author": "Zhou Q",
+     "year": 2019,
+     "journal": "Gut",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In patients with IBS-D with intestinal hyperpermeability following an enteric infection, oral dietary glutamine supplements dramatically and safely reduced all major IBS-related endpoints.",
+     "funding_or_coi": "US government research grants (NIH and non-PHS), per PubMed."
+    },
+    {
+     "pmid": "29058112",
+     "doi": "10.1007/s00421-017-3744-4",
+     "title": "Glutamine supplementation reduces markers of intestinal permeability during running in the heat in a dose-dependent manner.",
+     "first_author": "Pugh JN",
+     "year": 2017,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "It remains unclear if this will lead to reductions in GI symptoms.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Glutamine fixes bloating",
+   "reality": "Not shown. Even in the IBS trial where people improved a lot, bloating only dropped about 5 points on a 100-point scale. In the second trial, bloating fell just as much without glutamine.",
+   "sources": [
+    {
+     "pmid": "30108163",
+     "doi": "10.1136/gutjnl-2017-315136",
+     "title": "Randomised placebo-controlled trial of dietary glutamine supplements for postinfectious irritable bowel syndrome.",
+     "first_author": "Zhou Q",
+     "year": 2019,
+     "journal": "Gut",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Abdominal Distension/Bloating Baseline 57.54 ± 13.77 −5.33 ± 11.85 Treatment endpoint 52.20 ± 13.60",
+     "funding_or_coi": "US government research grants (NIH and non-PHS), per PubMed."
+    },
+    {
+     "pmid": "34977110",
+     "doi": "10.3389/fnut.2021.746703",
+     "title": "Glutamine Supplementation Enhances the Effects of a Low FODMAP Diet in Irritable Bowel Syndrome Management.",
+     "first_author": "Rastgoo S",
+     "year": 2021,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Abdominal distension 61% (–) 61% (–) 0.522 0.742",
+     "funding_or_coi": "University funded; authors report no conflicts."
+    }
+   ]
+  },
+  {
+   "claim": "Hard training drains your glutamine, so you catch colds",
+   "reality": "Blood levels can dip after very long exercise, but probably not far enough to weaken immune cells. In fighters cutting weight, extra glutamine didn't prevent cold symptoms.",
+   "sources": [
+    {
+     "pmid": "18806122",
+     "doi": "10.1093/jn/138.10.2045S",
+     "title": "Dosing and efficacy of glutamine supplementation in human exercise and sport training.",
+     "first_author": "Gleeson M",
+     "year": 2008,
+     "journal": "The Journal of nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the plasma glutamine concentration does not fall sufficiently low after exercise to compromise the rate of proliferation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29511657",
+     "doi": "10.12965/jer.1835154.577",
+     "title": "Effect of rapid weight loss and glutamine supplementation on immunosuppression of combat athletes: a double-blind, placebo-controlled study.",
+     "first_author": "Tritto ACC",
+     "year": 2018,
+     "journal": "Journal of exercise rehabilitation",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Rapid weight loss increased the frequency and severity of infection symptoms, but this was neither associated with plasma glutamine depletion nor counteracted by glutamine supplementation.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You need it after a workout to refill energy stores",
+   "reality": "Carbs do that job. When researchers added glutamine to a drink with carbs and amino acids after 90 minutes of cycling, muscles refilled at the same rate.",
+   "sources": [
+    {
+     "pmid": "17111006",
+     "doi": "10.1139/h06-028",
+     "title": "Addition of glutamine to essential amino acids and carbohydrate does not enhance anabolism in young human males following exercise.",
+     "first_author": "Wilkinson SB",
+     "year": 2006,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Glycogen resynthesis following 3 h of recovery indicated no difference in total accumulation or rate of repletion.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "Hasan 2019 (12 teens, exercise plus glutamine or placebo): the abstract reports body results for both groups together and only calls blood sugar unchanged 'regardless of group'. We read it as no glutamine effect on fat or muscle, but no direct group comparison is quoted.",
+  "Scite check pending: the daily limit was used up on 2026-12-23. All cited DOIs were checked in OpenAlex instead and none is flagged as retracted. Re-check Zhou 2019 (IBS) first, because the IBS row leans on it.",
+  "Every study count was done by hand, mostly from abstracts. Another reader could land one or two higher or lower.",
+  "Respiratory Infections has three trials, two positive and one not. We called it too little research (D). Someone could argue mixed (C).",
+  "Body Fat has three trials and one was positive. Too little research (D) and no effect (D) give the same letter.",
+  "Zhou 2019: the 5.8% placebo response is far below what IBS trials usually see. The whey placebo may have bothered some people. Results are for people who finished, not everyone who started.",
+  "Castell 1996: the abstract doesn't say how drinks were assigned, so it may not be randomized.",
+  "Recovery: Wismanadi 2021 and 2024 look like the same 20 athletes, but we couldn't open either full paper to prove it. Their 72-hour results differ.",
+  "Najarzadeh 2015 counts toward three rows but has no DOI or PubMed entry, so it can't be cited as a source. Its abstract gives both 80 and 40 as the number of people.",
+  "Mohtadinia 2014 used four groups (carnitine, glutamine, both, placebo). The abstract gives one P value across groups, so the glutamine-only result is unclear.",
+  "Goodarzizadeh 2026: the abstract says bone density improved in all supplement groups, but the paper's own table doesn't show a clear change for glutamine alone, so we made no bone claim.",
+  "McCormack 2015: the abstract doesn't compare alanyl-glutamine directly with the sports drink. A 2019 review table lists no difference.",
+  "Krieger 2004 (13 runners) is listed in a review as showing no performance change, but its abstract doesn't report performance, so it isn't counted for Endurance.",
+  "A 1984 letter raises mania after glutamine, but it has no abstract and we couldn't read it, so the page doesn't mention it.",
+  "Banned-list status was not confirmed on an official list.",
+  "Liver: one case report only, and two trials in older adults found normal liver tests. We kept it in the safety text and didn't give it a graded row."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search",
+   "query": "glutamine AND (athletes OR exercise) AND (meta-analysis OR systematic review)",
+   "results": "Ramezani Ahmadi 2019, Coqueiro 2019, Chantler 2022, Djordjevic 2026 used"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "glutamine AND resistance training AND (strength OR lean mass) AND randomized",
+   "results": "Candow 2001, da Silveira 2014, Amirato 2021, Antonio 2002"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "glutamine[Title] AND (\"time trial\" OR \"time to exhaustion\" OR \"endurance performance\" OR \"endurance capacity\") AND humans[MeSH Terms]",
+   "results": "6 hits; added Marwood 2008"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "glutamine AND (irritable bowel OR diarrhea OR bloating) AND adults AND randomized AND oral",
+   "results": "21 hits; Zhou 2019 is the only IBS trial among them, Rastgoo 2021 found separately"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "glutamine[Title] AND supplementation AND (irritable bowel OR IBS) AND trial",
+   "results": "2 hits, no further IBS trials"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "glutamine AND type 1 diabetes AND adolescents AND (body composition OR feasibility) AND Hasan[Author]",
+   "results": "1 hit"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "glutamine[Title] AND supplementation AND (creatinine OR \"glomerular filtration\" OR \"renal function\") AND (athletes OR healthy volunteers OR older adults OR obesity OR diabetes) AND (randomized OR placebo) NOT critically",
+   "results": "9 hits; Galera 2010, Nobrega 2024, Bassini-Cameron 2008 used"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "glutamine AND (case reports[Publication Type]) AND (supplement OR supplementation) AND (liver OR hepatic OR mania OR psychosis OR ammonia OR bodybuilder)",
+   "results": "17 hits; Bhoelan 2026 (kidney) and Hatami 2020 (liver)"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "Harris RC Hoffman JR glutamine absorption alanylglutamine wheat protein",
+   "results": "1 hit, head-to-head absorption trial"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "oral glutamine supplementation AND (pregnancy OR pregnant women OR breastfeeding mothers) AND safety",
+   "results": "1 hit, not relevant"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "3 searches on glutamine for exercise recovery, strength, infection and gut outcomes",
+   "results": "Found Street 2011, Hakimi 2012, Thistlethwaite 2005, King 2015, Shehata 2019, Piattoly 2005, Rusdiawan 2020, Wismanadi 2021 and 2024, Najarzadeh 2015, Ford 2018"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "DOIs and PMIDs of cited papers",
+   "results": "All matched exactly, 0 retracted"
+  },
+  {
+   "tool": "Web search",
+   "query": "Zhou Verne glutamine postinfectious IBS Gut 2019 expression of concern OR correction OR retraction",
+   "results": "No notice found"
+  }
+ ]
+}

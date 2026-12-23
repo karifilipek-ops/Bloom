@@ -3,7 +3,7 @@
  "name": "Citrulline",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "It might get you a few extra reps in a workout, but the studies are split, and it won't add strength or muscle.",
  "rows": [
   {
@@ -13,21 +13,138 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 20,
-   "studies_basis": "Trials of citrulline malate with a muscular endurance outcome in Wang 2026, the newest meta-analysis. From its study table, 17 of them counted reps or work to fatigue: 6 improved (Bayat, Chappell 2024, Glenn 2017, Perez-Guisado, Wax 2015, Wax 2016) and 11 did not. Not in the 20: two newer trials (Wax 2026 and Gough 2026) and trials of L-citrulline alone.",
+   "studies": 23,
+   "studies_basis": "Counted by hand: placebo-controlled trials of citrulline or citrulline malate that counted reps, rounds or work to fatigue. 7 improved, 1 improved only at the higher dose, 15 found no clear difference. Chappell 2024 and Grala 2021 were checked through the Wang 2026 study table, not the papers. The pooled numbers cover only part of these trials: Wang 2026 pooled single doses of citrulline malate and doesn't say how many trials were in that number.",
+   "counted_trials": [
+    {
+     "pmid": "40470618",
+     "who": "Bayat 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Chappell 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26658899",
+     "who": "Glenn 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20386132",
+     "who": "Perez-Guisado 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25226311",
+     "who": "Wax 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25674699",
+     "who": "Wax 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "43070796",
+     "who": "Wax 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41900522",
+     "who": "Gough 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "30097067",
+     "who": "Chappell 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "30458655",
+     "who": "Chappell 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "29176388",
+     "who": "Farney 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "34470906",
+     "who": "Fick 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "34319940",
+     "who": "Gills 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "29210953",
+     "who": "Gonzalez 2018",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Grala 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "37450275",
+     "who": "Haugen 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "39662304",
+     "who": "Martin-Olmedo 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "31343548",
+     "who": "Trexler 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "39408204",
+     "who": "Devrim-Lanpir 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "37489301",
+     "who": "Gonzalez 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "25517106",
+     "who": "Cutrufello 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "29057836",
+     "who": "da Silva 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "35010917",
+     "who": "Burgos 2021",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "A 2021 review of 8 trials found a few extra reps. A bigger 2026 review found the gain too small to be sure it's real, and most trials that counted reps found none.",
+   "grade_reason": "A 2021 review of 8 trials found a few extra reps. A bigger 2026 review found the gain too small to be sure it's real, and 15 of 23 trials found no clear difference.",
    "safety_label": null,
-   "effect_number": "2026 review, 20 trials: g 0.15 (95% CI -0.02 to 0.32), not clear. 2021 review, 8 trials: 3 more reps, or 6.4%, SMD 0.20 (P = 0.02).",
+   "effect_number": "2026 review, single doses only: g 0.15 (95% CI -0.02 to 0.32), not clear. 2021 review, 8 trials: 3 more reps, or 6.4%, SMD 0.20 (P = 0.02).",
    "real_life": "About 3 extra reps across 5 hard sets (roughly 50 reps in total), if it works at all.",
    "groups": [
     {
      "group": "Citrulline malate",
-     "finding": "6 of the 17 trials that counted reps or work found more, usually with 8 g before training. A 2026 trial in 15 lifters found about 11 more hack squat reps over 8 sets."
+     "finding": "7 of 20 trials found more reps or work, usually with 8 g before training. A 2026 trial in 15 lifters found about 11 more hack squat reps over 8 sets."
     },
     {
      "group": "L-citrulline on its own",
@@ -138,16 +255,98 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 15,
-   "studies_basis": "Counted by hand: trials of citrulline or citrulline malate that measured 1RM, grip or maximum force. Improved (3): Glenn 2016, Naimah 2022, Jafari 2024. No clear benefit (12): Chappell 2018, Chappell 2024, Farney 2019, Fick 2021, Gills 2023, Haugen 2023, Hwang 2018, Martin-Olmedo 2025, Trexler 2019, Gonzalez 2023, Bayat 2025, Caballero-Garcia 2021. Several were checked through the Wang 2026 study table, not the papers themselves. Trials in older adults with obesity or illness are in groups.",
+   "studies": 16,
+   "studies_basis": "Counted by hand: trials of citrulline or citrulline malate that measured 1RM, grip or maximum force. 3 improved, 13 found no clear benefit. Naimah 2022, Jafari 2024 and Chappell 2024 were checked through the Wang 2026 study table, not the papers. Trials in older adults with obesity or illness are in groups. The first pooled number covers only the single-dose trials.",
+   "counted_trials": [
+    {
+     "pmid": "27017895",
+     "who": "Glenn 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Naimah 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Jafari 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30097067",
+     "who": "Chappell 2018",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Chappell 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "29176388",
+     "who": "Farney 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "34470906",
+     "who": "Fick 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "34319940",
+     "who": "Gills 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "37450275",
+     "who": "Haugen 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "29945625",
+     "who": "Hwang 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "39662304",
+     "who": "Martin-Olmedo 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "31343548",
+     "who": "Trexler 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "37489301",
+     "who": "Gonzalez 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "40470618",
+     "who": "Bayat 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "34579009",
+     "who": "Caballero-Garcia 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "35010917",
+     "who": "Burgos 2021",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "12 of 15 trials found no clear strength gain, and neither of the two reviews that looked at citrulline malate and strength found a clear one.",
+   "grade_reason": "13 of 16 trials found no clear strength gain, and neither of the two reviews that looked at citrulline malate and strength found a clear one.",
    "safety_label": null,
-   "effect_number": "Strength and power together, 15 trials: g 0.10 (95% CI -0.08 to 0.27). Lifters only, 4 trials: SMD 0.13 (-0.21 to 0.46). Neither is clear.",
+   "effect_number": "Strength and power together, single doses only: g 0.10 (95% CI -0.08 to 0.27). Lifters only, 4 trials: SMD 0.13 (-0.21 to 0.46). Neither is clear.",
    "real_life": "Nothing you'd see on your max bench or squat.",
    "groups": [
     {
@@ -251,25 +450,97 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 13,
-   "studies_basis": "Counted by hand: trials of citrulline or citrulline malate that measured jumps, bar power or all-out cycling power. Improved (5): Glenn 2016 (cycling only, not jumps), Naimah 2022, Sharma 2014, Li 2025 and Wang 2025 (both during 4 weeks of sprint training). No clear benefit (7): Cunniffe 2016, Gills 2021, Gonzalez 2018, Gonzalez 2023, Haugen 2023, Martin-Olmedo 2025, Li 2025 (taekwondo). Not clearly reported (1): Tishchenko 2023. Some were checked through the Wang 2026 study table.",
+   "studies": 14,
+   "studies_basis": "Counted by hand: trials of citrulline or citrulline malate that measured jumps, bar power or all-out cycling power. 5 improved, Glenn 2016 improved on the bike but not in jumps, and 8 found no clear benefit. Naimah 2022 and Sharma 2014 were checked through the Wang 2026 study table. Tishchenko 2023 is left out because its result isn't clearly reported. Two trials of repeated bike sprints (Cunniffe 2016, Li 2025 in taekwondo) also appear under Sprint Performance.",
+   "counted_trials": [
+    {
+     "pmid": "27017895",
+     "who": "Glenn 2016",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Naimah 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Sharma 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40010353",
+     "who": "Li 2025 (basketball)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40469872",
+     "who": "Wang 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41958907",
+     "who": "Ucar 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26808848",
+     "who": "Cunniffe 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "31994989",
+     "who": "Gills 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "29210953",
+     "who": "Gonzalez 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "37489301",
+     "who": "Gonzalez 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "37450275",
+     "who": "Haugen 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "39662304",
+     "who": "Martin-Olmedo 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "40474881",
+     "who": "Li 2025 (taekwondo)",
+     "result": "none"
+    },
+    {
+     "pmid": "35010917",
+     "who": "Burgos 2021",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "5 of 13 trials found more power, 7 didn't, and 1 wasn't clear. The gain shown in the main review disappeared once a few unusual results were taken out.",
+   "grade_reason": "5 of 14 trials found more power, 1 found it on only one test and 8 found no clear gain. The gain shown in the main review disappeared once a few unusual results were taken out.",
    "safety_label": null,
-   "effect_number": "All-out efforts of 10 to 60 seconds, 6 trials: g 0.28 (95% CI 0.01 to 0.55), but 0.01 after removing outliers.",
+   "effect_number": "All-out efforts of 10 to 60 seconds, single doses only: g 0.28 (95% CI 0.01 to 0.55), but 0.01 (-0.26 to 0.28) after removing outliers.",
    "real_life": "In two trials with 78 trained adults in total, jumps were no higher with citrulline than with placebo.",
    "groups": [
     {
      "group": "Jumps",
-     "finding": "Mostly no change, including trials with 35 and 43 trained adults."
+     "finding": "Mostly no change, including trials with 35 and 43 trained adults. One 2026 trial in 16 taekwondo athletes did find higher jumps."
     },
     {
      "group": "All-out cycling",
-     "finding": "Better in 17 women who play masters tennis. No better in 28 active men or in 11 well-trained men on 12 g."
+     "finding": "Better in 17 women who play masters tennis and in 16 taekwondo athletes. No better in 28 active men, or in 10 well-trained men on 12 g."
     },
     {
      "group": "Taken during a sprint program",
@@ -278,7 +549,7 @@
    ],
    "dose": "8 to 12 g of citrulline malate, or about 8 g of L-citrulline",
    "duration": "One dose about an hour before in most trials, 4 weeks in a few",
-   "plain_english": "You probably won't jump higher or sprint harder on citrulline. Some small trials saw a boost in all-out cycling, others saw nothing, and the bigger ones lean toward nothing. Creatine has a much better record here.",
+   "plain_english": "You probably won't jump higher or push out more power on citrulline. Some small trials saw a boost in all-out cycling, others saw nothing, and the bigger ones lean toward nothing. Creatine has a much better record here.",
    "sources": [
     {
      "pmid": "42356270",
@@ -327,6 +598,18 @@
      "read": "abstract",
      "finding_quote": "Results of the meta-analysis identified a significant benefit for citrulline compared to placebo treatments (p = 0.036)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41958907",
+     "doi": "10.3389/fnut.2026.1788549",
+     "title": "Acute effects of citrulline malate and L-arginine, alone and in combination, on anaerobic performance indicators in highly trained taekwondo athletes.",
+     "first_author": "Uçar H",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "modest improvements in selected Wingate performance parameters were observed following CITMAL supplementation alone compared with PLA",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "Several trials found nothing, including 12 g of citrulline malate in well-trained cyclists and both forms in 43 trained adults.",
@@ -370,6 +653,211 @@
    ]
   },
   {
+   "id": "sprint-performance",
+   "claim": "Sprint Performance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Counted by hand: placebo-controlled trials of citrulline or citrulline malate alone with a sprint test, or repeated sprints, on foot, on a bike or in the pool. 3 improved, Faria 2024 improved on some measures only and 6 found no clear difference. Mayo 2023 was checked through the Wang 2026 study table, not the paper. We found no review that pools sprint results for citrulline.",
+   "counted_trials": [
+    {
+     "pmid": "42043075",
+     "who": "Yamanaka 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40010353",
+     "who": "Li 2025 (basketball)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40469872",
+     "who": "Wang 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38874989",
+     "who": "Faria 2024",
+     "result": "split"
+    },
+    {
+     "pmid": "36501066",
+     "who": "Bezuglov 2022",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Mayo 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "26808848",
+     "who": "Cunniffe 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "31860534",
+     "who": "Stanelle 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "40474881",
+     "who": "Li 2025 (taekwondo)",
+     "result": "none"
+    },
+    {
+     "pmid": "35457330",
+     "who": "Esen 2022",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "3 of 10 trials found better sprints, 1 found a gain on some measures only and 6 found no clear difference.",
+   "safety_label": null,
+   "effect_number": "No pooled number exists. In one 13-man trial, speed dropped 4.7% over 10 sprints, against 6.1% on placebo (p = 0.03), but average sprint time was no different (p = 0.54).",
+   "real_life": "In 11 trained sprinters, the second 100 m of the day improved by 0.17 seconds with citrulline malate, against 0.03 on placebo, after adjusting for wind.",
+   "groups": [
+    {
+     "group": "Repeated running sprints",
+     "finding": "Split. Two small trials of citrulline malate looked better on at least one measure. A soccer test in 18 elite players and a 300-yard shuttle in 32 active adults found no difference."
+    },
+    {
+     "group": "Taken during sprint training",
+     "finding": "Basketball players on 6 g of L-citrulline a day improved more than the placebo group over 4 weeks in two trials, with 8 people per group."
+    },
+    {
+     "group": "Bike sprints",
+     "finding": "No clear benefit in 3 trials of cyclists and athletes, on 6 to 12 g."
+    },
+    {
+     "group": "Swimming",
+     "finding": "8 g a day for 8 days didn't speed up a 100 m swim, but there were only 5 people per group."
+    }
+   ],
+   "dose": "8 g of citrulline malate, or 6 g of L-citrulline a day, in the trials that helped",
+   "duration": "One dose, 3 days, or 4 weeks alongside sprint training",
+   "plain_english": "The studies don't agree. A few small ones found people sprinted a bit better or slowed down less, but more of them found no clear difference. If you already take it for lifting, you might get a little here. Don't buy it to get faster.",
+   "sources": [
+    {
+     "pmid": "38874989",
+     "doi": "10.1002/ejsc.12090",
+     "title": "Effects of 3 days of citrulline malate supplementation on short-duration repeated sprint running performance in male team sport athletes.",
+     "first_author": "Faria VS",
+     "year": 2024,
+     "journal": "European journal of sport science",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CM resulted in better RSP compared to PLA, as indicated by a lower sprint performance decrement",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42043075",
+     "doi": "10.3390/sports14040143",
+     "title": "Effects of Acute Citrulline Malate Supplementation on Repeated 100 m Sprint Performance in Trained Sprinters: A Randomized Crossover Study.",
+     "first_author": "Yamanaka R",
+     "year": 2026,
+     "journal": "Sports (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings suggest that acute CM supplementation may modestly support repeated sprint performance under extended recovery conditions; however, the results should be interpreted with caution.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40469872",
+     "doi": "10.52082/jssm.2025.258",
+     "title": "Combined Vs. Single Supplementation of L-Citrulline and Sodium Bicarbonate During Sprint Interval Training in Basketball Players: Effects on Physical Performance and Hormonal Adaptations.",
+     "first_author": "Wang Y",
+     "year": 2025,
+     "journal": "Journal of sports science & medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the groups receiving supplements exhibited more pronounced improvements in the physical performance tests (p < 0.01) in comparison to the PL group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40010353",
+     "doi": "10.1123/ijspp.2024-0310",
+     "title": "Effects of Combined Versus Single Supplementation of Creatine, Beta-Alanine, and L-Citrulline During Short Sprint Interval Training on Basketball Players' Performance: A Double-Blind Randomized Placebo-Controlled Trial.",
+     "first_author": "Li M",
+     "year": 2025,
+     "journal": "International journal of sports physiology and performance",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the supplement groups displayed significantly (P = .001) greater changes than the PL group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Six trials found no clear difference, including elite soccer players, trained cyclists and taekwondo athletes. In the 13-man trial, average and slowest sprint times didn't change.",
+   "counter_sources": [
+    {
+     "pmid": "36501066",
+     "doi": "10.3390/nu14235036",
+     "title": "The Effect of a Single Dose of Citrulline on the Physical Performance of Soccer-Specific Exercise in Adult Elite Soccer Players (A Pilot Randomized Double-Blind Trial).",
+     "first_author": "Bezuglov E",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither a single intake of 3 g nor of 6 g of citrulline malate affected physical performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26808848",
+     "doi": "10.1519/JSC.0000000000001338",
+     "title": "Acute Citrulline-Malate Supplementation and High-Intensity Cycling Performance.",
+     "first_author": "Cunniffe B",
+     "year": 2016,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute supplementation of 12 g CM does not provide acute ergogenic benefits",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31860534",
+     "doi": "10.1519/JSC.0000000000003418",
+     "title": "One Week of L-Citrulline Supplementation Improves Performance in Trained Cyclists.",
+     "first_author": "Stanelle ST",
+     "year": 2020,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "supplementation with CIT did not prevent fatigue during the SRT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40474881",
+     "doi": "10.1016/j.jesf.2025.04.004",
+     "title": "The effects of L-citrulline supplementation on cerebrovascular function during sprint interval training in taekwondo athletes.",
+     "first_author": "Li A",
+     "year": 2025,
+     "journal": "Journal of exercise science and fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant difference was found for average power between conditions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35457330",
+     "doi": "10.3390/ijerph19084462",
+     "title": "Eight Days of L-Citrulline or L-Arginine Supplementation Did Not Improve 200-m and 100-m Swimming Time Trials.",
+     "first_author": "Esen O",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "8-day either L-citrulline or L-arginine supplementation did not enhance middle (200 m) and short-distance (100 m) swimming performance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
    "id": "endurance",
    "claim": "Endurance",
    "type": "benefit",
@@ -377,16 +865,93 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 15,
-   "studies_basis": "Counted by hand: trials of citrulline or citrulline malate alone that timed a race effort, time to exhaustion or running distance. Improved (3): Bailey 2015, Suzuki 2016, Sharma 2014. No clear benefit (11): Cunniffe 2016, Cutrufello 2015, Stanelle 2020, Gills 2021, Esen 2022, Divito 2022, Burgos 2022, Cable 2025, Schierbauer 2025, Grala 2021, Newbury 2024. Worse (1): Hickner 2006. Grala, Newbury, Hickner and Sharma were checked through review tables. Kurtz 2024 is left out because its abstract gives no separate time trial result for citrulline alone. The newest review of citrulline and endurance pooled 9 trials, 3 of them on watermelon juice.",
+   "studies_basis": "Counted by hand: trials of citrulline or citrulline malate alone. Finishing faster or covering more distance (6): Suzuki 2016 improved, the other 5 found no clear benefit. Lasting longer (9): Bailey 2015 and Sharma 2014 improved, 6 found no clear benefit and Hickner 2006 was worse. Grala, Newbury, Hickner and Sharma were checked through review tables. Kurtz 2024 is left out because its abstract gives no separate time trial result for citrulline alone. The pooled numbers are from Harnden 2023 (9 trials, 3 of them on watermelon juice). Its abstract prints the race-time range as -0.50 to 0.15, but its results and discussion give -0.39 to 0.26, which fits the average, so we use that one.",
+   "counted_trials": [
+    {
+     "pmid": "26900386",
+     "who": "Suzuki 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31860534",
+     "who": "Stanelle 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "35457330",
+     "who": "Esen 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "39699639",
+     "who": "Cable 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "35053073",
+     "who": "Burgos 2022",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Newbury 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "26023227",
+     "who": "Bailey 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Sharma 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26808848",
+     "who": "Cunniffe 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "25517106",
+     "who": "Cutrufello 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "31994989",
+     "who": "Gills 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "34013839",
+     "who": "Divito 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "40980088",
+     "who": "Schierbauer 2025",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Grala 2021",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Hickner 2006",
+     "result": "worse"
+    }
+   ],
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "12 of 15 trials found no clear benefit, and two reviews that pooled the endurance trials found none either.",
+   "grade_reason": "Citrulline helped people finish faster in 1 of 6 trials and last longer in 2 of 9. A review that pooled each kind of test found no change in either.",
    "safety_label": null,
-   "effect_number": "9 trials, 158 people: SMD 0.03 (95% CI -0.27 to 0.33) for time to exhaustion and -0.07 (-0.50 to 0.15) for race times. No change.",
-   "real_life": "Runners did a 3 km time trial in the heat after a week on 6 g a day. They were no faster than on placebo.",
+   "effect_number": "Finishing faster: SMD -0.07 (95% CI -0.39 to 0.26), where below zero is quicker. Lasting longer: 0.03 (-0.27 to 0.33). Neither is clear.",
+   "real_life": "After a week on 6 g a day, runners averaged 865 seconds for 3 km in the heat, against 892 on placebo. That gap is small enough to be chance.",
    "groups": [
     {
      "group": "L-citrulline",
@@ -394,7 +959,7 @@
     },
     {
      "group": "Citrulline malate",
-     "finding": "A small benefit in 6 trials shrank to almost nothing when unusual results were removed (g 0.32 down to 0.09)."
+     "finding": "Single doses showed a small benefit that shrank to almost nothing when unusual results were removed (g 0.32 down to 0.09)."
     },
     {
      "group": "Watermelon juice",
@@ -403,7 +968,7 @@
    ],
    "dose": "2.4 to 8 g of L-citrulline a day",
    "duration": "One dose, or 1 to 2 weeks",
-   "plain_english": "Citrulline doesn't seem to make you faster or let you go longer. A couple of early studies looked promising, but later ones mostly couldn't repeat it. If you run or ride, spend your money elsewhere.",
+   "plain_english": "Citrulline doesn't seem to help you finish faster or keep going longer. A couple of early studies looked promising, but later ones mostly couldn't repeat it. If you run or ride, spend your money elsewhere.",
    "sources": [
     {
      "pmid": "37155582",
@@ -454,7 +1019,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two trials of about a week of L-citrulline found better cycling. One of them had company employees as authors.",
+   "counter_evidence": "Two trials of about a week of L-citrulline found better cycling. One of them had company employees as authors. A 2026 review of citrulline malate also found a small gain from single doses (g 0.32), but it fell to 0.09 (95% CI -0.20 to 0.38) once unusual results were removed.",
    "counter_sources": [
     {
      "pmid": "26900386",
@@ -478,6 +1043,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "improved tolerance to severe-intensity exercise (589 ± 101 and 661 ± 107 s with Pla and Cit, respectively)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42356270",
+     "doi": "10.3390/nu18121881",
+     "title": "Effects of Citrulline Malate Supplementation on Exercise Performance: A Systematic Review and Three-Level Meta-Analysis.",
+     "first_author": "Wang X",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "aerobic endurance (g = 0.32, 95% CI [0.02, 0.63]; p = 0.04; k = 14; PI [−0.41, 1.06]; I^2^ = 63%)",
      "funding_or_coi": null
     }
    ]
@@ -588,6 +1165,33 @@
    "direction": "improves",
    "studies": 5,
    "studies_basis": "Counted by hand: placebo-controlled trials of citrulline malate that asked about soreness in the days after lifting. Less sore: Perez-Guisado 2010, Chappell 2020, Wax 2026. No difference: da Silva 2017. More sore: Chappell 2018. Watermelon juice trials are left out. We found no soreness trial of L-citrulline on its own.",
+   "counted_trials": [
+    {
+     "pmid": "20386132",
+     "who": "Perez-Guisado 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30458655",
+     "who": "Chappell 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "43070796",
+     "who": "Wax 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29057836",
+     "who": "da Silva 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "30097067",
+     "who": "Chappell 2018",
+     "result": "worse"
+    }
+   ],
    "participants": 99,
    "consistency": "low",
    "quality": "some_concerns",
@@ -708,15 +1312,92 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 15,
-   "studies_basis": "Counted by hand: placebo-controlled trials of citrulline or citrulline malate alone that measured how well an artery widens, or blood flow in a limb. Improved (5): Rogers 2020, Maharaj 2022 (4 weeks), Kang 2022, Kang 2024, Kang 2025. Improved only in some people (2): Gonzales 2017 (men), Nogimura 2026 (high-normal blood pressure). No change (8): Schwedhelm 2008, Cutrufello 2015, Trexler 2019, Trexler 2020, Gonzales 2020, Maharaj 2022 (single dose), Figueroa 2023, Grannes 2026. Maharaj 2022, Kang 2022 and Kang 2024 come from one lab and may share participants.",
+   "studies_basis": "Counted by hand: placebo-controlled trials of citrulline or citrulline malate alone that measured how well an artery widens, or blood flow in a limb. 4 improved, 2 improved only in some people (men in Gonzales 2017, high-normal blood pressure in Nogimura 2026) and 9 found no change. Papers from the same trial are counted once: Kang 2022 and Kang 2024 share a trial registration with Maharaj 2022, and Figueroa 2025 shares one with Kang 2025. The +1.8 is from Luo 2025: 4 comparisons from 3 trials, one of them watermelon and one arm with added glutathione. An older review's +0.9 came from 2 trials, 30 people with heart disease (Safi 2017) and 20 healthy people whose own paper reports no gain (Schwedhelm 2008).",
+   "counted_trials": [
+    {
+     "pmid": "32093766",
+     "who": "Rogers 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36297080",
+     "who": "Maharaj 2022 (4 weeks)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41374029",
+     "who": "Kang 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27648629",
+     "who": "Safi 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28940638",
+     "who": "Gonzales 2017",
+     "result": "split"
+    },
+    {
+     "pmid": "42142423",
+     "who": "Nogimura 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "17662090",
+     "who": "Schwedhelm 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "25517106",
+     "who": "Cutrufello 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "26442881",
+     "who": "Kim 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "31343548",
+     "who": "Trexler 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "31456449",
+     "who": "Trexler 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "32776464",
+     "who": "Gonzales 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "34974502",
+     "who": "Maharaj 2022 (single dose)",
+     "result": "none"
+    },
+    {
+     "pmid": "37049398",
+     "who": "Figueroa 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "41867246",
+     "who": "Grannes 2026",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "5 of 15 trials found better blood flow, 2 found it only in some people and 8 found no change. Most of the good results are in older adults with high blood pressure or diabetes.",
+   "grade_reason": "4 of 15 trials found better blood flow, 2 found it only in some people and 9 found no change. Most of the good results are in older adults with high blood pressure, diabetes or heart disease.",
    "safety_label": null,
-   "effect_number": "How far an arm artery widens: +0.9 points (95% CI 0.7 to 1.1) with daily use, but from only 2 trials. After a single dose: +0.1 (-1.9 to 2.2), no change.",
+   "effect_number": "How far an arm artery widens: +1.8 points (95% CI 0.8 to 2.9) with weeks of daily use in middle-aged and older adults, but from only 3 trials. After a single dose: +0.1 (-1.9 to 2.2), no change.",
    "real_life": "One serving probably won't open up your arteries. In 12 young men, neither 6 g nor 12 g changed how much an artery widened over the next two hours.",
    "groups": [
     {
@@ -725,17 +1406,45 @@
     },
     {
      "group": "Women past menopause with high blood pressure",
-     "finding": "10 g of L-citrulline a day for 4 weeks improved artery function and blood flow during exercise. Healthy women the same age on 6 g a day saw no change."
+     "finding": "In a trial of about 25 women, 10 g of L-citrulline a day for 4 weeks improved artery function and blood flow during exercise. Healthy women the same age on 6 g a day saw no change."
     },
     {
      "group": "Type 2 diabetes",
      "finding": "6 g a day for 4 weeks improved artery function in 16 people."
+    },
+    {
+     "group": "Heart disease",
+     "finding": "In 30 people with heart artery disease, 3 g a day for 15 days helped an arm artery widen more than placebo did."
     }
    ],
-   "dose": "6 to 10 g of L-citrulline a day, or 6 to 12 g of citrulline malate once",
-   "duration": "About 4 weeks where it helped. Single doses mostly did nothing.",
+   "dose": "3 to 10 g of L-citrulline a day, or 6 to 12 g of citrulline malate once",
+   "duration": "2 to 4 weeks where daily use helped. Single doses mostly did nothing.",
    "plain_english": "Citrulline is sold on blood flow, and it does raise arginine, which your body uses to relax blood vessels. In young, healthy people that mostly hasn't turned into more blood flow. A few weeks of daily use looks more useful for older adults whose arteries don't work as well.",
    "sources": [
+    {
+     "pmid": "41323997",
+     "doi": "10.3389/fnut.2025.1632952",
+     "title": "Effects of L-citrulline supplementation and watermelon intake on arterial stiffness and endothelial function in middle-aged and older adults: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Luo P",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "L-citrulline supplementation significantly improved FMD [1.81 (95% CI: 0.76 to 2.85), p = 0.0007]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43162158",
+     "doi": "10.1017/S0007114526109659",
+     "title": "Effects of Nitric Oxide Precursor Supplementation on Vascular Function in Postmenopausal Women: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Lemos MJ",
+     "year": 2026,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "FMD increased within the L-citrulline subgroup (MD 1.62; 95% CI 0.32, 2.92)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "34863321",
      "doi": "10.1017/S0007114521004803",
@@ -795,9 +1504,21 @@
      "read": "abstract",
      "finding_quote": "an improvement in FMD after 12 weeks of low-dose l-citrulline supplementation was observed only among participants who had high-normal blood pressure at baseline",
      "funding_or_coi": "The first author works for Kirin Holdings."
+    },
+    {
+     "pmid": "27648629",
+     "doi": "10.1515/rjim-2016-0045",
+     "title": "The Assessment of short-term effect of L-Citrulline on endothelial function via FMD to NMD ratio in known CAD patients: A randomized, cross-over clinical trial (Clinical trial number: NCT02638727).",
+     "first_author": "Safi M",
+     "year": 2017,
+     "journal": "Romanian journal of internal medicine = Revue roumaine de medecine interne",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-Citrulline treatment can lead to improvement of the endothelial function in patients diagnosed with CAD",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The clearest positive result in young adults is one small trial. Two trials that measured leg blood flow around leg extensions found nothing.",
+   "counter_evidence": "The clearest positive result in young adults is one small trial, part-funded by a supplement company (Nutrition 21). Two papers that measured leg blood flow around leg extensions, possibly in the same 27 men, found nothing. A 10 g dose didn't raise arm blood flow in 7 young adults or in 7 older adults with heart failure.",
    "counter_sources": [
     {
      "pmid": "32093766",
@@ -809,7 +1530,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Nitrosigine and CM increased FMD by 31 and 34%, respectively, compared to a decrease of 2% during the placebo trial",
-     "funding_or_coi": null
+     "funding_or_coi": "Part-funded by Nutrition 21, LLC, a supplement company, as listed in Smeets 2022."
     },
     {
      "pmid": "31343548",
@@ -833,6 +1554,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Although CIT increased ARG/ADMA, it did not improve FMD in healthy PMW.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31456449",
+     "doi": "10.1080/19390211.2019.1650866",
+     "title": "Effects of Citrulline Malate and Beetroot Juice Supplementation on Energy Metabolism and Blood Flow During Submaximal Resistance Exercise.",
+     "first_author": "Trexler ET",
+     "year": 2020,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "neither CitMal nor BEET significantly influence resting BP, blood flow, or metabolic efficiency during submaximal leg extension",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26442881",
+     "doi": "10.1152/ajpendo.00339.2015",
+     "title": "Acute ingestion of citrulline stimulates nitric oxide synthesis but does not increase blood flow in healthy young and older adults with heart failure.",
+     "first_author": "Kim IY",
+     "year": 2015,
+     "journal": "American journal of physiology. Endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "citrulline ingestion (10 g) failed to increase RH-FBF in either older or young adults",
      "funding_or_coi": null
     }
    ]
@@ -865,6 +1610,10 @@
      "finding": "The top number was about 10 points lower than with placebo."
     },
     {
+     "group": "Under 30 or over 50",
+     "finding": "The top number dropped about 7.5 points in people under 30. Over 50, the drop was about 2.4 points and wasn't clear."
+    },
+    {
      "group": "Citrulline malate before cardio",
      "finding": "In 6 trials, mostly in people with high blood pressure, one dose lowered the next day's average by about 9 points. The size of the drop is uncertain."
     },
@@ -879,7 +1628,7 @@
    ],
    "dose": "3 to 11 g of L-citrulline a day",
    "duration": "1 to 16 weeks",
-   "plain_english": "Daily citrulline may bring blood pressure down a little, and some of the biggest drops were in people whose pressure was already high. For someone with normal blood pressure, the change on a regular reading is tiny and uncertain. It doesn't replace blood pressure medicine.",
+   "plain_english": "Daily citrulline may bring blood pressure down a little. For someone with normal blood pressure, the change on a regular reading is tiny and uncertain. In small trials, mostly of people with high blood pressure, one dose of citrulline malate before cardio also lowered the next day's readings. It doesn't replace blood pressure medicine.",
    "sources": [
     {
      "pmid": "31889969",
@@ -989,17 +1738,18 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "improves",
-   "studies": 1,
-   "studies_basis": "One placebo-controlled trial of citrulline alone (Cormio 2011). The abstract calls it single-blind, with placebo for a month and then citrulline for a month. It doesn't describe random assignment. We found no other human trial of citrulline alone. Trials that mix citrulline with resveratrol or other ingredients are not counted.",
+   "studies": 0,
+   "studies_basis": "No randomized trial of citrulline alone. The closest is Cormio 2011, a single-blind study of 24 men who all took placebo for a month and then citrulline for a month. Its abstract doesn't describe random assignment, so it isn't counted. Trials that mix citrulline with resveratrol or other ingredients aren't counted either.",
+   "counted_trials": [],
    "participants": 24,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "There is one small trial of citrulline alone, and everyone took the placebo first, so improvement over time could explain part of the result.",
+   "grade_reason": "No randomized trial has tested citrulline alone. The one small study gave everyone the placebo first, so improvement over time could explain part of the result.",
    "safety_label": null,
    "effect_number": "12 of 24 men reached normal hardness on citrulline, against 2 of 24 on placebo.",
-   "real_life": "Half of 24 men with mild trouble went from a 3 to a 4 on a hardness scale that tops out at 4, against 2 of 24 on placebo. It was less effective than drugs like Viagra.",
+   "real_life": "Half of 24 men with mild trouble went from a 3 to a 4 on a hardness scale that tops out at 4, against 2 of 24 on placebo.",
    "groups": [
     {
      "group": "L-citrulline",
@@ -1012,7 +1762,7 @@
    ],
    "dose": "1.5 g of L-citrulline a day",
    "duration": "1 month",
-   "plain_english": "The one human trial of citrulline alone looks promising, but it had 24 men and a weak design. That's a reason to run a better trial, not proof that it works. If erections have become a problem, talk to a doctor, because there are treatments that work better.",
+   "plain_english": "The one human study of citrulline alone looks promising, but it had 24 men and wasn't randomized. That's a reason to run a better trial, not proof that it works. If erections have become a problem, talk to a doctor, because there are well-tested treatments.",
    "sources": [
     {
      "pmid": "21195829",
@@ -1039,7 +1789,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The trial's own authors say it was less effective than standard drugs. A 2024 review of supplements for erectile dysfunction found most don't work, though arginine showed some benefit.",
+   "counter_evidence": "The study's own authors say citrulline is weaker than drugs like Viagra, though they didn't test one against the other. A 2024 review of supplements for erectile dysfunction found most don't work, though arginine showed some benefit.",
    "counter_sources": [
     {
      "pmid": "21195829",
@@ -1173,8 +1923,12 @@
    "grade_reason": "8 trials together found no clear fat loss, and the average difference was about half a kilo.",
    "safety_label": null,
    "effect_number": "Fat mass: -0.5 kg (95% CI -1.3 to 0.2). Body fat: -0.2 percentage points (-0.8 to 0.3). Neither is clear.",
-   "real_life": "Nothing you'd notice on the scale or in the mirror.",
+   "real_life": "About half a kilo on average, and that could be chance.",
    "groups": [
+    {
+     "group": "More than 6 g a day",
+     "finding": "About 1.2 kg more fat lost than on placebo (95% CI 0.3 to 2.1). Those same trials were all in people over 40, so it may be the age group and not the dose. The review rates the evidence as low certainty and found signs that trials with no effect went unpublished."
+    },
     {
      "group": "With an exercise program",
      "finding": "A 2026 review of 9 trials found a very small extra drop in body fat (SMD -0.21). That's at the edge of what counts as a small effect."
@@ -1182,7 +1936,7 @@
    ],
    "dose": "2 to 10 g a day",
    "duration": "3 to 12 weeks",
-   "plain_english": "Citrulline isn't a fat burner. When people take it alongside an exercise program there may be a sliver of extra fat loss, but it's too small to buy it for.",
+   "plain_english": "Citrulline isn't a proven fat burner. Trials using more than 6 g a day in people over 40 did see about a kilo of extra fat loss, but the evidence is shaky and the overall result isn't clear. It's not a good reason to buy it.",
    "sources": [
     {
      "pmid": "41097202",
@@ -1209,8 +1963,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The 2026 review of citrulline plus exercise did find a very small drop in body fat.",
+   "counter_evidence": "The same 2025 review found about 1.2 kg more fat loss in trials that used more than 6 g a day. The 2026 review of citrulline plus exercise found a very small drop in body fat.",
    "counter_sources": [
+    {
+     "pmid": "41097202",
+     "doi": "10.3390/nu17193126",
+     "title": "Effects of Citrulline or Watermelon Supplementation on Body Composition: A Systematic Review and Dose-Response Meta-Analysis.",
+     "first_author": "Ashtary-Larky D",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Subgroup analyses revealed reductions in FM among participants over 40 years of age and in those administered more than 6 g/day of CIT.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "41786156",
      "doi": "10.1016/j.ctim.2026.103339",
@@ -1398,7 +2164,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "L-Citrulline dose-dependently increased AUC and C(max) of plasma L-arginine concentration more effectively than L-arginine (P < 0.01).",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by Angiogenix Inc and Angsagenix Inc, as listed in Smeets 2022."
     },
     {
      "pmid": "26023227",
@@ -1416,7 +2182,7 @@
   },
   {
    "form": "Pre-workout blends",
-   "what_we_know": "Of 100 top sellers in a 2019 study, 71 had citrulline, with an average of 4 g. Most lifting trials used 8 g of citrulline malate, so many blends come up short. If the label says \"proprietary blend\", you can't tell how much you're getting.",
+   "what_we_know": "Of 100 top sellers in a 2019 study, 71 had citrulline, but only 48 said how much. Those averaged 4 g, and 18 of the 48 reached the 6 g the researchers used as a minimum. Check whether the label says citrulline or citrulline malate: 8 g of citrulline malate holds only about 4 to 5 g of citrulline. If it says \"proprietary blend\", you can't tell how much you're getting.",
    "sources": [
     {
      "pmid": "30678328",
@@ -1429,12 +2195,24 @@
      "read": "abstract",
      "finding_quote": "Citrulline (71%; 4.0 ± 2.5 g)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "30097067",
+     "doi": "10.1186/s12970-018-0245-8",
+     "title": "Citrulline malate supplementation does not improve German Volume Training performance or reduce muscle soreness in moderately trained males and females.",
+     "first_author": "Chappell AJ",
+     "year": 2018,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "only one of these products had a value close to the ratio stated by the manufacturers",
+     "funding_or_coi": null
     }
    ]
   }
  ],
  "safety": {
-  "upper_limit": "We found no official limit. A 2023 review of amino acid safety lists 24 g a day as a level with no bad effects seen. Single doses up to 15 g caused no side effects in 8 men, and 15 g a day for 24 weeks was well tolerated in a 29-person trial.",
+  "upper_limit": "We found no official limit. A 2023 review of amino acid safety lists 24 g a day as a level with no bad effects seen. Single doses up to 15 g caused no side effects in 8 men, and 15 g a day for 24 weeks was well tolerated in a trial of 29 people with post-polio syndrome, where only part of the group took citrulline.",
   "side_effects": "Mostly none. An upset stomach is the main one: about 15% of 41 lifters had it after 8 g of citrulline malate. Most trials lasted 12 weeks or less, so long-term safety isn't well known.",
   "interactions": "It can lower blood pressure a bit, so be careful stacking it with blood pressure medicine, nitrates for chest pain, or erection drugs like Viagra or Cialis. We didn't find trials that properly tested those combinations, so check with your doctor or pharmacist.",
   "talk_to_clinician_first": "Anyone with low blood pressure, heart disease or a recent heart attack, or who takes any of the medicines above. In one trial after heart attacks, 6 people taking arginine died and none on placebo did, and citrulline turns into arginine. Also anyone who is pregnant: in a trial of women with preeclampsia, citrulline didn't help, and blood pressure and liver tests were higher at delivery.",
@@ -1528,7 +2306,7 @@
  "myths": [
   {
    "claim": "Citrulline gives you a bigger pump",
-   "reality": "Not shown so far. In 12 lifters, 8 g of citrulline malate before bench press didn't make their muscles swell more than placebo. Two trials that measured leg blood flow around leg extensions found no difference either.",
+   "reality": "Not shown so far. In 12 lifters, 8 g of citrulline malate before bench press didn't make their muscles swell more than placebo. Two papers that measured leg blood flow around leg extensions found no difference either, though both may describe the same 27 men.",
    "sources": [
     {
      "pmid": "29210953",
@@ -1552,6 +2330,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "neither CitMal nor BEET significantly influence resting BP, blood flow, or metabolic efficiency during submaximal leg extension",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31343548",
+     "doi": "10.1519/JSC.0000000000003286",
+     "title": "Effects of Citrulline Malate and Beetroot Juice Supplementation on Blood Flow, Energy Metabolism, and Performance During Maximum Effort Leg Extension Exercise.",
+     "first_author": "Trexler ET",
+     "year": 2019,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "neither treatment was found to enhance performance, blood flow, metabolic efficiency",
      "funding_or_coi": null
     }
    ]
@@ -1600,7 +2390,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "L-Citrulline dose-dependently increased AUC and C(max) of plasma L-arginine concentration more effectively than L-arginine (P < 0.01).",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by Angiogenix Inc and Angsagenix Inc, as listed in Smeets 2022."
     }
    ]
   },
@@ -1624,7 +2414,7 @@
   },
   {
    "claim": "It's natural Viagra",
-   "reality": "Way too strong. There's one trial of citrulline alone, with 24 men, and its authors say it was less effective than drugs like Viagra.",
+   "reality": "Way too strong. There's one study of citrulline alone, with 24 men, and it wasn't randomized. Its authors say citrulline is weaker than drugs like Viagra, though they didn't test that.",
    "sources": [
     {
      "pmid": "21195829",
@@ -1661,15 +2451,14 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: Scite's free quota ran out for the day (resets 2026-12-24), so verify_papers was not run. DOIs came straight from PubMed records, and all 59 were checked in OpenAlex instead: every one matched and none is flagged as retracted. Run Scite before this goes public.",
-  "Muscle Endurance could be read as small (Varvik 2021) or none (most trials, Wang 2026 unclear). We chose mixed because two good reviews point different ways. The letter is C for mixed or small, D for none.",
-  "Hand counts for Muscle Strength, Power Output, Endurance and Blood Flow rely partly on review tables for papers we could not open: Naimah 2022, Jafari 2024, Sharma 2014, Tishchenko 2023, Grala 2021, Newbury 2024, Chappell 2024, Hickner 2006.",
+  "Scite check pending: Scite's free quota ran out for the day (resets 2026-12-24), so verify_papers was not run. DOIs came straight from PubMed records, and all 70 were checked in OpenAlex instead: every one matched and none is flagged as retracted. Run Scite before this goes public.",
+  "Muscle Endurance could be read as small (Varvik 2021) or none (15 of 23 trials, Wang 2026 unclear). We chose mixed because two good reviews point different ways. The letter is C for mixed or small, D for none.",
+  "Papers we could not open, known only through review tables: Naimah 2022, Jafari 2024, Sharma 2014, Grala 2021, Newbury 2024, Chappell 2024, Hickner 2006, Mayo 2023. They have no PMID in counted_trials.",
   "Blood Pressure uses 8 trials pooled in 2019. A new pooled analysis of L-citrulline alone, at rest, with the 2022 to 2026 trials would be better. Luo 2025 pools 15 trials but mixes in watermelon and arginine combinations.",
-  "Maharaj 2022, Kang 2022 and Kang 2024 (women past menopause, 10 g for 4 weeks, same lab) may share participants. If so, Blood Flow has fewer independent positive trials.",
-  "Erectile Function: Cormio 2011 is counted as 1 study although the abstract describes a fixed placebo-then-citrulline order, not randomization. By the strict rule the count would be 0. The grade is D either way.",
+  "Blood Flow counts papers from one trial once. Maharaj 2022, Kang 2022 and Kang 2024 all carry registration NCT05227781, and Kang 2024 says its data are part of the Maharaj 2022 study. Kang 2025 and Figueroa 2025 both carry NCT06016478, and Kang 2025 says it is the same cohort. Trexler 2019 and 2020 may also share participants, but neither abstract says so, so they stay as two.",
   "Smeets 2022 pools Schwedhelm 2008 as part of a clear artery benefit, but that trial's own abstract says no treatment improved artery function over baseline.",
-  "The retracted Mahboobi 2019 blood pressure review (PMID 30206378, retraction note 31690817) is excluded. Older reviews may still quote it.",
-  "Sprint Performance has a few small trials (Faria 2024, Yamanaka 2026, Bezuglov 2022, Mayo 2023) with split results. Left off the page."
+  "Ucar 2026 (Power Output) reported a significant period effect, so part of its gain could be practice.",
+  "The retracted Mahboobi 2019 blood pressure review (PMID 30206378, retraction note 31690817) is excluded. Older reviews may still quote it."
  ],
  "search_log": [
   {
@@ -1679,13 +2468,18 @@
   },
   {
    "tool": "PubMed",
-   "query": "citrulline and citrulline malate randomized trials 2007 to 2026 (reps, strength, power, endurance, soreness, blood flow, blood pressure)",
-   "results": "About 90 trial abstracts opened"
+   "query": "citrulline and citrulline malate randomized trials 2007 to 2026 (reps, strength, power, sprints, endurance, soreness, blood flow, blood pressure)",
+   "results": "About 100 trial abstracts opened"
   },
   {
    "tool": "PubMed full text",
    "query": "Wang 2026, Rhim 2020, Xu 2026, Ashtary-Larky 2025, Smeets 2022, Luo 2025, Harnden 2023, Yang 2019, Chappell 2018",
    "results": "9 read"
+  },
+  {
+   "tool": "PubMed full text",
+   "query": "After review: Jagim 2019, Burgos 2021, Ucar 2026, Yamanaka 2026, Bezuglov 2022, Maharaj 2022, Kang 2022, Kang 2024, Kang 2025, Figueroa 2025",
+   "results": "Opened to check counts, shared trials and the points the reviewer raised"
   },
   {
    "tool": "PubMed",
@@ -1704,8 +2498,8 @@
   },
   {
    "tool": "OpenAlex",
-   "query": "resolve_references on all 59 cited DOIs",
-   "results": "59 exact matches, 0 retracted"
+   "query": "resolve_references on all 70 cited DOIs",
+   "results": "70 exact matches, 0 retracted"
   },
   {
    "tool": "Scite",

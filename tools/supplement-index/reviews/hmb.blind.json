@@ -1,0 +1,304 @@
+{
+ "slug": "hmb",
+ "grades": [
+  {
+   "claim": "Muscle Mass",
+   "effect": "trivial",
+   "direction": "improves",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "studies": 11,
+   "grade": "D",
+   "why": "Young adults lifting: +0.29 kg lean mass (CI -0.01 to 0.60, 11 trials), under our 0.3 kg line and not clear of zero. Newest review over 50 (13 trials, 2026) SMD 0.05, no effect. Li 2025 finds 0.28 kg in over-50s, also trivial. Wilson 2014 (+7.4 kg) is an implausible outlier that reviews drop.",
+   "pmids": [
+    "32456217",
+    "41934514",
+    "40248035",
+    "24599749",
+    "41070011"
+   ]
+  },
+  {
+   "claim": "Muscle Strength",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "studies": 8,
+   "grade": "D",
+   "why": "8 trials in young adults: total 1RM +1.1 kg (CI -1.9 to 4.1). Trained athletes ES 0.00 bench. Over 50 with lifting SMD 0.04. Contrary: grip +0.54 kg in over-50s (Li 2025), handgrip SMD 0.24 borderline (Garcia-Alonso), small leg gain in untrained men (Rowlands 2009).",
+   "pmids": [
+    "32456217",
+    "29249685",
+    "41934514",
+    "40248035",
+    "41305674",
+    "19387395"
+   ]
+  },
+  {
+   "claim": "Body Fat",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "studies": 11,
+   "grade": "D",
+   "why": "0.10 kg difference (CI -0.42 to 0.23) in young adults; over 50 SMD 0.24, not significant and in the wrong direction if anything. Contrary: Polish crossover trials found about 1.5 kg swings in athletes.",
+   "pmids": [
+    "32456217",
+    "41934514",
+    "26849784",
+    "28708126",
+    "41070011"
+   ]
+  },
+  {
+   "claim": "Power Output",
+   "effect": "mixed",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 9,
+   "grade": "C",
+   "why": "Borderline B. Two network reviews show a pooled gain (65 W, 0.84 W/kg; SMD 0.60, moderate certainty), but the 2026 one rests on 2 to 4 direct trials and the watt result loses clarity without Durkalec-Michalski 2017. Hand count: 4 positive (Portal, Durkalec 2017, Asadi, Wilson 2014), 5 with no difference from placebo (Crowe group 2003 and 2007, Hoffman 2004, Durkalec 2015, Teixeira 2019).",
+   "pmids": [
+    "42821324",
+    "41323837",
+    "28708126",
+    "21327797",
+    "29207472",
+    "24599749",
+    "12629464",
+    "17530933",
+    "15574078",
+    "26225130",
+    "30102677"
+   ]
+  },
+  {
+   "claim": "Endurance",
+   "effect": "mixed",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 12,
+   "grade": "C",
+   "why": "Dedicated review: 11 trials, endurance SMD 0.38 to 0.58 and VO2max up. A 2025 network review finds no clear effect on endurance (SMD 0.29, CI -0.44 to 1.03) or VO2max. Gains are in lab thresholds and VO2max; time to exhaustion often did not beat placebo (Robinson 2014) and no race-type benefit was found; rugby players did worse on a shuttle test (McIntosh 2018).",
+   "pmids": [
+    "38090973",
+    "41323837",
+    "42441818",
+    "24782684",
+    "26225130",
+    "27820726",
+    "21327797"
+   ]
+  },
+  {
+   "claim": "Muscle Soreness",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "high",
+   "quality": "some_concerns",
+   "studies": 6,
+   "grade": "D",
+   "why": "Hand count of HMB-only trials: Paddon-Jones 2001, Wilson 2009, Shirato 2016, Tritto 2019, Tsuchiya 2019 and 2021, none reports less soreness. The two positive trials used HMB plus KIC or plus a slow carb. The position stand says 'may', without a pooled result.",
+   "pmids": [
+    "11915779",
+    "19193206",
+    "26933398",
+    "30859862",
+    "30589391",
+    "32281915",
+    "16286672",
+    "25758255"
+   ]
+  },
+  {
+   "claim": "Recovery",
+   "effect": "mixed",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 9,
+   "grade": "C",
+   "why": "Benefit in Tsuchiya 2019 and 2021 and Wilson 2013, split in Correia 2018 (work capacity better, strength and jump not), nothing in Paddon-Jones 2001, Wilson 2009, Gonzalez 2014, Shirato 2016, Tritto 2019. All small.",
+   "pmids": [
+    "30589391",
+    "32281915",
+    "23286834",
+    "29420925",
+    "11915779",
+    "19193206",
+    "24639242",
+    "26933398",
+    "30859862"
+   ]
+  },
+  {
+   "claim": "Muscle Damage",
+   "effect": "small",
+   "direction": "improves",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "studies": 10,
+   "grade": "B",
+   "why": "10-trial review: creatine kinase 61 U/L lower, low heterogeneity; umbrella review rates it moderate certainty. Not high consistency: Rowlands 2009 called it unclear and many later trials found nothing (Teixeira 2019, Fernandez-Landa 2020, judo 2026). Lab marker only.",
+   "pmids": [
+    "29676656",
+    "37460208",
+    "19387395",
+    "11007567",
+    "30102677",
+    "31952174",
+    "42084797",
+    "10606212"
+   ]
+  },
+  {
+   "claim": "Testosterone",
+   "effect": "trivial",
+   "direction": "improves",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "studies": 8,
+   "grade": "D",
+   "why": "Reviews split: 2022 (7 trials) no clear effect; 2025 (8 trials) SMD 0.82, but its authors call the change small and of unclear relevance. Trials with readable numbers show about 40 to 65 ng/dL over placebo, averaging just under our 50 line, none significant. Nearly every single trial reports no difference from placebo. A C for split reviews is defensible.",
+   "pmids": [
+    "40612317",
+    "36171789",
+    "26225130",
+    "28708126",
+    "29207472",
+    "30102677",
+    "21327797",
+    "15574078",
+    "12945829"
+   ]
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "high",
+   "quality": "some_concerns",
+   "studies": 10,
+   "grade": "D",
+   "why": "10 trials: 0.13 mg/dL (CI -3.02 to 3.28), GRADE moderate. Contrary: Nissen 2000 pooled drop of 7.3%, older and from the developers.",
+   "pmids": [
+    "39385778",
+    "10917905"
+   ]
+  },
+  {
+   "claim": "Kidney Function",
+   "effect": "none",
+   "direction": "neutral",
+   "consistency": "high",
+   "quality": "some_concerns",
+   "studies": 11,
+   "grade": "Safe",
+   "why": "Nissen 2000 pooled blood chemistry from 9 trials at 3 g/day with no harm; Gallagher 2000 (up to 6 g, 8 weeks), Crowe 2003 (urea) and Asadi 2017 (creatinine and urea) agree. Year-long trials in older adults reported no kidney changes, though with mixtures. Not studied in kidney disease; much of the data is from people tied to the HMB developers.",
+   "pmids": [
+    "10917905",
+    "11128860",
+    "12945829",
+    "29207472",
+    "39699070",
+    "15080599"
+   ]
+  }
+ ],
+ "differences": [
+  {
+   "claim": "Muscle Damage",
+   "ours": "C, 16 trials",
+   "mine": "B, 10 trials",
+   "who_is_right": "ours",
+   "why": "I leaned on the 2018 review (10 trials, CK 61 U/L lower). It misses the later null trials; your list has 5 of 16 lower and 11 with no clear difference, which is mixed. The count of 16 is also better than the old review's 10.",
+   "pmids": [
+    "29676656",
+    "30102677",
+    "31952174",
+    "42084797"
+   ]
+  },
+  {
+   "claim": "Kidney Function",
+   "ours": "Likely Safe, 2 trials",
+   "mine": "Safe, 11 trials",
+   "who_is_right": "ours",
+   "why": "I counted the nine trials pooled in Nissen 2000, but its abstract only says 'blood chemistry', never kidney tests. Trials that clearly name a kidney measure fall short of the 4 needed for Safe. Possible third trial to add: Jowko 2001 (randomized, HMB-alone arm, plasma urea went down). It would not change the label.",
+   "pmids": [
+    "11128860",
+    "29207472",
+    "10917905",
+    "11448573"
+   ]
+  },
+  {
+   "claim": "Endurance",
+   "ours": "C, 9 trials",
+   "mine": "C, 12 trials",
+   "who_is_right": "mine",
+   "why": "Same letter, but the row says no meta-analysis of HMB and endurance was found. There is one: Fernandez-Landa 2024, 11 studies, 279 people, endurance SMD 0.58 (0.28 to 0.87), 0.38 after dropping outlying studies. The rubric takes the count from a good review first. C still holds: a 2025 network review found no clear endurance gain (0.29, -0.44 to 1.03). I read only the 2024 abstract, so its trial list needs checking.",
+   "pmids": [
+    "38090973",
+    "41323837"
+   ]
+  },
+  {
+   "claim": "Power Output",
+   "ours": "C, 6 trials",
+   "mine": "C, 9 trials",
+   "who_is_right": "ours",
+   "why": "My extra three are Wilson 2014 (publicly questioned) and two rugby league papers whose abstracts say players were 'divided' into groups, not randomized. Leaving them out is stricter and fair.",
+   "pmids": [
+    "24599749",
+    "12629464",
+    "17530933"
+   ]
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": "D, 9 trials",
+   "mine": "D, 11 trials",
+   "who_is_right": "ours",
+   "why": "My 11 came from the review's text; its lean mass pool has 9 studies after dropping two outliers.",
+   "pmids": [
+    "32456217"
+   ]
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "D, 9 trials",
+   "mine": "D, 11 trials",
+   "who_is_right": "ours",
+   "why": "Same reason as Muscle Mass: 9 studies in the pool.",
+   "pmids": [
+    "32456217"
+   ]
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "D, 8 trials",
+   "mine": "D, 10 trials",
+   "who_is_right": "unsure",
+   "why": "The review includes 10 trials. You say 9 feed the LDL result and drop one as not clearly randomized; I did not recheck that table.",
+   "pmids": [
+    "39385778"
+   ]
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "D, 5 trials",
+   "mine": "D, 6 trials",
+   "who_is_right": "ours",
+   "why": "My sixth, Shirato 2016, compared HMB with whey protein and had no placebo group.",
+   "pmids": [
+    "26933398"
+   ]
+  }
+ ]
+}
