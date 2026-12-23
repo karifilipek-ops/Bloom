@@ -3,7 +3,7 @@
  "name": "Sodium Bicarbonate",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Worth a try if you race or train all-out for about 1 to 10 minutes: plain baking soda can make you slightly faster, but upset stomachs are common and it won't make you stronger.",
  "rows": [
   {
@@ -13,25 +13,29 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 25,
-   "studies_basis": "Christensen 2017 meta-analysis: 25 placebo-controlled studies of bicarbonate alone in hard efforts lasting 45 seconds to 8 minutes, all scored on finishing faster or doing more work. Separate reviews of cycling (18 studies) and running (11 studies) are used as cross-checks, not added in.",
-   "participants": 235,
+   "studies": 18,
+   "studies_basis": "Lopes-Silva 2023 meta-analysis: 18 placebo-controlled studies of bicarbonate alone in cycling time trials (201 people for finish time). We use this one because it only counts finishing faster and its studies agree closely. An older review of 25 studies across several sports (Christensen 2017) gives a bigger number, but leaving out one study of 5 rowers cuts it in half, so it's a cross-check only. Running (11 trials), swimming and rowing are covered inside the row.",
+   "participants": 201,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "People finish hard efforts of a few minutes slightly faster, and the cycling trials agree. It isn't an A because the gain is small and running trials show little or no gain once dropouts and missing studies are accounted for.",
+   "grade_reason": "People finish timed races and rides a little faster, not just last longer at a set pace, and the cycling studies agree with each other. It isn't an A because the gain is small, sitting close to the line where it would be too small to matter, and running, swimming and rowing are less clear.",
    "safety_label": null,
-   "effect_number": "Hard efforts of 45 seconds to 8 minutes: effect size 0.40 (95% CI 0.27 to 0.54), which is small. Cycling finish times: SMD 0.22 (0.02 to 0.43). Running: SMD 0.32 (0.13 to 0.50), dropping to 0.18 (-0.01 to 0.36) after corrections.",
-   "real_life": "In small studies of trained cyclists, 4 km time trials came out about 4 to 10 seconds faster.",
+   "effect_number": "Cycling time trials: finish time SMD 0.22 (95% CI 0.02 to 0.43), which is small. Running: 0.32 (0.13 to 0.50), dropping to 0.18 (-0.01 to 0.36) after corrections. All hard efforts of 45 seconds to 8 minutes: 0.40 (0.27 to 0.54), but only 0.19 without one 1991 study of 5 rowers. All buffers and all exercise together: 0.17 (0.12 to 0.21).",
+   "real_life": "In small studies of trained cyclists, 4 km rides came out about 4 to 10 seconds faster. When studies give a percentage, it's usually about 1% to 2%.",
    "groups": [
     {
      "group": "Runners",
-     "finding": "11 trials (126 people) added up to little or no gain after corrections. The 8 trials in men only did find a small one (SMD 0.40)."
+     "finding": "11 trials (126 people) added up to little or no gain after corrections. The 8 trials in men only did find a small one (SMD 0.40). A newer trial in 21 women found a 10 km run about 32 seconds faster, or 1%."
     },
     {
      "group": "Swimmers",
      "finding": "One review found 200 m and 400 m swims about 1.3% faster. A 2025 review of 200 m swims found no clear change."
+    },
+    {
+     "group": "Rowers",
+     "finding": "Unsettled. A 2019 review estimated about 2.6% more power over 2,000 m. But 20 male rowers were only about 1 second faster, which wasn't clear, and 12 elite rowers got no further in 6 minutes."
     },
     {
      "group": "Women",
@@ -43,25 +47,13 @@
     },
     {
      "group": "Stop-and-go sports",
-     "finding": "People got about 16% further in a shuttle run to exhaustion (5 studies)."
+     "finding": "An older review found people got about 16% further in a shuttle run to exhaustion (5 studies). A 2026 review of team-sport players leaned the same way but wasn't clear (5 studies)."
     }
    ],
    "dose": "0.2 to 0.3 g per kg of body weight",
    "duration": "One dose",
-   "plain_english": "This is what baking soda does best. In all-out efforts of about 45 seconds to 8 minutes, it can make you a little faster. It helps your blood soak up the acid that builds up when you push hard. The proof is better for cycling than for running, and an upset stomach can cancel out the gain.",
+   "plain_english": "This is what baking soda does best. In all-out efforts that last a few minutes, it can make you a little faster, usually by about 1% to 2%. It helps your blood soak up the acid that builds up when you push hard. The proof is best for cycling and shakier for running, swimming and rowing, and an upset stomach can cancel out the gain.",
    "sources": [
-    {
-     "pmid": "28536531",
-     "doi": "10.3389/fphys.2017.00240",
-     "title": "Caffeine and Bicarbonate for Speed. A Meta-Analysis of Legal Supplements Potential for Improving Intense Endurance Exercise Performance",
-     "first_author": "Christensen",
-     "year": 2017,
-     "journal": "Front Physiol",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "A small effect and significant performance improvement relative to placebo was observed for caffeine (ES: 0.41 [0.15-0.68], P = 0.002) and bicarbonate (ES: 0.40 [0.27-0.54], P < 0.001).",
-     "funding_or_coi": null
-    },
     {
      "pmid": "35633035",
      "doi": "10.1080/17461391.2022.2071171",
@@ -72,6 +64,30 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Overall, when compared to placebo, the NaHCO3 ingestion improved the Wmean (SMD: 0.42; 95% CI: 0.21-0.63; P = 0.001) and performance time (SMD: 0.22; 95% CI: 0.02-0.43; P = 0.03).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28536531",
+     "doi": "10.3389/fphys.2017.00240",
+     "title": "Caffeine and Bicarbonate for Speed. A Meta-Analysis of Legal Supplements Potential for Improving Intense Endurance Exercise Performance",
+     "first_author": "Christensen",
+     "year": 2017,
+     "journal": "Front Physiol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "A small effect and significant performance improvement relative to placebo was observed for caffeine (ES: 0.41 [0.15-0.68], P = 0.002) and bicarbonate (ES: 0.40 [0.27-0.54], P < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34687438",
+     "doi": "10.1007/s40279-021-01575-x",
+     "title": "Extracellular Buffering Supplements to Improve Exercise Capacity and Performance: A Comprehensive Systematic Review and Meta-analysis",
+     "first_author": "de Oliveira",
+     "year": 2022,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The greatest ergogenic effects were shown for exercise durations of 0.5-10 min [ES0.5 = 0.18 (0.13-0.24)] and > 10 min [ES0.5 = 0.22 (0.10-0.33)].",
      "funding_or_coi": null
     },
     {
@@ -157,10 +173,94 @@
      "read": "abstract",
      "finding_quote": "NaHCO3 supplementation improved performance (mean improvement = 54.14 s ± 18.16 s; p = 0.002, g = 0.22)",
      "funding_or_coi": "One author lists Maurten, which makes the product tested, as their affiliation."
+    },
+    {
+     "pmid": "34704539",
+     "doi": "10.1080/17461391.2021.1998644",
+     "title": "The effects of sodium bicarbonate supplementation at individual time-to-peak blood bicarbonate on 4-km cycling time trial performance in the heat",
+     "first_author": "Gough",
+     "year": 2022,
+     "journal": "Eur J Sport Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Completion time following NaHCO3 was 5.6 ± 3.2 s faster than PLA (1.6%; CI: 2.8, 8.3; p = 0.001; g = 0.2)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42926128",
+     "doi": "10.1123/ijsnem.2026-0041",
+     "title": "Acute Sodium Bicarbonate Supplementation Enhances 10-km Outdoor Track Running Performance in Recreational Female Runners",
+     "first_author": "Aktitiz",
+     "year": 2026,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "TT completion time improved after SB compared with PLA (3,046.1 ± 208.7 s vs. 3,078.4 ± 206.8 s; p = .011).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31034295",
+     "doi": "10.1123/ijspp.2019-0247",
+     "title": "The Impact of Preconditioning Strategies Designed to Improve 2000-m Rowing Ergometer Performance in Trained Rowers: A Systematic Review and Meta-Analysis",
+     "first_author": "Turnes",
+     "year": 2019,
+     "journal": "Int J Sports Physiol Perform",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Sodium bicarbonate and beta-alanine consumption resulted in likely (2.6% [90% CL ±1.5%]) and very likely (1.4% [90% CL ±1.2%]) performance improvements, respectively.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2025 review of running found the benefit negligible after corrections, a 2025 review of 200 m swims found no effect, and a 2021 review found longer time to exhaustion but no clear gain in 5 time-trial studies.",
+   "counter_evidence": "A 2025 review of running found the benefit negligible after corrections, a 2025 review of 200 m swims found no effect, and a 2021 review found longer time to exhaustion but no clear gain in 5 time-trial studies. The 2017 review's own authors warn that leaving out one test of 5 rowers cuts their result in half and makes it unclear. Elite rowers also saw no gain.",
    "counter_sources": [
+    {
+     "pmid": "28536531",
+     "doi": "10.3389/fphys.2017.00240",
+     "title": "Caffeine and Bicarbonate for Speed. A Meta-Analysis of Legal Supplements Potential for Improving Intense Endurance Exercise Performance",
+     "first_author": "Christensen",
+     "year": 2017,
+     "journal": "Front Physiol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "causes a marked change of both the p-value (from below 0.001 to 0.06) and the combined effect size (from 0.40 to 0.19)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42781544",
+     "doi": "10.3389/fnut.2026.1936178",
+     "title": "Effects of acute or short-term oral sodium bicarbonate supplementation on high-intensity intermittent exercise performance and physiological responses in team-sport athletes: a systematic review and meta-analysis",
+     "first_author": "Ge",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No clear effects were identified for repeated-sprint performance, mean power, intermittent endurance, or work capacity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23579002",
+     "doi": "10.1123/ijspp.2013-0086",
+     "title": "Effect of sodium bicarbonate supplementation on 2000-m rowing performance",
+     "first_author": "Hobson",
+     "year": 2014,
+     "journal": "Int J Sports Physiol Perform",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Using paired t tests, there was no benefit of SB over PLA (P = .095).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24999004",
+     "doi": "10.1139/apnm-2013-0577",
+     "title": "Caffeine, but not bicarbonate, improves 6 min maximal performance in elite rowers",
+     "first_author": "Christensen",
+     "year": 2014,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In contrast sodium bicarbonate does not appear to be ergogenic, but it does not abolish the ergogenic effect of caffeine.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "41416636",
      "doi": "10.1080/15502783.2025.2538606",
@@ -216,18 +316,18 @@
    "claim": "Muscle Endurance",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "mixed",
    "direction": "improves",
    "studies": 13,
-   "studies_basis": "Grgic 2020 meta-analysis: 13 studies of bicarbonate measured reps to failure, total work, or how long people could hold a contraction. Of these, 12 were pooled (113 people).",
+   "studies_basis": "Grgic 2020 meta-analysis: 13 studies of bicarbonate measured reps to failure, total work, or how long people could hold a contraction. Of these, 12 were pooled (113 people). We also found 8 newer trials that no review has added in yet: 1 found a benefit (Silva de Souza 2024), 2 were split (Varovic 2023, Fontanella 2020) and 5 found none (Ragone 2020, Ziyaiyan 2023, Montalvo-Alonso 2024, Durkalec-Michalski 2025, Williams 2025).",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Added together, 13 small studies show a clear but small gain. It isn't an A because results vary a lot between studies, the review rates them low certainty, and several newer lifting trials found nothing.",
+   "grade_reason": "The older and newer studies point different ways. Added together, 12 small older studies show a small gain, but their results vary a lot and the proof is rated low certainty. Of 8 newer trials, only 1 found a clear benefit, 2 were split and 5 found nothing.",
    "safety_label": null,
-   "effect_number": "SMD 0.37 (95% CI 0.15 to 0.59). Small muscles: 0.31 (0.04 to 0.59). Large muscles: 0.40 (0.13 to 0.66).",
+   "effect_number": "Older studies pooled: SMD 0.37 (95% CI 0.15 to 0.59), which is small. Small muscles: 0.31 (0.04 to 0.59). Large muscles: 0.40 (0.13 to 0.66).",
    "real_life": "When it helps, it's extra reps in your later sets, not your first.",
    "groups": [
     {
@@ -240,12 +340,12 @@
     },
     {
      "group": "CrossFit",
-     "finding": "Split: 17 athletes finished the workout Fran about 12 seconds faster, but 20 people got no further in the workout Cindy."
+     "finding": "Split: 17 athletes finished the workout Fran about 12 seconds faster, but 20 people got no further in the workout Cindy, and 30 athletes did no better on wall balls and burpees."
     }
    ],
    "dose": "0.3 g per kg of body weight",
    "duration": "One dose",
-   "plain_english": "Baking soda may get you a few more reps when you push several sets to failure with short rests. The older studies add up to a small gain. Several newer lifting trials found nothing though, so it's hard to justify the stomach risk for a normal gym session.",
+   "plain_english": "Studies disagree on this one. Older ones add up to a few more reps when you push several sets to failure with short rests. Most newer ones found nothing. That makes it hard to justify the stomach risk for a normal gym session.",
    "sources": [
     {
      "pmid": "32096113",
@@ -284,7 +384,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Three newer trials found no clear gain: six sets of chest press and leg extension (12 people), one set to failure (27 people), and the CrossFit workout Cindy (20 people).",
+   "counter_evidence": "Five newer trials found no clear gain: six sets of chest press and leg extension (12 people), one set to failure (27 people), the CrossFit workout Cindy (20 people), wall balls and burpees (30 people), and repeated holds in jiu-jitsu athletes.",
    "counter_sources": [
     {
      "pmid": "41441411",
@@ -320,6 +420,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "The performance of CrossFit participants during the Cindy protocol was not significantly improved following CAF, NaHCO3, and CAF + NaHCO3 (P > 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39306577",
+     "doi": "10.1016/j.jsams.2024.08.209",
+     "title": "Sex-dependent responses to acute sodium bicarbonate different dose treatment: A randomized double-blind crossover study",
+     "first_author": "Durkalec-Michalski",
+     "year": 2025,
+     "journal": "J Sci Med Sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sodium bicarbonate compared to PLA had no significant impact on Wall Balls and Burpees performance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33312297",
+     "doi": "10.2478/hukin-2020-0039",
+     "title": "Acute Effect of Sodium Bicarbonate Supplementation on Symptoms of Gastrointestinal Discomfort, Acid-Base Balance, and Performance of Jiu-Jitsu Athletes",
+     "first_author": "Ragone",
+     "year": 2020,
+     "journal": "J Hum Kinet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference in the performance of the maximum voluntary contraction test and the intermittent isometric contraction test (p > 0.05).",
      "funding_or_coi": null
     }
    ]
@@ -358,7 +482,7 @@
    ],
    "dose": "0.2 to 0.3 g per kg of body weight",
    "duration": "One dose. A few trials used several days.",
-   "plain_english": "It won't make a single jump or sprint more powerful. If you repeat 30-second all-out efforts with short rests, it may help the later ones drop off less. Even there, the results aren't consistent.",
+   "plain_english": "It won't make a single all-out burst more powerful. If you repeat 30-second all-out efforts with short rests, it may help the later ones drop off less. Even there, the results aren't consistent.",
    "sources": [
     {
      "pmid": "33314967",
@@ -444,14 +568,14 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 25,
-   "studies_basis": "Counted by hand from PubMed and the study tables in two reviews: 25 trials of bicarbonate alone in short all-out sprints (about 15 seconds or less, or swims of 50 m or less). 14 found a benefit, 10 found none and 1 found worse results at simulated altitude. A trial counts as a benefit even when only the later sprints improved.",
+   "studies": 26,
+   "studies_basis": "Counted by hand from PubMed and the study tables in two reviews: 26 trials of bicarbonate alone in short all-out sprints (about 15 seconds or less, or swims of 50 m or less). 14 found a benefit, 11 found none and 1 found worse results at simulated altitude. A trial counts as a benefit even when only the later sprints improved.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "A real split. 14 of 25 small trials found faster or stronger sprints, but the reviews that pool them can't find a clear average gain.",
+   "grade_reason": "A real split. 14 of 26 small trials found faster or stronger sprints, but the reviews that pool them can't find a clear average gain.",
    "safety_label": null,
    "effect_number": "Repeated sprint times in team sports: g 0.26 (95% CI -0.01 to 0.53), just short of clear. An older review: best sprint 0.02 (-0.30 to 0.34), last sprint 0.20 (-0.13 to 0.52), neither clear.",
    "real_life": "In one soccer-style test, sprints were about 4% to 5% faster. In 25 elite rugby players, there was no difference.",
@@ -683,6 +807,11 @@
      "result": "none"
     },
     {
+     "pmid": "38646853",
+     "who": "Moesgaard 2024",
+     "result": "none"
+    },
+    {
      "pmid": "24225816",
      "who": "Saunders 2014",
      "result": "worse"
@@ -764,14 +893,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 34,
-   "studies_basis": "Counted by hand from PubMed: 34 placebo-controlled trials of bicarbonate alone that asked people how hard exercise felt. 8 found it felt easier, 4 were split, 21 found no difference and 1 found it felt harder. A trial counts as split when it felt easier only in the legs, in one sprint, in one type of session or during recovery.",
+   "studies": 37,
+   "studies_basis": "Counted by hand, all but two from PubMed: 37 placebo-controlled trials of bicarbonate alone that asked people how hard exercise felt. 8 found it felt easier, 5 were split, 23 found no difference and 1 found it felt harder. A trial counts as split when it felt easier only in the legs, in one sprint, in one type of session, at the hardest intensity or during recovery.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "21 of 34 trials found exercise felt just as hard, and neither review that pooled the ratings found a clear change.",
+   "grade_reason": "23 of 37 trials found exercise felt just as hard, and neither review that pooled the ratings found a clear change.",
    "safety_label": null,
    "effect_number": "No single number covers all sports. Reviews of combat sports and basketball found no clear change in effort ratings. In trials where effort dropped, it was often by about 1 point on a 6 to 20 scale.",
    "real_life": "Hard intervals still feel hard.",
@@ -826,7 +955,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "8 of the 34 trials found exercise felt easier, including one in 13 trained swimmers and one in elite women's field hockey players.",
+   "counter_evidence": "8 of the 37 trials found exercise felt easier, including one in 13 trained swimmers and one in elite women's field hockey players.",
    "counter_sources": [
     {
      "pmid": "39708790",
@@ -924,6 +1053,11 @@
     {
      "pmid": "12423176",
      "who": "Swank 2002",
+     "result": "split"
+    },
+    {
+     "pmid": "3959854",
+     "who": "Robertson 1986",
      "result": "split"
     },
     {
@@ -1027,6 +1161,16 @@
      "result": "none"
     },
     {
+     "pmid": "21465247",
+     "who": "Zabala 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "24999004",
+     "who": "Christensen 2014",
+     "result": "none"
+    },
+    {
      "pmid": null,
      "who": "Fontanella 2020",
      "result": "none"
@@ -1046,20 +1190,24 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 2,
-   "studies_basis": "Counted by hand from PubMed: 2 trials (23 people) measured blood pressure in healthy adults after one exercise-size dose. Kahle 2013 found no change in the top number and a small rise in the bottom one. Williams 2025 found no rise. Trials in kidney patients are described separately because the doses and reasons for use are different.",
+   "studies_basis": "Counted by hand from PubMed: 2 trials (23 people) measured blood pressure in healthy adults after one exercise-size dose. Kahle 2013 found no change in the top number and a small rise in the bottom one. Williams 2025 found no rise. Mineral water trials aren't counted because the dose is far smaller, and trials in kidney patients are described separately because the doses and reasons for use are different.",
    "participants": 23,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Unclear",
    "grade_override": null,
-   "grade_reason": "Only two small trials checked, and only after a single dose. Nobody has tested what regular use does to blood pressure in healthy people.",
-   "safety_label": "Not tested with regular use",
+   "grade_reason": "Only two small trials checked a sports dose, and only a single one. Smaller daily amounts in mineral water didn't raise blood pressure, but nobody has tested sports doses taken often, so we can't call it safe or risky yet.",
+   "safety_label": "Barely tested at sports doses",
    "effect_number": "One dose of 0.3 g/kg in 11 adults: no change in the top number, bottom number 3.3 mmHg higher (plus or minus 1.1).",
    "real_life": "One dose for a 154 lb person has about 5.75 g of sodium. That's more than double the 2.4 g the UK advises for a whole day.",
    "groups": [
     {
+     "group": "Smaller amounts every day",
+     "finding": "Healthy adults who drank bicarbonate-rich mineral water for 1 to 7 weeks saw no rise in blood pressure (4 trials). That's far less than a sports dose: at most about 1.8 g of sodium a day in the trials that said."
+    },
+    {
      "group": "People with high blood pressure",
-     "finding": "They respond most to sodium. Cutting about 2.3 g of sodium a day lowers their top number by about 8 mmHg, so adding it is a bigger worry."
+     "finding": "Ask your doctor first. Cutting about 2.3 g of sodium a day from salt lowers their top number by about 8 points. Bicarbonate may raise it less than table salt does, but that comes from tiny studies, and none tested sports doses of bicarbonate."
     },
     {
      "group": "People with kidney disease",
@@ -1068,7 +1216,7 @@
    ],
    "dose": "0.3 g per kg of body weight",
    "duration": "One dose",
-   "plain_english": "Nobody really knows what regular use does. A single dose didn't raise the top number in the one trial that looked closely, though the bottom number went up about 3 points. The worry is the sodium, because one dose has more than you should get in a day. If your blood pressure runs high, talk to your doctor first.",
+   "plain_english": "A single dose didn't raise the top number in the one trial that looked closely, though the bottom number went up about 3 points. Smaller daily amounts in mineral water didn't raise it either. But nobody has tested sports doses taken often, and one dose has more sodium than you should get in a day. If your blood pressure runs high, talk to your doctor first.",
    "sources": [
     {
      "pmid": "23746564",
@@ -1119,6 +1267,66 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "38124675",
+     "doi": "10.1080/08037051.2023.2291411",
+     "title": "Blood Pressure Stability and Plasma Aldosterone Reduction: The Effects of a Sodium and Bicarbonate-Rich Water - A Randomized Controlled Intervention Study",
+     "first_author": "Mansouri",
+     "year": 2024,
+     "journal": "Blood Press",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Blood pressure changes did not differ between the groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12013486",
+     "doi": "10.1097/00004872-199601000-00017",
+     "title": "Effect of sodium chloride- and sodium bicarbonate-rich mineral water on blood pressure and metabolic parameters in elderly normotensive individuals: a randomized double-blind crossover trial",
+     "first_author": "Schorr",
+     "year": 1996,
+     "journal": "J Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ambulatory 24 h blood pressure, oral glucose tolerance and plasma lipids were not affected by the different regimens.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20545244",
+     "doi": null,
+     "title": "Sodium-rich carbonated natural mineral water ingestion and blood pressure",
+     "first_author": "Santos",
+     "year": 2010,
+     "journal": "Rev Port Cardiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No differences were observed in blood pressure values between treatments or from baseline values.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2168457",
+     "doi": "10.1097/00004872-199007000-00010",
+     "title": "Sodium bicarbonate and sodium chloride: effects on blood pressure and electrolyte homeostasis in normal and hypertensive man",
+     "first_author": "Luft",
+     "year": 1990,
+     "journal": "J Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NaCl did not influence blood pressure, whereas NaHCO3 decreased systolic blood pressure (by 5 mmHg) in the hypertensive subjects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3309653",
+     "doi": "10.1056/NEJM198710223171702",
+     "title": "\"Salt-sensitive\" essential hypertension in men. Is the sodium ion alone important?",
+     "first_author": "Kurtz",
+     "year": 1987,
+     "journal": "N Engl J Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "An equimolar amount of sodium given as sodium citrate induced no change in blood pressure.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "36758154",
      "doi": "10.2215/CJN.0000000000000119",
      "title": "Effect of Sodium Bicarbonate on Systolic Blood Pressure in CKD: A Systematic Review and Meta-Analysis",
@@ -1131,7 +1339,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2024 review of kidney patients found slightly higher blood pressure with long-term bicarbonate, and large reviews show that eating less sodium lowers blood pressure.",
+   "counter_evidence": "A 2024 review of kidney patients found slightly higher blood pressure with long-term bicarbonate, and large reviews show that eating less salt lowers blood pressure.",
    "counter_sources": [
     {
      "pmid": "38980732",
@@ -1308,7 +1516,7 @@
   },
   {
    "form": "Hydrogel mini-tablets (Maurten Bicarb)",
-   "what_we_know": "Probably the easiest on your stomach, and the most expensive at about $17.50 a dose. In 12 cyclists it caused less cramping and diarrhea than ordinary capsules. Another small trial found 4 km rides about 4 seconds faster than placebo. Only one study compared it with ordinary capsules, none compared it with coated ones, and Maurten staff helped write some of the research.",
+   "what_we_know": "Easier on your stomach than ordinary capsules, but the most expensive at about $17.50 a dose. In 12 cyclists it caused less cramping and diarrhea than ordinary capsules. Another small trial found 4 km rides about 4 seconds faster than placebo. Nobody knows if it beats coated capsules, because no study has compared them. Maurten staff helped write some of the research.",
    "sources": [
     {
      "pmid": "38356036",
@@ -1350,7 +1558,7 @@
   },
   {
    "form": "Sodium citrate",
-   "what_we_know": "A relative that does a similar job, usually at 0.5 g per kg in capsules. The proof is weaker: it looks good for very intense efforts of 1 to 7 minutes, but only 1 in 4 results were positive when the effort was a notch easier. In 10 trained women, bicarbonate beat citrate by about 12 seconds on a 6 km ride. Citrate was a bit gentler on the stomach but is also loaded with sodium.",
+   "what_we_know": "A relative that does a similar job, usually at 0.5 g per kg in capsules. The proof is weaker: it looks good for very intense efforts of 1 to 7 minutes, but only 1 in 4 results were positive when the effort was a notch easier. In 10 trained women, bicarbonate beat citrate by about 12 seconds on a 6 km ride, but the citrate dose was lower than usual (0.3 g per kg), so it wasn't a fair fight. Citrate was a bit gentler on the stomach but is also loaded with sodium.",
    "sources": [
     {
      "pmid": "33440332",
@@ -1392,8 +1600,20 @@
   },
   {
    "form": "Bicarbonate lotion",
-   "what_we_know": "Skip it. In two small tests it didn't change blood bicarbonate or improve cycling, and in a soccer-style trial the swallowed kind helped repeated sprints while the lotion didn't.",
+   "what_we_know": "Skip it for now. It didn't raise blood bicarbonate or improve cycling, and in a soccer-style trial the swallowed kind helped repeated sprints while the lotion didn't. One trial in 14 men did find sprints about 2% faster with it, but their blood bicarbonate didn't change, so it's not clear why.",
    "sources": [
+    {
+     "pmid": "37227399",
+     "doi": "10.1080/15502783.2023.2216678",
+     "title": "Beneficial effects of oral and topical sodium bicarbonate during a battery of team sport-specific exercise tests in recreationally trained male athletes",
+     "first_author": "Gurton",
+     "year": 2023,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Similar improvements in repeated sprint times were observed for topical NaHCO3 (~2%), but no significant benefits were reported for Yo-Yo IR2 distance or blood acid-base balance compared to PLA.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "32575069",
      "doi": "10.1123/ijspp.2019-0345",
@@ -1422,7 +1642,7 @@
   }
  ],
  "safety": {
-  "upper_limit": "We didn't find an official limit for sports use. Sports scientists suggest 0.3 g per kg at once, because more adds side effects without adding speed. For a 154 lb person, that one dose already has about 5.75 g of sodium, more than double the 2.4 g the UK advises for a whole day. Using it often hasn't been studied well.",
+  "upper_limit": "We didn't find an official limit for sports use. Sports scientists suggest 0.3 g per kg at once, because more adds side effects without adding speed. For a 154 lb person, that one dose already has about 5.75 g of sodium, more than double the 2.4 g the UK advises for a whole day. Taking sports doses often hasn't been studied well.",
   "side_effects": "Stomach trouble is the big one: bloating, cramps, nausea, vomiting and diarrhea. Across running trials, about 30% of people had symptoms against 3% on placebo, and about 9% dropped out because of it. In one lab study, 10 of 11 people got diarrhea. Huge amounts can kill: they have ruptured stomachs and badly thrown off blood salts. Get emergency help for severe belly pain, constant vomiting, confusion or sudden weakness.",
   "interactions": "It makes your urine less acidic, which changes how fast some medicines leave your body. In a study of 6 healthy people, an older diabetes pill (chlorpropamide) cleared about four times faster. In rats, the decongestant pseudoephedrine stayed in the body longer. Ask a pharmacist if you take any daily medicine. Go easy on salty electrolyte drinks the same day, since they add even more sodium.",
   "talk_to_clinician_first": "Anyone with high blood pressure, heart, kidney or liver disease, or on a low-salt diet or daily medicine. Also anyone pregnant: one woman who ate large amounts of baking soda late in pregnancy developed a weakened heart and severe muscle breakdown.",
@@ -1576,7 +1796,7 @@
   },
   {
    "claim": "It's a good pre-workout for any gym session",
-   "reality": "Not really. It does nothing for your max, and a normal set is usually too short to need it. It suits efforts that burn: rowing 2,000 m, a 4 km ride, or back-to-back hard intervals.",
+   "reality": "Not really. It does nothing for your max, and a normal set is usually too short to need it. It suits efforts that burn, like a 4 km ride or back-to-back hard intervals.",
    "sources": [
     {
      "pmid": "32096113",
@@ -1588,6 +1808,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "no significant ergogenic effect on muscular strength was found",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35633035",
+     "doi": "10.1080/17461391.2022.2071171",
+     "title": "Acute effects of sodium bicarbonate ingestion on cycling time-trial performance: A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Lopes-Silva",
+     "year": 2023,
+     "journal": "Eur J Sport Sci",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Overall, when compared to placebo, the NaHCO3 ingestion improved the Wmean (SMD: 0.42; 95% CI: 0.21-0.63; P = 0.001) and performance time (SMD: 0.22; 95% CI: 0.02-0.43; P = 0.03).",
      "funding_or_coi": null
     }
    ]
@@ -1709,12 +1941,13 @@
  ],
  "unsure": [
   "Scite check pending: the daily limit was reached on 2026-12-23, so every cited DOI was checked against OpenAlex instead. All matched and none was marked retracted.",
-  "Fatigue is graded D (No effect) but it's close to mixed: 12 of 34 trials found exercise felt at least partly easier.",
-  "Muscle Endurance is a B from a 2020 review with low certainty. Newer trials are mostly null, so an updated review could move it to C.",
+  "Fatigue is graded D (No effect) but it's close to mixed: 13 of 37 trials found exercise felt at least partly easier.",
+  "Muscle Endurance moved from B to C on 2026-12-23. The 2020 pooled gain (0.37) is clear, but nobody has pooled the 8 newer trials, and most found nothing. Two of the five null trials used a single set or short holds, where a benefit is less likely. Hatami 2025 also tested reps, but its abstract doesn't say what bicarbonate did to them, so it isn't counted.",
+  "Endurance B is a close call on size: cycling finish time is 0.22 and our cut-off for too small to matter is 0.2. In percent, gains run about 1% to 2% against a 1% cut-off. The cycling review was read as an abstract only.",
   "Sprint Performance: 2026 reviews disagree. Two soccer trials named in a review could not be found in PubMed and are not counted.",
   "One counted fatigue trial (Specht 2026) reported its effort ratings in a conference abstract, not the main paper's abstract.",
   "Michalica 2026 and Fontanella 2020 have no PubMed ID.",
-  "Blood Pressure could be argued as Caution because of the sodium load. It's Unclear because nobody has measured harm with regular use.",
+  "Blood Pressure could be argued as Caution because of the sodium load. It's Unclear because no trial has tested repeated sports doses, and the mineral water trials with smaller doses found no rise.",
   "Martin 2025 (citrate against bicarbonate) has a published correction (PMID 41130448) that we could not read in full.",
   "No human study was found on bicarbonate with stimulant medicines or lithium. The pseudoephedrine point comes from rats."
  ],
@@ -1727,22 +1960,27 @@
   {
    "tool": "PubMed",
    "query": "sodium bicarbonate repeated sprint; sprint; swimming sprint",
-   "results": "25 trials counted by hand"
+   "results": "26 trials counted by hand"
   },
   {
    "tool": "PubMed",
    "query": "sodium bicarbonate rating of perceived exertion, fatigue",
-   "results": "34 placebo-controlled trials counted by hand"
+   "results": "37 placebo-controlled trials counted by hand, 2 of them found outside PubMed"
   },
   {
    "tool": "PubMed",
    "query": "sodium bicarbonate resistance exercise, repetitions to failure, CrossFit, strength",
-   "results": "Grgic 2020 plus newer trials"
+   "results": "Grgic 2020 plus 8 newer trials: 1 benefit, 2 split, 5 none"
   },
   {
    "tool": "PubMed",
    "query": "sodium bicarbonate blood pressure healthy adults; chronic kidney disease blood pressure",
-   "results": "2 trials in healthy adults, 2 reviews in kidney patients"
+   "results": "2 trials in healthy adults at sports doses, 4 mineral water trials, 2 reviews in kidney patients"
+  },
+  {
+   "tool": "PubMed",
+   "query": "sodium bicarbonate time trial, rowing, swimming, running, placebo, 2020 onward",
+   "results": "21 timed trials of bicarbonate alone since 2020. Faster (11): 32388584, 34704539, 37535313, 39122982, 39068627, 41483411, 40840560, 34756350, 36705750, 34470913, 42926128. Split (1): 33831843. No difference (9): 31952047, 35436422, 33196605, 32735112, 38646853, 38482841, 39708790, 39339723, 38844672. A few used water or a control drink instead of a matched placebo."
   },
   {
    "tool": "PubMed",

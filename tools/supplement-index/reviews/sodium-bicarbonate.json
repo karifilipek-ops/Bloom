@@ -246,5 +246,135 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "You were right. The row now says 1 to 7 weeks of bicarbonate-rich mineral water didn't raise blood pressure in healthy adults, while sports doses taken often are untested. Label is 'Barely tested at sports doses', the 8-point figure is tied to salt, and the water trials are context only, so the count stays 2.",
+   "evidence_pmids": [
+    "2168457",
+    "12013486",
+    "20545244",
+    "38124675",
+    "3309653"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Full text confirms 0.40 falls to 0.19 (p = 0.06) without one test of 5 rowers. The row now leads with cycling time trials (0.22, 95% CI 0.02 to 0.43, 18 studies, no measurable disagreement between them), so the count changes from 25 to 18. Still B: that result is finish time, doesn't rest on the rower study, and sits just above our 0.2 cut-off.",
+   "evidence_pmids": [
+    "28536531",
+    "35633035",
+    "34687438",
+    "34794476"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The stop-and-go group now adds the 2026 review (g 0.57, 95% CI -0.04 to 1.18, 5 studies), which wasn't clear. Note: PMID 34151681 in this finding is the swimming review; the 16% result is 31466868.",
+   "evidence_pmids": [
+    "42781544",
+    "31466868"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Rowing is out of the myth, and Endurance has a 'Rowers' group showing both sides: the 2019 review's 2.6% power gain against single trials with no clear gain.",
+   "evidence_pmids": [
+    "31034295",
+    "23579002",
+    "24999004"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The citrate entry now says citrate was given at 0.3 g per kg, below its usual dose, so it wasn't a fair fight.",
+   "evidence_pmids": [
+    "40840560",
+    "33440332"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Still 'Skip it for now', but it now reports the trial where sprints were 2% faster with no change in blood bicarbonate, and no longer says both cycling tests used a placebo lotion.",
+   "evidence_pmids": [
+    "37227399",
+    "32575069"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Now says it's easier than ordinary capsules and that nobody knows if it beats coated ones.",
+   "evidence_pmids": [
+    "42499192",
+    "38356036"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Moesgaard 2024 added as 'none': 14 of 26 found a benefit, 11 none, 1 worse. Grade C unchanged.",
+   "evidence_pmids": [
+    "38646853"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now says 12 studies were added together.",
+   "evidence_pmids": [
+    "32096113"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Added Zabala 2011 and Christensen 2014 (none) and Robertson 1986 (split): 23 of 37 found no difference. The basis now says all but two trials came from PubMed. Grade D unchanged.",
+   "evidence_pmids": [
+    "21465247",
+    "24999004",
+    "3959854"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "'Jump' is gone; the row now says 'a single all-out burst'.",
+   "evidence_pmids": [
+    "33314967"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "fixed",
+   "what": "Kept Unclear, which the reviewer also prefers on a second look. No trial has tested repeated sports doses, and the smaller-dose water trials found no rise, so Caution isn't supported.",
+   "evidence_pmids": [
+    "23746564",
+    "41441411",
+    "38124675"
+   ]
+  },
+  {
+   "id": "Muscle Endurance",
+   "action": "fixed",
+   "what": "Changed from B to C (mixed, low consistency) after a new search, though the blind grade agreed with B. Of 8 trials newer than the 2020 review, 1 found a benefit, 2 were split and 5 found none, and no review has pooled them. One of the split trials, Fontanella 2020, has no PubMed ID.",
+   "evidence_pmids": [
+    "32096113",
+    "38482841",
+    "36752756",
+    "33312297",
+    "37151086",
+    "39771003",
+    "39306577",
+    "41441411"
+   ]
+  }
+ ]
 }
