@@ -1,0 +1,203 @@
+{
+ "slug": "elderberry",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "Don't count on elderberry. It might shorten a cold or flu, but the good results are small and maker-funded and the biggest published flu trial found nothing. Daily use isn't shown to prevent colds. Never use raw berries, stems or leaves, and ask a doctor first if I have an autoimmune disease.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Cold Duration",
+   "ours": "C",
+   "mine": "D",
+   "my_effect": "too_little_research (1 cold trial, only 29 colds, about 2 days shorter, very low certainty; flu trials are a different illness and split 3 for, 1 against)",
+   "my_studies": 1,
+   "why_if_different": "I graded colds alone (1 trial, 29 colds). claims.json defines this claim as 'length or severity of a cold or flu', which I hadn't seen when I graded. On that definition there are 5 published trials that disagree, so C, mixed, 5 is right. Colds alone would still be D, and the visitor isn't told that (F2)."
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research (12 of 158 vs 17 of 154 got a cold, not clear of chance)",
+   "my_studies": 1,
+   "why_if_different": "Same grade, same count."
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research (no clear change in either trial)",
+   "my_studies": 2,
+   "why_if_different": "Same grade, same count."
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none (3 of 4 found nothing; 1 small crossover found a lower rise after a meal)",
+   "my_studies": 4,
+   "why_if_different": "Same grade, same count."
+  },
+  {
+   "claim": "Inflammation",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research (CRP flat in Curtis 2009; Curtis 2024 is 12 blood samples and changes within groups)",
+   "my_studies": 2,
+   "why_if_different": "Same grade, same count."
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "unsettled signal: 1 autoimmune hepatitis case and 1 drug-interaction case, both confounded; 1 controlled trial of 52 women saw liver tests stay normal",
+   "my_studies": 1,
+   "why_if_different": "Same grade, same count."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Cold Duration (studies_basis, plain_english, groups); search_log",
+   "problem": "A finished placebo trial was missed. ACTRN12615000506594 (Australian registry, 2015) tested Sambucol liquid, 15 ml 4 times a day, started within 24 hours of symptoms, with a target of 200 adults: 120 colds and 80 flu episodes. It is marked completed, and a later registry entry cites a 'Confidential Report to Pharmacare' (RDC Global, 2015). No published result was found. With NCT00375115 (Sambucol for flu, 100 planned, Razei Bar collaborator, completed 2009, no results), that makes two maker-linked Sambucol trials of this exact claim with no public result. The page mentions neither. The second sits only in 'unsure', which visitors never see. So 'for ordinary colds there's just one trial' is misleading: a planned test four times larger, of starting once sick, was finished and not published. I saw the Australian entries through search results only, because anzctr.org.au is blocked here.",
+   "fix": "Keep grade C and the count of 5 published trials. Add to studies_basis and counter_evidence: 'Two more placebo trials of the Sambucol brand, one in colds and flu (200 people planned) and one in flu (100 planned), are listed as finished but we found no published results. Trials that go unpublished are often the ones that didn't work.' Change 'just one trial' to 'just one published trial'. Search the Australian registry (ANZCTR) and WHO's registry search and log it.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Cold Duration (label, one_liner, plain_english)",
+   "problem": "The row's name reads as colds, but four of the five counted trials are flu or flu-like illness. The sentence saying colds rest on one trial comes last in plain_english, and that colds alone would earn a D appears only in 'unsure', which isn't shown. The one cold trial also had people taking capsules for 10 days before they got sick. The page says so, but only in the last study group.",
+   "fix": "Open plain_english with 'Four of the five trials were in flu, not colds.' Add 'On colds alone this would be too little research: one published trial, 29 colds, and people started before they got sick.'",
+   "evidence_pmids": [
+    "27023596"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Myths, COVID-19",
+   "problem": "The page says the 204-person COVID-19 trial 'has posted its results' and stops there, without saying what they were. Summaries from the hospital trust and the UK research authority, seen in search results, say there was no statistical difference in wellness scores or symptoms. The file's 'unsure' shows the author knew this. It is the largest placebo trial of elderberry in sick people, with the same syrup, and it came out flat. The trust also describes it as a collaboration with the maker.",
+   "fix": "Say: 'A trial of 204 people with COVID-19, run with the syrup's maker, found no clear difference from placebo. The results are on the trial registry, not in a journal.' Confirm against the posted results first.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Myths, cytokine storm; Inflammation group 3",
+   "problem": "'A 2021 review went looking for real cases and found none' sounds like a safety check that came back clean. The review says it 'did not locate any studies, of any design, in which these clinical outcomes were measured'. Nobody had measured it, which is different. Its search ended in June 2020.",
+   "fix": "Say: 'A 2021 review found no study that had even measured this in people, so there's no sign of it and no proof against it. Blood tests in small trials of healthy people showed no surge.'",
+   "evidence_pmids": [
+    "33827515",
+    "19793846"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Dose and safety, side_effects and talk_to_clinician_first; Forms, Homemade; Myths, raw",
+   "problem": "The one danger that has put people in hospital is hard to find. Dose and safety gives raw elderberry one vague line ('can upset your stomach badly'), and the details are split between a form note and a myth. The cyanide account is accurate but second-hand. Search extracts of the CDC report itself (I couldn't open it) say 25 people were there, 11 got sick, 8 were flown to hospital, one stayed overnight, and all recovered. Blood cyanide was normal in all eight. The page also doesn't say that stems, leaves and green berries really do contain compounds that can release cyanide, so 'ruled out' could be read as 'no cyanide risk'.",
+   "fix": "Make it the first line of side_effects: 'Never eat raw berries, stems or leaves. In 1983 juice pressed with leaves and stems put 8 Californians in hospital. All recovered. Their blood cyanide was normal, so the cause isn't settled, but stems, leaves and green berries do contain compounds that can release it.' Add a short warning to the one_liner if there's room.",
+   "evidence_pmids": [
+    "6422238",
+    "33806603"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Forms, Gummies",
+   "problem": "'Many are candy with a little extract' is stated as fact about elderberry gummies, but its source is a survey of 103 children's gummies of all kinds. The page admits 'of all kinds', but nothing cited measured elderberry gummies.",
+   "fix": "Say: 'We found no survey of elderberry gummies. In a Polish check of 103 kids' gummies of all kinds, more than half listed sugar, so read the label.' Drop 'Many are candy with a little extract'.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Dose and safety, talk_to_clinician_first",
+   "problem": "'11 of 19 patients who used elderberry had their disease start or flare afterward' appears here without the caveat given in the Inflammation row. It is one clinic's records, with no comparison to patients who didn't take it, so 11 of 19 is not a risk rate. In the other direction, the page doesn't say that the clinic's doctors advise these patients to avoid such supplements.",
+   "fix": "Add: 'That can't prove elderberry caused it, but the doctors there advise these patients to avoid it.'",
+   "evidence_pmids": [
+    "39233452"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "Respiratory Infections, studies_basis",
+   "problem": "The 420-person daily-use trial (NCT05435144) is mentioned without saying elderberry makers are collaborators (Iprona and Artemis International on the registry). The page is careful about this everywhere else.",
+   "fix": "Add 'backed by elderberry makers'.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Cold Duration plain_english, grade_reason",
+   "problem": "'The largest flu trial, which no maker paid for' is right for published trials, but in the main text it reads as fully independent. The maker supplied the syrup and placebo and could review the paper, and the registry lists it as a collaborator. That is said only in a study group and a source note.",
+   "fix": "Say 'the largest published flu trial, which no maker paid for (one did supply the syrup)'.",
+   "evidence_pmids": [
+    "32929634"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Liver Injury, plain_english",
+   "problem": "'Liver trouble with elderberry looks rare' is a guess at a rate nobody has measured. Two published reports show it is rarely reported.",
+   "fix": "Say 'has rarely been reported'.",
+   "evidence_pmids": [
+    "35602846",
+    "38596626"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Cold Duration",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Search results give a B for upper respiratory tract infection symptoms, a close but not identical outcome. They see shorter, milder colds, and no reduction in flu in the 2020 syrup trial.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Respiratory Infections",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Not significantly better than placebo at preventing colds.",
+   "agree": "yes"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Mixed: a small uncontrolled study saw lower LDL, while placebo trials didn't. Larger trials needed.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No difference in glucose or insulin response in the one small juice trial they list.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Inflammation",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Only a general description as anti-inflammatory. No result shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Lists a possible interaction with pazopanib from one case report. They also advise doctor supervision for autoimmune conditions.",
+   "agree": "partly"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
+}
