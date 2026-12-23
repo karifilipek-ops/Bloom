@@ -430,7 +430,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Number field:** [Default] white, 1px Field Edge, 10px radius, VT323 22px (24px and 48px tall on phones), unit pinned inside in Haze.
   - Focus: 2px Starlight Edge.
   - Error: 2px Flare Red border, Flare Field fill, red label.
-- **Slider:** [Default] a 10px Orbit Track rail and a 24px lavender handle with a lip. The live answer sits beside the label at 1.4em over a fixed-width underline, so nothing shifts while dragging.
+- **Slider:** [Default] a 10px Orbit Track rail and a 24px lavender handle with a lip. The live answer sits beside the label at 1.4em over a fixed-width underline, so nothing shifts while dragging. The handle stays inside the rail at both ends, never hanging past it.
 - **Form error:** [Default] directly under the main button. Flare Wash, 2px Flare Red border, round "!" badge, VT323 20px.
 
 ### Results and information

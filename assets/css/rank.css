@@ -70,7 +70,8 @@ body.rank .rk-bottom {
 body.rank .rk-bottom::backdrop { background: rgba(29, 27, 46, .36); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 body.rank .rk-bottom-in { display: flex; flex-direction: column; box-sizing: border-box; max-height: calc(var(--rk-tall, 100vh) - 14px); padding: 0 18px max(22px, env(safe-area-inset-bottom)); }
 @media (min-width: 560px) and (min-height: 700px) {      /* a wide screen has no bottom edge to come up from: the same sheet, standing clear of it */
-  body.rank .rk-bottom { margin-bottom: max(24px, calc((100vh - 760px) / 2)); border-radius: 26px; }
+  body.rank .rk-bottom { --rk-under: max(24px, calc((100vh - 760px) / 2)); margin-bottom: var(--rk-under); border-radius: 26px; }
+  body.rank .rk-bottom-in { max-height: calc(var(--rk-tall, 100vh) - 8px - var(--rk-under)); }      /* or its close button goes off the top */
 }
 @media (prefers-reduced-motion: no-preference) {
   body.rank .rk-bottom[open]:not(.rk-still) { animation: rk-up .34s cubic-bezier(.22, 1, .36, 1) backwards; }
@@ -144,6 +145,7 @@ html body.clean.rank main #rk-entry .is-unset :is(.val, #bf-out) { color: #75757
 html body.clean.rank main .field-invalid input[type="range"] { border: 0; background: transparent; }
 html body.clean.rank main .field-invalid:has(input[type="range"]) label .val { border-color: var(--err); }
 html body.clean.rank main .field-invalid > .unit-row .label { color: var(--err); }
+html body.clean.rank main .bf-guide.rk-folding summary::before { content: "+"; }      /* on its way shut */
 body.rank .rk-time { display: flex; gap: 10px; }
 body.rank .rk-time > .unit-wrap { flex: 1 1 0; min-width: 0; }
 html body.clean.rank main .rk-time input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 44px 0 14px; border: 1px solid #c9cad2; border-radius: 12px; background: #fff; box-shadow: none; color: var(--text); font-family: var(--f-type); font-size: 24px; }
@@ -237,9 +239,9 @@ body.rank .rk-u:not(:empty) { margin-left: .42em; }
 body.rank .rk-slider { position: relative; height: 48px; margin: -9px 0 0; }
 body.rank .rk-slider::before {
   content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 8px; box-sizing: border-box; border: 1px solid var(--tile-edge); border-radius: 5px;
-  background: linear-gradient(90deg, var(--accent) calc(var(--p, .5) * 100%), var(--tabs) 0);
+  background: linear-gradient(90deg, var(--accent) calc(11px + var(--p, .5) * (100% - 22px)), var(--tabs) 0);      /* up to the middle of the handle, which stays inside the track at both ends */
 }
-html body.clean.rank main #rk-range { -webkit-appearance: none; appearance: none; position: absolute; left: -12px; top: 0; width: calc(100% + 24px); height: 48px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; outline: 0; }
+html body.clean.rank main #rk-range { -webkit-appearance: none; appearance: none; position: absolute; left: 0; top: 0; width: 100%; height: 48px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; outline: 0; }
 html body.clean.rank main #rk-range::-webkit-slider-runnable-track { height: 48px; border: 0; background: none; box-shadow: none; }
 html body.clean.rank main #rk-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin: 12px 0 0; border: 1px solid var(--accent-edge); border-radius: 6px; background: var(--accent); box-shadow: 0 3px 0 var(--accent-lip); }
 html body.clean.rank main #rk-range::-moz-range-track, html body.clean.rank main #rk-range::-moz-range-progress { height: 48px; border: 0; background: none; }
