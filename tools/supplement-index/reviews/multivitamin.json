@@ -1,171 +1,528 @@
 {
  "slug": "multivitamin",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Worth it if I could become pregnant, had weight loss surgery or eat poorly. Otherwise a cheap habit that does very little: no longer life, no heart protection, and a memory gain I'd never notice.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "All-Cause Mortality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": ">=2 large broad multis (PHS II, COSMOS); 21-article pool in Macpherson mixes in partial formulas",
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Heart Disease",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "2 large (PHS II, COSMOS); SU.VI.MAX is an antioxidant mix",
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Cancer Risk",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, low consistency: OR 0.93; about 12 fewer per 1,000 over 11 years in PHS II, 1 to 2 fewer per 1,000 over 3.6 years in COSMOS (no clear effect), nothing in women",
    "my_studies": "2 broad multis + SU.VI.MAX; USPSTF pools 4",
-   "why_if_different": ""
+   "why_if_different": "Same grade. I count 2 trials of a full multivitamin, not 4 (see F7)."
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial: 0.07 SD in the COSMOS pool (under the 0.2 line); PHS II null for 12 years in 5,947 men",
    "my_studies": "about 5 to 10",
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Memory",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial: 0.06 SD in the COSMOS pool, zero in PHS II; the older Grima pool gives 0.32 for immediate recall but -0.14 for delayed, so a C under the straddle rule is arguable",
    "my_studies": "about 6 to 10",
-   "why_if_different": ""
+   "why_if_different": "Same. A C was arguable under the rule for good pools on both sides of the line (0.32 for immediate recall against 0.06), but the biggest and best pool is under it."
   },
   {
    "claim": "Dementia",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research: 14 dementia cases, underpowered",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Mood",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed/small, low consistency: depression SMD 0.20 not significant, mild psychiatric symptoms 0.30; later trials mostly null",
    "my_studies": "about 5 to 8, several with herbs",
-   "why_if_different": ""
+   "why_if_different": "Same grade; I also counted fewer trials (see F8)."
   },
   {
    "claim": "Stress",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, low consistency: SMD 0.35 in Long 2013, but Camfield 2013, White 2015 and Docherty 2025 null on the PSS; mostly high-dose B formulas",
    "my_studies": "about 7 to 9",
-   "why_if_different": ""
+   "why_if_different": "Same grade; our count is not a true floor (see F8)."
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, low consistency: SMD 0.27 in Long 2013; Pipingas 2013 null",
    "my_studies": "about 5 to 7",
-   "why_if_different": ""
+   "why_if_different": "Same grade. I had small with low agreement, ours is mixed. Both give a C."
   },
   {
    "claim": "Quality of Life",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none: most between-group results null, positive ones mostly contain ginseng or herbs; COSMOS KCCQ +0.33 of 100 trivial",
    "my_studies": "about 6 to 10",
-   "why_if_different": ""
+   "why_if_different": "Same grade. I had no effect; ours is too small to matter, from the COSMOS gain of 0.33 out of 100. Both give a D."
   },
   {
    "claim": "Respiratory Infections",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "about 4 to 5",
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Cataracts",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small: HR 0.91; about 12 fewer per 1,000 over 11 years (164 vs 152); fewer than 4 trials; CTNS doubled one cataract type",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "Same grade, but the numbers and the surgery sentence need fixing (F1, F2, F4)."
   },
   {
    "claim": "Eye Disease",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none for vision-affecting AMD, but any AMD rose HR 1.22 (34 vs 41 per 1,000 over 11 years); must be flagged",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "Same grade, but the clear rise in any macular degeneration must be shown (F3)."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial: -1.3 mmHg; COSMOS no change",
    "my_studies": "about 5 to 9; pool of 8 includes mineral-only trials",
-   "why_if_different": ""
+   "why_if_different": "Same grade; I count about 5 to 9 trials, not 13 (F6)."
   },
   {
    "claim": "Fractures",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none: HR 1.09 (1.00 to 1.19), if anything the wrong way",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "about 4",
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Birth Defects",
-   "ours": null,
+   "ours": "B",
    "mine": "A",
    "my_effect": "large: folic acid cuts neural tube defects about 69% (RR 0.31, high-certainty). Formula gives B at 5 trials; I would override to A because further placebo trials would be unethical and USPSTF rates it high certainty",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "I used an override to an A: high-certainty Cochrane evidence, a strong US recommendation, and no more placebo trials can ethically be run. The formula gives a B with 5 trials. On reflection the B follows the rules and the row explains it, so I would not insist."
   },
   {
    "claim": "Iron Overload",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "Caution: haemochromatosis and child poisoning",
    "my_studies": 0,
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "Caution: long-term high-dose vitamin A (25,000 IU a day and up), above a normal multivitamin",
    "my_studies": 0,
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Bleeding",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Unclear",
    "my_effect": "Conflicting: COSMOS GI bleeding up 17% but bruising down 6%; PHS II nosebleeds up 11%, blood in urine down 11%",
    "my_studies": 2,
-   "why_if_different": ""
+   "why_if_different": "Same."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Cataracts, first paragraph",
+   "problem": "\"It didn't mean fewer cataract operations in the trial that checked\" is wrong. Two trials checked. The small one (1,020 people) found no difference, but the big men's trial found clearly fewer operations: 636 against 701, hazard ratio 0.89 (0.80 to 0.99). We only read that paper's abstract; the free full text has the numbers.",
+   "fix": "\"It's a small edge. Cataract operations fell slightly in the big men's trial but not in a smaller one.\" Update counter_evidence and mark the source full_text.",
+   "evidence_pmids": [
+    "24268861",
+    "18387406"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Cataracts, real life",
+   "problem": "119 against 129 per 1,000 divides by all 14,641 men, including those who already had cataracts. The trial's cataract analysis used 5,736 and 5,761 men who had none at the start: 872 and 945 cases, so 152 against 164 per 1,000. The gap (about 12 per 1,000) stays the same. The people count is too high for the same reason.",
+   "fix": "Use about 152 against 164 of every 1,000 men over 11 years, and lower participants to match (11,497 for this trial).",
+   "evidence_pmids": [
+    "24268861"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Eye Disease",
+   "problem": "The page says \"no effect\" and \"if anything, slightly more\", but the rise in any macular degeneration was statistically clear: 294 against 244 cases, hazard ratio 1.22 (1.03 to 1.44). Cochrane rates it moderate certainty (1.21, 1.02 to 1.43). It sits only in the folded \"Numbers and studies\" part, so the main text plays down a possible harm. Also, 14,641 should be 14,233: men who already had it were left out.",
+   "fix": "Say it plainly: \"In the one big trial, slightly more men on the multivitamin got it: 41 of every 1,000 against 34. It wasn't clear for cases that hurt vision, and it needs a repeat.\" Keep the D for prevention, but consider whether it needs a safety row or Caution wording.",
+   "evidence_pmids": [
+    "24268861",
+    "28756617"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Cataracts, reason and groups",
+   "problem": "The page warns that cataracts at the back of the lens \"became more common\" in one trial of 1,020 people. It doesn't say the much bigger men's trial found no such rise (247 against 248 cases). \"Fell by about a third\" for the center of the lens also leaves that trial out: there it was 13%.",
+   "fix": "Reason: \"In a smaller trial, cataracts at the back of the lens became more common, but the biggest trial didn't see that.\" Give the center-of-lens drop as 13% to about a third.",
+   "evidence_pmids": [
+    "24268861",
+    "18387406"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Memory",
+   "problem": "\"Other trials found no gain at all\" is too strong. The older review of small trials found a clear gain for repeating a list right away (0.32, 0.09 to 0.56), which is above our own 0.2 line. It appears only in the folded details, which contradict the main text. The rule for good pools on both sides of the line means a reader should be told why this one didn't win.",
+   "fix": "\"An older review of small trials found more for repeating a list straight back, but nothing after a delay. The two biggest trials don't back that up.\"",
+   "evidence_pmids": [
+    "22330823",
+    "38244989"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Blood Pressure, count",
+   "problem": "13 is the review's whole total plus COSMOS, which the counting rule forbids. Only 8 of the 12 measured blood pressure; the other 4 counted new cases of high blood pressure. The 12 also include two mineral-only trials, vitamin-only trials, and the SU.VI.MAX antioxidant mix twice.",
+   "fix": "Hand count the trials of a full multivitamin (my count is about 5 to 9 with COSMOS), list them in counted_trials and show a \"+\". The D doesn't change.",
+   "evidence_pmids": [
+    "30081527",
+    "41264477"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Cancer Risk, count and size",
+   "problem": "SU.VI.MAX was five antioxidant nutrients, not a multivitamin, so 4 is too many (the folded note admits it). The two full multivitamin trials have 36,083 of the 48,859 people. The main text also gives the size for the trial that worked but not for the one that didn't. That women saw no drop (1.00, 0.88 to 1.14) is only in the folded details.",
+   "fix": "Count 2 full multivitamin trials and mention the pool in the text. Add: \"In COSMOS it was about 48 against 50 of every 1,000 over 3.6 years, too close to call, and women saw no drop.\" Still a C.",
+   "evidence_pmids": [
+    "35727272",
+    "35294969",
+    "23162860",
+    "37561385"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Stress and Mood, counts",
+   "problem": "\"11+\" and \"12+\" are shown as floors, but our own notes say not all 8 older trials may have measured stress and some may have used mixes. A floor can only hold trials we confirmed. Ford 2019 is counted although we couldn't check its pills for herbs.",
+   "fix": "List confirmed trials in counted_trials. For Stress that is Carroll, Kennedy, White and Docherty, plus Ford once its label is checked. Show those with a \"+\". Both stay a C.",
+   "evidence_pmids": [
+    "23362497",
+    "31612139",
+    "20454891",
+    "10907676",
+    "26529011",
+    "39363110"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Quality of Life, count",
+   "problem": "The 11 includes products that aren't multivitamins: ginseng blends (Caso-Marasco, Perazzo), a herbal formula (Harris) and the SU.VI.MAX antioxidant mix. That last one is also one of \"the two biggest trials\" in the reason, though Mood and Stress leave herb blends out. MAVIS was null and is a cleaner example.",
+   "fix": "Leave out the herb, ginseng and antioxidant-mix trials, as on Mood and Stress, and count by hand.",
+   "evidence_pmids": [
+    "43106830",
+    "43050015",
+    "16081445"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Memory and Cognition",
+   "problem": "The main text doesn't say that Pfizer (now Haleon) supplied the Centrum Silver, that Mars supplied the cocoa pills, or that the people tested were mostly white, college-educated and in their 70s in the first study. Who supplied the pills is only in small source notes inside a fold, and who was studied isn't there at all. It matters for the most advertised claim on the page.",
+   "fix": "One sentence on Cognition: \"The maker of Centrum supplied the pills, and most people tested were white and college-educated.\"",
+   "evidence_pmids": [
+    "36102337",
+    "38244989"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Myths, missing headline",
+   "problem": "The 2026 \"multivitamins slow biological aging\" story is not on the page. In 958 COSMOS participants, 2 of 5 DNA clocks ran slower, by about 0.1 to 0.2 years per year. The authors say what it means for health isn't known.",
+   "fix": "Extend the \"2 years younger\" myth: \"A 2026 study found two of five DNA aging tests moved a little. Nobody knows if that means better health.\"",
+   "evidence_pmids": [
+    "41803341"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "Birth Defects",
+   "problem": "The page's best result is 17th of 20 rows. It says \"a daily tablet with folic acid\" but not that plain folic acid does the job (the folded details hint at it), so a reader may think a full multivitamin is needed. It also doesn't say that anyone with a past affected pregnancy needs a doctor's advice on a higher dose, although 4 of the 5 trials were in those women.",
+   "fix": "Move it to the top. Add: \"It's the folic acid that does this, so a plain folic acid pill works too. If a past pregnancy was affected, ask your doctor, since you may need a much higher dose.\"",
+   "evidence_pmids": [
+    "26662928",
+    "1677062",
+    "37526713"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "medium",
+   "where": "Forms",
+   "problem": "Nothing on men's and women's formulas, \"whole food\" vitamins or price. These are the choices on the shelf.",
+   "fix": "Add one entry: the main difference in men's and women's formulas is usually iron; we found no trial showing \"whole food\" versions work better; the big trials used an ordinary tablet, so there's no proven reason to pay more. Search before stating \"no trial\".",
+   "evidence_pmids": [
+    "35294969"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "medium",
+   "where": "Iron Overload",
+   "problem": "It doesn't say who can skip iron. Men and women past menopause usually don't need it added, and the row only says a blood test can tell you.",
+   "fix": "Add: \"Most men, and women past menopause, don't need added iron.\" Cite a source for it.",
+   "evidence_pmids": [
+    "35662478"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "medium",
+   "where": "Dose and safety, vitamin A",
+   "problem": "The limit is given only in IU, but US labels now list vitamin A in micrograms (mcg RAE). A shopper can't use 10,000 IU. This is the page's main pregnancy warning.",
+   "fix": "Give both: \"10,000 IU (3,000 mcg)\", here and in the Liver Injury row.",
+   "evidence_pmids": [
+    "7477116"
+   ]
+  },
+  {
+   "id": "F16",
+   "severity": "medium",
+   "where": "Older adults",
+   "problem": "Older adults are who most trials tested and a likely visitor, but the page never says whether being older is a reason to take one.",
+   "fix": "Add to Dose or Myths: \"Being over 60 isn't a reason on its own. Eating little or being low on something is.\"",
+   "evidence_pmids": [
+    "35294969",
+    "31502930"
+   ]
+  },
+  {
+   "id": "F17",
+   "severity": "low",
+   "where": "Fatigue",
+   "problem": "The older review's clear pooled drop in tiredness (0.27, 0.15 to 0.40) is missing from the text, so \"mixed\" looks like 2 wins against 4 misses.",
+   "fix": "Add: \"An older review of 8 trials did find people a little less tired.\"",
+   "evidence_pmids": [
+    "23362497"
+   ]
+  },
+  {
+   "id": "F18",
+   "severity": "low",
+   "where": "Myths, label accuracy",
+   "problem": "The children's manganese line stops at \"more than listed\". The same study found 9 of 26 products could push a child over the safe limit with a normal diet.",
+   "fix": "Add that number.",
+   "evidence_pmids": [
+    "41849337"
+   ]
+  },
+  {
+   "id": "F19",
+   "severity": "low",
+   "where": "Row order and count",
+   "problem": "20 rows is long for a page whose answer is mostly \"no\". Dementia repeats the Memory and Cognition message, and Quality of Life and Liver Injury are the least missed.",
+   "fix": "Fold Dementia into Cognition and cut Quality of Life. Move the vitamin A liver warning into the vitamin A safety text if a row must go.",
+   "evidence_pmids": [
+    "37035889",
+    "2019375"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "All-Cause Mortality",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Multivitamins don't seem to help most people live longer; one cohort analysis linked use to slightly higher death rates.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Heart Disease",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No effect on heart disease in the 3.6-year trial.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cancer Risk",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No effect in the 3.6-year trial; may help people with poor nutrition. We call it small and shaky.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "One 3-year trial improved thinking; one 2-year trial did not improve attention or planning. Sizes not visible.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Memory",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Improved memory for events in older adults, but not other skills. Size not visible.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Mood",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Small gains in a 2013 review, with cautions on industry funding and high-dose B vitamins; none for depression.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Stress",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Small benefit in the 2013 review, mostly high-dose B vitamins.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Small benefit in the 2013 review; that pool isn't in our text (F17).",
+   "agree": "partly"
+  },
+  {
+   "claim": "Cataracts",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "High-dose antioxidant mixes may lower the risk; wants better trials.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Eye Disease",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Benefit is for slowing late disease, mainly from AREDS, a high-dose formula. Same distinction as ours. Their view of the rise in new cases wasn't visible.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Fewer new cases of high blood pressure only in people with weaker diets.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Birth Defects",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Multivitamins appear to lower the risk, credited mainly to the folic acid; women with a past affected pregnancy may need 4 to 5 mg.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Dementia",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on multivitamins for this claim in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Quality of Life",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on multivitamins for this claim in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Respiratory Infections",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on multivitamins for this claim in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Fractures",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on multivitamins for this claim in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on multivitamins for this claim in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Iron Overload",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing on multivitamins for this claim in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing on multivitamins for this claim in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Bleeding",
+   "our_grade": "Unclear",
+   "their_grade": "not visible",
+   "their_view": "Nothing on multivitamins for this claim in the search results.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 6,
+  "ready": "after fixes"
+ }
 }

@@ -1,83 +1,334 @@
 {
   "slug": "vitamin-k2",
   "reviewed": "2026-12-23",
-  "visitor_conclusion": null,
-  "right_conclusion": null,
+  "visitor_conclusion": "Most people can skip K2. It may slow calcium on artery scans, but nobody has shown it prevents heart attacks or broken bones, you don't need it because you take vitamin D, and you must not add it to warfarin on your own.",
+  "right_conclusion": true,
   "blind_grades": [
     {
       "claim": "Bone Density",
-      "ours": null,
+      "ours": "C, mixed, 14+ studies",
       "mine": "C",
       "my_effect": "small, low consistency (spine about +1%, right on the trivial line; K2 alone unclear; hip and neck no clear effect)",
       "my_studies": 20,
-      "why_if_different": null
+      "why_if_different": "Same letter. We say 'mixed' and count 14+; I put 'small' and about 20. Mixed is fair given the split trials, but the 14 leaves out real trials on both sides (F1)."
     },
     {
       "claim": "Fractures",
-      "ours": null,
+      "ours": "D, none, 4+ studies",
       "mine": "D",
       "my_effect": "none",
       "my_studies": 8,
-      "why_if_different": null
+      "why_if_different": "Same letter and effect. I counted 8 by including the MK-7 bone trials, Jiang 2014 (against another bone drug) and Iwamoto 2001 from the 2022 pool. Leaving those out for stated reasons and showing 4+ is sound. I would not change it."
     },
     {
       "claim": "Artery Stiffness",
-      "ours": null,
+      "ours": "C, mixed, 14+ studies",
       "mine": "C",
       "my_effect": "mixed, low consistency",
       "my_studies": 8,
-      "why_if_different": null
+      "why_if_different": "Same letter and effect. I counted 8 for stiffness alone, about 14 with calcium scans; the page uses the second, which fits the vocabulary entry."
     },
     {
       "claim": "Heart Disease",
-      "ours": null,
+      "ours": "D, too_little_research, 3 studies",
       "mine": "D",
       "my_effect": "none / too_little_research (few events, never powered)",
       "my_studies": 4,
-      "why_if_different": null
+      "why_if_different": "Same letter. I counted AVADEC as a fourth, but it tested K2 plus vitamin D, so leaving it out follows the rule."
     },
     {
       "claim": "Bleeding",
-      "ours": null,
+      "ours": "Caution, too_little_research, 3 studies",
       "mine": "Caution",
       "my_effect": "blunts warfarin at supplement doses; the danger is clots. 0 controlled trials of the drug clash; about 3 controlled trials checked clotting or bleeding",
       "my_studies": 0,
-      "why_if_different": null
+      "why_if_different": "Same word. I put 0 because no controlled trial tested K2 with warfarin. Under the new safety rule, trials that checked clotting count, so 3 is closer, but at least two more qualify (F6)."
     },
     {
       "claim": "Blood Glucose",
-      "ours": null,
+      "ours": "C, small, 4 studies",
       "mine": "C",
       "my_effect": "small, low consistency",
       "my_studies": 4,
-      "why_if_different": null
+      "why_if_different": "Same letter, effect and count. After saving I found that a fifth report (Zhou 2025) changes the tally (F3)."
     },
     {
       "claim": "Muscle Cramps",
-      "ours": null,
+      "ours": "C, moderate, 2 studies",
       "mine": "C",
       "my_effect": "moderate, serious concerns (one retracted and replaced trial plus one in dialysis)",
       "my_studies": 2,
-      "why_if_different": null
+      "why_if_different": "No difference."
     },
     {
       "claim": "Endurance",
-      "ours": null,
+      "ours": "D, too_little_research, 1 studies",
       "mine": "D",
       "my_effect": "too_little_research",
       "my_studies": 1,
-      "why_if_different": null
+      "why_if_different": "No difference."
     },
     {
       "claim": "Recovery",
-      "ours": null,
+      "ours": "D, too_little_research, 1 studies",
       "mine": "D",
       "my_effect": "too_little_research (one trial, no effect)",
       "my_studies": 1,
-      "why_if_different": null
+      "why_if_different": "No difference."
     }
   ],
-  "findings": [],
-  "examine": [],
-  "overall": null
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "where": "Bone Density: studies, counted_trials, grade_reason",
+      "problem": "The count of 14 (4 benefit, 3 split, 7 none) is incomplete on both sides. It misses Binkley 2009: 381 women, double-blind, MK-4 at 45 mg against placebo and vitamin K1, with everyone on calcium and vitamin D, and no effect at the spine or hip. That is a key trial for both the 45 mg dose and the 'take K2 with D' question. It also leaves out Hirao 2008 'because we couldn't see a clear K2 result', but its abstract says adding K2 to alendronate gave a greater gain at the femoral neck than alendronate alone. And it counts transplant, dialysis and diabetes patients while silently leaving out positive MK-4 trials in cirrhosis (Shiomi 2002), leuprolide users (Somekawa 1999) and steroid users (Yonemura 2004).",
+      "fix": "Add Binkley 2009 (none) and Hirao 2008 (benefit). Then either count the patient-group trials too or say in studies_basis that they are left out and apply the same rule to transplant and dialysis trials. Redo the tally and the grade_reason sentence. The grade stays C. Name Binkley in the MK-4 group and in the 'with vitamin D and calcium' group, where Je 2011 (a small positive trial) should be mentioned too.",
+      "evidence_pmids": [
+        "19113922",
+        "18470667",
+        "12003435",
+        "10443663",
+        "14712427",
+        "21860562"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "where": "Safety: talk_to_clinician_first (pregnancy and breastfeeding)",
+      "problem": "'We found no human trials of K2 pills showing how mothers or babies do' is wrong. Motohara 1990 gave randomly chosen women 20 mg of K1 or K2 by mouth 7 to 10 days before birth and found fewer newborns with a marker of low vitamin K. Nishiguchi 2002 gave breastfeeding mothers 15 mg of K2 a day and tested their babies at one month.",
+      "fix": "Say something like: 'Only a few small, older Japanese studies gave mothers K2, at prescription doses, and they checked babies' clotting tests, not long-term safety. Ask your doctor first.' Keep the cautious advice.",
+      "evidence_pmids": [
+        "2388129",
+        "12536346"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "high",
+      "where": "Blood Glucose: count, grade_reason, real_life",
+      "problem": "Zhou 2025 is missing. It gave 102 people with type 2 diabetes yogurt with or without 90 mcg of MK-7 for 6 months. Fasting glucose did not clearly differ (p = 0.056), while HbA1c did. It has the same registration number (ChiCTR1800019663), city, dose and length as Zhang 2023, the 60-person report we count as a benefit and quote (126 against 144 mg/dL). So it is probably a fuller report of the same trial. Either way, '3 of 4 found lower blood sugar' and 'in two trials about 20 mg/dL lower' read stronger than the evidence.",
+      "fix": "Read Zhou 2025. If it is the same trial, count it once as split and cite both reports. If not, make it 5 trials: 3 benefit, 1 split, 1 none. Add to the text that the larger report found no clear drop in fasting sugar. The grade stays C.",
+      "evidence_pmids": [
+        "40464168",
+        "37147641"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "where": "Muscle Cramps: plain_english and grade_reason",
+      "problem": "The page does say the night cramps paper was retracted and replaced, and it does warn the reader. It never says why, so a visitor can't judge it. Search summaries of a DynaMed commentary describe unclear reporting of who dropped out, mismatches between the paper and its protocol, and a public review by Professor Alison Avenell saying the ranges were too narrow to be possible. I could not open the notice itself; PubMed's record has no abstract. Our own sum (2.1 to 3.2) matches mine.",
+      "fix": "Add one sentence: 'Outside reviewers found the numbers didn't add up, and the authors published a corrected version.' Say we haven't been able to read the notice. Consider moving this ahead of the good news.",
+      "evidence_pmids": [
+        "40314950",
+        "39466236"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "where": "Myth 1: 'If you take vitamin D, you have to take K2 with it'",
+      "problem": "The answer covers bones only. The fear behind this pitch is that vitamin D without K2 puts calcium in your arteries, and the page never answers that.",
+      "fix": "Add a line: 'Big vitamin D trials, where people didn't take K2 with it, found no extra heart attacks or strokes.' The vitamin D page already holds that pool (RR 0.95, 95% CI 0.88 to 1.04). A small kidney disease trial also found vitamin D didn't change artery calcium compared with placebo.",
+      "evidence_pmids": [
+        "41183312",
+        "30686750"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "where": "Bleeding: study count",
+      "problem": "The count is 3, shown as exact. At least two more controlled trials checked for clotting trouble: Haroon 2023, already on this page, which reports clot-prone dialysis access problems in 39 people on K2 and 38 without it (89 per group), and van Summeren 2009, where clotting tests stayed the same in 55 children after 8 weeks of 45 mcg of MK-7.",
+      "fix": "Count 5 and mark it as a minimum, or explain why these don't count. The word Caution doesn't change.",
+      "evidence_pmids": [
+        "37705910",
+        "19450370"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "medium",
+      "where": "Bleeding: row name",
+      "problem": "The row is called Bleeding, but the danger described is the opposite: a weaker blood thinner and a clot. Someone on warfarin scanning the row names could read it as 'K2 causes bleeding' or skip it.",
+      "fix": "Use the proposed name 'Warfarin Interaction', or something similar. If the name must stay, make the label carry it, for example 'Weakens warfarin: clot risk'.",
+      "evidence_pmids": [
+        "23530987"
+      ]
+    },
+    {
+      "id": "F8",
+      "severity": "medium",
+      "where": "Maker funding (Artery Stiffness, Bone Density, Muscle Cramps, Blood Glucose)",
+      "problem": "The funding notes sit in the source records, but only one reaches the visible text (healthy women's artery trial). The visitor isn't told that the big Danish heart-scan trial was funded by a K2 maker, that the positive 3-year bone trial used a K2 seller's branded capsules, or that the cramps capsules came from Sungen, which also supplied the yogurt in the 2025 diabetes report. The one-year artery trial counted as split has authors who work for Gnosis, a K2 maker. Funding for the 2026 JAMA Cardiology trial is not known and the page doesn't say so.",
+      "fix": "Add one short sentence to the Artery Stiffness text, for example 'Several of the positive trials were paid for or supplied by K2 makers', and one to the bone and cramps rows. Check the JAMA Cardiology and Rønn disclosures.",
+      "evidence_pmids": [
+        "42661461",
+        "23525894",
+        "39466236",
+        "40464168",
+        "40077685"
+      ]
+    },
+    {
+      "id": "F9",
+      "severity": "medium",
+      "where": "Fractures: effect_number (Su 2019 pool)",
+      "problem": "The page says every retracted trial is out, then quotes a pooled spine fracture figure (RR 0.87, 5 trials) from a 2019 review. That was written before the Yamaguchi study was retracted in 2025, and that study is a natural fit for the review: 45 mg MK-4, spine fractures. I couldn't see the list of five trials. The page flags this doubt for Mott 2019 but not for Su 2019. The Ma 2022 pool is clean of retracted trials (I read its list), though it includes one Iwamoto trial.",
+      "fix": "Check Su's five trials. If the Yamaguchi study is among them, or if it can't be checked, drop the number or say the pool may include a retracted trial.",
+      "evidence_pmids": [
+        "30734066",
+        "15465502",
+        "36033779"
+      ]
+    },
+    {
+      "id": "F10",
+      "severity": "medium",
+      "where": "Bone Density: real_life ('about 1% more bone in the spine')",
+      "problem": "The 1% mixes two products. Of the 10 trials in that pool, 7 used 45 mg of MK-4 and only 3 used MK-7 at capsule doses, and two of those three found nothing. K2 taken by itself showed no clear gain. A shopper will read the 1% as what a capsule does. It also sits right on our cut-off of 1.",
+      "fix": "Add: 'Most of those trials used a prescription dose hundreds of times bigger than a capsule. At capsule doses, two of three good trials found nothing.'",
+      "evidence_pmids": [
+        "36033779"
+      ]
+    },
+    {
+      "id": "F11",
+      "severity": "medium",
+      "where": "Missing rows (Muscle Strength or Mass, Falls) and a testosterone myth",
+      "problem": "There is no Muscle Strength or Muscle Mass row, though trials exist. Grip strength: up in Zhou 2025, unchanged in Fulton 2016. Muscle mass: up in people with diabetes (Zhou 2025) and PCOS (Tarkesh 2020), unchanged in Karamzad 2022. 'K2 raises testosterone' is also a common pitch, and my search found only rat and cell studies. A year-long trial in 95 older people who fall (200 or 400 mcg, Witham 2019) found similar fall rates and no better balance or physical function, and it isn't on the page.",
+      "fix": "Add a Muscle Strength or Muscle Mass row and a Falls row (one trial, too little research), saying these are sick or older people, not lifters. Add a testosterone myth: shown in rats, and we found no human trial.",
+      "evidence_pmids": [
+        "40464168",
+        "26892582",
+        "33133563",
+        "35365594",
+        "21914161",
+        "41897792",
+        "31211416"
+      ]
+    },
+    {
+      "id": "F12",
+      "severity": "medium",
+      "where": "Same claim, same standard: Bone Density against calcium",
+      "problem": "K2 gets C with a pooled spine gain of 1.02%, while calcium gets D (trivial) with +0.7% to +1.8% and 1.0% to 1.2% at the spine from more trials. K2's C is defensible because its trials clash. Under today's rule for pools on both sides of the cut-off, calcium may be the row that needs a second look.",
+      "fix": "Recheck the calcium row against the new rule. No change needed here.",
+      "evidence_pmids": [
+        "36033779"
+      ]
+    },
+    {
+      "id": "F13",
+      "severity": "low",
+      "where": "Bone Density: grade_reason and the K plus D pool",
+      "problem": "'It shrinks when weaker trials are removed' comes from Mott 2019, which pools K1 and K2, but it reads as if it describes the K2 pool in the same sentence. The 'older pool of 8 small trials' also includes K1 and the text doesn't say so.",
+      "fix": "Say 'in a review of K1 and K2 together'.",
+      "evidence_pmids": [
+        "31076817",
+        "32219282"
+      ]
+    },
+    {
+      "id": "F14",
+      "severity": "low",
+      "where": "Safety: side_effects and upper_limit",
+      "problem": "Side effects at 45 mg are given as about 30% more common (Su 2019), but Ma 2022, our main bone source, pooled five trials and found no difference (RR 1.03, 0.87 to 1.21). The upper limit text says trials went up to 720 mcg, while the Heart Disease row mentions 2,000 mcg three times a week.",
+      "fix": "Say reviews disagree on side effects. Say 'up to 720 mcg a day in healthy or older people'.",
+      "evidence_pmids": [
+        "36033779",
+        "30734066"
+      ]
+    },
+    {
+      "id": "F15",
+      "severity": "low",
+      "where": "Artery Stiffness: Kurnatowska 2015",
+      "problem": "Counted as no effect, which is right for calcium, but the trial did find less thickening of the neck artery wall with K2 (0.06 against 0.14 mm). The page doesn't mention it.",
+      "fix": "Add it to counter_evidence.",
+      "evidence_pmids": [
+        "26176325"
+      ]
+    }
+  ],
+  "examine": [
+    {
+      "claim": "Bone Density",
+      "our_grade": "C",
+      "their_grade": "B",
+      "their_view": "Vitamin K overall: small improvement. A study summary they carry found no apparent effect.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Fractures",
+      "our_grade": "D",
+      "their_grade": "D",
+      "their_view": "No effect, with mixed findings across trials.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Artery Stiffness",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "Stiffness: a consistent drop, best evidence for MK-7. Calcium scans: mixed, and one trial drives the pooled result.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Heart Disease",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Trials don't support a heart benefit; too few events to tell.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Bleeding",
+      "our_grade": "Caution",
+      "their_grade": "not visible",
+      "their_view": "Warfarin interaction described as probable and severe; 10 mcg of MK-7 can be enough.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Blood Glucose",
+      "our_grade": "C",
+      "their_grade": "D",
+      "their_view": "No effect on the main page, though two of their study summaries report better HbA1c.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Muscle Cramps",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "One 8-week trial, fewer night cramps, self-reported. No mention of the retraction seen in the search results.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Endurance",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Nothing seen in search results.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Recovery",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "No effect on strength, soreness or function after lifting.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Myth: vitamin D needs K2",
+      "our_grade": "myth",
+      "their_grade": "not visible",
+      "their_view": "Not consistently better together, and no evidence that normal vitamin D doses add artery calcium. Supports F5.",
+      "agree": "yes"
+    }
+  ],
+  "overall": {
+    "accuracy": 7,
+    "clarity": 9,
+    "organization": 8,
+    "ready": "after fixes"
+  }
 }

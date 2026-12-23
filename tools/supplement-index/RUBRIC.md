@@ -65,7 +65,11 @@ Record five inputs; `validate.py` works out the letter from them.
    | Pain (0 to 100) | 10, house rule | 5 |
    | Testosterone (ng/dL, men) | 100, house rule | 50 |
    | Metabolic Rate (extra calories a day) | 150, house rule | 50 |
+   | Things that happen or don't (deaths, cancer, heart attacks, cataracts, broken bones, small babies) | 20% fewer, house rule | 5% fewer |
    | Anything reported only as a standardized effect | house rule, 0.5 | 0.2 |
+
+   For things that happen or don't, use the relative change, only when its range is clear of no effect (otherwise it's `none`). Always give the visitor the
+   real numbers too: how many per 1,000 people, over how many years.
 
    **Endurance has two kinds of test.** Lasting longer at a set pace (time to exhaustion) and finishing faster (time trials, races). Finishing faster is what a
    buyer cares about. If only time to exhaustion improves, the row is `mixed` with `low` consistency, on every supplement. Give both numbers.
