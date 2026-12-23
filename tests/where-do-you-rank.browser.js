@@ -536,6 +536,17 @@ const CASES = {
     for (const how of ["reduce", "no-preference"]) { const v = await open({ context: { viewport: { width: 390, height: 600 }, reducedMotion: how } }), w = v.page; await v.start("ffmi"); await w.click("#sex [data-value=m]"); await w.fill("#value", "180"); await w.waitForTimeout(500); await w.click("#rk-submit"); await w.waitForTimeout(700);
       eq(await w.evaluate(() => { const a = document.querySelector("#rk-entry .rk-bottom-body").getBoundingClientRect(); return [".rk-hstep", "label[for=bf]", "#bf"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= a.top - 1 && r.bottom <= a.bottom + 1; }).join(); }), "true,true,true", "both are in view over the note on a short screen, " + how); await v.done("asked, short screen " + how); }
   },
+  async "answering a note leaves the form where it is"() {      // the form once dropped 84px, and the second tap on "+" chose Female (Dec 2026)
+    for (const [width, height, how] of [[390, 844, "no-preference"], [320, 568, "reduce"], [1280, 900, "reduce"]]) {
+      const at = width + "x" + height, t = await open({ context: { viewport: { width, height }, reducedMotion: how } }), p = t.page, wait = () => p.waitForTimeout(how === "reduce" ? 60 : 420);
+      const where = () => p.evaluate(() => [...document.querySelectorAll("#rk-entry button, #rk-entry input")].filter((e) => e.offsetParent && e.getBoundingClientRect().width).map((e) => Math.round(e.getBoundingClientRect().top)).join());
+      const same = async (name, act) => { await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await p.waitForTimeout(how === "reduce" ? 60 : 420); ok(await t.error(), at + " " + name + ": asks"); const was = await where(); await act(); await wait(); eq(await t.error(), "", at + " " + name + ": answered"); eq(await where(), was, at + " " + name + ": nothing moves"); };
+      await t.start("height"); await wait(); await same("height", async () => { const b = await p.locator(".rk-hb[data-dir='1']").boundingBox(); for (let i = 0; i < 4; i++) { await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(80); } });
+      eq(await p.getAttribute("#sex [data-value=m]", "aria-pressed") + " " + await t.text("#height"), "true 6'1\"", at + ": four taps on + are four inches, still a man");
+      await t.back(); await t.start("pull_ups"); await wait(); ok(await p.evaluate(() => !document.querySelector(".rk-held")), at + ": the next form starts without the room"); await same("pull-ups", () => p.click('#rk-entry .field:not([hidden]) button[aria-label^="Inc"]:visible'));
+      await t.back(); await t.start("run_5k"); await wait(); await same("5K", () => p.fill("#t-m", "25")); await p.click("#rk-submit"); await t.results(); await t.done("steady form " + at);
+    }
+  },
   async "body fat pictures open into view, and the sheet stays on screen"() {
     for (const [width, height, all, how] of [[320, 568, 3, "reduce"], [390, 664, 6, "reduce"], [390, 844, 9, "reduce"], [390, 844, 9, "no-preference"], [1280, 900, 9, "no-preference"], [1280, 720, 3, "reduce"]]) {
       const at = width + "x" + height + " " + how, t = await open({ context: { viewport: { width, height }, reducedMotion: how } }), p = t.page, wait = () => p.waitForTimeout(how === "reduce" ? 80 : 800);
