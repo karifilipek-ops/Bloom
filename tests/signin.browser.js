@@ -153,7 +153,7 @@ const cardText = (p) => p.evaluate(() => { const c = document.querySelector(".bm
     for (const [name, url, open, scope] of surfaces) {
       const m = await visit(b, { width }); const p = m.page;
       await settle(p, BASE + url); await open(p); await p.waitForSelector(scope + " .bm-legal a"); await sleep(500);
-      const want = await p.evaluate(() => "By continuing you confirm you\u2019re " + window.BMLegal.MIN_AGE + " or older and agree to the Terms and Privacy Policy.");
+      const want = "By continuing you agree to the Terms and Privacy Policy.";   // the age moved to the health-data sheet (2026-12-23)
       const got = await p.evaluate((s) => document.querySelector(s + " .bm-legal").textContent.replace(/\s+/g, " ").trim(), scope);
       ok(got === want, `${width} ${name}: the legal line is the A2 sentence with BMLegal.MIN_AGE ("${got}")`);
       const hrefs = await p.evaluate((s) => [...document.querySelectorAll(s + " .bm-legal a")].map((a) => a.getAttribute("href")).join(" "), scope);

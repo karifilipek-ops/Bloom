@@ -876,8 +876,9 @@
   function legalHTML() {
     var L = window.BMLegal;
     if (!L) return "";
-    return '<p class="bm-legal">By continuing you confirm you&rsquo;re ' + esc(L.MIN_AGE) + ' or older and agree to <span class="bm-legal-links">the <a href="' + esc(L.TERMS_URL) +   // L: BMLegal.MIN_AGE
-      '">Terms</a> and <a href="' + esc(L.PRIVACY_URL) + '">Privacy Policy</a>.</span></p>';
+    // the age is confirmed on the health-data sheet (consent.js), where storing anything about the body starts (Tony, 2026-12-23)
+    return '<p class="bm-legal">By continuing you agree to the <a href="' + esc(L.TERMS_URL) +
+      '">Terms</a> and <a href="' + esc(L.PRIVACY_URL) + '">Privacy Policy</a>.</p>';
   }
   function emailCode(email) {
     return client().then(function (c) { return c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }); })

@@ -134,6 +134,8 @@
     function healthSheet(L) {
       return new Promise(function (resolve) {
         var body = '<p class="mb-body" id="bm-hc-text">' + esc(HC_TEXT) + "</p>" +
+          // the account age rule, confirmed here rather than at sign-in (Tony, 2026-12-23): agreeing is the confirmation
+          '<p class="mb-body bm-hc-age" id="bm-hc-age">By tapping I agree, you confirm you&rsquo;re ' + esc(window.BMLegal.MIN_AGE) + " or older.</p>" +   // BMLegal.MIN_AGE
           '<p class="mb-err" data-hc="err" role="alert" hidden></p>' +
           '<button type="button" class="mb-btn" data-hc="agree">I agree</button>' +
           '<button type="button" class="mb-btn mb-ghost" data-hc="later">Not now</button>' +
@@ -147,7 +149,7 @@
             if (opener && opener.focus && document.contains(opener) && (!a || a === document.body)) opener.focus({ preventScroll: true });
           }, 0);
         } }), d = sh.el;
-        d.setAttribute("aria-describedby", "bm-hc-text");
+        d.setAttribute("aria-describedby", "bm-hc-text bm-hc-age");
         d.setAttribute("data-health-sheet", "");
         var err = d.querySelector('[data-hc="err"]'), yes = d.querySelector('[data-hc="agree"]');
         d.addEventListener("click", function (e) {
