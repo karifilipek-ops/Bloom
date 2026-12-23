@@ -172,7 +172,7 @@
       <details>
         <summary>How much muscle can you gain naturally?</summary>
         <div class="body">
-          <p class="tldr"><span class="tldr-k">Short answer</span>Common estimates put it at roughly 40–50 lbs of muscle over a lifetime of training for men, and about half that for women.</p>
+          <p class="tldr"><span class="tldr-k">Short answer</span>Common estimates put it at roughly 40–50 lb of muscle over a lifetime of training for men, and about half that for women.</p>
           <p>How much depends a lot on your frame. Bigger bone structure can carry more muscle, which is why my calculator uses your height, wrist and ankle size to estimate your personal ceiling.</p>
           <p>Most of it comes in the first few years of proper training. After about 4–5 years, gains get small.</p>
         </div>
@@ -180,16 +180,16 @@
       <details>
         <summary>How much muscle can you gain in a year?</summary>
         <div class="body">
-          <p class="tldr"><span class="tldr-k">Short answer</span>A beginner man can gain about 20–25 lbs of muscle in year one with proper training. Women about half that.</p>
-          <p>Using Lyle McDonald's estimates for men: about 20–25 lbs in year 1, 10–12 lbs in year 2, 5–6 lbs in year 3, then 2–3 lbs a year after that. Women gain at roughly half those rates.</p>
+          <p class="tldr"><span class="tldr-k">Short answer</span>A beginner man can gain about 20–25 lb of muscle in year one with proper training. Women about half that.</p>
+          <p>Using Lyle McDonald's estimates for men: about 20–25 lb in year 1, 10–12 lb in year 2, 5–6 lb in year 3, then 2–3 lb a year after that. Women gain at roughly half those rates.</p>
           <p>“Proper training” is doing a lot of work here: progressive lifting, enough protein, enough calories and enough sleep. Years of spinning your wheels don't count.</p>
         </div>
       </details>
       <details>
         <summary>How much muscle can a woman gain?</summary>
         <div class="body">
-          <p class="tldr"><span class="tldr-k">Short answer</span>In her first year of proper training, a woman can gain about 10–12 lbs of muscle, roughly 1 lb a month.</p>
-          <p>After that it slows: about 5–6 lbs in year 2 and less after that. Women build muscle at roughly half the rate of men, mostly because of lower testosterone.</p>
+          <p class="tldr"><span class="tldr-k">Short answer</span>In her first year of proper training, a woman can gain about 10–12 lb of muscle, roughly 1 lb a month.</p>
+          <p>After that it slows: about 5–6 lb in year 2 and less after that. Women build muscle at roughly half the rate of men, mostly because of lower testosterone.</p>
           <p>Pick female in my calculator to see your own potential and year-by-year timeline.</p>
         </div>
       </details>
@@ -249,6 +249,7 @@
         var wrong = missing || (!metric && B.num("height-in") >= 12 ? "height-in" : hIn < 48 || hIn > 90 ? (metric ? "height-cm" : "height-ft")
           : lb < 66 || lb > 661.5 ? "weight" : wIn < 4.5 || wIn > 11 ? "wrist" : aIn < 6 || aIn > 15 ? "ankle" : "");
         var thin = !wrong && lb * (1 - bodyFat.value() / 100) / B.LB_PER_KG / Math.pow(hIn * 0.0254, 2) < 11;      // less lean weight than a body can live on: a typo or a slip of the slider
+        var least = s === "f" ? 8 : 3, low = s === "f" && bodyFat.value() < least;
         var EMPTY = { "height-in": "Please add the inches to your height (0 if there are none).", "height-ft": "Please enter your height.", "height-cm": "Please enter your height.", weight: "Please enter your weight.", wrist: "Please measure and enter your wrist.", ankle: "Please measure and enter your ankle." };
         var LIMITS = {
           "height-ft": "height: it should be between 4 and 7.5 feet.", "height-cm": "height: it should be between 122 and 228 cm.", "height-in": "height: inches go from 0 to 11.",
@@ -256,8 +257,9 @@
           wrist: "wrist: it should be between " + (metric ? "11.5 and 27.5 cm." : "4.5 and 11 inches."), ankle: "ankle: it should be between " + (metric ? "15.5 and 38 cm." : "6 and 15 inches.") };
         if (!B.error(form, missing ? EMPTY[missing] : wrong ? "Please check your " + LIMITS[wrong] :
             thin ? "Please check your weight and body fat: together they leave too little lean weight." :
-            !(tbf >= 3 && tbf <= 40) ? "Enter a target body fat between 3% and 40%." : !years() ? "Please pick how long you've been training." : "",
-            wrong || (thin ? "weight" : !(tbf >= 3 && tbf <= 40) ? "tbf" : "years"))) return;
+            low ? "Please check your body fat: under 8% isn't realistic for women." :
+            !(tbf >= least && tbf <= 40) ? "Please enter a target body fat between " + least + "% and 40%." : !years() ? "Please pick how long you've been training." : "",
+            wrong || (thin ? "weight" : low ? "bf" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
 
         var maxLbm = Math.pow(hIn, 1.5) * (Math.sqrt(wIn) / 22.667 + Math.sqrt(aIn) / 17.0104) * (1 + tbf / 224) * (s === "f" ? WOMEN : 1);
         var realLbm = maxLbm * 0.95;
@@ -273,7 +275,7 @@
         var f1 = function (x) { return B.fmt(x, 1); };
 
         var yrs = parseInt(years(), 10), scale = s === "f" ? 0.5 : 1;
-        document.getElementById("r-pct").textContent = Math.min(100, Math.round(pct));
+        document.getElementById("r-pct").textContent = pct > 100.5 ? "100+" : nowLbm < maxLbm ? Math.min(99, Math.round(pct)) : 100;
         document.getElementById("r-left").textContent = left > 0.5
           ? "You could still build about " + f1(W(left)) + wu + " of muscle (" + f1(W(maxLbm - nowLbm)) + wu + " to your absolute max)."
           : left > -0.5 ? "You're right at your realistic limit. " + f1(W(maxLbm - nowLbm)) + wu + " more would be the absolute max."
@@ -311,16 +313,19 @@
         // Counted in tenths of the unit on screen, so the rows, the total and what's left always add up
         var ten = function (lbs) { return Math.round(W(lbs) * 10); };
         var remaining = left > 0.5 ? ten(left) : 0, total = 0, bars = "", biggest = ten(RATE[0] * scale);
+        var gains = [];
         for (var y = 0; y < 5 && remaining > 0; y++) {      // nothing left to plan: no "+0.0" year, just the note
-          var g = ten(RATE[Math.min(3, yrs + y)] * scale);
-          if (remaining - g < ten(1)) g = remaining;        // the last pound don't get a year of their own
-          remaining -= g; total += g;
-          bars += '<div class="tl-row"><span class="tl-y">' + (y ? "Year " + (y + 1) : "Next year") + '</span><span class="tl-bar"><i style="width:' + Math.min(100, g / biggest * 100) + '%"></i></span><span class="tl-v">+' + f1(g / 10) + wu + "</span></div>";
+          var g = Math.min(remaining, ten(RATE[Math.min(3, yrs + y)] * scale)), crumbs = remaining - g < ten(1) ? remaining - g : 0;
+          gains.push(g); gains[0] += crumbs;                // the last pound goes with the first year: no year of its own, and none bigger than the one before
+          remaining -= g + crumbs; total += g + crumbs;
         }
+        gains.forEach(function (g, i) {
+          bars += '<div class="tl-row"><span class="tl-y">' + (i ? "Year " + (i + 1) : "Next year") + '</span><span class="tl-bar"><i style="width:' + Math.min(100, g / biggest * 100) + '%"></i></span><span class="tl-v">+' + f1(g / 10) + wu + "</span></div>";
+        });
         if (!remaining && left > 0.5) bars += '<div class="tl-done">Realistic potential reached</div>';
         document.getElementById("r-timeline").innerHTML = bars;
         document.getElementById("r-timeline-note").textContent = left > 0.5
-          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that.")
+          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that" + (remaining > ten(RATE[3] * scale) ? ", at about " + f1(ten(RATE[3] * scale) / 10) + wu + " a year." : "."))
           : nowLbm > maxLbm * 1.05 ? "There's nothing to plan until those numbers are right." : "Gains from here come slowly: think fine-tuning, not big jumps.";
 
         B.show(document.getElementById("results"));
