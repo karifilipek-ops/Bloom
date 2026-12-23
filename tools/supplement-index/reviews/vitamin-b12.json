@@ -286,9 +286,9 @@
   },
   {
    "claim": "Nerve Pain",
-   "our_grade": "C",
+   "our_grade": "D",
    "their_grade": "not visible",
-   "their_view": "More positive than us: summaries say B12 reduced pain and symptoms of diabetic nerve damage. Ours stays C because the pooled reviews conflict and pain was scored in one placebo trial.",
+   "their_view": "More positive than us: summaries say B12 reduced pain and symptoms of diabetic nerve damage. Ours is D because only one placebo trial of B12 alone measured pain itself, and the pooled reviews conflict.",
    "agree": "partly"
   },
   {
@@ -346,5 +346,135 @@
   "clarity": 8,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Pernicious anemia, celiac and Crohn's disease are named, with doctor-led and often lifelong treatment. The myth and the Shots form now show both sides: the BMJ 2023 review (lifelong shots by default) and the reviews that find 1,000 mcg a day by pill enough for most. Celiac is worded as untreated and Crohn's as mostly after bowel surgery, because that is what the studies show.",
+   "evidence_pmids": [
+    "37984968",
+    "27602354",
+    "12086562",
+    "40961307",
+    "38797248",
+    "25680481",
+    "11280545",
+    "24739632",
+    "38276922"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Now six studies (about 37,500 people): two saw more cancer, four saw no clear difference. VITATOPS, SU.FOL.OM3 and the 49,621-person folic acid pool were added, and 'In real life' opens with the pool. Two more searches found no other separate results; HOPE-2 and HOST are visible only inside the pool. Stays Unclear.",
+   "evidence_pmids": [
+    "22474057",
+    "22331983",
+    "23352552",
+    "19920236",
+    "30341095",
+    "20571015",
+    "18984888"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The page says nerve damage from a shortage can become permanent in the folic acid myth, the numbness line, the Nerve Pain group, Fatigue, B12 Levels and interactions.",
+   "evidence_pmids": [
+    "37984968",
+    "38673453"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Fatigue says 'can fix' and lists who is more likely to be low. The mild-shortage trial has its own group and is in the grade reason, and lingering tiredness is mentioned. The clinician paragraph was reworked: the kidney warning moved to the upper limit and the tested-sport line to side effects.",
+   "evidence_pmids": [
+    "12542554",
+    "37984968",
+    "40961307"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Graded with the new homocysteine line: 4.15, with the whole range (3.45 to 4.86) above 3, so it stays moderate and B. The number is reworded as suggested and the 12 is gone.",
+   "evidence_pmids": [
+    "37495210",
+    "11339443",
+    "20216560"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Only Didangelos 2021 measured pain, so the row is one trial, too little research, D. Yaqub 1992 stays as a symptoms-only group. The row says the main trial used pills and that shots are for nerve symptoms from a true shortage.",
+   "evidence_pmids": [
+    "33513879",
+    "1324807"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Added an IV drips form: about as good as shots or nasal spray for anemia from low B12, and no trial found for energy in people with normal levels. Three aimed searches and a 2023 review of vitamin drips back that up.",
+   "evidence_pmids": [
+    "42393020",
+    "37640530"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added a group on the 15-trial Cochrane review: no change in heart attacks or deaths, slightly fewer strokes, and B12 alone can't take credit. The main text no longer says strokes were unchanged.",
+   "evidence_pmids": [
+    "28816346",
+    "20571015"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The group and the counter-evidence now say the two trials disagree on 10 mcg.",
+   "evidence_pmids": [
+    "12028259",
+    "23236022"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Now reads: if you have kidney disease, ask your doctor about another form.",
+   "evidence_pmids": [
+    "37984968"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Now says the trial didn't report a placebo, in both places. Only the abstract was read.",
+   "evidence_pmids": [
+    "37334792"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Added that heart attacks, strokes, artery procedures and deaths combined were about twice as common.",
+   "evidence_pmids": [
+    "20424250"
+   ]
+  },
+  {
+   "id": "Nerve Pain",
+   "action": "fixed",
+   "what": "C to D. One trial measured pain itself, so it follows the same single-trial rule as berberine and IBS.",
+   "evidence_pmids": [
+    "33513879",
+    "1324807"
+   ]
+  }
+ ]
 }

@@ -1,0 +1,370 @@
+{
+ "slug": "calcium",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "Eat your calcium first; pills add about 1% bone density without clearly preventing breaks, and may carry a small heart risk, so take them only to fill a gap, on a doctor's advice, or as a try for PMS.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Fractures",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 11,
+   "why_if_different": "Same grade, effect and count.",
+   "my_inputs": "Calcium alone: Masse 2026, 11 trials, RR 0.91 (0.81-1.01), about 1 fewer per 100. With vitamin D: 15 trials, RR 0.91 (0.84-0.99), slips to 0.96 (0.91-1.01) without one care-home trial. some_concerns, moderate. Contrary: Bolland 2015 (0.89, 20 trials, none in the 4 best trials) and a 2026 umbrella review with Haleon authors (PMID 42875377) that reads it as a benefit."
+  },
+  {
+   "claim": "Falls",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 2,
+   "why_if_different": "Same grade and count. Ours is too_little_research, mine none. With 2 trials ours follows the rule better.",
+   "my_inputs": "Calcium alone: 2 trials, 2,966 people, RR 0.91 (0.78-1.06); fall counts IRR 1.02. With vitamin D: 10 trials, 0.92 (0.84-1.00). Two trials, so too_little_research is equally defensible; same D."
+  },
+  {
+   "claim": "Bone Density",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 38,
+   "why_if_different": "Ours is trivial, mine small with low consistency. The cut-off (trivial below 1%) was added after the page was drafted. Tai's spine, hip, hip-neck and forearm gains are 1.0 to 1.8%, at or over the line; only whole body (0.7 to 0.8%) is under. See F1.",
+   "my_inputs": "Tai 2015: spine 1.0-1.2%, femoral neck 1.0-1.5%, total hip 1.2-1.4%, forearm 1.0-1.8%, whole body 0.7-0.8%. Straddles the 1% line; Cochrane 2023 finds nothing before menopause. Low consistency by the straddle rule, so C. 38 of the 51 trials tested calcium alone."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 40,
+   "why_if_different": "Same grade and effect. Ours counts 18 (newest Cochrane review), mine 40 (older pool). Ours follows the rule.",
+   "my_inputs": "Cochrane 2022: -1.37 mmHg, 18 trials, normal blood pressure. van Mierlo 2006: -1.86, 40 trials. Both clear, both under 2. High blood pressure: Cochrane 2006 -2.5 (13 weak trials, authors suspect bias), Amer 2025 -1.28 and not clear. Low calcium intake -2.63."
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 17,
+   "why_if_different": "Same.",
+   "my_inputs": "Cochrane 2024: -0.15 kg (-0.55 to 0.24), 17 trials, low certainty."
+  },
+  {
+   "claim": "Preeclampsia",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": "Same.",
+   "my_inputs": "Cochrane 2025: RR 0.83 (0.67-1.04), 6 trials; big trials only 0.92 (0.79-1.05), high certainty. Older pools say it halves the risk (RR 0.49-0.61) but lean on small trials that failed Cochrane's trust checks. Mixed/C is arguable."
+  },
+  {
+   "claim": "Preterm Birth",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 11,
+   "why_if_different": "Same.",
+   "my_inputs": "Two current Cochrane reviews part ways: 2024 RR 0.80 (0.65-0.99), 11 trials; 2025 RR 0.83 (0.65-1.05), 6 trials, and 0.97 in big trials."
+  },
+  {
+   "claim": "Heart Disease",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "possible small rise in heart attacks, unsettled",
+   "my_studies": 13,
+   "why_if_different": "Same grade. Ours counts 11 trials of calcium alone, mine 13 from Myung, which mixes in vitamin D trials. Ours is the better count.",
+   "my_inputs": "Myung 2021: 13 trials, RR 1.15; leans on the WHI re-analysis (CHD no longer clear without it). Contrary: Lewis 2015 (MI 1.08, 0.92-1.26), Huo 2023 (calcium alone MI 1.15, 0.88-1.51), Sim 2023 (12 trials, none). WHI 22-year follow-up: CVD deaths HR 1.06 (1.01-1.12)."
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": "Same.",
+   "my_inputs": "Bristow 2013: 10 trials of calcium alone, RR 0.95 (0.76-1.18). Lappe 2017 with D, p=.06. Bonovas adenomas RR 0.89 in 4 trials, Baron 2015 null; late rise in serrated polyps (PMID 29496722)."
+  },
+  {
+   "claim": "PMS Symptoms",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": "Same grade, effect and count. The result listed for Shobeiri should change (F4).",
+   "my_inputs": "5 trials of calcium alone. Best: 48% vs 30% drop (1998). Yonkers d 0.10-0.44. Robinson 2025: 1 of 31 trials low risk of bias, so serious_concerns. Shobeiri's printed baseline P values can't be right."
+  },
+  {
+   "claim": "Kidney Stones",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "more stones with vitamin D added; calcium alone not shown",
+   "my_studies": 6,
+   "why_if_different": "Same grade. Ours counts only the 3 trials of calcium alone, mine added 3 with vitamin D. Ours follows the supplement-itself rule.",
+   "my_inputs": "USPSTF: with vitamin D 3 trials, 0.33% more; alone 3 trials, 0.00%. WHI HR 1.17."
+  },
+  {
+   "claim": "High Calcium",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "very high intakes, mostly antacid tablets",
+   "my_studies": 2,
+   "why_if_different": "Same grade. I counted 2 calcium plus vitamin D trials; ours is 0 for calcium alone, which is right.",
+   "my_inputs": "Case reports of milk-alkali syndrome. Lappe 2017 6 vs 2; Gallagher 2014 gave calcium to every group, so it can't isolate calcium."
+  },
+  {
+   "claim": "Heavy Metals",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "lead in some products",
+   "my_studies": 0,
+   "why_if_different": "Same.",
+   "my_inputs": "Product tests only, mostly 1996-2003; levels have fallen, outliers remain."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Bone Density",
+   "problem": "Graded trivial / D, but our cut-off is trivial below 1% and most pooled gains sit at or over it. Tai 2015, better than control at 1 year, 2 years, over 2.5 years: spine 1.2, 1.1, 1.0; hip neck 1.2, 1.0, 1.5; total hip 1.4, 1.3, 1.2; forearm 1.0, 1.5, 1.8; whole body 0.7, 0.8, 0.8. By the rubric that is small, with low consistency because sites straddle the line and the Cochrane review before menopause found little or nothing. K2 has a 1.02% spine gain and sits at C, so calcium at D looks like a different standard.",
+   "fix": "Set effect small, consistency low, grade C. Keep the message that it hasn't clearly prevented breaks. Say in grade_reason that the gain only just clears our 1% line and whole-body bone doesn't. Remove the 'no cut-off' note from unsure.",
+   "evidence_pmids": [
+    "26420598",
+    "36705288"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Preeclampsia, Diets low in calcium",
+   "problem": "The page says how much calcium women already ate didn't change the result. The review's abstract says that, but its plain-language summary says it has no information comparing women with enough calcium and those without. The page also leaves out a 2022 review of 30 trials that found calcium halved cases, but not where usual intake was adequate. This is the reader WHO's advice is for.",
+   "fix": "Reword: the 2025 review didn't see a difference by diet, but says it lacks good information on it; a 2022 review saw the benefit only where diets were low. Add to plain_english: 'If you're pregnant and don't get much calcium, ask your midwife or doctor before deciding.' Cite the 2025 paper on the WHO advice instead of a 2022 one.",
+   "evidence_pmids": [
+    "41330480",
+    "35596262",
+    "41183008"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Heart Disease",
+   "problem": "The page doesn't say how much the worry rests on one trial. In Myung 2021 the Women's Health Initiative re-analysis supplies most of the events; without it the heart disease result is no longer clear and the overall one is borderline. That re-analysis used only the 46% of women not already taking their own calcium.",
+   "fix": "Add a group line: 'One big US trial does much of the work. Leave out its re-analysis and the extra risk is no longer clear.' Keep Caution and the current plain text.",
+   "evidence_pmids": [
+    "33530332",
+    "21505219"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "PMS Symptoms",
+   "problem": "Shobeiri 2017 counts as a benefit, but its printed numbers contradict its own statistics. Starting scores of 10.59 (SD 2.74) and 8.41 (1.70), 32 women each, are printed as P = 0.741; I get about 0.0001. Cycle 1 scores of 7.66 and 7.44 are printed as P = 0.012; I get about 0.74. 'Four of five trials found it beat placebo' leans on it.",
+   "fix": "Mark Shobeiri as split and write 'three of five trials clearly beat placebo; a fourth has numbers that don't add up'. Grade stays C. Move the warning out of counter_evidence and into grade_reason.",
+   "evidence_pmids": [
+    "28217679"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "PMS Symptoms, plain_english and one_liner",
+   "problem": "'One of the better reasons to try calcium' is strong for a C row with serious concerns. The two best-known trials are from 1989 and 1998, and the 2013 pilot found little.",
+   "fix": "Say 'worth a try, but the proof is old and thin'.",
+   "evidence_pmids": [
+    "9731851",
+    "2656936",
+    "23963058"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Interactions, antibiotics",
+   "problem": "Tetracyclines are missing by name; the draft says no source was found. There is one: milk and antacids can cut tetracycline absorption by 50 to 90% or more, and a 3-hour gap prevents it. The size varies by drug. Doxycycline is a common acne drug, so many readers need this.",
+   "fix": "Add: 'Tetracycline-type antibiotics (tetracycline, doxycycline, minocycline): calcium can block them, some much more than others. Leave at least 3 hours and ask your pharmacist.' Remove the note from unsure.",
+   "evidence_pmids": [
+    "946598",
+    "31367739"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Interactions, zinc",
+   "problem": "Zinc isn't mentioned, though many visitors take both. One study found 600 mg of calcium with a meal halved zinc absorption; two others in older women found no change.",
+   "fix": "Add one line: 'Zinc: studies disagree, but one found a calcium pill with a meal halved zinc absorption, so take them at different times.'",
+   "evidence_pmids": [
+    "9174476",
+    "3014855",
+    "2329392"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Forms, acid blockers",
+   "problem": "Citrate is called the better pick on acid blockers, but the evidence cited is people whose stomachs make no acid. Two studies in women after menopause found acid blockers (omeprazole, esomeprazole, dexlansoprazole) didn't lower calcium absorption. The first used normal meals.",
+   "fix": "Say: 'On acid blockers, citrate is the safe bet without food. With a meal, carbonate should be fine.' Then settle the choice: with meals the cheap one is fine.",
+   "evidence_pmids": [
+    "20578215",
+    "30445008",
+    "4000241",
+    "10367025"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Missing topic: muscle cramps",
+   "problem": "People search calcium for cramps and the page is silent. A 2-year trial of 323 healthy men found calcium didn't change cramps. For leg cramps in pregnancy, Cochrane found only tiny trials and no clear answer.",
+   "fix": "Add a myth: 'Calcium stops muscle cramps' with these two sources.",
+   "evidence_pmids": [
+    "19001206",
+    "33275278"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Fractures",
+   "problem": "The page doesn't say who was studied. In the BMJ review 87% of people lived at home, and only 9 of 69 trials were in care homes.",
+   "fix": "Add to the care-home line: 'Most of the people studied lived at home, so there's little on calcium alone in care homes.'",
+   "evidence_pmids": [
+    "42161415"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Blood Pressure, people who already have high blood pressure",
+   "problem": "Leaves out the 2006 Cochrane review of 13 small trials: top number 2.5 lower, which the authors put down to probable bias.",
+   "fix": "Add it to counter_evidence. Grade doesn't change.",
+   "evidence_pmids": [
+    "16625609"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Dosing, timing",
+   "problem": "Seven sentences with three bedtime studies pulling different ways. A buyer needs: 500 mg or less, with a meal, away from other pills.",
+   "fix": "Lead with that and cut the morning, evening and bedtime detail to one sentence.",
+   "evidence_pmids": [
+    "15086924"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Interactions, thyroid medicine",
+   "problem": "'Keep them well apart' gives no number of hours, while the antibiotic line does. I found no PubMed abstract stating one.",
+   "fix": "Add 'ask your pharmacist how many hours', or cite the drug label.",
+   "evidence_pmids": [
+    "21595516",
+    "28153426"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Fractures",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Calcium alone doesn't clearly prevent fractures; with vitamin D it lowers them, most in the over-80s. Rosier than ours on the combination, and older than the 2026 BMJ review.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Falls",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Search results tie falls to vitamin D only.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Bone Density",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Helps mainly when food falls short; gains in under-35s, mostly at the hip neck.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "D",
+   "their_grade": "B",
+   "their_view": "A B was mentioned in the search summary, with no size or group shown, so it may be about pregnancy.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Preeclampsia",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Large drop at 1,000 mg or more, mostly with low-calcium diets; flags possible publication bias. Rests on the older Cochrane review.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Preterm Birth",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Only one older trial shown, with fewer complications.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Heart Disease",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Trial pools suggest a modest rise in heart attacks; another of their pages says none in higher-risk groups.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cancer Risk",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Notes fewer cancer deaths in the long US trial of calcium plus vitamin D; no grade for total cancer.",
+   "agree": "partly"
+  },
+  {
+   "claim": "PMS Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "500 to 1,200 mg a day can ease symptoms, from small and varied trials.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Kidney Stones",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Some observational work suggests more stones; most research doesn't.",
+   "agree": "partly"
+  },
+  {
+   "claim": "High Calcium",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Usually above 4,000 mg a day from carbonate; higher risk with thiazides and poor kidneys.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Heavy Metals",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Lead is a concern, most in dolomite, bone meal and oyster shell.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
+}

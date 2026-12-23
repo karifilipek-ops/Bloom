@@ -3,7 +3,7 @@
  "name": "Vitamin B12",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Fixes a shortage very well, and simple pills usually do the job. If your level is already normal, don't expect more energy, a sharper mind or better workouts.",
  "rows": [
   {
@@ -27,7 +27,7 @@
    "groups": [
     {
      "group": "Small doses",
-     "finding": "In older adults, 50 mcg a day clearly raised it. 10 mcg a day didn't clearly beat placebo in that trial."
+     "finding": "In older adults, 50 mcg a day clearly raised it. Two trials disagree on 10 mcg a day: one saw a rise, the other saw no clear gain over placebo."
     },
     {
      "group": "Metformin users",
@@ -40,7 +40,7 @@
    ],
    "dose": "50 to 1,000 mcg a day",
    "duration": "3 weeks to 12 months",
-   "plain_english": "If your level is low, B12 brings it up, and pills do it too. That matters, because a real shortage can damage nerves and cause anemia. If your level is already normal, a higher number hasn't been shown to make you feel or perform better.",
+   "plain_english": "If your level is low, B12 brings it up, and pills do it too. That matters, because a real shortage can cause anemia and nerve damage that may become permanent. If your level is already normal, a higher number hasn't been shown to make you feel or perform better.",
    "sources": [
     {
      "pmid": "26135351",
@@ -211,7 +211,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Low doses can fall short: 10 mcg a day didn't clearly beat placebo, and after 8 weeks at 500 mcg a day 8% of older adults still had a low level.",
+   "counter_evidence": "Low doses can fall short. Two trials disagree on whether 10 mcg a day is enough, and after 8 weeks at 500 mcg a day 8% of older adults still had a low level.",
    "counter_sources": [
     {
      "pmid": "23236022",
@@ -309,7 +309,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only 3 trials. The best one was a clear no, one saw nothing for energy, and a small 1973 study was split.",
+   "grade_reason": "Only 3 trials. The best one was a clear no, one in people with a mild shortage saw nothing for energy, and a small 1973 study was split.",
    "safety_label": null,
    "effect_number": "Fatigue score change: -8.1 with 1,000 mcg a day vs -8.3 with placebo over 8 weeks (Scholten 2018).",
    "real_life": "In people who were tired with a normal level, B12 and placebo eased tiredness by almost exactly the same amount.",
@@ -320,7 +320,11 @@
     },
     {
      "group": "If your level is low",
-     "finding": "Tiredness is a known sign of a shortage, and treating it is real medicine. With only a mild shortage, weekly shots for 4 weeks didn't change energy scores in 140 people."
+     "finding": "Tiredness is a known sign of a shortage, and treating the shortage is real medicine. It can take a while, and some people stay tired even after treatment."
+    },
+    {
+     "group": "If you're only a bit low",
+     "finding": "Don't count on it. In 140 people with a mild shortage, weekly shots for 4 weeks didn't change energy scores three months later."
     },
     {
      "group": "Shots for tiredness",
@@ -329,7 +333,7 @@
    ],
    "dose": "1,000 mcg a day, or shots",
    "duration": "2 to 12 weeks",
-   "plain_english": "B12 is sold as energy, but it isn't a stimulant. It fixes tiredness that comes from being short on B12. If your level is fine, the best trial found it works no better than a dummy pill. Tired all the time? A blood test tells you more than a bottle of B12.",
+   "plain_english": "B12 can fix tiredness that comes from being short on B12. If your level is fine, the best trial found it works no better than a dummy pill. You're more likely to be low if you're vegan or vegetarian, over 60, on metformin or long-term acid reducers, or have had stomach surgery. A blood test will tell you, and it's worth doing, because nerve damage from a shortage can become permanent.",
    "sources": [
     {
      "pmid": "29460813",
@@ -377,6 +381,30 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "supplementation has not shown consistent benefits in populations without overt clinical or biochemical B_12_ deficiency, with no clear improvements in fatigue, mood, cognition, or cardiovascular outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37984968",
+     "doi": "10.1136/bmj-2022-071725",
+     "title": "Vitamin B12",
+     "first_author": "Wolffenbuttel",
+     "year": 2023,
+     "journal": "BMJ",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "People often continue to experience mild neurological symptoms such as poor memory, impaired concentration, and fatigue even after “adequate” B_12_ replacement",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38673453",
+     "doi": "10.3390/jcm13082176",
+     "title": "Diagnosis, Treatment and Long-Term Management of Vitamin B12 Deficiency in Adults: A Delphi Expert Consensus",
+     "first_author": "Obeid",
+     "year": 2024,
+     "journal": "J Clin Med",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Vitamin B12 deficiency can cause variable symptoms, which may be irreversible if not diagnosed and treated in a timely manner.",
      "funding_or_coi": null
     },
     {
@@ -685,7 +713,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "5 of 7 trials found no change, and 4 of them pooled together land on zero. The one clear positive trial wasn't blinded.",
+   "grade_reason": "5 of 7 trials found no change, and 4 of them pooled together land on zero. The one clear positive trial didn't report a placebo.",
    "safety_label": null,
    "effect_number": "B12 alone, standardized: overall 0.02 (95% CI -0.17 to 0.21), planning 0.09 (-0.09 to 0.28), speed -0.10 (-0.23 to 0.04).",
    "real_life": "Diabetics 70 and over with a borderline level took 1,000 mcg a day for more than 2 years. Their thinking slipped just as much as on placebo.",
@@ -804,7 +832,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An unblinded 2023 trial in 115 people with thinking problems saw better attention after B12 shots and pills. A 2025 review of B-vitamin mixes found a very small gain in older adults.",
+   "counter_evidence": "A 2023 trial in 115 people with thinking problems saw better attention after B12 shots and pills, but it didn't report a placebo. A 2025 review of B-vitamin mixes found a very small gain in older adults.",
    "counter_sources": [
     {
      "pmid": "37334792",
@@ -1017,8 +1045,8 @@
    "grade_override": null,
    "grade_reason": "21 trials pooled show a clear drop. It isn't an A because results vary: people who start low on B12 drop a lot, and others barely move.",
    "safety_label": null,
-   "effect_number": "-4.15 µmol/L (95% CI -4.86 to -3.45) vs control.",
-   "real_life": "A drop of about 4 points on a blood test where 12 is a typical Western level. You wouldn't feel it.",
+   "effect_number": "-4.15 µmol/L (95% CI -4.86 to -3.45) vs control. After folic acid: 7% further drop (3% to 10%). B-vitamin mixes, 15 trials: heart attack RR 1.02 (0.95 to 1.10), death 1.01 (0.96 to 1.06), stroke 0.90 (0.82 to 0.99).",
+   "real_life": "About 4 points on average. Expect the bigger drops if you start low, and less if your level is typical. You wouldn't feel it.",
    "groups": [
     {
      "group": "People low in B12",
@@ -1026,12 +1054,16 @@
     },
     {
      "group": "People already taking folic acid",
-     "finding": "B12 only takes off about 7% more."
+     "finding": "B12 only takes off about 7% more, which is under 1 point at a typical level."
+    },
+    {
+     "group": "Heart attacks and strokes",
+     "finding": "Across 15 trials of B-vitamin mixes, heart attacks and deaths didn't change. Strokes were slightly lower (about 4 in 100 people against 5), and B12 alone can't take credit."
     }
    ],
    "dose": "2 to 1,000 mcg a day; bigger drops above 500 mcg",
    "duration": "Bigger drops after 12 weeks",
-   "plain_english": "Homocysteine is something in your blood that's linked to heart disease when it runs high. B12 lowers it, mostly if you were short on B12. But a better number hasn't meant fewer heart attacks: in 12,064 heart attack survivors, folic acid plus B12 cut it by 28% but didn't prevent heart attacks or strokes.",
+   "plain_english": "Homocysteine is something in your blood that's linked to heart disease when it runs high. B12 lowers it, mostly if you were short on B12. But a better number hasn't meant fewer heart attacks or longer lives: in 12,064 heart attack survivors, folic acid plus B12 cut it by 28%, but they had just as many heart attacks.",
    "sources": [
     {
      "pmid": "37495210",
@@ -1067,6 +1099,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Daily oral supplementation with physiological doses of B(12) is an effective community intervention to reduce tHcy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28816346",
+     "doi": "10.1002/14651858.CD006612.pub5",
+     "title": "Homocysteine-lowering interventions for preventing cardiovascular events",
+     "first_author": "Martí-Carvajal",
+     "year": 2017,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there were no differences in effects of homocysteine-lowering interventions in the form of supplements of vitamins B6, B9 or B12 given alone or in combination comparing with placebo on myocardial infarction, death from any cause or adverse events",
      "funding_or_coi": null
     },
     {
@@ -1127,27 +1171,31 @@
    "claim": "Nerve Pain",
    "type": "benefit",
    "applies_to": "People with diabetic nerve damage",
-   "effect": "small",
+   "effect": "too_little_research",
    "direction": "improves",
-   "studies": 2,
-   "studies_basis": "Hand count of double-blind placebo-controlled trials of B12 alone for diabetic nerve symptoms: Didangelos 2021 and Yaqub 1992.",
-   "participants": null,
+   "studies": 1,
+   "studies_basis": "Hand count of double-blind placebo-controlled trials of B12 alone that measured nerve pain itself: Didangelos 2021. An older trial, Yaqub 1992, reported symptoms but no pain score, so it isn't counted.",
+   "participants": 90,
    "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "C",
+   "quality": "some_concerns",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two trials found some relief, but reviews that pool more studies disagree with each other, and most of those studies were poorly run.",
+   "grade_reason": "Only one trial of B12 alone measured pain itself, and the gain was small. Reviews that pool looser studies disagree with each other.",
    "safety_label": null,
    "effect_number": "Nerve pain questionnaire (0 to 38): 18.4 to 17.1 on B12 vs 19.3 to 20.9 on placebo after 12 months, a gap of about 2.9 points.",
-   "real_life": "Less than 1 point better on a 0 to 10 pain scale after a year.",
+   "real_life": "In that one trial, the gap after a year works out to less than 1 point on a 0 to 10 pain scale.",
    "groups": [
     {
      "group": "Diabetics on metformin with lowish B12",
-     "finding": "The best trial: 90 people, 1,000 mcg of methylcobalamin a day for a year. Pain eased a little while the placebo group got worse."
+     "finding": "The main trial: 90 people took a 1,000 mcg methylcobalamin pill a day for a year. Pain eased a little while the placebo group got worse."
+    },
+    {
+     "group": "Symptoms, not pain",
+     "finding": "A 1992 trial saw fewer nerve symptoms after 4 months, but it gave no pain score and nerve tests didn't change."
     },
     {
      "group": "A real B12 shortage",
-     "finding": "Numbness and tingling can come from the shortage itself. That needs treatment soon, because the longer it lasts, the less likely it fully heals."
+     "finding": "Numbness and tingling can come from the shortage itself, and that nerve damage can become permanent. This is where doctors use shots. Don't wait on it."
     },
     {
      "group": "During chemo",
@@ -1158,9 +1206,9 @@
      "finding": "A year of B12 didn't change nerve tests in older adults with mildly low levels."
     }
    ],
-   "dose": "1,000 mcg of methylcobalamin a day in the best trial",
-   "duration": "4 to 12 months",
-   "plain_english": "If you have diabetes, burning or tingling feet and lowish B12, it may take the edge off. Metformin can lower B12, so ask for a test before you blame the diabetes. For nerve pain with a normal level, we didn't find good proof.",
+   "dose": "1,000 mcg of methylcobalamin a day, as a pill",
+   "duration": "12 months",
+   "plain_english": "One trial of pills saw a little less pain in people with diabetes and lowish B12, and an older one saw fewer symptoms. That's thin proof. Metformin can lower B12, so if your feet burn or tingle, ask for a test before you blame the diabetes. Shots are for nerve symptoms from a true shortage, which is a different situation.",
    "sources": [
     {
      "pmid": "33513879",
@@ -1233,6 +1281,18 @@
      "read": "full_text",
      "finding_quote": "with longer symptom duration and more profound B_12_ deficiency, the likelihood that neurological symptoms will not completely resolve increases",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "40961307",
+     "doi": null,
+     "title": "Vitamin B12 Deficiency: Common Questions and Answers",
+     "first_author": "Patel",
+     "year": 2025,
+     "journal": "Am Fam Physician",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Intramuscular administration should be considered in patients with severe deficiency or neurologic manifestations.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A 2020 review of 15 trials found methylcobalamin did not clearly help pain scores, and a 2021 review found no clear benefit from B12 for nerve symptoms.",
@@ -1266,11 +1326,6 @@
     {
      "pmid": "33513879",
      "who": "Didangelos 2021",
-     "result": "benefit"
-    },
-    {
-     "pmid": "1324807",
-     "who": "Yaqub 1992",
      "result": "benefit"
     }
    ]
@@ -1604,20 +1659,20 @@
    "effect": "mixed",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "We found no trial of B12 alone that tracked cancer. Four large trials or trial sets of B12 with folic acid did (27,000 people), and they disagree.",
+   "studies_basis": "We found no trial of B12 alone that tracked cancer. Six studies of B12 with folic acid did (about 37,500 people; one of them combines two Norwegian trials), so they are described here but not counted.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Unclear",
    "grade_override": null,
-   "grade_reason": "We found no trial that tested B12 by itself for this, and the trials that mixed it with folic acid split two against two.",
+   "grade_reason": "We found no trial that tested B12 by itself for this. Two of the six studies we found that mixed it with folic acid saw more cancer. Four saw no clear difference.",
    "safety_label": "Not settled",
-   "effect_number": "Folic acid + B12: HR 1.21 (95% CI 1.03 to 1.41; Ebbing 2009), HR 1.25 (1.00 to 1.53; B-PROOF), HR 0.97 (0.79 to 1.18; with B6, WAFACS), 11.2% vs 10.6% (SEARCH). Cohort, men over 55 mcg a day: HR 1.98 (1.32 to 2.97) for lung cancer.",
-   "real_life": "In one of the trials that looked worst, about 10 in 100 people on folic acid plus B12 got cancer, against 8 in 100 without it. In a trial almost twice that size, the two groups came out about even.",
+   "effect_number": "Folic acid + B12: HR 1.21 (95% CI 1.03 to 1.41; Ebbing 2009), HR 1.25 (1.00 to 1.53; B-PROOF), HR 0.97 (0.79 to 1.18; with B6, WAFACS), RR 0.86 (0.70 to 1.07; with B6, VITATOPS), HR 1.15 (0.85 to 1.55; with B6, SU.FOL.OM3), 11.2% vs 10.6% (SEARCH). Folic acid pool, 13 trials: RR 1.06 (0.99 to 1.13). Cohort, men over 55 mcg a day: HR 1.98 (1.32 to 2.97) for lung cancer.",
+   "real_life": "Put 13 folic acid trials together (49,621 people, many also taking B12) and 77 in 1,000 got cancer on the vitamins, against 73 in 1,000 on placebo. A gap that small could be chance. One of the two worse-looking studies saw about 10 in 100 against 8 in 100.",
    "groups": [
     {
      "group": "Trials of B12 with folic acid",
-     "finding": "Two found slightly more cancer. Two found no clear difference. Nobody can say which vitamin was behind it."
+     "finding": "Two of six studies found more cancer. The other four, including the two biggest, found no clear difference. Nobody can say which vitamin was behind it."
     },
     {
      "group": "Men who smoke",
@@ -1628,7 +1683,7 @@
      "finding": "People born with slightly higher B12 had a little more colon cancer, but not more cancer overall."
     }
    ],
-   "dose": "400 to 1,000 mcg a day with folic acid in the trials",
+   "dose": "20 to 1,000 mcg a day with folic acid in the trials",
    "duration": "2 to 7 years",
    "plain_english": "The headlines come from real studies, but they don't show that B12 causes cancer. If you're low or vegan, this isn't a reason to skip it. If your level is fine, especially if you're a man who smokes, there's no proven upside to years of high doses.",
    "sources": [
@@ -1681,7 +1736,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The biggest single trial (12,064 people, 6.7 years) and a 7-year trial in 5,442 women found no clear difference in cancer.",
+   "counter_evidence": "Four studies of B12 with folic acid found no clear difference in cancer, including the two biggest (12,064 and 8,164 people). So did the pool of 13 folic acid trials.",
    "counter_sources": [
     {
      "pmid": "20571015",
@@ -1696,6 +1751,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "22474057",
+     "doi": "10.1161/STROKEAHA.111.641613",
+     "title": "Treatment with B vitamins and incidence of cancer in patients with previous stroke or transient ischemic attack: results of a randomized placebo-controlled trial",
+     "first_author": "Hankey",
+     "year": 2012,
+     "journal": "Stroke",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "had no significant effect, compared with placebo, on cancer incidence or mortality",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "18984888",
      "doi": "10.1001/jama.2008.555",
      "title": "Effect of combined folic acid, vitamin B6, and vitamin B12 on cancer risk in women: a randomized trial",
@@ -1705,6 +1772,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "treatment had no significant effect on overall risk of total invasive cancer or breast cancer among women",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22331983",
+     "doi": "10.1001/archinternmed.2011.1450",
+     "title": "B vitamin and/or ω-3 fatty acid supplementation and cancer: ancillary findings from the supplementation with folate, vitamins B6 and B12, and/or omega-3 fatty acids (SU.FOL.OM3) randomized trial",
+     "first_author": "Andreeva",
+     "year": 2012,
+     "journal": "Arch Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no association between cancer outcomes and supplementation with B vitamins (HR, 1.15 [95% CI, 0.85-1.55])",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23352552",
+     "doi": "10.1016/S0140-6736(12)62001-7",
+     "title": "Effects of folic acid supplementation on overall and site-specific cancer incidence during the randomised trials: meta-analyses of data on 50,000 individuals",
+     "first_author": "Vollset",
+     "year": 2013,
+     "journal": "Lancet",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "had no significant effect on overall cancer incidence",
      "funding_or_coi": null
     }
    ]
@@ -1810,7 +1901,7 @@
   },
   {
    "form": "Shots",
-   "what_we_know": "They push the number up faster and higher. In a 37-person Swiss trial, 4 weeks of shots reached about 3,800 pg/mL, against 480 with pills, yet a marker of whether cells have enough B12 was normal in everyone. Doctors use shots for severe shortages and nerve symptoms. For most others, pills are enough.",
+   "what_we_know": "They push the number up faster and higher, and doctors use them for severe shortages and nerve symptoms. Experts disagree about people who can't absorb B12 well, like those with pernicious anemia. A 2023 BMJ review calls lifelong shots the default, because nobody can predict who will do fine on pills. Other reviews say 1,000 mcg a day by pill is enough for most of them. Decide that with your doctor, and don't drop shots for pills on your own.",
    "sources": [
     {
      "pmid": "28421567",
@@ -1822,6 +1913,42 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "The clinical benefit of the exaggerated biomarker re-sponse after IM treatment within a typical primary care popula-tion is questionable.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37984968",
+     "doi": "10.1136/bmj-2022-071725",
+     "title": "Vitamin B12",
+     "first_author": "Wolffenbuttel",
+     "year": 2023,
+     "journal": "BMJ",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "it is impossible to predict in whom this can be done safely, and many are at risk of worsening symptoms which may become permanent",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27602354",
+     "doi": "10.3389/fmed.2016.00038",
+     "title": "Oral Vitamin B12 Replacement for the Treatment of Pernicious Anemia",
+     "first_author": "Chan",
+     "year": 2016,
+     "journal": "Front Med (Lausanne)",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "oral vitamin B12 replacement at 1000 μg daily was adequate to replace vitamin B12 levels in patients with pernicious anemia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12086562",
+     "doi": "10.1345/aph.1A122",
+     "title": "Treatment of vitamin b(12)-deficiency anemia: oral versus parenteral therapy",
+     "first_author": "Lane",
+     "year": 2002,
+     "journal": "Ann Pharmacother",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "There are inadequate data at the present time to support the use of oral cyanocobalamin replacement in patients with severe neurologic involvement.",
      "funding_or_coi": null
     },
     {
@@ -1899,8 +2026,38 @@
    ]
   },
   {
+   "form": "IV drips",
+   "what_we_know": "Clinics sell them for energy, but we found no trial showing they lift energy in people with normal levels. In 153 adults with anemia from low B12, drips did about as well as shots or a nasal spray over 28 days. If you aren't short on B12, there's no good evidence a drip does anything for you.",
+   "sources": [
+    {
+     "pmid": "42393020",
+     "doi": "10.1002/ajh.70433",
+     "title": "Comparative Efficacy of Intranasal, Intramuscular, and Intravenous Vitamin B12 Therapy for Hematological Recovery in Vitamin B12 Deficiency Anemia: A Randomized Controlled Trial",
+     "first_author": "Singh",
+     "year": 2026,
+     "journal": "Am J Hematol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "All three routes produce hemoglobin recovery at 28 days with no statistically significant adjusted differences.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37640530",
+     "doi": "10.1136/dtb.2023.000006",
+     "title": "Intravenous vitamin injections: where is the evidence?",
+     "first_author": "Drug and Therapeutics Bulletin",
+     "year": 2023,
+     "journal": "Drug Ther Bull",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "There is a lack of high-quality evidence to suggest that high-dose vitamin infusions are necessary or offer any health benefit in the absence of a specific vitamin deficiency or medical condition.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
    "form": "Cyanocobalamin",
-   "what_we_know": "The standard form in many pills, and it works. In 42 vegans, people taking it had about twice as much usable B12 in their blood as people taking methylcobalamin, though they weren't assigned at random. Avoid it if you have Leber's, a rare inherited eye disease, and ask first if your kidneys are weak.",
+   "what_we_know": "The standard form in many pills, and it works. In 42 vegans, people taking it had about twice as much usable B12 in their blood as people taking methylcobalamin, though they weren't assigned at random. Avoid it if you have Leber's, a rare inherited eye disease. If you have kidney disease, ask your doctor about another form.",
    "sources": [
     {
      "pmid": "34345275",
@@ -2008,10 +2165,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "There's no official upper limit, because B12 has shown little toxicity. That isn't the same as proof that years of high doses are harmless. If your level is normal, there's no known benefit from 1,000 mcg a day or more.",
-  "side_effects": "Most people notice nothing. Some break out in acne or get a rosacea flare. Allergic reactions are rare and happen mostly with shots: get emergency help for hives, a swollen face or trouble breathing. If you react to cobalt, ask first, because B12 contains it.",
-  "interactions": "Metformin lowers B12 over time: after about 4 years, 7 more people in 100 were short on it than on placebo. Acid reducers like omeprazole may too, but the evidence is mixed. Laughing gas (nitrous oxide) stops B12 from working and can injure your nerves. Folic acid is the sneaky one: over about 1,000 mcg a day can fix the anemia from a B12 shortage while the nerve damage carries on.",
-  "talk_to_clinician_first": "Get a blood test instead of guessing if you have numbness, tingling, balance trouble or memory problems. You're more likely to run low if you're vegan or vegetarian, over 60 (about 1 in 20 are short), on metformin or long-term acid reducers, or have had stomach or weight-loss surgery (about half of people are short after full stomach removal). With diabetic kidney disease, don't take high-dose B vitamins unless your doctor says so: in 238 patients, a folic acid, B6 and B12 pill sped up kidney decline. Pregnant? A low level needs treating, but ask about the dose. In a tested sport, any supplement can be contaminated, so pick a batch-tested one.",
+  "upper_limit": "There's no official upper limit, because B12 has shown little toxicity. That isn't the same as proof that years of high doses are harmless. If your level is normal, there's no known benefit from 1,000 mcg a day or more. With diabetic kidney disease, don't take high-dose B vitamins unless your doctor says so. In 238 patients, a folic acid, B6 and B12 pill sped up kidney decline, and heart attacks, strokes, artery procedures and deaths combined were about twice as common.",
+  "side_effects": "Most people notice nothing. Some break out in acne or get a rosacea flare. Allergic reactions are rare and happen mostly with shots: get emergency help for hives, a swollen face or trouble breathing. If you react to cobalt, ask first, because B12 contains it. In a tested sport, any supplement can be contaminated, so pick a batch-tested one.",
+  "interactions": "Metformin lowers B12 over time: after about 4 years, 7 more people in 100 were short on it than on placebo. Acid reducers like omeprazole may too, but the evidence is mixed. Laughing gas (nitrous oxide) stops B12 from working and can injure your nerves. Folic acid is the sneaky one: over about 1,000 mcg a day can fix the anemia from a B12 shortage while the nerve damage carries on, and that damage can become permanent.",
+  "talk_to_clinician_first": "Get a blood test instead of guessing if you have numbness, tingling, balance trouble or memory problems. Nerve damage from a shortage can become permanent, so don't wait. You're more likely to run low if you're vegan or vegetarian, over 60 (about 1 in 20 are short), or on metformin or long-term acid reducers. Some conditions stop B12 from getting in: pernicious anemia, untreated celiac disease, Crohn's disease (mostly after bowel surgery), and stomach or weight-loss surgery. About half of people are short after full stomach removal. If you have one of these, treatment is led by a doctor and often lasts for life, so decide on pills or shots together and don't switch from shots to pills on your own. Pregnant? A low level needs treating, but ask about the dose.",
   "sources": [
    {
     "pmid": "42197057",
@@ -2194,6 +2351,78 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "38673453",
+    "doi": "10.3390/jcm13082176",
+    "title": "Diagnosis, Treatment and Long-Term Management of Vitamin B12 Deficiency in Adults: A Delphi Expert Consensus",
+    "first_author": "Obeid",
+    "year": 2024,
+    "journal": "J Clin Med",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Vitamin B12 deficiency can cause variable symptoms, which may be irreversible if not diagnosed and treated in a timely manner.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25680481",
+    "doi": "10.1016/j.rce.2014.12.013",
+    "title": "Pernicious anemia. From past to present",
+    "first_author": "Rodríguez de Santiago",
+    "year": 2015,
+    "journal": "Rev Clin Esp (Barc)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The destruction of parietal cells causes a deficiency in intrinsic factor, an essential protein for vitamin B12 absorption in the terminal ileum.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11280545",
+    "doi": "10.1111/j.1572-0241.2001.03616.x",
+    "title": "Vitamin B12 deficiency in untreated celiac disease",
+    "first_author": "Dahele",
+    "year": 2001,
+    "journal": "Am J Gastroenterol",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Vitamin B12 deficiency is common in untreated celiac disease",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24739632",
+    "doi": "10.1097/MIB.0000000000000024",
+    "title": "Vitamin B12 deficiency in inflammatory bowel disease: prevalence, risk factors, evaluation, and management",
+    "first_author": "Battat",
+    "year": 2014,
+    "journal": "Inflamm Bowel Dis",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Only ileal resections greater than 20 cm in Crohn's disease predispose to deficiency and warrant treatment.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38276922",
+    "doi": "10.1053/j.gastro.2023.11.303",
+    "title": "AGA Clinical Practice Update on Diet and Nutritional Therapies in Patients With Inflammatory Bowel Disease: Expert Review",
+    "first_author": "Hashash",
+    "year": 2024,
+    "journal": "Gastroenterology",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Patients with extensive ileal disease or prior ileal surgery (resection or ileal pouch) should be monitored for vitamin B12 deficiency.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37984968",
+    "doi": "10.1136/bmj-2022-071725",
+    "title": "Vitamin B12",
+    "first_author": "Wolffenbuttel",
+    "year": 2023,
+    "journal": "BMJ",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Lifelong intramuscular injections are the default therapy",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "20424250",
     "doi": "10.1001/jama.2010.490",
     "title": "Effect of B-vitamin therapy on progression of diabetic nephropathy: a randomized controlled trial",
@@ -2252,7 +2481,7 @@
   },
   {
    "claim": "Shots work better than pills",
-   "reality": "Not for most people. A 2024 review of 13 studies found no clear difference between shots, pills and under-the-tongue tablets. High-dose pills work even when absorption is poor, because a little always gets through. Shots still make sense for severe shortages or nerve symptoms.",
+   "reality": "Not for most people. A 2024 review of 13 studies found no clear difference between shots, pills and under-the-tongue tablets. High-dose pills often work even when absorption is poor, but not for everyone. In a study of 26 people with pernicious anemia, none were still short after a year on 1,000 mcg a day, yet a 2023 BMJ review warns that some people get worse on pills. If you have pernicious anemia, another absorption problem or nerve symptoms, let a doctor pick the route and don't swap shots for pills on your own.",
    "sources": [
     {
      "pmid": "38231320",
@@ -2276,6 +2505,30 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Oral vitamin B12 supplementation can be used in most patients and is noninferior to intramuscular supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38797248",
+     "doi": "10.1016/j.ajcnut.2024.05.019",
+     "title": "Oral vitamin B12 supplementation in pernicious anemia: a prospective cohort study",
+     "first_author": "Lacombe",
+     "year": 2024,
+     "journal": "Am J Clin Nutr",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "with no patients showing vitamin B12 deficiency by the end of the follow-up period",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37984968",
+     "doi": "10.1136/bmj-2022-071725",
+     "title": "Vitamin B12",
+     "first_author": "Wolffenbuttel",
+     "year": 2023,
+     "journal": "BMJ",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "passive absorption may be well below 1% in many patients",
      "funding_or_coi": null
     }
    ]
@@ -2366,7 +2619,7 @@
   },
   {
    "claim": "Folic acid covers you for B12 too",
-   "reality": "It can hide the problem. In the 1940s and 50s, doctors gave people with severe B12 shortages more than 5 mg of folic acid a day. The anemia got better, but the nerve damage went on and may have sped up. Researchers still argue about how much smaller doses matter, so stay under 1,000 mcg a day unless a doctor says otherwise.",
+   "reality": "It can hide the problem. In the 1940s and 50s, doctors gave people with severe B12 shortages more than 5 mg of folic acid a day. The anemia got better, but the nerve damage went on and may have sped up, and that damage can become permanent. Researchers still argue about how much smaller doses matter, so stay under 1,000 mcg a day unless a doctor says otherwise.",
    "sources": [
     {
      "pmid": "38987872",
@@ -2378,6 +2631,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "masked the underlying B12 deficiency and possibly exacerbated its neuropathological progression",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38673453",
+     "doi": "10.3390/jcm13082176",
+     "title": "Diagnosis, Treatment and Long-Term Management of Vitamin B12 Deficiency in Adults: A Delphi Expert Consensus",
+     "first_author": "Obeid",
+     "year": 2024,
+     "journal": "J Clin Med",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Vitamin B12 deficiency can cause variable symptoms, which may be irreversible if not diagnosed and treated in a timely manner.",
      "funding_or_coi": null
     },
     {
@@ -2448,10 +2713,11 @@
   "Scite check pending: the daily limit was used up. DOIs were checked with OpenAlex instead.",
   "Ellis & Nasser 1973 has no abstract on PubMed. Its result was read from the abstract shown by Consensus, so there is no quote.",
   "Martínez-Noguera 2026 was read as an abstract through OpenAlex; the journal's site (mdpi.com) was blocked.",
-  "Cancer Risk is Unclear because no trial tested B12 alone and the folic acid mixes split 2 to 2. A reviewer could argue for Caution.",
-  "Homocysteine and blood B12 are not in the cut-off table. Homocysteine was called moderate by the standardized rule from a typical spread, not from a published standardized number.",
+  "Cancer Risk is Unclear because no trial tested B12 alone. Of six studies of folic acid mixes, two saw more cancer and four saw no clear difference. HOPE-2 and HOST also recorded cancer, but we could only see them inside the 13-trial folic acid pool. In VITATOPS, people with diabetes had more cancer on the vitamins and people without it had less, in an unplanned analysis.",
+  "Blood B12 is not in the cut-off table. Homocysteine is graded by the house line (3 is clearly noticeable): 4.15, with the whole range above 3, so moderate.",
   "Hill 2013, Kwok 2017 and Yaqub 1992 were read as abstracts only.",
   "Insin 2026 reports p = 0.008 for 1 of 20 vs 4 of 20, which does not fit those counts.",
+  "Crohn's disease without bowel surgery did not raise the risk of a shortage in one review (Battat 2014), and a 2025 review found no clear difference in B12 levels between people with celiac disease and others. Both are named as risks mainly when untreated or after surgery.",
   "We did not find a good study of whether B12 pills contain what the label says.",
   "Pregnancy: a Nepal trial saw slightly worse early infant motor scores with B12, while an Indian trial saw better mental scores with 250 than 50 mcg. Not settled."
  ],
@@ -2499,7 +2765,7 @@
   {
    "tool": "PubMed",
    "query": "B12 AND neuropathy reviews and trials",
-   "results": "2 placebo-controlled trials of B12 alone in diabetic nerve damage"
+   "results": "1 placebo-controlled trial of B12 alone that scored pain; 1 older one that tracked symptoms only"
   },
   {
    "tool": "PubMed",
@@ -2519,7 +2785,7 @@
   {
    "tool": "PubMed",
    "query": "B12 AND cancer (trials, cohorts, genetic studies); folic acid trials",
-   "results": "4 randomized sources of B12 with folic acid; 1 cohort; 2 genetic studies"
+   "results": "6 randomized reports of B12 with folic acid (7 trials); 1 pool of 13 folic acid trials; 1 cohort; 2 genetic studies"
   },
   {
    "tool": "PubMed",
@@ -2545,6 +2811,21 @@
    "tool": "PubMed",
    "query": "B12 absorption with food or fasting (43 hits)",
    "results": "No trial of pills with food against without found in the titles we could see"
+  },
+  {
+   "tool": "PubMed",
+   "query": "folic acid AND B12 AND cancer incidence AND trials, two more searches after review (33 and 4 hits)",
+   "results": "Added VITATOPS and SU.FOL.OM3; opened the full text of the 13-trial pool. HOPE-2 and HOST have no separate cancer result we could see"
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral B12 in pernicious anemia; B12 in celiac and Crohn's disease",
+   "results": "Lacombe 2024, Chan 2016, Lane 2002, Dahele 2001, Battat 2014, Hashash 2024"
+  },
+  {
+   "tool": "PubMed",
+   "query": "intravenous vitamins or B12 for fatigue or energy, three searches",
+   "results": "No trial of B12 drips for energy; one 2023 review of vitamin drips"
   },
   {
    "tool": "Consensus",

@@ -1,0 +1,86 @@
+{
+ "slug": "iron",
+ "reviewed": "2026-12-23",
+ "blind_grades": [
+  {
+   "claim": "Iron Levels",
+   "ours": null,
+   "mine": "A",
+   "my_effect": "moderate, improves, high consistency, some_concerns: ferritin up about 9 to 13 ng/mL and hemoglobin up about 0.5 g/dL against placebo; big rise when ferritin starts low, little when it does not",
+   "my_studies": 51,
+   "why_if_different": null
+  },
+  {
+   "claim": "Fatigue",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small, improves, moderate consistency, some_concerns: pills vs placebo in people with low iron and no anemia; Vaucher 2012, Verdon 2003 and Ballin 1992 positive, Waldvogel 2012 none, McClung 2009 split. IV trials (Krayenbuehl, Favrat) should not be counted",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed, low consistency, some_concerns: Pasricha 2014 VO2max SMD 0.37 (anemia and normal iron pooled) against Houston 2018 no effect in non-anemic people on time trials, time to exhaustion or VO2max",
+   "my_studies": 20,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed, low consistency, serious_concerns: attention SMD 0.59 in 2010 review, not attention in 2025 review; IQ only in anemia; mostly children, teens and young women",
+   "my_studies": 14,
+   "why_if_different": null
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none: Vaucher and Waldvogel none, Fiani 2025 pooled trials none; only before-after studies show a gain",
+   "my_studies": 4,
+   "why_if_different": null
+  },
+  {
+   "claim": "Hair Growth",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research: no controlled trial of iron alone found",
+   "my_studies": 0,
+   "why_if_different": null
+  },
+  {
+   "claim": "Birth Outcomes",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, improves, low consistency, some_concerns: low birth weight 6.1% to 5.2%, about 9 fewer per 1,000; preterm birth, birth weight and newborn death no clear change",
+   "my_studies": 12,
+   "why_if_different": null
+  },
+  {
+   "claim": "Constipation",
+   "ours": null,
+   "mine": "F",
+   "my_effect": "moderate worsening, RR 2.07, moderate to high consistency, good quality (GRADE high)",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Iron Overload",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "case reports of overload from long-term pills; serious in hemochromatosis; no trials measured it",
+   "my_studies": 0,
+   "why_if_different": null
+  },
+  {
+   "claim": "Restless Legs (new name, not on the page when graded)",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research for pills: 2 placebo trials that disagree (Davis 2000 none, Wang 2009 benefit). The clear pooled result is mostly IV iron",
+   "my_studies": 2,
+   "why_if_different": null
+  }
+ ]
+}
