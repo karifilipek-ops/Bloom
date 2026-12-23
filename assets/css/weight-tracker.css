@@ -410,7 +410,8 @@ html:not(.mb-on) .tracker input[type="date"]:focus-within { outline: 3px solid #
 /* v13: the trend chart grows as the page scrolls (the plot is squeezed by a transform; strokes stay crisp) */
 .wc-plot line, .wc-plot path, .wc-plot rect { vector-effect: non-scaling-stroke; }
 .wc .wc-label { transition: opacity .18s ease; }
-.wc .wc-label.wc-lblhide { opacity: 0; }
+.wc .wc-label.wc-lblhide, .wc .wc-grid.wc-lblhide { opacity: 0; }
+.wc .wc-grid { transition: opacity .18s ease; }
 .wc-hmin { transition: opacity .2s ease; }
 .wc-tight .wc-hmin { opacity: 0; }
 
