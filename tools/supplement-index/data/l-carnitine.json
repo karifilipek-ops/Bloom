@@ -4,7 +4,7 @@
  "updated": "2026-12-23",
  "rubric": "1.3",
  "status": "draft",
- "one_liner": "Most people can skip it: it won't burn fat for you, build muscle or give you energy. It may ease soreness a little and take off about 2 lb if you're overweight. It also raises TMAO, a compound linked to heart disease.",
+ "one_liner": "Most people can skip it: it won't burn fat for you, build muscle or give you energy. It may ease soreness a little and take off about 2.5 lb if you're overweight. It also raises TMAO, a compound linked to heart disease.",
  "rows": [
   {
    "id": "muscle-soreness",
@@ -20,7 +20,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": "The numbers alone would give a B. We hold it at C because most of the trials we could check had 6 to 21 people, one was only single-blind, and the maker supplied the product in the biggest one.",
-   "grade_reason": "The trials point the same way, but most had only 6 to 21 people. The one bigger trial found a small gain using a product supplied by its maker.",
+   "grade_reason": "The trials point the same way, but most of the ones we could check had only 6 to 21 people. The one bigger trial found a small gain using a product supplied by its maker.",
    "safety_label": null,
    "effect_number": "In the biggest trial (73 people), a 0 to 10 recovery and soreness score, adjusted for how much work people did, dropped 1.2 points on carnitine and 1.6 on placebo (95% CI for the gap 0.1 to 0.8).",
    "real_life": "A bit less sore in the days after a hard leg workout. Not a night and day difference.",
@@ -75,7 +75,7 @@
      "journal": "Journal of strength and conditioning research",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "both the 1- and 2-g doses were effective in mediating various markers of metabolic stress and of muscle soreness",
      "funding_or_coi": null
     },
     {
@@ -245,7 +245,7 @@
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "C",
-   "grade_override": "The numbers alone would give a B. We hold it at C because the loss wasn't seen in people who aren't overweight, and it only showed up alongside diet or exercise.",
+   "grade_override": "The numbers alone would give a B. We hold it at C because the loss wasn't seen in people who aren't overweight, so it doesn't hold for everyone who might buy it.",
    "grade_reason": "The average loss is small, about 1 kg, and it showed up only in people with extra weight. It also shrinks in longer trials.",
    "safety_label": null,
    "effect_number": "1.1 kg lighter than placebo (95% CI 0.7 to 1.6). An earlier review of 37 trials and 2,292 people: 1.2 kg (0.7 to 1.7).",
@@ -260,10 +260,6 @@
      "finding": "No clear loss."
     },
     {
-     "group": "With diet or exercise",
-     "finding": "This is where the loss showed up. Carnitine alone did not clearly lower weight."
-    },
-    {
      "group": "Type 2 diabetes",
      "finding": "About 1.6 kg lighter than placebo."
     },
@@ -274,7 +270,7 @@
    ],
    "dose": "About 2 g a day; more did not help more",
    "duration": "8 to 30 weeks",
-   "plain_english": "Carnitine helps a little if you're overweight and already working on it. We're talking about 2.5 lb over months. If you're already lean, don't expect the scale to move.",
+   "plain_english": "Carnitine helps a little if you're overweight. We're talking about 2.5 lb over months. If you're already lean, don't expect the scale to move.",
    "sources": [
     {
      "pmid": "31743774",
@@ -360,7 +356,7 @@
      "journal": "Journal of exercise nutrition & biochemistry",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "LCR supplementation had no significant influence on muscle mass",
+     "finding_quote": "LCR supplementation did not influence body weight, fat mass, or fat-free mass compared to the PLA group (p>0.05).",
      "funding_or_coi": null
     }
    ]
@@ -684,14 +680,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "4 of 11 trials found a benefit. None of them was a race: the marathon, the 20 km bike time trial and the running test all came out the same.",
+   "grade_reason": "4 of 11 trials found a benefit. None of those was a race. A marathon and a 20 km bike time trial came out no better.",
    "safety_label": null,
    "effect_number": "4 of 11 trials helped, 7 found nothing. In the best one, 14 men did 11% more work in 30 minutes after 24 weeks of carnitine plus 80 g of carbs twice a day.",
    "real_life": "No faster races so far. You might last a little longer in a ride-till-you-quit test.",
    "groups": [
     {
      "group": "One big dose before exercise",
-     "finding": "3 to 4 g an hour before helped 26 footballers run longer. A similar bike test with 3 g found nothing."
+     "finding": "3 to 4 g an hour before helped 26 footballers run longer. Two bike tests to exhaustion found nothing."
     },
     {
      "group": "Races and time trials",
@@ -1123,7 +1119,7 @@
    ],
    "dose": "1 to 4 g a day",
    "duration": "4 to 26 weeks",
-   "plain_english": "It doesn't build muscle. The good results you may see quoted come from very old, worn-out people, not from anyone in a gym.",
+   "plain_english": "It doesn't build muscle. The good results you may see quoted come from very old or easily tired people, not from anyone in a gym.",
    "sources": [
     {
      "pmid": "30661327",
@@ -1186,7 +1182,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two Italian trials saw older adults gain fat-free mass: about 3 kg more than placebo in centenarians, and about 2 kg more in people over 70 who tired easily.",
+   "counter_evidence": "Two Italian trials saw older adults gain fat-free mass: about 3 kg more than placebo in centenarians, and about 2 kg more in older people who tired easily.",
    "counter_sources": [
     {
      "pmid": "18065594",
@@ -1284,7 +1280,7 @@
     },
     {
      "group": "Underactive thyroid",
-     "finding": "Split: no overall gain, but some smaller groups felt better."
+     "finding": "Mental tiredness eased, but the overall score did not clearly improve."
     }
    ],
    "dose": "1 to 4 g a day",
@@ -1661,7 +1657,7 @@
     },
     {
      "group": "Compared with antidepressants",
-     "finding": "About the same in 3 small trials, with fewer side effects."
+     "finding": "About the same in 3 trials, with fewer side effects."
     },
     {
      "group": "Other forms of carnitine",
@@ -1669,7 +1665,7 @@
     }
    ],
    "dose": "1 to 3 g of acetyl-L-carnitine a day",
-   "duration": "About 1 to 3 months",
+   "duration": "Up to about 12 weeks",
    "plain_english": "Only the acetyl form was tested here. It looks promising in older adults with depression, but the trials are small and uneven. Don't swap it for treatment, and talk to your doctor before adding it.",
    "sources": [
     {
@@ -1913,7 +1909,7 @@
    ],
    "dose": "Up to 4 g a day",
    "duration": "Weeks to months",
-   "plain_english": "At a normal dose, carnitine barely touches your LDL, the \"bad\" cholesterol. Higher doses may lower it more, mainly in people with diabetes. But high doses also raise TMAO, covered in the heart row, so that's not a trade we'd make without a doctor.",
+   "plain_english": "At a normal dose, carnitine barely touches your LDL, the \"bad\" cholesterol. Higher doses may lower it more, mainly in people with diabetes. But high doses also raise TMAO, covered under Heart Disease, so that's not a trade we'd make without a doctor.",
    "sources": [
     {
      "pmid": "37727632",
@@ -2133,7 +2129,7 @@
     },
     {
      "group": "Men with fertility problems",
-     "finding": "One 2025 review reports a rise. An earlier review found no clear hormone change."
+     "finding": "One 2025 review reports a rise, but its summary does not say how big."
     }
    ],
    "dose": "2 to 4 g a day",
@@ -2189,18 +2185,6 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "LC increased serum testosterone levels (p < 0.001)",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "33906513",
-     "doi": "10.1177/15579883211011371",
-     "title": "A Meta-Analysis of the Efficacy of L-Carnitine/L-Acetyl-Carnitine or N-Acetyl-Cysteine in Men With Idiopathic Asthenozoospermia.",
-     "first_author": "Wei G",
-     "year": 2021,
-     "journal": "American journal of men's health",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": null,
      "funding_or_coi": null
     }
    ],
@@ -2307,7 +2291,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2020 review of long-term use in healthy people found that higher TMAO did not come with more inflammation, and blood fats did not worsen after stopping.",
+   "counter_evidence": "A 2020 review of long-term use in healthy people found that higher TMAO did not come with more inflammation. In older women, TMAO was back to normal four months after they stopped.",
    "counter_sources": [
     {
      "pmid": "32958033",
@@ -2338,7 +2322,7 @@
  ],
  "dosing": {
   "typical": "About 2 g of carnitine a day, which covers most of the soreness and weight trials. Check the label: 3 g of L-carnitine L-tartrate holds only about 2 g of carnitine. For acetyl-L-carnitine, the depression trials used 1 to 3 g a day.",
-  "timing": "Daily use matters more than the time of day. The soreness trials had people take it for 2 to 5 weeks before the hard workout. A single dose before training hasn't reliably helped.",
+  "timing": "We found no trial testing one time of day against another. The soreness trials had people take it for 2 to 5 weeks before the hard workout. A single dose before training hasn't reliably helped.",
   "with_food": "Taken alone, it raises the carnitine in your blood but barely changes your muscles. The trials that did raise it in muscle paired each dose with about 80 g of carbs, twice a day, for 12 to 24 weeks. That's roughly 640 extra calories a day, so we don't think it's worth it for most people.",
   "sources": [
    {
@@ -2514,7 +2498,7 @@
   },
   {
    "form": "Acetyl-L-carnitine (ALCAR)",
-   "what_we_know": "The \"brain\" form. It's the one tested for depression, nerve pain and memory in older adults. Those results don't carry over to other forms. It isn't better absorbed: in a 2025 study it raised blood carnitine far less than plain L-carnitine and raised TMAO about as much.",
+   "what_we_know": "The \"brain\" form. It's the one tested for depression, nerve pain and memory in older adults. Those results don't carry over to other forms. It isn't better absorbed: in a 2025 study, far less of it got into the blood than plain L-carnitine, and TMAO went up about as much.",
    "sources": [
     {
      "pmid": "41243468",
@@ -2598,7 +2582,7 @@
   },
   {
    "form": "Injections",
-   "what_we_know": "A prescription treatment for people who truly lack carnitine, including some on dialysis. It isn't a supplement, and the trials on this page used pills, powders or drinks unless we say so. We found no good evidence that shots sold for fat loss work.",
+   "what_we_know": "A prescription treatment for people who truly lack carnitine, including some on dialysis. It isn't a supplement. We found no trial showing that shots melt fat in healthy people, and a 2019 review found the IV kind didn't improve cholesterol.",
    "sources": [
     {
      "pmid": "31561944",
@@ -2609,7 +2593,7 @@
      "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Intravenous l-carnitine and lower doses (>2 g/day) had no effect on TC, LDL-C and triglycerides.",
+     "finding_quote": null,
      "funding_or_coi": null
     }
    ]
@@ -2635,7 +2619,7 @@
  ],
  "safety": {
   "upper_limit": "We found no official limit. A 2006 safety review found good evidence for up to 2 g a day long term and not enough data above that. A review in athletes says up to 6 g a day looks safe for healthy adults, but it doesn't settle the TMAO question.",
-  "side_effects": "Nausea, stomach cramps and diarrhea are the main ones, mostly at 3 g or more. In one trial of 4 g a day, 5 of the women quit because of it. Some people get a fishy body smell. In one small study of a single dose, about 1 in 10 had trouble sleeping.",
+  "side_effects": "Nausea and diarrhea are the main ones. In one trial of 4 g a day, 5 of 18 women quit because of them. Some people get a fishy body smell. In one small study of a single dose, about 1 in 10 had trouble sleeping.",
   "interactions": "Warfarin-type blood thinners: case reports describe carnitine making them stronger, so get your blood checked. Thyroid pills: 2 to 4 g a day blocked some of the effects of thyroid hormone in a trial of 50 women. Taxane chemo: acetyl-L-carnitine made nerve damage worse. Tested athletes: IV drips or shots over 100 mL per 12 hours are banned no matter what's in them. We couldn't confirm carnitine pills against the list itself, so check first.",
   "talk_to_clinician_first": "Ask a doctor first if you've ever had seizures. The US label for prescription carnitine reports seizures in some patients, though a 2016 review found no published case in people taking it with the seizure drug valproate. Also ask if you have heart disease, kidney disease or a thyroid problem, take a blood thinner, are having chemo, or are pregnant or breastfeeding.",
   "sources": [
@@ -2976,6 +2960,7 @@
   "LDL Cholesterol: the average (4.8 mg/dL) sits just under the 5 mg/dL cut-off. Another review gives 5.5, which would make it C small.",
   "Seizures, fishy smell and stronger blood-thinner effects on the US prescription label were seen only in search results. The FDA and DailyMed pages were blocked, so the label has no source entry.",
   "The 100 mL per 12 hours IV rule came from search results of anti-doping pages. The banned list itself was not opened.",
+  "Some trials pooled for weight, cholesterol and blood sugar gave carnitine by IV to dialysis patients, or used mixed forms. The summaries do not split results by form.",
   "The 18-person thinking trial is known only through the Cochrane review, which used a conference abstract.",
   "The case reports on blood thinners (Bachmann 2004, Martinez 1993) have no abstract, so only their titles were read.",
   "No good study of label accuracy for carnitine products was found."
@@ -3085,6 +3070,11 @@
    "tool": "PubMed",
    "query": "carnitine AND strength AND athletes",
    "results": "24"
+  },
+  {
+   "tool": "PubMed",
+   "query": "carnitine[Title] AND (intravenous OR injection OR intramuscular) AND (weight loss OR obesity OR body composition) AND humans",
+   "results": "17, titles read, none tested fat loss shots in healthy people"
   },
   {
    "tool": "PubMed",
