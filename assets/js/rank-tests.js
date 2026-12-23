@@ -319,14 +319,15 @@
     if (test.smaller && r.percentile < 50) return "right";
     return r.worseShare > 0 ? "left" : "";
   }
-  // The upper right of the card: "Top 19%" under "Better than 81% of men who lift". Always what the line leaves over, so
-  // the two add up to 100, and said in the test's own word: Fastest, Tallest, Lowest. In the lower half that would read
-  // oddly ("Fastest 88%"), so it is plain "Top 88%" there.
+  // The upper right of the card. From the middle up it is what the line under the chart leaves over, in the test's own
+  // word: "Top 19%" with "Better than 81%", "Fastest 14%", "Tallest 20%". Below the middle "Top 88%" would read as a great
+  // score, so it is the line's own number there: "Ahead of 12%", or "Taller than 24%" where nobody is ahead (Tony, Dec 2026).
   var MOST = { Faster: "Fastest", Taller: "Tallest", Larger: "Largest", Smaller: "Smallest", Higher: "Highest", Lower: "Lowest" };
   function best(test, r) {
     if (r.worseShare === 0 && r.tiedShare > 0) return { word: "Tied with", share: whole(100 * r.tiedShare) + "%" };      // nobody is behind them
-    var other = !!test.smaller && r.percentile < 50, n = whole(other ? 100 * r.betterShare : r.percentile);
-    return { word: r.percentile >= 50 || other ? MOST[other ? test.smaller : test.than] || "Top" : "Top", share: round(100 - n, 1) + "%" };
+    var other = !!test.smaller && r.percentile < 50, p = other ? 100 * r.betterShare : r.percentile, n = whole(p), than = other ? test.smaller : test.than;
+    if (n < 50) return { word: MOST[than] && than !== "Faster" ? than + " than" : "Ahead of", share: (p < 0.5 ? "<1" : n) + "%", same: true };
+    return { word: MOST[than] || "Top", share: round(100 - n, 1) + "%" };
   }
   function caption(test, r) { return phrase(test, r).toUpperCase(); }
   // ---------- the line under the What If ----------
