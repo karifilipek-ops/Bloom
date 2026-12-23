@@ -505,5 +505,196 @@
   "clarity": 8,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Khanna added as null, plus two trials the review also missed: Coope 2026 (men, null) and Vaidya 2026 (moved to benefit, since its Table 5 marks the gap against placebo). Everyone: 7 benefit, 1 split, 4 none of 12. Healthy men and lifters: 2 of 4. SMD 0.33 removed. Grade B to C, because consistency is low for the typical buyer.",
+   "evidence_pmids": [
+    "41766918",
+    "41599843",
+    "41458530",
+    "26609282",
+    "42780946"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Sandhu is now 'none' (between groups p = 0.128). 7 of 12, and the group line says all 7 positive trials were run in India.",
+   "evidence_pmids": [
+    "21170205"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "Leonard is split and Gopukumar is in. Full texts also moved Majeed 2023 to split and Remenapp and Xing to none, so Cognition is 5 of 11, not 6. Memory is now counted by hand: 4 of 9. Disputed: both grades staying B. In adults without memory problems or bipolar disorder it's 3 of 8 and 2 of 6, so both go to C.",
+   "evidence_pmids": [
+    "38931168",
+    "34858513",
+    "37832082",
+    "34838432",
+    "36231152"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Quality is serious_concerns and the grade is C. Vani and Pingali were read in full: both double-blind, but Vani's gap (31.4 to 18.5 against 30.7 to 30.0) is too large to take at face value.",
+   "evidence_pmids": [
+    "41561822",
+    "40347163",
+    "42742071",
+    "34553463"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The one-liner now says it can rarely cause serious liver damage even in people with no known liver problem. The stop signs, dark urine included, open the side effects text and the Liver Injury row.",
+   "evidence_pmids": [
+    "42367407"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Now 'at least two', both cited, with vomiting, headache and unexplained weight gain as signs. A search for more cases returned only these two.",
+   "evidence_pmids": [
+    "38941978",
+    "41553875"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Majeed 2024 and Andrade (split) added. Reading full texts also added Pandit 2024 to both rows and Lopresti 2026 (null) to Anxiety, moved West 2026 to benefit and O'Connor 2022 to split. Anxiety is 15 of 21, Sleep 14 of 17. Both stay B.",
+   "evidence_pmids": [
+    "37878284",
+    "21407960",
+    "38732539",
+    "42593642",
+    "41815853",
+    "35984871"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The Anxiety text and grade reason say trials that found nothing may have gone unpublished, and Marchi is quoted in the counter-evidence.",
+   "evidence_pmids": [
+    "41140145"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "partly",
+   "what": "Menopause changed as asked. Disputed: leaving the other eight. Quality stays some_concerns, but the recount drops Testosterone, Cognition and Memory to C on consistency. Stress, Anxiety, Cortisol, Sleep Quality and Falling Asleep stay B; Cortisol (9 of 17) is the weakest.",
+   "evidence_pmids": [
+    "41766918",
+    "38931168",
+    "36231152",
+    "40746175",
+    "39348746"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Groups now split fertility or sex-drive problems (3 of 4 wins), healthy lifters, healthy men 50 to 70, stressed or overweight men (2 of 4), and women. The text tells healthy men not to count on it. Saliva trials are labeled.",
+   "evidence_pmids": [
+    "24371462",
+    "35873404",
+    "40582043",
+    "41766918",
+    "30854916"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Grade reason says one team ran two of the four and calls it a shaky B; the basis says three used KSM-66. 42739755 is no longer typed as an RCT.",
+   "evidence_pmids": [
+    "31728244",
+    "42029558",
+    "42739755"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Kale added as 'none': its summary gives the fatigue gain only from baseline, and no free full text exists. Pandit, McKinney, West and Chauhan were also added, so it's 4 of 13. 'Coin flip' is now 'Probably not'.",
+   "evidence_pmids": [
+    "39498904",
+    "38732539",
+    "41656269",
+    "41815853",
+    "35873404"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Alcohol is out of the drowsiness line. It now says go easy, since both can be hard on the liver, citing the review and the case.",
+   "evidence_pmids": [
+    "42367407",
+    "38562158"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "'Don't take it if you've had an organ transplant' now opens the who-should-avoid-it text, with the kidney case cited after reading it in full.",
+   "evidence_pmids": [
+    "33305135"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "One rule everywhere: skip it if your thyroid is overactive, ask your doctor first for any other thyroid condition or medicine. The soft line is replaced and a racing heart is named as a sign.",
+   "evidence_pmids": [
+    "35475098",
+    "38559552",
+    "16355578"
+   ]
+  },
+  {
+   "id": "F16",
+   "action": "partly",
+   "what": "Blood Glucose dropped (about 3 mg/dL, very low certainty) and its source moved to the diabetes medicine warning. The two safety rows moved up to follow the sleep rows. Erectile Function stays, by the lead's ruling, so it can be compared with the other testosterone supplements.",
+   "evidence_pmids": [
+    "42641800"
+   ]
+  },
+  {
+   "id": "F17",
+   "action": "partly",
+   "what": "Avoid-it advice kept and the study noted in the data file. Correction: 70 women were randomized but only about half took ashwagandha (32 finished on it).",
+   "evidence_pmids": [
+    "41767760"
+   ]
+  },
+  {
+   "id": "F18",
+   "action": "fixed",
+   "what": "Dose is now 250 to 600 mg a day.",
+   "evidence_pmids": [
+    "40347163"
+   ]
+  },
+  {
+   "id": "Menopause Symptoms",
+   "action": "fixed",
+   "what": "Moved from B to C, matching the blind grade. See F4.",
+   "evidence_pmids": [
+    "41561822",
+    "40347163",
+    "42742071",
+    "34553463"
+   ]
+  }
+ ]
 }
