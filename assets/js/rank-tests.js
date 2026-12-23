@@ -282,15 +282,15 @@
   }
 
   // ---------- percentiles in words ----------
-  // Never 100: nobody beats the whole group, themselves included.
-  function whole(p) { return p >= 99.9 ? 99.9 : p <= 0 ? 0 : Math.max(1, Math.min(99, Math.round(p))); }
+  // Whole numbers, except past 99, where a 365 and a 405 bench are far apart and both would read 99: there one decimal.
+  // Never 100: nobody beats the whole group, themselves included. Never "<1" either: the bottom reads 1 (Tony, Dec 2026).
+  function whole(p) { var n = Math.round(p); return n < 99 ? Math.max(1, n) : Math.max(99, Math.min(99.9, round(p, 1))); }
   // The line under the chart: "Better than 65% of women worldwide", or "of women who lift". Tony wants it this plain on every test;
   // "Data & method" says who they are. `alone` leaves them out, for the chart's spoken description.
   function phrase(test, r, alone) {
     var n = whole(r.percentile), of = alone ? "%" : "% of " + r.among;
     if (r.worseShare === 0 && r.tiedShare > 0) return "Tied with " + whole(100 * r.tiedShare) + of;
     if (test.smaller && r.percentile < 50) return test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
-    if (r.percentile < 0.5) return (test.than || "Better") + " than <1" + of;      // as the rows below say it
     return (test.than || "Better") + " than " + n + of;
   }
   // Which side of YOU on the chart is the people phrase() counts: "left" (lower, or slower), "right", or "" for nobody.
@@ -306,7 +306,7 @@
   function best(test, r) {
     if (r.worseShare === 0 && r.tiedShare > 0) return { word: "Tied with", share: whole(100 * r.tiedShare) + "%" };      // nobody is behind them
     var other = !!test.smaller && r.percentile < 50, p = other ? 100 * r.betterShare : r.percentile, n = whole(p), than = other ? test.smaller : test.than;
-    if (n < 50) return { word: MOST[than] && than !== "Faster" ? than + " than" : "Ahead of", share: (p < 0.5 ? "<1" : n) + "%", same: true };
+    if (n < 50) return { word: MOST[than] && than !== "Faster" ? than + " than" : "Ahead of", share: n + "%", same: true };
     return { word: MOST[than] || "Top", share: round(100 - n, 1) + "%", down: true };      // the smaller the better, so the reveal counts down to it
   }
   function caption(test, r) { return phrase(test, r).toUpperCase(); }
@@ -324,7 +324,7 @@
     var word = tied ? "Tied with" : (flip ? test.smaller : test.than || "Better") + " than";      // zero reps beat nobody: the rows say how many tied, like the card
     return { head: word + " this % of " + all.among, rows: g.age.map(function (r) {
       var got = rank(r, score, unit), p = tied ? 100 * got.tiedShare : flip ? 100 * got.betterShare : got.percentile;
-      return { label: ages(r.d.group), share: Math.max(0, Math.min(100, p)), text: (p < 0.5 ? "<1" : whole(p)) + "%" };
+      return { label: ages(r.d.group), share: Math.max(0, Math.min(100, p)), text: whole(p) + "%" };
     }) };
   }
 
