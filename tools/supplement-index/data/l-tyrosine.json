@@ -163,7 +163,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The wins and the misses split along one line: 12 of the 28 trials found a gain and most of those put people under cold, sleep loss, noise or heavy multitasking. In rested people the picture is messy, two trials in people over 60 came out worse, and the trials are small, mostly 8 to 30 people.",
+   "grade_reason": "The wins and the misses split along one line: 12 of the 28 trials found a gain and most of those put people under cold, sleep loss, noise or heavy multitasking. In rested people the picture is messy, in one trial of older adults the oldest did worse on part of a test, and the trials are small, mostly 8 to 30 people.",
    "safety_label": null,
    "effect_number": "No pooled estimate exists. Of 28 trials: 12 found a benefit, 8 found a benefit on one measure and nothing on another, 7 found nothing, 1 found tyrosine worse. Trial sizes 8 to 80.",
    "real_life": "Under real strain, a cold night or a shift without sleep, it kept people from sliding rather than made them sharper. On an ordinary day at your desk, expect nothing.",
@@ -411,7 +411,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Seven of 12 trials found better memory, and the clearest ones were in the cold or on a hard version of a task. But the trials are tiny, several come from the same two labs, and the two trials in older adults went the other way, one of them worse at higher doses.",
+   "grade_reason": "Seven of 12 trials found better memory, and the clearest ones were in the cold or on a hard version of a task. But the trials are tiny, several come from the same two labs, and the one trial in people over 60 went the other way, with worse memory at higher doses.",
    "effect_number": "No pooled estimate exists. Of 12 trials: 7 found a benefit, 2 found it only in part of the sample, 2 found nothing, 1 found worse memory. Trials ran 8 to 49 people.",
    "safety_label": null,
    "real_life": "In the clearest cold-water trial, people scored 18 percent lower on a memory matching task than in the warm; on tyrosine they scored like their warm day.",
@@ -427,7 +427,7 @@
    ],
    "dose": "150 to 300 mg per kg in the cold and sleep loss trials, which is 11 to 22 g for a 75 kg (165 lb) person. The lab memory trials used 2 g.",
    "duration": "Single dose, 1 to 2 hours before the test, in every trial but one that ran 5 days.",
-   "plain_english": "Protecting memory under physical stress is the thing tyrosine has done most often. Soldiers in cold water remembered a sequence better on tyrosine than on a dummy bar, and so did people kept awake all night. The trials are small, and two in people over 60 found memory got worse, especially at higher doses.",
+   "plain_english": "Protecting memory under physical stress is the thing tyrosine has done most often. Soldiers in cold water remembered a sequence better on tyrosine than on placebo, and so did people kept awake all night. The trials are small, and the one in people over 60 found memory got worse as the dose went up.",
    "sources": [
     {
      "pmid": "8029265",
@@ -592,8 +592,8 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Five of nine trials found faster responses and four found none. Two of the positive ones come from one laboratory testing people in 45 C (113 F) heat, and we could only read the second of those two as an abstract, so the heat evidence may rest on one group of volunteers. The largest reported gain, 10 to 15 percent faster, is far bigger than anything else in this field and has not been repeated.",
-   "effect_number": "No pooled estimate exists. Of 9 trials, 5 found faster reaction times and 4 found no change. The reported gains range from a few hundredths of a second to a claimed 10 to 15 percent in one 2026 trial.",
+   "grade_reason": "Five of nine trials found faster responses and four found none. Two of the positive ones come from one laboratory testing people in 45 C (113 F) heat, and we could only read the second of those two as an abstract, so the heat evidence may rest on one group of volunteers. The largest reported gain, 7 to 15 percent faster, is far bigger than anything else in this field and has not been repeated.",
+   "effect_number": "No pooled estimate exists. Of 9 trials, 5 found faster reaction times and 4 found no change. The reported gains range from a few hundredths of a second to a claimed 7 to 15 percent in one 2026 trial.",
    "safety_label": null,
    "real_life": "One dose made no difference to how fast cyclists hit a button after an hour of mental work.",
    "groups": [
@@ -602,9 +602,9 @@
      "finding": "In two trials at 45 C from one Indian military lab, 6.5 g of tyrosine kept reaction times near their normal level while placebo slowed down."
     }
    ],
-   "dose": "6.5 g in the heat trials, 150 mg per kg (about 11 g for a 75 kg or 165 lb person) in the football trial, 2 g in the lab tests.",
+   "dose": "6.5 g in the heat trials, 150 mg per kg (about 11 g for a 75 kg or 165 lb person) in the soccer trial, 2 g in the lab tests.",
    "duration": "Single dose, 60 to 90 minutes before testing.",
-   "plain_english": "Nothing you would notice on a normal day. Tyrosine has sped people up mainly when something had already slowed them down, like 90 minutes in 45 C (113 F) heat. The eye-catching result, footballers responding 10 to 15 percent faster, is one trial of 24 players and far larger than anything else here.",
+   "plain_english": "Nothing you would notice on a normal day. Tyrosine has sped people up mainly when something had already slowed them down, like 90 minutes in 45 C (113 F) heat. The eye-catching result, soccer players responding 7 to 15 percent faster, is one trial of 24 players and far larger than anything else here.",
    "sources": [
     {
      "pmid": "24141022",
@@ -1024,7 +1024,7 @@
    "grade": "D",
    "grade_override": null,
    "grade_reason": "Three of six trials found no mood change, and a fourth found one only in the people who reacted most to cold and thin air. The one clear improvement took 12 g a day through an Antarctic winter, three times the highest dose anyone has checked for safety, and another trial found more anger under severe stress.",
-   "effect_number": "4 of 6 trials found no change in mood. One found a 47 percent improvement in mood scores over an Antarctic winter at 12 g a day; one found higher anger ratings during mock captivity.",
+   "effect_number": "Of 6 trials: 3 found no change in mood, 1 found less distress only in the people who reacted most to the stressor, 1 found a 47 percent improvement in mood scores over an Antarctic winter at 12 g a day, and 1 found higher anger ratings during mock captivity.",
    "safety_label": null,
    "real_life": "Cadets, students under noise and soldiers in the cold all rated their mood the same as on a dummy drink.",
    "groups": [
@@ -1466,7 +1466,7 @@
    ],
    "dose": "400 mg to 4 g a day in the usual-dose trials, and single doses of 100 to 150 mg per kg, which is 7 to 11 g for a 75 kg (165 lb) person, in the rest.",
    "duration": "Single dose up to 4 weeks. Nothing longer has been measured.",
-   "plain_english": "It reads as safe for blood pressure in healthy adults. Twelve trials measured it, including four weeks at up to 4 g a day, and none found a harmful change at rest. If anything it drifted down. Nobody has tested it with MAOI antidepressants, the one combination to avoid.",
+   "plain_english": "It looks safe for blood pressure in healthy adults. Twelve trials measured it, including four weeks at up to 4 g a day, and none found a harmful change at rest. If anything it drifted down. Nobody has tested it with MAOI antidepressants, the one combination to avoid.",
    "sources": [
     {
      "pmid": "42356406",
@@ -1764,7 +1764,7 @@
   "upper_limit": "There is no official limit. The one dose-ranging safety trial took 30 healthy men up to 4 g a day for 4 weeks with blood work, blood pressure and side effects no different from placebo, and called 4 g a day the highest intake with no observed problems. Single doses up to 400 mg per kg, about 30 g for a 75 kg (165 lb) person, have been given without reported harm. The 12 g a day used for an Antarctic winter is far above anything properly checked.",
   "side_effects": "Mild and uncommon in the trials that asked. In the 4-week dose trial, the number of side effects on tyrosine matched placebo and none were serious. Cyclists given 300 mg per kg reported no more stomach upset, heartburn or nausea than on placebo. The one repeated psychological finding is that under severe stress, in a mock captivity trial, people on tyrosine rated themselves angrier.",
   "interactions": "Levodopa for Parkinson's disease: tyrosine competes with levodopa for the same carrier out of the gut and into the brain, which is why protein timing matters for people on that medicine, so ask the neurologist before adding a supplement version. MAOI antidepressants such as phenelzine or tranylcypromine: never tested with tyrosine, and because these drugs leave people open to a blood pressure crisis from tyramine, a compound closely related to tyrosine, don't combine them without your prescriber. Thyroid medicine: tyrosine is the backbone the body builds thyroid hormone from, and in the Antarctic trial 12 g a day lowered thyroid stimulating hormone by about a quarter and nudged free T3 up, so anyone on levothyroxine or with an overactive thyroid should ask first. Hereditary tyrosinemia: this is the one condition where tyrosine is restricted on purpose, with a diet built to keep blood levels down, so a supplement works against the treatment. Any supplement can also be contaminated, so tested athletes should pick a batch certified for sport and check the current prohibited list themselves.",
-  "talk_to_clinician_first": "Anyone with thyroid disease or on thyroid medicine, anyone with Parkinson's disease on levodopa, and anyone on an MAOI antidepressant. Anyone with hereditary tyrosinemia, or on a tyrosine-restricted diet or nitisinone for it, should not take it at all without their metabolic team: in that condition tyrosine has to be kept down, not added. Also ask if you are pregnant or breastfeeding, because no trial has looked. Adults over 60 should know that the two trials in their age group found thinking got worse, not better, and worse at higher doses. Kidney or liver disease is worth a mention too: the people who cleared tyrosine slowly in the drip-feed studies were patients with failing livers or on dialysis.",
+  "talk_to_clinician_first": "Anyone with thyroid disease or on thyroid medicine, anyone with Parkinson's disease on levodopa, and anyone on an MAOI antidepressant. Anyone with hereditary tyrosinemia, or on a tyrosine-restricted diet or nitisinone for it, should not take it at all without their metabolic team: in that condition tyrosine has to be kept down, not added. Also ask if you are pregnant or breastfeeding, because no trial has looked. Over 60? One trial in that age group found memory got worse as the dose went up, and another found the oldest people were slower on part of a test. Kidney or liver disease is worth a mention too: the people who cleared tyrosine slowly in the drip-feed studies were patients with failing livers or on dialysis.",
   "sources": [
    {
     "pmid": "42356406",
@@ -2011,7 +2011,7 @@
   },
   {
    "claim": "N-acetyl-L-tyrosine is the upgraded version",
-   "reality": "There's no human evidence for the capsules. The only human data come from hospital drip feeding, where blood tyrosine rose about 25 percent in one study and not at all in another, while a third to half of the dose was lost in urine.",
+   "reality": "There's no human evidence for the capsules. The only human data come from hospital drip feeding, where blood tyrosine rose about 25 percent in one study and not at all in another, while roughly a third to 60 percent of the dose was lost in urine.",
    "sources": [
     {
      "pmid": "2507878",
