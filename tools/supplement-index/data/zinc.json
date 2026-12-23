@@ -1,0 +1,2586 @@
+{
+ "slug": "zinc",
+ "name": "Zinc",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Worth it if you're low in zinc. It may also ease period pain, and lozenges might shorten a cold. It won't raise testosterone if you already get enough, and high doses for months can drain your copper.",
+ "rows": [
+  {
+   "id": "cold-duration",
+   "claim": "Cold Duration",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 19,
+   "studies_basis": "The 2024 Cochrane review: 19 placebo trials that treated a cold with zinc, 14 of them using lozenges. Only 8 (972 people) could be combined for how many days a cold lasted.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average looks good, but the trials disagree a lot and Cochrane has low confidence in it. A later trial of a store-bought lozenge found no benefit.",
+   "safety_label": null,
+   "effect_number": "2.37 days shorter (95% CI 4.21 to 0.53 shorter; 8 trials, 972 people; I² = 97%; low certainty)",
+   "real_life": "If the average is right, a week-long cold ends about 2 days sooner. In the lozenge trial that failed, people were no better off, and about 6 in 10 on zinc had side effects such as a bad taste, against 3 in 10 on the dummy lozenge.",
+   "groups": [
+    {
+     "group": "High-dose lozenges, adults",
+     "finding": "Colds were about a third shorter in 7 trials (575 people) that used more than 75 mg of zinc a day."
+    },
+    {
+     "group": "Low-dose lozenges",
+     "finding": "Five trials that used less than 75 mg a day found no benefit."
+    },
+    {
+     "group": "The latest lozenge trial",
+     "finding": "A store-bought zinc acetate lozenge, 78 mg a day for up to 5 days, did no better than a dummy (87 people with colds). After stopping, the zinc group got better more slowly for 2 days."
+    },
+    {
+     "group": "Nasal sprays and gels",
+     "finding": "Three small trials gave no clear answer, and nasal zinc gel has been linked to lasting loss of smell. Skip them."
+    },
+    {
+     "group": "Daily pills",
+     "finding": "Taking zinc every day so your colds end sooner: about half a day shorter at best, and that could be chance (3 trials, 740 people)."
+    },
+    {
+     "group": "Children",
+     "finding": "No clear benefit: about a quarter of a day."
+    },
+    {
+     "group": "Why reviews argue",
+     "finding": "The disagreement is over confidence. One researcher pools only high-dose lozenge trials in adults and gets about a third off. Cochrane pooled different kinds of zinc together, got about 2 days off, and called the proof weak."
+    }
+   ],
+   "dose": "Lozenges adding up to about 80 to 90 mg of zinc a day. More than 100 mg a day did not work better",
+   "duration": "Only while you have the cold, usually under a week",
+   "plain_english": "Zinc lozenges might shorten a cold, but don't bank on it. The average is about 2 days off a week-long cold, yet some trials saw a big gain and others saw nothing. This is about letting high-dose lozenges dissolve in your mouth once you're sick, not a daily pill. Expect a bad taste and maybe nausea.",
+   "sources": [
+    {
+     "pmid": "38719213",
+     "doi": "10.1002/14651858.CD014914.pub2",
+     "title": "Zinc for prevention and treatment of the common cold",
+     "first_author": "Nault",
+     "year": 2024,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there may be a reduction in the mean duration of the cold in days (MD -2.37, 95% CI -4.21 to -0.53; I² = 97%; 8 studies, 972 participants; low-certainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28515951",
+     "doi": "10.1177/2054270417694291",
+     "title": "Zinc lozenges and the common cold: a meta-analysis comparing zinc acetate and zinc gluconate, and the role of zinc dosage",
+     "first_author": "Hemilä",
+     "year": 2017,
+     "journal": "JRSM open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The mean common cold duration was 33% (95% CI 21% to 45%) shorter for the zinc groups of the seven included trials.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39478818",
+     "doi": "10.3389/fmed.2024.1470004",
+     "title": "Shortcomings in the Cochrane review on zinc for the common cold (2024)",
+     "first_author": "Hemilä",
+     "year": 2024,
+     "journal": "Frontiers in medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "so far there is no evidence that zinc lozenges shorten colds in children",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20690364",
+     "doi": null,
+     "title": "Is intranasal zinc effective and safe for the common cold? A systematic review and meta-analysis",
+     "first_author": "D'Cruze",
+     "year": 2009,
+     "journal": "Journal of primary health care",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Combining the three studies, the relative risk for benefit at day 3 was 0.62 (95% CI 0.18 to 2.19)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "For a better grade: three separate reviews of adults land at about 2 to 3 days shorter, and high-dose lozenge trials look strongest. For a worse grade: the most recent lozenge trial used a dose in the range that is supposed to work and found nothing, and the zinc taste makes it hard to keep people from guessing what they got.",
+   "counter_sources": [
+    {
+     "pmid": "31980506",
+     "doi": "10.1136/bmjopen-2019-031662",
+     "title": "Zinc acetate lozenges for the treatment of the common cold: a randomised controlled trial",
+     "first_author": "Hemilä",
+     "year": 2020,
+     "journal": "BMJ open",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A commercially available zinc acetate lozenge was not effective in treating the common cold when instructed to be used for 5 days after the first symptoms.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22566526",
+     "doi": "10.1503/cmaj.111990",
+     "title": "Zinc for the treatment of the common cold: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Science",
+     "year": 2012,
+     "journal": "CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Zinc shortened the duration of cold symptoms in adults (mean difference -2.63, 95% CI -3.69 to -1.58), but no significant effect was seen among children",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27378206",
+     "doi": "10.1111/bcp.13057",
+     "title": "Zinc acetate lozenges for treating the common cold: an individual patient data meta-analysis",
+     "first_author": "Hemilä",
+     "year": 2016,
+     "journal": "British journal of clinical pharmacology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The one stage meta-analysis gave an overall estimate of 2.73 days (95% CI 1.8, 3.3 days) shorter colds by zinc acetate lozenge usage.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "respiratory-infections",
+   "claim": "Respiratory Infections",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_basis": "The 2024 Cochrane review pooled 9 placebo trials on catching a cold (1,449 people, children and adults).",
+   "participants": 1449,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Across 9 trials, people taking zinc caught about as many colds as people taking a dummy pill. The small gap could be chance.",
+   "safety_label": null,
+   "effect_number": "Risk of catching a cold: RR 0.93 (95% CI 0.85 to 1.01; 9 trials, 1,449 people; low certainty)",
+   "real_life": "Don't expect a daily zinc pill to get you through winter without a cold.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "Air Force cadets on 15 mg a day for 7 months reported more symptom-free spells, but doctors diagnosed just as many infections (40 people)."
+    },
+    {
+     "group": "Older adults, who tend to run lower on zinc",
+     "finding": "45 mg a day for a year meant fewer infections, in one trial of 50 people aged 55 to 87."
+    },
+    {
+     "group": "Young children in poorer countries",
+     "finding": "Daily zinc cut pneumonia by about 13% in 6 trials (5,193 children under 5). Low zinc is more common there, so this may not carry over to you."
+    }
+   ],
+   "dose": "15 to 45 mg a day",
+   "duration": "1 to 12 months",
+   "plain_english": "Taking zinc every day hasn't been shown to stop you catching colds. If you eat enough zinc, extra doesn't seem to give your immune system a boost. Older people and people who are low in zinc may get more out of it, but that rests on small trials.",
+   "sources": [
+    {
+     "pmid": "38719213",
+     "doi": "10.1002/14651858.CD014914.pub2",
+     "title": "Zinc for prevention and treatment of the common cold",
+     "first_author": "Nault",
+     "year": 2024,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There may be little or no reduction in the risk of developing a cold with zinc compared to placebo (risk ratio (RR) 0.93, 95% CI 0.85 to 1.01",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19341987",
+     "doi": "10.1016/j.ctcp.2009.02.006",
+     "title": "Use of zinc supplements to reduce upper respiratory infections in United States Air Force Academy cadets",
+     "first_author": "Veverka",
+     "year": 2009,
+     "journal": "Complementary therapies in clinical practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences were found between groups in terms of physician diagnosed cases (p=0.99).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27915460",
+     "doi": "10.1002/14651858.CD005978.pub3",
+     "title": "Zinc supplementation for the prevention of pneumonia in children aged 2 months to 59 months",
+     "first_author": "Lassi",
+     "year": 2016,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "zinc supplementation reduced the incidence of pneumonia by 13%",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2021 review found about a third fewer infections, but from only 4 trials, and 2 of those used nasal zinc. In studies where people were given a cold virus on purpose, zinc did not protect them.",
+   "counter_sources": [
+    {
+     "pmid": "34728441",
+     "doi": "10.1136/bmjopen-2020-047474",
+     "title": "Zinc for the prevention or treatment of acute viral respiratory tract infections in adults: a rapid systematic review and meta-analysis of randomised controlled trials",
+     "first_author": "Hunter",
+     "year": 2021,
+     "journal": "BMJ open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "In adult populations unlikely to be zinc deficient, there was some evidence suggesting zinc might prevent RTIs symptoms and shorten duration.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17344507",
+     "doi": "10.1093/ajcn/85.3.837",
+     "title": "Zinc supplementation decreases incidence of infections in the elderly: effect of zinc on generation of cytokines and oxidative stress",
+     "first_author": "Prasad",
+     "year": 2007,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The incidence of infections and ex vivo generation of tumor necrosis factor alpha and plasma oxidative stress markers were significantly lower in the zinc-supplemented than in the placebo group.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: placebo trials of zinc alone in healthy men. We found one. Not counted: trials of ZMA (zinc with magnesium and B6), trials in men with kidney failure or sickle cell disease, studies with no control group, and a 2017 training trial we only saw in a review that gave no clear zinc-against-no-zinc result.",
+   "counted_trials": [
+    {
+     "pmid": "21744023",
+     "who": "Shafiei Neek 2011",
+     "result": "split"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one small trial tested zinc alone in healthy men, and resting testosterone did not move. Two ZMA trials in active men found nothing either.",
+   "safety_label": null,
+   "effect_number": "No pooled number. In the one trial, resting testosterone did not differ between zinc and placebo.",
+   "real_life": "If you already get enough zinc, a zinc pill isn't a testosterone booster. If you're truly low, fixing that may bring testosterone back toward normal.",
+   "groups": [
+    {
+     "group": "Healthy active men who get enough zinc",
+     "finding": "30 mg a day for 4 weeks did not change resting testosterone in cyclists. It was higher only right after exhausting exercise."
+    },
+    {
+     "group": "Lifters taking ZMA",
+     "finding": "No rise over 8 weeks of lifting (blood results from 26 men), or in a second study of 14 active men. An older ZMA trial in football players did report a rise, but another ZMA trial could not repeat it."
+    },
+    {
+     "group": "Men who are low in zinc",
+     "finding": "In 9 older men who were a little low, testosterone about doubled over 6 months (roughly 240 to 460 ng/dL), but nobody took a dummy pill. In 4 young men fed very little zinc for 20 weeks, it fell from about 1,150 to 305 ng/dL."
+    },
+    {
+     "group": "Infertile men",
+     "finding": "It rose in 22 men who started below 480 ng/dL and not in 15 who started above it. There was no control group."
+    },
+    {
+     "group": "Men with serious illness",
+     "finding": "In men on dialysis, one 20-man trial saw testosterone rise from about 280 to 520 ng/dL and another found no change. It also rose in men with sickle cell disease."
+    }
+   ],
+   "dose": "30 mg a day",
+   "duration": "4 weeks",
+   "plain_english": "Zinc won't raise your testosterone if you already get enough of it, as far as anyone has shown. The famous results come from men who were low in zinc. Your body needs zinc to make testosterone, so running short lowers it and fixing the shortage helps. That's a repair, not a boost.",
+   "sources": [
+    {
+     "pmid": "21744023",
+     "doi": "10.1007/s12011-011-9138-2",
+     "title": "Effect of zinc and selenium supplementation on serum testosterone and plasma lactate in cyclist after an exhaustive exercise bout",
+     "first_author": "Shafiei Neek",
+     "year": 2011,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "had no significant effect on resting testosterone and lactate levels of subjects who consume a zinc and selenium sufficient diet",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17882141",
+     "doi": "10.1038/sj.ejcn.1602899",
+     "title": "Serum testosterone and urinary excretion of steroid hormone metabolites after administration of a high-dose zinc supplement",
+     "first_author": "Koehler",
+     "year": 2009,
+     "journal": "European journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the use of ZMA has no significant effects regarding serum testosterone levels and the metabolism of testosterone in subjects who consume a zinc-sufficient diet",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18500945",
+     "doi": "10.1186/1550-2783-1-2-12",
+     "title": "Effects of Zinc Magnesium Aspartate (ZMA) Supplementation on Training Adaptations and Markers of Anabolism and Catabolism",
+     "first_author": "Wilborn",
+     "year": 2004,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Results indicate that ZMA supplementation during training does not appear to enhance training adaptations in resistance trained populations.",
+     "funding_or_coi": "The ZMA product was supplied by industry (Cytodyne)."
+    },
+    {
+     "pmid": "8875519",
+     "doi": "10.1016/s0899-9007(96)80058-x",
+     "title": "Zinc status and serum testosterone levels of healthy adults",
+     "first_author": "Prasad",
+     "year": 1996,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Zinc supplementation of marginally zinc-deficient normal elderly men for six months resulted in an increase in serum testosterone from 8.3 +/- 6.3 to 16.0 +/- 4.4 nmol/L",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Trials in ill or zinc-deficient men did see it rise, and one ZMA trial in football players was positive. We left these out of the count because they are about a shortage, an illness or a mix.",
+   "counter_sources": [
+    {
+     "pmid": "7051913",
+     "doi": "10.7326/0003-4819-97-3-357",
+     "title": "Effect of oral zinc therapy on gonadal function in hemodialysis patients. A double-blind study",
+     "first_author": "Mahajan",
+     "year": 1982,
+     "journal": "Annals of internal medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These results suggest that zinc deficiency is a reversible cause of gonadal dysfunction in patients having regular hemodialysis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2515494",
+     "doi": "10.1093/ndt/4.10.888",
+     "title": "Zinc deficiency and hyperprolactinaemia are not reversible causes of sexual dysfunction in uraemia",
+     "first_author": "Rodger",
+     "year": 1989,
+     "journal": "Nephrology, dialysis, transplantation : official publication of the European Dialysis and Transplant Association - European Renal Association",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant changes in sperm counts, nocturnal penile tumescence, testosterone, sex hormone binding globulin or gonadotrophin concentrations in either treatment group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6786094",
+     "doi": "10.1002/ajh.2830100203",
+     "title": "Effect of zinc supplementation on serum testosterone level in adult male sickle cell anemia subjects",
+     "first_author": "Prasad",
+     "year": 1981,
+     "journal": "American journal of hematology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We conclude that androgen deficiency in adult male subjects with sickle cell anemia is correctable with zinc supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7271365",
+     "doi": "10.3109/01485018109009378",
+     "title": "Effect of zinc administration on plasma testosterone, dihydrotestosterone, and sperm count",
+     "first_author": "Netter",
+     "year": 1981,
+     "journal": "Archives of andrology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "T and sperm count were unaffected by zinc, while DHT increased significantly.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30909645",
+     "doi": "10.3390/nu11030696",
+     "title": "The Role of Mineral and Trace Element Supplementation in Exercise and Athletic Performance: A Systematic Review",
+     "first_author": "Heffernan",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Zn has also been shown to affect the anabolic hormone testosterone (T) in some, but not all, studies.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sperm-quality",
+   "claim": "Sperm Quality",
+   "type": "benefit",
+   "applies_to": "Men with fertility problems",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: trials with a zinc-only group and a comparison group. For Wong 2002, the summary reports a gain only for zinc plus folic acid, so we counted zinc alone as no benefit. We left out trials with no control group and the zinc plus folic acid mixes.",
+   "counted_trials": [
+    {
+     "pmid": "9720838",
+     "who": "Omu 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18287793",
+     "who": "Omu 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37701089",
+     "who": "Akbari 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24147895",
+     "who": "Raigani 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "11872201",
+     "who": "Wong 2002",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Trials disagree, and the pattern is telling. The good results came from small or loosely run trials, and the two stricter ones found no gain from zinc alone.",
+   "safety_label": null,
+   "effect_number": "No usable pooled number. 3 of 5 trials found better sperm; the 2 double-blind placebo trials found no benefit from zinc alone.",
+   "real_life": "In 2,370 men trying for a baby, zinc plus folic acid for 6 months changed nothing that mattered: 34% of couples had a baby, against 35% on placebo.",
+   "groups": [
+    {
+     "group": "Men with slow-moving sperm",
+     "finding": "Sperm count and movement improved in 100 men taking zinc sulfate twice a day for 3 months, but the other group took nothing, not a dummy pill."
+    },
+    {
+     "group": "Men with low, slow and misshapen sperm",
+     "finding": "No improvement in a double-blind trial of 83 men."
+    },
+    {
+     "group": "Zinc plus folic acid",
+     "finding": "In the biggest trial (2,370 men), it did not improve sperm or births. Sperm DNA damage was slightly higher, and more men had stomach pain (6% against 3%)."
+    }
+   ],
+   "dose": "25 to 500 mg of zinc sulfate a day (the salt, not pure zinc)",
+   "duration": "2 to 6 months",
+   "plain_english": "Zinc is common in male fertility pills, but the best trials don't back it. Small, weaker trials found better sperm. The largest one, testing zinc with folic acid, found no better sperm and no more babies. If you've been trying for a while, a check-up will tell you more than a supplement.",
+   "sources": [
+    {
+     "pmid": "24147895",
+     "doi": "10.1111/and.12180",
+     "title": "The micronutrient supplements, zinc sulphate and folic acid, did not ameliorate sperm functional parameters in oligoasthenoteratozoospermic men",
+     "first_author": "Raigani",
+     "year": 2014,
+     "journal": "Andrologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not ameliorate sperm quality in infertile men with severely compromised sperm parameters",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9720838",
+     "doi": "10.1016/s0301-2115(97)00262-5",
+     "title": "Treatment of asthenozoospermia with zinc sulphate: andrological, immunological and obstetric outcome",
+     "first_author": "Omu",
+     "year": 1998,
+     "journal": "European journal of obstetrics, gynecology, and reproductive biology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was significant improvement in the sperm quality; sperm count (P<.02), progressive motility (P<.05), fertilising capacity (P<.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18287793",
+     "doi": "10.1159/000112963",
+     "title": "Indications of the mechanisms involved in improved sperm parameters by zinc therapy",
+     "first_author": "Omu",
+     "year": 2008,
+     "journal": "Medical principles and practice : international journal of the Kuwait University, Health Science Centre",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Zinc therapy reduces asthenozoospermia through several mechanisms such as prevention of oxidative stress, apoptosis and sperm DNA fragmentation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37701089",
+     "doi": "10.1007/s13224-023-01767-7",
+     "title": "The effect of zinc supplementation on improving sperm parameters in infertile diabetic men",
+     "first_author": "Akbari",
+     "year": 2023,
+     "journal": "Journal of obstetrics and gynaecology of India",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Zinc administration ameliorated sperm motility types A, B and C (p < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11872201",
+     "doi": "10.1016/s0015-0282(01)03229-0",
+     "title": "Effects of folic acid and zinc sulfate on male factor subfertility: a double-blind, randomized, placebo-controlled trial",
+     "first_author": "Wong",
+     "year": 2002,
+     "journal": "Fertility and sterility",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Total normal sperm count increases after combined zinc sulfate and folic acid treatment in both subfertile and fertile men.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2016 review reported better semen volume, movement and shape after zinc, but it compared men before and after, not against placebo. The large 2020 trial and a 2023 review of zinc with folic acid found no benefit.",
+   "counter_sources": [
+    {
+     "pmid": "26932683",
+     "doi": "10.1038/srep22386",
+     "title": "Zinc levels in seminal plasma and their correlation with male infertility: A systematic review and meta-analysis",
+     "first_author": "Zhao",
+     "year": 2016,
+     "journal": "Scientific reports",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "a significant difference between before and after zinc supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31910279",
+     "doi": "10.1001/jama.2019.18714",
+     "title": "Effect of Folic Acid and Zinc Supplementation in Men on Semen Quality and Live Birth Among Couples Undergoing Infertility Treatment: A Randomized Clinical Trial",
+     "first_author": "Schisterman",
+     "year": 2020,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not significantly improve semen quality or couples' live birth rates",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37539255",
+     "doi": "10.1016/j.heliyon.2023.e18224",
+     "title": "Effects of folic acid and folic acid plus zinc supplements on the sperm characteristics and pregnancy outcomes of infertile men: A systematic review and meta-analysis",
+     "first_author": "Li",
+     "year": 2023,
+     "journal": "Heliyon",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Folic acid plus zinc did not affect pregnancy outcomes",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "acne",
+   "claim": "Acne",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "Counted by hand: trials of zinc pills against a dummy pill. One more 1981 trial had no summary we could open, so it is left out.",
+   "counted_trials": [
+    {
+     "pmid": "137693",
+     "who": "Michaëlsson 1977",
+     "result": "benefit"
+    },
+    {
+     "pmid": "146511",
+     "who": "Hillström 1977",
+     "result": "benefit"
+    },
+    {
+     "pmid": "82356",
+     "who": "Göransson 1978",
+     "result": "benefit"
+    },
+    {
+     "pmid": "6163281",
+     "who": "Verma 1980",
+     "result": "benefit"
+    },
+    {
+     "pmid": "2575335",
+     "who": "Dreno 1989",
+     "result": "benefit"
+    },
+    {
+     "pmid": "153730",
+     "who": "Weimar 1978",
+     "result": "split"
+    },
+    {
+     "pmid": "70931",
+     "who": "Weismann 1977",
+     "result": "none"
+    },
+    {
+     "pmid": "150813",
+     "who": "Orris 1978",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Most placebo trials found a benefit, but they are small, 35 to 50 years old, and one of them called the gain slight.",
+   "safety_label": null,
+   "effect_number": "5 of 8 placebo trials found less acne, 1 was split and 2 found none. Against minocycline: 31.2% success with zinc, 63.4% with the antibiotic (332 people).",
+   "real_life": "In the biggest trial, about 3 in 10 people did well on zinc after 3 months. On the antibiotic minocycline it was about 6 in 10.",
+   "groups": [
+    {
+     "group": "Red, inflamed pimples",
+     "finding": "This is where zinc helps most. In one trial it helped pus-filled spots but not blackheads."
+    },
+    {
+     "group": "Against antibiotics",
+     "finding": "Minocycline worked about twice as often in 332 people. Tetracycline also beat zinc in one trial of 48, though a trial of 37 found the two about equal."
+    },
+    {
+     "group": "Lower dose",
+     "finding": "30 mg a day beat a dummy pill for inflamed acne in one trial, so you may not need the 90 to 135 mg used in the older ones."
+    }
+   ],
+   "dose": "30 to 135 mg of zinc a day. Start at the low end",
+   "duration": "6 to 12 weeks",
+   "plain_english": "Zinc pills can calm inflamed acne a little, but they're weaker than the usual antibiotics. The high doses in the old trials can make you sick: in one trial, half the zinc group had nausea, vomiting or diarrhea. If you try it, 30 mg a day is the sensible dose. Give it about 3 months.",
+   "sources": [
+    {
+     "pmid": "2575335",
+     "doi": null,
+     "title": "Low doses of zinc gluconate for inflammatory acne",
+     "first_author": "Dreno",
+     "year": 1989,
+     "journal": "Acta dermato-venereologica",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We obtained a significantly different result between zinc and placebo groups in the inflammatory score (p less than 0.02).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "137693",
+     "doi": "10.1001/archderm.1977.01640010033003",
+     "title": "Effects of oral zinc and vitamin A in acne",
+     "first_author": "Michaëlsson",
+     "year": 1977,
+     "journal": "Archives of dermatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After four weeks, there was a significant decrease in the number of papules, pustules, and infiltrates in the zinc-treated groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "146511",
+     "doi": "10.1111/j.1365-2133.1977.tb14277.x",
+     "title": "Comparison of oral treatment with zinc sulphate and placebo in acne vulgaris",
+     "first_author": "Hillström",
+     "year": 1977,
+     "journal": "The British journal of dermatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significantly better results were demonstrated in favour of zince after 12 weeks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "82356",
+     "doi": null,
+     "title": "Oral zinc in acne vulgaris: a clinical and methodological study",
+     "first_author": "Göransson",
+     "year": 1978,
+     "journal": "Acta dermato-venereologica",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Clinical comparison with placebo showed the result of zinc sulphate therapy to be slightly, but statistically significantly better.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6163281",
+     "doi": "10.2340/0001555560337340",
+     "title": "Oral zinc sulphate therapy in acne vulgaris: a double-blind trial",
+     "first_author": "Verma",
+     "year": 1980,
+     "journal": "Acta dermato-venereologica",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 12 weeks of treatment with zinc sulphate, 17 patients (58%) showed significant improvement.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32860489",
+     "doi": "10.1111/dth.14252",
+     "title": "Serum zinc levels and efficacy of zinc treatment in acne vulgaris: A systematic review and meta-analysis",
+     "first_author": "Yee",
+     "year": 2020,
+     "journal": "Dermatologic therapy",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Patients who were treated with zinc had a significant improvement in mean inflammatory papule count compared to those who were not treated with zinc.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two placebo trials found nothing, and antibiotics beat zinc in two of three head-to-head trials. The 2020 review that calls zinc effective mixes pills with skin creams.",
+   "counter_sources": [
+    {
+     "pmid": "70931",
+     "doi": null,
+     "title": "Oral zinc sulphate therapy for acne vulgaris",
+     "first_author": "Weismann",
+     "year": 1977,
+     "journal": "Acta dermato-venereologica",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No statistically significant difference in the improvement of the groups was demonstrable.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "150813",
+     "doi": null,
+     "title": "Oral zinc therapy of acne. Absorption and clinical effect",
+     "first_author": "Orris",
+     "year": 1978,
+     "journal": "Archives of dermatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The data from this study indicate that oral zinc therapy has no early clinical effect on male patients with moderate acne.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "153730",
+     "doi": null,
+     "title": "Zinc sulfate in acne vulgaris",
+     "first_author": "Weimar",
+     "year": 1978,
+     "journal": "Archives of dermatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Zinc appeared to have a somewhat beneficial effect on pustules but not on comedones, papules, infiltrates, or cysts.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11586012",
+     "doi": "10.1159/000051728",
+     "title": "Multicenter randomized comparative double-blind controlled clinical trial of the safety and efficacy of zinc gluconate versus minocycline hydrochloride in the treatment of inflammatory acne vulgaris",
+     "first_author": "Dreno",
+     "year": 2001,
+     "journal": "Dermatology (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This clinical success rate was 31.2% for zinc and 63.4% for minocycline.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "159714",
+     "doi": "10.1111/j.1365-2133.1979.tb05626.x",
+     "title": "A double-blind trial of a zinc sulphate/citrate complex and tetracycline in the treatment of acne vulgaris",
+     "first_author": "Cunliffe",
+     "year": 1979,
+     "journal": "The British journal of dermatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "tetracycline is far superior to the zinc complex in patients with moderately severe acne",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "145237",
+     "doi": "10.1111/j.1365-2133.1977.tb14136.x",
+     "title": "A double-blind study of the effect of zinc and oxytetracycline in acne vulgaris",
+     "first_author": "Michaëlsson",
+     "year": 1977,
+     "journal": "The British journal of dermatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No difference in effect between the treatments was seen",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42739037",
+     "doi": "10.3390/nu18172865",
+     "title": "Oral Zinc Supplementation in Acne Vulgaris and Hidradenitis Suppurativa: An Updated Comprehensive Review",
+     "first_author": "Spiniello",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "make it difficult to draw firm conclusions",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 22,
+   "studies_basis": "Newest review of zinc alone in people with type 2 diabetes (Ghaedi 2024): 22 placebo trials, 1,442 people.",
+   "participants": 1442,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "One review of 22 trials found a clear drop in people with type 2 diabetes. A 2026 review found a drop so small it could be chance.",
+   "safety_label": null,
+   "effect_number": "Fasting glucose −23.32 mg/dL (95% CI −33.81 to −12.83; 22 trials, type 2 diabetes). A 2026 review found −4.35 mg/dL (−10.80 to 2.11; 5 trials).",
+   "real_life": "In type 2 diabetes, reviews put the drop in fasting sugar anywhere from about 4 to 23 mg/dL. That's too wide to know what you would get.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "Fasting sugar fell about 23 mg/dL in a review of 22 trials. A newer review of diabetes trials found only about 4 mg/dL, not a clear result."
+    },
+    {
+     "group": "People without diabetes",
+     "finding": "In an older review of 14 studies, healthy people included, the average drop was only about 3 mg/dL, too small to matter. People with diabetes or obesity did better, at about 9 mg/dL."
+    },
+    {
+     "group": "People with overweight or obesity",
+     "finding": "About 9 mg/dL lower in a review of 12 trials, with more of the drop in people who had diabetes."
+    }
+   ],
+   "dose": "Mostly 30 to 50 mg a day",
+   "duration": "6 to 52 weeks",
+   "plain_english": "If your blood sugar is normal, don't expect zinc to change it. If it's high, zinc might help a little, but it doesn't replace your medicine. Reviews disagree on how much: one found a big drop in type 2 diabetes and a newer one found almost nothing.",
+   "sources": [
+    {
+     "pmid": "37183697",
+     "doi": "10.1080/10408398.2023.2209802",
+     "title": "Effect of zinc supplementation in the management of type 2 diabetes: A grading of recommendations assessment, development, and evaluation-assessed, dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Ghaedi",
+     "year": 2024,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Zinc supplementation significantly reduced glycemic indices",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31161192",
+     "doi": "10.1093/ajcn/nqz041",
+     "title": "Zinc supplementation improves glycemic control for diabetes prevention and management: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Wang",
+     "year": 2019,
+     "journal": "The American journal of clinical nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the subjects in the zinc-supplementation group had a statistically significant reduction in fasting glucose [FG, weighted mean difference (WMD): -14.15 mg/dL; 95% CI: -17.36, -10.93 mg/dL]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23137858",
+     "doi": "10.1016/j.jtemb.2012.08.001",
+     "title": "Zinc and glycemic control: a meta-analysis of randomised placebo controlled supplementation trials in humans",
+     "first_author": "Capdor",
+     "year": 2013,
+     "journal": "Journal of trace elements in medicine and biology : organ of the Society for Minerals and Trace Elements (GMS)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "zinc supplementation produced a greater reduction in glucose concentrations (-0.49±0.11mmol/L, P=0.001) compared to the effect that was observed in healthy participants",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2026 review found no clear change in fasting sugar or in the 3-month sugar test (HbA1c). It included some trials that mixed zinc with other nutrients, and its authors stood by the result when challenged.",
+   "counter_sources": [
+    {
+     "pmid": "42594341",
+     "doi": "10.1002/edm2.70264",
+     "title": "Effects of Zinc Supplementation on Glycemic Control, Insulin Resistance, Inflammation and Oxidative Stress in Diabetes: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Loaiza-Giraldo",
+     "year": 2026,
+     "journal": "Endocrinology, diabetes & metabolism",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "fasting plasma glucose and HbA1c did not demonstrate significant improvement",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37385909",
+     "doi": "10.1016/j.orcp.2023.06.003",
+     "title": "Effect of zinc supplementation on blood sugar control in the overweight and obese population: A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Yang",
+     "year": 2023,
+     "journal": "Obesity research & clinical practice",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "zinc supplementation significantly improves FG (weighted mean difference [WMD]: -8.57 mg/dL; 95% confidence interval [CI]: -14.04 to -3.09 mg/dL, p = 0.002)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43010614",
+     "doi": "10.1002/edm2.70376",
+     "title": "Response to the Comment on \"Effects of Zinc Supplementation on Glycemic Control, Insulin Resistance, Inflammation and Oxidative Stress in Diabetes\"",
+     "first_author": "Sanchis-Gimeno",
+     "year": 2026,
+     "journal": "Endocrinology, diabetes & metabolism",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Fasting glucose and glycated haemoglobin were assessed without significant improvements",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "period-pain",
+   "claim": "Period Pain",
+   "type": "benefit",
+   "applies_to": "Women with period pain",
+   "effect": "large",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "A 2024 review of 6 placebo-controlled trials, 739 women. In one trial both groups also took a painkiller (mefenamic acid).",
+   "participants": 739,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Six trials point the same way and the drop in pain was large. They are small, vary a lot in how big the gain was, and weaker results may have gone unpublished, so the true gain is probably smaller.",
+   "safety_label": null,
+   "effect_number": "Hedges’ g −1.54 (95% CI −2.27 to −0.81; 6 trials; I² = 94%). Without the most extreme trial: −1.29.",
+   "real_life": "You don't need it all month. In these trials women took zinc for only 3 to 7 days around each period.",
+   "groups": [
+    {
+     "group": "How long it takes",
+     "finding": "One month was not enough to show a clear difference. It took 2 or more cycles."
+    },
+    {
+     "group": "Who was tested",
+     "finding": "Girls and women aged 13 to 27 in Iran, Nigeria and Pakistan, where low zinc is more common. Nobody checked their zinc levels, so we can't say how well it works in women who get enough."
+    }
+   ],
+   "dose": "7 to 150 mg of zinc a day, for 3 to 7 days around the period",
+   "duration": "2 or more cycles",
+   "plain_english": "Zinc looks surprisingly good for ordinary period cramps. In 6 trials, pain dropped clearly more than with a dummy pill, even at low doses. The trials were small and done where low zinc is more common, so if you already eat plenty of zinc, expect less. Take it only around your period, and stay at or under 40 mg a day.",
+   "sources": [
+    {
+     "pmid": "39683510",
+     "doi": "10.3390/nu16234116",
+     "title": "Efficacy of Zinc Supplementation in the Management of Primary Dysmenorrhea: A Systematic Review and Meta-Analysis",
+     "first_author": "Hsu",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Zinc supplementation significantly reduced pain severity compared to placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The same review found signs that small negative trials may be missing, and one very positive trial pulls the average up. Taking it out still left a clear drop. We found no trial in women from the US or Europe.",
+   "counter_sources": []
+  },
+  {
+   "id": "pms-symptoms",
+   "claim": "PMS Symptoms",
+   "type": "benefit",
+   "applies_to": "Women with PMS",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 separate placebo trials we could open (142, 60 and 69 women). A 2025 review counts 5, but two of the papers appear to describe the same 60 women.",
+   "counted_trials": [
+    {
+     "pmid": "28188965",
+     "who": "Siahbazi 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31154571",
+     "who": "Jafari 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35226276",
+     "who": "Ahmadi 2023",
+     "result": "benefit"
+    }
+   ],
+   "participants": 271,
+   "studies_min": true,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Every trial we could open found fewer symptoms, and reviewers rate the proof as moderate. But there are only about 3 separate trials, all from Iran.",
+   "safety_label": null,
+   "effect_number": "Total PMS score: Hedges’ g −0.38; mood −0.35; physical symptoms −0.51 (Kim 2025, 4 trials pooled; moderate certainty for total and mood)",
+   "real_life": "Think of slightly milder bloating, headaches or low mood, not a cure.",
+   "groups": [
+    {
+     "group": "Mood symptoms",
+     "finding": "A small drop in things like anger, anxiety and tearfulness."
+    },
+    {
+     "group": "Physical symptoms",
+     "finding": "A slightly bigger drop, but the reviewers trust that result less."
+    }
+   ],
+   "dose": "30 to 50 mg of zinc a day",
+   "duration": "12 to 24 weeks",
+   "plain_english": "Zinc may take the edge off PMS. A few trials in young women found milder mood and physical symptoms after 3 to 6 months. It's a small gain from a small pile of research, but a fair thing to try if PMS bothers you every month.",
+   "sources": [
+    {
+     "pmid": "40737185",
+     "doi": "10.1080/03630242.2025.2539815",
+     "title": "Effect of zinc supplementation on premenstrual symptoms: A systematic review and meta-analysis",
+     "first_author": "Kim",
+     "year": 2025,
+     "journal": "Women & health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Zinc supplementation reduced total PMS scores and emotional symptoms with moderate certainty of evidence, while physical symptoms were supported by low certainty of evidence.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28188965",
+     "doi": "10.1111/jog.13299",
+     "title": "Effect of zinc sulfate supplementation on premenstrual syndrome and health-related quality of life: Clinical randomized controlled trial",
+     "first_author": "Siahbazi",
+     "year": 2017,
+     "journal": "The journal of obstetrics and gynaecology research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Zinc sulfate, as a simple and inexpensive treatment, was associated with improvement of PMS symptoms and health-related QoL.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31154571",
+     "doi": "10.1007/s12011-019-01757-9",
+     "title": "Effect of Zinc Supplementation on Physical and Psychological Symptoms, Biomarkers of Inflammation, Oxidative Stress, and Brain-Derived Neurotrophic Factor in Young Women with Premenstrual Syndrome: a Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Jafari",
+     "year": 2020,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "PMS physical symptoms (P = 0.03) and psychological symptoms (P = 0.006) significantly decreased in zinc group compared to placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35226276",
+     "doi": "10.1007/s12011-022-03175-w",
+     "title": "The Effect of Zinc Supplementation on the Improvement of Premenstrual Symptoms in Female University Students: a Randomized Clinical Trial Study",
+     "first_author": "Ahmadi",
+     "year": 2023,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "zinc, as a simple and inexpensive treatment, was associated with improvement of PMS symptoms",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In one of these trials, overall quality of life did not improve clearly more than with a dummy pill. We found no trial that showed no effect on symptoms at all, which can mean negative results went unpublished.",
+   "counter_sources": [
+    {
+     "pmid": "32514756",
+     "doi": "10.1007/s00404-020-05628-w",
+     "title": "Effect of zinc supplementation on quality of life and sleep quality in young women with premenstrual syndrome: a randomized, double-blind, placebo-controlled trial",
+     "first_author": "Jafari",
+     "year": 2020,
+     "journal": "Archives of gynecology and obstetrics",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "however, in comparison with the control group, results were not significant",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40435711",
+     "doi": "10.1016/j.ejogrb.2025.114082",
+     "title": "A systematic review and meta-analysis examining the role of zinc supplementation in ameliorating physical and psychological manifestations of premenstrual syndrome in young females",
+     "first_author": "Haider",
+     "year": 2025,
+     "journal": "European journal of obstetrics, gynecology, and reproductive biology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "females with PMS who received zinc supplements showed significant improvement in physical health",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": "People with depression",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "A 2021 review of 5 placebo trials that added zinc to antidepressants.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Only 5 small trials, and reviews disagree on whether zinc works alone or only next to medicine.",
+   "safety_label": null,
+   "effect_number": "SMD −0.36 (95% CI −0.67 to −0.04; 5 trials, zinc added to antidepressants)",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Added to an antidepressant",
+     "finding": "A small extra improvement. One review saw it mainly in people whose medicine had not worked for them."
+    },
+    {
+     "group": "Zinc on its own",
+     "finding": "One review found it helped only when taken alone, about 4 points on a depression scale. That clashes with the other reviews."
+    },
+    {
+     "group": "People without depression",
+     "finding": "No change in mood in new mothers (11 mg a day, 8 weeks) or in women with overweight or obesity (30 mg a day, 12 weeks)."
+    }
+   ],
+   "dose": "25 mg a day",
+   "duration": "12 weeks",
+   "plain_english": "If you already take an antidepressant, adding zinc might help a little. The proof is thin, so treat it as an extra and never a swap. If you aren't depressed, zinc won't lift your mood.",
+   "sources": [
+    {
+     "pmid": "32885249",
+     "doi": "10.1093/nutrit/nuaa039",
+     "title": "Zinc supplementation combined with antidepressant drugs for treatment of patients with depression: a systematic review and meta-analysis",
+     "first_author": "da Silva",
+     "year": 2021,
+     "journal": "Nutrition reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Zinc supplementation may reduce depressive symptoms in individuals treated with antidepressant drugs for clinical depression.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19278731",
+     "doi": "10.1016/j.jad.2009.02.014",
+     "title": "Zinc supplementation augments efficacy of imipramine in treatment resistant patients: a double blind, placebo-controlled study",
+     "first_author": "Siwek",
+     "year": 2009,
+     "journal": "Journal of affective disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "However, zinc supplementation significantly reduced depression scores and facilitated the treatment outcome in antidepressant treatment resistant patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24130605",
+     "doi": null,
+     "title": "Effects of zinc supplementation in patients with major depression: a randomized clinical trial",
+     "first_author": "Ranjbar",
+     "year": 2013,
+     "journal": "Iranian journal of psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean score of Beck Depression Inventory reduced significantly compared to the placebo group at the end of 12th week (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33641635",
+     "doi": "10.1080/1028415X.2021.1888205",
+     "title": "Zinc as an adjunct to antidepressant medication: a meta-analysis with subgroup analysis for different levels of treatment response to antidepressants",
+     "first_author": "Donig",
+     "year": 2022,
+     "journal": "Nutritional neuroscience",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "We provide preliminary evidence for the efficacy of zinc vs. placebo as an adjunct to antidepressant medication.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37892471",
+     "doi": "10.3390/nu15204396",
+     "title": "Effects of Zinc Supplementation on Inflammatory and Cognitive Parameters in Middle-Aged Women with Overweight or Obesity",
+     "first_author": "de Vargas",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant change in the adjusted means of the BDI-II and BECK scores between the zinc vs. placebo groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review found the benefit only when zinc was taken alone, the opposite of the add-on reviews. A trial in new mothers found nothing.",
+   "counter_sources": [
+    {
+     "pmid": "32829928",
+     "doi": "10.1016/j.genhosppsych.2020.08.001",
+     "title": "Zinc in depression: From development to treatment: A comparative/ dose response meta-analysis of observational studies and randomized controlled trials",
+     "first_author": "Yosaee",
+     "year": 2022,
+     "journal": "General hospital psychiatry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the improvement in depression status occurred only when zinc supplementation was prescribed as a monotherapy",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27617502",
+     "doi": "10.1080/03630242.2016.1235074",
+     "title": "Effects of zinc and magnesium supplements on postpartum depression and anxiety: A randomized controlled clinical trial",
+     "first_author": "Fard",
+     "year": 2017,
+     "journal": "Women & health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This study concluded magnesium and zinc did not reduce postpartum anxiety and depressive symptoms.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "diarrhea",
+   "claim": "Diarrhea",
+   "type": "benefit",
+   "applies_to": "Children where low zinc is common",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 38,
+   "studies_basis": "A 2024 review made for the World Health Organization: 38 trials in children with diarrhea.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Many trials agree and reviewers rate the proof as moderate, but the size of the gain varies a lot from place to place.",
+   "safety_label": null,
+   "effect_number": "13.27 hours shorter (95% CI 17.66 to 8.89 hours shorter; moderate certainty)",
+   "real_life": "About half a day less diarrhea. In malnourished children it was about a full day (26 hours).",
+   "groups": [
+    {
+     "group": "Malnourished children",
+     "finding": "About 26 hours shorter (5 trials, 419 children)."
+    },
+    {
+     "group": "Well-fed children",
+     "finding": "Cochrane says the evidence does not support zinc for children unlikely to be low in it."
+    },
+    {
+     "group": "Babies under 6 months",
+     "finding": "No benefit."
+    },
+    {
+     "group": "Adults",
+     "finding": "We searched for trials of zinc for ordinary or travel diarrhea in adults and found none. In 231 adults with HIV and low zinc, 12 to 15 mg a day cut diarrhea by more than half over 18 months."
+    }
+   ],
+   "dose": "20 mg a day is the standard for children. 5 or 10 mg worked about as well with less vomiting",
+   "duration": "10 to 14 days",
+   "plain_english": "This is one of zinc's best-proven uses, but it's for children in places where low zinc is common. There it shortens diarrhea by about half a day, though it also makes more of them vomit. For a well-fed child or an adult with a stomach bug, there's no good reason to expect the same.",
+   "sources": [
+    {
+     "pmid": "39641338",
+     "doi": "10.7189/jogh.14.04212",
+     "title": "Zinc supplementation for acute and persistent watery diarrhoea in children: A systematic review and meta-analysis",
+     "first_author": "Ali",
+     "year": 2024,
+     "journal": "Journal of global health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a reduction in the duration of diarrhoea (mean difference (MD) = -13.27 hours; 95% CI = -17.66, -8.89; moderate certainty of evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27996088",
+     "doi": "10.1002/14651858.CD005436.pub5",
+     "title": "Oral zinc for treating diarrhoea in children",
+     "first_author": "Lazzerini",
+     "year": 2016,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The current evidence does not support the use of zinc supplementation in children less six months of age, in well-nourished children, and in settings where children are at low risk of zinc deficiency.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Zinc made vomiting about 1.5 times as likely in the same trials, and lower doses caused less of it.",
+   "counter_sources": [
+    {
+     "pmid": "32966722",
+     "doi": "10.1056/NEJMoa1915905",
+     "title": "Lower-Dose Zinc for Childhood Diarrhea - A Randomized, Multicenter Trial",
+     "first_author": "Dhingra",
+     "year": 2020,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Lower doses of zinc had noninferior efficacy for the treatment of diarrhea in children and were associated with less vomiting than the standard 20-mg dose.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20455705",
+     "doi": "10.1086/652864",
+     "title": "Randomized, controlled clinical trial of zinc supplementation to prevent immunological failure in HIV-infected adults",
+     "first_author": "Baum",
+     "year": 2010,
+     "journal": "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Zinc supplementation also reduced the rate of diarrhea by more than half (odds ratio, 0.4; 95% confidence interval, 0.183-0.981; P=.019), compared with placebo.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "eye-disease",
+   "claim": "Eye Disease",
+   "type": "benefit",
+   "applies_to": "People with macular degeneration",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "A 2023 Cochrane review: 3 trials of zinc against no zinc on reaching late macular degeneration (3,790 people). Nearly all of the data comes from one US trial called AREDS.",
+   "participants": 3790,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "It did slow the disease, but almost all the proof comes from one large trial.",
+   "safety_label": null,
+   "effect_number": "Reaching the late stage: OR 0.83 (95% CI 0.70 to 0.98; 3 trials, 3,790 people; moderate certainty)",
+   "real_life": "The big trial used 80 mg of zinc a day, twice the US limit, with 2 mg of copper added to prevent a shortage. That is a dose to take only with an eye doctor.",
+   "groups": [
+    {
+     "group": "Middle-stage disease in either eye",
+     "finding": "The people most likely to gain. Zinc cut the odds of getting worse by about 3 in 10 over 6 years."
+    },
+    {
+     "group": "Early signs only",
+     "finding": "Their chance of reaching the late stage was just 1.3% in 5 years, so there was little for zinc to prevent."
+    },
+    {
+     "group": "Lower dose",
+     "finding": "A second trial of 4,203 people found no clear difference between the usual 80 mg and a lower dose of zinc."
+    }
+   ],
+   "dose": "80 mg a day plus 2 mg of copper, usually inside an \"AREDS\" eye formula",
+   "duration": "About 6 years",
+   "plain_english": "If an eye doctor says you have macular degeneration (damage to the center of your vision that comes with age), an eye formula with zinc can slow it down. It won't bring back sight you've lost. We found no proof that zinc protects healthy eyes.",
+   "sources": [
+    {
+     "pmid": "37702300",
+     "doi": "10.1002/14651858.CD000254.pub5",
+     "title": "Antioxidant vitamin and mineral supplements for slowing the progression of age-related macular degeneration",
+     "first_author": "Evans",
+     "year": 2023,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Evidence largely drawn from the largest study (AREDS) found a lower progression to late AMD over six years (OR 0.83, 95% CI 0.70 to 0.98; 3 studies, 3790 participants; moderate-certainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11594942",
+     "doi": "10.1001/archopht.119.10.1417",
+     "title": "A randomized, placebo-controlled, clinical trial of high-dose supplementation with vitamins C and E, beta carotene, and zinc for age-related macular degeneration and vision loss: AREDS report no. 8",
+     "first_author": "AREDS Research Group",
+     "year": 2001,
+     "journal": "Archives of ophthalmology (Chicago, Ill. : 1960)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both zinc and antioxidants plus zinc significantly reduced the odds of developing advanced AMD in this higher-risk group.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Across everyone in the main trial, zinc alone just missed a clear result. In men it was also linked to more urinary and genital problems.",
+   "counter_sources": [
+    {
+     "pmid": "23644932",
+     "doi": "10.1001/jama.2013.4997",
+     "title": "Lutein + zeaxanthin and omega-3 fatty acids for age-related macular degeneration: the Age-Related Eye Disease Study 2 (AREDS2) randomized clinical trial",
+     "first_author": "AREDS2 Research Group",
+     "year": 2013,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no apparent effect of beta carotene elimination or lower-dose zinc on progression to advanced AMD.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: placebo trials of zinc alone that measured strength. We found one with a result we could read. A 1982 trial has no summary available, and ZMA is a mix, so neither is counted.",
+   "counted_trials": [
+    {
+     "pmid": "39742128",
+     "who": "Tavassoli 2024",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The only trial of zinc alone we could read was in people on dialysis, and it found nothing. We found none in healthy lifters.",
+   "safety_label": null,
+   "effect_number": "No pooled number. Grip strength did not differ from placebo in 75 dialysis patients.",
+   "real_life": "In a trial of 42 lifters, the ZMA group added about 12 lb to their bench press in 8 weeks and the placebo group about 8 lb. That gap was small enough to be chance.",
+   "groups": [
+    {
+     "group": "Lifters taking ZMA",
+     "finding": "ZMA (zinc with magnesium and B6) for 8 weeks added no strength or muscle in 42 trained men who already had normal zinc."
+    },
+    {
+     "group": "People on dialysis",
+     "finding": "30 mg a day for 12 weeks did not improve grip strength."
+    }
+   ],
+   "dose": "30 mg a day",
+   "duration": "8 to 12 weeks",
+   "plain_english": "There's no good reason to take zinc for strength. We found no readable trial of zinc alone in healthy lifters. ZMA, the version sold to them, did nothing for strength in the one full training trial we read.",
+   "sources": [
+    {
+     "pmid": "39742128",
+     "doi": "10.4103/ijpvm.ijpvm_206_23",
+     "title": "The Efficacy of Zinc Gluconate Supplementation in the Improvement of Malnutrition Indices and Skin Abnormalities in Hemodialysis Patients: A Randomized Clinical Trial",
+     "first_author": "Tavassoli",
+     "year": 2024,
+     "journal": "International journal of preventive medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We observed no changes in body composition, anthropometric variables, handgrip strength, and xerosis in the zinc group compared with the placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18500945",
+     "doi": "10.1186/1550-2783-1-2-12",
+     "title": "Effects of Zinc Magnesium Aspartate (ZMA) Supplementation on Training Adaptations and Markers of Anabolism and Catabolism",
+     "first_author": "Wilborn",
+     "year": 2004,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Results indicate that ZMA supplementation during training does not appear to enhance training adaptations in resistance trained populations.",
+     "funding_or_coi": "The ZMA product was supplied by industry (Cytodyne)."
+    },
+    {
+     "pmid": "30909645",
+     "doi": "10.3390/nu11030696",
+     "title": "The Role of Mineral and Trace Element Supplementation in Exercise and Athletic Performance: A Systematic Review",
+     "first_author": "Heffernan",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "there is little quality evidence that Zn can improve athletic performance",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An older trial in football players, described in a later paper, reported strength gains with ZMA. The later 8-week trial in lifters could not repeat it.",
+   "counter_sources": [
+    {
+     "pmid": "18500945",
+     "doi": "10.1186/1550-2783-1-2-12",
+     "title": "Effects of Zinc Magnesium Aspartate (ZMA) Supplementation on Training Adaptations and Markers of Anabolism and Catabolism",
+     "first_author": "Wilborn",
+     "year": 2004,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "ZMA supplementation significantly increased free testosterone, IGF-1, and isokinetic strength gains during training. Results of this study do not support these findings.",
+     "funding_or_coi": "The ZMA product was supplied by industry (Cytodyne)."
+    }
+   ]
+  },
+  {
+   "id": "hair-growth",
+   "claim": "Hair Growth",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 2 placebo trials of zinc pills, each in a different kind of hair loss. The 1981 result comes from a later review.",
+   "counted_trials": [
+    {
+     "pmid": "26315303",
+     "who": "Jamilian 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "7016162",
+     "who": "Ead 1981 (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two trials in two different conditions, with opposite results.",
+   "safety_label": null,
+   "effect_number": "Women with PCOS: hair loss eased in 41.7% on zinc and 12.5% on placebo (48 women).",
+   "real_life": "We found no placebo trial of zinc pills for ordinary age-related hair thinning.",
+   "groups": [
+    {
+     "group": "Women with PCOS (a hormone condition)",
+     "finding": "50 mg a day for 8 weeks eased hair loss in about 4 in 10 women, against about 1 in 10 on placebo (48 women)."
+    },
+    {
+     "group": "Alopecia areata (patchy hair loss)",
+     "finding": "A review of treatments says the evidence does not support zinc pills."
+    }
+   ],
+   "dose": "50 mg a day",
+   "duration": "8 weeks",
+   "plain_english": "Zinc is in lots of hair pills, but the research is almost empty. One small trial helped women whose hair loss came with PCOS. For ordinary thinning hair, we don't know. If your hair is falling out fast, get checked for a cause first.",
+   "sources": [
+    {
+     "pmid": "26315303",
+     "doi": "10.1007/s12011-015-0480-7",
+     "title": "Effects of Zinc Supplementation on Endocrine Outcomes in Women with Polycystic Ovary Syndrome: a Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Jamilian",
+     "year": 2016,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 8 weeks of intervention, alopecia (41.7 vs. 12.5%, P = 0.02) decreased compared with the placebo.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2019 review of alopecia areata treatments advises against relying on zinc.",
+   "counter_sources": [
+    {
+     "pmid": "30191561",
+     "doi": "10.1111/ajd.12913",
+     "title": "Systemic treatments for alopecia areata: A systematic review",
+     "first_author": "Lai",
+     "year": 2019,
+     "journal": "The Australasian journal of dermatology",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Evidence does not support the use of oral zinc sulphate, alefacept and efalizumab.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "low-copper",
+   "claim": "Low Copper",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "worsens",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 placebo trials that measured copper and that we could confirm. There may be more. Not counted: reports on 14 patients in the 3 case papers we opened, and 100 cases in a Japanese side-effect register.",
+   "counted_trials": [
+    {
+     "pmid": "6486080",
+     "who": "Fischer 1984",
+     "result": "worse"
+    },
+    {
+     "pmid": "3365292",
+     "who": "Samman 1988",
+     "result": "split"
+    },
+    {
+     "pmid": "19277992",
+     "who": "de Oliveira 2009",
+     "result": "split"
+    },
+    {
+     "pmid": "12835492",
+     "who": "Bonham 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "19341987",
+     "who": "Veverka 2009 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "17344507",
+     "who": "Prasad 2007 (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "studies_min": true,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Low daily doses mostly left copper alone in trials. But 50 mg a day lowered a copper marker within 6 weeks, and reports describe 14 patients, some with nerve damage that did not fully heal.",
+   "safety_label": "Long, high use drains copper",
+   "effect_number": "1 of 6 trials found lower copper status, 2 were split and 3 found no change. In a Japanese register, low copper made up 100 of 2,646 zinc reports (3.8%), after a median of 137 days.",
+   "real_life": "A woman taking 135 mg a day for 7 years became unsteady on her feet and lost infection-fighting blood cells. Her blood recovered when she stopped. Her balance only partly did.",
+   "groups": [
+    {
+     "group": "15 to 45 mg a day",
+     "finding": "Three trials lasting 14 weeks to a year found no copper problem, but they were small. In teenage football players, 22 mg a day did lower copper."
+    },
+    {
+     "group": "50 mg a day",
+     "finding": "Lowered a copper-dependent enzyme in healthy men in 6 weeks."
+    },
+    {
+     "group": "100 mg a day and up",
+     "finding": "This is where anemia and weaker immunity have been reported."
+    },
+    {
+     "group": "150 mg a day",
+     "finding": "In a 6-week trial of 47 people, copper markers fell in women but not in men."
+    },
+    {
+     "group": "Higher-risk people",
+     "finding": "People with kidney disease and people over 70 made up more of the reports."
+    }
+   ],
+   "dose": "Mainly 50 mg a day or more",
+   "duration": "Weeks to years",
+   "plain_english": "Too much zinc for too long can leave you short of copper. That can cause anemia, low white blood cells and nerve damage that may not fully heal. A few days of cold lozenges isn't the worry. Taking 50 mg or more every day for months is.",
+   "sources": [
+    {
+     "pmid": "6486080",
+     "doi": "10.1093/ajcn/40.4.743",
+     "title": "Effect of zinc supplementation on copper status in adult man",
+     "first_author": "Fischer",
+     "year": 1984,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This suggested that the zinc supplements decreased the copper status of the experimental group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3365292",
+     "doi": "10.1016/0021-9150(88)90175-x",
+     "title": "The effect of zinc supplements on lipoproteins and copper status",
+     "first_author": "Samman",
+     "year": 1988,
+     "journal": "Atherosclerosis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Zn supplements significantly decrease a major risk factor for CHD in females but reduced their Cu status",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19277992",
+     "doi": "10.1002/cbf.1550",
+     "title": "Effect of zinc supplementation on the antioxidant, copper, and iron status of physically active adolescents",
+     "first_author": "de Oliveira",
+     "year": 2009,
+     "journal": "Cell biochemistry and function",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the use of zinc supplementation by healthy adolescent athletes benefits their antioxidant capacity but impairs copper and iron nutritional status",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26113737",
+     "doi": "10.1177/0004563215595429",
+     "title": "The role of the clinical biochemist in detection of zinc-induced copper deficiency",
+     "first_author": "Duncan",
+     "year": 2016,
+     "journal": "Annals of clinical biochemistry",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "When found that she had been prescribed 135 mg zinc/day for seven years, a diagnosis of zinc-induced copper deficiency was made.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37736439",
+     "doi": "10.7759/cureus.43856",
+     "title": "Zinc-Induced Copper Deficiency as a Rare Cause of Neurological Deficit and Anemia",
+     "first_author": "Gupta",
+     "year": 2023,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "her neurological deficits remain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43188752",
+     "doi": "10.1002/ncp.70209",
+     "title": "Zinc-induced copper deficiency in patients with liver cirrhosis: A case series and recommendations for future practice",
+     "first_author": "Makepeace",
+     "year": 2026,
+     "journal": "Nutrition in clinical practice : official publication of the American Society for Parenteral and Enteral Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Patients were taking zinc sulfate for an average of 21.5 months",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42217623",
+     "doi": "10.1016/j.clnesp.2026.103368",
+     "title": "Characterizing clinical patterns and associated factors of zinc-induced copper deficiency: Insights from large-scale pharmacovigilance databases",
+     "first_author": "Hiyama",
+     "year": 2026,
+     "journal": "Clinical nutrition ESPEN",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Among 2646 JADER patients, copper deficiency was reported in 100 (3.8%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2407097",
+     "doi": "10.1093/ajcn/51.2.225",
+     "title": "Zinc toxicity",
+     "first_author": "Fosmire",
+     "year": 1990,
+     "journal": "The American journal of clinical nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "evidence of induced copper deficiency with attendant symptoms of anemia and neutropenia, as well as impaired immune function",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "At 15 to 45 mg a day, three small trials lasting up to a year found no change in copper.",
+   "counter_sources": [
+    {
+     "pmid": "12835492",
+     "doi": "10.1385/bter:93:1-3:75",
+     "title": "Zinc supplementation has no effect on lipoprotein metabolism, hemostasis, and putative indices of copper status in healthy men",
+     "first_author": "Bonham",
+     "year": 2003,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no effect of zinc supplementation on putative indices of copper status",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34728441",
+     "doi": "10.1136/bmjopen-2020-047474",
+     "title": "Zinc for the prevention or treatment of acute viral respiratory tract infections in adults: a rapid systematic review and meta-analysis of randomised controlled trials",
+     "first_author": "Hunter",
+     "year": 2021,
+     "journal": "BMJ open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "no differences in copper plasma concentration were found in the two smaller RCTs that evaluated 15 mg of oral zinc for younger adults over 7 months",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cancer-risk",
+   "claim": "Cancer Risk",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no trial of zinc alone that tracked prostate cancer. One trial of a low-dose vitamin and mineral mix with zinc did, so it is described but not counted. Two large studies followed men who chose their own supplements, and they disagree.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "One study of 47,240 men tied high doses to more deadly prostate cancer, and another of 35,242 men leaned the other way. Neither can prove cause.",
+   "safety_label": "Prostate cancer: not settled",
+   "effect_number": "Over 75 mg a day: lethal prostate cancer HR 1.76 (95% CI 1.16 to 2.66; 47,240 men). Other study, over 15 mg a day: advanced cancer HR 0.34 (0.13 to 1.09; 35,242 men).",
+   "real_life": "The worry is about megadoses and very long use, not a normal daily pill. The warning sign showed up above 75 mg a day, or after 15 years or more.",
+   "groups": [
+    {
+     "group": "Over 75 mg a day",
+     "finding": "In men followed for 28 years, about 1.8 times the risk of deadly prostate cancer compared with men who never took zinc."
+    },
+    {
+     "group": "15 years or more of use",
+     "finding": "About 1.9 times the risk in the same study."
+    },
+    {
+     "group": "Prostate cancer overall",
+     "finding": "No link in either study."
+    },
+    {
+     "group": "Low-dose mixes",
+     "finding": "In a trial of 5,141 men, 8 years of a low-dose mix of zinc, selenium and vitamins C, E and beta-carotene did not clearly change prostate cancer. Nobody can say what the zinc did."
+    }
+   ],
+   "dose": "Over 75 mg a day",
+   "duration": "Years",
+   "plain_english": "High-dose zinc for years has been linked to deadlier prostate cancer, but it isn't proven. These men picked their own supplements, so something else about them could explain it. A second big study found the opposite trend at lower doses. Unless an eye doctor has you on a high-dose formula, there's little reason to go that high.",
+   "sources": [
+    {
+     "pmid": "36326979",
+     "doi": "10.1007/s10654-022-00922-0",
+     "title": "Zinc supplement use and risk of aggressive prostate cancer: a 30-year follow-up study",
+     "first_author": "Zhang",
+     "year": 2022,
+     "journal": "European journal of epidemiology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Zinc supplementation of more than 75 mg per day or over 15 years may substantially increase risk of lethal and aggressive prostate cancer.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the other study, men averaging over 15 mg a day for 10 years had fewer advanced prostate cancers, not more, though the result was shaky.",
+   "counter_sources": [
+    {
+     "pmid": "15800922",
+     "doi": "10.1002/ijc.21058",
+     "title": "Antioxidant vitamin and mineral supplementation and prostate cancer prevention in the SU.VI.MAX trial",
+     "first_author": "Meyer",
+     "year": 2005,
+     "journal": "International journal of cancer",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Overall, there was a moderate nonsignificant reduction in prostate cancer rate associated with the supplementation (hazard ratio = 0.88; 95% CI = 0.60-1.29).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19235036",
+     "doi": "10.1080/01635580802419749",
+     "title": "Zinc intake from supplements and diet and prostate cancer",
+     "first_author": "Gonzalez",
+     "year": 2009,
+     "journal": "Nutrition and cancer",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "long-term supplemental zinc intake was associated with reduced risk of clinically relevant advanced disease",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "Adults need about 8 mg a day (women) or 11 mg (men), and food counts. If you want a daily pill, 15 to 25 mg is plenty. Read the label for actual (\"elemental\") zinc: a 220 mg zinc sulfate capsule holds about 50 mg. Cold lozenges are different: about 80 to 90 mg a day, only for the few days you're sick.",
+  "timing": "Any time of day. For a cold, start at the first symptoms and let the lozenge dissolve in your mouth. For period pain, take it only for a few days around your period. Keep zinc apart from antibiotics.",
+  "with_food": "You absorb it well on an empty stomach, but it can make you queasy. A snack is common advice, though we found no trial that tested it. Bran, beans and dairy can cut how much you take in.",
+  "sources": [
+   {
+    "pmid": "17784975",
+    "doi": "10.3148/68.3.2007.150",
+    "title": "Zinc-specific food frequency questionnaire",
+    "first_author": "Lacey",
+    "year": 2007,
+    "journal": "Canadian journal of dietetic practice and research",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Recommended Dietary Allowance for zinc (8 mg/day for females, 11 mg/day for males)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28188965",
+    "doi": "10.1111/jog.13299",
+    "title": "Effect of zinc sulfate supplementation on premenstrual syndrome and health-related quality of life: Clinical randomized controlled trial",
+    "first_author": "Siahbazi",
+    "year": 2017,
+    "journal": "The journal of obstetrics and gynaecology research",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The women in the intervention group received ZS 220-mg capsules (containing 50 mg elemental zinc)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28515951",
+    "doi": "10.1177/2054270417694291",
+    "title": "Zinc lozenges and the common cold: a meta-analysis comparing zinc acetate and zinc gluconate, and the role of zinc dosage",
+    "first_author": "Hemilä",
+    "year": 2017,
+    "journal": "JRSM open",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Five trials used zinc doses of 80-92 mg/day, common cold duration was reduced by 33%",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24259556",
+    "doi": "10.3945/jn.113.181487",
+    "title": "Zinc absorption by young adults from supplemental zinc citrate is comparable with that from zinc gluconate and higher than from zinc oxide",
+    "first_author": "Wegmüller",
+    "year": 2014,
+    "journal": "The Journal of nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Median (IQR) fractional absorption of zinc from zinc citrate was 61.3% (56.6-71.0)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38367035",
+    "doi": "10.1007/s10238-024-01302-6",
+    "title": "Role of zinc in health and disease",
+    "first_author": "Stiles",
+    "year": 2024,
+    "journal": "Clinical and experimental medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "dietary phytates, casein and calcium can reduce zinc bioavailability",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Gluconate",
+   "what_we_know": "A safe default: cheap, well absorbed (about 61% on an empty stomach) and the form in many of the trials, including acne and cold lozenges. In lozenges, it did about as well as acetate.",
+   "sources": [
+    {
+     "pmid": "24259556",
+     "doi": "10.3945/jn.113.181487",
+     "title": "Zinc absorption by young adults from supplemental zinc citrate is comparable with that from zinc gluconate and higher than from zinc oxide",
+     "first_author": "Wegmüller",
+     "year": 2014,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "was not different from that from zinc gluconate with 60.9% (50.6-71.7)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28515951",
+     "doi": "10.1177/2054270417694291",
+     "title": "Zinc lozenges and the common cold: a meta-analysis comparing zinc acetate and zinc gluconate, and the role of zinc dosage",
+     "first_author": "Hemilä",
+     "year": 2017,
+     "journal": "JRSM open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Properly composed zinc gluconate lozenges may be as effective as zinc acetate lozenges.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Citrate",
+   "what_we_know": "Absorbed as well as gluconate: 61% of each in 15 adults who took 10 mg without food. Pick whichever is cheaper.",
+   "sources": [
+    {
+     "pmid": "24259556",
+     "doi": "10.3945/jn.113.181487",
+     "title": "Zinc absorption by young adults from supplemental zinc citrate is comparable with that from zinc gluconate and higher than from zinc oxide",
+     "first_author": "Wegmüller",
+     "year": 2014,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "zinc citrate, given as a supplement without food, is as well absorbed by healthy adults as zinc gluconate",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Picolinate",
+   "what_we_know": "Sold as the best absorbed, on the strength of one 1987 study of 15 people. Zinc in hair, urine and red blood cells rose on picolinate but not on citrate or gluconate. Blood serum levels didn't clearly rise on any of them. Nobody has shown it works better for a health problem.",
+   "sources": [
+    {
+     "pmid": "3630857",
+     "doi": "10.1007/BF01974946",
+     "title": "Comparative absorption of zinc picolinate, zinc citrate and zinc gluconate in humans",
+     "first_author": "Barrie",
+     "year": 1987,
+     "journal": "Agents and actions",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant change in any of these parameters from zinc gluconate, zinc citrate or placebo administration.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Bisglycinate (glycinate)",
+   "what_we_know": "In 12 women, one 15 mg dose put about 43% more zinc into the blood than gluconate did. That's a single small study of a single dose, so it's promising but no reason to pay a lot more.",
+   "sources": [
+    {
+     "pmid": "18271278",
+     "doi": "10.1024/0300-9831.77.4.243",
+     "title": "A bioavailability study comparing two oral formulations containing zinc (Zn bis-glycinate vs. Zn gluconate) after a single administration to twelve healthy female volunteers",
+     "first_author": "Gandia",
+     "year": 2007,
+     "journal": "International journal for vitamin and nutrition research. Internationale Zeitschrift fur Vitamin- und Ernahrungsforschung. Journal international de vitaminologie et de nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "bis-glycinate significantly increased the oral bioavailability of zinc (+43.4%) compared with the gluconate",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Acetate",
+   "what_we_know": "Mostly a lozenge form. Colds were about 40% shorter in 3 acetate trials and 28% shorter in 4 gluconate trials, a gap that could be chance. A later acetate lozenge trial found no benefit. We found no study comparing how well acetate pills are absorbed.",
+   "sources": [
+    {
+     "pmid": "28515951",
+     "doi": "10.1177/2054270417694291",
+     "title": "Zinc lozenges and the common cold: a meta-analysis comparing zinc acetate and zinc gluconate, and the role of zinc dosage",
+     "first_author": "Hemilä",
+     "year": 2017,
+     "journal": "JRSM open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Three trials that used lozenges composed of zinc acetate found that colds were shortened by 40% and four trials that used zinc gluconate by 28%.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31980506",
+     "doi": "10.1136/bmjopen-2019-031662",
+     "title": "Zinc acetate lozenges for the treatment of the common cold: a randomised controlled trial",
+     "first_author": "Hemilä",
+     "year": 2020,
+     "journal": "BMJ open",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A commercially available zinc acetate lozenge was not effective in treating the common cold",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Oxide",
+   "what_we_know": "The weakest for absorption: about 50%, against 61% for citrate and gluconate, and 3 of 15 people took in almost none. A second study found a smaller gap. It's still the form used in the big eye disease trial, so it isn't useless.",
+   "sources": [
+    {
+     "pmid": "24259556",
+     "doi": "10.3945/jn.113.181487",
+     "title": "Zinc absorption by young adults from supplemental zinc citrate is comparable with that from zinc gluconate and higher than from zinc oxide",
+     "first_author": "Wegmüller",
+     "year": 2014,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Three participants had little or no absorption from zinc oxide.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16372518",
+     "doi": "10.5414/cpp43562",
+     "title": "The pharmacokinetics of zinc from zinc gluconate: a comparison with zinc oxide in healthy men",
+     "first_author": "Siepmann",
+     "year": 2005,
+     "journal": "International journal of clinical pharmacology and therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "AUC(0-24h) was noted 8.1% (1.9 - 14.3%) higher after zinc was given as zinc gluconate when compared to zinc oxide",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Sulfate",
+   "what_we_know": "Used in many older acne and PMS trials. At high doses it's rough on the stomach: in one acne trial, half the zinc group had nausea, vomiting or diarrhea, and about 1 in 5 quit.",
+   "sources": [
+    {
+     "pmid": "153730",
+     "doi": null,
+     "title": "Zinc sulfate in acne vulgaris",
+     "first_author": "Weimar",
+     "year": 1978,
+     "journal": "Archives of dermatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fourteen patients (50%) in the zinc group had side effects of nausea, vomiting, or diarrhea.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "ZMA",
+   "what_we_know": "Zinc with magnesium and vitamin B6, sold to lifters. The version tested had 30 mg of zinc and 450 mg of magnesium. In 42 trained men it added no strength or muscle in 8 weeks, and testosterone didn't rise in the 26 who had it checked.",
+   "sources": [
+    {
+     "pmid": "18500945",
+     "doi": "10.1186/1550-2783-1-2-12",
+     "title": "Effects of Zinc Magnesium Aspartate (ZMA) Supplementation on Training Adaptations and Markers of Anabolism and Catabolism",
+     "first_author": "Wilborn",
+     "year": 2004,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Results indicate that ZMA supplementation during training does not appear to enhance training adaptations in resistance trained populations.",
+     "funding_or_coi": "The ZMA product was supplied by industry (Cytodyne)."
+    }
+   ]
+  },
+  {
+   "form": "Nasal sprays and gels",
+   "what_we_know": "Avoid them. Two reports from one clinic describe people who lost their sense of smell after using zinc gel in the nose.",
+   "sources": [
+    {
+     "pmid": "20644061",
+     "doi": "10.1001/archoto.2010.111",
+     "title": "The Bradford Hill criteria and zinc-induced anosmia: a causality analysis",
+     "first_author": "Davidson",
+     "year": 2010,
+     "journal": "Archives of otolaryngology--head & neck surgery",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "intranasal zinc gluconate therapy causes hyposmia and anosmia",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "40 mg a day for adults in the US and 25 mg a day in Europe. Cold lozenges go well over that, so keep them to a few days. Eye formulas do too, which is why they add copper and belong with an eye doctor.",
+  "side_effects": "Nausea is the big one, about 1.5 times as likely as with a dummy pill in cold trials. Lozenges also cause a bad taste and a sore mouth. High doses can bring vomiting, stomach pain and diarrhea. More than 50 mg a day can lower HDL, the good cholesterol. Zinc in the nose has been tied to loss of smell: people described burning, then losing their smell within 48 hours. In trials of nasal sprays used for a month, about 1,400 users reported no such loss, so it may be rare. It still isn't worth the gamble.",
+  "interactions": "Antibiotics: 45 mg of zinc cut tetracycline absorption by about 30%. A multivitamin with zinc cut ciprofloxacin by about a quarter, and one that also had iron cut it by more than half. Doxycycline wasn't affected in one test of 7 people, but a newer review still lists it. Ask your pharmacist how far apart to take them. Risedronate (for bone loss): zinc may block it too. Iron: 22 mg of zinc a day lowered iron stores in young women who were already low. Copper: long, high use drains it. Calcium can cut how much zinc you absorb.",
+  "talk_to_clinician_first": "Anyone with kidney or liver disease, anyone over 70 planning on high doses, and anyone taking antibiotics or bone-loss medicine. If you're pregnant, ask first: extra zinc hasn't been shown to improve outcomes for mother or baby. You're more likely to be low if you're vegan or vegetarian, have a gut problem that affects absorption, or take water pills (diuretics). A doctor can check. Ask a doctor before giving it to a child, too.",
+  "sources": [
+   {
+    "pmid": "38999082",
+    "doi": "10.3390/molecules29133130",
+    "title": "Zinc Toxicity: Understanding the Limits",
+    "first_author": "Schoofs",
+    "year": 2024,
+    "journal": "Molecules (Basel, Switzerland)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The European Food Safety Authority (EFSA) defines the tolerable upper intake level (UL) as 25 mg per day, whereas the Food and Drug Administration (FDA) allows 40 mg per day.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34728441",
+    "doi": "10.1136/bmjopen-2020-047474",
+    "title": "Zinc for the prevention or treatment of acute viral respiratory tract infections in adults: a rapid systematic review and meta-analysis of randomised controlled trials",
+    "first_author": "Hunter",
+    "year": 2021,
+    "journal": "BMJ open",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "postmarketing surveillance has identified cases of long-lasting anosmia associated with a zinc gluconate nasal gel",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16943449",
+    "doi": "10.1080/07315724.2006.10719537",
+    "title": "The effect of zinc supplementation in humans on plasma lipids, antioxidant status and thrombogenesis",
+    "first_author": "Hughes",
+    "year": 2006,
+    "journal": "Journal of the American College of Nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "plasma high-density lipoprotein (HDL)-c concentrations decline when zinc supplements provide a dose >50 mg/d",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16467707",
+    "doi": "10.1097/01.mlg.0000191549.17796.13",
+    "title": "Intranasal zinc and anosmia: the zinc-induced anosmia syndrome",
+    "first_author": "Alexander",
+    "year": 2006,
+    "journal": "The Laryngoscope",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This was followed by an immediate sensation of burning lasting minutes to hours. Loss of sense of smell was then perceived within 48 hours.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "786686",
+    "doi": "10.1007/BF00614009",
+    "title": "Effect of zinc sulphate on the absorption of tetracycline and doxycycline in man",
+    "first_author": "Penttilä",
+    "year": 1975,
+    "journal": "European journal of clinical pharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the excretion of tetracycline in urine were reduced by about 30%",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2610494",
+    "doi": "10.1128/AAC.33.11.1841",
+    "title": "Effect of ferrous sulfate and multivitamins with zinc on absorption of ciprofloxacin in normal volunteers",
+    "first_author": "Polk",
+    "year": 1989,
+    "journal": "Antimicrobial agents and chemotherapy",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Ferrous sulfate and multivitamins with zinc significantly impaired the absorption of ciprofloxacin.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2054264",
+    "doi": "10.1111/j.1365-2125.1991.tb05526.x",
+    "title": "Clinical and chemical interactions between iron preparations and ciprofloxacin",
+    "first_author": "Kara",
+    "year": 1991,
+    "journal": "British journal of clinical pharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "and a Centrum Forte tablet (1.4 mg l-1, P less than 0.01 and 5.4 mg l-1 h, P less than 0.01, respectively)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38367035",
+    "doi": "10.1007/s10238-024-01302-6",
+    "title": "Role of zinc in health and disease",
+    "first_author": "Stiles",
+    "year": 2024,
+    "journal": "Clinical and experimental medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "oral zinc supplementation may decrease the absorption of drugs like ciprofloxacin, doxycycline and risedronate",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12097660",
+    "doi": "10.1093/jn/132.7.1860",
+    "title": "Supplemental zinc lowers measures of iron status in young women with low iron reserves",
+    "first_author": "Donangelo",
+    "year": 2002,
+    "journal": "The Journal of nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "use of a modest zinc supplement improves zinc indices, but also appears to induce a cellular iron deficiency",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42217623",
+    "doi": "10.1016/j.clnesp.2026.103368",
+    "title": "Characterizing clinical patterns and associated factors of zinc-induced copper deficiency: Insights from large-scale pharmacovigilance databases",
+    "first_author": "Hiyama",
+    "year": 2026,
+    "journal": "Clinical nutrition ESPEN",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Advanced age, CKD, and higher zinc dosages are potentially associated with ZICD.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43188752",
+    "doi": "10.1002/ncp.70209",
+    "title": "Zinc-induced copper deficiency in patients with liver cirrhosis: A case series and recommendations for future practice",
+    "first_author": "Makepeace",
+    "year": 2026,
+    "journal": "Nutrition in clinical practice : official publication of the American Society for Parenteral and Enteral Nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Clinical manifestations of copper deficiency included anemia (100%)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33724446",
+    "doi": "10.1002/14651858.CD000230.pub6",
+    "title": "Zinc supplementation for improving pregnancy and infant outcome",
+    "first_author": "Carducci",
+    "year": 2021,
+    "journal": "The Cochrane database of systematic reviews",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "There is not enough evidence that zinc supplementation during pregnancy results in improvements in maternal or neonatal outcomes.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23595983",
+    "doi": "10.1002/jsfa.6179",
+    "title": "Effect of vegetarian diets on zinc status: a systematic review and meta-analysis of studies in humans",
+    "first_author": "Foster",
+    "year": 2013,
+    "journal": "Journal of the science of food and agriculture",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Populations that habitually consume vegetarian diets have low zinc intakes and status.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Zinc boosts testosterone",
+   "reality": "Only if you were short of zinc to begin with. In 9 older men who were a little low, it went from about 240 to 460 ng/dL. In cyclists who ate enough zinc, 30 mg a day did nothing to resting testosterone.",
+   "sources": [
+    {
+     "pmid": "8875519",
+     "doi": "10.1016/s0899-9007(96)80058-x",
+     "title": "Zinc status and serum testosterone levels of healthy adults",
+     "first_author": "Prasad",
+     "year": 1996,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Zinc supplementation of marginally zinc-deficient normal elderly men for six months resulted in an increase in serum testosterone from 8.3 +/- 6.3 to 16.0 +/- 4.4 nmol/L",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21744023",
+     "doi": "10.1007/s12011-011-9138-2",
+     "title": "Effect of zinc and selenium supplementation on serum testosterone and plasma lactate in cyclist after an exhaustive exercise bout",
+     "first_author": "Shafiei Neek",
+     "year": 2011,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "had no significant effect on resting testosterone and lactate levels of subjects who consume a zinc and selenium sufficient diet",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "ZMA builds muscle while you sleep",
+   "reality": "Not as far as we can tell. In 42 trained lifters, 8 weeks of ZMA before bed added no more muscle or strength than a dummy pill. Testosterone, checked in 26 of them, didn't rise either.",
+   "sources": [
+    {
+     "pmid": "18500945",
+     "doi": "10.1186/1550-2783-1-2-12",
+     "title": "Effects of Zinc Magnesium Aspartate (ZMA) Supplementation on Training Adaptations and Markers of Anabolism and Catabolism",
+     "first_author": "Wilborn",
+     "year": 2004,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Results indicate that ZMA supplementation during training does not appear to enhance training adaptations in resistance trained populations.",
+     "funding_or_coi": "The ZMA product was supplied by industry (Cytodyne)."
+    }
+   ]
+  },
+  {
+   "claim": "Zinc gives your immune system a boost",
+   "reality": "It fixes a weak spot if you're low, but more isn't better. In 38 healthy men, 30 mg a day for 14 weeks didn't change their immune cell counts. Healthy people aged 55 to 70 saw no lasting change either.",
+   "sources": [
+    {
+     "pmid": "12720590",
+     "doi": "10.1079/BJN2003826",
+     "title": "Zinc supplementation has no effect on circulating levels of peripheral blood leucocytes and lymphocyte subsets in healthy adult men",
+     "first_author": "Bonham",
+     "year": 2003,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was no effect of Zn supplementation on circulating levels of peripheral blood leucocytes or on lymphocyte subsets",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17595415",
+     "doi": "10.1093/gerona/62.6.598",
+     "title": "Effect of zinc supplementation on the immune status of healthy older individuals aged 55-70 years: the ZENITH Study",
+     "first_author": "Hodkinson",
+     "year": 2007,
+     "journal": "The journals of gerontology. Series A, Biological sciences and medical sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "do not have significant long-term effects on immune status in apparently healthy persons aged 55-70 years",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Any zinc will do when you have a cold",
+   "reality": "Form and dose matter. The trials that worked used lozenges adding up to more than 75 mg a day. Lozenges with less did nothing, and some flavorings, like citric acid, sorbitol and mannitol, can lock up the zinc.",
+   "sources": [
+    {
+     "pmid": "28515951",
+     "doi": "10.1177/2054270417694291",
+     "title": "Zinc lozenges and the common cold: a meta-analysis comparing zinc acetate and zinc gluconate, and the role of zinc dosage",
+     "first_author": "Hemilä",
+     "year": 2017,
+     "journal": "JRSM open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The mean common cold duration was 33% (95% CI 21% to 45%) shorter for the zinc groups of the seven included trials.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39478818",
+     "doi": "10.3389/fmed.2024.1470004",
+     "title": "Shortcomings in the Cochrane review on zinc for the common cold (2024)",
+     "first_author": "Hemilä",
+     "year": 2024,
+     "journal": "Frontiers in medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Some of the zinc lozenges examined in the trials contained citric acid, tartaric acid, mannitol-sorbitol, or other substances that bind zinc",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's a mineral, so you can't overdo it",
+   "reality": "You can. One woman on 135 mg a day for 7 years ended up with very low copper, low white blood cells and trouble walking. Her walking only partly recovered.",
+   "sources": [
+    {
+     "pmid": "26113737",
+     "doi": "10.1177/0004563215595429",
+     "title": "The role of the clinical biochemist in detection of zinc-induced copper deficiency",
+     "first_author": "Duncan",
+     "year": 2016,
+     "journal": "Annals of clinical biochemistry",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "she only had partial improvement in neurological status",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Loss of Smell",
+   "why": "Nasal zinc gel is tied to lasting loss of smell in two clinic reports (17 and 25 patients). It is a top buyer worry with no matching claim name, so it sits in the safety section and the cold row for now."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: the daily limit was used up. Every DOI we cite was matched in OpenAlex, which showed no retractions. Papers without a DOI were matched in PubMed.",
+  "Cold Duration: graded on the pooled average (2.4 days, moderate) with low consistency. \"Mixed\" would also be fair. The letter is C either way.",
+  "Period Pain: a B by the rules, but the average is unusually large, small negative trials may be missing, and all trials come from three countries.",
+  "PMS Symptoms: reviews count 5 trials. We could open 3 separate ones, and two papers seem to describe the same 60 women, so 3 is a floor.",
+  "Sperm Quality: we could not open the full Wong 2002 paper. Its summary gives no separate result for the zinc-only group.",
+  "The AREDS (2001), AREDS2 (2013) and zinc plus folic acid (2020) papers each have a published correction. We did not see the corrections change the results cited here.",
+  "Muscle Strength: a 1982 double-blind trial (Krotkiewski) exists, but we could not open its results."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "zinc AND common cold AND meta-analysis",
+   "results": "22 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND lozenges AND cold, trials",
+   "results": "75 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc[Title] AND (cold OR respiratory) AND lozenges, 2020 to 2026",
+   "results": "11 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND respiratory infection AND (meta-analysis OR systematic review)",
+   "results": "65 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc supplementation AND testosterone AND (meta-analysis OR systematic review)",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc[Title] AND testosterone, trials",
+   "results": "152 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND older adults AND testosterone AND randomized AND placebo",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ZMA (zinc magnesium aspartate)",
+   "results": "562 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND sperm AND (meta-analysis OR systematic review)",
+   "results": "6 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc[Title] AND infertile men AND randomized",
+   "results": "35 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "acne AND oral zinc, trials",
+   "results": "44 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND (glucose OR diabetes) AND meta-analysis",
+   "results": "23 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND depression AND meta-analysis",
+   "results": "10 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND diarrhea AND (meta-analysis OR Cochrane)",
+   "results": "39 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND adult diarrhea AND randomized AND placebo",
+   "results": "6 hits, none for ordinary adult diarrhea"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND macular degeneration",
+   "results": "33 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND (muscle strength OR exercise) AND randomized",
+   "results": "66 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND (athletes OR resistance training OR handgrip)",
+   "results": "16 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND copper status",
+   "results": "161 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc-induced copper deficiency[Title]",
+   "results": "22 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND (dysmenorrhea OR premenstrual)",
+   "results": "14 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND premenstrual syndrome AND placebo AND trial",
+   "results": "8 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc[Title] AND hair loss AND randomized",
+   "results": "13 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND alopecia areata AND placebo",
+   "results": "3 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc[Title] AND prostate cancer AND supplement",
+   "results": "3 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc supplementation AND prostate cancer AND randomized AND placebo AND incidence",
+   "results": "3 hits, none of zinc alone"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc[Title] AND (hair loss OR alopecia OR telogen effluvium) AND placebo",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "anosmia AND intranasal zinc",
+   "results": "23 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc absorption AND forms AND humans AND randomized",
+   "results": "17 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc AND (ciprofloxacin OR tetracycline OR doxycycline) AND absorption",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "zinc supplementation[Title] AND meta-analysis[Title]",
+   "results": "87 hits"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on the DOIs cited",
+   "results": "94 of 94 matched exactly, 0 retracted"
+  }
+ ]
+}
