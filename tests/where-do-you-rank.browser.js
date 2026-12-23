@@ -54,6 +54,7 @@ async function open(opt) {
   return t;
 }
 const tall = async (p, want) => { for (let i = 0; i < 90; i++) { const [a, b] = [await p.textContent("#height"), want].map((x) => x.split("'").reduce((f, n) => f * 12 + parseInt(n), 0)); if (a === b) return; await p.click(`.rk-hb[data-dir="${a < b ? 1 : -1}"]`); } };      // 5'10"
+const inches = (x) => x.split("'").reduce((f, n) => f * 12 + parseInt(n), 0);      // 5'10" -> 70
 const pick = (g, v) => `#rk-entry .seg[data-name=${g}] [data-value="${v}"]`;
 
 const CASES = {
@@ -226,7 +227,7 @@ const CASES = {
   async "height: one bar, from the average for the sex picked"() {
     const t = await open(), p = t.page, h = () => t.text("#height"); await t.start("height"); await p.click("#sex [data-value=m]"); eq(await h(), "5'9\"", "men"); await p.click("#sex [data-value=f]"); eq(await h(), "5'4\"", "women"); await p.click(pick("units", "metric")); eq(await h(), "162 cm", "in cm"); await p.click(pick("units", "imperial"));
     await p.click(".rk-hb[data-dir='1']"); eq(await h(), "5'5\"", "+ is an inch"); await p.click("#sex [data-value=m]"); eq(await h(), "5'5\"", "a height they set stays"); await p.click(pick("units", "metric")); eq(await h(), "165 cm", "converted"); await p.click(pick("units", "imperial")); eq(await h(), "5'5\"", "and back unchanged");
-    await p.focus("#height"); await p.keyboard.press("ArrowUp"); eq(await h() + await p.getAttribute("#height", "aria-valuetext"), "5'6\"5 feet 6 inches", "arrow keys"); const b = await p.locator(".rk-hb[data-dir='-1']").boundingBox(); await p.mouse.move(b.x + 20, b.y + 20); await p.mouse.down(); await p.waitForTimeout(900); await p.mouse.up(); ok(parseInt((await h()).split("'")[1]) < 5, "holding keeps going: " + await h()); await t.done("height bar");
+    await p.focus("#height"); await p.keyboard.press("ArrowUp"); eq(await h() + await p.getAttribute("#height", "aria-valuetext"), "5'6\"5 feet 6 inches", "arrow keys"); const b = await p.locator(".rk-hb[data-dir='-1']").boundingBox(); await p.mouse.move(b.x + 20, b.y + 20); await p.mouse.down(); await p.waitForTimeout(900); await p.mouse.up(); ok(inches(await h()) < 65, "holding keeps going: " + await h()); await t.done("height bar");
   },
   async "how you stack up: by age and by body weight"() {
     const t = await open(), p = t.page, rows = () => p.locator("#rk-rows li").evaluateAll((l) => l.map((e) => e.children[0].textContent + " " + e.children[2].textContent)); await t.bench(135);
@@ -404,7 +405,7 @@ const CASES = {
     const cdp = await p.context().newCDPSession(p), touch = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] }), at = async (d) => { const b = await p.locator(`.rk-hb[data-dir="${d}"]`).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
     for (const d of [1, -1]) { await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(100); const [x, y] = await at(d); await touch("touchStart", x, y); for (let i = 1; i <= 10; i++) { await touch("touchMove", x, y - i * 12); await p.waitForTimeout(16); } await touch("touchEnd"); await p.waitForTimeout(150); ok(await p.evaluate(() => scrollY) > 20, "the page scrolled"); eq(await h(), "5'9\" unset", "still nobody's height"); }
     await p.tap(".rk-hb[data-dir='1']"); eq(await h(), "5'10\"", "a tap is one step"); await p.tap(".rk-hb[data-dir='1']"); eq(await h(), "5'11\"", "and the next one"); await p.waitForTimeout(100);
-    const [x, y] = await at(-1); await touch("touchStart", x, y); await p.waitForTimeout(900); await touch("touchEnd"); const down = await h(); ok(parseInt(down.split("'")[1]) < 9, "holding keeps going: " + down); await p.waitForTimeout(300); eq(await h(), down, "and stops when let go"); await p.tap(".rk-hb[data-dir='1']"); ok(await h() !== down, "the next tap counts"); await t.done("height by thumb");
+    const [x, y] = await at(-1); await touch("touchStart", x, y); await p.waitForTimeout(900); await touch("touchEnd"); const down = await h(); ok(inches(down) < 69, "holding keeps going: " + down); await p.waitForTimeout(300); eq(await h(), down, "and stops when let go"); await p.tap(".rk-hb[data-dir='1']"); ok(await h() !== down, "the next tap counts"); await t.done("height by thumb");
     const u = await open(), q = u.page, g = () => u.text("#height"); await u.start("height"); await q.click("#sex [data-value=m]"); const b = await q.locator(".rk-hb[data-dir='1']").boundingBox(); await q.mouse.move(b.x + 20, b.y + 20); await q.mouse.down(); await q.mouse.move(b.x + 20, b.y - 80); await q.mouse.up(); eq(await g(), "5'10\"", "a mouse steps on the press"); await q.focus(".rk-hb[data-dir='1']"); await q.keyboard.press("Enter"); eq(await g(), "5'11\"", "dragged off, the next key press still counts");
     const v = await q.locator("#height").boundingBox(); await q.reload(); await u.start("height"); await q.mouse.click(v.x + v.width / 2, (await q.locator(".rk-hstep").boundingBox()).y + 4); eq(await q.evaluate(() => document.getElementById("height").classList.contains("is-unset")), false, "a tap anywhere in the bar's height says yes"); await u.done("height by mouse");
   },
