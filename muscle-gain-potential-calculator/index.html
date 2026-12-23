@@ -138,7 +138,7 @@
             <tbody id="r-table"></tbody>
           </table>
         </div>
-        <p class="note">Realistic = 95% of the maximum. Weights and tape measurements are at your target body fat.</p>
+        <p class="note">Realistic = 95% of the maximum. Weights are at your target body fat.</p>
 
         <h2>Your timeline</h2>
         <div class="timeline" id="r-timeline"></div>
@@ -234,11 +234,11 @@
         var wIn = lenIn("wrist"), aIn = lenIn("ankle");
         var lb = metric ? B.num("weight") * B.LB_PER_KG : B.num("weight");
         var tbf = B.num("tbf");
-        var missing = !(hIn > 0) ? (metric ? "height-cm" : "height-ft") : !(lb > 0) ? "weight" : !(wIn > 0) ? "wrist" : !(aIn > 0) ? "ankle" : "";
+        var missing = !(hIn > 0) ? (metric ? "height-cm" : "height-ft") : !metric && isNaN(B.num("height-in")) ? "height-in" : !(lb > 0) ? "weight" : !(wIn > 0) ? "wrist" : !(aIn > 0) ? "ankle" : "";
         // Name the box that's empty; then catch typos, such as centimeters typed while the page is in inches.
         var wrong = missing || (!metric && B.num("height-in") >= 12 ? "height-in" : hIn < 48 || hIn > 90 ? (metric ? "height-cm" : "height-ft")
           : lb < 66 || lb > 661.5 ? "weight" : wIn < 4.5 || wIn > 11 ? "wrist" : aIn < 6 || aIn > 15 ? "ankle" : "");
-        var EMPTY = { "height-ft": "Please enter your height.", "height-cm": "Please enter your height.", weight: "Please enter your weight.", wrist: "Please measure and enter your wrist.", ankle: "Please measure and enter your ankle." };
+        var EMPTY = { "height-in": "Please add the inches to your height (0 if there are none).", "height-ft": "Please enter your height.", "height-cm": "Please enter your height.", weight: "Please enter your weight.", wrist: "Please measure and enter your wrist.", ankle: "Please measure and enter your ankle." };
         var LIMITS = {
           "height-ft": "height: it should be between 4 and 7.5 feet.", "height-cm": "height: it should be between 122 and 228 cm.", "height-in": "height: inches go from 0 to 11.",
           weight: "weight: it should be between " + (metric ? "30 and 300 kg." : "66 and 660 lb."),

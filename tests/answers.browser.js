@@ -182,7 +182,7 @@ const PAGES = {
       // Muscle potential: the empty box is named, typos are caught, and the bar's tag stays whole at both ends
       { const D = { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "9" }, err = async (p) => (await p.locator("#form .error, #form [role=alert]").allInnerTexts()).join(" ");
         for (const [o, say, m] of [[{ ankle: "" }, "ankle", "an empty ankle"], [{ wrist: "" }, "wrist", "an empty wrist"], [{ weight: "" }, "weight", "an empty weight"], [{ "height-ft": "", "height-in": "" }, "height", "an empty height"],
-          [{ wrist: "17.5" }, "wrist", "a wrist in cm"], [{ ankle: "22.5" }, "ankle", "an ankle in cm"], [{ "height-ft": "9" }, "height", "9 feet tall"], [{ "height-in": "14" }, "inches", "14 inches"], [{ weight: "1000" }, "weight", "1000 lb"]]) {
+          [{ "height-in": "" }, "inches", "blank inches"], [{ wrist: "17.5" }, "wrist", "a wrist in cm"], [{ ankle: "22.5" }, "ankle", "an ankle in cm"], [{ "height-ft": "9" }, "height", "9 feet tall"], [{ "height-in": "14" }, "inches", "14 inches"], [{ weight: "1000" }, "weight", "1000 lb"]]) {
           const p = await open("muscle-gain-potential-calculator"); await fill(p, { ...D, ...o }); await go(p); const t = (await err(p)).toLowerCase();
           ok(t.includes(say) && !await shown(p), "muscle: " + m + " is named, no result (" + t + ")"); await p.context().close(); }
         for (const w of [320, 390, 1280]) for (const [bf, lb, m] of [["8", "205", "at the maximum"], ["9", "190", "near it"], ["45", "120", "far below"]]) {
