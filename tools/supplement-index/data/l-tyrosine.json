@@ -1,0 +1,2126 @@
+{
+ "slug": "l-tyrosine",
+ "name": "L-Tyrosine",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "A stress supplement rather than a daily focus pill: it has held attention and memory together in the cold, after a night awake or while juggling tasks, and the doses that did that were 7 to 11 g, not the 500 mg in a capsule.",
+ "rows": [
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 28,
+   "studies_min": true,
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine on its own that tested attention, processing speed or executive tasks in healthy adults. No meta-analysis of tyrosine and thinking has been published; we searched PubMed for one. The three published reviews (Jongkees 2015, Hase 2015, Attipoe 2015) describe the trials without pooling them, and a 2026 pooled analysis is registered but has no results yet. Memory-only trials are counted in the Memory row instead. A 2017 trial that reported a gain (Jongkees, Cortex) has since been retracted and is left out.",
+   "counted_trials": [
+    {
+     "pmid": "2736402",
+     "who": "Banderet 1989",
+     "result": "split"
+    },
+    {
+     "pmid": "8293316",
+     "who": "Deijen 1994",
+     "result": "benefit"
+    },
+    {
+     "pmid": "7794222",
+     "who": "Neri 1995",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10548261",
+     "who": "Thomas 1999",
+     "result": "split"
+    },
+    {
+     "pmid": "10230711",
+     "who": "Deijen 1999",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12887140",
+     "who": "Magill 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17078981",
+     "who": "O'Brien 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17585971",
+     "who": "Mahoney 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23011654",
+     "who": "Watson 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "24141022",
+     "who": "Kishore 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24433977",
+     "who": "Colzato 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25257259",
+     "who": "Colzato 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "25598314",
+     "who": "Steenbergen 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25326727",
+     "who": "Coull 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "26285023",
+     "who": "Coull 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "27403851",
+     "who": "Colzato 2016",
+     "result": "split"
+    },
+    {
+     "pmid": "29980424",
+     "who": "Stock 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "30094335",
+     "who": "Bloemendaal 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "30552060",
+     "who": "Dennison 2019",
+     "result": "split"
+    },
+    {
+     "pmid": "31521870",
+     "who": "Robson 2020",
+     "result": "worse"
+    },
+    {
+     "pmid": "32084218",
+     "who": "Frobose 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "33919136",
+     "who": "Lim 2021",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Kishore 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36548401",
+     "who": "Mathar 2022",
+     "result": "split"
+    },
+    {
+     "pmid": "38975711",
+     "who": "McAllister 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39820592",
+     "who": "Donnan 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41818465",
+     "who": "Solon-Junior 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42676602",
+     "who": "Bilgin 2026",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The wins and the misses split along one line: 12 of the 28 trials found a gain and most of those put people under cold, sleep loss, noise or heavy multitasking. In rested people the picture is messy, two trials in people over 60 came out worse, and the trials are small, mostly 8 to 30 people.",
+   "safety_label": null,
+   "effect_number": "No pooled estimate exists. Of 28 trials: 12 found a benefit, 8 found a benefit on one measure and nothing on another, 7 found nothing, 1 found tyrosine worse. Trial sizes 8 to 80.",
+   "real_life": "Under real strain, like a cold night or a shift without sleep, it has kept people from sliding rather than made them sharper than usual. On an ordinary day at your desk, expect nothing.",
+   "groups": [
+    {
+     "group": "People under cold, heat, noise or sleep loss",
+     "finding": "Most of the gains come from here: soldiers immersed in cold water, cadets after a week of combat training and people kept awake overnight did better on attention and tracking tasks than on placebo."
+    },
+    {
+     "group": "Rested adults doing demanding lab tasks",
+     "finding": "Results are split. Several small trials found better task switching and better stopping of an unwanted response, and others found nothing or worse scores, including one where 2 g made card-sorting worse under high load."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "Two trials point the wrong way: the older the person, the more tyrosine slowed their anticipatory braking on a stop task, and higher doses went with worse working memory."
+    }
+   ],
+   "dose": "100 to 150 mg per kg of body weight in the stress trials, which is 7 to 11 g for a 75 kg person. The lab trials used a flat 2 g. Nobody has tested 500 mg on its own.",
+   "duration": "Nearly all of these were a single dose taken 1 to 2 hours before testing. The longest was 5 days.",
+   "plain_english": "This is tyrosine's best case, and it comes with a big asterisk. When people are cold, sleep deprived or juggling several tasks at once, a large dose has kept attention and thinking from dropping as much as on placebo. In rested people the trials disagree, and a few found it made things worse. The doses that did anything were 7 to 11 g, not the 500 mg in a capsule.",
+   "sources": [
+    {
+     "pmid": "26424423",
+     "doi": "10.1016/j.jpsychires.2015.08.014",
+     "title": "Effect of tyrosine supplementation on clinical and healthy populations under stress or cognitive demands--A review",
+     "first_author": "Jongkees",
+     "year": 2015,
+     "journal": "Journal of Psychiatric Research",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "TYR does seem to effectively enhance cognitive performance, particularly in short-term stressful and/or cognitively demanding situations. We conclude that TYR is an effective enhancer of cognition, but only when neurotransmitter function is intact and DA and/or NE is temporarily depleted.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25797188",
+     "doi": "10.1016/j.pbb.2015.03.008",
+     "title": "Behavioral and cognitive effects of tyrosine intake in healthy human adults",
+     "first_author": "Hase",
+     "year": 2015,
+     "journal": "Pharmacology Biochemistry and Behavior",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "In most behavioral studies, there were no significant effects of tyrosine on exercise performance. In contrast, cognitive studies employing neuropsychological measures found that tyrosine loading acutely counteracts decrements in working memory and information processing",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26126245",
+     "doi": "10.7205/MILMED-D-14-00594",
+     "title": "Tyrosine for Mitigating Stress and Enhancing Performance in Healthy Adult Humans, a Rapid Evidence Assessment of the Literature",
+     "first_author": "Attipoe",
+     "year": 2015,
+     "journal": "Military Medicine",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "On the basis of the available evidence, no recommendation could be made for the effect of tyrosine on physical performance under stressful physical conditions. However, a weak recommendation in favor of tyrosine was made for cognitive stress",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17585971",
+     "doi": "10.1016/j.physbeh.2007.05.003",
+     "title": "Tyrosine supplementation mitigates working memory decrements during cold exposure",
+     "first_author": "Mahoney",
+     "year": 2007,
+     "journal": "Physiology and Behavior",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "When volunteers consumed TYR, correct responses increased on a Match-to-Sample memory measure (p<.05) and study time for the sample was shorter (p<.05), indicative of more rapid and accurate information processing.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10230711",
+     "doi": "10.1016/s0361-9230(98)00163-4",
+     "title": "Tyrosine improves cognitive performance and reduces blood pressure in cadets after one week of a combat training course",
+     "first_author": "Deijen",
+     "year": 1999,
+     "journal": "Brain Research Bulletin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The group supplied with the tyrosine-rich drink performed better on a memory and a tracking task than the group supplied with the carbohydrate-rich drink. In addition, the supplementation of tyrosine decreased systolic blood pressure. No effects on mood were found.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25598314",
+     "doi": "10.1016/j.neuropsychologia.2015.01.022",
+     "title": "Tyrosine promotes cognitive flexibility: evidence from proactive vs. reactive control during task switching performance",
+     "first_author": "Steenbergen",
+     "year": 2015,
+     "journal": "Neuropsychologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared to a neutral placebo, TYR promoted cognitive flexibility (i.e. reduced switching costs).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38975711",
+     "doi": "10.1080/10253890.2024.2375588",
+     "title": "Impact of L-theanine and L-tyrosine on markers of stress and cognitive performance in response to a virtual reality based active shooter training drill",
+     "first_author": "McAllister",
+     "year": 2024,
+     "journal": "Stress",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ingestion of L-theanine and L-tyrosine did not impact markers of stress. However, the L-tyrosine treatment demonstrated significantly lower missed responses compared to the placebo treatment group during the Stroop challenge.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Several trials found nothing, and some found tyrosine worse. In the heat it has failed twice on cognition (Watson 2012, Coull 2016), and Donnan 2025 and Solon-Junior 2026 found no change in decision making or vigilance under exercise and mental fatigue. Robson 2020 found 2 g made card sorting worse under high cognitive load, and in older adults Bloemendaal 2018 and van de Rest 2017 found worse performance, the latter at higher doses. One supporting trial in this area, Jongkees 2017 in Cortex, has been retracted and we excluded it. Searched: tyrosine AND cognition AND meta-analysis; tyrosine[Title] AND meta-analysis[Title]; tyrosine AND cognitive AND placebo, newest first.",
+   "counter_sources": [
+    {
+     "pmid": "31521870",
+     "doi": "10.1016/j.jad.2019.09.031",
+     "title": "Tyrosine negatively affects flexible-like behaviour under cognitively demanding conditions",
+     "first_author": "Robson",
+     "year": 2020,
+     "journal": "Journal of Affective Disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Contrary to expectations, we found that instead of ameliorating performance under the high cognitive load condition, tyrosine worsened cognitive flexibility.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30094335",
+     "doi": "10.1523/ENEURO.0035-17.2018",
+     "title": "Neuro-Cognitive Effects of Acute Tyrosine Administration on Reactive and Proactive Response Inhibition in Healthy Older Adults",
+     "first_author": "Bloemendaal",
+     "year": 2018,
+     "journal": "eNeuro",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Across the group, tyrosine did not alter reactive or proactive inhibition behaviorally ... increasing age was associated with a greater detrimental effect of tyrosine compared with placebo on proactive slowing.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29168741",
+     "doi": "10.3390/nu9121279",
+     "title": "Dose-Dependent Effects of Oral Tyrosine Administration on Plasma Tyrosine Levels and Cognition in Aging",
+     "first_author": "van de Rest",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Load-dependent working memory performance decreased with higher doses of tyrosine (p = 0.048), especially in older adults with greater dose-dependent plasma tyrosine responses (p = 0.035).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26285023",
+     "doi": "10.1249/MSS.0000000000000757",
+     "title": "Tyrosine Ingestion and Its Effects on Cognitive and Physical Performance in the Heat",
+     "first_author": "Coull",
+     "year": 2016,
+     "journal": "Medicine and Science in Sports and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Despite marked elevations in serum TYR concentration, ingestion of TYR did not influence cognitive function or physical performance during exercise heat stress.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39820592",
+     "doi": "10.1371/journal.pone.0317486",
+     "title": "Tyrosine supplementation is ineffective in facilitating soccer players' physical and cognitive performance during high-intensity intermittent exercise in hot conditions",
+     "first_author": "Donnan",
+     "year": 2025,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were found for peak power output (p = .486; 715 +/- 98W vs 724 +/- 98W, respectively), decision-making (p = .627; 86.9 +/- 10.7% vs 88.6 +/- 7.0%, respectively), cognitive appraisal",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "claim": "Memory",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 12,
+   "studies_min": true,
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone with a memory test as an outcome (delayed matching to sample, running memory, N-back, reference-back) in healthy adults. No meta-analysis covers this outcome. The retracted 2017 Cortex trial, which reported better N-back scores, is excluded.",
+   "counted_trials": [
+    {
+     "pmid": "8029265",
+     "who": "Shurtleff 1994",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10548261",
+     "who": "Thomas 1999",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10230711",
+     "who": "Deijen 1999",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12887140",
+     "who": "Magill 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17078981",
+     "who": "O'Brien 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17585971",
+     "who": "Mahoney 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24379768",
+     "who": "Colzato 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27403851",
+     "who": "Colzato 2016",
+     "result": "split"
+    },
+    {
+     "pmid": "29168741",
+     "who": "van de Rest 2017",
+     "result": "worse"
+    },
+    {
+     "pmid": null,
+     "who": "Hase 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32133585",
+     "who": "Jongkees 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "32084218",
+     "who": "Frobose 2020",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Seven of 12 trials found better memory, and the clearest ones were in the cold or on a hard version of a task. But the trials are tiny, several come from the same two labs, and the two trials in older adults went the other way, one of them worse at higher doses.",
+   "effect_number": "No pooled estimate exists. Of 12 trials: 7 found a benefit, 2 found it only in part of the sample, 2 found nothing, 1 found worse memory. Trials ran 8 to 49 people.",
+   "safety_label": null,
+   "real_life": "In the clearest cold-water trial, people on placebo scored 18 percent lower on a memory matching task than they had in the warm, and people on tyrosine scored like their warm day.",
+   "groups": [
+    {
+     "group": "People in the cold",
+     "finding": "Three separate military trials found tyrosine protected working memory during cold air or cold water immersion, at 150 to 300 mg per kg."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "In a dose test using 100, 150 and 200 mg per kg, working memory on the harder levels got worse as the dose went up."
+    }
+   ],
+   "dose": "150 to 300 mg per kg in the cold and sleep loss trials, which is 11 to 22 g for a 75 kg person. The N-back lab trials used 2 g.",
+   "duration": "Single dose, 1 to 2 hours before the test, in every trial but one that ran 5 days.",
+   "plain_english": "Protecting memory under physical stress is the thing tyrosine has done most often. Soldiers immersed in cold water remembered a sequence better on tyrosine than on a dummy bar, and so did people kept awake all night. The trials are small, and two in people over 60 found memory got worse, not better, especially at the higher doses. Nothing here is about remembering where you left your keys on a normal day.",
+   "sources": [
+    {
+     "pmid": "8029265",
+     "doi": "10.1016/0091-3057(94)90299-2",
+     "title": "Tyrosine reverses a cold-induced working memory deficit in humans",
+     "first_author": "Shurtleff",
+     "year": 1994,
+     "journal": "Pharmacology Biochemistry and Behavior",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Administration of tyrosine significantly improved matching accuracy at the longest delay interval most affected by cold exposure",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17078981",
+     "doi": "10.1016/j.physbeh.2006.09.027",
+     "title": "Dietary tyrosine benefits cognitive and psychomotor performance during body cooling",
+     "first_author": "O'Brien",
+     "year": 2006,
+     "journal": "Physiology and Behavior",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "On PLB, performance on a Match-to-Sample task decreased 18% (p=0.02) and marksmanship performance decreased 14% (p=0.002), compared to CON, but there was no difference between TYR and CON.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17585971",
+     "doi": "10.1016/j.physbeh.2007.05.003",
+     "title": "Tyrosine supplementation mitigates working memory decrements during cold exposure",
+     "first_author": "Mahoney",
+     "year": 2007,
+     "journal": "Physiology and Behavior",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "When volunteers consumed TYR, correct responses increased on a Match-to-Sample memory measure (p<.05) and study time for the sample was shorter (p<.05), indicative of more rapid and accurate information processing.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24379768",
+     "doi": "10.3389/fnbeh.2013.00200",
+     "title": "Working memory reloaded: tyrosine repletes updating in the N-back task",
+     "first_author": "Colzato",
+     "year": 2013,
+     "journal": "Frontiers in Behavioral Neuroscience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "As expected, TYR promoted performance in the more demanding (2-back) but not in the easier (1-back) condition, suggesting that TYR selectively targets cognitive-control operations.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10548261",
+     "doi": "10.1016/s0091-3057(99)00094-5",
+     "title": "Tyrosine improves working memory in a multitasking environment",
+     "first_author": "Thomas",
+     "year": 1999,
+     "journal": "Pharmacology Biochemistry and Behavior",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Administration of tyrosine significantly enhanced accuracy and decreased frequency of list retrieval on the working memory task during the multiple task battery compared with placebo. However, tyrosine induced no significant changes in performance on the arithmetic, visual, or auditory tasks",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "van de Rest 2017 found working memory in older adults got worse as the dose rose. Frobose 2020 found no average effect on N-back performance in older adults, Jongkees 2020 found no whole-group effect on working memory gating, and Hase 2019 found no difference on the N-back in 49 people under performance pressure. The retracted Jongkees 2017 trial was a positive result we removed. Searched: tyrosine AND working memory; tyrosine AND memory AND meta-analysis.",
+   "counter_sources": [
+    {
+     "pmid": "29168741",
+     "doi": "10.3390/nu9121279",
+     "title": "Dose-Dependent Effects of Oral Tyrosine Administration on Plasma Tyrosine Levels and Cognition in Aging",
+     "first_author": "van de Rest",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Load-dependent working memory performance decreased with higher doses of tyrosine (p = 0.048), especially in older adults with greater dose-dependent plasma tyrosine responses (p = 0.035).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32133585",
+     "doi": "10.3758/s13415-020-00783-8",
+     "title": "Baseline-dependent effect of dopamine's precursor L-tyrosine on working memory gating but not updating",
+     "first_author": "Jongkees",
+     "year": 2020,
+     "journal": "Cognitive, Affective and Behavioral Neuroscience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-tyrosine had a selective, baseline-dependent effect only on gate opening ... whereas the whole-sample average performance did not differ between conditions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1037/spy0000144",
+     "title": "Tyrosine intake and cardiovascular responses in a motivated performance situation",
+     "first_author": "Hase",
+     "year": 2019,
+     "journal": "Sport, Exercise, and Performance Psychology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences between tyrosine and placebo on the cognitive and cardiovascular challenge and threat variables.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "reaction-time",
+   "claim": "Reaction Time",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 9,
+   "studies_min": true,
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone that reported a reaction time measure in healthy adults. No meta-analysis covers it.",
+   "counted_trials": [
+    {
+     "pmid": "12887140",
+     "who": "Magill 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "17585971",
+     "who": "Mahoney 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24141022",
+     "who": "Kishore 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24433977",
+     "who": "Colzato 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "26285023",
+     "who": "Coull 2016",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Kishore 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36548401",
+     "who": "Mathar 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41818465",
+     "who": "Solon-Junior 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42676602",
+     "who": "Bilgin 2026",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Five of nine trials found faster responses and four found none. Two of the positive ones come from the same lab testing people in 45 C heat, and the largest reported gain, 10 to 15 percent faster, is far bigger than anything else in this field and has not been repeated.",
+   "effect_number": "No pooled estimate exists. Of 9 trials, 5 found faster reaction times and 4 found no change. The reported gains range from a few hundredths of a second to a claimed 10 to 15 percent in one 2026 trial.",
+   "safety_label": null,
+   "real_life": "One dose made no difference to how fast cyclists hit a button after an hour of mental work. Where it has helped, people were in the heat or had just been drained by a long task.",
+   "groups": [
+    {
+     "group": "People in the heat",
+     "finding": "In two trials at 45 C from one Indian military lab, 6.5 g of tyrosine kept reaction times near their normal level while placebo slowed down."
+    }
+   ],
+   "dose": "6.5 g in the heat trials, 150 mg per kg in the football trial, 2 g in the lab tests.",
+   "duration": "Single dose, 60 to 90 minutes before testing.",
+   "plain_english": "Nothing you would notice on a normal day. Tyrosine has sped people up mainly when something had already slowed them down, like 90 minutes in 45 C heat. The eye-catching result, footballers responding 10 to 15 percent faster after a hard sprint test, is one trial of 24 players and much larger than anything in the rest of this research, so treat it as a lead, not a fact.",
+   "sources": [
+    {
+     "pmid": "24141022",
+     "doi": "10.1016/j.bandc.2013.09.005",
+     "title": "Tyrosine ameliorates heat induced delay in event related potential P300 and contingent negative variation",
+     "first_author": "Kishore",
+     "year": 2013,
+     "journal": "Brain and Cognition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was an increase in CNV M100 latency (p<0.05) and reaction time (p<0.01) and decrease in M100 amplitude (p<0.01) during HE with placebo, which returns to near normal level with the tyrosine administration.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.14429/dlsj.6.15870",
+     "title": "Tyrosine Supplementation A Nutraceutical Approach to Counter Heat Stress Induced Cognitive Decline",
+     "first_author": "Kishore",
+     "year": 2021,
+     "journal": "Defence Life Science Journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Selective (p<0.001) and sustained attention (p<0.02) in the tyrosine group were significantly better compared to the placebo group. Reaction time and anger scores decreased (p<0.001) with tyrosine supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36548401",
+     "doi": "10.1371/journal.pcbi.1010785",
+     "title": "The catecholamine precursor Tyrosine reduces autonomic arousal and decreases decision thresholds in reinforcement learning and temporal discounting",
+     "first_author": "Mathar",
+     "year": 2022,
+     "journal": "PLoS Computational Biology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Across tasks, tyrosine consistently reduced participants' RTs without deteriorating task-performance ... Tyrosine supplementation reduced physiological arousal as revealed by increases in pupil dilation variability and reductions in heart rate.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42676602",
+     "doi": "10.3389/fnut.2026.1868802",
+     "title": "Combined L-carnosine and L-tyrosine supplementation as an ergogenic strategy for physical and cognitive performance under fatigue in professional football players",
+     "first_author": "Bilgin",
+     "year": 2026,
+     "journal": "Frontiers in Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Compared to placebo, L-TYR reduced reaction times in the neutral, congruent, and incongruent conditions by approximately 15, 7, and 10%, respectively. Additionally, error rates decreased significantly",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41818465",
+     "doi": "10.1002/ejsc.70150",
+     "title": "Effects of L-Tyrosine Ingestion on Endurance Performance in Mentally Fatigued Cyclists",
+     "first_author": "Solon-Junior",
+     "year": 2026,
+     "journal": "European Journal of Sport Science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Solon-Junior 2026 found no change in vigilance reaction time in mentally fatigued cyclists, Coull 2016 found no cognitive change in the heat despite high blood levels, Colzato 2014 found no change in simple go responses, and the sleep deprivation comparison in Magill 2003 did not list four-choice reaction time among the tests tyrosine improved. Searched: tyrosine AND reaction time AND placebo; tyrosine[Title] AND performance.",
+   "counter_sources": [
+    {
+     "pmid": "26285023",
+     "doi": "10.1249/MSS.0000000000000757",
+     "title": "Tyrosine Ingestion and Its Effects on Cognitive and Physical Performance in the Heat",
+     "first_author": "Coull",
+     "year": 2016,
+     "journal": "Medicine and Science in Sports and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Despite marked elevations in serum TYR concentration, ingestion of TYR did not influence cognitive function or physical performance during exercise heat stress.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41818465",
+     "doi": "10.1002/ejsc.70150",
+     "title": "Effects of L-Tyrosine Ingestion on Endurance Performance in Mentally Fatigued Cyclists",
+     "first_author": "Solon-Junior",
+     "year": 2026,
+     "journal": "European Journal of Sport Science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24433977",
+     "doi": "10.1016/j.neuropsychologia.2013.12.027",
+     "title": "Eating to stop: tyrosine supplementation enhances inhibitory control but not response execution",
+     "first_author": "Colzato",
+     "year": 2014,
+     "journal": "Neuropsychologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Participants in the Tyrosine condition were more efficient in inhibiting unwanted action tendencies but not in reacting to go signals.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "alertness",
+   "claim": "Alertness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 6,
+   "studies_min": true,
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone with a vigilance or alertness outcome in healthy adults. No meta-analysis covers it.",
+   "counted_trials": [
+    {
+     "pmid": "7794222",
+     "who": "Neri 1995",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10548261",
+     "who": "Thomas 1999",
+     "result": "none"
+    },
+    {
+     "pmid": "12887140",
+     "who": "Magill 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25326727",
+     "who": "Coull 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26285023",
+     "who": "Coull 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "41818465",
+     "who": "Solon-Junior 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Three of six trials found better vigilance, and all three had people who were short of sleep or working in the heat. The other three found nothing, and no trial has tested whether a rested person feels more awake.",
+   "effect_number": "No pooled estimate exists. Of 6 trials, 3 found fewer missed signals or better vigilance and 3 found no change. The sleep loss benefit lasted about 3 hours.",
+   "safety_label": null,
+   "real_life": "After a night awake, people on tyrosine missed fewer signals on a watch-keeping task for about 3 hours. It is not a stimulant and it does not keep you up.",
+   "groups": [
+    {
+     "group": "People awake overnight",
+     "finding": "At 150 mg per kg given 6 hours into a night shift, people missed fewer signals on a vigilance task and their psychomotor scores held up, for about 3 hours."
+    }
+   ],
+   "dose": "150 mg per kg in the sleep loss trials, which is about 11 g for a 75 kg person.",
+   "duration": "Single dose. The effect in the night shift trial lasted roughly 3 hours.",
+   "plain_english": "Not a wake-up pill. Where tyrosine has helped, people were already running on empty: after a night without sleep they missed fewer signals on a monitoring task, and the lift lasted about 3 hours. In trials where people were fresh, or doing simple monitoring tasks, it did nothing. A sleep deprivation study that measured sleep itself found it changed nothing about falling asleep.",
+   "sources": [
+    {
+     "pmid": "7794222",
+     "doi": null,
+     "title": "The effects of tyrosine on cognitive performance during extended wakefulness",
+     "first_author": "Neri",
+     "year": 1995,
+     "journal": "Aviation, Space, and Environmental Medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tyrosine administration was associated with a significant amelioration of the usual performance decline on a psychomotor task and a significant reduction in lapse probability on a high-event-rate vigilance task. The improvements lasted on the order of 3 h.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12887140",
+     "doi": "10.1080/1028415031000120552",
+     "title": "Effects of tyrosine, phentermine, caffeine D-amphetamine, and placebo on cognitive and motor performance deficits during sleep deprivation",
+     "first_author": "Magill",
+     "year": 2003,
+     "journal": "Nutritional Neuroscience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Improvements with medication following sleep deprivation were seen in running memory, logical reasoning, mathematical processing, tracking and visual vigilance. Although less effective than D-amphetamine, tyrosine improved performance on several tests.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25326727",
+     "doi": "10.1007/s00421-014-3022-7",
+     "title": "Effect of tyrosine ingestion on cognitive and physical performance utilising an intermittent soccer performance test (iSPT) in a warm environment",
+     "first_author": "Coull",
+     "year": 2015,
+     "journal": "European Journal of Applied Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Positive vigilance responses (HIT) were significantly higher (12.6 +/- 1.7 vs 11.5 +/- 2.4, p = 0.015) with negative responses (MISS) significantly lower (2.4 +/- 1.8 vs 3.5 +/- 2.4, p = 0.013) in TYR compared to PLA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10548261",
+     "doi": "10.1016/s0091-3057(99)00094-5",
+     "title": "Tyrosine improves working memory in a multitasking environment",
+     "first_author": "Thomas",
+     "year": 1999,
+     "journal": "Pharmacology Biochemistry and Behavior",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Administration of tyrosine significantly enhanced accuracy and decreased frequency of list retrieval on the working memory task during the multiple task battery compared with placebo. However, tyrosine induced no significant changes in performance on the arithmetic, visual, or auditory tasks",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Thomas 1999 found no change in visual or auditory monitoring, Coull 2016 found no cognitive benefit in the heat and Solon-Junior 2026 found no vigilance benefit after mental fatigue. The companion sleep deprivation study to Magill 2003 found tyrosine had no effect on any sleep measure, so it is not acting like caffeine. Searched: tyrosine AND vigilance; tyrosine AND alertness AND placebo.",
+   "counter_sources": [
+    {
+     "pmid": "10548261",
+     "doi": "10.1016/s0091-3057(99)00094-5",
+     "title": "Tyrosine improves working memory in a multitasking environment",
+     "first_author": "Thomas",
+     "year": 1999,
+     "journal": "Pharmacology Biochemistry and Behavior",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Administration of tyrosine significantly enhanced accuracy and decreased frequency of list retrieval on the working memory task during the multiple task battery compared with placebo. However, tyrosine induced no significant changes in performance on the arithmetic, visual, or auditory tasks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26285023",
+     "doi": "10.1249/MSS.0000000000000757",
+     "title": "Tyrosine Ingestion and Its Effects on Cognitive and Physical Performance in the Heat",
+     "first_author": "Coull",
+     "year": 2016,
+     "journal": "Medicine and Science in Sports and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Despite marked elevations in serum TYR concentration, ingestion of TYR did not influence cognitive function or physical performance during exercise heat stress.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41818465",
+     "doi": "10.1002/ejsc.70150",
+     "title": "Effects of L-Tyrosine Ingestion on Endurance Performance in Mentally Fatigued Cyclists",
+     "first_author": "Solon-Junior",
+     "year": 2026,
+     "journal": "European Journal of Sport Science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "claim": "Stress",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone that measured how stressed people felt or their stress hormones, in healthy adults. No meta-analysis covers it.",
+   "counted_trials": [
+    {
+     "pmid": "2736402",
+     "who": "Banderet 1989",
+     "result": "split"
+    },
+    {
+     "pmid": "8293316",
+     "who": "Deijen 1994",
+     "result": "none"
+    },
+    {
+     "pmid": "17585971",
+     "who": "Mahoney 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "25220844",
+     "who": "Lieberman 2015",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Hase 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "38975711",
+     "who": "McAllister 2024",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Five of six trials found no change in how stressed people felt or in their stress hormones, including trials run during mock interrogations and a simulated active shooter drill. The sixth found less distress only in the people who reacted most to cold and thin air.",
+   "effect_number": "5 of 6 trials found no difference from placebo in perceived stress, tension, cortisol or heart rate. One found lower distress in the subgroup who responded most strongly to the stressor.",
+   "safety_label": null,
+   "real_life": "Military trainees going through mock captivity rated their tension the same on tyrosine as on placebo, and their saliva cortisol was the same too.",
+   "groups": [],
+   "dose": "100 to 300 mg per kg in these trials, and 2 g in the shooter drill trial.",
+   "duration": "Single dose, 60 to 90 minutes before the stressful event.",
+   "plain_english": "It does not calm you down. The trials that put people through genuinely stressful things, mock interrogations, cold water, a virtual active shooter drill, measured tension and stress hormones and found tyrosine made no difference. One trial even found more anger on tyrosine during severe stress. Its case is about holding performance together under strain, not about feeling better.",
+   "sources": [
+    {
+     "pmid": "25220844",
+     "doi": "10.1007/s00213-014-3727-7",
+     "title": "The catecholamine neurotransmitter precursor tyrosine increases anger during exposure to severe psychological stress",
+     "first_author": "Lieberman",
+     "year": 2015,
+     "journal": "Psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tyrosine increased anger (p = .002, ANOVA treatment condition by test session interaction) during stress but had no other effects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38975711",
+     "doi": "10.1080/10253890.2024.2375588",
+     "title": "Impact of L-theanine and L-tyrosine on markers of stress and cognitive performance in response to a virtual reality based active shooter training drill",
+     "first_author": "McAllister",
+     "year": 2024,
+     "journal": "Stress",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ingestion of L-theanine and L-tyrosine did not impact markers of stress. However, the L-tyrosine treatment demonstrated significantly lower missed responses compared to the placebo treatment group during the Stroop challenge.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2736402",
+     "doi": "10.1016/0361-9230(89)90096-8",
+     "title": "Treatment with tyrosine, a neurotransmitter precursor, reduces environmental stress in humans",
+     "first_author": "Banderet",
+     "year": 1989,
+     "journal": "Brain Research Bulletin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tyrosine significantly decreased symptoms, adverse moods, and performance impairments in subjects who exhibited average or greater responses to these environmental conditions.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1037/spy0000144",
+     "title": "Tyrosine intake and cardiovascular responses in a motivated performance situation",
+     "first_author": "Hase",
+     "year": 2019,
+     "journal": "Sport, Exercise, and Performance Psychology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences between tyrosine and placebo on the cognitive and cardiovascular challenge and threat variables.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Banderet 1989 is the positive: tyrosine reduced symptoms and adverse moods during 4.5 hours of cold and low oxygen, but only in the volunteers who reacted most to those conditions, which is a subgroup result in 23 people. Searched: tyrosine AND stress AND meta-analysis; tyrosine AND cortisol AND placebo.",
+   "counter_sources": [
+    {
+     "pmid": "2736402",
+     "doi": "10.1016/0361-9230(89)90096-8",
+     "title": "Treatment with tyrosine, a neurotransmitter precursor, reduces environmental stress in humans",
+     "first_author": "Banderet",
+     "year": 1989,
+     "journal": "Brain Research Bulletin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tyrosine significantly decreased symptoms, adverse moods, and performance impairments in subjects who exhibited average or greater responses to these environmental conditions.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "mood",
+   "claim": "Mood",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Our own count of placebo-controlled trials of tyrosine alone that rated mood in healthy people. No meta-analysis covers it. Trials in people being treated for depression or anorexia are not counted here.",
+   "counted_trials": [
+    {
+     "pmid": "2736402",
+     "who": "Banderet 1989",
+     "result": "split"
+    },
+    {
+     "pmid": "8293316",
+     "who": "Deijen 1994",
+     "result": "none"
+    },
+    {
+     "pmid": "10230711",
+     "who": "Deijen 1999",
+     "result": "none"
+    },
+    {
+     "pmid": "17585971",
+     "who": "Mahoney 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "18274206",
+     "who": "Palinkas 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25220844",
+     "who": "Lieberman 2015",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Four of six trials found no mood change at all. The one clear improvement took 12 g a day through an Antarctic winter, three times the highest dose anyone has checked for safety, and another trial found more anger under severe stress.",
+   "effect_number": "4 of 6 trials found no change in mood. One found a 47 percent improvement in mood scores over an Antarctic winter at 12 g a day; one found higher anger ratings during mock captivity.",
+   "safety_label": null,
+   "real_life": "Cadets, students under noise and soldiers in the cold all rated their mood the same on tyrosine as on a dummy drink.",
+   "groups": [
+    {
+     "group": "People wintering in Antarctica",
+     "finding": "At 12 g a day for about 4 months of polar winter, mood scores improved by about half compared with placebo, and thyroid stimulating hormone fell by about a quarter."
+    }
+   ],
+   "dose": "100 to 300 mg per kg in the short trials. The Antarctic trial used 12 g a day mixed into applesauce.",
+   "duration": "Single dose in most trials, 5 days in the cadet trial, about 3 to 5 months in Antarctica.",
+   "plain_english": "Don't buy it to feel better. Most trials asked people how they felt and found no difference from placebo. The exception is strange and specific: 12 g a day through an Antarctic winter improved mood, at a dose nobody has tested for safety. In a trial of mock captivity, tyrosine raised anger ratings rather than lowering them.",
+   "sources": [
+    {
+     "pmid": "10230711",
+     "doi": "10.1016/s0361-9230(98)00163-4",
+     "title": "Tyrosine improves cognitive performance and reduces blood pressure in cadets after one week of a combat training course",
+     "first_author": "Deijen",
+     "year": 1999,
+     "journal": "Brain Research Bulletin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The group supplied with the tyrosine-rich drink performed better on a memory and a tracking task than the group supplied with the carbohydrate-rich drink. In addition, the supplementation of tyrosine decreased systolic blood pressure. No effects on mood were found.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8293316",
+     "doi": "10.1016/0361-9230(94)90200-3",
+     "title": "Effect of tyrosine on cognitive function and blood pressure under stress",
+     "first_author": "Deijen",
+     "year": 1994,
+     "journal": "Brain Research Bulletin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tyrosine was found to improve the performance on two cognitive tasks ... In addition, tyrosine decreased diastolic blood pressure 15 min after ingestion ... No effects on mood, systolic blood pressure and heart rate were found.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25220844",
+     "doi": "10.1007/s00213-014-3727-7",
+     "title": "The catecholamine neurotransmitter precursor tyrosine increases anger during exposure to severe psychological stress",
+     "first_author": "Lieberman",
+     "year": 2015,
+     "journal": "Psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tyrosine increased anger (p = .002, ANOVA treatment condition by test session interaction) during stress but had no other effects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18274206",
+     "doi": "10.3402/ijch.v66i5.18312",
+     "title": "Psychoneuroendocrine effects of combined thyroxine and triiodothyronine versus tyrosine during prolonged Antarctic residence",
+     "first_author": "Palinkas",
+     "year": 2007,
+     "journal": "International Journal of Circumpolar Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in winter there was a 47% improvement in mood and TSH decreased by 28% along with a 6% increase in fT3 (p < 0.05)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The Antarctic trial is the positive result and it is hard to apply: 42 people wintering over, a 12 g daily dose, and mood in winter was also tangled up with thyroid hormone changes. Lieberman 2015 points the other way with more anger. Searched: tyrosine AND mood AND placebo; tyrosine AND depression AND trial.",
+   "counter_sources": [
+    {
+     "pmid": "18274206",
+     "doi": "10.3402/ijch.v66i5.18312",
+     "title": "Psychoneuroendocrine effects of combined thyroxine and triiodothyronine versus tyrosine during prolonged Antarctic residence",
+     "first_author": "Palinkas",
+     "year": 2007,
+     "journal": "International Journal of Circumpolar Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in winter there was a 47% improvement in mood and TSH decreased by 28% along with a 6% increase in fT3 (p < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25220844",
+     "doi": "10.1007/s00213-014-3727-7",
+     "title": "The catecholamine neurotransmitter precursor tyrosine increases anger during exposure to severe psychological stress",
+     "first_author": "Lieberman",
+     "year": 2015,
+     "journal": "Psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tyrosine increased anger (p = .002, ANOVA treatment condition by test session interaction) during stress but had no other effects.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_min": true,
+   "studies_basis": "The 2023 meta-analysis of tyrosine and whole-body endurance pooled 10 comparisons from 8 trials and found nothing, for both lasting-longer and finishing-faster tests. We list those 8 trials plus a 2026 trial published after it. We read the meta-analysis as an abstract, so the count is the trials we could confirm ourselves.",
+   "counted_trials": [
+    {
+     "pmid": "12381742",
+     "who": "Chinevere 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "16089275",
+     "who": "Sutton 2005",
+     "result": "none"
+    },
+    {
+     "pmid": "21437603",
+     "who": "Tumilty 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23011654",
+     "who": "Watson 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "24389518",
+     "who": "Tumilty 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "25326727",
+     "who": "Coull 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "26285023",
+     "who": "Coull 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "31834099",
+     "who": "Tumilty 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "41818465",
+     "who": "Solon-Junior 2026",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The pooled result across 8 trials is flat for both kinds of endurance test, and the authors rated that evidence moderate quality. Seven of the 9 trials we list found nothing, including every self-paced time trial.",
+   "effect_number": "Pooled across 8 trials: no difference for time to exhaustion or for time trials. 7 of 9 trials found nothing.",
+   "safety_label": null,
+   "real_life": "In the two trials that found something, people rode about 11 minutes and about 1 minute longer before quitting at a fixed workload. In the trials that asked people to cover a set distance as fast as they could, which is closer to a race, nothing changed.",
+   "groups": [
+    {
+     "group": "Riding to exhaustion at a fixed pace",
+     "finding": "Two of five trials found people lasted longer: 80 vs 69 minutes in 30 C heat, and about 16 percent longer after an hour of draining mental work."
+    },
+    {
+     "group": "Time trials and self-paced efforts",
+     "finding": "No trial has found a gain. That includes a cycling time trial in the heat, a 2.4 km loaded march, 90 minutes of soccer simulation and three doses up to 400 mg per kg."
+    }
+   ],
+   "dose": "150 mg per kg in most trials, which is about 11 g for a 75 kg person. One trial tested 300 and 400 mg per kg and found no gain at any dose.",
+   "duration": "Single dose, 30 to 120 minutes before exercise.",
+   "plain_english": "Skip it for training and racing. Pooling the trials shows no change in how long you last or how fast you finish, and the reviewers rated that answer reasonably solid. Two trials are exceptions, both of the lasting-longer kind: one in the heat and one after an hour of mentally draining work. Every trial that asked people to race a set distance found nothing.",
+   "sources": [
+    {
+     "pmid": "38290812",
+     "doi": "10.1080/02640414.2024.2309434",
+     "title": "The effect of tyrosine supplementation on whole-body endurance performance in physically active population: A systematic review and meta-analysis including GRADE qualification",
+     "first_author": "Solon-Junior",
+     "year": 2023,
+     "journal": "Journal of Sports Sciences",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The sub-group analysis revealed no significant differences between tyrosine and placebo conditions for time to exhaustion (SMD = 0.02; p = 0.94) and time trial performance (SMD = -0.04; p = 0.85).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21437603",
+     "doi": "10.1007/s00421-011-1921-4",
+     "title": "Oral tyrosine supplementation improves exercise capacity in the heat",
+     "first_author": "Tumilty",
+     "year": 2011,
+     "journal": "European Journal of Applied Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects cycled longer in TYR compared to PLA (80.3 +/- 19.7 min vs. 69.2 +/- 14.0 min; P < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24389518",
+     "doi": "10.1249/MSS.0000000000000243",
+     "title": "Failure of oral tyrosine supplementation to improve exercise performance in the heat",
+     "first_author": "Tumilty",
+     "year": 2014,
+     "journal": "Medicine and Science in Sports and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Time-trial power output (P = 0.869) and performance (34.8 +/- 6.5 and 35.2 +/- 8.3 min in TYR and PLA, respectively; P = 0.4167) were similar between trials.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31834099",
+     "doi": "10.1249/MSS.0000000000002245",
+     "title": "No Influence of Low-, Medium-, or High-Dose Tyrosine on Exercise in a Warm Environment",
+     "first_author": "Tumilty",
+     "year": 2020,
+     "journal": "Medicine and Science in Sports and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Time trial performance (P = 0.579) was not influenced by tyrosine ingestion.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41818465",
+     "doi": "10.1002/ejsc.70150",
+     "title": "Effects of L-Tyrosine Ingestion on Endurance Performance in Mentally Fatigued Cyclists",
+     "first_author": "Solon-Junior",
+     "year": 2026,
+     "journal": "European Journal of Sport Science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Tumilty 2011 and Solon-Junior 2026 both found people lasted longer at a fixed workload, in the heat and after mental fatigue. The same group's 2013 trial showed the flip side: stripping tyrosine and its precursor out of the diet shortened exercise time in the heat by about 6 minutes, which is why the idea is still alive. But the same lead author's own meta-analysis found no overall effect and his 2014 and 2020 trials in the heat found nothing. Searched: tyrosine AND endurance AND meta-analysis; tyrosine[Title] AND exercise AND randomized.",
+   "counter_sources": [
+    {
+     "pmid": "21437603",
+     "doi": "10.1007/s00421-011-1921-4",
+     "title": "Oral tyrosine supplementation improves exercise capacity in the heat",
+     "first_author": "Tumilty",
+     "year": 2011,
+     "journal": "European Journal of Applied Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects cycled longer in TYR compared to PLA (80.3 +/- 19.7 min vs. 69.2 +/- 14.0 min; P < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41818465",
+     "doi": "10.1002/ejsc.70150",
+     "title": "Effects of L-Tyrosine Ingestion on Endurance Performance in Mentally Fatigued Cyclists",
+     "first_author": "Solon-Junior",
+     "year": 2026,
+     "journal": "European Journal of Sport Science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23288035",
+     "doi": "10.1007/s00421-012-2577-4",
+     "title": "Acute oral administration of a tyrosine and phenylalanine-free amino acid mixture reduces exercise capacity in the heat",
+     "first_author": "Tumilty",
+     "year": 2013,
+     "journal": "European Journal of Applied Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Exercise time was shorter in TYR-free (59.8 +/- 19.0 min vs. 66.2 +/- 16.9 min in TYR-free and BAL respectively; P = 0.036).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One placebo-controlled trial of tyrosine alone measured strength: Sutton 2005, 20 men, handgrip after a loaded treadmill march. We searched for others (tyrosine[Title] with resistance exercise, strength training, 1RM, bench press, squat) and found none of tyrosine on its own.",
+   "counted_trials": [
+    {
+     "pmid": "16089275",
+     "who": "Sutton 2005",
+     "result": "none"
+    }
+   ],
+   "participants": 20,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial of 20 men, and it measured grip rather than a lift. That is not enough to say anything either way.",
+   "effect_number": "One trial: no difference in maximal or submaximal handgrip, pull-ups or weighted stair stepping after 150 mg per kg.",
+   "safety_label": null,
+   "real_life": "Nothing suggests more weight on the bar. No trial has tested a squat, bench press or deadlift on tyrosine alone.",
+   "groups": [],
+   "dose": "150 mg per kg, about 11 g for a 75 kg person, 30 minutes before.",
+   "duration": "Single dose.",
+   "plain_english": "Barely tested. The one trial gave 20 men a large dose before a two-hour loaded march and found no difference in grip strength, pull-ups or stair stepping. A 2026 trial in footballers found tyrosine on its own did not raise peak power either, though the carnosine it was paired with did. D here means not studied, not disproven.",
+   "sources": [
+    {
+     "pmid": "16089275",
+     "doi": "10.1123/ijsnem.15.2.173",
+     "title": "Ingestion of tyrosine: effects on endurance, muscle strength, and anaerobic performance",
+     "first_author": "Sutton",
+     "year": 2005,
+     "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results indicate that acute ingestion of tyrosine by healthy men has no measurable effect on endurance, muscle strength, or anaerobic power.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42676602",
+     "doi": "10.3389/fnut.2026.1868802",
+     "title": "Combined L-carnosine and L-tyrosine supplementation as an ergogenic strategy for physical and cognitive performance under fatigue in professional football players",
+     "first_author": "Bilgin",
+     "year": 2026,
+     "journal": "Frontiers in Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Compared to placebo, L-TYR reduced reaction times in the neutral, congruent, and incongruent conditions by approximately 15, 7, and 10%, respectively. Additionally, error rates decreased significantly",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: tyrosine[Title] AND (resistance exercise OR strength training OR 1RM OR bench press OR squat OR Wingate); tyrosine AND strength AND placebo AND randomized. The only related result is the 2026 football trial, where tyrosine alone did not beat placebo on peak or average power.",
+   "counter_sources": [
+    {
+     "pmid": "42676602",
+     "doi": "10.3389/fnut.2026.1868802",
+     "title": "Combined L-carnosine and L-tyrosine supplementation as an ergogenic strategy for physical and cognitive performance under fatigue in professional football players",
+     "first_author": "Bilgin",
+     "year": 2026,
+     "journal": "Frontiers in Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Compared to placebo, L-TYR reduced reaction times in the neutral, congruent, and incongruent conditions by approximately 15, 7, and 10%, respectively. Additionally, error rates decreased significantly",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "safety",
+   "applies_to": "Healthy adults at usual doses",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Seven controlled trials measured blood pressure or heart rate on tyrosine, counted by hand. No case report of a blood pressure emergency on a tyrosine supplement turned up in our searches.",
+   "counted_trials": [
+    {
+     "pmid": "8293316",
+     "who": "Deijen 1994",
+     "result": "none"
+    },
+    {
+     "pmid": "10230711",
+     "who": "Deijen 1999",
+     "result": "none"
+    },
+    {
+     "pmid": "3891616",
+     "who": "Sole 1985",
+     "result": "none"
+    },
+    {
+     "pmid": "30363894",
+     "who": "DiFrancisco-Donoghue 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "28477375",
+     "who": "Lang 2017",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Hase 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "42356406",
+     "who": "Matsumoto 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "Safe",
+   "grade_override": null,
+   "grade_reason": "Seven controlled trials measured blood pressure and none found a harmful rise, including 4 g a day for 4 weeks and single doses of 150 mg per kg. Two found it slightly lower, not higher. All were short, in healthy adults or treated patients, so nothing is known beyond 4 weeks.",
+   "safety_label": "No harmful change",
+   "effect_number": "No rise in any of the 7 trials. Cadets on 2 g a day for 5 days had lower top numbers; one trial found the bottom number down briefly at 15 minutes. Blood pressure, heart rate and lab work were unchanged on 1 to 4 g a day for 4 weeks.",
+   "real_life": "Despite being a building block for adrenaline, tyrosine has not pushed blood pressure up in any trial that measured it.",
+   "groups": [
+    {
+     "group": "People with mildly high blood pressure",
+     "finding": "2.5 g three times a day for 2 weeks changed nothing: not the top or bottom number, not heart rate, not blood norepinephrine, in 13 untreated patients."
+    },
+    {
+     "group": "People on MAOI antidepressants",
+     "finding": "Never tested. These drugs leave people open to a dangerous blood pressure spike from tyramine, a relative of tyrosine, so this is the one group that should not experiment."
+    }
+   ],
+   "dose": "1 to 4 g a day in the longer trials, 150 mg per kg as a single dose, 2.5 g three times a day in the blood pressure trial.",
+   "duration": "Single dose up to 4 weeks. Nothing longer has been measured.",
+   "plain_english": "It reads as safe for blood pressure in healthy adults. Seven trials measured it, including four weeks at up to 4 g a day, and none found a harmful change. If anything it drifted down: cadets on 2 g a day for 5 days had slightly lower readings. What nobody has tested is tyrosine alongside MAOI antidepressants, which is the one combination to avoid.",
+   "sources": [
+    {
+     "pmid": "42356406",
+     "doi": "10.3390/nu18122020",
+     "title": "Evaluation of the Safety and Tolerability of L-Tyrosine Supplementation in Healthy Adult Men: A Randomized Crossover Trial",
+     "first_author": "Matsumoto",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four-week supplementation with L-tyrosine at doses up to 4 g/day was well tolerated in healthy adult men and was not associated with biochemical and clinically relevant adverse effects under the conditions of this study.",
+     "funding_or_coi": "Three authors are employees of Ajinomoto Co., a manufacturer of amino acids; one author is at the University of British Columbia"
+    },
+    {
+     "pmid": "3891616",
+     "doi": "10.1161/01.hyp.7.4.593",
+     "title": "Chronic dietary tyrosine supplements do not affect mild essential hypertension",
+     "first_author": "Sole",
+     "year": 1985,
+     "journal": "Hypertension",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No difference in systolic, diastolic, or mean blood pressure, heart rate, or plasma norepinephrine levels were seen between the beginning and end of each period or between groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10230711",
+     "doi": "10.1016/s0361-9230(98)00163-4",
+     "title": "Tyrosine improves cognitive performance and reduces blood pressure in cadets after one week of a combat training course",
+     "first_author": "Deijen",
+     "year": 1999,
+     "journal": "Brain Research Bulletin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The group supplied with the tyrosine-rich drink performed better on a memory and a tracking task than the group supplied with the carbohydrate-rich drink. In addition, the supplementation of tyrosine decreased systolic blood pressure. No effects on mood were found.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28477375",
+     "doi": "10.1113/EP086329",
+     "title": "Oral l-tyrosine supplementation augments the vasoconstriction response to whole-body cooling in older adults",
+     "first_author": "Lang",
+     "year": 2017,
+     "journal": "Experimental Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "l-Tyrosine supplementation did not affect blood pressure or heart rate responses to exercise or postexercise ischaemia. However, the blunted vasoconstriction response to whole-body cooling in older adults ... was augmented after l-tyrosine supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30363894",
+     "doi": "10.1002/mdc3.12082",
+     "title": "Effects of Tyrosine on Parkinson's Disease: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "DiFrancisco-Donoghue",
+     "year": 2014,
+     "journal": "Movement Disorders Clinical Practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "l-tyrosine at 1,000 mg (500 mg/2x day) for 7 days is safe and well tolerated in PD. Our results were inconclusive as to whether an increase in plasma tyrosine has an effect on OH in subjects with PD.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The one physiological effect worth knowing is directional, not harmful: in older adults, 150 mg per kg strengthened the blood vessel clamp-down response to whole-body cooling, without changing blood pressure or heart rate. Another trial found tyrosine lowered resting heart rate slightly. Searched: tyrosine AND blood pressure AND supplementation AND trial; tyrosine supplement AND (case report OR adverse event OR toxicity).",
+   "counter_sources": [
+    {
+     "pmid": "28477375",
+     "doi": "10.1113/EP086329",
+     "title": "Oral l-tyrosine supplementation augments the vasoconstriction response to whole-body cooling in older adults",
+     "first_author": "Lang",
+     "year": 2017,
+     "journal": "Experimental Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "l-Tyrosine supplementation did not affect blood pressure or heart rate responses to exercise or postexercise ischaemia. However, the blunted vasoconstriction response to whole-body cooling in older adults ... was augmented after l-tyrosine supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36548401",
+     "doi": "10.1371/journal.pcbi.1010785",
+     "title": "The catecholamine precursor Tyrosine reduces autonomic arousal and decreases decision thresholds in reinforcement learning and temporal discounting",
+     "first_author": "Mathar",
+     "year": 2022,
+     "journal": "PLoS Computational Biology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Across tasks, tyrosine consistently reduced participants' RTs without deteriorating task-performance ... Tyrosine supplementation reduced physiological arousal as revealed by increases in pupil dilation variability and reductions in heart rate.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "The trials that found anything used 100 to 150 mg per kg of body weight, which is 7 to 11 g for a 75 kg person, or a flat 2 g in the lab studies of attention and memory. A 500 mg capsule, or the 500 mg to 2 g in a pre-workout, has never been tested on its own. For scale, a normal diet already supplies about 2.8 g a day for a 70 kg adult, so a single capsule adds under a fifth of what you eat anyway.",
+  "timing": "About 60 minutes before the thing you want it for. Blood levels peak 1 to 2 hours after a dose, and the one trial that tracked how long the benefit lasted put it at roughly 3 hours.",
+  "with_food": "Take it away from a protein meal. Tyrosine shares its ride into the brain with the other amino acids in protein, and the trials that worked measured a 2.5 to 8 fold jump in tyrosine relative to those competitors. A protein shake or a steak at the same time works against that. Trials gave it in water or a sugar-free drink, or in a food bar on an empty stomach.",
+  "sources": [
+   {
+    "pmid": "42356406",
+    "doi": "10.3390/nu18122020",
+    "title": "Evaluation of the Safety and Tolerability of L-Tyrosine Supplementation in Healthy Adult Men: A Randomized Crossover Trial",
+    "first_author": "Matsumoto",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Four-week supplementation with L-tyrosine at doses up to 4 g/day was well tolerated in healthy adult men and was not associated with biochemical and clinically relevant adverse effects under the conditions of this study.",
+    "funding_or_coi": "Three authors are employees of Ajinomoto Co., a manufacturer of amino acids; one author is at the University of British Columbia"
+   },
+   {
+    "pmid": "31834099",
+    "doi": "10.1249/MSS.0000000000002245",
+    "title": "No Influence of Low-, Medium-, or High-Dose Tyrosine on Exercise in a Warm Environment",
+    "first_author": "Tumilty",
+    "year": 2020,
+    "journal": "Medicine and Science in Sports and Exercise",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Time trial performance (P = 0.579) was not influenced by tyrosine ingestion.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26285023",
+    "doi": "10.1249/MSS.0000000000000757",
+    "title": "Tyrosine Ingestion and Its Effects on Cognitive and Physical Performance in the Heat",
+    "first_author": "Coull",
+    "year": 2016,
+    "journal": "Medicine and Science in Sports and Exercise",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Despite marked elevations in serum TYR concentration, ingestion of TYR did not influence cognitive function or physical performance during exercise heat stress.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41818465",
+    "doi": "10.1002/ejsc.70150",
+    "title": "Effects of L-Tyrosine Ingestion on Endurance Performance in Mentally Fatigued Cyclists",
+    "first_author": "Solon-Junior",
+    "year": 2026,
+    "journal": "European Journal of Sport Science",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Plain L-tyrosine powder or capsules",
+   "what_we_know": "This is what nearly every trial used, as crystalline L-tyrosine in water, a sugar-free drink or a food bar. Powder is the practical choice if you want a tested dose: 500 mg capsules would mean 14 to 22 of them to match a trial dose. It dissolves poorly, which is why trials shook it into flavored drinks.",
+   "sources": [
+    {
+     "pmid": "21437603",
+     "doi": "10.1007/s00421-011-1921-4",
+     "title": "Oral tyrosine supplementation improves exercise capacity in the heat",
+     "first_author": "Tumilty",
+     "year": 2011,
+     "journal": "European Journal of Applied Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects cycled longer in TYR compared to PLA (80.3 +/- 19.7 min vs. 69.2 +/- 14.0 min; P < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16089275",
+     "doi": "10.1123/ijsnem.15.2.173",
+     "title": "Ingestion of tyrosine: effects on endurance, muscle strength, and anaerobic performance",
+     "first_author": "Sutton",
+     "year": 2005,
+     "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results indicate that acute ingestion of tyrosine by healthy men has no measurable effect on endurance, muscle strength, or anaerobic power.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "N-acetyl-L-tyrosine, also sold as NALT or acetyl-L-tyrosine",
+   "what_we_know": "Sold as the better-absorbed version, and we could find no human trial of it taken by mouth for anything, cognition included. What exists is drip-feed research from hospital nutrition, and it is discouraging: 35 to 56 percent of the dose came straight out in urine unchanged, and blood tyrosine did not rise at all in two of those studies. Until someone tests the capsules, plain L-tyrosine is the form with the evidence.",
+   "sources": [
+    {
+     "pmid": "2507878",
+     "doi": "10.1016/0026-0495(89)90005-x",
+     "title": "N-acetyl-L-tyrosine and N-acetyl-L-cysteine as tyrosine and cysteine precursors during intravenous infusion in humans",
+     "first_author": "Magnusson",
+     "year": 1989,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Urinary excretion of NAT and NAC in 4 hours accounted for 56% and 11% of the infused amount, respectively ... the usefulness of NAT and NAC as precursors for the corresponding amino acids in humans is not apparent.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1996632",
+     "doi": "10.1152/ajpendo.1991.260.2.E280",
+     "title": "Utilization of tyrosine dipeptides and acetyltyrosine in normal and uremic humans",
+     "first_author": "Druml",
+     "year": 1991,
+     "journal": "American Journal of Physiology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Plasma Tyr did not increase with NAc-Tyr in either group. Urinary loss of peptides was neglible, but 60% of NAc-Tyr infused was excreted by CON.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14621123",
+     "doi": "10.1177/0148607103027006419",
+     "title": "N-acetyl-L-tyrosine as a tyrosine source in adult parenteral nutrition",
+     "first_author": "Hoffer",
+     "year": 2003,
+     "journal": "Journal of Parenteral and Enteral Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Approximately 35% of administered NAT was excreted unchanged in the urine, with no important effect of infusion rate, N balance, or level of renal function on this value.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Pre-workout and nootropic blends",
+   "what_we_know": "Usually 250 mg to 2 g of tyrosine next to caffeine and other ingredients, which is both below the tested dose and impossible to separate from everything else in the tub. The one trial that pulled the ingredients apart gave footballers tyrosine alone, carnosine alone and both: the power and sprint gains came from the carnosine, and only the thinking tests moved on tyrosine.",
+   "sources": [
+    {
+     "pmid": "42676602",
+     "doi": "10.3389/fnut.2026.1868802",
+     "title": "Combined L-carnosine and L-tyrosine supplementation as an ergogenic strategy for physical and cognitive performance under fatigue in professional football players",
+     "first_author": "Bilgin",
+     "year": 2026,
+     "journal": "Frontiers in Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Compared to placebo, L-TYR reduced reaction times in the neutral, congruent, and incongruent conditions by approximately 15, 7, and 10%, respectively. Additionally, error rates decreased significantly",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Food",
+   "what_we_know": "Tyrosine comes from protein: dairy, soy, meat and eggs. A normal diet gives roughly 2.8 g a day for a 70 kg adult, which is already more than most supplement doses and well above the 500 mg in a capsule. That is also why food timing matters more than brand choice.",
+   "sources": [
+    {
+     "pmid": "42356406",
+     "doi": "10.3390/nu18122020",
+     "title": "Evaluation of the Safety and Tolerability of L-Tyrosine Supplementation in Healthy Adult Men: A Randomized Crossover Trial",
+     "first_author": "Matsumoto",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four-week supplementation with L-tyrosine at doses up to 4 g/day was well tolerated in healthy adult men and was not associated with biochemical and clinically relevant adverse effects under the conditions of this study.",
+     "funding_or_coi": "Three authors are employees of Ajinomoto Co., a manufacturer of amino acids; one author is at the University of British Columbia"
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "There is no official limit. The one dose-ranging safety trial took 30 healthy men up to 4 g a day for 4 weeks, with blood work, blood pressure and side effects no different from placebo, and called 4 g a day the highest intake with no observed problems. Single doses up to 400 mg per kg, about 30 g for a 75 kg person, have been given in exercise trials without reported harm. The 12 g a day used for an Antarctic winter is far above anything that has been checked properly.",
+  "side_effects": "Mild and uncommon in the trials that asked. In the 4-week dose trial, the number of side effects on tyrosine matched placebo and none were serious. Cyclists given 300 mg per kg reported no more stomach upset, heartburn or nausea than on placebo. The one repeated psychological finding is that under severe stress, in a mock captivity trial, people on tyrosine rated themselves angrier.",
+  "interactions": "Levodopa for Parkinson's disease: tyrosine competes with levodopa for the same carrier out of the gut and into the brain, which is why protein timing matters for people on that medicine, so ask the neurologist before adding a supplement version. MAOI antidepressants such as phenelzine or tranylcypromine: never tested with tyrosine, and because these drugs leave people open to a blood pressure crisis from tyramine, a compound closely related to tyrosine, don't combine them without your prescriber. Thyroid medicine: tyrosine is the backbone the body builds thyroid hormone from, and in the Antarctic trial 12 g a day lowered thyroid stimulating hormone by about a quarter and nudged free T3 up, so anyone on levothyroxine or with an overactive thyroid should ask first. Any supplement can also be contaminated, so tested athletes should pick a batch certified for sport and check the current prohibited list themselves.",
+  "talk_to_clinician_first": "Anyone with thyroid disease or on thyroid medicine, anyone with Parkinson's disease on levodopa, and anyone on an MAOI antidepressant. Also ask if you are pregnant or breastfeeding, because no trial has looked. Adults over 60 should know that the two trials in their age group found thinking got worse, not better, and worse at higher doses. Kidney or liver disease is worth a mention too: the people who clear tyrosine slowly in the drip-feed studies were patients with failing livers or on dialysis.",
+  "sources": [
+   {
+    "pmid": "42356406",
+    "doi": "10.3390/nu18122020",
+    "title": "Evaluation of the Safety and Tolerability of L-Tyrosine Supplementation in Healthy Adult Men: A Randomized Crossover Trial",
+    "first_author": "Matsumoto",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Four-week supplementation with L-tyrosine at doses up to 4 g/day was well tolerated in healthy adult men and was not associated with biochemical and clinically relevant adverse effects under the conditions of this study.",
+    "funding_or_coi": "Three authors are employees of Ajinomoto Co., a manufacturer of amino acids; one author is at the University of British Columbia"
+   },
+   {
+    "pmid": "41818465",
+    "doi": "10.1002/ejsc.70150",
+    "title": "Effects of L-Tyrosine Ingestion on Endurance Performance in Mentally Fatigued Cyclists",
+    "first_author": "Solon-Junior",
+    "year": 2026,
+    "journal": "European Journal of Sport Science",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "TYR supplementation was associated with an approximately 16% improvement in time-to-exhaustion (mean difference: 61.2 s) following MF induction in recreational cyclists. This performance benefit was accompanied by a moderate reduction in RPE slope",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25220844",
+    "doi": "10.1007/s00213-014-3727-7",
+    "title": "The catecholamine neurotransmitter precursor tyrosine increases anger during exposure to severe psychological stress",
+    "first_author": "Lieberman",
+    "year": 2015,
+    "journal": "Psychopharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Tyrosine increased anger (p = .002, ANOVA treatment condition by test session interaction) during stress but had no other effects.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18274206",
+    "doi": "10.3402/ijch.v66i5.18312",
+    "title": "Psychoneuroendocrine effects of combined thyroxine and triiodothyronine versus tyrosine during prolonged Antarctic residence",
+    "first_author": "Palinkas",
+    "year": 2007,
+    "journal": "International Journal of Circumpolar Health",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "in winter there was a 47% improvement in mood and TSH decreased by 28% along with a 6% increase in fT3 (p < 0.05)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22951239",
+    "doi": "10.4088/JCP.11096su1c.04",
+    "title": "The transdermal delivery system of monoamine oxidase inhibitors",
+    "first_author": "VanDenBerg",
+    "year": 2012,
+    "journal": "The Journal of Clinical Psychiatry",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Allowing excess tyramine to accumulate via MAO inhibition can result in hypertensive crisis due to the release of norepinephrine; therefore, patients taking an MAOI have had to follow dietary restrictions to avoid tyramine-rich foods.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27231577",
+    "doi": "10.1186/s40734-016-0036-9",
+    "title": "Motor fluctuations due to interaction between dietary protein and levodopa in Parkinson's disease",
+    "first_author": "Virmani",
+    "year": 2016,
+    "journal": "Journal of Clinical Movement Disorders",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "5.9 % of Parkinson's disease patients on levodopa, and 12.4 % with motor fluctuations on levodopa correlated their fluctuations with the relative timing of levodopa and protein intake.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29168741",
+    "doi": "10.3390/nu9121279",
+    "title": "Dose-Dependent Effects of Oral Tyrosine Administration on Plasma Tyrosine Levels and Cognition in Aging",
+    "first_author": "van de Rest",
+    "year": 2017,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Load-dependent working memory performance decreased with higher doses of tyrosine (p = 0.048), especially in older adults with greater dose-dependent plasma tyrosine responses (p = 0.035).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2507878",
+    "doi": "10.1016/0026-0495(89)90005-x",
+    "title": "N-acetyl-L-tyrosine and N-acetyl-L-cysteine as tyrosine and cysteine precursors during intravenous infusion in humans",
+    "first_author": "Magnusson",
+    "year": 1989,
+    "journal": "Metabolism",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Urinary excretion of NAT and NAC in 4 hours accounted for 56% and 11% of the infused amount, respectively ... the usefulness of NAT and NAC as precursors for the corresponding amino acids in humans is not apparent.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It's a dopamine booster, so you'll feel it",
+   "reality": "Nobody has shown a feeling. Trials that asked people directly how they felt found no mood change against placebo, and the one trial under severe stress found more anger, not more drive. Tyrosine is raw material: it only seems to matter when your body is burning through these brain chemicals faster than it makes them, which is what cold, sleep loss and heavy multitasking do.",
+   "sources": [
+    {
+     "pmid": "10230711",
+     "doi": "10.1016/s0361-9230(98)00163-4",
+     "title": "Tyrosine improves cognitive performance and reduces blood pressure in cadets after one week of a combat training course",
+     "first_author": "Deijen",
+     "year": 1999,
+     "journal": "Brain Research Bulletin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The group supplied with the tyrosine-rich drink performed better on a memory and a tracking task than the group supplied with the carbohydrate-rich drink. In addition, the supplementation of tyrosine decreased systolic blood pressure. No effects on mood were found.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25220844",
+     "doi": "10.1007/s00213-014-3727-7",
+     "title": "The catecholamine neurotransmitter precursor tyrosine increases anger during exposure to severe psychological stress",
+     "first_author": "Lieberman",
+     "year": 2015,
+     "journal": "Psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tyrosine increased anger (p = .002, ANOVA treatment condition by test session interaction) during stress but had no other effects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26424423",
+     "doi": "10.1016/j.jpsychires.2015.08.014",
+     "title": "Effect of tyrosine supplementation on clinical and healthy populations under stress or cognitive demands--A review",
+     "first_author": "Jongkees",
+     "year": 2015,
+     "journal": "Journal of Psychiatric Research",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "TYR does seem to effectively enhance cognitive performance, particularly in short-term stressful and/or cognitively demanding situations. We conclude that TYR is an effective enhancer of cognition, but only when neurotransmitter function is intact and DA and/or NE is temporarily depleted.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "The 500 mg in my pre-workout is doing something",
+   "reality": "No trial has ever tested 500 mg on its own. The stress trials used 100 to 150 mg per kg, which is 7 to 11 g for a 75 kg person, and the lab trials used 2 g. You already eat about 2.8 g a day in ordinary food, so one capsule adds less than a fifth of your normal intake.",
+   "sources": [
+    {
+     "pmid": "42356406",
+     "doi": "10.3390/nu18122020",
+     "title": "Evaluation of the Safety and Tolerability of L-Tyrosine Supplementation in Healthy Adult Men: A Randomized Crossover Trial",
+     "first_author": "Matsumoto",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four-week supplementation with L-tyrosine at doses up to 4 g/day was well tolerated in healthy adult men and was not associated with biochemical and clinically relevant adverse effects under the conditions of this study.",
+     "funding_or_coi": "Three authors are employees of Ajinomoto Co., a manufacturer of amino acids; one author is at the University of British Columbia"
+    },
+    {
+     "pmid": "25797188",
+     "doi": "10.1016/j.pbb.2015.03.008",
+     "title": "Behavioral and cognitive effects of tyrosine intake in healthy human adults",
+     "first_author": "Hase",
+     "year": 2015,
+     "journal": "Pharmacology Biochemistry and Behavior",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "In most behavioral studies, there were no significant effects of tyrosine on exercise performance. In contrast, cognitive studies employing neuropsychological measures found that tyrosine loading acutely counteracts decrements in working memory and information processing",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More is better",
+   "reality": "It isn't. One exercise trial pushed the dose to 300 and 400 mg per kg and got the same flat result as placebo. In older adults, working memory on the harder levels got worse as the dose rose from 100 to 200 mg per kg. Higher blood levels do not buy better performance.",
+   "sources": [
+    {
+     "pmid": "31834099",
+     "doi": "10.1249/MSS.0000000000002245",
+     "title": "No Influence of Low-, Medium-, or High-Dose Tyrosine on Exercise in a Warm Environment",
+     "first_author": "Tumilty",
+     "year": 2020,
+     "journal": "Medicine and Science in Sports and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Time trial performance (P = 0.579) was not influenced by tyrosine ingestion.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29168741",
+     "doi": "10.3390/nu9121279",
+     "title": "Dose-Dependent Effects of Oral Tyrosine Administration on Plasma Tyrosine Levels and Cognition in Aging",
+     "first_author": "van de Rest",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Load-dependent working memory performance decreased with higher doses of tyrosine (p = 0.048), especially in older adults with greater dose-dependent plasma tyrosine responses (p = 0.035).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "N-acetyl-L-tyrosine is the upgraded version",
+   "reality": "There's no human evidence for the capsules at all. The only human data come from hospital drip feeding, where 35 to 56 percent of the dose was lost in urine unchanged and blood tyrosine didn't rise in two studies. The researchers concluded it wasn't a useful way to deliver tyrosine.",
+   "sources": [
+    {
+     "pmid": "2507878",
+     "doi": "10.1016/0026-0495(89)90005-x",
+     "title": "N-acetyl-L-tyrosine and N-acetyl-L-cysteine as tyrosine and cysteine precursors during intravenous infusion in humans",
+     "first_author": "Magnusson",
+     "year": 1989,
+     "journal": "Metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Urinary excretion of NAT and NAC in 4 hours accounted for 56% and 11% of the infused amount, respectively ... the usefulness of NAT and NAC as precursors for the corresponding amino acids in humans is not apparent.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14621123",
+     "doi": "10.1177/0148607103027006419",
+     "title": "N-acetyl-L-tyrosine as a tyrosine source in adult parenteral nutrition",
+     "first_author": "Hoffer",
+     "year": 2003,
+     "journal": "Journal of Parenteral and Enteral Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Approximately 35% of administered NAT was excreted unchanged in the urine, with no important effect of infusion rate, N balance, or level of renal function on this value.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It helps you train in the heat",
+   "reality": "That came from one trial where people cycled 11 minutes longer at a fixed pace in 30 C heat. Four later trials in the heat, including ones using time trials, loaded marches and soccer simulations and doses up to 400 mg per kg, found nothing for either performance or thinking.",
+   "sources": [
+    {
+     "pmid": "21437603",
+     "doi": "10.1007/s00421-011-1921-4",
+     "title": "Oral tyrosine supplementation improves exercise capacity in the heat",
+     "first_author": "Tumilty",
+     "year": 2011,
+     "journal": "European Journal of Applied Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects cycled longer in TYR compared to PLA (80.3 +/- 19.7 min vs. 69.2 +/- 14.0 min; P < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24389518",
+     "doi": "10.1249/MSS.0000000000000243",
+     "title": "Failure of oral tyrosine supplementation to improve exercise performance in the heat",
+     "first_author": "Tumilty",
+     "year": 2014,
+     "journal": "Medicine and Science in Sports and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Time-trial power output (P = 0.869) and performance (34.8 +/- 6.5 and 35.2 +/- 8.3 min in TYR and PLA, respectively; P = 0.4167) were similar between trials.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26285023",
+     "doi": "10.1249/MSS.0000000000000757",
+     "title": "Tyrosine Ingestion and Its Effects on Cognitive and Physical Performance in the Heat",
+     "first_author": "Coull",
+     "year": 2016,
+     "journal": "Medicine and Science in Sports and Exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Despite marked elevations in serum TYR concentration, ingestion of TYR did not influence cognitive function or physical performance during exercise heat stress.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39820592",
+     "doi": "10.1371/journal.pone.0317486",
+     "title": "Tyrosine supplementation is ineffective in facilitating soccer players' physical and cognitive performance during high-intensity intermittent exercise in hot conditions",
+     "first_author": "Donnan",
+     "year": 2025,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were found for peak power output (p = .486; 715 +/- 98W vs 724 +/- 98W, respectively), decision-making (p = .627; 86.9 +/- 10.7% vs 88.6 +/- 7.0%, respectively), cognitive appraisal",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Take it every day like a vitamin",
+   "reality": "Almost everything known about tyrosine and the brain comes from a single dose taken an hour before a test. The longest cognitive trial ran 5 days. Daily use has only been studied for safety, up to 4 g a day for 4 weeks, which showed it was tolerated but tested nothing about thinking.",
+   "sources": [
+    {
+     "pmid": "42356406",
+     "doi": "10.3390/nu18122020",
+     "title": "Evaluation of the Safety and Tolerability of L-Tyrosine Supplementation in Healthy Adult Men: A Randomized Crossover Trial",
+     "first_author": "Matsumoto",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four-week supplementation with L-tyrosine at doses up to 4 g/day was well tolerated in healthy adult men and was not associated with biochemical and clinically relevant adverse effects under the conditions of this study.",
+     "funding_or_coi": "Three authors are employees of Ajinomoto Co., a manufacturer of amino acids; one author is at the University of British Columbia"
+    },
+    {
+     "pmid": "10230711",
+     "doi": "10.1016/s0361-9230(98)00163-4",
+     "title": "Tyrosine improves cognitive performance and reduces blood pressure in cadets after one week of a combat training course",
+     "first_author": "Deijen",
+     "year": 1999,
+     "journal": "Brain Research Bulletin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The group supplied with the tyrosine-rich drink performed better on a memory and a tracking task than the group supplied with the carbohydrate-rich drink. In addition, the supplementation of tyrosine decreased systolic blood pressure. No effects on mood were found.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25797188",
+     "doi": "10.1016/j.pbb.2015.03.008",
+     "title": "Behavioral and cognitive effects of tyrosine intake in healthy human adults",
+     "first_author": "Hase",
+     "year": 2015,
+     "journal": "Pharmacology Biochemistry and Behavior",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "In most behavioral studies, there were no significant effects of tyrosine on exercise performance. In contrast, cognitive studies employing neuropsychological measures found that tyrosine loading acutely counteracts decrements in working memory and information processing",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Thyroid Function",
+   "why": "Tyrosine is the raw material for thyroid hormone, and the one long trial, 12 g a day through an Antarctic winter, lowered thyroid stimulating hormone by about a quarter. Buyers with thyroid disease ask about this, and right now it can only live in the safety text. It would also serve kelp, iodine and selenium."
+  },
+  {
+   "name": "Mental Fatigue",
+   "why": "Two 2026 trials and a growing literature test supplements against mental fatigue induced by long cognitive tasks, which is a different thing from Fatigue during exercise and from Cognition. Tyrosine, caffeine and theanine all have trials here."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: the daily limit was used up, so all DOIs were checked with OpenAlex resolve_references instead (25 of 25 and 25 of 25 exact, one retraction found).",
+  "Jongkees 2017 (Cortex, 10.1016/j.cortex.2017.02.014, tyrosine plus tDCS, reported better N-back scores) is RETRACTED. It is excluded from the Cognition and Memory counts, and it is cited in several tyrosine reviews, so any secondary source that leans on it should be treated carefully.",
+  "The 2023 endurance meta-analysis (Solon-Junior) was read as an abstract only. Our list of its 8 trials is inferred from the field and matches its 8 studies / 10 interventions, but the full text should be opened to confirm the list and the confidence intervals.",
+  "A systematic review and multilevel meta-analysis of tyrosine and cognition is registered on OSF (10.17605/osf.io/kw54p, Lin, 2026) but is a protocol with no results. Check for a published version before launch; it would replace several of our hand counts.",
+  "Bilgin 2026 reports tyrosine alone cutting Stroop reaction times by 10 to 15 percent, far larger than anything else in this literature, in 24 players. Worth an independent look before the Reaction Time row stays at C.",
+  "Kishore 2021 (Defence Life Science Journal, 10 men) was read as an abstract from a Consensus search; the journal is low-tier and the two Kishore trials come from the same lab, so the heat and attention evidence rests on one group.",
+  "McClintock 2022 (core temperature in cold water immersion, 14 military trainees) is a conference abstract only and is not counted in any row.",
+  "Maresh 2001, 'Supplemental tyrosine and vigilance performance in a normoxic hypobaric environment', exists only as a PsycEXTRA dataset record we could not open, so it is not in the Alertness count.",
+  "Hase 2019 and Kishore 2021 have DOIs but no PubMed record, so their PMIDs are null.",
+  "No case report of harm from a tyrosine supplement was found, but the searches were PubMed only; poison center and FDA adverse event sources were not reachable from this session."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "tyrosine[Title] AND (supplementation OR ingestion OR supplement) AND (meta-analysis OR systematic review OR review[Publication Type]), newest first",
+   "results": "48 records; the only pooled analysis of a tyrosine supplement outcome is the 2023 endurance meta-analysis"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "tyrosine[Title] AND (meta-analysis[Title] OR systematic review[Title]) AND (cognitive OR supplementation OR performance) NOT kinase",
+   "results": "10 records, none a pooled analysis of tyrosine and cognition"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "tyrosine[Title] AND (cognition OR cognitive OR memory OR stress OR performance) AND placebo",
+   "results": "105 records, screened for trials of tyrosine alone in healthy adults"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(L-tyrosine OR tyrosine supplementation OR tyrosine ingestion OR tyrosine loading OR dietary tyrosine) NOT kinase AND (cognitive OR memory OR mood OR stress OR sleep OR vigilance OR exercise) AND humans[MeSH] AND (placebo OR randomized OR double-blind)",
+   "results": "925 records, first 150 screened"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(tyrosine[Title] AND (cold[Title] OR hypothermia OR cold water)) OR (tyrosine[Title] AND (sleep deprivation[Title] OR wakefulness[Title] OR multitasking[Title] OR cadets[Title] OR noise[Title]))",
+   "results": "89 records; found the cold, sleep loss and multitasking trials"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "tyrosine[Title] AND (resistance exercise OR strength training OR 1RM OR bench press OR squat OR Wingate OR sprint)",
+   "results": "34 records; no trial of tyrosine alone on maximal strength beyond Sutton 2005"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(N-acetyl-L-tyrosine OR N-acetyltyrosine OR acetyl-tyrosine) AND (oral OR supplement OR cognitive OR performance OR capsule)",
+   "results": "33 records, all intravenous nutrition, analytical chemistry or metabolomics; no oral human trial"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "tyrosine supplement AND (case report OR adverse event OR toxicity OR overdose OR migraine OR headache) AND human NOT kinase NOT phenylketonuria NOT tyrosinemia, newest first",
+   "results": "73 records; no case report of harm from a tyrosine supplement"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "tyrosine AND (levodopa OR MAOI OR monoamine oxidase inhibitor OR hypertensive crisis OR hyperthyroidism OR levothyroxine) AND (supplement OR oral OR interaction) NOT kinase",
+   "results": "2934 records, first 40 screened; no trial of tyrosine with an MAOI"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "tyrosine AND (thyroid OR thyroxine OR TSH) AND supplementation AND (trial OR volunteers OR healthy) NOT kinase NOT phenylketonuria",
+   "results": "2 records, neither a tyrosine supplement trial; the Antarctic trial was found through the broad search instead"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "tyrosine AND (safety OR tolerability OR adverse) AND supplementation AND healthy AND men NOT kinase",
+   "results": "2 records; found the 2026 dose-ranging safety trial"
+  },
+  {
+   "tool": "PubMed get_full_text_article",
+   "query": "PMC13140883, PMC11737745, PMC13304972, PMC13526940, PMC6880365",
+   "results": "full texts of the 2026 cyclist trial, Donnan 2025, the safety trial, the carnosine trial and the caffeine blend trial"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "L-tyrosine supplementation randomized placebo-controlled trial cognitive performance stress cold sleep deprivation exercise heat",
+   "results": "100 papers; surfaced Kishore 2021, Hase 2019, McClintock 2022, Maresh 2001 and the registered 2026 meta-analysis protocol"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "50 cited DOIs in two batches",
+   "results": "all exact matches; one flagged as retracted (Jongkees 2017, Cortex), which was removed"
+  },
+  {
+   "tool": "Scite verify_papers",
+   "query": "20 DOIs",
+   "results": "refused: free trial call limit reached, resets 2026-12-24"
+  }
+ ]
+}
