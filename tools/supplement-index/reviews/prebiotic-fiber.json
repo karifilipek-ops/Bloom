@@ -1,91 +1,292 @@
 {
  "slug": "prebiotic-fiber",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "It feeds good gut bacteria, but I may not feel any different apart from gas. It may help mild constipation, though psyllium is the better first try. I should be careful if I have IBS, and I should not buy it to lose weight.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Constipation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, about 1 extra bowel movement a week; two stricter reviews find no clear change",
    "my_studies": 11,
-   "why_if_different": ""
+   "why_if_different": "Same letter. We counted 14 trials and I counted 11; one more fits (Meksawan 2016, see F6)."
   },
   {
    "claim": "Bloating",
-   "ours": null,
+   "ours": "F",
    "mine": "D",
    "my_effect": "none on bloating itself (about 10 of 14 trials no different from placebo, 3 worse, 1 better); gas is the real, dose-related side effect",
    "my_studies": 14,
-   "why_if_different": ""
+   "why_if_different": "Different. I graded bloating itself; the page also counts gas. 12 of its 28 trials were worse, but only 3 of those 12 found more bloating, 11 of the 12 used 10 g or more, and GOS trials found nothing or less. After seeing the full trial list, C (mixed) is the fairest letter. The evidence does not support F, and my D is defensible only for bloating without gas."
   },
   {
    "claim": "IBS Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "none overall; fructans can trigger symptoms, low-dose beta-GOS may help",
    "my_studies": 11,
-   "why_if_different": ""
+   "why_if_different": "Different. My D leaned on the pooled result (54% improved on prebiotics, 63% on placebo). The page weighs low-dose GOS and guar fiber wins against fructan flare-ups, which is a real split. I accept C."
   },
   {
    "claim": "Gut Bacteria",
-   "ours": null,
+   "ours": "B",
    "mine": "A",
    "my_effect": "large rise in Bifidobacterium (SMD 0.83)",
    "my_studies": 50,
-   "why_if_different": ""
+   "why_if_different": "Different. I gave A because 50 studies and an SMD of 0.83 meet the table. The page uses B because trials vary a lot and the rise is not confirmed in people with gut disorders. B is defensible."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "B",
    "mine": "C",
    "my_effect": "small, about 11 mg/dL, low consistency because newer reviews find nothing",
    "my_studies": 14,
-   "why_if_different": ""
+   "why_if_different": "Different, and I stand by C. In Wang 2019's own table, fasting glucose fell in only 5 of the 14 trials, and five later reviews found no clear fasting glucose or glycemic benefit from prebiotics alone. That is low consistency."
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, about 5.4 mg/dL, barely over the line, very low certainty",
    "my_studies": 38,
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Appetite",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 12,
-   "why_if_different": ""
+   "why_if_different": "Same. The page counts more trials than I did."
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial, just under 1 kg",
    "my_studies": 36,
-   "why_if_different": ""
+   "why_if_different": "Same."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, low consistency (14 of 29 studies saw a drop)",
    "my_studies": 29,
-   "why_if_different": ""
+   "why_if_different": "Same letter. The page calls it mixed; I called it small with low consistency."
   },
   {
    "claim": "Allergic Reactions",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "rare case reports of anaphylaxis, no controlled trials",
    "my_studies": 0,
-   "why_if_different": ""
+   "why_if_different": "Same."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Bloating (grade F)",
+   "problem": "The F is not supported. By the page's own count, 12 of 28 trials were worse, 4 split, 10 found nothing and 2 were better. Only 3 of the 12 found more bloating itself (Holscher, Costabile, Ten Bruggencate); the rest found gas or overall symptoms. 11 of the 12 used 10 g or more, while the page tells people to start at 3 to 5 g. In people with constipation, pooled bloating shows no clear change (inulin-type fibers SMD 0.25, 95% CI -0.08 to 0.59; all fibers 0.07, -0.38 to 0.51). Only gas is clearly worse (0.79, 0.44 to 1.14, from 2 trials at 12 and 15 g). GOS goes the other way. RUBRIC.md keeps F for harm at the dose people take and puts mild nuisances in side effects. A visitor would read F as \"every type, any dose, causes bloating\".",
+   "fix": "Grade C, effect mixed, consistency low. Lead with: more gas from about 10 g of inulin or FOS a day, little at 5 g, and GOS mostly no different or better. Keep gas as the first line of side_effects. Remove or update the \"Bloating is an F\" note in unsure. Add Azpiroz 2017 (8 g inulin, 36 people, no difference).",
+   "evidence_pmids": [
+    "41081513",
+    "35816465",
+    "20497775",
+    "27680592",
+    "30109908"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Blood Glucose (grade_reason and grade B)",
+   "problem": "\"14 trials in people with high blood sugar agree on a drop\" is wrong. In the review's own table, fasting glucose fell in 5 of the 14, did not change in 8 and was not reported for 1. Four of the 5 came from one Iranian research group and enrolled only women. The page cites two reviews that were not convinced, but there are at least three more (2021, 2022, 2024). The 2022 one did find lower HbA1c.",
+   "fix": "Say \"the average dropped, but only 5 of 14 trials found it on their own, and newer reviews mostly see no clear drop\". Set consistency to low, which makes the grade C, in line with curcumin and CoQ10. Name the extra reviews in counter_evidence.",
+   "evidence_pmids": [
+    "39800313",
+    "38134725",
+    "39408238",
+    "36501168",
+    "33842424"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Allergic Reactions (counts)",
+   "problem": "The row says the warning comes from 13 published cases and that all GOS cases had other allergies or asthma. It misses a 2009 outbreak in Ho Chi Minh City: 19 children fit the case definition, and 16 of the 17 studied had drunk milk with added GOS (odds ratio 34, 95% CI 3.9 to 294.8). Cases stopped once the milk was withdrawn. The exact allergen was not identified. The Caution, the 0 trials and the \"rare\" wording are right.",
+   "fix": "Say \"13 people in the 4 case reports we cite, plus an outbreak of 19 children in Vietnam in 2009 linked to milk with GOS\". Limit \"all had other allergies\" to the 11 case-report patients. Update studies_basis and grade_reason.",
+   "evidence_pmids": [
+    "22315953",
+    "23102546"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "IBS Symptoms, forms (GOS), side_effects",
+   "problem": "Nothing plainly tells someone on a low-FODMAP diet that inulin, FOS and GOS are all FODMAPs. The page calls GOS gentler and suggests switching to it. Yet GOS brought symptoms back in 35% in one blinded test (glucose 26%) and worsened pain and bloating in another. That GOS figure appears only in effect_number.",
+   "fix": "Add to plain_english: \"On a low-FODMAP diet? Inulin, FOS and GOS are all FODMAPs. Don't add them during the cut-out phase unless your dietitian says so.\" Put the GOS trigger rate beside the fructan one in real_life. Limit \"try GOS\" to people without IBS.",
+   "evidence_pmids": [
+    "38401741",
+    "38729390"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "IBS Symptoms (missing trial)",
+   "problem": "Wilson 2020 is not mentioned. It randomized 69 people to a sham diet, a low-FODMAP diet plus placebo, or the same diet plus 1.4 g a day of GOS. The reason given for leaving trials out (\"diet change only on one side\") does not cover it, because two arms had the same diet. It is the trial closest to a low-FODMAP visitor's question.",
+   "fix": "Add it, or give the real reason it is left out. If counted, compare GOS plus diet with placebo plus diet, not with the sham diet.",
+   "evidence_pmids": [
+    "32433273"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Constipation (grade_reason and count)",
+   "problem": "Grade C is right, but \"no clear gain in how often people go on inulin, FOS or GOS\" clashes with the page's own quote from the same review: GOS added 0.71 bowel movements a week (0.07 to 1.34). Meksawan 2016 is missing (FOS 20 g, 9 dialysis patients with constipation, 10.5 vs 6.2 a week), which would make it 8 of 15. The 2025 British Dietetic Association guideline is not cited.",
+   "fix": "Say the review found no clear gain for inulin and FOS, and an unsettled one for GOS. Count Meksawan or say why not. Cite the guideline.",
+   "evidence_pmids": [
+    "35816465",
+    "25292404",
+    "41081513"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Gut Bacteria (same name, different yardstick)",
+   "problem": "Here the row counts Bifidobacterium and gets B. On Probiotics and Greens Powder the same name counts variety or overall make-up and gets D. Someone comparing pages would think prebiotics beat probiotics at the same thing. The reason sits only in unsure, which visitors may not see.",
+   "fix": "Say it in the row: \"This grade is for one helpful type, Bifidobacterium. Variety didn't change.\" Put the matching line on the Probiotics row, or settle on one yardstick for all three pages.",
+   "evidence_pmids": [
+    "35833477"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Prebiotic Sodas (forms)",
+   "problem": "OLIPOP is the only brand named, and at 9 g it is at the top of the range. Web sources put other cans at about 2 to 6 g. The page already knows this (unsure mentions 2 to 9 g). A visitor will take 9 g as typical and may judge OLIPOP alone as the gassy one. The 9 g and \"cassava\" details rest on a paper I could not open; its abstract says only \"inulins and resistant dextrins\".",
+   "fix": "Add \"cans range from about 2 to 9 g\" with a source that can be opened, and call OLIPOP one of the higher ones. Recheck 9 g and cassava against the paper's full text or the label.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Body Weight (grade_reason)",
+   "problem": "\"36 trials agree on a loss of about 2 lb\" overstates it. In the other review the page uses, which got the same average, trials varied widely (I2 73%) and the prediction interval ran from a 2.9 kg loss to a 0.9 kg gain. Grade D is right.",
+   "fix": "Say \"averaged over 36 trials, the loss was about 2 lb (1 kg)\".",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Overview",
+   "problem": "The page never says how prebiotics differ from probiotics, so a first-time visitor may not know which page they need.",
+   "fix": "Add one line: \"Prebiotics are food for gut bacteria. Probiotics are the live bacteria.\" Link both pages.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Gut Bacteria (effect_number)",
+   "problem": "\"0.64, 64 studies\" pairs the Bifidobacterium result with the review's total number of studies, which may not be how many measured Bifidobacterium.",
+   "fix": "Give the number behind that result, or write \"from a review of 64 studies\".",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "unsure (Reimer correction)",
+   "problem": "The open note about the 2025 correction can be closed. It fixes a wrong citation in Table 2 and does not change the results.",
+   "fix": "Close the note.",
+   "evidence_pmids": [
+    "40414749"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Constipation",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Describes a 39-person crossover trial where inulin raised stool frequency.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Bloating",
+   "our_grade": "F",
+   "their_grade": "not visible",
+   "their_view": "Says fermentation can cause gas and bloating, mostly mild. No sign it treats this as strong harm.",
+   "agree": "partly"
+  },
+  {
+   "claim": "IBS Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Says fructans and GOS can aggravate IBS, with fructans and mannitol the top triggers.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Gut Bacteria",
+   "our_grade": "B",
+   "their_grade": "A",
+   "their_view": "A for Bifidobacterium abundance, read from a search summary of the inulin page, not the page itself. Also says results vary between trials.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "B",
+   "their_grade": "B",
+   "their_view": "B for blood glucose, read from a search summary of the inulin page; which people it covers was not visible. Suggests 10 to 15 g for 4 to 6 weeks. This matches our B, not my C.",
+   "agree": "yes"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing specific to inulin was visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Appetite",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Summarizes the same meta-analysis we use (0.97 kg loss).",
+   "agree": "yes"
+  },
+  {
+   "claim": "Inflammation",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Only studies of prebiotics combined with probiotics were visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Allergic Reactions",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
