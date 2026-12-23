@@ -3,8 +3,8 @@
  "name": "Rhodiola",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Optional at best. One dose may make hard cardio feel a little easier, but the proof for stress and tiredness is thin. Skip it if you take antidepressants, have bipolar disorder or are pregnant.",
+ "status": "reviewed",
+ "one_liner": "Optional at best. One dose may make hard cardio feel a little easier, but the proof for stress and tiredness is thin. Skip it if you're pregnant, breastfeeding or have ever had bipolar disorder or mania. Ask a doctor first if you take an antidepressant, blood pressure medicine or a blood thinner.",
  "rows": [
   {
    "id": "fatigue",
@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 18,
-   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that scored tiredness, mental fatigue or how hard exercise felt. 6 are about everyday or mental tiredness and 12 are about effort during exercise.",
+   "studies": 20,
+   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that scored tiredness, mental fatigue or how hard exercise felt. 6 are about everyday or mental tiredness and 14 are about effort during or just after exercise.",
    "counted_trials": [
     {
      "pmid": "19016404",
@@ -105,6 +105,16 @@
      "pmid": "41373984",
      "who": "Wang 2025 (exercise effort, basketball)",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Zheng 2023 (effort after aerobics, no placebo; DOI 10.37290/ctnr2641-452x.21:326-331)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Duncan 2015 (exercise effort, 5 km run, one dose; DOI 10.1089/jcr.2015.0025)",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -112,7 +122,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "9 of 18 trials found less tiredness or effort, 7 found nothing, 1 was split and 1 found people got more tired. Most of the good news on everyday tiredness comes from small trials with ties to one extract maker.",
+   "grade_reason": "Everyday tiredness: 4 of 6 trials found people felt less tired, 1 was split and 1 found they got more tired. Most of those wins are small trials with ties to one extract maker. How hard exercise feels: 6 of 14 trials found it easier and 8 found nothing. Two of those 6 used a Chinese capsule whose plant species nobody checked.",
    "safety_label": null,
    "effect_number": "Shift-working students: energy 17.3 points lower than placebo on a 0 to 100 scale (95% CI -30.6 to -3.9), so worse. Cycling effort after one dose: 6.0 vs 6.6 out of 10 (p = 0.04).",
    "real_life": "In one bike test, a single dose made the ride feel like a 6.0 out of 10 instead of a 6.6. But in 40 nursing students on shift work, 6 weeks of rhodiola left energy scores about 17 points lower than placebo on a 100-point scale.",
@@ -127,16 +137,16 @@
     },
     {
      "group": "One dose before exercise",
-     "finding": "Exercise felt a bit easier in both trials that tested a single dose for this."
+     "finding": "Exercise felt a bit easier in two of the three trials that tested a single dose for this."
     },
     {
      "group": "Weeks of use and exercise effort",
-     "finding": "Hit and miss. Exercise felt easier in 3 of the 10 trials that used it for several days or weeks."
+     "finding": "Hit and miss. Exercise felt easier in 4 of the 11 trials that used it for several days or weeks."
     }
    ],
-   "dose": "One-off: about 200 mg. Daily: 100 to 2,400 mg",
+   "dose": "Extract: about 200 mg once, or 100 to 1,500 mg a day. Chinese capsules, plant not checked: 2,400 mg a day",
    "duration": "One dose, or 4 days to 6 weeks",
-   "plain_english": "This is the main reason people take rhodiola, and the results don't agree. A single dose may make hard cardio feel slightly easier. For everyday tiredness, a few small, older trials look good, but one of the better-run ones found people ended up more tired.",
+   "plain_english": "If you're tired day to day, don't count on rhodiola. A few small, older trials found it helped, but one of the better-run ones found shift workers ended up more tired. If you just want a workout to feel easier, a single dose might help a little with hard cardio. Most exercise trials found no difference.",
    "sources": [
     {
      "pmid": "22643043",
@@ -338,8 +348,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 12,
-   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that timed a race or test, measured time to exhaustion or ran a shuttle test. Mixes with cordyceps or ginkgo and trials of salidroside alone are left out.",
+   "studies": 13,
+   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that timed a race or test, measured time to exhaustion or ran a shuttle test. Trials that only measured lab fitness (VO2max) are left out. Mixes with cordyceps or ginkgo and trials of salidroside alone are left out.",
    "counted_trials": [
     {
      "pmid": "23443221",
@@ -400,6 +410,11 @@
      "pmid": "42879451",
      "who": "Yarahmadi 2026 (taekwondo)",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Duncan 2015 (one dose, 5 km run; DOI 10.1089/jcr.2015.0025)",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -407,27 +422,27 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "4 of 12 trials found a benefit, 7 found none and 1 was split. All three wins from weeks of use come from trials using the same Chinese brand, and every other trial of daily use found nothing.",
+   "grade_reason": "4 of 13 trials found a benefit, 8 found none and 1 was split. All three wins from weeks of use come from one Chinese brand of capsule whose plant species and strength nobody checked, and most rhodiola sold in China is a different species. Every other trial of daily use found nothing.",
    "safety_label": null,
    "effect_number": "Finishing faster: 25.4 vs 25.8 min over 6 miles on a bike (p = 0.037), about 1.6%. Lasting longer: 17.2 vs 16.8 min, about 2.4%. Pooled race times: ES -0.40 (95% CI -0.78 to -0.01), but that pool includes herb mixes and counts one trial twice.",
    "real_life": "One dose an hour before cut about 24 seconds off a 26-minute bike race. Marathon runners who took 600 mg a day for 30 days finished in 3.87 hours, against 3.93 with placebo, which is no clear difference.",
    "groups": [
     {
      "group": "One dose before exercise",
-     "finding": "Both trials found a small gain: about 1.6% faster on a bike, and about 24 seconds longer before giving out."
+     "finding": "Two of three trials found a small gain: about 1.6% faster on a bike, and about 24 seconds longer before giving out. Twelve men got no faster over a 5 km run."
     },
     {
      "group": "Weeks of daily use: finishing faster",
-     "finding": "Split. Two Chinese trials found faster 5 km runs. Marathon runners and elite rowers gained nothing."
+     "finding": "Split. Two Chinese trials found faster 5 km runs, but the capsules were never checked and most rhodiola sold in China is a different species. Marathon runners and elite rowers gained nothing."
     },
     {
      "group": "Weeks of daily use: lasting longer",
      "finding": "No benefit over placebo in all six trials that timed how long people lasted."
     }
    ],
-   "dose": "One-off: about 200 mg. Daily: 170 to 2,400 mg",
+   "dose": "Extract: about 200 mg once, or 170 to 1,500 mg a day. Chinese capsules, plant not checked: 2,400 mg a day",
    "duration": "One dose, or up to 4 weeks",
-   "plain_english": "A single dose before cardio might give you a tiny edge. Taking it every day for weeks mostly hasn't made people faster or last longer. Marathon runners got nothing from a month of it.",
+   "plain_english": "A single dose before cardio might give you a tiny edge. Taking it every day for weeks mostly hasn't made people faster or last longer. Marathon runners got nothing from a month of it. The daily-use trials that did look good used capsules nobody checked for the right plant.",
    "sources": [
     {
      "pmid": "23443221",
@@ -515,6 +530,18 @@
      "read": "full_text",
      "finding_quote": "No changes in endurance exercise capacity and hormonal profile were observed after R. rosea ingestion.",
      "funding_or_coi": "University funded; authors declare no conflicts."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1089/jcr.2015.0025",
+     "title": "The Effect of Caffeine and Rhodiola Rosea, Alone or in Combination, on 5-km Running Performance in Men",
+     "first_author": "Duncan MJ",
+     "year": 2015,
+     "journal": "Journal of Caffeine Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This study supports the efficacy of caffeine, but not R.Rosea, as an ergogenic aid for time running performance.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -554,7 +581,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two of four trials found strength gains and two found none. The two wins are small trials that nobody has repeated, and one shows a jump in leg strength that is hard to believe after 7 days.",
+   "grade_reason": "Two of four trials found strength gains and two found none. The two wins are small trials that nobody has repeated, and one shows a jump in leg strength that is hard to believe after 7 days. The other used a Chinese capsule whose plant species nobody checked.",
    "safety_label": null,
    "effect_number": "Bench press max vs placebo: +3.6 kg with 200 mg a day (95% CI 1.2 to 6.1), +2.4 kg with 1,500 mg a day (not clear). Leg press: +24 to +36 kg.",
    "real_life": "In 27 trained lifters, 7 days of 200 mg a day added about 8 lb (3.6 kg) to a max bench press compared with placebo. Seven times that dose did no better.",
@@ -572,7 +599,7 @@
      "finding": "Neck strength did not change in 96 soccer players. Knee strength improved in new lifters but not in an earlier trial."
     }
    ],
-   "dose": "200 to 1,500 mg of extract a day",
+   "dose": "Extract: 200 to 1,500 mg a day. Chinese capsules, plant not checked: 2,400 mg a day",
    "duration": "1 to 4 weeks",
    "plain_english": "Don't buy it for strength yet. One recent trial saw lifters bench a bit more after a week, but two of the four trials found nothing. Creatine is the proven choice here.",
    "sources": [
@@ -585,7 +612,7 @@
      "journal": "Nutrients",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Versus CON, LDRR increased BP 1RM (+5.59 kg; p = 0.003), set-3 repetitions (+4.30; p < 0.001), set-3 volume (+168.6 kg; p < 0.001), and mean power (+29.7 W; p = 0.026).",
+     "finding_quote": "LDRR > PL by 3.62 kg (1.19–6.05; p = 0.005; ES = 0.59, small–to–moderate)",
      "funding_or_coi": null
     },
     {
@@ -636,8 +663,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 13,
-   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that measured bike sprint power, bar speed, punching power or jumps.",
+   "studies": 14,
+   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that measured bike sprint power, bar speed, punching power or jumps. Six used a Chinese capsule whose plant species nobody checked.",
    "counted_trials": [
     {
      "pmid": "30371146",
@@ -703,6 +730,11 @@
      "pmid": "24055627",
      "who": "Shanely 2014 (jump)",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Zheng 2023 (jump just after aerobics, no placebo; DOI 10.37290/ctnr2641-452x.21:326-331)",
+     "result": "benefit"
     }
    ],
    "participants": null,
@@ -710,7 +742,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Only 2 of 13 trials found a clean win. 6 found nothing and 5 were split, with one power measure up and others flat.",
+   "grade_reason": "Only 3 of 14 trials found a clean win. 6 found nothing and 5 were split, with one power measure up and others flat. Six of the 14 used a Chinese capsule whose plant species nobody checked, and none of those was a clean win.",
    "safety_label": null,
    "effect_number": "30-second bike sprint: peak power 904 vs 868 W (+4.2%, p = 0.001), but average power and total work the same. A second trial: peak 766 vs 756 W, no clear difference.",
    "real_life": "In 23 trained men, 3 days of 1,500 mg lifted peak power on an all-out bike sprint by about 4%. They still did no more total work. Jump height rarely changed.",
@@ -721,12 +753,12 @@
     },
     {
      "group": "Weeks of daily use",
-     "finding": "No higher jumps on a fresh jump in soccer, football, basketball or volleyball players after about 4 weeks."
+     "finding": "No higher jumps on a fresh jump in soccer, football, basketball or volleyball players after about 4 weeks. PE students in one trial without a placebo kept more of their jump right after a hard session."
     }
    ],
-   "dose": "1,500 mg a day for 3 days, plus 500 mg before",
+   "dose": "Extract: 1,500 mg a day for 3 days, plus 500 mg before. Chinese capsules, plant not checked: 2,400 mg a day",
    "duration": "3 days to 8 weeks",
-   "plain_english": "Rhodiola might add a little pop to an all-out sprint or make the bar move faster. The gain shows up in some tests and vanishes in others. It hasn't made people jump higher.",
+   "plain_english": "Rhodiola might add a little pop to an all-out sprint or make the bar move faster. The gain shows up in some tests and vanishes in others. It hasn't made fresh legs jump higher.",
    "sources": [
     {
      "pmid": "43092968",
@@ -834,7 +866,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two of five trials found more reps, one was split, one found nothing and one found fewer reps.",
+   "grade_reason": "Two of five trials found more reps, one was split, one found nothing and one found fewer reps. One of the two wins used a Chinese capsule whose plant species nobody checked.",
    "safety_label": null,
    "effect_number": "Worse: about 8% fewer total bench reps (d = 1.90, p < 0.001). Better: +3.0 reps on the third set with 200 mg a day (p = 0.003).",
    "real_life": "One trial of trained men got about 8% fewer bench press reps on rhodiola than on placebo. Another got 3 more reps on the last set. So you could go either way.",
@@ -848,7 +880,7 @@
      "finding": "About 3 more bench reps on the last set than placebo, in one 27-person trial."
     }
    ],
-   "dose": "200 to 2,400 mg a day",
+   "dose": "Extract: 200 to 1,500 mg a day. Chinese capsules, plant not checked: 2,400 mg a day",
    "duration": "3 to 30 days",
    "plain_english": "There's no reliable extra rep here. Trials point in opposite directions, and one found lifters did fewer reps. If you want more reps, this isn't the supplement to try first.",
    "sources": [
@@ -873,7 +905,7 @@
      "journal": "Nutrients",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "HDRR increased set-3 repetitions (+2.78; p = 0.005)",
+     "finding_quote": "LDRR > PL by 3.04 reps (1.09–4.98; p = 0.003; ES = 0.59, small–to–moderate), HDRR > PL by 1.52 reps (0.22–2.81; p = 0.023; ES = 0.44, small)",
      "funding_or_coi": null
     }
    ],
@@ -898,20 +930,30 @@
    "claim": "Muscle Damage",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 5,
-   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that measured creatine kinase, a blood marker of muscle damage, after exercise.",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that measured creatine kinase, a blood marker of muscle damage, after exercise. Where a review only lists percentage changes with no test between the groups, we count the trial as no clear difference. Two papers on 8 marathon runners look like the same people, so they count once.",
    "counted_trials": [
     {
      "pmid": "20308973",
-     "who": "Parisi 2010",
+     "who": "Parisi 2010 (14 athletes)",
      "result": "benefit"
     },
     {
+     "pmid": null,
+     "who": "Zheng 2023 (PE students, no placebo; DOI 10.37290/ctnr2641-452x.21:326-331)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Lin 2019 (12 students, lower at one time point only, from a review; DOI 10.1016/j.scispo.2018.10.006)",
+     "result": "split"
+    },
+    {
      "pmid": "15514725",
-     "who": "Abidov 2004 (from a review)",
-     "result": "none"
+     "who": "Abidov 2004 (same after 5 hours, lower after 5 days, from a review)",
+     "result": "split"
     },
     {
      "pmid": "24055627",
@@ -927,27 +969,97 @@
      "pmid": "41373984",
      "who": "Wang 2025 (basketball)",
      "result": "none"
+    },
+    {
+     "pmid": "19478343",
+     "who": "Skarpanska-Stejnborn 2009 (rowers, from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "11887898",
+     "who": "Cui 2001 (soldiers at altitude, no test between groups)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Jia and Zhao (8 marathon runners, likely one trial reported twice; bigger drop but no test given, from a review)",
+     "result": "none"
     }
    ],
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "4 of 5 trials found no difference from placebo or a control group. A 2025 review reports a drop, but it mixes in herb blends and pure salidroside.",
+   "grade_reason": "2 of 10 trials found less of a blood marker of muscle damage, 2 were split and 6 found no clear difference. Put together in a 2025 review, the trials do lean toward a drop. But the review mostly lists percentage changes without testing them, and the marathon trial that also checked soreness found no help.",
    "safety_label": null,
-   "effect_number": "Single trials: 4 of 5 show no difference in creatine kinase. A 2025 pool of 9 studies shows a drop (ES -0.84, 95% CI -1.35 to -0.34), but it includes blends.",
+   "effect_number": "Blood marker (creatine kinase), pooled: ES -0.84 (95% CI -1.35 to -0.34) across 9 studies that vary a lot. That pool likely counts 8 runners twice and includes one trial of salidroside alone.",
    "real_life": "Marathon runners who took 600 mg a day for a month were just as sore for the next 7 days as those on placebo, and their legs lost just as much jump.",
    "groups": [
     {
      "group": "Marathon runners",
-     "finding": "No difference in soreness, muscle damage or inflammation in a 48-person trial."
+     "finding": "No difference in soreness, muscle damage or inflammation in a 48-person placebo trial. A review lists a lower blood marker in 8 other runners, without saying if the gap was clear."
+    },
+    {
+     "group": "Blood tests against how you feel",
+     "finding": "The good news is all about one blood marker. The trial that also checked soreness and jumping found no help."
     }
    ],
-   "dose": "170 to 2,400 mg a day",
-   "duration": "About 4 weeks",
-   "plain_english": "Don't take it for recovery. After a marathon, runners on rhodiola were just as sore and just as beaten up as runners on placebo. One small trial found a lower blood marker of muscle damage, but four others didn't.",
+   "dose": "Extract: 170 to 800 mg a day. Chinese capsules, plant not checked: 2,400 mg a day",
+   "duration": "6 days to 5 weeks",
+   "plain_english": "Don't buy it for sore muscles. Rhodiola may lower a blood marker of muscle damage, but trials disagree. In the marathon trial that also checked soreness, runners felt just as beaten up as those on placebo.",
    "sources": [
+    {
+     "pmid": "41080184",
+     "doi": "10.3389/fnut.2025.1645346",
+     "title": "The effect of Rhodiola rosea supplementation on endurance performance and related biomarkers: a systematic review and meta-analysis.",
+     "first_author": "Wang X",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "RR also reduced creatine kinase (CK; 9 studies; ES = -0.84, p < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20308973",
+     "doi": null,
+     "title": "Effects of chronic Rhodiola Rosea supplementation on sport performance and antioxidant capacity in trained male: preliminary results.",
+     "first_author": "Parisi A",
+     "year": 2010,
+     "journal": "The Journal of sports medicine and physical fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Blood lactate and plasma creatine kinase levels were found significantly lower (P<0.05) in Rhodiola Rosea treated subjects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.37290/ctnr2641-452x.21:326-331",
+     "title": "Comparing Efficacy of Rhodiola Rosea, Red Goji Berry, and Siraitia Grosvenorii in Physical Recovery After Aerobic Exercise",
+     "first_author": "Zheng SZ",
+     "year": 2023,
+     "journal": "Current Topics in Nutraceutical Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the levels of all three biochemical markers were all significantly lower than those of the control group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35464040",
+     "doi": "10.3389/fnut.2022.856287",
+     "title": "Effects of Rhodiola Rosea Supplementation on Exercise and Sport: A Systematic Review.",
+     "first_author": "Lu Y",
+     "year": 2022,
+     "journal": "Frontiers in nutrition",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "The CK levels were lower in the group 1 than that in the group 2 72 h after continuous exercise",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The marathon trial found no help with soreness, muscle function or muscle damage. A 2024 review calls the effect on muscle damage unclear.",
+   "counter_sources": [
     {
      "pmid": "24055627",
      "doi": "10.1016/j.bbi.2013.09.005",
@@ -971,32 +1083,17 @@
      "read": "full_text",
      "finding_quote": "It did not, however, affect other measured parameters.",
      "funding_or_coi": "University funded; authors declare no conflicts."
-    }
-   ],
-   "counter_evidence": "A 2025 review found lower muscle damage markers overall, and one 14-athlete trial did too.",
-   "counter_sources": [
-    {
-     "pmid": "41080184",
-     "doi": "10.3389/fnut.2025.1645346",
-     "title": "The effect of Rhodiola rosea supplementation on endurance performance and related biomarkers: a systematic review and meta-analysis.",
-     "first_author": "Wang X",
-     "year": 2025,
-     "journal": "Frontiers in nutrition",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "RR also reduced creatine kinase (CK; 9 studies; ES = -0.84, p < 0.01)",
-     "funding_or_coi": null
     },
     {
-     "pmid": "20308973",
-     "doi": null,
-     "title": "Effects of chronic Rhodiola Rosea supplementation on sport performance and antioxidant capacity in trained male: preliminary results.",
-     "first_author": "Parisi A",
-     "year": 2010,
-     "journal": "The Journal of sports medicine and physical fitness",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Blood lactate and plasma creatine kinase levels were found significantly lower (P<0.05) in Rhodiola Rosea treated subjects",
+     "pmid": "37641937",
+     "doi": "10.1017/S0007114523001988",
+     "title": "Rhodiola rosea as an adaptogen to enhance exercise performance: a review of the literature.",
+     "first_author": "Tinsley GM",
+     "year": 2024,
+     "journal": "The British journal of nutrition",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The effects of RR on muscle damage, inflammation, energy system modulation, antioxidant activity and perceived exertion are presently equivocal.",
      "funding_or_coi": null
     }
    ]
@@ -1082,7 +1179,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "4 of 13 trials found clearly better scores, 4 were split and 5 found nothing. Several of the older positive trials used home-made scores or left out results.",
+   "grade_reason": "4 of 13 trials found clearly better scores, 4 were split and 5 found nothing. Several of the older positive trials used home-made scores or left out results. One of the newer wins used a Chinese capsule whose plant species nobody checked.",
    "safety_label": null,
    "effect_number": "Simple reaction time: 21 ms faster than placebo in one trial and 60 ms in another (95% CI 40 to 80).",
    "real_life": "In young men, 4 weeks at 600 mg a day sped up reactions by about 21 thousandths of a second. You probably would not notice that outside a lab.",
@@ -1104,7 +1201,7 @@
      "finding": "Better than placebo on some attention scores, not others, after 28 days."
     }
    ],
-   "dose": "100 to 2,400 mg a day",
+   "dose": "Extract: 100 to 1,500 mg a day. Chinese capsules, plant not checked: 2,400 mg a day",
    "duration": "One dose, or up to 4 weeks",
    "plain_english": "Rhodiola may sharpen you a little when you're worn out. If you're already rested, expect little or nothing. The older trials that made it famous were small and poorly reported.",
    "sources": [
@@ -1205,7 +1302,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 5,
-   "studies_basis": "Counted by hand: controlled trials of Rhodiola rosea on its own that scored low mood on a questionnaire. Only 2 of the 5 studied people being treated for depression. A sixth trial, which added rhodiola to sertraline, is left out because its summary does not name the species.",
+   "studies_basis": "Counted by hand: controlled trials of Rhodiola rosea on its own that scored low mood on a questionnaire. Only 2 of the 5 studied people being treated for depression. A sixth trial, which added rhodiola to sertraline, is left out because its summary does not name the species. A trial in women with PMS is left out too: one low-mood question inside a period-symptom form is not a depression score.",
    "counted_trials": [
     {
      "pmid": "17990195",
@@ -1229,8 +1326,8 @@
     },
     {
      "pmid": "31623042",
-     "who": "Yu 2019 (sleep apnea, added to a breathing machine)",
-     "result": "benefit"
+     "who": "Yu 2019 (sleep apnea, rhodiola alone, no placebo)",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -1238,7 +1335,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The two trials in people with depression disagree. The one that found nothing was run by an American university. Two of the other three trials didn't use a placebo.",
+   "grade_reason": "2 of 5 trials found better mood and 3 did not. The two trials in people with depression disagree. Of the two wins, one had no placebo. In a trial of people with sleep apnea, mood scores got worse on rhodiola alone.",
    "safety_label": null,
    "effect_number": "Mao 2015, 12 weeks: depression score down 5.1 points with rhodiola, 8.2 with sertraline and 4.6 with placebo (p = 0.79, no clear difference).",
    "real_life": "In a 12-week trial of 57 people with depression, scores fell 5.1 points with rhodiola and 4.6 with placebo. A half-point gap is nothing you would feel.",
@@ -1249,7 +1346,11 @@
     },
     {
      "group": "Added to an antidepressant",
-     "finding": "One 100-person trial found it added to the benefit of sertraline. Do not try this without your doctor: mixing the two has gone wrong for some people."
+     "finding": "Do not try this without your doctor: mixing the two has gone wrong for some people. The one trial we found of this did not say which rhodiola species it used, so we do not count it."
+    },
+    {
+     "group": "People with sleep apnea",
+     "finding": "In a 90-person trial with no placebo, low mood scores got worse in people who took rhodiola instead of using a breathing machine. Scores looked better only when it was added to the machine."
     },
     {
      "group": "People with burnout",
@@ -1257,7 +1358,7 @@
     }
    ],
    "dose": "340 to 1,360 mg of extract a day",
-   "duration": "4 to 12 weeks",
+   "duration": "2 to 12 weeks",
    "plain_english": "Don't treat depression with this. One trial found it worked and another found it did about the same as a placebo. An international expert group looked at the evidence and didn't back it. If you're feeling low most days, talk to a doctor.",
    "sources": [
     {
@@ -1283,22 +1384,22 @@
      "read": "full_text",
      "finding_quote": "no significant difference between groups (p = 0.79, p = 0.28, and p = 0.17, respectively)",
      "funding_or_coi": "Product supplied by the Swedish Herbal Institute."
-    },
-    {
-     "pmid": "32090788",
-     "doi": "10.1016/j.jad.2020.01.065",
-     "title": "Antidepressants effects of Rhodiola capsule combined with sertraline for major depressive disorder: A randomized double-blind placebo-controlled clinical trial.",
-     "first_author": "Gao L",
-     "year": 2020,
-     "journal": "Journal of affective disorders",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "The decline in HAMD, BDI, and CGI scores was greater for group B versus group A and C.",
-     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2022 guideline from two international psychiatry groups did not support rhodiola for mood disorders.",
+   "counter_evidence": "A 2022 guideline from two international psychiatry groups did not support rhodiola for mood disorders. In people with sleep apnea, mood scores got worse on rhodiola alone.",
    "counter_sources": [
+    {
+     "pmid": "31623042",
+     "doi": "10.13201/j.issn.1001-1781.2019.10.013",
+     "title": "[Effects of rhodiola rosea on oxidative stress and negative emotional states in patients with obstructive sleep apnea].",
+     "first_author": "Yu HL",
+     "year": 2019,
+     "journal": "Lin chuang er bi yan hou tou jing wai ke za zhi = Journal of clinical otorhinolaryngology head and neck surgery",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SDS and SAS scores of patients in the rhodiola treatment group increased after treatment",
+     "funding_or_coi": null
+    },
     {
      "pmid": "35311615",
      "doi": "10.1080/15622975.2021.2013041",
@@ -1321,7 +1422,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 2,
-   "studies_basis": "Counted by hand: controlled trials of Rhodiola rosea on its own that used an anxiety questionnaire. Neither of the two used a placebo.",
+   "studies_basis": "Counted by hand: controlled trials of Rhodiola rosea on its own that used an anxiety questionnaire. Neither of the two used a placebo. A placebo trial in women with PMS is left out: it asked one anxiety question inside a period-symptom form, which is not an anxiety scale.",
    "counted_trials": [
     {
      "pmid": "26502953",
@@ -1330,8 +1431,8 @@
     },
     {
      "pmid": "31623042",
-     "who": "Yu 2019 (sleep apnea, added to a breathing machine)",
-     "result": "benefit"
+     "who": "Yu 2019 (sleep apnea, rhodiola alone, no placebo)",
+     "result": "none"
     }
    ],
    "participants": null,
@@ -1339,9 +1440,9 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only two controlled trials used an anxiety score, and neither gave the other group a placebo. So we can't tell the herb from the expectation.",
+   "grade_reason": "Only two controlled trials used an anxiety score. One found less anxiety. In the other, scores got worse on rhodiola alone. Neither used a placebo. A small placebo trial in women with PMS looked good, but it asked just one anxiety question, so we don't count it.",
    "safety_label": null,
-   "effect_number": "No usable number. Both trials report lower anxiety than their comparison group, but give no size in their summaries.",
+   "effect_number": "No usable number. One trial (80 people, 14 days) reported lower anxiety than taking nothing. In the other (90 people, 3 months), scores rose in the group on rhodiola alone. Neither summary gives a size.",
    "real_life": "80 mildly anxious people were split into 400 mg a day or nothing. The rhodiola group felt less anxious after 2 weeks, but they knew they were taking it.",
    "groups": [
     {
@@ -1350,12 +1451,12 @@
     },
     {
      "group": "People with sleep apnea",
-     "finding": "Lower anxiety scores when added to a breathing machine, in a trial where people knew what they were getting."
+     "finding": "Anxiety scores got worse in people who took rhodiola instead of using a breathing machine. Scores looked better only when it was added to the machine, and there was no placebo."
     }
    ],
    "dose": "400 mg of extract a day",
    "duration": "2 weeks to 3 months",
-   "plain_english": "Nobody knows yet if rhodiola calms anxiety. The one trial people quote had no placebo. It can also make some people jittery, which is the last thing you want.",
+   "plain_english": "Nobody knows yet if rhodiola calms anxiety. The trial people quote had no placebo, and in another, people on rhodiola alone scored worse than before. It can also make some people jittery, which is the last thing you want.",
    "sources": [
     {
      "pmid": "26502953",
@@ -1367,18 +1468,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Although this was a non-placebo controlled trial, it is unlikely that the findings were the result of placebo effects",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "31623042",
-     "doi": "10.13201/j.issn.1001-1781.2019.10.013",
-     "title": "[Effects of rhodiola rosea on oxidative stress and negative emotional states in patients with obstructive sleep apnea].",
-     "first_author": "Yu HL",
-     "year": 2019,
-     "journal": "Lin chuang er bi yan hou tou jing wai ke za zhi = Journal of clinical otorhinolaryngology head and neck surgery",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "SDS and SAS scores of patients in the rhodiola rosea+non-invasive ventilator group decreased after treatment",
      "funding_or_coi": null
     },
     {
@@ -1394,8 +1483,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 12-week depression trial had two people on rhodiola report nervousness.",
+   "counter_evidence": "In 30 people with sleep apnea who took rhodiola alone for 3 months, anxiety scores went up. A 12-week depression trial had two people on rhodiola report nervousness.",
    "counter_sources": [
+    {
+     "pmid": "31623042",
+     "doi": "10.13201/j.issn.1001-1781.2019.10.013",
+     "title": "[Effects of rhodiola rosea on oxidative stress and negative emotional states in patients with obstructive sleep apnea].",
+     "first_author": "Yu HL",
+     "year": 2019,
+     "journal": "Lin chuang er bi yan hou tou jing wai ke za zhi = Journal of clinical otorhinolaryngology head and neck surgery",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SDS and SAS scores of patients in the rhodiola treatment group increased after treatment",
+     "funding_or_coi": null
+    },
     {
      "pmid": "25837277",
      "doi": "10.1016/j.phymed.2015.01.010",
@@ -1417,16 +1518,16 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "worsens",
-   "studies": 2,
-   "studies_basis": "Two published reports of one person each, not trials. Both people were taking an antidepressant and rhodiola together. Only one was described as serotonin syndrome.",
-   "participants": 2,
+   "studies": 0,
+   "studies_basis": "No trial that we found checked for this. The caution comes from two published reports of one person each. Both people were taking an antidepressant and rhodiola together. Only one was described as serotonin syndrome.",
+   "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Only two reports, and they can't prove rhodiola was to blame. But the reaction can be serious and it's easy to avoid.",
+   "grade_reason": "No trial has checked for this. There are only two reports of one person each, and they can't prove rhodiola was to blame. But the reaction can be serious and it's easy to avoid.",
    "safety_label": "Risky with antidepressants",
-   "effect_number": "Two published cases: one with paroxetine, one with a fast heartbeat on a related antidepressant.",
+   "effect_number": "Two published cases: one with paroxetine, one with a fast heartbeat on a related antidepressant. We read only a short summary of each.",
    "real_life": "A 68-year-old woman on paroxetine started rhodiola and became restless and shaky. Her doctors read it as too much serotonin, a brain chemical.",
    "groups": [
     {
@@ -1467,7 +1568,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 100-person trial gave rhodiola capsules together with sertraline for 12 weeks and reported better mood scores. Its summary does not cover side effects.",
+   "counter_evidence": "A 100-person trial gave capsules labelled only \"rhodiola\", species not named, together with sertraline for 12 weeks. Its summary does not cover side effects, so it cannot settle this.",
    "counter_sources": [
     {
      "pmid": "32090788",
@@ -1485,7 +1586,7 @@
   }
  ],
  "dosing": {
-  "typical": "200 to 600 mg a day of an extract with about 3% rosavins and 1% salidroside, the two groups of active compounds. For a workout, trials used about 200 mg once. Going up to 1,500 mg a day has been tried for a few days, but in the one trial that compared doses it did no better than 200 mg on the bench press.",
+  "typical": "200 to 600 mg a day of an extract with about 3% rosavins and 1% salidroside, the two groups of active compounds. For a workout, trials used about 200 mg once. Going up to 1,500 mg a day has been tried for a few days, but in the one trial that compared doses it did no better than 200 mg on the bench press. Some Chinese trials gave 2,400 mg of capsules a day. Nobody checked which rhodiola was in them, so do not copy that number.",
   "timing": "Take it in the morning, or by lunch if you split the dose. Taken late, it may keep you up. For exercise, trials gave it 30 to 60 minutes before. If you feel nothing after about 4 weeks, stop: few trials ran longer than that.",
   "with_food": "We found no trial comparing with food and without. The main anxiety and stress trial gave it before breakfast and before lunch. If it upsets your stomach, take it with a meal.",
   "sources": [
@@ -1644,7 +1745,7 @@
   },
   {
    "form": "Products that list only salidroside, or no numbers",
-   "what_we_know": "Be wary. Every rhodiola species has salidroside, so it doesn't prove you're getting Rhodiola rosea. When researchers tested about 40 products sold as Rhodiola rosea, around one in five had no rosavin at all, and most of the rest looked mixed with other species.",
+   "what_we_know": "Be wary. Every rhodiola species has salidroside, so it doesn't prove you're getting Rhodiola rosea. When researchers tested about 40 products sold as Rhodiola rosea, around one in five had no rosavin at all, and most of the rest looked mixed with other species. Several of the winning exercise trials on this page used a capsule like this, from China, and nobody checked which plant was in it.",
    "sources": [
     {
      "pmid": "26626192",
@@ -1711,9 +1812,9 @@
  ],
  "safety": {
   "upper_limit": "No official safe limit that we found. Trials have used up to 1,500 mg of extract a day for a few days and up to 1,360 mg a day for 12 weeks with no serious problems reported. One review calls it possibly safe for up to 12 weeks. Nobody has good data on longer use.",
-  "side_effects": "Usually mild: headache, dizziness, dry mouth, feeling jittery or trouble sleeping. In a 12-week depression trial, 30% of people on rhodiola had a side effect, against 17% on placebo and 63% on the antidepressant sertraline. Trouble sleeping, irritability and agitation seem more likely at 1,500 to 2,000 mg a day. There's also one report of mania.",
-  "interactions": "Antidepressants: two people had bad reactions to the mix, so don't combine them without your doctor. Blood pressure medicine: rhodiola slowed how the body turns losartan into its active form in 13 healthy people, so check first. Warfarin and phenytoin: the same change could raise their levels. Caffeine and other stimulants: they may add up to jitters or a racing heart.",
-  "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding: nobody has shown it's safe. Skip it if you have bipolar disorder or have ever had mania, because one report links it to a manic episode. Ask a doctor first if you take an antidepressant, blood pressure medicine or a blood thinner. Drug-tested athletes: pick a batch-tested product, because labels here are often wrong.",
+  "side_effects": "Usually mild: headache, dizziness, dry mouth, feeling jittery or trouble sleeping. In a 12-week depression trial, 30% of people on rhodiola had a side effect, against 17% on placebo and 63% on the antidepressant sertraline. Trouble sleeping, irritability and agitation seem more likely at 1,500 to 2,000 mg a day. There's also one report of mania, though we could only see its title.",
+  "interactions": "Antidepressants: two people had bad reactions to the mix (we read only short summaries), so ask your doctor before combining them. Blood pressure medicine: in 13 healthy people, rhodiola slowed how the body turns losartan into its active form by about a fifth. In a separate study in 6 rabbits, it nearly doubled losartan in the blood. So check first. Warfarin and phenytoin: the same change could raise their levels. Caffeine and other stimulants: they may add up to jitters or a racing heart.",
+  "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding: nobody has shown it's safe. Skip it if you have bipolar disorder or have ever had mania, because the title of one report links it to mania. Ask a doctor first if you take an antidepressant, blood pressure medicine or a blood thinner. Drug-tested athletes: pick a batch-tested product, because labels here are often wrong.",
   "sources": [
    {
     "pmid": "43174863",
@@ -1820,7 +1921,19 @@
     "journal": "Pharmacology",
     "type": "other",
     "read": "abstract",
-    "finding_quote": "An almost 2-fold increase in the AUC of losartan was observed",
+    "finding_quote": "R. rosea significantly alters the pharmacokinetic properties of losartan after concurrent oral administration to rabbits",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26613955",
+    "doi": "10.1007/s00228-015-1988-7",
+    "title": "Effect of commercial Rhodiola rosea on CYP enzyme activity in humans.",
+    "first_author": "Thu OK",
+    "year": 2016,
+    "journal": "European journal of clinical pharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "A statistically significant 21% decrease in the EXP-3174/losartan ratio was found after pretreatment with R. rosea",
     "funding_or_coi": null
    },
    {
@@ -1917,7 +2030,7 @@
      "journal": "Nutrients",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "LDRR increased BP 1RM (+5.59 kg; p = 0.003)",
+     "finding_quote": "LDRR > PL by 3.62 kg (1.19–6.05; p = 0.005; ES = 0.59, small–to–moderate), HDRR > PL by 2.36 kg (−0.06 to 4.77; p = 0.055",
      "funding_or_coi": null
     },
     {
@@ -1994,15 +2107,18 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched all 47 DOIs we sent exactly and flagged no retractions.",
-  "Wang 2025 meta-analysis (PMID 41080184): its tables count the Noreen trial twice, list Duncan 2014 as a 5 km run although it had no performance test, and include mixes with cordyceps or ginkgo and salidroside alone. We quote its numbers but do not lean on them.",
+  "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched all 52 DOIs we sent exactly and flagged no retractions.",
+  "Wang 2025 meta-analysis (PMID 41080184): its tables count the Noreen trial twice, include mixes with cordyceps or ginkgo and salidroside alone. We quote its numbers but do not lean on them.",
   "Several Chinese trials (Liu, Yun, Wang, Tao, Dou, Dai) call their product Rhodiola rosea, but used Tong Ren Tang capsules labelled only for salidroside. The species was not checked in the papers. Some gave the control group empty capsules.",
   "Yun 2024: the 5 km gain works out near 15%, which is not believable for 30 days of a supplement.",
   "Koozehchian 2025: the summary compares rhodiola with taking nothing. We used the smaller comparison with placebo from the results section. The paper lists the extract as 3% salidroside and 1% rosavin, the reverse of the usual label.",
   "Gao 2020 (added to sertraline) calls its product only \"Rhodiola capsule\". Left out of the counts.",
-  "The 2010 and 2022 case reports (PMID 20845605 and 35303403) were read only as a summary and a title. Their details were not checked.",
+  "The 2010 and 2022 case reports (PMID 20845605 and 35303403) were read only as a summary and a title. Their details were not checked. The 2022 one is marked \"abstract\" because the file format has no \"title only\" option.",
   "Darbinyan 2007 has a published correction (Nord J Psychiatry 2007;61(6):503) and Maniscalco 2015 has one too (PMID 37106312). We could not read either.",
-  "Muscle Damage is graded on single trials (4 of 5 null) against a pooled number that shows a drop but includes blends."
+  "Muscle Damage: Wang 2025 lists percentage changes for Cui, Jia, Zhao, Lin, Zheng and Skarpanska-Stejnborn. We looked each one up. Zheng reports a clear gap against its control group and a 2022 review gives one for Lin at 72 hours. A 2024 review lists no change for Skarpanska-Stejnborn. Cui reports only before and after. We could not find the Jia or Zhao papers.",
+  "Abidov 2004: reviews disagree. A 2012 review lists the blood marker as the same in both groups, a 2024 review reports a lower value after 5 days. Counted as split.",
+  "Yu 2019: its summary says rhodiola plus the breathing machine beat the machine alone. We count only the rhodiola-alone group, which had no untreated control and scored worse than before.",
+  "Duncan 2015 (5 km run) and Zheng 2023 were added during review. Both were read as summaries. Zheng does not mention a placebo."
  ],
  "search_log": [
   {
@@ -2101,9 +2217,19 @@
    "results": "100"
   },
   {
+   "tool": "PubMed",
+   "query": "rhodiola AND \"creatine kinase\" AND humans",
+   "results": "6"
+  },
+  {
    "tool": "OpenAlex",
-   "query": "DOI check of 47 papers",
-   "results": "47 exact, 0 retracted"
+   "query": "reference list of Wang 2025 (Frontiers in Nutrition)",
+   "results": "49"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "DOI check of 47 papers, then 5 more",
+   "results": "52 exact, 0 retracted"
   }
  ]
 }

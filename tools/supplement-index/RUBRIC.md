@@ -34,7 +34,8 @@ Record five inputs; `validate.py` works out the letter from them.
    - `trivial`: real in the statistics but too small to matter to a person, in either direction (HDL up 1 or 2 mg/dL, LDL up 3).
    - `none`: studied (4+ trials, or one very large one) and it doesn't move. Also use `none` when about two thirds or more of the trials
      found nothing and there is no clear pooled benefit. The same goes when every pooled result shows
-     no clear effect and at least half of the trials found nothing. `mixed` is for a real split: good trials or reviews point different ways.
+     no clear effect and at least half of the trials found nothing. If the main pooled number is clear but under the trivial line, the effect is
+     `trivial` even when single trials disagree (same rule on every supplement). `mixed` is for a real split: good trials or reviews point different ways.
    - `too_little_research`: 0 to 3 trials with no clear answer (one very large trial is the exception).
    **Same cut-off on every supplement.** This table decides `small` against `trivial`. An average is `trivial` below the last column,
    `small` from there up to the middle column, and `moderate` once it clearly passes it. These are our house rules, taken from the reviews we cite
@@ -48,6 +49,9 @@ Record five inputs; `validate.py` works out the letter from them.
    | Body Weight, Body Fat (kg) | 2, house rule | 1 |
    | Muscle Mass (kg lean mass, alongside the standardized effect) | 1.5, house rule | 0.3 |
    | Endurance, time trials (%) | 2, house rule | 1 |
+   | Anxiety, Hamilton scale (0 to 56) | 3, house rule, matched to the depression line | 1.5 |
+   | Anxiety, sliding scale (0 to 100) | 10, house rule, matched to the pain line | 5 |
+   | Sleep Duration (minutes a night) | 30, house rule | 15 |
    | Falling Asleep (minutes) | 10, house rule | 5 |
    | Sleep Quality (PSQI, 0 to 21) | 3, house rule | 1.5 |
    | Pain (0 to 100) | 10, house rule | 5 |

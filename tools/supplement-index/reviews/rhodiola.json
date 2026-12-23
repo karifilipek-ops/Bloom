@@ -298,5 +298,118 @@
   "clarity": 8,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Yu 2019 is now 'none' in Anxiety and Depression Symptoms, and both rows say scores got worse on rhodiola alone. Note: the abstract does compare the add-on group with the breathing machine alone, so that quote was a between-group result, but by the lead's ruling only the rhodiola-alone group counts.",
+   "evidence_pmids": [
+    "31623042"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "All rhodiola-only trials with a creatine kinase result are counted once: 10 trials, 2 better, 2 split, 6 none. Jia and Zhao count as one. Untested percentage drops count as none; Zheng, Lin, Abidov and Skarpanska-Stejnborn follow what their own abstract or a review reports. The row is now mixed, C. The pool holds no herb blends, as we had said, but does include one salidroside-only trial.",
+   "evidence_pmids": [
+    "41080184",
+    "20308973",
+    "15514725",
+    "19478343",
+    "11887898",
+    "35464040",
+    "37641937"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Anxiety now says why the placebo trial in women with PMS isn't counted: it asked one anxiety question inside a period-symptom form.",
+   "evidence_pmids": [
+    "42879451"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "grade_reason gives both tallies and the first paragraph speaks to tired people first. Exercise effort is now 6 of 14, not 5 of 12, because Zheng 2023 (better) and Duncan 2015 (no difference) turned up while looking up the trials for F2. Everyday tiredness stays 4 better, 1 split, 1 worse.",
+   "evidence_pmids": [
+    "25268730",
+    "23443221"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "A visible clause about the unchecked Chinese capsule is in all six rows, the forms section and the dosing text. Dose lines separate extract from capsules.",
+   "evidence_pmids": [
+    "25661009",
+    "26626192"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Studies is now 0. The two cases are described in the text only.",
+   "evidence_pmids": [
+    "25413939",
+    "20845605"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "The Gao result is gone from the Depression groups and sources, and the serotonin row says its species isn't named. Disputed that Yu describes its product the same way: Yu's title and group names say Rhodiola rosea, Gao says only 'Rhodiola capsule'. So Yu stays counted.",
+   "evidence_pmids": [
+    "32090788",
+    "31623042"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "partly",
+   "what": "The page now says we saw only the title of the mania report and short summaries of the two antidepressant cases. 'read' stays 'abstract' because validate.py accepts only 'abstract' or 'full_text'; the unsure list says so.",
+   "evidence_pmids": [
+    "35303403",
+    "20845605"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The strength, muscle endurance and 'More is better' quotes are now the versus-placebo lines from the full text.",
+   "evidence_pmids": [
+    "41374026"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "The opening line and the safety section now match. Skip: pregnant, breastfeeding, bipolar disorder or past mania. Ask a doctor first: antidepressant, blood pressure medicine or blood thinner.",
+   "evidence_pmids": [
+    "25413939",
+    "20845605"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The text says the near-doubling of losartan was in 6 rabbits, next to the human result (about a fifth slower in 13 people).",
+   "evidence_pmids": [
+    "23327826",
+    "26613955"
+   ]
+  },
+  {
+   "id": "Muscle Damage",
+   "action": "fixed",
+   "what": "D to C, matching the blind grade. The pooled drop is clear but single trials disagree, so the row is mixed with low consistency.",
+   "evidence_pmids": [
+    "41080184",
+    "24055627",
+    "20308973"
+   ]
+  }
+ ]
 }

@@ -14,7 +14,7 @@
    "effect": "too_little_research",
    "direction": "improves",
    "studies": 2,
-   "studies_basis": "Hand count. No meta-analysis exists: the 2024 systematic review of 50 glycine studies couldn't pool them, and the 2026 scoping review found three glycine sleep trials in all. We count the two that measured sleep itself. The third (Bannai 2012) measured how people felt the next day, so it sits in the Fatigue row.",
+   "studies_basis": "Hand count. We found no meta-analysis: the 2024 systematic review of 50 glycine studies couldn't pool them, and the 2026 scoping review found three glycine sleep trials in all. We count the two that measured sleep itself. The third (Bannai 2012) measured how people felt the next day, so it sits in the Fatigue row.",
    "counted_trials": [
     {
      "pmid": null,
@@ -231,7 +231,7 @@
     }
    ],
    "dose": "3 g, 30 minutes to an hour before bed",
-   "duration": "3 nights",
+   "duration": "3 to 4 nights",
    "plain_english": "The early results look good, but they come from a handful of people and a company that sells glycine. In one trial, 7 men slept a quarter less than usual and felt less tired the next day if they'd had 3 g before bed. By day 3 there was no difference. In the other, 19 women who slept badly felt less tired in the morning, but we have no numbers for it.",
    "sources": [
     {
@@ -295,7 +295,7 @@
    "effect": "too_little_research",
    "direction": "improves",
    "studies": 3,
-   "studies_basis": "Hand count; no meta-analysis exists. Diaz-Flores 2013 is counted from the 2024 review, which gives results against placebo (glucose higher in women, A1C lower), because the trial's own abstract doesn't report blood sugar. Gonzalez-Ortiz 2001 was dropped from the count: it reports insulin, not blood sugar. Glycine mixtures and the 2025 obesity study, which had no placebo group, are left out.",
+   "studies_basis": "Hand count; we found no meta-analysis. Diaz-Flores 2013 is counted from the 2024 review, which gives results against placebo (glucose higher in women; A1C lower, apparently in men), because the trial's own abstract doesn't report blood sugar. Gonzalez-Ortiz 2001 was dropped from the count: it reports insulin, not blood sugar. Glycine mixtures and the 2025 obesity study, which had no placebo group, are left out.",
    "counted_trials": [
     {
      "pmid": "12450897",
@@ -333,7 +333,7 @@
     },
     {
      "group": "People with metabolic syndrome",
-     "finding": "Same dose, 3 months, 60 people. Against where they started, A1C fell but fasting sugar rose. Against placebo, a review lists lower A1C but higher blood sugar in women."
+     "finding": "Same dose, 3 months, 60 people. Against where they started, A1C fell but fasting sugar rose. Against placebo, a review lists higher blood sugar in the women and lower A1C, apparently in the men."
     }
    ],
    "dose": "About 4 to 5 g once, or 15 g a day in the longer trials",
@@ -726,7 +726,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "We found no randomized trial of glycine alone for joint pain. PubMed searches for glycine with osteoarthritis, joint pain, arthritis and tendons turned up none (we read all the titles), and the 2024 review of 50 glycine studies, searched to April 2022, reports no joint pain result.",
+   "studies_basis": "We found no randomized trial of glycine alone for joint pain. PubMed searches for glycine with osteoarthritis, joint pain, arthritis and tendons turned up none (we read all the titles), and the 2024 review of 50 glycine studies, searched to April 2022, reports no joint pain result. The 2026 scoping review's trials cover blood levels, sleep, tiredness and recovery, not joints.",
    "counted_trials": [],
    "participants": null,
    "consistency": "low",
@@ -753,6 +753,18 @@
      "read": "full_text",
      "finding_quote": "The skeletal system was not assessed in healthy populations.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42687500",
+     "doi": "10.1080/19390211.2026.2726197",
+     "title": "Glycine Bioavailability and Sleep-Related Outcomes Following Oral Glycine and Collagen Supplementation-A Scoping Review.",
+     "first_author": "Fan",
+     "year": 2026,
+     "journal": "Journal of dietary supplements",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "14 trials examined pharmacokinetic glycine availability from glycine-, collagen-, or other glycine-containing supplements, 3 investigated supplemental glycine and sleep-related outcomes",
+     "funding_or_coi": "Authors are listed at Think Healthy Group, LLC, a nutrition consultancy."
     }
    ],
    "counter_evidence": "none found after searching: glycine osteoarthritis supplementation; glycine joint pain randomized; glycine tendinopathy; plus the 2024 systematic review of glycine in human adults, which reports no joint pain result.",
@@ -877,7 +889,7 @@
   },
   {
    "form": "Glycine with N-acetylcysteine (GlyNAC)",
-   "what_we_know": "Two supplements at once, studied for ageing, not sleep. A trial of 24 older adults reported broad improvements, but a 114-person trial by Nestle staff missed its main target, raising the antioxidant glutathione. Either way, those are results for the pair, not for glycine.",
+   "what_we_know": "Two supplements at once, studied for ageing, not sleep. A trial of 24 older adults reported broad improvements, but a 114-person trial led by Nestle staff missed its main target, raising the antioxidant glutathione. Either way, those are results for the pair, not for glycine.",
    "sources": [
     {
      "pmid": "35975308",
@@ -1178,7 +1190,7 @@
   {
    "tool": "PubMed",
    "query": "glycine[Title] AND meta-analysis NOT soybean NOT periodontal",
-   "results": "10 hits; broiler feed, oral rehydration salts, and genetics of circulating glycine. No meta-analysis of glycine supplements in people exists."
+   "results": "10 hits; broiler feed, oral rehydration salts, and genetics of circulating glycine. No meta-analysis of glycine supplements in people found."
   },
   {
    "tool": "PubMed",
@@ -1193,7 +1205,7 @@
   {
    "tool": "PubMed",
    "query": "glycine[Title] AND (glucose OR HbA1c OR insulin OR glycemic)[Title] AND (randomized OR placebo)",
-   "results": "13 hits; all titles read. Gannon 2002 and Gonzalez-Ortiz 2001 are the only trials of oral glycine alone on blood sugar or insulin. The rest are surgical irrigation fluid, rehydration drinks, zinc lozenges, gut absorption and intravenous glycine."
+   "results": "13 hits; 12 titles confirmed read. Gannon 2002 and Gonzalez-Ortiz 2001 are the only trials of oral glycine alone on blood sugar or insulin among them. The others are surgical irrigation fluid, rehydration drinks, zinc lozenges, gut absorption and intravenous glycine."
   },
   {
    "tool": "PubMed",

@@ -616,19 +616,19 @@
    "claim": "Sleep Quality",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "trivial",
    "direction": "improves",
    "studies": 7,
    "studies_basis": "Counted by hand: 4 trials that used the standard sleep questionnaire in Abboud 2022, plus Miao 2024, Charoenporn 2024 and the Women's Health Initiative. The two pooled results use only 3 and 5 trials.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "A few small trials in people with health problems or poor sleep found better sleep. The others found nothing, and one hinted at worse sleep.",
+   "grade_reason": "The best pooled result is a gain of about 1.3 points on a 21-point sleep score. That's under the 1.5 points we count as too small to matter. Four of the 7 trials found no difference.",
    "safety_label": null,
    "effect_number": "PSQI -1.32 points (95% CI -2.55 to -0.09), pooled from 5 trials; an often-quoted pool of only 3 trials says -2.33 (-3.09 to -1.57)",
-   "real_life": "About 1 to 2 points better on a 21-point sleep score, and mostly in people with sleep trouble or another health problem.",
+   "real_life": "About 1.3 points better on a 21-point sleep score, on average. A 3-trial review that gets quoted a lot says 2.3 points.",
    "groups": [
     {
      "group": "Poor sleepers",
@@ -645,7 +645,7 @@
    ],
    "dose": "Varied; the positive trials mostly used 50,000 IU every week or two",
    "duration": "8 to 12 weeks in the positive trials",
-   "plain_english": "A few small trials say vitamin D helps you sleep, but they were in people with sleep trouble or other health problems. In bigger or longer trials the benefit disappears. Don't expect much if you already sleep okay.",
+   "plain_english": "Vitamin D probably won't help you sleep in a way you'd notice. A few small trials found better sleep, but they were in people with sleep trouble or other health problems. Four of the 7 trials found no difference.",
    "sources": [
     {
      "pmid": "35268051",

@@ -251,5 +251,146 @@
   "clarity": 8,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Sleep Quality is now D, too little research: two trials, 19 and 11 people, no size stated. The text says the early results look good but come from a handful of people and a company that sells glycine.",
+   "evidence_pmids": [
+    "37851316"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Fatigue is now D, too little research. The day 1 numbers stay in effect_number, with the note that only 14:00 was clear by itself and nothing was left on day 3.",
+   "evidence_pmids": [
+    "22529837"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "File 1999 is added and counted, and the 'no sign it helps a rested person' sentence is gone. It is marked split, not benefit, because recall improved but focused and divided attention did not. We read only the abstract: it doesn't name the placebo, the dose, the number of people or who paid. Yamadera 2007 is now split too, since a later paper reports no change in reaction time.",
+   "evidence_pmids": [
+    "10587285",
+    "37874350"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Sleep Quality consistency is now low, because there is no pooled interval.",
+   "evidence_pmids": [
+    "37851316"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "disputed",
+   "what": "No safety row, on the lead's ruling: safety rows are for one specific worry. Dose and safety now says what was seen at 3 g, 9 g, 15 g and 60 g a day and what is unknown. 'No harm found' would also overstate it: the 3 g trials we could read don't say anyone checked for harms.",
+   "evidence_pmids": [
+    "22529837",
+    "29955481"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The effect column now gives healthy people and type 2 diabetes separately, and the metabolic syndrome result says 'against where they started, not against placebo' in both places. The first sentence says who was tested.",
+   "evidence_pmids": [
+    "12450897",
+    "18852529",
+    "24144057"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The opening line now says two tiny trials, matching the Sleep Quality row.",
+   "evidence_pmids": [
+    "37851316"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Joint Pain now cites the 2024 review and the 2026 scoping review, keeps 0 studies and points to our Collagen page.",
+   "evidence_pmids": [
+    "37851316",
+    "42687500"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Sleep Quality says 19 women and 11 people; Fatigue says 7 men and 19 women. The single-blind design is in the Fatigue groups note, which doesn't say which side was blinded.",
+   "evidence_pmids": [
+    "22529837",
+    "37851316"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Every line that told readers to try it on themselves is gone, including similar wording in the myths and forms.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "fixed",
+   "what": "C to D, as the reviewer graded it.",
+   "evidence_pmids": [
+    "37851316"
+   ]
+  },
+  {
+   "id": "Fatigue",
+   "action": "partly",
+   "what": "C to D, as the reviewer graded it, but on 2 trials, not 3: Yamadera 2007 rated sleepiness, not tiredness.",
+   "evidence_pmids": [
+    "22529837"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "partly",
+   "what": "C to D, the reviewer's first grade before they withdrew it. Gonzalez-Ortiz 2001 reports insulin, not blood sugar, so it no longer counts. That leaves 3 trials, with one single drink in 9 people as the only healthy-adult data. Fenugreek (22 trials) and glutamine (7) are C on far more.",
+   "evidence_pmids": [
+    "11456285",
+    "12450897",
+    "18852529",
+    "24144057"
+   ]
+  },
+  {
+   "id": "Muscle Mass",
+   "action": "disputed",
+   "what": "Same letter, D. We count 1 trial, not 2: Genton 2021 compared glycine with branched-chain amino acids and had no placebo group.",
+   "evidence_pmids": [
+    "34519439"
+   ]
+  },
+  {
+   "id": "Muscle Strength",
+   "action": "disputed",
+   "what": "Same letter, D, and the reviewer withdrew the 'none' wording. We count 1 trial, not 2, because Genton 2021 had no placebo group.",
+   "evidence_pmids": [
+    "11834123",
+    "34519439"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "partly",
+   "what": "Same letter, C, on 4 trials, not 5. O'Neill 2011 and Leung 2008 measured brain responses to sound, not thinking, so they stay in counter-evidence. Without File 1999 this row has 3 trials and would be D.",
+   "evidence_pmids": [
+    "10587285",
+    "17972276",
+    "20615931",
+    "17952411"
+   ]
+  }
+ ]
 }
