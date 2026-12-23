@@ -1,0 +1,281 @@
+{
+  "slug": "greens-powder",
+  "reviewed": "2026-12-23",
+  "visitor_conclusion": "Greens powder is mostly unproven. It isn't a stand-in for vegetables, the few trials are small and mostly paid for by one maker, and I should ask my doctor first if I take warfarin or have kidney trouble.",
+  "right_conclusion": true,
+  "blind_grades": [
+    {
+      "claim": "Fatigue",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too_little_research (one 12-week trial just missed its main vitality measure, p=0.055, but won on energy, p=0.018; single-serving crossover found no difference in energy)",
+      "my_studies": 2,
+      "why_if_different": null
+    },
+    {
+      "claim": "Blood Pressure",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too_little_research (one small controlled pilot with unmatched groups fell 12 points; one 4-week placebo trial and one single-serving crossover found nothing)",
+      "my_studies": 3,
+      "why_if_different": null
+    },
+    {
+      "claim": "Bloating",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too_little_research (three small company-linked trials, none beat placebo; bloating itself measured directly in only one)",
+      "my_studies": 3,
+      "why_if_different": null
+    },
+    {
+      "claim": "Gut Bacteria",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too_little_research (three small trials; no change in overall diversity, small rises mostly in the probiotic species inside the product)",
+      "my_studies": 3,
+      "why_if_different": null
+    },
+    {
+      "claim": "Inflammation",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too_little_research (one 19-person open-label crossover, CRP unchanged)",
+      "my_studies": 1,
+      "why_if_different": null
+    },
+    {
+      "claim": "Respiratory Infections",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too_little_research (one trial, no significant drop in colds or flu)",
+      "my_studies": 1,
+      "why_if_different": null
+    },
+    {
+      "claim": "Endurance",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too_little_research (no greens blend trial measured endurance; the listed trial only counted daily steps)",
+      "my_studies": 0,
+      "why_if_different": null
+    },
+    {
+      "claim": "Heavy Metals",
+      "ours": "Caution",
+      "mine": "Unclear",
+      "my_effect": "No controlled trials; nothing I can open measured greens blends, only algae and Korean health foods",
+      "my_studies": 0,
+      "why_if_different": "I said Unclear because nobody has measured finished greens blends. After opening the 2025 algae paper's own table (lead up to 3.23 mcg/g, against the 0.30 limit it cites) I now accept Caution, as on protein powder and shilajit. But the row must stop saying every product was within limits."
+    },
+    {
+      "claim": "Blood Clots",
+      "ours": "Caution",
+      "mine": "Caution",
+      "my_effect": "Vitamin K can weaken warfarin; case reports plus content data",
+      "my_studies": 0,
+      "why_if_different": null
+    },
+    {
+      "claim": "Kidney Function",
+      "ours": "Caution",
+      "mine": "Likely Safe",
+      "my_effect": "Two trials checked kidney blood tests and found no harm; oxalate cases came from juices, smoothies and meals, not powders",
+      "my_studies": 2,
+      "why_if_different": "I said Likely Safe because two trials found no harm and none of the five cases took a powder. The rubric says case reports of real harm mean Caution, and tart cherry and glucosamine follow that. I accept Caution, as long as the row says plainly that no case involved a powder."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "where": "Heavy Metals: effect_number, counter_evidence, grade_reason, plain_english",
+      "problem": "The page says all 52 spirulina and chlorella products met EU limits. The paper does say that, but its own Table A1 contradicts it. It cites limits of 0.30 mcg/g for lead and 0.050 for cadmium. Its table shows lead up to 3.23 in spirulina (average 0.65) and 1.31 in chlorella, and cadmium up to 0.270. The highest lead is even over the 3 mg/kg supplement limit our collagen page uses. We are passing on a safety reassurance the data don't support.",
+      "fix": "Remove 'all within EU limits' and 'most products tested were within legal limits'. Say: 'The authors say all 52 met EU limits, but their own table lists lead up to 3.23 mg/kg in one spirulina product, above the limit they cite.' Lean on Kim 2013 and Rubio 2021 instead. Caution then stands on firmer ground.",
+      "evidence_pmids": [
+        "41226507",
+        "33420686",
+        "24779882"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "where": "Gut Bacteria: real_life",
+      "problem": "'About as many kinds of bacteria shifted on the fake powder as on the real one' is wrong. In La Monica 2024, 5 kinds shifted on AG1 (4 up, 1 down) and 11 on placebo (6 up, 5 down). It also leaves out Gonzalez 2026, where 6 kinds rose on AG1 and none on placebo, which is the result in the maker's favor.",
+      "fix": "'The trials disagree. In one, 5 kinds of bacteria shifted on the powder and 11 on the fake one. In another, 6 shifted on the powder and none on the fake. Several were the same ones added to the powder.'",
+      "evidence_pmids": [
+        "39352252",
+        "41988471"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "where": "Blood Pressure: counter_evidence, sources",
+      "problem": "A second greens blend study is missing: GreensFirst, 40 students and staff, 90 days, by the same lead author as the NanoGreens pilot. Its summary reports a clear drop in blood pressure, but also lower HDL (good) cholesterol and higher homocysteine. No comparison group is mentioned, so it can't be counted, but a careful reader would expect to see it.",
+      "fix": "Add it to counter_evidence and sources as an uncounted study with no comparison group described. Keep the count at 3 and the D.",
+      "evidence_pmids": [
+        "19674672"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "where": "Blood Pressure: Zhang 2009 funding; Greens blends form; one_liner",
+      "problem": "Funding is blank for the NanoGreens study. Its summary names Biopharma Scientific as the maker, and the co-author John H. Maher is described in a columnist bio (mpamedia.com, seen in search results) as that company's co-founder. Meanwhile the page tells visitors only about AG1's sponsorship. Robinson's maker is a registry collaborator, and Boon's funder can't be seen. Singling out one company isn't fair to it.",
+      "fix": "Fill in funding_or_coi for Zhang after opening the bio. In the form text add: 'The other three aren't clearly independent either: one lists its maker as a collaborator, one has an author who co-founded the maker, and one doesn't name its funder in the summary.' In one_liner use 'sponsored by', the word the registry supports.",
+      "evidence_pmids": [
+        "19703665",
+        "41717034",
+        "15217524"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "where": "Heavy Metals: plain_english, groups (Germs, not metals); safety",
+      "problem": "Germs are hidden in a row called Heavy Metals, where nobody would look. The closest evidence is also missing: a 2015 to 2016 US outbreak of Salmonella Virchow from a powdered meal replacement shake, 35 cases in 24 states, 6 in hospital, no deaths, traced to contaminated moringa leaf powder.",
+      "fix": "Add the proposed 'Food Poisoning' safety claim: Caution, 0 trials. Use Gambino-Shirley 2018 first, then Harvey 2017 (sprouted chia powder, 94 people), Ryan 2017 and the 2026 moringa capsule abstract. Then cut germs from Heavy Metals. Don't mention newer outbreaks or recalls unless the page can be opened.",
+      "evidence_pmids": [
+        "29522200",
+        "28318456",
+        "29169006"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "where": "Kidney Function: plain_english, groups",
+      "problem": "The plain-English text never says that no case involved a greens powder. That fact sits only in studies_basis. 'Wrecked a few people's kidneys' right after 'a daily scoop' makes the link feel stronger than it is. The group 'Juice and smoothie cleanses' also covers a man eating spinach meals and a man drinking regular smoothies. A history of stones isn't a risk factor named in the cited summaries.",
+      "fix": "'Spinach and similar greens contain oxalate. Five people had serious kidney damage after big daily amounts of juice, smoothies or meals. None of them took a greens powder.' Rename the group 'Heavy juice, smoothie or spinach diets'. Cite a source for stones or drop it.",
+      "evidence_pmids": [
+        "29203127",
+        "35140991",
+        "39310402",
+        "28975090",
+        "23830537"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "medium",
+      "where": "Myth: A scoop replaces your vegetables",
+      "problem": "'Food labels aim for 25 g a day' is out of date. Search results from fda.gov give the current Daily Value as 28 g, raised from 25 in the 2016 rule. The answer also compares fiber alone. The trial's 20 to 22.4 g against 20.1 to 19.6 g on placebo (p = 0.369) is right.",
+      "fix": "Change to 28 g with a source you can open, or drop the label target. Add that fiber is only one part of what vegetables give you.",
+      "evidence_pmids": [
+        "23609775",
+        "41988471"
+      ]
+    },
+    {
+      "id": "F8",
+      "severity": "medium",
+      "where": "Myth: It slows aging",
+      "problem": "It gives the bad clock and says three others 'didn't clearly change'. The paper also reports a difference on one of those, DamAge, that leaned the powder's way (-2.84 against +5.30, group effect p = 0.028, though a paired test gave p = 0.107). The bad clock also just missed on the paired test (p = 0.059). Leaving that out is unfair to the maker.",
+      "fix": "'One lab estimate of body age drifted up, another leaned the other way, and two barely moved. With 15 people, none of it proves anything.'",
+      "evidence_pmids": [
+        "41717034"
+      ]
+    },
+    {
+      "id": "F9",
+      "severity": "medium",
+      "where": "Greens with added vitamins (form)",
+      "problem": "'Vitamin B12 went from about 7 to 407 mcg' reads like a measured change. The authors added the label amounts to people's food diaries. Nutrient gaps are the clearest thing these powders do, and no row or myth says so.",
+      "fix": "Say 'on paper, adding the label amounts to food diaries'. Add one line: in people who already met about 14 of 16 nutrient targets, the powder closed 1.4 more on average and the placebo closed none. That is worked out from the label, so it isn't a health benefit anyone measured. No graded row is needed.",
+      "evidence_pmids": [
+        "41988471"
+      ]
+    },
+    {
+      "id": "F10",
+      "severity": "medium",
+      "where": "Respiratory Infections: groups",
+      "problem": "'Days with a moderate or bad cold fell from 9.5 to 7.6 over 6 months' reads as before and after. The numbers compare placebo (9.5) with capsules (7.6).",
+      "fix": "'Over 6 months, people on capsules had 7.6 days with a moderate or bad cold, against 9.5 on placebo.'",
+      "evidence_pmids": [
+        "20727236"
+      ]
+    },
+    {
+      "id": "F11",
+      "severity": "medium",
+      "where": "finding_quote: Blood Pressure (Sapp) and Gut Bacteria (La Monica)",
+      "problem": "Both quotes are about something else: Sapp's is about symptom scales and La Monica's is about digestive quality of life.",
+      "fix": "Sapp: 'No significant difference was observed for systolic or diastolic blood pressure (Table 4).' La Monica: 'There was no significant interaction between time and treatment for the Shannon (p = 0.589) or Chao1 (p = 0.547) indices.'",
+      "evidence_pmids": [
+        "42518997",
+        "39352252"
+      ]
+    },
+    {
+      "id": "F12",
+      "severity": "low",
+      "where": "Blood Clots: plain_english",
+      "problem": "'This isn't a worry we found any reports of' is clumsy. The steady-amount advice, the most useful part, is only in a group.",
+      "fix": "'If you don't take that kind of drug, we found no reports of clots.' Move 'keep the amount steady' into the main text.",
+      "evidence_pmids": [
+        "26962786"
+      ]
+    },
+    {
+      "id": "F13",
+      "severity": "low",
+      "where": "unsure",
+      "problem": "A registered 60-person NanoGreens trial (NCT00609570, compared with whey protein and calcium pills) is listed with unknown status and no results found. I saw it only through search results.",
+      "fix": "Add it to the list of trials without results.",
+      "evidence_pmids": []
+    }
+  ],
+  "examine": [
+    {
+      "claim": "Gut Bacteria",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Their summary of the AG1 trial: it changed gut bacteria but didn't clearly improve digestive health.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Bloating",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Same AG1 summary: no clear improvement in self-reported digestive health. Nothing on bloating alone.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Heavy Metals",
+      "our_grade": "Caution",
+      "their_grade": "not visible",
+      "their_view": "Their page on powdered fruits and vegetables warns of possible contamination. Their spirulina page names metals as a main concern and says to buy tested products.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Blood Clots",
+      "our_grade": "Caution",
+      "their_grade": "not visible",
+      "their_view": "Chlorella: possible but severe interaction with warfarin, from one case report. Vitamin K: probable and severe.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Blood Pressure",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "No grade seen for greens powder. Spirulina alone shows a C, a small improvement. That is a single ingredient, so it isn't comparable.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Fatigue",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Nothing on greens powder and energy came up.",
+      "agree": "cannot tell"
+    }
+  ],
+  "overall": {
+    "accuracy": 7,
+    "clarity": 8,
+    "organization": 7,
+    "ready": "after fixes"
+  }
+}
