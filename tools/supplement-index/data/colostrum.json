@@ -1,0 +1,1983 @@
+{
+ "slug": "colostrum",
+ "name": "Colostrum",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Mostly hype for now. It might mean fewer colds if you train hard, but most trials used 10 to 60 g a day, not a 1 to 3 g scoop. The skin and hair claims haven't been tested properly.",
+ "rows": [
+  {
+   "id": "respiratory-infections",
+   "claim": "Respiratory Infections",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "Counted by hand: 9 randomized trials of plain colostrum in adults that tracked colds or similar symptoms, 568 people. A 2016 review pooled 5 of them (152 people). A 2022 review pooled 7 trials (445 people), but we couldn't see its list. Brinkworth 2003 used symptom logbooks from earlier trials. Blends with other ingredients aren't counted.",
+   "counted_trials": [
+    {
+     "pmid": "16676703",
+     "who": "Crooks 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "17095643",
+     "who": "Shing 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "20601740",
+     "who": "Crooks 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "24200515",
+     "who": "Jones 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23903529",
+     "who": "Shing 2013 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "12923655",
+     "who": "Brinkworth 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37111143",
+     "who": "Baśkiewicz-Hałasa 2023",
+     "result": "split"
+    },
+    {
+     "pmid": "40640599",
+     "who": "Mizelman 2026",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Vázquez Bautista 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 568,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Pooled together, the older trials show fewer sick days. Most were tiny, though, people reported their own symptoms, and a 2016 review rated 3 of its 5 trials as high risk for bias. The three newest trials found no overall benefit.",
+   "safety_label": null,
+   "effect_number": "Days with symptoms: rate ratio 0.56 (95% CI 0.43 to 0.72), 5 trials. Separate illnesses: 0.62 (0.40 to 0.99), 4 trials. A 2022 review of 7 trials: risk ratio 0.64 (0.498 to 0.822). None of these include the three newest trials.",
+   "real_life": "In 174 men over 7 weeks, about 320 in 1,000 had cold symptoms on 60 g a day, against about 480 in 1,000 on whey. The colds they did get lasted just as long.",
+   "groups": [
+    {
+     "group": "Athletes and active people",
+     "finding": "This is where the good results come from: about 44% fewer days with symptoms across 5 trials. Those trials had just 10 to 53 people each."
+    },
+    {
+     "group": "Students on a small dose",
+     "finding": "158 students took 0.5 to 1 g a day. Overall, 6 sick days against 9 on placebo, which could be chance. Medical students did better than health science students."
+    },
+    {
+     "group": "Rugby players",
+     "finding": "In 29 players, 38 g a day for 8 weeks made no difference to illness."
+    },
+    {
+     "group": "If you already have a sore throat",
+     "finding": "Colostrum tablets didn't help. 148 adults healed just as fast on placebo."
+    },
+    {
+     "group": "Who supplied it",
+     "finding": "At least 4 of the 9 trials used a company's own commercial powder. We often couldn't see who paid for the study."
+    }
+   ],
+   "dose": "10 to 60 g a day in most trials",
+   "duration": "4 to 15 weeks",
+   "plain_english": "You might get fewer colds, especially if you train hard. But the trials are small, people tracked their own sniffles, and the newest three found no clear benefit overall. Most used 10 g a day or more, and a popular scoop is only 1 to 3 g. It won't shorten a cold you already have.",
+   "sources": [
+    {
+     "pmid": "27462401",
+     "doi": "10.1186/s13102-016-0047-8",
+     "title": "Bovine colostrum supplementation and upper respiratory symptoms during exercise training: a systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Jones AW",
+     "year": 2016,
+     "journal": "BMC sports science, medicine & rehabilitation",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Pooled analyses from the five trials demonstrated a significant effect of BC supplementation on the rate of URS days (rate ratio 0.56, 95 % confidence intervals 0.43 to 0.72, P value < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.jff.2022.105316",
+     "title": "Bovine colostrum supplementation in prevention of upper respiratory tract infections – Systematic review, meta-analysis and meta-regression of randomized controlled trials",
+     "first_author": "Hałasa M",
+     "year": 2022,
+     "journal": "Journal of Functional Foods",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "For the risk ratio (RR) of URTIs, our systematic review involved 445 randomized participants in 7 trials and was significantly diminished upon BCS (RR = 0.64 with a 95 % confidence interval of 0.498–0.822",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12923655",
+     "doi": null,
+     "title": "Concentrated bovine colostrum protein supplementation reduces the incidence of self-reported symptoms of upper respiratory tract infection in adult males.",
+     "first_author": "Brinkworth GD",
+     "year": 2003,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a significantly lesser proportion of subjects taking CBC reported symptoms of URTI compared with those taking WP (CBC, 32%,WP, 48%, P = 0.03; 95 % CI -30 % to -2 %), but symptom duration did not differ",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24200515",
+     "doi": "10.1016/j.bbi.2013.10.032",
+     "title": "Effects of bovine colostrum supplementation on upper respiratory illness in active males.",
+     "first_author": "Jones AW",
+     "year": 2014,
+     "journal": "Brain, behavior, and immunity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a significantly lower proportion of URI days and number of URI episodes with COL compared to PLA over the 12weeks (p<0.05).",
+     "funding_or_coi": "A 2016 review lists the powder as Neovite, a commercial colostrum product. Funding not seen."
+    }
+   ],
+   "counter_evidence": "The three newest trials, 214 people in all, found no overall drop in colds. In swimmers, 25% on colostrum reported symptoms against 61% on placebo, but with 25 people even that could be chance.",
+   "counter_sources": [
+    {
+     "pmid": "37111143",
+     "doi": "10.3390/nu15081925",
+     "title": "Moderate Dose Bovine Colostrum Supplementation in Prevention of Upper Respiratory Tract Infections in Medical University Students: A Randomized, Triple Blind, Placebo-Controlled Trial.",
+     "first_author": "Baśkiewicz-Hałasa M",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "we found an insignificantly lower number of days with any URTIs symptoms in subjects receiving colostrum compared to those receiving placebo (COL: 6 (2–15.25) vs. PBO: 9 (2–18.5); p = 0.21)",
+     "funding_or_coi": "The colostrum and placebo sachets were made by Genactiv, a colostrum company."
+    },
+    {
+     "pmid": "40640599",
+     "doi": "10.1007/s00421-025-05900-4",
+     "title": "Bovine colostrum supplementation in rugby.",
+     "first_author": "Mizelman E",
+     "year": 2026,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Reported incidences of illness were unaffected by bovine colostrum supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.18633/biotecnia.v28.2781",
+     "title": "Bovine colostrum improves neutrophil phagocytosis and oxidation in recreational runners",
+     "first_author": "Vázquez Bautista MA",
+     "year": 2026,
+     "journal": "BIOtecnia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant difference was observed in upper respiratory tract symptoms between the groups at the end of the intervention.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20601740",
+     "doi": "10.1123/ijsnem.20.3.224",
+     "title": "Effect of bovine colostrum supplementation on respiratory tract mucosal defenses in swimmers.",
+     "first_author": "Crooks C",
+     "year": 2010,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 4 wk supplementation fewer ATH/BC (25%) than ATH/PL participants (61%) reported URS incidents (p = .062). No significant difference occurred in URS reports in the control group.",
+     "funding_or_coi": "A 2016 review lists the powder as Immulac, from the dairy company NZMP. Funding not seen."
+    },
+    {
+     "pmid": "15608761",
+     "doi": null,
+     "title": "[Do colostrum tablets have a symptomatic effect on sore throat?].",
+     "first_author": "Lindbaek M",
+     "year": 2004,
+     "journal": "Tidsskrift for den Norske laegeforening : tidsskrift for praktisk medicin, ny raekke",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In this study we found no symptomatic effect of neither of the colostrum tablets used by patients with sore throat.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "gut-barrier",
+   "claim": "Gut Barrier",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Counted by hand: 10 randomized trials of plain colostrum that measured a leaky gut or gut damage in adults outside the hospital, 174 people. A 2024 review pooled 10 papers but mixes in patients, so its number is context only.",
+   "counted_trials": [
+    {
+     "pmid": "21148400",
+     "who": "Marchbank 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27357095",
+     "who": "Davison 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28290057",
+     "who": "March 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "29574607",
+     "who": "March 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28397754",
+     "who": "Hałasa 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32987647",
+     "who": "Hałasa 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25068884",
+     "who": "Morrison 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "29063949",
+     "who": "McKenna 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "22253980",
+     "who": "Buckley 2009",
+     "result": "worse"
+    },
+    {
+     "pmid": "11352778",
+     "who": "Playford 2001",
+     "result": "split"
+    }
+   ],
+   "participants": 174,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Six of ten small trials found a less leaky gut. Two found nothing, one helped in only one of its two groups, and one found the gut got leakier. These are lab readings, and nobody has shown you'd feel a difference.",
+   "safety_label": null,
+   "effect_number": "Leakiness score after exercise: 273% of resting on placebo against 148% on colostrum (18 men). Gut damage marker after an hour's run in the heat: 407% against 311% of resting (12 men). Pooled lactulose to rhamnose ratio, patients included: -0.24 (95% CI -0.43 to -0.04).",
+   "real_life": "After an hour's run at 30 °C (86 °F), a gut damage marker in the blood rose to about 4 times normal on placebo and 3 times on colostrum. That's a lab reading, not a calmer stomach.",
+   "groups": [
+    {
+     "group": "Hard exercise",
+     "finding": "Colostrum cut the exercise-related rise in leakiness by 70% to 80% in two trials, but they had only 8 and 12 people."
+    },
+    {
+     "group": "Exercise in real heat",
+     "finding": "Split. One trial at 30 °C (86 °F) found less gut damage. Another at 30 °C and one at 40 °C (104 °F) found no difference."
+    },
+    {
+     "group": "60 g a day for 8 weeks",
+     "finding": "The leakiness score more than tripled, and it barely moved on whey. That's the opposite of what you'd hope for."
+    },
+    {
+     "group": "Small doses",
+     "finding": "Two trials in 47 athletes used about 1 g a day and the leakiness test improved. A colostrum company supplied both."
+    },
+    {
+     "group": "Painkillers like indomethacin",
+     "finding": "It protected the gut in 7 healthy men over 5 days. In 15 people already on long-term painkillers, nothing changed."
+    }
+   ],
+   "dose": "1 g a day in two trials, 20 g to over 100 g a day in others",
+   "duration": "5 days to 8 weeks",
+   "plain_english": "Your gut can get a bit leaky during very hard exercise, and colostrum reduced that in several small lab studies. Other studies found nothing, and one found it made things worse. What's missing is proof that people feel better: fewer cramps, less bloating, anything. If you aren't running hard in the heat, these studies mostly aren't about you.",
+   "sources": [
+    {
+     "pmid": "28290057",
+     "doi": "10.1007/s00421-017-3582-4",
+     "title": "Intestinal fatty acid-binding protein and gut permeability responses to exercise.",
+     "first_author": "March DS",
+     "year": 2017,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "urinary L/R increased post-exercise in Plac (273% of pre, P < 0.001) and Col (148% of pre, P < 0.001) with post-exercise values significantly lower with Col (P < 0.001)",
+     "funding_or_coi": "Colostrum supplied by Neovite UK."
+    },
+    {
+     "pmid": "29574607",
+     "doi": "10.1007/s00394-018-1670-9",
+     "title": "The effect of bovine colostrum supplementation on intestinal injury and circulating intestinal bacterial DNA following exercise in the heat.",
+     "first_author": "March DS",
+     "year": 2019,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This is the first investigation to demonstrate that Col can be effective at reducing intestinal injury following exercise in the heat",
+     "funding_or_coi": "Colostrum supplied by Neovite UK."
+    },
+    {
+     "pmid": "21148400",
+     "doi": "10.1152/ajpgi.00281.2010",
+     "title": "The nutriceutical bovine colostrum truncates the increase in gut permeability caused by heavy exercise in athletes.",
+     "first_author": "Marchbank T",
+     "year": 2011,
+     "journal": "American journal of physiology. Gastrointestinal and liver physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Intestinal permeability in the placebo arm increased 2.5-fold following exercise (0.38 ± 0.012 baseline, to 0.92 ± 0.014, P < 0.01), whereas colostrum truncated rise by 80%",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32987647",
+     "doi": "10.3390/medicina56100495",
+     "title": "Post-Delivery Milking Delay Influence on the Effect of Oral Supplementation with Bovine Colostrum as Measured with Intestinal Permeability Test.",
+     "first_author": "Hałasa M",
+     "year": 2020,
+     "journal": "Medicina (Kaunas, Lithuania)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The comparison of post-intervention vs. baseline Δ values produced statistically significant results for 2 h colostrum versus the placebo and 72 h colostrum groups.",
+     "funding_or_coi": "Colostrum provided by Genactiv, a colostrum company."
+    },
+    {
+     "pmid": "38361147",
+     "doi": "10.1007/s10620-023-08219-2",
+     "title": "Bovine Colostrum in Increased Intestinal Permeability in Healthy Athletes and Patients: A Meta-Analysis of Randomized Clinical Trials.",
+     "first_author": "Hajihashemi P",
+     "year": 2024,
+     "journal": "Digestive diseases and sciences",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The pooled effect revealed a significant reduction in the 5-h urinary lactulose/rhamnose ratio after BC consumption [mean difference (MD): -0.24; 95% CI -0.43 to -0.04; I^2^ = 99%]",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two trials in the heat found no benefit, and 8 weeks at 60 g a day made the gut leakier. A 2022 review says better lab readings haven't reliably meant fewer symptoms.",
+   "counter_sources": [
+    {
+     "pmid": "22253980",
+     "doi": "10.3390/nu1020224",
+     "title": "Bovine colostrum supplementation during running training increases intestinal permeability.",
+     "first_author": "Buckley JD",
+     "year": 2009,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "After eight weeks the L/R ratio increased significantly more in volunteers consuming BC (251 ± 140%) compared with WP (21 ± 35%, P < 0.05) and CON (-7 ± 13%, P < 0.02).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25068884",
+     "doi": "10.1139/apnm-2013-0583",
+     "title": "Bovine colostrum, training status, and gastrointestinal permeability during exercise in the heat: a placebo-controlled double-blind study.",
+     "first_author": "Morrison SA",
+     "year": 2014,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "bovine colostrum supplementation had no observable benefit on the physiology or performance of either highly trained endurance athletes or untrained individuals",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29063949",
+     "doi": "10.1007/s00421-017-3743-5",
+     "title": "Bovine colostrum supplementation does not affect plasma I-FABP concentrations following exercise in a hot and humid environment.",
+     "first_author": "McKenna Z",
+     "year": 2017,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BC supplementation may not be an effective technique for preventing enterocyte damage during exercise when core temperature exceeds 39 °C",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34814219",
+     "doi": "10.1055/a-1704-3086",
+     "title": "Sport Supplements and the Athlete's Gut: A Review.",
+     "first_author": "Wilson P",
+     "year": 2022,
+     "journal": "International journal of sports medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Yet the clinical ramifications of these findings are uncertain, as improvements in symptoms have not been consistently observed.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 7 randomized trials of colostrum that measured lean mass or muscle size in adults, 237 people. Most compared it with the same amount of whey or another protein.",
+   "counted_trials": [
+    {
+     "pmid": "11312068",
+     "who": "Antonio 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "14504943",
+     "who": "Brinkworth 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "12500989",
+     "who": "Hofman 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "17679046",
+     "who": "Kerksick 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "24281841",
+     "who": "Duff 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "40254930",
+     "who": "Durkalec-Michalski 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "40640599",
+     "who": "Mizelman 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 237,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Seven trials, and none showed colostrum clearly beating the comparison for muscle. Most compared it with another protein, so this means it's no better than whey, not that protein does nothing.",
+   "safety_label": null,
+   "effect_number": "Older adults, 8 weeks of lifting at 60 g a day: +0.7 kg lean mass with colostrum, +0.5 kg with whey, no clear difference. Field hockey players: +1.3 kg against +1.2 kg.",
+   "real_life": "In field hockey players, 8 weeks at 60 g a day added 1.3 kg (2.9 lb) of lean mass. Whey added 1.2 kg (2.6 lb).",
+   "groups": [
+    {
+     "group": "Against whey",
+     "finding": "No clear difference in lean mass in trials that ran 8 weeks."
+    },
+    {
+     "group": "The study sellers like",
+     "finding": "In 2001, the colostrum group gained 1.49 kg (3.3 lb) of lean mass. That's a before and after change, not a win over the whey group."
+    },
+    {
+     "group": "With creatine",
+     "finding": "In a 12-week lifting trial, the groups that got creatine gained more lean mass. Colostrum without it didn't stand out."
+    },
+    {
+     "group": "Bigger arms",
+     "finding": "One trial saw slightly bigger arms on colostrum. Scans showed the extra was mostly skin and fat, not muscle."
+    }
+   ],
+   "dose": "20 to 60 g a day",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Colostrum hasn't beaten ordinary protein for building muscle. It's a milk protein, so a big dose counts toward your protein for the day, just like whey. A 1 to 3 g scoop barely has any protein in it. If muscle is the goal, whey does the same job.",
+   "sources": [
+    {
+     "pmid": "24281841",
+     "doi": "10.1123/ijsnem.2013-0182",
+     "title": "The effect of bovine colostrum supplementation in older adults during resistance training.",
+     "first_author": "Duff WR",
+     "year": 2014,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Bench press strength, muscle thickness, lean tissue mass, bone mineral content, and cognitive scores increased over time (p < .05) with no difference between groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40254930",
+     "doi": "10.1002/ejsc.12288",
+     "title": "Twelve-Week Colostrum Bovinum Supplementation Supports Aerobic Capacity but has No Effect on Body Composition in Endurance-Trained Males: A Randomized Placebo-Controlled Crossover Study.",
+     "first_author": "Durkalec-Michalski K",
+     "year": 2025,
+     "journal": "European journal of sport science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Neither significant influence of COL supplementation on time to exhaustion (T_EXH_) in IRT, BM, and BC on blood lactate was observed.",
+     "funding_or_coi": "The authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "40640599",
+     "doi": "10.1007/s00421-025-05900-4",
+     "title": "Bovine colostrum supplementation in rugby.",
+     "first_author": "Mizelman E",
+     "year": 2026,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant changes were observed for upper (p = 0.38) or lower (p = 0.82) body strength, aerobic power (p = 0.16), body composition measures (p > 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17679046",
+     "doi": "10.1016/j.nut.2007.06.015",
+     "title": "Impact of differing protein sources and a creatine containing nutritional formula after 12 weeks of resistance training.",
+     "first_author": "Kerksick CM",
+     "year": 2007,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects ingesting Pro/Cr and Col/Cr had greater increases in FFM during training in comparison with Pro/Col.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12500989",
+     "doi": "10.1123/ijsnem.12.4.461",
+     "title": "The effect of bovine colostrum supplementation on exercise performance in elite field hockey players.",
+     "first_author": "Hofman Z",
+     "year": 2002,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were also no significant differences in changes in body composition and endurance tests between the 2 groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2001 trial in 22 active people reported a 1.49 kg lean mass gain on 20 g a day. That compared the group with its own starting point.",
+   "counter_sources": [
+    {
+     "pmid": "11312068",
+     "doi": "10.1016/s0899-9007(00)00552-9",
+     "title": "The effects of bovine colostrum supplementation on body composition and exercise performance in active men and women.",
+     "first_author": "Antonio J",
+     "year": 2001,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the colostrum group experienced a significant (P < 0.05) increase in bone-free lean body mass (mean increase of 1.49 kg)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 7 randomized trials of colostrum that measured strength in adults, 237 people. Six used another protein as the comparison, and one used a carb powder.",
+   "counted_trials": [
+    {
+     "pmid": "11312068",
+     "who": "Antonio 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "14504943",
+     "who": "Brinkworth 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "12848392",
+     "who": "Buckley 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "17679046",
+     "who": "Kerksick 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "24281841",
+     "who": "Duff 2014",
+     "result": "split"
+    },
+    {
+     "pmid": "15789141",
+     "who": "Mero 2005",
+     "result": "none"
+    },
+    {
+     "pmid": "40640599",
+     "who": "Mizelman 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 237,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Six of seven trials found no extra strength. The seventh found a better leg press but no difference on the bench press.",
+   "safety_label": null,
+   "effect_number": "Older adults, 8 weeks: leg press +24 kg with colostrum against +8 kg with whey (p < .01). Bench press didn't differ. Rugby players: no difference in bench press (p = 0.38) or leg press (p = 0.82).",
+   "real_life": "Lifters got stronger at about the same rate on colostrum as on whey, casein or soy.",
+   "groups": [
+    {
+     "group": "Adults around 60",
+     "finding": "40 people lifted for 8 weeks on 60 g a day. Leg press went up 24 kg (53 lb) on colostrum and 8 kg (18 lb) on whey. Bench press was a tie."
+    },
+    {
+     "group": "Young lifters and athletes",
+     "finding": "No extra strength in six trials, at 20 to 60 g a day."
+    }
+   ],
+   "dose": "20 to 60 g a day",
+   "duration": "2 to 12 weeks",
+   "plain_english": "It probably won't make you stronger than whey would. One study in people around 60 found a much bigger leg press gain, which is interesting, but their bench press didn't budge any faster. Nobody has confirmed it. The lifting does the work here.",
+   "sources": [
+    {
+     "pmid": "12848392",
+     "doi": "10.1080/0264041031000101935",
+     "title": "Effect of bovine colostrum on anaerobic exercise performance and plasma insulin-like growth factor I.",
+     "first_author": "Buckley JD",
+     "year": 2003,
+     "journal": "Journal of sports sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Alactic anaerobic work capacity and 1-RM increased (P < 0.001), but the increases were not different between groups (P > 0.08).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40640599",
+     "doi": "10.1007/s00421-025-05900-4",
+     "title": "Bovine colostrum supplementation in rugby.",
+     "first_author": "Mizelman E",
+     "year": 2026,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant changes were observed for upper (p = 0.38) or lower (p = 0.82) body strength, aerobic power (p = 0.16), body composition measures (p > 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17679046",
+     "doi": "10.1016/j.nut.2007.06.015",
+     "title": "Impact of differing protein sources and a creatine containing nutritional formula after 12 weeks of resistance training.",
+     "first_author": "Kerksick CM",
+     "year": 2007,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Resistance training increased 1RM strength, muscular endurance, and anaerobic sprint capacity equally in all groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15789141",
+     "doi": "10.1007/s00726-005-0179-8",
+     "title": "Protein metabolism and strength performance after bovine colostrum supplementation.",
+     "first_author": "Mero A",
+     "year": 2005,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no differences in phenylalanine net balance or strength performance between the PLA and COL groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 40 older adults, leg press rose three times as much on colostrum as on whey over 8 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "24281841",
+     "doi": "10.1123/ijsnem.2013-0182",
+     "title": "The effect of bovine colostrum supplementation in older adults during resistance training.",
+     "first_author": "Duff WR",
+     "year": 2014,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Participants on colostrum increased leg press strength (24 ± 29 kg; p < .01) to a greater extent than participants on whey protein (8 ± 16 kg)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 10,
+   "studies_basis": "Counted by hand: 10 randomized trials of colostrum that measured endurance in adults, 271 people. Three papers from one Polish trial are counted once.",
+   "counted_trials": [
+    {
+     "pmid": "12131260",
+     "who": "Coombes 2002",
+     "result": "split"
+    },
+    {
+     "pmid": "16825268",
+     "who": "Shing 2006",
+     "result": "split"
+    },
+    {
+     "pmid": "12188088",
+     "who": "Buckley 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "12432178",
+     "who": "Brinkworth 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "12500989",
+     "who": "Hofman 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "11312068",
+     "who": "Antonio 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "25068884",
+     "who": "Morrison 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "40254930",
+     "who": "Durkalec-Michalski 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "40640599",
+     "who": "Mizelman 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "38004173",
+     "who": "Cieślicka 2023",
+     "result": "none"
+    }
+   ],
+   "participants": 271,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Eight of ten trials found no endurance benefit. Two cycling trials found a faster time trial, but only after a long ride or a very hard week.",
+   "safety_label": null,
+   "effect_number": "Time trial after a 2-hour ride: 158 s faster on 20 g a day and 134 s faster on 60 g, against 37 s on whey. 40 km time trial during normal training: 1 ± 3.1% and 0.1 ± 2.1%, unclear.",
+   "real_life": "Runners, rowers and rugby players did about the same with it as without it.",
+   "groups": [
+    {
+     "group": "Cyclists already tired from a 2-hour ride",
+     "finding": "They finished a time trial about 2 minutes faster than before, against 37 seconds on whey (42 cyclists, 8 weeks)."
+    },
+    {
+     "group": "Normal training",
+     "finding": "No clear change in a 40 km time trial at 10 g a day."
+    },
+    {
+     "group": "Lasting longer to exhaustion",
+     "finding": "No difference on a treadmill or a rowing machine."
+    },
+    {
+     "group": "Team sports",
+     "finding": "No clear benefit in field hockey, rugby or football players."
+    }
+   ],
+   "dose": "10 to 60 g a day",
+   "duration": "1 to 24 weeks",
+   "plain_english": "For most people, no. Eight of the ten trials found it didn't improve endurance. The two exceptions were cyclists tested after a long ride or five brutal days in a row, and that hasn't been confirmed. Don't buy it to run or ride faster.",
+   "sources": [
+    {
+     "pmid": "40254930",
+     "doi": "10.1002/ejsc.12288",
+     "title": "Twelve-Week Colostrum Bovinum Supplementation Supports Aerobic Capacity but has No Effect on Body Composition in Endurance-Trained Males: A Randomized Placebo-Controlled Crossover Study.",
+     "first_author": "Durkalec-Michalski K",
+     "year": 2025,
+     "journal": "European journal of sport science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Neither significant influence of COL supplementation on time to exhaustion (T_EXH_) in IRT, BM, and BC on blood lactate was observed.",
+     "funding_or_coi": "The authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "38004173",
+     "doi": "10.3390/nu15224779",
+     "title": "Long-Term Bovine Colostrum Supplementation in Football Players.",
+     "first_author": "Cieślicka M",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Bovine colostrum supplementation had no significant effect on athletes' performance or on iron management and hormonal response.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12188088",
+     "doi": "10.1016/s1440-2440(02)80028-7",
+     "title": "Bovine colostrum supplementation during endurance running training improves recovery, but not performance.",
+     "first_author": "Buckley JD",
+     "year": 2002,
+     "journal": "Journal of science and medicine in sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We conclude that supplementation with intact powder did not increase plasma IGF-I concentrations or improve performance during an initial bout of incremental running to exhaustion in our sample.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12432178",
+     "doi": "10.1123/ijsnem.12.3.349",
+     "title": "Oral bovine colostrum supplementation enhances buffer capacity but not rowing performance in elite female rowers.",
+     "first_author": "Brinkworth GD",
+     "year": 2002,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Performance increased in both rows by Week 9 (p <.001), with no difference between groups (p >.75).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two cycling trials found a benefit when riders were already worn down.",
+   "counter_sources": [
+    {
+     "pmid": "12131260",
+     "doi": "10.1097/00005768-200207000-00020",
+     "title": "Dose effects of oral bovine colostrum on physical work capacity in cyclists.",
+     "first_author": "Coombes JS",
+     "year": 2002,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral bovine colostrum supplementation at 20 g or 60 g/d provided a small but significant improvement in time trial performance in cyclists after a 2-h ride at 65% VO2max.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16825268",
+     "doi": "10.1136/bjsm.2006.027946",
+     "title": "The influence of bovine colostrum supplementation on exercise performance in highly trained cyclists.",
+     "first_author": "Shing CM",
+     "year": 2006,
+     "journal": "British journal of sports medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "at the end of the HIT period, bovine CPC supplementation, compared to the placebo, elicited a 1.9+/-2.2% improvement from baseline in TT40 performance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "claim": "Recovery",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 randomized trials of colostrum that measured how performance or soreness bounced back, 132 people. Three of them just repeated a test after 15 to 20 minutes of rest.",
+   "counted_trials": [
+    {
+     "pmid": "12188088",
+     "who": "Buckley 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12131260",
+     "who": "Coombes 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "12432178",
+     "who": "Brinkworth 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "28285432",
+     "who": "Kotsis 2018",
+     "result": "split"
+    },
+    {
+     "pmid": "16825268",
+     "who": "Shing 2006",
+     "result": "split"
+    }
+   ],
+   "participants": 132,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Five small trials, and they disagree. One found a clear benefit, two found it on some measures only, and two found none.",
+   "safety_label": null,
+   "effect_number": "Second run after a 20-minute rest: peak speed up 4.6% with colostrum against 2.0% with whey after 8 weeks (95% CI 0.0 to 5.2, p = 0.05).",
+   "real_life": "In 18 soccer players, one kind of jump held up better in the three days after a hard session. Soreness, leg strength and another kind of jump didn't.",
+   "groups": [
+    {
+     "group": "Second effort 15 to 20 minutes later",
+     "finding": "Runners did a bit better on their second run after 8 weeks at 60 g a day. Cyclists and elite rowers didn't."
+    },
+    {
+     "group": "Days after a hard session",
+     "finding": "At 3.2 g a day, one of the few small-dose trials, the results were partly good. Only 18 players took part."
+    },
+    {
+     "group": "A brutal training week",
+     "finding": "Cyclists on 10 g a day looked slightly better after 5 hard days in a row, but it was close to a tie."
+    }
+   ],
+   "dose": "3 to 60 g a day",
+   "duration": "6 to 10 weeks",
+   "plain_english": "Maybe a little, but don't count on it. The studies are small and most compared it with whey, which already helps you recover. It didn't make people less sore. Food, sleep and enough protein come first.",
+   "sources": [
+    {
+     "pmid": "12188088",
+     "doi": "10.1016/s1440-2440(02)80028-7",
+     "title": "Bovine colostrum supplementation during endurance running training improves recovery, but not performance.",
+     "first_author": "Buckley JD",
+     "year": 2002,
+     "journal": "Journal of science and medicine in sport",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the intact group had increased PRSE significantly more by Week 8 (intact 4.6+/-6.1%, placebo 2.0+/-4.5%; 95% Cl 0.0 to 5.2%; p=0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28285432",
+     "doi": "10.1007/s00394-017-1401-7",
+     "title": "A low-dose, 6-week bovine colostrum supplementation maintains performance and attenuates inflammatory indices following a Loughborough Intermittent Shuttle Test in soccer players.",
+     "first_author": "Kotsis Y",
+     "year": 2018,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Post-exercise EIMD may be reduced and performance better maintained by a low dose of BC administration following LIST in soccer players.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16825268",
+     "doi": "10.1136/bjsm.2006.027946",
+     "title": "The influence of bovine colostrum supplementation on exercise performance in highly trained cyclists.",
+     "first_author": "Shing CM",
+     "year": 2006,
+     "journal": "British journal of sports medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "bovine CPC supplementation prevented a decrease in ventilatory threshold following the HIT period (4.6+/-4.6%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A second test after a short rest was no better with colostrum in 42 cyclists or in 13 elite rowers.",
+   "counter_sources": [
+    {
+     "pmid": "12131260",
+     "doi": "10.1097/00005768-200207000-00020",
+     "title": "Dose effects of oral bovine colostrum on physical work capacity in cyclists.",
+     "first_author": "Coombes JS",
+     "year": 2002,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After supplementation, the performance enhancement in Measure One was not statistically significantly different in the colostrum groups compared to the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12432178",
+     "doi": "10.1123/ijsnem.12.3.349",
+     "title": "Oral bovine colostrum supplementation enhances buffer capacity but not rowing performance in elite female rowers.",
+     "first_author": "Brinkworth GD",
+     "year": 2002,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Performance increased in both rows by Week 9 (p <.001), with no difference between groups (p >.75).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "power-output",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Counted by hand: 4 randomized trials of colostrum that measured jumps, peak cycling power or an all-out 30-second sprint, 164 people. All compared it with another protein.",
+   "counted_trials": [
+    {
+     "pmid": "12848392",
+     "who": "Buckley 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40640599",
+     "who": "Mizelman 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12500989",
+     "who": "Hofman 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "17679046",
+     "who": "Kerksick 2007",
+     "result": "none"
+    }
+   ],
+   "participants": 164,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two trials found slightly more power than whey or soy, and two didn't. The gains are small and the doses are huge next to a normal scoop.",
+   "safety_label": null,
+   "effect_number": "After 8 weeks at 60 g a day: peak jump power 7,370 W against 7,237 W on whey (difference 54 to 170 W), peak cycling power 1,400 W against 1,311 W (20 to 61 W).",
+   "real_life": "Rugby players on 38 g a day jumped 1 cm (0.4 in) higher after 8 weeks. The soy group lost half a centimeter.",
+   "groups": [
+    {
+     "group": "Jump height",
+     "finding": "Better in one rugby trial. Field hockey players leaned the same way, but it could be chance."
+    },
+    {
+     "group": "Short sprints",
+     "finding": "Field hockey players on 60 g a day improved more than the whey group on repeated 10-meter sprints, 0.64 against 0.33 seconds."
+    },
+    {
+     "group": "30-second all-out effort",
+     "finding": "No difference after 12 weeks of lifting."
+    }
+   ],
+   "dose": "38 to 60 g a day",
+   "duration": "8 to 12 weeks",
+   "plain_english": "There's a hint of slightly better jumps and short bursts, about a centimeter in one trial. Only four small studies looked, and they split two and two. They used 38 to 60 g a day, which would empty most tubs in a week or two.",
+   "sources": [
+    {
+     "pmid": "12848392",
+     "doi": "10.1080/0264041031000101935",
+     "title": "Effect of bovine colostrum on anaerobic exercise performance and plasma insulin-like growth factor I.",
+     "first_author": "Buckley JD",
+     "year": 2003,
+     "journal": "Journal of sports sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "bovine colostrum supplementation during training significantly increased peak anaerobic power, but had no effect on alactic anaerobic work capacity, 1-RM or plasma IGF-I",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40640599",
+     "doi": "10.1007/s00421-025-05900-4",
+     "title": "Bovine colostrum supplementation in rugby.",
+     "first_author": "Mizelman E",
+     "year": 2026,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Bovine colostrum supplementation significantly improved vertical jump height (+ 1.0 cm in the colostrum group; - 0.5 cm in the soy group; p = 0.0023)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Jump gains in field hockey players weren't clearly better than whey, and a 30-second sprint test was a tie.",
+   "counter_sources": [
+    {
+     "pmid": "12500989",
+     "doi": "10.1123/ijsnem.12.4.461",
+     "title": "The effect of bovine colostrum supplementation on exercise performance in elite field hockey players.",
+     "first_author": "Hofman Z",
+     "year": 2002,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The vertical jump performance improved more in the colostrum group (2.1 +/- 0.73 cm) compared to the whey group (0.32 +/- 0.82 cm). However, this was not statistically significant (p =.119).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17679046",
+     "doi": "10.1016/j.nut.2007.06.015",
+     "title": "Impact of differing protein sources and a creatine containing nutritional formula after 12 weeks of resistance training.",
+     "first_author": "Kerksick CM",
+     "year": 2007,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Resistance training increased 1RM strength, muscular endurance, and anaerobic sprint capacity equally in all groups.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 7 randomized trials of plain colostrum that measured body fat in adults, 245 people. A 2026 review covers 8 body fat studies (257 people), including a blend we don't count.",
+   "counted_trials": [
+    {
+     "pmid": "11312068",
+     "who": "Antonio 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "12500989",
+     "who": "Hofman 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "17679046",
+     "who": "Kerksick 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "24281841",
+     "who": "Duff 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "40254930",
+     "who": "Durkalec-Michalski 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "40640599",
+     "who": "Mizelman 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "12131260",
+     "who": "Coombes 2002 (from a review)",
+     "result": "none"
+    }
+   ],
+   "participants": 245,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Seven trials, and none found clearly more fat loss than the comparison. A 2026 review rates the evidence as very weak, partly because nobody was on a diet.",
+   "safety_label": null,
+   "effect_number": "Older adults, 8 weeks at 60 g a day: body fat down 0.4% on colostrum and 0.4% on whey. Field hockey players: down 0.2 kg in both groups.",
+   "real_life": "Field hockey players lost 0.2 kg (half a pound) of fat in 8 weeks, on colostrum or on whey.",
+   "groups": [
+    {
+     "group": "Trying to lose weight",
+     "finding": "We found no trial of plain colostrum in adults on a weight loss diet."
+    },
+    {
+     "group": "Mixed with plant protein",
+     "finding": "Older adults who lifted gained a little less leg fat on a blend with 10 g of colostrum. You can't tell which part did it."
+    }
+   ],
+   "dose": "20 to 60 g a day",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Colostrum doesn't seem to burn fat. Body fat moved about the same as it did on whey or other protein. These were active people, not dieters, so nobody has really tested it for weight loss.",
+   "sources": [
+    {
+     "pmid": "42197039",
+     "doi": "10.3390/nu18101579",
+     "title": "The Effects of Colostrum Bovinum Supplementation on Human Body Fat Content and/or Blood Lipid Profile: A Systematic Review of Clinical Trials.",
+     "first_author": "Goluch Z",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Most studies showed no significant advantage of COL over placebo or protein control for total fat mass or % body fat.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17679046",
+     "doi": "10.1016/j.nut.2007.06.015",
+     "title": "Impact of differing protein sources and a creatine containing nutritional formula after 12 weeks of resistance training.",
+     "first_author": "Kerksick CM",
+     "year": 2007,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no changes (P > 0.05) were noted for fat mass, percent fat, or bone content",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40254930",
+     "doi": "10.1002/ejsc.12288",
+     "title": "Twelve-Week Colostrum Bovinum Supplementation Supports Aerobic Capacity but has No Effect on Body Composition in Endurance-Trained Males: A Randomized Placebo-Controlled Crossover Study.",
+     "first_author": "Durkalec-Michalski K",
+     "year": 2025,
+     "journal": "European journal of sport science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Neither significant influence of COL supplementation on time to exhaustion (T_EXH_) in IRT, BM, and BC on blood lactate was observed.",
+     "funding_or_coi": "The authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "40640599",
+     "doi": "10.1007/s00421-025-05900-4",
+     "title": "Bovine colostrum supplementation in rugby.",
+     "first_author": "Mizelman E",
+     "year": 2026,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant changes were observed for upper (p = 0.38) or lower (p = 0.82) body strength, aerobic power (p = 0.16), body composition measures (p > 0.05)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A blend of colostrum and plant protein slowed leg fat gain slightly in older adults: 0.48 points against 1.12 on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "42197039",
+     "doi": "10.3390/nu18101579",
+     "title": "The Effects of Colostrum Bovinum Supplementation on Human Body Fat Content and/or Blood Lipid Profile: A Systematic Review of Clinical Trials.",
+     "first_author": "Goluch Z",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "COL supplementation at 10 g/day combined with plant proteins for 12 weeks significantly attenuated the increase in leg tissue fat percentage compared with placebo (PLA) (0.48 ± 1.29% vs. 1.12 ± 1.27%, respectively; p < 0.05)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "diarrhea",
+   "claim": "Diarrhea",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 2 randomized trials of ordinary colostrum in adults that tracked diarrhea, 245 people. Antibody-rich products come from vaccinated cows and are a different product, so they aren't counted.",
+   "counted_trials": [
+    {
+     "pmid": "22161540",
+     "who": "Kaducu 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37111143",
+     "who": "Baśkiewicz-Hałasa 2023",
+     "result": "none"
+    }
+   ],
+   "participants": 245,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two trials of ordinary colostrum in adults. One was in people with HIV who already had diarrhea, and people knew what they were getting. The other was in healthy students and found no difference.",
+   "safety_label": null,
+   "effect_number": "Adults with HIV: daily stools fell 79% (from 7.5 to 1.3) with colostrum added, against 58% on standard care alone. Healthy students: a median of 1 day of diarrhea against 0 over 107 days (p = 0.24).",
+   "real_life": "There's no good evidence that a scoop of ordinary colostrum prevents or stops diarrhea in healthy adults.",
+   "groups": [
+    {
+     "group": "Adults with HIV in Uganda",
+     "finding": "100 g a day of a colostrum-based food for 4 weeks, on top of standard care, cut trips to the toilet more than standard care alone (87 people)."
+    },
+    {
+     "group": "Healthy students",
+     "finding": "0.5 to 1 g a day didn't mean fewer days with diarrhea."
+    },
+    {
+     "group": "Antibody tablets for travelers",
+     "finding": "A different product, from cows vaccinated against a common E. coli. It blocked 58% to 91% of cases when volunteers drank the germ in a lab. In 640 real travelers it was 22.7% against 26.3% on placebo, no clear benefit."
+    }
+   ],
+   "dose": "0.5 to 100 g a day",
+   "duration": "4 to 15 weeks",
+   "plain_english": "We don't know if regular colostrum powder helps with diarrhea in healthy adults. Most of the good news you'll read comes from special tablets made with antibodies against one germ. That's not what's in a tub of powder. Even those tablets didn't clearly protect travelers in the biggest trial, published in 2026.",
+   "sources": [
+    {
+     "pmid": "22161540",
+     "doi": "10.1007/s12664-011-0146-0",
+     "title": "Effect of bovine colostrum-based food supplement in the treatment of HIV-associated diarrhea in Northern Uganda: a randomized controlled trial.",
+     "first_author": "Kaducu FO",
+     "year": 2011,
+     "journal": "Indian journal of gastroenterology : official journal of the Indian Society of Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean daily stool frequency decreased by 79% from 7.5 to 1.3 motions over the study period in patients on colostrum-based supplement, compared to a 58% reduction in controls (p < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37111143",
+     "doi": "10.3390/nu15081925",
+     "title": "Moderate Dose Bovine Colostrum Supplementation in Prevention of Upper Respiratory Tract Infections in Medical University Students: A Randomized, Triple Blind, Placebo-Controlled Trial.",
+     "first_author": "Baśkiewicz-Hałasa M",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "None of the above side effects have appeared in significantly larger frequency in COL group than in PBO group",
+     "funding_or_coi": "The colostrum and placebo sachets were made by Genactiv, a colostrum company."
+    },
+    {
+     "pmid": "21526980",
+     "doi": "10.3109/00365521.2011.574726",
+     "title": "Randomized control trials using a tablet formulation of hyperimmune bovine colostrum to prevent diarrhea caused by enterotoxigenic Escherichia coli in volunteers.",
+     "first_author": "Otto W",
+     "year": 2011,
+     "journal": "Scandinavian journal of gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This regimen conferred 90.9% protection against diarrhea in the group receiving the active preparation compared with the placebo group (p = 0.0005).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The biggest trial of the antibody-rich tablets, in 640 travelers, found no clear drop in diarrhea.",
+   "counter_sources": [
+    {
+     "pmid": "42893120",
+     "doi": "10.1016/j.eclinm.2026.104249",
+     "title": "Enterotoxigenic Escherichia coli hyperimmune bovine colostrum for preventing travellers' diarrhoea (TD): a randomised, double-blind, placebo-controlled trial.",
+     "first_author": "Lalani T",
+     "year": 2026,
+     "journal": "EClinicalMedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ETEC HBC did not significantly reduce overall TD risk, with interpretation of ETEC-specific efficacy constrained by limited power.",
+     "funding_or_coi": "US Defense Health Agency."
+    }
+   ]
+  },
+  {
+   "id": "bloating",
+   "claim": "Bloating",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One randomized trial of ordinary colostrum recorded bloating, as a possible side effect, in 158 students. A 2026 trial used a purified extract, so it isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "37111143",
+     "who": "Baśkiewicz-Hałasa 2023",
+     "result": "none"
+    }
+   ],
+   "participants": 158,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found just one placebo-controlled trial of ordinary colostrum that tracked bloating, and it found no difference. It was looking for side effects in healthy students, not treating bloated people.",
+   "safety_label": null,
+   "effect_number": "Days with bloating over 107 days: median 1 with colostrum and 1 with placebo (p = 0.74). Purified extract, 500 mg a day: \"stomach feeling full\" down 3.11 points out of 10 against 1.45 on placebo (p = 0.029).",
+   "real_life": "Students had about 1 bloated day in 15 weeks, with colostrum or without it.",
+   "groups": [
+    {
+     "group": "A purified extract",
+     "finding": "83 adults with regular stomach discomfort took it for 8 weeks. The higher dose beat placebo on one of three bloating questions, and on an overall stomach score. It's a concentrated extract, not a scoop of powder."
+    },
+    {
+     "group": "Company studies",
+     "finding": "Two sellers have registered 12-week studies that ask about gut symptoms. Neither has a placebo group, so neither can show it works."
+    }
+   ],
+   "dose": "0.5 to 1 g a day in the one trial",
+   "duration": "15 weeks",
+   "plain_english": "The debloating claims are way ahead of the research. The one placebo trial of regular colostrum that tracked bloating found no difference. A special extract looked a bit promising in one small study, but that isn't what's in most tubs. Colostrum can also give some people gas.",
+   "sources": [
+    {
+     "pmid": "37111143",
+     "doi": "10.3390/nu15081925",
+     "title": "Moderate Dose Bovine Colostrum Supplementation in Prevention of Upper Respiratory Tract Infections in Medical University Students: A Randomized, Triple Blind, Placebo-Controlled Trial.",
+     "first_author": "Baśkiewicz-Hałasa M",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "None of the above side effects have appeared in significantly larger frequency in COL group than in PBO group",
+     "funding_or_coi": "The colostrum and placebo sachets were made by Genactiv, a colostrum company."
+    }
+   ],
+   "counter_evidence": "A purified colostrum extract eased overall stomach symptoms more than placebo in 83 adults.",
+   "counter_sources": [
+    {
+     "pmid": "43030189",
+     "doi": "10.3390/nu18213561",
+     "title": "Targeted Colostrum Bioactive Proteins Improve Gastrointestinal Symptoms and Modulate the Gut Microbiome: A Randomised Double-Blind Placebo-Controlled Trial.",
+     "first_author": "Rao A",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The high-dose MaolactinGI™ group demonstrated statistically significant improvements in the total GSRS score and DQLQ score compared with placebo",
+     "funding_or_coi": "Two authors work for RDC Clinical, a contract research company. Funding not seen."
+    }
+   ]
+  },
+  {
+   "id": "skin-aging",
+   "claim": "Skin Aging",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We searched PubMed for trials of swallowed colostrum and wrinkles or skin aging in people and found none. ClinicalTrials.gov lists one company study that asks about skin and hair (35 people, 3 g a day, 12 weeks), with no placebo group and no results posted.",
+   "participants": 0,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found no placebo-controlled trial of swallowed colostrum for this. That means untested, not proven useless.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": "Nobody has shown that you'd see a difference in the mirror.",
+   "groups": [
+    {
+     "group": "Creams",
+     "finding": "Creams with colostrum are a separate thing. Results on wounds or skin don't tell you what a scoop of powder does."
+    }
+   ],
+   "dose": "Not tested against placebo",
+   "duration": "Not tested against placebo",
+   "plain_english": "This is one of the biggest claims on social media, and we couldn't find a single proper trial behind it. The only study we found is run by a seller, has 35 people and doesn't use a placebo. Before and after photos can't tell you if it was the powder, the lighting or time.",
+   "sources": [],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "hair-growth",
+   "claim": "Hair Growth",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We searched PubMed for trials of swallowed colostrum and hair growth or hair loss in people and found none. ClinicalTrials.gov lists one company study that asks about skin and hair (35 people, 3 g a day, 12 weeks), with no placebo group and no results posted.",
+   "participants": 0,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found no placebo-controlled trial of swallowed colostrum for this. That means untested, not proven useless.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": "Nobody has shown that you'd see a difference in the mirror.",
+   "groups": [],
+   "dose": "Not tested against placebo",
+   "duration": "Not tested against placebo",
+   "plain_english": "This is one of the biggest claims on social media, and we couldn't find a single proper trial behind it. The only study we found is run by a seller, has 35 people and doesn't use a placebo. Hair thickens and thins on its own over months, so a before and after photo doesn't prove much.",
+   "sources": [],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "allergic-reactions",
+   "claim": "Allergic Reactions",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "One published case report of a severe reaction, to a colostrum cream. No trial was built to measure allergy, and several left out people with milk allergy.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Colostrum is a cow's milk product, so a milk allergy applies in full. We found one case report of a severe reaction, in a teen with milk allergy who used a colostrum cream on a wound.",
+   "safety_label": "Not safe with milk allergy",
+   "effect_number": null,
+   "real_life": "If you can't have milk because of an allergy, you can't have colostrum.",
+   "groups": [
+    {
+     "group": "Milk allergy",
+     "finding": "A 16-year-old with milk allergy had a severe, whole-body reaction to a colostrum cream put on a surgical wound. Swallowing it carries the same milk proteins."
+    },
+    {
+     "group": "Lactose intolerance",
+     "finding": "That's a different problem, and usually about dose. One trial powder was 9% lactose: about 1.8 g in a 20 g dose, or 0.3 g in a 3 g scoop."
+    },
+    {
+     "group": "Creams and balms",
+     "finding": "These count too. Check skin products for colostrum if you have a milk allergy."
+    }
+   ],
+   "dose": "Any amount if you're allergic to milk",
+   "duration": "Can happen with a single use",
+   "plain_english": "Colostrum is milk. If you have a milk allergy, skip it completely, including creams. Get emergency help for hives, swelling or trouble breathing. If milk just upsets your stomach, a small scoop has little lactose, but a big trial-size dose could still bother you.",
+   "sources": [
+    {
+     "pmid": "29549703",
+     "doi": "10.12932/AP-230717-0120",
+     "title": "Anaphylaxis to cutaneous exposure to bovine colostrum based cream.",
+     "first_author": "Porcaro F",
+     "year": 2019,
+     "journal": "Asian Pacific journal of allergy and immunology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We describe the case of a 16-year-old Caucasian boy with a clinical history of persistent cow's milk allergy (CMA), who developed one episode of anaphylaxis following cutaneous application of a bovine colostrum containing cream to a surgical wound.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29574607",
+     "doi": "10.1007/s00394-018-1670-9",
+     "title": "The effect of bovine colostrum supplementation on intestinal injury and circulating intestinal bacterial DNA following exercise in the heat.",
+     "first_author": "March DS",
+     "year": 2019,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The approximate energy content was 311.5 kJ (74.4 kcal) per 20 g [i.e. 80% protein, 9% carbohydrate (lactose), 1.8% fat]",
+     "funding_or_coi": "Colostrum supplied by Neovite UK."
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "There's no proven dose. Most trials used 10 to 60 g a day, and popular powders suggest about 1 to 3 g. So most of the results on this page come from 5 to 20 times a normal scoop. Only a few small trials tested 0.5 to 3.2 g a day.",
+  "timing": "Trials used it once or twice a day for weeks, usually 2 to 12. We found no good study showing that an empty stomach or first thing in the morning works better.",
+  "with_food": "Trials mixed it with water or milk. We found no comparison of taking it with or without food.",
+  "sources": [
+   {
+    "pmid": "27462401",
+    "doi": "10.1186/s13102-016-0047-8",
+    "title": "Bovine colostrum supplementation and upper respiratory symptoms during exercise training: a systematic review and meta-analysis of randomised controlled trials.",
+    "first_author": "Jones AW",
+    "year": 2016,
+    "journal": "BMC sports science, medicine & rehabilitation",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "All studies included provision of BC in powdered form where daily dosage of the BC intervention was either 10 g [16, 18, 19] or 20 g [14, 17].",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12131260",
+    "doi": "10.1097/00005768-200207000-00020",
+    "title": "Dose effects of oral bovine colostrum on physical work capacity in cyclists.",
+    "first_author": "Coombes JS",
+    "year": 2002,
+    "journal": "Medicine and science in sports and exercise",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "required to consume either 20 g/d bovine colostrum + 40 g whey protein concentrate (wpc), 60 g of bovine colostrum, or 60 g of wpc (placebo)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37111143",
+    "doi": "10.3390/nu15081925",
+    "title": "Moderate Dose Bovine Colostrum Supplementation in Prevention of Upper Respiratory Tract Infections in Medical University Students: A Randomized, Triple Blind, Placebo-Controlled Trial.",
+    "first_author": "Baśkiewicz-Hałasa M",
+    "year": 2023,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "supplemented with a relatively low dose (0.5-1.0 g/day) of bovine colostrum (COL) or placebo (PBO) over 45 days",
+    "funding_or_coi": "The colostrum and placebo sachets were made by Genactiv, a colostrum company."
+   },
+   {
+    "pmid": "28285432",
+    "doi": "10.1007/s00394-017-1401-7",
+    "title": "A low-dose, 6-week bovine colostrum supplementation maintains performance and attenuates inflammatory indices following a Loughborough Intermittent Shuttle Test in soccer players.",
+    "first_author": "Kotsis Y",
+    "year": 2018,
+    "journal": "European journal of nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "two groups of soccer players were allocated to a 3.2 g/day of whey protein (WP, N = 8) or BC (N = 10)",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Regular powder",
+   "what_we_know": "The kind used in most trials, at 10 to 60 g a day. At that dose it's also a real serving of protein: one trial powder was 80% protein. A 1 to 3 g scoop isn't.",
+   "sources": [
+    {
+     "pmid": "29574607",
+     "doi": "10.1007/s00394-018-1670-9",
+     "title": "The effect of bovine colostrum supplementation on intestinal injury and circulating intestinal bacterial DNA following exercise in the heat.",
+     "first_author": "March DS",
+     "year": 2019,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The approximate energy content was 311.5 kJ (74.4 kcal) per 20 g [i.e. 80% protein, 9% carbohydrate (lactose), 1.8% fat]",
+     "funding_or_coi": "Colostrum supplied by Neovite UK."
+    }
+   ]
+  },
+  {
+   "form": "First-milking colostrum",
+   "what_we_know": "Milk changes fast after a calf is born. In one trial, colostrum collected 2 hours after birth beat placebo on a leaky gut test, and colostrum from 72 hours later didn't. It was only 31 athletes, and the company that sells the 2-hour kind supplied it. Many labels don't say when it was collected.",
+   "sources": [
+    {
+     "pmid": "32987647",
+     "doi": "10.3390/medicina56100495",
+     "title": "Post-Delivery Milking Delay Influence on the Effect of Oral Supplementation with Bovine Colostrum as Measured with Intestinal Permeability Test.",
+     "first_author": "Hałasa M",
+     "year": 2020,
+     "journal": "Medicina (Kaunas, Lithuania)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "We conclude that the change of bovine colostrum composition over the first three days of lactation is accompanied by a decrease in its biological activity as measured with the L/M test.",
+     "funding_or_coi": "Colostrum provided by Genactiv, a colostrum company."
+    }
+   ]
+  },
+  {
+   "form": "Capsules",
+   "what_we_know": "Capsules hold little, so you'd need a handful to reach even a small scoop. We found no trial showing they work better than powder.",
+   "sources": []
+  },
+  {
+   "form": "Lozenges and tablets",
+   "what_we_know": "Two kinds sold for sore throats in Norway did no better than placebo in 148 adults.",
+   "sources": [
+    {
+     "pmid": "15608761",
+     "doi": null,
+     "title": "[Do colostrum tablets have a symptomatic effect on sore throat?].",
+     "first_author": "Lindbaek M",
+     "year": 2004,
+     "journal": "Tidsskrift for den Norske laegeforening : tidsskrift for praktisk medicin, ny raekke",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In this study we found no symptomatic effect of neither of the colostrum tablets used by patients with sore throat.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Antibody-rich colostrum",
+   "what_we_know": "Made from cows vaccinated against a specific germ, and sold in tablets for travelers' diarrhea. Don't use its results to judge regular powder, or the other way around. In the biggest trial it didn't clearly protect travelers.",
+   "sources": [
+    {
+     "pmid": "42893120",
+     "doi": "10.1016/j.eclinm.2026.104249",
+     "title": "Enterotoxigenic Escherichia coli hyperimmune bovine colostrum for preventing travellers' diarrhoea (TD): a randomised, double-blind, placebo-controlled trial.",
+     "first_author": "Lalani T",
+     "year": 2026,
+     "journal": "EClinicalMedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ETEC HBC did not significantly reduce overall TD risk, with interpretation of ETEC-specific efficacy constrained by limited power.",
+     "funding_or_coi": "US Defense Health Agency."
+    },
+    {
+     "pmid": "21526980",
+     "doi": "10.3109/00365521.2011.574726",
+     "title": "Randomized control trials using a tablet formulation of hyperimmune bovine colostrum to prevent diarrhea caused by enterotoxigenic Escherichia coli in volunteers.",
+     "first_author": "Otto W",
+     "year": 2011,
+     "journal": "Scandinavian journal of gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tablets were manufactured from a colostrum extract from cattle immunized with 14 ETEC strains, including serogroup O78.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Purified extracts",
+   "what_we_know": "These concentrate a few proteins, so the dose is in milligrams. One extract, MaolactinGI, eased stomach discomfort a bit more than placebo in 83 adults at 500 mg a day. That result only applies to that extract.",
+   "sources": [
+    {
+     "pmid": "43030189",
+     "doi": "10.3390/nu18213561",
+     "title": "Targeted Colostrum Bioactive Proteins Improve Gastrointestinal Symptoms and Modulate the Gut Microbiome: A Randomised Double-Blind Placebo-Controlled Trial.",
+     "first_author": "Rao A",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The high-dose MaolactinGI™ group demonstrated statistically significant improvements in the total GSRS score and DQLQ score compared with placebo",
+     "funding_or_coi": "Two authors work for RDC Clinical, a contract research company. Funding not seen."
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No official limit that we found. Trials went up to 60 g a day for 8 to 12 weeks without serious problems being reported, but side effects were often poorly tracked. We found no trials that ran for a year or more.",
+  "side_effects": "Usually mild: gas, bloating, nausea or loose stools, mostly at the start and at big doses. A few people quit one 60 g a day trial over reflux, gas or bloating, but that happened on whey too. At about 1 g a day, 158 students had no more stomach trouble than on placebo.",
+  "interactions": "We found no research on colostrum with common medicines, which doesn't prove it's safe with them. Tested athletes: colostrum naturally contains the growth factor IGF-1, and published papers say the World Anti-Doping Agency (WADA) advises athletes against taking it. Most studies found it doesn't raise IGF-1 in the blood, but one did. Ask your anti-doping agency first, and only use a product tested by an outside lab.",
+  "talk_to_clinician_first": "Talk to a doctor first if you're pregnant or breastfeeding: we found no trials in either group. The same goes if you have had a cancer that responds to hormones or growth factors, have a weak immune system, or have a gut disease. The cancer worry is about IGF-1 and is only a theory, with no human data for or against it. Skip it completely with a milk allergy.",
+  "sources": [
+   {
+    "pmid": "31123862",
+    "doi": "10.1007/s00394-019-02004-6",
+    "title": "Oral bovine colostrum supplementation does not increase circulating insulin-like growth factor-1 concentration in healthy adults: results from short- and long-term administration studies.",
+    "first_author": "Davison G",
+    "year": 2020,
+    "journal": "European journal of nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "World Anti-Doping Agency advises athletes against taking colostrum for fear of causing increased plasma IGF-1.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35276997",
+    "doi": "10.3390/nu14030638",
+    "title": "Ergo-Nutritional Intervention in Basketball: A Systematic Review.",
+    "first_author": "Escribano-Ott I",
+    "year": 2022,
+    "journal": "Nutrients",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "or even not recommended by the World Anti-Doping Agency (WADA) as bovine colostrum",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12133885",
+    "doi": "10.1152/japplphysiol.00002.2002",
+    "title": "IGF-I, IgA, and IgG responses to bovine colostrum supplementation during training.",
+    "first_author": "Mero A",
+    "year": 2002,
+    "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "After bovine colostrum supplementation, significant increases were noticed in serum IGF-I (P < 0.01) and saliva IgA (P < 0.01) in Dynamic compared with Placebo.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27462401",
+    "doi": "10.1186/s13102-016-0047-8",
+    "title": "Bovine colostrum supplementation and upper respiratory symptoms during exercise training: a systematic review and meta-analysis of randomised controlled trials.",
+    "first_author": "Jones AW",
+    "year": 2016,
+    "journal": "BMC sports science, medicine & rehabilitation",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "One study included in this review reported side effects presenting as stomach problems, in females only, which were mild and generally disappeared with time [16].",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37111143",
+    "doi": "10.3390/nu15081925",
+    "title": "Moderate Dose Bovine Colostrum Supplementation in Prevention of Upper Respiratory Tract Infections in Medical University Students: A Randomized, Triple Blind, Placebo-Controlled Trial.",
+    "first_author": "Baśkiewicz-Hałasa M",
+    "year": 2023,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "None of the above side effects have appeared in significantly larger frequency in COL group than in PBO group",
+    "funding_or_coi": "The colostrum and placebo sachets were made by Genactiv, a colostrum company."
+   },
+   {
+    "pmid": "29549703",
+    "doi": "10.12932/AP-230717-0120",
+    "title": "Anaphylaxis to cutaneous exposure to bovine colostrum based cream.",
+    "first_author": "Porcaro F",
+    "year": 2019,
+    "journal": "Asian Pacific journal of allergy and immunology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Children who are highly sensitive to milk may also have severe allergic reactions after exposure to cow's milk proteins(CMP) through a different administration route than the oral one.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It gives you glowing skin and thicker hair",
+   "reality": "We couldn't find a single placebo-controlled trial of swallowed colostrum for skin or hair. Sellers have started their own studies, but the ones we found have no placebo group.",
+   "sources": []
+  },
+  {
+   "claim": "It heals your leaky gut",
+   "reality": "Several small trials found less gut leakiness, mostly in athletes pushed hard in a lab. Others found nothing, and one found more leakiness on 60 g a day. None of this shows that everyday bloating or tiredness gets better.",
+   "sources": [
+    {
+     "pmid": "34814219",
+     "doi": "10.1055/a-1704-3086",
+     "title": "Sport Supplements and the Athlete's Gut: A Review.",
+     "first_author": "Wilson P",
+     "year": 2022,
+     "journal": "International journal of sports medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Yet the clinical ramifications of these findings are uncertain, as improvements in symptoms have not been consistently observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22253980",
+     "doi": "10.3390/nu1020224",
+     "title": "Bovine colostrum supplementation during running training increases intestinal permeability.",
+     "first_author": "Buckley JD",
+     "year": 2009,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "After eight weeks the L/R ratio increased significantly more in volunteers consuming BC (251 ± 140%) compared with WP (21 ± 35%, P < 0.05) and CON (-7 ± 13%, P < 0.02).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "A daily scoop matches what the studies used",
+   "reality": "Usually not even close. Most trials used 10 to 60 g a day, and a popular scoop is 1 to 3 g. A few small trials did test doses that low, with mixed results.",
+   "sources": [
+    {
+     "pmid": "27462401",
+     "doi": "10.1186/s13102-016-0047-8",
+     "title": "Bovine colostrum supplementation and upper respiratory symptoms during exercise training: a systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Jones AW",
+     "year": 2016,
+     "journal": "BMC sports science, medicine & rehabilitation",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "All studies included provision of BC in powdered form where daily dosage of the BC intervention was either 10 g [16, 18, 19] or 20 g [14, 17].",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It builds more muscle than whey",
+   "reality": "Trials that compared the two for 8 weeks found no clear difference in muscle gained. Whey has far more research behind it.",
+   "sources": [
+    {
+     "pmid": "24281841",
+     "doi": "10.1123/ijsnem.2013-0182",
+     "title": "The effect of bovine colostrum supplementation in older adults during resistance training.",
+     "first_author": "Duff WR",
+     "year": 2014,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Bench press strength, muscle thickness, lean tissue mass, bone mineral content, and cognitive scores increased over time (p < .05) with no difference between groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12500989",
+     "doi": "10.1123/ijsnem.12.4.461",
+     "title": "The effect of bovine colostrum supplementation on exercise performance in elite field hockey players.",
+     "first_author": "Hofman Z",
+     "year": 2002,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were also no significant differences in changes in body composition and endurance tests between the 2 groups.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It works like a growth hormone",
+   "reality": "Colostrum does contain a growth factor called IGF-1. But in the largest test, 20 g a day for 12 weeks didn't raise IGF-1 in the blood. One small 2002 study did see a rise, and found that swallowed IGF-1 gets broken down.",
+   "sources": [
+    {
+     "pmid": "31123862",
+     "doi": "10.1007/s00394-019-02004-6",
+     "title": "Oral bovine colostrum supplementation does not increase circulating insulin-like growth factor-1 concentration in healthy adults: results from short- and long-term administration studies.",
+     "first_author": "Davison G",
+     "year": 2020,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Ingestion of standard recommended doses of colostrum does not increase IGF-1 levels in healthy adults, providing additional support for the safety profile of colostrum ingestion.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12133885",
+     "doi": "10.1152/japplphysiol.00002.2002",
+     "title": "IGF-I, IgA, and IgG responses to bovine colostrum supplementation during training.",
+     "first_author": "Mero A",
+     "year": 2002,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Absorption data show that ingested 123I-rhIGF-I is fragmented in circulation",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Babies need it, so adults do too",
+   "reality": "Newborns need colostrum in their first days. A healthy adult gut and immune system are already up and running. A 2014 review of 51 studies found that the ones claiming real health benefits were generally poor quality.",
+   "sources": [
+    {
+     "pmid": "24571383",
+     "doi": "10.1111/nure.12089",
+     "title": "Clinical applications of bovine colostrum therapy: a systematic review.",
+     "first_author": "Rathe M",
+     "year": 2014,
+     "journal": "Nutrition reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Studies suggesting clinical benefits of colostrum supplementation were generally of poor methodological quality, and results could not be confirmed by other investigators.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "IGF-1",
+   "why": "The main worry for tested athletes. Several trials measured it (Davison 2020, Mero 2002, Buckley 2002 and 2003, Duff 2014) and it has no row of its own. It could be a safety row; for now it's in Safety and Myths."
+  },
+  {
+   "name": "Banned Substances",
+   "why": "A safety row for supplements that anti-doping agencies warn about. Colostrum isn't the only one."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted. Brinkworth 2003, Playford 2001 and Lindbaek 2004 have no DOI in PubMed.",
+  "Respiratory Infections: the 2016 and 2022 pooled results would be 'moderate' under the 20% line (0.56 to 0.64). We graded it small because the interval for separate illnesses nearly touches no effect (0.99) and the three newest trials (214 people) aren't in either pool and found no overall benefit. The letter is C either way.",
+  "Hałasa 2022: only the abstract was available, so its list of 7 trials is unknown. Its authors later ran trials with sachets from Genactiv.",
+  "WADA and USADA pages couldn't be opened from this session. Search previews suggest colostrum isn't named on the banned list but that athletes are told to use it at their own risk. The page only says what published papers report. Someone should open the current WADA and USADA pages before this goes public.",
+  "The 1 to 3 g serving size comes from the task brief and two company-registered studies (NCT07756866, 3 g a day; NCT05831527, 2 g a day). There is no paper to cite for it.",
+  "Funding wasn't visible in the abstracts of most trials, so 'who paid' is only partly answered. Known product suppliers: Neovite (Jones 2014, March 2017 and 2019), NZMP (Crooks 2006 and 2010), Numico (Shing 2007 and 2013), Genactiv (the student trial, Hałasa 2017 and 2020).",
+  "Raymond Playford and Tania Marchbank, authors of early gut trials, were listed at Pantheryx, a colostrum company, on a 2020 paper. We didn't see whether they had ties when the 2001, 2011 and 2016 trials ran.",
+  "Muscle Mass and Muscle Strength: Kerksick 2007 compared colostrum with casein and whey in a 4-group trial of 49 people, so each group was only about 12.",
+  "Statements with no source of their own: capsule sizes, that many labels don't say when colostrum was collected, how long a tub lasts at 38 to 60 g a day, that whey helps recovery, that newborns need colostrum, how hair changes over time, that lactose intolerance depends on dose, and the pregnancy, immune and gut disease cautions."
+ ],
+ "search_log": [
+  {
+   "tool": "Consensus search",
+   "query": "bovine colostrum supplementation randomized trial adults",
+   "results": 100
+  },
+  {
+   "tool": "PubMed",
+   "query": "bovine colostrum AND (skin OR hair OR bloating OR irritable bowel OR wrinkles)",
+   "results": 87
+  },
+  {
+   "tool": "PubMed",
+   "query": "bovine colostrum[Title/Abstract] AND bloating[Title/Abstract]",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"bovine colostrum\" AND (\"pregnant women\" OR \"maternal supplementation\" OR breastfeeding) AND trial, title/abstract",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"bovine colostrum\" AND (\"drug interaction\" OR \"drug interactions\" OR warfarin OR insulin) AND humans",
+   "results": 29
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"bovine colostrum\" AND (cancer OR hepatitis OR \"adverse events\") AND (supplement OR supplementation) AND adults",
+   "results": 5
+  },
+  {
+   "tool": "ClinicalTrials.gov",
+   "query": "bovine colostrum; two company-run studies opened (NCT07756866, NCT05831527)",
+   "results": null
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "DOI and retraction check of cited papers",
+   "results": null
+  }
+ ]
+}

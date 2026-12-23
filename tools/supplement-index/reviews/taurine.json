@@ -1,107 +1,341 @@
 {
-  "slug": "taurine",
-  "reviewed": "2026-12-23",
-  "visitor_conclusion": null,
-  "right_conclusion": null,
-  "blind_grades": [
-    {
-      "claim": "Endurance",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "mixed",
-      "my_studies": 18,
-      "why_if_different": null
-    },
-    {
-      "claim": "Power Output",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "mixed",
-      "my_studies": 15,
-      "why_if_different": null
-    },
-    {
-      "claim": "Muscle Strength",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "mixed",
-      "my_studies": 5,
-      "why_if_different": null
-    },
-    {
-      "claim": "Muscle Soreness",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "small",
-      "my_studies": 3,
-      "why_if_different": null
-    },
-    {
-      "claim": "Blood Pressure",
-      "ours": null,
-      "mine": "B",
-      "my_effect": "small",
-      "my_studies": 12,
-      "why_if_different": null
-    },
-    {
-      "claim": "Blood Glucose",
-      "ours": null,
-      "mine": "B",
-      "my_effect": "small",
-      "my_studies": 7,
-      "why_if_different": null
-    },
-    {
-      "claim": "Triglycerides",
-      "ours": null,
-      "mine": "B",
-      "my_effect": "small",
-      "my_studies": 12,
-      "why_if_different": null
-    },
-    {
-      "claim": "LDL Cholesterol",
-      "ours": null,
-      "mine": "B",
-      "my_effect": "small",
-      "my_studies": 8,
-      "why_if_different": null
-    },
-    {
-      "claim": "Heart Failure",
-      "ours": null,
-      "mine": "C",
-      "my_effect": "small",
-      "my_studies": 8,
-      "why_if_different": null
-    },
-    {
-      "claim": "Body Weight",
-      "ours": null,
-      "mine": "D",
-      "my_effect": "none",
-      "my_studies": 10,
-      "why_if_different": null
-    },
-    {
-      "claim": "Cognition",
-      "ours": null,
-      "mine": "D",
-      "my_effect": "none",
-      "my_studies": 15,
-      "why_if_different": null
-    },
-    {
-      "claim": "Cancer Risk",
-      "ours": null,
-      "mine": "Unclear",
-      "my_effect": "none",
-      "my_studies": 0,
-      "why_if_different": null
-    }
-  ],
-  "findings": [],
-  "examine": [],
-  "overall": {}
+ "slug": "taurine",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "Taurine is cheap and safe for most people but won't do much in the gym; it might nudge blood pressure and blood fats down a little, and I should avoid it if I've had leukemia.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Endurance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 18,
+   "why_if_different": null
+  },
+  {
+   "claim": "Power Output",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 15,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": "I had it as small. I accept D: only 3 small trials that disagree fits too_little_research, and magnesium's and green tea extract's 3-trial soreness rows are graded the same way."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 12,
+   "why_if_different": "Same effect (small), different consistency. Both pools (-4.0 and -4.4) sit above the 2-point trivial line with intervals clear of zero, which RUBRIC.md calls moderate even when trials vary a lot. Ours used low. I still lean B. See F4."
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 7,
+   "why_if_different": "I used moderate consistency. I accept low: the five diabetes trials with fasting sugar split 2 to 3, and the largest (120 people, 3 g a day) found nothing."
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 12,
+   "why_if_different": "Same effect, different consistency. All three pools (-18, -14, -13 mg/dL) clear the 10 mg/dL line. Ours used low because single trials and the diabetes pool miss. I still lean B, less firmly than for blood pressure. See F4."
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 8,
+   "why_if_different": "I accept C. One pool (-5.1) sits right on the 5 mg/dL trivial line and a third review's interval includes zero, the same pattern as green tea and L-carnitine."
+  },
+  {
+   "claim": "Heart Failure",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 15,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": "Unclear",
+   "mine": "Unclear",
+   "my_effect": "none",
+   "my_studies": 0,
+   "why_if_different": null
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Heart Failure (studies, participants)",
+   "problem": "The 9 trials and 323 people include 'Ahmadian 2017' (16 people). Adding up Tzang 2024's heart failure trials gives exactly 323 with it. Two papers from that team fit: PMID 28118062 is retracted (notice 41943494, 2026), and PMID 28580833 has the same dose, length and design. Tzang's text as served doesn't show which one it means. RUBRIC.md bans retracted papers.",
+   "fix": "Take it out: 8 trials, 307 people, and note the retraction in studies_basis. Say that Tzang's pooled heart numbers may include it. Best fix is F2, which removes the row.",
+   "evidence_pmids": [
+    "28118062",
+    "41943494",
+    "28580833",
+    "39148075"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Heart Failure (row)",
+   "problem": "RUBRIC.md says medical uses in serious illness aren't rows. This one shows a C, 'may ease symptoms' and a dose (1 to 6 g a day for 2 weeks to 12 months), which reads like instructions to someone with heart failure. It says 'on top of real treatment' but never says not to stop or change heart medicine. No other supplement has a Heart Failure benefit row.",
+   "fix": "Move it to safety.talk_to_clinician_first: 'Heart failure: small, mostly old trials hint at easier symptoms, but none show fewer deaths or hospital stays. Never stop or change your heart medicine for it.' If the row stays, drop the dose and add that last sentence to plain_english.",
+   "evidence_pmids": [
+    "39148075",
+    "35855073"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Heart Failure (real life)",
+   "problem": "The 29-person result compares each group with its own start. The abstract gives no direct test of taurine against placebo, and RUBRIC.md says a before-to-after gain alone isn't a benefit. The trial was also only single-blind.",
+   "fix": "Use Azuma 1985 instead (14 patients, taurine beat placebo on symptom class), or say the two groups weren't compared directly.",
+   "evidence_pmids": [
+    "21334852",
+    "3888464"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Blood Pressure, Triglycerides (consistency)",
+   "problem": "Both rows are C only because consistency is 'low'. RUBRIC.md's 'moderate' covers an interval clear of zero when trials vary a lot. Every pool here clears the trivial line. Magnesium, beetroot, fish oil and vitamin C get moderate and a B on blood pressure with smaller drops and similar scatter.",
+   "fix": "Either set moderate (both rows become B) or say in grade_reason what makes taurine's scatter worse than magnesium's, such as I-squared of 85% and few, small trials.",
+   "evidence_pmids": [
+    "39148075",
+    "41275513",
+    "41803812",
+    "38755142"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Blood Pressure, Triglycerides, LDL Cholesterol (study counts)",
+   "problem": "The 9, 12 and 8 come from Wang 2026, where six of the 27 studies weren't randomized and some had no placebo. RUBRIC.md counts only randomized trials with a control group, so calling them floors (9+, 12+, 8+) isn't safe. Two of the six were in metabolic syndrome, where blood fats and blood pressure are likely outcomes; I couldn't confirm which markers they fed. Wang also includes an Ahmadian 2017 heart failure paper (see F1).",
+   "fix": "Hand-count the randomized trials for each marker into counted_trials, or say in studies_basis that some of these weren't randomized and drop the plus sign.",
+   "evidence_pmids": [
+    "41803812",
+    "28118062"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Endurance (count)",
+   "problem": "Galan 2018 and De Carvalho 2017 look like one trial: the same team, triathletes, 3 g a day with chocolate milk, 8 weeks and crossover design. Both are counted as 'none'.",
+   "fix": "Count them once: 18 trials, 11 with no clear difference. The grade stays C.",
+   "evidence_pmids": [
+    "28745470",
+    "28979213"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Cancer Risk (evidence)",
+   "problem": "The 2025 study was in myeloid leukemia, but the row doesn't name the type. It also leaves out the one patient trial: 40 people aged 16 to 23 with acute lymphoblastic leukemia took 2 g a day or placebo for 6 months during chemo and had less nausea. One person died, group not stated, and relapse wasn't reported in the abstract. The Nature authors raise this kind of use as a reason for care.",
+   "fix": "Name the type (myeloid) and add the patient trial to counter_evidence and studies_basis: it eased nausea but wasn't built to show whether leukemia got worse. Keep the advice to avoid it.",
+   "evidence_pmids": [
+    "40369079",
+    "25323734"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Cancer Risk (row)",
+   "problem": "The leukemia warning already appears in Myths and Dose and safety. A row headed 'Cancer Risk' puts it in front of healthy visitors a third time, and 'Not settled, leukemia caution' mixes a grey Unclear with the orange word.",
+   "fix": "Drop the row and keep the Dose and safety line and the myth. If it stays, use 'Not settled' as the label, as vitamin B12 does.",
+   "evidence_pmids": [
+    "40369079"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Myth: Taurine slows aging",
+   "problem": "A 2026 Cell paper is missing. It found blood taurine goes up with age in people and mice, yet extra taurine still helped old mice stay healthier. That bears on both halves of this myth.",
+   "fix": "Add one sentence with this paper after the 2025 findings.",
+   "evidence_pmids": [
+    "42914977"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Missing claims: sleep, anxiety, muscle cramps",
+   "problem": "Visitors will look for these and the page is silent. I found no human trial of taurine alone for sleep, and no proper anxiety trial. Cramps have a real result: in people with chronic liver disease, 2 g a day meant about 7 fewer cramps every two weeks than placebo (30 finished). I found no trial of exercise cramps.",
+   "fix": "Add a myth such as 'Taurine helps you sleep or calms you down' (not properly tested in people), with a line on cramps: helped in liver disease, untested for gym cramps. No new rows needed.",
+   "evidence_pmids": [
+    "30136291",
+    "35882814"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Cancer Risk (wording)",
+   "problem": "'Feed on taurine' and 'fuel' are loose. Taking up taurine switched on sugar burning in the leukemia cells; it wasn't shown to be their food.",
+   "fix": "Say 'some leukemia cells use taurine to grow'.",
+   "evidence_pmids": [
+    "40369079"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Blood Glucose (five-trial line and real life)",
+   "problem": "One of the five trials (20 women, taurine alone against control) had an untreated control group, not placebo, and its result was -7 mg/dL and unclear, not 'no drop'. The '150 to 143' example also uses a diabetic reading with a number from overweight adults.",
+   "fix": "Say 'compared with a group not taking it' and 'no clear drop'. Say the example number comes from overweight adults, not a diabetes-only group.",
+   "evidence_pmids": [
+    "34836211",
+    "39796489"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Dose and safety (3 g source)",
+   "problem": "The lead author of the 3 g a day safety review worked for the Council for Responsible Nutrition, a supplement trade group. funding_or_coi is null.",
+   "fix": "Fill in funding_or_coi.",
+   "evidence_pmids": [
+    "18325648"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Small improvement in aerobic exercise, with more research needed; suggests about an hour before exercise.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Power Output",
+   "our_grade": "C",
+   "their_grade": "D",
+   "their_view": "Lists anaerobic capacity as no effect. That is the closest outcome shown.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No separate strength result appeared.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Soreness is listed without a visible grade; muscle damage is D, no effect.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Small improvement, possibly overestimated.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Mixed effects.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Triglycerides",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Row has no visible grade; a 34-trial review improved them, a smaller diabetes review didn't.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Row has no visible grade; the diabetes review found no change.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Heart Failure",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "A study summary describes short-term gains around exercise in a 2017 heart failure trial, possibly the retracted one.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No visible grade; the diabetes review found no change.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "A 7-trial, 402-person review found no improvement.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cancer Risk",
+   "our_grade": "Unclear",
+   "their_grade": "not visible",
+   "their_view": "Nothing on cancer or leukemia appeared.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }

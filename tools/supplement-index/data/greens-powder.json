@@ -3,8 +3,8 @@
  "name": "Greens Powder",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Not a stand-in for vegetables. We found seven small trials of real greens powders, and none proved a clear health benefit. Four of them were paid for by one maker.",
+ "status": "reviewed",
+ "one_liner": "Not a stand-in for vegetables. We found seven small trials of real greens powders, and none proved a clear health benefit. Four of them were sponsored by one maker.",
  "rows": [
   {
    "id": "fatigue",
@@ -103,7 +103,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 3,
-   "studies_basis": "Hand count of trials that compared a greens powder with a control group. Zhang 2009 could only be read as a summary. It doesn't say if people were randomly assigned or if the control was a placebo, and it gives before and after numbers for each group instead of a direct comparison, so it can't count as a win. Sapp 2026 tested a single serving.",
+   "studies_basis": "Hand count of trials that compared a greens powder with a control group. Zhang 2009 could only be read as a summary. It doesn't say if people were randomly assigned or if the control was a placebo, and it gives before and after numbers for each group instead of a direct comparison, so it can't count as a win. Sapp 2026 tested a single serving. Zhang 2006 (GreensFirst, 40 people) is not counted because its summary describes no comparison group.",
    "participants": 86,
    "consistency": "low",
    "quality": "serious_concerns",
@@ -137,7 +137,7 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "The systolic blood pressure decreased from 140.4 +/- 17.7 to 128 +/- 14.2 mm Hg",
-     "funding_or_coi": null
+     "funding_or_coi": "The summary names Biopharma Scientific as the maker. It gives no funding statement."
     },
     {
      "pmid": "39352252",
@@ -160,12 +160,24 @@
      "journal": "Frontiers in Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "No significant group x time interactions were observed for any of the VAS items (Table 2).",
+     "finding_quote": "No significant difference was observed for systolic or diastolic blood pressure (Table 4).",
      "funding_or_coi": "Sponsored by Athletic Greens International, the maker, per the trial registry. Some authors work for the company."
     }
    ],
-   "counter_evidence": "The 90-day pilot study is the positive result, and it is already counted above. A 4-week study of 10 people with no comparison group saw no change in blood pressure.",
+   "counter_evidence": "The 90-day pilot study is the positive result, and it is already counted above. A 2006 study of another greens drink, GreensFirst, in 40 students and staff also reported a clear drop after 90 days. Its summary describes no comparison group, so it is not counted, and good cholesterol fell while a blood marker called homocysteine rose. A 4-week study of 10 people, also without a comparison group, saw no change.",
    "counter_sources": [
+    {
+     "pmid": "19674672",
+     "doi": "10.1016/S0899-3467(07)60133-5",
+     "title": "Taking nutritional supplements for three months reduced blood pressure but not blood lipid levels in students.",
+     "first_author": "Zhang J",
+     "year": 2006,
+     "journal": "Journal of Chiropractic Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "After taking the supplement for 90 days, both the systolic and diastolic blood pressure decreased significantly.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "21954333",
      "doi": "10.3390/ijms12084896",
@@ -320,7 +332,7 @@
    "grade_reason": "Three small trials agree that the overall mix of gut bacteria barely moved. A few types went up, partly the same ones that were added to the powder.",
    "safety_label": null,
    "effect_number": "Variety of gut bacteria: no difference from placebo after 4 weeks (Shannon index p = 0.589) or 2 weeks, and no difference between 30 days on and off the powder (p = 0.268).",
-   "real_life": "In one trial about as many kinds of bacteria shifted on the fake powder as on the real one.",
+   "real_life": "The details differ from trial to trial. In one, 5 kinds of bacteria shifted on the powder and 11 on the fake one. In another, 6 shifted on the powder and none on the fake. Several of those were the same ones added to the powder.",
    "groups": [
     {
      "group": "Healthy and active adults",
@@ -344,7 +356,7 @@
      "journal": "Journal of the International Society of Sports Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Overall, there was no significant impact on digestive quality of life via DQLQ, VAS, and Bristol in either treatment group over the 4-week supplementation period.",
+     "finding_quote": "There was no significant interaction between time and treatment for the Shannon (p = 0.589) or Chao1 (p = 0.547) indices.",
      "funding_or_coi": "Sponsored by Athletic Greens International, the maker, per the trial registry. Some authors work for the company."
     },
     {
@@ -498,7 +510,7 @@
     },
     {
      "group": "Fruit and vegetable capsules, not greens powder",
-     "finding": "In 529 hospital workers, days with a moderate or bad cold fell from 9.5 to 7.6 over 6 months. Total days with any cold symptoms were about the same."
+     "finding": "In 529 hospital workers followed for 6 months, people on capsules had 7.6 days with a moderate or bad cold, against 9.5 on placebo. Total days with any cold symptoms were about the same."
     }
    ],
    "dose": "One serving a day",
@@ -593,33 +605,33 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No trial has measured this in people, so the count is 0. The row rests on lab tests of store products: three of spirulina, chlorella or health foods for metals, and one for bacteria. We searched for a metal survey of finished greens powder blends and didn't find one. No case reports of metal poisoning from a greens powder turned up.",
+   "studies_basis": "No trial has measured this in people, so the count is 0. The row rests on lab tests of store products: a Korean survey of health foods (Kim 2013) and a Spanish study of spirulina (Rubio 2021). We searched for a metal survey of finished greens powder blends and didn't find one. No case reports of metal poisoning from a greens powder turned up.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Algae like spirulina and chlorella soak up metals from the water they grow in. Most products tested were within legal limits, but one Korean survey found the most lead in spirulina. Finished greens blends haven't been surveyed, as far as we could find.",
-   "safety_label": "Lead possible, mostly low",
-   "effect_number": "Average lead: 0.940 mg/kg in spirulina products against 0.146 mg/kg across 535 health foods in Korea. 52 spirulina and chlorella products: all within EU limits for toxic metals. Aluminum reached 56% of the weekly safe limit in the highest product.",
+   "grade_reason": "Spirulina, a common greens ingredient, had about six times the average lead in a Korean survey of 535 health foods. A Spanish study of 24 spirulina products was more reassuring. We found no survey of finished greens blends.",
+   "safety_label": "Lead in some algae powders",
+   "effect_number": "Average lead: 0.940 mg/kg in spirulina products against 0.146 mg/kg across 535 health foods in Korea. In Spain, 14 tablespoons of spirulina powder a week came to about 1% of the weekly safe limit for cadmium and 2% for aluminum.",
    "real_life": "One scoop a day of a tested powder is probably low risk. Look for an outside lab seal, like NSF, on the tub.",
    "groups": [
     {
      "group": "Spirulina",
-     "finding": "About 6 times the average lead of other health foods in one Korean survey. A Spanish study of 24 products judged normal use safe."
+     "finding": "The most lead of any health food type in one Korean survey. A Spanish study judged normal use safe."
     },
     {
      "group": "Organic products",
-     "finding": "No cleaner than regular ones in a test of 52 spirulina and chlorella products."
+     "finding": "No clear difference from regular ones in a test of 52 spirulina and chlorella products."
     },
     {
-     "group": "Germs, not metals",
-     "finding": "All 8 algae and \"super greens\" samples in an Irish test grew gut bacteria. A 2015 chlorella batch had Salmonella. In 2026, US health officials described 8 Salmonella cases tied to moringa leaf capsules."
+     "group": "Finished greens blends",
+     "finding": "We searched and found no published survey of metals in them."
     }
    ],
    "dose": "Rises with every extra scoop",
-   "duration": "Estimated for daily use",
-   "plain_english": "Greens powders can carry small amounts of lead and other metals, because plants and algae pick them up as they grow. Most algae products tested were under legal limits. Germs are a real problem too: leaf and algae powders have been caught with Salmonella. Pick one that an outside lab has tested.",
+   "duration": "Not studied in people",
+   "plain_english": "Some greens powders may carry small amounts of lead, because algae like spirulina can soak up metals as they grow. One study found a lot more lead in spirulina than in other health foods, and another judged normal use safe. Pick a powder that an outside lab has tested, and stick to one scoop.",
    "sources": [
     {
      "pmid": "24779882",
@@ -634,6 +646,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "33420686",
+     "doi": "10.1007/s11356-020-12260-3",
+     "title": "Dietary exposure to trace elements (B, Ba, Li, Ni, Sr, and V) and toxic metals (Al, Cd, and Pb) from the consumption of commercial preparations of Spirulina platensis.",
+     "first_author": "Rubio C",
+     "year": 2021,
+     "journal": "Environmental Science and Pollution Research International",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This assessment suggests that spirulina consumption does not pose risks to the consumer as far as exposure to toxic metals (Al, Cd, Pb) is concerned.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "41226507",
      "doi": "10.3390/ijms262110468",
      "title": "Spirulina and Chlorella Dietary Supplements-Are They a Source Solely of Valuable Nutrients?",
@@ -642,35 +666,11 @@
      "journal": "International Journal of Molecular Sciences",
      "type": "other",
      "read": "full_text",
-     "finding_quote": "All samples complied with EU regulatory limits for toxic metals.",
+     "finding_quote": "their high biosorption capacity raises concerns regarding the accumulation of environmental contaminants",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "29169006",
-     "doi": null,
-     "title": "Antimicrobial-resistant Faecal Organisms in Algae Products Marketed as Health Supplements.",
-     "first_author": "Ryan L",
-     "year": 2017,
-     "journal": "Irish Medical Journal",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "All 8 samples cultured enteric flora such as Enterococci, Enterobacteriaceae and Clostridium species.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": null,
-     "doi": "10.1093/ofid/ofag633.073",
-     "title": "Outbreak of Carbapenemase–Producing Salmonella Newport Infections Linked to Moringa Capsules",
-     "first_author": "Francois Watkins L",
-     "year": 2026,
-     "journal": "Open Forum Infectious Diseases",
-     "type": "observational",
-     "read": "abstract",
-     "finding_quote": "The outbreak strain was isolated from stool or urine samples from 8 patients in 8 different states",
-     "funding_or_coi": "Work by the CDC and FDA."
     }
    ],
-   "counter_evidence": "A 2021 study of 24 spirulina products found metal exposure from normal use was not a risk. All 52 products in a 2025 test met EU limits.",
+   "counter_evidence": "A 2021 study of 24 spirulina products concluded that normal use is not a risk for lead, cadmium or aluminum.",
    "counter_sources": [
     {
      "pmid": "33420686",
@@ -685,6 +685,94 @@
      "funding_or_coi": null
     }
    ]
+  },
+  {
+   "id": "food-poisoning",
+   "claim": "Food Poisoning",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No trial would test this, so the count is 0. The row rests on two outbreak investigations by health agencies (35 people from a greens-type meal shake, 94 people linked to sprouted chia powder) and a lab test of 8 algae and greens samples.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "A powdered shake with raw greens in it was tied to 35 people getting sick across 24 US states in 2015 and 2016. The germs were traced to moringa leaf powder. The shake was sold raw, with no step to kill germs, and you don't cook a powder before drinking it.",
+   "safety_label": "Salmonella in some powders",
+   "effect_number": "2015 to 2016 shake outbreak: 35 people, 24 states, 6 in the hospital, no deaths. 2013 to 2014 chia powder outbreak in the US and Canada: 94 people, 21% in the hospital, no deaths.",
+   "real_life": "Salmonella can survive in a dry powder for more than a year, so an old tub isn't a safer one. If you get a fever and bad diarrhea, stop the powder and call a doctor.",
+   "groups": [
+    {
+     "group": "Be extra careful",
+     "finding": "Children, older adults, anyone pregnant and people with a weak immune system get hit hardest by food poisoning. Ask a doctor before using a raw powder."
+    },
+    {
+     "group": "Sprouted chia powder",
+     "finding": "94 people got sick in the US and Canada in 2013 and 2014."
+    },
+    {
+     "group": "Algae and greens samples",
+     "finding": "All 8 in a small Irish test grew gut bacteria. That testing started after Salmonella turned up in a chlorella batch."
+    }
+   ],
+   "dose": "Any amount from a bad batch",
+   "duration": "Not studied in trials",
+   "plain_english": "Raw leaf powders can carry germs like Salmonella. In one US outbreak, 35 people in 24 states got sick, and it was traced to a powdered shake with contaminated moringa leaf in it. Skip raw powders if you're pregnant, older or have a weak immune system, unless your doctor says it's fine.",
+   "sources": [
+    {
+     "pmid": "29522200",
+     "doi": "10.1093/cid/ciy195",
+     "title": "Multistate Outbreak of Salmonella Virchow Infections Linked to a Powdered Meal Replacement Product-United States, 2015-2016.",
+     "first_author": "Gambino-Shirley KJ",
+     "year": 2018,
+     "journal": "Clinical Infectious Diseases",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Thirty-five cases from 24 states were identified; 6 hospitalizations and no deaths were reported.",
+     "funding_or_coi": "Work by the CDC, the FDA and state health departments."
+    },
+    {
+     "pmid": "28318456",
+     "doi": "10.1017/S0950268817000504",
+     "title": "International outbreak of multiple Salmonella serotype infections linked to sprouted chia seed powder - USA and Canada, 2013-2014.",
+     "first_author": "Harvey RR",
+     "year": 2017,
+     "journal": "Epidemiology and Infection",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Ninety-four persons infected with outbreak strains from 16 states and four provinces were identified; 21% were hospitalized and none died.",
+     "funding_or_coi": "Work by US and Canadian public health agencies."
+    },
+    {
+     "pmid": "29169006",
+     "doi": null,
+     "title": "Antimicrobial-resistant Faecal Organisms in Algae Products Marketed as Health Supplements.",
+     "first_author": "Ryan L",
+     "year": 2017,
+     "journal": "Irish Medical Journal",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "All 8 samples cultured enteric flora such as Enterococci, Enterobacteriaceae and Clostridium species.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21549216",
+     "doi": "10.1016/j.anaerobe.2011.04.004",
+     "title": "Do leafy green vegetables and their ready-to-eat [RTE] salads carry a risk of foodborne pathogens?",
+     "first_author": "Mercanoglu Taban B",
+     "year": 2011,
+     "journal": "Anaerobe",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Children, the elderly, pregnant women and immunocompromised people are the most at risk for developing complications from foodborne illness as a result of eating contaminated leafy greens",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "None of the greens powder trials we read reported a case of food poisoning, but they were small and short.",
+   "counter_sources": []
   },
   {
    "id": "blood-clots",
@@ -720,7 +808,7 @@
    ],
    "dose": "Depends on the vitamin K in a scoop",
    "duration": "Within weeks",
-   "plain_english": "If you take warfarin, check with your doctor before you touch greens powder. Leafy greens are full of vitamin K, which can make the drug too weak and raise your risk of a clot. If you don't take that kind of drug, this isn't a worry we found any reports of.",
+   "plain_english": "If you take warfarin, check with your doctor before you touch greens powder. Leafy greens are full of vitamin K, which can make the drug too weak and raise your risk of a clot. If your doctor says yes, take the same amount every day, because big changes are what can throw the drug off. If you don't take that kind of drug, we found no reports of clots.",
    "sources": [
     {
      "pmid": "16729670",
@@ -813,7 +901,7 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Healthy adults had normal kidney tests in two trials. But five published cases describe kidney damage from lots of spinach-type juice, smoothies or meals, and most of those people already had something that raised their risk.",
+   "grade_reason": "Healthy adults had normal kidney tests in two trials. But five published cases describe kidney damage from lots of spinach-type juice, smoothies or meals, and most of those people already had something that raised their risk. None of the five involved a greens powder.",
    "safety_label": "Care with kidney problems",
    "effect_number": "No rate can be worked out from 5 case reports. In one, the man was getting about 1,500 mg of oxalate a day, about 10 times a typical diet. In trials of 4 and 12 weeks, kidney blood tests were not harmed.",
    "real_life": "The people who got hurt were eating or drinking big amounts of raw greens every day. A single scoop is much less plant, but we couldn't find anyone who has measured the oxalate in one.",
@@ -824,16 +912,16 @@
     },
     {
      "group": "Kidney disease, past kidney stones or stomach bypass",
-     "finding": "Ask your doctor first. Spinach-type greens are high in oxalate, which can form crystals in the kidneys."
+     "finding": "Ask your doctor first. Spinach-type greens are high in oxalate, and about 3 in 4 kidney stones are mostly made of it."
     },
     {
-     "group": "Juice and smoothie cleanses",
-     "finding": "At least four of the five cases ended up on dialysis or with kidney failure."
+     "group": "Heavy juice, smoothie or spinach diets",
+     "finding": "All five cases came from these, not from greens powder. At least four ended up on dialysis or with lasting kidney failure."
     }
    ],
    "dose": "Heavy daily intake in the case reports",
    "duration": "Trials: 4 to 12 weeks",
-   "plain_english": "If your kidneys are healthy, a daily scoop looked fine in trials of up to 12 weeks. If you have kidney disease, a history of stones or had a stomach bypass, ask your doctor first. Spinach and similar greens contain oxalate, and huge daily amounts from juices and smoothies have wrecked a few people's kidneys.",
+   "plain_english": "If your kidneys are healthy, a daily scoop looked fine in trials of up to 12 weeks. If you have kidney disease, a history of stones or had a stomach bypass, ask your doctor first. Spinach and similar greens contain oxalate, and five people had serious kidney damage after big daily amounts of juice, smoothies or meals. None of those cases involved a greens powder.",
    "sources": [
     {
      "pmid": "39352252",
@@ -918,9 +1006,21 @@
      "read": "abstract",
      "finding_quote": "Juicing followed by heavy consumption of oxalate-rich juices appears to be a potential cause of oxalate nephropathy and acute renal failure.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "15826055",
+     "doi": "10.1021/jf048128d",
+     "title": "Effect of different cooking methods on vegetable oxalate content.",
+     "first_author": "Chai W",
+     "year": 2005,
+     "journal": "Journal of Agricultural and Food Chemistry",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Approximately 75% of all kidney stones are composed primarily of calcium oxalate, and hyperoxaluria is a primary risk factor for this disorder.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The 12-week trial in 105 healthy adults found no harm to kidney or liver blood tests. The maker paid for it.",
+   "counter_evidence": "The 12-week trial in 105 healthy adults found no harm to kidney or liver blood tests. Its maker sponsored it.",
    "counter_sources": [
     {
      "pmid": null,
@@ -1007,7 +1107,7 @@
  "forms": [
   {
    "form": "Greens blends",
-   "what_we_know": "The classic tub: dried grasses, leafy greens, algae and small amounts of herbs. We found seven controlled trials of blends, with 16 to 120 people each. One brand, AG1, accounts for four of them, all sponsored by its maker.",
+   "what_we_know": "The classic tub: dried grasses, leafy greens, algae and small amounts of herbs. We found seven controlled trials of blends, with 16 to 120 people each. Four tested AG1 and were sponsored by its maker. Of the other three, one lists its maker as a collaborator, and the summaries of the other two don't say who paid.",
    "sources": [
     {
      "pmid": "15217524",
@@ -1091,13 +1191,13 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "The systolic blood pressure decreased from 140.4 +/- 17.7 to 128 +/- 14.2 mm Hg",
-     "funding_or_coi": null
+     "funding_or_coi": "The summary names Biopharma Scientific as the maker. It gives no funding statement."
     }
    ]
   },
   {
    "form": "Greens with added vitamins",
-   "what_we_know": "This is partly a multivitamin in powder form. In one trial, daily vitamin B12 went from about 7 to 407 mcg and vitamin C from about 120 to 640 mg. If you already take a multivitamin, you're doubling up.",
+   "what_we_know": "This is partly a multivitamin in powder form. In one trial, adding the label amounts to food diaries took vitamin B12 from about 7 to 407 mcg a day. People already met about 14 of 16 nutrient targets, and the powder closed 1.4 more on paper, while placebo closed none. Nobody measured a health benefit from that. If you already take a multivitamin, you're doubling up.",
    "sources": [
     {
      "pmid": "41988471",
@@ -1242,9 +1342,9 @@
  ],
  "safety": {
   "upper_limit": "There's no official limit for greens powder as a whole. The trials we found went up to 12 weeks at about one scoop a day. Check the vitamin amounts on the label and add up anything else you take.",
-  "side_effects": "Trials saw few problems. One person had mild bloating in a 4-week trial, and a 12-week trial of 105 people reported no side effects. Both were sponsored by the maker. Some blends include bee pollen or royal jelly, so read the label if you have allergies. Throw out any powder that's been recalled, and see a doctor if you get a fever with bad diarrhea.",
-  "interactions": "Warfarin is the big one: the vitamin K in greens can weaken it. There's also one report of a man on tolvaptan, a kidney drug, whose liver tests rose after he started a daily greens powder. They went back to normal once he stopped. Blends with lots of herbs make clashes harder to predict, so show your pharmacist the label.",
-  "talk_to_clinician_first": "Ask first if you take warfarin or tolvaptan, or have kidney disease, past kidney stones or a stomach bypass. Ask if you're pregnant or breastfeeding too: we searched and found no trial of a blend in pregnancy, and some contain herbs. Anyone with a weak immune system should be careful, because algae and leaf powders have carried harmful germs.",
+  "side_effects": "Trials saw few problems. One person had mild bloating in a 4-week trial, and a 12-week trial of 105 people reported no side effects. Both were sponsored by the maker. Some blends include bee pollen or royal jelly, so read the label if you have allergies.",
+  "interactions": "Warfarin is the big one: the vitamin K in greens can weaken it. There's also one report of a man on tolvaptan, a kidney drug, whose liver tests rose after he started a daily greens powder. They went back to normal after he stopped the powder and paused the drug, and stayed normal when he restarted the drug without the powder. Blends with lots of herbs make clashes harder to predict, so show your pharmacist the label.",
+  "talk_to_clinician_first": "Ask first if you take warfarin or tolvaptan, or have kidney disease, past kidney stones or a stomach bypass. Ask too if you have a weak immune system, or if you're pregnant or breastfeeding. We searched and found no trial of a blend in pregnancy, and some contain herbs.",
   "sources": [
    {
     "pmid": null,
@@ -1307,15 +1407,27 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "29169006",
-    "doi": null,
-    "title": "Antimicrobial-resistant Faecal Organisms in Algae Products Marketed as Health Supplements.",
-    "first_author": "Ryan L",
-    "year": 2017,
-    "journal": "Irish Medical Journal",
+    "pmid": "15826055",
+    "doi": "10.1021/jf048128d",
+    "title": "Effect of different cooking methods on vegetable oxalate content.",
+    "first_author": "Chai W",
+    "year": 2005,
+    "journal": "Journal of Agricultural and Food Chemistry",
     "type": "other",
     "read": "abstract",
-    "finding_quote": "All 8 samples cultured enteric flora such as Enterococci, Enterobacteriaceae and Clostridium species.",
+    "finding_quote": "Approximately 75% of all kidney stones are composed primarily of calcium oxalate, and hyperoxaluria is a primary risk factor for this disorder.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21549216",
+    "doi": "10.1016/j.anaerobe.2011.04.004",
+    "title": "Do leafy green vegetables and their ready-to-eat [RTE] salads carry a risk of foodborne pathogens?",
+    "first_author": "Mercanoglu Taban B",
+    "year": 2011,
+    "journal": "Anaerobe",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Children, the elderly, pregnant women and immunocompromised people are the most at risk for developing complications from foodborne illness as a result of eating contaminated leafy greens",
     "funding_or_coi": null
    },
    {
@@ -1335,7 +1447,7 @@
  "myths": [
   {
    "claim": "A scoop replaces your vegetables",
-   "reality": "It doesn't, and fiber shows why. One serving of food usually has 1 to 3 g of fiber, and food labels aim for 25 g a day. In one trial people went from about 20 to 22 g a day with the powder, which wasn't clearly more than placebo. So at best a scoop is worth about one serving, not five.",
+   "reality": "It doesn't, and fiber shows why. One serving of food usually has 1 to 3 g of fiber. In one trial people went from about 20 to 22 g a day with the powder, which wasn't clearly more than placebo. So at best a scoop is worth about one serving, not five. And fiber is only one part of what vegetables give you.",
    "sources": [
     {
      "pmid": "23609775",
@@ -1491,7 +1603,7 @@
   },
   {
    "claim": "It slows aging",
-   "reality": "The one trial that checked didn't show it. After 30 days, one lab estimate of body age drifted up instead of down, and three others didn't clearly change. It only had 15 people with usable samples, so don't panic either.",
+   "reality": "The one trial that checked didn't show it. After 30 days, one lab estimate of body age drifted up, another drifted down, and the other two didn't clearly change. With only 15 usable samples, none of it proves anything either way.",
    "sources": [
     {
      "pmid": "41717034",
@@ -1502,7 +1614,7 @@
      "journal": "Frontiers in Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Horvath clock data indicated that biological age paradoxically increased during the supplementation period",
+     "finding_quote": "Horvath clock data indicated that biological age paradoxically increased during the supplementation period, whereas newer-generation clocks (AdaptAge, DamAge) demonstrated trends toward improved outcomes.",
      "funding_or_coi": "The maker, BrickHouse Nutrition, is listed as a collaborator in the trial registry (NCT06537232). No funding statement was seen in the text we could read."
     }
    ]
@@ -1526,24 +1638,18 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Nutrient Gaps",
-   "why": "The clearest thing greens powders do is add vitamins. In Gonzalez 2026 the powder closed about 1.4 of 16 shortfalls on average, worked out from the label and diet records. No current claim name fits."
-  },
-  {
-   "name": "Food Poisoning",
-   "why": "Salmonella and gut bacteria in leaf and algae powders are a real worry, now squeezed into Heavy Metals."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
   "Scite check pending: its daily limit was used up. Every cited DOI matched exactly in OpenAlex and none was flagged as retracted. The three papers without a DOI (Ohkawa 1995, Walker 1984, Ryan 2017) were checked in PubMed only.",
   "Zhang 2009 (blood pressure) was read as an abstract only. Randomization, placebo, dropouts and funding are unknown, so its place in the count is a judgment call. Leaving it out would make the count 2 and keep the D.",
   "Boon 2004 was read as an abstract only. Its funding, dose and number of colds aren't in it.",
   "Robinson 2026 collected stomach symptom ratings but doesn't report them. We saw no funding statement in the text we could read.",
-  "Web search results mention US Salmonella outbreaks in 2025 and 2026 tied to super greens and moringa powders. The CDC and FDA pages couldn't be opened and have no DOI, so they aren't cited. Check them before publishing: this may deserve stronger wording.",
+  "Pre-launch check: Sochacka 2025 (52 spirulina and chlorella products) says every sample met EU limits for lead and cadmium, and cites 0.30 and 0.050 micrograms per gram. Its Table A1, in the same units, lists lead up to 3.23 and cadmium up to 0.270. We couldn't open the EU rules to confirm which limit applies to algae supplements, so the page doesn't mention that statement. The paper is only used for algae soaking up metals and for organic against regular products.",
+  "Pre-launch check: newer Salmonella outbreaks tied to greens or moringa products turned up in web search results only. The agency pages couldn't be opened, so nothing about them is on the page.",
+  "A co-author of the 2009 blood pressure study (Zhang) is described in search results as a co-founder of the powder's maker. We couldn't open the page that says so, so visitors aren't told.",
+  "The fiber target on US food labels isn't given, because we couldn't open a source for the current number.",
   "We found no published measurement of oxalate, vitamin K or metals in finished US greens powder blends. The vitamin K numbers come from Japanese green juice products tested in 2006.",
-  "Two finished trials have no posted results: NCT06564285 (24 people with gas and bloating) and NCT06283732 (70 people with mild digestive issues, no comparison group).",
+  "Trials without results: NCT06564285 (24 people with gas and bloating, finished), NCT06283732 (70 people with mild digestive issues, no comparison group, finished) and NCT00609570 (60 people with high blood pressure planned, NanoGreens against whey protein and calcium pills, status unknown).",
   "Wood 2025 is a short published abstract, so the kidney numbers themselves aren't available."
  ],
  "search_log": [
@@ -1716,6 +1822,21 @@
    "tool": "OpenAlex",
    "query": "greens powder AND (nutrient OR fiber OR label OR metals OR oxalate)",
    "results": 8
+  },
+  {
+   "tool": "ClinicalTrials.gov",
+   "query": "NCT00609570 record opened",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "lead maximum level food supplements EU regulation",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "foodborne[ti] AND pregnancy AND immunocompromised AND older adults",
+   "results": 9
   },
   {
    "tool": "Consensus",

@@ -1,0 +1,1430 @@
+{
+ "slug": "boron",
+ "name": "Boron",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Skip it for testosterone or muscle: in the small placebo trials, boron didn't clearly raise either. A branded form, calcium fructoborate, eased sore knees in a few small trials, mostly run by its maker. Never swallow borax or boric acid powder, because it can poison you.",
+ "rows": [
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Hand count: two trials with a placebo comparison measured testosterone in men. The bodybuilder trial was published twice (1993 and 1994) and counts once. The famous one-week study isn't counted, because it had no separate placebo group.",
+   "counted_trials": [
+    {
+     "pmid": "8508192",
+     "who": "19 male bodybuilders aged 20 to 27, 7 weeks (Ferrando 1993, same trial as Green 1994)",
+     "result": "none"
+    },
+    {
+     "pmid": "9197924",
+     "who": "18 healthy men, 4 weeks at 10 mg a day (Naghii 1997)",
+     "result": "none"
+    }
+   ],
+   "participants": 37,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two small trials compared boron with placebo in men (37 in total), and neither found a clear rise. The study behind the hype had 8 men and no placebo group.",
+   "safety_label": null,
+   "effect_number": "Bodybuilders, 2.5 mg a day for 7 weeks: total testosterone 540 to 720 ng/dL with boron, 540 to 650 with placebo (no significant effect of boron). 18 men, 10 mg a day for 4 weeks: a trend upward, not a clear change.",
+   "real_life": "Over 7 weeks of lifting, testosterone rose from about 540 to 720 ng/dL with boron and from 540 to 650 with a dummy pill. The researchers found no clear difference between the two.",
+   "groups": [
+    {
+     "group": "Male bodybuilders",
+     "finding": "Testosterone went up in both groups over 7 weeks, and boron made no clear difference."
+    },
+    {
+     "group": "The famous one-week study",
+     "finding": "In 8 healthy men taking 10 mg a day, morning free testosterone rose after 7 days. Nobody took a placebo for the week, so we can't tell what caused it."
+    }
+   ],
+   "dose": "2.5 to 10 mg a day",
+   "duration": "4 to 7 weeks",
+   "plain_english": "Boron isn't a proven testosterone booster. The \"higher free testosterone in a week\" claim comes from 8 men who all took boron, with no placebo group for that week. When bodybuilders were split between boron and a dummy pill, boron made no clear difference. That trial used a low dose, though, so the question isn't fully closed.",
+   "sources": [
+    {
+     "pmid": "8508192",
+     "doi": "10.1123/ijsn.3.2.140",
+     "title": "The effect of boron supplementation on lean body mass, plasma testosterone levels, and strength in male bodybuilders.",
+     "first_author": "Ferrando AA",
+     "year": 1993,
+     "journal": "International journal of sport nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Analysis of variance indicated no significant effect of boron supplementation on any of the dependent variables.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7889885",
+     "doi": "10.1289/ehp.94102s773",
+     "title": "Plasma boron and the effects of boron supplementation in males.",
+     "first_author": "Green NR",
+     "year": 1994,
+     "journal": "Environmental health perspectives",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "boron supplementation affects these variables not at all",
+     "funding_or_coi": "Florida State University Foundation Fund."
+    },
+    {
+     "pmid": "9197924",
+     "doi": "10.1007/BF02785299",
+     "title": "The effect of boron supplementation on its urinary excretion and selected cardiovascular risk factors in healthy male subjects.",
+     "first_author": "Naghii MR",
+     "year": 1997,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Plasma estradiol concentrations increased significantly as a result of supplementation (51.9 +/- 21.4 to 73.9 +/- 22.2 pmol/L; p < 0.004) and there was a trend for plasma testosterone levels to be increased.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Naghii 2011: free testosterone rose after a week of 10 mg a day in 8 men, compared only with their own earlier blood test. Nielsen 1987: testosterone rose in 12 women past menopause who had first eaten a very low-boron diet.",
+   "counter_sources": [
+    {
+     "pmid": "21129941",
+     "doi": "10.1016/j.jtemb.2010.10.001",
+     "title": "Comparative effects of daily and weekly boron supplementation on plasma steroid hormones and proinflammatory cytokines.",
+     "first_author": "Naghii MR",
+     "year": 2011,
+     "journal": "Journal of trace elements in medicine and biology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "After one week (in samples taken at 8.00 A.M, only), the mean plasma free testosterone increased and the mean plasma estradiol decreased significantly.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3678698",
+     "doi": null,
+     "title": "Effect of dietary boron on mineral, estrogen, and testosterone metabolism in postmenopausal women.",
+     "first_author": "Nielsen FH",
+     "year": 1987,
+     "journal": "FASEB journal",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Boron supplementation markedly elevated the serum concentrations of 17 beta-estradiol and testosterone",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Hand count: one placebo-controlled trial, published twice (1993 and 1994).",
+   "counted_trials": [
+    {
+     "pmid": "8508192",
+     "who": "19 male bodybuilders aged 20 to 27, 7 weeks (Ferrando 1993, same trial as Green 1994)",
+     "result": "none"
+    }
+   ],
+   "participants": 19,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One 7-week trial in 19 bodybuilders found no extra muscle. It's too small and used too low a dose to settle it.",
+   "safety_label": null,
+   "effect_number": "Lean mass over 7 weeks: 70.2 to 71.2 kg with boron, 72.4 to 73.3 kg with placebo.",
+   "real_life": "Both groups gained about 2 lb of lean mass over 7 weeks. The boron group gained no more than the dummy-pill group.",
+   "groups": [
+    {
+     "group": "Male bodybuilders",
+     "finding": "Lean mass went up about 1 kg with boron and 0.9 kg with placebo."
+    }
+   ],
+   "dose": "2.5 mg a day",
+   "duration": "7 weeks",
+   "plain_english": "Don't buy boron to build muscle. In the only trial we found, bodybuilders gained the same amount with boron as with a dummy pill. The gains came from the lifting.",
+   "sources": [
+    {
+     "pmid": "8508192",
+     "doi": "10.1123/ijsn.3.2.140",
+     "title": "The effect of boron supplementation on lean body mass, plasma testosterone levels, and strength in male bodybuilders.",
+     "first_author": "Ferrando AA",
+     "year": 1993,
+     "journal": "International journal of sport nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Analysis of variance indicated no significant effect of boron supplementation on any of the dependent variables.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7889885",
+     "doi": "10.1289/ehp.94102s773",
+     "title": "Plasma boron and the effects of boron supplementation in males.",
+     "first_author": "Green NR",
+     "year": 1994,
+     "journal": "Environmental health perspectives",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "boron supplementation affects these variables not at all",
+     "funding_or_coi": "Florida State University Foundation Fund."
+    }
+   ],
+   "counter_evidence": "none found after searching: boron AND (lean body mass OR muscle OR bodybuilders OR athletes OR testosterone)",
+   "counter_sources": []
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Hand count: one placebo-controlled trial, published twice (1993 and 1994).",
+   "counted_trials": [
+    {
+     "pmid": "8508192",
+     "who": "19 male bodybuilders aged 20 to 27, 7 weeks (Ferrando 1993, same trial as Green 1994)",
+     "result": "none"
+    }
+   ],
+   "participants": 19,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One small trial tested squat and bench press, and boron made no difference. One trial can't settle it.",
+   "safety_label": null,
+   "effect_number": "Over 7 weeks, squat max: 151.2 to 159.6 kg with boron, 136.5 to 146.6 kg with placebo. Bench max: 128.6 to 130.5 kg with boron, 108.6 to 114.1 kg with placebo.",
+   "real_life": "Squat max went up about 19 lb with boron and 22 lb with the dummy pill. Bench went up about 4 lb and 12 lb.",
+   "groups": [
+    {
+     "group": "Male bodybuilders",
+     "finding": "Both groups got stronger. The placebo group had been lifting for fewer years, which may explain its slightly bigger gains."
+    }
+   ],
+   "dose": "2.5 mg a day",
+   "duration": "7 weeks",
+   "plain_english": "Boron hasn't been shown to add weight to the bar. In one trial of bodybuilders, everyone got stronger on squat and bench, and those on boron did no better than those on a dummy pill.",
+   "sources": [
+    {
+     "pmid": "8508192",
+     "doi": "10.1123/ijsn.3.2.140",
+     "title": "The effect of boron supplementation on lean body mass, plasma testosterone levels, and strength in male bodybuilders.",
+     "first_author": "Ferrando AA",
+     "year": 1993,
+     "journal": "International journal of sport nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Analysis of variance indicated no significant effect of boron supplementation on any of the dependent variables.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7889885",
+     "doi": "10.1289/ehp.94102s773",
+     "title": "Plasma boron and the effects of boron supplementation in males.",
+     "first_author": "Green NR",
+     "year": 1994,
+     "journal": "Environmental health perspectives",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "boron supplementation affects these variables not at all",
+     "funding_or_coi": "Florida State University Foundation Fund."
+    }
+   ],
+   "counter_evidence": "none found after searching: boron AND (strength OR exercise OR athletes OR bodybuilders)",
+   "counter_sources": []
+  },
+  {
+   "id": "joint-pain",
+   "claim": "Joint Pain",
+   "type": "benefit",
+   "applies_to": "People with sore or arthritic joints",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Hand count: five placebo-controlled trials, two of them known from reviews that give the result against placebo. Four tested calcium fructoborate. Two tested ordinary boron (one tested both). Blends with glucosamine or other ingredients and studies with no placebo group were left out.",
+   "counted_trials": [
+    {
+     "pmid": "7889887",
+     "who": "20 people with arthritis, ordinary boron, 8 weeks (Travers 1990; from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "20 people with knee arthritis, 2 weeks (Reyes-Izquierdo 2012; from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24940052",
+     "who": "60 adults with sore knees, 2 weeks (Pietrzkowski 2014)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "120 adults with sore knees, 90 days (Pietrzkowski 2018)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28163961",
+     "who": "80 people with rheumatoid arthritis, added to their medicine, 60 days (Hussain 2017)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 300,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "All five trials favored boron, but they're small and short, and the maker's own team ran three of them. A fourth was reported by a man who sold boron pills. Independent trials could easily shrink the result.",
+   "safety_label": null,
+   "effect_number": "Knee score (WOMAC, 0 to 96), 60 adults, 2 weeks: 13.7 points better than placebo (95% CI 8.2 to 19.3), about 14 points on a 0 to 100 scale by our conversion. Rheumatoid arthritis pain over 60 days: down 33% with calcium fructoborate, 23% with ordinary boron, 10% with placebo. No pooled number exists that we found.",
+   "real_life": "In a 2-week trial of 60 adults with sore knees, a knee score covering pain, stiffness and movement improved about 14 points more than with a dummy pill, on a scale of 0 to 100. That's enough to notice, if it holds up.",
+   "groups": [
+    {
+     "group": "Sore knees, calcium fructoborate",
+     "finding": "Three trials (200 people) beat placebo over 2 weeks to 90 days. All three came from the maker's team."
+    },
+    {
+     "group": "Arthritis, ordinary boron",
+     "finding": "In a trial of 20 people taking 6 mg a day, 5 of 10 improved with boron and 1 of 10 with placebo."
+    },
+    {
+     "group": "Rheumatoid arthritis, alongside medicine",
+     "finding": "Pain fell 33% with calcium fructoborate, 23% with ordinary boron and 10% with placebo over 60 days."
+    }
+   ],
+   "dose": "About 216 to 220 mg a day of calcium fructoborate (about 6 mg of boron) in the knee trials",
+   "duration": "2 weeks to 90 days",
+   "plain_english": "This is boron's best case, but the evidence is thin. Most of the trials tested calcium fructoborate, a branded form, on sore knees, and the company behind it ran most of those. Ordinary boron pills have far less behind them. We found no trial in lifters with achy joints.",
+   "sources": [
+    {
+     "pmid": "24940052",
+     "doi": "10.2147/CIA.S64590",
+     "title": "Short-term efficacy of calcium fructoborate on subjects with knee discomfort: a comparative, double-blind, placebo-controlled clinical study.",
+     "first_author": "Pietrzkowski Z",
+     "year": 2014,
+     "journal": "Clinical interventions in aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "supplementation with 110 mg CFB twice per day was associated with improving knee discomfort during the 2 weeks of intake",
+     "funding_or_coi": "The maker, VDF FutureCeuticals, supplied the product, designed the protocol and employs authors. A 2021 correction (10.2147/CIA.S293124) added a missing funding statement."
+    },
+    {
+     "pmid": null,
+     "doi": "10.14283/jarcp.2018.7",
+     "title": "EFFECTS OF ONCE-DAILY VERSUS TWICE DAILY DOSING OF CALCIUM FRUCTOBORATE ON KNEE DISCOMFORT. A 90 DAY, DOUBLE-BLIND, PLACEBO CONTROLLED RANDOMIZED CLINICAL STUDY",
+     "first_author": "Pietrzkowski Z",
+     "year": 2018,
+     "journal": "Journal of Aging Research and Lifestyle",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Importantly, no changes were observed in the WOMAC and MPQ scores within the placebo group.",
+     "funding_or_coi": "Authors work for the maker."
+    },
+    {
+     "pmid": "30343480",
+     "doi": "10.1007/s12011-018-1550-4",
+     "title": "The Fructoborates: Part of a Family of Naturally Occurring Sugar–Borate Complexes—Biochemistry, Physiology, and Impact on Human Health: a Review",
+     "first_author": "Hunter JM",
+     "year": 2019,
+     "journal": "Biological trace element research",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "significantly improved knee discomfort during a 2-week period when compared to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7889887",
+     "doi": "10.1289/ehp.94102s783",
+     "title": "Essentiality of boron for healthy bones and joints.",
+     "first_author": "Newnham RE",
+     "year": 1994,
+     "journal": "Environmental health perspectives",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "50% of subjects receiving the supplement improved compared to only 10% receiving the placebo",
+     "funding_or_coi": "The author developed and sold a boron tablet (Bor-Rex)."
+    },
+    {
+     "pmid": "28163961",
+     "doi": "10.5455/jice.20161204021549",
+     "title": "The adjuvant use of calcium fructoborate and borax with etanercept in patients with rheumatoid arthritis: Pilot study.",
+     "first_author": "Hussain SA",
+     "year": 2017,
+     "journal": "Journal of intercultural ethnopharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "improves the clinical scores and significantly decreases the inflammatory markers in RA patients",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "No trial found no benefit. The case against is about who ran them: three of five came from the maker, and a 2021 correction added a funding statement that had been left out of the 2014 paper. A 2008 review called the arthritis research preliminary.",
+   "counter_sources": [
+    {
+     "pmid": "22433045",
+     "doi": "10.1080/19390210802329352",
+     "title": "Boron.",
+     "first_author": "Natural Standard authors (not listed in PubMed)",
+     "year": 2008,
+     "journal": "Journal of dietary supplements",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Although studies assessing the use of boron for osteoarthritis and osteoporosis are in preliminary stages, reports are promising.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Hand count: four placebo-controlled trials that measured inflammation in the blood. Three tested calcium fructoborate (one of them also tested ordinary boron) and one tested boron citrate. Two more studies were left out because we saw no result against a comparison group.",
+   "counted_trials": [
+    {
+     "pmid": "25433580",
+     "who": "90 people with sore knees, 30 days (Rogoveanu 2015)",
+     "result": "split"
+    },
+    {
+     "pmid": "21607703",
+     "who": "72 people with arthritis, 2 weeks (Scorei 2011)",
+     "result": "split"
+    },
+    {
+     "pmid": "28163961",
+     "who": "80 people with rheumatoid arthritis, 60 days (Hussain 2017)",
+     "result": "split"
+    },
+    {
+     "pmid": "35183882",
+     "who": "40 COVID-19 patients (Akbari 2022)",
+     "result": "split"
+    }
+   ],
+   "participants": 282,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "All four trials split: some doses or blood tests looked better than placebo and others didn't. They're small, and most involved people with joint disease.",
+   "safety_label": null,
+   "effect_number": "CRP over 30 days (Rogoveanu 2015): 3.6 to 2.4 mg/L at 112 mg of calcium fructoborate a day, 3.6 to 2.7 at 56 mg, 3.5 to 3.0 with placebo. The higher dose fell about 0.7 mg/L more than placebo (our arithmetic); the lower dose wasn't clearly different.",
+   "real_life": "In the clearest trial, a common inflammation test (CRP) fell from 3.6 to 2.4 mg/L with the higher dose and from 3.5 to 3.0 with a dummy pill. A lower dose didn't clearly beat the dummy pill.",
+   "groups": [
+    {
+     "group": "People with sore knees or arthritis",
+     "finding": "One trial found the higher dose worked best. Another found the lowest dose did best, which doesn't add up."
+    },
+    {
+     "group": "Rheumatoid arthritis",
+     "finding": "CRP fell by nearly half with boron and 10% with placebo, but the gap wasn't clear. Two other inflammation signals did end up lower with boron."
+    },
+    {
+     "group": "COVID-19 patients",
+     "finding": "One inflammation test (ESR) was lower with boron citrate, and CRP was no different."
+    }
+   ],
+   "dose": "About 1.5 to 6 mg of boron a day in the arthritis trials",
+   "duration": "2 to 8 weeks",
+   "plain_english": "Blood tests for inflammation sometimes improve with boron and sometimes don't. Nearly all of this comes from people with arthritis or an illness, not healthy lifters. A better blood test also doesn't mean you'd feel or recover any better.",
+   "sources": [
+    {
+     "pmid": "25433580",
+     "doi": "10.1007/s12011-014-0155-9",
+     "title": "Effects of Calcium Fructoborate on Levels of C-Reactive Protein, Total Cholesterol, Low-Density Lipoprotein, Triglycerides, IL-1β, IL-6, and MCP-1: a Double-blind, Placebo-controlled Clinical Study.",
+     "first_author": "Rogoveanu OC",
+     "year": 2015,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "CRP levels were significantly lower in the CFB-1 group compared to placebo.",
+     "funding_or_coi": "Two authors are linked to the maker, VDF FutureCeuticals."
+    },
+    {
+     "pmid": "21607703",
+     "doi": "10.1007/s12011-011-9083-0",
+     "title": "A double-blind, placebo-controlled pilot study to evaluate the effect of calcium fructoborate on systemic inflammation and dyslipidemia markers for middle-aged people with primary osteoarthritis.",
+     "first_author": "Scorei R",
+     "year": 2011,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28163961",
+     "doi": "10.5455/jice.20161204021549",
+     "title": "The adjuvant use of calcium fructoborate and borax with etanercept in patients with rheumatoid arthritis: Pilot study.",
+     "first_author": "Hussain SA",
+     "year": 2017,
+     "journal": "Journal of intercultural ethnopharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "improves the clinical scores and significantly decreases the inflammatory markers in RA patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35183882",
+     "doi": "10.1016/j.jtemb.2022.126945",
+     "title": "Possible therapeutic effects of boron citrate and oleoylethanolamide supplementation in patients with COVID-19: A pilot randomized, double-blind, clinical trial.",
+     "first_author": "Akbari N",
+     "year": 2022,
+     "journal": "Journal of trace elements in medicine and biology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Within the same four trials: the lower dose in Rogoveanu 2015 didn't clearly beat placebo, and CRP was no different from placebo in Hussain 2017 and Akbari 2022. In a heart patient trial (Militaru 2013), CRP fell in every group.",
+   "counter_sources": [
+    {
+     "pmid": "23153742",
+     "doi": "10.1016/j.nut.2012.07.006",
+     "title": "Oral resveratrol and calcium fructoborate supplementation in subjects with stable angina pectoris: effects on lipid profiles, inflammation markers, and quality of life.",
+     "first_author": "Militaru C",
+     "year": 2013,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a significant decrease of high-sensitivity C-reactive protein in all groups at the 30-d and 60-d visits.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "bone-density",
+   "claim": "Bone Density",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Hand count: one placebo-controlled trial measured bone density. Studies that only measured calcium in urine or hormones aren't counted.",
+   "counted_trials": [
+    {
+     "pmid": "7889886",
+     "who": "28 college women, 17 of them athletes, about 10 months (Meacham 1994)",
+     "result": "none"
+    }
+   ],
+   "participants": 28,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The only human trial that measured bone density found no clear effect. It had just 28 healthy young women.",
+   "safety_label": null,
+   "effect_number": "Change in bone density over about 10 months: athletes +0.024 g/cm² with boron, +0.036 with placebo. Non-athletes +0.012 with boron, -0.024 with placebo. No clear effect of boron.",
+   "real_life": "Among the athletes, bone density rose slightly less with boron than with a dummy pill. Lifting and enough calcium and vitamin D are better places to start.",
+   "groups": [
+    {
+     "group": "College women",
+     "finding": "3 mg a day for about 10 months had no clear effect on bone density."
+    },
+    {
+     "group": "Diet studies",
+     "finding": "Among 134 Korean women, those who ate more boron didn't have denser bones."
+    },
+    {
+     "group": "Rats",
+     "finding": "Results conflict. In one study of older rats whose ovaries were removed, boron alone didn't protect their bones."
+    }
+   ],
+   "dose": "3 mg a day",
+   "duration": "About 10 months",
+   "plain_english": "Boron is in many bone formulas, but the proof isn't there. The one trial that scanned people's bones found no clear effect. Most of the pitch rests on animal studies and on short studies of calcium and hormone levels.",
+   "sources": [
+    {
+     "pmid": "7889886",
+     "doi": "10.1289/ehp.94102s779",
+     "title": "Effects of boron supplementation on bone mineral density and dietary, blood, and urinary calcium, phosphorus, magnesium, and boron in female athletes.",
+     "first_author": "Meacham SL",
+     "year": 1994,
+     "journal": "Environmental health perspectives",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "bone mineral densities did not seem to be influenced directly by boron supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18575817",
+     "doi": "10.1007/s12011-008-8176-x",
+     "title": "Estimation of boron intake and its relation with bone mineral density in free-living Korean female subjects.",
+     "first_author": "Kim MH",
+     "year": 2008,
+     "journal": "Biological trace element research",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Boron intake did not show significant relation to bone mineral density in lumbar vertebra and femoral region.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12835499",
+     "doi": "10.1385/BTER:93:1-3:155",
+     "title": "Effects of boric acid supplementation on bone histomorphometry, metabolism, and biomechanical properties in aged female F-344 rats.",
+     "first_author": "Gallardo-Williams MT",
+     "year": 2003,
+     "journal": "Biological trace element research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "At the levels given, boron alone provided no protection against OVX-induced osteopenia.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Rondanelli 2020, a review that didn't pool results, favors 3 mg a day for bones, counting boron alone and boron mixed with other nutrients. Nielsen 1987 found less calcium lost in urine in women on a very low-boron diet, but didn't scan their bones.",
+   "counter_sources": [
+    {
+     "pmid": "32540741",
+     "doi": "10.1016/j.jtemb.2020.126577",
+     "title": "Pivotal role of boron supplementation on bone health: A narrative review.",
+     "first_author": "Rondanelli M",
+     "year": 2020,
+     "journal": "Journal of trace elements in medicine and biology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "this supplementation is demonstrably useful to support bone health",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3678698",
+     "doi": null,
+     "title": "Effect of dietary boron on mineral, estrogen, and testosterone metabolism in postmenopausal women.",
+     "first_author": "Nielsen FH",
+     "year": 1987,
+     "journal": "FASEB journal",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Boron supplementation markedly reduced the urinary excretion of calcium and magnesium",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "period-pain",
+   "claim": "Period Pain",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Hand count: one placebo-controlled trial. A 2020 review of vitamins and minerals for period pain found the same single trial.",
+   "counted_trials": [
+    {
+     "pmid": "25906949",
+     "who": "113 university students, two cycles (Nikkhah 2015)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 113,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial of 113 students found less pain than with placebo. It's a promising start that nobody seems to have repeated.",
+   "safety_label": null,
+   "effect_number": "Pain was less severe and shorter than with placebo (P < 0.05) over two cycles. The abstract gives no size.",
+   "real_life": "We can't tell you how much relief to expect. The summary we could read says pain was milder and shorter but not by how much.",
+   "groups": [
+    {
+     "group": "Students with period pain",
+     "finding": "Those taking 10 mg a day around their period had milder, shorter pain than those on placebo."
+    }
+   ],
+   "dose": "10 mg a day, from 2 days before the period to day 3",
+   "duration": "2 cycles",
+   "plain_english": "One decent-sized trial found milder, shorter period pain with boron than with a dummy pill. That's encouraging, but it's a single study. Skip it if you're pregnant or trying to be.",
+   "sources": [
+    {
+     "pmid": "25906949",
+     "doi": "10.1016/j.ctcp.2015.03.005",
+     "title": "Effects of boron supplementation on the severity and duration of pain in primary dysmenorrhea.",
+     "first_author": "Nikkhah S",
+     "year": 2015,
+     "journal": "Complementary therapies in clinical practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the severity and duration of pain were significantly lower in the case group than in the control group (P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32296659",
+     "doi": "10.34172/jcs.2020.008",
+     "title": "The Effect of Micronutrients on Pain Management of Primary Dysmenorrhea: a Systematic Review and Meta‐Analysis",
+     "first_author": "Saei Ghare Naz M",
+     "year": 2020,
+     "journal": "Journal of caring sciences",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: boron AND (dysmenorrhea OR \"menstrual pain\")",
+   "counter_sources": []
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Hand count: one trial compared boron with placebo in random order. Two more experiments in the same paper gave everyone the same order, so they aren't counted.",
+   "counted_trials": [
+    {
+     "pmid": "7889884",
+     "who": "13 women past menopause on a low-boron diet, 42 days each way (Penland 1994)",
+     "result": "split"
+    }
+   ],
+   "participants": 13,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One study of 13 women on a specially low-boron diet, with mixed results. It doesn't test whether a pill helps someone who eats normally.",
+   "safety_label": null,
+   "effect_number": "On a diet with about 0.25 mg of boron a day, adding 3 mg gave faster responses on attention and symbol tasks. There was no difference in tapping, tracking, color naming or error rates.",
+   "real_life": "The women were on a diet with only about 0.25 mg of boron a day. The average American man gets about 1.2 mg from food, so you're unlikely to be that low.",
+   "groups": [
+    {
+     "group": "Women past menopause on a very low-boron diet",
+     "finding": "Faster on some attention tasks with 3 mg a day, no different on others."
+    }
+   ],
+   "dose": "3 mg a day",
+   "duration": "6 weeks",
+   "plain_english": "Going very low on boron may slow your thinking a little. That isn't the same as a pill making a well-fed person sharper. We found no trial that tested that.",
+   "sources": [
+    {
+     "pmid": "7889884",
+     "doi": "10.1289/ehp.94102s765",
+     "title": "Dietary boron, brain function, and cognitive performance.",
+     "first_author": "Penland JG",
+     "year": 1994,
+     "journal": "Environmental health perspectives",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "low dietary boron resulted in significantly poorer performance (p < 0.05) on tasks emphasizing manual dexterity",
+     "funding_or_coi": "Author worked at the US Department of Agriculture."
+    },
+    {
+     "pmid": "10050926",
+     "doi": "10.1007/BF02783144",
+     "title": "The importance of boron nutrition for brain and psychological function.",
+     "first_author": "Penland JG",
+     "year": 1998,
+     "journal": "Biological trace element research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Assessments of cognitive and psychomotor function in humans found that B deprivation results in poorer performance on tasks of motor speed and dexterity, attention, and short-term memory.",
+     "funding_or_coi": "Author worked at the US Department of Agriculture."
+    }
+   ],
+   "counter_evidence": "A 2008 review called the evidence on thinking conflicting.",
+   "counter_sources": [
+    {
+     "pmid": "22433045",
+     "doi": "10.1080/19390210802329352",
+     "title": "Boron.",
+     "first_author": "Natural Standard authors (not listed in PubMed)",
+     "year": 2008,
+     "journal": "Journal of dietary supplements",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "There is conflicting evidence to support the use of boron in hormonal regulation and cognitive function.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "menopause-symptoms",
+   "claim": "Menopause Symptoms",
+   "type": "benefit",
+   "applies_to": "People around menopause",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Hand count: one placebo-controlled trial, read as an abstract.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "43 women around menopause, 60 days of boron and 90 days of placebo (Nielsen 1999)",
+     "result": "split"
+    }
+   ],
+   "participants": 43,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial of 43 women, where more felt worse than better. That's a reason to be careful, but not enough to be sure.",
+   "safety_label": null,
+   "effect_number": "Hot flashes and night sweats: worse in 21 women, better in 10 and unchanged in 15, as the abstract reports it. Those numbers add up to 46, more than the 43 women in the trial.",
+   "real_life": "For every woman who said boron eased her symptoms, about two said it made them worse.",
+   "groups": [
+    {
+     "group": "Women around menopause",
+     "finding": "On 2.5 mg a day, 21 had more hot flashes and night sweats and 10 had fewer symptoms."
+    }
+   ],
+   "dose": "2.5 mg a day",
+   "duration": "60 days",
+   "plain_english": "Don't take boron for hot flashes. In the one trial we found, about twice as many women got worse as got better. If yours pick up after starting boron, stop taking it.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1002/(sici)1520-670x(1999)12:3<251::aid-jtra8>3.0.co;2-i",
+     "title": "Boron supplementation of peri-menopausal women affects boron metabolism and indices associated with macromineral metabolism, hormonal status and immune function",
+     "first_author": "Nielsen FH",
+     "year": 1999,
+     "journal": "The Journal of trace elements in experimental medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Boron supplementation resulted in more frequent and severe hot flashes and night sweats in 21 women. However, 10 women reported a reduction in discomforts.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10050926",
+     "doi": "10.1007/BF02783144",
+     "title": "The importance of boron nutrition for brain and psychological function.",
+     "first_author": "Penland JG",
+     "year": 1998,
+     "journal": "Biological trace element research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "little support was found for anecdotal reports that supplementation with physiologic amounts of B helps alleviate the somatic and psychological symptoms of menopause",
+     "funding_or_coi": "Author worked at the US Department of Agriculture."
+    },
+    {
+     "pmid": "22433045",
+     "doi": "10.1080/19390210802329352",
+     "title": "Boron.",
+     "first_author": "Natural Standard authors (not listed in PubMed)",
+     "year": 2008,
+     "journal": "Journal of dietary supplements",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "There is fair negative evidence regarding the use of boron as an anticoagulant, a bodybuilding aid, for menopausal symptoms, or for psoriasis.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the same trial, 10 women reported fewer symptoms. No trial showing a clear benefit found after searching: boron AND (hot flashes OR menopausal symptoms OR perimenopausal).",
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "No dose is proven for healthy lifters. Trials used 2.5 to 10 mg of boron a day. The knee trials used about 216 to 220 mg a day of calcium fructoborate, which holds about 6 mg of boron. Food already gives most adults about 1 to 2 mg a day, mainly from fruit, vegetables, nuts and beans.",
+  "timing": "We found no trial that compared times of day. The period pain trial started 2 days before the period and stopped on day 3.",
+  "with_food": "We found no trial comparing it with and without food. In the one-week study, men took it with breakfast.",
+  "sources": [
+   {
+    "pmid": "10076586",
+    "doi": "10.1016/S0002-8223(99)00085-1",
+    "title": "Daily boron intake from the American diet.",
+    "first_author": "Rainey CJ",
+    "year": 1999,
+    "journal": "Journal of the American Dietetic Association",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "The weighted 5th percentile, median, mean, and 95th percentile boron intakes, respectively, are 0.43, 1.02, 1.17 and 2.42 mg/day for men",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42581205",
+    "doi": "10.1007/s12011-026-05297-x",
+    "title": "Boron Intake and 24-hour Urinary Excretion in Long-term Omnivores, Vegetarians and Vegans: a Cross-sectional Study.",
+    "first_author": "Stübing F",
+    "year": 2026,
+    "journal": "Biological trace element research",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Vegans had the highest median boron intake",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34257728",
+    "doi": "10.2903/j.efsa.2021.6661",
+    "title": "Safety of calcium fructoborate as a novel food pursuant to Regulation (EU) 2015/2283.",
+    "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens",
+    "year": 2021,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "safe for the adult population, excluding pregnant and lactating women, at intake levels up to 220 mg/day",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25906949",
+    "doi": "10.1016/j.ctcp.2015.03.005",
+    "title": "Effects of boron supplementation on the severity and duration of pain in primary dysmenorrhea.",
+    "first_author": "Nikkhah S",
+    "year": 2015,
+    "journal": "Complementary therapies in clinical practice",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the severity and duration of pain were significantly lower in the case group than in the control group (P < 0.05)",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Boron citrate, glycinate and other ordinary pills",
+   "what_we_know": "The usual kind, often 3 to 10 mg a pill. We found no human trial showing one of these works or absorbs better than another. Check that the label gives the amount of boron itself. In the bodybuilder trial, a tablet sold as 5 mg held about 2.5 mg when the researchers tested it.",
+   "sources": [
+    {
+     "pmid": "7889885",
+     "doi": "10.1289/ehp.94102s773",
+     "title": "Plasma boron and the effects of boron supplementation in males.",
+     "first_author": "Green NR",
+     "year": 1994,
+     "journal": "Environmental health perspectives",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The boron supplement was marketed to contain 5 mg of boron.",
+     "funding_or_coi": "Florida State University Foundation Fund."
+    }
+   ]
+  },
+  {
+   "form": "Calcium fructoborate",
+   "what_we_know": "Boron joined to calcium and fructose (fruit sugar). It's only about 3% boron, so 220 mg gives about 6 mg. This is the form in most of the knee trials. European food safety experts found it breaks down in the gut into calcium, fructose and boron, so it may not be as special as the ads say. We found no knee trial comparing it with ordinary boron.",
+   "sources": [
+    {
+     "pmid": "34257728",
+     "doi": "10.2903/j.efsa.2021.6661",
+     "title": "Safety of calcium fructoborate as a novel food pursuant to Regulation (EU) 2015/2283.",
+     "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens",
+     "year": 2021,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "Under conditions mimicking the gastrointestinal (GI) environment, the NF is fully hydrolysed",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Borax and boric acid powder",
+   "what_we_know": "Not supplements. Never swallow them. They're sold for cleaning and killing bugs, and boric acid has killed people who swallowed it. Keep them away from children: an 18-month-old died after eating roach killer made with boric acid. In the US, call Poison Control at 1-800-222-1222.",
+   "sources": [
+    {
+     "pmid": "33485927",
+     "doi": "10.1016/j.yrtph.2021.104873",
+     "title": "Toxicity of boric acid, borax and other boron containing compounds: A review.",
+     "first_author": "Hadrup N",
+     "year": 2021,
+     "journal": "Regulatory toxicology and pharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Fatalities from boric acid also have occurred after oral ingestion",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17456100",
+     "doi": "10.1111/j.1556-4029.2007.00420.x",
+     "title": "Accidental boric acid poisoning following the ingestion of household pesticide.",
+     "first_author": "Hamilton RA",
+     "year": 2007,
+     "journal": "Journal of forensic sciences",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We present the case of an 18-month-old child who died following the accidental ingestion of a boric acid-containing, commercially available roach pesticide product.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "20 mg a day for adults in the US, and 10 mg a day in Europe. Both count food and pills together. They're limits, not targets. They're set mainly from animal studies: pregnant rats given high doses had smaller pups with rib changes, and high doses also harmed the testicles of male animals. The limits sit far below those doses. Boron factory workers in Turkey, exposed to about 14 mg a day on average, had no clear problems with sperm or hormones.",
+  "side_effects": "Few were reported in the trials, which used 2.5 to 10 mg a day for up to about 3 months, plus one of about 10 months at 3 mg. Too much can cause nausea, vomiting, diarrhea and skin rash. Nobody has good data on taking it for years.",
+  "interactions": "Barely studied. A single dose didn't change blood clotting in 15 men. Boron has raised estrogen in some studies and lowered it in others, so check with your doctor if you take hormone therapy or a hormone-blocking drug. Tested athletes: check the current banned list and choose a batch certified for sport.",
+  "talk_to_clinician_first": "Don't take it if you have kidney disease unless your doctor says so. Your kidneys clear boron, and people on dialysis had about 6 times the normal level in their blood. Skip it if you're pregnant, trying to be, or breastfeeding. Ask first if you've had breast, ovarian, uterine or prostate cancer, endometriosis or fibroids, because its effect on hormones isn't clear. If anyone swallows borax or boric acid, don't wait for symptoms. In the US, call Poison Control at 1-800-222-1222. Call 911 if they collapse, have a seizure or can't breathe.",
+  "sources": [
+   {
+    "pmid": "26770156",
+    "doi": null,
+    "title": "Nothing Boring About Boron.",
+    "first_author": "Pizzorno L",
+    "year": 2015,
+    "journal": "Integrative medicine (Encinitas, Calif.)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "only an upper intake level (UL) of 20 mg/d for individuals aged ≥ 18 y",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34257728",
+    "doi": "10.2903/j.efsa.2021.6661",
+    "title": "Safety of calcium fructoborate as a novel food pursuant to Regulation (EU) 2015/2283.",
+    "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens",
+    "year": 2021,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "guideline",
+    "read": "full_text",
+    "finding_quote": "This study was pivotal in the establishment of both the UL for boron and the group ADI",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8921321",
+    "doi": "10.1006/faat.1996.0121",
+    "title": "Developmental toxicity NOAEL and postnatal recovery in rats fed boric acid during gestation.",
+    "first_author": "Price CJ",
+    "year": 1996,
+    "journal": "Fundamental and applied toxicology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9431568",
+    "doi": "10.1016/s0890-6238(97)00095-6",
+    "title": "General, reproductive, developmental, and endocrine toxicity of boronated compounds.",
+    "first_author": "Fail PA",
+    "year": 1998,
+    "journal": "Reproductive toxicology (Elmsford, N.Y.)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The major toxicities are reproductive and developmental.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21424392",
+    "doi": "10.1007/s00204-011-0692-3",
+    "title": "Reproductive toxicity parameters and biological monitoring in occupationally and environmentally boron-exposed persons in Bandirma, Turkey.",
+    "first_author": "Duydu Y",
+    "year": 2011,
+    "journal": "Archives of toxicology",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "The mean calculated daily boron exposure (DBE) of the highly exposed group was 14.45 ± 6.57 (3.32-35.62) mg/day.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "3719987",
+    "doi": "10.1016/0009-8981(86)90074-4",
+    "title": "Increase in blood plasma levels of boron and strontium in hemodialyzed patients.",
+    "first_author": "Mauras Y",
+    "year": 1986,
+    "journal": "Clinica chimica acta",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Boron concentrations in blood plasma were respectively, in controls 2.6 +/- 0.9 mumol/l and in hemodialyzed patients 16.1 +/- 5.6 mumol/l before the dialysis session",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12428176",
+    "doi": "10.1038/sj.ejcn.1601455",
+    "title": "Boron supplementation and activated factor VII in healthy men.",
+    "first_author": "Wallace JM",
+    "year": 2002,
+    "journal": "European journal of clinical nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "acute boron supplementation (at 11.6 mg boron) does not alter the activity of factor VIIa following consumption of a high-fat meal",
+    "funding_or_coi": "Funded by Borax Europe Ltd."
+   },
+   {
+    "pmid": "9197924",
+    "doi": "10.1007/BF02785299",
+    "title": "The effect of boron supplementation on its urinary excretion and selected cardiovascular risk factors in healthy male subjects.",
+    "first_author": "Naghii MR",
+    "year": 1997,
+    "journal": "Biological trace element research",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Plasma estradiol concentrations increased significantly as a result of supplementation (51.9 +/- 21.4 to 73.9 +/- 22.2 pmol/L; p < 0.004) and there was a trend for plasma testosterone levels to be increased.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21129941",
+    "doi": "10.1016/j.jtemb.2010.10.001",
+    "title": "Comparative effects of daily and weekly boron supplementation on plasma steroid hormones and proinflammatory cytokines.",
+    "first_author": "Naghii MR",
+    "year": 2011,
+    "journal": "Journal of trace elements in medicine and biology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "After one week (in samples taken at 8.00 A.M, only), the mean plasma free testosterone increased and the mean plasma estradiol decreased significantly.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "3746985",
+    "doi": "10.3109/15563658608992592",
+    "title": "Acute ingestions of boric acid.",
+    "first_author": "Linden CH",
+    "year": 1986,
+    "journal": "Journal of toxicology. Clinical toxicology",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Vomiting, nausea, diarrhea, and abdominal cramps were rather common.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41683210",
+    "doi": "10.3390/nu18030386",
+    "title": "Dietary Lithium, Silicon, and Boron: An Updated Critical Review of Their Roles in Metabolic Regulation, Neurobiology, Bone Health, and the Gut Microbiome.",
+    "first_author": "Melenikioti",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33485927",
+    "doi": "10.1016/j.yrtph.2021.104873",
+    "title": "Toxicity of boric acid, borax and other boron containing compounds: A review.",
+    "first_author": "Hadrup N",
+    "year": 2021,
+    "journal": "Regulatory toxicology and pharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Fatalities from boric acid also have occurred after oral ingestion",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Borax is just cheap boron",
+   "reality": "No. Borax is a cleaning product, and swallowing it can poison you. People online drink it for joint pain or to \"detox\", and we found no trial showing that household borax helps with either. Seven babies had seizures after being given a borax and honey mix on their pacifiers. Boric acid, its close relative, has killed adults and children. Some studies did use a purified borate, but in small measured capsules under supervision. That's nothing like powder from a box.",
+   "sources": [
+    {
+     "pmid": "6625636",
+     "doi": "10.1136/adc.58.9.737",
+     "title": "Chronic boric acid poisoning in infants.",
+     "first_author": "O'Sullivan K",
+     "year": 1983,
+     "journal": "Archives of disease in childhood",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We report 7 infants suffering from seizures induced by chronic boric acid ingestion.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8492348",
+     "doi": "10.3109/15563659309000402",
+     "title": "A fatal case of acute boric acid poisoning.",
+     "first_author": "Ishii Y",
+     "year": 1993,
+     "journal": "Journal of toxicology. Clinical toxicology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Our case is the fourth fatal case in adults since the 1920s following a single, acute ingestion of boric acid.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17456100",
+     "doi": "10.1111/j.1556-4029.2007.00420.x",
+     "title": "Accidental boric acid poisoning following the ingestion of household pesticide.",
+     "first_author": "Hamilton RA",
+     "year": 2007,
+     "journal": "Journal of forensic sciences",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We present the case of an 18-month-old child who died following the accidental ingestion of a boric acid-containing, commercially available roach pesticide product.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33485927",
+     "doi": "10.1016/j.yrtph.2021.104873",
+     "title": "Toxicity of boric acid, borax and other boron containing compounds: A review.",
+     "first_author": "Hadrup N",
+     "year": 2021,
+     "journal": "Regulatory toxicology and pharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Fatalities from boric acid also have occurred after oral ingestion",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Boron raises free testosterone in a week",
+   "reality": "That's one study of 8 men. All of them took boron for the week, and they were compared only with their own earlier blood tests. Hormones move around from day to day, so you need a placebo group to know. In the bodybuilder trial that had one, boron made no clear difference over 7 weeks.",
+   "sources": [
+    {
+     "pmid": "21129941",
+     "doi": "10.1016/j.jtemb.2010.10.001",
+     "title": "Comparative effects of daily and weekly boron supplementation on plasma steroid hormones and proinflammatory cytokines.",
+     "first_author": "Naghii MR",
+     "year": 2011,
+     "journal": "Journal of trace elements in medicine and biology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "After one week (in samples taken at 8.00 A.M, only), the mean plasma free testosterone increased and the mean plasma estradiol decreased significantly.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8508192",
+     "doi": "10.1123/ijsn.3.2.140",
+     "title": "The effect of boron supplementation on lean body mass, plasma testosterone levels, and strength in male bodybuilders.",
+     "first_author": "Ferrando AA",
+     "year": 1993,
+     "journal": "International journal of sport nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Analysis of variance indicated no significant effect of boron supplementation on any of the dependent variables.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Boron lowers estrogen in men",
+   "reality": "It depends which study you read. Estrogen went down in the 8-man study and up in an 18-man trial, both at 10 mg a day. Studies in women conflict too. Nobody should take it to control estrogen.",
+   "sources": [
+    {
+     "pmid": "21129941",
+     "doi": "10.1016/j.jtemb.2010.10.001",
+     "title": "Comparative effects of daily and weekly boron supplementation on plasma steroid hormones and proinflammatory cytokines.",
+     "first_author": "Naghii MR",
+     "year": 2011,
+     "journal": "Journal of trace elements in medicine and biology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "After one week (in samples taken at 8.00 A.M, only), the mean plasma free testosterone increased and the mean plasma estradiol decreased significantly.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9197924",
+     "doi": "10.1007/BF02785299",
+     "title": "The effect of boron supplementation on its urinary excretion and selected cardiovascular risk factors in healthy male subjects.",
+     "first_author": "Naghii MR",
+     "year": 1997,
+     "journal": "Biological trace element research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Plasma estradiol concentrations increased significantly as a result of supplementation (51.9 +/- 21.4 to 73.9 +/- 22.2 pmol/L; p < 0.004) and there was a trend for plasma testosterone levels to be increased.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8329361",
+     "doi": "10.1079/bjn19930087",
+     "title": "The influence of a low-boron diet and boron supplementation on bone, major mineral and sex steroid metabolism in postmenopausal women.",
+     "first_author": "Beattie JH",
+     "year": 1993,
+     "journal": "The British journal of nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Changing B intake from 0.33 to 3.33 mg/d had no effect on minerals, steroids or crosslinks.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "The knee studies prove any boron pill works",
+   "reality": "Most of them tested calcium fructoborate, and the company that makes it ran three of the five trials we counted. Ordinary boron had two: one of 20 people with arthritis, and one where it was added to rheumatoid arthritis medicine.",
+   "sources": [
+    {
+     "pmid": "24940052",
+     "doi": "10.2147/CIA.S64590",
+     "title": "Short-term efficacy of calcium fructoborate on subjects with knee discomfort: a comparative, double-blind, placebo-controlled clinical study.",
+     "first_author": "Pietrzkowski Z",
+     "year": 2014,
+     "journal": "Clinical interventions in aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "supplementation with 110 mg CFB twice per day was associated with improving knee discomfort during the 2 weeks of intake",
+     "funding_or_coi": "The maker, VDF FutureCeuticals, supplied the product, designed the protocol and employs authors. A 2021 correction (10.2147/CIA.S293124) added a missing funding statement."
+    },
+    {
+     "pmid": "7889887",
+     "doi": "10.1289/ehp.94102s783",
+     "title": "Essentiality of boron for healthy bones and joints.",
+     "first_author": "Newnham RE",
+     "year": 1994,
+     "journal": "Environmental health perspectives",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "50% of subjects receiving the supplement improved compared to only 10% receiving the placebo",
+     "funding_or_coi": "The author developed and sold a boron tablet (Bor-Rex)."
+    }
+   ]
+  },
+  {
+   "claim": "Countries with little boron in the soil get more arthritis",
+   "reality": "This comes from a 1994 article by a man who sold boron tablets. He compared rough arthritis rates between regions. Those places differ in many other ways, so it can't show that boron is the reason.",
+   "sources": [
+    {
+     "pmid": "7889887",
+     "doi": "10.1289/ehp.94102s783",
+     "title": "Essentiality of boron for healthy bones and joints.",
+     "first_author": "Newnham RE",
+     "year": 1994,
+     "journal": "Environmental health perspectives",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "epidemiologic evidence that in areas of the world where boron intakes usually are 1.0 mg or less/day the estimated incidence of arthritis ranges from 20 to 70%",
+     "funding_or_coi": "The author developed and sold a boron tablet (Bor-Rex)."
+    }
+   ]
+  },
+  {
+   "claim": "Most people are low in boron",
+   "reality": "There's no official daily target to fall short of. European experts say it hasn't been shown that people need boron at all. In a 2026 German study, typical intakes were about 1.5 mg a day for meat eaters and 1.9 mg for vegans, just from food.",
+   "sources": [
+    {
+     "pmid": "34257728",
+     "doi": "10.2903/j.efsa.2021.6661",
+     "title": "Safety of calcium fructoborate as a novel food pursuant to Regulation (EU) 2015/2283.",
+     "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens",
+     "year": 2021,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "The Panel notes that essentiality of boron has not been established.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42581205",
+     "doi": "10.1007/s12011-026-05297-x",
+     "title": "Boron Intake and 24-hour Urinary Excretion in Long-term Omnivores, Vegetarians and Vegans: a Cross-sectional Study.",
+     "first_author": "Stübing F",
+     "year": 2026,
+     "journal": "Biological trace element research",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Vegans had the highest median boron intake",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26770156",
+     "doi": null,
+     "title": "Nothing Boring About Boron.",
+     "first_author": "Pizzorno L",
+     "year": 2015,
+     "journal": "Integrative medicine (Encinitas, Calif.)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "No estimated average requirements (EARs) or dietary reference intakes (DRIs) have been set for boron",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Boron dissolves kidney stones",
+   "reality": "It didn't in the best test we found. In a 2025 trial of 60 people with kidney stones, 10 mg a day for 8 weeks didn't shrink the stones or reduce their number compared with a dummy pill.",
+   "sources": [
+    {
+     "pmid": "40792045",
+     "doi": "10.1002/fsn3.70777",
+     "title": "The Effect of Boron Supplementation on Kidney Stones in Patients With Nephrolithiasis: A Double-Blind Randomized Controlled Trial.",
+     "first_author": "Vousoughi N",
+     "year": 2025,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "this study found no beneficial evidence for boron supplementation in patients with nephrolithiasis",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Boron Poisoning",
+   "why": "Safety row (Harm) for swallowing borax or boric acid powder, which people do because of online posts. Deaths in adults and children and seizures in babies are published. The vocabulary has no poisoning claim, so for now the warning sits in the one-liner, forms, myths and safety."
+  },
+  {
+   "name": "Estrogen Levels",
+   "why": "Buyers look for this, and the results conflict: up in 18 men, down in 8 men, mixed in women. For now it's a myth and a safety note."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: its daily limit was used up. DOIs were checked in OpenAlex: 39 of 41 matched and none were flagged as retracted. Nielsen 1999 (Consensus lists it) has no OpenAlex or PubMed record. The DOIs for Hunter 2019, Rainey 1999, Penland 1998, Hamilton 2007 and Wallace 2002 were checked only in PubMed.",
+  "We couldn't open the US report that set 20 mg a day (the site was blocked). The number comes from Pizzorno 2015, and the reason from EFSA 2021 and the rat studies.",
+  "Read as abstracts only: Ferrando 1993 (its 1994 twin was read in full), both Naghii papers, Nikkhah 2015, Pietrzkowski 2018, Reyes-Izquierdo 2012 and Nielsen 1999. Nikkhah's effect size is worth getting.",
+  "Nielsen 1999's symptom counts (21 worse, 10 better, 15 unchanged) add up to 46 in a trial of 43 women. We copied them as printed.",
+  "Period Pain: one positive trial of 113 people, kept as D like shilajit and bone density. An expert might argue for C.",
+  "Joint Pain: Travers 1990 is known only through Newnham 1994, whose author sold boron tablets. Hussain 2017 contradicts itself on joint counts in its discussion.",
+  "Meacham 1994 was single-blind and doesn't clearly describe how women were assigned.",
+  "Scorei 2011 reported CRP changes in unclear units and gave no proper test against placebo; we call it split because the lowest dose did best.",
+  "The online borax trend is known only from news search results from 2023, which can't be cited here with a DOI or PMID.",
+  "We didn't confirm whether boron is on any sport's banned list."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "boron AND meta-analysis (supplement terms)",
+   "results": "2 hits, neither pooling boron pill trials for these claims"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "boron OR fructoborate, randomized or placebo, humans",
+   "results": "80 hits, titles read; the newest are cancer radiotherapy"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "boron AND testosterone AND (men OR athletes OR male) AND supplement",
+   "results": "8 hits; two placebo trials in men, one uncontrolled study, goats and rats"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "boron AND (dysmenorrhea OR menstrual pain)",
+   "results": "4 hits; one trial of boron pills"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "boron supplementation AND (bone mineral density OR bone loss) AND trial",
+   "results": "1 hit, a rat study"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "boron AND (hot flashes OR menopausal symptoms OR perimenopausal)",
+   "results": "16 hits; Penland 1998 review found little support"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(boron OR borate OR boric acid) AND (sperm OR semen) AND (men OR workers)",
+   "results": "23 hits; worker studies in Turkey found no clear harm"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "boric acid or borax poisoning, ingestion, deaths",
+   "results": "Case reports, a 364-case poison center series, 7 infants with seizures, a 2021 review"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "borax AND social media",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "boron citrate or glycinate absorption in people",
+   "results": "2 hits, neither relevant"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "boron supplement trials (3 searches)",
+   "results": "Found Nielsen 1999, Reyes-Izquierdo 2012 and Pietrzkowski 2018, which PubMed doesn't list"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "borax trend; US upper limit for boron",
+   "results": "2023 news on people drinking borax with poison experts warning against it; National Academies snippet saying the limit rests on animal data"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "41 DOIs",
+   "results": "39 matched, 0 retracted"
+  }
+ ]
+}

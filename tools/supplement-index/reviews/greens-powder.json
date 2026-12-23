@@ -277,5 +277,142 @@
     "clarity": 8,
     "organization": 7,
     "ready": "after fixes"
-  }
+  },
+  "resolutions": [
+    {
+      "id": "F1",
+      "action": "fixed",
+      "what": "Checked Table A1: same units as the limits the paper cites, and the numbers do clash. We couldn't open the EU rules to confirm which limit applies to supplements, so every statement about EU or legal limits is gone and the row rests on Kim 2013 and Rubio 2021. The clash is noted in unsure, not shown as fact to visitors.",
+      "evidence_pmids": [
+        "41226507",
+        "24779882",
+        "33420686"
+      ]
+    },
+    {
+      "id": "F2",
+      "action": "fixed",
+      "what": "Both papers checked: 5 kinds shifted on the powder and 11 on placebo in La Monica, 6 and none in Gonzalez. The real-life line now gives both.",
+      "evidence_pmids": [
+        "39352252",
+        "41988471"
+      ]
+    },
+    {
+      "id": "F3",
+      "action": "fixed",
+      "what": "GreensFirst 2006 added to counter_evidence and studies_basis as uncounted, no comparison group described, with the fall in HDL and rise in homocysteine. Count stays 3.",
+      "evidence_pmids": [
+        "19674672"
+      ]
+    },
+    {
+      "id": "F4",
+      "action": "partly",
+      "what": "'Sponsored by' is used throughout. The Greens blends form now says one of the other three lists its maker as a collaborator and two summaries don't say who paid. The co-founder bio couldn't be opened, so it is only in unsure.",
+      "evidence_pmids": [
+        "19703665",
+        "41717034",
+        "15217524"
+      ]
+    },
+    {
+      "id": "F5",
+      "action": "partly",
+      "what": "Food Poisoning row added (Caution, 0 trials) with the moringa shake outbreak first, then chia powder and the Irish lab test, and who should be careful. Germs are out of Heavy Metals. The 2026 moringa capsule abstract was dropped, because the lead ruled out newer outbreaks.",
+      "evidence_pmids": [
+        "29522200",
+        "28318456",
+        "29169006",
+        "21549216"
+      ]
+    },
+    {
+      "id": "F6",
+      "action": "fixed",
+      "what": "The main text and grade reason now say none of the five cases involved a greens powder. 'Wrecked' is gone, the group is renamed, and kidney stones are backed by Chai 2005.",
+      "evidence_pmids": [
+        "29203127",
+        "35140991",
+        "39310402",
+        "28975090",
+        "23830537",
+        "15826055"
+      ]
+    },
+    {
+      "id": "F7",
+      "action": "fixed",
+      "what": "The label target is dropped, because no source for the current number could be opened. Added that fiber is only one part of what vegetables give you.",
+      "evidence_pmids": [
+        "23609775",
+        "41988471"
+      ]
+    },
+    {
+      "id": "F8",
+      "action": "fixed",
+      "what": "Now says one estimate drifted up, another drifted down and two didn't clearly change, with 15 usable samples proving nothing either way.",
+      "evidence_pmids": [
+        "41717034"
+      ]
+    },
+    {
+      "id": "F9",
+      "action": "fixed",
+      "what": "The form now says the numbers come from adding label amounts to food diaries, that 1.4 more of 16 targets were met on paper against none on placebo, and that no health benefit was measured. No new row, and the Nutrient Gaps proposal is withdrawn.",
+      "evidence_pmids": [
+        "41988471"
+      ]
+    },
+    {
+      "id": "F10",
+      "action": "fixed",
+      "what": "Now reads as capsules (7.6 days) against placebo (9.5 days).",
+      "evidence_pmids": [
+        "20727236"
+      ]
+    },
+    {
+      "id": "F11",
+      "action": "fixed",
+      "what": "Both quotes replaced with the blood pressure and gut variety sentences, checked in the papers.",
+      "evidence_pmids": [
+        "42518997",
+        "39352252"
+      ]
+    },
+    {
+      "id": "F12",
+      "action": "fixed",
+      "what": "The last sentence is reworded and the keep-it-steady advice is now in the main text.",
+      "evidence_pmids": [
+        "26962786"
+      ]
+    },
+    {
+      "id": "F13",
+      "action": "fixed",
+      "what": "Registry record opened: 60 people planned, randomized, status unknown, no results. Added to unsure.",
+      "evidence_pmids": []
+    },
+    {
+      "id": "Heavy Metals",
+      "action": "fixed",
+      "what": "Caution stays, as the reviewer accepted. The statements about legal limits are gone.",
+      "evidence_pmids": [
+        "24779882",
+        "33420686"
+      ]
+    },
+    {
+      "id": "Kidney Function",
+      "action": "fixed",
+      "what": "Caution stays, because the rubric puts case reports of real harm at Caution. The row says plainly that no case involved a greens powder.",
+      "evidence_pmids": [
+        "29203127",
+        "35140991"
+      ]
+    }
+  ]
 }
