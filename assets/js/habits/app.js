@@ -188,10 +188,11 @@
     if (h.cadence === "weekly") return r.target + (r.target === 1 ? " session" : " sessions") + " a week";
     return L.daysLabel(r.days);
   }
-  function metaText(h, date) {
+  // bare: the target isn't repeated (members: an amount row's own "6,000 / 8,000 steps" line under it says it once)
+  function metaText(h, date, bare) {
     var r = revNow(h, date), parts = [];
-    if (h.kind === "amount") parts.push(fmtN(r.target) + " " + h.unit); else parts.push(scheduleText(h, date));
-    if (h.template === "calorie_target" && S.goals && S.goals.calories) parts.unshift(fmtN(S.goals.calories) + " cal");
+    if (h.kind === "amount" && !bare) parts.push(fmtN(r.target) + " " + h.unit); else parts.push(scheduleText(h, date));
+    if (!bare && h.template === "calorie_target" && S.goals && S.goals.calories) parts.unshift(fmtN(S.goals.calories) + " cal");
     if (pushOn() && h.reminder_enabled && h.reminder_time) parts.push(L.timeLabel(h.reminder_time) + (h.reminder_paused ? " (paused)" : ""));
     return parts.join(" · ");
   }
@@ -296,7 +297,7 @@
   function row(h, s, date) {
     var k = h.id + "|" + date, err = S.errors[k], future = date > S.today, r = revNow(h, date), e = L.entryOf(S.ix, h.id, date);
     var cls = s.status === "done" ? "done" : s.status === "skipped" ? "skipped" : "";
-    var meta = metaText(h, date);
+    var meta = metaText(h, date, S.member && h.kind === "amount" && s.status !== "skipped");
     if (s.status === "done" && h.kind === "binary") meta = date === S.today ? "Done today" : "Done";
     if (s.status === "skipped") meta = "Skipped" + (date === S.today ? " today" : "") + " · not counted";
     if (s.status === "missed") meta = "Not done · " + meta;
