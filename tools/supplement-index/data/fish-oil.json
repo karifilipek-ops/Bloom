@@ -457,21 +457,26 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 51,
-   "studies_basis": "Counted by hand from the study table in Li 2014: 51 trials of fish, krill, seal or algae oil supplements measured CRP, a common blood marker of inflammation. Fish meals and foods with added fish oil are left out. A 2026 review covers 96 trials but its summary does not say how many measured CRP.",
+   "studies": 50,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from the study table in Li 2014: 50 trials of fish, krill, seal or algae oil supplements measured CRP, a common blood marker of inflammation. Two reports of one Alzheimer's trial count once. Fish meals and foods with added fish oil are left out. The table does not give each trial's result, so we confirmed which trials count, not how each one turned out. The review stops in 2013, so the real number is higher. A 2026 review covers 96 trials but its summary does not say how many measured CRP.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Reviews land on both sides of what we'd call a drop that matters. Some found a modest one, a large 2024 review found a very small one, and people who were overweight saw no clear change.",
+   "grade_reason": "Reviews land just on either side of what we'd call a drop that matters (0.3 mg/L). One found 0.32. Another, of nine large trials, found 0.27, and only 0.13 without the trial that used mineral oil as its placebo. People who were overweight saw no clear change.",
    "safety_label": null,
-   "effect_number": "CRP: 0.27 mg/L lower (95% CI 0.01 to 0.52) in a 2024 review of large trials, against 0.65 lower with statins. A 2022 review of 32 reviews: effect size -0.40 (95% CI -0.56 to -0.24), units not given. Healthy people: about 16% lower (95% CI 8% to 24%), 12 trials counted by hand.",
-   "real_life": "In one big review, omega-3s lowered CRP by less than half as much as statins do. If your CRP is already low, you wouldn't notice anything.",
+   "effect_number": "CRP: 0.27 mg/L lower (95% CI 0.01 to 0.52) in a 2024 review of 9 large trials, against 0.65 lower with statins. Without the trial that used a mineral oil placebo: 0.13 lower (95% CI 0.06 to 0.19). A 2023 review of people with metabolic syndrome or heart disease: 0.32 lower (95% CI 0.14 to 0.50). A 2022 review of 32 reviews: effect size -0.40 (95% CI -0.56 to -0.24), units not given. Healthy people: about 16% lower (95% CI 8% to 24%), 12 trials counted by hand.",
+   "real_life": "In a review of nine large trials, omega-3s lowered CRP by less than half as much as statins do. Without one trial whose placebo seemed to raise CRP, it was about a fifth as much. If your CRP is already low, you wouldn't notice anything.",
    "groups": [
     {
      "group": "Healthy adults",
      "finding": "CRP about 16% lower than placebo."
+    },
+    {
+     "group": "Heart disease or high heart risk",
+     "finding": "CRP 0.13 to 0.32 mg/L lower across two reviews. In the nine large trials, four used prescription-type omega-3 at 2 to 4 g/day, so the result may not match a regular capsule."
     },
     {
      "group": "Overweight and obesity",
@@ -514,7 +519,7 @@
      "year": 2024,
      "journal": "Cardiovascular research",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "omega-3 fatty acids [omega3FAs, -0.27 (-0.52 to -0.01)]",
      "funding_or_coi": null
     },
@@ -528,6 +533,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "n-3 PUFA supplementation significantly reduced serum C-reactive protein (CRP) (ES = -0.40; 95 % CI: -0.56, -0.24, p < 0.001",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37222574",
+     "doi": "10.1080/10408398.2023.2212817",
+     "title": "Does omega-3 PUFAs supplementation improve metabolic syndrome and related cardiovascular diseases? A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "C-reactive protein (CRP) (WMD: -0.32 mg/l; 95% CI: -0.50, -0.14; p < 0.001)",
      "funding_or_coi": null
     }
    ],
@@ -970,26 +987,27 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 15,
-   "studies_basis": "Counted by hand from the study table in Du 2015: 15 separate trials measured body weight in adults with overweight or obesity (its 21 comparisons come from trials with several groups).",
+   "studies": 13,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from the study table in Du 2015: 13 separate trials of fish oil supplements measured body weight in adults with overweight or obesity. We left out 3 trials that changed people's food instead, and counted two 2013 trials by the same team separately. The table does not give each trial's result, so the answer rests on the review's pooled number, which still includes the food trials. At least one more trial was missed by the review, so the real number is higher.",
    "participants": null,
    "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Fifteen trials show no change on the scale, and a second review agrees.",
+   "grade_reason": "One review put its trials together and found no clear change on the scale, and a second review agrees.",
    "safety_label": null,
    "effect_number": "SMD -0.07 (95% CI -0.21 to 0.07)",
    "real_life": "No change on the scale. A second review put it at 0.00 kg (95% CI -0.42 to 0.43, 9 trials).",
    "groups": [
     {
      "group": "With diet or lifestyle changes",
-     "finding": "Still no weight difference, though waist size came down slightly in one review."
+     "finding": "No clear weight difference overall. Trials under 12 weeks showed a slight edge (SMD -0.32), but longer ones did not (SMD 0.03). Waist size came down slightly in one review."
     }
    ],
    "dose": "Varies",
    "duration": "Varies",
-   "plain_english": "Fish oil will not move your weight. Trials land almost exactly on zero, even when people also change their diet.",
+   "plain_english": "Fish oil is not a weight loss supplement. Put together, the trials show no real change on the scale. A few short trials of people on a diet saw a slight edge, but it was gone in trials of 12 weeks or longer.",
    "sources": [
     {
      "pmid": "26571503",
@@ -999,7 +1017,7 @@
      "year": 2015,
      "journal": "PloS one",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Current evidence cannot support an exact anti-obesity role of n-3 polyunsaturated fatty acids (PUFAs) in overweight/obese subjects.",
      "funding_or_coi": null
     },
@@ -1016,8 +1034,21 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: omega-3 body weight and obesity meta-analyses since 2009. Two reviews did report a slightly smaller waist.",
-   "counter_sources": []
+   "counter_evidence": "In people also dieting or exercising, trials under 12 weeks favored fish oil (SMD -0.32, 95% CI -0.54 to -0.11). Trials of 12 weeks or longer did not (SMD 0.03, 95% CI -0.22 to 0.27). Two reviews also reported a slightly smaller waist.",
+   "counter_sources": [
+    {
+     "pmid": "26571503",
+     "doi": "10.1371/journal.pone.0142652",
+     "title": "Does Fish Oil Have an Anti-Obesity Effect in Overweight/Obese Adults? A Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Du",
+     "year": 2015,
+     "journal": "PloS one",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "studies with treatment less than 12 weeks favored significant weight loss effects of fish oil (P = 0.004)",
+     "funding_or_coi": null
+    }
+   ]
   },
   {
    "id": "cognition",
@@ -1026,8 +1057,9 @@
    "applies_to": null,
    "effect": "trivial",
    "direction": "improves",
-   "studies": 44,
-   "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 54 of its 58 trials measured overall thinking, attention, speed or similar. We left out 10 of those that tested mixed formulas, fortified food or plant oil, which leaves 44.",
+   "studies": 40,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 54 of its 58 papers measured overall thinking, attention, speed or similar. We left out 12 that tested mixed formulas, fortified food or plant oil, and 2 that were second reports of a trial already counted, which leaves 40. Some of these trials were in people with memory problems or dementia. The table does not give each trial's result, so we confirmed which trials count, not how each one turned out. Newer trials exist, so the real number is higher.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1147,8 +1179,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 29,
-   "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 35 of its 58 trials included a memory test. We left out 6 that tested mixed formulas, which leaves 29.",
+   "studies": 27,
+   "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 35 of its 58 papers included a memory test. We left out 7 that tested mixed formulas and 1 second report of a trial already counted, which leaves 27. The table does not give each trial's result, so we confirmed which trials count, not how each one turned out.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -2823,8 +2855,9 @@
   "Body Fat rests on 8 trials in people dieting with overweight or obesity. We found no pooled fat-mass result for lean adults.",
   "Counts for Triglycerides, LDL and HDL (86, 80, 87) are given as studies in the paper, out of 90 trials. We could not check them trial by trial.",
   "In the 2023 lipid review, the text and the table give different LDL and HDL peaks. We used the table.",
-  "The Inflammation count (51) was done by hand from a 2014 review, so it misses newer trials. A 2026 review has 96 trials but its abstract gives no CRP-only count.",
-  "The Cognition (44) and Memory (29) counts were done by hand from one review's study table, leaving out mixed formulas, fortified food and plant oils. That review's headline effect sizes look too large to trust and do not match its own subgroups.",
+  "The Inflammation count (50+) was done by hand from a 2014 review, so it misses newer trials. A 2026 review has 96 trials but its abstract gives no CRP-only count. We could not open the full 2022 review of reviews, so we don't know who it covered or whether the products were prescription.",
+  "The Cognition (40+) and Memory (27) counts were done by hand from one review's study table, leaving out mixed formulas, fortified food, plant oils and repeat reports. That review's headline effect sizes look too large to trust and do not match its own subgroups.",
+  "One of the 50 Inflammation trials (Derosa 2009) carries a published expression of concern. It has not been retracted, so it is still counted.",
   "The 2024 krill oil trial, the 2018 anxiety review, the 2015 New Zealand label study and the 2022 network review (not cited) carry published corrections. We could not open the correction texts.",
   "Doses or lengths marked \"varies\" were not in the abstract we could read.",
   "Funding is null where we did not see it stated. That means unknown, not independent.",
@@ -2957,6 +2990,21 @@
    "tool": "Scite verify_papers",
    "query": "all 93 cited DOIs, in 5 calls",
    "results": "93 verified, 0 retraction or concern notices"
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 AND C-reactive protein meta-analyses, since 2018",
+   "results": 49
+  },
+  {
+   "tool": "PubMed",
+   "query": "omega-3 body weight meta-analyses, since 2018; omega-3 cognition meta-analyses, since 2024",
+   "results": "newer reviews read as abstracts, no letter changed"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "retracted works among the references of Li 2014, Du 2015 and Shahinfar 2025",
+   "results": "0 retracted"
   }
  ]
 }
