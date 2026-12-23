@@ -1767,6 +1767,43 @@ const PM_SPY = () => {
     await ctx.close();
   }
 
+  console.log("24. H9: checking off one habit after another, the next row's check is tappable at once, under no Undo bar and with no scroll");
+  // After a check-off the next row moves up into the slot just tapped. A raw tap at that check's centre (no scrolling
+  // first, unlike tap()) must land on it and count. At 390 x 844 the first row is above the fold at the top of the page;
+  // at 360 x 780 it starts under the tab bar, so it is first scrolled to just above the tab bar, the lowest place a finger can reach it.
+  for (const [w, h] of [[390, 844], [360, 780]]) {
+    const m = await open(b, { width: w, height: h, sample: false }); const p = m.page;
+    const first = p.locator(".hb-row:not(.done) .hb-check[aria-pressed=false]").first();
+    if (w === 360) await first.evaluate((e) => { const t = document.querySelector(".mb-tabs").getBoundingClientRect().top; window.scrollBy(0, e.getBoundingClientRect().bottom - (t - 8)); });
+    const pre = await first.evaluate((e) => { const r = e.getBoundingClientRect(); return { y: scrollY, h: e.dataset.h, bottom: r.bottom, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top, n: +document.querySelector(".hb-count b").textContent }; });
+    ok(pre.bottom <= pre.tabs && (w !== 390 || pre.y === 0), w + ": the first check is in reach above the tab bar" + (w === 390 ? " at the top of the page" : "") + " " + JSON.stringify(pre));
+    const b1 = await first.boundingBox(); await p.mouse.click(b1.x + b1.width / 2, b1.y + b1.height / 2);
+    await p.waitForSelector(".mb-hbundo", { timeout: 3000 });
+    const nx = await p.evaluate(() => {
+      const c = document.querySelector(".hb-row:not(.done) .hb-check[aria-pressed=false]"), r = c.getBoundingClientRect(), u = document.querySelector(".mb-hbundo").getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { y: scrollY, h: c.dataset.h, check: [r.left, r.top, r.right, r.bottom].map(Math.round), bar: [u.left, u.top, u.right, u.bottom].map(Math.round),
+        clear: r.right <= u.left || r.left >= u.right || r.bottom <= u.top || r.top >= u.bottom, hitCheck: !!hit && c.contains(hit), hit: hit ? hit.className || hit.tagName : null };
+    });
+    ok(nx.h !== pre.h && nx.y === pre.y, w + ": the bar is up and nothing scrolled (scrollY " + pre.y + " -> " + nx.y + "); the next check is " + nx.h);
+    ok(nx.hitCheck, w + ": the point at the next check's centre is the check, not the Undo bar (" + nx.hit + "; check " + JSON.stringify(nx.check) + ", bar " + JSON.stringify(nx.bar) + ")");
+    ok(nx.clear, w + ": no part of the next check is under the Undo bar (check " + JSON.stringify(nx.check) + ", bar " + JSON.stringify(nx.bar) + ")");
+    const c2 = p.locator('.hb-check[data-h="' + nx.h + '"]'), b2 = await c2.boundingBox();
+    await p.mouse.click(b2.x + b2.width / 2, b2.y + b2.height / 2); await sleep(150);
+    const post = await p.evaluate((hid) => ({ pressed: document.querySelector('.hb-check[data-h="' + hid + '"]').getAttribute("aria-pressed"), n: +document.querySelector(".hb-count b").textContent }), nx.h);
+    ok(post.pressed === "true" && post.n === pre.n + 2, w + ": that raw tap counts: the row is done and the counter goes " + pre.n + " -> " + post.n);
+    if (w === 390) {
+      // the room kept under the list for the bar goes with it
+      await settle(m, 300);
+      const up = await p.evaluate(() => ({ bar: !!document.querySelector(".mb-hbundo"), pad: getComputedStyle(document.querySelector(".hb")).paddingBottom, doc: document.documentElement.scrollHeight }));
+      await p.waitForFunction(() => !document.querySelector(".mb-hbundo"), null, { timeout: 8000 }).catch(() => {}); await sleep(100);
+      const gone = await p.evaluate(() => ({ bar: !!document.querySelector(".mb-hbundo"), pad: getComputedStyle(document.querySelector(".hb")).paddingBottom, doc: document.documentElement.scrollHeight }));
+      ok(up.bar && parseFloat(up.pad) > 16 && !gone.bar && gone.pad === "16px" && gone.doc < up.doc, w + ": once the bar has gone, so has its extra space under the list (padding " + up.pad + " -> " + gone.pad + ", page " + up.doc + " -> " + gone.doc + " px)");
+    }
+    noErrors(m, w + ": next check after a check-off");
+    await m.ctx.close();
+  }
+
   await b.close();
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
