@@ -792,6 +792,7 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 #gauge .gauge-track em { overflow: hidden; }
 #gauge .gauge-track span[hidden] { display: none; }
 @container (max-width: 27px) { #gauge .gauge-track em { display: none; } }
+@media (max-width: 360px) { #g-pin span { font-size: 17px; } }
 #g-tick { left: 95%; transform: translateX(calc(-100% + 7px)); }   /* realistic is always 95% of the max: the words sit left of the mark */
 #g-tick::before { left: auto; right: 8px; }
 #r-timeline .tl-y { white-space: nowrap; }

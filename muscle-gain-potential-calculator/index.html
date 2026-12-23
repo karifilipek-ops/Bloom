@@ -282,7 +282,7 @@
         ["g-real", "g-max"].forEach(function (id) { var e = document.getElementById(id); e.hidden = parseFloat(e.style.flexGrow) < 0.05; });   // an empty part would only draw a doubled line
         // The tag stays over the bar: near an end it slides inward while its arrow keeps pointing at your spot.
         var spot = at(nowLbm), pin = document.getElementById("g-pin");
-        pin.style.left = spot + "%"; pin.style.setProperty("--in", (spot < 20 ? (20 - spot) / 20 : spot > 80 ? (80 - spot) / 20 : 0) * 36 + "%");
+        pin.style.left = spot + "%"; pin.style.setProperty("--in", (spot < 30 ? (30 - spot) / 30 : spot > 70 ? (70 - spot) / 30 : 0) * 42 + "%");
         document.getElementById("g-tick").textContent = "Realistic limit: " + f1(W(realLbm)) + wu + " lean";
         document.getElementById("g-pin-t").textContent = f1(W(nowLbm)) + wu + " lean";
 
