@@ -676,6 +676,23 @@ const CASES = {
     const t = await open(), p = t.page; await p.goto(URL_);
     const top = await p.evaluate(async () => { const T = RankTests, E = BodymathRank, refs = E.load(await (await fetch("data/push_ups.json")).json()); return Object.values(refs).map((ref) => { const v = 10507, m = RankChart.plan({ ref, ax: T.axis(T.BY_ID.push_ups, ref, "reps", [v]), unitToStored: (x) => E.convert(x, "reps", ref.unit), you: v, what: null }, 324); return Math.min(...m.curve.match(/ [\d.]+/g).map(Number)); }); });
     ok(top.every((y) => Math.abs(y - 37.7) < 0.1), "10,507 push-ups keep the hill's full height: " + top);
+    // From lifters to everyone a wide hill becomes a narrow one. It has to stay one hill on the way: it once grew a shoulder (Dec 2026).
+    const morph = await p.evaluate(async () => {
+      const T = RankTests, E = BodymathRank, bad = []; let n = 0;
+      const wide = (line, h) => { const y = 109.7 - h * 72, x = []; for (let i = 1; i < line.length; i++) { const p = line[i - 1], q = line[i]; if ((p[1] > y) !== (q[1] > y)) x.push(p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1])); } return x[x.length - 1] - x[0]; };
+      for (const test of T.TESTS) {
+        const refs = Object.values(E.load(await (await fetch("data/" + test.id + ".json")).json())).filter((r) => r.d.default), unit = T.unitOf(test, "imperial");
+        for (const a of refs) for (const b of refs) { if (a === b || a.d.group.sex !== b.d.group.sex) continue;
+          const you = E.convert(b.rankToScore(80), b.unit, unit), plan = (ref, from, part) => RankChart.plan({ ref, ax: T.axis(test, ref, unit, [you]), unitToStored: (v) => E.convert(v, unit, ref.unit), you, what: null, from, part }, 362);
+          const A = plan(a), B = plan(b);
+          for (const part of [0.001, 0.25, 0.5, 0.75, 0.999]) { const m = plan(b, A, part), l = m.line; n++; let turns = 0, way = 0;
+            for (let i = 1; i < l.length; i++) { if (l[i][0] < l[i - 1][0] - 1e-6) turns = 99; const d = Math.sign(+(l[i][1] - l[i - 1][1]).toFixed(6)); if (d && way && d !== way) turns++; if (d) way = d; }
+            const off = Math.max(...[0.1, 0.25, 0.5, 0.75].map((h) => Math.abs(wide(l, h) - wide(A.line, h) * (1 - part) - wide(B.line, h) * part)));
+            if (turns !== 1 || !(off < 1.5) || Math.abs(l[0][0] - m.L) > 0.1 || Math.abs(l[l.length - 1][0] - m.R) > 0.1 || !isFinite(m.you.y)) bad.push(test.id + " " + a.d.group.sex + " " + part + ": " + turns + " turns, " + off.toFixed(1) + "px off"); } }
+      }
+      return { n, bad };
+    });
+    ok(morph.n >= 100 && !morph.bad.length, "one hill all the way between two groups (" + morph.n + "): " + morph.bad.slice(0, 4).join("; "));
     await t.start("pull_ups"); await p.fill("#value", "0"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); await p.click("#rk-method"); ok(/same result as you\. Nobody got a lower one/.test(await t.text("#rk-sheet")), "and the method says what the number means"); await p.keyboard.press("Escape");
     await t.back(); await p.waitForTimeout(550);
     await t.start("vo2_max"); await p.fill("#value", "62"); await p.click("#rk-submit"); await t.results();
