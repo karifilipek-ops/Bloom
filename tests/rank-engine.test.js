@@ -15,8 +15,8 @@ function refuses(fn, code, msg) { let c = null; try { fn(); } catch (e) { c = e 
 function near(a, b, abs, rel, msg) { ok(Math.abs(a - b) <= abs && (rel >= 1e300 || Math.abs(a - b) <= rel * Math.abs(b)), msg + "  got " + a + " want " + b); }
 
 // ---------- data files ----------
-const METRICS = ["bench_press", "squat", "deadlift", "overhead_press", "push_ups", "pull_ups", "plank", "grip_strength", "vo2_max",
-  "resting_heart_rate", "one_mile", "run_5k", "run_10k", "marathon", "height", "ffmi", "arm_circumference", "waist_circumference"];
+const METRICS = ["bench_press", "squat", "deadlift", "push_ups", "pull_ups", "vo2_max",
+  "resting_heart_rate", "one_mile", "run_5k", "height", "ffmi", "arm_circumference", "waist_circumference"];
 eq(fs.readdirSync(dataDir).sort(), METRICS.map((m) => m + ".json").sort(), "one data file per metric");
 const refs = {};
 for (const m of METRICS) {
@@ -63,14 +63,14 @@ for (const r of all) for (const p of [0.1, 5, 50, 95, 99.9]) { const x = r.rankT
 const world = (id, sex, v, u) => { const r = refs[id + "." + sex + ".18plus"]; return r.scoreToRank(E.convert(v, u, r.unit)).percentile; };
 for (const [id, sex, v, u, lo, hi] of [
   ["squat", "male", 315, "lb", 98.5, 99.9], ["squat", "male", 135, "lb", 35, 65], ["squat", "female", 185, "lb", 98, 99.95], ["deadlift", "male", 315, "lb", 95, 99.5], ["deadlift", "female", 225, "lb", 98.5, 99.95],
-  ["bench_press", "male", 225, "lb", 98, 99.8], ["bench_press", "male", 135, "lb", 70, 90], ["bench_press", "male", 45, "lb", 3, 20], ["bench_press", "female", 95, "lb", 97, 99.8], ["overhead_press", "male", 135, "lb", 97.5, 99.8],
-  ["push_ups", "male", 20, "reps", 65, 85], ["push_ups", "female", 10, "reps", 88, 98], ["pull_ups", "male", 10, "reps", 90, 98], ["pull_ups", "female", 1, "reps", 96, 99.5], ["plank", "male", 60, "s", 40, 70],
-  ["grip_strength_one", "male", 50, "kg", 72, 90], ["vo2_max", "male", 50, "ml/kg/min", 90, 98], ["one_mile", "male", 360, "s", 97, 99.8], ["run_5k", "male", 1500, "s", 90, 98], ["run_5k", "female", 1800, "s", 95, 99.5],
-  ["marathon", "male", 14400, "s", 99.5, 99.99], ["marathon", "female", 27900, "s", 90, 99], ["height", "male", 72, "in", 93, 98], ["height", "female", 64, "in", 74, 86], ["ffmi", "male", 22, "kg/m2", 85, 96],
+  ["bench_press", "male", 225, "lb", 98, 99.8], ["bench_press", "male", 135, "lb", 70, 90], ["bench_press", "male", 45, "lb", 3, 20], ["bench_press", "female", 95, "lb", 97, 99.8],
+  ["push_ups", "male", 20, "reps", 65, 85], ["push_ups", "female", 10, "reps", 88, 98], ["pull_ups", "male", 10, "reps", 90, 98], ["pull_ups", "female", 1, "reps", 96, 99.5],
+  ["vo2_max", "male", 50, "ml/kg/min", 90, 98], ["one_mile", "male", 360, "s", 97, 99.8], ["run_5k", "male", 1500, "s", 90, 98], ["run_5k", "female", 1800, "s", 95, 99.5],
+  ["height", "male", 72, "in", 93, 98], ["height", "female", 64, "in", 74, 86], ["ffmi", "male", 22, "kg/m2", 85, 96],
   ["arm_circumference", "male", 15, "in", 92, 97], ["waist_circumference", "male", 34, "in", 45, 58], ["resting_heart_rate", "male", 60, "bpm", 6, 20]
 ]) { const p = world(id, sex, v, u); ok(p >= lo && p <= hi, `${id} ${sex} ${v} ${u} beats ${p.toFixed(1)}%, expected ${lo} to ${hi}`); }
 // Older people score lower on every test of strength and fitness.
-for (const id of ["bench_press", "squat", "deadlift", "overhead_press", "push_ups", "pull_ups", "plank", "grip_strength_one", "vo2_max", "one_mile", "run_5k", "run_10k", "marathon"]) for (const sex of ["male", "female"]) {
+for (const id of ["bench_press", "squat", "deadlift", "push_ups", "pull_ups", "vo2_max", "one_mile", "run_5k"]) for (const sex of ["male", "female"]) {
   const x = refs[id + "." + sex + ".18plus"].rankToScore(75) || 1, rank = (t) => refs[id + "." + sex + "." + t].scoreToRank(x).percentile;
   ok(rank("70plus") > rank("60-69") && rank("60-69") > rank("50-59") && rank("50-59") > rank("40-49"), id + " " + sex + " gets rarer with age");
 }
@@ -139,7 +139,7 @@ for (const r of all.filter((x) => x.d.default)) {
   let turns = 0, bends = 0, way = 0, bend = 0;
   for (let i = 1; i <= n; i++) { const d = Math.sign(ys[i] - ys[i - 1]); if (d && way && d !== way) turns++; if (d) way = d; }
   for (let i = 1; i < n; i++) { const c = ys[i + 1] - 2 * ys[i] + ys[i - 1], s = Math.abs(c) < 1e-7 ? 0 : Math.sign(c); if (s && bend && s !== bend) bends++; if (s) bend = s; }
-  ok(ys.every((y) => y >= 0 && y <= 1 + 1e-9) && lo < b.mode && b.mode < hi && (r.kind === "count" || r.metric === "plank" || lo > 0), r.id + " bell is finite and holds its peak");
+  ok(ys.every((y) => y >= 0 && y <= 1 + 1e-9) && lo < b.mode && b.mode < hi && (r.kind === "count" || lo > 0), r.id + " bell is finite and holds its peak");
   ok(turns === 1 && bends <= 2, r.id + " is one bell: " + turns + " turns, " + bends + " bends");
   ok(Math.abs(ys[0] - 0.02) < 1e-6 && Math.abs(ys[n] - 0.02) < 1e-6, r.id + " comes down on both sides: " + ys[0] + " " + ys[n]);
   let miss = 0, area = 0;
