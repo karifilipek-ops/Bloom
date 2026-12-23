@@ -110,7 +110,7 @@ else
   c1=$(grep -c '^CREATE SCHEMA public;' "$FIXTURE"); c2=$(grep -cE '^\\(un)?restrict' "$FIXTURE"); c3=$(grep -c 'COMMENT ON SCHEMA public' "$FIXTURE")
   [ "$c1$c2$c3" = "000" ] && pass S17 "tests/fixtures/prod-schema.sql written (sha256 $( (shasum -a 256 "$FIXTURE" 2>/dev/null || sha256sum "$FIXTURE") | cut -c1-12))" || fail S17 "fixture checks: $c1 $c2 $c3"
 fi
-if [ "$MODE" = schema ]; then say "Read-only part done. Nothing changed. Send tests/fixtures/prod-schema.sql and this table to the session."; finish 0; fi
+if [ "$MODE" = schema ]; then say "Read-only part done. Nothing changed. Send tests/fixtures/prod-schema.sql and this table to the session, and wait for its OK before running --apply."; finish 0; fi
 
 # ---- 2: backups (disaster recovery only) ----
 say "2: backups (kept in $OUT, never in the repo)"
@@ -124,6 +124,14 @@ head -n 5 "$OUT/prod-schema-$D.sql" | grep -q 'PostgreSQL database dump' && head
 # ---- the one confirmation: everything above only read ----
 say "Nothing on production has changed yet. The next steps add the new tables and functions (existing data is kept)."
 if [ -z "$TEST_MODE" ]; then printf 'Type LAUNCH and press Enter to go on (anything else stops here): '; IFS= read -r ok; [ "$ok" = "LAUNCH" ] || { echo "Stopped. Nothing changed."; finish 0; }; fi
+
+# at LAUNCH time, check once more that production's schema is still the one the session replayed
+if [ "$MODE" = apply ]; then
+  PGOPTIONS="-c default_transaction_read_only=on" pg_dump --schema-only --no-owner --schema=public -f "$TMP/raw2.sql" "$PROD_DB_URL" || fail S17 "schema dump failed"
+  node tools/normalize-prod-schema.mjs "$TMP/raw2.sql" "$TMP/now2.sql" >/dev/null || fail S17 "the normaliser refused the dump"
+  h1=$(shasum -a 256 "$FIXTURE" 2>/dev/null || sha256sum "$FIXTURE"); h3=$(shasum -a 256 "$TMP/now2.sql" 2>/dev/null || sha256sum "$TMP/now2.sql")
+  [ "${h1%% *}" = "${h3%% *}" ] || fail S17 "production's schema changed while waiting at LAUNCH: run --schema-only again. Nothing changed."
+fi
 
 # ---- 4: marker ----
 say "4: production marker"
