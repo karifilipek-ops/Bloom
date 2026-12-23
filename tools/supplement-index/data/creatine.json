@@ -650,19 +650,19 @@
    "claim": "Memory",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
-   "direction": "improves",
-   "studies": 12,
-   "studies_basis": "Counted by hand from the study table in Xu 2024: 12 of its 16 trials tested memory. The review itself says 24 because it counted some trials several times, once per memory test.",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 19,
+   "studies_basis": "Counted by hand: 19 trials of creatine by itself with a memory test and a comparison group. 13 found nothing, 3 found a benefit and 3 were split. We opened 18 of them. The other, Pires 2020, comes from the European safety authority's 2024 review. It's a floor. Not counted from the Xu 2024 table: Levental 2015 (7 patients, no comparison group) and Borchio 2020 (a letter with too little information).",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "The average looks like a small benefit, but the main reviews counted the same people more than once. When the authors of one re-ran it properly, the overall benefit was no longer clear.",
+   "grade_reason": "Thirteen of 19 trials found no benefit. The reviews that show a small average gain counted the same people more than once. When the authors of one re-ran it properly, the gain was no longer clear, except in older adults.",
    "safety_label": null,
-   "effect_number": "SMD 0.31 (95% CI 0.18 to 0.44) in Xu 2024, likely inflated by double counting.",
-   "real_life": "At best, a slightly better score on a memory test. No trial shows you would notice it day to day.",
+   "effect_number": "No clear effect once the double counting is fixed. The number people quote is SMD 0.31 (95% CI 0.18 to 0.44) from Xu 2024, which European regulators said can't be relied on.",
+   "real_life": "No trial shows you'd notice a difference day to day.",
    "groups": [
     {
      "group": "Adults 66 to 76",
@@ -674,40 +674,13 @@
     },
     {
      "group": "Sleep-deprived people",
-     "finding": "See Cognition: one large single dose helped in two small lab studies."
+     "finding": "One large single dose helped people remember words in a 15-person lab study. A 2026 study of 29 people found no memory benefit."
     }
    ],
-   "dose": "3 to 20 g/day",
-   "duration": "5 days to 24 weeks",
-   "plain_english": "Maybe a little, and mostly if you're older. The studies people quote for this counted some participants more than once, which makes the benefit look stronger than it is. Healthy young adults didn't improve.",
+   "dose": "2 to 20 g/day",
+   "duration": "One dose to 24 weeks",
+   "plain_english": "Probably not, unless you're older. Most trials found nothing, and the reviews people quote for this counted some participants more than once, which makes the benefit look bigger than it is. Adults 66 to 76 are the exception worth watching, but that rests on only 2 studies. On average, healthy young adults didn't improve.",
    "sources": [
-    {
-     "pmid": "39070254",
-     "doi": "10.3389/fnut.2024.1424972",
-     "title": "The effects of creatine supplementation on cognitive function in adults: a systematic review and meta-analysis",
-     "first_author": "Xu",
-     "year": 2024,
-     "journal": "Front Nutr",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "Creatine supplementation showed significant positive effects on memory (SMD = 0.31, 95% CI: 0.18-0.44",
-     "funding_or_coi": "A correction was published in 2025 (10.3389/fnut.2025.1570800)."
-    },
-    {
-     "pmid": "35984306",
-     "doi": "10.1093/nutrit/nuac064",
-     "title": "Effects of creatine supplementation on memory in healthy individuals: a systematic review and meta-analysis of randomized controlled trials",
-     "first_author": "Prokopidis",
-     "year": 2023,
-     "journal": "Nutr Rev",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Creatine supplementation enhanced measures of memory performance in healthy individuals, especially in older adults (66-76 years).",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "A published letter and a 2026 commentary explain the double counting. After re-analysis the 2023 result only held up in older adults.",
-   "counter_sources": [
     {
      "pmid": "42039906",
      "doi": "10.3389/fnut.2026.1716285",
@@ -731,8 +704,157 @@
      "read": "abstract",
      "finding_quote": "concerns were raised regarding the validity of their statistical analyses, which may have led to misleading conclusions",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39564533",
+     "doi": "10.2903/j.efsa.2024.9100",
+     "title": "Creatine and improvement in cognitive function: Evaluation of a health claim pursuant to article 13(5) of regulation (EC) No 1924/2006",
+     "first_author": "EFSA NDA Panel (Turck)",
+     "year": 2024,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "No significant between‐group differences in any of the cognitive outcomes assessed, including measures of short‐term memory and working memory",
+     "funding_or_coi": "Independent regulator opinion. The health claim application came from the creatine maker Alzchem Trostberg GmbH."
     }
-   ]
+   ],
+   "counter_evidence": "Two reviews reported a small average gain (SMD 0.31 in one), and 3 of 19 trials beat placebo. After the 2023 review was re-run properly, the gain still held up in older adults.",
+   "counter_sources": [
+    {
+     "pmid": "39070254",
+     "doi": "10.3389/fnut.2024.1424972",
+     "title": "The effects of creatine supplementation on cognitive function in adults: a systematic review and meta-analysis",
+     "first_author": "Xu",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Creatine supplementation showed significant positive effects on memory (SMD = 0.31, 95% CI: 0.18-0.44",
+     "funding_or_coi": "A correction was published in 2025 (10.3389/fnut.2025.1570800)."
+    },
+    {
+     "pmid": "35984306",
+     "doi": "10.1093/nutrit/nuac064",
+     "title": "Effects of creatine supplementation on memory in healthy individuals: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Prokopidis",
+     "year": 2023,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Creatine supplementation enhanced measures of memory performance in healthy individuals, especially in older adults (66-76 years).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42970614",
+     "doi": "10.1177/10998004261500758",
+     "title": "Creatine Supplementation on Cognition in Young and Old Active Females",
+     "first_author": "Oliveira",
+     "year": 2026,
+     "journal": "Biol Res Nurs",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improvements in several cognitive parameters in both age groups compared to placebo, most consistently in visual and auditory reaction times, inhibitory control, and working memory",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "23554283",
+     "who": "Alves 2013, fibromyalgia",
+     "result": "none"
+    },
+    {
+     "pmid": "24098469",
+     "who": "Alves 2013, older women",
+     "result": "none"
+    },
+    {
+     "pmid": "16416332",
+     "who": "McMorris 2006, sleep loss",
+     "result": "none"
+    },
+    {
+     "pmid": "17046034",
+     "who": "McMorris 2007, sleep loss",
+     "result": "none"
+    },
+    {
+     "pmid": "37759877",
+     "who": "Moriarty 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "37968687",
+     "who": "Sandkühler 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "25632150",
+     "who": "Turner 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "18579168",
+     "who": "Rawson 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "28079396",
+     "who": "Merege-Filho 2017, children",
+     "result": "none"
+    },
+    {
+     "pmid": "27890303",
+     "who": "Toniolo 2017, bipolar depression",
+     "result": "none"
+    },
+    {
+     "pmid": "42075005",
+     "who": "Gordji-Nejad 2026, sleep loss",
+     "result": "none"
+    },
+    {
+     "pmid": "36960692",
+     "who": "Brooks 2023",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Pires 2020 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "14561278",
+     "who": "Rae 2003, vegetarians",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17828627",
+     "who": "McMorris 2007, older adults",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42970614",
+     "who": "Oliveira 2026, women",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38418482",
+     "who": "Gordji-Nejad 2024, sleep loss",
+     "result": "split"
+    },
+    {
+     "pmid": "42578920",
+     "who": "Chun 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "21118604",
+     "who": "Benton 2011, vegetarians and meat eaters",
+     "result": "split"
+    }
+   ],
+   "studies_min": true
   },
   {
    "id": "cognition",
@@ -741,14 +863,14 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "neutral",
-   "studies": 13,
-   "studies_basis": "Counted by hand from the study table in Xu 2024: 13 of its 16 trials tested overall thinking, attention, planning or processing speed.",
+   "studies": 33,
+   "studies_basis": "Counted by hand: 33 trials of creatine by itself with a test of thinking, attention, planning or reaction speed and a comparison group. 18 found nothing, 7 found a benefit and 8 were split. We opened 32 of them. The other, Pires 2020, comes from the European safety authority's 2024 review. It's a floor. Not counted from the Xu 2024 table: Li 2015 (creatine mixed with CoQ10), Levental 2015 (no comparison group) and Borchio 2020 (a letter with too little information).",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Overall thinking scores did not clearly improve, some speed tests did, and the European food safety authority said the claim is not established.",
+   "grade_reason": "Just over half of the 33 trials found nothing. Overall thinking scores did not clearly improve, some speed tests did, and the European food safety authority said the claim is not established.",
    "safety_label": null,
    "effect_number": "Overall thinking: SMD 0.34 (95% CI -0.20 to 0.88), not clear. Faster on attention tests (SMD -0.31, -0.58 to -0.03) and processing speed tests (-0.51, -1.01 to -0.01).",
    "real_life": "If you are healthy and well rested, you probably will not notice a difference.",
@@ -766,9 +888,9 @@
      "finding": "Faster on processing speed tests (SMD -0.87, -1.53 to -0.21, 4 comparisons). A 2026 trial during perimenopause found no difference from placebo on a thinking test."
     }
    ],
-   "dose": "3 to 20 g/day",
-   "duration": "7 days to 18 months",
-   "plain_english": "The brain hype is ahead of the science. Results are mixed, and the largest trial in this review (123 healthy adults) found little to nothing. The most interesting result is when you're badly short on sleep, but those studies are tiny and used big doses.",
+   "dose": "0.75 to 20 g/day",
+   "duration": "One dose to 1 year",
+   "plain_english": "The brain hype is ahead of the science. Results are mixed: 18 of 33 trials found nothing, and one of the largest (123 healthy adults) found little to nothing. The most interesting result is when you're badly short on sleep, but those studies are tiny and used big doses.",
    "sources": [
     {
      "pmid": "39070254",
@@ -817,9 +939,21 @@
      "read": "abstract",
      "finding_quote": "Stroop reaction time improved over time (congruent: p < 0.001; incongruent: p = 0.004) with no group differences.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42970614",
+     "doi": "10.1177/10998004261500758",
+     "title": "Creatine Supplementation on Cognition in Young and Old Active Females",
+     "first_author": "Oliveira",
+     "year": 2026,
+     "journal": "Biol Res Nurs",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improvements in several cognitive parameters in both age groups compared to placebo, most consistently in visual and auditory reaction times, inhibitory control, and working memory",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "European regulators reviewed the evidence in 2024 and were not convinced. The largest healthy-adult trial (123 people, 5 g/day for 6 weeks) had borderline to null results.",
+   "counter_evidence": "European regulators reviewed the evidence in 2024 and were not convinced. One of the largest healthy-adult trials (123 people, 5 g/day for 6 weeks) had borderline to null results.",
    "counter_sources": [
     {
      "pmid": "39564533",
@@ -829,7 +963,7 @@
      "year": 2024,
      "journal": "EFSA J",
      "type": "guideline",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "a cause-and-effect relationship has not been established between creatine supplementation and an improvement in cognitive function in one or more of its domains",
      "funding_or_coi": "Independent regulator opinion. The health claim application came from the creatine maker Alzchem Trostberg GmbH."
     },
@@ -845,7 +979,175 @@
      "finding_quote": "There was no indication that creatine improved the performance of our exploratory cognitive tasks.",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "counted_trials": [
+    {
+     "pmid": "23554283",
+     "who": "Alves 2013, fibromyalgia",
+     "result": "none"
+    },
+    {
+     "pmid": "24098469",
+     "who": "Alves 2013, older women",
+     "result": "none"
+    },
+    {
+     "pmid": "37759877",
+     "who": "Moriarty 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "37968687",
+     "who": "Sandkühler 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "18579168",
+     "who": "Rawson 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "21118604",
+     "who": "Benton 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "28079396",
+     "who": "Merege-Filho 2017, children",
+     "result": "none"
+    },
+    {
+     "pmid": "17592912",
+     "who": "Kaptsan 2007, schizophrenia",
+     "result": "none"
+    },
+    {
+     "pmid": "14557561",
+     "who": "Verbessem 2003, Huntington's disease",
+     "result": "none"
+    },
+    {
+     "pmid": "35992184",
+     "who": "Butchart 2022, after a stroke",
+     "result": "none"
+    },
+    {
+     "pmid": "42280432",
+     "who": "Ben Maaoui 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "41960895",
+     "who": "Silva 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42926218",
+     "who": "Baker 2026, perimenopause",
+     "result": "none"
+    },
+    {
+     "pmid": "41900512",
+     "who": "Pereira 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "36960692",
+     "who": "Brooks 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38542677",
+     "who": "Mabrey 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "35805647",
+     "who": "Samadi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Pires 2020 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "38418482",
+     "who": "Gordji-Nejad 2024, sleep loss",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42075005",
+     "who": "Gordji-Nejad 2026, sleep loss",
+     "result": "benefit"
+    },
+    {
+     "pmid": "14561278",
+     "who": "Rae 2003, vegetarians",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41470776",
+     "who": "Ben Maaoui 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42970614",
+     "who": "Oliveira 2026, women",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16416332",
+     "who": "McMorris 2006, sleep loss",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19773644",
+     "who": "Ling 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17046034",
+     "who": "McMorris 2007, sleep loss",
+     "result": "split"
+    },
+    {
+     "pmid": "17828627",
+     "who": "McMorris 2007, older adults",
+     "result": "split"
+    },
+    {
+     "pmid": "25632150",
+     "who": "Turner 2015, low oxygen",
+     "result": "split"
+    },
+    {
+     "pmid": "31403610",
+     "who": "Van Cutsem 2020",
+     "result": "split"
+    },
+    {
+     "pmid": "27890303",
+     "who": "Toniolo 2017, bipolar depression",
+     "result": "split"
+    },
+    {
+     "pmid": "40854087",
+     "who": "Korovljev 2026, menopause",
+     "result": "split"
+    },
+    {
+     "pmid": "42578920",
+     "who": "Chun 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "40758095",
+     "who": "Wu 2025",
+     "result": "split"
+    }
+   ],
+   "studies_min": true
   },
   {
    "id": "kidney-function",
@@ -1150,14 +1452,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 7,
-   "studies_basis": "Counted by hand: 4 of the 5 trials in Forbes 2018, plus Lobo 2015, Sales 2020 and Chilibeck 2023. The fifth Forbes trial is left out because it combined creatine with another supplement (CLA).",
+   "studies": 13,
+   "studies_basis": "Counted by hand: 13 trials of creatine by itself that scanned bone and had a comparison group. 11 found nothing and 2 were split. They include 4 of the 5 trials in Forbes 2018; the fifth mixed creatine with CLA. It's a floor. A 2021 paper on shin bone (Candow, 70 people) is left out because it seems to report people from two trials already counted.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Seven trials, including two that ran for 2 years, and overall bone density does not improve.",
+   "grade_reason": "Eleven of 13 trials, including two that ran for 2 years, found no benefit for bone. Overall bone density does not improve.",
    "safety_label": null,
    "effect_number": "Hip (femoral neck) bone density: 0.00 g/cm² difference (95% CI -0.01 to 0.01). Spine: 0.01 (-0.01 to 0.03).",
    "real_life": "No denser bones on a scan.",
@@ -1167,8 +1469,8 @@
      "finding": "A 2-year trial in 237 women found no change in density, but parts of the hip bone kept a stronger shape."
     }
    ],
-   "dose": "1 g/day to about 0.14 g per kg a day",
-   "duration": "12 weeks to 2 years",
+   "dose": "1 g/day to about 0.2 g per kg a day",
+   "duration": "6 weeks to 2 years",
    "plain_english": "Creatine doesn't build bone. Two big 2-year trials found no change in bone density. One did see the hip bone hold its shape a little better, but nobody has shown that means fewer fractures.",
    "sources": [
     {
@@ -1234,26 +1536,94 @@
      "finding_quote": "Twelve months of Cr supplementation during a resistance training program preserves femoral neck BMD",
      "funding_or_coi": null
     }
-   ]
+   ],
+   "counted_trials": [
+    {
+     "pmid": "27239423",
+     "who": "Pinto 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "24530883",
+     "who": "Gualano 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "26192975",
+     "who": "Lobo 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "31257405",
+     "who": "Sales 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "37144634",
+     "who": "Chilibeck 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "30707938",
+     "who": "Candow 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "33234019",
+     "who": "Candow 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "42578920",
+     "who": "Chun 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "25135060",
+     "who": "Hayashi 2014, children with lupus",
+     "result": "none"
+    },
+    {
+     "pmid": "14694498",
+     "who": "Tarnopolsky 2004, myotonic dystrophy",
+     "result": "none"
+    },
+    {
+     "pmid": "15595301",
+     "who": "Chilibeck 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "25386713",
+     "who": "Chilibeck 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "16222402",
+     "who": "Chilibeck 2005",
+     "result": "split"
+    }
+   ],
+   "studies_min": true
   },
   {
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 5,
-   "studies_basis": "Counted by hand, trials we could confirm measured blood sugar: Newman 2003, Gualano 2008, Gualano 2011, Clarke 2024 and Chun 2026. The Delpino 2022 review lists 9, but that total also covers insulin and does not say how many measured blood sugar.",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 10,
+   "studies_basis": "Counted by hand: 10 trials of creatine by itself that measured blood sugar or insulin resistance and had a comparison group. 6 found nothing, 1 found a benefit, 2 were split and 1 was worse. In 2 of the 6 (Cancela 2008, Clarke 2024) sugar fell in the creatine group, but the paper doesn't show it beat placebo. It's a floor. Two diabetes trials (Rocic 2009 and 2011) are left out because they compared creatine with diabetes drugs, not a placebo. The Delpino 2022 review lists 9 trials but doesn't say how many measured blood sugar.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Fasting sugar did not change when trials were pooled, but several small trials saw some benefit on other blood sugar tests.",
+   "grade_reason": "Fasting sugar did not change when trials were pooled, and 6 of 10 trials found no benefit. The rest point both ways.",
    "safety_label": null,
    "effect_number": "Fasting glucose: SMD 0.05 (95% CI -0.53 to 0.63), meaning no change.",
-   "real_life": "No clear change in fasting blood sugar for healthy people.",
+   "real_life": "No clear change in blood sugar for healthy people.",
    "groups": [
     {
      "group": "People with type 2 diabetes",
@@ -1266,7 +1636,7 @@
    ],
    "dose": "3 to 10 g/day, sometimes after a 20 g/day loading phase",
    "duration": "4 to 12 weeks",
-   "plain_english": "Fasting blood sugar doesn't move. It's marked mixed because a few small trials saw other blood sugar tests improve, two of them with an exercise program. Don't take creatine for this, and talk to your doctor before adding it if you have diabetes.",
+   "plain_english": "Don't count on it. Fasting blood sugar doesn't move, and 6 of 10 small trials found no benefit on any blood sugar test. A few did see one, including a trial in people with type 2 diabetes who also exercised, but another saw sugar rise more after a sugary drink. Don't take creatine for this, and talk to your doctor before adding it if you have diabetes.",
    "sources": [
     {
      "pmid": "35063192",
@@ -1293,31 +1663,31 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "39796490",
-     "doi": "10.3390/nu17010058",
-     "title": "Effect of Creatine Monohydrate Supplementation on Macro- and Microvascular Endothelial Function in Older Adults: A Pilot Study",
-     "first_author": "Clarke",
-     "year": 2024,
-     "journal": "Nutrients",
+     "pmid": "12544638",
+     "doi": "10.1097/00005768-200301000-00012",
+     "title": "Effect of creatine ingestion on glucose tolerance and insulin sensitivity in men",
+     "first_author": "Newman",
+     "year": 2003,
+     "journal": "Medicine and science in sports and exercise",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "A significant reduction in fasting glucose (pre-CrM, 103.64 ± 6.28; post-CrM, 99 ± 4.9 mg/dL; p < 0.05)",
+     "finding_quote": "Neither acute nor short-term Cr supplementation influenced skeletal muscle glycogen content, glucose tolerance, or measures of insulin sensitivity.",
      "funding_or_coi": null
     },
     {
-     "pmid": "42578920",
-     "doi": "10.1080/15502783.2026.2716273",
-     "title": "Effects of creatine supplementation with and without exercise and diet intervention on body composition, cognitive function, and markers of health in middle-aged and older adults",
-     "first_author": "Chun",
-     "year": 2026,
-     "journal": "Journal of the International Society of Sports Nutrition",
+     "pmid": "32690185",
+     "doi": "10.1016/j.clnesp.2020.05.024",
+     "title": "Creatine supplementation does not promote additional effects on inflammation and insulin resistance in older adults: A pilot randomized, double-blind, placebo-controlled trial",
+     "first_author": "Oliveira",
+     "year": 2020,
+     "journal": "Clin Nutr ESPEN",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Individual cognitive and biomarker findings should be interpreted as exploratory.",
+     "finding_quote": "After 12 weeks of intervention, there were no differences between groups in any of the variables analyzed.",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A trial in 17 healthy men found no change in how the body handled sugar. The trials that saw a benefit were small (12 to 64 people).",
+   "counter_evidence": "Three trials (22 to 64 people) saw a benefit on at least one blood sugar test. In one trial of vegetarians, blood sugar rose more after a sugary drink on creatine than on placebo.",
    "counter_sources": [
     {
      "pmid": "20881878",
@@ -1344,19 +1714,83 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "12544638",
-     "doi": "10.1097/00005768-200301000-00012",
-     "title": "Effect of creatine ingestion on glucose tolerance and insulin sensitivity in men",
-     "first_author": "Newman",
+     "pmid": "42578920",
+     "doi": "10.1080/15502783.2026.2716273",
+     "title": "Effects of creatine supplementation with and without exercise and diet intervention on body composition, cognitive function, and markers of health in middle-aged and older adults",
+     "first_author": "Chun",
+     "year": 2026,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the individual cognitive and metabolic findings are exploratory",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12624482",
+     "doi": "10.1159/000068908",
+     "title": "Creatine supplementation affects glucose homeostasis but not insulin secretion in humans",
+     "first_author": "Rooney",
      "year": 2003,
-     "journal": "Medicine and science in sports and exercise",
+     "journal": "Ann Nutr Metab",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Neither acute nor short-term Cr supplementation influenced skeletal muscle glycogen content, glucose tolerance, or measures of insulin sensitivity.",
+     "finding_quote": "creatine supplementation may result in abnormalities in glucose homeostasis in the absence of changes in insulin secretion",
      "funding_or_coi": null
     }
    ],
-   "studies_min": true
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "12544638",
+     "who": "Newman 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "8774269",
+     "who": "Earnest 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "18780799",
+     "who": "Cancela 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "32690185",
+     "who": "Oliveira 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "27768397",
+     "who": "Forbes 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "39796490",
+     "who": "Clarke 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "20881878",
+     "who": "Gualano 2011, type 2 diabetes",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17396216",
+     "who": "Gualano 2008",
+     "result": "split"
+    },
+    {
+     "pmid": "42578920",
+     "who": "Chun 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "12624482",
+     "who": "Rooney 2003, vegetarians",
+     "result": "worse"
+    }
+   ]
   },
   {
    "id": "testosterone",
@@ -1365,20 +1799,20 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 14,
-   "studies_basis": "Counted by hand: 12 studies listed in a 2021 expert review (Antonio), plus van der Merwe 2009 and Lak 2025. The 2021 review does not say how many of its 12 were randomized.",
+   "studies": 10,
+   "studies_basis": "Counted by hand: 10 trials we could open that measured testosterone on creatine by itself against a comparison group. 8 found no change and 2 found a rise. It's a floor. An expert review (Antonio 2021) mentions 12 other studies, 10 with no change, but doesn't say which were randomized, and we couldn't match them to our list, so they aren't added.",
    "participants": null,
-   "consistency": "high",
+   "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Most studies found no change in testosterone.",
+   "grade_reason": "Eight of 10 trials found no change in testosterone.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. 12 of 14 studies saw no change; 2 saw small rises too minor to matter.",
+   "effect_number": "No pooled number exists. 8 of 10 trials saw no change. In one of the 2 that saw a rise, it was about 8% (5.5 to 5.9 ng/mL), too small to matter. The other's summary doesn't give the size.",
    "real_life": "Creatine is not a testosterone booster or a steroid.",
    "groups": [],
    "dose": "3 to 25 g/day",
-   "duration": "6 days to 12 weeks",
+   "duration": "One dose to 12 weeks",
    "plain_english": "Creatine doesn't raise testosterone in any way that matters. It isn't a steroid and doesn't act like one. Your strength gains come from having more quick energy for hard sets.",
    "sources": [
     {
@@ -1406,7 +1840,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two short studies reported small rises in total testosterone after 6 to 7 days.",
+   "counter_evidence": "Two trials reported higher testosterone than placebo: one in football players over 10 weeks, and one in soldiers after a week of creatine. A 2021 review also mentions two short studies with small rises after 6 to 7 days.",
    "counter_sources": [
     {
      "pmid": "33557850",
@@ -1419,31 +1853,108 @@
      "read": "full_text",
      "finding_quote": "Two studies reported small, physiologically insignificant increases in total testosterone after six and seven days of supplementation",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "17136944",
+     "doi": "10.1123/ijsnem.16.4.430",
+     "title": "Effect of creatine and beta-alanine supplementation on performance and endocrine responses in strength/power athletes",
+     "first_author": "Hoffman",
+     "year": 2006,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Resting testosterone concentrations were elevated in C, however, no other significant endocrine changes were noted.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35805647",
+     "doi": "10.3390/ijerph19137992",
+     "title": "Effects of Four Weeks of Beta-Alanine Supplementation Combined with One Week of Creatine Loading on Physical and Cognitive Performance in Military Personnel",
+     "first_author": "Samadi",
+     "year": 2022,
+     "journal": "Int J Environ Res Public Health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Vertical jump performance and testosterone were significantly higher in the BA + Cr group compared to BA + PL.",
+     "funding_or_coi": null
     }
-   ]
+   ],
+   "counted_trials": [
+    {
+     "pmid": "19741313",
+     "who": "van der Merwe 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "40265319",
+     "who": "Lak 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "11252073",
+     "who": "Eijnde 2001",
+     "result": "none"
+    },
+    {
+     "pmid": "14685870",
+     "who": "Volek 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "31952174",
+     "who": "Fernández-Landa 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "39545789",
+     "who": "Eghbali 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "25804393",
+     "who": "Tyka 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "21324203",
+     "who": "Cook 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "17136944",
+     "who": "Hoffman 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35805647",
+     "who": "Samadi 2022",
+     "result": "benefit"
+    }
+   ],
+   "studies_min": true
   },
   {
    "id": "inflammation",
    "claim": "Inflammation",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
+   "effect": "mixed",
    "direction": "neutral",
-   "studies": 6,
-   "studies_basis": "Counted by hand: 5 of the 8 trials in de Camargo 2026 (Santos 2004, Rawson 2007, Bassit 2008, Cornish 2018, Oliveira 2020) plus Fernandez-Garrido 2026. The other 3 in the review tested a creatine and CLA mix, gene activity in muscle, or a different blood marker in dialysis patients.",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 5 of the 8 trials in de Camargo 2026 (Santos 2004, Rawson 2007, Bassit 2008, Cornish 2018, Oliveira 2020) plus Deminice 2013 and Fernandez-Garrido 2026. 3 found nothing, 3 found a benefit and 1 was split. It's a floor. The other 3 in the review tested a creatine and CLA mix, gene activity in muscle, or a different blood marker in dialysis patients. Bassit 2010 is left out because its summary doesn't say how creatine compared with placebo on inflammation.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Half of the 6 trials found no change, and the pooled result shows no clear effect. The drops that did show up came mostly after very long races.",
+   "grade_reason": "The trials split: 3 of 7 found nothing and 4 saw at least one marker improve, mostly right after very hard exercise. The pooled result shows no clear effect.",
    "safety_label": null,
    "effect_number": "CRP with ongoing use: SMD -0.11 (95% CI -0.69 to 0.48), meaning no clear change. That number comes from only 2 trials.",
    "real_life": "For everyday lifting, no clear change on a blood test for inflammation.",
    "groups": [],
    "dose": "Varied",
    "duration": "Varied",
-   "plain_english": "Don't count on it. Two small studies saw less inflammation after brutal endurance events, and one 2026 trial saw a drop in older adults. Three other trials found nothing, and a 2026 review found no effect overall.",
+   "plain_english": "The results are split. Three small studies saw less inflammation right after very hard exercise (two long races and a sprint test), and one 2026 trial saw a drop in older adults. Three other trials found nothing, and a 2026 review found no effect overall, so don't count on it.",
    "sources": [
     {
      "pmid": "41798953",
@@ -1468,6 +1979,18 @@
      "read": "abstract",
      "finding_quote": "Creatine provided additional benefits, increasing GPx, reducing IL-6/TNF-α and improving strength and function when combined with exercise modalities.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "23800565",
+     "doi": "10.1016/j.nut.2013.03.003",
+     "title": "Effects of creatine supplementation on oxidative stress and inflammatory markers after repeated-sprint exercise in humans",
+     "first_author": "Deminice",
+     "year": 2013,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cr supplementation inhibited the increase of inflammation markers TNF-α and CRP, but not oxidative stress markers, due to acute exercise.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A 2026 review found no significant drop overall. Trials in healthy lifters, in older adults who lift, and in people with knee arthritis found no change.",
@@ -1484,7 +2007,45 @@
      "finding_quote": "Although certain benefits were observed under intense endurance conditions, results remain inconsistent across populations.",
      "funding_or_coi": "A correction was published in 2026 (10.3389/fimmu.2026.1840983)."
     }
-   ]
+   ],
+   "counted_trials": [
+    {
+     "pmid": "18076246",
+     "who": "Rawson 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "29673544",
+     "who": "Cornish 2018, knee arthritis",
+     "result": "none"
+    },
+    {
+     "pmid": "32690185",
+     "who": "Oliveira 2020, older adults",
+     "result": "none"
+    },
+    {
+     "pmid": "15306159",
+     "who": "Santos 2004, 30 km race",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23800565",
+     "who": "Deminice 2013, sprints",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41941966",
+     "who": "Fernandez-Garrido 2026, older adults",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17917696",
+     "who": "Bassit 2008, half-ironman",
+     "result": "split"
+    }
+   ],
+   "studies_min": true
   },
   {
    "id": "ldl-cholesterol",
@@ -2090,8 +2651,8 @@
  "proposed_claims": [],
  "unsure": [
   "Muscle Strength is graded A by the rules, but it is close: corrected for small-study bias the effect is small (about 0.35), and the main review rates its evidence low to moderate.",
-  "Memory (12) and Cognition (13) counts were made by hand from the study table in Xu 2024. The same trials appear in both.",
-  "Newer small trials of cognition, soreness and hair may exist beyond the reviews used and are not all in the counts.",
+  "Memory (19) and Cognition (33) are hand counts, and many of the same trials appear in both. Memory moved from C to D in this recount: 13 of 19 trials found nothing, and the only corrected average shows no clear gain overall. C could be argued, because the older-adult result held up.",
+  "Newer small trials of soreness and hair may exist beyond the reviews used and are not all in the counts.",
   "Muscle Cramps: marked Safe because the share of people with cramps was not clearly higher (p = 0.085). More creatine studies than placebo studies mention cramps (p = 0.008), so Caution could be argued. Muscle pain cannot be separated from cramps in this count.",
   "Endurance: 13 performance studies were used rather than the 19 VO2max trials, because times and distances matter more to a buyer. The 19 trials point slightly the wrong way.",
   "No clean figure for how much of the early lean mass gain is water was found.",
@@ -2099,7 +2660,9 @@
   "The corrected memory analysis is known only through the 2026 commentary.",
   "Industry disclosure for the big safety paper (Kreider 2025) could not be read. An empty funding field means not seen, never none.",
   "Under-18s are listed under talk to a clinician as a precaution; adolescent safety reviews were not opened in full.",
-  "Blood Glucose (5) and Inflammation (6) are hand counts of trials we could confirm. Blood Glucose is C because small trials split across different tests. D would be fair too, since fasting sugar did not move."
+  "Blood Glucose (10), Inflammation (7), Bone Density (13) and Testosterone (10) are hand counts and floors. Blood Glucose moved from C to D: fasting sugar did not move and 6 of 10 trials found nothing.",
+  "Inflammation moved from D to C by the rules, because fewer than half of its 7 trials found nothing. D may be the fairer answer: the pooled result shows no effect, and most of the drops came right after very hard exercise.",
+  "Several trials in the six recounted rows were read as abstracts only. The Testosterone result for Eghbali 2024 is taken from its summary, which reports a change in the testosterone to cortisol ratio but not in testosterone itself."
  ],
  "search_log": [
   {
