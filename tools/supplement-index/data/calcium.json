@@ -1,0 +1,2051 @@
+{
+ "slug": "calcium",
+ "name": "Calcium",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Most people are better off getting calcium from food. Pills nudge bone density up by about 1% but haven't clearly prevented broken bones, and there's an unsettled question about heart attacks. They make sense if your food falls well short, if a doctor told you to take them, or as something to try for PMS.",
+ "rows": [
+  {
+   "id": "fractures",
+   "claim": "Fractures",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 11,
+   "studies_basis": "Massé 2026 (BMJ): 11 trials of calcium by itself that counted any fracture. The 15 trials of calcium plus vitamin D are not counted here.",
+   "participants": 9067,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Eleven trials, and the small difference could easily be chance. The reviewers called it little to no effect.",
+   "safety_label": null,
+   "effect_number": "Any fracture: RR 0.91 (95% CI 0.81 to 1.01); 9.9% with calcium vs 10.9% without",
+   "real_life": "Out of 100 people, about 10 broke a bone with calcium and about 11 without it.",
+   "groups": [
+    {
+     "group": "Calcium plus vitamin D",
+     "finding": "Slightly fewer fractures: RR 0.91 (0.84 to 0.99), about 1 fewer per 100 people in 15 trials. The authors call that too small to matter. Without one trial in very old, high-risk women in residential care, the gain was no longer clear (0.96, 0.91 to 1.01)."
+    },
+    {
+     "group": "Hip fractures",
+     "finding": "Calcium by itself: no benefit seen, and the result is too shaky to read (RR 1.63, 0.86 to 3.03). With vitamin D: 1.5% vs 1.8%. That gain leaned on the same trial in residential care."
+    },
+    {
+     "group": "Women over 70 who took nearly all their pills",
+     "finding": "10.2% broke a bone vs 15.4% on placebo in one trial (Prince 2006). Only 57% of the women managed that, and the full group showed no clear benefit."
+    }
+   ],
+   "dose": "600 mg twice a day in one large trial; doses varied",
+   "duration": "5 years in one large trial; lengths varied",
+   "plain_english": "Calcium pills on their own haven't been shown to prevent broken bones. Adding vitamin D might help a little, mostly in frail older people. None of this covers people already on osteoporosis medicine, so if that's you, keep taking what your doctor told you to.",
+   "sources": [
+    {
+     "pmid": "42161415",
+     "doi": "10.1136/bmj-2025-088050",
+     "title": "Calcium, vitamin D, or combined supplementation to prevent fractures and falls: systematic review and meta-analysis.",
+     "first_author": "Massé",
+     "year": 2026,
+     "journal": "BMJ",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "For the primary outcome of any fracture, little to no effect was found from use of calcium supplements (11 trials, 9067 participants; risk ratio 0.91, 95% confidence interval 0.81 to 1.01; moderate certainty)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16636212",
+     "doi": "10.1001/archinte.166.8.869",
+     "title": "Effects of calcium supplementation on clinical fracture and bone structure: results of a 5-year, double-blind, placebo-controlled trial in elderly women.",
+     "first_author": "Prince",
+     "year": 2006,
+     "journal": "Arch Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "constipation was the only event increased by the treatment (calcium group, 13.4%; placebo group, 9.1%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29677308",
+     "doi": "10.1001/jama.2017.21640",
+     "title": "Vitamin D, Calcium, or Combined Supplementation for the Primary Prevention of Fractures in Community-Dwelling Adults: Evidence Report and Systematic Review for the US Preventive Services Task Force.",
+     "first_author": "Kahwati",
+     "year": 2018,
+     "journal": "JAMA",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "supplementation with calcium alone was not associated with an increased risk (3 RCTs [n = 1259]; pooled ARD, 0.00% [95% CI, -0.87% to 0.87%])",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Some reviews are kinder. A 2016 review written for the National Osteoporosis Foundation found 15% fewer fractures and 30% fewer hip fractures with calcium plus vitamin D. A 2026 review of reviews, which mixed trials with and without vitamin D, found fewer total and spine fractures but not fewer hip or wrist fractures.",
+   "counter_sources": [
+    {
+     "pmid": "26510847",
+     "doi": "10.1007/s00198-015-3386-5",
+     "title": "Calcium plus vitamin D supplementation and risk of fractures: an updated meta-analysis from the National Osteoporosis Foundation.",
+     "first_author": "Weaver",
+     "year": 2016,
+     "journal": "Osteoporos Int",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis showed a significant 15 % reduced risk of total fractures",
+     "funding_or_coi": "Written for the National Osteoporosis Foundation; one author worked there. A correction was published in 2016."
+    },
+    {
+     "pmid": "42875377",
+     "doi": "10.1139/apnm-2026-0023",
+     "title": "The role of calcium supplementation on bone mineral density and fracture risk in adults: an umbrella review.",
+     "first_author": "Sharifan",
+     "year": 2026,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "Calcium supplementation was associated with reduced risk of total, vertebral, and non-vertebral fractures, but not hip or wrist fractures.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "falls",
+   "claim": "Falls",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Massé 2026 (BMJ): 2 trials of calcium by itself that counted how many people fell.",
+   "participants": 2966,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two trials of calcium by itself counted falls, and neither gives a clear answer.",
+   "safety_label": null,
+   "effect_number": "Risk of falling: RR 0.91 (95% CI 0.78 to 1.06); 15.7% vs 17.2%",
+   "real_life": "About 16 in 100 people fell with calcium and 17 in 100 without. That gap could easily be chance.",
+   "groups": [
+    {
+     "group": "Calcium plus vitamin D",
+     "finding": "31.0% fell vs 33.7% without (RR 0.92, 0.84 to 1.00) in 10 trials. The reviewers call that too small to matter."
+    }
+   ],
+   "dose": "Varied",
+   "duration": "Varied",
+   "plain_english": "Only two trials have checked whether calcium by itself cuts falls, and they found no clear change. Calcium with vitamin D has been tested more, and it's little or no help.",
+   "sources": [
+    {
+     "pmid": "42161415",
+     "doi": "10.1136/bmj-2025-088050",
+     "title": "Calcium, vitamin D, or combined supplementation to prevent fractures and falls: systematic review and meta-analysis.",
+     "first_author": "Massé",
+     "year": 2026,
+     "journal": "BMJ",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Risk of falling 17.2 15.7 (13.4 to 18.2) −1.5 (−3.8 to 1.0) RR 0.91 (0.78 to 1.06) 2966 (2) Moderate¶ Likely little to no effect",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "bone-density",
+   "claim": "Bone Density",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 38,
+   "studies_basis": "Tai 2015 (BMJ): 38 of its 51 supplement trials tested calcium by itself (36, plus 2 that also had a vitamin D arm). The percentages come from all 51 trials.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The gain is real, but it's a one-time bump of about 1%. The reviewers say that's unlikely to prevent broken bones.",
+   "safety_label": null,
+   "effect_number": "+0.7% to +1.8% depending on bone and time. Spine: +1.2% at 1 year, +1.1% at 2 years, +1.0% after more than 2.5 years",
+   "real_life": "Older women lose about 1% of their bone density a year. Calcium buys back roughly one to two years of that, once, and then the slow loss carries on.",
+   "groups": [
+    {
+     "group": "Calcium from food",
+     "finding": "About the same small gain as pills: 0.6% to 1.8% in 15 trials."
+    },
+    {
+     "group": "Under 35",
+     "finding": "One review of 43 trials found gains at the hip neck and whole body, but none at the spine or total hip. Whether that means fewer broken bones later is unknown."
+    },
+    {
+     "group": "Healthy women before menopause",
+     "finding": "A Cochrane review found little to no change at the hip or spine, from only 4 small trials of calcium by itself."
+    }
+   ],
+   "dose": "Varied; food calcium did about as well as pills",
+   "duration": "1 to more than 2.5 years",
+   "plain_english": "Calcium does nudge bone density up, by about 1% in the first year. Then it stops climbing, even if you keep taking it. Getting more calcium from food does about the same thing.",
+   "sources": [
+    {
+     "pmid": "26420598",
+     "doi": "10.1136/bmj.h4183",
+     "title": "Calcium intake and bone mineral density: systematic review and meta-analysis.",
+     "first_author": "Tai",
+     "year": 2015,
+     "journal": "BMJ",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Increasing calcium intake from dietary sources or by taking calcium supplements produces small non-progressive increases in BMD, which are unlikely to lead to a clinically significant reduction in risk of fracture.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36164828",
+     "doi": "10.7554/eLife.79002",
+     "title": "The effect of calcium supplementation in people under 35 years old: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Liu",
+     "year": 2022,
+     "journal": "Elife",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no effects on total hip BMD and BMC and lumbar spine BMD were observed",
+     "funding_or_coi": "Wenzhou Medical University"
+    },
+    {
+     "pmid": "36705288",
+     "doi": "10.1002/14651858.CD012664.pub2",
+     "title": "Calcium and vitamin D for increasing bone mineral density in premenopausal women.",
+     "first_author": "Méndez-Sánchez",
+     "year": 2023,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Calcium supplementation may have little to no effect on total hip or lumbar spine BMD after 12 months in three studies and after six months in one study",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Some experts count this as a real win: a 2026 review of reviews says calcium gives modest bone benefits. In people under 35 the gain at the hip neck looked bigger than it does in older adults.",
+   "counter_sources": [
+    {
+     "pmid": "42875377",
+     "doi": "10.1139/apnm-2026-0023",
+     "title": "The role of calcium supplementation on bone mineral density and fracture risk in adults: an umbrella review.",
+     "first_author": "Sharifan",
+     "year": 2026,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "Calcium supplementation was associated with reduced risk of total, vertebral, and non-vertebral fractures, but not hip or wrist fractures.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 18,
+   "studies_basis": "Cormick 2022 (Cochrane): 18 trials in people with normal blood pressure. They used supplements or food with added calcium, and the summary doesn't split the two.",
+   "participants": 3140,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The drop is real and the trials agree, but it's under 2 points, which is too small for one person to notice.",
+   "safety_label": null,
+   "effect_number": "Top number -1.37 mmHg (95% CI -2.08 to -0.66); bottom number -1.45 mmHg (-2.23 to -0.67)",
+   "real_life": "Think 120 going to about 119. A home monitor wouldn't pick that up.",
+   "groups": [
+    {
+     "group": "People who already have high blood pressure",
+     "finding": "A 2025 review found the bottom number about 2 points lower and no clear change in the top number."
+    },
+    {
+     "group": "Under 35",
+     "finding": "Slightly bigger drop: 1.9 points off the top number."
+    },
+    {
+     "group": "More than 1,500 mg a day",
+     "finding": "About 2.8 points off the top number in 7 small trials. That dose pushes many people close to the daily limit once you add food."
+    }
+   ],
+   "dose": "Mostly 1,000 to 1,500 mg a day",
+   "duration": "Varied",
+   "plain_english": "Extra calcium lowers blood pressure by about 1 point. That's real, but too small to feel or to treat high blood pressure with. Don't swap it for your medicine.",
+   "sources": [
+    {
+     "pmid": "35014026",
+     "doi": "10.1002/14651858.CD010037.pub4",
+     "title": "Calcium supplementation for prevention of primary hypertension.",
+     "first_author": "Cormick",
+     "year": 2022,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "An increase in calcium intake slightly reduces both systolic and diastolic blood pressure in normotensive people, particularly in young people",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40045266",
+     "doi": "10.1186/s12906-025-04809-x",
+     "title": "Calcium, magnesium, and vitamin D supplementations as complementary therapy for hypertensive patients: a systematic review and meta-analysis.",
+     "first_author": "Amer",
+     "year": 2025,
+     "journal": "BMC Complement Med Ther",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "significant drop in the DBP (MD: -2.04, 95% CI [-3.39, -0.69], P = 0.01), but not in the SBP (P = 0.34)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16673011",
+     "doi": "10.1038/sj.jhh.1002038",
+     "title": "Blood pressure response to calcium supplementation: a meta-analysis of randomized controlled trials.",
+     "first_author": "van Mierlo",
+     "year": 2006,
+     "journal": "J Hum Hypertens",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Calcium supplementation (mean daily dose: 1200 mg) reduced systolic BP by -1.86 mm Hg (95% confidence interval: -2.91 to -0.81)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The Cochrane authors argue small drops still matter across a whole population, because a 2-point drop is linked to fewer stroke deaths. An older review of 40 trials found a slightly bigger drop, about 1.9 points.",
+   "counter_sources": []
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 17,
+   "studies_basis": "Cormick 2024 (Cochrane): 17 trials of calcium by itself against placebo or no pill, in people with overweight or obesity.",
+   "participants": 1317,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Seventeen trials, and the average difference is about a third of a pound.",
+   "safety_label": null,
+   "effect_number": "-0.15 kg (95% CI -0.55 to 0.24)",
+   "real_life": "About a third of a pound over 2 to 24 months. You'd never see it on the scale.",
+   "groups": [
+    {
+     "group": "Body fat",
+     "finding": "About 0.3 kg (three quarters of a pound) less in 12 trials, but it could still be zero (-0.34 kg, -0.73 to 0.05)."
+    },
+    {
+     "group": "Waist",
+     "finding": "About half a centimeter smaller in 6 small trials."
+    }
+   ],
+   "dose": "About 160 to 1,500 mg a day",
+   "duration": "2 to 24 months",
+   "plain_english": "Calcium won't help you lose weight. Seventeen trials in people carrying extra weight found next to no difference. Whatever claims you've seen about dairy or calcium melting fat, the pills don't do it.",
+   "sources": [
+    {
+     "pmid": "38721870",
+     "doi": "10.1002/14651858.CD012268.pub2",
+     "title": "Calcium supplementation for people with overweight or obesity.",
+     "first_author": "Cormick",
+     "year": 2024,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "calcium supplementation compared to placebo or control may result in little to no difference in body weight (mean difference (MD) -0.15 kg, 95% confidence interval (CI) -0.55 to 0.24",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2011 review of 7 trials found about 0.7 kg (1.6 lb) of weight loss, but said most of those trials were poorly reported and it wasn't clear the loss matters.",
+   "counter_sources": [
+    {
+     "pmid": "21631515",
+     "doi": "10.1111/j.1753-4887.2011.00397.x",
+     "title": "Efficacy of calcium supplementation for management of overweight and obesity: systematic review of randomized clinical trials.",
+     "first_author": "Onakpoya",
+     "year": 2011,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "calcium supplementation generates small, statistically significant weight loss in overweight and obese individuals, but the clinical relevance of this finding is uncertain",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "preeclampsia",
+   "claim": "Preeclampsia",
+   "type": "benefit",
+   "applies_to": "Pregnant people",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Cluver 2025 (Cochrane): 6 trials of calcium against placebo. It dropped 20 trials from earlier versions, 9 of them because the reviewers couldn't trust the data.",
+   "participants": 15364,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The four big trials agree there's little to no difference. The good news came from small trials, and several of those didn't pass a trust check.",
+   "safety_label": null,
+   "effect_number": "RR 0.83 (95% CI 0.67 to 1.04). Large trials only: RR 0.92 (0.79 to 1.05)",
+   "real_life": "About 9 fewer cases per 1,000 pregnancies on paper, but the true number could be zero.",
+   "groups": [
+    {
+     "group": "Diets low in calcium",
+     "finding": "The 2025 review says how much calcium women were already eating didn't change the result. The World Health Organization still recommends calcium for pregnant women who get little of it."
+    },
+    {
+     "group": "Low dose vs high dose",
+     "finding": "No clear difference in 2 trials with 22,000 women."
+    }
+   ],
+   "dose": "Usually 1,000 mg or more a day in the older trials",
+   "duration": "During pregnancy",
+   "plain_english": "Preeclampsia is dangerous high blood pressure in pregnancy. For years calcium looked like it cut the risk in half, but the newest and strictest review found little to no difference. Health advice hasn't caught up, and calcium is still recommended where diets are low in it. If your doctor or midwife told you to take it, keep taking it and ask them about this.",
+   "sources": [
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "title": "Calcium supplementation during pregnancy for preventing hypertensive disorders and related problems.",
+     "first_author": "Cluver",
+     "year": 2025,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "high-certainty evidence from sensitivity analyses with only large trials (> 95% of participants in the main analyses), showed little to no difference in both pre-eclampsia and preterm delivery before 37 weeks",
+     "funding_or_coi": "Part-funded by the World Health Organization"
+    },
+    {
+     "pmid": "38302677",
+     "doi": "10.1111/1471-0528.17769",
+     "title": "Calcium supplementation for the prevention of pre-eclampsia: Challenging the evidence from meta-analyses.",
+     "first_author": "Wright",
+     "year": 2024,
+     "journal": "BJOG",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In the three largest studies, accounting for 13 815 (88%) of total recruitment, mean RR was 0.92 (95% CI 0.80-1.06)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34978718",
+     "doi": "10.1111/nyas.14729",
+     "title": "Calcium supplementation during pregnancy and long-term offspring outcome: a systematic literature review and meta-analysis.",
+     "first_author": "Korhonen",
+     "year": 2022,
+     "journal": "Ann N Y Acad Sci",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The World Health Organization currently recommends calcium supplementation for pregnant women, especially those with low calcium intakes, to reduce the risk of hypertension and preeclampsia.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2018 version of the same Cochrane review said high-dose calcium may cut the risk, mostly where diets are low in calcium, though it rated the evidence low. A 2024 review of 22 trials found about 40% fewer cases, but most of its trials had a high risk of bias.",
+   "counter_sources": [
+    {
+     "pmid": "30277579",
+     "doi": "10.1002/14651858.CD001059.pub5",
+     "title": "Calcium supplementation during pregnancy for preventing hypertensive disorders and related problems.",
+     "first_author": "Hofmeyr",
+     "year": 2018,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "High-dose calcium supplementation (≥ 1 g/day) may reduce the risk of pre-eclampsia and preterm birth, particularly for women with low calcium diets (low-quality evidence).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39608269",
+     "doi": "10.1016/j.preghy.2024.101174",
+     "title": "Effectiveness of calcium supplementation in the prevention of gestational hypertension: A systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Zhu",
+     "year": 2024,
+     "journal": "Pregnancy Hypertens",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Calcium supplementation significantly reduced the risk of preeclampsia (pooled RR = 0.606, 95 %CI: 0.483-0.761, p < 0.001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "preterm-birth",
+   "claim": "Preterm Birth",
+   "type": "benefit",
+   "applies_to": "Pregnant people",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "Kongwattanakul 2024 (Cochrane): 11 trials counted births before 37 weeks. Some of the same trials are in the 2025 review that disagrees.",
+   "participants": 15379,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two recent Cochrane reviews disagree, and the biggest trials show next to no difference.",
+   "safety_label": null,
+   "effect_number": "Before 37 weeks: RR 0.80 (95% CI 0.65 to 0.99). Large trials only, in the other review: RR 0.97 (0.85 to 1.11)",
+   "real_life": "Pool every trial and early births drop by about a fifth. Look only at the four big trials and there's almost no drop.",
+   "groups": [
+    {
+     "group": "Births before 34 weeks",
+     "finding": "No difference in 3 trials (RR 1.03, 0.79 to 1.35)."
+    }
+   ],
+   "dose": "Mostly more than 1,000 mg a day",
+   "duration": "During pregnancy",
+   "plain_english": "Calcium might slightly lower the chance of an early birth, but the reviews don't agree. The gain shows up when small trials are included and fades in the big ones. It's a question for whoever is looking after your pregnancy.",
+   "sources": [
+    {
+     "pmid": "39560075",
+     "doi": "10.1002/14651858.CD007079.pub4",
+     "title": "Calcium supplementation (other than for preventing or treating hypertension) for improving pregnancy and infant outcomes.",
+     "first_author": "Kongwattanakul",
+     "year": 2024,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "average risk ratio (RR) 0.80, 95% confidence interval (CI) 0.65 to 0.99; 11 trials, 15,379 women; moderate-certainty evidence",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "title": "Calcium supplementation during pregnancy for preventing hypertensive disorders and related problems.",
+     "first_author": "Cluver",
+     "year": 2025,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "high-certainty evidence from sensitivity analyses with only large trials (> 95% of participants in the main analyses), showed little to no difference in both pre-eclampsia and preterm delivery before 37 weeks",
+     "funding_or_coi": "Part-funded by the World Health Organization"
+    }
+   ],
+   "counter_evidence": "Cluver 2025 (Cochrane) looked only at large trials and found little to no difference in births before 37 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "41330480",
+     "doi": "10.1002/14651858.CD001059.pub6",
+     "title": "Calcium supplementation during pregnancy for preventing hypertensive disorders and related problems.",
+     "first_author": "Cluver",
+     "year": 2025,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "high-certainty evidence from sensitivity analyses with only large trials (> 95% of participants in the main analyses), showed little to no difference in both pre-eclampsia and preterm delivery before 37 weeks",
+     "funding_or_coi": "Part-funded by the World Health Organization"
+    }
+   ]
+  },
+  {
+   "id": "heart-disease",
+   "claim": "Heart Disease",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 11,
+   "studies_basis": "Bolland 2010 (BMJ): 11 trials of calcium by itself with heart results. None was set up mainly to study the heart.",
+   "participants": 11921,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Good reviews of nearly the same trials disagree. Some find more heart attacks with calcium pills, others find no clear risk.",
+   "safety_label": "Possible risk, disputed",
+   "effect_number": "Heart attack, calcium by itself: RR 1.27 (95% CI 1.01 to 1.59) in Bolland 2010; RR 1.15 (0.88 to 1.51) in Huo 2023",
+   "real_life": "If the worrying reviews are right, 1,000 people taking calcium for 5 years would have about 14 extra heart attacks. That 2010 review also figured on about 26 fewer broken bones, though newer research isn't sure of those.",
+   "groups": [
+    {
+     "group": "Reviews that found a risk",
+     "finding": "Bolland 2010: 27% more heart attacks (paid for by New Zealand public research money and a university foundation). Myung 2021: 15% more heart and artery disease, about 9 extra cases per 1,000 people (no outside funding). Yang 2020: 21% more heart attacks with calcium by itself."
+    },
+    {
+     "group": "Reviews that found no clear risk",
+     "finding": "Chung 2016 (paid for by the National Osteoporosis Foundation with money from Pfizer's consumer health arm), Lewis 2015, Huo 2023 and Sim 2023. Huo couldn't rule out a small extra risk."
+    },
+    {
+     "group": "Calcium from food",
+     "finding": "No link with heart disease in long-term studies, at 200 to 1,500 mg a day."
+    },
+    {
+     "group": "Calcium plus vitamin D, 22 years later",
+     "finding": "In one huge US trial, heart deaths were 6% higher and cancer deaths 7% lower. Total deaths were the same."
+    }
+   ],
+   "dose": "About 500 to 2,000 mg a day as pills",
+   "duration": "About 4 years on average",
+   "plain_english": "Calcium pills might slightly raise the chance of a heart attack, and experts really do disagree. The same trials get counted different ways, and none was set up mainly to study the heart. Calcium in food hasn't shown this problem, which is a good reason to eat it instead. If you have heart disease, talk to your doctor before taking the pills.",
+   "sources": [
+    {
+     "pmid": "20671013",
+     "doi": "10.1136/bmj.c3691",
+     "title": "Effect of calcium supplements on risk of myocardial infarction and cardiovascular events: meta-analysis.",
+     "first_author": "Bolland",
+     "year": 2010,
+     "journal": "BMJ",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "treatment of 1000 people with calcium for five years would cause an additional 14 myocardial infarctions, 10 strokes, and 13 deaths, and prevent 26 fractures.",
+     "funding_or_coi": "Health Research Council of New Zealand and University of Auckland School of Medicine Foundation (as listed by Myung 2021)"
+    },
+    {
+     "pmid": "33530332",
+     "doi": "10.3390/nu13020368",
+     "title": "Calcium Supplements and Risk of Cardiovascular Disease: A Meta-Analysis of Clinical Trials.",
+     "first_author": "Myung",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The absolute risk difference for CVD and CHD by using calcium supplements was 8.6 per 1000 persons (0.0086) and 8.8 per 1000 persons (0.0088), respectively.",
+     "funding_or_coi": "No outside funding"
+    },
+    {
+     "pmid": "31625814",
+     "doi": "10.1080/07315724.2019.1649219",
+     "title": "The Evidence and Controversy Between Dietary Calcium Intake and Calcium Supplementation and the Risk of Cardiovascular Disease: A Systematic Review and Meta-Analysis of Cohort Studies and Randomized Controlled Trials.",
+     "first_author": "Yang",
+     "year": 2020,
+     "journal": "J Am Coll Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "calcium intake from dietary sources do not adequately increase the risk of CVD including CHD and stroke, while calcium supplements might raise CHD risk, especially MI",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21505219",
+     "doi": "10.1136/bmj.d2040",
+     "title": "Calcium supplements with or without vitamin D and risk of cardiovascular events: reanalysis of the Women's Health Initiative limited access dataset and meta-analysis.",
+     "first_author": "Bolland",
+     "year": 2011,
+     "journal": "BMJ",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Calcium supplements with or without vitamin D modestly increase the risk of cardiovascular events, especially myocardial infarction",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Four reviews found no clear risk. One group also argues that calcium upsets the stomach, and that some of those stomach pains got reported as heart attacks. When doctors checked the records, the gap shrank and was no longer clear.",
+   "counter_sources": [
+    {
+     "pmid": "37181938",
+     "doi": "10.1016/j.cdnut.2023.100046",
+     "title": "Calcium Supplements and Risk of CVD: A Meta-Analysis of Randomized Trials.",
+     "first_author": "Huo",
+     "year": 2023,
+     "journal": "Curr Dev Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "calcium supplements were not associated with any significant hazard for CHD, stroke, or all-cause mortality",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27776363",
+     "doi": "10.7326/M16-1165",
+     "title": "Calcium Intake and Cardiovascular Disease Risk: An Updated Systematic Review and Meta-analysis.",
+     "first_author": "Chung",
+     "year": 2016,
+     "journal": "Ann Intern Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Calcium intake within tolerable upper intake levels (2000 to 2500 mg/d) is not associated with CVD risk in generally healthy adults.",
+     "funding_or_coi": "National Osteoporosis Foundation, through a grant from Pfizer Consumer Healthcare (per Myung 2021). A correction was published."
+    },
+    {
+     "pmid": "25042841",
+     "doi": "10.1002/jbmr.2311",
+     "title": "The effects of calcium supplementation on verified coronary heart disease hospitalization and death in postmenopausal women: a collaborative meta-analysis of randomized controlled trials.",
+     "first_author": "Lewis",
+     "year": 2015,
+     "journal": "J Bone Miner Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "current evidence does not support the hypothesis that calcium supplementation with or without vitamin D increases coronary heart disease or all-cause mortality risk in elderly women",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37743221",
+     "doi": "10.1016/j.hlc.2023.07.008",
+     "title": "Association Between Calcium Supplementation and the Risk of Cardiovascular Disease and Stroke: A Systematic Review and Meta-Analysis.",
+     "first_author": "Sim",
+     "year": 2023,
+     "journal": "Heart Lung Circ",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Calcium supplementation was not associated with myocardial infarction, total stroke, heart failure admission, and cardiovascular/all-cause mortality.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22139587",
+     "doi": "10.1002/jbmr.1484",
+     "title": "Adverse events from calcium supplementation: relationship to errors in myocardial infarction self-reporting in randomized controlled trials of calcium supplementation.",
+     "first_author": "Lewis",
+     "year": 2012,
+     "journal": "J Bone Miner Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "calcium tablets increase the incidence of adverse GI events, which may account for an increase in self-reported MI in calcium treated patients but not controls",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38467003",
+     "doi": "10.7326/M23-2598",
+     "title": "Long-Term Effect of Randomization to Calcium and Vitamin D Supplementation on Health in Older Women : Postintervention Follow-up of a Randomized Clinical Trial.",
+     "first_author": "Thomson",
+     "year": 2024,
+     "journal": "Ann Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Calcium and vitamin D supplements seemed to reduce cancer mortality and increase CVD mortality after more than 20 years of follow-up among postmenopausal women, with no effect on all-cause mortality.",
+     "funding_or_coi": "National Heart, Lung, and Blood Institute. Corrections were published."
+    }
+   ]
+  },
+  {
+   "id": "cancer-risk",
+   "claim": "Cancer Risk",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 10,
+   "studies_basis": "Bristow 2013 (Br J Nutr): 10 trials of calcium without vitamin D that had cancer results.",
+   "participants": 10496,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Ten trials found no change in total cancer. They ran about 4 years, which is short for cancer.",
+   "safety_label": null,
+   "effect_number": "Total cancer: RR 0.95 (95% CI 0.76 to 1.18). Colon and rectal cancer: RR 1.38 (0.89 to 2.15)",
+   "real_life": "Over about 4 years, people on calcium got cancer about as often as people on placebo.",
+   "groups": [
+    {
+     "group": "Colon polyps, if you've had one removed",
+     "finding": "Slightly fewer came back: about 1 in 20 people was spared a new polyp over 3 to 5 years (RR 0.87, 0.77 to 0.98, 4 trials). It wasn't clear for the more serious polyps, and the largest trial found no clear benefit."
+    },
+    {
+     "group": "A different kind of polyp, years later",
+     "finding": "In one trial, serrated polyps, which can also turn into cancer, were more common 6 to 10 years after starting calcium."
+    },
+    {
+     "group": "Calcium plus vitamin D",
+     "finding": "A 4-year trial in older women found fewer cancers (about 4% vs 6%), but that could be chance."
+    }
+   ],
+   "dose": "Varied; 1,200 to 2,000 mg a day in the polyp trials",
+   "duration": "About 4 years",
+   "plain_english": "Calcium pills don't lower your overall chance of cancer, at least over about 4 years. If you've had colon polyps removed, calcium may slightly cut the odds of new ones, but the largest trial didn't confirm it and a later follow-up raised a warning. Don't start it for your colon without asking your doctor, and don't skip your colonoscopy.",
+   "sources": [
+    {
+     "pmid": "23601861",
+     "doi": "10.1017/S0007114513001050",
+     "title": "Calcium supplements and cancer risk: a meta-analysis of randomised controlled trials.",
+     "first_author": "Bristow",
+     "year": 2013,
+     "journal": "Br J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ca supplements without co-administered vitamin D did not alter total cancer risk over 4 years, although the meta-analysis lacked power to detect very small effects, or those with a longer latency.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27182169",
+     "doi": "10.3748/wjg.v22.i18.4594",
+     "title": "Calcium supplementation for the prevention of colorectal adenomas: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Bonovas",
+     "year": 2016,
+     "journal": "World J Gastroenterol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "modest protective effect of calcium in prevention of adenomas (fixed-effects, RR = 0.89, 95%CI: 0.82-0.96; random-effects, RR = 0.87, 95%CI: 0.77-0.98; high quality of evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26465985",
+     "doi": "10.1056/NEJMoa1500409",
+     "title": "A Trial of Calcium and Vitamin D for the Prevention of Colorectal Adenomas.",
+     "first_author": "Baron",
+     "year": 2015,
+     "journal": "N Engl J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not significantly reduce the risk of recurrent colorectal adenomas over a period of 3 to 5 years",
+     "funding_or_coi": "National Cancer Institute"
+    },
+    {
+     "pmid": "28350929",
+     "doi": "10.1001/jama.2017.2115",
+     "title": "Effect of Vitamin D and Calcium Supplementation on Cancer Incidence in Older Women: A Randomized Clinical Trial.",
+     "first_author": "Lappe",
+     "year": 2017,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "renal calculi (16 participants in the vitamin D3 + calcium group and 10 in the placebo group), and elevated serum calcium levels (6 in the vitamin D3 + calcium group and 2 in the placebo group)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An earlier polyp trial was positive: 31% of people on calcium had a new polyp vs 38% on placebo. The 2013 review also saw less prostate cancer with calcium, but from very few cases.",
+   "counter_sources": [
+    {
+     "pmid": "9887161",
+     "doi": "10.1056/NEJM199901143400204",
+     "title": "Calcium supplements for the prevention of colorectal adenomas. Calcium Polyp Prevention Study Group.",
+     "first_author": "Baron",
+     "year": 1999,
+     "journal": "N Engl J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Calcium supplementation is associated with a significant - though moderate - reduction in the risk of recurrent colorectal adenomas.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29496722",
+     "doi": "10.1136/gutjnl-2017-315242",
+     "title": "Calcium and vitamin D supplementation and increased risk of serrated polyps: results from a randomised clinical trial.",
+     "first_author": "Crockett",
+     "year": 2019,
+     "journal": "Gut",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This appeared to be a late effect: 6-10 years after supplementation began.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "pms-symptoms",
+   "claim": "PMS Symptoms",
+   "type": "benefit",
+   "applies_to": "Women with PMS",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 trials of calcium by itself against placebo.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Four of five trials found it beat placebo, but most were small or weakly run, and the biggest is from 1998.",
+   "safety_label": null,
+   "effect_number": "Largest trial (466 women): symptom scores fell 48% with calcium and 30% with placebo by the third cycle",
+   "real_life": "In the biggest trial, symptoms dropped by about half with calcium and by about a third with placebo. So a good part of the relief would have come anyway.",
+   "groups": [
+    {
+     "group": "Against an antidepressant",
+     "finding": "In a 39-woman trial, fluoxetine worked clearly. Calcium did little better than placebo."
+    }
+   ],
+   "dose": "500 to 1,200 mg a day",
+   "duration": "2 to 4 cycles",
+   "plain_english": "This is one of the better reasons to try calcium. Trials found milder pain, bloating and low mood, though most were small and the biggest is old. Give it two or three cycles, and stop if nothing changes.",
+   "sources": [
+    {
+     "pmid": "9731851",
+     "doi": "10.1016/s0002-9378(98)70377-1",
+     "title": "Calcium carbonate and the premenstrual syndrome: effects on premenstrual and menstrual symptoms. Premenstrual Syndrome Study Group.",
+     "first_author": "Thys-Jacobs",
+     "year": 1998,
+     "journal": "Am J Obstet Gynecol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "calcium effectively resulted in an overall 48% reduction in total symptom scores from baseline compared with a 30% reduction in placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2656936",
+     "doi": "10.1007/BF02599520",
+     "title": "Calcium supplementation in premenstrual syndrome: a randomized crossover trial.",
+     "first_author": "Thys-Jacobs",
+     "year": 1989,
+     "journal": "J Gen Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "73% of the women reported fewer symptoms during the treatment phase on calcium, 15% preferred placebo, and 12% had no clear preference",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19574172",
+     "doi": "10.1016/S1028-4559(09)60271-0",
+     "title": "Effects of calcium supplement therapy in women with premenstrual syndrome.",
+     "first_author": "Ghanbari",
+     "year": 2009,
+     "journal": "Taiwan J Obstet Gynecol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Early tiredness, appetite changes, and depressive symptoms were significantly improved in the group receiving calcium treatment compared with the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28217679",
+     "doi": "10.5468/ogs.2017.60.1.100",
+     "title": "Effect of calcium on premenstrual syndrome: A double-blind randomized clinical trial.",
+     "first_author": "Shobeiri",
+     "year": 2017,
+     "journal": "Obstet Gynecol Sci",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23963058",
+     "doi": "10.1097/JCP.0b013e31829c7697",
+     "title": "A pilot study to compare fluoxetine, calcium, and placebo in the treatment of premenstrual syndrome.",
+     "first_author": "Yonkers",
+     "year": 2013,
+     "journal": "J Clin Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the effect of calcium was much smaller. Results of this pilot do not support the need for a larger study that would compare these compounds.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38684926",
+     "doi": "10.1093/nutrit/nuae043",
+     "title": "Effect of nutritional interventions on the psychological symptoms of premenstrual syndrome in women of reproductive age: a systematic review of randomized controlled trials.",
+     "first_author": "Robinson",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Treatment with vitamin B6, calcium, and zinc consistently had significant positive effects on the psychological symptoms of PMS.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The one trial that found little (Yonkers 2013) was a small pilot, and its authors said the result didn't justify a bigger study. One of the positive trials (Shobeiri 2017) has starting scores that don't look as evenly matched as the paper says.",
+   "counter_sources": [
+    {
+     "pmid": "23963058",
+     "doi": "10.1097/JCP.0b013e31829c7697",
+     "title": "A pilot study to compare fluoxetine, calcium, and placebo in the treatment of premenstrual syndrome.",
+     "first_author": "Yonkers",
+     "year": 2013,
+     "journal": "J Clin Psychopharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the effect of calcium was much smaller. Results of this pilot do not support the need for a larger study that would compare these compounds.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "2656936",
+     "who": "Thys-Jacobs 1989",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9731851",
+     "who": "Thys-Jacobs 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19574172",
+     "who": "Ghanbari 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23963058",
+     "who": "Yonkers 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "28217679",
+     "who": "Shobeiri 2017",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "kidney-stones",
+   "claim": "Kidney Stones",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 3,
+   "studies_basis": "Kahwati 2018 (JAMA): 3 trials of calcium by itself, which found no extra stones. The warning comes from 3 much bigger trials of calcium plus vitamin D (39,213 people).",
+   "participants": 1259,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Calcium plus vitamin D clearly led to a few more stones. Trials of calcium by itself found none, but they were too small to be sure.",
+   "safety_label": "Raised when taken with D",
+   "effect_number": "Calcium plus vitamin D: +0.33 percentage points (95% CI 0.06 to 0.60). Calcium by itself: 0.00 (-0.87 to 0.87)",
+   "real_life": "About 3 extra people with a kidney stone for every 1,000 taking calcium plus vitamin D.",
+   "groups": [
+    {
+     "group": "Calcium from food",
+     "finding": "The opposite pattern. In 91,731 women followed for 12 years, those who ate the most calcium had about a third fewer stones. Pill users had about 20% more."
+    },
+    {
+     "group": "Drinking plenty",
+     "finding": "In one trial, most women on calcium who passed at least 2 liters of urine a day stayed in the lowest-risk range."
+    }
+   ],
+   "dose": "1,000 mg a day plus vitamin D in the largest trial",
+   "duration": "Up to 7 years",
+   "plain_english": "Taking calcium with vitamin D slightly raises your chance of a kidney stone. Calcium in food doesn't seem to, and may even protect you. One likely reason is that calcium eaten with a meal ties up oxalate, a stone-forming part of food. If you've had stones, ask your doctor first, take any pill with a meal and drink plenty.",
+   "sources": [
+    {
+     "pmid": "29677308",
+     "doi": "10.1001/jama.2017.21640",
+     "title": "Vitamin D, Calcium, or Combined Supplementation for the Primary Prevention of Fractures in Community-Dwelling Adults: Evidence Report and Systematic Review for the US Preventive Services Task Force.",
+     "first_author": "Kahwati",
+     "year": 2018,
+     "journal": "JAMA",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "supplementation with calcium alone was not associated with an increased risk (3 RCTs [n = 1259]; pooled ARD, 0.00% [95% CI, -0.87% to 0.87%])",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16481635",
+     "doi": "10.1056/NEJMoa055218",
+     "title": "Calcium plus vitamin D supplementation and the risk of fractures.",
+     "first_author": "Jackson",
+     "year": 2006,
+     "journal": "N Engl J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "calcium with vitamin D supplementation resulted in a small but significant improvement in hip bone density, did not significantly reduce hip fracture, and increased the risk of kidney stones.",
+     "funding_or_coi": "A correction was published."
+    },
+    {
+     "pmid": "9092314",
+     "doi": "10.7326/0003-4819-126-7-199704010-00001",
+     "title": "Comparison of dietary calcium with supplemental calcium and other nutrients as factors affecting the risk for kidney stones in women.",
+     "first_author": "Curhan",
+     "year": 1997,
+     "journal": "Ann Intern Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "High intake of dietary calcium appears to decrease risk for symptomatic kidney stones, whereas intake of supplemental calcium may increase risk.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25856469",
+     "doi": "10.1080/07315724.2014.959207",
+     "title": "Effects of Hydration and Calcium Supplementation on Urine Calcium Concentration in Healthy Postmenopausal Women.",
+     "first_author": "Harris",
+     "year": 2015,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The increased risk of renal stones with calcium supplement use may be largely eliminated with adequate fluid intake",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three trials of calcium by itself, with 1,259 people, found no extra stones at all.",
+   "counter_sources": [
+    {
+     "pmid": "29677308",
+     "doi": "10.1001/jama.2017.21640",
+     "title": "Vitamin D, Calcium, or Combined Supplementation for the Primary Prevention of Fractures in Community-Dwelling Adults: Evidence Report and Systematic Review for the US Preventive Services Task Force.",
+     "first_author": "Kahwati",
+     "year": 2018,
+     "journal": "JAMA",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "supplementation with calcium alone was not associated with an increased risk (3 RCTs [n = 1259]; pooled ARD, 0.00% [95% CI, -0.87% to 0.87%])",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "high-calcium",
+   "claim": "High Calcium",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "We found no trial of calcium by itself that reported high blood calcium. This row rests on 8 case reports we opened and 2 reviews.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "It rests on case reports, 8 that we read, plus trials that mixed calcium with vitamin D. The danger is real, but we found no good count of how often it happens.",
+   "safety_label": "Risk at very high doses",
+   "effect_number": "Calcium plus vitamin D in older women: 6 vs 2 people with high blood calcium in one 4-year trial",
+   "real_life": "One person in the reports chewed 6 to 12 antacid tablets a day for more than two years and ended up in the hospital with kidney trouble.",
+   "groups": [
+    {
+     "group": "Calcium plus vitamin D",
+     "finding": "In one trial of older women getting about 1,200 mg of calcium a day in total plus vitamin D or placebo, about 9% had a high blood reading at some point. The authors couldn't say which one caused it."
+    },
+    {
+     "group": "Water pills called thiazides, kidney disease or an overactive parathyroid",
+     "finding": "Higher risk. Check with your doctor before taking calcium."
+    }
+   ],
+   "dose": "Large daily amounts, often from calcium carbonate antacids",
+   "duration": "More than two years in one case",
+   "plain_english": "Too much calcium carbonate can push your blood calcium up and hurt your kidneys. It usually happens when people take a lot of calcium antacids for heartburn or stack them on top of supplements, so count those antacids in your daily total. Get medical help if you're taking a lot and feel weak, sick or confused.",
+   "sources": [
+    {
+     "pmid": "19252114",
+     "doi": "10.4065/84.3.261",
+     "title": "Milk-alkali syndrome.",
+     "first_author": "Medarov",
+     "year": 2009,
+     "journal": "Mayo Clin Proc",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Physicians and the public need to be aware of the potential adverse effects of ingesting excessive amounts of calcium carbonate.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23543983",
+     "doi": "10.1080/08998280.2013.11928954",
+     "title": "The calcium-alkali syndrome.",
+     "first_author": "Arroyo",
+     "year": 2013,
+     "journal": "Proc (Bayl Univ Med Cent)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "It is usually caused by the ingestion of large amounts of calcium carbonate salts to prevent or treat osteoporosis and dyspepsia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42890467",
+     "doi": "10.7759/cureus.116335",
+     "title": "The Alkaline Trap: Severe Calcium-Alkali Syndrome Secondary to Chronic Calcium Carbonate Ingestion.",
+     "first_author": "Kaur",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "ingestion of 6-12 Rennie® tablets daily for more than two years for chronic indigestion",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41444901",
+     "doi": "10.1186/s12991-025-00615-4",
+     "title": "Too much of a good thing: OTC calcium carbonate overdose causing milk-alkali syndrome in a psychiatric patient.",
+     "first_author": "She",
+     "year": 2025,
+     "journal": "Ann Gen Psychiatry",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "elevated serum calcium, acute kidney injury, and metabolic alkalosis",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24937025",
+     "doi": "10.1097/GME.0000000000000270",
+     "title": "Incidence of hypercalciuria and hypercalcemia during vitamin D and calcium supplementation in older women.",
+     "first_author": "Gallagher",
+     "year": 2014,
+     "journal": "Menopause",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Whether hypercalciuria and hypercalcemia are caused by calcium, vitamin D, or both is unclear.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28350929",
+     "doi": "10.1001/jama.2017.2115",
+     "title": "Effect of Vitamin D and Calcium Supplementation on Cancer Incidence in Older Women: A Randomized Clinical Trial.",
+     "first_author": "Lappe",
+     "year": 2017,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "renal calculi (16 participants in the vitamin D3 + calcium group and 10 in the placebo group), and elevated serum calcium levels (6 in the vitamin D3 + calcium group and 2 in the placebo group)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23307906",
+     "doi": "10.1177/0884533612467824",
+     "title": "Drug-vitamin D interactions: a systematic review of the literature.",
+     "first_author": "Robien",
+     "year": 2013,
+     "journal": "Nutr Clin Pract",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Use of thiazide diuretics in combination with calcium and vitamin D supplements may cause hypercalcemia in the elderly or those with compromised renal function or hyperparathyroidism.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "heavy-metals",
+   "claim": "Heavy Metals",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "Lab tests of products, not trials in people, so the study count is 0.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Lab tests have found lead in calcium pills, most often in natural kinds like bone meal. Levels have dropped a lot since 2000, but some products still test high.",
+   "safety_label": "Lead in some products",
+   "effect_number": "136 brands bought in 1996: two-thirds were over California's limit of 1.5 micrograms of lead per daily dose. In a later test of 55 brands, bone products averaged 2.3 micrograms per gram, up to 6.7",
+   "real_life": "You can't see or taste it, so buy one with a USP or NSF seal. Those seals mean the product was checked for lead.",
+   "groups": [
+    {
+     "group": "Bone meal, dolomite, oyster shell and coral",
+     "finding": "Bone products had the most lead in a test of 55 brands. In a Thai test of 18 products, every natural kind had some lead, and so did every calcium carbonate."
+    },
+    {
+     "group": "Refined calcium and antacids",
+     "finding": "Usually cleaner: 85% of antacids passed the test of products bought in 1996, and citrate had no lead in the Thai test. But \"refined\" isn't a promise. In another test, 4 of 14 refined products had lead too."
+    },
+    {
+     "group": "Children and pregnancy",
+     "finding": "Lead matters most here, so stick to a product with a testing seal."
+    }
+   ],
+   "dose": "Varies by product and batch",
+   "duration": null,
+   "plain_english": "Some calcium pills contain a little lead, because they start out as bone, shell or rock. Products are much cleaner than they were in the 1990s, but a few still test high. Skip bone meal, and look for a USP or NSF seal.",
+   "sources": [
+    {
+     "pmid": "34096339",
+     "doi": "10.1177/10600280211023328",
+     "title": "Lead in Mineral or Multivitamin-Multimineral Products.",
+     "first_author": "White",
+     "year": 2022,
+     "journal": "Ann Pharmacother",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "some products can still have excessive amounts. Without third-party testing, it is difficult for clinicians and consumers to know which outlier products to avoid",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10753088",
+     "doi": "10.1289/ehp.00108309",
+     "title": "Lead in calcium supplements.",
+     "first_author": "Scelfo",
+     "year": 2000,
+     "journal": "Environ Health Perspect",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Two-thirds of those calcium supplements failed to meet the 1999 California criteria for acceptable lead levels (1.5 microg/daily dose of calcium) in consumer products.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12623663",
+     "doi": "10.1080/0265203021000053588",
+     "title": "Analysis of lead in 55 brands of dietary calcium supplements by graphite furnace atomic absorption spectrometry after microwave digestion.",
+     "first_author": "Kim",
+     "year": 2003,
+     "journal": "Food Addit Contam",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Ca supplements made of bone have the highest Pb contents (2.3 microg g(-1)) with a wide range (0.1-6.7 microg g(-1)).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22338928",
+     "doi": null,
+     "title": "Calcium supplement: humanity's double-edged sword.",
+     "first_author": "Bunyaratavej",
+     "year": 2011,
+     "journal": "J Med Assoc Thai",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10989406",
+     "doi": "10.1001/jama.284.11.1425",
+     "title": "Lead content of calcium supplements.",
+     "first_author": "Ross",
+     "year": 2000,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Four of 7 natural products had measurable lead content",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "Count your food first, then take only what's missing. Most adults need about 1,000 mg a day in total from food and pills. Women over 50 and everyone over 70 need 1,200 mg, and ages 9 to 18 need 1,300 mg. Trials of the pills mostly used 500 to 1,200 mg a day.",
+  "timing": "No more than 500 mg at once, because you absorb a smaller share of a big dose: 36% of 300 mg in one study, but 28% of 1,000 mg. Keep it away from thyroid medicine, some antibiotics, iron and osteoporosis pills. Time of day matters less than food: one study found morning and evening worked alike, and a short one favored bedtime for slowing bone breakdown. But another found that calcium at bedtime made urine more likely to form stones, and calcium with a meal didn't.",
+  "with_food": "Take carbonate with a meal. Citrate works with or without food, but a meal is still the safer bet if you're prone to kidney stones.",
+  "sources": [
+   {
+    "pmid": "21118827",
+    "doi": "10.1210/jc.2010-2704",
+    "title": "The 2011 report on dietary reference intakes for calcium and vitamin D from the Institute of Medicine: what clinicians need to know.",
+    "first_author": "Ross",
+    "year": 2011,
+    "journal": "J Clin Endocrinol Metab",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "among postmenopausal women, high calcium intake from supplements may be concerning",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17507729",
+    "doi": "10.1177/0115426507022003286",
+    "title": "Calcium supplementation in clinical practice: a review of forms, doses, and indications.",
+    "first_author": "Straub",
+    "year": 2007,
+    "journal": "Nutr Clin Pract",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The maximum dose of elemental calcium that should be taken at a time is 500 mg.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10367025",
+    "doi": "10.1007/s001980050111",
+    "title": "Absorption of calcium as the carbonate and citrate salts, with some observations on method.",
+    "first_author": "Heaney",
+    "year": 1999,
+    "journal": "Osteoporos Int",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "for both salts combined was 36.0% at the 300 mg load and 28.4% at the 1000 mg load",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "4000241",
+    "doi": "10.1056/NEJM198507113130202",
+    "title": "Calcium absorption and achlorhydria.",
+    "first_author": "Recker",
+    "year": 1985,
+    "journal": "N Engl J Med",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Administration of calcium carbonate as part of a normal breakfast resulted in completely normal absorption in the achlorhydric subjects.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11522557",
+    "doi": "10.1093/ajcn/74.3.335",
+    "title": "Does it make a difference how and when you take your calcium? The acute effects of calcium on calcium and bone metabolism.",
+    "first_author": "Kärkkäinen",
+    "year": 2001,
+    "journal": "Am J Clin Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The effect was similar whether calcium was taken in the morning or in the evening.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16858933",
+    "doi": null,
+    "title": "Comparing the effect of short term post meals and bedtime calcium supplementation on the C-terminal telopeptide crosslinks and PTH levels in postmenopausal osteopenic women.",
+    "first_author": "Chuengsamarn",
+    "year": 2005,
+    "journal": "J Med Assoc Thai",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The bedtime calcium supplementation appeared to reduce the bone resorption marker and night time serum PTH levels greater than the post meal calcium supplementation in this short term period study.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15086924",
+    "doi": "10.1111/j.1523-1755.2004.00587.x",
+    "title": "Schedule of taking calcium supplement and the risk of nephrolithiasis.",
+    "first_author": "Domrongkitchaiporn",
+    "year": 2004,
+    "journal": "Kidney Int",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Calcium supplement should be taken with meal in order to avoid increasing the risk of calcium oxalate nephrolithiasis.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Calcium carbonate",
+   "what_we_know": "The cheapest kind, and the one in many antacids. It needs stomach acid, so take it with a meal. In people whose stomachs make no acid, only 4% got absorbed on an empty stomach, but it absorbed normally with breakfast.",
+   "sources": [
+    {
+     "pmid": "17507729",
+     "doi": "10.1177/0115426507022003286",
+     "title": "Calcium supplementation in clinical practice: a review of forms, doses, and indications.",
+     "first_author": "Straub",
+     "year": 2007,
+     "journal": "Nutr Clin Pract",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The maximum dose of elemental calcium that should be taken at a time is 500 mg.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "4000241",
+     "doi": "10.1056/NEJM198507113130202",
+     "title": "Calcium absorption and achlorhydria.",
+     "first_author": "Recker",
+     "year": 1985,
+     "journal": "N Engl J Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Administration of calcium carbonate as part of a normal breakfast resulted in completely normal absorption in the achlorhydric subjects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10367025",
+     "doi": "10.1007/s001980050111",
+     "title": "Absorption of calcium as the carbonate and citrate salts, with some observations on method.",
+     "first_author": "Heaney",
+     "year": 1999,
+     "journal": "Osteoporos Int",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "when taken with food, calcium from the carbonate salt is fully as absorbable as from the citrate",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Calcium citrate",
+   "what_we_know": "The better pick if you take acid blockers, have low stomach acid or want to take it without food. One review found it absorbs 22% to 27% better than carbonate. A careful study that gave both with breakfast found no difference at all. In people who'd had weight-loss surgery, citrate did a little better. It also had no lead in one small lab test, when every carbonate product had some.",
+   "sources": [
+    {
+     "pmid": "17507729",
+     "doi": "10.1177/0115426507022003286",
+     "title": "Calcium supplementation in clinical practice: a review of forms, doses, and indications.",
+     "first_author": "Straub",
+     "year": 2007,
+     "journal": "Nutr Clin Pract",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Research on hydroxyapatite as a source of calcium is limited, so this form of calcium is not recommended.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11329115",
+     "doi": "10.1097/00045391-199911000-00005",
+     "title": "Meta-analysis of calcium bioavailability: a comparison of calcium citrate with calcium carbonate.",
+     "first_author": "Sakhaee",
+     "year": 1999,
+     "journal": "Am J Ther",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Calcium citrate is better absorbed than calcium carbonate by approximately 22% to 27%, either on an empty stomach or co-administered with meals.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10367025",
+     "doi": "10.1007/s001980050111",
+     "title": "Absorption of calcium as the carbonate and citrate salts, with some observations on method.",
+     "first_author": "Heaney",
+     "year": 1999,
+     "journal": "Osteoporos Int",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "when taken with food, calcium from the carbonate salt is fully as absorbable as from the citrate",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39603923",
+     "doi": "10.1016/j.soard.2024.10.034",
+     "title": "Comparison of calcium citrate and calcium carbonate absorption in patients with a Roux-en-Y gastric bypass, sleeve gastrectomy, and one-anastomosis gastric bypass: a double-blind, randomized cross-over trial.",
+     "first_author": "Hany",
+     "year": 2025,
+     "journal": "Surg Obes Relat Dis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ca citrate was significantly better than carbonate in reducing PTH levels, enhancing relative Ca bioavailability, and increasing urinary Ca excretion",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22338928",
+     "doi": null,
+     "title": "Calcium supplement: humanity's double-edged sword.",
+     "first_author": "Bunyaratavej",
+     "year": 2011,
+     "journal": "J Med Assoc Thai",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Coral calcium",
+   "what_we_know": "Not worth paying extra for. The one absorption test we found in people gave 12 adults a single dose in crackers and only measured calcium in their urine. It hinted at better absorption than plain carbonate. Nobody seems to have tested it on people's bones. A 4-week study in people with metabolic syndrome used a special hydrogen-loaded version and had no comparison group, so it proves nothing. Coral also had lead in one lab test, just like plain carbonate did.",
+   "sources": [
+    {
+     "pmid": "10683804",
+     "doi": "10.3177/jnsv.45.509",
+     "title": "Calcium absorption from the ingestion of coral-derived calcium by humans.",
+     "first_author": "Ishitani",
+     "year": 1999,
+     "journal": "J Nutr Sci Vitaminol (Tokyo)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The present data, though from a relatively few study subjects, suggest that the calcium of coral origin is better absorbed",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37521410",
+     "doi": "10.3389/fnut.2023.1198524",
+     "title": "Evaluation of the safety and potential lipid-lowering effects of oral hydrogen-rich coral calcium (HRCC) capsules in patients with metabolic syndrome: a prospective case series study.",
+     "first_author": "Chiu",
+     "year": 2023,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Only changes in blood TG reached significance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22338928",
+     "doi": null,
+     "title": "Calcium supplement: humanity's double-edged sword.",
+     "first_author": "Bunyaratavej",
+     "year": 2011,
+     "journal": "J Med Assoc Thai",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Bone meal and hydroxyapatite (MCHA)",
+   "what_we_know": "Ground-up animal bone, or a purified version of it. Bone products had the most lead of any type in a test of 55 brands. A clinical review says there's too little research to recommend hydroxyapatite. Skip bone meal.",
+   "sources": [
+    {
+     "pmid": "12623663",
+     "doi": "10.1080/0265203021000053588",
+     "title": "Analysis of lead in 55 brands of dietary calcium supplements by graphite furnace atomic absorption spectrometry after microwave digestion.",
+     "first_author": "Kim",
+     "year": 2003,
+     "journal": "Food Addit Contam",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Ca supplements made of bone have the highest Pb contents (2.3 microg g(-1)) with a wide range (0.1-6.7 microg g(-1)).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17507729",
+     "doi": "10.1177/0115426507022003286",
+     "title": "Calcium supplementation in clinical practice: a review of forms, doses, and indications.",
+     "first_author": "Straub",
+     "year": 2007,
+     "journal": "Nutr Clin Pract",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Research on hydroxyapatite as a source of calcium is limited, so this form of calcium is not recommended.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34096339",
+     "doi": "10.1177/10600280211023328",
+     "title": "Lead in Mineral or Multivitamin-Multimineral Products.",
+     "first_author": "White",
+     "year": 2022,
+     "journal": "Ann Pharmacother",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "some products can still have excessive amounts. Without third-party testing, it is difficult for clinicians and consumers to know which outlier products to avoid",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Oyster shell and dolomite",
+   "what_we_know": "Natural sources of calcium. In one US test, 4 of 7 natural oyster shell products had lead you could measure, though so did 4 of 14 refined ones. If you buy one, get a USP or NSF seal.",
+   "sources": [
+    {
+     "pmid": "10989406",
+     "doi": "10.1001/jama.284.11.1425",
+     "title": "Lead content of calcium supplements.",
+     "first_author": "Ross",
+     "year": 2000,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Four of 7 natural products had measurable lead content",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34096339",
+     "doi": "10.1177/10600280211023328",
+     "title": "Lead in Mineral or Multivitamin-Multimineral Products.",
+     "first_author": "White",
+     "year": 2022,
+     "journal": "Ann Pharmacother",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "some products can still have excessive amounts. Without third-party testing, it is difficult for clinicians and consumers to know which outlier products to avoid",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Calcium from food",
+   "what_we_know": "The best place to start. In trials it raised bone density about as much as pills did, and long-term studies haven't linked it to heart attacks. People who eat more of it also get fewer kidney stones, not more.",
+   "sources": [
+    {
+     "pmid": "26420598",
+     "doi": "10.1136/bmj.h4183",
+     "title": "Calcium intake and bone mineral density: systematic review and meta-analysis.",
+     "first_author": "Tai",
+     "year": 2015,
+     "journal": "BMJ",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Increasing calcium intake from dietary sources or by taking calcium supplements produces small non-progressive increases in BMD, which are unlikely to lead to a clinically significant reduction in risk of fracture.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31625814",
+     "doi": "10.1080/07315724.2019.1649219",
+     "title": "The Evidence and Controversy Between Dietary Calcium Intake and Calcium Supplementation and the Risk of Cardiovascular Disease: A Systematic Review and Meta-Analysis of Cohort Studies and Randomized Controlled Trials.",
+     "first_author": "Yang",
+     "year": 2020,
+     "journal": "J Am Coll Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "calcium intake from dietary sources do not adequately increase the risk of CVD including CHD and stroke, while calcium supplements might raise CHD risk, especially MI",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9092314",
+     "doi": "10.7326/0003-4819-126-7-199704010-00001",
+     "title": "Comparison of dietary calcium with supplemental calcium and other nutrients as factors affecting the risk for kidney stones in women.",
+     "first_author": "Curhan",
+     "year": 1997,
+     "journal": "Ann Intern Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "High intake of dietary calcium appears to decrease risk for symptomatic kidney stones, whereas intake of supplemental calcium may increase risk.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "2,500 mg a day for ages 19 to 50 and 2,000 mg a day over 50. For ages 9 to 18 it's 3,000 mg. Food, pills and antacids all count toward it. The heart and kidney stone questions come up at normal pill doses, so staying under the limit doesn't settle them.",
+  "side_effects": "Constipation is the main one: 13% of women on 1,200 mg a day had it vs 9% on placebo in a 5-year trial. Gut complaints overall, like cramps and bloating, hit about 14 in 100 people vs 10 in 100 on placebo.",
+  "interactions": "Calcium blocks several medicines if you take them together. Thyroid medicine (levothyroxine): calcium cuts how much you absorb by about 20% to 25%, whichever form you use, so keep them well apart. Ciprofloxacin and similar antibiotics: about 40% less gets in, so take the antibiotic at least 2 hours before calcium. For any other antibiotic, ask your pharmacist. Iron: calcium taken with food cuts iron absorption, so take them at different times. In people with good iron stores, 6 months of calcium with meals didn't lower them. Osteoporosis pills like alendronate: take them first thing with plain water, at least 30 minutes before any food, drink or other pill, calcium included. Water pills called thiazides: adding calcium and vitamin D can push blood calcium too high.",
+  "talk_to_clinician_first": "Check with a doctor first if you've had kidney stones, kidney disease, heart disease, high blood calcium or an overactive parathyroid, or if you take thyroid medicine, a thiazide water pill or osteoporosis medicine. If a doctor told you to take calcium, don't stop because of this page. Pregnant? Follow your prenatal team's advice.",
+  "sources": [
+   {
+    "pmid": "21118827",
+    "doi": "10.1210/jc.2010-2704",
+    "title": "The 2011 report on dietary reference intakes for calcium and vitamin D from the Institute of Medicine: what clinicians need to know.",
+    "first_author": "Ross",
+    "year": 2011,
+    "journal": "J Clin Endocrinol Metab",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "among postmenopausal women, high calcium intake from supplements may be concerning",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16636212",
+    "doi": "10.1001/archinte.166.8.869",
+    "title": "Effects of calcium supplementation on clinical fracture and bone structure: results of a 5-year, double-blind, placebo-controlled trial in elderly women.",
+    "first_author": "Prince",
+    "year": 2006,
+    "journal": "Arch Intern Med",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "constipation was the only event increased by the treatment (calcium group, 13.4%; placebo group, 9.1%)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22139587",
+    "doi": "10.1002/jbmr.1484",
+    "title": "Adverse events from calcium supplementation: relationship to errors in myocardial infarction self-reporting in randomized controlled trials of calcium supplementation.",
+    "first_author": "Lewis",
+    "year": 2012,
+    "journal": "J Bone Miner Res",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "calcium tablets increase the incidence of adverse GI events, which may account for an increase in self-reported MI in calcium treated patients but not controls",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21595516",
+    "doi": "10.1089/thy.2010.0296",
+    "title": "Absorption of levothyroxine when coadministered with various calcium formulations.",
+    "first_author": "Zamfirescu",
+    "year": 2011,
+    "journal": "Thyroid",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "hypothyroid patients should be cautioned to take their levothyroxine well-separated from all of these calcium formulations",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10838651",
+    "doi": "10.1001/jama.283.21.2822",
+    "title": "Effect of calcium carbonate on the absorption of levothyroxine.",
+    "first_author": "Singh",
+    "year": 2000,
+    "journal": "JAMA",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "calcium carbonate reduces T(4) absorption and increases serum thyrotropin levels",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1503446",
+    "doi": "10.1128/AAC.36.4.830",
+    "title": "Effects of aluminum hydroxide and calcium carbonate antacids on the bioavailability of ciprofloxacin.",
+    "first_author": "Frost",
+    "year": 1992,
+    "journal": "Antimicrob Agents Chemother",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The relative bioavailability of Cipro when given with calcium carbonate was approximately 60% of the control value.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8471407",
+    "doi": null,
+    "title": "The influence of chronic administration of calcium carbonate on the bioavailability of oral ciprofloxacin.",
+    "first_author": "Sahai",
+    "year": 1993,
+    "journal": "Br J Clin Pharmacol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "administration of ciprofloxacin 2 h before ingestion of the supplement is suggested",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1984334",
+    "doi": "10.1093/ajcn/53.1.106",
+    "title": "Calcium supplementation: effect on iron absorption.",
+    "first_author": "Cook",
+    "year": 1991,
+    "journal": "Am J Clin Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "All calcium supplements inhibited absorption of the iron supplement when taken with food.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9665102",
+    "doi": "10.1093/ajcn/68.1.96",
+    "title": "Effect of calcium supplementation on daily nonheme-iron absorption and long-term iron status.",
+    "first_author": "Minihane",
+    "year": 1998,
+    "journal": "Am J Clin Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "long-term supplementation with calcium did not reduce plasma ferritin concentrations in iron-replete adults",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "7554702",
+    "doi": "10.1016/0009-9236(95)90245-7",
+    "title": "Studies of the oral bioavailability of alendronate.",
+    "first_author": "Gertz",
+    "year": 1995,
+    "journal": "Clin Pharmacol Ther",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "patients take the drug with water after an overnight fast and at least 30 minutes before any other food or beverage",
+    "funding_or_coi": "Several authors worked for Merck"
+   },
+   {
+    "pmid": "24204155",
+    "doi": "10.2147/TCRM.S52291",
+    "title": "Eliminating the need for fasting with oral administration of bisphosphonates.",
+    "first_author": "Pazianas",
+    "year": 2013,
+    "journal": "Ther Clin Risk Manag",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "when taken with food or beverages create complexes that cannot be absorbed",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23307906",
+    "doi": "10.1177/0884533612467824",
+    "title": "Drug-vitamin D interactions: a systematic review of the literature.",
+    "first_author": "Robien",
+    "year": 2013,
+    "journal": "Nutr Clin Pract",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Use of thiazide diuretics in combination with calcium and vitamin D supplements may cause hypercalcemia in the elderly or those with compromised renal function or hyperparathyroidism.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Calcium pills prevent broken bones",
+   "reality": "Not that anyone has clearly shown. In 11 trials of calcium by itself, about 10 in 100 people broke a bone vs about 11 in 100 without it. The pills do raise bone density by about 1%, but that hasn't turned into clearly fewer breaks.",
+   "sources": [
+    {
+     "pmid": "42161415",
+     "doi": "10.1136/bmj-2025-088050",
+     "title": "Calcium, vitamin D, or combined supplementation to prevent fractures and falls: systematic review and meta-analysis.",
+     "first_author": "Massé",
+     "year": 2026,
+     "journal": "BMJ",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "For the primary outcome of any fracture, little to no effect was found from use of calcium supplements (11 trials, 9067 participants; risk ratio 0.91, 95% confidence interval 0.81 to 1.01; moderate certainty)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26420598",
+     "doi": "10.1136/bmj.h4183",
+     "title": "Calcium intake and bone mineral density: systematic review and meta-analysis.",
+     "first_author": "Tai",
+     "year": 2015,
+     "journal": "BMJ",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Increasing calcium intake from dietary sources or by taking calcium supplements produces small non-progressive increases in BMD, which are unlikely to lead to a clinically significant reduction in risk of fracture.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More calcium means stronger bones",
+   "reality": "The bump comes in the first year and then stops. Going over the daily limit only adds risk.",
+   "sources": [
+    {
+     "pmid": "26420598",
+     "doi": "10.1136/bmj.h4183",
+     "title": "Calcium intake and bone mineral density: systematic review and meta-analysis.",
+     "first_author": "Tai",
+     "year": 2015,
+     "journal": "BMJ",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Increasing calcium intake from dietary sources or by taking calcium supplements produces small non-progressive increases in BMD, which are unlikely to lead to a clinically significant reduction in risk of fracture.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21118827",
+     "doi": "10.1210/jc.2010-2704",
+     "title": "The 2011 report on dietary reference intakes for calcium and vitamin D from the Institute of Medicine: what clinicians need to know.",
+     "first_author": "Ross",
+     "year": 2011,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "among postmenopausal women, high calcium intake from supplements may be concerning",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Calcium burns fat",
+   "reality": "Seventeen trials found a difference of about a third of a pound.",
+   "sources": [
+    {
+     "pmid": "38721870",
+     "doi": "10.1002/14651858.CD012268.pub2",
+     "title": "Calcium supplementation for people with overweight or obesity.",
+     "first_author": "Cormick",
+     "year": 2024,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "calcium supplementation compared to placebo or control may result in little to no difference in body weight (mean difference (MD) -0.15 kg, 95% confidence interval (CI) -0.55 to 0.24",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Coral calcium is special",
+   "reality": "The case for it is one single-dose test in 12 people. We found no trial showing it does more for your bones than cheaper calcium.",
+   "sources": [
+    {
+     "pmid": "10683804",
+     "doi": "10.3177/jnsv.45.509",
+     "title": "Calcium absorption from the ingestion of coral-derived calcium by humans.",
+     "first_author": "Ishitani",
+     "year": 1999,
+     "journal": "J Nutr Sci Vitaminol (Tokyo)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The present data, though from a relatively few study subjects, suggest that the calcium of coral origin is better absorbed",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Milk and cheese give you kidney stones",
+   "reality": "It looks like the opposite. In a 12-year study of 91,731 women, those who ate the most calcium had about a third fewer stones. It was the pill users who had more.",
+   "sources": [
+    {
+     "pmid": "9092314",
+     "doi": "10.7326/0003-4819-126-7-199704010-00001",
+     "title": "Comparison of dietary calcium with supplemental calcium and other nutrients as factors affecting the risk for kidney stones in women.",
+     "first_author": "Curhan",
+     "year": 1997,
+     "journal": "Ann Intern Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "High intake of dietary calcium appears to decrease risk for symptomatic kidney stones, whereas intake of supplemental calcium may increase risk.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Lifters need extra calcium to perform",
+   "reality": "Not if you eat well. A review of vitamins and minerals in sport found they don't boost performance in well-fed athletes. In a cycling trial, 1,000 mg before a ride didn't slow bone breakdown either.",
+   "sources": [
+    {
+     "pmid": "34662692",
+     "doi": "10.1016/j.fct.2021.112618",
+     "title": "Micronutrients and athletic performance: A review.",
+     "first_author": "Beck",
+     "year": 2021,
+     "journal": "Food Chem Toxicol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Currently the balance of the literature suggests that micronutrient supplementation in well-nourished athletes does not enhance physical performance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28248693",
+     "doi": "10.1249/MSS.0000000000001239",
+     "title": "Calcium Supplementation Attenuates Disruptions in Calcium Homeostasis during Exercise.",
+     "first_author": "Sherk",
+     "year": 2017,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no effect of Ca on the change in C-terminal telopeptide of type I collagen",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Antacids don't count as calcium",
+   "reality": "They do if they're calcium carbonate. People have ended up in the hospital from taking too many for heartburn.",
+   "sources": [
+    {
+     "pmid": "23543983",
+     "doi": "10.1080/08998280.2013.11928954",
+     "title": "The calcium-alkali syndrome.",
+     "first_author": "Arroyo",
+     "year": 2013,
+     "journal": "Proc (Bayl Univ Med Cent)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "It is usually caused by the ingestion of large amounts of calcium carbonate salts to prevent or treat osteoporosis and dyspepsia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42890467",
+     "doi": "10.7759/cureus.116335",
+     "title": "The Alkaline Trap: Severe Calcium-Alkali Syndrome Secondary to Chronic Calcium Carbonate Ingestion.",
+     "first_author": "Kaur",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "ingestion of 6-12 Rennie® tablets daily for more than two years for chronic indigestion",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Colon Polyps",
+   "why": "Calcium has 4 pooled trials on new colon polyps in people who already had one, a different question from cancer itself. It's covered inside Cancer Risk for now. By the rules it would likely be a C: small benefit, but the largest trial found nothing clear."
+  }
+ ],
+ "unsure": [
+  "Bone Density: the rubric has no cut-off for bone density. We treated about 1% as too small to matter, as the review's own authors do and as the vitamin D page does. Some experts would call it a small real benefit.",
+  "Preeclampsia: the 2025 Cochrane review reversed the 2018 one by dropping trials it couldn't trust. The World Health Organization still recommends calcium where diets are low in it. An expert could argue for mixed.",
+  "Heart Disease: reviews disagree on nearly the same trials. We couldn't check the funding of Yang 2020, Lewis 2015, Huo 2023 or Sim 2023 from the abstracts.",
+  "Blood Pressure: the 18 trials include food with added calcium, and the abstract doesn't say how many.",
+  "Bone Density: the percentages pool all 51 supplement trials, 38 of which used calcium by itself.",
+  "LDL Cholesterol: a 2017 review of 22 trials found about 5 mg/dL lower LDL, but it mixed in calcium plus vitamin D, so we left the row out until the calcium-only trials can be counted.",
+  "PMS Symptoms: a sixth trial, Shehata 2016, was retracted and is not counted. Ghanbari 2009's abstract gives no headcount.",
+  "Cochrane reviews and several others were read as abstracts, because the full text wasn't available through our tools.",
+  "Scite check pending: the call limit was used up. All 76 papers were found in OpenAlex, with none flagged as retracted, and none carried a retraction notice in PubMed.",
+  "We couldn't find a good source on calcium with tetracycline or doxycycline, so the page says to ask a pharmacist."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "calcium supplementation and fractures, falls, bone mineral density (reviews and large trials)",
+   "results": "Massé 2026 and Tai 2015 used as main sources; Prince, Weaver, Sharifan, Kahwati and the Women's Health Initiative also read"
+  },
+  {
+   "tool": "PubMed",
+   "query": "calcium supplements and myocardial infarction, cardiovascular disease, coronary heart disease (reviews)",
+   "results": "Reviews on both sides read; 11 cited"
+  },
+  {
+   "tool": "PubMed",
+   "query": "calcium supplementation and blood pressure; body weight; LDL cholesterol",
+   "results": "2 Cochrane reviews used as main sources, 3 others cited; the LDL reviews were read but not used for a row"
+  },
+  {
+   "tool": "PubMed",
+   "query": "calcium in pregnancy, preeclampsia and preterm birth",
+   "results": "3 Cochrane reviews and 3 other papers cited"
+  },
+  {
+   "tool": "PubMed",
+   "query": "calcium and cancer, colorectal adenoma, serrated polyps",
+   "results": "1 cancer review, 1 polyp review and 4 trial papers cited"
+  },
+  {
+   "tool": "PubMed",
+   "query": "calcium and premenstrual syndrome",
+   "results": "5 trials counted by hand; 1 retracted trial, 1 trial with vitamin D and 1 repeat report left out"
+  },
+  {
+   "tool": "PubMed",
+   "query": "calcium supplements and kidney stones; hypercalcemia; milk-alkali and calcium-alkali syndrome",
+   "results": "8 case reports and 2 reviews opened. A targeted search for trials of calcium by itself reporting high blood calcium found none"
+  },
+  {
+   "tool": "PubMed",
+   "query": "lead in calcium supplements, bone meal, dolomite, oyster shell, coral",
+   "results": "5 lab tests and reviews cited"
+  },
+  {
+   "tool": "PubMed",
+   "query": "calcium carbonate vs citrate absorption; coral calcium; hydroxyapatite",
+   "results": "8 papers cited; the 24 results for coral calcium were all checked"
+  },
+  {
+   "tool": "PubMed",
+   "query": "calcium supplement at morning, evening or bedtime, randomized",
+   "results": "17 matches; 3 papers on timing cited"
+  },
+  {
+   "tool": "PubMed",
+   "query": "calcium with levothyroxine, ciprofloxacin, tetracycline, iron, alendronate, thiazides",
+   "results": "9 papers cited; nothing usable found on tetracycline"
+  },
+  {
+   "tool": "PubMed",
+   "query": "calcium and athletic performance, stress fracture",
+   "results": "2 papers cited"
+  }
+ ]
+}
