@@ -1,0 +1,2291 @@
+{
+ "slug": "vitamin-c",
+ "name": "Vitamin C",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Daily vitamin C shortens colds a little but won't stop you catching them, and starting once you're sick hasn't reliably helped; food or a cheap 200 mg pill covers most people.",
+ "rows": [
+  {
+   "id": "cold-duration",
+   "claim": "Cold Duration",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 15,
+   "studies_basis": "At least 15 trials of daily vitamin C compared cold length with a control group, counted by hand (list in counted_trials). This is a floor: the 2013 Cochrane review pooled 31 comparisons (9,745 colds), but some trials gave more than one comparison. Trials that only started vitamin C after symptoms began answer a different question and are not counted here (7 comparisons, 3,249 colds, no consistent effect).",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Dozens of comparisons pooled together show slightly shorter colds, but only in people who already took it every day. Single trials disagree, and starting once you're sick hasn't worked reliably.",
+   "safety_label": null,
+   "effect_number": "Daily use: 8% shorter in adults (95% CI 3% to 12%), 14% shorter in children (7% to 21%). Separate 2022 pool: SMD -0.36 (-0.62 to -0.09). Started after symptoms: no consistent effect.",
+   "real_life": "If your colds usually last a week, that's roughly half a day less for an adult and a day less for a child.",
+   "groups": [
+    {
+     "group": "Starting it once you feel sick",
+     "finding": "No reliable benefit. In a trial of 400 volunteers, 1 to 3 g a day at the first symptoms did no better than a tiny dose. One older trial saw shorter colds with 8 g on day one, but nobody has properly confirmed it."
+    },
+    {
+     "group": "Children taking it daily",
+     "finding": "Colds about 14% shorter, or 18% shorter with 1 to 2 g a day."
+    },
+    {
+     "group": "How bad the cold feels",
+     "finding": "With at least 1 g a day, colds were about 15% milder. The rough days got shorter, not the sniffly ones."
+    },
+    {
+     "group": "COVID-19",
+     "finding": "8 g a day after a positive test did not clearly speed recovery in a trial of 214 people that was stopped early."
+    }
+   ],
+   "dose": "Usually 1 g a day or more, taken daily before getting sick",
+   "duration": "Weeks to months",
+   "plain_english": "Taking vitamin C every day makes colds a little shorter and a bit milder. The catch is that you have to be taking it before you get sick. Grabbing it at the first sneeze hasn't reliably helped, and that's how most people use it.",
+   "sources": [
+    {
+     "pmid": "23440782",
+     "doi": "10.1002/14651858.CD000980.pub4",
+     "title": "Vitamin C for preventing and treating the common cold.",
+     "first_author": "Hemilä",
+     "year": 2013,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In adults the duration of colds was reduced by 8% (3% to 12%) and in children by 14% (7% to 21%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38082300",
+     "doi": "10.1186/s12889-023-17229-8",
+     "title": "Vitamin C reduces the severity of common colds: a meta-analysis.",
+     "first_author": "Hemilä",
+     "year": 2023,
+     "journal": "BMC Public Health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Compared to placebo, vitamin C significantly decreased the severity of the common cold by 15% (95% CI 9-21%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34967304",
+     "doi": "10.2174/2772432817666211230100723",
+     "title": "Effect of Vitamin C Supplements on Respiratory Tract Infections: A Systematic Review and Meta-Analysis.",
+     "first_author": "Keya",
+     "year": 2022,
+     "journal": "Curr Rev Clin Exp Pharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "our study revealed that vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28353648",
+     "doi": "10.3390/nu9040339",
+     "title": "Vitamin C and Infections.",
+     "first_author": "Hemilä",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Therapeutic studies have hitherto not shown consistent benefit from vitamin C.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Trials that started vitamin C after symptoms began mostly found nothing: 400 volunteers on 1 to 3 g a day, and 1,524 volunteers (482 colds) on 10 g over two and a half days. A 1975 trial at the NIH also warned that people had guessed which pill they were on, which could explain the small effect.",
+   "counter_sources": [
+    {
+     "pmid": "11700812",
+     "doi": "10.5694/j.1326-5377.2001.tb143618.x",
+     "title": "Mega-dose vitamin C in treatment of the common cold: a randomised controlled trial.",
+     "first_author": "Audera",
+     "year": 2001,
+     "journal": "Med J Aust",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Doses of vitamin C in excess of 1 g daily taken shortly after onset of a cold did not reduce the duration or severity of cold symptoms in healthy adult volunteers",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "338079",
+     "doi": "10.1136/jech.31.3.189",
+     "title": "A trial of ascorbic acid in the treatment of the common cold.",
+     "first_author": "Tyrrell",
+     "year": 1977,
+     "journal": "Br J Prev Soc Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ascorbic acid is of no value in the treatment of the common cold",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "163386",
+     "doi": null,
+     "title": "Ascorbic acid for the common cold. A prophylactic and therapeutic trial.",
+     "first_author": "Karlowski",
+     "year": 1975,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ascorbic acid had at best only a minor influence on the duration and severity of colds, and that the effects demonstrated might be explained equally well by a break in the double blind",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33576820",
+     "doi": "10.1001/jamanetworkopen.2021.0369",
+     "title": "Effect of High-Dose Zinc and Ascorbic Acid Supplementation vs Usual Care on Symptom Length and Reduction Among Ambulatory Patients With SARS-CoV-2 Infection: The COVID A to Z Randomized Clinical Trial.",
+     "first_author": "Thomas",
+     "year": 2021,
+     "journal": "JAMA Netw Open",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not significantly decrease the duration of symptoms compared with standard of care",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "5057006",
+     "who": "Anderson 1972",
+     "result": "split"
+    },
+    {
+     "pmid": "4586102",
+     "who": "Coulehan 1974 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "4601508",
+     "who": "Anderson 1974",
+     "result": "none"
+    },
+    {
+     "pmid": "163386",
+     "who": "Karlowski 1975",
+     "result": "split"
+    },
+    {
+     "pmid": "787788",
+     "who": "Coulehan 1976",
+     "result": "none"
+    },
+    {
+     "pmid": "897573",
+     "who": "Ludvigsson 1977, pilot study",
+     "result": "split"
+    },
+    {
+     "pmid": "897573",
+     "who": "Ludvigsson 1977, main study",
+     "result": "split"
+    },
+    {
+     "pmid": "318715",
+     "who": "Miller 1977",
+     "result": "split"
+    },
+    {
+     "pmid": "368370",
+     "who": "Pitt 1979",
+     "result": "none"
+    },
+    {
+     "pmid": "7033746",
+     "who": "Carr 1981",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8185726",
+     "who": "Peters 1993",
+     "result": "split"
+    },
+    {
+     "pmid": "12201356",
+     "who": "Van Straten 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16118650",
+     "who": "Sasazuki 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "20689965",
+     "who": "Constantini 2011",
+     "result": "split"
+    },
+    {
+     "pmid": "25010554",
+     "who": "Johnston 2014",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "respiratory-infections",
+   "claim": "Respiratory Infections",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 18,
+   "studies_basis": "At least 18 trials of daily vitamin C reported how many people got colds or similar infections against a control group, counted by hand (list in counted_trials). This is a floor: the 2013 Cochrane review pooled 29 comparisons (11,306 people), 24 in the general public and 5 in people under heavy physical stress, and some trials gave more than one comparison.",
+   "participants": 11306,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Over 10,000 ordinary people tested, and those on vitamin C caught colds about as often. Some trials did see fewer colds, but put them all together and the difference almost disappears.",
+   "safety_label": null,
+   "effect_number": "General public: RR 0.97 (95% CI 0.94 to 1.00), 10,708 people. Marathon runners, skiers and soldiers: RR 0.48 (0.35 to 0.64), 598 people.",
+   "real_life": "Out of 100 people who would normally catch a cold, about 3 might avoid it. You'd never notice.",
+   "groups": [
+    {
+     "group": "Very hard training or extreme cold",
+     "finding": "Colds cut by about half in five trials: three of marathon runners in South Africa, one of soldiers on winter exercises, one of children at a ski camp. That was 598 people, around short bursts of hard effort."
+    },
+    {
+     "group": "Regular athletes",
+     "finding": "Not proven. A winter-long trial of 39 teenage swimmers found just as many infections with 1 g a day."
+    },
+    {
+     "group": "Army recruits",
+     "finding": "6 g a day for 30 days cut diagnosed colds by about 20% in 1,444 Korean recruits. Another trial of 674 US marine recruits on 2 g a day found no difference."
+    },
+    {
+     "group": "People who get very little vitamin C",
+     "finding": "May catch fewer colds. A trial of 28 young men with lowish levels saw 7 people get colds on vitamin C and 11 on placebo."
+    }
+   ],
+   "dose": "200 mg to 2 g a day in most trials",
+   "duration": "Weeks to months",
+   "plain_english": "For most people, daily vitamin C doesn't stop you catching colds. The big exception is short spells of brutal effort, like running an ultramarathon or army training in the cold, where it cut colds by about half. A normal gym week doesn't count as that.",
+   "sources": [
+    {
+     "pmid": "23440782",
+     "doi": "10.1002/14651858.CD000980.pub4",
+     "title": "Vitamin C for preventing and treating the common cold.",
+     "first_author": "Hemilä",
+     "year": 2013,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In the general community trials involving 10,708 participants, the pooled RR was 0.97 (95% confidence interval (CI) 0.94 to 1.00).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28353648",
+     "doi": "10.3390/nu9040339",
+     "title": "Vitamin C and Infections.",
+     "first_author": "Hemilä",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Regularly administered vitamin C has not decreased the average number of colds among the general population",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34967304",
+     "doi": "10.2174/2772432817666211230100723",
+     "title": "Effect of Vitamin C Supplements on Respiratory Tract Infections: A Systematic Review and Meta-Analysis.",
+     "first_author": "Keya",
+     "year": 2022,
+     "journal": "Curr Rev Clin Exp Pharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20689965",
+     "doi": "10.1007/s00431-010-1270-z",
+     "title": "The effect of vitamin C on upper respiratory infections in adolescent swimmers: a randomized trial.",
+     "first_author": "Constantini",
+     "year": 2011,
+     "journal": "Eur J Pediatr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Vitamin C had no effect on the incidence of URIs (rate ratio = 1.01; 95% confidence interval (CI) = 0.70-1.46).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "368370",
+     "doi": null,
+     "title": "Vitamin C prophylaxis in marine recruits.",
+     "first_author": "Pitt",
+     "year": 1979,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no difference between the two groups in the incidence or duration of colds.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A few trials did see fewer colds: ultramarathon runners, Korean army recruits on 6 g a day, and young men with lowish vitamin C levels.",
+   "counter_sources": [
+    {
+     "pmid": "8185726",
+     "doi": "10.1093/ajcn/57.2.170",
+     "title": "Vitamin C supplementation reduces the incidence of postrace symptoms of upper-respiratory-tract infection in ultramarathon runners.",
+     "first_author": "Peters",
+     "year": 1993,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sixty-eight percent of the runners in the placebo group reported the development of symptoms of URT infection after the race; this was significantly more (P < 0.01) than that reported by the vitamin C-supplemented group (33%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32139409",
+     "doi": "10.1136/bmjmilitary-2019-001384",
+     "title": "Vitamin C supplementation reduces the odds of developing a common cold in Republic of Korea Army recruits: randomised controlled trial.",
+     "first_author": "Kim",
+     "year": 2022,
+     "journal": "BMJ Mil Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The vitamin C group had a 0.80-fold lower risk of getting a common cold than did the placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25010554",
+     "doi": "10.3390/nu6072572",
+     "title": "Vitamin C supplementation slightly improves physical activity levels and reduces cold incidence in men with marginal vitamin C status: a randomized controlled trial.",
+     "first_author": "Johnston",
+     "year": 2014,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The number of participants reporting cold episodes was 7 and 11 for the vitamin C and placebo groups respectively during the eight-week trial",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "13741912",
+     "who": "Ritzel 1961 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "5057006",
+     "who": "Anderson 1972",
+     "result": "split"
+    },
+    {
+     "pmid": "4586102",
+     "who": "Coulehan 1974 (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "4601508",
+     "who": "Anderson 1974",
+     "result": "none"
+    },
+    {
+     "pmid": "1099894",
+     "who": "Clegg 1975",
+     "result": "none"
+    },
+    {
+     "pmid": "788820",
+     "who": "Elwood 1976",
+     "result": "none"
+    },
+    {
+     "pmid": "787788",
+     "who": "Coulehan 1976",
+     "result": "none"
+    },
+    {
+     "pmid": "897573",
+     "who": "Ludvigsson 1977, pilot study",
+     "result": "none"
+    },
+    {
+     "pmid": "897573",
+     "who": "Ludvigsson 1977, main study",
+     "result": "none"
+    },
+    {
+     "pmid": "463806",
+     "who": "Baird 1979",
+     "result": "benefit"
+    },
+    {
+     "pmid": "368370",
+     "who": "Pitt 1979",
+     "result": "none"
+    },
+    {
+     "pmid": "7048833",
+     "who": "Carr 1981",
+     "result": "none"
+    },
+    {
+     "pmid": "8185726",
+     "who": "Peters 1993",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12201356",
+     "who": "Van Straten 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16118650",
+     "who": "Sasazuki 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20689965",
+     "who": "Constantini 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "25010554",
+     "who": "Johnston 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32139409",
+     "who": "Kim 2022",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 20,
+   "studies_basis": "Lbban 2023: 20 trials of vitamin C on its own, all measuring blood pressure.",
+   "participants": 890,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Twenty trials together show a small drop, but they were short and small. The two big long trials did not see fewer heart attacks or strokes.",
+   "safety_label": null,
+   "effect_number": "Systolic -3.0 mmHg (95% CI -4.7 to -1.3)",
+   "real_life": "About 3 points off the top number. Going from 130 to 127, for example.",
+   "groups": [
+    {
+     "group": "People with high blood pressure",
+     "finding": "About 3 points on the top number, much like everyone else."
+    },
+    {
+     "group": "People with diabetes",
+     "finding": "About 5 points on the top number."
+    }
+   ],
+   "dose": "About 750 mg a day on average",
+   "duration": "About 6 weeks",
+   "plain_english": "Vitamin C nudges blood pressure down a little. It's a small change, and most trials only ran for weeks, so nobody knows if it lasts. It doesn't replace blood pressure medicine.",
+   "sources": [
+    {
+     "pmid": "37791386",
+     "doi": "10.1080/09637486.2023.2264549",
+     "title": "Vitamin C supplementation showed greater effects on systolic blood pressure in hypertensive and diabetic patients: an updated systematic review and meta-analysis of randomised clinical trials.",
+     "first_author": "Lbban",
+     "year": 2023,
+     "journal": "Int J Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Vitamin C supplementation was found to reduce systolic BP by -3.0 mmHg (95%CI: -4.7, -1.3 mmHg; p = 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41784995",
+     "doi": "10.1039/d5fo03679h",
+     "title": "The effect of vitamin C supplementation on blood pressure in adults: an umbrella review of meta-analyses of randomized clinical trials.",
+     "first_author": "Kosari",
+     "year": 2026,
+     "journal": "Food Funct",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "The findings suggest that vitamin C supplementation may reduce SBP by approximately 3.7 mmHg.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 comparison of vitamins in people with high blood pressure found that only vitamin E clearly beat placebo. A 3-month crossover trial in 40 older adults saw no change in clinic readings and about 2 points on a daytime monitor.",
+   "counter_sources": [
+    {
+     "pmid": "38296289",
+     "doi": "10.1136/bmjopen-2023-074511",
+     "title": "Effect of vitamin B_2_, vitamin C, vitamin D, vitamin E and folic acid in adults with essential hypertension: a systematic review and network meta-analysis.",
+     "first_author": "Qi",
+     "year": 2024,
+     "journal": "BMJ Open",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Among the five vitamins, only vitamin E was significantly more effective at reducing SBP",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10779091",
+     "doi": "10.1097/00004872-200018040-00009",
+     "title": "Effect of vitamin C on ambulatory blood pressure and plasma lipids in older persons.",
+     "first_author": "Fotherby",
+     "year": 2000,
+     "journal": "J Hypertens",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Clinic blood pressure did not change between placebo and vitamin C phases.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "heart-disease",
+   "claim": "Heart Disease",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Two very large trials tested vitamin C on its own against heart attacks and strokes: Physicians' Health Study II (14,641 men, 8 years) and the Women's Antioxidant Cardiovascular Study (8,171 women, 9.4 years).",
+   "participants": 22812,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two trials, but they were huge and lasted 8 to 9 years. Both found no difference in heart attacks, strokes or heart deaths.",
+   "safety_label": null,
+   "effect_number": "Men: HR 0.99 (95% CI 0.89 to 1.11). High-risk women: RR 1.02 (0.92 to 1.13).",
+   "real_life": "In the trial of men, about 11 in 1,000 had a heart attack, stroke or heart death each year, with or without vitamin C.",
+   "groups": [
+    {
+     "group": "Women who already had heart disease or a high risk of it",
+     "finding": "No benefit from vitamin C over 9 years."
+    }
+   ],
+   "dose": "500 mg a day",
+   "duration": "8 to 9 years",
+   "plain_english": "Vitamin C pills don't protect your heart. More than 22,000 people took either 500 mg a day or a dummy pill for the best part of a decade, and the results were the same. People who eat more vitamin C in food do get less heart disease, but that's likely the diet, not the vitamin.",
+   "sources": [
+    {
+     "pmid": "18997197",
+     "doi": "10.1001/jama.2008.600",
+     "title": "Vitamins E and C in the prevention of cardiovascular disease in men: the Physicians' Health Study II randomized controlled trial.",
+     "first_author": "Sesso",
+     "year": 2008,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There also was no significant effect of vitamin C on major cardiovascular events",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17698683",
+     "doi": "10.1001/archinte.167.15.1610",
+     "title": "A randomized factorial trial of vitamins C and E and beta carotene in the secondary prevention of cardiovascular events in women: results from the Women's Antioxidant Cardiovascular Study.",
+     "first_author": "Cook",
+     "year": 2007,
+     "journal": "Arch Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no overall effect of ascorbic acid (relative risk [RR], 1.02; 95% CI, 0.92-1.13 [P = .71])",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28301692",
+     "doi": "10.1002/14651858.CD011114.pub2",
+     "title": "Vitamin C supplementation for the primary prevention of cardiovascular disease.",
+     "first_author": "Al-Khudairy",
+     "year": 2017,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Currently, there is no evidence to suggest that vitamin C supplementation reduces the risk of CVD in healthy participants and those at increased risk of CVD",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12134712",
+     "doi": "10.1046/j.1523-5408.2002.00005.x",
+     "title": "Vitamin C function and status in chronic disease.",
+     "first_author": "Jacob",
+     "year": 2002,
+     "journal": "Nutr Clin Care",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "these results may simply reflect a more healthful diet or lifestyle for individuals with a high vitamin C intake",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A study that followed Spanish graduates found fewer heart deaths in people whose diets had more vitamin C. It tracked eating habits and did not test a pill.",
+   "counter_sources": [
+    {
+     "pmid": "28850099",
+     "doi": "10.3390/nu9090954",
+     "title": "Vitamin C Intake is Inversely Associated with Cardiovascular Mortality in a Cohort of Spanish Graduates: the SUN Project.",
+     "first_author": "Martín-Calvo",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "We found energy-adjusted vitamin C was inversely associated with CVD and CVM after adjusting for several confounding factors",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "all-cause-mortality",
+   "claim": "All-Cause Mortality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Physicians' Health Study II, one very large trial of vitamin C on its own (14,641 men, 8 years). A 2012 Cochrane review pooled 29 trials that included vitamin C, but many gave it mixed with other vitamins, so they are not counted.",
+   "participants": 14641,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One very large 8-year trial of vitamin C alone, and no fewer deaths. Trials that mixed it with other vitamins agree.",
+   "safety_label": null,
+   "effect_number": "HR 1.07 (95% CI 0.97 to 1.18). Trials with mixes included: RR 1.02 (0.98 to 1.07), 29 trials.",
+   "real_life": "Over 8 years, men taking 500 mg a day were no less likely to die than men on a dummy pill.",
+   "groups": [],
+   "dose": "500 mg a day",
+   "duration": "8 years",
+   "plain_english": "Vitamin C hasn't been shown to help you live longer. The one big trial that tested it alone found no difference, and it only included male doctors aged 50 and up.",
+   "sources": [
+    {
+     "pmid": "18997197",
+     "doi": "10.1001/jama.2008.600",
+     "title": "Vitamins E and C in the prevention of cardiovascular disease in men: the Physicians' Health Study II randomized controlled trial.",
+     "first_author": "Sesso",
+     "year": 2008,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "nor vitamin C (HR, 1.07 [95% CI, 0.97-1.18]; P = .16) had a significant effect on total mortality",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22419320",
+     "doi": "10.1002/14651858.CD007176.pub2",
+     "title": "Antioxidant supplements for prevention of mortality in healthy participants and patients with various diseases.",
+     "first_author": "Bjelakovic",
+     "year": 2012,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "vitamin C (3637 dead/36,659 (9.9%) versus 2717 dead/29,283 (9.3%); 29 trials, RR 1.02, 95% CI 0.98 to 1.07)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "cancer-risk",
+   "claim": "Cancer Risk",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Two very large trials tested vitamin C on its own against new cancers: Physicians' Health Study II (14,641 men) and the Women's Antioxidant Cardiovascular Study (7,627 women without cancer at the start).",
+   "participants": 22268,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two huge trials lasting 8 to 9 years, and neither found fewer cancers.",
+   "safety_label": null,
+   "effect_number": "Men: HR 1.01 (95% CI 0.92 to 1.10). Women: RR 1.11 (0.95 to 1.30).",
+   "real_life": "In the trial of men, about 18 in 1,000 were diagnosed with cancer each year, with or without vitamin C.",
+   "groups": [],
+   "dose": "500 mg a day",
+   "duration": "8 to 9 years",
+   "plain_english": "Taking vitamin C doesn't lower your chance of getting cancer. This is about pills for prevention. Vitamin C through a vein as a cancer treatment is a completely different thing, and pills can't reach those levels.",
+   "sources": [
+    {
+     "pmid": "19066368",
+     "doi": "10.1001/jama.2008.862",
+     "title": "Vitamins E and C in the prevention of prostate and total cancer in men: the Physicians' Health Study II randomized controlled trial.",
+     "first_author": "Gaziano",
+     "year": 2009,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was also no significant effect of vitamin C on total cancer",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19116389",
+     "doi": "10.1093/jnci/djn438",
+     "title": "Vitamins C and E and beta carotene supplementation and cancer risk: a randomized controlled trial.",
+     "first_author": "Lin",
+     "year": 2009,
+     "journal": "J Natl Cancer Inst",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no statistically significant effects of use of any antioxidant on total cancer incidence.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15068981",
+     "doi": "10.7326/0003-4819-140-7-200404060-00010",
+     "title": "Vitamin C pharmacokinetics: implications for oral and intravenous use.",
+     "first_author": "Padayatty",
+     "year": 2004,
+     "journal": "Ann Intern Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Oral vitamin C produces plasma concentrations that are tightly controlled.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26634093",
+     "doi": "10.4082/kjfm.2015.36.6.278",
+     "title": "Efficacy of Vitamin C Supplements in Prevention of Cancer: A Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Lee",
+     "year": 2015,
+     "journal": "Korean J Fam Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "A fixed-effects meta-analysis of all seven RCTs revealed no significant association between vitamin C supplementation and cancer (relative risk, 1.00; 95% confidence intervals, 0.95-1.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 trials of vitamin C on its own that tested endurance against a control group. We found no pooled analysis of vitamin C alone.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Six small trials, and four found no difference. One hinted at a small gain in men with low vitamin C, and one found it held training back.",
+   "safety_label": null,
+   "effect_number": "No pooled number for vitamin C alone. Trials of vitamin C and/or E with training: endurance SMD -0.01 (95% CI -0.38 to 0.36).",
+   "real_life": "Runners who took 1 g a day through 4 weeks of hard intervals improved their 10 km time just as much as runners on placebo.",
+   "groups": [
+    {
+     "group": "Does it blunt your training gains?",
+     "finding": "Not settled. A 2008 trial of 14 men found 1 g a day for 8 weeks held back endurance gains. A 2011 trial of 15 men using 1 g a day saw no such problem. Pooled trials of vitamin C, vitamin E or both found no clear harm."
+    },
+    {
+     "group": "Men with low vitamin C levels",
+     "finding": "Ten men with the lowest levels gained slightly in fitness after 30 days."
+    }
+   ],
+   "dose": "200 mg to 1 g a day in most trials",
+   "duration": "3 to 8 weeks",
+   "plain_english": "Vitamin C won't make you run or ride for longer. You may have heard big doses can cancel out your training. That comes mainly from one tiny trial, and a similar one found no problem. Since there's nothing to gain, there's no reason to take 1 g a day for cardio.",
+   "sources": [
+    {
+     "pmid": "21487150",
+     "doi": "10.1123/ijspp.6.1.58",
+     "title": "Vitamin C consumption does not impair training-induced improvements in exercise performance.",
+     "first_author": "Roberts",
+     "year": 2011,
+     "journal": "Int J Sports Physiol Perform",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Daily oral consumption of 1 g of vitamin C during a 4 wk high-intensity interval training period does not impair training-induced improvements in the exercise performance of recreationally active males.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7137070",
+     "doi": "10.1093/ajcn/36.5.840",
+     "title": "Lung function and treadmill performance of smoking and nonsmoking males receiving ascorbic acid supplements.",
+     "first_author": "Keith",
+     "year": 1982,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The 300-mg ascorbic acid supplement appeared to have little effect on the lung function and physical performance of healthy smoking and nonsmoking males.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23267392",
+     "doi": null,
+     "title": "Does quercetin and vitamin C improve exercise performance, muscle damage, and body composition in male athletes?",
+     "first_author": "Askari",
+     "year": 2012,
+     "journal": "J Res Med Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with quercetin and vitamin C for 8 weeks did not improve exercise performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3570863",
+     "doi": null,
+     "title": "Bicycling performance in Gambian children: effects of supplements of riboflavin or ascorbic acid.",
+     "first_author": "Powers",
+     "year": 1987,
+     "journal": "Hum Nutr Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no measurable change in bicycling performance during the study period in any of the treatment groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31851538",
+     "doi": "10.1080/10408398.2019.1703642",
+     "title": "The effects of vitamin C and E on exercise-induced physiological adaptations: a systematic review and Meta-analysis of randomized controlled trials.",
+     "first_author": "Clifford",
+     "year": 2020,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "These findings suggest that vitamin C and/or E does not inhibit exercise-induced changes in physiological function.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25526969",
+     "doi": "10.1007/s00394-014-0821-x",
+     "title": "Low vitamin C values are linked with decreased physical performance and increased oxidative stress: reversal by vitamin C supplementation.",
+     "first_author": "Paschalis",
+     "year": 2016,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "vitamin C supplementation decreases oxidative stress and might increase exercise performance only in those with low initial concentration of vitamin C",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2008 trial of 14 men found the opposite of a benefit: 1 g a day held back endurance gains. A 2023 review for sports doctors advises athletes against high doses long term.",
+   "counter_sources": [
+    {
+     "pmid": "18175748",
+     "doi": "10.1093/ajcn/87.1.142",
+     "title": "Oral administration of vitamin C decreases muscle mitochondrial biogenesis and hampers training-induced adaptations in endurance performance.",
+     "first_author": "Gomez-Cabrera",
+     "year": 2008,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The administration of vitamin C significantly (P=0.014) hampered endurance capacity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37417662",
+     "doi": "10.1249/JSR.0000000000001083",
+     "title": "Vitamin C Supplementation and Athletic Performance: A Review.",
+     "first_author": "Rogers",
+     "year": 2023,
+     "journal": "Curr Sports Med Rep",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "long-term high-dosage supplementation with vitamin C is not recommended",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "7137070",
+     "who": "Keith 1982",
+     "result": "none"
+    },
+    {
+     "pmid": "3570863",
+     "who": "Powers 1987",
+     "result": "none"
+    },
+    {
+     "pmid": "18175748",
+     "who": "Gomez-Cabrera 2008",
+     "result": "worse"
+    },
+    {
+     "pmid": "21487150",
+     "who": "Roberts 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "23267392",
+     "who": "Askari 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "25526969",
+     "who": "Paschalis 2016",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: 8 trials of vitamin C on its own that measured soreness against placebo. The newest review that pooled soreness (Righi 2020, 18 trials for all outcomes together) also found no effect but does not say how many trials measured soreness in the part we could read.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Five of eight small trials found no difference, and pooling the research found no effect.",
+   "safety_label": null,
+   "effect_number": "Righi 2020: no effect on soreness (number not in the abstract)",
+   "real_life": "After a hard downhill run, people taking 1 g a day got just as sore as people on placebo.",
+   "groups": [
+    {
+     "group": "Recovery of strength",
+     "finding": "One trial saw leg function come back more slowly with 1 g a day."
+    },
+    {
+     "group": "Vitamin C with vitamin E",
+     "finding": "No effect on soreness either, in a separate review of 18 trials."
+    }
+   ],
+   "dose": "400 mg to 3 g a day",
+   "duration": "One dose to about 3 weeks",
+   "plain_english": "Vitamin C doesn't take the edge off sore muscles. A couple of small trials saw a modest benefit, but most didn't. Save your money if sore legs are the reason.",
+   "sources": [
+    {
+     "pmid": "32162041",
+     "doi": "10.1007/s00394-020-02215-2",
+     "title": "Effects of vitamin C on oxidative stress, inflammation, muscle soreness, and strength following acute exercise: meta-analyses of randomized clinical trials.",
+     "first_author": "Righi",
+     "year": 2020,
+     "journal": "Eur J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No effects of vitamin C supplementation were found on creatine kinase (CK), C-reactive protein (CRP), cortisol levels, muscle soreness, and muscle strength.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16611389",
+     "doi": "10.1079/bjn20061732",
+     "title": "Ascorbic acid supplementation does not attenuate post-exercise muscle soreness following muscle-damaging exercise but may delay the recovery process.",
+     "first_author": "Close",
+     "year": 2006,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ascorbic acid supplementation attenuates ROS production following downhill running, without affecting DOMS. Furthermore, ascorbic acid supplementation may inhibit the recovery of muscle function.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12682838",
+     "doi": "10.1007/s00421-003-0816-4",
+     "title": "Post-exercise vitamin C supplementation and recovery from demanding exercise.",
+     "first_author": "Thompson",
+     "year": 2003,
+     "journal": "Eur J Appl Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Muscle soreness and the recovery of muscle function in the leg flexors and extensors were not different in VC and P groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16998453",
+     "doi": null,
+     "title": "The effects of vitamin C supplementation on symptoms of delayed onset muscle soreness.",
+     "first_author": "Connolly",
+     "year": 2006,
+     "journal": "J Sports Med Phys Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a VC supplementation protocol of 3 x 1000 mg/day for 8 days is ineffective in protecting against selected markers of DOMS",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35261309",
+     "doi": "10.1080/10408398.2022.2048290",
+     "title": "Effects of the combination of vitamins C and E supplementation on oxidative stress, inflammation, muscle soreness, and muscle strength following acute physical exercise: meta-analyses of randomized controlled trials.",
+     "first_author": "Santos de Lima",
+     "year": 2023,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Supplementing the combination of vitamins had no effects on protein carbonyls, reduced/oxidized glutathione ratio, catalase, interleukin-1Ra, C-reactive protein, lactate dehydrogenase, muscle soreness, and muscle strength.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three small trials saw something. A 1992 trial of 19 people had less soreness at its worst point, a 2001 trial of 16 men found a modest benefit after two weeks of use, and a 2006 trial of 18 men saw less soreness only in the first 24 hours.",
+   "counter_sources": [
+    {
+     "pmid": "1280803",
+     "doi": "10.1016/0304-3959(92)90037-C",
+     "title": "An effect of ascorbic acid on delayed-onset muscle soreness.",
+     "first_author": "Kaminski",
+     "year": 1992,
+     "journal": "Pain",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Typical soreness abatement scores of 25-44% were observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11915781",
+     "doi": "10.1123/ijsnem.11.4.466",
+     "title": "Prolonged vitamin C supplementation and recovery from demanding exercise.",
+     "first_author": "Thompson",
+     "year": 2001,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "vitamin C supplementation had modest beneficial effects on muscle soreness, muscle function, and plasma concentrations of malondialdehyde",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16948483",
+     "doi": "10.1123/ijsnem.16.3.270",
+     "title": "Effect of high dose vitamin C supplementation on muscle soreness, damage, function, and oxidative stress to eccentric exercise.",
+     "first_author": "Bryer",
+     "year": 2006,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MS increased in both groups with significantly reduced MS for the first 24 h with VC.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "1280803",
+     "who": "Kaminski 1992",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11258644",
+     "who": "Thompson 2001 (single dose)",
+     "result": "none"
+    },
+    {
+     "pmid": "11915781",
+     "who": "Thompson 2001 (two weeks)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12682838",
+     "who": "Thompson 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "15024666",
+     "who": "Thompson 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "16948483",
+     "who": "Bryer 2006",
+     "result": "split"
+    },
+    {
+     "pmid": "16611389",
+     "who": "Close 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "16998453",
+     "who": "Connolly 2006",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We searched for trials of vitamin C on its own during weight training that measured muscle and found none. The trials that exist gave vitamin C together with vitamin E, so they are not counted.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Our searches found no lifting trial of vitamin C alone that measured muscle. The closest research mixed it with vitamin E, and the results conflict.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": "There's no sign it adds muscle. If building muscle is the goal, big doses only bring a possible downside.",
+   "groups": [
+    {
+     "group": "Vitamin C with vitamin E, older men",
+     "finding": "In 34 older men lifting for 12 weeks, those taking 1,000 mg of vitamin C plus vitamin E gained less lean mass: 1.4% against 3.9% on placebo."
+    },
+    {
+     "group": "Vitamin C with vitamin E, men and women who already lift",
+     "finding": "Over 10 weeks, muscle growth was the same with or without the pills. Biceps curl strength went up less with them."
+    }
+   ],
+   "dose": "Not tested alone",
+   "duration": "Not tested alone",
+   "plain_english": "We couldn't find a proper test of vitamin C alone for muscle. The worry you hear about, that it blunts gains, comes from trials that paired 1,000 mg with vitamin E. One in older men saw less muscle gained and one in people who already lift saw no difference.",
+   "sources": [
+    {
+     "pmid": "26129928",
+     "doi": "10.1111/sms.12506",
+     "title": "Vitamin C and E supplementation blunts increases in total lean body mass in elderly men after strength training.",
+     "first_author": "Bjørnsen",
+     "year": 2016,
+     "journal": "Scand J Med Sci Sports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Total lean mass increased by 3.9% (95% confidence intervals: 3.0, 5.2) and 1.4% (0, 5.4) in the placebo and antioxidant groups, respectively, revealing larger gains in the placebo group (P = 0.04).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25384788",
+     "doi": "10.1113/jphysiol.2014.279950",
+     "title": "Vitamin C and E supplementation alters protein signalling after a strength training session, but not muscle growth during 10 weeks of training.",
+     "first_author": "Paulsen",
+     "year": 2014,
+     "journal": "J Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The supplementation did not affect the increase in muscle mass or the acute change in protein synthesis, but it hampered certain strength increases (biceps curl).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31851538",
+     "doi": "10.1080/10408398.2019.1703642",
+     "title": "The effects of vitamin C and E on exercise-induced physiological adaptations: a systematic review and Meta-analysis of randomized controlled trials.",
+     "first_author": "Clifford",
+     "year": 2020,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There were also no effects of these supplements on lean mass and muscle strength following RT (SMD -0.07, 95% CI: -0.36 to 0.23, P = 0.67)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 22,
+   "studies_basis": "Nosratabadi 2023: 22 trials of vitamin C in people with type 2 diabetes, all for blood sugar outcomes. It does not say in the abstract how many measured fasting sugar. The size of the drop comes from the diabetes group in Ashor 2017.",
+   "participants": 1447,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Twenty-two trials in people with type 2 diabetes point to a drop, but they were small and short, and reviewers rated the evidence as very shaky.",
+   "safety_label": null,
+   "effect_number": "Type 2 diabetes: fasting glucose -0.44 mmol/L, about -8 mg/dL (95% CI -0.81 to -0.07); HbA1c -0.54 points (-0.90 to -0.17). Everyone pooled: no change.",
+   "real_life": "For someone with type 2 diabetes, about 8 mg/dL lower. A fasting reading of 150 would become about 142.",
+   "groups": [
+    {
+     "group": "People with normal blood sugar",
+     "finding": "No change to expect."
+    },
+    {
+     "group": "People with type 2 diabetes",
+     "finding": "Lower fasting sugar and a lower 3-month average (HbA1c, down about half a point). Longer use and at least 1 g a day looked better."
+    }
+   ],
+   "dose": "Often 1 g a day",
+   "duration": "Best results at 12 weeks or more",
+   "plain_english": "If your blood sugar is normal, don't expect vitamin C to change it. If you have type 2 diabetes it may bring it down a bit, but it doesn't replace your medicine. It can also throw off some glucose sensors, so see Blood Test Errors below.",
+   "sources": [
+    {
+     "pmid": "37523928",
+     "doi": "10.1016/j.dsx.2023.102824",
+     "title": "The effects of vitamin C supplementation on glycemic control in patients with type 2 diabetes: A systematic review and meta-analysis.",
+     "first_author": "Nosratabadi",
+     "year": 2023,
+     "journal": "Diabetes Metab Syndr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "A pooled analysis revealed a significant decrease in levels of serum hemoglobin A1c (HbA1c), fasting insulin, and fasting blood glucose (FBG) in vitamin C-treated T2DM patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28294172",
+     "doi": "10.1038/ejcn.2017.24",
+     "title": "Effects of vitamin C supplementation on glycaemic control: a systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Ashor",
+     "year": 2017,
+     "journal": "Eur J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "vitamin C significantly reduced glucose concentrations (-0.44 mmol/l, 95% CI: -0.81, -0.07, P=0.01) in patients with type 2 diabetes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33472962",
+     "doi": "10.2337/dc20-1893",
+     "title": "Effects of Vitamin C Supplementation on Glycemic Control and Cardiovascular Risk Factors in People With Type 2 Diabetes: A GRADE-Assessed Systematic Review and Meta-analysis of Randomized Controlled Trials.",
+     "first_author": "Mason",
+     "year": 2021,
+     "journal": "Diabetes Care",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "vitamin C supplementation cannot currently be recommended as a therapy until larger, long-term, and high-quality trials confirm these findings",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "With everyone pooled together, a 2017 analysis of 22 trials found no change in blood sugar. A small trial in healthy adults even saw higher sugar an hour after a sugary drink on 2 g a day.",
+   "counter_sources": [
+    {
+     "pmid": "28294172",
+     "doi": "10.1038/ejcn.2017.24",
+     "title": "Effects of vitamin C supplementation on glycaemic control: a systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Ashor",
+     "year": 2017,
+     "journal": "Eur J Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Overall, vitamin C did not modify glucose, HbA1c and insulin concentrations.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7942581",
+     "doi": "10.1093/ajcn/60.5.735",
+     "title": "Megadose of vitamin C delays insulin response to a glucose challenge in normoglycemic adults.",
+     "first_author": "Johnston",
+     "year": 1994,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Plasma glucose was significantly elevated 1-h postprandial in vitamin C-saturated subjects vs those taking a placebo.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "iron-levels",
+   "claim": "Iron Levels",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Deng 2024: 10 randomized trials (1,782 people) of iron pills with or without vitamin C in people with iron deficiency anemia. Its pooled blood count result also includes one non-randomized study.",
+   "participants": 1782,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Ten trials in people low in iron. Adding vitamin C to iron pills raised blood counts by an amount too small to matter.",
+   "safety_label": null,
+   "effect_number": "Hemoglobin +0.14 g/dL (95% CI 0.08 to 0.20); ferritin +3.23 µg/L (1.63 to 4.84)",
+   "real_life": "In a trial of 440 adults with anemia, iron alone worked just as well as iron plus vitamin C.",
+   "groups": [
+    {
+     "group": "Iron from plant foods",
+     "finding": "Taken with the meal, vitamin C helps you absorb more, from under 2 times with 25 mg to over 9 times with 1,000 mg in a lab meal. Meat in the meal shrinks that boost."
+    },
+    {
+     "group": "Over months",
+     "finding": "Seventeen adults took 2 g a day with meals for 16 weeks and their iron stores did not rise."
+    }
+   ],
+   "dose": "Taken together with iron pills",
+   "duration": "Weeks to months",
+   "plain_english": "Vitamin C does help you absorb iron from a plant-based meal. But that hasn't turned into better iron levels. People treating low iron did about as well on iron pills alone, so you don't need to add vitamin C or buy a combo pill.",
+   "sources": [
+    {
+     "pmid": "40765927",
+     "doi": "10.1016/j.bvth.2024.100023",
+     "title": "Efficacy of vitamin C with Fe supplementation in patients with iron deficiency anemia: a systematic review and meta-analysis.",
+     "first_author": "Deng",
+     "year": 2024,
+     "journal": "Blood Vessel Thromb Hemost",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The addition of vitamin C to iron supplementation was associated with a small and likely clinically insignificant increase in serum Hb.",
+     "funding_or_coi": "One author reports industry fees"
+    },
+    {
+     "pmid": "33136134",
+     "doi": "10.1001/jamanetworkopen.2020.23644",
+     "title": "The Efficacy and Safety of Vitamin C for Iron Supplementation in Adult Patients With Iron Deficiency Anemia: A Randomized Clinical Trial.",
+     "first_author": "Li",
+     "year": 2020,
+     "journal": "JAMA Netw Open",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "on-demand vitamin C supplements are not essential to take along with oral iron supplements for patients with IDA",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "835510",
+     "doi": "10.1093/ajcn/30.2.235",
+     "title": "Vitamin C, the common cold, and iron absorption.",
+     "first_author": "Cook",
+     "year": 1977,
+     "journal": "Am J Clin Nutr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The increase in iron absorption from a semisynthetic meal was directly proportional to the amount of ascorbic acid added over a range of 25 to 1,000 mg.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6466873",
+     "doi": null,
+     "title": "The effect of high ascorbic acid supplementation on body iron stores.",
+     "first_author": "Cook",
+     "year": 1984,
+     "journal": "Blood",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Serum ferritin levels before and after the study averaged 46 and 43 micrograms/L, respectively, indicating a negligible effect on iron stores.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "skin-aging",
+   "claim": "Skin Aging",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One trial had a group taking vitamin C on its own (Choi 2014, 32 people in four groups). Vitamin C with collagen and vitamin C creams are different products and are not counted.",
+   "participants": 32,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One small trial tested the pill on its own, and the clear gains were in the groups that got collagen.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": "In that trial, skin got more hydrated and stretchy with collagen. Adding 500 mg of vitamin C made no extra difference.",
+   "groups": [
+    {
+     "group": "Vitamin C serums and creams",
+     "finding": "A different product with better evidence. Putting it on the skin seems to do more than swallowing it."
+    },
+    {
+     "group": "With collagen powder",
+     "finding": "Adding 500 mg did not make collagen work better."
+    }
+   ],
+   "dose": "500 mg a day",
+   "duration": "12 weeks",
+   "plain_english": "Your body needs vitamin C to make collagen, but that doesn't mean extra pills give you better skin. Only one small trial tested the pill by itself, and it didn't report a benefit. If you want vitamin C for your skin, a serum has more behind it.",
+   "sources": [
+    {
+     "pmid": "24131075",
+     "doi": "10.3109/14764172.2013.854119",
+     "title": "Effects of collagen tripeptide supplement on skin properties: a prospective, randomized, controlled study.",
+     "first_author": "Choi",
+     "year": 2014,
+     "journal": "J Cosmet Laser Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "concomitant intake of low-dose vitamin C did not enhance the effect of CP on skin properties",
+     "funding_or_coi": "Several authors work for Amorepacific, a cosmetics company"
+    },
+    {
+     "pmid": "40776734",
+     "doi": "10.4102/safp.v67i1.6098",
+     "title": "The role of vitamin C on the skin.",
+     "first_author": "Makhakhe",
+     "year": 2025,
+     "journal": "S Afr Fam Pract (2004)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "topical application of vitamin C in different forms of formulations has been demonstrated to have more clinical effect than oral intake",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12823436",
+     "doi": "10.1034/j.1600-0625.2003.00008.x",
+     "title": "Topical ascorbic acid on photoaged skin. Clinical, topographical and ultrastructural evaluation: double-blind study vs. placebo.",
+     "first_author": "Humbert",
+     "year": 2003,
+     "journal": "Exp Dermatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Clinical examination by a dermatologist as well as self-assessment by the volunteers disclosed a significant improvement",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "24131075",
+     "who": "Choi 2014",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "kidney-stones",
+   "claim": "Kidney Stones",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No trial we found counted kidney stones. The risk comes from studies that followed about 197,000 US health workers for over 11 years. Nine studies that gave people vitamin C measured oxalate in urine, not stones. Case reports of kidney failure from oral vitamin C: 21.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Large studies that followed people for years link 1,000 mg a day or more to extra stones in men, and vitamin C does raise the stone-forming oxalate in urine. No trial has counted stones. There are also 21 case reports of kidney failure, in people with kidney or gut problems.",
+   "safety_label": "More stones in men at 1 g",
+   "effect_number": "Supplements of 1,000 mg a day or more: men HR 1.19 (95% CI 1.01 to 1.40); women no clear link. Urine oxalate +6.45 mg a day against placebo.",
+   "real_life": "Men getting 1,000 mg a day or more from supplements had about 19% more new kidney stones than men taking none.",
+   "groups": [
+    {
+     "group": "Men",
+     "finding": "More stones from supplements at 1,000 mg a day and up. Vitamin C from food showed no link."
+    },
+    {
+     "group": "Women",
+     "finding": "No clear link."
+    },
+    {
+     "group": "Past stones or kidney disease",
+     "finding": "Avoid high doses. The kidney failure cases were in people with kidney disease, gut surgery or trouble absorbing food."
+    }
+   ],
+   "dose": "1,000 mg a day or more",
+   "duration": "Years",
+   "plain_english": "Your body turns some extra vitamin C into oxalate, and most kidney stones are made with oxalate. Men on 1,000 mg a day or more got more stones in studies that tracked people for years. If you've had a stone or have kidney disease, stay away from high doses.",
+   "sources": [
+    {
+     "pmid": "26463139",
+     "doi": "10.1053/j.ajkd.2015.09.005",
+     "title": "Total, Dietary, and Supplemental Vitamin C Intake and Risk of Incident Kidney Stones.",
+     "first_author": "Ferraro",
+     "year": 2016,
+     "journal": "Am J Kidney Dis",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Total and supplemental vitamin C intake was significantly associated with higher risk for incident kidney stones in men, but not in women.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42535313",
+     "doi": "10.1177/08927790261471733",
+     "title": "The Effect of Vitamin C Supplements on Urinary Stone Risk: A Systematic Review and Meta-Analysis.",
+     "first_author": "Farkouh",
+     "year": 2026,
+     "journal": "J Endourol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Vitamin C supplements significantly increase urinary oxalate excretion in both SFs and NSFs.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42925834",
+     "doi": "10.1016/j.nutres.2026.09.009",
+     "title": "Are oral and intravenous vitamin C implicated in oxalate-associated renal failure? Exploring the role of pre-existing renal dysfunction.",
+     "first_author": "Carr",
+     "year": 2026,
+     "journal": "Nutr Res",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Oral vitamin C cases were reported in people with pre-existing renal disease and/or gastrointestinal surgery or disorders leading to altered oxalate absorption",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31748360",
+     "doi": "10.1136/bcr-2019-231504",
+     "title": "Acute oxalate nephropathy due to high vitamin C doses and exocrine pancreatic insufficiency.",
+     "first_author": "Fijen",
+     "year": 2019,
+     "journal": "BMJ Case Rep",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We diagnosed acute oxalate nephropathy due to high vitamin C doses and exocrine pancreatic insufficiency.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "iron-overload",
+   "claim": "Iron Overload",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No controlled trial that we found checked for iron overload. The warning rests on treatment guidance for hemochromatosis and one case report of a death (McLaran 1982).",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Doctors who treat hemochromatosis tell patients to avoid extra vitamin C, and there is one case report of a death. No trial has tested it.",
+   "safety_label": "Avoid with hemochromatosis",
+   "effect_number": null,
+   "real_life": "In healthy adults, 2 g a day with meals for 16 weeks did not raise iron stores.",
+   "groups": [
+    {
+     "group": "Hemochromatosis (your body stores too much iron)",
+     "finding": "Skip vitamin C supplements unless your doctor says otherwise."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "No sign that it builds up iron, in one small study of 17 adults."
+    }
+   ],
+   "dose": "Any supplement dose, if you have hemochromatosis",
+   "duration": null,
+   "plain_english": "This only matters if your body stores too much iron, a condition called hemochromatosis. Vitamin C helps you absorb iron, which is the last thing you need. One young man who took large amounts for a year died of heart failure, and doctors only found his hemochromatosis afterwards.",
+   "sources": [
+    {
+     "pmid": "9867745",
+     "doi": "10.7326/0003-4819-129-11_part_2-199812011-00003",
+     "title": "Management of hemochromatosis. Hemochromatosis Management Working Group.",
+     "first_author": "Barton",
+     "year": 1998,
+     "journal": "Ann Intern Med",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Dietary management of hemochromatosis includes avoidance of medicinal iron, mineral supplements, excess vitamin C, and uncooked seafoods.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6953962",
+     "doi": "10.1111/j.1445-5994.1982.tb02457.x",
+     "title": "Congestive cardiomyopathy and haemochromatosis--rapid progression possibly accelerated by excessive ingestion of ascorbic acid.",
+     "first_author": "McLaran",
+     "year": 1982,
+     "journal": "Aust N Z J Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "He had for twelve months ingested large amounts of ascorbic acid and was admitted with severe heart failure having been symptomatic for two months.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6466873",
+     "doi": null,
+     "title": "The effect of high ascorbic acid supplementation on body iron stores.",
+     "first_author": "Cook",
+     "year": 1984,
+     "journal": "Blood",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "It is concluded that altering the availability of nonheme dietary iron has little effect on iron status when the diet contains substantial amounts of meat.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "blood-test-errors",
+   "claim": "Blood Test Errors",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 1,
+   "studies_basis": "One randomized trial checked a glucose sensor after a 1,000 mg pill (Brazg 2026, 16 people, no meaningful error on that brand). The rest is lab tests, checks of patient urine samples and case reports: one of missed blood in stool, and one of a likely death after vitamin C by vein.",
+   "participants": 16,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Lab tests and patient samples show it can throw off some glucose sensors, urine strips and stool blood tests. The one trial, on a single sensor brand, found no problem. We cite two case reports, and the fatal one involved vitamin C by vein.",
+   "safety_label": "Can skew sugar and urine tests",
+   "effect_number": "Urine strips with vitamin C present: 42.3% of glucose and 10.6% of blood results were false negatives. FreeStyle Libre 2 in a lab: up to +48%.",
+   "real_life": "In urine that had vitamin C in it, about 4 in 10 sugar strips missed sugar that was really there.",
+   "groups": [
+    {
+     "group": "Glucose sensors you wear",
+     "finding": "Depends on the brand. FreeStyle Libre 2 read up to 48% too high in a lab test, while Dexcom G6 did not react. The newer Libre 2 Plus and 3 Plus were redesigned to reduce this. Check your manual."
+    },
+    {
+     "group": "Finger-stick and hospital meters",
+     "finding": "Some read too high after big doses by vein. One patient treated for sugar that only looked high later died."
+    },
+    {
+     "group": "Urine test strips",
+     "finding": "Can miss sugar and blood, even after ordinary doses of 350 to 1,000 mg a day."
+    },
+    {
+     "group": "Stool blood tests",
+     "finding": "The older card tests can miss blood."
+    }
+   ],
+   "dose": "From about 350 mg a day for urine strips",
+   "duration": null,
+   "plain_english": "Vitamin C can fool some tests. If you use insulin and a glucose sensor, this matters: a reading that's falsely high could lead you to take too much. Before a urine or stool test, tell whoever ordered it that you take vitamin C.",
+   "sources": [
+    {
+     "pmid": "27775178",
+     "doi": "10.1002/jcla.22080",
+     "title": "The influence of vitamin C on the urine dipstick tests in the clinical specimens: a multicenter study.",
+     "first_author": "Lee",
+     "year": 2017,
+     "journal": "J Clin Lab Anal",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "When vitamin C was detected in clinical urine samples, 42.3%, 10.6%, and 8.2% of the glucose, hemoglobin, and leukocyte esterase dipstick tests were rated as false negative, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3955816",
+     "doi": null,
+     "title": "Ascorbic acid interference in reagent-strip reactions for assay of urinary glucose and hemoglobin.",
+     "first_author": "Zweig",
+     "year": 1986,
+     "journal": "Clin Chem",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "these commonly taken doses did frequently interfere with all test systems examined",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40218498",
+     "doi": "10.3390/s25071985",
+     "title": "Dynamic Interference Testing-Unexpected Results Obtained with the Abbott Libre 2 and Dexcom G6 Continuous Glucose Monitoring Devices.",
+     "first_author": "Jensch",
+     "year": 2025,
+     "journal": "Sensors (Basel)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The following substances were found to interfere with L2 sensors only: ascorbic acid (+48%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42853347",
+     "doi": "10.1007/s13300-026-01918-9",
+     "title": "Impact of Ascorbic Acid and Exercise on Accuracy of a Glucose Monitoring System with GDH-FAD Technology in Adult Patients with Type 1 Diabetes Mellitus: A Double-Blinded, Randomized Trial.",
+     "first_author": "Brazg",
+     "year": 2026,
+     "journal": "Diabetes Ther",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "neither exercise nor ascorbic acid results in any clinically significant interference on glucose measurements using the iCan CGM system",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40183340",
+     "doi": "10.1177/19322968251329364",
+     "title": "Accuracy of a 15-day Factory-Calibrated Continuous Glucose Monitoring System With Improved Sensor Design.",
+     "first_author": "Alva",
+     "year": 2026,
+     "journal": "J Diabetes Sci Technol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "featuring an improved sensor design to reduce vitamin C interference",
+     "funding_or_coi": "Sensor maker Abbott; authors include Abbott staff"
+    },
+    {
+     "pmid": "1200528",
+     "doi": "10.7326/0003-4819-83-6-824",
+     "title": "False-negative stool occult blood tests caused by ingestion of ascorbic acid (vitamin C).",
+     "first_author": "Jaffe",
+     "year": 1975,
+     "journal": "Ann Intern Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Current tests for occult blood depend on the pseudoperoxidase activity of heme and are inhibited by low levels of ascorbic acid.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32506941",
+     "doi": "10.1177/1932296820932186",
+     "title": "Unintended Consequence of High-Dose Vitamin C Therapy for an Oncology Patient: Evaluation of Ascorbic Acid Interference With Three Hospital-Use Glucose Meters.",
+     "first_author": "Katzman",
+     "year": 2021,
+     "journal": "J Diabetes Sci Technol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "For two of the three devices tested, increasing concentrations of ascorbic acid caused false elevations in the glucose measurements.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34307844",
+     "doi": "10.1016/j.aace.2020.11.030",
+     "title": "Pseudohyperglycemia Secondary to High-Dose Intravenous Vitamin C Managed as Diabetic Ketoacidosis: An Endocrinological Catastrophe.",
+     "first_author": "Orija",
+     "year": 2021,
+     "journal": "AACE Clin Case Rep",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We report a case that probably resulted in the death of a patient from an erroneous interpretation of POC-BG readings due to interference from high-dose vitamin C.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "Adults need 75 mg a day (women) or 90 mg a day (men), and food usually covers it. Smokers need at least 35 mg more. If you want a supplement, 200 mg a day is plenty for most people. Cold trials mostly used 1,000 mg a day or more, which is also the dose linked to more kidney stones in men.",
+  "timing": "Any time of day. For colds, taking it every day is what counts, not catching the first sneeze. If you take more than 200 mg, splitting it up means you absorb more of it.",
+  "with_food": "Take it with food if it bothers your stomach. Take it with a plant-based meal if you want to absorb more iron from that meal.",
+  "sources": [
+   {
+    "pmid": "12134712",
+    "doi": "10.1046/j.1523-5408.2002.00005.x",
+    "title": "Vitamin C function and status in chronic disease.",
+    "first_author": "Jacob",
+    "year": 2002,
+    "journal": "Nutr Clin Care",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The new higher Recommended Dietary Allowance (RDA) for vitamin C of 75 mg for women and 90 mg for men",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "8623000",
+    "doi": "10.1073/pnas.93.8.3704",
+    "title": "Vitamin C pharmacokinetics in healthy volunteers: evidence for a recommended dietary allowance.",
+    "first_author": "Levine",
+    "year": 1996,
+    "journal": "Proc Natl Acad Sci U S A",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Bioavailability was complete for 200 mg of vitamin C as a single dose.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33668681",
+    "doi": "10.3390/nu13020615",
+    "title": "Vitamin C-Sources, Physiological Role, Kinetics, Deficiency, Use, Toxicity, and Determination.",
+    "first_author": "Doseděl",
+    "year": 2021,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "ranging from 35 to 200 mg of additional vitamin C/day needed for smokers",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33668681",
+    "doi": "10.3390/nu13020615",
+    "title": "Vitamin C-Sources, Physiological Role, Kinetics, Deficiency, Use, Toxicity, and Determination.",
+    "first_author": "Doseděl",
+    "year": 2021,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Intake with food can decrease these adverse reactions",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "835510",
+    "doi": "10.1093/ajcn/30.2.235",
+    "title": "Vitamin C, the common cold, and iron absorption.",
+    "first_author": "Cook",
+    "year": 1977,
+    "journal": "Am J Clin Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The increase in iron absorption from a semisynthetic meal was directly proportional to the amount of ascorbic acid added over a range of 25 to 1,000 mg.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Plain vitamin C (ascorbic acid)",
+   "what_we_know": "The one to buy. It's cheap, and it's the standard form other types get compared with. Your body takes in all of a 200 mg dose. From about 500 mg up it absorbs a smaller share, and you pee out what you don't need.",
+   "sources": [
+    {
+     "pmid": "8623000",
+     "doi": "10.1073/pnas.93.8.3704",
+     "title": "Vitamin C pharmacokinetics in healthy volunteers: evidence for a recommended dietary allowance.",
+     "first_author": "Levine",
+     "year": 1996,
+     "journal": "Proc Natl Acad Sci U S A",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Bioavailability was complete for 200 mg of vitamin C as a single dose.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8623000",
+     "doi": "10.1073/pnas.93.8.3704",
+     "title": "Vitamin C pharmacokinetics in healthy volunteers: evidence for a recommended dietary allowance.",
+     "first_author": "Levine",
+     "year": 1996,
+     "journal": "Proc Natl Acad Sci U S A",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "At single doses of 500 mg and higher, bioavailability declined and the absorbed amount was excreted.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Buffered (calcium ascorbate) and Ester-C",
+   "what_we_know": "Less acidic, so worth a try if plain vitamin C upsets your stomach. In 50 people sensitive to acidic foods, Ester-C caused fewer stomach complaints than the plain kind at 1,000 mg a day. Absorption looks close: in 93 adults, 250 mg of either kind worked out the same. Some studies found a bit more in white blood cells with Ester-C, but that hasn't been shown to mean fewer or shorter colds than plain vitamin C.",
+   "sources": [
+    {
+     "pmid": "39861409",
+     "doi": "10.3390/nu17020279",
+     "title": "Enhanced Vitamin C Delivery: A Systematic Literature Review Assessing the Efficacy and Safety of Alternative Supplement Forms in Healthy Adults.",
+     "first_author": "Calder",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Calcium ascorbate EC showed better tolerability and fewer epigastric adverse events",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39408325",
+     "doi": "10.3390/nu16193358",
+     "title": "Comparative Effectiveness of Ascorbic Acid vs. Calcium Ascorbate Ingestion on Pharmacokinetic Profiles and Immune Biomarkers in Healthy Adults: A Preliminary Study.",
+     "first_author": "Dickerson",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences in the primary or secondary outcomes between the two treatments in the 250 mg low-dose study.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Liposomal",
+   "what_we_know": "Vitamin C wrapped in tiny fat bubbles. It does get more into your blood: 9 of 10 studies found that, and one good trial of 500 mg measured about 21% more over a day. But better absorption hasn't been shown to change anything you'd feel. You could also just split your plain vitamin C into smaller doses.",
+   "sources": [
+    {
+     "pmid": "40506693",
+     "doi": "10.1111/bcpt.70067",
+     "title": "Do Liposomal Vitamin C Formulations Have Improved Bioavailability? A Scoping Review Identifying Future Research Directions.",
+     "first_author": "Carr",
+     "year": 2025,
+     "journal": "Basic Clin Pharmacol Toxicol",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "only two of the studies assessed in vivo cellular uptake and only two assessed potential biological effects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39237620",
+     "doi": "10.1007/s00394-024-03487-8",
+     "title": "Liposomal delivery enhances absorption of vitamin C into plasma and leukocytes: a double-blind, placebo-controlled, randomized trial.",
+     "first_author": "Purpura",
+     "year": 2024,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "LV-VIT C had significantly higher Cmax (plasma + 27%, leukocytes + 20%, p < 0.001) and AUC_0 - 24_ (plasma + 21%, leukocytes + 8%, p < 0.001) values as compared to VIT C",
+     "funding_or_coi": "Tested a branded product (LipoVantage)"
+    }
+   ]
+  },
+  {
+   "form": "Gummies",
+   "what_we_know": "Absorbed as well as a tablet, in a trial of 30 adults taking 1,000 mg. That trial came from a gummy maker. Check the label for sugar and for how many gummies make a dose.",
+   "sources": [
+    {
+     "pmid": "31747355",
+     "doi": "10.1080/07315724.2019.1684398",
+     "title": "Vitamin C Bioequivalence from Gummy and Caplet Sources in Healthy Adults: A Randomized-Controlled Trial.",
+     "first_author": "Evans",
+     "year": 2020,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "exhibited similar Vitamin C absorption and bioavailability to a comparator caplet in healthy adults and were considered bioequivalent",
+     "funding_or_coi": "Tested Vitafusion gummies; authors include staff of the maker, Church & Dwight"
+    }
+   ]
+  },
+  {
+   "form": "Slow-release",
+   "what_we_know": "Keeps vitamin C in your blood for longer than a regular tablet, so you could take it less often. We found nothing showing you'd feel the difference, and splitting plain vitamin C into two doses is the cheaper way to do much the same.",
+   "sources": [
+    {
+     "pmid": "41304796",
+     "doi": "10.3390/pharmaceutics17111458",
+     "title": "Optimizing Oral Vitamin C Supplementation: Addressing Pharmacokinetic Challenges with Nutraceutical Formulation Approaches-A Mini Review.",
+     "first_author": "Dhotre",
+     "year": 2025,
+     "journal": "Pharmaceutics",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The sustained-release formulation of vitamin C shows more reliable outcomes, demonstrating prolonged plasma exposure, higher steady-state concentrations, and potential for improved compliance through reduced dosing frequency.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1091343",
+     "doi": null,
+     "title": "Winter illness and vitamin C: the effect of relatively low doses.",
+     "first_author": "Anderson",
+     "year": 1975,
+     "journal": "Can Med Assoc J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no consistent or significant differences in the sickness experience of the subjects receiving the sustained-release vitamin capsules compared to those receiving the vitamin tablets",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Food",
+   "what_we_know": "Just as good. Half a gold kiwifruit a day raised vitamin C levels as much as a 50 mg tablet in a six-week trial of 36 men.",
+   "sources": [
+    {
+     "pmid": "24067392",
+     "doi": "10.3390/nu5093684",
+     "title": "A randomized steady-state bioavailability study of synthetic versus natural (kiwifruit-derived) vitamin C.",
+     "first_author": "Carr",
+     "year": 2013,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "our study showed comparable bioavailability of synthetic and kiwifruit-derived vitamin C",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "2,000 mg a day for adults. That limit is set by stomach upset, not by proof that anything below it is harmless. Nearly 40% of 106 products checked in the US and Germany went over a suggested safety level.",
+  "side_effects": "Stomach cramps, bloating and loose stools, more likely the higher you go. A single 5 to 10 g dose reliably brings on diarrhea. Heartburn and nausea can happen too. Taking less, splitting the dose or taking it with food helps.",
+  "interactions": "Warfarin: a few case reports describe the blood thinner working less well on vitamin C, with blood clotting tests shifting quickly once it was stopped. Iron: it raises absorption, which is bad news if your body stores too much. It can also throw off some glucose sensors, urine strips and stool blood tests.",
+  "talk_to_clinician_first": "Anyone who has had kidney stones or has kidney disease; anyone with hemochromatosis or another iron overload condition; anyone on warfarin; anyone with diabetes who uses a glucose sensor; anyone with G6PD deficiency (an inherited blood condition), because very high doses can break down red blood cells; and anyone pregnant who wants to take more than a prenatal vitamin gives.",
+  "sources": [
+   {
+    "pmid": "12134712",
+    "doi": "10.1046/j.1523-5408.2002.00005.x",
+    "title": "Vitamin C function and status in chronic disease.",
+    "first_author": "Jacob",
+    "year": 2002,
+    "journal": "Nutr Clin Care",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "a Tolerable Upper Level was recently set at 2 g based on gastrointestinal upset that sometimes accompanies excessive intakes",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40381012",
+    "doi": "10.1007/s00210-025-04248-y",
+    "title": "Market analysis of vitamin C-containing dietary supplements in Germany and the USA: Consumer information and risks and benefits.",
+    "first_author": "Decke",
+    "year": 2025,
+    "journal": "Naunyn Schmiedebergs Arch Pharmacol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "nearly 40% of all preparations transgress a potential upper safety level",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33668681",
+    "doi": "10.3390/nu13020615",
+    "title": "Vitamin C-Sources, Physiological Role, Kinetics, Deficiency, Use, Toxicity, and Determination.",
+    "first_author": "Doseděl",
+    "year": 2021,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "A single oral dose of vitamin C of 5–10 g produces transient osmotic diarrhea and/or abdominal bloating with pain",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33668681",
+    "doi": "10.3390/nu13020615",
+    "title": "Vitamin C-Sources, Physiological Role, Kinetics, Deficiency, Use, Toxicity, and Determination.",
+    "first_author": "Doseděl",
+    "year": 2021,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Intravenous vitamin C or very high oral vitamin C doses can precipitate hemolysis in glucose-6-phosphate deficiency patients",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38738175",
+    "doi": "10.3389/fphar.2024.1390996",
+    "title": "Ascorbic acid-induced warfarin resistance after breast cancer surgery: a case report and literature review.",
+    "first_author": "Gao",
+    "year": 2024,
+    "journal": "Front Pharmacol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We recommend that patients concomitantly taking vitamin C and warfarin should monitor their INR values closely",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23592361",
+    "doi": "10.2146/ajhp110704",
+    "title": "Possible warfarin resistance due to interaction with ascorbic acid: case report and literature review.",
+    "first_author": "Sattar",
+    "year": 2013,
+    "journal": "Am J Health Syst Pharm",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "suggesting that the vitamin might have had an inhibitory effect on warfarin",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9867745",
+    "doi": "10.7326/0003-4819-129-11_part_2-199812011-00003",
+    "title": "Management of hemochromatosis. Hemochromatosis Management Working Group.",
+    "first_author": "Barton",
+    "year": 1998,
+    "journal": "Ann Intern Med",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Dietary management of hemochromatosis includes avoidance of medicinal iron, mineral supplements, excess vitamin C, and uncooked seafoods.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Take it as soon as you feel a cold coming",
+   "reality": "That's the way it works worst. The small benefit shows up in people who already take it every day. Trials that started at the first symptoms mostly found nothing.",
+   "sources": [
+    {
+     "pmid": "23440782",
+     "doi": "10.1002/14651858.CD000980.pub4",
+     "title": "Vitamin C for preventing and treating the common cold.",
+     "first_author": "Hemilä",
+     "year": 2013,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No consistent effect of vitamin C was seen on the duration or severity of colds in the therapeutic trials.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11700812",
+     "doi": "10.5694/j.1326-5377.2001.tb143618.x",
+     "title": "Mega-dose vitamin C in treatment of the common cold: a randomised controlled trial.",
+     "first_author": "Audera",
+     "year": 2001,
+     "journal": "Med J Aust",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Doses of vitamin C in excess of 1 g daily taken shortly after onset of a cold did not reduce the duration or severity of cold symptoms in healthy adult volunteers",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It stops you getting sick",
+   "reality": "Not for most people. Those on it caught colds about as often. Marathon runners, skiers and soldiers in tough conditions are the exception.",
+   "sources": [
+    {
+     "pmid": "23440782",
+     "doi": "10.1002/14651858.CD000980.pub4",
+     "title": "Vitamin C for preventing and treating the common cold.",
+     "first_author": "Hemilä",
+     "year": 2013,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "routine vitamin C supplementation is not justified, yet vitamin C may be useful for people exposed to brief periods of severe physical exercise",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More is better",
+   "reality": "Your body caps it. In a careful study that fed volunteers seven different doses, white blood cells were already full at 100 mg a day, and the researchers saw no clear value above 400 mg a day.",
+   "sources": [
+    {
+     "pmid": "8623000",
+     "doi": "10.1073/pnas.93.8.3704",
+     "title": "Vitamin C pharmacokinetics in healthy volunteers: evidence for a recommended dietary allowance.",
+     "first_author": "Levine",
+     "year": 1996,
+     "journal": "Proc Natl Acad Sci U S A",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "vitamin C daily doses above 400 mg have no evident value",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "High doses wipe out your training gains",
+   "reality": "Too strong. One trial of 14 men found that for endurance, and a similar one didn't. For muscle, the mixed results come from vitamin C taken with vitamin E. Still, there's no upside, so skip 1,000 mg a day if training is your reason.",
+   "sources": [
+    {
+     "pmid": "18175748",
+     "doi": "10.1093/ajcn/87.1.142",
+     "title": "Oral administration of vitamin C decreases muscle mitochondrial biogenesis and hampers training-induced adaptations in endurance performance.",
+     "first_author": "Gomez-Cabrera",
+     "year": 2008,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The administration of vitamin C significantly (P=0.014) hampered endurance capacity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21487150",
+     "doi": "10.1123/ijspp.6.1.58",
+     "title": "Vitamin C consumption does not impair training-induced improvements in exercise performance.",
+     "first_author": "Roberts",
+     "year": 2011,
+     "journal": "Int J Sports Physiol Perform",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not impair training-induced improvements in the exercise performance of recreationally active males",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25384788",
+     "doi": "10.1113/jphysiol.2014.279950",
+     "title": "Vitamin C and E supplementation alters protein signalling after a strength training session, but not muscle growth during 10 weeks of training.",
+     "first_author": "Paulsen",
+     "year": 2014,
+     "journal": "J Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The supplementation did not affect the increase in muscle mass or the acute change in protein synthesis, but it hampered certain strength increases (biceps curl).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You must take it with your iron pill",
+   "reality": "You don't need to. In 440 adults with anemia, iron alone did just as well.",
+   "sources": [
+    {
+     "pmid": "33136134",
+     "doi": "10.1001/jamanetworkopen.2020.23644",
+     "title": "The Efficacy and Safety of Vitamin C for Iron Supplementation in Adult Patients With Iron Deficiency Anemia: A Randomized Clinical Trial.",
+     "first_author": "Li",
+     "year": 2020,
+     "journal": "JAMA Netw Open",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "on-demand vitamin C supplements are not essential to take along with oral iron supplements for patients with IDA",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You can't take too much because you pee it out",
+   "reality": "You do pee out a lot of it, but big doses can still cause trouble. They can give you diarrhea, and in men 1,000 mg a day or more is linked to kidney stones.",
+   "sources": [
+    {
+     "pmid": "26463139",
+     "doi": "10.1053/j.ajkd.2015.09.005",
+     "title": "Total, Dietary, and Supplemental Vitamin C Intake and Risk of Incident Kidney Stones.",
+     "first_author": "Ferraro",
+     "year": 2016,
+     "journal": "Am J Kidney Dis",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Total and supplemental vitamin C intake was significantly associated with higher risk for incident kidney stones in men, but not in women.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33668681",
+     "doi": "10.3390/nu13020615",
+     "title": "Vitamin C-Sources, Physiological Role, Kinetics, Deficiency, Use, Toxicity, and Determination.",
+     "first_author": "Doseděl",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "A single oral dose of vitamin C of 5–10 g produces transient osmotic diarrhea and/or abdominal bloating with pain",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Gout Risk",
+   "why": "Physicians' Health Study II (14,641 men, 500 mg a day, up to 10 years) found 12% fewer new gout cases (PMID 35575611). One trial, looked at after the fact, so probably a C."
+  },
+  {
+   "name": "Uric Acid",
+   "why": "13 trials pooled in 2011 (PMID 21671418) show -0.35 mg/dL; 16 trials pooled in 2021 (PMID 34280483) agree. Would also suit tart cherry."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: the call limit was used up (resets 2026-12-24 UTC). 92 references were checked in OpenAlex instead: all matched, none flagged as retracted.",
+  "Cold Duration and Respiratory Infections use hand-counted floors (15+ and 18+) because the Cochrane review reports comparisons, not trials. Two results in the lists come from a review (Ritzel 1961, Coulehan 1974).",
+  "Cold length is not in the cut-off table. The standardized effect rule was used: -0.36 falls between 0.2 and 0.5, so small. Someone could call half a day trivial.",
+  "Hemoglobin and ferritin are not in the cut-off table either. No standardized number was available, so trivial rests on the authors calling the gain likely clinically insignificant.",
+  "Blood Glucose follows the site-wide rule for people with high blood sugar. Mason 2021 rated the HbA1c evidence very low.",
+  "Two meta-analyses on starting vitamin C at cold onset (Ran 2018 and Vorilhon 2019) were found marked as retracted and left out.",
+  "Heart Disease, Cancer Risk and All-Cause Mortality rest on one or two very large trials instead of four or more.",
+  "We did not find a trial on finger-stick meters after oral vitamin C; those reports involve vitamin C by vein."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "vitamin C common cold / respiratory infections, meta-analyses, then original trials 1961 to 2022, regular use and use at onset",
+   "results": "Cochrane 2013, Hemilä 2017 and 2023, Keya 2022, about 25 original trials; two retracted meta-analyses excluded"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vitamin C blood pressure, glycemic control, lipids, uric acid, gout meta-analyses",
+   "results": "Lbban 2023, Kosari 2026, Qi 2024, Ashor 2017, Mason 2021, Nosratabadi 2023, Aragon-Vela 2026, Juraschek 2011 and 2022"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vitamin C cardiovascular events, mortality, cancer randomized trials",
+   "results": "Physicians' Health Study II, Women's Antioxidant Cardiovascular Study, two Cochrane reviews, Lee 2015"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vitamin C endurance, training adaptation, muscle soreness, lean mass, hypertrophy, resistance training; vitamin C alone and with E",
+   "results": "6 endurance trials, 8 soreness trials, none for muscle with vitamin C alone; Righi 2020, Clifford 2020, Candeloro 2026, Rogers 2023"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vitamin C iron absorption, anemia, ferritin, hemochromatosis",
+   "results": "Deng 2024, Li 2020, Loganathan 2023, Cook 1977 and 1984, Hunt 1994, Barton 1998, McLaran 1982"
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral vitamin C skin aging, wrinkles, photoaging, collagen; topical",
+   "results": "Choi 2014, Humbert 2003, Makhakhe 2025"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vitamin C kidney stones, oxalate, nephropathy",
+   "results": "Ferraro 2016, Farkouh 2026, Carr 2026, Fijen 2019"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ascorbic acid interference glucose meter, continuous glucose monitor, urine dipstick, occult blood",
+   "results": "Lee 2017, Zweig 1986, Jaffe 1975, Jensch 2025, Brazg 2026, Alva 2026, Katzman 2021, Orija 2021"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vitamin C liposomal, Ester-C, calcium ascorbate, gummy, sustained release, kiwifruit bioavailability; dose and absorption",
+   "results": "Carr 2025, Purpura 2024, Calder 2025, Dickerson 2024, Evans 2020, Carr 2013, Levine 1996"
+  },
+  {
+   "tool": "PubMed",
+   "query": "vitamin C warfarin interaction, G6PD, pregnancy, side effects",
+   "results": "Gao 2024, Sattar 2013, Doseděl 2021"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on 92 DOIs and PMIDs",
+   "results": "All matched, none retracted"
+  }
+ ]
+}
