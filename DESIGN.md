@@ -345,7 +345,7 @@ The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own 
 - **Brand Title** (VT323, 41.667px): [Principle] the "✦ bodymath.io" wordmark. It stays in the same place through page transitions.
 - **Page Title** (VT323, 34px): [Calculator] centred under the calculator's icon.
 - **Section Title** (VT323, 34px; 32px on phones): [Calculator] "Your body", "Your results", left-aligned in each section.
-- **Title** (VT323, 28px, line-height 1.1): [Default] sub-heads and "Next up" headings.
+- **Title** (VT323, 28px, line-height 1.1): [Default] sub-heads.
 - **Answer** (Jersey 10, `clamp(56px, 15vw, 72px)`, tracking 0.06em): [Default] the one main number on a screen. Nothing else is this big.
 - **Stat Value** (Jersey 10, 26px, tracking 0.05em): [Default] supporting numbers.
 - **Body** (VT323, 21px, line-height 1.3): [Default] descriptions and answers, in Dusk Ink.
@@ -437,7 +437,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Answer card:** [Default] one per result. Nebula Wash, 2px Starlight Edge border, 14px radius. Label Caps key, then the Answer number, then one line of Dusk Ink.
 - **Stat card:** [Default] white, 1px border, 14px radius, flat, two to a row.
 - **Section:** [Calculator] Island fill, 1px Quiet Edge, 16px radius, 24px 20px padding, flat.
-- **Next up card:** [Calculator] a flat white card. [Legacy] On the home-style island it is a lavender tile with a lip.
+- **Next up card:** [Calculator] a flat white card holding only the label "Next up:" and one small button that names what you get ("Get my protein target"). No heading or description (Tony, Dec 23). [Legacy] On the home-style island it is a lavender tile with a lip.
 - **Info popover:** [Default] a "?" badge opens a Midnight Ink bubble.
 - **Expandable row:** [Default] white, outlined, 48px tall, with a lavender `+` / `−` badge on the left.
 - **FAQ:** [Calculator] a flat accordion with 2px dividers and caps questions.

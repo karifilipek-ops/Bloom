@@ -68,7 +68,7 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 
 **Terminology:**
 - Calories: TDEE, BMR, NEAT, TEF, EAT, LBM (lean body mass).
-- Page parts: "Next up" (related-calculator card), "Built by Tony" (footer credit).
+- Page parts: "Next up:" (related-calculator card: that label and one button, nothing else), "Built by Tony" (footer credit).
 - Supplement Check result levels: "Independently certified", "Independent lab report verified", "Previously certified", "Manufacturer claims testing", "No verified testing found", "Verification unavailable".
 
 ## Brand Commitments

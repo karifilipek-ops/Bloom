@@ -406,9 +406,7 @@ input[type="range"] { width: 100%; accent-color: var(--lav-dark); height: 28px; 
   transition: transform .1s, box-shadow .1s;
 }
 .next-card:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--lav); }
-.next-k { font-family: var(--mono); font-size: 17px; color: var(--lav-dark); letter-spacing: 0; }
-.next-h { font-family: var(--pixel); font-size: 24px; letter-spacing: .08em; text-transform: uppercase; text-shadow: var(--px-shadow); margin: 2px 0 6px; }
-.next-card p { font-family: var(--mono); font-size: 19px; line-height: 1.2; color: var(--ink-soft); margin: 0 auto 14px; max-width: 460px; }
+.next-k { font-family: var(--mono); font-size: 17px; color: var(--lav-dark); letter-spacing: 0; margin-bottom: 10px; }
 .next-btn { font-size: 17px; padding: 8px 18px; letter-spacing: .08em; }
 /* step slider: pixel sneakers + footprint trail */
 #steps-out { color: var(--lav-dark); }
@@ -831,7 +829,6 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
   table.tbl th, table.tbl td { padding: 8px 6px; }
   .tbl .full { display: none; } .tbl .abbr { display: inline; }
   .tbl .oa { display: none; }                      /* VO2 table: only your age group's column */
-  .next-h { font-size: 19px; letter-spacing: .04em; }
   .next-btn { font-size: 14px; letter-spacing: .02em; padding: 8px 14px; }
   .lift-head .k { font-size: 17px; letter-spacing: .04em; }
   .lift-head .lvl { font-size: 21px; }
