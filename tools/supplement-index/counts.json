@@ -1,0 +1,11 @@
+{
+ "note": "Human randomized trials in PubMed, same recipe for every supplement: <name in title> AND (\"dietary supplements\"[MeSH Terms] OR \"supplementation\"[Title/Abstract]) AND randomized controlled trial[Publication Type] AND humans[MeSH Terms]. A size-of-literature gauge only: includes clinical populations and follow-up papers from the same trial, and misses trials that don't name the supplement in the title.",
+ "searched": "2026-12-23",
+ "counts": {
+  "creatine": {"title_terms": ["creatine"], "human_rcts": 416},
+  "magnesium": {"title_terms": ["magnesium"], "human_rcts": 315},
+  "vitamin-d": {"title_terms": ["vitamin D", "cholecalciferol", "vitamin D3"], "human_rcts": 2232},
+  "bcaas": {"title_terms": ["branched-chain amino acid(s)", "BCAA"], "human_rcts": 124},
+  "fish-oil": {"title_terms": ["fish oil", "omega-3", "n-3", "eicosapentaenoic", "docosahexaenoic"], "human_rcts": 1954}
+ }
+}

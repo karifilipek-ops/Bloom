@@ -1,0 +1,1574 @@
+{
+ "slug": "bcaas",
+ "name": "BCAAs (branched-chain amino acids)",
+ "updated": "2026-12-23",
+ "status": "pilot",
+ "one_liner": "Most people who eat enough protein can skip BCAAs: they may take the edge off soreness, but they probably won't add muscle or strength.",
+ "worth_it_for": [
+  "People who get very sore after hard or unfamiliar workouts and want to try something with modest evidence",
+  "People who can't get a full protein serving in around training, though a complete protein or a full essential amino acid mix covers more"
+ ],
+ "skip_it_if": [
+  "You already eat enough protein, roughly 1.6 g per kg of body weight a day if you lift",
+  "You want them for muscle growth, strength or fat loss",
+  "You take levodopa for Parkinson's, unless your clinician says it's fine",
+  "You have maple syrup urine disease or ALS"
+ ],
+ "outcomes": [
+  {
+   "id": "muscle-growth",
+   "outcome": "Muscle growth",
+   "kind": "felt",
+   "population": "Healthy adults, young to older, compared with a placebo. Most were lifting, and protein intake was adequate where it was reported",
+   "comparator": "placebo",
+   "verdict": "probably_no_effect",
+   "evidence_grade": "C",
+   "grade_reason": "Only a few small trials tested real BCAA powder during weeks of training: n=19 and n=30 found nothing, and one n=100 trial found a benefit but has reporting problems (see counter-evidence). Five leucine-only trials back the null, but they test one ingredient, not the blend. No meta-analysis pools BCAA and muscle gain. Counting the leucine trials as direct evidence would push this to B.",
+   "effect_size": "none",
+   "effect_number": "No pooled number exists. Leucine 10 g/day for 12 weeks: thigh muscle size +8.0% vs +8.4% with placebo (P = 0.77). BCAA 9 g on training days for 8 weeks: no group difference in fat-free mass.",
+   "absolute_meaning": "In the cleanest trial, both groups grew about 8%. For contrast, extra protein as a whole adds about 0.30 kg of fat-free mass over a training program (95% CI 0.09 to 0.52).",
+   "trials": null,
+   "participants": null,
+   "dose_studied": "BCAA 5 to 9 g/day; leucine alone 3 to 10 g/day",
+   "duration_studied": "8 weeks to 6 months",
+   "plain_english": "If you lift and eat enough protein, BCAAs probably won't add muscle. Your protein already contains them. In most of the longer trials, the BCAA or leucine group and the placebo group ended up in the same place. One bigger trial disagrees, but its numbers have some odd gaps.",
+   "sources": [
+    {
+     "pmid": "41346907",
+     "doi": "10.7759/cureus.96017",
+     "title": "The Effect of Oral Pure Branched-Chain Amino Acid Supplementation on Exercise Performance and Body Composition: A Systematic Review.",
+     "first_author": "Julea",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "One study found significant differences in body composition after BCAA supplementation.",
+     "funding_or_coi": "Not found in the text returned. The review says two included studies were rated high risk 'due to being funded by the supplement producer or failure to control protein intake'."
+    },
+    {
+     "pmid": "24620007",
+     "doi": "10.1177/0260106013510999",
+     "title": "The effects of 8 weeks of heavy resistance training and branched-chain amino acid supplementation on body composition and muscle performance.",
+     "first_author": "Spillane",
+     "year": 2012,
+     "journal": "Nutrition and health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "supplementation with 9 g/day of BCAA 30 min before and after exercise had no preferential effects on body composition and muscle performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32079916",
+     "doi": "10.1249/MSS.0000000000002307",
+     "title": "Leucine Supplementation Has No Further Effect on Training-induced Muscle Adaptations.",
+     "first_author": "De Andrade",
+     "year": 2020,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "High-dose leucine supplementation did not enhance gains in muscle strength and mass after a 12-wk RT program in young resistance-trained males consuming adequate amounts of dietary protein.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33279662",
+     "doi": "10.1016/j.exger.2020.111185",
+     "title": "Effects of branched-chain amino acid supplementation and resistance training in postmenopausal women.",
+     "first_author": "Bagheri",
+     "year": 2021,
+     "journal": "Experimental gerontology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The addition of BCAA supplementation to RT failed to augment these physiological changes.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Best case FOR: Muscella 2024 (100 lifters, 5 g/day of 2:1:1 for 6 months) reported muscle mass +2.2 kg vs -0.6 kg with placebo. Reasons for caution after reading the full text: the placebo group lost muscle over 6 months of training, nobody dropped out, the whole group is given as n = 100 in one place and n = 80 in others, and Table 3 shows the same average bench press gain in both groups (7.6 vs 7.7 kg) next to a treatment p < 0.001. Extra evidence against BCAAs: Mobley 2017 (75 men) found leucine, whey and soy all matched placebo when protein was at least 1.1 to 1.3 g/kg/day.",
+   "counter_sources": [
+    {
+     "pmid": "39453241",
+     "doi": "10.3390/sports12100275",
+     "title": "Sex-Based Effects of Branched-Chain Amino Acids on Strength Training Performance and Body Composition.",
+     "first_author": "Muscella",
+     "year": 2024,
+     "journal": "Sports (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "muscle mass (increase of 2.1 ± 1.7 kg in the BCAA group and loss of 0.2 ± 2.7 kg in the placebo group, p < 0.001, by Tukey HSD)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28869573",
+     "doi": "10.3390/nu9090972",
+     "title": "Effects of Whey, Soy or Leucine Supplementation with 12 Weeks of Resistance Training on Strength, Body Composition, and Skeletal Muscle and Adipose Tissue Histological Attributes in College-Aged Males.",
+     "first_author": "Mobley",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "LEU or protein supplementation (standardized to LEU content) does not provide added benefit in increasing whole-body skeletal muscle mass or strength above PLA following 3 months of training",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28444456",
+     "doi": "10.1007/s00726-017-2427-0",
+     "title": "Free leucine supplementation during an 8-week resistance training program does not increase muscle mass and strength in untrained young adult subjects.",
+     "first_author": "Aguiar",
+     "year": 2017,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Free leucine supplementation (3.0 g/day post-training) does not increase muscle strength or CSA during RT in healthy young subjects consuming adequate dietary protein intake.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31577520",
+     "doi": "10.1080/07315724.2019.1650675",
+     "title": "Efficacy of L-leucine Supplementation Coupled With Resistance Training in Untrained Midlife Women.",
+     "first_author": "Funderburk",
+     "year": 2020,
+     "journal": "Journal of the American College of Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were significant increases in strength in both groups in response to RT, but not supplementation",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-protein-synthesis",
+   "outcome": "Muscle protein synthesis (a short-term lab marker, not muscle growth)",
+   "kind": "lab_marker",
+   "population": "Young trained men and healthy older men, measured for 4 to 5 hours after one drink, compared with placebo or with milk protein",
+   "comparator": "placebo or milk protein",
+   "verdict": "probably_helps",
+   "evidence_grade": "C",
+   "grade_reason": "Two small tracer trials agree there is a rise (10 trained men; 45 older men across three drinks), but they cover men only, one dose and a few hours. The grade is for the lab marker only. It says nothing about gaining muscle.",
+   "effect_size": "small",
+   "effect_number": "BCAA 5.6 g after lifting: synthesis 0.110 vs 0.090 %/h with placebo, 22% higher (P = 0.012). Older men, hours 2 to 5: BCAA back to baseline at 0.024 %/h, milk protein still raised at 0.039 %/h.",
+   "absolute_meaning": "The muscle-building signal goes up for a couple of hours, then fades. With a full protein it stays up longer. This did not turn into extra muscle in most training trials.",
+   "trials": null,
+   "participants": null,
+   "dose_studied": "5.6 to 6 g BCAA once",
+   "duration_studied": "4 to 5 hours",
+   "plain_english": "BCAAs do flip the muscle-building switch. The catch is that they're only 3 of the 9 essential amino acids, so your body has the signal but not all the bricks. A full protein does the same job and keeps it going longer.",
+   "sources": [
+    {
+     "pmid": "28638350",
+     "doi": "10.3389/fphys.2017.00390",
+     "title": "Branched-Chain Amino Acid Ingestion Stimulates Muscle Myofibrillar Protein Synthesis following Resistance Exercise in Humans.",
+     "first_author": "Jackman",
+     "year": 2017,
+     "journal": "Frontiers in physiology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Myofibrillar-MPS was 22% higher (P = 0.012) in BCAA (0.110 ± 0.009%/h) than PLA (0.090 ± 0.006%/h).",
+     "funding_or_coi": "Both test drinks are listed as GlaxoSmithKline products. The authors declare no commercial or financial conflicts."
+    },
+    {
+     "pmid": "31250889",
+     "doi": "10.1093/ajcn/nqz120",
+     "title": "Branched-chain amino acid and branched-chain ketoacid ingestion increases muscle protein synthesis rates in vivo in older adults: a double-blind, randomized trial.",
+     "first_author": "Fuchs",
+     "year": 2019,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The postprandial increase following the ingestion of 6 g BCAA and BCKA is short-lived, with higher myofibrillar protein synthesis rates only being maintained following the ingestion of an equivalent amount of intact milk protein.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37681443",
+     "doi": "10.1017/S0954422423000197",
+     "title": "The effects of branched-chain amino acids on muscle protein synthesis, muscle protein breakdown and associated molecular signalling responses in humans: an update.",
+     "first_author": "Kaspy",
+     "year": 2024,
+     "journal": "Nutrition research reviews",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the stimulatory effect of BCAA on MPS rates is less than the response observed following ingestion of a complete protein source providing the full complement of indispensable amino acids",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Against any effect: a 2017 review by Wolfe found no oral BCAA-only studies and called the claim unwarranted, but the Jackman trial came out the same year and did find a rise. For a stronger effect: in Churchward-Venne 2014, 6.25 g of whey boosted with leucine to 5 g raised synthesis about as much as 25 g of whey, so leucine may help when a protein dose is small.",
+   "counter_sources": [
+    {
+     "pmid": "28852372",
+     "doi": "10.1186/s12970-017-0184-9",
+     "title": "Branched-chain amino acids and muscle protein synthesis in humans: myth or reality?",
+     "first_author": "Wolfe",
+     "year": 2017,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the claim that consumption of dietary BCAAs stimulates muscle protein synthesis or produces an anabolic response in human subjects is unwarranted",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24284442",
+     "doi": "10.3945/ajcn.113.068775",
+     "title": "Leucine supplementation of a low-protein mixed macronutrient beverage enhances myofibrillar protein synthesis in young men: a double-blind, randomized trial.",
+     "first_author": "Churchward-Venne",
+     "year": 2014,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A low-protein (6.25 g) mixed macronutrient beverage can be as effective as a high-protein dose (25 g) at stimulating increased MPS rates when supplemented with a high (5.0 g total leucine) amount of leucine.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "strength",
+   "outcome": "Strength",
+   "kind": "felt",
+   "population": "Healthy adults doing resistance training, compared with a placebo",
+   "comparator": "placebo",
+   "verdict": "probably_no_effect",
+   "evidence_grade": "C",
+   "grade_reason": "The training trials are small and mostly null, and several test leucine alone. The newest systematic review calls the strength evidence inconsistent and did not pool it because of bias. One larger trial is positive but has reporting problems.",
+   "effect_size": "none",
+   "effect_number": "No pooled number exists. Leucine 10 g/day for 12 weeks: leg press max +19.0% vs +21.0% with placebo (P = 0.31).",
+   "absolute_meaning": "Both groups got about a fifth stronger on leg press. The supplement didn't add to that.",
+   "trials": null,
+   "participants": null,
+   "dose_studied": "BCAA 5 to 9 g/day; leucine alone 3 to 10 g/day",
+   "duration_studied": "8 weeks to 6 months",
+   "plain_english": "Training made people stronger. Adding BCAAs mostly didn't make them stronger than that. A few short studies saw a smaller strength dip the day after a brutal workout, but that isn't the same as building strength.",
+   "sources": [
+    {
+     "pmid": "41346907",
+     "doi": "10.7759/cureus.96017",
+     "title": "The Effect of Oral Pure Branched-Chain Amino Acid Supplementation on Exercise Performance and Body Composition: A Systematic Review.",
+     "first_author": "Julea",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "there is inconsistent evidence to support BCAAs having an ergogenic effect on strength and endurance",
+     "funding_or_coi": "Not found in the text returned. The review says two included studies were rated high risk 'due to being funded by the supplement producer or failure to control protein intake'."
+    },
+    {
+     "pmid": "24620007",
+     "doi": "10.1177/0260106013510999",
+     "title": "The effects of 8 weeks of heavy resistance training and branched-chain amino acid supplementation on body composition and muscle performance.",
+     "first_author": "Spillane",
+     "year": 2012,
+     "journal": "Nutrition and health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "supplementation with 9 g/day of BCAA 30 min before and after exercise had no preferential effects on body composition and muscle performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32079916",
+     "doi": "10.1249/MSS.0000000000002307",
+     "title": "Leucine Supplementation Has No Further Effect on Training-induced Muscle Adaptations.",
+     "first_author": "De Andrade",
+     "year": 2020,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "High-dose leucine supplementation did not enhance gains in muscle strength and mass after a 12-wk RT program in young resistance-trained males consuming adequate amounts of dietary protein.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33279662",
+     "doi": "10.1016/j.exger.2020.111185",
+     "title": "Effects of branched-chain amino acid supplementation and resistance training in postmenopausal women.",
+     "first_author": "Bagheri",
+     "year": 2021,
+     "journal": "Experimental gerontology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The addition of BCAA supplementation to RT failed to augment these physiological changes.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Muscella 2024 reported bigger squat gains (+9.4 vs +6.4 kg) and deadlift gains (+10.3 vs +7.8 kg) over 6 months, with the inconsistencies described under muscle growth. Julea 2025 counted 8 of 16 studies with some significant strength-type result, mostly short-term recovery measures. A 2024 trial found 2 g/day of dileucine, a different compound, raised leg press strength vs placebo, while plain leucine did not stand out.",
+   "counter_sources": [
+    {
+     "pmid": "39453241",
+     "doi": "10.3390/sports12100275",
+     "title": "Sex-Based Effects of Branched-Chain Amino Acids on Strength Training Performance and Body Composition.",
+     "first_author": "Muscella",
+     "year": 2024,
+     "journal": "Sports (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "significant differences were noted in 1-RM squat (increment of 11.2 ± 3.5 kg in the BCAA group and 6.5 ± 0.8 kg in the placebo group, p < 0.001, by Tukey HSD)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39739679",
+     "doi": "10.1371/journal.pone.0312997",
+     "title": "Dileucine ingestion, but not leucine, increases lower body strength and performance following resistance training: A double-blind, randomized, placebo-controlled trial.",
+     "first_author": "Hagele",
+     "year": 2024,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Greater increases in LP 1RM were observed in DILEU compared to PLA (p = 0.02; 95% CI: 5.8, 73.2 kg)",
+     "funding_or_coi": "The abstract names a branded dileucine product (RAMPS, Ingenious Ingredients, L.P.). Funding is not stated in the abstract."
+    }
+   ]
+  },
+  {
+   "id": "soreness-recovery",
+   "outcome": "Muscle soreness after hard workouts",
+   "kind": "felt",
+   "population": "Healthy, mostly male, trained and untrained adults, 1 to 4 days after a hard or damaging session, compared with placebo or control. Daily diet was mostly not reported",
+   "comparator": "placebo or control",
+   "verdict": "probably_helps",
+   "evidence_grade": "B",
+   "grade_reason": "Several meta-analyses agree on less soreness, the main one with 18 small trials (13 rated high quality). Held at B because results vary a lot between trials (I2 69 to 85% from 24 to 72 h), effects were larger in single-blinded trials, protein intake was mostly unreported, and an older meta-analysis and some trials found nothing.",
+   "effect_size": "moderate",
+   "effect_number": "Hedges' g -1.34 at 24 h (95% CI -1.93 to -0.74), -1.75 at 48 h (-2.70 to -0.81), -1.82 at 72 h (-2.76 to -0.87). An earlier meta-analysis found smaller effects: SMD -0.28 to -0.61 at 24 h and -0.41 to -0.92 at 48 h.",
+   "absolute_meaning": "Less sore for a few days, but not measurably stronger or more powerful any sooner. The pooled numbers look large, but we call it moderate because the reviews disagree on size and none of the ones we opened converts it to points on a pain scale.",
+   "trials": 18,
+   "participants": 331,
+   "dose_studied": "3.15 to 29.3 g/day",
+   "duration_studied": "1 to 28 days",
+   "plain_english": "This is the best reason to take BCAAs. People tend to feel less sore a day or more after a hard session. But their muscles don't bounce back faster, and most studies didn't check whether people were already eating enough protein. So it may be a fix for a gap you don't have.",
+   "sources": [
+    {
+     "pmid": "38625669",
+     "doi": "10.1186/s40798-024-00686-9",
+     "title": "Attenuating Muscle Damage Biomarkers and Muscle Soreness After an Exercise-Induced Muscle Damage with Branched-Chain Amino Acid (BCAA) Supplementation: A Systematic Review and Meta-analysis with Meta-regression.",
+     "first_author": "Salem",
+     "year": 2024,
+     "journal": "Sports medicine - open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "delayed onset of muscle soreness (DOMS) was identified at 24 h (g = - 1.34; p < 0.001), 48 h (g = - 1.75; p < 0.001), 72 h (g = - 1.82; p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34612716",
+     "doi": "10.1139/apnm-2021-0110",
+     "title": "The effect of branched-chain amino acid on muscle damage markers and performance following strenuous exercise: a systematic review and meta-analysis.",
+     "first_author": "Doma",
+     "year": 2021,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant differences were identified between the BCAA and placebo conditions for muscle performance at 24 or 48 hours post-exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38241335",
+     "doi": "10.1080/27697061.2023.2297899",
+     "title": "Branched-Chain Amino Acids Supplementation and Post-Exercise Recovery: An Overview of Systematic Reviews.",
+     "first_author": "Salem",
+     "year": 2024,
+     "journal": "Journal of the American Nutrition Association",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation has no effect on lactate dehydrogenase, myoglobin, and muscle performance recovery.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Rahimi 2017 pooled 8 trials and found no significant soreness effect at any time point (its conclusion still mentions less soreness, which doesn't match its own results). Kephart 2016 (30 trained men) found BCAAs plus a little carbohydrate no better than carbohydrate alone. Estoche 2019 (24 untrained adults) found no benefit over 5 days.",
+   "counter_sources": [
+    {
+     "pmid": "28870476",
+     "doi": "10.1016/j.nut.2017.05.005",
+     "title": "Branched-chain amino acid supplementation and exercise-induced muscle damage in exercise recovery: A meta-analysis of randomized clinical trials.",
+     "first_author": "Rahimi",
+     "year": 2017,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "effects were not significant in any of the follow-up times for muscle soreness or lactate dehydrogenase",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27468258",
+     "doi": "10.1186/s12970-016-0142-y",
+     "title": "Post-exercise branched chain amino acid supplementation does not affect recovery markers following three consecutive high intensity resistance training bouts compared to carbohydrate supplementation.",
+     "first_author": "Kephart",
+     "year": 2016,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BCAA-CHO supplementation did not reduce decrements in lower body strength or improve select markers of muscle damage/soreness compared to CHO supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31468208",
+     "doi": "10.1007/s00726-019-02776-5",
+     "title": "Branched-chain amino acids do not improve muscle recovery from resistance exercise in untrained young adults.",
+     "first_author": "Estoche",
+     "year": 2019,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results indicate that BCAA supplementation does not improve muscle recovery from RE in untrained young adults.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance-fatigue",
+   "outcome": "Endurance and workout fatigue",
+   "kind": "felt",
+   "population": "Endurance athletes and active adults, compared with placebo or carbohydrate drinks",
+   "comparator": "placebo or carbohydrate",
+   "verdict": "mixed",
+   "evidence_grade": "C",
+   "grade_reason": "Two recent systematic reviews read the field differently. Del Guerra 2026 (15 studies in endurance athletes) found no consistent gain. Julea 2025 counted 7 of 10 studies with some significant endurance measure, often effort ratings rather than performance. Trials are tiny (often 7 to 18 people) and quality is low.",
+   "effect_size": "unclear",
+   "effect_number": "No pooled number. Single trials range from no change in time to exhaustion (10 trained men cycling, BCAAs on top of a sugar drink) to 153.1 vs 137.0 minutes in the heat (13 people, P < 0.05).",
+   "absolute_meaning": "Some people rate the effort as a little easier. Going faster or longer is not reliably shown.",
+   "trials": 15,
+   "participants": null,
+   "dose_studied": "Varied widely, about 1.5 g to 48.6 g/day in endurance studies",
+   "duration_studied": "Mostly single sessions to a few weeks in the trials we read",
+   "plain_english": "The idea is that BCAAs keep your brain from feeling tired. Some small studies found exercise felt a bit easier, and one in the heat found people lasted longer. But across the endurance studies there's no steady performance boost.",
+   "sources": [
+    {
+     "pmid": "41655197",
+     "doi": "10.1080/00913847.2026.2627863",
+     "title": "Branched-chain amino acid supplementation and endurance performance: reporting guidelines and systematic review of biochemical vs clinical evidence.",
+     "first_author": "Del Guerra",
+     "year": 2026,
+     "journal": "The Physician and sportsmedicine",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "BCAA and leucine supplementation do not result in meaningful improvements in endurance performance or muscle recovery.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41346907",
+     "doi": "10.7759/cureus.96017",
+     "title": "The Effect of Oral Pure Branched-Chain Amino Acid Supplementation on Exercise Performance and Body Composition: A Systematic Review.",
+     "first_author": "Julea",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "there is inconsistent evidence to support BCAAs having an ergogenic effect on strength and endurance",
+     "funding_or_coi": "Not found in the text returned. The review says two included studies were rated high risk 'due to being funded by the supplement producer or failure to control protein intake'."
+    },
+    {
+     "pmid": "7473239",
+     "doi": "10.1113/jphysiol.1995.sp020854",
+     "title": "Ingestion of branched-chain amino acids and tryptophan during sustained exercise in man: failure to affect performance.",
+     "first_author": "van Hall",
+     "year": 1995,
+     "journal": "The Journal of physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Exercise time to exhaustion was not different between treatments (122 +/- 3 min).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Best case FOR: Mittleman 1998 found longer cycling in the heat, and Luan 2025 (11 active men, 3 days of BCAAs) found better cycling efficiency and less fatigue after exercise. Both are very small crossover-style trials and neither has been confirmed in a large one.",
+   "counter_sources": [
+    {
+     "pmid": "9475648",
+     "doi": "10.1097/00005768-199801000-00012",
+     "title": "Branched-chain amino acids prolong exercise during heat stress in men and women.",
+     "first_author": "Mittleman",
+     "year": 1998,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cycle time to exhaustion increased during BCAA (153.1 +/- 13.3 vs 137.0 +/- 12.2 min, P < 0.05) for men and women.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40219047",
+     "doi": "10.3390/nu17071290",
+     "title": "Branched-Chain Amino Acid Supplementation Enhances Substrate Metabolism, Exercise Efficiency and Reduces Post-Exercise Fatigue in Active Young Males.",
+     "first_author": "Luan",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation enhanced fat oxidation during the CLE, increased carbohydrate oxidation and exercise efficiency during the TTE, and reduced immediate post-exercise fatigue",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "calorie-deficit",
+   "outcome": "Losing fat and keeping muscle while dieting",
+   "kind": "felt",
+   "population": "Adults with overweight or obesity eating 500 calories a day under maintenance, compared with a placebo and with a higher-protein diet",
+   "comparator": "placebo and a higher-protein diet",
+   "verdict": "probably_no_effect",
+   "evidence_grade": "C",
+   "grade_reason": "One decent trial (132 people, 16 weeks, food provided) found no significant benefit, with a near-miss trend (P = 0.06). The small supporting trials have mixed ingredients or disputed data. One solid trial isn't enough for B.",
+   "effect_size": "none",
+   "effect_number": "Lean mass lost over 16 weeks: 4.39% with BCAA, 5.39% with placebo, 3.67% with a higher-protein diet (P = 0.06 across groups). Weight loss was similar in all groups, about 7.97%.",
+   "absolute_meaning": "Our arithmetic: for someone with 50 kg of lean mass, that's roughly 2.2 kg lost with BCAAs, 2.7 kg with placebo and 1.8 kg with more protein. The gaps between groups were not statistically clear.",
+   "trials": null,
+   "participants": null,
+   "dose_studied": "0.1 g/kg/day in the main trial (about 7 to 10 g/day)",
+   "duration_studied": "4 to 16 weeks",
+   "plain_english": "BCAAs didn't speed up fat loss, and they didn't clearly protect muscle either. The group eating more protein kept the most lean mass during the diet, though that wasn't a clear win. If you're cutting, put the effort into protein and lifting.",
+   "sources": [
+    {
+     "pmid": "33537760",
+     "doi": "10.1093/jn/nxaa414",
+     "title": "Branched-Chain Amino Acid Supplementation Does Not Preserve Lean Mass or Affect Metabolic Profile in Adults with Overweight or Obesity in a Randomized Controlled Weight Loss Intervention.",
+     "first_author": "Ooi",
+     "year": 2021,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation does not preserve lean mass or affect insulin sensitivity in overweight and obese adults during weight loss.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30841823",
+     "doi": "10.1024/0300-9831/a000511",
+     "title": "The Weight Loss Effects of Branched Chain Amino Acids and Vitamin B6: A Randomized Controlled Trial on Obese and Overweight Women.",
+     "first_author": "Novin",
+     "year": 2018,
+     "journal": "International journal for vitamin and nutrition research. Internationale Zeitschrift fur Vitamin- und Ernahrungsforschung. Journal international de vitaminologie et de nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "weight loss was not significantly affected by BCAA and vitamin B6 supplementation (-2.43 ± 1.02 kg) or placebo (-1.64 ± 1.48 kg)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Best case FOR: Dudgeon 2016 (17 trained men, 8 weeks) said the BCAA group kept its lean mass while the carbohydrate group lost 0.90 kg. A published letter points out that by the paper's own table the carbohydrate group lost more fat (1.4 vs 0.6 kg) and far more weight, and that the reported numbers don't match each other. Novin 2018 found leg lean mass was better kept with BCAA, but it was given with vitamin B6 for only 4 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "26733764",
+     "doi": "10.1186/s12970-015-0112-9",
+     "title": "In a single-blind, matched group design: branched-chain amino acid supplementation and resistance training maintains lean body mass during a caloric restricted diet.",
+     "first_author": "Dudgeon",
+     "year": 2016,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The BCAA group lost fat mass (-0.05 ± 0.08 kg;p < .05) and maintained lean mass",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27175106",
+     "doi": "10.1186/s12970-016-0128-9",
+     "title": "The data do not seem to support a benefit to BCAA supplementation during periods of caloric restriction.",
+     "first_author": "Dieter",
+     "year": 2016,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the reported results appear to be at odds with the data presented on changes in fat mass",
+     "funding_or_coi": "The letter's authors declare no competing interests."
+    }
+   ]
+  },
+  {
+   "id": "fasted-training",
+   "outcome": "Protecting muscle during fasted workouts",
+   "kind": "felt",
+   "population": "Healthy people who train before eating, compared with training fasted without BCAAs",
+   "comparator": "fasted training without BCAAs",
+   "verdict": "unknown",
+   "evidence_grade": "D",
+   "grade_reason": "We found no trial that gave BCAAs before fasted training and measured muscle or fat over time. The sources here are indirect: one short alternate-day fasting trial of leucine, and one single-workout lab study in people who had eaten breakfast.",
+   "effect_size": "unclear",
+   "effect_number": null,
+   "absolute_meaning": null,
+   "trials": null,
+   "participants": null,
+   "dose_studied": "No direct trials found",
+   "duration_studied": "No direct trials found",
+   "plain_english": "This is one of the most popular reasons to sip BCAAs, and we couldn't find a study that actually tested it. The logic sounds fine, but nobody seems to have checked whether you keep more muscle. If you're worried, a normal serving of protein around your workout covers the same amino acids and more.",
+   "sources": [
+    {
+     "pmid": "42884706",
+     "doi": "10.3390/nu18193255",
+     "title": "Effects of Body-Mass-Scaled Protein and Leucine Supplementation on Body Composition and Cardiometabolic Blood Markers During Weight Loss in Older Men-A Randomized Controlled Trial.",
+     "first_author": "Pang",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Dietary interventions alone that increase leucine and/or protein intake did not result in additional measurable improvements during this four-week intervention on body composition, sarcopenic, and cardiometabolic outcomes during weight loss.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28638350",
+     "doi": "10.3389/fphys.2017.00390",
+     "title": "Branched-Chain Amino Acid Ingestion Stimulates Muscle Myofibrillar Protein Synthesis following Resistance Exercise in Humans.",
+     "first_author": "Jackman",
+     "year": 2017,
+     "journal": "Frontiers in physiology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Our data support the notion that BCAA ingestion alone does not maximally stimulate myofibrillar-MPS following exercise despite stimulation of translation initiation pathways.",
+     "funding_or_coi": "Both test drinks are listed as GlaxoSmithKline products. The authors declare no commercial or financial conflicts."
+    }
+   ],
+   "counter_evidence": "None found after searching PubMed for BCAA or leucine with fasted training, fasted exercise and time-restricted eating (2010 onward). The case for it rests on the short-term synthesis findings above.",
+   "counter_sources": []
+  },
+  {
+   "id": "older-adults",
+   "outcome": "Strength and function in older adults with low muscle",
+   "kind": "felt",
+   "population": "Adults about 65 and over with sarcopenia (low muscle and strength), with or without resistance training, compared with placebo or training alone",
+   "comparator": "placebo or training alone",
+   "verdict": "mixed",
+   "evidence_grade": "C",
+   "grade_reason": "Two 2026 meta-analyses disagree on which outcomes improve, and both mix BCAAs with other amino acids or nutrients. Xie 2026 rates its own evidence low to very low certainty (GRADE). The longest leucine-only trial is null but recruited 145 of a planned 440 people.",
+   "effect_size": "unclear",
+   "effect_number": "Li 2026: muscle index SMD 0.337 (95% CI 0.035 to 0.639), grip strength SMD 0.289 (p = 0.080), total lean mass SMD 0.024 (p = 0.908). LACE 2022, leucine alone for 12 months: physical performance score +0.1 points (-1.0 to 1.1), muscle mass -0.3 kg (-1.0 to 0.4).",
+   "absolute_meaning": "On its own, leucine moved a physical performance score by about a tenth of a point in a year, which is nothing. With training plus other nutrients there may be a small gain, but the reviews can't agree where.",
+   "trials": 12,
+   "participants": 459,
+   "dose_studied": "Leucine 7.5 g/day in LACE; mixed BCAA-rich supplements in the reviews",
+   "duration_studied": "Up to 12 months",
+   "plain_english": "For older adults who've lost muscle, training is the part that clearly matters. Adding a supplement rich in BCAAs might help a little, but the studies disagree. Leucine by itself for a whole year did nothing measurable. In healthy older men, it didn't help either.",
+   "sources": [
+    {
+     "pmid": "41202431",
+     "doi": "10.1016/j.archger.2025.106063",
+     "title": "Effects of branched-chain amino acid-rich nutritional supplements combined with resistance training on body composition and body function in older patients with sarcopenia.",
+     "first_author": "Li",
+     "year": 2026,
+     "journal": "Archives of gerontology and geriatrics",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation post-resistance training only increased skeletal muscle index in older adults, without improving other functional or body composition outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41540398",
+     "doi": "10.1186/s12891-025-09436-8",
+     "title": "Combined resistance training and amino acid-based supplementation for sarcopenia in older adults: a systematic review and meta-analysis.",
+     "first_author": "Xie",
+     "year": 2026,
+     "journal": "BMC musculoskeletal disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Resistance training combined with amino acid supplementation may improve muscle strength and physical function in older adults with sarcopenia, although effects on muscle mass remain limited.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35174663",
+     "doi": "10.1002/jcsm.12934",
+     "title": "Effect of perindopril or leucine on physical performance in older people with sarcopenia: the LACE randomized controlled trial.",
+     "first_author": "LACE study group",
+     "year": 2022,
+     "journal": "Journal of cachexia, sarcopenia and muscle",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither perindopril nor leucine improved physical performance or muscle mass in this trial",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19321567",
+     "doi": "10.3945/ajcn.2008.26668",
+     "title": "Long-term leucine supplementation does not increase muscle mass or strength in healthy elderly men.",
+     "first_author": "Verhoeven",
+     "year": 2009,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Long-term leucine supplementation (7.5 g/d) does not augment skeletal muscle mass or strength and does not improve glycemic control or the blood lipid profile in healthy elderly men.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Best case FOR: Robbins 2025, a pilot in 20 older adults (not selected for sarcopenia), found that BCAAs (100 mg/kg/day, 2:1:1) plus 8 weeks of exercise beat exercise plus placebo on grip, chair stands and a 400 m walk. Against: Jacob 2026 (19 frail or pre-frail women eating 1.2 g/kg/day of protein) found leucine added nothing to training.",
+   "counter_sources": [
+    {
+     "pmid": "40860958",
+     "doi": "10.3390/dietetics4030032",
+     "title": "Branched-Chain Amino Acids Combined with Exercise Improves Physical Function and Quality of Life in Older Adults: Results from a Pilot Randomized Controlled Trial.",
+     "first_author": "Robbins",
+     "year": 2025,
+     "journal": "Dietetics (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significant group x time interactions were found for handgrip strength (p = 0.03), chair stands (p < 0.01), and 400 m walk time (p < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40926079",
+     "doi": "10.1007/s11357-025-01877-2",
+     "title": "Resistance training, but not leucine, increased basal muscle protein synthesis and reversed frailty in older women consuming optimized protein intake.",
+     "first_author": "Jacob",
+     "year": 2026,
+     "journal": "GeroScience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Leucine had no added anabolic benefit.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-sugar",
+   "outcome": "Blood sugar and diabetes risk (safety question)",
+   "kind": "safety",
+   "population": "Adults with overweight, prediabetes or type 2 diabetes taking BCAA supplements for up to about 6 months, compared with placebo, low-BCAA protein or soy protein",
+   "comparator": "placebo or other protein",
+   "verdict": "no_harm_seen",
+   "evidence_grade": "C",
+   "grade_reason": "Here 'no effect' means no harm was seen. Three supplement trials (n = 12, 36 and 132) saw no worsening, but they are small or short and can't measure who develops diabetes. The link between high blood BCAA levels and diabetes is strong, but it is observational, so it would be D as proof that supplements cause diabetes.",
+   "effect_size": "none",
+   "effect_number": "20 g/day for 4 weeks in prediabetes: glucose response -3.3% vs +10.0% with low-BCAA protein (P = 0.08). Separately, higher blood leucine goes with higher odds of later type 2 diabetes: OR 2.25 (95% CI 1.76 to 2.87).",
+   "absolute_meaning": "Supplements didn't push blood sugar up in these short trials. The scary-looking number is about BCAA levels in people's blood, not about taking a supplement.",
+   "trials": null,
+   "participants": null,
+   "dose_studied": "8 to 20 g/day",
+   "duration_studied": "4 to 24 weeks",
+   "plain_english": "People who later get type 2 diabetes tend to have more BCAAs in their blood. That sounds bad for the powder, but newer genetic studies mostly suggest it runs the other way: metabolic trouble raises BCAA levels. Short supplement trials didn't worsen blood sugar. Years of daily use haven't been tested.",
+   "sources": [
+    {
+     "pmid": "31005973",
+     "doi": "10.1093/ajcn/nqz024",
+     "title": "Effects of branched-chain amino acids on glucose metabolism in obese, prediabetic men and women: a randomized, crossover study.",
+     "first_author": "Woo",
+     "year": 2019,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation did not impair glucose metabolism in obese, prediabetic subjects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36235570",
+     "doi": "10.3390/nu14193917",
+     "title": "Effects of Branched-Chain Amino Acids on Skeletal Muscle, Glycemic Control, and Neuropsychological Performance in Elderly Persons with Type 2 Diabetes Mellitus: An Exploratory Randomized Controlled Trial.",
+     "first_author": "Matsuda",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results suggested that BCAA supplementation may not affect skeletal muscle mass and glycemic control",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33537760",
+     "doi": "10.1093/jn/nxaa414",
+     "title": "Branched-Chain Amino Acid Supplementation Does Not Preserve Lean Mass or Affect Metabolic Profile in Adults with Overweight or Obesity in a Randomized Controlled Weight Loss Intervention.",
+     "first_author": "Ooi",
+     "year": 2021,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Insulin sensitivity and metabolic profiles did not differ among the groups throughout the study period.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38269471",
+     "doi": "10.1002/oby.23951",
+     "title": "Branched-chain amino acids and type 2 diabetes: a bidirectional Mendelian randomization analysis.",
+     "first_author": "Mosley",
+     "year": 2024,
+     "journal": "Obesity (Silver Spring, Md.)",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "These data suggest that the BCAAs are not mediators of T2D risk but are biomarkers of diabetes.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "For harm: Ramzan 2022 pooled 9 studies linking blood BCAA levels to later diabetes, and Lotta 2016, a large genetic study, was consistent with a causal role for BCAA metabolism. Jia 2025 leans the other way for diabetes (high BCAAs look like a result of poor metabolic health) but flags a possible causal link with higher triglycerides and lower HDL.",
+   "counter_sources": [
+    {
+     "pmid": "36297095",
+     "doi": "10.3390/nu14204411",
+     "title": "The Association between Circulating Branched Chain Amino Acids and the Temporal Risk of Developing Type 2 Diabetes Mellitus: A Systematic Review & Meta-Analysis.",
+     "first_author": "Ramzan",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Plasma BCAA concentrations are associated with T2DM incidence across all temporal subgroups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27898682",
+     "doi": "10.1371/journal.pmed.1002179",
+     "title": "Genetic Predisposition to an Impaired Metabolism of the Branched-Chain Amino Acids and Risk of Type 2 Diabetes: A Mendelian Randomisation Analysis.",
+     "first_author": "Lotta",
+     "year": 2016,
+     "journal": "PLoS medicine",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Evidence from this large-scale human genetic and metabolomic study is consistent with a causal role of BCAA metabolism in the aetiology of type 2 diabetes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40680056",
+     "doi": "10.2337/db24-1162",
+     "title": "Bidirectional Mendelian Randomization Indicates Causal Relationships Between Circulating Branched-Chain Amino Acids and Metabolic Health.",
+     "first_author": "Jia",
+     "year": 2025,
+     "journal": "Diabetes",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "These findings confirm the role of circulating BCAAs as a biomarker reflecting metabolic health and identify a potential bidirectional causal link with lipid dysregulation.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "liver-medical",
+   "outcome": "Brain symptoms of advanced liver disease (medical use only)",
+   "kind": "felt",
+   "population": "People with cirrhosis and hepatic encephalopathy under medical care, compared with mostly standard diets, or lactulose, neomycin, placebo or no treatment. Not healthy people",
+   "comparator": "mostly standard diets",
+   "verdict": "probably_helps",
+   "evidence_grade": "C",
+   "grade_reason": "By count (18 trials, 934 people) this looks like B or better, but the 2026 Cochrane review rates its own evidence 'low-certainty' for bias, indirectness and imprecision, so we follow the authors. The 2017 version had called it high quality.",
+   "effect_size": "small",
+   "effect_number": "Risk ratio for not improving: 0.79 (95% CI 0.64 to 0.96). Deaths: RR 0.89 (0.71 to 1.12), very low certainty.",
+   "absolute_meaning": "About a fifth fewer people failed to improve, in relative terms. The abstract doesn't give the absolute difference. There was no clear effect on survival.",
+   "trials": 18,
+   "participants": 934,
+   "dose_studied": "Not given in the abstract; 10 trials used oral BCAAs and 8 used a drip",
+   "duration_studied": "4 days to 2 years",
+   "plain_english": "Doctors have studied BCAAs for confusion and other brain symptoms caused by advanced liver disease, and they may help. That's medical treatment, not a reason to buy a tub. If you have liver disease, this is a conversation for your liver team.",
+   "sources": [
+    {
+     "pmid": "41542879",
+     "doi": "10.1002/14651858.CD001939.pub5",
+     "title": "Branched-chain amino acids for people with cirrhosis and hepatic encephalopathy.",
+     "first_author": "Aamann",
+     "year": 2026,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The evidence suggests that BCAAs reduce hepatic encephalopathy (RR 0.79, 95% CI 0.64 to 0.96; 18 studies, 934 participants; low-certainty evidence).",
+     "funding_or_coi": "Review: no funding. Three included trials got their interventions from for-profit organisations."
+    }
+   ],
+   "counter_evidence": "The 2017 Cochrane version found a slightly bigger effect (RR 0.73) and rated it high quality. Two more trials and a newer risk-of-bias tool later, the 2026 update rates it low. Neither version found a survival benefit.",
+   "counter_sources": [
+    {
+     "pmid": "28518283",
+     "doi": "10.1002/14651858.CD001939.pub4",
+     "title": "Branched-chain amino acids for people with hepatic encephalopathy.",
+     "first_author": "Gluud",
+     "year": 2017,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "BCAA had a beneficial effect on hepatic encephalopathy (RR 0.73, 95% CI 0.61 to 0.88; 827 participants; 16 trials; high quality of evidence).",
+     "funding_or_coi": "The review rated nine trials high risk of bias, mainly for lack of blinding or for-profit funding."
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "There's no proven best dose. Soreness trials used 3.15 to 29.3 g a day, and training trials mostly used 5 to 9 g a day. The 2:1:1 mix of leucine, isoleucine and valine was the most common.",
+  "loading_or_timing": "Not settled. The main soreness review suggests that starting days before the hard session may work better than taking it only that day. One small trial (24 men) found that taking it after training beat taking it before for soreness at 48 hours.",
+  "with_food": "No good comparison found. Complete protein already contains BCAAs, so stacking them on a protein-rich meal probably adds little.",
+  "sources": [
+   {
+    "pmid": "38625669",
+    "doi": "10.1186/s40798-024-00686-9",
+    "title": "Attenuating Muscle Damage Biomarkers and Muscle Soreness After an Exercise-Induced Muscle Damage with Branched-Chain Amino Acid (BCAA) Supplementation: A Systematic Review and Meta-analysis with Meta-regression.",
+    "first_author": "Salem",
+    "year": 2024,
+    "journal": "Sports medicine - open",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "The longer supplementation period prior to the EIMD could be more effective for CK and DOMS reduction.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40231445",
+    "doi": "10.1177/15579883251332731",
+    "title": "Effect of Timing of Branched-Chain Amino Acid Supplementation on Muscle Recovery after Resistance Training in Healthy Males.",
+    "first_author": "Meng",
+    "year": 2025,
+    "journal": "American journal of men's health",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "BCAA post-exercise supplementation significantly reduced muscle soreness scores compared to the placebo group at 48 hr after resistance training (p < .05).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41346907",
+    "doi": "10.7759/cureus.96017",
+    "title": "The Effect of Oral Pure Branched-Chain Amino Acid Supplementation on Exercise Performance and Body Composition: A Systematic Review.",
+    "first_author": "Julea",
+    "year": 2025,
+    "journal": "Cureus",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "The most common formulation of BCAAs was 2:1:1.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "BCAA powder or capsules, 2:1:1",
+   "what_we_know": "The standard mix and the one most trials used. Everything in this entry is mainly about this form.",
+   "evidence_grade": "C",
+   "sources": [
+    {
+     "pmid": "41346907",
+     "doi": "10.7759/cureus.96017",
+     "title": "The Effect of Oral Pure Branched-Chain Amino Acid Supplementation on Exercise Performance and Body Composition: A Systematic Review.",
+     "first_author": "Julea",
+     "year": 2025,
+     "journal": "Cureus",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "The most common formulation of BCAAs was 2:1:1.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Higher-leucine ratios (such as 4:1:1 or 8:1:1)",
+   "what_we_know": "We found no trial comparing ratios head to head for muscle or soreness. The main soreness review lists this as something future studies should test, so paying extra for a fancy ratio isn't backed up.",
+   "evidence_grade": "D",
+   "sources": [
+    {
+     "pmid": "38625669",
+     "doi": "10.1186/s40798-024-00686-9",
+     "title": "Attenuating Muscle Damage Biomarkers and Muscle Soreness After an Exercise-Induced Muscle Damage with Branched-Chain Amino Acid (BCAA) Supplementation: A Systematic Review and Meta-analysis with Meta-regression.",
+     "first_author": "Salem",
+     "year": 2024,
+     "journal": "Sports medicine - open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "explore the effects of BCAA with different leucine, isoleucine, and valine ratios",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Leucine alone",
+   "what_we_know": "Leucine is the main trigger for muscle protein synthesis, but 3 to 10 g a day added no muscle or strength in several 8 to 12 week training trials.",
+   "evidence_grade": "B",
+   "sources": [
+    {
+     "pmid": "32079916",
+     "doi": "10.1249/MSS.0000000000002307",
+     "title": "Leucine Supplementation Has No Further Effect on Training-induced Muscle Adaptations.",
+     "first_author": "De Andrade",
+     "year": 2020,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "High-dose leucine supplementation did not enhance gains in muscle strength and mass after a 12-wk RT program in young resistance-trained males consuming adequate amounts of dietary protein.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28444456",
+     "doi": "10.1007/s00726-017-2427-0",
+     "title": "Free leucine supplementation during an 8-week resistance training program does not increase muscle mass and strength in untrained young adult subjects.",
+     "first_author": "Aguiar",
+     "year": 2017,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Free leucine supplementation (3.0 g/day post-training) does not increase muscle strength or CSA during RT in healthy young subjects consuming adequate dietary protein intake.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Essential amino acids (EAAs)",
+   "what_we_know": "EAAs include the BCAAs plus the six they're missing. They set off a stronger muscle-building signal than BCAAs in a small study of 8 trained people. On paper they beat BCAAs, but that is short-term lab data.",
+   "evidence_grade": "C",
+   "sources": [
+    {
+     "pmid": "27053525",
+     "doi": "10.1152/ajpcell.00374.2015",
+     "title": "Activation of mTORC1 by leucine is potentiated by branched-chain amino acids and even more so by essential amino acids following resistance exercise.",
+     "first_author": "Moberg",
+     "year": 2016,
+     "journal": "American journal of physiology. Cell physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "EAA ingestion appears to stimulate translation initiation more effectively than the other supplements, although the results also suggest that this effect is primarily attributable to the BCAA",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37800468",
+     "doi": "10.1080/15502783.2023.2263409",
+     "title": "International Society of Sports Nutrition Position Stand: Effects of essential amino acid supplementation on exercise and performance.",
+     "first_author": "Ferrando",
+     "year": 2023,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Free-form EAA ingestion stimulates MPS more than an equivalent amount of intact protein.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Whole protein (whey, milk, food)",
+   "what_we_know": "The better buy for most people. It contains BCAAs plus everything else needed to build muscle, and it has a real, if small, effect on muscle and strength across 49 trials. Jackman's team estimated that BCAAs alone raised muscle protein synthesis about half as much as whey with a similar BCAA content in earlier studies, which is not a head-to-head test.",
+   "evidence_grade": "A",
+   "sources": [
+    {
+     "pmid": "28698222",
+     "doi": "10.1136/bjsports-2017-097608",
+     "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults.",
+     "first_author": "Morton",
+     "year": 2018,
+     "journal": "British journal of sports medicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Protein supplementation beyond total protein intakes of 1.62 g/kg/day resulted in no further RET-induced gains in FFM.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31250889",
+     "doi": "10.1093/ajcn/nqz120",
+     "title": "Branched-chain amino acid and branched-chain ketoacid ingestion increases muscle protein synthesis rates in vivo in older adults: a double-blind, randomized trial.",
+     "first_author": "Fuchs",
+     "year": 2019,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The postprandial increase following the ingestion of 6 g BCAA and BCKA is short-lived, with higher myofibrillar protein synthesis rates only being maintained following the ingestion of an equivalent amount of intact milk protein.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28642676",
+     "doi": "10.1186/s12970-017-0177-8",
+     "title": "International Society of Sports Nutrition Position Stand: protein and exercise.",
+     "first_author": "Jäger",
+     "year": 2017,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Acute protein doses should strive to contain 700-3000 mg of leucine and/or a higher relative leucine content, in addition to a balanced array of the essential amino acids (EAAs).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28638350",
+     "doi": "10.3389/fphys.2017.00390",
+     "title": "Branched-Chain Amino Acid Ingestion Stimulates Muscle Myofibrillar Protein Synthesis following Resistance Exercise in Humans.",
+     "first_author": "Jackman",
+     "year": 2017,
+     "journal": "Frontiers in physiology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The magnitude of this increased response of myofibrillar-MPS was ~50% less than the previously reported myofibrillar-MPS response to a dose of whey protein containing similar amounts of BCAAs",
+     "funding_or_coi": "Both test drinks are listed as GlaxoSmithKline products. The authors declare no commercial or financial conflicts."
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No national health agency has set an upper limit for BCAAs. Researchers have proposed about 35 g a day of leucine for young adults and 30 g for older adults, based on short, very small studies. Those limits are for leucine only, not for a BCAA blend.",
+  "side_effects": "One 6-month trial of 5 g a day in 100 lifters reported no side effects, but side effects get little attention in the exercise research we read. Nausea and diarrhea were more common in people with liver disease (12% vs 3% on control diets), though the pooled result was very uncertain. Very high leucine doses raise ammonia in the blood.",
+  "interactions": "Levodopa (Parkinson's): BCAAs can compete with it for transport out of the gut and into the brain. In a small 1984 study, single doses of leucine or isoleucine (100 mg per kg of body weight, about 7 g for a 70 kg person) reversed the effect of infused levodopa. We did not find good sources on other drug interactions, which doesn't mean there are none.",
+  "talk_to_clinician_first": "Anyone taking levodopa. Anyone with maple syrup urine disease, who can't break BCAAs down and must limit them. Anyone with ALS: in one trial, lung function fell faster with BCAAs than with placebo, possibly by chance. Anyone with liver disease or diabetes. We found no good safety data in pregnancy in this run, so ask first.",
+  "sources": [
+   {
+    "pmid": "37062432",
+    "doi": "10.1016/j.advnut.2023.04.004",
+    "title": "Tolerable Upper Intake Level for Individual Amino Acids in Humans: A Narrative Review of Recent Clinical Studies.",
+    "first_author": "Elango",
+    "year": 2023,
+    "journal": "Advances in nutrition (Bethesda, Md.)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "currently, there are no recommendations set by national health agencies for tolerable upper intake levels (UL) for amino acids because of a lack of well-conducted human dose-response trials",
+    "funding_or_coi": "The dose studies were run under an initiative of the International Council on Amino Acid Science, described as a nonprofit organization."
+   },
+   {
+    "pmid": "22952178",
+    "doi": "10.3945/ajcn.111.024471",
+    "title": "Determination of the tolerable upper intake level of leucine in acute dietary studies in young men.",
+    "first_author": "Elango",
+    "year": 2012,
+    "journal": "The American journal of clinical nutrition",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the UL for leucine in healthy adult men can be suggested at 500 mg · kg⁻¹ · d⁻¹ or ~35 g/d as a cautious estimate under acute dietary conditions",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "6694694",
+    "doi": "10.1056/NEJM198402233100802",
+    "title": "The \"on-off\" phenomenon in Parkinson's disease. Relation to levodopa absorption and transport.",
+    "first_author": "Nutt",
+    "year": 1984,
+    "journal": "The New England journal of medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "High-protein meals or oral phenylalanine, leucine, or isoleucine (100 mg per kilogram of body weight) reversed the therapeutic effect of infused levodopa without reducing plasma levodopa concentrations.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41542879",
+    "doi": "10.1002/14651858.CD001939.pub5",
+    "title": "Branched-chain amino acids for people with cirrhosis and hepatic encephalopathy.",
+    "first_author": "Aamann",
+    "year": 2026,
+    "journal": "The Cochrane database of systematic reviews",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Nausea and diarrhoea, considered as serious adverse events, occurred in 58 of 477 (12%) participants in the BCAAs group and 16 of 538 (3%) participants in the control intervention group (diets).",
+    "funding_or_coi": "Review: no funding. Three included trials got their interventions from for-profit organisations."
+   },
+   {
+    "pmid": "8909433",
+    "doi": "10.1212/wnl.47.5.1220",
+    "title": "A controlled trial of amino acid therapy in amyotrophic lateral sclerosis: I. Clinical, functional, and maximum isometric torque data.",
+    "first_author": "Tandan",
+    "year": 1996,
+    "journal": "Neurology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The higher rate of loss of pulmonary function in patients treated with BCAA or L-threonine may have been due to chance, but an adverse effect of these amino acids cannot be ruled out.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37340513",
+    "doi": "10.1002/jdn.10283",
+    "title": "Treatment of maple syrup urine disease: Benefits, risks, and challenges of liver transplantation.",
+    "first_author": "Deon",
+    "year": 2023,
+    "journal": "International journal of developmental neuroscience : the official journal of the International Society for Developmental Neuroscience",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The recommended treatment consists of a high-calorie diet with restricted protein intake and specific formulas containing essential amino acids, except those accumulated in MSUD.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39453241",
+    "doi": "10.3390/sports12100275",
+    "title": "Sex-Based Effects of Branched-Chain Amino Acids on Strength Training Performance and Body Composition.",
+    "first_author": "Muscella",
+    "year": 2024,
+    "journal": "Sports (Basel, Switzerland)",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "no adverse effects were reported by any of the participants",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25073474",
+    "doi": "10.1124/jpet.114.216317",
+    "title": "The molecular mechanism of intestinal levodopa absorption and its possible implications for the treatment of Parkinson's disease.",
+    "first_author": "Camargo",
+    "year": 2014,
+    "journal": "The Journal of pharmacology and experimental therapeutics",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "L-Leucine and L-arginine competed with levodopa across the luminal enterocyte membrane",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "BCAAs build muscle",
+   "reality": "They switch on the building signal for a couple of hours. In most training trials, that didn't lead to more muscle than a placebo.",
+   "sources": [
+    {
+     "pmid": "31250889",
+     "doi": "10.1093/ajcn/nqz120",
+     "title": "Branched-chain amino acid and branched-chain ketoacid ingestion increases muscle protein synthesis rates in vivo in older adults: a double-blind, randomized trial.",
+     "first_author": "Fuchs",
+     "year": 2019,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The postprandial increase following the ingestion of 6 g BCAA and BCKA is short-lived, with higher myofibrillar protein synthesis rates only being maintained following the ingestion of an equivalent amount of intact milk protein.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24620007",
+     "doi": "10.1177/0260106013510999",
+     "title": "The effects of 8 weeks of heavy resistance training and branched-chain amino acid supplementation on body composition and muscle performance.",
+     "first_author": "Spillane",
+     "year": 2012,
+     "journal": "Nutrition and health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "supplementation with 9 g/day of BCAA 30 min before and after exercise had no preferential effects on body composition and muscle performance",
+     "funding_or_coi": null
+    }
+   ],
+   "evidence_grade": null
+  },
+  {
+   "claim": "You need BCAAs to protect muscle during fasted workouts",
+   "reality": "We couldn't find a trial that tested this directly. In one 4-week trial of alternate-day fasting in older men, neither extra leucine nor extra protein changed body composition.",
+   "sources": [
+    {
+     "pmid": "42884706",
+     "doi": "10.3390/nu18193255",
+     "title": "Effects of Body-Mass-Scaled Protein and Leucine Supplementation on Body Composition and Cardiometabolic Blood Markers During Weight Loss in Older Men-A Randomized Controlled Trial.",
+     "first_author": "Pang",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Dietary interventions alone that increase leucine and/or protein intake did not result in additional measurable improvements during this four-week intervention on body composition, sarcopenic, and cardiometabolic outcomes during weight loss.",
+     "funding_or_coi": null
+    }
+   ],
+   "evidence_grade": null
+  },
+  {
+   "claim": "BCAAs help you keep muscle on a cut",
+   "reality": "In the best trial (132 people, 16 weeks), BCAAs didn't clearly beat a placebo. The higher-protein group lost the least lean mass during the diet, though that gap wasn't clear-cut either.",
+   "sources": [
+    {
+     "pmid": "33537760",
+     "doi": "10.1093/jn/nxaa414",
+     "title": "Branched-Chain Amino Acid Supplementation Does Not Preserve Lean Mass or Affect Metabolic Profile in Adults with Overweight or Obesity in a Randomized Controlled Weight Loss Intervention.",
+     "first_author": "Ooi",
+     "year": 2021,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation does not preserve lean mass or affect insulin sensitivity in overweight and obese adults during weight loss.",
+     "funding_or_coi": null
+    }
+   ],
+   "evidence_grade": null
+  },
+  {
+   "claim": "BCAA supplements cause diabetes",
+   "reality": "High BCAA levels in the blood are linked with diabetes, but newer genetic work mostly points to them being a marker. Short supplement trials didn't worsen blood sugar. Long-term use is untested.",
+   "sources": [
+    {
+     "pmid": "31005973",
+     "doi": "10.1093/ajcn/nqz024",
+     "title": "Effects of branched-chain amino acids on glucose metabolism in obese, prediabetic men and women: a randomized, crossover study.",
+     "first_author": "Woo",
+     "year": 2019,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation did not impair glucose metabolism in obese, prediabetic subjects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38269471",
+     "doi": "10.1002/oby.23951",
+     "title": "Branched-chain amino acids and type 2 diabetes: a bidirectional Mendelian randomization analysis.",
+     "first_author": "Mosley",
+     "year": 2024,
+     "journal": "Obesity (Silver Spring, Md.)",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "These data suggest that the BCAAs are not mediators of T2D risk but are biomarkers of diabetes.",
+     "funding_or_coi": null
+    }
+   ],
+   "evidence_grade": null
+  }
+ ],
+ "surprises": [
+  {
+   "finding": "BCAAs and milk protein raise muscle building equally at first, but only milk keeps it going after 2 hours.",
+   "why_it_is_surprising": "The 'BCAAs turn on muscle growth' claim is technically true, and still misleading.",
+   "hook_angle": "BCAAs do turn on muscle building. Here's what the label leaves out: it switches back off.",
+   "sources": [
+    {
+     "pmid": "31250889",
+     "doi": "10.1093/ajcn/nqz120",
+     "title": "Branched-chain amino acid and branched-chain ketoacid ingestion increases muscle protein synthesis rates in vivo in older adults: a double-blind, randomized trial.",
+     "first_author": "Fuchs",
+     "year": 2019,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The postprandial increase following the ingestion of 6 g BCAA and BCKA is short-lived, with higher myofibrillar protein synthesis rates only being maintained following the ingestion of an equivalent amount of intact milk protein.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "BCAAs cut soreness, but strength and power don't come back any faster.",
+   "why_it_is_surprising": "We tend to treat 'less sore' and 'recovered' as the same thing.",
+   "hook_angle": "You feel recovered. Your muscles disagree.",
+   "sources": [
+    {
+     "pmid": "34612716",
+     "doi": "10.1139/apnm-2021-0110",
+     "title": "The effect of branched-chain amino acid on muscle damage markers and performance following strenuous exercise: a systematic review and meta-analysis.",
+     "first_author": "Doma",
+     "year": 2021,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant differences were identified between the BCAA and placebo conditions for muscle performance at 24 or 48 hours post-exercise",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38241335",
+     "doi": "10.1080/27697061.2023.2297899",
+     "title": "Branched-Chain Amino Acids Supplementation and Post-Exercise Recovery: An Overview of Systematic Reviews.",
+     "first_author": "Salem",
+     "year": 2024,
+     "journal": "Journal of the American Nutrition Association",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation has no effect on lactate dehydrogenase, myoglobin, and muscle performance recovery.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "People with more BCAAs in their blood have about twice the odds of later type 2 diabetes, yet 20 g a day for 4 weeks didn't worsen blood sugar in people with prediabetes.",
+   "why_it_is_surprising": "The link looks alarming until you ask which one comes first. Newer genetic studies mostly suggest poor metabolic health raises BCAAs.",
+   "hook_angle": "A gym supplement is linked to diabetes. Before you throw it out, look at which way the arrow points.",
+   "sources": [
+    {
+     "pmid": "36297095",
+     "doi": "10.3390/nu14204411",
+     "title": "The Association between Circulating Branched Chain Amino Acids and the Temporal Risk of Developing Type 2 Diabetes Mellitus: A Systematic Review & Meta-Analysis.",
+     "first_author": "Ramzan",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Plasma BCAA concentrations are associated with T2DM incidence across all temporal subgroups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31005973",
+     "doi": "10.1093/ajcn/nqz024",
+     "title": "Effects of branched-chain amino acids on glucose metabolism in obese, prediabetic men and women: a randomized, crossover study.",
+     "first_author": "Woo",
+     "year": 2019,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation did not impair glucose metabolism in obese, prediabetic subjects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38269471",
+     "doi": "10.1002/oby.23951",
+     "title": "Branched-chain amino acids and type 2 diabetes: a bidirectional Mendelian randomization analysis.",
+     "first_author": "Mosley",
+     "year": 2024,
+     "journal": "Obesity (Silver Spring, Md.)",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "These data suggest that the BCAAs are not mediators of T2D risk but are biomarkers of diabetes.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "We found no trial testing BCAAs for protecting muscle during fasted training.",
+   "why_it_is_surprising": "It's one of the most repeated reasons to take them.",
+   "hook_angle": "I went looking for the study behind fasted-cardio BCAAs. I couldn't find one.",
+   "sources": [
+    {
+     "pmid": "42884706",
+     "doi": "10.3390/nu18193255",
+     "title": "Effects of Body-Mass-Scaled Protein and Leucine Supplementation on Body Composition and Cardiometabolic Blood Markers During Weight Loss in Older Men-A Randomized Controlled Trial.",
+     "first_author": "Pang",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Dietary interventions alone that increase leucine and/or protein intake did not result in additional measurable improvements during this four-week intervention on body composition, sarcopenic, and cardiometabolic outcomes during weight loss.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "The top review of BCAAs for liver-related brain symptoms went from 'high quality' evidence in 2017 to 'low certainty' in 2026, with a similar result.",
+   "why_it_is_surprising": "The number barely moved (RR 0.73 to 0.79). What changed was how much the reviewers trusted it.",
+   "hook_angle": "Same answer, nine years later, and scientists trust it less. That's science working.",
+   "sources": [
+    {
+     "pmid": "28518283",
+     "doi": "10.1002/14651858.CD001939.pub4",
+     "title": "Branched-chain amino acids for people with hepatic encephalopathy.",
+     "first_author": "Gluud",
+     "year": 2017,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "BCAA had a beneficial effect on hepatic encephalopathy (RR 0.73, 95% CI 0.61 to 0.88; 827 participants; 16 trials; high quality of evidence).",
+     "funding_or_coi": "The review rated nine trials high risk of bias, mainly for lack of blinding or for-profit funding."
+    },
+    {
+     "pmid": "41542879",
+     "doi": "10.1002/14651858.CD001939.pub5",
+     "title": "Branched-chain amino acids for people with cirrhosis and hepatic encephalopathy.",
+     "first_author": "Aamann",
+     "year": 2026,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The evidence suggests that BCAAs reduce hepatic encephalopathy (RR 0.79, 95% CI 0.64 to 0.96; 18 studies, 934 participants; low-certainty evidence).",
+     "funding_or_coi": "Review: no funding. Three included trials got their interventions from for-profit organisations."
+    }
+   ]
+  }
+ ],
+ "unsure": [
+  "Muscle growth: C or B? Treating leucine-only trials as evidence about BCAAs would support B. We kept C because direct BCAA trials are few, small and not unanimous.",
+  "Muscella 2024 is the strongest pro-BCAA trial, but its full text has internal inconsistencies (same bench press gain in both groups next to p < 0.001, n = 100 vs n = 80, placebo group losing muscle, zero dropouts). These are our observations, not a published critique. Don't accuse the authors in public copy without asking them first.",
+  "Soreness size: pooled effects look very large, older reviews show small to moderate. We chose moderate as a judgment call.",
+  "Endurance: 'mixed' vs 'probably no effect' is close. The review of endurance athletes leans null, the broader one counts more positive results.",
+  "Liver: C follows the Cochrane low-certainty rating. Trial counts alone would suggest B.",
+  "Side effects in healthy people are poorly reported. Kidney disease, pregnancy and drug interactions beyond levodopa were not covered by the sources opened here.",
+  "PubMed lists published corrections for Rahimi 2017, De Andrade 2020 and Morton 2018. Scite showed no notices for them. We did not open the corrections, so check them before publishing those numbers.",
+  "Most sources were read as abstracts. Full texts read in whole or in part: Salem 2024 (soreness meta-analysis), Julea 2025, Muscella 2024, Jackman 2017 and the Dieter 2016 letter."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "BCAA supplementation + meta-analysis or systematic review + exercise/muscle",
+   "results": 36
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA[Title] randomized, 2023 onward",
+   "results": 4
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA supplementation exercise randomized, 2024 onward",
+   "results": 26
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA or leucine[Title] + resistance training RCT",
+   "results": 39
+  },
+  {
+   "tool": "PubMed",
+   "query": "Spillane BCAA (author search)",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "protein supplementation resistance training meta-analysis",
+   "results": 6
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA[Title] + muscle protein synthesis, humans, 2010 onward",
+   "results": 24
+  },
+  {
+   "tool": "PubMed",
+   "query": "author search: Jackman, Fuchs, Dieter and others",
+   "results": 35
+  },
+  {
+   "tool": "PubMed",
+   "query": "ISSN essential amino acid position stand",
+   "results": 6
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA[Title] + fatigue/endurance/soreness systematic review or meta-analysis",
+   "results": 12
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA fasted, time trial or exhaustion",
+   "results": 43
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA/leucine + fasted training, muscle protein synthesis, time-restricted eating, 2010 onward",
+   "results": 40
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA[Title] + energy restriction/weight loss RCT",
+   "results": 34
+  },
+  {
+   "tool": "PubMed",
+   "query": "leucine older adults meta-analysis",
+   "results": 13
+  },
+  {
+   "tool": "PubMed",
+   "query": "leucine elderly long-term RCT",
+   "results": 6
+  },
+  {
+   "tool": "PubMed",
+   "query": "Achison leucine perindopril",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA + insulin/glucose/diabetes RCT or meta-analysis, 2015 onward",
+   "results": 80
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA/leucine[Title] + type 2 diabetes meta-analysis or Mendelian randomization",
+   "results": 17
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral BCAA glucose tolerance prediabetes",
+   "results": 4
+  },
+  {
+   "tool": "PubMed",
+   "query": "Matsuda BCAA type 2 diabetes",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA + cirrhosis meta-analysis",
+   "results": 27
+  },
+  {
+   "tool": "PubMed",
+   "query": "EASL Clinical Practice Guidelines on nutrition in chronic liver disease",
+   "results": 11
+  },
+  {
+   "tool": "PubMed",
+   "query": "leucine tolerable upper intake level",
+   "results": 9
+  },
+  {
+   "tool": "PubMed",
+   "query": "levodopa + large neutral or branched-chain amino acid competition, Parkinson",
+   "results": 11
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA + ALS trial or Cochrane review",
+   "results": 13
+  },
+  {
+   "tool": "PubMed",
+   "query": "maple syrup urine disease[Title] + leucine + review or guideline, 2014 onward",
+   "results": 17
+  },
+  {
+   "tool": "PubMed",
+   "query": "BCAA supplementation adverse events or safety, healthy adults, 2012 onward",
+   "results": 16
+  },
+  {
+   "tool": "Consensus",
+   "query": "BCAA with resistance training, hypertrophy/strength vs placebo with adequate protein",
+   "results": 20
+  },
+  {
+   "tool": "Consensus",
+   "query": "oral BCAA supplementation trial, insulin sensitivity",
+   "results": 20
+  },
+  {
+   "tool": "Scite",
+   "query": "verify_papers on all candidate DOIs (3 calls)",
+   "results": "58 of 58 verified, 0 editorial notices"
+  }
+ ],
+ "rubric": "0.2"
+}
