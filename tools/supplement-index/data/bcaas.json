@@ -14,15 +14,62 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 9,
-   "studies_basis": "Counted by hand, because no meta-analysis pools BCAA trials for muscle. Placebo-controlled trials of all three BCAAs lasting days to months that measured lean mass or muscle size: Schena 1992, Bigard 1996, Freyssenet 1996, Spillane 2012, Kephart 2016 (cyclists), Bagheri 2021, Ooi 2021, Muscella 2024, Robbins 2025. A 2025 review says Spillane was not randomized, and some 1990s abstracts don't say how groups were formed. Left out: leucine-only, full amino acid and mixed-ingredient trials, trials in patients, and one with no placebo.",
+   "studies_basis": "Counted by hand, because no meta-analysis pools BCAA trials for muscle. Placebo-controlled trials of all three BCAAs lasting days to months that measured lean mass or muscle size. Benefit in 1: Muscella 2024. Split in 1: Schena 1992 (arm muscle yes, thigh no). No benefit in 7: Bigard 1996, Freyssenet 1996, Spillane 2012, Kephart 2016 (cyclists), Bagheri 2021, Ooi 2021, Robbins 2025. The comparison drink was carbs in Bigard, Kephart and Robbins. A 2025 review says Spillane was not randomized, and some 1990s abstracts don't say how groups were formed. Left out: leucine-only, full amino acid and mixed-ingredient trials, trials in patients, and one with no placebo.",
+   "counted_trials": [
+    {
+     "pmid": "1425642",
+     "who": "Schena 1992",
+     "result": "split"
+    },
+    {
+     "pmid": "8876349",
+     "who": "Bigard 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "8818199",
+     "who": "Freyssenet 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "24620007",
+     "who": "Spillane 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "26553453",
+     "who": "Kephart 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "33279662",
+     "who": "Bagheri 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "33537760",
+     "who": "Ooi 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "39453241",
+     "who": "Muscella 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40860958",
+     "who": "Robbins 2025",
+     "result": "none"
+    }
+   ],
    "participants": 375,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Seven of nine trials found no extra muscle. The two that did were a small high-altitude trek and one gym trial with odd numbers in its results, so the overall answer is no effect.",
+   "grade_reason": "Seven of nine trials found no extra muscle. One gym trial with odd numbers found a gain, and a small high-altitude trek was split, so the overall answer is no effect.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. 7 of 9 trials found no difference from placebo.",
+   "effect_number": "No pooled number exists. 7 of 9 trials found no difference from placebo, 1 found a benefit and 1 was split.",
    "real_life": "In an 8-week lifting study of 19 men, taking 9 g on training days built no more muscle than a placebo.",
    "groups": [
     {
@@ -39,7 +86,7 @@
     },
     {
      "group": "Trekkers at altitude",
-     "finding": "Over 21 days at altitude, lean mass rose 1.5% with BCAAs and didn't change with placebo (16 people)."
+     "finding": "Over 21 days at altitude, arm muscle held up better with BCAAs than with placebo, but thigh muscle didn't clearly differ (16 people)."
     },
     {
      "group": "Older adults with kidney disease",
@@ -135,7 +182,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The biggest gym trial (100 lifters, 6 months) reported 2.2 kg more muscle with BCAAs versus a 0.6 kg loss with placebo. But the placebo group losing muscle during 6 months of lifting is strange, nobody dropped out, and bench press gains were nearly identical in the overall table (7.6 vs 7.7 kg) despite being called different. A small altitude trial also favored BCAAs.",
+   "counter_evidence": "The biggest gym trial (100 lifters, 6 months) reported 2.2 kg more muscle with BCAAs versus a 0.6 kg loss with placebo. But the placebo group losing muscle during 6 months of lifting is strange, nobody dropped out, and bench press gains were nearly identical in the overall table (7.6 vs 7.7 kg) despite being called different. A small altitude trial partly favored BCAAs: arm muscle held up better, thigh muscle didn't clearly differ.",
    "counter_sources": [
     {
      "pmid": "39453241",
@@ -158,7 +205,7 @@
      "journal": "European journal of applied physiology and occupational physiology",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "BCAA showed a significantly increased lean mass of 1.5%, as opposed to no change in PLAC.",
+     "finding_quote": "Arm muscle cross-sectional area tended to increase in BCAA, whereas there was a significant decrease of 6.8% in PLAC (P < 0.05 between groups).",
      "funding_or_coi": null
     },
     {
@@ -183,7 +230,39 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 6,
-   "studies_basis": "Counted by hand, because no meta-analysis pools strength gains. Placebo- or diet-controlled trials of all three BCAAs taken over days to months: Bigard 1996, Mourier 1997 (wrestlers), Spillane 2012, Bagheri 2021, Muscella 2024, Robbins 2025. Trials that only tested strength recovery in the days after one hard workout are not in this count.",
+   "studies_basis": "Counted by hand, because no meta-analysis pools strength gains. Placebo- or diet-controlled trials of all three BCAAs taken over days to months. Benefit in 2: Muscella 2024, Robbins 2025. No benefit in 4: Bigard 1996, Mourier 1997 (wrestlers), Spillane 2012, Bagheri 2021. The comparison was carbs in Bigard and Robbins, and other low-calorie diets in Mourier. Trials that only tested strength recovery in the days after one hard workout are not in this count, and neither are trials in patients.",
+   "counted_trials": [
+    {
+     "pmid": "8876349",
+     "who": "Bigard 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "9059905",
+     "who": "Mourier 1997 (wrestlers)",
+     "result": "none"
+    },
+    {
+     "pmid": "24620007",
+     "who": "Spillane 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "33279662",
+     "who": "Bagheri 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "39453241",
+     "who": "Muscella 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40860958",
+     "who": "Robbins 2025",
+     "result": "benefit"
+    }
+   ],
    "participants": 217,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -191,7 +270,7 @@
    "grade_override": null,
    "grade_reason": "Four of six trials found no extra strength. The two positive ones are a tiny pilot in older adults and a gym trial with inconsistent numbers.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. 4 of 6 trials found no difference. For strength and jump recovery 24 to 48 hours after hard exercise, the pooled difference was tiny and not significant (SMD 0.08 to 0.21).",
+   "effect_number": "No pooled number exists. 4 of 6 trials found no difference and 2 found a benefit. For strength and jump recovery 24 to 48 hours after hard exercise, the pooled difference was tiny and not significant (SMD 0.08 to 0.21).",
    "real_life": "Both groups got stronger from lifting. The BCAA group didn't get stronger faster.",
    "groups": [
     {
@@ -452,16 +531,63 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 8,
-   "studies_basis": "Counted by hand, because no meta-analysis pools BCAA trials for fat loss. Trials of all three BCAAs that measured body fat or body composition: Schena 1992, Bigard 1996, Mourier 1997 (wrestlers), Spillane 2012, Bagheri 2021, Ooi 2021, Muscella 2024, Robbins 2025.",
-   "participants": 365,
+   "studies": 9,
+   "studies_basis": "Counted by hand, because no meta-analysis pools BCAA trials for fat loss. Trials of all three BCAAs that measured body fat or body composition. Benefit in 1: Mourier 1997 (wrestlers). No benefit in 8: Schena 1992, Bigard 1996, Spillane 2012, Kephart 2016 (cyclists), Bagheri 2021, Ooi 2021, Muscella 2024, Robbins 2025. The comparison was carbs in Bigard, Kephart and Robbins, and other low-calorie diets in Mourier. Trials in patients are left out.",
+   "counted_trials": [
+    {
+     "pmid": "1425642",
+     "who": "Schena 1992",
+     "result": "none"
+    },
+    {
+     "pmid": "8876349",
+     "who": "Bigard 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "9059905",
+     "who": "Mourier 1997 (wrestlers)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24620007",
+     "who": "Spillane 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "26553453",
+     "who": "Kephart 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "33279662",
+     "who": "Bagheri 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "33537760",
+     "who": "Ooi 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "39453241",
+     "who": "Muscella 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "40860958",
+     "who": "Robbins 2025",
+     "result": "none"
+    }
+   ],
+   "participants": 383,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Seven of eight trials found no extra fat loss, including the largest one. The exception had six wrestlers in its BCAA group.",
+   "grade_reason": "Eight of nine trials found no extra fat loss, including the largest one. The exception had six wrestlers in its BCAA group.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. 7 of 8 trials found no difference. In the largest (132 people, 16 weeks) all groups lost a similar amount of fat, 13.8% on average.",
+   "effect_number": "No pooled number exists. 8 of 9 trials found no difference. In the largest (132 people, 16 weeks) all groups lost a similar amount of fat, 13.8% on average.",
    "real_life": "On the same diet, people lost about the same amount of fat with or without BCAAs.",
    "groups": [
     {
@@ -585,21 +711,136 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 18,
-   "studies_basis": "Counted by hand, because no meta-analysis pools BCAAs for endurance. Controlled trials that measured finish time, time to exhaustion, distance or work done. No benefit in 12: van Hall 1995, Blomstrand 1995, Madsen 1996, Blomstrand 1997, Strüder 1998, Davis 1999, Watson 2004, Uchida 2008, Greer 2011, Areces 2014, Kephart 2016, Luan 2025. Some benefit in 6: Blomstrand 1991 (slower runners only), Mittleman 1998, Gualano 2011, AbuMoh'd 2020, Manaf 2021, Robbins 2025 (walking). Trials that only measured VO2max or a lactate threshold are not counted.",
+   "studies": 22,
+   "studies_basis": "Counted by hand, because no meta-analysis pools BCAAs for endurance. Controlled trials that measured finish time, time to exhaustion, distance or work done. No benefit in 15: van Hall 1995, Blomstrand 1995, Madsen 1996, Blomstrand 1997, Tang 1997, Strüder 1998, Davis 1999, Watson 2004, Skillen 2006 (conference abstract), Uchida 2008, Greer 2011, Areces 2014, Kephart 2016, Nielsen 2024, Luan 2025. Split in 1: Blomstrand 1991 (slower runners only). Benefit in 6: Mittleman 1998, a 2003 Florida State University thesis, Gualano 2011, AbuMoh'd 2020, Manaf 2021, Robbins 2025 (walking). People got carbs with and without the BCAAs in van Hall, Blomstrand 1995, Madsen, Tang, Davis, Skillen and Nielsen. The placebo itself was a carb in Uchida, Gualano, Kephart, Luan and Robbins. Left out: trials that only measured VO2max or a lactate threshold, two whose reports don't give a clear endurance result against placebo (Saremi 2019, Jafari 2016), and two that ran an exhaustion test but never reported the times (Kim 2013, Zhang 2026).",
+   "counted_trials": [
+    {
+     "pmid": "7473239",
+     "who": "van Hall 1995",
+     "result": "none"
+    },
+    {
+     "pmid": "7778464",
+     "who": "Blomstrand 1995",
+     "result": "none"
+    },
+    {
+     "pmid": "9018517",
+     "who": "Madsen 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "9124069",
+     "who": "Blomstrand 1997",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.6691/jcns.199711_22(4).0001",
+     "who": "Tang 1997",
+     "result": "none"
+    },
+    {
+     "pmid": "9623632",
+     "who": "Strüder 1998",
+     "result": "none"
+    },
+    {
+     "pmid": "10452228",
+     "who": "Davis 1999",
+     "result": "none"
+    },
+    {
+     "pmid": "15349784",
+     "who": "Watson 2004",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/00005768-200605001-02320",
+     "who": "Skillen 2006 (conference abstract)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1590/s1517-86922008000100008",
+     "who": "Uchida 2008",
+     "result": "none"
+    },
+    {
+     "pmid": "20386134",
+     "who": "Greer 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "24477835",
+     "who": "Areces 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "26553453",
+     "who": "Kephart 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "39771033",
+     "who": "Nielsen 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "40219047",
+     "who": "Luan 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "1748109",
+     "who": "Blomstrand 1991 (slower runners only)",
+     "result": "split"
+    },
+    {
+     "pmid": "9475648",
+     "who": "Mittleman 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Florida State University thesis 2003 (OpenAlex W7112535890)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "21297567",
+     "who": "Gualano 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32269649",
+     "who": "AbuMoh'd 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33162329",
+     "who": "Manaf 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40860958",
+     "who": "Robbins 2025 (walking)",
+     "result": "benefit"
+    }
+   ],
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Twelve of 18 small trials found no benefit, and a 2026 review of endurance athletes found no meaningful gain either.",
+   "grade_reason": "Fifteen of 22 small trials found no benefit, and a 2026 review of endurance athletes found no meaningful gain either.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. 6 of 18 trials found a benefit. Example of each: 153 vs 137 minutes to exhaustion in the heat (benefit), 122 minutes on every drink in trained cyclists (no benefit).",
+   "effect_number": "No pooled number exists. 6 of 22 trials found a benefit, 1 was split and 15 found none. Example of each: 153 vs 137 minutes to exhaustion in the heat (benefit), 122 minutes on every drink in trained cyclists (no benefit).",
    "real_life": "In a marathon, runners who took 5 g a day for a week beforehand ran the same pace as the placebo group.",
    "groups": [
     {
      "group": "Trained athletes who also take carbs",
-     "finding": "Adding BCAAs to a carb drink didn't improve performance in four small trials (van Hall, Madsen, Davis, Blomstrand 1995)."
+     "finding": "Adding BCAAs to carbs didn't clearly improve performance in seven small trials (van Hall, Blomstrand 1995, Madsen, Tang, Davis, Skillen, Nielsen)."
     },
     {
      "group": "Recreational exercisers",
@@ -612,7 +853,7 @@
    ],
    "dose": "About 5 to 30 g in most trials, before or during exercise",
    "duration": "Single workouts to 10 weeks",
-   "plain_english": "BCAAs probably won't help you run or ride longer. Two out of three trials found nothing. A few small ones found a benefit, mostly in untrained people or in the heat. If you already use carbs during long workouts, adding BCAAs didn't help.",
+   "plain_english": "BCAAs probably won't help you run or ride longer. About two out of three trials found nothing. A few small ones found a benefit, mostly in untrained people or in the heat. If you already use carbs during long workouts, adding BCAAs didn't help.",
    "sources": [
     {
      "pmid": "41655197",
@@ -697,6 +938,18 @@
      "read": "abstract",
      "finding_quote": "a suplementação de BCAA não afetou o desempenho de endurance em um teste de corrida até a exaustão.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39771033",
+     "doi": "10.3390/nu16244412",
+     "title": "The Effect of Ingesting Alginate-Encapsulated Carbohydrates and Branched-Chain Amino Acids During Exercise on Performance, Gastrointestinal Symptoms, and Dental Health in Athletes.",
+     "first_author": "Nielsen LLK",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Mean time-to-exhaustion during the TTE cycling test was not statistically different between ALG-CP (65.28 ± 2.8 min), ALG-C (56.46 ± 10.92 min), and CON (59.89 ± 11.89 min)",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "Small trials that did find a benefit: longer cycling in the heat, a faster cycling test in untrained men, and longer runs to exhaustion.",
@@ -756,19 +1009,108 @@
    "claim": "Fatigue",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 12,
-   "studies_basis": "Counted by hand from trials that asked people how tired or how hard it felt. Lower in 7: Blomstrand 1997, Matsumoto 2009 (runners), Greer 2011, Manaf 2021, Muscella 2024, Luan 2025 (lower after exercise, not during), Robbins 2025. No difference in 5: Mittleman 1998, Watson 2004, Uchida 2008, Ermolao 2017, Estoche 2019. For Watson and Uchida we relied on a 2025 review's table.",
-   "participants": 250,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 17,
+   "studies_basis": "Counted by hand from trials that asked people how tired they felt or how hard it felt. Lower in 5: Blomstrand 1997, Matsumoto 2009 (runners), Greer 2011, Manaf 2021, Muscella 2024. Split in 2: Luan 2025 (lower after exercise, not during), Robbins 2025 (one fatigue scale fell, a second scale and effort ratings didn't differ). No difference in 10: Mittleman 1998, a 2003 Florida State University thesis, Watson 2004, Skillen 2006 (conference abstract), Uchida 2008, Areces 2014, Ermolao 2017, Estoche 2019, Khemtong 2022, Nielsen 2024. People got carbs with and without the BCAAs in Matsumoto, Skillen, Ermolao and Nielsen. For Watson and Uchida we relied on a 2025 review's table, and for Areces on a 2022 review's. Zhang 2024 is left out because it gives no numbers for effort.",
+   "counted_trials": [
+    {
+     "pmid": "9124069",
+     "who": "Blomstrand 1997",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20087302",
+     "who": "Matsumoto 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20386134",
+     "who": "Greer 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33162329",
+     "who": "Manaf 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39453241",
+     "who": "Muscella 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40219047",
+     "who": "Luan 2025 (lower after exercise, not during)",
+     "result": "split"
+    },
+    {
+     "pmid": "40860958",
+     "who": "Robbins 2025 (one fatigue scale yes, two no)",
+     "result": "split"
+    },
+    {
+     "pmid": "9475648",
+     "who": "Mittleman 1998",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Florida State University thesis 2003 (OpenAlex W7112535890)",
+     "result": "none"
+    },
+    {
+     "pmid": "15349784",
+     "who": "Watson 2004 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1249/00005768-200605001-02320",
+     "who": "Skillen 2006 (conference abstract)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1590/s1517-86922008000100008",
+     "who": "Uchida 2008 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "24477835",
+     "who": "Areces 2014 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "28349034",
+     "who": "Ermolao 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "31468208",
+     "who": "Estoche 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "36297014",
+     "who": "Khemtong 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "39771033",
+     "who": "Nielsen 2024",
+     "result": "none"
+    }
+   ],
+   "participants": 343,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Seven of 12 small trials found people felt less tired or strained, five didn't, and the one meta-analysis we found on it saw no clear effect.",
+   "grade_reason": "Ten of 17 small trials found no difference in how tired or strained people felt, five found less, two were split, and the one meta-analysis we found on it saw no clear effect.",
    "safety_label": null,
-   "effect_number": "SMD -0.31 (95% CI -0.72 to 0.09), not significant, in a 2019 meta-analysis. Where effort ratings dropped, it was by about 4% to 7% in two cycling trials.",
-   "real_life": "Where it worked, a hard ride felt a bit easier, but people usually didn't go faster.",
+   "effect_number": "SMD -0.31 (95% CI -0.72 to 0.09), not significant, in a 2019 meta-analysis. 5 of 17 trials found a benefit, 2 were split and 10 found none. Where effort ratings dropped, it was by about 4% to 7% in two cycling trials.",
+   "real_life": "In 10 trained cyclists, a two-hour ride felt just as hard on a carb gel with BCAAs as on the same gel without them.",
    "groups": [
     {
      "group": "Runners in heavy training",
@@ -776,12 +1118,12 @@
     },
     {
      "group": "Adults around 70",
-     "finding": "In a 19-person, 8-week pilot, tiredness scores fell 45% with BCAAs plus exercise and rose 5% with placebo plus exercise."
+     "finding": "In a 19-person, 8-week pilot, tiredness scores fell 45% with BCAAs plus exercise and rose 5% with placebo plus exercise. A second fatigue scale showed no difference."
     }
    ],
    "dose": "About 5 to 30 g in most trials, usually around exercise",
    "duration": "Single workouts to 6 months",
-   "plain_english": "BCAAs might make a long workout feel a little easier. Seven of 12 small trials saw that and the rest didn't. Feeling better didn't usually mean performing better.",
+   "plain_english": "BCAAs probably won't make a workout feel easier. Ten of 17 small trials saw no difference, and the only pooled result wasn't clear. A few trials did find people felt a bit less tired, so it isn't ruled out. Feeling better didn't usually mean performing better.",
    "sources": [
     {
      "pmid": null,
@@ -795,6 +1137,57 @@
      "finding_quote": "BCAA had no effect on central fatigue (SMD − 0.31, 95% CI − 0.72 to 0.09; p = 0.1",
      "funding_or_coi": null
     },
+    {
+     "pmid": "41655197",
+     "doi": "10.1080/00913847.2026.2627863",
+     "title": "Branched-chain amino acid supplementation and endurance performance: reporting guidelines and systematic review of biochemical vs clinical evidence.",
+     "first_author": "Del Guerra GC",
+     "year": 2026,
+     "journal": "The Physician and sportsmedicine",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "No consistent improvement was observed in performance, fatigue, or recovery.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9475648",
+     "doi": "10.1097/00005768-199801000-00012",
+     "title": "Branched-chain amino acids prolong exercise during heat stress in men and women.",
+     "first_author": "Mittleman KD",
+     "year": 1998,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Psychological data were not influenced by BCAA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31468208",
+     "doi": "10.1007/s00726-019-02776-5",
+     "title": "Branched-chain amino acids do not improve muscle recovery from resistance exercise in untrained young adults.",
+     "first_author": "Estoche JM",
+     "year": 2019,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Number of repetitions remained unchanged over time (time, P > 0.05), while the rating of perceived exertion increased (time, P < 0.05) over 3 sets, with no difference between groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39771033",
+     "doi": "10.3390/nu16244412",
+     "title": "The Effect of Ingesting Alginate-Encapsulated Carbohydrates and Branched-Chain Amino Acids During Exercise on Performance, Gastrointestinal Symptoms, and Dental Health in Athletes.",
+     "first_author": "Nielsen LLK",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There were no differences in RPE between supplements (p = 0.2)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Five small trials did find people felt less tired or strained. In one, cyclists rated their effort 7% lower and their mental fatigue 15% lower than on placebo.",
+   "counter_sources": [
     {
      "pmid": "20386134",
      "doi": "10.1519/JSC.0b013e3181bf443a",
@@ -843,45 +1236,6 @@
      "finding_quote": "Muscle soreness and fatigue sensation during the training period in the BCAA trial were lower than those in the placebo trial (-32% and -24%, respectively; P<0.05).",
      "funding_or_coi": null
     }
-   ],
-   "counter_evidence": "Several trials saw no change in how hard exercise felt, and a 2026 review of endurance athletes found no consistent improvement in fatigue.",
-   "counter_sources": [
-    {
-     "pmid": "41655197",
-     "doi": "10.1080/00913847.2026.2627863",
-     "title": "Branched-chain amino acid supplementation and endurance performance: reporting guidelines and systematic review of biochemical vs clinical evidence.",
-     "first_author": "Del Guerra GC",
-     "year": 2026,
-     "journal": "The Physician and sportsmedicine",
-     "type": "systematic review",
-     "read": "abstract",
-     "finding_quote": "No consistent improvement was observed in performance, fatigue, or recovery.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "9475648",
-     "doi": "10.1097/00005768-199801000-00012",
-     "title": "Branched-chain amino acids prolong exercise during heat stress in men and women.",
-     "first_author": "Mittleman KD",
-     "year": 1998,
-     "journal": "Medicine and science in sports and exercise",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Psychological data were not influenced by BCAA.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "31468208",
-     "doi": "10.1007/s00726-019-02776-5",
-     "title": "Branched-chain amino acids do not improve muscle recovery from resistance exercise in untrained young adults.",
-     "first_author": "Estoche JM",
-     "year": 2019,
-     "journal": "Amino acids",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Number of repetitions remained unchanged over time (time, P > 0.05), while the rating of perceived exertion increased (time, P < 0.05) over 3 sets, with no difference between groups",
-     "funding_or_coi": null
-    }
    ]
   },
   {
@@ -889,19 +1243,113 @@
    "claim": "Power Output",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 17,
-   "studies_basis": "Counted by hand from trials that measured power, jumps, throws or explosive force. Some benefit in 8: Schena 1992, Dorrell 2016, Gee 2016, Kephart 2016 (cyclists), Waldron 2017, Manaf 2021, Mor 2022, Zhang 2024. No benefit in 9: Mourier 1997, Howatson 2012, Areces 2014, Ermolao 2017, VanDusseldorp 2018, Estoche 2019, Martín-Martínez 2020, Khemtong 2022, Meng 2025. Dorrell and Mor are counted from a 2025 review's table.",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 18,
+   "studies_basis": "Counted by hand from trials that measured power, jumps, throws, sprints or explosive force. Benefit in 5: Dorrell 2016, Gee 2016, Kephart 2016 (cyclists), Waldron 2017, Manaf 2021. Split in 3: Schena 1992 (leg power yes, jump height no), Khemtong 2022 (turning speed yes, sprint test time no), Zhang 2024 (one early force measure yes, jumps and sprints no). No benefit in 10: Mourier 1997 (wrestlers), Howatson 2012, Areces 2014, Ermolao 2017, Pancar (soccer players), VanDusseldorp 2018, Estoche 2019, Martín-Martínez 2020, Mor 2022, Meng 2025. Mor's power gain was only before-to-after inside the BCAA group, so it isn't a benefit. The comparison was carbs in Kephart and Zhang, people got carbs either way in Ermolao, and Mourier compared low-calorie diets. We couldn't open Pancar, so it's counted from a 2022 review's table.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "doi": "10.4172/2473-6449.1000115",
+     "who": "Dorrell 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26853239",
+     "who": "Gee 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26553453",
+     "who": "Kephart 2016 (cyclists)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28177706",
+     "who": "Waldron 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33162329",
+     "who": "Manaf 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1425642",
+     "who": "Schena 1992 (leg power yes, jump height no)",
+     "result": "split"
+    },
+    {
+     "pmid": "36297014",
+     "who": "Khemtong 2022 (turning speed yes, sprint test time no)",
+     "result": "split"
+    },
+    {
+     "pmid": "39845911",
+     "who": "Zhang 2024 (one early force measure yes, jumps and sprints no)",
+     "result": "split"
+    },
+    {
+     "pmid": "9059905",
+     "who": "Mourier 1997 (wrestlers)",
+     "result": "none"
+    },
+    {
+     "pmid": "22569039",
+     "who": "Howatson 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "24477835",
+     "who": "Areces 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "28349034",
+     "who": "Ermolao 2017",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Pancar (soccer players, year not confirmed) (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "30275356",
+     "who": "VanDusseldorp 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "31468208",
+     "who": "Estoche 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "32960643",
+     "who": "Martín-Martínez 2020",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.31083/jomh.2021.058",
+     "who": "Mor 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "40231445",
+     "who": "Meng 2025",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Seventeen small trials split almost evenly, and nobody has combined them for power itself.",
+   "grade_reason": "Ten of 18 small trials found no benefit, five found one and three were split. The only pooled result, for bouncing back after hard exercise, shows no clear effect.",
    "safety_label": null,
-   "effect_number": "8 of 17 trials found a benefit. The only pooled number is for strength and power recovery after hard exercise: SMD 0.08 to 0.21, not significant.",
-   "real_life": "In a trial that did find a benefit, jump height the day after heavy lifting was 52.8 cm with BCAAs and 50.6 cm with placebo.",
+   "effect_number": "5 of 18 trials found a benefit, 3 were split and 10 found none. The only pooled number is for strength and power recovery after hard exercise: SMD 0.08 to 0.21, not significant.",
+   "real_life": "In a marathon with 46 runners, leg power dropped just as much with a week of BCAAs beforehand as with placebo.",
    "groups": [
     {
      "group": "Trained cyclists",
@@ -914,7 +1362,7 @@
    ],
    "dose": "5 to 36 g a day",
    "duration": "Single workouts to 10 weeks",
-   "plain_english": "Results are a coin flip. Some small trials found slightly better jumps or sprint power, and slightly more found nothing, including the largest one. Don't buy BCAAs for this.",
+   "plain_english": "BCAAs probably won't make you jump higher or sprint harder. More than half of the small trials found nothing, including the largest one, and the only pooled result shows no clear effect. A few small trials did find slightly better jumps or sprint power. Don't buy BCAAs for this.",
    "sources": [
     {
      "pmid": "34612716",
@@ -928,57 +1376,6 @@
      "finding_quote": "no significant differences were identified between the BCAA and placebo conditions for muscle performance at 24 or 48 hours post-exercise (SMD = 0.08 ≤ d ≤ 0.21; p > 0.05)",
      "funding_or_coi": null
     },
-    {
-     "pmid": "26553453",
-     "doi": "10.1007/s00726-015-2125-8",
-     "title": "Ten weeks of branched-chain amino acid supplementation improves select performance and immunological variables in trained cyclists.",
-     "first_author": "Kephart WC",
-     "year": 2016,
-     "journal": "Amino acids",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "A significant interaction existed for body mass-normalized relative peak power (19 % increase in the BCAA group pre- to post-study, P = 0.01)",
-     "funding_or_coi": "Correction (PMID 30099596) fixes an author's name only."
-    },
-    {
-     "pmid": "26853239",
-     "doi": null,
-     "title": "Branched-chain aminoacid supplementation attenuates a decrease in power-producing ability following acute strength training.",
-     "first_author": "Gee TI",
-     "year": 2016,
-     "journal": "The Journal of sports medicine and physical fitness",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "BCAA was shown to attenuate the decrements in CMJ and SSPT performance compared to placebo (P<0.05).",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "41346907",
-     "doi": "10.7759/cureus.96017",
-     "title": "The Effect of Oral Pure Branched-Chain Amino Acid Supplementation on Exercise Performance and Body Composition: A Systematic Review.",
-     "first_author": "Julea M",
-     "year": 2025,
-     "journal": "Cureus",
-     "type": "systematic review",
-     "read": "full_text",
-     "finding_quote": "Dorrell et al. [49] (n=5)*: Mean power and peak power decreased in both groups after resistance training",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "28177706",
-     "doi": "10.1139/apnm-2016-0569",
-     "title": "The effects of acute branched-chain amino acid supplementation on recovery from a single bout of hypertrophy exercise in resistance-trained athletes.",
-     "first_author": "Waldron M",
-     "year": 2017,
-     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Acute supplementation of BCAAs (0.087 g/kg) increased the rate of recovery in isometric strength, CMJ height, and perceived muscle soreness compared with placebo",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Nine trials found no benefit, including the largest one, where leg power dropped just as much after a marathon with BCAAs as without.",
-   "counter_sources": [
     {
      "pmid": "24477835",
      "doi": "10.1007/s00726-014-1677-3",
@@ -1025,6 +1422,69 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No significant difference between groups (p > 0.05) was detected for VJ or JS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36235655",
+     "doi": "10.3390/nu14194002",
+     "title": "Oral Branched-Chain Amino Acids Supplementation in Athletes: A Systematic Review.",
+     "first_author": "Martinho DV",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Although BCAAs tended to activate anabolic signals, the benefits on performance and body composition were negligible.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Five small trials did find a benefit. In one, jump height the day after heavy lifting was 52.8 cm with BCAAs and 50.6 cm with placebo.",
+   "counter_sources": [
+    {
+     "pmid": "26553453",
+     "doi": "10.1007/s00726-015-2125-8",
+     "title": "Ten weeks of branched-chain amino acid supplementation improves select performance and immunological variables in trained cyclists.",
+     "first_author": "Kephart WC",
+     "year": 2016,
+     "journal": "Amino acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A significant interaction existed for body mass-normalized relative peak power (19 % increase in the BCAA group pre- to post-study, P = 0.01)",
+     "funding_or_coi": "Correction (PMID 30099596) fixes an author's name only."
+    },
+    {
+     "pmid": "26853239",
+     "doi": null,
+     "title": "Branched-chain aminoacid supplementation attenuates a decrease in power-producing ability following acute strength training.",
+     "first_author": "Gee TI",
+     "year": 2016,
+     "journal": "The Journal of sports medicine and physical fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BCAA was shown to attenuate the decrements in CMJ and SSPT performance compared to placebo (P<0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28177706",
+     "doi": "10.1139/apnm-2016-0569",
+     "title": "The effects of acute branched-chain amino acid supplementation on recovery from a single bout of hypertrophy exercise in resistance-trained athletes.",
+     "first_author": "Waldron M",
+     "year": 2017,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Acute supplementation of BCAAs (0.087 g/kg) increased the rate of recovery in isometric strength, CMJ height, and perceived muscle soreness compared with placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.4172/2473-6449.1000115",
+     "title": "The Acute Effects Different Quantities of Branched-Chain Amino Acids Have On Recovery of Muscle Function",
+     "first_author": "Dorrell HF",
+     "year": 2016,
+     "journal": "Sports Nutrition and Therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ingestion of 6 g and 18 g BCAA was shown to significantly attenuate these decrements in comparison to placebo (P<0.05).",
      "funding_or_coi": null
     }
    ]
@@ -1153,17 +1613,59 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Counted by hand from trials giving only BCAAs to people without illness: Blomstrand 1991, Hassmén 1994, Blomstrand 1997, Strüder 1998, Wiśnik 2011, Robbins 2025. A 2026 review has 8 studies, but it mixes in patients, so its total isn't used.",
+   "studies": 8,
+   "studies_basis": "Counted by hand from trials giving only BCAAs to people without illness. Benefit in 3: Strüder 1998 (mental drive), Wiśnik 2011 (reaction time), Abdulhamid 2013 (reaction time; its control group rested and got no dummy pill). Split in 2: Blomstrand 1997 (one of three word-test parts), a 2003 Florida State University thesis (reaction time and attention yes, memory no). No benefit in 3: Blomstrand 1991, Hassmén 1994, Robbins 2025. In Blomstrand 1991 and Hassmén, scores rose from before to after the run in the BCAA group, but the abstracts don't show a direct win over placebo, so they count as none. Both used a 30 km race, and we couldn't confirm they were separate races. In Hassmén, both drinks had carbs. A 2026 review has 8 studies, but it mixes in patients, so its total isn't used.",
+   "counted_trials": [
+    {
+     "pmid": "9623632",
+     "who": "Strüder 1998",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22050133",
+     "who": "Wiśnik 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Abdulhamid 2013 (OpenAlex W652312889)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9124069",
+     "who": "Blomstrand 1997 (one of three word-test parts)",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Florida State University thesis 2003; reaction time and attention yes, memory no (OpenAlex W7112535890)",
+     "result": "split"
+    },
+    {
+     "pmid": "1748109",
+     "who": "Blomstrand 1991",
+     "result": "none"
+    },
+    {
+     "pmid": "7819652",
+     "who": "Hassmén 1994",
+     "result": "none"
+    },
+    {
+     "pmid": "40860958",
+     "who": "Robbins 2025",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Five small trials saw some better scores around hard exercise. A trial of daily use saw none, and the wider review found no change in most studies.",
+   "grade_reason": "Eight small trials split: three found a benefit, two were mixed and three found none. The wider review found no change in most studies.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. Color-word test scores were 3% to 7% better after a 30 km race, and reaction time about 10% faster during a soccer-style run.",
-   "real_life": "The tests were done around exhausting exercise. Nobody has shown BCAAs help you focus at work.",
+   "effect_number": "No pooled number exists. 3 of 8 trials found a benefit, 2 were split and 3 found none. In one that did, reaction time was about 10% faster than with placebo during a soccer-style run.",
+   "real_life": "Most of the tests were done around hard exercise. Nobody has shown BCAAs help you focus at work.",
    "groups": [
     {
      "group": "Adults around 70",
@@ -1175,8 +1677,8 @@
     }
    ],
    "dose": "About 7 to 21 g around exercise",
-   "duration": "Mostly single workouts",
-   "plain_english": "After a long, draining run or ride, a few small studies found people did slightly better on thinking tests with BCAAs. That's a narrow situation. There's no good sign they sharpen your mind day to day.",
+   "duration": "Mostly single doses",
+   "plain_english": "Results are split. Some small studies found people reacted a bit faster with BCAAs, mostly around long, draining exercise. Others found no clear win over a placebo. There's no good sign they sharpen your mind day to day.",
    "sources": [
     {
      "pmid": "41194744",
@@ -1191,15 +1693,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "7819652",
-     "doi": null,
-     "title": "Branched-chain amino acid supplementation during 30-km competitive run: mood and cognitive performance.",
-     "first_author": "Hassmén P",
-     "year": 1994,
-     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "pmid": "9124069",
+     "doi": "10.1046/j.1365-201X.1997.547327000.x",
+     "title": "Influence of ingesting a solution of branched-chain amino acids on perceived exertion during exercise.",
+     "first_author": "Blomstrand E",
+     "year": 1997,
+     "journal": "Acta physiologica Scandinavica",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "When subjects were supplied with BCAAs, their performance in the different parts of the color-word test (words, colors and color words) was improved by an average of 3-7% (p < 0.05) after exercise",
+     "finding_quote": "the performance in the colour task of Stroops Colour Word Test performed after exercise was improved when BCAAs had been ingested during exercise, compared with the results from the placebo trial.",
      "funding_or_coi": null
     },
     {
@@ -1239,7 +1741,34 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 5,
-   "studies_basis": "Counted by hand from trials lasting 2 weeks or more that measured blood sugar control: Mourier 1997 (type 2 diabetes), Tang 2006, Woo 2019, Ooi 2021, Matsuda 2022 (type 2 diabetes). Two of the five were in people with type 2 diabetes.",
+   "studies_basis": "Counted by hand from trials lasting 2 weeks or more that measured blood sugar control. No benefit in all 5: Mourier 1997 (type 2 diabetes), Tang 2006, Woo 2019, Ooi 2021, Matsuda 2022 (type 2 diabetes). The comparison wasn't always a plain placebo: Tang used glucose capsules, Woo a low-BCAA protein and Matsuda soy protein. Ooi had both a placebo group and a higher-protein group.",
+   "counted_trials": [
+    {
+     "pmid": "9051392",
+     "who": "Mourier 1997 (type 2 diabetes)",
+     "result": "none"
+    },
+    {
+     "pmid": "16766776",
+     "who": "Tang 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "31005973",
+     "who": "Woo 2019",
+     "result": "none"
+    },
+    {
+     "pmid": "33537760",
+     "who": "Ooi 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "36235570",
+     "who": "Matsuda 2022 (type 2 diabetes)",
+     "result": "none"
+    }
+   ],
    "participants": 223,
    "consistency": "high",
    "quality": "some_concerns",
@@ -1256,7 +1785,7 @@
     },
     {
      "group": "Older adults with type 2 diabetes",
-     "finding": "8 g a day for 24 weeks didn't change long-term blood sugar (HbA1c) in 36 people."
+     "finding": "8 g a day for 24 weeks changed long-term blood sugar (HbA1c) no more than soy protein did in 36 people."
     },
     {
      "group": "People losing weight",
@@ -1860,9 +2389,11 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Eight of the ten study counts were done by hand, mostly from abstracts, because no meta-analysis pools BCAA trials for those claims. Another reader could land one or two higher or lower. The letter grades wouldn't change.",
+  "Eight of the ten study counts were done by hand, mostly from abstracts, because no meta-analysis pools BCAA trials for those claims. Every trial in them is now listed with its result. Another reader could land one or two higher or lower.",
   "Muscle Mass, Muscle Strength and Body Fat include older trials whose abstracts don't state how groups were formed. A 2025 review says Spillane 2012 was not randomized. We couldn't open its full text.",
-  "Endurance is called no effect (D) because 12 of 18 trials (two thirds) found nothing and no pooled benefit exists. Someone could still argue mixed (C), since six proper trials were positive.",
+  "Endurance is called no effect (D) because 15 of 22 trials (about two thirds) found nothing and no pooled benefit exists. Someone could still argue mixed (C), since six trials were positive.",
+  "Fatigue and Power Output moved from mixed (C) to no effect (D) in this recount. Ten of 17 and 10 of 18 trials found nothing, and the only pooled result for each shows no clear effect. Both are close calls: if two trials in either row flipped to a benefit, it would go back to C. The Power Output pool only covers recovery after hard exercise.",
+  "Three counted reports aren't full journal papers: a 2003 Florida State University thesis, a 2006 conference abstract (Skillen) and a trial we only found listed in a 2022 review (Pancar). Leaving them out wouldn't change any letter.",
   "Muscle Strength could be called mixed (C) instead of none (D). Two of six trials were positive. We chose none because one is a 19-person pilot and the other has numbers that don't add up.",
   "Muscella 2024 is the strongest pro-BCAA trial, but its tables have oddities (nearly equal bench press gains called different, group sizes of 100 and 80, a placebo group losing muscle, no dropouts). These are our observations, not a published critique.",
   "Muscella 2024 dose: the paper says five 1 g capsules a day. A 2025 review lists it as 7 to 10 g.",
@@ -1870,7 +2401,7 @@
   "Robbins 2025: the abstract says fatigue rose 92% with placebo, but the full text gives a 5% rise (the 91% rise was for depression scores). We used the full text.",
   "Rahimi 2017 has a published correction we could not open.",
   "A 2009 conference abstract (Stoppani) reported large muscle gains from a BCAA product. It never appeared as a full paper that we could find, so it isn't counted.",
-  "Most sources were read as abstracts. Full texts read in whole or part: Salem 2024, Julea 2025, Muscella 2024, Luan 2025, Robbins 2025 and the Dieter 2016 letter.",
+  "Most sources were read as abstracts. Full texts read in whole or part: Salem 2024, Julea 2025, Martinho 2022, Muscella 2024, Luan 2025, Robbins 2025, Matsuda 2022, Khemtong 2022, Zhang 2024, Nielsen 2024, Meng 2025 and the Dieter 2016 letter.",
   "Muscle Soreness is C and small. Reviews range from small to very large, and few trials checked how much protein people ate."
  ],
  "search_log": [
@@ -1968,6 +2499,26 @@
    "tool": "PubMed search",
    "query": "(branched-chain amino acid*[Title] OR BCAA[Title]) AND (resistance training OR body composition OR fat-free mass) AND randomized AND 2024:2026[dp]",
    "results": "19 hits, 19 returned"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "Recount 2026-12-23: one BCAA trial search each for body composition and strength, endurance, fatigue, power, cognition and blood glucose",
+   "results": "49, 81, 69, 51, 48 and 41 hits"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "Recount 2026-12-23: BCAA titles with recovery, soreness or athlete terms",
+   "results": "134 hits, 134 returned"
+  },
+  {
+   "tool": "OpenAlex search",
+   "query": "Recount 2026-12-23: BCAA supplementation trials in trained people (performance), and BCAA trials of thinking or reaction time",
+   "results": "123 hits, 50 returned; 68 hits, 50 returned"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "Retraction check on every counted trial except Pancar, which isn't in OpenAlex",
+   "results": "49 checked, 0 retracted"
   }
  ]
 }
