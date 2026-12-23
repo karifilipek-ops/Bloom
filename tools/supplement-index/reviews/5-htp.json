@@ -1,0 +1,359 @@
+{
+ "slug": "5-htp",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "5-HTP turns into serotonin. It might help a little with some things, but the proof is weak and old. The real point is danger: don't mix it with antidepressants, tramadol or cough medicine with dextromethorphan, don't use it in place of depression care, and don't stop a prescribed medicine for it.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Depression Symptoms",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 7,
+   "why_if_different": "Same letter and effect. I counted 7, they counted 10 because they also include trials in people not being treated for depression. Theirs is the better count."
+  },
+  {
+   "claim": "Mood",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Anxiety",
+   "ours": "C",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": "They missed Maron 2004 (PMID 15260907), a placebo trial of 200 mg before a panic test. With it, 4 of 6 trials found nothing, which RUBRIC.md calls 'none' (D)."
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": "Same letter. They count De Giorgis 1987 as a fifth trial, which is fair."
+  },
+  {
+   "claim": "Falling Asleep",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": null
+  },
+  {
+   "claim": "Appetite",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 7,
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": "Same letter. I counted Evans 2023, but its summary gives body fat and fat mass, not weight. Their 5 is right."
+  },
+  {
+   "claim": "Migraines",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Headaches",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": "I called Longo 1984 a partial win. Its gain was only within the 5-HTP periods, so the rubric counts it as 'none'. That makes 3 of 4, so their D is right."
+  },
+  {
+   "claim": "Muscle Pain",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": "Same letter. They also count Schlemmer 2026 in healthy people, which is fair."
+  },
+  {
+   "claim": "Stress",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": null
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": "Same letter. They missed Gendle 2013 (PMID 23609610). The count should be 5."
+  },
+  {
+   "claim": "Serotonin Syndrome",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "safety: danger with serotonin drugs",
+   "my_studies": 0,
+   "why_if_different": null
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Serotonin Syndrome: grade_reason, studies_basis, effect_number",
+   "problem": "The row says 'We found one published human case' (Patel 2017) and builds 'So it looks rare' on that. PubMed lists a second: Ostabal Artigas 2015, Medicina Clinica, 'Serotoninergic syndrome due to interaction between linezolid and 5-hydroxytryptophan'. It is indexed as a case report in a middle-aged man, with Serotonin Syndrome, Diabetic Foot and Self Medication as subject terms. I could read only the title and indexing, not the letter.",
+   "fix": "Change to two published cases everywhere the number appears, one with sertraline and one with the antibiotic linezolid. Add the letter as a source marked as read from its record only. Also soften 'So it looks rare' to 'Few cases are published, but cases like this often go unreported or unrecognized' (Patel says 85% of doctors miss it).",
+   "evidence_pmids": [
+    "25978918",
+    "28839121"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Anxiety: count and letter",
+   "problem": "The basis is 'controlled trials of 5-HTP on its own that used an anxiety scale or a panic test', but Maron 2004 is missing. It is a double-blind placebo trial of 200 mg in 32 healthy people before a CCK-4 panic test: panic 19% vs 44%, p = 0.13, no clear difference overall (a benefit in women only). Adding it makes 6 trials, 4 with nothing and 2 split. RUBRIC.md uses 'none' at about two thirds with no pooled benefit, so the letter becomes D.",
+   "fix": "Add Maron 2004 as 'none', set studies to 6 and participants up by 32, and regrade to 'none' (D). If the team prefers 'split' because of the result in women, C can stand, but say so in studies_basis. Keep the groups line that people with an anxiety or panic disorder had some help.",
+   "evidence_pmids": [
+    "15260907"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Safety: interactions",
+   "problem": "Carbidopa is not in the list of medicines to avoid, only in Forms as 'don't try to copy it'. Many people with Parkinson's take carbidopa with levodopa every day. In 12 healthy men it raised 5-HTP exposure about 15-fold. The man in the Patel case also took the muscle relaxant cyclobenzaprine, which the authors say can add to the reaction, and it isn't listed either.",
+   "fix": "Add 'Parkinson's medicines with carbidopa' and 'the muscle relaxant cyclobenzaprine' to interactions and to the Serotonin Syndrome groups.",
+   "evidence_pmids": [
+    "11910264",
+    "28839121"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Dose and safety: upper_limit and talk_to_clinician_first",
+   "problem": "'We found no official safe limit' skips Health Canada's 5-HTP monograph, which sets daily ranges, a 300 mg cap on a single dose in one version, and says not to use it with scleroderma. Search results show more than one version with different ranges, and I could not open the page itself.",
+   "fix": "Open webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=5htp and quote the current limits. Say it is a labeling rule, not a proven safe limit. Add 'or if you have scleroderma' to who should skip it.",
+   "evidence_pmids": [
+    "6997735"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Sleep Quality, Mood and Stress: Venter 2026",
+   "problem": "This one trial supplies the only clear win in all three rows. The Sleep Quality letter depends on it: without it 3 of 4 trials found nothing, which is 'none' (D). Mood and Stress would stay D. The page says it is a single new study, but not that the letter rests on it. Nothing is said about money. The same first author ran a near-identical 80-person, 25-day capsule and bar trial of a mushroom blend whose affiliations include NURA USA, a company that sells branded 5-HTP. Whether NURA paid for the 5-HTP trial is not confirmed.",
+   "fix": "Say in the Sleep Quality grade_reason: 'Without that one trial this would be a D.' Open the paper (free, CC BY) and record its funding and conflicts. Until then say the funding wasn't checked.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Mood: grade_reason and effect_number; Sleep Quality effect_number",
+   "problem": "The page says the trial's summary 'doesn't give the 5-HTP group's scores'. The paper is free, and search snippets of it show adjusted day 25 DASS-21 totals of 19.28 and 19.73 on 5-HTP against 25.33 and 25.31 on placebo, and PSQI of 6.52 and 6.72.",
+   "fix": "Read the paper and give the numbers. Drop the sentence about missing scores.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Stress: plain_english and counted trials",
+   "problem": "'One trial of stressed-out young adults says yes.' Venter 2026 picked people for poor sleep and low mood, and reported only the DASS-21 total (depression, anxiety and stress added together), not a stress score. Its cortisol result is left out of the row.",
+   "fix": "Write 'young adults with low mood and poor sleep' and say the score mixes mood, worry and stress. Mention its small cortisol drop next to the rise in the carbidopa study.",
+   "evidence_pmids": [
+    "35940251",
+    "18308795"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Cognition: count and wording",
+   "problem": "Gendle 2013 is missing: 68 students, 150 mg or placebo, a planning test. 5-HTP made them slower on every trial and no more accurate. So it is 5 trials and 2 worse results, not 4 and 1. The dose line '50 to 100 mg in most trials' also leaves out 150 mg.",
+   "fix": "Add it as 'worse', set studies to 5 and participants to 322. Change the text to 'one found worse early decisions and one found slower planning'. The letter stays D.",
+   "evidence_pmids": [
+    "23609610"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Body Weight body text and the 'It melts fat' myth: Evans 2023",
+   "problem": "The myth says people at 100 mg 'kept the same body fat percentage', and the row says a 100 mg capsule 'hasn't been shown to do this'. The same trial found fat mass fell more than on placebo (p = 0.048). That is only in the row's groups. The funding note says 'Tested a branded product', but the university's page says NURA, the maker, paid for it through a grant to the sports nutrition group (ISSN) led by one of the authors.",
+   "fix": "Add to the myth: 'Fat mass dipped slightly more than on placebo, a borderline result in a trial paid for by the maker.' Correct the funding note in all three places.",
+   "evidence_pmids": [
+    "35583055"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Body Weight: 'Small' label",
+   "problem": "RUBRIC.md sets 'small' by kilograms, and no kilogram figure was found in any summary. I found none either. The row admits this in the 'Why C' line, but a visitor who reads only the label sees a measured size. The letter is C either way.",
+   "fix": "Say 'how much isn't known' in plain_english, and get the Cangiano 1992 and 1998 papers. The unconfirmed web figures in 'unsure' (3.7 lb and 7.3 lb) should stay off the page.",
+   "evidence_pmids": [
+    "1384305",
+    "9705024"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Dose and safety: side_effects",
+   "problem": "The only mood-swing case given is a man on 5-HTP plus SAMe. A clearer one is free to read: a 60-year-old on the MAOI phenelzine added 300 mg of 5-HTP, became manic in under two weeks and was admitted to hospital. He was also on steroid tapers.",
+   "fix": "Add it. It backs the MAOI warning with a real person.",
+   "evidence_pmids": [
+    "21963353"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Safety: lab tests",
+   "problem": "5-HTP can falsely raise the urine test for a rare tumor (carcinoid). The team left this out because it couldn't read Preshaw 2008, but Hallin 2013 has a readable summary with two cases.",
+   "fix": "Add one line: tell your doctor before a 24-hour urine 5-HIAA test.",
+   "evidence_pmids": [
+    "23086978",
+    "18390939"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Serotonin Syndrome: plain_english and real_life",
+   "problem": "The main text lists shaky, sweaty, confused and feverish. Twitching or stiff muscles and a racing heart, the more telling signs, are only in the groups. Also 'legs and forearms': the case report says the right forearm only.",
+   "fix": "Add 'twitchy or stiff' to the main text. Change to 'legs and right forearm'.",
+   "evidence_pmids": [
+    "28839121"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Shows a moderate improvement, but calls the overall evidence weak, mostly from the 1970s and 1980s and poorly done.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Mood",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Its summary of the trial in 30 older adults says no effect on mood.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Anxiety",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Reports no change in anxiety in the bowel disease trial and lists anxiety as a side effect of high doses. No panic trial showed up.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Sleep Quality",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Its summary of the older-adult trial says 5-HTP didn't improve sleep quality.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Falling Asleep",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Listed only as a secondary measure in the older-adult trial; no result showed.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Appetite",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Appears as one of its stronger outcomes, at 750 to 900 mg a day for up to 6 weeks, with more rigorous research needed.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Covered together with appetite, citing the same small trials from 1989, 1992 and 1998. No size showed.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Migraines",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Calls migraine prevention research mixed and largely inconclusive.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Headaches",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Calls tension headache prevention research mixed and largely inconclusive.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Pain",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Calls fibromyalgia research mixed and largely inconclusive, from small studies.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Stress",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Reports the stress score changed about the same as placebo in the bowel disease trial.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Reports no improvement in the bowel disease trial, 35.6% against 37.6% on placebo.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Its summary of the trial in 30 older adults says no effect on thinking.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Serotonin Syndrome",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Rates the interaction with serotonin medicines as severe but only possible, citing the sertraline case and trials with none.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 8,
+  "ready": "after fixes"
+ }
+}

@@ -3,7 +3,7 @@
  "name": "NAC (N-Acetylcysteine)",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Worth asking your doctor about if you have chronic bronchitis or COPD, where it slightly cuts flare-ups. For lifting, hangovers or \"liver detox,\" save your money. It's a real hospital medicine for acetaminophen (Tylenol) overdose, but an overdose needs the emergency room, not a supplement.",
  "rows": [
   {
@@ -120,7 +120,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 8,
-   "studies_basis": "Hand count of placebo-controlled trials in people diagnosed with OCD. Seven are in the table of Kishi 2022; Askari 2026 is newer. Trials of hair pulling, skin picking and nail biting are listed under groups and not counted.",
+   "studies_basis": "Hand count of placebo-controlled trials in people diagnosed with OCD. Seven are in the table of Kishi 2022; Askari 2026 is newer. Trials of hair pulling, skin picking and nail biting are listed under groups and not counted. People are added up from each trial's own report; Kishi's table lists Paydary 2016 as 46 people, but the trial itself reports 44.",
    "counted_trials": [
     {
      "pmid": "23131885",
@@ -163,7 +163,7 @@
      "result": "benefit"
     }
    ],
-   "participants": 356,
+   "participants": 354,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
@@ -190,7 +190,7 @@
    ],
    "dose": "2,000 to 3,000 mg a day, added to usual treatment",
    "duration": "10 to 20 weeks",
-   "plain_english": "NAC has only been tested as an extra on top of normal OCD treatment, and the results are split. The biggest trial found nothing. For hair pulling there are just two trials: one in adults looked good and one in children showed no benefit. Talk to whoever treats you before adding it, and don't stop or swap your therapy or medicine.",
+   "plain_english": "NAC has almost always been tested as an extra on top of normal OCD treatment, and the results are split. The biggest trial found nothing. For hair pulling there are just two trials: one in adults looked good and one in children showed no benefit. Talk to whoever treats you before adding it, and don't stop or swap your therapy or medicine.",
    "sources": [
     {
      "pmid": "35304155",
@@ -328,7 +328,7 @@
    "direction": "improves",
    "studies": 11,
    "studies_min": true,
-   "studies_basis": "The 11 trials that measured craving in Cuocina 2024. It's a floor: we also found four placebo-controlled craving trials it doesn't include. Harlivasari 2024 (smoking) found less craving; Schulte 2017 (smoking), Engeli 2024 (cocaine) and Back 2025 (alcohol and PTSD, 182 people) found no difference.",
+   "studies_basis": "The 11 trials that measured craving in Cuocina 2024. It's a floor: we also found five placebo-controlled craving trials it doesn't include. Harlivasari 2024 (smoking) found less craving; Green 2024 (31 teens who drink heavily) found less on one of two craving measures; Schulte 2017 (smoking), Engeli 2024 (cocaine) and Back 2025 (alcohol and PTSD, 182 people) found no difference. Prisciandaro 2026 (alcohol and bipolar disorder) isn't one of them, because it measured drinking and not craving.",
    "participants": 446,
    "consistency": "low",
    "quality": "serious_concerns",
@@ -447,7 +447,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Harlivasari 2024 found lower craving scores in smokers taking 2,400 mg twice a day.",
+   "counter_evidence": "Harlivasari 2024 found lower craving scores in smokers taking 2,400 mg twice a day. In a 2026 trial, 49 people with bipolar disorder and alcohol use disorder had fewer heavy drinking days on NAC than on placebo (32% of days against 41%), but each treatment lasted only a week and craving wasn't measured.",
    "counter_sources": [
     {
      "pmid": "38500894",
@@ -459,6 +459,30 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "the craving score (6 (2-29) vs 12 (6-31); p=0.04) in the NAC group was significantly lower",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42236678",
+     "doi": "10.1038/s41398-026-04112-4",
+     "title": "Glutamate- and GABA-targeted drugs for Cc-occurring bipolar and alcohol use disorders: a randomized, double-blind, placebo-controlled, crossover study of N-acetylcysteine, gabapentin, and placebo",
+     "first_author": "Prisciandaro JJ",
+     "year": 2026,
+     "journal": "Translational psychiatry",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "only NAC (M[SD] = 31.86[4.60]) demonstrating significantly different(lower) %HDD relative to placebo (M[SD] = 40.94[4.55]; p = 0.015",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38960894",
+     "doi": "10.1111/acer.15402",
+     "title": "Effect of N-acetylcysteine on neural alcohol cue reactivity and craving in adolescents who drink heavily: A preliminary randomized clinical trial",
+     "first_author": "Green R",
+     "year": 2024,
+     "journal": "Alcohol, clinical & experimental research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "N-acetylcysteine did reduce self-reported generalized alcohol craving",
      "funding_or_coi": null
     },
     {
@@ -653,7 +677,7 @@
    "grade": "C",
    "grade_reason": "Single trials look good, but the reviews don't agree with them: hormones didn't clearly change against placebo. Several trials behind the good headlines have been retracted, and in two head-to-head trials metformin did far better.",
    "effect_number": "Against placebo: testosterone SMD 0.43 (95% CI -0.20 to 1.07), and no clear change in FSH, LH or estradiol (Viña 2025, 22 studies). Pregnancy OR 1.55 (0.98 to 2.47), ovulation OR 1.77 (0.76 to 4.14) (Devi 2020). The 2025 review includes trials that have been retracted.",
-   "real_life": "In 192 women who hadn't ovulated on clomiphene alone, adding metformin got 69% to ovulate. Adding NAC got 20% there.",
+   "real_life": "In 150 women who hadn't responded to clomiphene, about 49% ovulated with NAC added and about 1% with a placebo added. Don't bank on that, though: in a later trial of similar women, only 20% ovulated with NAC, against 69% with metformin.",
    "groups": [
     {
      "group": "Added to fertility medicine, against placebo",
@@ -662,10 +686,6 @@
     {
      "group": "Against metformin",
      "finding": "Worse in two trials: 20% against 69% ovulated in one, and 7% against 52% in the other."
-    },
-    {
-     "group": "Periods, acne and extra hair",
-     "finding": "A 2015 review found no clear change."
     }
    ],
    "dose": "1,200 to 1,800 mg a day",
@@ -745,18 +765,6 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "25653680",
-     "doi": "10.1155/2015/817849",
-     "title": "N-acetylcysteine for polycystic ovary syndrome: a systematic review and meta-analysis of randomized controlled clinical trials",
-     "first_author": "Thakker D",
-     "year": 2015,
-     "journal": "Obstetrics and gynecology international",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "There was no significant difference in rates of the miscarriage, menstrual regulation, acne, hirsutism, and adverse events",
-     "funding_or_coi": null
-    },
-    {
      "pmid": "37422702",
      "doi": "10.1002/ijgo.14995",
      "title": "Retraction",
@@ -832,7 +840,7 @@
    "direction": "improves",
    "studies": 2,
    "studies_min": true,
-   "studies_basis": "Hand count of randomized trials we'd rely on. Left out: Safarinejad 2009, the largest at 468 men, which has carried a formal Expression of Concern from its journal since 2023, and Jannatifar 2019, which had no comparison group. A 2021 pooled review used both.",
+   "studies_basis": "Hand count of randomized trials we'd rely on. Left out: Safarinejad 2009, the largest at 468 men, which has carried a formal Expression of Concern from its journal since 2023, and Jannatifar 2019, which had no comparison group. A 2021 pooled review used both. Counting Safarinejad would make 3 trials, still under the 4-trial line, so C would be the best possible grade.",
    "counted_trials": [
     {
      "pmid": "19428083",
@@ -860,7 +868,7 @@
    ],
    "dose": "600 mg a day",
    "duration": "3 months",
-   "plain_english": "NAC might help sperm move better, but the proof is thin. The largest trial has a formal warning on it from the journal that published it, so we left it out. If you and your partner are having trouble conceiving, get tested first, because a pill won't fix many of the causes.",
+   "plain_english": "NAC might help sperm move better, but the proof is thin. The largest trial has a formal warning on it from the journal that published it, so we left it out. Counting it would still leave only three trials. If you and your partner are having trouble conceiving, get tested first, because a pill won't fix many of the causes.",
    "sources": [
     {
      "pmid": "19428083",
@@ -961,7 +969,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 4,
-   "studies_basis": "Hand count of trials of NAC by mouth in fatty liver disease that measured ALT or AST against a comparison group. Trials of products that mix NAC with other nutrients are left out, and so are trials in other liver problems (see groups).",
+   "studies_basis": "Hand count of trials of NAC by mouth in fatty liver disease that measured ALT or AST against a comparison group. Trials of products that mix NAC with other nutrients are left out, and so are trials in other liver problems (see groups). Khoshbaten 2010 (30 people), often quoted as showing that NAC lowers ALT, is left out because its comparison was vitamin C and its ALT result is a change from the NAC group's own start.",
    "counted_trials": [
     {
      "pmid": "41431629",
@@ -1173,8 +1181,8 @@
     },
     {
      "pmid": "21904641",
-     "who": "Leelarungrayub 2011: 29 inactive men, VO2max rose from their own start",
-     "result": "split"
+     "who": "Leelarungrayub 2011: 29 inactive men, VO2max rose from their own start, with no gain shown over placebo",
+     "result": "none"
     },
     {
      "pmid": "24576857",
@@ -1191,7 +1199,7 @@
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
-   "grade_reason": "Seven of 12 trials found no gain, including the largest, and one of those seven got slower. The pooled result is about a third of 1%, which could easily be zero.",
+   "grade_reason": "Eight of 12 trials found no gain over placebo, including the largest, and in one of those eight people got slower. The pooled result is about a third of 1%, which could easily be zero.",
    "effect_number": "Performance +0.29% (95% CI -0.67 to 1.25), 7 studies. Largest trial (77 people): no change in distance over a 60-minute time trial.",
    "real_life": "On a 40-minute 10K, a gain of 0.3% would be about 7 seconds, and it may be nothing. In one trial of trained cyclists, power in a 10-minute test was about 5% lower on NAC.",
    "groups": [
@@ -1543,7 +1551,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 6,
-   "studies_basis": "The trials that measured creatine kinase in Sadowski 2024 (6 trials across its time points). Nejati 2022 pooled more broadly and also found nothing.",
+   "studies_basis": "The trials that measured creatine kinase in Sadowski 2024 (6 trials across its time points). Its table lists all six as oral: Cobley, Kerksick, Leelarungrayub, Michailidis, Moraes and Sakelliou. Nejati 2022 pooled more broadly and also found nothing.",
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
@@ -1633,15 +1641,15 @@
     },
     {
      "pmid": "22549432",
-     "who": "Lai 2012: 36 people with lupus (better than their own start at the higher doses, not at 1,200 mg)",
-     "result": "split"
+     "who": "Lai 2012: 36 people with lupus (better than their own start at higher doses, with no gain shown over placebo)",
+     "result": "none"
     }
    ],
    "participants": 128,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
-   "grade_reason": "Only three trials asked, in three very different groups, and they don't agree. Two of the three are in people with a serious illness.",
+   "grade_reason": "Only three trials asked, in three very different groups. The only hint of a benefit over placebo was in men doing hard exercise. Two of the three are in people with a serious illness.",
    "effect_number": "Multiple sclerosis: fatigue score fell 11 points on NAC and 18 on placebo over 4 weeks (p = 0.33). Trained adults: lower effort ratings in men only.",
    "real_life": "We found no trial in healthy people that tested whether NAC fixes everyday tiredness. In people with multiple sclerosis, fatigue scores fell by 11 points on NAC and 18 on placebo.",
    "groups": [
@@ -1651,7 +1659,7 @@
     },
     {
      "group": "Lupus",
-     "finding": "Scores improved at 2,400 to 4,800 mg a day compared with their own start. At 4,800 mg, a third of people felt sick to their stomach."
+     "finding": "Scores improved at 2,400 to 4,800 mg a day, but only compared with their own start, not with placebo. At 4,800 mg, a third of people felt sick to their stomach."
     }
    ],
    "dose": "1,200 to 4,800 mg a day",
@@ -1754,7 +1762,7 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 2,
-   "studies_basis": "Two placebo-controlled trials that measured bleeding or clotting, both in surgery patients given large doses by vein. We found no trial of the capsules that measured bleeding.",
+   "studies_basis": "Two placebo-controlled trials that measured bleeding or clotting, both in surgery patients given large doses by vein. We found no trial of the capsules that measured bleeding or clotting time. Treweeke 2012 (14 people, capsules) isn't counted because it only measured how much some blood cells stuck together.",
    "counted_trials": [
     {
      "pmid": "19384218",
@@ -1772,12 +1780,12 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "safety_label": "Seen with high doses by vein",
-   "grade_reason": "High doses by vein slowed clotting, and in heart surgery patients they led to more bleeding. We found no trial that checked whether capsules do this, so be careful if you bleed easily.",
+   "grade_reason": "High doses by vein slowed clotting, and in heart surgery patients they led to more bleeding. We found no trial of the capsules that measured bleeding or clotting time, so be careful if you bleed easily.",
    "effect_number": "By vein: clotting tests (INR) 15% to 30% higher across 19 studies. In heart surgery: 261 mL more blood loss (95% CI 93 to 488), and a higher chance of needing 5 or more units of blood (RR 1.85, 1.06 to 3.21).",
    "real_life": "In 177 heart surgery patients, those given NAC by vein lost about 9 oz (261 mL) more blood in the first day. A normal capsule puts far less into your blood.",
    "dose": "Large hospital doses by vein",
    "duration": "During treatment",
-   "plain_english": "High hospital doses of NAC can slow blood clotting. We don't know if a normal capsule does too, because we found no trial that checked. If you take warfarin or another blood thinner, ask your doctor first. Tell your surgeon you take it before any operation.",
+   "plain_english": "High hospital doses of NAC can slow blood clotting. We found no trial of the capsules that measured bleeding or clotting time, though in one small trial of 14 people with diabetes they made some blood cells slightly less sticky. If you take warfarin or another blood thinner, ask your doctor first. Tell your surgeon you take it before any operation.",
    "sources": [
     {
      "pmid": "19384218",
@@ -1814,9 +1822,21 @@
      "read": "abstract",
      "finding_quote": "NAC has anticoagulant and platelet-inhibiting properties in patients undergoing major vascular surgery",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "22935960",
+     "doi": "10.1007/s00125-012-2685-z",
+     "title": "N-Acetylcysteine inhibits platelet-monocyte conjugation in patients with type 2 diabetes with depleted intraplatelet glutathione: a randomised controlled trial",
+     "first_author": "Treweeke AT",
+     "year": 2012,
+     "journal": "Diabetologia",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Oral NAC reduced platelet-monocyte conjugation (from 53.1 ± 4.5% to 42.5 ± 3.9%) at 2 h after administration and the effect was maintained after 7 days of dosing",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The 2025 review notes that studies in surgery patients conflict, and that a slightly raised clotting test during NAC treatment doesn't always mean harm.",
+   "counter_evidence": "A 2009 review of 10 surgery trials (1,193 people) didn't find clearly more repeat operations for bleeding, or clearly more blood given, with NAC. The 2025 review notes that studies in surgery patients conflict, and that a slightly raised clotting test during NAC treatment doesn't always mean harm.",
    "counter_sources": [
     {
      "pmid": "39878294",
@@ -1828,6 +1848,18 @@
      "type": "systematic review",
      "read": "abstract",
      "finding_quote": "Studies in surgical patients treated with acetylcysteine showed conflicting results",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18649982",
+     "doi": "10.1053/j.ajkd.2008.05.019",
+     "title": "Meta-analysis of N-acetylcysteine to prevent acute renal failure after major surgery",
+     "first_author": "Ho KM",
+     "year": 2009,
+     "journal": "American journal of kidney diseases : the official journal of the National Kidney Foundation",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "N-acetylcysteine did not appear to increase the risk of surgical reexploration for bleeding (OR, 1.16; 95% CI, 0.57 to 2.38) or amount of allogeneic blood transfusion required",
      "funding_or_coi": null
     }
    ],
@@ -2093,7 +2125,7 @@
   },
   {
    "claim": "The FDA banned it",
-   "reality": "No, but its status is odd. NAC was approved as a drug first, so under US law it doesn't officially count as a supplement. Since 2022 the FDA has said it generally won't go after NAC sold as one. FDA scientists reviewed its safety in 2026 and called it reasonably safe, and in November 2026 the agency proposed a rule to make it official. That rule wasn't final when we checked in December 2026.",
+   "reality": "No, it's still widely sold without a prescription, but its status is odd. NAC is an approved drug, so under US law it doesn't officially count as a supplement. The FDA has chosen to only lightly enforce that. In 2026, FDA scientists reviewed the safety studies and said it's reasonable to expect NAC to be safe as a supplement.",
    "sources": [
     {
      "pmid": "43037423",
@@ -2106,12 +2138,24 @@
      "read": "abstract",
      "finding_quote": "Currently, NAC is excluded from the statutory definition of a dietary supplement because of its approved drug status",
      "funding_or_coi": "Written by FDA staff"
+    },
+    {
+     "pmid": "39556483",
+     "doi": "10.1111/adb.70001",
+     "title": "N-acetylcysteine as a treatment for substance use cravings: A meta-analysis",
+     "first_author": "Winterlind EL",
+     "year": 2024,
+     "journal": "Addiction biology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "it is also a widely available OTC dietary supplement for which the FDA exercises limited enforcement discretion",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "More antioxidants means better gains",
-   "reality": "It may work against you. Some of the stress from training is the signal to adapt. In 10 men, NAC dulled several muscle-building signals after hard exercise, and only the placebo round fully recovered by day 8. We found no study long enough to show lost muscle, so treat it as a warning sign and not as proof.",
+   "reality": "It may work against you. Some of the stress from training is the signal to adapt. In 10 men, NAC dulled several muscle-building signals after hard exercise, and only the placebo round fully recovered by day 8. One trial of 10 triathletes points the other way, with better sprints after 9 days of NAC. We found no study long enough to show lost muscle, so treat it as a warning sign and not as proof.",
    "sources": [
     {
      "pmid": "23719546",
@@ -2123,6 +2167,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "it disrupts the skeletal muscle inflammatory response and repair capability",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24576857",
+     "doi": "10.1249/MSS.0000000000000222",
+     "title": "Effect of N-acetylcysteine on cycling performance after intensified training",
+     "first_author": "Slattery KM",
+     "year": 2014,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "NAC improved sprint performance during the cycle ergometer race simulation",
      "funding_or_coi": null
     },
     {
@@ -2141,7 +2197,7 @@
   },
   {
    "claim": "It's a natural way to beat OCD or addiction",
-   "reality": "Please don't swap treatment for it. The OCD trials added NAC to normal care, and the largest one found nothing. In addiction, the bigger trials in cannabis, methamphetamine and alcohol mostly found no benefit. If you want to try it, do it with the person treating you.",
+   "reality": "Please don't swap treatment for it. Most OCD trials added NAC to normal care, and the largest one found nothing. In addiction, the bigger trials in cannabis, methamphetamine and alcohol mostly found no benefit. If you want to try it, do it with the person treating you.",
    "sources": [
     {
      "pmid": "35304155",
@@ -2239,8 +2295,8 @@
  "safety": {
   "upper_limit": "We found no official upper limit. Trials have used 600 mg a day for up to 3 years and 1,200 mg a day for 2 years. A 2026 review by FDA scientists found few added side effects in good studies, even at much higher doses. Still, at 4,800 mg a day, a third of people in one lupus trial felt sick to their stomach.",
   "side_effects": "Mostly your stomach, such as nausea or belly pain. In one trial of young people taking 2,400 mg a day, 64% had stomach trouble against 39% on placebo. Allergic-type reactions are mainly a problem with the hospital drip, at about 7% in one large study. Still, get emergency help for swelling of the face, trouble breathing or widespread hives.",
-  "interactions": "Nitroglycerin: be careful, because together they can cause severe headaches. In a heart trial, 35% of people on both had side effects, mainly unbearable headaches, almost twice the rate with nitroglycerin alone. Blood thinners: high doses by vein slow clotting, and capsules haven't been properly checked, so ask first if you take warfarin or similar. Before surgery, tell your surgeon you take it.",
-  "talk_to_clinician_first": "Anyone with asthma: a drip caused a fatal reaction in one man with severe asthma. Two small trials of NAC by mouth in asthma saw no harm and no benefit, but start only with your doctor's OK. Also ask first if you take nitroglycerin or a blood thinner, are pregnant or breastfeeding, or have had cancer, because NAC sped up lung tumors and helped melanoma spread in mice. If you're being treated for a mental health condition or addiction, keep your treatment going. In a crisis, call or text 988 in the US.",
+  "interactions": "Nitroglycerin: be careful, because together they can cause severe headaches. In a heart trial, 35% of people on both had side effects, mainly unbearable headaches, almost twice the rate with nitroglycerin alone. Blood thinners: high doses by vein slow clotting, and we found no trial of the capsules that measured bleeding, so ask first if you take warfarin or similar. Before surgery, tell your surgeon you take it.",
+  "talk_to_clinician_first": "Anyone with asthma: a drip caused a fatal reaction in one person with severe asthma. Two small trials of NAC by mouth in asthma saw no harm and no benefit, but start only with your doctor's OK. Also ask first if you take nitroglycerin or a blood thinner, or are pregnant or breastfeeding. If you have or have had cancer, ask your cancer doctor first. NAC sped up lung tumors and helped melanoma spread in mice, though in a trial of 2,592 people with head and neck or lung cancer, those given 600 mg a day for two years lived about as long as those who weren't. If you're being treated for a mental health condition or addiction, keep your treatment going. In a crisis, call or text 988 in the US.",
   "sources": [
    {
     "pmid": "43037423",
@@ -2409,6 +2465,18 @@
     "read": "abstract",
     "finding_quote": "administration of N-acetylcysteine (NAC) increases lymph node metastases in an endogenous mouse model of malignant melanoma",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "10861309",
+    "doi": "10.1093/jnci/92.12.977",
+    "title": "EUROSCAN, a randomized trial of vitamin A and N-acetylcysteine in patients with head and neck cancer or lung cancer. For the EUropean Organization for Research and Treatment of Cancer Head and Neck and Lung Cancer Cooperative Groups",
+    "first_author": "van Zandwijk N",
+    "year": 2000,
+    "journal": "Journal of the National Cancer Institute",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "no difference was seen in overall survival or event-free survival between patients who received N-acetylcysteine and patients who did not",
+    "funding_or_coi": null
    }
   ]
  },
@@ -2420,17 +2488,33 @@
  ],
  "unsure": [
   "Scite check pending: the daily limit was used up. Cited DOIs were checked in OpenAlex instead (see search log).",
-  "FDA status: www.fda.gov and public-inspection.federalregister.gov couldn't be opened from this session. The 2022 policy and the November 2026 proposed rule (Federal Register document 2026-23351, docket FDA-2025-N-2699) come from web search results, not from pages we read. Sources disagreed on the comment deadline (January 16 or 19, 2027), so the page doesn't give one. Recheck before publishing, because a final rule would change the FDA myth.",
+  "FDA status: www.fda.gov and public-inspection.federalregister.gov couldn't be opened from this session. PRE-LAUNCH CHECK: web search results mention a 2022 FDA enforcement policy and a November 2026 proposed rule (Federal Register document 2026-23351, docket FDA-2025-N-2699) that would make NAC a lawful supplement. We couldn't open either one, so the page mentions neither. It rests only on Winterlind 2024 and Steen 2026. Open both pages before publishing, because a final rule would change the FDA myth.",
   "The Poison Control, 911 and 988 numbers are standard US numbers added from general knowledge, not from a cited paper.",
   "Bronchitis count: Cai 2026 pooled 11 trials for flare-ups but its text doesn't say which of its 14 trials those are. Two reviews contain older trials it left out, so 12 is a floor.",
   "Liver Enzymes has no cut-off in RUBRIC.md. It was graded on whether trials beat their comparison group. Counting every liver condition together would give about 4 trials with a benefit and 5 without, which would be Mixed and C.",
   "OCD, Cravings and PCOS Symptoms have no cut-off in RUBRIC.md either, so the standardized effect rule was used.",
+  "Muscle Damage: the text of Sadowski 2024 says 5 of its studies gave NAC by mouth and 15 by vein, but its own table shows roughly the reverse. We followed the table, which lists all six creatine kinase trials as oral.",
   "Barekat 2016 and Fang 2024 had no placebo pill. Ramadan 2026 and Oliveira 2019 were open-label.",
   "Badawy 2007 (PCOS) carries a 2021 editor's note whose text we couldn't read, so it was left out and not called retracted.",
   "Sadowski 2026 in Scientific Reports has no PubMed ID that we could find. It was read as an abstract through OpenAlex and Consensus.",
   "Whether NAC is allowed under current WADA rules wasn't confirmed, so the page doesn't say."
  ],
  "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "(acetylcysteine OR N-acetylcysteine) AND cardiac surgery AND meta-analysis AND (transfusion OR reoperation OR bleeding)",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "(acetylcysteine[Title]) AND surgery[Title] AND (meta-analysis[Title] OR systematic review[Title])",
+   "results": 13
+  },
+  {
+   "tool": "PubMed",
+   "query": "N-acetylcysteine alcohol use disorder craving randomized placebo (from 2024)",
+   "results": 11
+  },
   {
    "tool": "PubMed",
    "query": "(N-acetylcysteine OR \"N-acetyl cysteine\" OR acetylcysteine) AND (\"chronic fatigue syndrome\" OR \"myalgic encephalomyelitis\" OR \"long COVID\" OR \"post-COVID\" OR \"perceived exertion\")",
@@ -2489,7 +2573,7 @@
   {
    "tool": "OpenAlex",
    "query": "resolve_references on the cited DOIs (all matched, none flagged as retracted; the retracted trials are cited only through their notices)",
-   "results": 94
+   "results": 99
   }
  ]
 }

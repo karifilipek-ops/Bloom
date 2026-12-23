@@ -1,0 +1,131 @@
+{
+ "slug": "coq10",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Muscle Pain",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 9,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Heart Failure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 11,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 43,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Migraines",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Fatigue",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Sperm Quality",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 50,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 42,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 18,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 15,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Flow",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Clots",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "safety: one null warfarin RCT, case reports of weaker warfarin",
+   "my_studies": 1,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": null
+}

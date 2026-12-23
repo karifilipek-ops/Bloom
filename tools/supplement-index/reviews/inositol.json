@@ -1,420 +1,604 @@
 {
- "slug": "inositol",
- "reviewed": "2026-12-23",
- "visitor_conclusion": "If I have PCOS it might help my periods and insulin a little, so it's worth asking my doctor about. For mood, sleep, weight or testosterone in men, skip it. If I'm pregnant or trying, see a doctor first.",
- "right_conclusion": true,
- "blind_grades": [
-  {
-   "claim": "PCOS Symptoms",
-   "ours": "C",
-   "mine": "C",
-   "my_effect": "mixed, low consistency, serious concerns",
-   "my_studies": "about 5 to 8 vs placebo or folic acid; only 2 pooled for irregular periods",
-   "why_if_different": "Same letter. I had quality at serious concerns; ours says some concerns. Doesn't change the C."
+  "slug": "inositol",
+  "reviewed": "2026-12-23",
+  "visitor_conclusion": "If I have PCOS it might help my periods and insulin a little, so it's worth asking my doctor about. For mood, sleep, weight or testosterone in men, skip it. If I'm pregnant or trying, see a doctor first.",
+  "right_conclusion": true,
+  "blind_grades": [
+    {
+      "claim": "PCOS Symptoms",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "mixed, low consistency, serious concerns",
+      "my_studies": "about 5 to 8 vs placebo or folic acid; only 2 pooled for irregular periods",
+      "why_if_different": "Same letter. I had quality at serious concerns; ours says some concerns. Doesn't change the C."
+    },
+    {
+      "claim": "Insulin Sensitivity",
+      "ours": "C",
+      "mine": "B",
+      "my_effect": "moderate, moderate consistency, some concerns",
+      "my_studies": "4 (Garzon 2026, HOMA-IR, inactive control only)",
+      "why_if_different": "I gave B: the pooled range is clear of zero, all 4 trials point the same way and the reviewers rated it moderate certainty, so I read consistency as moderate. Ours says low, which makes a C. After comparing I think C is the better answer: an earlier review found no clear change, the result loses significance when the trial using a blend with D-chiro-inositol is left out, a second review rates all 4 trials high risk of bias, and two of the 4 have almost word-for-word abstracts."
+    },
+    {
+      "claim": "Testosterone",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "mixed, low consistency, serious concerns",
+      "my_studies": "6 (total testosterone vs placebo or folic acid)",
+      "why_if_different": "Same letter, same reasons."
+    },
+    {
+      "claim": "Gestational Diabetes",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "mixed: pooled drop, but larger blinded independent trials show none; low consistency",
+      "my_studies": "12",
+      "why_if_different": "Same letter. I counted 12 from the newest review; ours counts 13 by hand, one of which reports a combined result only (see F5)."
+    },
+    {
+      "claim": "Blood Glucose",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "trivial (about 2 to 3 mg/dL, under the 5 mg/dL line)",
+      "my_studies": "5",
+      "why_if_different": "Same letter."
+    },
+    {
+      "claim": "Blood Pressure",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "small (about 5 mmHg), moderate consistency, serious concerns",
+      "my_studies": "7",
+      "why_if_different": "Same letter, but I'd call the effect small, not moderate (see F7)."
+    },
+    {
+      "claim": "Triglycerides",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "small, low consistency, some concerns",
+      "my_studies": "12",
+      "why_if_different": "Same letter. I took 12 from the review; ours leaves out pinitol trials by hand, which is the better method."
+    },
+    {
+      "claim": "Body Weight",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "trivial (BMI 0.35 to 0.45 lower)",
+      "my_studies": "6",
+      "why_if_different": "Same letter. I called it trivial, ours says none (see F11)."
+    },
+    {
+      "claim": "Anxiety",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too little research",
+      "my_studies": "1 or 2 placebo trials, both panic disorder",
+      "why_if_different": "Same letter."
+    },
+    {
+      "claim": "Depression Symptoms",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": "7",
+      "why_if_different": "Same letter."
+    },
+    {
+      "claim": "OCD Symptoms",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too little research",
+      "my_studies": "2",
+      "why_if_different": "Same letter."
+    },
+    {
+      "claim": "Sleep Quality",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too little research",
+      "my_studies": "1",
+      "why_if_different": "Same letter."
+    },
+    {
+      "claim": "Sperm Quality",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too little research",
+      "my_studies": "1",
+      "why_if_different": "Same letter."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "where": "PCOS Symptoms: the 24 in 100 against 50 in 100 figure",
+      "problem": "The page's headline number mostly comes from the 40:1 blend, not plain myo-inositol, and the visitor isn't told. It pools two studies, 149 people. Khan 2022 gives 106 of them and tested only the blend (1.1 g myo-inositol plus 27.6 mg D-chiro-inositol). In Le Donne 2019 (43 people) every patient got regular periods only in the blend group. The guideline's own evidence review also lists Khan as a prospective cohort study, while Garzon calls it a randomized trial. That doubt sits only in our `unsure` list. Meanwhile Forms calls plain myo-inositol at 4 g the default pick.",
+      "fix": "Say in real_life or the Periods group that 65 of the 75 people given inositol took the 40:1 blend, and that reviewers disagree on whether the larger study was randomized. Open Khan 2022 itself before publishing. Don't let the number read as proof for plain myo-inositol at 4 g.",
+      "evidence_pmids": [
+        "43091731",
+        "38163998",
+        "30915778"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "where": "Testosterone: 'Women with PCOS at a normal weight: the clearest drop'",
+      "problem": "This result rests on only two trials with 62 women, Costantino 2009 and Iuorno 2002. They are the same two trials whose figures nearly match (F8 lists them). The review's authors call the subgroup exploratory. Our `unsure` note doesn't mention testosterone at all. As written, a lean woman with PCOS would think this is the firmest result in the row.",
+      "fix": "Drop the group, or say: 'One review saw the biggest drop here, but it comes from two small trials with 62 women, and the authors call it exploratory.' Add testosterone to the `unsure` note. Tienforti is free in full on PMC, so read it in full and change `read`.",
+      "evidence_pmids": [
+        "41947399",
+        "15251831",
+        "19499845"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "high",
+      "where": "Insulin Sensitivity: 'only a few small, careful trials back it up'",
+      "problem": "The review was careful; the trials weren't. By patient numbers the four in the pool are Artini 2013, Genazzani 2008, Benelli 2016 and Donà 2012 (50+20+46+26 = 142). Delavar 2025, which we cite, rates all four high risk of bias. Fitz 2024 says Benelli made no comparison between its groups. This overstates the claim we call the most believable.",
+      "fix": "Change to something like: 'but only four small trials back it up, and another review rated them as poorly run or poorly reported.' Also say the result was no longer clear when the trial using a D-chiro-inositol blend was left out (-1.00, range -2.00 to 0.01).",
+      "evidence_pmids": [
+        "43091731",
+        "41163174",
+        "38163998"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "where": "Gestational Diabetes: real_life, groups and grade_reason",
+      "problem": "The first number shown is the most flattering kind: 140 against 336 per 1,000, from an open-label trial in women with obesity. Six of the ten positive trials come from two linked Italian teams (Messina: D'Anna 2013, D'Anna 2015, Santamaria 2016, Vitale 2021; Chieti: Matarrelli 2013, Celentano 2020). The page only says 'many come from Italy'. NiPPeR (UK, Singapore, New Zealand, double-blind, 585 pregnancies; 24.8% against 22.6%) is the largest trial containing myo-inositol and found no benefit, but it appears only in studies_basis, which visitors may not see.",
+      "fix": "Lead with the pooled result or put a small positive trial and a null one side by side with the same outcome (Farren: 233 against 183 per 1,000). Say that six of the ten positive trials come from two Italian research teams. Add a group: 'A drink mixing inositol with probiotics and vitamins: no benefit in a large three-country trial.'",
+      "evidence_pmids": [
+        "26241420",
+        "23340885",
+        "26698911",
+        "33238798",
+        "23327487",
+        "30558466",
+        "33782086",
+        "28325784"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "where": "Gestational Diabetes: counting the Dutch trial",
+      "problem": "RUBRIC counts trials that tested this exact claim. Van der Wel 2025 is counted as a 'none' for gestational diabetes on a combined result (gestational diabetes, preeclampsia or early birth). We never saw its gestational diabetes figure. I couldn't open the full paper either. 'It did nothing useful' is fair for the combined result only.",
+      "fix": "Get the gestational diabetes line from the JAMA paper before publishing. Until then count 12 and describe the Dutch trial in the row, or keep 13 and say plainly that its result is combined. The letter stays C either way.",
+      "evidence_pmids": [
+        "40920401"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "where": "PCOS Symptoms: Pourghasem 2019 counted as 'none'",
+      "problem": "The abstract says ovarian function wasn't significantly different. But Greff 2023, which we read in full and cite, reports a clear gain in regular cycles for the only plain myo-inositol trial in its cycle pool (85 people, risk ratio 1.76, 1.06 to 2.92). Its study table lists cycle normalization for Pourghasem, a plain myo-inositol trial, so it looks like the same trial (I couldn't see the plot's labels). If so, our sources disagree about it.",
+      "fix": "Check the paper, then mark the trial 'split' or explain why the abstract wins. Update 'four of six' and the Ovulation group to match.",
+      "evidence_pmids": [
+        "30847561",
+        "36703143"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "medium",
+      "where": "Blood Pressure: effect 'Moderate'",
+      "problem": "RUBRIC says moderate only once an average clearly passes 5 mmHg. Ours is 5.7 (4.0 to 7.4) and 5.3 (3.8 to 6.9), so both ranges run below 5. Citrulline at 4.5 is 'small'. The text itself says 'about 5 points'. 'All five trials point the same way' also leans on the two look-alike trials (F8).",
+      "fix": "Set the effect to small. The letter stays C.",
+      "evidence_pmids": [
+        "34330516",
+        "41163174"
+      ]
+    },
+    {
+      "id": "F8",
+      "severity": "medium",
+      "where": "Blood Pressure, Triglycerides, PCOS Symptoms: two trials with near-matching figures",
+      "problem": "Iuorno 2002 (D-chiro-inositol 600 mg, 20 women) and Costantino 2009 (myo-inositol 4 g, 42 women) report: insulin area 8,343±1,149 to 5,335±1,792 against 8.54±1.149 to 5.535±1.792 (different units as printed, same spreads); free testosterone 0.83 to 0.22 against 0.85 to 0.24. Baseline insulin, glucose and BMI in Tienforti's table also differ by a fixed amount with the same spreads. We found no journal notice, and we can't say why. They make up 2 of 5 trials in Blood Pressure, 2 of 4 in Triglycerides, 2 of 6 in PCOS Symptoms, and feed the review figures for testosterone, triglycerides and blood pressure. No letter changes without them, but counts, sizes and 'all four' or 'all five' wording do.",
+      "fix": "Keep it neutral. In `unsure`, list every row affected, not just three. Don't lean on 'all agree' wording in these rows. Consider counting them but saying the result is thinner without them. Someone should ask the journals before the page goes public.",
+      "evidence_pmids": [
+        "15251831",
+        "19499845",
+        "41947399"
+      ]
+    },
+    {
+      "id": "F9",
+      "severity": "medium",
+      "where": "Triglycerides against Blood Pressure: who counts",
+      "problem": "Both rows say 'People with PCOS or metabolic syndrome'. Blood Pressure counts the fatty liver trial (Arefhosseini 2023); Triglycerides leaves the same trial out. Its triglycerides fell 12 mg/dL on inositol and 17 on placebo (the adjusted test still favored inositol, p = 0.002), so leaving it out helps the 'all four' line. The trial also excluded people with PCOS and other metabolic disorders. 'Fatty liver: no drop' is 3 comparisons, 2 of them pinitol.",
+      "fix": "Use one rule for both rows. Either count it in both (Triglycerides becomes 5, with this one 'split') or in neither. Say the fatty liver figure is mostly pinitol.",
+      "evidence_pmids": [
+        "36824177",
+        "41163174"
+      ]
+    },
+    {
+      "id": "F10",
+      "severity": "medium",
+      "where": "Blood Glucose: which people",
+      "problem": "All 5 counted trials are in women with PCOS, but the visible text never says so. The 'Healthy people' group rests on two small trials, one of them pinitol. The Insulin row says that; this row doesn't. The '2 to 4 mg/dL' line is also a bit high: our sources give 2.0, 3.1 and 3.2. The high-blood-sugar rule is handled correctly: the type 2 diabetes trials used pinitol, so there's no pool of 4+ inositol trials in that group.",
+      "fix": "Add 'These trials were in women with PCOS' to plain_english or grade_reason. Add the pinitol note to the healthy group.",
+      "evidence_pmids": [
+        "43091731",
+        "41163174"
+      ]
+    },
+    {
+      "id": "F11",
+      "severity": "medium",
+      "where": "Body Weight: 'No effect'",
+      "problem": "RUBRIC allows 'none' when there is no clear pooled benefit, but we quote two pools that are clear (BMI -0.41 and -0.57, about 1.1 to 1.6 kg), over the 1 kg trivial line. Apple cider vinegar and L-carnitine got 'small' and a C at about 1.1 kg. D can be defended, but the reason isn't written down.",
+      "fix": "Add the reason to studies_basis: the pool with integrity checks isn't clear, the better trials in Delavar lean the other way (+0.33), and an earlier pool contains a retracted trial (Gerli 2007). The lead should confirm it against the other pages.",
+      "evidence_pmids": [
+        "43091731",
+        "41163174",
+        "35664247",
+        "36703143"
+      ]
+    },
+    {
+      "id": "F12",
+      "severity": "medium",
+      "where": "Forms: 'the blend and plain myo-inositol ended up the same after 6 months'",
+      "problem": "That's what the Nordio 2012 abstract says. Fitz 2024, cited in the same entry and read in full, reports better testosterone, fasting glucose and glucose response with the blend in that same 50-woman trial, at very low certainty. We give only one side. A 2019 trial (Mendoza) where a blend richer in D-chiro-inositol did better than 40:1 for pregnancy is also missing.",
+      "fix": "Say the reports conflict: 'The paper's summary says they ended up the same, but a later review found some lab results better with the blend.' Mention Mendoza 2019 in the 40:1 myth as another reason the ratio isn't settled.",
+      "evidence_pmids": [
+        "22774396",
+        "38163998",
+        "30880505"
+      ]
+    },
+    {
+      "id": "F13",
+      "severity": "medium",
+      "where": "Myth 'The PCOS research is rock solid' and the IVF pregnancy line",
+      "problem": "More trials have been pulled than the page says. Retracted: Papaleo 2009, Pacchiarotti 2016 (both in Fitz's pregnancy pool), Pkhaladze 2021, Jamilian 2018 and Mishra 2022. 'We didn't use either one' is true of our counts, but Greff 2023, which we cite, pools Gerli 2007 for BMI and pregnancy. I found no retracted trial behind our insulin, testosterone, glucose, blood pressure or triglyceride numbers, though I couldn't see every trial list. No letter changes.",
+      "fix": "Say 'several trials have been retracted since 2023' and 'we left them out of our counts, though some older reviews still include them'. Before keeping the IVF odds ratio, check which 3 trials Cochrane 2026 pooled.",
+      "evidence_pmids": [
+        "39971415",
+        "41626704",
+        "41773614",
+        "38758364",
+        "37782148",
+        "36703143"
+      ]
+    },
+    {
+      "id": "F14",
+      "severity": "medium",
+      "where": "Insulin Sensitivity: size and sources",
+      "problem": "RUBRIC has no HOMA-IR line and says to add one before grading a shared outcome. Next to other pages, 'moderate' at 0.97 is not out of step (vitamin D: small at 0.32; berberine 0.85 and magnesium 0.48 are both mixed), but nothing written backs it. Separately, the abstracts of Artini 2013 and Genazzani 2008 are nearly word for word the same, including 10 women per group, though Artini says it enrolled 50. Both are in our 4-trial pool. We can't say why.",
+      "fix": "The lead should add a HOMA-IR line (my suggestion: 1 point clearly noticeable, 0.3 trivial) and rerun compare.py. Add the Artini and Genazzani overlap to `unsure`, worded neutrally.",
+      "evidence_pmids": [
+        "43091731",
+        "23336594",
+        "18335328"
+      ]
+    },
+    {
+      "id": "F15",
+      "severity": "medium",
+      "where": "Missing Fertility row",
+      "problem": "Many people buy inositol to get pregnant, but the answer is buried in the PCOS row and a myth. A row would help. The evidence supports 'Mixed', C at best: IVF pregnancy odds ratio 2.34 (1.07 to 5.11, 3 trials, 164 women, low certainty); live birth 2.42 (0.75 to 7.83, 2 trials, 84 women, very low certainty). The guideline's review found no clear gain in pregnancy, and the guideline calls it experimental.",
+      "fix": "Approve 'Fertility' in claims.json, limit it to women with PCOS, and never suggest it leads to a baby. Move the pregnancy lines there.",
+      "evidence_pmids": [
+        "43049177",
+        "38163998",
+        "37580037"
+      ]
+    },
+    {
+      "id": "F16",
+      "severity": "low",
+      "where": "Safety: medicines for mood",
+      "problem": "Lithium, valproate and bipolar disorder are handled well. Nothing is said to people on antidepressants, who are the likeliest to try 12 to 18 g a day after reading the depression, panic and OCD rows. Trials that added it to antidepressants were small, short and found no extra benefit.",
+      "fix": "Add one line: 'Antidepressants: ask your doctor first. Trials adding inositol were tiny, lasted weeks and found no extra help.'",
+      "evidence_pmids": [
+        "10023500",
+        "10907738",
+        "11281989"
+      ]
+    },
+    {
+      "id": "F17",
+      "severity": "low",
+      "where": "Small gaps",
+      "problem": "Le Donne 2019 has a PubMed ID (30915778) but is listed as null. The Sperm Quality dose says '2 g packets' without how many a day. Fitz 2024 has a published correction (39208274) that isn't noted. The one trial against the birth control pill (Kachhawa 2022, 70 women, a 3.7:1 blend; no clear difference in testosterone or insulin resistance at 6 months) isn't mentioned.",
+      "fix": "Fill these in.",
+      "evidence_pmids": [
+        "30915778",
+        "39208274",
+        "38163998"
+      ]
+    }
+  ],
+  "examine": [
+    {
+      "claim": "PCOS Symptoms",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "Better cycle regularity and ovulation in meta-analyses, but small, low-quality studies.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Fertility",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "Nothing visible.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Insulin Sensitivity",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "Used in PCOS because it may improve insulin resistance; evidence limited.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Testosterone",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "Lower testosterone in PCOS, low-quality evidence.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Gestational Diabetes",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "Might reduce risk, evidence limited. A newer study summary appears less positive, but only part of it was visible.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Blood Glucose",
+      "our_grade": "D",
+      "their_grade": "B",
+      "their_view": "Small improvement, listed under gestational diabetes, not for people in general. Read from a broken-up table in search results.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Blood Pressure",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "May lower blood pressure; diet and activity often weren't controlled.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Triglycerides",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "May lower triglycerides; same caution.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Body Weight",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Nothing visible.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Anxiety",
+      "our_grade": "D",
+      "their_grade": "B",
+      "their_view": "Small improvement, listed under panic disorder; another piece of the table showed a C. Broken-up snippet, so not certain.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Depression Symptoms",
+      "our_grade": "D",
+      "their_grade": "D",
+      "their_view": "No effect, listed under panic disorder.",
+      "agree": "yes"
+    },
+    {
+      "claim": "OCD Symptoms",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Listed in their table, no grade visible.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Sleep Quality",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Nothing visible.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Sperm Quality",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Nothing visible.",
+      "agree": "cannot tell"
+    }
+  ],
+  "overall": {
+    "accuracy": 7,
+    "clarity": 8,
+    "organization": 8,
+    "ready": "after fixes"
   },
-  {
-   "claim": "Insulin Sensitivity",
-   "ours": "C",
-   "mine": "B",
-   "my_effect": "moderate, moderate consistency, some concerns",
-   "my_studies": "4 (Garzon 2026, HOMA-IR, inactive control only)",
-   "why_if_different": "I gave B: the pooled range is clear of zero, all 4 trials point the same way and the reviewers rated it moderate certainty, so I read consistency as moderate. Ours says low, which makes a C. After comparing I think C is the better answer: an earlier review found no clear change, the result loses significance when the trial using a blend with D-chiro-inositol is left out, a second review rates all 4 trials high risk of bias, and two of the 4 have almost word-for-word abstracts."
-  },
-  {
-   "claim": "Testosterone",
-   "ours": "C",
-   "mine": "C",
-   "my_effect": "mixed, low consistency, serious concerns",
-   "my_studies": "6 (total testosterone vs placebo or folic acid)",
-   "why_if_different": "Same letter, same reasons."
-  },
-  {
-   "claim": "Gestational Diabetes",
-   "ours": "C",
-   "mine": "C",
-   "my_effect": "mixed: pooled drop, but larger blinded independent trials show none; low consistency",
-   "my_studies": "12",
-   "why_if_different": "Same letter. I counted 12 from the newest review; ours counts 13 by hand, one of which reports a combined result only (see F5)."
-  },
-  {
-   "claim": "Blood Glucose",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "trivial (about 2 to 3 mg/dL, under the 5 mg/dL line)",
-   "my_studies": "5",
-   "why_if_different": "Same letter."
-  },
-  {
-   "claim": "Blood Pressure",
-   "ours": "C",
-   "mine": "C",
-   "my_effect": "small (about 5 mmHg), moderate consistency, serious concerns",
-   "my_studies": "7",
-   "why_if_different": "Same letter, but I'd call the effect small, not moderate (see F7)."
-  },
-  {
-   "claim": "Triglycerides",
-   "ours": "C",
-   "mine": "C",
-   "my_effect": "small, low consistency, some concerns",
-   "my_studies": "12",
-   "why_if_different": "Same letter. I took 12 from the review; ours leaves out pinitol trials by hand, which is the better method."
-  },
-  {
-   "claim": "Body Weight",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "trivial (BMI 0.35 to 0.45 lower)",
-   "my_studies": "6",
-   "why_if_different": "Same letter. I called it trivial, ours says none (see F11)."
-  },
-  {
-   "claim": "Anxiety",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "too little research",
-   "my_studies": "1 or 2 placebo trials, both panic disorder",
-   "why_if_different": "Same letter."
-  },
-  {
-   "claim": "Depression Symptoms",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "none",
-   "my_studies": "7",
-   "why_if_different": "Same letter."
-  },
-  {
-   "claim": "OCD Symptoms",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "too little research",
-   "my_studies": "2",
-   "why_if_different": "Same letter."
-  },
-  {
-   "claim": "Sleep Quality",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "too little research",
-   "my_studies": "1",
-   "why_if_different": "Same letter."
-  },
-  {
-   "claim": "Sperm Quality",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "too little research",
-   "my_studies": "1",
-   "why_if_different": "Same letter."
-  }
- ],
- "findings": [
-  {
-   "id": "F1",
-   "severity": "high",
-   "where": "PCOS Symptoms: the 24 in 100 against 50 in 100 figure",
-   "problem": "The page's headline number mostly comes from the 40:1 blend, not plain myo-inositol, and the visitor isn't told. It pools two studies, 149 people. Khan 2022 gives 106 of them and tested only the blend (1.1 g myo-inositol plus 27.6 mg D-chiro-inositol). In Le Donne 2019 (43 people) every patient got regular periods only in the blend group. The guideline's own evidence review also lists Khan as a prospective cohort study, while Garzon calls it a randomized trial. That doubt sits only in our `unsure` list. Meanwhile Forms calls plain myo-inositol at 4 g the default pick.",
-   "fix": "Say in real_life or the Periods group that 65 of the 75 people given inositol took the 40:1 blend, and that reviewers disagree on whether the larger study was randomized. Open Khan 2022 itself before publishing. Don't let the number read as proof for plain myo-inositol at 4 g.",
-   "evidence_pmids": [
-    "43091731",
-    "38163998",
-    "30915778"
-   ]
-  },
-  {
-   "id": "F2",
-   "severity": "high",
-   "where": "Testosterone: 'Women with PCOS at a normal weight: the clearest drop'",
-   "problem": "This result rests on only two trials with 62 women, Costantino 2009 and Iuorno 2002. They are the same two trials whose figures nearly match (F8 lists them). The review's authors call the subgroup exploratory. Our `unsure` note doesn't mention testosterone at all. As written, a lean woman with PCOS would think this is the firmest result in the row.",
-   "fix": "Drop the group, or say: 'One review saw the biggest drop here, but it comes from two small trials with 62 women, and the authors call it exploratory.' Add testosterone to the `unsure` note. Tienforti is free in full on PMC, so read it in full and change `read`.",
-   "evidence_pmids": [
-    "41947399",
-    "15251831",
-    "19499845"
-   ]
-  },
-  {
-   "id": "F3",
-   "severity": "high",
-   "where": "Insulin Sensitivity: 'only a few small, careful trials back it up'",
-   "problem": "The review was careful; the trials weren't. By patient numbers the four in the pool are Artini 2013, Genazzani 2008, Benelli 2016 and Donà 2012 (50+20+46+26 = 142). Delavar 2025, which we cite, rates all four high risk of bias. Fitz 2024 says Benelli made no comparison between its groups. This overstates the claim we call the most believable.",
-   "fix": "Change to something like: 'but only four small trials back it up, and another review rated them as poorly run or poorly reported.' Also say the result was no longer clear when the trial using a D-chiro-inositol blend was left out (-1.00, range -2.00 to 0.01).",
-   "evidence_pmids": [
-    "43091731",
-    "41163174",
-    "38163998"
-   ]
-  },
-  {
-   "id": "F4",
-   "severity": "medium",
-   "where": "Gestational Diabetes: real_life, groups and grade_reason",
-   "problem": "The first number shown is the most flattering kind: 140 against 336 per 1,000, from an open-label trial in women with obesity. Six of the ten positive trials come from two linked Italian teams (Messina: D'Anna 2013, D'Anna 2015, Santamaria 2016, Vitale 2021; Chieti: Matarrelli 2013, Celentano 2020). The page only says 'many come from Italy'. NiPPeR (UK, Singapore, New Zealand, double-blind, 585 pregnancies; 24.8% against 22.6%) is the largest trial containing myo-inositol and found no benefit, but it appears only in studies_basis, which visitors may not see.",
-   "fix": "Lead with the pooled result or put a small positive trial and a null one side by side with the same outcome (Farren: 233 against 183 per 1,000). Say that six of the ten positive trials come from two Italian research teams. Add a group: 'A drink mixing inositol with probiotics and vitamins: no benefit in a large three-country trial.'",
-   "evidence_pmids": [
-    "26241420",
-    "23340885",
-    "26698911",
-    "33238798",
-    "23327487",
-    "30558466",
-    "33782086",
-    "28325784"
-   ]
-  },
-  {
-   "id": "F5",
-   "severity": "medium",
-   "where": "Gestational Diabetes: counting the Dutch trial",
-   "problem": "RUBRIC counts trials that tested this exact claim. Van der Wel 2025 is counted as a 'none' for gestational diabetes on a combined result (gestational diabetes, preeclampsia or early birth). We never saw its gestational diabetes figure. I couldn't open the full paper either. 'It did nothing useful' is fair for the combined result only.",
-   "fix": "Get the gestational diabetes line from the JAMA paper before publishing. Until then count 12 and describe the Dutch trial in the row, or keep 13 and say plainly that its result is combined. The letter stays C either way.",
-   "evidence_pmids": [
-    "40920401"
-   ]
-  },
-  {
-   "id": "F6",
-   "severity": "medium",
-   "where": "PCOS Symptoms: Pourghasem 2019 counted as 'none'",
-   "problem": "The abstract says ovarian function wasn't significantly different. But Greff 2023, which we read in full and cite, reports a clear gain in regular cycles for the only plain myo-inositol trial in its cycle pool (85 people, risk ratio 1.76, 1.06 to 2.92). Its study table lists cycle normalization for Pourghasem, a plain myo-inositol trial, so it looks like the same trial (I couldn't see the plot's labels). If so, our sources disagree about it.",
-   "fix": "Check the paper, then mark the trial 'split' or explain why the abstract wins. Update 'four of six' and the Ovulation group to match.",
-   "evidence_pmids": [
-    "30847561",
-    "36703143"
-   ]
-  },
-  {
-   "id": "F7",
-   "severity": "medium",
-   "where": "Blood Pressure: effect 'Moderate'",
-   "problem": "RUBRIC says moderate only once an average clearly passes 5 mmHg. Ours is 5.7 (4.0 to 7.4) and 5.3 (3.8 to 6.9), so both ranges run below 5. Citrulline at 4.5 is 'small'. The text itself says 'about 5 points'. 'All five trials point the same way' also leans on the two look-alike trials (F8).",
-   "fix": "Set the effect to small. The letter stays C.",
-   "evidence_pmids": [
-    "34330516",
-    "41163174"
-   ]
-  },
-  {
-   "id": "F8",
-   "severity": "medium",
-   "where": "Blood Pressure, Triglycerides, PCOS Symptoms: two trials with near-matching figures",
-   "problem": "Iuorno 2002 (D-chiro-inositol 600 mg, 20 women) and Costantino 2009 (myo-inositol 4 g, 42 women) report: insulin area 8,343±1,149 to 5,335±1,792 against 8.54±1.149 to 5.535±1.792 (different units as printed, same spreads); free testosterone 0.83 to 0.22 against 0.85 to 0.24. Baseline insulin, glucose and BMI in Tienforti's table also differ by a fixed amount with the same spreads. We found no journal notice, and we can't say why. They make up 2 of 5 trials in Blood Pressure, 2 of 4 in Triglycerides, 2 of 6 in PCOS Symptoms, and feed the review figures for testosterone, triglycerides and blood pressure. No letter changes without them, but counts, sizes and 'all four' or 'all five' wording do.",
-   "fix": "Keep it neutral. In `unsure`, list every row affected, not just three. Don't lean on 'all agree' wording in these rows. Consider counting them but saying the result is thinner without them. Someone should ask the journals before the page goes public.",
-   "evidence_pmids": [
-    "15251831",
-    "19499845",
-    "41947399"
-   ]
-  },
-  {
-   "id": "F9",
-   "severity": "medium",
-   "where": "Triglycerides against Blood Pressure: who counts",
-   "problem": "Both rows say 'People with PCOS or metabolic syndrome'. Blood Pressure counts the fatty liver trial (Arefhosseini 2023); Triglycerides leaves the same trial out. Its triglycerides fell 12 mg/dL on inositol and 17 on placebo (the adjusted test still favored inositol, p = 0.002), so leaving it out helps the 'all four' line. The trial also excluded people with PCOS and other metabolic disorders. 'Fatty liver: no drop' is 3 comparisons, 2 of them pinitol.",
-   "fix": "Use one rule for both rows. Either count it in both (Triglycerides becomes 5, with this one 'split') or in neither. Say the fatty liver figure is mostly pinitol.",
-   "evidence_pmids": [
-    "36824177",
-    "41163174"
-   ]
-  },
-  {
-   "id": "F10",
-   "severity": "medium",
-   "where": "Blood Glucose: which people",
-   "problem": "All 5 counted trials are in women with PCOS, but the visible text never says so. The 'Healthy people' group rests on two small trials, one of them pinitol. The Insulin row says that; this row doesn't. The '2 to 4 mg/dL' line is also a bit high: our sources give 2.0, 3.1 and 3.2. The high-blood-sugar rule is handled correctly: the type 2 diabetes trials used pinitol, so there's no pool of 4+ inositol trials in that group.",
-   "fix": "Add 'These trials were in women with PCOS' to plain_english or grade_reason. Add the pinitol note to the healthy group.",
-   "evidence_pmids": [
-    "43091731",
-    "41163174"
-   ]
-  },
-  {
-   "id": "F11",
-   "severity": "medium",
-   "where": "Body Weight: 'No effect'",
-   "problem": "RUBRIC allows 'none' when there is no clear pooled benefit, but we quote two pools that are clear (BMI -0.41 and -0.57, about 1.1 to 1.6 kg), over the 1 kg trivial line. Apple cider vinegar and L-carnitine got 'small' and a C at about 1.1 kg. D can be defended, but the reason isn't written down.",
-   "fix": "Add the reason to studies_basis: the pool with integrity checks isn't clear, the better trials in Delavar lean the other way (+0.33), and an earlier pool contains a retracted trial (Gerli 2007). The lead should confirm it against the other pages.",
-   "evidence_pmids": [
-    "43091731",
-    "41163174",
-    "35664247",
-    "36703143"
-   ]
-  },
-  {
-   "id": "F12",
-   "severity": "medium",
-   "where": "Forms: 'the blend and plain myo-inositol ended up the same after 6 months'",
-   "problem": "That's what the Nordio 2012 abstract says. Fitz 2024, cited in the same entry and read in full, reports better testosterone, fasting glucose and glucose response with the blend in that same 50-woman trial, at very low certainty. We give only one side. A 2019 trial (Mendoza) where a blend richer in D-chiro-inositol did better than 40:1 for pregnancy is also missing.",
-   "fix": "Say the reports conflict: 'The paper's summary says they ended up the same, but a later review found some lab results better with the blend.' Mention Mendoza 2019 in the 40:1 myth as another reason the ratio isn't settled.",
-   "evidence_pmids": [
-    "22774396",
-    "38163998",
-    "30880505"
-   ]
-  },
-  {
-   "id": "F13",
-   "severity": "medium",
-   "where": "Myth 'The PCOS research is rock solid' and the IVF pregnancy line",
-   "problem": "More trials have been pulled than the page says. Retracted: Papaleo 2009, Pacchiarotti 2016 (both in Fitz's pregnancy pool), Pkhaladze 2021, Jamilian 2018 and Mishra 2022. 'We didn't use either one' is true of our counts, but Greff 2023, which we cite, pools Gerli 2007 for BMI and pregnancy. I found no retracted trial behind our insulin, testosterone, glucose, blood pressure or triglyceride numbers, though I couldn't see every trial list. No letter changes.",
-   "fix": "Say 'several trials have been retracted since 2023' and 'we left them out of our counts, though some older reviews still include them'. Before keeping the IVF odds ratio, check which 3 trials Cochrane 2026 pooled.",
-   "evidence_pmids": [
-    "39971415",
-    "41626704",
-    "41773614",
-    "38758364",
-    "37782148",
-    "36703143"
-   ]
-  },
-  {
-   "id": "F14",
-   "severity": "medium",
-   "where": "Insulin Sensitivity: size and sources",
-   "problem": "RUBRIC has no HOMA-IR line and says to add one before grading a shared outcome. Next to other pages, 'moderate' at 0.97 is not out of step (vitamin D: small at 0.32; berberine 0.85 and magnesium 0.48 are both mixed), but nothing written backs it. Separately, the abstracts of Artini 2013 and Genazzani 2008 are nearly word for word the same, including 10 women per group, though Artini says it enrolled 50. Both are in our 4-trial pool. We can't say why.",
-   "fix": "The lead should add a HOMA-IR line (my suggestion: 1 point clearly noticeable, 0.3 trivial) and rerun compare.py. Add the Artini and Genazzani overlap to `unsure`, worded neutrally.",
-   "evidence_pmids": [
-    "43091731",
-    "23336594",
-    "18335328"
-   ]
-  },
-  {
-   "id": "F15",
-   "severity": "medium",
-   "where": "Missing Fertility row",
-   "problem": "Many people buy inositol to get pregnant, but the answer is buried in the PCOS row and a myth. A row would help. The evidence supports 'Mixed', C at best: IVF pregnancy odds ratio 2.34 (1.07 to 5.11, 3 trials, 164 women, low certainty); live birth 2.42 (0.75 to 7.83, 2 trials, 84 women, very low certainty). The guideline's review found no clear gain in pregnancy, and the guideline calls it experimental.",
-   "fix": "Approve 'Fertility' in claims.json, limit it to women with PCOS, and never suggest it leads to a baby. Move the pregnancy lines there.",
-   "evidence_pmids": [
-    "43049177",
-    "38163998",
-    "37580037"
-   ]
-  },
-  {
-   "id": "F16",
-   "severity": "low",
-   "where": "Safety: medicines for mood",
-   "problem": "Lithium, valproate and bipolar disorder are handled well. Nothing is said to people on antidepressants, who are the likeliest to try 12 to 18 g a day after reading the depression, panic and OCD rows. Trials that added it to antidepressants were small, short and found no extra benefit.",
-   "fix": "Add one line: 'Antidepressants: ask your doctor first. Trials adding inositol were tiny, lasted weeks and found no extra help.'",
-   "evidence_pmids": [
-    "10023500",
-    "10907738",
-    "11281989"
-   ]
-  },
-  {
-   "id": "F17",
-   "severity": "low",
-   "where": "Small gaps",
-   "problem": "Le Donne 2019 has a PubMed ID (30915778) but is listed as null. The Sperm Quality dose says '2 g packets' without how many a day. Fitz 2024 has a published correction (39208274) that isn't noted. The one trial against the birth control pill (Kachhawa 2022, 70 women, a 3.7:1 blend; no clear difference in testosterone or insulin resistance at 6 months) isn't mentioned.",
-   "fix": "Fill these in.",
-   "evidence_pmids": [
-    "30915778",
-    "39208274",
-    "38163998"
-   ]
-  }
- ],
- "examine": [
-  {
-   "claim": "PCOS Symptoms",
-   "our_grade": "C",
-   "their_grade": "not visible",
-   "their_view": "Better cycle regularity and ovulation in meta-analyses, but small, low-quality studies.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Insulin Sensitivity",
-   "our_grade": "C",
-   "their_grade": "not visible",
-   "their_view": "Used in PCOS because it may improve insulin resistance; evidence limited.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Testosterone",
-   "our_grade": "C",
-   "their_grade": "not visible",
-   "their_view": "Lower testosterone in PCOS, low-quality evidence.",
-   "agree": "partly"
-  },
-  {
-   "claim": "Gestational Diabetes",
-   "our_grade": "C",
-   "their_grade": "not visible",
-   "their_view": "Might reduce risk, evidence limited. A newer study summary appears less positive, but only part of it was visible.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Blood Glucose",
-   "our_grade": "D",
-   "their_grade": "B",
-   "their_view": "Small improvement, listed under gestational diabetes, not for people in general. Read from a broken-up table in search results.",
-   "agree": "partly"
-  },
-  {
-   "claim": "Blood Pressure",
-   "our_grade": "C",
-   "their_grade": "not visible",
-   "their_view": "May lower blood pressure; diet and activity often weren't controlled.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Triglycerides",
-   "our_grade": "C",
-   "their_grade": "not visible",
-   "their_view": "May lower triglycerides; same caution.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Body Weight",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Nothing visible.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Anxiety",
-   "our_grade": "D",
-   "their_grade": "B",
-   "their_view": "Small improvement, listed under panic disorder; another piece of the table showed a C. Broken-up snippet, so not certain.",
-   "agree": "partly"
-  },
-  {
-   "claim": "Depression Symptoms",
-   "our_grade": "D",
-   "their_grade": "D",
-   "their_view": "No effect, listed under panic disorder.",
-   "agree": "yes"
-  },
-  {
-   "claim": "OCD Symptoms",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Listed in their table, no grade visible.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Sleep Quality",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Nothing visible.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Sperm Quality",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Nothing visible.",
-   "agree": "cannot tell"
-  }
- ],
- "overall": {
-  "accuracy": 7,
-  "clarity": 8,
-  "organization": 8,
-  "ready": "after fixes"
- }
+  "resolutions": [
+    {
+      "id": "F1",
+      "action": "fixed",
+      "what": "The page now says 65 of the 75 people on inositol took the 40:1 blend and that reviewers disagree on whether the larger study was randomized. The figure for plain myo-inositol (1.76 times as likely, 85 people) now leads. Khan 2022 could only be opened as a summary (doi 10.53350/pjmhs2216121).",
+      "evidence_pmids": [
+        "36703143",
+        "43091731",
+        "38163998",
+        "30915778"
+      ]
+    },
+    {
+      "id": "F2",
+      "action": "fixed",
+      "what": "Dropped the normal-weight group. Tienforti 2026 is now read in full, and Testosterone is in the unsure note.",
+      "evidence_pmids": [
+        "41947399"
+      ]
+    },
+    {
+      "id": "F3",
+      "action": "fixed",
+      "what": "Rewritten: only four small trials (142 people), rated as poorly run or reported by another review. The result without the D-chiro-inositol blend is shown. Effect is now small, letter stays C.",
+      "evidence_pmids": [
+        "43091731",
+        "41163174"
+      ]
+    },
+    {
+      "id": "F4",
+      "action": "fixed",
+      "what": "Leads with a positive Italian trial next to the null Irish one, says six of the ten positive trials come from two research teams, and adds the three-country drink trial.",
+      "evidence_pmids": [
+        "26241420",
+        "28325784",
+        "33782086"
+      ]
+    },
+    {
+      "id": "F5",
+      "action": "fixed",
+      "what": "Kept 13. The page says the Dutch result combines gestational diabetes, preeclampsia and early birth, and that its summary gives no separate figure. The full paper couldn't be opened.",
+      "evidence_pmids": [
+        "40920401"
+      ]
+    },
+    {
+      "id": "F6",
+      "action": "fixed",
+      "what": "Pourghasem is now split: no clear difference in its summary, more regular cycles in Greff 2023 (matched through its study table). The full paper couldn't be opened.",
+      "evidence_pmids": [
+        "30847561",
+        "36703143"
+      ]
+    },
+    {
+      "id": "F7",
+      "action": "fixed",
+      "what": "Effect changed from moderate to small. Letter stays C.",
+      "evidence_pmids": [
+        "34330516",
+        "41163174"
+      ]
+    },
+    {
+      "id": "F8",
+      "action": "fixed",
+      "what": "Neutral note in unsure listing every row affected, and the 'all agree' wording is gone. Leaving one of each pair out changes no letter.",
+      "evidence_pmids": [
+        "15251831",
+        "19499845"
+      ]
+    },
+    {
+      "id": "F9",
+      "action": "fixed",
+      "what": "The fatty liver trial now counts in both rows (split in Triglycerides, 4 to 5 trials, 234 people). The page says the fatty liver figure is mostly pinitol.",
+      "evidence_pmids": [
+        "36824177",
+        "41163174"
+      ]
+    },
+    {
+      "id": "F10",
+      "action": "fixed",
+      "what": "Says the counted trials are in women with PCOS and adds the pinitol note. The range is now 2 to 5 mg/dL, not 2 to 3, because the review's own figure without D-chiro-inositol blends is 4.5. Still under the 5 mg/dL cut-off.",
+      "evidence_pmids": [
+        "43091731",
+        "36703143"
+      ]
+    },
+    {
+      "id": "F11",
+      "action": "fixed",
+      "what": "Stays no effect and D. The three reasons are written into studies_basis.",
+      "evidence_pmids": [
+        "43091731",
+        "41163174",
+        "36703143"
+      ]
+    },
+    {
+      "id": "F12",
+      "action": "fixed",
+      "what": "Forms gives both sides of the 50-woman trial, and the 2019 trial is in the 40:1 myth.",
+      "evidence_pmids": [
+        "22774396",
+        "38163998",
+        "30880505"
+      ]
+    },
+    {
+      "id": "F13",
+      "action": "fixed",
+      "what": "The myth now says several trials have been retracted since 2023 and that we left them out. The IVF odds ratio from Cochrane is off the page because its trial list couldn't be opened.",
+      "evidence_pmids": [
+        "39971415",
+        "41626704",
+        "37782148"
+      ]
+    },
+    {
+      "id": "F14",
+      "action": "fixed",
+      "what": "RUBRIC.md now has a HOMA-IR line, so the effect is small. The Artini and Genazzani overlap is in unsure, worded neutrally.",
+      "evidence_pmids": [
+        "23336594",
+        "18335328"
+      ]
+    },
+    {
+      "id": "F15",
+      "action": "fixed",
+      "what": "Fertility row added for women with PCOS: mixed, C, 11 or more trials counted by hand, none retracted. The pregnancy lines and myth were removed elsewhere.",
+      "evidence_pmids": [
+        "43091731",
+        "41618368",
+        "30614289",
+        "37580037",
+        "43049177"
+      ]
+    },
+    {
+      "id": "F16",
+      "action": "fixed",
+      "what": "Antidepressant line added with its sources.",
+      "evidence_pmids": [
+        "10023500",
+        "10907738",
+        "11281989"
+      ]
+    },
+    {
+      "id": "F17",
+      "action": "partly",
+      "what": "Le Donne's PubMed ID, the Fitz correction and the birth control pill trial are in. The sperm trial's summary doesn't give a dose, so the page now says that instead of '2 g packets'.",
+      "evidence_pmids": [
+        "30915778",
+        "39208274",
+        "38163998",
+        "25854593"
+      ]
+    },
+    {
+      "id": "Insulin Sensitivity",
+      "action": "fixed",
+      "what": "C stands. Consistency is low and the effect is now small, so the rubric gives C.",
+      "evidence_pmids": [
+        "43091731",
+        "38163998"
+      ]
+    }
+  ],
+  "lead_decisions": [
+    "Fertility stays mixed (C), not none: 8 of 11 trials weren't clear, but the pooled IVF pregnancy result is clear of no effect (2 trials, 110 women), so the two-thirds rule doesn't apply. Live birth is still unsettled, and the page says so."
+  ]
 }

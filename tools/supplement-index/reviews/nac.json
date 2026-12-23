@@ -287,14 +287,14 @@
    "claim": "PCOS Symptoms",
    "our_grade": "C",
    "their_grade": "not visible",
-   "their_view": "Results mention one Examine-summarised meta-analysis reporting that NAC improved testosterone, FSH and estradiol in women with PCOS, which is the opposite of what Vina 2025 found against placebo. No grade is visible and the snippet does not say which comparison the meta-analysis used, so this cannot be reconciled from search; our row stays on Vina 2025 and Thakker 2015.",
+   "their_view": "Results mention one Examine-summarised meta-analysis reporting that NAC improved testosterone, FSH and estradiol in women with PCOS, which is the opposite of what Vina 2025 found against placebo. No grade is visible and the snippet does not say which comparison the meta-analysis used, so this cannot be reconciled from search; our row stays on Viña 2025 and the placebo-controlled trials.",
    "agree": "cannot tell"
   },
   {
    "claim": "Bleeding",
    "our_grade": "Caution",
    "their_grade": "not visible",
-   "their_view": "Results quote Examine saying NAC may impair clotting and that stopping it before surgery should be considered, plus nitroglycerin hypotension and headache, and allergic-type reactions mainly with IV use and in asthma. That matches our row, our interactions text and our clinician line.",
+   "their_view": "Results quote Examine saying NAC may impair clotting and that stopping it before surgery should be considered, plus nitroglycerin hypotension and headache, and allergic-type reactions mainly with IV use and in asthma. That fits our row, our interactions text and our clinician line.",
    "agree": "yes"
   },
   {
@@ -308,8 +308,8 @@
    "claim": "Safety, cancer",
    "our_grade": "n/a (clinician line)",
    "their_grade": "not visible",
-   "their_view": "Results quote Examine saying there is no evidence from human clinical trials that NAC causes cancer or increases cancer progression, while mouse studies raise concerns about pre-existing cancers. This supports finding F2.",
-   "agree": "partly"
+   "their_view": "Results quote Examine saying there is no evidence from human clinical trials that NAC causes cancer or increases cancer progression, while mouse studies raise concerns about pre-existing cancers. Our page now gives both sides: the mouse studies, and a 2,592-person trial in people with cancer that found no difference in survival. It still says to ask your cancer doctor first.",
+   "agree": "yes"
   }
  ],
  "overall": {
@@ -317,5 +317,153 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The myth no longer gives the 2022 date or the November 2026 proposed rule. It now rests on Winterlind 2024 (light enforcement) and Steen 2026 (approved-drug status and the safety conclusion), and the rest is a pre-launch check in unsure.",
+   "evidence_pmids": [
+    "39556483",
+    "43037423"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added EUROSCAN after opening its record: 2,592 people, 600 mg a day for two years, survival about the same. The line still says to ask your cancer doctor first and does not call NAC safe for people with cancer.",
+   "evidence_pmids": [
+    "10861309",
+    "24477002",
+    "26446958"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Leelarungrayub 2011 and Lai 2012 are now \"none\". Endurance says eight of 12 found no gain, and the Fatigue text says the lupus change was only from their own start. Both stay D.",
+   "evidence_pmids": [
+    "21904641",
+    "22549432"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Changed to \"one person with severe asthma\". The abstract does not give the sex.",
+   "evidence_pmids": [
+    "12421803"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Dropped the group line and the Thakker 2015 source, because its acne and hair results mix placebo and metformin trials. The real-life example now uses Rizk 2005, a placebo comparison (49% against 1% ovulated), with the weaker later result beside it.",
+   "evidence_pmids": [
+    "25653680",
+    "15705376",
+    "20939675"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "studies_basis now says why Khoshbaten 2010 is left out: its comparison was vitamin C and its ALT result is a change from baseline.",
+   "evidence_pmids": [
+    "22308119"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Now \"almost always been tested as an extra\", and the matching myth says \"Most OCD trials\".",
+   "evidence_pmids": [
+    "26374743"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Rechecked all eight sizes: 48, 44, 44, 40, 34, 11, 98 and 35 make 354. The extra 2 came from Kishi 2022, whose table lists Paydary 2016 as 46 people; the trial itself reports 44.",
+   "evidence_pmids": [
+    "23131885",
+    "26931055",
+    "35764619"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The review's table lists all six creatine kinase trials as oral, so studies_basis now says so and names them. The mismatch between its text and table is noted in unsure.",
+   "evidence_pmids": [
+    "39632267"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Added Prisciandaro 2026 to the counter-evidence. It is placebo controlled but measured drinking and not craving, so it is not counted. The recheck also found Green 2024, a small craving trial, now named beside the floor. The count stays 11+, because it is the pooled set in Cuocina 2024.",
+   "evidence_pmids": [
+    "42236678",
+    "38960894",
+    "39309000"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The row now says we found no trial of the capsules that measured bleeding or clotting time, and describes Treweeke 2012 in plain words. The 2009 surgery meta-analysis is in the counter-evidence. The grade and count do not change.",
+   "evidence_pmids": [
+    "22935960",
+    "18649982"
+   ]
+  },
+  {
+   "id": "PCOS Symptoms",
+   "action": "disputed",
+   "what": "Same letter, C. We keep 5+ and not 8: the count holds only trials we opened that had a placebo or no-NAC group, a usable result between groups and no editor's note. It is marked as a floor.",
+   "evidence_pmids": [
+    "15705376",
+    "22540635",
+    "30050888",
+    "25482371",
+    "39415242"
+   ]
+  },
+  {
+   "id": "Sperm Quality",
+   "action": "disputed",
+   "what": "Stays D, and the reviewer now agrees: two split trials are too little research. The page adds that counting the left-out trial would still leave only three.",
+   "evidence_pmids": [
+    "19428083",
+    "27123209",
+    "36626340"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "disputed",
+   "what": "Same letter, D. We keep 12 trials and not 8, and the reviewer calls that the better count. Eight of the 12 are now null.",
+   "evidence_pmids": [
+    "21904641",
+    "24195622"
+   ]
+  },
+  {
+   "id": "Muscle Soreness",
+   "action": "disputed",
+   "what": "Stays D, and the reviewer now agrees: 0.43 points on a 10-point scale is under the 0.7 cut-off, so it is trivial.",
+   "evidence_pmids": [
+    "39632267"
+   ]
+  },
+  {
+   "id": "Respiratory Infections",
+   "action": "disputed",
+   "what": "Stays D, and the reviewer now agrees: one trial of 262 people is too little research under the rubric.",
+   "evidence_pmids": [
+    "9230243"
+   ]
+  }
+ ]
 }
