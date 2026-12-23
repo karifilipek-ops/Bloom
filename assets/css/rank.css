@@ -5,7 +5,7 @@
 
 /* hidden means hidden, even on elements the site gives a display value */
 body.rank main [hidden], body.rank .site-header [hidden] { display: none !important; }
-html body.clean.rank main { --rk-cyan: #83e5f6; --rk-you: #ff9385; --rk-what: #ccc1ff; }   /* the dark card's own colours */
+html body.clean.rank main { --rk-cyan: #83e5f6; --rk-you: #ff9385; --rk-what: #fff; --rk-ring: #ccc1ff; }   /* the dark card's own colours */
 
 html body.clean.rank main .lede.rk-sub { border: 0; padding: 0; }      /* it carries .results so analytics.js masks its words; it isn't a results panel */
 html body.clean.rank .hero.sm .px { height: 36px; margin: 1px auto 6px; }
@@ -45,10 +45,23 @@ html body.clean.rank main :is(#rk-picker, #rk-entry) .actions .btn { min-height:
 body.rank .rk-switch { position: relative; display: block; width: min(100%, 340px); margin: 0 auto; }
 html body.clean.rank main #rk-pick {
   display: block; width: 100%; min-height: 54px; margin: 0; padding: 3px 44px 0; border: 1px solid #c1c5e3; border-radius: 13px; background: #fff; box-shadow: 0 4px 0 var(--tab-lip); color: var(--text); cursor: pointer;
-  font-family: var(--f-type); font-size: 31px; line-height: 1.1; letter-spacing: .02em; text-align: center; text-align-last: center; text-shadow: var(--px-drop); text-overflow: ellipsis;
+  font-family: var(--f-type); font-size: 31px; line-height: 1.1; letter-spacing: .02em; text-align: center; text-shadow: var(--px-drop); touch-action: manipulation;
 }
 html body.clean.rank main #rk-pick:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tab-lip); }
-body.rank #rk-pick option { font-size: 20px; text-shadow: none; }
+body.rank #rk-pick > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* its list: a white tile of 48px rows, in the site's own look on every phone */
+html body.clean.rank.rk-menu-open .hero.sm { position: relative; z-index: 20; }
+body.rank #rk-menu {
+  position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 20; box-sizing: border-box; margin: 0; padding: 6px; list-style: none; max-height: min(420px, 62vh); overflow-y: auto; overscroll-behavior: contain; outline: 0;
+  background: #fff; border: 1px solid #c1c5e3; border-radius: 13px; box-shadow: 0 4px 0 var(--tab-lip), 0 14px 34px rgba(48, 42, 92, .16); -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+body.rank #rk-menu li { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0; padding: 2px 34px 0; box-sizing: border-box; border-radius: 9px; color: var(--text); cursor: pointer; font-family: var(--f-type); font-size: 23px; line-height: 1; letter-spacing: .02em; }
+body.rank #rk-menu li.on { background: var(--tabs); }
+body.rank #rk-menu li[aria-selected="true"] { background: var(--lav-soft); }
+body.rank #rk-menu li[aria-selected="true"]::before { content: ""; position: absolute; left: 16px; top: 50%; width: 6px; height: 12px; margin-top: -9px; border: solid var(--accent-lip); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+body.rank #rk-menu li.on[aria-selected="true"] { box-shadow: inset 0 0 0 1px var(--accent-edge); }
+body.rank .rk-switch:has([aria-expanded="true"])::after { transform: translateY(5px) rotate(225deg); }
+@media (prefers-reduced-motion: no-preference) { body.rank .rk-switch::after { transition: transform .2s cubic-bezier(.22, 1, .36, 1); } }
 body.rank .rk-switch::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; margin-top: -8px; border: solid var(--ink-soft); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); pointer-events: none; }
 html body.clean.rank:not([data-view="picker"]) .hero.sm { padding-inline: 0; }
 html body.clean.rank:not([data-view="picker"]) main .lede.rk-sub { margin-top: 15px; }
@@ -121,7 +134,7 @@ html body.clean.rank main #rk-score {
 body.rank .rk-num { position: relative; display: inline-flex; align-items: baseline; border-radius: 6px; cursor: text; }
 body.rank .rk-num::before { content: ""; position: absolute; inset: -4px auto -4px -8px; width: max(100% + 16px, 60px); }      /* at least 52px to a finger */
 body.rank .rk-num::after { content: ""; position: absolute; left: 1px; right: 0; bottom: -3px; border-bottom: 2px dotted #8077c4; }
-body.rank .rk-num:hover::after { border-bottom-color: var(--rk-what); }
+body.rank .rk-num:hover::after { border-bottom-color: var(--rk-ring); }
 html body.clean.rank main #rk-score, body.rank .rk-su { position: relative; }
 body.rank .rk-su { color: #d9d5ee; font-family: var(--f-type); font-size: 25px; line-height: 1; }
 body.rank .rk-su:not(:empty) { margin-left: 6px; }
@@ -154,7 +167,7 @@ body.rank .rk-u:not(:empty) { margin-left: .42em; }
 /* where the browser can size a field to its text, let it: someone's own text spacing then never cuts a digit off */
 @supports (field-sizing: content) {
   html body.clean.rank main #rk-score { field-sizing: content; width: auto; min-width: calc(var(--len, 1) * 1ch + 2px); margin: 0; padding: 0; }      /* the 2px keeps the last digit's shadow whole */
-  html body.clean.rank main #rk-what { field-sizing: content; width: auto; min-width: 2ch; }
+  html body.clean.rank main #rk-what { field-sizing: content; width: auto; min-width: calc(var(--most, 2) * 1ch); text-align: right; }
 }
 body.rank .rk-slider { position: relative; height: 48px; margin: -3px 0 0; }
 body.rank .rk-slider::before {
@@ -243,15 +256,11 @@ html body.clean.rank .rk-dl { display: flex; align-items: center; justify-conten
 
 /* keyboard focus: a clear ring on everything you can press here */
 html body.clean.rank :is(.rk-tab, .rk-hb, #rk-pick, .seg button, .btn, .rk-actions button, .rk-link, .rk-x, .rk-source a):focus-visible { outline: 3px solid #7866d9; outline-offset: 2px; }
-html body.clean.rank .rk-card .rk-num:focus-within { outline: 3px solid var(--rk-what); outline-offset: 5px; }
+html body.clean.rank .rk-card .rk-num:focus-within { outline: 3px solid var(--rk-ring); outline-offset: 5px; }
 body.rank #rk-title:focus { outline: 0; }              /* focus moves here on each step for screen readers; it isn't a control */
 
-/* each step rises in, briefly */
-@media (prefers-reduced-motion: no-preference) {
-  body.rank.rk-in main > :is(.hero, .lede, .calc) { animation: rk-step .26s ease-out both; }
-  body.rank.rk-in[data-view="results"] main > .calc { animation: none; }      /* the result has a reveal of its own */
-  @keyframes rk-step { from { opacity: 0; transform: translateY(8px); } }
-}
+/* while a form is leaving, its result is ready (auth.js and analytics.js look for it) but not on screen yet: rank.js, swap() */
+html body.clean.rank.rk-leaving main #results { display: none; }
 
 /* Windows High Contrast drops backgrounds and shadows, which is how a chosen tab or unit is shown */
 @media (forced-colors: active) {

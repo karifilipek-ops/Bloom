@@ -4,16 +4,20 @@
 (function (root) {
   "use strict";
 
-  var C = { card: "#1d1b2e", guide: "#403e59", curve: "#83e5f6", you: "#ff9385", what: "#ccc1ff", tick: "#d9d5ee" };
+  var C = { card: "#1d1b2e", guide: "#403e59", curve: "#83e5f6", you: "#ff9385", what: "#ffffff", tick: "#d9d5ee" };
   var TOP = 37.7, BASE = 123.7, HEIGHT = 147, INSET = 25.3;   // px, from the approved Bench Press design at 390 wide
   var CHAR = 7.05;                                            // width of one 18px VT323 character with its spacing
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-  // m: { ref, ax, unitToStored(v), you, what, whatText }   what may be null (the shared image shows the real result only)
+  // m: { ref, ax, unitToStored(v), you, what, whatText, from, part }   what may be null (the shared image shows the real
+  // result only). from: another plan the curve is on its way from, and part (0 to 1) how far it has come.
   function plan(m, width) {
     var L = INSET, R = width - INSET, W = R - L, ax = m.ax, bell = m.ref.bell(), n = 180;
-    function at(v) { var f = clamp((v - ax.lo) / (ax.hi - ax.lo), 0, 1); return L + (ax.reversed ? 1 - f : f) * W; }
+    function at(v) {                 // on the way from another plan the scale itself slides, so every mark keeps its order
+      var f = clamp((v - ax.lo) / (ax.hi - ax.lo), 0, 1), x = L + (ax.reversed ? 1 - f : f) * W;
+      return m.from ? m.from.at(v) * (1 - m.part) + x * m.part : x;
+    }
     var a = m.unitToStored(ax.lo), b = m.unitToStored(ax.hi);
     function atStored(x) { var f = (x - a) / (b - a); return L + (ax.reversed ? 1 - f : f) * W; }
     function y(h) { return BASE - h * (BASE - TOP); }
@@ -21,67 +25,67 @@
     for (var i = 0; i <= n; i++) { var x = a + (b - a) * (ax.reversed ? n - i : i) / n; line.push([atStored(x), y(bell.height(x))]); }
     var top = atStored(bell.mode), seat = line.findIndex(function (p) { return p[0] > top; });
     if (bell.mode > a && bell.mode < b && seat > 0) line.splice(seat, 0, [top, TOP]);       // a joke entry can stretch the axis until the whole peak falls between two points
+    if (m.from) line.forEach(function (p) { p[1] = heightAt(m.from.line, p[0]) * (1 - m.part) + p[1] * m.part; });
     var d = line.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("");
     var first = line[0], last = line[line.length - 1];
     var out = { width: width, height: HEIGHT, L: L, R: R, line: line, curve: d, area: "M" + first[0].toFixed(2) + " " + BASE + line.map(function (p) { return "L" + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("") + "L" + last[0].toFixed(2) + " " + BASE + "Z" };
     out.guides = [0, 1, 2, 3].map(function (i) { return TOP + i * (BASE - TOP) / 3; });
-    out.ticks = ax.ticks.map(function (t) { return { x: at(t.value), label: t.label }; });
-    function mark(v) { return { x: at(v), y: y(bell.height(m.unitToStored(v))) }; }
+    // On the way from another plan, numbers on both scales just slide. The old scale's others fade first, then the new one's.
+    var before = m.from ? m.from.ticks : [], late = m.from ? clamp((m.part - 0.35) / 0.65, 0, 1) : 1;
+    function same(list, t) { return list.filter(function (o) { return o.label === t.label; })[0]; }
+    out.ticks = ax.ticks.map(function (t) { var o = same(before, t); return { x: at(t.value), value: t.value, label: t.label, seen: o ? o.seen + (1 - o.seen) * m.part : late }; });
+    before.forEach(function (t) { var o = t.seen * (1 - m.part / 0.35); if (o > 0 && !same(ax.ticks, t)) out.ticks.push({ x: at(t.value), value: t.value, label: t.label, seen: o }); });
+    function mark(v) { var x = at(v); return { x: x, y: m.from ? heightAt(line, x) : y(bell.height(m.unitToStored(v))) }; }
+    out.at = at;
 
     var you = mark(m.you);
     you.label = clamp(you.x, 17, width - 17);
     you.beat = m.beat === false ? 0 : 0.6;       // nobody below you: no bright side
     out.you = you;
-    if (m.what != null) {
-      var w = out.what = placeLabel(mark(m.what), m.whatText, you, line, width), len = w.box.b - w.box.a, x0 = w.box.a;
-      // two or three reps from zero there is no room for both on one row: the word YOU steps aside, its line stays
-      if (w.textY < 28 && x0 < you.label + 16 && x0 + len > you.label - 16) you.label = clamp(you.x >= w.x ? x0 + len + 18 : x0 - 18, 17, width - 17);
-    }
+    if (m.what != null) out.what = ghost(out, at(m.what), m.whatText);
     return out;
   }
 
-  // Where the hypothetical's label goes: beside its diamond, away from YOU, never clipped, never on YOU's mark or
-  // label, and off the curve when there is room.
-  // Two scores a few pixels apart would draw one mark on top of the other. Neither may move, so the diamond shrinks as it
-  // nears YOU's square, and goes when it is inside it: the label and its leader still say where the What If is.
-  function placeLabel(w, text, you, line, width) {
-    var gap = Math.abs(w.x - you.x), inside = gap < 8, tight = inside || (gap < 13 && Math.abs(w.y - you.y) < 13);
-    var len = text.length * CHAR, away = w.x >= you.x ? 1 : -1, best = null, bestCost = Infinity;
-    [away, -away].forEach(function (dir, i) {
-      [-18.7, -30, -44, -8, -58, 6, -72].forEach(function (dy, j) {
-        [21, 30, 44, Math.abs(you.x - w.x) + 12].forEach(function (reach, n) {
-          var ly = w.y + dy, x0 = w.x + dir * (reach + 4.5), box = { a: dir > 0 ? x0 : x0 - len, b: dir > 0 ? x0 + len : x0, t: ly - 9, u: ly + 7 };
-          var cost = i * (inside ? 30 : 3) + j * 1.2 + n * 1.1;
-          if (box.a < 5 || box.b > width - 5) cost += 200;
-          if (box.t < 1 || box.u > BASE - 2) cost += 60;
-          if (box.a < you.x + 9 && box.b > you.x - 9 && box.u > 22) cost += 100;                               // YOU's line and square
-          if (box.a < you.label + 16 && box.b > you.label - 16 && box.t < 23) cost += 100;                     // the word YOU
-          if (line.some(function (p) { return p[0] > box.a - 2 && p[0] < box.b + 2 && p[1] > box.t && p[1] < box.u; })) cost += 12;
-          else if (line.some(function (p) { return p[0] > box.a && p[0] < box.b && p[1] < box.t; })) cost += 4;   // inside the hill: readable, but outside is better
-          var over = !inside && (you.x - w.x) * (you.x - (w.x + dir * reach)) < 0;
-          if (over) cost += ly < you.y - 9 ? 40 : 160;
-          if (cost < bestCost) { bestCost = cost; best = { dir: dir, y: ly, elbow: over ? w.x : w.x + dir * reach * 0.67, over: over, end: w.x + dir * reach, box: box }; }
-        });
-      });
-    });
-    [-24, -32, -42, -54].forEach(function (dy, j) {        // or straight above the diamond, nudged in from the edges
-      var ly = w.y + dy, near = ly + 7 < you.y - 7 || ly - 9 > you.y + 7 ? 5 : 9, clear = you.x + away * (len / 2 + 18), c = Math.abs(w.x - you.x) < len / 2 + 18 && !(Math.abs(w.x - you.x) < 8) ? clear : w.x, box;
-      c = clamp(c, len / 2 + 5, width - len / 2 - 5); box = { a: c - len / 2, b: c + len / 2, t: ly - 9, u: ly + 7 };
-      var cost = 5 + j * 1.5 + (inside ? 50 : 0);
-      if (box.t < 1) cost += 60;
-      if (box.a < you.x + near && box.b > you.x - near && box.u > 22) cost += 100;      // beside YOU's square it needs more air than beside the thin line
-      if (box.a < you.label + 16 && box.b > you.label - 16 && box.t < 23) cost += 100;
-      if (line.some(function (p) { return p[0] > box.a - 2 && p[0] < box.b + 2 && p[1] > box.t && p[1] < box.u; })) cost += 12;
-      if (cost < bestCost) { bestCost = cost; best = { above: true, y: ly, box: box }; }
-    });
-    w.text = text;
-    w.box = best.box; w.textX = best.box.a; w.textY = best.y + 5.2;
-    w.r = inside ? 0 : tight ? Math.min(5, gap - 7.2) : 5;
-    if (best.above) { w.leader = [[w.x, w.y - w.r - 1], [w.x, best.y + 9]]; return w; }
-    var from = inside ? [you.x + best.dir * 8, you.y + (best.y < you.y ? -7 : 0)] : best.over ? [w.x, w.y - w.r - 1] : tight ? [w.x, w.y - w.r] : [w.x + best.dir * 3.6, w.y + (best.y < w.y ? -4 : 0)];
-    // it has to pass YOU's line to reach its label: straight up, then across above the square
-    w.leader = [from, [best.elbow, best.y], [best.end, best.y]];
+  // The What If: a diamond on the curve with its label above it, both moving in one continuous line as the slider does.
+  // `x` is where on the chart it stands. The label sits straight above the diamond, clear of the curve below it, and steps
+  // aside for YOU: it waits beside YOU's line until the diamond has passed, and only then changes `side` (rank.js slides
+  // it across). `was` is the side it is on now: within a few pixels of YOU it stays there, so a finger resting on the
+  // spot doesn't send it back and forth.
+  function ghost(p, x, text, was) {
+    var y = heightAt(p.line, x), len = text.length * CHAR, half = len / 2, you = p.you, clear = half + 17;
+    // Two scores a few pixels apart would draw one mark on top of the other. Neither may move, so the diamond shrinks as
+    // it nears YOU's square and is gone when it is inside it: the label still says where the What If is.
+    var near = Math.max(Math.abs(x - you.x), Math.abs(y - you.y)), r = near < 7.6 ? 0 : Math.min(5, near - 7.2);
+    var lo = half + 5, hi = p.width - half - 5, side = was && Math.abs(x - you.x) < 5 ? was : x >= you.x ? 1 : -1;
+    if (side > 0 && you.x + clear > hi) side = -1; else if (side < 0 && you.x - clear < lo) side = 1;
+    var c = clamp(x, lo, hi); c = clamp(side > 0 ? Math.max(c, you.x + clear) : Math.min(c, you.x - clear), lo, hi);
+    return settle({ x: x, y: y, r: r, side: side, c: c, text: text, len: len }, p);
+  }
+  // Fills in what follows from where the label is across the card (w.c), including while it slides past YOU.
+  function settle(w, p) {
+    var half = w.len / 2, crest = p.line.reduce(function (a, q) { return q[1] < a[1] ? q : a; });
+    var top = heightAt(p.line, clamp(crest[0], w.c - half - 3, w.c + half + 3));      // the highest the curve gets under the label
+    w.ly = Math.max(10, Math.min(top - 13, w.y - 25));
+    w.box = { a: w.c - half, b: w.c + half, t: w.ly - 9, u: w.ly + 7 }; w.textX = w.box.a; w.textY = w.ly + 5.2;
+    var foot = clamp(w.x, w.c - Math.max(0, half - 8), w.c + Math.max(0, half - 8));
+    w.leader = [[w.x, w.y - w.r - 1.5], [foot, w.ly + 9.5]];
+    w.drop = clamp((BASE - w.y - 13) / 12, 0, 1) * (w.r / 5);                          // the dashes down to the scale fade as the curve comes down
     return w;
+  }
+  function ghostParts(w) {
+    return {
+      ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, BASE).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
+      ".rk-lead": { d: "M" + w.leader.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L") },
+      ".rk-dia": { d: "M" + w.x.toFixed(2) + " " + (w.y - w.r).toFixed(2) + "l" + w.r + " " + w.r + "l" + -w.r + " " + w.r + "l" + -w.r + " " + -w.r + "Z", "stroke-opacity": w.r > 0.4 ? 1 : 0 },
+      ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2) }
+    };
+  }
+  function attrs(o) { return Object.keys(o).map(function (k) { return " " + k + '="' + o[k] + '"'; }).join(""); }
+  // Moves the drawn What If without redrawing the chart.
+  function moveGhost(el, w) {
+    var all = ghostParts(w);
+    Object.keys(all).forEach(function (sel) { var n = el.querySelector(sel); if (n) for (var k in all[sel]) n.setAttribute(k, all[sel][k]); });
+    var t = el.querySelector(".rk-whatl"); if (t && t.textContent !== w.text) t.textContent = w.text;
   }
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -97,18 +101,16 @@
       '<rect class="rk-rest" x="' + p.you.x + '" y="' + TOP + '" width="' + (p.width - p.you.x) + '" height="' + (BASE - TOP) + '" fill="url(#rk-r)"/>' +
       '<rect x="0" y="' + TOP + '" width="' + p.width + '" height="' + (BASE - TOP) + '" fill="url(#rk-dots)"/></g></g>' +
       '<path class="rk-line" d="' + p.curve + '" fill="none" stroke="' + C.curve + '" stroke-width="2.4" stroke-linejoin="round"/>';
-    p.ticks.forEach(function (t) { s += '<text class="rk-tick" x="' + t.x + '" y="143.4" text-anchor="middle">' + esc(t.label) + "</text>"; });
+    p.ticks.forEach(function (t) { s += '<text class="rk-tick" x="' + t.x + '" y="143.4" text-anchor="middle"' + (t.seen < 1 ? ' fill-opacity="' + t.seen.toFixed(3) + '"' : "") + ">" + esc(t.label) + "</text>"; });
     s += '<g class="rk-marks">';
-    if (p.what && p.what.r === 5 && p.what.y + 11 < BASE) s += '<g class="rk-ghost">' + '<path d="M' + p.what.x + " " + (p.what.y + 9) + "V" + BASE + '" stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/></g>';
+    var w = p.what, g = w && ghostParts(w);
+    if (w) s += '<g class="rk-ghost"><path class="rk-drop"' + attrs(g[".rk-drop"]) + ' stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/></g>';
     s += '<path class="rk-stem" d="M' + p.you.x + " 24.7V" + BASE + '" stroke="' + C.you + '" stroke-width="2"/>' +
       '<rect x="' + (p.you.x - 5) + '" y="' + (p.you.y - 5) + '" width="10" height="10" fill="' + C.you + '" stroke="' + C.card + '" stroke-width="2" paint-order="stroke" class="rk-sq"/>' +
       '<text class="rk-youl" x="' + p.you.label + '" y="17.2" text-anchor="middle">YOU</text>';
-    if (p.what) {
-      var w = p.what, r = w.r;
-      s += '<g class="rk-ghost"><path d="M' + w.leader.map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("L") + '" fill="none" stroke="' + C.what + '" stroke-width="1.5" stroke-dasharray="4 2.6"/>' +
-        (r ? '<path class="rk-dia" d="M' + w.x + " " + (w.y - r) + "l" + r + " " + r + "l" + -r + " " + r + "l" + -r + " " + -r + 'Z" fill="' + C.card + '" stroke="' + C.what + '" stroke-width="1.9"/>' : "") +
-        '<text class="rk-whatl" x="' + w.textX + '" y="' + w.textY + '">' + esc(w.text) + "</text></g>";
-    }
+    if (w) s += '<g class="rk-ghost"><path class="rk-lead"' + attrs(g[".rk-lead"]) + ' fill="none" stroke="' + C.what + '" stroke-width="1.5" stroke-dasharray="4 2.6"/>' +
+      '<path class="rk-dia"' + attrs(g[".rk-dia"]) + ' fill="' + C.card + '" stroke="' + C.what + '" stroke-width="1.9"/>' +
+      '<text class="rk-whatl"' + attrs(g[".rk-whatl"]) + ">" + esc(w.text) + "</text></g>";
     return s + "</g></svg>";
   }
 
@@ -196,5 +198,5 @@
     g.font = font(20); g.fillText("YOU", p.you.label, 17.2);
   }
 
-  root.RankChart = { plan: plan, svg: svg, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C, HEIGHT: HEIGHT };
+  root.RankChart = { plan: plan, svg: svg, ghost: ghost, settle: settle, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C, HEIGHT: HEIGHT };
 })(window);
