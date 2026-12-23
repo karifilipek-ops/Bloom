@@ -3,7 +3,7 @@
  "name": "Vitamin D",
  "updated": "2026-12-23",
  "status": "pilot",
- "one_liner": "Worth it if your level is low, you get little sun, or you're 75 or older. If you already have enough, extra vitamin D does very little that trials can detect.",
+ "one_liner": "Makes the most sense if your level is low, you get little sun, or you're 75 or older, though proof that you'd feel or live better is thin even there. If you already have enough, extra vitamin D does very little that trials can detect.",
  "worth_it_for": [
   "People with a low blood level, especially at or below 12 ng/mL (30 nmol/L)",
   "People who don't reach 600 to 800 IU a day from food and get little sun",
@@ -352,19 +352,19 @@
    "id": "strength-performance",
    "outcome": "Muscle strength and performance",
    "kind": "felt",
-   "population": "Adults in general, plus athletes with levels under 30 ng/mL",
+   "population": "Adults in general (athletes are covered in the notes; on their own that evidence is C)",
    "comparator": "placebo",
    "verdict": "probably_no_effect",
    "evidence_grade": "B",
    "grade_reason": "Many trials (54, 8,747 people) and mostly null, including in the subgroup with low levels. Athlete trials are few and small (11 trials, 436 people), and a few single measures lean positive, so not an A.",
    "effect_size": "none",
-   "effect_number": "Athletes under 75 nmol/L: upper body SMD 0.25 (95% CI -0.44 to 0.95), lower body SMD 0.26 (-0.13 to 0.65). General adults: timed up-and-go 0.15 s slower (0.03 to 0.26)",
+   "effect_number": "General adults: timed up-and-go 0.15 s slower with vitamin D (95% CI 0.03 to 0.26; 19 studies); knee flexion strength 3.3 N lower (-6.63 to -0.03; 12 studies); other measures no difference. Athletes under 75 nmol/L (separate, small trials): upper body SMD 0.25 (-0.44 to 0.95), lower body SMD 0.26 (-0.13 to 0.65)",
    "absolute_meaning": "No difference you would notice in the gym",
    "trials": 54,
    "participants": 8747,
    "dose_studied": "Varied, daily and bolus",
    "duration_studied": "Varied; not summarised in the abstracts",
-   "plain_english": "Vitamin D is not a strength supplement. In general adults it didn't help muscle, and one walking test came out a hair slower. In athletes with lower levels the average leaned slightly positive, but the range ran from worse to better, so we can't call it real.",
+   "plain_english": "Vitamin D is not a strength supplement. In general adults it didn't help muscle, and one walking test and one leg strength test came out a hair worse. In athletes with lower levels the average leaned slightly positive, but the range ran from worse to better, so we can't call it real.",
    "sources": [
     {
      "pmid": "34405916",
@@ -557,7 +557,7 @@
      "funding_or_coi": "No dedicated funding"
     }
    ],
-   "counter_evidence": "The 2021 version of the same meta-analysis was positive (OR 0.92, 0.86 to 0.99), and daily dosing looked best (0.78, 0.65 to 0.94), though the interaction tests were not significant. For children, the 2024 Endocrine Society review and a 2026 Cochrane review (age 5 and under) both found only low-certainty hints of a small benefit.",
+   "counter_evidence": "The 2021 version of the same meta-analysis was positive (OR 0.92, 0.86 to 0.99), and daily dosing looked best (0.78, 0.65 to 0.94), though the interaction tests were not significant and the 2025 update found no difference by dosing schedule. For children, the 2024 Endocrine Society review and a 2026 Cochrane review (age 5 and under) both found only low-certainty hints of a small benefit.",
    "counter_sources": [
     {
      "pmid": "33798465",
@@ -963,7 +963,7 @@
    "evidence_grade": "B",
    "grade_reason": "The guideline's review rated certainty high, but a 2026 re-check that kept only the 8 low-bias trials found a result right on the edge and called it a signal that needs confirming. We grade one step below the authors for that reason.",
    "effect_size": "small",
-   "effect_number": "RR 0.96 (95% CI 0.92 to 1.00, p=0.04) in the 8 trials at low risk of bias",
+   "effect_number": "RR 0.96 (95% CI 0.93 to 1.00) in the guideline's own review; RR 0.96 (0.92 to 1.00, p=0.04) in the 8 trials at low risk of bias",
    "absolute_meaning": "About 4% lower relative risk. The abstracts do not give the absolute difference",
    "trials": 8,
    "participants": 30320,
@@ -1045,6 +1045,53 @@
      "read": "abstract",
      "finding_quote": "The HR of vitamin D_3_ effect on all-cause mortality was 1.04 [95% CI 0·93 to 1·18]",
      "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "high-dose-safety",
+   "outcome": "Side effects of high daily doses",
+   "kind": "safety",
+   "population": "Adults in trials of 3,200 to 4,000 IU a day for 6 months or more",
+   "comparator": "placebo or lower dose",
+   "verdict": "possible_harm",
+   "evidence_grade": "B",
+   "grade_reason": "Ten trials show about twice the rate of high blood calcium, with an interval clear of no difference. B because the authors found side effects were poorly reported, and the falls result rests on 4 trials.",
+   "effect_size": "small",
+   "effect_number": "High blood calcium: RR 2.21 (95% CI 1.26 to 3.87; 10 studies). Falls: RR 1.25 (1.01 to 1.55; 4 studies). Hospital stays: RR 1.16 (1.01 to 1.33; 7 studies). Kidney stones and deaths: no significant difference",
+   "absolute_meaning": "About 4 extra cases of high blood calcium per 1,000 people",
+   "trials": 10,
+   "participants": null,
+   "dose_studied": "3,200 to 4,000 IU a day",
+   "duration_studied": "6 months or longer",
+   "plain_english": "More is not harmless. At around 4,000 IU a day for months, high blood calcium was about twice as common, though still rare: roughly 4 extra people in every 1,000. Falls and hospital stays were a bit more common too. At 2,000 IU a day, the biggest US trial saw no extra problems.",
+   "sources": [
+    {
+     "pmid": "36853379",
+     "doi": "10.1007/s00394-023-03124-w",
+     "title": "Long-term supplementation with 3200 to 4000 IU of vitamin D daily and adverse events: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Zittermann",
+     "year": 2023,
+     "journal": "Eur J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The relative risk (RR) of hypercalcemia in the vitamin D vs. control arm was 2.21 (95%CI: 1.26-3.87; 10 studies), with a vitamin D-induced frequency of hypercalcemia of 4 cases per 1000 individuals.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "VITAL (25,871 people, 2,000 IU a day, median 5.3 years) found no excess high blood calcium. In the high-dose review, the three trials with 100 people or fewer showed no increase (RR 0.80, 0.24 to 2.62).",
+   "counter_sources": [
+    {
+     "pmid": "30415629",
+     "doi": "10.1056/NEJMoa1809944",
+     "title": "Vitamin D Supplements and Prevention of Cancer and Cardiovascular Disease",
+     "first_author": "Manson",
+     "year": 2019,
+     "journal": "N Engl J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No excess risks of hypercalcemia or other adverse events were identified.",
+     "funding_or_coi": "Funded by the National Institutes of Health and others"
     }
    ]
   }
@@ -1131,8 +1178,8 @@
  "forms": [
   {
    "form": "Vitamin D3 (cholecalciferol)",
-   "what_we_know": "The default choice. It raises blood levels more than D2, including with daily dosing. That is a lab advantage: no trial we opened shows it leads to better health than D2.",
-   "evidence_grade": "A",
+   "what_we_know": "The default choice. It raises blood levels more than D2, including with daily dosing. That is a lab advantage: no trial we opened shows it leads to better health than D2. Grade is for raising blood levels more than D2.",
+   "evidence_grade": "B",
    "sources": [
     {
      "pmid": "37865222",
@@ -1181,8 +1228,8 @@
   },
   {
    "form": "Daily small doses vs weekly, monthly or yearly large doses",
-   "what_we_know": "Choose daily. The hints of benefit for cancer death and respiratory infections came from daily dosing, and the clearest harm (more falls and fractures) came from a single yearly 500,000 IU dose. The daily advantage comes mostly from subgroup comparisons, so B.",
-   "evidence_grade": "B",
+   "what_we_know": "A daily dose is the safer bet. The hint of benefit for cancer death came from daily dosing. An earlier hint for respiratory infections did too, but the 2025 update no longer found that dosing schedule mattered. The clearest harm (more falls and fractures) came from a single yearly 500,000 IU dose. The daily advantage comes mostly from subgroup comparisons, so C.",
+   "evidence_grade": "C",
    "sources": [
     {
      "pmid": "37004841",
@@ -1404,7 +1451,7 @@
  "myths": [
   {
    "claim": "Vitamin D helps you lose weight or body fat",
-   "reality": "Topping up doesn't make fat go away. Twelve pooled trials without dieting showed no effect on weight or fat, and two years of 2,000 IU a day changed nothing in 771 people in VITAL. In weight loss programs, one review found small drops in BMI (-0.32) and waist (-1.42 cm) but no clear weight loss (-0.43 kg, 95% CI -1.05 to 0.19). People with more body fat do tend to have lower levels. If this were a full outcome we would call it probably_no_effect, grade B.",
+   "reality": "Topping up doesn't make fat go away. Twelve pooled trials without dieting showed no effect on weight or fat, and two years of 2,000 IU a day changed nothing in 771 people in VITAL. In weight loss programs, one review found small drops in BMI (-0.32) and waist (-1.42 cm) but no clear weight loss (-0.43 kg, 95% CI -1.05 to 0.19). People with more body fat do tend to have lower levels.",
    "sources": [
     {
      "pmid": "24528624",
@@ -1455,7 +1502,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "B"
   },
   {
    "claim": "Vitamin D boosts testosterone",
@@ -1474,7 +1521,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "If some is good, more is better for your bones",
@@ -1493,7 +1540,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "Everyone should get their vitamin D level tested",
@@ -1524,11 +1571,11 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "Low vitamin D causes heart disease, so supplements protect your heart",
-   "reality": "Low levels travel with poorer health. When trials gave people vitamin D, heart attacks and strokes did not clearly drop.",
+   "reality": "Low levels travel with poorer health. When trials gave people vitamin D, heart attacks and other major heart events did not clearly drop.",
    "sources": [
     {
      "pmid": "41183312",
@@ -1543,7 +1590,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "A"
   },
   {
    "claim": "You must take vitamin D with K2",
@@ -1574,7 +1621,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   }
  ],
  "surprises": [
@@ -1669,7 +1716,7 @@
   {
    "finding": "The cold-prevention result went from significant in 2021 (OR 0.92) to not significant in 2025 (OR 0.94) once newer trials were added.",
    "why_it_is_surprising": "The number barely moved, but the conclusion flipped. It shows how thin the original win was.",
-   "hook_angle": "In 2021, vitamin D officially helped prevent colds. By 2025 the same research team had more data, and the win was gone.",
+   "hook_angle": "In 2021, the pooled trials said vitamin D slightly cut colds. By 2025 the same research team had more data, and the win was gone.",
    "sources": [
     {
      "pmid": "39993397",

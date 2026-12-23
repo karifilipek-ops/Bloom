@@ -3,10 +3,10 @@
  "name": "Magnesium (all forms)",
  "updated": "2026-12-23",
  "status": "pilot",
- "one_liner": "Great at getting things moving in the bathroom, a small help for high blood pressure, a maybe for sleep, and mostly a letdown for cramps and gym gains.",
+ "one_liner": "Great at getting things moving in the bathroom, a small help for blood pressure in people already on meds or low in magnesium, a maybe for sleep, and mostly a letdown for cramps and gym gains.",
  "worth_it_for": [
   "Adults with chronic constipation (oxide, short term, with a pharmacist or doctor in the loop)",
-  "People with high blood pressure or low magnesium who want a small extra on top of their usual care",
+  "People on blood pressure medication, or with low magnesium, who want a small extra on top of their usual care (ask your doctor first)",
   "Poor sleepers happy to try something cheap with small, uncertain odds of helping",
   "People who eat very little magnesium-rich food (nuts, beans, whole grains, greens)"
  ],
@@ -27,7 +27,7 @@
    "evidence_grade": "C",
    "grade_reason": "12 RCTs is a lot on paper, but the 2026 systematic review rates certainty low to very low, could not pool them, and calls the findings inconsistent. The wins are mostly self-reported. In the L-threonate trial the sleep ring showed no group difference; an earlier threonate trial did report better ring scores.",
    "effect_size": "small",
-   "effect_number": "Insomnia Severity Index: -3.9 (95% CI -5.8 to -2.0) with 250 mg/day bisglycinate vs -2.3 (-4.1 to -0.4) with placebo, p = 0.049, d = 0.2 (n = 155). Older adults with insomnia: fell asleep 17.36 min faster (95% CI -27.27 to -7.44; 3 RCTs, 151 people); total sleep +16.06 min, not significant.",
+   "effect_number": "Insomnia Severity Index: -3.9 (95% CI -5.8 to -2.0) with 250 mg/day bisglycinate vs -2.3 (-4.1 to -0.4) with placebo, Difference between groups about 1.6 points (95% CI 0.0 to 3.3), p = 0.049, d = 0.2 (155 randomized, 153 analyzed). Older adults with insomnia: fell asleep 17.36 min faster (95% CI -27.27 to -7.44; 3 RCTs, 151 people); total sleep +16.06 min, not significant.",
    "absolute_meaning": "About 1.6 points better than placebo on the insomnia questionnaire. The 17 minute figure comes from three trials with moderate-to-high risk of bias.",
    "trials": 12,
    "participants": null,
@@ -84,7 +84,7 @@
      "funding_or_coi": "Tested a branded ingredient (Magtein). The paper mentions a study sponsor holding the bottle codes; we could not confirm who it was."
     }
    ],
-   "counter_evidence": "Strongest case against: the 2026 systematic review (Lopresti) says evidence does not support routine use for insomnia, and ZMA did nothing for 16 sleep-restricted lifters (Gallagher 2024). Strongest case for: Hausenblas 2024 (L-threonate, n = 80) reported better ring-measured deep and REM sleep scores, but it was 21 days, has an industry-listed author and an erratum we could not read.",
+   "counter_evidence": "Strongest case against: the 2026 systematic review (Lopresti) says evidence does not support routine use for insomnia, and ZMA did nothing for 16 sleep-restricted lifters (Gallagher 2024). Strongest case for: Hausenblas 2024 (L-threonate, n = 80) reported better ring-measured deep and REM sleep scores, but it was 21 days, has three authors listed at the company AIDP and an erratum we could not read.",
    "counter_sources": [
     {
      "pmid": "38257144",
@@ -108,7 +108,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "The MgT group maintained good sleep quality and daytime functioning, while placebo declined.",
-     "funding_or_coi": "One author is listed at the company AIDP. An erratum was published in 2025; we could not open its text."
+     "funding_or_coi": "Three authors are listed at the company AIDP. An erratum was published in 2025; we could not open its text."
     }
    ]
   },
@@ -120,14 +120,14 @@
    "comparator": "placebo",
    "verdict": "probably_no_effect",
    "evidence_grade": "B",
-   "grade_reason": "Cochrane rated the main results moderate certainty, and a new independent 2026 RCT agrees. Held at B, not A, because the key pooled result has 307 people and one 2021 RCT found a small benefit. Pregnancy cramps are a separate, unsettled question (5 conflicting trials).",
+   "grade_reason": "Cochrane rated the main results moderate certainty, and a new independent 2026 RCT agrees. Held at B, not A, because the key pooled result has 307 people and one 2021 RCT found a small benefit. Pregnancy cramps are a separate, unsettled question (conflicting trials, including one small positive RCT of bisglycinate).",
    "effect_size": "none",
    "effect_number": "-0.18 cramps per week vs placebo (95% CI -0.84 to 0.49; 5 studies, 307 people). 2026 RCT: -0.20 per week (95% CI -1.49 to 1.09).",
    "absolute_meaning": "A fifth of a cramp per week fewer than placebo, which could easily be zero.",
    "trials": 5,
    "participants": 307,
    "dose_studied": "Varied; magnesium oxide and other salts",
-   "duration_studied": "Varied; 8 weeks in the 2026 RCT",
+   "duration_studied": "Pooled result is at 4 weeks. The 2026 RCT gave pills for 4 weeks and counted cramps at week 8",
    "plain_english": "This is the one everybody recommends, and it mostly doesn't hold up. In older adults with night leg cramps, magnesium did about the same as a dummy pill. In a 2026 trial, compression stockings beat placebo by about 1.4 cramps a week and magnesium didn't. For pregnancy cramps, the studies disagree. For cramps during exercise, the big review found no trials at all.",
    "sources": [
     {
@@ -179,7 +179,7 @@
    "comparator": "placebo or none",
    "verdict": "mixed",
    "evidence_grade": "C",
-   "grade_reason": "Many small, differing trials, some mixing magnesium with other ingredients. Both reviews flag poor quality or too few people. No pooled estimate found.",
+   "grade_reason": "Many small, differing trials, some mixing magnesium with other ingredients. Both reviews flag poor quality or too few people. No pooled estimate found, and in the 18 study review no study measured stress itself with a validated scale.",
    "effect_size": "unclear",
    "effect_number": null,
    "absolute_meaning": null,
@@ -262,15 +262,15 @@
    "comparator": "placebo",
    "verdict": "probably_helps",
    "evidence_grade": "B",
-   "grade_reason": "38 RCTs and 2,709 people meet the A count, but heterogeneity is high, only 9 of 38 trials were low risk of bias, and a 2026 meta-analysis rates the systolic result low certainty with GRADE. B is one level above that rating because several independent meta-analyses land on nearly the same number.",
+   "grade_reason": "17 RCTs in people with high blood pressure, but heterogeneity is high, only 9 of the 38 trials in the whole review were low risk of bias, the drop in the top number was not seen in untreated people, and a 2026 meta-analysis rates the systolic result low certainty with GRADE. B is one level above that rating because several independent meta-analyses land on nearly the same number.",
    "effect_size": "small",
-   "effect_number": "All adults: systolic -2.81 mmHg (95% CI -4.32 to -1.29), diastolic -2.05 (-3.23 to -0.88). On blood pressure medication: -7.68 / -2.96. Low blood magnesium: -5.97 / -4.75.",
-   "absolute_meaning": "Roughly 3 points off the top number on average, and more in people already on blood pressure medication.",
-   "trials": 38,
-   "participants": 2709,
+   "effect_number": "People with high blood pressure: systolic -2.96 mmHg (95% CI -5.53 to -0.38), diastolic -2.10 (-3.44 to -0.77); 17 trials. On blood pressure medication: systolic -7.68 (-12.67 to -2.69), 6 trials. High but not on medication: systolic -0.90 (-3.94 to 2.14), not significant, 9 trials. Low blood magnesium: systolic -5.97 (-8.52 to -3.41), 8 trials.",
+   "absolute_meaning": "Roughly 3 points off the top number on average in people with high blood pressure: about 8 in people already on medication, and no clear change (about 1) in people who were not.",
+   "trials": 17,
+   "participants": null,
    "dose_studied": "Median 365 mg/day elemental",
    "duration_studied": "Median 12 weeks",
-   "plain_english": "If your blood pressure runs high, magnesium can nudge it down a little, around 3 points on the top number on average. The bigger drops showed up in people already on blood pressure meds or low in magnesium. It's a small extra, not a swap for your meds, so loop in your doctor.",
+   "plain_english": "If you're already on blood pressure meds, or your magnesium is low, magnesium can take a few more points off the top number. In people with high blood pressure who weren't on meds, that number didn't clearly move. This is a change in a reading, not proof of fewer heart attacks or strokes. It's not a swap for your meds, so talk to your doctor before adding it.",
    "sources": [
     {
      "pmid": "41000008",
@@ -337,7 +337,7 @@
    "effect_size": "none",
    "effect_number": null,
    "absolute_meaning": "The 2025 meta-analysis reports the normal blood pressure subgroup as not statistically significant; we did not find the exact number in the text.",
-   "trials": null,
+   "trials": 8,
    "participants": null,
    "dose_studied": "Median 365 mg/day across all trials; 450 mg/day in the null RCT",
    "duration_studied": "12 to 24 weeks",
@@ -394,13 +394,13 @@
    "evidence_grade": "B",
    "grade_reason": "23 RCTs and 1,345 people meet the A count, but the longer-term marker barely moves, an earlier meta-analysis was null for fasting glucose and HbA1c, and a 2026 meta-analysis (mixed adults) gives fasting glucose low and HbA1c moderate certainty.",
    "effect_size": "small",
-   "effect_number": "Fasting glucose WMD -0.58 (95% CI -0.87 to -0.28; units not stated in the abstract, probably mmol/L). HbA1c WMD -0.16 (95% CI -0.32 to 0.00).",
+   "effect_number": "Fasting glucose WMD -0.58 mmol/L, about 10 mg/dL (95% CI -0.87 to -0.28; 20 trials; unit inferred from the baseline values in the paper). HbA1c WMD -0.16 percentage points (95% CI -0.32 to 0.00; 16 trials).",
    "absolute_meaning": "HbA1c, the 3 month average, moved by about 0.16 percentage points. That is tiny, and the interval touches zero.",
    "trials": 23,
    "participants": 1345,
    "dose_studied": "Varied by trial",
    "duration_studied": "Varied by trial; longer use looked better",
-   "plain_english": "In people with type 2 diabetes, magnesium seems to lower fasting blood sugar a little, but the 3 month average barely moves. That's a nudge, not a treatment. We didn't find good evidence that it does anything useful for blood sugar if you're healthy.",
+   "plain_english": "In people with type 2 diabetes, magnesium seems to lower fasting blood sugar a little, but the 3 month average barely moves. That's a change on a blood test, not something people reported feeling, and it's a nudge, not a treatment. We didn't find good evidence that it does anything useful for blood sugar if you're healthy.",
    "sources": [
     {
      "pmid": "40641714",
@@ -566,7 +566,7 @@
    "participants": 94,
    "dose_studied": "1.5 g/day magnesium oxide (about 900 mg elemental, calculated)",
    "duration_studied": "4 weeks",
-   "plain_english": "This is the thing magnesium is clearly good at. About 7 in 10 people got relief with magnesium oxide, versus 2 in 10 without it. It pulls water into your gut, which is exactly why it can also give you the runs. The trials were small and short, and the dose is way over the usual supplement limit, so check with a pharmacist or doctor, especially if you have kidney problems.",
+   "plain_english": "This is where magnesium has its best shot at something you can feel, though it rests on two small trials. About 7 in 10 people got relief with magnesium oxide, versus 2 in 10 without it. It pulls water into your gut, which is exactly why it can also give you the runs. The trials were small and short, and the dose is way over the usual supplement limit, so check with a pharmacist or doctor, especially if you have kidney problems.",
    "sources": [
     {
      "pmid": "37243443",
@@ -628,16 +628,16 @@
    "population": "Trained or physically active people",
    "comparator": "placebo or control",
    "verdict": "probably_no_effect",
-   "evidence_grade": "B",
-   "grade_reason": "14 RCTs and 542 people pooled with null results on strength, torque and power, plus null or slightly negative newer trials. B because trials are small, populations mixed and intervals wide.",
+   "evidence_grade": "C",
+   "grade_reason": "C because only 215 of the 542 people in the 14 pooled RCTs were athletes or physically active, the pooled numbers mix in untrained, older and alcohol-dependent people, and the intervals are wide. Newer trials in active people are small, and null or slightly negative.",
    "effect_size": "none",
-   "effect_number": "Strength WMD 0.87 (95% CI -0.12 to 1.86); peak torque 0.87 (-1.43 to 3.18); power 3.28 (-14.94 to 21.50).",
+   "effect_number": "All 14 trials together (active, untrained, older and alcohol-dependent people): strength WMD 0.87 (95% CI -0.12 to 1.86); peak torque 0.87 (-1.43 to 3.18); power 3.28 (-14.94 to 21.50). No separate pooled number for active people in the abstract.",
    "absolute_meaning": "None of the pooled strength, torque or power differences could be told apart from zero.",
-   "trials": 14,
-   "participants": 542,
+   "trials": null,
+   "participants": 215,
    "dose_studied": "Varied by trial; the 2025 crossover used 300 mg of magnesium chloride twice a day",
    "duration_studied": "9 days to about 12 weeks in the trials we opened",
-   "plain_english": "If you train and eat reasonably well, magnesium won't make you stronger. Pooled trials found no clear boost to strength or power. One tiny 2025 study even saw fitness test scores dip a bit after 9 days on it. ZMA, the bedtime combo sold to lifters, did nothing for muscle, strength or hormones over 8 weeks.",
+   "plain_english": "If you train and eat reasonably well, magnesium probably won't make you stronger. Pooled trials found no clear boost to strength or power. One tiny 2025 study even saw fitness test scores dip a bit after 9 days on it. ZMA, the bedtime combo sold to lifters, did nothing for muscle, strength or hormones over 8 weeks.",
    "sources": [
     {
      "pmid": "29637897",
@@ -762,6 +762,53 @@
      "funding_or_coi": null
     }
    ]
+  },
+  {
+   "id": "loose-stools",
+   "outcome": "Loose stools and stomach upset",
+   "kind": "safety",
+   "population": "Adults taking magnesium pills in cramp trials, mostly 200 to 520 mg a day",
+   "comparator": "placebo",
+   "verdict": "possible_harm",
+   "evidence_grade": "C",
+   "grade_reason": "Cochrane rated this low certainty: four trials, 254 people, and an interval that just includes no difference.",
+   "effect_size": "small",
+   "effect_number": "Any minor side effect: RR 1.51 (95% CI 0.98 to 2.33; 4 studies, 254 people)",
+   "absolute_meaning": "Mostly gut side effects in 11% to 37% of people on magnesium versus 10% to 14% on the comparison, depending on the trial",
+   "trials": 4,
+   "participants": 254,
+   "dose_studied": "200 to 520 mg a day",
+   "duration_studied": "2 to 8 weeks",
+   "plain_english": "The most common downside is your stomach. In some trials gut trouble was about the same as on a dummy pill, in others it was more than double. It tends to come with bigger doses. Dangerously high blood magnesium is rare and mostly a risk for people with weak kidneys.",
+   "sources": [
+    {
+     "pmid": "32956536",
+     "doi": "10.1002/14651858.CD009402.pub3",
+     "title": "Magnesium for skeletal muscle cramps",
+     "first_author": "Garrison",
+     "year": 2020,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "more participants experienced minor adverse events in the magnesium group than in the placebo group (RR 1.51, 95% CI 0.98 to 2.33; 4 studies, 254 participants; low-certainty evidence)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Costello 2023 counted 10 studies and found no significant difference in diarrhea in seven of them, at 128 to 1,200 mg a day. That paper argues for raising the limit and one author holds a patent on a magnesium cream.",
+   "counter_sources": [
+    {
+     "pmid": "37487817",
+     "doi": "10.1016/j.advnut.2023.06.008",
+     "title": "Perspective: Call for Re-evaluation of the Tolerable Upper Intake Level for Magnesium Supplementation in Adults",
+     "first_author": "Costello",
+     "year": 2023,
+     "journal": "Adv Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Seven studies (Mg intakes of 128–1200 mg/d) found no significant differences in diarrhea occurrence between the intervention and control groups.",
+     "funding_or_coi": "One author holds a patent on a magnesium cream product. Self-funded by the Center for Magnesium Education and Research."
+    }
+   ]
   }
  ],
  "dosing": {
@@ -810,7 +857,7 @@
  "forms": [
   {
    "form": "Glycinate / bisglycinate",
-   "what_we_know": "Sold for sleep and calm, and as the best absorbed. Sleep: one decent RCT (155 poor sleepers, 250 mg/day) found a real but tiny edge over placebo, and no change in the other psychological scores. Each dose also carried about 1.5 g of glycine, so it may not be the magnesium. Absorption: not proven better. In a 40 person head-to-head it did not raise blood magnesium significantly while oxide and citrate did (industry-linked study, single dose). In 12 people with part of the bowel removed it matched oxide overall (23.5% vs 22.8%) and won only in the 4 worst absorbers. A 2003 trial of an amino-acid chelate did beat oxide. Gut: gentle. Side effects were no higher than placebo in the sleep trial. Elemental: about 14% (the trial capsule had 125 mg in 893 mg). Marketing runs ahead of the data on both sleep and absorption. Grade is for sleep.",
+   "what_we_know": "Sold for sleep and calm, and as the best absorbed. Sleep: one decent RCT (155 poor sleepers, 250 mg/day) found a real but tiny edge over placebo, and no change in the other psychological scores. Each dose also carried about 1.5 g of glycine, so it may not be the magnesium. Absorption: not proven better. In a 40 person head-to-head it did not raise blood magnesium significantly while oxide and citrate did (industry-linked study, single dose). In 12 people with part of the bowel removed it matched oxide overall (23.5% vs 22.8%), did better in the 4 worst absorbers, and was better tolerated by all of them. A 60 day trial of an amino-acid chelate, the family glycinate belongs to, did beat oxide, though citrate gave the highest blood levels. So: probably better absorbed than oxide, not shown to beat citrate. Pregnancy leg cramps: one placebo-controlled trial of 86 women reported a benefit (cramps at least halved in 86.0% vs 60.5%), but trials of other forms disagree. Gut: gentle. Side effects were no higher than placebo in the sleep trial. Elemental: about 14% (the trial capsule had 125 mg in 893 mg). Marketing runs ahead of the data on both sleep and absorption. Grade is for sleep.",
    "evidence_grade": "C",
    "sources": [
     {
@@ -860,13 +907,25 @@
      "read": "abstract",
      "finding_quote": "Mg oxide supplementation resulted in no differences compared to placebo.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "22909270",
+     "doi": "10.1111/j.1740-8709.2012.00440.x",
+     "title": "Oral magnesium for relief in pregnancy-induced leg cramps: a randomised controlled trial",
+     "first_author": "Supakatisant",
+     "year": 2015,
+     "journal": "Matern Child Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fifty per cent reduction of cramp frequency was significantly higher in the magnesium group than the placebo group (86.0% vs. 60.5%, P=0.007).",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Citrate",
    "what_we_know": "The best supported form for absorption. It beat oxide in 60 day and single-dose trials. That is about getting it into your body, not about feeling better: 24 weeks of citrate did not change blood pressure or artery stiffness in overweight adults, and oxide raised blood levels about the same in that trial. Gut: can loosen stools, as with other forms at higher doses. Elemental: about 16% for the anhydrous form. Calculated from the chemical formula, not from a study; real products vary, so read the label for 'elemental' magnesium. Grade is for absorbing better than oxide.",
-   "evidence_grade": "B",
+   "evidence_grade": "C",
    "sources": [
     {
      "pmid": "14596323",
@@ -909,7 +968,7 @@
   {
    "form": "Oxide",
    "what_we_know": "The cheap one people call useless. It usually does absorb worst (about 4% in one study, and no different from placebo in another). But results vary with the product: a 10 day study of 61 young women found an oxide powder came out best, and a 24 week trial found similar blood levels to citrate. The format matters too: fizzy tablets beat capsules in 13 men. It is also the only form with proper placebo-controlled constipation trials. Gut: loosening stools is the point at high doses. Elemental: about 60%, the highest of the common forms. Calculated from the chemical formula, not from a study; real products vary, so read the label for 'elemental' magnesium. Grade is for absorbing worse than citrate.",
-   "evidence_grade": "B",
+   "evidence_grade": "C",
    "sources": [
     {
      "pmid": "11794633",
@@ -1042,7 +1101,7 @@
   },
   {
    "form": "Malate",
-   "what_we_know": "Sold for energy, muscle pain and fibromyalgia. A review found magnesium plus malic acid makes little or no difference to fibromyalgia pain, and the one blinded trial (24 people) showed no clear effect. We found no human trial for energy or exercise with this form. Gut: no good comparison found. Elemental: about 15% for simple malate, more for dimagnesium malate. Calculated from the chemical formula, not from a study; real products vary, so read the label for 'elemental' magnesium. Grade is for the pain claim.",
+   "what_we_know": "Sold for energy, muscle pain and fibromyalgia. A review found magnesium plus malic acid makes little or no difference to fibromyalgia pain, but it rests on a single small trial (24 people): the blinded part showed no clear effect, and people only improved later, on a higher dose they knew they were taking. Absorption: a timed-release dimagnesium malate with B vitamins raised magnesium inside red blood cells by 6% at 30 days, and by 30% in the 24 people who stayed on for 90 days. We found no human trial for exercise with this form, and none that tested energy on its own. Gut: no good comparison found. Elemental: about 15% for simple malate, about 21% for dimagnesium malate. Calculated from the chemical formula, not from a study; real products vary, so read the label for 'elemental' magnesium. Grade is for the pain claim.",
    "evidence_grade": "D",
    "sources": [
     {
@@ -1068,12 +1127,24 @@
      "read": "abstract",
      "finding_quote": "No clear treatment effect attributable to Super Malic was seen in the blinded, fixed low dose trial.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "29425476",
+     "doi": "10.1080/07315724.2017.1398686",
+     "title": "Scottsdale Magnesium Study: Absorption, Cellular Uptake, and Clinical Effectiveness of a Timed-Release Magnesium Supplement in a Standard Adult Clinical Population",
+     "first_author": "Weiss",
+     "year": 2018,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RBC magnesium increased 6% and 30% over 30 and 90 days, respectively, suggesting magnesium absorption and uptake into red blood cells over time.",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Taurate",
-   "what_we_know": "Sold for the heart and blood pressure. We found no placebo-controlled human trial indexed in PubMed. The tissue claims lean on mouse work with a related compound, acetyl taurate. One 2024 paper from a non-PubMed journal reports lower blood pressure with it, but we did not open it, so it is not counted. Gut: no human data found. Elemental: about 9%. Calculated from the chemical formula, not from a study; real products vary, so read the label for 'elemental' magnesium. Marketing is far ahead of the data.",
+   "what_we_know": "Sold for the heart and blood pressure. We found no placebo-controlled human trial indexed in PubMed. One 2026 study gave taurate plus potassium citrate and lifestyle advice to 121 adults with raised blood pressure, and readings fell by 12/9 points in 3 months. It had no comparison group, so the drop could be the lifestyle advice, the potassium or time. The tissue claims lean on mouse work with a related compound, acetyl taurate. One 2024 paper from a non-PubMed journal reports lower blood pressure with it, but we did not open it, so it is not counted. Gut: no comparison with other forms found. Elemental: about 9%. Calculated from the chemical formula, not from a study; real products vary, so read the label for 'elemental' magnesium. Marketing is far ahead of the data. Grade is for the heart and blood pressure claim.",
    "evidence_grade": "D",
    "sources": [
     {
@@ -1099,6 +1170,18 @@
      "read": "abstract",
      "finding_quote": "Claims of organ-specific magnesium delivery based on salt form therefore lack a demonstrated mechanistic basis.",
      "funding_or_coi": "Narrative review; funding not checked."
+    },
+    {
+     "pmid": "42439043",
+     "doi": "10.1684/mrh.2026.0552",
+     "title": "Effects of magnesium taurate-potassium citrate on blood pressure and vascular stiffness in low-risk adults with elevated blood pressure",
+     "first_author": "Dereli",
+     "year": 2026,
+     "journal": "Magnes Res",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "As this was a single-arm observational study with routine lifestyle counselling, causal inference was limited, underscoring the need for randomized trials.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1166,7 +1249,7 @@
   },
   {
    "form": "Epsom salt baths (magnesium sulfate)",
-   "what_we_know": "No human study found that a bath raises your magnesium or cuts gym soreness. One knee arthritis trial (64 people, 7 days) reported less pain, but compared baths with usual care, not with a plain warm bath, so we cannot tell if the salt did anything. A warm bath can still feel great. You are probably paying for the bath, not the magnesium.",
+   "what_we_know": "No human study found that a bath raises your magnesium or cuts gym soreness. One knee arthritis trial (64 people, 7 days) reported less pain, but compared baths with usual care, not with a plain warm bath, so we cannot tell if the salt did anything. A warm bath can still feel great. You are probably paying for the bath, not the magnesium. Grade is for the case that baths raise your magnesium or ease soreness.",
    "evidence_grade": "D",
    "sources": [
     {
@@ -1197,7 +1280,7 @@
   },
   {
    "form": "Topical \"magnesium oil\", creams, gels and sprays",
-   "what_we_know": "Sold as skipping the gut and absorbing better. A small cream trial (25 people) found no significant rise overall in blood or urine magnesium. A spray used for 12 weeks in 20 kidney patients did not move blood levels. A gel lost to nothing: it matched placebo for soreness in 35 people. Upside: it avoids the laxative effect. Grade is for the case that it does not work as a magnesium supplement.",
+   "what_we_know": "Sold as skipping the gut and absorbing better. A small cream trial (25 people, a low dose of 56 mg a day) found no significant rise overall in blood or urine magnesium. A spray used for 12 weeks by 20 kidney patients (14 finished) did not move blood levels. A gel lost to nothing: it matched placebo for soreness in 35 people. Upside: it avoids the laxative effect. Grade is for the case that it does not work as a magnesium supplement.",
    "evidence_grade": "C",
    "sources": [
     {
@@ -1252,7 +1335,7 @@
   },
   {
    "form": "Aspartate / ZMA (with zinc)",
-   "what_we_know": "Sold to lifters for testosterone, strength and sleep. In 42 trained men over 8 weeks it changed none of the hormones, muscle or strength measures, and in 16 trained men it did not help after short sleep. Absorption of aspartate itself looks good. Elemental: about 8%. Calculated from the chemical formula, not from a study; real products vary, so read the label for 'elemental' magnesium.",
+   "what_we_know": "Sold to lifters for testosterone, strength and sleep. In 42 trained men over 8 weeks it changed none of the hormones, muscle or strength measures, and in 16 trained men it did not help after short sleep. Absorption of aspartate itself looks good. Grade is for the case that ZMA does not raise testosterone, strength or muscle. Elemental: about 8%. Calculated from the chemical formula, not from a study; real products vary, so read the label for 'elemental' magnesium.",
    "evidence_grade": "C",
    "sources": [
     {
@@ -1295,7 +1378,7 @@
   },
   {
    "form": "Lactate, gluconate, hydroxide, citrate malate",
-   "what_we_know": "Other common forms. Lactate absorbed as well as chloride and better than oxide. Gluconate showed no major difference from chloride in a 12 person study. A seawater hydroxide (33% elemental) matched citrate when the magnesium dose was equal. Citrate malate (12 to 15% elemental) is absorbed, but EFSA said it could not tell how well compared with others. No special benefits shown for any of them.",
+   "what_we_know": "Other common forms. Lactate absorbed as well as chloride and better than oxide. Gluconate showed no major difference from chloride in a 12 person study. A seawater hydroxide (33% elemental) matched citrate when the magnesium dose was equal. Citrate malate (12 to 15% elemental) is absorbed, but EFSA said it could not tell how well compared with others. No special benefits shown for any of them. Grade is for absorption.",
    "evidence_grade": "C",
    "sources": [
     {
@@ -1519,11 +1602,11 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "B"
   },
   {
    "claim": "Glycinate is the best absorbed form.",
-   "reality": "It is gentle on the stomach, but head-to-head human data do not crown it. It tied with oxide in one study and failed to raise blood levels in another. Citrate has the better absorption record.",
+   "reality": "Not shown. It is gentle on the stomach, and a chelate of this type beat oxide in a 60 day trial. But it tied with oxide in a small study of people with part of the bowel removed, did not clearly raise blood levels in another, and citrate gave the highest blood levels when the two types were compared.",
    "sources": [
     {
      "pmid": "39770988",
@@ -1562,11 +1645,11 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "Threonate goes to your brain, taurate goes to your heart.",
-   "reality": "Your gut splits the magnesium off and absorbs it as plain magnesium either way. A 2026 review found no known route that sends one form to one organ.",
+   "reality": "There is no good evidence for either. Magnesium is absorbed as plain magnesium whatever it was attached to, and a 2026 review of the research could not establish a route that sends one form to one organ.",
    "sources": [
     {
      "pmid": "43030278",
@@ -1581,7 +1664,7 @@
      "funding_or_coi": "Narrative review; funding not checked."
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "D"
   },
   {
    "claim": "Epsom salt baths and magnesium oil top up your magnesium through your skin.",
@@ -1624,11 +1707,11 @@
      "funding_or_coi": "One author's contact email is at Protina."
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "ZMA raises testosterone and builds muscle.",
-   "reality": "Not in the 8 week trial in trained men. Hormones, muscle and strength all matched placebo.",
+   "reality": "Not in the 8 week trial in 42 trained men, where hormones, muscle and strength all matched placebo. A second small trial (14 men) found no change in testosterone either.",
    "sources": [
     {
      "pmid": "18500945",
@@ -1641,9 +1724,21 @@
      "read": "abstract",
      "finding_quote": "no significant differences were observed between groups in anabolic or catabolic hormone status, body composition, 1-RM bench press and leg press",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "17882141",
+     "doi": "10.1038/sj.ejcn.1602899",
+     "title": "Serum testosterone and urinary excretion of steroid hormone metabolites after administration of a high-dose zinc supplement",
+     "first_author": "Koehler",
+     "year": 2009,
+     "journal": "Eur J Clin Nutr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "No significant changes in serum total and serum free testosterone were observed in response to ZMA use.",
+     "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   },
   {
    "claim": "Magnesium oxide is useless.",
@@ -1674,7 +1769,7 @@
      "funding_or_coi": null
     }
    ],
-   "evidence_grade": null
+   "evidence_grade": "C"
   }
  ],
  "surprises": [
@@ -1789,7 +1884,7 @@
  "unsure": [
   "Whether magnesium helps mainly people who eat too little of it. Several trials hint at this, few were designed to test it.",
   "The 2025 erratum on Hausenblas 2024 (L-threonate and sleep) could not be opened, so we do not know what changed.",
-  "Units for the fasting glucose result in Maqrashi 2025 are not stated in the abstract (probably mmol/L).",
+  "Maqrashi 2025 never prints a unit for the fasting glucose result. Its baseline table is on the mmol/L scale, so we read it as mmol/L.",
   "The exact blood pressure number for people with normal blood pressure in Argeros 2025 was not found in the text we could read.",
   "Who funded several product trials (Schuster 2025, Lopresti 2025, Barna 2021, Zhang 2022). We only note what the papers or author listings state.",
   "Elemental percentages for oxide, citrate, malate, taurate, chloride, sulfate and aspartate are our own calculations from chemical formulas. The NIH Office of Dietary Supplements page could not be opened to cross-check.",
