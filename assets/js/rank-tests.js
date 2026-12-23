@@ -347,7 +347,7 @@
   function crowdHow(test) {
     if (test.crowd === "runners") return "Race times are easy to find, but most people who run every week never race. We started from race times and adjusted for that.";
     if (test.kind !== "lift") return "This is one of our rougher estimates. The studies of people who train are small." + (test.id === "ffmi" ? " Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift." : "");
-    return "Nobody has tested a random sample of lifters. Gym members who\u2019ve been tested are a little weaker than most, and people who log their lifts online are stronger than most, so we put lifters between the two. We also checked it against the strength levels on our 1-Rep Max calculator: an intermediate lifter there beats roughly 8 in 10 lifters their size here.";
+    return "Nobody has tested a random sample of lifters. Gym members who\u2019ve been tested are a little weaker than most, and people who log their lifts online are stronger than most, so we put lifters between the two. We also checked it against the strength levels on our 1-Rep Max calculator: an intermediate lifter there beats roughly 8 in 10 lifters of the same weight. Your rank here counts everyone who lifts, whatever they weigh.";
   }
 
   return {
