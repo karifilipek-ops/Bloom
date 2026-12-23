@@ -2,7 +2,10 @@
 - Re-run Scite `verify_papers` on every file whose `unsure` says "Scite check pending" (limit was hit 2026-12-23; first: beetroot).
 - Clear every `unsure` line. Final retraction check across all 62. Final `compare.py` read, claim by claim.
 - Protein Powder: read Consumer Reports' 2025 lead test at the source (site is blocked from here) before deciding whether to mention it.
-- Recounts against the "must beat the comparison group" rule (see RECOUNT.md), done 2026-12-23: fish-oil, bcaas, magnesium, vitamin-d, beta-alanine, betaine, beetroot, creatine, glutamine. Still to come back: citrulline, hmb, protein-powder, sodium-bicarbonate.
+- Recounts against the "must beat the comparison group" rule (see RECOUNT.md): all 13 done 2026-12-23.
+- Retractions: every PMID on the 62 pages was compared on 2026-12-23 with PubMed lists of 381 retracted and 158 expression-of-concern papers (supplement searches, not every retraction). Only match: Besselink 2008 (probiotics, concern), already noted. DOI-only sources weren't covered, so the Scite pass is still needed.
+- HMB Recovery: open Correia 2018 in full. A direct win over placebo could return the row to C.
+- HMB Muscle Strength: Arazi 2015, Asadi 2017, Hajsalimi 2019 and Ansari 2022 report gains but sit outside the pooled number. Look for a newer review that includes them.
 - Tongkat Ali: the NIH LiverTox page (PMID 39527684) wouldn't open. Open it and check it against the Liver Injury row.
 - Alpha-GPC: Cruse 2018 (thesis, encompass.eku.edu/etd/518) was read from its abstract only. Open the full text and check mood, reaction errors and push-up force. Also look for published results of the Korean dementia-prevention trials reported in the press in 2026.
 - Rhodiola: Jia and Zhao marathon papers weren't found (known only from Wang 2025's table); Whig 2022 (mania case) seen by title only. Duncan 2015 and Zheng 2023 read as abstracts.
