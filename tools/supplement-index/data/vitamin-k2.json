@@ -3,7 +3,7 @@
  "name": "Vitamin K2",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Most people can skip it. K2 may slow calcium build-up in arteries on scans, but it hasn't been shown to prevent heart attacks or broken bones, and you don't need it just because you take vitamin D. If you take warfarin, avoid it unless your doctor says otherwise.",
  "rows": [
   {
@@ -15,7 +15,7 @@
    "direction": "improves",
    "studies": 14,
    "studies_min": true,
-   "studies_basis": "Counted by hand: randomized trials that added vitamin K2 and compared bone density with a group not taking it. 4 found a benefit, 3 were split and 7 found none. Left out: vitamin K1, cheese, comparisons with another bone drug, trials led by Sato or Iwamoto (many of their papers have been retracted), and Ushiroyama 2002 and Hirao 2008, because we couldn't see a clear K2 result against the matching group.",
+   "studies_basis": "Counted by hand: randomized trials that added vitamin K2 and compared bone density with a group not taking it. 5 found a benefit, 1 was split and 8 found none. Trials in people whose illness or medicine is itself the reason bone is changing are left out, whichever way they went: liver cirrhosis, leuprolide, steroids, organ transplant and dialysis. Also left out: vitamin K1, cheese, comparisons with another bone drug, trials led by Sato or Iwamoto (many of their papers have been retracted), and Ushiroyama 2002, because we couldn't see a clear K2 result against the matching group.",
    "counted_trials": [
     {
      "pmid": "10750566",
@@ -33,14 +33,19 @@
      "result": "none"
     },
     {
-     "pmid": "19937427",
-     "who": "Emaus 2010",
+     "pmid": "18470667",
+     "who": "Hirao 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19113922",
+     "who": "Binkley 2009",
      "result": "none"
     },
     {
-     "pmid": "20177349",
-     "who": "Forli 2010",
-     "result": "split"
+     "pmid": "19937427",
+     "who": "Emaus 2010",
+     "result": "none"
     },
     {
      "pmid": "21860562",
@@ -78,50 +83,45 @@
      "result": "none"
     },
     {
-     "pmid": "36460034",
-     "who": "Levy-Schousboe 2023",
-     "result": "split"
-    },
-    {
      "pmid": "37338608",
      "who": "Moore 2023",
      "result": "none"
     }
    ],
-   "participants": 4050,
+   "participants": 4262,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The trials disagree. Of 14, 4 found a benefit, 3 were split and 7 found none. When they're combined, there's about a 1% gain in the spine and nothing clear at the hip, and it shrinks when weaker trials are removed.",
+   "grade_reason": "The trials disagree. Of 14, 5 found a benefit, 1 was split and 8 found none. A review that combined 10 of them, mostly prescription-dose trials, found about a 1% gain in the spine, right at the edge of being worth having, and nothing clear at the hip. In a review of K1 and K2 together, the gain faded once weaker trials were removed.",
    "safety_label": null,
-   "effect_number": "Spine: +1.02% (95% CI 0.30 to 1.75, 10 trials, Ma 2022). Hip (4 trials) and femoral neck (5 trials): no clear difference. K2 on its own, without other treatment: spine not significant (P = 0.16). That pool includes trials by Iwamoto, an author with several retractions.",
-   "real_life": "About 1% more bone in the spine than without it, over 6 months to 3 years. That's small, and a scan is not the same thing as fewer broken bones.",
+   "effect_number": "Spine: +1.02% (95% CI 0.30 to 1.75, 10 trials, Ma 2022). Hip (4 trials) and femoral neck (5 trials): no clear difference. K2 on its own, without other treatment: spine not significant (P = 0.16). 7 of the 10 spine trials used 45 mg of MK-4 and 3 used MK-7 (180 to 375 mcg). Two of the 10 are by Iwamoto, an author with several retractions.",
+   "real_life": "About 1% more bone in the spine, over 6 months to 3 years. But 7 of the 10 trials behind that number used a prescription dose, hundreds of times bigger than a capsule. Of the 3 that used capsule-size doses, 2 found nothing.",
    "groups": [
     {
      "group": "MK-7 at supplement doses, women past menopause",
-     "finding": "Split. 180 mcg a day for 3 years slowed bone loss in the spine and hip neck in 244 women. 360 mcg for 1 year (334 women) and 375 mcg for 3 years (142 women) did nothing."
+     "finding": "Split. 180 mcg a day for 3 years slowed bone loss in the spine and hip neck in 244 women, using a K2 seller's own branded capsules. 360 mcg for 1 year (334 women) and 375 mcg for 3 years (142 women) did nothing."
     },
     {
      "group": "Taken with vitamin D and calcium",
-     "finding": "In 142 women with thinning bones who all took vitamin D and calcium, adding K2 for 3 years made no difference. An older pool of 8 small trials of vitamin K plus vitamin D found a small gain."
+     "finding": "Mostly nothing extra. Adding K2 made no difference in 142 women with thinning bones over 3 years, or in a trial of 381 healthy women over 1 year at a prescription dose. One small 6-month trial of 78 women did find a gain. So did an older pool of 8 small trials, but that one mixed K1 and K2."
     },
     {
      "group": "MK-4 at 45 mg a day, a prescription dose",
-     "finding": "Two trials in women with osteoporosis found gains. Bigger ones didn't: 325 healthy women over 3 years, and 1,874 women already on a bone drug."
+     "finding": "Four smaller trials found gains, with 48 to 241 women each. Bigger ones didn't: 325 healthy women over 3 years, 381 healthy women over 1 year, and 1,874 women already on a bone drug."
     },
     {
      "group": "Men",
      "finding": "One trial included men, at 50 or 90 mcg a day for a year, and saw no effect in them."
     },
     {
-     "group": "People on dialysis",
-     "finding": "Mixed in one trial of 123 people: the spine did better on K2, but part of the forearm lost more bone."
+     "group": "When an illness or medicine is thinning the bone",
+     "finding": "Not counted in the grade. In small trials, prescription-dose K2 slowed spine bone loss in women with cirrhosis, on leuprolide or on steroids. Dialysis and transplant trials were mixed. This is for your specialist, not a capsule from a shop."
     }
    ],
    "dose": "MK-7: 50 to 375 mcg a day. MK-4: usually 45 mg a day, a prescription dose",
    "duration": "6 months to 3 years",
-   "plain_english": "K2 might slow bone loss a little in women past menopause, but good trials disagree. Two solid ones, at 360 and 375 mcg a day, found nothing. Taking it with vitamin D and calcium didn't clearly add anything either. Almost all of this is in older women, so it says little about young lifters.",
+   "plain_english": "K2 might slow bone loss a little in women past menopause, but good trials disagree. Two solid ones at capsule-size doses, 360 and 375 mcg a day, found nothing. Taking it with vitamin D and calcium didn't clearly add anything either. Almost all of this is in older women, so it says little about young lifters.",
    "sources": [
     {
      "pmid": "36033779",
@@ -181,6 +181,78 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "K(2) did not affect the DXA-BMD, but BMC and the FNW had increased relative to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19113922",
+     "doi": "10.1359/JBMR.081254",
+     "title": "Vitamin K treatment reduces undercarboxylated osteocalcin but does not alter bone turnover, density, or geometry in healthy postmenopausal North American women.",
+     "first_author": "Binkley N",
+     "year": 2009,
+     "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No effect of phylloquinone or MK4 on lumbar spine or proximal femur BMD or proximal femur geometric parameters was observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18470667",
+     "doi": "10.1007/s00774-007-0823-3",
+     "title": "Response of serum carboxylated and undercarboxylated osteocalcin to alendronate monotherapy and combined therapy with vitamin K2 in postmenopausal women.",
+     "first_author": "Hirao M",
+     "year": 2008,
+     "journal": "Journal of bone and mineral metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Addition of vitamin K(2) enhanced the decrease of undercarboxylated osteocalcin levels and led to a greater increase of femoral neck bone mineral density.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21860562",
+     "doi": "10.3346/jkms.2011.26.8.1093",
+     "title": "Vitamin K supplement along with vitamin D and calcium reduced serum concentration of undercarboxylated osteocalcin while increasing bone mineral density in Korean postmenopausal women over sixty-years-old.",
+     "first_author": "Je SH",
+     "year": 2011,
+     "journal": "Journal of Korean medical science",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "addition of vitamin K to vitamin D and calcium supplements in the postmenopausal Korean women increase the L3 BMD",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12003435",
+     "doi": "10.1111/j.1572-0241.2002.05618.x",
+     "title": "Vitamin K2 (menatetrenone) for bone loss in patients with cirrhosis of the liver.",
+     "first_author": "Shiomi S",
+     "year": 2002,
+     "journal": "The American journal of gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The changes in BMD at each timepoint differed significantly between the control and treated groups (p = 0.008 for 1 yr and p = 0.002 for 2 yr).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10443663",
+     "doi": "10.1210/jcem.84.8.5920",
+     "title": "Use of vitamin K2 (menatetrenone) and 1,25-dihydroxyvitamin D3 in the prevention of bone loss induced by leuprolide.",
+     "first_author": "Somekawa Y",
+     "year": 1999,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Vitamin K2, especially when combined with 1,25-(OH)2D3, can partially prevent bone loss caused by estrogen deficiency.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14712427",
+     "doi": "10.1053/j.ajkd.2003.09.013",
+     "title": "Protective effect of vitamins K2 and D3 on prednisolone-induced loss of bone mineral density in the lumbar spine.",
+     "first_author": "Yonemura K",
+     "year": 2004,
+     "journal": "American journal of kidney diseases : the official journal of the National Kidney Foundation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The preventive effect in groups K and D + K on loss of bone mineral density induced by prednisolone was similar to that in group D.",
      "funding_or_coi": null
     },
     {
@@ -299,8 +371,8 @@
    "grade_override": null,
    "grade_reason": "With the retracted trials gone, 3 of 4 trials found no difference, including the two big ones (4,378 and 1,874 people). The one that found fewer fractures was much smaller, with 241 people. None of the four used a dummy pill, as far as we could see.",
    "safety_label": null,
-   "effect_number": "Any fracture, K2 plus risedronate against risedronate alone: rate ratio 1.07 (95% CI 0.81 to 1.42, 1,874 women). Pooled, 6 trials: RR 0.96, P = 0.65 (Ma 2022 abstract; the paper's body gives RR 0.56, 95% CI 0.28 to 1.11, also not clear). Spine fractures, MK-4: RR 0.87 (95% CI 0.64 to 1.20, 5 trials, Su 2019).",
-   "real_life": "In the largest trial, 4,378 women took calcium with or without 45 mg of K2 for 3 years. New spine fractures were no less common with K2.",
+   "effect_number": "Any fracture, K2 plus risedronate against risedronate alone: rate ratio 1.07 (95% CI 0.81 to 1.42, 1,874 women). Pooled, 6 trials: RR 0.96, P = 0.65 (Ma 2022 abstract; the paper's body gives RR 0.56, 95% CI 0.28 to 1.11, also not clear).",
+   "real_life": "In 1,874 women on a bone drug, there were about 149 new breaks per 1,000 women over 2 years with K2 added, and about 138 without it. In the largest trial, with 4,378 women, spine fractures were no less common with K2 either.",
    "groups": [
     {
      "group": "What the retractions changed",
@@ -370,18 +442,6 @@
      "read": "full_text",
      "finding_quote": "The overall effect test of the six RCTs showed no significant difference in fracture incidence between the two groups (RR=0.96, P=0.65).",
      "funding_or_coi": "Jiangsu province research grants; no conflicts declared."
-    },
-    {
-     "pmid": "30734066",
-     "doi": "10.1007/s00198-019-04853-7",
-     "title": "The efficacy and safety of menatetrenone in the management of osteoporosis: a systematic review and meta-analysis of randomized controlled trials.",
-     "first_author": "Su S",
-     "year": 2019,
-     "journal": "Osteoporosis international : a journal established as result of cooperation between the European Foundation for Osteoporosis and the National Osteoporosis Foundation of the USA",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "menatetrenone was associated with a nonsignificantly decreased risk of vertebral fracture (five studies, N = 5508, RR = 0.87, 95% CI 0.64 to 1.20)",
-     "funding_or_coi": null
     }
    ],
    "counter_evidence": "Shiraki 2000 found fewer fractures with MK-4. A 2019 review of K1 and K2 together found 28% lower odds of a clinical fracture, but the result was no longer clear in the better trials alone, and it was published before the Yamaguchi study was retracted. The 2022 pool also turned positive when the largest trial was taken out, which isn't a good reason to believe it.",
@@ -511,7 +571,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Ten of 14 trials found nothing, mostly in people with kidney disease or diabetes. But two newer heart-scan trials saw calcium build up more slowly, and one 3-year trial in healthy women found less stiff arteries. That's a real split.",
+   "grade_reason": "Ten of 14 trials found nothing, mostly in people with kidney disease or diabetes. But two newer scan trials saw calcium build up more slowly, and one 3-year trial in healthy women found less stiff arteries. That's a real split.",
    "safety_label": null,
    "effect_number": "Coronary calcium score, pooled K1 and K2: 17 points less increase (95% CI 0.6 to 34, Li 2023, 14 trials in the review). K2 alone, 360 mcg for 2 years: median 135 to 184, against 145 to 214 on placebo (P = 0.02). K2 plus D3: 52 points less increase (95% CI 24 to 79).",
    "real_life": "A heart calcium score counts the calcium a scan sees in your heart's arteries. In a 2-year trial it rose from about 135 to 184 with K2, and from 145 to 214 on placebo. So it slowed. It didn't stop or reverse.",
@@ -522,11 +582,11 @@
     },
     {
      "group": "K2 plus vitamin D, two big Danish trials",
-     "finding": "In 398 people with a lot of heart calcium, the score rose 196 points instead of 248 over 2 years. In 365 older men with calcium on a heart valve, the same pills did nothing for the valve and made no clear difference in the arteries."
+     "finding": "In 398 people with a lot of heart calcium, the score rose 196 points instead of 248 over 2 years. A K2 maker paid for that one. In 365 older men with calcium on a heart valve, the same pills did nothing for the valve and made no clear difference in the arteries."
     },
     {
      "group": "Healthy women past menopause",
-     "finding": "180 mcg of MK-7 a day for 3 years made arteries less stiff in 244 women. The capsules came from a K2 maker."
+     "finding": "180 mcg of MK-7 a day for 3 years made arteries less stiff in 244 women. The capsules were a K2 seller's own brand."
     },
     {
      "group": "People with kidney disease",
@@ -539,7 +599,7 @@
    ],
    "dose": "90 to 400 mcg of MK-7 a day in most trials",
    "duration": "3 months to 3 years",
-   "plain_english": "This is the most interesting claim for K2, and it still isn't settled. Calcium slowly builds up in some people's arteries, and a few newer trials found K2 slowed it on scans. Most trials found nothing. Slowing calcium on a scan also isn't the same as preventing a heart attack, and nobody has shown that K2 does that.",
+   "plain_english": "This is the most interesting claim for K2, and it still isn't settled. Calcium slowly builds up in some people's arteries, and a few newer trials found K2 slowed it on scans. Most trials found nothing. Slowing calcium on a scan also isn't the same as preventing a heart attack, and nobody has shown that K2 does that. Several of the positive trials were paid for or supplied by K2 makers.",
    "sources": [
     {
      "pmid": "42268593",
@@ -609,12 +669,12 @@
      "year": 2023,
      "journal": "Kidney international reports",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "The CAC scores between the 2 groups were not statistically different at the end of 18 months (relative mean difference [RMD] 0.85, 95% CI 0.55-1.31).",
-     "funding_or_coi": null
+     "funding_or_coi": "One author had grants from NattoPharma, a K2 seller, outside this work, and another owned shares in a vitamin K test company."
     }
    ],
-   "counter_evidence": "A 2026 review says K2 hasn't given repeatable benefits on calcium scans, and that K1 has the steadier results of the two. The first big Danish trial found no effect on heart valve calcium. A 2019 trial in type 2 diabetes even leaned slightly the wrong way.",
+   "counter_evidence": "A 2026 review says K2 hasn't given repeatable benefits on calcium scans, and that K1 has the steadier results of the two. The first big Danish trial found no effect on heart valve calcium. A 2019 trial in type 2 diabetes even leaned slightly the wrong way. For a benefit: a 2015 kidney disease trial, counted as no effect because calcium scores didn't differ, did find that the neck artery wall thickened less with K2 plus vitamin D than with vitamin D alone (0.06 against 0.14 mm).",
    "counter_sources": [
     {
      "pmid": "42851346",
@@ -650,6 +710,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "MK-7 supplementation tended to increase active calcification measured with 18F-NaF PET activity compared with placebo, but no effect was found on conventional CT.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26176325",
+     "doi": "10.20452/pamw.3041",
+     "title": "Effect of vitamin K2 on progression of atherosclerosis and vascular calcification in nondialyzed patients with chronic kidney disease stages 3-5.",
+     "first_author": "Kurnatowska I",
+     "year": 2015,
+     "journal": "Polskie Archiwum Medycyny Wewnetrznej",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The increase of CCA-IMT was significantly lower in the K+D group compared with the D group",
      "funding_or_coi": null
     }
    ]
@@ -688,7 +760,7 @@
    "grade_reason": "D here means not properly tested. Only 3 small trials compared heart problems, all in people on dialysis, and none showed a clear difference. We searched for a large trial and didn't find one.",
    "safety_label": null,
    "effect_number": "Dialysis: major heart events or death, hazard ratio 0.98 (95% CI 0.50 to 1.94, 178 people). K2 plus vitamin D in older men: 10 events against 10 (365 men, 2 years).",
-   "real_life": "In 365 older men taking K2 with vitamin D or placebo for 2 years, 10 in each group had a heart or blood vessel event.",
+   "real_life": "In 365 older men taking K2 with vitamin D or a dummy pill for 2 years, 10 in each group had a heart or blood vessel event. That's about 55 per 1,000 either way.",
    "groups": [
     {
      "group": "People who eat more K2 in food",
@@ -707,9 +779,9 @@
      "year": 2023,
      "journal": "Kidney international reports",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "The composite outcome of MACE and mortality was not statistically different between the 2 groups (Hazard ratio = 0.98, 95% CI 0.50-1.94).",
-     "funding_or_coi": null
+     "funding_or_coi": "One author had grants from NattoPharma, a K2 seller, outside this work, and another owned shares in a vitamin K test company."
     },
     {
      "pmid": "38128853",
@@ -825,15 +897,21 @@
    ]
   },
   {
-   "id": "bleeding",
-   "claim": "Bleeding",
+   "id": "blood-clots",
+   "claim": "Blood Clots",
    "type": "safety",
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "worsens",
-   "studies": 3,
-   "studies_basis": "Counted by hand: 3 controlled trials checked bleeding or clotting on K2. One was in healthy adults and two were in people on dialysis, and none found harm. None of them tested K2 with warfarin. That warning rests on a dose test in 18 healthy volunteers with no comparison group, plus patients whose blood tests changed after eating natto.",
+   "studies": 5,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: 5 controlled trials checked for clotting trouble or clotting tests on K2. One was in healthy adults, one in healthy children and three in people on dialysis, and none found harm. There may be more that checked and said little about it. None of them tested K2 with warfarin. That warning rests on a dose test in 18 healthy volunteers with no comparison group, plus patients whose blood tests changed after eating natto.",
    "counted_trials": [
+    {
+     "pmid": "19450370",
+     "who": "van Summeren 2009",
+     "result": "none"
+    },
     {
      "pmid": "22289649",
      "who": "Theuwissen 2012",
@@ -845,19 +923,24 @@
      "result": "none"
     },
     {
+     "pmid": "37705910",
+     "who": "Haroon 2023",
+     "result": "none"
+    },
+    {
      "pmid": "38128853",
      "who": "Bladbjerg 2024",
      "result": "none"
     }
    ],
-   "participants": 297,
+   "participants": 530,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "K2 works directly against warfarin and similar drugs, and it did so at doses smaller than most capsules. In people not on those drugs, 3 trials saw no clotting or bleeding problem.",
+   "grade_reason": "The danger here is a clot, not bleeding. K2 works directly against warfarin and similar drugs, and it did so at doses smaller than most capsules. In people not on those drugs, 5 trials saw no extra clotting.",
    "safety_label": "Can weaken warfarin",
-   "effect_number": "18 volunteers on acenocoumarol, a drug like warfarin: 45 mcg of MK-7 a day cut the average INR (a clotting test) by about 40%. 10 mcg a day lowered it enough to matter in at least 40% of them, and 20 mcg in at least 60%.",
+   "effect_number": "18 volunteers on acenocoumarol, a drug like warfarin: 45 mcg of MK-7 a day cut the average INR (a clotting test) by about 40%. 10 mcg a day lowered it enough to matter in at least 40% of them, and 20 mcg in at least 60%. Dialysis, 178 people over 18 months: 39 people had a problem with their dialysis access on K2, 38 without.",
    "real_life": "A dose of 10 mcg, about a tenth of a common 100 mcg capsule, was enough to throw off the blood test in at least 4 in 10 volunteers.",
    "groups": [
     {
@@ -874,12 +957,12 @@
     },
     {
      "group": "Not on a blood thinner",
-     "finding": "No extra clotting was seen at up to 360 mcg a day in healthy adults, or in people on dialysis over a year."
+     "finding": "No extra clotting was seen at up to 360 mcg a day in healthy adults, or in three trials of people on dialysis lasting up to 18 months."
     }
    ],
    "dose": "As little as 10 mcg of MK-7 a day",
    "duration": "Within weeks. MK-7 stays in the blood for days and builds up",
-   "plain_english": "If you take warfarin, skip K2 unless your doctor says otherwise. Warfarin works by blocking vitamin K, so a K2 pill can cancel part of it and leave you at risk of a clot. Newer blood thinners like apixaban don't have this problem. If you take no blood thinner, normal doses haven't caused clotting trouble in trials.",
+   "plain_english": "If you take warfarin, skip K2 unless your doctor says otherwise. Warfarin prevents clots by blocking vitamin K, so a K2 pill can cancel part of it and leave you at risk of a clot. Newer blood thinners like apixaban don't have this problem. If you take no blood thinner, normal doses haven't caused clotting trouble in trials.",
    "sources": [
     {
      "pmid": "23530987",
@@ -954,6 +1037,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "37705910",
+     "doi": "10.1016/j.ekir.2023.06.011",
+     "title": "Randomized Controlled Clinical Trial of the Effect of Treatment with Vitamin K2 on Vascular Calcification in Hemodialysis Patients (Trevasc-HDK).",
+     "first_author": "Haroon S",
+     "year": 2023,
+     "journal": "Kidney international reports",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there was no increase in adverse events with vitamin K2 and in particular no increase in vascular access clotting",
+     "funding_or_coi": "One author had grants from NattoPharma, a K2 seller, outside this work, and another owned shares in a vitamin K test company."
+    },
+    {
+     "pmid": "19450370",
+     "doi": "10.1017/S0007114509382100",
+     "title": "The effect of menaquinone-7 (vitamin K2) supplementation on osteocalcin carboxylation in healthy prepubertal children.",
+     "first_author": "van Summeren MJ",
+     "year": 2009,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In both groups, bone markers and coagulation parameters remained constant over time.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "33753537",
      "doi": "10.1681/ASN.2020111566",
      "title": "Safety and Efficacy of Vitamin K Antagonists versus Rivaroxaban in Hemodialysis Patients with Atrial Fibrillation: A Multicenter Randomized Controlled Trial.",
@@ -985,11 +1092,12 @@
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
-   "applies_to": "People with high blood sugar",
-   "effect": "small",
+   "applies_to": null,
+   "effect": "mixed",
    "direction": "improves",
-   "studies": 4,
-   "studies_basis": "Counted by hand: randomized trials of K2 in people with type 2 diabetes that compared blood sugar between groups. 3 found a benefit and 1 found none. A 2026 pool of 8 trials found the same direction but also includes K1 and K4. It lists a fifth K2 trial (Adeli 2023) whose people look identical to those in Karamzad 2020, so we don't count it.",
+   "studies": 6,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: randomized trials of K2 that compared fasting blood sugar or HbA1c (a 3-month average) between groups. 2 found a benefit, 1 was split and 3 found none. The benefit and split trials were all in type 2 diabetes. Two reports from Harbin, China (Zhang 2023 and Zhang 2025) share one registration number, city, dose and length, so we count them once, as split. A 2025 pool of 6 MK-7 trials found lower HbA1c, but no clear drop in fasting sugar. Not counted: Adeli 2023, whose people look identical to those in Karamzad 2020, and a trial that only reported insulin sensitivity.",
    "counted_trials": [
     {
      "pmid": "32617013",
@@ -1002,34 +1110,48 @@
      "result": "none"
     },
     {
+     "pmid": "33133563",
+     "who": "Tarkesh 2020",
+     "result": "none"
+    },
+    {
      "pmid": "33159574",
      "who": "Rahimi Sakak 2021",
      "result": "benefit"
     },
     {
-     "pmid": "37147641",
-     "who": "Zhang 2023",
-     "result": "benefit"
+     "pmid": "40464168",
+     "who": "Zhang 2023 and 2025 (one trial)",
+     "result": "split"
+    },
+    {
+     "pmid": "42193338",
+     "who": "Olivares-Ochoa 2026",
+     "result": "none"
     }
    ],
-   "participants": 248,
-   "consistency": "moderate",
+   "participants": 400,
+   "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three of 4 small trials in people with type 2 diabetes found lower blood sugar. They're short, a quarter of the people dropped out in two of them, and reviews disagree on whether vitamin K helps overall.",
+   "grade_reason": "Of 6 small trials, 2 found lower blood sugar, 1 was split and 3 found nothing. The better results are all in people with type 2 diabetes. No review has shown a clear drop in fasting sugar from K2 on its own, and one of the better-looking trials lost a quarter of its people.",
    "safety_label": null,
-   "effect_number": "Fasting blood sugar: 24 mg/dL lower than placebo after 12 weeks (95% CI 3 to 45, Karamzad 2020), and 126 against 144 mg/dL after 6 months (Zhang 2023). Pooled K1, K2 and K4 in people with diabetes or prediabetes: SMD -0.22 (95% CI -0.39 to -0.05, 8 trials).",
-   "real_life": "In two trials, people with type 2 diabetes ended about 20 mg/dL lower on fasting blood sugar than the comparison group. With so few people, the real gap could be much smaller.",
+   "effect_number": "Fasting sugar in type 2 diabetes: 24 mg/dL lower than placebo after 12 weeks (95% CI 3 to 45, Karamzad 2020). Harbin trial, 6 months: 126 against 144 mg/dL (P = 0.048) in the first report of 60 people, but P = 0.056 in the fuller report of 102. HbA1c, MK-7 pool of 6 trials: SMD -0.32 (95% CI -0.55 to -0.09). Pooled K1, K2 and K4 in diabetes or prediabetes, fasting sugar: SMD -0.22 (95% CI -0.39 to -0.05, 8 trials).",
+   "real_life": "In one small trial, people with type 2 diabetes ended about 24 mg/dL lower on fasting sugar than those on a dummy pill. In another, a first report of 60 people looked just as good, but the fuller report of 102 found no clear drop in fasting sugar, though the 3-month average (HbA1c) did improve.",
    "groups": [
     {
-     "group": "People with normal blood sugar",
-     "finding": "No drop seen. A year of 375 mcg a day didn't change insulin sensitivity in 148 women past menopause, and a review of 8 vitamin K trials in all kinds of people found no change in fasting sugar."
+     "group": "People with type 2 diabetes",
+     "finding": "Unsettled. 2 of 4 trials found lower blood sugar, 1 was split and 1 found no difference. HbA1c, the 3-month average, looked better than fasting sugar did. In the split trial, the yogurt came from Sungen, the company name also behind the leg cramp capsules."
+    },
+    {
+     "group": "People without diabetes",
+     "finding": "No drop seen. Fasting sugar didn't change in 84 women with PCOS or in 46 young adults with extra weight. A year of 375 mcg a day didn't change insulin sensitivity in 148 women past menopause."
     }
    ],
    "dose": "90 to 360 mcg of MK-7 a day",
-   "duration": "3 to 6 months",
-   "plain_english": "If your blood sugar is normal, don't expect K2 to change it. If you have type 2 diabetes, it might bring it down a bit, but it doesn't replace your medicine. The trials so far are few and small, so treat this as a maybe.",
+   "duration": "2 to 6 months",
+   "plain_english": "If your blood sugar is normal, don't expect K2 to change it. If you have type 2 diabetes, it might bring it down a bit, but the trials are few, small and don't agree. It doesn't replace your medicine.",
    "sources": [
     {
      "pmid": "32617013",
@@ -1068,6 +1190,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "40464168",
+     "doi": "10.1002/jcsm.13840",
+     "title": "Vitamin K2 Alleviates Insulin Resistance Associated Skeletal Muscle Atrophy via the AKT/mTOR Signalling Pathway.",
+     "first_author": "Zhang Y",
+     "year": 2025,
+     "journal": "Journal of cachexia, sarcopenia and muscle",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The FBG showed a decreasing trend in the VK2 group, but the overall comparison (p _treatment × time_ = 0.056)",
+     "funding_or_coi": "The yogurt with and without K2 came from Sungen Bioscience. Authors declared no conflicts."
+    },
+    {
      "pmid": "32831908",
      "doi": "10.1186/s13098-020-00580-w",
      "title": "Effect of supplementation with vitamins D3 and K2 on undercarboxylated osteocalcin and insulin serum levels in patients with type 2 diabetes mellitus: a randomized, double-blind, clinical trial.",
@@ -1077,6 +1211,42 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "In vitamin K2 group a significant decrease in glycemia (p = 0.002)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33133563",
+     "doi": "10.1002/fsn3.1837",
+     "title": "Beneficial health effects of Menaquinone-7 on body composition, glycemic indices, lipid profile, and endocrine markers in polycystic ovary syndrome patients.",
+     "first_author": "Tarkesh F",
+     "year": 2020,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "we did not observe any significant effect of vitamin K supplementation on fasting serum glucose",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42193338",
+     "doi": "10.3390/biomedicines14051011",
+     "title": "Vitamin K2 Supplementation Reduces Cardiometabolic Risk Factors in Young Adults with Overweight and Obesity-A Randomized Placebo-Controlled Trial.",
+     "first_author": "Olivares-Ochoa XC",
+     "year": 2026,
+     "journal": "Biomedicines",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant effects were observed on body composition, glucose metabolism, or vitamin K-dependent proteins.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40054729",
+     "doi": "10.1016/j.prostaglandins.2025.106970",
+     "title": "Effect of Menaquinone-7 (MK-7) Supplementation on Anthropometric Measurements, Glycemic Indices, and Lipid Profiles: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Nikpayam O",
+     "year": 2025,
+     "journal": "Prostaglandins & other lipid mediators",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "HbA1c (SMD=-0.32; 95 % CI: -0.55, -0.09; P = 0.007, I2 = 86.8 %, P = 0.000)",
      "funding_or_coi": null
     },
     {
@@ -1092,7 +1262,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2024 review of vitamin K trials found no effect on blood sugar (1 mg/dL lower, and it could be nothing). In Aguayo-Ruiz 2020, blood sugar fell in every group, including the one without K2.",
+   "counter_evidence": "A 2024 review of vitamin K trials found no effect on blood sugar (1 mg/dL lower, and it could be nothing). The 2026 pool that did find a drop mixes K2 with K1 and K4. In Aguayo-Ruiz 2020, blood sugar fell in every group, including the one without K2.",
    "counter_sources": [
     {
      "pmid": "38282652",
@@ -1146,10 +1316,10 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Both trials found fewer cramps, but there are only two, from one research group. The main paper had to be retracted and replaced, and its results still look more exact than its own numbers allow. It needs repeating by someone else.",
+   "grade_reason": "The main paper was retracted and replaced with a corrected version, and we couldn't read the notice that says why. In that corrected version its results still look more exact than its own numbers allow. Both trials found fewer cramps, but there are only two, from one research group. It needs repeating by someone else.",
    "safety_label": null,
    "effect_number": "Night leg cramps, 199 adults: 0.96 a week on K2 against 3.63 on placebo after 8 weeks, difference 2.67 fewer (published 95% CI 2.49 to 2.86). From the published spread of the data we work out a range nearer 2.1 to 3.2.",
-   "real_life": "In adults 65 and over, night cramps dropped from about 2.6 a week to 1 with K2. On placebo they went from 2.7 to 3.6.",
+   "real_life": "In the corrected version of the main study, night cramps in adults 65 and over dropped from about 2.6 a week to 1 with K2. On placebo they went from 2.7 to 3.6.",
    "groups": [
     {
      "group": "Adults 65 and over with night leg cramps",
@@ -1166,7 +1336,7 @@
    ],
    "dose": "180 mcg of MK-7 a day for night cramps, 360 mcg in the dialysis trial",
    "duration": "4 to 8 weeks",
-   "plain_english": "Early results for leg cramps at night look surprisingly good, but be careful with them. The main study was retracted and replaced with a corrected version in 2025, and nobody outside that research group has repeated it. It also only covers older adults. For cramps in the gym or on a run, we found nothing.",
+   "plain_english": "Be careful with this one. The main study was retracted in 2025 and replaced with a corrected version, and we couldn't read the notice that explains why. The corrected version says K2 cut leg cramps at night in older adults by a lot. Its capsules were custom made by a company called Sungen, and nobody outside that research group has repeated it. For cramps in the gym or on a run, we found nothing.",
    "sources": [
     {
      "pmid": "39466236",
@@ -1321,6 +1491,135 @@
     }
    ],
    "counter_evidence": "None found that shows faster recovery. Search: (vitamin K2 OR menaquinone) AND (VO2max OR endurance OR muscle strength OR muscle damage OR athletes OR physical performance), 88 records.",
+   "counter_sources": []
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: randomized trials of K2 that compared strength between groups. 2 found none (older people with vascular disease, and healthy adults given a hard leg workout) and 1 found stronger grip (type 2 diabetes). A trial in 95 older people who fall measured balance and physical function, not strength, so it's described but not counted.",
+   "counted_trials": [
+    {
+     "pmid": "26892582",
+     "who": "Fulton 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "40464168",
+     "who": "Zhang 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41843412",
+     "who": "Lithgow 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 253,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 3 trials measured strength. Two found no difference, and the one that did was in people with type 2 diabetes. None tested whether K2 helps people who lift get stronger.",
+   "safety_label": null,
+   "effect_number": "Grip strength in type 2 diabetes: better than placebo over 6 months (P = 0.017, 102 people). Grip in older people with vascular disease: unchanged (80 people, 6 months). Leg strength in younger and older adults: no supplement effect (71 people, 12 weeks).",
+   "real_life": "In 71 younger and older adults, 12 weeks of K2 left leg strength no different from a dummy pill.",
+   "groups": [
+    {
+     "group": "People with type 2 diabetes",
+     "finding": "Grip got a little stronger on 90 mcg a day for 6 months. Walking speed didn't clearly differ. The yogurt came from Sungen, the company name also behind the leg cramp capsules."
+    },
+    {
+     "group": "Older people",
+     "finding": "No change in grip after 6 months of 100 mcg a day. In 95 older people who'd had falls, 200 or 400 mcg a day for a year didn't improve balance or physical function, and falls were about as common."
+    },
+    {
+     "group": "Muscle size",
+     "finding": "Mixed, and not in lifters. Muscle went up a little in people with type 2 diabetes in one trial and in women with PCOS in another. A second diabetes trial and one in young adults with extra weight saw no change."
+    }
+   ],
+   "dose": "90 to 240 mcg of MK-7 a day",
+   "duration": "3 to 6 months",
+   "plain_english": "Don't buy K2 to get stronger. Two of the three trials found no difference. The third found a stronger grip, but only in people with type 2 diabetes. We found no trial in people who train with weights regularly.",
+   "sources": [
+    {
+     "pmid": "41843412",
+     "doi": "10.1249/MSS.0000000000003901",
+     "title": "The Effects of Vitamin K2 on Recovery from Muscle-Damaging Resistance Exercise in Young and Older Adults: The TAKEOVER Randomized Controlled Trial.",
+     "first_author": "Lithgow H",
+     "year": 2026,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Vitamin K2 supplementation had no effect on muscle strength, physical function, muscle soreness, or inflammatory responses in the recovery period after a bout of resistance exercise.",
+     "funding_or_coi": "Capsules supplied by Kappa Bioscience, a K2 maker, which had no role in data collection or analysis."
+    },
+    {
+     "pmid": "26892582",
+     "doi": "10.1007/s12603-015-0619-4",
+     "title": "Effect of Vitamin K on Vascular Health and Physical Function in Older People with Vascular Disease--A Randomised Controlled Trial.",
+     "first_author": "Fulton RL",
+     "year": 2016,
+     "journal": "The journal of nutrition, health & aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "all other vascular and physical function outcomes unchanged",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40464168",
+     "doi": "10.1002/jcsm.13840",
+     "title": "Vitamin K2 Alleviates Insulin Resistance Associated Skeletal Muscle Atrophy via the AKT/mTOR Signalling Pathway.",
+     "first_author": "Zhang Y",
+     "year": 2025,
+     "journal": "Journal of cachexia, sarcopenia and muscle",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "compared with the placebo group, grip strength increased significantly in the VK2 group (p _treatment × time_ = 0.017)",
+     "funding_or_coi": "The yogurt with and without K2 came from Sungen Bioscience. Authors declared no conflicts."
+    },
+    {
+     "pmid": "31211416",
+     "doi": "10.1111/jgs.16024",
+     "title": "Effect of Vitamin K2 on Postural Sway in Older People Who Fall: A Randomized Controlled Trial.",
+     "first_author": "Witham MD",
+     "year": 2019,
+     "journal": "Journal of the American Geriatrics Society",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral vitamin K2 supplementation did not improve postural sway or physical function in older people at risk of falls.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33133563",
+     "doi": "10.1002/fsn3.1837",
+     "title": "Beneficial health effects of Menaquinone-7 on body composition, glycemic indices, lipid profile, and endocrine markers in polycystic ovary syndrome patients.",
+     "first_author": "Tarkesh F",
+     "year": 2020,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "skeletal muscle mass (p < .001) increased significantly in the intervention group compared to the controls",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35365594",
+     "doi": "10.1038/s41387-022-00192-5",
+     "title": "The effect of menaquinone-7 supplementation on dp-ucMGP, PIVKAII, inflammatory markers, and body composition in type 2 diabetes patients: a randomized clinical trial.",
+     "first_author": "Karamzad N",
+     "year": 2022,
+     "journal": "Nutrition & diabetes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The body composition indices (i.e., body fat percentage, fat mass, fat free mass, muscle mass, bone mass and total body water) were not significantly different between groups or across the trial.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "For a benefit: the diabetes trial above, which also found more muscle. Search: (vitamin K2 OR menaquinone OR MK-7 OR menatetrenone) AND (grip strength OR muscle mass OR lean mass OR sarcopenia OR muscle strength) AND (randomized OR placebo), 8 records.",
    "counter_sources": []
   }
  ],
@@ -1574,10 +1873,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "No official upper limit has been set for K2. Trials have given up to 720 mcg of MK-7 a day for 2 years without a clear safety problem. That's a reason not to worry about a normal capsule, not a reason to take more.",
-  "side_effects": "Usually none at supplement doses. Some people get a mild upset stomach. At the 45 mg prescription dose, side effects were about 30% more common than without it, though serious ones weren't.",
+  "upper_limit": "No official upper limit has been set for K2. Trials have given up to 720 mcg of MK-7 a day in healthy or older people for up to 2 years without a clear safety problem. That's a reason not to worry about a normal capsule, not a reason to take more.",
+  "side_effects": "Usually none at supplement doses. Some people get a mild upset stomach. At the 45 mg prescription dose, reviews disagree: a 2019 one found side effects about 30% more common than without it, though not serious ones, and a 2022 one found no difference.",
   "interactions": "Warfarin is the big one. K2 can weaken warfarin, acenocoumarol and phenprocoumon, even at 10 mcg a day, and that raises the risk of a clot. Check multivitamins and vitamin D or bone formulas too, because many include K2. Natto counts as well. Apixaban, rivaroxaban, dabigatran and edoxaban don't work through vitamin K.",
-  "talk_to_clinician_first": "Anyone on warfarin or a similar drug, before starting K2 or stopping it. Also ask first if you have a mechanical heart valve, have had a blood clot, or have kidney disease. If you're pregnant or breastfeeding, stick to food unless your doctor suggests a supplement: we found no human trials of K2 pills showing how mothers or babies do. If you compete in a tested sport, choose a batch-tested product.",
+  "talk_to_clinician_first": "Anyone on warfarin or a similar drug, before starting K2 or stopping it. Also ask first if you have a mechanical heart valve, have had a blood clot, or have kidney disease. If you're pregnant or breastfeeding, stick to food unless your doctor suggests a supplement. Only a few small, older Japanese studies gave mothers K2, at prescription doses, and they checked babies' clotting tests, not long-term safety. If you compete in a tested sport, choose a batch-tested product.",
   "sources": [
    {
     "pmid": "23530987",
@@ -1640,6 +1939,42 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "36033779",
+    "doi": "10.3389/fpubh.2022.979649",
+    "title": "Efficacy of vitamin K2 in the prevention and treatment of postmenopausal osteoporosis: A systematic review and meta-analysis of randomized controlled trials.",
+    "first_author": "Ma ML",
+    "year": 2022,
+    "journal": "Frontiers in public health",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "the pooled analysis of adverse reactions showed no significant difference between the VK2 and control groups (RR = 1.03, 95%CI 0.87 to 1.21, P = 0.76)",
+    "funding_or_coi": "Jiangsu province research grants; no conflicts declared."
+   },
+   {
+    "pmid": "2388129",
+    "doi": "10.1097/00005176-199007000-00006",
+    "title": "Oral supplementation of vitamin K for pregnant women and effects on levels of plasma vitamin K and PIVKA-II in the neonate.",
+    "first_author": "Motohara K",
+    "year": 1990,
+    "journal": "Journal of pediatric gastroenterology and nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Twenty milligrams of VK1 (N = 11) or VK2 (N = 12) were given orally to randomly selected mothers 7 to 10 days prior to delivery.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12536346",
+    "doi": "10.1055/s-2002-36697",
+    "title": "Improvement of vitamin K status of breastfeeding infants with maternal supplement of vitamin K2 (MK40).",
+    "first_author": "Nishiguchi T",
+    "year": 2002,
+    "journal": "Seminars in thrombosis and hemostasis",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "31 infants with maternal vitamin K supplementation (15 mg/d Menatetrenone since the 14th day after parturition) (group 1) and 46 without maternal supplementation (group 2)",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "35203045",
     "doi": "10.1016/j.nut.2022.111608",
     "title": "Vitamin K2 as a potential therapeutic candidate for the prevention of muscle cramps in hemodialysis patients: A prospective multicenter, randomized, controlled, crossover pilot trial.",
@@ -1680,7 +2015,7 @@
  "myths": [
   {
    "claim": "If you take vitamin D, you have to take K2 with it",
-   "reality": "Not shown. In 142 women who all took vitamin D and calcium, adding K2 for 3 years made no difference to their bones. In a big US vitamin D trial, how much vitamin K people had in their blood made no difference either. You can take vitamin D on its own.",
+   "reality": "Not shown. In 142 women who all took vitamin D and calcium, adding K2 for 3 years made no difference to their bones. In a big US vitamin D trial, how much vitamin K people had in their blood made no difference either. And the fear that vitamin D alone puts calcium in your arteries? A review of vitamin D trials in more than 114,000 people found no extra heart attacks or other heart trouble. In a small kidney disease trial, vitamin D changed artery calcium no differently than a dummy pill. You can take vitamin D on its own.",
    "sources": [
     {
      "pmid": "33030563",
@@ -1716,6 +2051,30 @@
      "type": "observational",
      "read": "abstract",
      "finding_quote": "do not provide evidence for the assumption that vitamin K status modifies or enhances effects of vitamin D supplementation on cardiovascular or bone parameters",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41183312",
+     "doi": "10.1139/apnm-2025-0158",
+     "title": "Vitamin D supplementation and cardiovascular disease events: a systematic review and pooled meta-analysis of randomized clinical trials.",
+     "first_author": "Qudah T",
+     "year": 2026,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "compared with placebo, vitamin D did not reduce any CVD events (RR = 0.95, 95%CI: 0.88-1.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30686750",
+     "doi": "10.1053/j.jrn.2018.12.002",
+     "title": "The Effect of Long-Term Cholecalciferol Supplementation on Vascular Calcification in Chronic Kidney Disease Patients With Hypovitaminosis D.",
+     "first_author": "Samaan F",
+     "year": 2019,
+     "journal": "Journal of renal nutrition : the official journal of the Council on Renal Nutrition of the National Kidney Foundation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was no difference in VC progression between the treated and placebo insufficient groups (interaction P = 0.92)",
      "funding_or_coi": null
     }
    ]
@@ -1793,6 +2152,48 @@
    ]
   },
   {
+   "claim": "K2 raises testosterone",
+   "reality": "In rats, yes. Male rats fed large amounts of MK-4 made more of it. We found no trial that tested this in men. The closest thing is a trial in 84 women with PCOS, where 90 mcg a day for 8 weeks didn't change their total testosterone.",
+   "sources": [
+    {
+     "pmid": "21914161",
+     "doi": "10.1186/1476-511X-10-158",
+     "title": "Menaquinone-4 enhances testosterone production in rats and testis-derived tumor cells.",
+     "first_author": "Ito A",
+     "year": 2011,
+     "journal": "Lipids in health and disease",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Testosterone levels in the plasma and testes of MK-4-fed rats were significantly increased compared to those of control rats",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41897792",
+     "doi": "10.3390/foods15061070",
+     "title": "Effect of Vitamin K Supplementation on Testosterone Production in a Rat Model of Late-Onset Hypogonadism.",
+     "first_author": "Murakami R",
+     "year": 2026,
+     "journal": "Foods (Basel, Switzerland)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "MK-4 supplementation significantly ameliorated the reduction in serum Ts levels and seminiferous tubule diameter, whereas VK1 supplementation showed no significant effects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33133563",
+     "doi": "10.1002/fsn3.1837",
+     "title": "Beneficial health effects of Menaquinone-7 on body composition, glycemic indices, lipid profile, and endocrine markers in polycystic ovary syndrome patients.",
+     "first_author": "Tarkesh F",
+     "year": 2020,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "we did not observe any significant effect of vitamin K supplementation on fasting serum glucose, endocrine parameters, and other components of serum lipid profile",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
    "claim": "It's just a vitamin, so it's fine with blood thinners",
    "reality": "Not with warfarin. That drug works by blocking vitamin K, and as little as 10 mcg of MK-7 a day weakened a similar drug in some volunteers. Many capsules hold ten times that.",
    "sources": [
@@ -1853,19 +2254,17 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Warfarin Interaction",
-   "why": "The main safety issue is a weaker drug and a higher clot risk, which the name 'Bleeding' doesn't describe well. Glucosamine and curcumin could use it too."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. All 59 cited DOIs matched in OpenAlex with none flagged as retracted, though it doesn't flag Tan 2024, which PubMed lists as retracted and republished.",
-  "Tan 2024 (night leg cramps) was retracted and replaced in JAMA Internal Medicine in 2025 (PMID 40314950). We couldn't open the notice, so we don't know exactly what changed. The published interval (2.49 to 2.86) is far tighter than the reported spread and group sizes allow; our own sum gives about 2.1 to 3.2. A web search snippet of a DynaMed commentary raised similar doubts.",
+  "Scite check pending: the daily limit was used up. All 80 cited DOIs matched in OpenAlex with none flagged as retracted, though it doesn't flag Tan 2024, which PubMed lists as retracted and republished.",
+  "Tan 2024 (night leg cramps) was retracted and replaced in JAMA Internal Medicine in 2025 (PMID 40314950). We couldn't open the notice, so we don't know why it was retracted or exactly what changed. The published interval (2.49 to 2.86) is far tighter than the reported spread and group sizes allow; our own sum gives about 2.1 to 3.2. A web search snippet of a DynaMed commentary raised similar doubts, but we couldn't open it, so the page doesn't cite it.",
   "Ma 2022 gives two different pooled fracture results: RR 0.96 in the abstract and 0.56 (0.28 to 1.11) in the text. Neither is clear, so the grade doesn't depend on it.",
   "Mott 2019 pools K1 with K2 and was published before the Yamaguchi study (Ishida 2004) was retracted in 2025. We couldn't confirm which retracted trials its fracture result still includes.",
+  "Su 2019 (PMID 30734066) also reports a pooled spine fracture figure. We couldn't see which five trials it used, and it came out before the Yamaguchi study was retracted, so the page no longer quotes it. We still use its side-effect result.",
+  "Zhang 2023 (60 people finished) and Zhang 2025 (102 people entered) share registration ChiCTR1800019663, the city, the dose, the yogurt and the 6-month length, but their group sizes differ. We count them as one trial. If they turn out to be two, Blood Glucose would have 7 trials: 3 benefit, 1 split and 3 none, and still be a C.",
+  "Olivares-Ochoa 2026 gives only the 46 people who finished, so the Blood Glucose head count is approximate.",
   "Fracture results for Emaus 2010 and Knapen 2013 couldn't be found separately.",
-  "Funding statements weren't seen for AVADEC, VitaK-CAC, Emaus 2010, Rønn 2021 and most kidney trials (abstracts only). DANCODE and Knapen 2013 funding details come from web search summaries, not the papers.",
+  "Funding statements weren't seen for AVADEC, VitaK-CAC (the 2026 JAMA Cardiology trial), Emaus 2010, Rønn 2021 and most kidney trials (abstracts only). We tried again for VitaK-CAC, Rønn 2021 and Knapen 2013, but the sites were blocked. DANCODE and Knapen 2013 funding details come from web search summaries, not the papers.",
   "Company-run and ConsumerLab label tests found K2 products below label, per a web search. We didn't open them, so the page doesn't cite them.",
   "The US adequate intake for vitamin K (120 mcg for men, 90 mcg for women, all forms) isn't on the page because the NIH page couldn't be opened.",
   "InterVitaminK, a 3-year Danish trial of 333 mcg MK-7 in the general population, had no results we could find. It could change the artery and bone rows."
@@ -2100,6 +2499,36 @@
    "tool": "PubMed",
    "query": "vitamin K AND (adequate intake) AND \"120\" AND \"90\" AND adults AND NHANES AND intake",
    "results": "2 records"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(vitamin K2 OR menaquinone OR menatetrenone) AND testosterone",
+   "results": "10 records"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(vitamin K2 OR menaquinone OR menatetrenone OR vitamin K supplementation) AND (testosterone OR androgens OR hypogonadism) AND humans[MeSH Terms]",
+   "results": "18 records"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(vitamin K2 OR menaquinone OR menaquinone-7 OR MK-7 OR menatetrenone) AND (grip strength OR handgrip OR muscle mass OR lean mass OR sarcopenia OR muscle strength) AND (randomized OR randomised OR placebo)",
+   "results": "8 records"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(menaquinone OR vitamin K2 OR menatetrenone) AND (pregnant OR pregnancy OR breastfeeding OR lactation) AND (trial OR randomized OR supplementation) AND humans[MeSH Terms]",
+   "results": "16 records"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(vitamin K2 OR menaquinone OR menatetrenone) AND (glucose OR insulin sensitivity OR HbA1c) AND randomized controlled trial[Publication Type]",
+   "results": "6 records"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Retraction Replacement Vitamin K2 Nocturnal Leg Cramps",
+   "results": "1 record, no abstract"
   }
  ]
 }

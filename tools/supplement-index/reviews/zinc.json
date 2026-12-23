@@ -1,146 +1,413 @@
 {
  "slug": "zinc",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Zinc fixes a shortage. Lozenges might cut a cold by a couple of days and it may help period cramps, but it won't raise testosterone or strength if I already get enough, and I shouldn't take high doses for months.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Cold Duration",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "moderate",
    "my_studies": 8,
-   "why_if_different": "",
+   "why_if_different": "Same pooled number. Mine called consistency moderate because the interval is clear of zero; ours says low because I2 is 97% and a later lozenge trial failed. C is defensible and I would not fight it. The count differs: 8 trials gave days, 19 is the whole treatment set (F2).",
    "my_inputs": "Started once sick. Cochrane 2024: 2.37 days shorter (0.53-4.21), 8 trials, 972 people, I2 97%, low certainty. Hemila 2017 lozenges over 75 mg/day: 33% shorter, 7 trials, 575 people. Under 75 mg/day no effect. Contrary: Hemila 2020, 87 colds, no benefit. moderate consistency, some_concerns."
   },
   {
    "claim": "Respiratory Infections",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 9,
-   "why_if_different": "",
+   "why_if_different": "Same grade, effect and count.",
    "my_inputs": "Taken daily. Cochrane 2024: risk of catching a cold RR 0.93 (0.85-1.01), 9 trials, 1,449 people. Veverka 2009: doctor-diagnosed colds the same. Children: Lassi 2016 0.87, but Imdad 2023 Cochrane 1.01 (0.95-1.08), high certainty."
   },
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 3,
-   "why_if_different": "",
+   "why_if_different": "Same grade. Ours is right to leave ZMA mixes out of the count, which gives 1 trial and too_little_research.",
    "my_inputs": "Shafiei Neek 2011, Koehler 2009 (ZMA), Wilborn 2004 (ZMA): no rise at rest with normal zinc. Prasad 1996 had no placebo group so isn't counted. If ZMA mixes are left out it is 1 trial and too_little_research; same D."
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
-   "why_if_different": "",
+   "why_if_different": "Same grade, effect and count.",
    "my_inputs": "Omu 1998, Omu 2008 and Akbari 2023 benefit; Raigani 2014 none; Wong 2002 zinc alone unclear. The 2,370-couple FAZST trial (zinc plus folic acid, PMID 31910279) found nothing."
   },
   {
    "claim": "Acne",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 8,
-   "why_if_different": "",
+   "why_if_different": "Same grade, effect and count, including the null trials.",
    "my_inputs": "Benefit: Dreno 1989, Michaelsson 1977, Hillstrom 1977, Goransson 1978, Verma 1980. None: Weismann 1977, Orris 1978. Split: Weimar 1978. Low consistency, small old trials. Weaker than minocycline (Dreno 2001: 31% vs 63%)."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "moderate",
    "my_studies": 22,
-   "why_if_different": "",
+   "why_if_different": "I had not seen the 2026 review ours uses. It lets the two-pools rule apply (one over the trivial line, one under), so small, low consistency and C is allowed. The 2026 pool is weak evidence against the bigger ones (F5).",
    "my_inputs": "People with high blood sugar. Ghaedi 2024: fasting -23.3 mg/dL (-33.8 to -12.8), HbA1c -0.47; 22 trials in the review. Healthy people see little (Capdor 2013: about 3 mg/dL). moderate consistency, some_concerns (Nazari 2024 rates most evidence low or very low)."
   },
   {
    "claim": "Period Pain",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "large",
    "my_studies": 6,
-   "why_if_different": "",
+   "why_if_different": "Same grade, effect and count.",
    "my_inputs": "Hsu 2024: 6 trials, 739 people, g -1.54 (-2.27 to -0.81), I2 94%; 4 Iran, 1 Pakistan, 1 Nigeria; 2 low risk of bias; lopsided funnel plot. moderate consistency, some_concerns. C arguable."
   },
   {
    "claim": "PMS Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 5,
-   "why_if_different": "",
+   "why_if_different": "I took the review's 5 trials. Ours noticed that two papers describe the same 60 women and could open 3 separate trials. Under 4 trials means C. Ours is better.",
    "my_inputs": "Kim 2025: 5 trials, 4 pooled, g -0.38 total score, all some concerns, mostly Iran."
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 5,
-   "why_if_different": "",
+   "why_if_different": "Same effect and count. Ours rates quality serious_concerns, which gives C. Fair: tiny trials, a lower limit of -0.04 and reviews that disagree about who gains. I noted C as arguable.",
    "my_inputs": "Added to antidepressants. da Silva 2021: 5 trials, SMD -0.36 (-0.67 to -0.04). Donig 2022: benefit mainly in people not in remission. C arguable, reviews disagree about who gains."
   },
   {
    "claim": "Diarrhea",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 38,
-   "why_if_different": "",
+   "why_if_different": "Same grade, effect and count.",
    "my_inputs": "Children only. Ali 2024: 13.3 hours shorter; Lazzerini 2016: 11.5 hours over 6 months, 26 hours if malnourished, nothing under 6 months. More vomiting."
   },
   {
    "claim": "Eye Disease",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 3,
-   "why_if_different": "",
+   "why_if_different": "Same grade, effect and count.",
    "my_inputs": "Zinc alone vs placebo, Evans 2023: late AMD OR 0.83 (0.70-0.98), 3 studies, 3,790 people, moderate certainty. AREDS zinc arm OR 0.75 (99% CI 0.55-1.03). Under 4 studies, so C. Only for intermediate AMD."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
-   "why_if_different": "",
+   "why_if_different": "Same grade. Ours counts 1 because the 1982 trial can't be read and ZMA is a mix. Agreed.",
    "my_inputs": "Wilborn 2004 (ZMA) no gain; Krotkiewski 1982 (PMID 7168359), small zinc-only trial, no abstract. Tavassoli 2024 is dialysis patients."
   },
   {
    "claim": "Hair Growth",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
-   "why_if_different": "",
+   "why_if_different": "Same grade. Ours adds the 1981 alopecia areata trial (see F11).",
    "my_inputs": "Jamilian 2016: 48 women with PCOS. Alopecia areata trials don't support oral zinc (Lai 2019)."
   },
   {
    "claim": "Low Copper",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "safety",
    "my_studies": 5,
-   "why_if_different": "",
+   "why_if_different": "Same grade. Ours found one more trial (Bonham 2003). Agreed.",
    "my_inputs": "Trials measuring copper: Fischer 1984 (50 mg, 6 weeks, enzyme down), Samman 1988 (150 mg, women only), de Oliveira 2009 (22 mg, teens), Veverka 2009 and one 45 mg trial (no change). Case reports of anemia and nerve damage at high doses for months."
   },
   {
    "claim": "Cancer Risk",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Caution",
    "my_effect": "safety",
    "my_studies": 0,
-   "why_if_different": "",
+   "why_if_different": "Same count. Ours says Unclear because two cohorts conflict. The cohort that leans the other way had about 4 years of follow-up and didn't separate out high-dose users, so it can't test the worry. The rubric's Caution (a signal not yet settled) fits better (F3).",
    "my_inputs": "Zhang 2022: 47,240 men, no link overall; lethal cancer HR 1.76 at 75+ mg/day, 1.38 (1.07-1.76) at 25-74 mg/day, 1.91 after 15+ years. Observational. VITAL cohort (PMID 19235036) points the other way."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Cancer Risk: in_real_life, dose, groups",
+   "problem": "The page says the warning sign 'showed up above 75 mg a day, or after 15 years or more' and is 'not a normal daily pill'. The same study's Table 2 also shows a higher risk of lethal prostate cancer at 25 to 74 mg a day (HR 1.38, 95% CI 1.07 to 1.76, 118 cases), and Table 3 shows it at 10 to 14 years (HR 1.81, 1.26 to 2.59). That band includes the 30 mg in ZMA and the common 50 mg pill, so lifters are falsely reassured. The row was written from the abstract; the full text is free.",
+   "fix": "Say: 'The clearest warning was above 75 mg a day or after 10 or more years. The same study also saw a smaller rise in deadly prostate cancer at 25 to 74 mg a day. Its authors think up to 25 mg a day may be relatively safe.' Add a 25 to 74 mg group (about 1.4 times), and note that aggressive cancer was not clearly higher at that dose (HR 1.22, 0.94 to 1.57). Change dose to 'Mainly over 75 mg a day; a weaker signal from 25 mg'. Mark the source read as full_text.",
+   "evidence_pmids": [
+    "36326979"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Cold Duration: studies",
+   "problem": "The table shows 19 studies, but that is every treatment trial in the Cochrane review. Only 8 (972 people) were pooled for how many days a cold lasted. The 19 also mix lozenges with nasal zinc. The rubric says to count trials of this exact claim, not the review total.",
+   "fix": "Use 8 and keep the 19 in studies_basis. The grade stays the same.",
+   "evidence_pmids": [
+    "38719213"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Cancer Risk: grade",
+   "problem": "Unclear puts the two cohorts on equal footing. The large one ran 28 years, saw a dose trend and a length-of-use trend, and held up with a 4 to 10 year lag. The other had about 4 years of follow-up and its top group was only 'over 15 mg a day', so it can't test high doses. Its interval also crossed 1.",
+   "fix": "Change to Caution with a label such as 'High doses: prostate cancer signal, not proven'. Say the second study was short and mostly low dose.",
+   "evidence_pmids": [
+    "36326979",
+    "19235036"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "ZMA form and myth: sleep is missing",
+   "problem": "ZMA is sold as a night-time sleep aid, and the page never says whether it helps sleep. Two placebo-controlled crossover trials exist: 16 trained men on short sleep (no effect on sleep or lifting) and 69 men (no gain in sleep or thinking, total sleep about half an hour shorter). For zinc alone, a 2024 review of 8 trials leans toward better self-rated sleep but calls it uncertain.",
+   "fix": "Add a sentence to the ZMA form and myth: 'Two trials found it didn't improve sleep either.' Consider a Sleep Quality row for zinc alone.",
+   "evidence_pmids": [
+    "38257144",
+    "39062445",
+    "39377022"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Blood Glucose: text and grade_reason",
+   "problem": "'A newer one found almost nothing' carries more weight than it can bear. That result comes from 5 trials, includes gestational diabetes, prediabetes and some mixes, is rated low certainty, and its authors warn that the small number of studies limits confidence in it. Other zinc pools agree on a clear drop: -26.5 mg/dL in 14 trials of zinc alone (2023) and a clear drop in 23 trials (2024, most evidence rated low or very low). A 2022 add-on review does not list zinc among the nutrients that helped, so C can stay.",
+   "fix": "Say the bigger reviews agree on a drop but the trials are weak and vary a lot, and one small new review of 5 trials found no clear change. Also, 22 is the whole Ghaedi review; the summary doesn't say how many trials measured fasting sugar, so drop '22 trials' from the fasting number.",
+   "evidence_pmids": [
+    "42594341",
+    "35946077",
+    "37870684",
+    "35304727",
+    "37183697"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Respiratory Infections: children group",
+   "problem": "It tells readers daily zinc cut pneumonia by 13% in young children (6 trials, low certainty). A newer and larger Cochrane review found no difference in lower airway infections: RR 1.01 (0.95 to 1.08), 19 trials, 10,555 children, high certainty. It isn't mentioned.",
+   "fix": "Add it: 'A larger 2023 review of 19 trials found no difference.' Or drop the group; it isn't this page's reader.",
+   "evidence_pmids": [
+    "36994923",
+    "27915460"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Eye Disease: which product, and smokers",
+   "problem": "The graded number is zinc against no zinc, but the text says 'an eye formula with zinc', so a reader can't tell if plain zinc is enough. In AREDS only the full mix clearly cut vision loss. The page also sends people to an 'AREDS' formula without saying the original contains beta-carotene. AREDS2, already cited, saw more lung cancer with it (2.0% against 0.9%), mostly in former smokers.",
+   "fix": "Say the grade is for zinc by itself, that the full mix did better on actual vision, and that current or former smokers should pick the AREDS2 version without beta-carotene.",
+   "evidence_pmids": [
+    "11594942",
+    "23644932",
+    "37702300"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Nasal zinc: visibility and evidence",
+   "problem": "The warning sits only in the opened cold row's groups, the forms list and side effects. The main cold text doesn't mention nasal zinc. It is also undersold as 'two reports from one clinic': a third report came from a different center in Denver, and the FDA said it had more than 130 reports by 2009 (fda.gov/media/131978).",
+   "fix": "Add one sentence to Cold Duration's plain_english: 'Skip zinc nasal sprays and gels: they have been linked to lasting loss of smell.' Fix the form text to 'reports from two clinics, plus more than 130 to the FDA'. With that, a separate row isn't needed.",
+   "evidence_pmids": [
+    "15283486",
+    "16467707",
+    "20644061"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Cold Duration: dose against the daily limit",
+   "problem": "The dose line says 80 to 90 mg a day with no hint that this is twice the US limit. A reader who only opens this row could keep going or stack it on a daily pill.",
+   "fix": "Add to the dose or duration line: 'That is about twice the daily limit of 40 mg, so stop when the cold does.'",
+   "evidence_pmids": [
+    "28515951",
+    "38999082"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Testosterone and ZMA: the famous football study",
+   "problem": "The positive ZMA trial is described only as 'an older ZMA trial'. Secondary sources say it was funded by ZMA's trademark owner and co-written by that owner, Victor Conte. The null trial's product also contained mucuna and a plant sterol extract, which the page leaves out.",
+   "fix": "Name it (Brilla and Conte, 2000), say it isn't in PubMed, and add the tie to the seller once confirmed from the paper. Mention the added herbs in the ZMA form.",
+   "evidence_pmids": [
+    "18500945"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Hair Growth: Ead 1981",
+   "problem": "Counted as 'none' from a 2019 review read only as an abstract. That abstract gives an overall opinion on oral zinc, not this trial's result against placebo, which the rubric requires.",
+   "fix": "Confirm from the review's full text or count 1 trial. The grade stays D.",
+   "evidence_pmids": [
+    "7016162",
+    "30191561"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Period Pain: trial quality",
+   "problem": "The row covers place, spread and missing trials well, but never says only 2 of the 6 trials were rated low risk of bias.",
+   "fix": "Add it to the grade reason.",
+   "evidence_pmids": [
+    "39683510"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Diarrhea: safety line for parents",
+   "problem": "The row can't be mistaken for adult advice, but a parent might read a dose without the main treatment.",
+   "fix": "Add: 'Fluids come first, and a doctor should guide zinc for a child.'",
+   "evidence_pmids": [
+    "39641338"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "Small wording errors",
+   "problem": "Cold, Daily pills: 'about half a day shorter at best' is the average, not the best case (0.63 days, up to 1.29). Depression: 'zinc won't lift your mood' is firmer than the evidence; one 30-woman pilot saw lower depression scores with zinc.",
+   "fix": "Use 'on average' and 'hasn't been shown to lift your mood'.",
+   "evidence_pmids": [
+    "38719213",
+    "20087376"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Cold Duration",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Search text shows B, small improvement, for cold symptoms (not days). About 2.4 days shorter with lozenges and nasal sprays, more stomach upset; dose is above the 40 mg limit. Says to avoid nasal zinc.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Respiratory Infections",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect on the risk of catching a cold.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Testosterone",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Likely to help only if you are short of zinc.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sperm Quality",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Small trials with conflicting results; read with caution.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Acne",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Listed as an outcome, nothing readable.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Small improvement in type 2 diabetes.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Period Pain",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Taking it 4 to 6 days before the period may reduce pain.",
+   "agree": "yes"
+  },
+  {
+   "claim": "PMS Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Reviews of 3 and 5 trials found fewer symptoms than placebo.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Listed as an outcome, nothing readable.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Diarrhea",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Nothing returned.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Eye Disease",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing returned.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Two ZMA summaries: no gain in lifting or exercise performance. Also no gain in sleep, which our page doesn't cover.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Hair Growth",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing returned.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Low Copper",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Long-term high doses can cause copper deficiency; limit 40 mg a day, harm seen from 60 mg.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cancer Risk",
+   "our_grade": "Unclear",
+   "their_grade": "not visible",
+   "their_view": "Nothing returned.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

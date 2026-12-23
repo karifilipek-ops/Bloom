@@ -1,0 +1,155 @@
+{
+ "slug": "probiotics",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Diarrhea",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate; consistency moderate; some_concerns",
+   "my_studies": "42",
+   "why_if_different": ""
+  },
+  {
+   "claim": "IBS Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small; consistency low; serious_concerns",
+   "my_studies": "82",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bloating",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed; consistency low; some_concerns",
+   "my_studies": "6 (hand count of trials in people without IBS)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Constipation",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small; consistency low (only B. lactis clear); some_concerns",
+   "my_studies": "30",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small (adults 10% fewer; Cochrane all ages 24%); consistency moderate; some_concerns",
+   "my_studies": "16",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cold Duration",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small (about 1 day); consistency moderate; some_concerns",
+   "my_studies": "6",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small; consistency low; some_concerns",
+   "my_studies": "18 to 20 (probiotic-only)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Anxiety",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed; consistency low; some_concerns",
+   "my_studies": "9 to 38 (depends on review)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial (PSQI -0.7, line is 1.5; +14 min, line is 15)",
+   "my_studies": "39 (10 with PSQI)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial (about -0.5 kg)",
+   "my_studies": "12",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small to moderate in people with type 2 diabetes; consistency moderate; some_concerns",
+   "my_studies": "32",
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small; consistency low (pool sits on the 5 mg/dL line); some_concerns",
+   "my_studies": "up to 155 in the review, LDL count not in abstract",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small; consistency low (pools at -2.18 and -1.96 straddle the 2 mmHg line); some_concerns",
+   "my_studies": "26",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Eczema",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed; consistency low; some_concerns",
+   "my_studies": "18 prevention, 39 treatment",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "13",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed; consistency low (gain mainly in to-exhaustion tests); some_concerns",
+   "my_studies": "12",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Gut Bacteria",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "7",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Preeclampsia",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "unsettled signal: RR 1.85 in 4 trials (2021), RR 1.14 not significant in 11 trials (2024)",
+   "my_studies": "11",
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

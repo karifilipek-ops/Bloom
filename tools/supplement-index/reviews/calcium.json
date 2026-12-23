@@ -285,7 +285,7 @@
   },
   {
    "claim": "Bone Density",
-   "our_grade": "D",
+   "our_grade": "C",
    "their_grade": "not visible",
    "their_view": "Helps mainly when food falls short; gains in under-35s, mostly at the hip neck.",
    "agree": "partly"
@@ -366,5 +366,137 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Bone Density is now small, low consistency, C. The text says the gain is tiny, stops after the first year and hasn't been shown to mean fewer broken bones, and gives the reviewers' own estimate (a 1% to 2% gain would mean 5% to 10% fewer breaks). The old cut-off note in unsure is gone.",
+   "evidence_pmids": [
+    "26420598",
+    "36705288",
+    "19001206"
+   ]
+  },
+  {
+   "id": "Bone Density",
+   "action": "fixed",
+   "what": "Moved D to C to match the blind grade: spine, hip and forearm gains sit at or just over 1%, whole body under it.",
+   "evidence_pmids": [
+    "26420598",
+    "36705288"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The diet line now says the question is still argued over, with the 2025 review's lack of data and the 2022 review's benefit only on low-calcium diets. The 2025 paper is cited for the WHO advice, and pregnant readers are told to ask first and to keep taking calcium they were told to take.",
+   "evidence_pmids": [
+    "41330480",
+    "35596262",
+    "41183008"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Added a group on how much rests on the Women's Health Initiative re-analysis. It also says Bolland 2010 (calcium by itself) didn't include that trial, so that result doesn't lean on it.",
+   "evidence_pmids": [
+    "33530332",
+    "21505219",
+    "20671013"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Shobeiri 2017 counts as split, with the reason in studies_basis and grade_reason, and the text says three of five trials clearly beat placebo. Count stays 5, grade stays C.",
+   "evidence_pmids": [
+    "28217679"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The row and the one-liner now say calcium is worth a try but the proof is old and thin.",
+   "evidence_pmids": [
+    "9731851",
+    "2656936",
+    "23963058"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Added tetracycline, doxycycline and minocycline with a 3-hour gap and a pharmacist check. Removed the note from unsure.",
+   "evidence_pmids": [
+    "946598"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Added zinc with both sides: one study found absorption halved, two found no change.",
+   "evidence_pmids": [
+    "9174476",
+    "3014855",
+    "2329392"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Carbonate with a meal is now called fine for most people, citrate the pick without food. The acid blocker line cites the two studies that found no drop in absorption.",
+   "evidence_pmids": [
+    "20578215",
+    "30445008",
+    "4000241",
+    "10367025"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Added a Muscle Cramps row instead of a myth: D, too little research, 1 trial (Reid 2008). Pregnancy leg cramps are a group. The search found no other placebo trial of calcium by itself outside pregnancy.",
+   "evidence_pmids": [
+    "19001206",
+    "33275278",
+    "41812583",
+    "39548657"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Added a care-home line to Fractures.",
+   "evidence_pmids": [
+    "42161415"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Added the 2006 Cochrane review to the other side of Blood Pressure, with its authors' doubts. Grade unchanged.",
+   "evidence_pmids": [
+    "16625609"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Timing now leads with 500 mg or less, with a meal, away from other pills, plus one sentence on bedtime.",
+   "evidence_pmids": [
+    "15086924"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Added 'ask your pharmacist how many hours', with a review that says spacing the two avoids the problem.",
+   "evidence_pmids": [
+    "21595516",
+    "28153426"
+   ]
+  }
+ ]
 }

@@ -283,7 +283,7 @@
       "agree": "yes"
     },
     {
-      "claim": "Bleeding",
+      "claim": "Blood Clots",
       "our_grade": "Caution",
       "their_grade": "not visible",
       "their_view": "Warfarin interaction described as probable and severe; 10 mcg of MK-7 can be enough.",
@@ -330,5 +330,154 @@
     "clarity": 9,
     "organization": 8,
     "ready": "after fixes"
-  }
+  },
+  "resolutions": [
+    {
+      "id": "F1",
+      "action": "fixed",
+      "what": "Added Binkley 2009 (none) and Hirao 2008 (benefit). Trials where an illness or medicine is itself changing the bone are now all left out, including transplant (Forli 2010) and dialysis (Levy-Schousboe 2023), and studies_basis says so. Tally is 14: 5 benefit, 1 split, 8 none. Still C. Binkley and Je 2011 are named by size in the 'with vitamin D and calcium' group.",
+      "evidence_pmids": [
+        "19113922",
+        "18470667",
+        "12003435",
+        "10443663",
+        "14712427",
+        "21860562"
+      ]
+    },
+    {
+      "id": "F2",
+      "action": "fixed",
+      "what": "The pregnancy line now says a few small, older Japanese studies gave mothers K2 at prescription doses and checked babies' clotting tests, not long-term safety. Both are cited and the advice to ask a doctor first stays.",
+      "evidence_pmids": [
+        "2388129",
+        "12536346"
+      ]
+    },
+    {
+      "id": "F3",
+      "action": "fixed",
+      "what": "Read the 2025 paper in full (PubMed lists the first author as Zhang Y, not Zhou). Same registration, city, dose, yogurt form and length as Zhang 2023, though group sizes differ (102 entered against 80), so it's one trial, counted as split, with both cited. No review shows a clear fasting-sugar drop from K2 alone in diabetes, so the high blood sugar label is gone and the row covers everyone: 6 trials, 2 benefit, 1 split, 3 none. Effect small to mixed, still C.",
+      "evidence_pmids": [
+        "40464168",
+        "37147641",
+        "33133563",
+        "42193338",
+        "40054729"
+      ]
+    },
+    {
+      "id": "F4",
+      "action": "partly",
+      "what": "The retraction now comes first in plain_english and grade_reason, and the page says we couldn't read the notice. We didn't add why it was retracted, because we only saw that in search summaries, not in anything we opened. Quality is serious_concerns. Stays C: two trials, both positive, so the rules don't give D.",
+      "evidence_pmids": [
+        "40314950",
+        "39466236"
+      ]
+    },
+    {
+      "id": "F5",
+      "action": "fixed",
+      "what": "Myth 1 now answers the artery fear with the vitamin D page's pool (114,379 people, no extra heart trouble) and the small kidney disease trial where artery calcium changed no differently from placebo.",
+      "evidence_pmids": [
+        "41183312",
+        "30686750"
+      ]
+    },
+    {
+      "id": "F6",
+      "action": "fixed",
+      "what": "Count is 5+. Haroon's full text reports no increase in dialysis access clotting, and van Summeren reports clotting tests unchanged, so both really checked.",
+      "evidence_pmids": [
+        "37705910",
+        "19450370"
+      ]
+    },
+    {
+      "id": "F7",
+      "action": "fixed",
+      "what": "The row is now Blood Clots, labeled 'Can weaken warfarin', and is in vitamin K2's list in claims.json. Bleeding wasn't in that list, so nothing was removed.",
+      "evidence_pmids": [
+        "23530987"
+      ]
+    },
+    {
+      "id": "F8",
+      "action": "partly",
+      "what": "Maker links are now in the visible text for arteries, bone, cramps, blood sugar and strength. The 2026 JAMA Cardiology and Rønn 2021 disclosures couldn't be opened (sites blocked), and `unsure` says so.",
+      "evidence_pmids": [
+        "42661461",
+        "23525894",
+        "39466236",
+        "40464168",
+        "40077685"
+      ]
+    },
+    {
+      "id": "F9",
+      "action": "fixed",
+      "what": "Su's five trials couldn't be confirmed, so the number and its quote are gone from Fractures. Su is still used for side effects.",
+      "evidence_pmids": [
+        "30734066"
+      ]
+    },
+    {
+      "id": "F10",
+      "action": "fixed",
+      "what": "Checked against Ma 2022's trial table: 7 of the 10 spine trials used 45 mg of MK-4 and 3 used MK-7, two of which found nothing. real_life now says this.",
+      "evidence_pmids": [
+        "36033779"
+      ]
+    },
+    {
+      "id": "F11",
+      "action": "partly",
+      "what": "Added a Muscle Strength row (D, 3 trials, too little research), with muscle size and the falls trial in its groups. No Falls row, per the lead. Added a testosterone myth: rats only, no trial in men. One trial in women with PCOS did measure it and total testosterone didn't change, so the page says that instead of 'no human trial'.",
+      "evidence_pmids": [
+        "40464168",
+        "26892582",
+        "41843412",
+        "33133563",
+        "35365594",
+        "31211416",
+        "21914161",
+        "41897792"
+      ]
+    },
+    {
+      "id": "F12",
+      "action": "fixed",
+      "what": "No change was needed on this page, as the finding says. The lead is checking the calcium row.",
+      "evidence_pmids": [
+        "36033779"
+      ]
+    },
+    {
+      "id": "F13",
+      "action": "fixed",
+      "what": "The text now says 'in a review of K1 and K2 together', and that the older 8-trial pool mixed K1 and K2.",
+      "evidence_pmids": [
+        "31076817",
+        "32219282"
+      ]
+    },
+    {
+      "id": "F14",
+      "action": "fixed",
+      "what": "Side effects now say the two reviews disagree, and the upper limit text says up to 720 mcg a day in healthy or older people.",
+      "evidence_pmids": [
+        "36033779",
+        "30734066",
+        "35465686"
+      ]
+    },
+    {
+      "id": "F15",
+      "action": "fixed",
+      "what": "Added to counter_evidence with its quote. It compared K2 plus vitamin D with vitamin D alone.",
+      "evidence_pmids": [
+        "26176325"
+      ]
+    }
+  ]
 }

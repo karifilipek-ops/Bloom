@@ -3,8 +3,8 @@
  "name": "Calcium",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Most people are better off getting calcium from food. Pills nudge bone density up by about 1% but haven't clearly prevented broken bones, and there's an unsettled question about heart attacks. They make sense if your food falls well short, if a doctor told you to take them, or as something to try for PMS.",
+ "status": "reviewed",
+ "one_liner": "Most people are better off getting calcium from food. Pills raise bone density by about 1%, but nobody has clearly shown they prevent broken bones, and there's an unsettled question about heart attacks. They make sense if your food falls well short, or if a doctor or midwife told you to take them. For PMS they're worth a try, though the proof is old and thin.",
  "rows": [
   {
    "id": "fractures",
@@ -23,7 +23,7 @@
    "grade_reason": "Eleven trials, and the small difference could easily be chance. The reviewers called it little to no effect.",
    "safety_label": null,
    "effect_number": "Any fracture: RR 0.91 (95% CI 0.81 to 1.01); 9.9% with calcium vs 10.9% without",
-   "real_life": "Out of 100 people, about 10 broke a bone with calcium and about 11 without it.",
+   "real_life": "Out of 1,000 people, about 99 broke a bone with calcium and about 109 without it. The trials in that review typically ran about 2 years.",
    "groups": [
     {
      "group": "Calcium plus vitamin D",
@@ -36,6 +36,10 @@
     {
      "group": "Women over 70 who took nearly all their pills",
      "finding": "10.2% broke a bone vs 15.4% on placebo in one trial (Prince 2006). Only 57% of the women managed that, and the full group showed no clear benefit."
+    },
+    {
+     "group": "People in care homes",
+     "finding": "Most of the people studied lived at home, so there's little on calcium alone in care homes."
     }
    ],
    "dose": "600 mg twice a day in one large trial; doses varied",
@@ -124,7 +128,7 @@
    "grade_reason": "Only two trials of calcium by itself counted falls, and neither gives a clear answer.",
    "safety_label": null,
    "effect_number": "Risk of falling: RR 0.91 (95% CI 0.78 to 1.06); 15.7% vs 17.2%",
-   "real_life": "About 16 in 100 people fell with calcium and 17 in 100 without. That gap could easily be chance.",
+   "real_life": "Out of 1,000 people, about 157 fell with calcium and about 172 without. That gap could easily be chance.",
    "groups": [
     {
      "group": "Calcium plus vitamin D",
@@ -156,23 +160,27 @@
    "claim": "Bone Density",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
+   "effect": "small",
    "direction": "improves",
    "studies": 38,
    "studies_basis": "Tai 2015 (BMJ): 38 of its 51 supplement trials tested calcium by itself (36, plus 2 that also had a vitamin D arm). The percentages come from all 51 trials.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The gain is real, but it's a one-time bump of about 1%. The reviewers say that's unlikely to prevent broken bones.",
+   "grade_reason": "The gain is real, but it only just clears our 1% line at the spine and hip, and whole-body bone doesn't reach it. Before menopause, a Cochrane review found little or nothing.",
    "safety_label": null,
-   "effect_number": "+0.7% to +1.8% depending on bone and time. Spine: +1.2% at 1 year, +1.1% at 2 years, +1.0% after more than 2.5 years",
-   "real_life": "Older women lose about 1% of their bone density a year. Calcium buys back roughly one to two years of that, once, and then the slow loss carries on.",
+   "effect_number": "After 1 year, compared with no calcium: spine +1.2%, total hip +1.4%, hip neck +1.2%, forearm +1.0%, whole body +0.7%. After more than 2.5 years: spine +1.0%, total hip +1.2%, whole body +0.8%",
+   "real_life": "Older women lose about 1% of their bone density a year, so calcium buys back a year or two, once. By the reviewers' own math, a gain of 1% to 2% would mean only about 5% to 10% fewer broken bones.",
    "groups": [
     {
      "group": "Calcium from food",
      "finding": "About the same small gain as pills: 0.6% to 1.8% in 15 trials."
+    },
+    {
+     "group": "Healthy men 40 and up",
+     "finding": "In one 2-year trial of 323 men, 1,200 mg a day raised bone density by 1% to 1.5% more than placebo. 600 mg a day was no better than placebo."
     },
     {
      "group": "Under 35",
@@ -185,7 +193,7 @@
    ],
    "dose": "Varied; food calcium did about as well as pills",
    "duration": "1 to more than 2.5 years",
-   "plain_english": "Calcium does nudge bone density up, by about 1% in the first year. Then it stops climbing, even if you keep taking it. Getting more calcium from food does about the same thing.",
+   "plain_english": "Calcium pills do raise bone density, but the gain is tiny: about 1% in the first year. Then it stops growing, even if you keep taking them, and nobody has shown it means fewer broken bones. Getting more calcium from food does about the same thing.",
    "sources": [
     {
      "pmid": "26420598",
@@ -221,6 +229,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Calcium supplementation may have little to no effect on total hip or lumbar spine BMD after 12 months in three studies and after six months in one study",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19001206",
+     "doi": "10.1001/archinte.168.20.2276",
+     "title": "Randomized controlled trial of calcium supplementation in healthy, nonosteoporotic, older men.",
+     "first_author": "Reid",
+     "year": 2008,
+     "journal": "Arch Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The BMD increased at all sites in the group receiving calcium, 1200 mg/d, by 1% to 1.5% more than those receiving placebo.",
      "funding_or_coi": null
     }
    ],
@@ -313,8 +333,45 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The Cochrane authors argue small drops still matter across a whole population, because a 2-point drop is linked to fewer stroke deaths. An older review of 40 trials found a slightly bigger drop, about 1.9 points.",
-   "counter_sources": []
+   "counter_evidence": "The Cochrane authors argue small drops still matter across a whole population, because a 2-point drop is linked to fewer stroke deaths. An older review of 40 trials found a slightly bigger drop, about 1.9 points. In people who already had high blood pressure, a 2006 Cochrane review of 13 small trials found 2.5 points off the top number, but its authors put that down to weak studies.",
+   "counter_sources": [
+    {
+     "pmid": "35014026",
+     "doi": "10.1002/14651858.CD010037.pub4",
+     "title": "Calcium supplementation for prevention of primary hypertension.",
+     "first_author": "Cormick",
+     "year": 2022,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "An increase in calcium intake slightly reduces both systolic and diastolic blood pressure in normotensive people, particularly in young people",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16673011",
+     "doi": "10.1038/sj.jhh.1002038",
+     "title": "Blood pressure response to calcium supplementation: a meta-analysis of randomized controlled trials.",
+     "first_author": "van Mierlo",
+     "year": 2006,
+     "journal": "J Hum Hypertens",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Calcium supplementation (mean daily dose: 1200 mg) reduced systolic BP by -1.86 mm Hg (95% confidence interval: -2.91 to -0.81)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16625609",
+     "doi": "10.1002/14651858.CD004639.pub2",
+     "title": "Calcium supplementation for the management of primary hypertension in adults.",
+     "first_author": "Dickinson",
+     "year": 2006,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the evidence in favour of causal association between calcium supplementation and blood pressure reduction is weak and is probably due to bias",
+     "funding_or_coi": null
+    }
+   ]
   },
   {
    "id": "body-weight",
@@ -394,11 +451,11 @@
    "grade_reason": "The four big trials agree there's little to no difference. The good news came from small trials, and several of those didn't pass a trust check.",
    "safety_label": null,
    "effect_number": "RR 0.83 (95% CI 0.67 to 1.04). Large trials only: RR 0.92 (0.79 to 1.05)",
-   "real_life": "About 9 fewer cases per 1,000 pregnancies on paper, but the true number could be zero.",
+   "real_life": "About 9 fewer cases per 1,000 pregnancies on paper. The true number could be anywhere from 17 fewer to 2 more.",
    "groups": [
     {
      "group": "Diets low in calcium",
-     "finding": "The 2025 review says how much calcium women were already eating didn't change the result. The World Health Organization still recommends calcium for pregnant women who get little of it."
+     "finding": "This is still argued over. The 2025 review saw no difference by diet, but says it lacks good information on it. A 2022 review of 30 trials found calcium cut cases in half, and only where women's diets were low in it. The World Health Organization recommends calcium for pregnant women who get little of it."
     },
     {
      "group": "Low dose vs high dose",
@@ -407,7 +464,7 @@
    ],
    "dose": "Usually 1,000 mg or more a day in the older trials",
    "duration": "During pregnancy",
-   "plain_english": "Preeclampsia is dangerous high blood pressure in pregnancy. For years calcium looked like it cut the risk in half, but the newest and strictest review found little to no difference. Health advice hasn't caught up, and calcium is still recommended where diets are low in it. If your doctor or midwife told you to take it, keep taking it and ask them about this.",
+   "plain_english": "Preeclampsia is dangerous high blood pressure in pregnancy. Older reviews said calcium could cut the risk in half, but the newest and strictest one found little to no difference. It's still recommended if your diet is low in calcium, so if you're pregnant and don't get much, ask your midwife or doctor before deciding. If you've been told to take it, keep taking it.",
    "sources": [
     {
      "pmid": "41330480",
@@ -434,19 +491,19 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "34978718",
-     "doi": "10.1111/nyas.14729",
-     "title": "Calcium supplementation during pregnancy and long-term offspring outcome: a systematic literature review and meta-analysis.",
-     "first_author": "Korhonen",
-     "year": 2022,
+     "pmid": "41183008",
+     "doi": "10.1111/nyas.70120",
+     "title": "National Adoption of World Health Organization Recommendations on Calcium Supplementation During Pregnancy.",
+     "first_author": "Romero",
+     "year": 2025,
      "journal": "Ann N Y Acad Sci",
      "type": "systematic review",
      "read": "abstract",
-     "finding_quote": "The World Health Organization currently recommends calcium supplementation for pregnant women, especially those with low calcium intakes, to reduce the risk of hypertension and preeclampsia.",
+     "finding_quote": "is recommended for pregnant women with low dietary calcium intake to prevent preeclampsia",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The 2018 version of the same Cochrane review said high-dose calcium may cut the risk, mostly where diets are low in calcium, though it rated the evidence low. A 2024 review of 22 trials found about 40% fewer cases, but most of its trials had a high risk of bias.",
+   "counter_evidence": "The 2018 version of the same Cochrane review said high-dose calcium may cut the risk, mostly where diets are low in calcium, though it rated the evidence low. A 2022 review of 30 trials found half as many cases, and a small dose worked as well as a big one. A 2024 review of 22 trials found about 40% fewer cases, but most of its trials had a high risk of bias.",
    "counter_sources": [
     {
      "pmid": "30277579",
@@ -470,6 +527,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Calcium supplementation significantly reduced the risk of preeclampsia (pooled RR = 0.606, 95 %CI: 0.483-0.761, p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35596262",
+     "doi": "10.1111/1471-0528.17222",
+     "title": "Calcium for pre-eclampsia prevention: A systematic review and network meta-analysis to guide personalised antenatal care.",
+     "first_author": "Woo Kinshella",
+     "year": 2022,
+     "journal": "BJOG",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "calcium was ineffective among women with adequate average baseline calcium intake",
      "funding_or_coi": null
     }
    ]
@@ -569,6 +638,10 @@
     {
      "group": "Reviews that found no clear risk",
      "finding": "Chung 2016 (paid for by the National Osteoporosis Foundation with money from Pfizer's consumer health arm), Lewis 2015, Huo 2023 and Sim 2023. Huo couldn't rule out a small extra risk."
+    },
+    {
+     "group": "How much rests on one trial",
+     "finding": "One big US trial, the Women's Health Initiative, does much of the work. Leave out its re-analysis and the extra heart disease in Myung 2021 is no longer clear. That re-analysis looked at calcium plus vitamin D, and only in the 46% of women who weren't already taking their own calcium. Bolland 2010 didn't include it."
     },
     {
      "group": "Calcium from food",
@@ -829,13 +902,13 @@
    "effect": "small",
    "direction": "improves",
    "studies": 5,
-   "studies_basis": "Counted by hand: 5 trials of calcium by itself against placebo.",
+   "studies_basis": "Counted by hand: 5 trials of calcium by itself against placebo. Shobeiri 2017 counts as split, because the scores it printed don't match its own statistics, so we can't tell how much calcium helped.",
    "participants": null,
    "consistency": "moderate",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four of five trials found it beat placebo, but most were small or weakly run, and the biggest is from 1998.",
+   "grade_reason": "Three of five trials clearly beat placebo. A fourth has numbers that don't add up, and the fifth found little. Most were small, and the biggest is from 1998.",
    "safety_label": null,
    "effect_number": "Largest trial (466 women): symptom scores fell 48% with calcium and 30% with placebo by the third cycle",
    "real_life": "In the biggest trial, symptoms dropped by about half with calcium and by about a third with placebo. So a good part of the relief would have come anyway.",
@@ -847,7 +920,7 @@
    ],
    "dose": "500 to 1,200 mg a day",
    "duration": "2 to 4 cycles",
-   "plain_english": "This is one of the better reasons to try calcium. Trials found milder pain, bloating and low mood, though most were small and the biggest is old. Give it two or three cycles, and stop if nothing changes.",
+   "plain_english": "Calcium is worth a try for PMS, but the proof is old and thin. Three trials found it eased symptoms like pain, bloating and low mood more than placebo did. Give it two or three cycles, and stop if nothing changes.",
    "sources": [
     {
      "pmid": "9731851",
@@ -922,7 +995,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The one trial that found little (Yonkers 2013) was a small pilot, and its authors said the result didn't justify a bigger study. One of the positive trials (Shobeiri 2017) has starting scores that don't look as evenly matched as the paper says.",
+   "counter_evidence": "The one trial that found little (Yonkers 2013) was a small pilot, and its authors said the result didn't justify a bigger study.",
    "counter_sources": [
     {
      "pmid": "23963058",
@@ -961,7 +1034,99 @@
     {
      "pmid": "28217679",
      "who": "Shobeiri 2017",
-     "result": "benefit"
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "muscle-cramps",
+   "claim": "Muscle Cramps",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: the 1 trial we found of calcium by itself against placebo, outside pregnancy, that reported cramps. The summary we read says cramps didn't change but gives no numbers.",
+   "participants": 323,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one trial, and it was a bone study in healthy men, not a test in people who get cramps.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": "Men who took 600 or 1,200 mg a day for 2 years had no change in cramps next to men on placebo.",
+   "groups": [
+    {
+     "group": "Leg cramps in pregnancy",
+     "finding": "Nobody knows yet. Two tiny trials, with 43 and 60 women, leaned toward calcium. In another it did no better than vitamin C. The Cochrane reviewers said it's unclear whether anything works."
+    },
+    {
+     "group": "Cramps at night or during exercise",
+     "finding": "A 2026 review looked for trials of calcium by itself and found none."
+    }
+   ],
+   "dose": "600 or 1,200 mg a day",
+   "duration": "2 years",
+   "plain_english": "There's no good reason to take calcium for cramps. The one trial that kept track, in healthy men, found no change over 2 years. Nobody seems to have tested calcium by itself in people who get night cramps or cramp up during exercise. In pregnancy the trials are too small to say.",
+   "sources": [
+    {
+     "pmid": "19001206",
+     "doi": "10.1001/archinte.168.20.2276",
+     "title": "Randomized controlled trial of calcium supplementation in healthy, nonosteoporotic, older men.",
+     "first_author": "Reid",
+     "year": 2008,
+     "journal": "Arch Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tooth loss, constipation, and cramps were unaffected by calcium supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41812583",
+     "doi": "10.1016/j.identj.2026.109488",
+     "title": "The Role of Electrolytes in Muscle Pain Syndromes: A Systematic Review and Meta-Analysis With Implications for Temporomandibular Disorder.",
+     "first_author": "Patil",
+     "year": 2026,
+     "journal": "Int Dent J",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No eligible trials assessed calcium or potassium supplementation in isolation for cramp or myalgia outcomes.",
+     "funding_or_coi": "No outside funding"
+    },
+    {
+     "pmid": "33275278",
+     "doi": "10.1002/14651858.CD010655.pub3",
+     "title": "Interventions for leg cramps in pregnancy.",
+     "first_author": "Luo",
+     "year": 2020,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "It is unclear from the evidence reviewed whether any of the interventions provide an effective treatment for leg cramps.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In people with liver scarring (cirrhosis), one review says cramps came less often on calcium than before they started it. That isn't the same as beating a placebo.",
+   "counter_sources": [
+    {
+     "pmid": "39548657",
+     "doi": "10.1111/apt.18398",
+     "title": "Management of Muscle Cramps in Patients With Cirrhosis: A Systematic Review of Randomised Controlled Trials.",
+     "first_author": "Roberts",
+     "year": 2025,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "BCAA supplementation and calcium carbonate were found to reduce cramp frequency compared to baseline.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "19001206",
+     "who": "Reid 2008",
+     "result": "none"
     }
    ]
   },
@@ -982,7 +1147,7 @@
    "grade_reason": "Calcium plus vitamin D clearly led to a few more stones. Trials of calcium by itself found none, but they were too small to be sure.",
    "safety_label": "Raised when taken with D",
    "effect_number": "Calcium plus vitamin D: +0.33 percentage points (95% CI 0.06 to 0.60). Calcium by itself: 0.00 (-0.87 to 0.87)",
-   "real_life": "About 3 extra people with a kidney stone for every 1,000 taking calcium plus vitamin D.",
+   "real_life": "About 3 extra people with a kidney stone for every 1,000 taking calcium plus vitamin D. The biggest of those trials ran 7 years.",
    "groups": [
     {
      "group": "Calcium from food",
@@ -1285,8 +1450,8 @@
  ],
  "dosing": {
   "typical": "Count your food first, then take only what's missing. Most adults need about 1,000 mg a day in total from food and pills. Women over 50 and everyone over 70 need 1,200 mg, and ages 9 to 18 need 1,300 mg. Trials of the pills mostly used 500 to 1,200 mg a day.",
-  "timing": "No more than 500 mg at once, because you absorb a smaller share of a big dose: 36% of 300 mg in one study, but 28% of 1,000 mg. Keep it away from thyroid medicine, some antibiotics, iron and osteoporosis pills. Time of day matters less than food: one study found morning and evening worked alike, and a short one favored bedtime for slowing bone breakdown. But another found that calcium at bedtime made urine more likely to form stones, and calcium with a meal didn't.",
-  "with_food": "Take carbonate with a meal. Citrate works with or without food, but a meal is still the safer bet if you're prone to kidney stones.",
+  "timing": "Take 500 mg or less at a time, with a meal, and away from the medicines and minerals listed under interactions. Your body absorbs a smaller share of a big dose. Skip the bedtime dose: in one small study, calcium at bedtime made urine more likely to form kidney stones, and calcium with a meal didn't.",
+  "with_food": "Yes, if you can. Carbonate needs a meal. Citrate works without one, but a meal is still the safer bet if you're prone to kidney stones.",
   "sources": [
    {
     "pmid": "21118827",
@@ -1337,30 +1502,6 @@
     "funding_or_coi": null
    },
    {
-    "pmid": "11522557",
-    "doi": "10.1093/ajcn/74.3.335",
-    "title": "Does it make a difference how and when you take your calcium? The acute effects of calcium on calcium and bone metabolism.",
-    "first_author": "Kärkkäinen",
-    "year": 2001,
-    "journal": "Am J Clin Nutr",
-    "type": "RCT",
-    "read": "abstract",
-    "finding_quote": "The effect was similar whether calcium was taken in the morning or in the evening.",
-    "funding_or_coi": null
-   },
-   {
-    "pmid": "16858933",
-    "doi": null,
-    "title": "Comparing the effect of short term post meals and bedtime calcium supplementation on the C-terminal telopeptide crosslinks and PTH levels in postmenopausal osteopenic women.",
-    "first_author": "Chuengsamarn",
-    "year": 2005,
-    "journal": "J Med Assoc Thai",
-    "type": "RCT",
-    "read": "abstract",
-    "finding_quote": "The bedtime calcium supplementation appeared to reduce the bone resorption marker and night time serum PTH levels greater than the post meal calcium supplementation in this short term period study.",
-    "funding_or_coi": null
-   },
-   {
     "pmid": "15086924",
     "doi": "10.1111/j.1523-1755.2004.00587.x",
     "title": "Schedule of taking calcium supplement and the risk of nephrolithiasis.",
@@ -1377,7 +1518,7 @@
  "forms": [
   {
    "form": "Calcium carbonate",
-   "what_we_know": "The cheapest kind, and the one in many antacids. It needs stomach acid, so take it with a meal. In people whose stomachs make no acid, only 4% got absorbed on an empty stomach, but it absorbed normally with breakfast.",
+   "what_we_know": "Taken with a meal, this is fine for most people, and it's the cheapest kind. It's also what's in many antacids. It needs stomach acid, so don't take it on an empty stomach. In people whose stomachs make no acid, only 4% got absorbed without food, but it absorbed normally with breakfast.",
    "sources": [
     {
      "pmid": "17507729",
@@ -1419,7 +1560,7 @@
   },
   {
    "form": "Calcium citrate",
-   "what_we_know": "The better pick if you take acid blockers, have low stomach acid or want to take it without food. One review found it absorbs 22% to 27% better than carbonate. A careful study that gave both with breakfast found no difference at all. In people who'd had weight-loss surgery, citrate did a little better. It also had no lead in one small lab test, when every carbonate product had some.",
+   "what_we_know": "Pick this one if you can't take calcium with food. One review found it absorbs 22% to 27% better than carbonate, but a careful study that gave both with breakfast found no difference at all. On acid blockers, citrate is the safe bet without food. With a meal, carbonate should be fine: in two studies of women after menopause, acid blockers didn't lower calcium absorption. After weight-loss surgery, citrate did a little better.",
    "sources": [
     {
      "pmid": "17507729",
@@ -1458,6 +1599,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "20578215",
+     "doi": "10.1002/jbmr.166",
+     "title": "Do proton pump inhibitors decrease calcium absorption?",
+     "first_author": "Hansen",
+     "year": 2010,
+     "journal": "J Bone Miner Res",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "PPI-associated hypochlorhydria does not decrease FCA following 30 days of continuous use.",
+     "funding_or_coi": "A correction was published."
+    },
+    {
+     "pmid": "30445008",
+     "doi": "10.1053/j.gastro.2018.11.023",
+     "title": "Dexlansoprazole and Esomeprazole Do Not Affect Bone Homeostasis in Healthy Postmenopausal Women.",
+     "first_author": "Hansen",
+     "year": 2019,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "PPI therapy did not reduce TFCA.",
+     "funding_or_coi": "Two authors worked for Takeda, a drug company"
+    },
+    {
      "pmid": "39603923",
      "doi": "10.1016/j.soard.2024.10.034",
      "title": "Comparison of calcium citrate and calcium carbonate absorption in patients with a Roux-en-Y gastric bypass, sleeve gastrectomy, and one-anastomosis gastric bypass: a double-blind, randomized cross-over trial.",
@@ -1467,18 +1632,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Ca citrate was significantly better than carbonate in reducing PTH levels, enhancing relative Ca bioavailability, and increasing urinary Ca excretion",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "22338928",
-     "doi": null,
-     "title": "Calcium supplement: humanity's double-edged sword.",
-     "first_author": "Bunyaratavej",
-     "year": 2011,
-     "journal": "J Med Assoc Thai",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": null,
      "funding_or_coi": null
     }
    ]
@@ -1642,9 +1795,9 @@
  ],
  "safety": {
   "upper_limit": "2,500 mg a day for ages 19 to 50 and 2,000 mg a day over 50. For ages 9 to 18 it's 3,000 mg. Food, pills and antacids all count toward it. The heart and kidney stone questions come up at normal pill doses, so staying under the limit doesn't settle them.",
-  "side_effects": "Constipation is the main one: 13% of women on 1,200 mg a day had it vs 9% on placebo in a 5-year trial. Gut complaints overall, like cramps and bloating, hit about 14 in 100 people vs 10 in 100 on placebo.",
-  "interactions": "Calcium blocks several medicines if you take them together. Thyroid medicine (levothyroxine): calcium cuts how much you absorb by about 20% to 25%, whichever form you use, so keep them well apart. Ciprofloxacin and similar antibiotics: about 40% less gets in, so take the antibiotic at least 2 hours before calcium. For any other antibiotic, ask your pharmacist. Iron: calcium taken with food cuts iron absorption, so take them at different times. In people with good iron stores, 6 months of calcium with meals didn't lower them. Osteoporosis pills like alendronate: take them first thing with plain water, at least 30 minutes before any food, drink or other pill, calcium included. Water pills called thiazides: adding calcium and vitamin D can push blood calcium too high.",
-  "talk_to_clinician_first": "Check with a doctor first if you've had kidney stones, kidney disease, heart disease, high blood calcium or an overactive parathyroid, or if you take thyroid medicine, a thiazide water pill or osteoporosis medicine. If a doctor told you to take calcium, don't stop because of this page. Pregnant? Follow your prenatal team's advice.",
+  "side_effects": "Constipation is the main one: 13% of women on 1,200 mg a day had it vs 9% on placebo in a 5-year trial. Gut complaints overall, like stomach cramps and bloating, hit about 14 in 100 people vs 10 in 100 on placebo. One 2-year trial in men found no extra constipation.",
+  "interactions": "Calcium blocks several medicines if you take them together. Thyroid medicine (levothyroxine): calcium cuts how much you absorb by about 20% to 25%, whichever form you use. Keep them well apart, and ask your pharmacist how many hours. Tetracycline-type antibiotics (tetracycline, doxycycline, minocycline): calcium can block them, some much more than others. Leave at least 3 hours and ask your pharmacist. Ciprofloxacin and similar antibiotics: about 40% less gets in, so take the antibiotic at least 2 hours before calcium. For any other antibiotic, ask your pharmacist. Iron: calcium taken with food cuts iron absorption, so take them at different times. In people with good iron stores, 6 months of calcium with meals didn't lower them. Zinc: studies disagree. One found 600 mg of calcium with a meal halved zinc absorption, and two in older women found no change, so taking them at different times is the easy fix. Osteoporosis pills like alendronate: take them first thing with plain water, at least 30 minutes before any food, drink or other pill, calcium included. Water pills called thiazides: adding calcium and vitamin D can push blood calcium too high.",
+  "talk_to_clinician_first": "Check with a doctor first if you've had kidney stones, kidney disease, heart disease, high blood calcium or an overactive parathyroid, or if you take thyroid medicine, a thiazide water pill or osteoporosis medicine. If a doctor told you to take calcium, don't stop because of this page. Pregnant? Ask your midwife or doctor, especially if you don't get much calcium.",
   "sources": [
    {
     "pmid": "21118827",
@@ -1683,6 +1836,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "19001206",
+    "doi": "10.1001/archinte.168.20.2276",
+    "title": "Randomized controlled trial of calcium supplementation in healthy, nonosteoporotic, older men.",
+    "first_author": "Reid",
+    "year": 2008,
+    "journal": "Arch Intern Med",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Tooth loss, constipation, and cramps were unaffected by calcium supplementation",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "21595516",
     "doi": "10.1089/thy.2010.0296",
     "title": "Absorption of levothyroxine when coadministered with various calcium formulations.",
@@ -1704,6 +1869,30 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "calcium carbonate reduces T(4) absorption and increases serum thyrotropin levels",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28153426",
+    "doi": "10.1016/j.clinthera.2017.01.005",
+    "title": "Factors Affecting Gastrointestinal Absorption of Levothyroxine: A Review.",
+    "first_author": "Skelin",
+    "year": 2017,
+    "journal": "Clin Ther",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "These interactions can be avoided by separating the administration of LT4 and the interfering substance.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "946598",
+    "doi": "10.2165/00003495-197611010-00004",
+    "title": "Interactions with the absorption of tetracyclines.",
+    "first_author": "Neuvonen",
+    "year": 1976,
+    "journal": "Drugs",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "An interval of 3 hours between the ingestion of tetracyclines and cations prevents the interaction.",
     "funding_or_coi": null
    },
    {
@@ -1743,6 +1932,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "3014855",
+    "doi": "10.1093/ajcn/44.1.83",
+    "title": "Effects of calcium carbonate and hydroxyapatite on zinc and iron retention in postmenopausal women.",
+    "first_author": "Dawson-Hughes",
+    "year": 1986,
+    "journal": "Am J Clin Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Iron absorption may be significantly reduced when calcium supplements are taken with meals.",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "9665102",
     "doi": "10.1093/ajcn/68.1.96",
     "title": "Effect of calcium supplementation on daily nonheme-iron absorption and long-term iron status.",
@@ -1752,6 +1953,30 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "long-term supplementation with calcium did not reduce plasma ferritin concentrations in iron-replete adults",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "9174476",
+    "doi": "10.1093/ajcn/65.6.1803",
+    "title": "High dietary calcium intakes reduce zinc absorption and balance in humans.",
+    "first_author": "Wood",
+    "year": 1997,
+    "journal": "Am J Clin Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Zinc absorption was reduced significantly by 50% when the calcium supplement was given with the meal.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2329392",
+    "doi": "10.1093/jn/120.4.398",
+    "title": "Milk consumption and zinc retention in postmenopausal women.",
+    "first_author": "Wood",
+    "year": 1990,
+    "journal": "J Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "No significant effect of milk or calcium phosphate supplementation was observed on either 65Zn absorption or retention.",
     "funding_or_coi": null
    },
    {
@@ -1795,7 +2020,7 @@
  "myths": [
   {
    "claim": "Calcium pills prevent broken bones",
-   "reality": "Not that anyone has clearly shown. In 11 trials of calcium by itself, about 10 in 100 people broke a bone vs about 11 in 100 without it. The pills do raise bone density by about 1%, but that hasn't turned into clearly fewer breaks.",
+   "reality": "Not that anyone has clearly shown. In 11 trials of calcium by itself, about 10 in 100 people broke a bone vs about 11 in 100 without it. The pills do raise bone density, but by about 1%, which is too little to make a clear difference.",
    "sources": [
     {
      "pmid": "42161415",
@@ -1975,16 +2200,18 @@
   }
  ],
  "unsure": [
-  "Bone Density: the rubric has no cut-off for bone density. We treated about 1% as too small to matter, as the review's own authors do and as the vitamin D page does. Some experts would call it a small real benefit.",
-  "Preeclampsia: the 2025 Cochrane review reversed the 2018 one by dropping trials it couldn't trust. The World Health Organization still recommends calcium where diets are low in it. An expert could argue for mixed.",
+  "Bone Density: the gain sits right at our 1% line, so an expert could call it too small to matter, as the review's own authors do.",
+  "Preeclampsia: the 2025 Cochrane review reversed the 2018 one by dropping trials it couldn't trust. Its summary says how much calcium women ate made no difference, but its plain-language section says it has no information on that. An expert could argue for mixed.",
   "Heart Disease: reviews disagree on nearly the same trials. We couldn't check the funding of Yang 2020, Lewis 2015, Huo 2023 or Sim 2023 from the abstracts.",
   "Blood Pressure: the 18 trials include food with added calcium, and the abstract doesn't say how many.",
   "Bone Density: the percentages pool all 51 supplement trials, 38 of which used calcium by itself.",
   "LDL Cholesterol: a 2017 review of 22 trials found about 5 mg/dL lower LDL, but it mixed in calcium plus vitamin D, so we left the row out until the calcium-only trials can be counted.",
   "PMS Symptoms: a sixth trial, Shehata 2016, was retracted and is not counted. Ghanbari 2009's abstract gives no headcount.",
   "Cochrane reviews and several others were read as abstracts, because the full text wasn't available through our tools.",
-  "Scite check pending: the call limit was used up. All 76 papers were found in OpenAlex, with none flagged as retracted, and none carried a retraction notice in PubMed.",
-  "We couldn't find a good source on calcium with tetracycline or doxycycline, so the page says to ask a pharmacist."
+  "Scite check pending: the call limit was used up. All 87 papers were found in OpenAlex, with none flagged as retracted, and none carried a retraction notice in PubMed.",
+  "Muscle Cramps: we read the 2008 trial in men as a summary only. It says \"cramps\" without saying which kind, and gives no numbers.",
+  "PMS Symptoms: Shobeiri 2017 prints starting scores of 10.59 and 8.41 as evenly matched, and first-cycle scores of 7.66 and 7.44 as clearly different. By our math it's the other way around.",
+  "Cancer Risk and Preterm Birth: the summaries we could open don't give the counts we'd need for a per-1,000 figure."
  ],
  "search_log": [
   {
@@ -2000,12 +2227,12 @@
   {
    "tool": "PubMed",
    "query": "calcium supplementation and blood pressure; body weight; LDL cholesterol",
-   "results": "2 Cochrane reviews used as main sources, 3 others cited; the LDL reviews were read but not used for a row"
+   "results": "2 Cochrane reviews used as main sources, 4 others cited; the LDL reviews were read but not used for a row"
   },
   {
    "tool": "PubMed",
    "query": "calcium in pregnancy, preeclampsia and preterm birth",
-   "results": "3 Cochrane reviews and 3 other papers cited"
+   "results": "3 Cochrane reviews and 4 other papers cited"
   },
   {
    "tool": "PubMed",
@@ -2035,12 +2262,22 @@
   {
    "tool": "PubMed",
    "query": "calcium supplement at morning, evening or bedtime, randomized",
-   "results": "17 matches; 3 papers on timing cited"
+   "results": "17 matches; 1 paper on timing cited"
   },
   {
    "tool": "PubMed",
    "query": "calcium with levothyroxine, ciprofloxacin, tetracycline, iron, alendronate, thiazides",
-   "results": "9 papers cited; nothing usable found on tetracycline"
+   "results": "9 papers cited"
+  },
+  {
+   "tool": "PubMed",
+   "query": "tetracycline or doxycycline with calcium or milk; calcium and zinc absorption; acid blockers and calcium absorption",
+   "results": "6 papers cited"
+  },
+  {
+   "tool": "PubMed and Consensus",
+   "query": "calcium supplement and muscle cramps, night leg cramps, leg cramps in pregnancy",
+   "results": "About 90 results read; 1 trial outside pregnancy counted, 3 reviews cited"
   },
   {
    "tool": "PubMed",
