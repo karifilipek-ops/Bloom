@@ -269,7 +269,9 @@
         document.getElementById("r-pct").textContent = Math.min(100, Math.round(pct));
         document.getElementById("r-left").textContent = left > 0.5
           ? "You could still build about " + f1(W(left)) + wu + " of muscle (" + f1(W(maxLbm - nowLbm)) + wu + " to your absolute max)."
+          : left > -0.5 ? "You're right at your realistic limit. " + f1(W(maxLbm - nowLbm)) + wu + " more would be the absolute max."
           : nowLbm < maxLbm ? "You're past the realistic limit. Only " + f1(W(maxLbm - nowLbm)) + wu + " stands between you and the absolute max."
+          : nowLbm > maxLbm * 1.05 ? "That's well above the model's drug-free maximum, so double-check your weight and body fat."
           : "You're at or beyond the model's maximum. Elite genetics (or a body fat estimate worth double-checking).";
 
         // The bar runs from 0 to the max, so it fills as far as the percentage says
@@ -281,8 +283,8 @@
         // The tag stays over the bar: near an end it slides inward while its arrow keeps pointing at your spot.
         var spot = at(nowLbm), pin = document.getElementById("g-pin");
         pin.style.left = spot + "%"; pin.style.setProperty("--in", (spot < 20 ? (20 - spot) / 20 : spot > 80 ? (80 - spot) / 20 : 0) * 36 + "%");
-        document.getElementById("g-tick").textContent = "Realistic limit: " + f1(W(realLbm)) + wu;
-        document.getElementById("g-pin-t").textContent = f1(W(nowLbm)) + wu;
+        document.getElementById("g-tick").textContent = "Realistic limit: " + f1(W(realLbm)) + wu + " lean";
+        document.getElementById("g-pin-t").textContent = f1(W(nowLbm)) + wu + " lean";
 
         var extraP = document.getElementById("r-extra"); extraP.hidden = !(extra >= 0.5);
         extraP.textContent = extraP.hidden ? "" : "About " + f1(W(extra)) + wu + " of your lean weight comes with carrying extra body fat, so it isn't counted as muscle you've built.";
@@ -299,15 +301,19 @@
 
         // timeline: next 5 years, capped at the realistic limit
         var yrs = parseInt(document.getElementById("years").value, 10), scale = s === "f" ? 0.5 : 1;
-        var remaining = Math.max(0, left), total = 0, bars = "", biggest = RATE[0] * scale;
-        for (var y = 0; y < 5 && left > 0.5 && remaining > 0.05; y++) {      // nothing left to plan: no "+0.0" year, just the note
-          var g = Math.min(remaining, RATE[Math.min(3, yrs + y)] * scale); remaining -= g; total += g;
-          bars += '<div class="tl-row"><span class="tl-y">' + (y ? "Year " + (y + 1) : "Next year") + '</span><span class="tl-bar"><i style="width:' + (g / biggest * 100) + '%"></i></span><span class="tl-v">+' + f1(W(g)) + wu + "</span></div>";
+        // Counted in tenths of the unit on screen, so the rows, the total and what's left always add up
+        var ten = function (lbs) { return Math.round(W(lbs) * 10); };
+        var remaining = left > 0.5 ? ten(left) : 0, total = 0, bars = "", biggest = ten(RATE[0] * scale);
+        for (var y = 0; y < 5 && remaining > 0; y++) {      // nothing left to plan: no "+0.0" year, just the note
+          var g = ten(RATE[Math.min(3, yrs + y)] * scale);
+          if (remaining - g < 5) g = remaining;             // the last crumbs don't get a year of their own
+          remaining -= g; total += g;
+          bars += '<div class="tl-row"><span class="tl-y">' + (y ? "Year " + (y + 1) : "Next year") + '</span><span class="tl-bar"><i style="width:' + Math.min(100, g / biggest * 100) + '%"></i></span><span class="tl-v">+' + f1(g / 10) + wu + "</span></div>";
         }
-        if (remaining <= 0.05 && left > 0.5) bars += '<div class="tl-done">Realistic potential reached</div>';
+        if (!remaining && left > 0.5) bars += '<div class="tl-done">Realistic potential reached</div>';
         document.getElementById("r-timeline").innerHTML = bars;
         document.getElementById("r-timeline-note").textContent = left > 0.5
-          ? "About " + f1(W(total)) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (remaining <= 0.05 ? ", which gets you to your realistic potential." : ". The other " + f1(W(remaining)) + wu + " comes slowly after that.")
+          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that.")
           : "Gains from here come slowly: think fine-tuning, not big jumps.";
 
         B.show(document.getElementById("results"));
