@@ -42,6 +42,18 @@
     calc: tline('<g' + STROKE + '><rect x="182" y="104" width="628" height="784" rx="110"/><path d="M339 268h314M339 480h.01M496 480h.01M339 690h.01M496 690h.01M653 480v210"/></g>')
   };
 
+  // The tool icon family inline (P12): lic(name, size, cls) draws assets/icons/<name>.svg as an <svg> coloured by
+  // currentColor, so an icon can follow its row's state; decorative (aria-hidden), sized by its 992-unit box like every
+  // tool icon. The art comes from assets/js/line-icons.js (window.BMLineIcons, generated from the files by
+  // tools/build-line-icons.mjs; pages that draw row icons link it before this file) or, for the icons the shared header
+  // needs on every page, from LIC_EMBED (the same generator keeps it in step; tests/icons.test.js checks both).
+  // An unknown name draws an empty box of the same size, so a row stays aligned.
+  var LIC_EMBED = /* line-icons:embed */{"gear":"<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"80\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M402.1 251.4L418.4 159.8A345 345 0 0 1 573.6 159.8L589.9 251.4A262 262 0 0 1 660.9 292.4L748.3 260.7A345 345 0 0 1 825.9 395.1L754.8 455A262 262 0 0 1 754.8 537L825.9 596.9A345 345 0 0 1 748.3 731.3L660.9 699.6A262 262 0 0 1 589.9 740.6L573.6 832.2A345 345 0 0 1 418.4 832.2L402.1 740.6A262 262 0 0 1 331.1 699.6L243.7 731.3A345 345 0 0 1 166.1 596.9L237.2 537A262 262 0 0 1 237.2 455L166.1 395.1A345 345 0 0 1 243.7 260.7L331.1 292.4A262 262 0 0 1 402.1 251.4Z\"/><circle cx=\"496\" cy=\"496\" r=\"100\"/></g>"}/* /line-icons:embed */;
+  function lic(name, size, cls) {
+    var art = (window.BMLineIcons && window.BMLineIcons[name]) || LIC_EMBED[name] || "", s = size || 24;
+    return '<svg class="mb-lic' + (cls ? " " + cls : "") + '" data-ic="' + esc(name) + '" viewBox="0 0 992 992" width="' + s + '" height="' + s + '" aria-hidden="true" focusable="false">' + art + "</svg>";
+  }
+
   // ---------- header + tab bar ----------
   // The member chrome (wordmark, settings, tab bar) is the same element on every member screen and is there from the
   // first frame: layout.js marks the page (html.mb-pre) when this tab was just on a member screen, early() draws the
@@ -972,6 +984,6 @@
     });
   }
 
-  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, weightRef: weightRef, plausText: plausText, errKind: errKind, errText: errText, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON, setLeaveGuard: setLeaveGuard };
+  window.BMMembers = { memberAllowed: memberAllowed, inviteOnly: inviteOnly, deleteAccount: deleteAccount, deleteWarning: deleteWarning, openDelete: openDelete, DELETE_COPY: DELETE_COPY, early: early, holding: holding, announce: announce, shell: shell, unshell: unshell, sheet: sheet, logWeight: logWeight, weightRef: weightRef, plausText: plausText, errKind: errKind, errText: errText, habitsAllowed: habitsAllowed, growMark: growMark, growIn: growIn, ICON: ICON, lic: lic, setLeaveGuard: setLeaveGuard };
   early();
 })();
