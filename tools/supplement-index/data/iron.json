@@ -3,8 +3,8 @@
  "name": "Iron",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Worth it if a blood test says you're low: it fixes anemia and can ease tiredness. If your iron is normal, it won't give you energy, and too much can hurt you. Get a ferritin test first.",
+ "status": "reviewed",
+ "one_liner": "Worth it if a blood test says you're low: it fixes anemia and can ease tiredness. If your iron is normal, it won't give you energy, and too much can hurt you. Get a ferritin test first, and lock the pills away, because an overdose can kill a small child.",
  "rows": [
   {
    "id": "iron-levels",
@@ -23,7 +23,7 @@
    "grade_reason": "51 trials point the same way, and the review rated the proof as high quality. Newer reviews in active women, blood donors and pregnant women agree.",
    "safety_label": null,
    "effect_number": "Hemoglobin 5.30 g/L higher than control (95% CI 4.14 to 6.45; 51 trials). Anemia: relative risk 0.39 (95% CI 0.25 to 0.60; 10 trials). Iron deficiency: relative risk 0.62 (95% CI 0.50 to 0.76; 7 trials). Active women on ferrous sulfate: ferritin 12.61 ng/mL higher (95% CI 8.29 to 16.92).",
-   "real_life": "In women who have periods, those taking iron were about 60% less likely to end up with anemia. Iron stores usually rise by about 9 to 13 points (ng/mL), and a doctor typically calls anything under 30 low.",
+   "real_life": "About 1 in 3 US women under 50 are low, but only about 1 in 10 women over 50 and 3 to 7 in 100 men. In women who have periods, iron pills cut the chance of anemia by about 60%. For lifting, we found just one small trial, in 22 female volleyball players. It looked good, but one trial can't settle it.",
    "groups": [
     {
      "group": "Iron-deficiency anemia",
@@ -36,11 +36,15 @@
     {
      "group": "Normal iron",
      "finding": "Stores still go up, but that isn't a benefit. In 480 Cambodian women, few of them low, ferritin ended at 99 ng/mL on 60 mg a day and 78 on placebo."
+    },
+    {
+     "group": "People who lift",
+     "finding": "In 22 elite volleyball players over 11 weeks, total strength rose 26% on iron and 11% without it. Their iron wasn't low on average, and the summary doesn't mention a placebo. We found no trial in regular gym lifters."
     }
    ],
    "dose": "About 16 to 100 mg of actual iron a day in trials of athletes",
    "duration": "6 to 12 weeks; shorter courses often didn't work in athletes",
-   "plain_english": "Iron pills do raise your iron. If you're low, that's the whole point. If you're not low, a higher number on the test doesn't do anything for you, and iron can build up in some people. So get tested before you start, not after.",
+   "plain_english": "Iron pills raise your iron, and that helps if you're low. Under 30 ng/mL on a ferritin test usually means low, and you can be low without anemia, which is common in women who run or train hard. Men, and women past menopause, are low far less often, so if you are, find out why. Iron can build up in some people, so test before you start, not after.",
    "sources": [
     {
      "pmid": "27087396",
@@ -101,6 +105,42 @@
      "read": "abstract",
      "finding_quote": "Mean ferritin concentration at 12 wk was higher in the ferrous sulfate (99 [95% CI: 95, 103] μg/L, P < 0.001) than in ferrous bisglycinate (84 [95% CI: 80, 88] μg/L) and placebo groups (78 [95% CI: 74, 82] μg/L)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "40159291",
+     "doi": "10.1001/jama.2025.0452",
+     "title": "Iron Deficiency in Adults: A Review",
+     "first_author": "Auerbach",
+     "year": 2025,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Iron deficiency is diagnosed by low serum ferritin (typically <30 ng/mL) in individuals without inflammatory conditions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39316402",
+     "doi": "10.1001/jamanetworkopen.2024.33126",
+     "title": "Absolute and Functional Iron Deficiency in the US, 2017-2020",
+     "first_author": "Tawfik",
+     "year": 2024,
+     "journal": "JAMA network open",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Among women, the prevalence of absolute iron deficiency was highest between the ages of 18 and 50 years (34%; 95% CI, 31%-37%), whereas among men, the prevalence of absolute iron deficiency was highest among those older than 65 years (7%",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25965846",
+     "doi": "10.1139/apnm-2014-0500",
+     "title": "Iron supplementation prevents a decline in iron stores and enhances strength performance in elite female volleyball players during the competitive season",
+     "first_author": "Mielgo-Ayuso",
+     "year": 2015,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "oral iron supplementation prevents iron loss and enhances strength in female volleyball players during the competitive season",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A 2024 review of athletes found stores clearly rose only in those starting very low (ferritin of 12 or less), with little if any change in the rest, and no clear rise in hemoglobin overall.",
@@ -127,15 +167,15 @@
    "effect": "small",
    "direction": "improves",
    "studies": 5,
-   "studies_basis": "Counted by hand: 5 placebo-controlled trials of iron pills that measured tiredness or energy. Verdon 2003 and Waldvogel 2012 are the two pill trials in Houston 2018, whose other two trials used a drip into a vein. Left out: a 2026 trial whose summary compares women only with their own starting point, and a trial that compared pills with an iron-rich diet and had no placebo.",
+   "studies_basis": "Counted by hand: 5 placebo-controlled trials of iron pills that measured tiredness or energy. The main pooled result (Houston 2018) has only two of them, Verdon 2003 and Vaucher 2012. Its other two trials gave iron by vein, and it doesn't include Waldvogel 2012, the pill trial that found nothing. Left out of our count: a 2026 trial whose summary compares women only with their own starting point, and a trial that compared pills with an iron-rich diet and had no placebo.",
    "participants": 774,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Three of 5 placebo trials found less tiredness, one was split and one found nothing. The gain is small, and all 5 trials were in women and teen girls.",
+   "grade_reason": "Three of 5 placebo trials found less tiredness, one was split and one found nothing. The pooled gain is clear but small, and it mixes pills with iron by vein. All 5 pill trials were in women and teen girls.",
    "safety_label": null,
-   "effect_number": "Low iron stores without anemia: standardized effect 0.38 less fatigue (95% CI 0.23 to 0.52; 4 trials, 2 of pills and 2 of iron by vein, 714 people). Verdon 2003: 0.95 points better than placebo on a 10-point scale (95% CI 0.32 to 1.62). Vaucher 2012: fatigue down 47.7% vs 28.8% (difference 18.9 points, 95% CI 3.2 to 34.5).",
+   "effect_number": "Pills against placebo. Verdon 2003: 0.95 points better on a 10-point scale (95% CI 0.32 to 1.62). Vaucher 2012: fatigue down 47.7% vs 28.8% (difference 18.9 points, 95% CI 3.2 to 34.5). Waldvogel 2012: no difference (-0.15 points, 95% CI -0.9 to 0.6). Pills and iron by vein pooled, without Waldvogel: standardized effect 0.38 less fatigue (95% CI 0.23 to 0.52; 4 trials, 2 of each kind, 714 people with low iron and no anemia).",
    "real_life": "In one 12-week trial, tiredness dropped by 48% on iron and 29% on placebo. So iron helped, but more than half of that drop came without it.",
    "groups": [
     {
@@ -439,10 +479,10 @@
    "studies_basis": "Falkingham 2010: 14 trials, 10 of them in children and teens and the rest in women. It found no trials in men or older people.",
    "participants": null,
    "consistency": "low",
-   "quality": "some_concerns",
+   "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Some trials found better attention, memory or IQ, and others found nothing. Most were small and short, and some that found nothing may never have been published.",
+   "grade_reason": "Some trials found better attention, memory or IQ, and others found nothing. Most were small, short and weakly run, and some that found nothing may never have been published.",
    "safety_label": null,
    "effect_number": "Attention: standardized effect 0.59 (95% CI 0.29 to 0.90). IQ: 2.5 points higher (95% CI 1.24 to 3.76), only in people with anemia. Memory: 0.17 (95% CI -0.12 to 0.46).",
    "real_life": "In people with anemia, IQ scores went up by about 2.5 points. You probably wouldn't notice that day to day.",
@@ -725,23 +765,152 @@
    ]
   },
   {
-   "id": "birth-outcomes",
-   "claim": "Birth Outcomes",
+   "id": "restless-legs",
+   "claim": "Restless Legs",
+   "type": "benefit",
+   "applies_to": "People with restless legs",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 2 trials of iron pills against placebo. Trials of iron by vein aren't counted, because that isn't what's in the bottle. Also left out: a 2024 trial that compared pills with iron by vein and had no placebo.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two small trials of pills, and they disagree. One found a clear drop in symptoms and the other found nothing.",
+   "safety_label": null,
+   "effect_number": "Wang 2009: symptoms fell 10.3 points on iron and 1.1 on placebo, on a scale of 0 to 40, over 12 weeks (p = 0.01). Davis 2000: 28 people, 325 mg of ferrous sulfate twice a day for 12 weeks, no difference in sleep quality, overall effect on life or nights with symptoms.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Lowish iron (pills)",
+     "finding": "The trial that worked picked people whose ferritin was on the low side, about 40 ng/mL on average."
+    },
+    {
+     "group": "Iron by vein, not pills",
+     "finding": "Better proof. A Cochrane review found iron eased symptoms about 4 points more than placebo on a 40-point scale. Most of its trials used injections, and only 3 of 10 used pills."
+    },
+    {
+     "group": "Iron-deficiency anemia",
+     "finding": "Pills and iron by vein were both followed by a marked drop in symptoms in one trial. It had no placebo, so we can't say how much was the iron."
+    },
+    {
+     "group": "Ferritin of 75 to 100 ng/mL",
+     "finding": "Sleep doctors' advice here is iron by vein, not pills."
+    }
+   ],
+   "dose": "In Davis 2000, 325 mg of ferrous sulfate twice a day",
+   "duration": "12 weeks",
+   "plain_english": "Two small trials of iron pills disagree, so we can't say pills help. The one that worked was in people with lowish iron. Iron by vein has better proof, but that's a doctor's treatment. Ask for a ferritin test, because sleep doctors consider iron at 75 ng/mL or under, which is higher than the usual cutoff of 30.",
+   "sources": [
+    {
+     "pmid": "10686463",
+     "doi": "10.1159/000008138",
+     "title": "A randomized, double-blind placebo-controlled trial of iron in restless legs syndrome",
+     "first_author": "Davis",
+     "year": 2000,
+     "journal": "European neurology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Iron sulfate does not appear to be an effective empiric treatment for restless legs syndrome.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19230757",
+     "doi": "10.1016/j.sleep.2008.11.003",
+     "title": "Efficacy of oral iron in patients with restless legs syndrome and a low-normal ferritin: A randomized, double-blind, placebo-controlled study",
+     "first_author": "Wang",
+     "year": 2009,
+     "journal": "Sleep medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 12 weeks, IRLS scores decreased more in the treatment arm (10.3+/-7.40) than in the placebo arm (1.14+/-5.64), (p=0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30609006",
+     "doi": "10.1002/14651858.CD007834.pub3",
+     "title": "Iron for the treatment of restless legs syndrome",
+     "first_author": "Trotti",
+     "year": 2019,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "This is mostly based on studies using injections of iron, rather than iron pills.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38476079",
+     "doi": "10.1002/ajh.27290",
+     "title": "A randomized double-blind pilot study to evaluate the efficacy, safety, and tolerability of intravenous iron versus oral iron for the treatment of restless legs syndrome in patients with iron deficiency anemia",
+     "first_author": "Short",
+     "year": 2024,
+     "journal": "American journal of hematology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both IV and oral iron were associated with a marked improvement in RLS symptoms, with no statistically significant difference between treatment groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Sleep doctors do suggest ferrous sulfate when iron is low, but it's a weak recommendation. A 2026 review in JAMA says to start pills or iron by vein at ferritin of 100 or less. The Cochrane review saw no clear difference between pills and iron by vein, though it had few pill trials to compare.",
+   "counter_sources": [
+    {
+     "pmid": "39324694",
+     "doi": "10.5664/jcsm.11390",
+     "title": "Treatment of restless legs syndrome and periodic limb movement disorder: an American Academy of Sleep Medicine clinical practice guideline",
+     "first_author": "Winkelman",
+     "year": 2025,
+     "journal": "Journal of clinical sleep medicine : JCSM : official publication of the American Academy of Sleep Medicine",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "the AASM suggests the use of ferrous sulfate over no ferrous sulfate in patients with appropriate iron status",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41563785",
+     "doi": "10.1001/jama.2025.23247",
+     "title": "Restless Legs Syndrome: A Review",
+     "first_author": "Winkelman",
+     "year": 2026,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "should be initiated for serum ferritin level less than or equal to 100 ng/mL or transferrin saturation less than 20%",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "10686463",
+     "who": "Davis 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "19230757",
+     "who": "Wang 2009",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "birth-weight",
+   "claim": "Birth Weight",
    "type": "benefit",
    "applies_to": "Pregnant people",
    "effect": "small",
    "direction": "improves",
    "studies": 12,
-   "studies_basis": "Finkelstein 2024 (Cochrane): 12 trials that counted babies born small (low birth weight). Early birth was counted in 11 trials.",
+   "studies_basis": "Finkelstein 2024 (Cochrane): 12 trials of iron in pregnancy that counted babies born small (low birth weight). The whole review had 57 trials.",
    "participants": 18290,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Slightly fewer babies were born small, but average birth weight and early birth didn't clearly change. Reviews of pregnant people without anemia disagree with each other.",
+   "grade_reason": "Iron cut the chance of a small baby by about 16%, and the result is clear, but only just. Average birth weight didn't clearly change, and a review of people without anemia found no difference.",
    "safety_label": null,
-   "effect_number": "Low birth weight: 5.2% vs 6.1%, relative risk 0.84 (95% CI 0.72 to 0.99; 12 trials). Early birth: 7.6% vs 8.2%, relative risk 0.93 (95% CI 0.84 to 1.02; 11 trials). Anemia in the mother: relative risk 0.30.",
-   "real_life": "About 1 fewer small baby for every 100 people taking iron. The surer win is for the mother: far fewer end up with anemia.",
+   "effect_number": "Born small: 5.2% vs 6.1%, relative risk 0.84 (95% CI 0.72 to 0.99; 12 trials, 18,290 babies), or about 9 fewer per 1,000 (range about 1 to 17 fewer). Average birth weight: 24.9 g higher (95% CI -125.81 to 175.60), very uncertain. Anemia in the mother: relative risk 0.30 (95% CI 0.20 to 0.47; 14 trials).",
+   "real_life": "Out of 1,000 babies, about 52 were born small with iron and 61 without. That's about 9 fewer, though it could be as few as 1 or as many as 17. The bigger win is for the mother: far fewer end up with anemia.",
    "groups": [
     {
      "group": "Low iron or anemia in pregnancy",
@@ -754,11 +923,15 @@
     {
      "group": "Normal iron",
      "finding": "In 1,500 pregnant women in Tanzania with good iron levels, babies weighed about the same: 3,155 g on iron and 3,137 g on placebo."
+    },
+    {
+     "group": "Early birth",
+     "finding": "No clear change. Out of 1,000 births, about 76 came early with iron and 82 without (11 trials), and a gap that small could be chance."
     }
    ],
    "dose": "Whatever your doctor or midwife recommends; doses varied between trials",
    "duration": "Through pregnancy",
-   "plain_english": "Taking iron in pregnancy clearly protects you from anemia. For the baby, the effect is small and less certain: slightly fewer were born small. Many prenatal vitamins already have iron, so check the label and ask before adding more.",
+   "plain_english": "If your doctor or midwife told you to take iron, keep taking it. This page isn't a reason to stop. Iron in pregnancy cuts the chance of anemia a lot, and slightly fewer babies are born small. Many prenatal vitamins already have iron, so check the label and ask before adding more.",
    "sources": [
     {
      "pmid": "39145520",
@@ -797,7 +970,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Watt 2025 and the Tanzania trial found no change in birth weight in people without anemia. Hansen 2023 found fewer small babies, but from only 2 trials.",
+   "counter_evidence": "Watt 2025 and the Tanzania trial found no change in birth weight in people without anemia. Hansen 2023 found far fewer small babies, but from only 2 trials.",
    "counter_sources": [
     {
      "pmid": "26280534",
@@ -993,6 +1166,187 @@
    ],
    "counter_evidence": "None found that iron pills are proven safe for years in people with normal iron. We searched for iron overload with supplements, and for long-term iron trials in people who weren't low.",
    "counter_sources": []
+  },
+  {
+   "id": "iron-poisoning",
+   "claim": "Iron Poisoning",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "Nobody could run a trial of this, so the count is 0. The warning comes from a CDC report of 5 deaths, US injury and death records for 1980 to 1996, a report of 5 children treated at one hospital in India, and 40 hospital cases in Ontario.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "CDC reported 5 deaths in children aged 11 to 18 months, all near Los Angeles within 8 months. At one hospital in India, 2 of 5 children died after swallowing their pregnant mothers' pills. Deaths are rare, but they're the worst harm on this page.",
+   "safety_label": "Can kill a small child",
+   "effect_number": "US child deaths from iron: a peak of 10 in 1991, down to 2 in 1995. After iron went into single-dose packs, deaths fell from 29 in 10 years to 1 in 5 years. Harm can occur above 20 mg of iron per kg of body weight.",
+   "real_life": "For a 22 lb toddler, harm can start at about three 65 mg pills. Most children who swallow a little are fine. In one study of 602 cases nobody died, but the US children had mostly eaten multivitamins, not strong iron pills.",
+   "groups": [
+    {
+     "group": "Homes with a pregnancy or a new baby",
+     "finding": "The riskiest time, because the pills are around. In Ontario, 17 of 40 young children in the hospital with iron poisoning had a sibling born within a year."
+    },
+    {
+     "group": "Polysaccharide iron",
+     "finding": "Looks far less toxic. All 170 accidental cases at one Canadian poison center ended with minor effects or none. Lock it up anyway."
+    }
+   ],
+   "dose": "Above about 20 mg of iron per kg of a child's weight (9 mg per lb)",
+   "duration": "One swallow can be enough",
+   "plain_english": "Lock iron away in its child-proof bottle. The cap alone isn't enough, because kids have gotten past it. If a child swallows iron pills, call Poison Control (1-800-222-1222 in the US) or 911 right away, even if they seem fine. Early signs like vomiting can ease off before things get much worse.",
+   "sources": [
+    {
+     "pmid": "8429817",
+     "doi": null,
+     "title": "Toddler deaths resulting from ingestion of iron supplements--Los Angeles, 1992-1993",
+     "first_author": "Centers for Disease Control and Prevention (CDC)",
+     "year": 1993,
+     "journal": "MMWR. Morbidity and mortality weekly report",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "five children aged 11-18 months in the Los Angeles area died after ingesting iron supplement tablets",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38074262",
+     "doi": "10.4103/jfmpc.jfmpc_805_23",
+     "title": "Accidental iron poisoning in children - Experience from a teaching institution",
+     "first_author": "Chandran",
+     "year": 2023,
+     "journal": "Journal of family medicine and primary care",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "All the children had consumed iron tablets from their pregnant mothers. Two children presenting with liver failure succumbed to illness.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10798501",
+     "doi": "10.1097/00007611-200004000-00001",
+     "title": "Pediatric iron poisonings in the United States",
+     "first_author": "Morris",
+     "year": 2000,
+     "journal": "Southern medical journal",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Pediatric iron-related fatalities increased in 1986, peaked at 10 in 1991, and declined to 2 by 1995.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10798501",
+     "doi": "10.1097/00007611-200004000-00001",
+     "title": "Pediatric iron poisonings in the United States",
+     "first_author": "Morris",
+     "year": 2000,
+     "journal": "Southern medical journal",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The children often obtained the iron from a child-resistant container opened by themselves or another child or left open or improperly closed by an adult.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3784842",
+     "doi": "10.1007/BF03259830",
+     "title": "Management of acute iron poisoning",
+     "first_author": "Proudfoot",
+     "year": 1986,
+     "journal": "Medical toxicology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The second phase, 6 to 12 hours after ingestion, is one of remission of features.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2736312",
+     "doi": "10.1016/s0950-3536(89)80025-3",
+     "title": "Diagnosis and management of acute iron poisoning",
+     "first_author": "Reynolds",
+     "year": 1989,
+     "journal": "Bailliere's clinical haematology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "All children who ingest iron tablets accidentally are at risk of severe, possibly fatal, poisoning.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12796332",
+     "doi": null,
+     "title": "Iron poisoning in young children: association with the birth of a sibling",
+     "first_author": "Juurlink",
+     "year": 2003,
+     "journal": "CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Almost half of all hospital admissions for iron poisoning in young children could be prevented by keeping iron supplements safely out of reach in the year before and after the birth of a sibling.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15939855",
+     "doi": "10.1001/archpedi.159.6.557",
+     "title": "Unit-dose packaging of iron supplements and reduction of iron poisoning in young children",
+     "first_author": "Tenenbein",
+     "year": 2005,
+     "journal": "Archives of pediatrics & adolescent medicine",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The number of deaths decreased from 29 to 1",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38868106",
+     "doi": "10.2903/j.efsa.2024.8819",
+     "title": "Scientific opinion on the tolerable upper intake level for iron",
+     "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+     "year": 2024,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "adverse health effects can occur at iron intakes of > 20 mg/kg body weight (bw)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20195893",
+     "doi": "10.1007/s10900-010-9243-8",
+     "title": "Factors associated with healthcare visits by young children for nontoxic poisoning exposures",
+     "first_author": "Polivka",
+     "year": 2010,
+     "journal": "Journal of community health",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "to initially contact the poison control center (1-800-222-1222)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Most cases end well. In a one-year study of 602 young children there were no deaths or severe poisonings, and small amounts were safely watched at home. Accidental cases with polysaccharide iron were harmless or minor.",
+   "counter_sources": [
+    {
+     "pmid": "17341538",
+     "doi": "10.1345/aph.1H346",
+     "title": "Universal versus selective iron supplementation for infants and the risk of unintentional poisoning in young children: a comparative study of two populations",
+     "first_author": "Finkelstein",
+     "year": 2007,
+     "journal": "The Annals of pharmacotherapy",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "No deaths or severe poisonings were reported, and 93% of children in both groups were asymptomatic.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42480044",
+     "doi": "10.1080/15563650.2026.2696435",
+     "title": "Polysaccharide iron complex ingestions reported to a regional poison centre: a retrospective review 2011-2023",
+     "first_author": "Mackenzie",
+     "year": 2026,
+     "journal": "Clinical toxicology (Philadelphia, Pa.)",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "unintentional polysaccharide iron complex ingestions are benign",
+     "funding_or_coi": null
+    }
+   ]
   }
  ],
  "dosing": {
@@ -1203,7 +1557,7 @@
   },
   {
    "form": "Ferrous bisglycinate (\"gentle iron\")",
-   "what_we_know": "The best pick if sulfate upsets your stomach. In pregnancy trials, it raised hemoglobin at least as well as other iron pills with about 64% fewer stomach complaints. Outside pregnancy there's less proof. A small dose isn't magic either: 18 mg raised stores much less than 60 mg of sulfate.",
+   "what_we_know": "Worth trying if sulfate upsets your stomach. In pregnancy trials, it raised hemoglobin at least as well as other iron pills with about 64% fewer stomach complaints. It's often taken at a smaller dose, which may be part of why: one trial used 25 mg against 50 mg of sulfate. Outside pregnancy there's less proof, and a small dose has limits: 18 mg raised stores much less than 60 mg of sulfate.",
    "sources": [
     {
      "pmid": "36728680",
@@ -1335,7 +1689,7 @@
   },
   {
    "form": "Heme iron",
-   "what_we_know": "Comes from animals and is sold as better absorbed. Human trials don't show it works better, and it costs more. After weight-loss surgery, sulfate fixed low iron and heme iron didn't, though that trial had 14 women. In children in The Gambia, the two came out about even on the main tests.",
+   "what_we_know": "Comes from animals and is sold as better absorbed. Human trials don't show it works better, and it costs more. After weight-loss surgery, sulfate fixed low iron and heme iron didn't, but the sulfate dose was at least twice as big and the trial had only 14 women. At equal doses in babies with anemia in The Gambia, the two came out about even on the main tests.",
    "sources": [
     {
      "pmid": "25953602",
@@ -1378,9 +1732,9 @@
  ],
  "safety": {
   "upper_limit": "45 mg a day for adults in the US, counting food and pills together. Europe says 40 mg a day is safe. Treatment doses like 65 mg go over that on purpose, so take them only when a test shows you're low, with your doctor keeping an eye on it. Children's limits are lower.",
-  "side_effects": "Keep iron locked away from young children, because an overdose can kill. Harm can start at about 20 mg of iron per kg of body weight. For a 22 lb toddler, that's about three 65 mg pills. Many kids got it from a bottle left open or one they opened themselves. If a child swallows iron pills, call Poison Control (1-800-222-1222 in the US) or 911 right away, and don't wait for symptoms. For adults, expect possible constipation, nausea, stomach pain, loose stools and dark stools. Black, sticky, bad-smelling stools can also mean bleeding, so get that checked.",
-  "interactions": "Iron grabs onto some medicines and stops them from getting in. Thyroid medicine (levothyroxine): taken together, it worked less well in some people. Antibiotics: iron cut absorption of ciprofloxacin by about 60%, minocycline by 77% and tetracycline by 81%, and it blocks doxycycline too. Levodopa for Parkinson's: about 30% less got in. Methyldopa for blood pressure: much less got in. Ask your pharmacist how many hours to leave between them, and check multivitamins, because many contain iron.",
-  "talk_to_clinician_first": "Don't take iron if you have hemochromatosis. Ask first if it runs in your family, if you have liver disease, get regular blood transfusions, or have a blood condition like thalassemia. Ask if you're pregnant, or before giving iron to a child. Men, and women past menopause, should see a doctor if they turn out to be low, because hidden bleeding can be the reason.",
+  "side_effects": "Expect possible constipation, nausea, stomach pain or loose stools. Dark or black stools are common on iron and harmless by themselves. But if they're sticky or tarry, or you feel unwell, get checked, because that can mean bleeding. Keep iron locked away from young children, because an overdose can kill.",
+  "interactions": "Iron grabs onto some medicines and stops them from getting in. Thyroid medicine (levothyroxine): taken together, it worked less well in some people, so take them at least 4 hours apart. That gap is standard advice, not well tested. It seemed to work in 16 pregnant women, but in one 2026 case the clash went on anyway, so ask for a thyroid blood test after you start iron. Antibiotics: iron cut absorption of ciprofloxacin by about two-thirds, minocycline by 77% and tetracycline by 81%, and it blocks doxycycline too. Levodopa for Parkinson's: about 30% less got in. Methyldopa for blood pressure: much less got in. Ask your pharmacist how many hours to leave for the others, and check multivitamins, because many contain iron.",
+  "talk_to_clinician_first": "If your doctor or midwife told you to take iron, keep taking it. Don't take iron if you have hemochromatosis. Ask first if it runs in your family, or if you have liver disease (especially from alcohol), get regular blood transfusions, or have a blood condition like thalassemia. Ask before adding iron on your own in pregnancy, or giving it to a child. Men, and women past menopause, should see a doctor if they turn out to be low, because hidden bleeding can be the reason.",
   "sources": [
    {
     "pmid": "38868106",
@@ -1452,6 +1806,90 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "Simultaneous ingestion of ferrous sulfate and thyroxine causes a variable reduction in thyroxine efficacy that is clinically significant in some patients.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12524672",
+    "doi": "10.1053/meta.2003.50019",
+    "title": "Treatment of primary hypothyroidism during pregnancy: is there an increase in thyroxine dose requirement in pregnancy?",
+    "first_author": "Chopra",
+    "year": 2003,
+    "journal": "Metabolism: clinical and experimental",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "ingestion of T(4) dose absorption-inhibiting agents some 4 hours away from T(4) markedly diminishes or obviates their effect in many patients",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41109285",
+    "doi": null,
+    "title": "Challenges in the treatment of hypothyroidism: malabsorption and pseudo-malabsorption of levothyroxine",
+    "first_author": "Mana",
+    "year": 2025,
+    "journal": "Medicina",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "In the presence of food or medication that may interfere with LT4 absorption, it is recommended to separate their intake by 3 to 4 hours.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42438581",
+    "doi": "10.7759/cureus.112442",
+    "title": "Unmasking Refractory Hypothyroidism: Persistent Iron-Levothyroxine Interaction Despite Appropriate Dose Separation",
+    "first_author": "Ei",
+    "year": 2026,
+    "journal": "Cureus",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "This case highlights that a clinically significant iron-levothyroxine interaction may persist despite appropriate dose separation.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22068076",
+    "doi": "10.1097/PEC.0b013e31823606b5",
+    "title": "A \"rare\" case of melena in a 3-year-old",
+    "first_author": "Alder",
+    "year": 2011,
+    "journal": "Pediatric emergency care",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Melena is a potential sign of life-threatening upper gastrointestinal bleeding; however, there are numerous substances ingested resulting in a stool appearance similar to melena.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38868106",
+    "doi": "10.2903/j.efsa.2024.8819",
+    "title": "Scientific opinion on the tolerable upper intake level for iron",
+    "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+    "year": 2024,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "black stools, which reflect the presence of large amounts of unabsorbed iron in the gut",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38868106",
+    "doi": "10.2903/j.efsa.2024.8819",
+    "title": "Scientific opinion on the tolerable upper intake level for iron",
+    "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+    "year": 2024,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "conditions associated with ineffective erythropoiesis (e.g. thalassaemia intermedia and haemoglobin E‐beta thalassaemia) and iron accumulation from repeated red cell transfusions",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12957291",
+    "doi": "10.1016/s0741-8329(03)00132-0",
+    "title": "Role of iron in alcoholic liver disease: introduction and summary of the symposium",
+    "first_author": "Purohit",
+    "year": 2003,
+    "journal": "Alcohol (Fayetteville, N.Y.)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Dietary iron supplements may further exacerbate the severity of alcoholic liver disease by increasing the magnitude of oxidative stress.",
     "funding_or_coi": null
    },
    {
@@ -1560,9 +1998,21 @@
    ]
   },
   {
-   "claim": "Iron stops restless legs.",
-   "reality": "It can, if your iron is on the low side. Pooled trials suggest iron eases symptoms by about 4 points on a 40-point scale, though some used iron by vein. Sleep doctors use a higher cutoff here and consider iron when ferritin is under about 75 to 100 ng/mL. So \"normal\" may not be enough for restless legs. Ask for a morning test, with no iron for 24 hours before.",
+   "claim": "Iron pills stop restless legs.",
+   "reality": "Not proven. Two small trials of pills against placebo disagree. The better results are for iron by vein, which a doctor gives. Still, ask for a ferritin test in the morning, with no iron for 24 hours before, because sleep doctors treat a higher level as low than most doctors do.",
    "sources": [
+    {
+     "pmid": "10686463",
+     "doi": "10.1159/000008138",
+     "title": "A randomized, double-blind placebo-controlled trial of iron in restless legs syndrome",
+     "first_author": "Davis",
+     "year": 2000,
+     "journal": "European neurology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences were noted between iron and placebo groups for both primary and secondary outcome measures.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "30609006",
      "doi": "10.1002/14651858.CD007834.pub3",
@@ -1572,19 +2022,7 @@
      "journal": "The Cochrane database of systematic reviews",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Iron therapy probably improves restlessness and RLS severity in comparison to placebo.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "19230757",
-     "doi": "10.1016/j.sleep.2008.11.003",
-     "title": "Efficacy of oral iron in patients with restless legs syndrome and a low-normal ferritin: A randomized, double-blind, placebo-controlled study",
-     "first_author": "Wang",
-     "year": 2009,
-     "journal": "Sleep medicine",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "After 12 weeks, IRLS scores decreased more in the treatment arm (10.3+/-7.40) than in the placebo arm (1.14+/-5.64), (p=0.01).",
+     "finding_quote": "This is mostly based on studies using injections of iron, rather than iron pills.",
      "funding_or_coi": null
     },
     {
@@ -1597,18 +2035,6 @@
      "type": "guideline",
      "read": "abstract",
      "finding_quote": "Testing should ideally be administered in the morning avoiding all iron-containing supplements and foods at least 24 hours prior to blood draw.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "41563785",
-     "doi": "10.1001/jama.2025.23247",
-     "title": "Restless Legs Syndrome: A Review",
-     "first_author": "Winkelman",
-     "year": 2026,
-     "journal": "JAMA",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "should be initiated for serum ferritin level less than or equal to 100 ng/mL or transferrin saturation less than 20%",
      "funding_or_coi": null
     }
    ]
@@ -1728,27 +2154,20 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Restless Legs",
-   "why": "Buyers ask about it, and a Cochrane review pools 10 trials (428 people). It would likely grade C or B for people with restless legs. For now it's in Myths."
-  },
-  {
-   "name": "Iron Poisoning",
-   "why": "A safety row for young children, the most serious harm on this page. For now it's in Dose and safety and in Myths."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
   "Scite check pending: the daily limit was used up. All cited DOIs were checked in OpenAlex instead, and none is flagged as retracted.",
   "Fatigue is a hand count of 5 pill trials. The newest review (Fiani 2025) has 12 randomized trials in all, but its summary doesn't say how many measured fatigue or used pills, so the true count may be higher.",
-  "Fatigue: McClung 2009 is marked split because the summary doesn't make clear whether better vigor was seen in everyone or only in those with anemia. C is arguable because one trial found nothing.",
+  "Fatigue: McClung 2009 is marked split because the summary doesn't make clear whether better vigor was seen in everyone or only in those with anemia. Consistency is moderate because the pooled range is clear of no effect but the pill trials vary. No pooled result covers pills alone.",
   "Endurance uses the 2014 count of 20 trials. Newer reviews are smaller or don't give a performance count in the summary. The review mixes women with and without anemia.",
-  "Birth Outcomes: 0.9 fewer small babies per 100 could be called trivial, which would make it a D. The rubric has no line for it. We only cover pills with iron alone, not iron with folic acid.",
+  "Birth Weight: the range only just clears no effect (0.99 at the edge), so one more trial could change the B. We only cover pills with iron alone, not iron with folic acid.",
+  "Lifting: the only strength trial we found (Mielgo-Ayuso 2015, 22 volleyball players) had better lifts on iron, but its summary doesn't mention a placebo. A Muscle Strength row would be a D with 1 study.",
+  "Restless Legs: Davis 2000 and Wang 2009 were read as abstracts only. The Cochrane review stops in 2017. Our newer search found no other placebo trial of pills.",
   "Depression Symptoms could be called no effect instead of too little research. Both give a D.",
   "Doctors disagree on the ferritin cutoff. We used under 30 ng/mL from JAMA 2025. Trials of tiredness used 50, sleep doctors use 75, and a 2026 JAMA review of restless legs says 100 or less.",
   "Verdon 2003, Vaucher 2012, the Cochrane reviews and most drug-interaction studies were read as abstracts only.",
-  "The advice on black, sticky stools, the Poison Control number, and the warnings on transfusions, thalassemia and liver disease are standard safety advice, not taken from a study we opened. A clinician should check them before the page goes public.",
-  "We didn't find a sourced number of hours to leave between iron and thyroid medicine or antibiotics, so the page says to ask a pharmacist."
+  "The 4-hour gap for thyroid medicine rests on a review, a study of 16 pregnant women and one case report. We didn't open the drug label. We found no sourced number of hours for antibiotics, so the page says to ask a pharmacist.",
+  "The liver disease warning rests on a 2003 expert meeting about alcohol-related liver disease. We found no trial of iron pills in people with liver disease."
  ],
  "search_log": [
   {
@@ -2157,6 +2576,56 @@
    "results": "3 hits"
   },
   {
+   "tool": "PubMed search_articles",
+   "query": "iron poisoning[Title] AND (toddlers OR children) AND (deaths OR fatal OR prenatal)",
+   "results": "20 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "restless legs AND (oral iron OR ferrous) AND placebo AND randomized controlled trial[pt]",
+   "results": "3 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "levothyroxine AND (ferrous OR iron) AND 4 hours AND (interaction OR absorption OR guideline)",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (resistance training OR strength training OR weightlifting OR bodybuilding) AND randomized",
+   "results": "14 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (strength training OR muscle strength OR weight lifting) AND iron deficient AND women",
+   "results": "6 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND athletes AND (strength OR power OR bench press OR squat) AND ferritin",
+   "results": "11 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND chronic liver disease AND caution",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron overload AND hepatitis C AND oral iron supplements",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "\"1-800-222-1222\" AND (poison OR children)",
+   "results": "5 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "prevalence iron deficiency AND NHANES AND (men OR postmenopausal) AND ferritin AND United States",
+   "results": "12 hits"
+  },
+  {
    "tool": "Scite verify_papers",
    "query": "DOIs cited on this page",
    "results": "Daily limit reached; not checked"
@@ -2164,7 +2633,7 @@
   {
    "tool": "OpenAlex resolve_references",
    "query": "DOIs cited on this page",
-   "results": "All matched; none cited here is flagged as retracted. Sheikh 2017 (postpartum depression) is flagged as retracted and isn't used"
+   "results": "All matched; none cited here is flagged as retracted. Sheikh 2017 (postpartum depression) is flagged as retracted and isn't used. The sources added after review were checked too, and all matched"
   }
  ]
 }

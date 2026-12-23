@@ -258,11 +258,11 @@
    "agree": "cannot tell"
   },
   {
-   "claim": "Birth Outcomes",
-   "our_grade": "C",
+   "claim": "Birth Weight",
+   "our_grade": "B",
    "their_grade": "not visible",
    "their_view": "May lower the risk of low birth weight; calls the evidence preliminary, and says to take it only if a clinician recommends it.",
-   "agree": "yes"
+   "agree": "partly"
   },
   {
    "claim": "Constipation",
@@ -280,7 +280,7 @@
   },
   {
    "claim": "Restless Legs",
-   "our_grade": "not on the page",
+   "our_grade": "D",
    "their_grade": "not visible",
    "their_view": "Pills and vein iron both seemed to help, but most evidence was for iron by vein.",
    "agree": "partly"
@@ -291,5 +291,162 @@
   "clarity": 8,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The pregnancy row now opens with 'If your doctor or midwife told you to take iron, keep taking it. This page isn't a reason to stop.' The first sentence also opens talk_to_clinician_first. The row gives 52 against 61 small babies per 1,000, about 9 fewer (range about 1 to 17).",
+   "evidence_pmids": [
+    "39145520",
+    "39834271"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "New Iron Poisoning safety row (Caution, 0 trials) with the CDC report of 5 deaths, a hospital report from India, US death records and Ontario hospital cases. The one-liner has a short clause. The Poison Control number stays because a study that prints it now opens and is cited.",
+   "evidence_pmids": [
+    "8429817",
+    "38074262",
+    "10798501",
+    "12796332",
+    "3784842",
+    "2736312",
+    "15939855",
+    "20195893",
+    "17341538",
+    "42480044"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "New Restless Legs row: D, too little research, 2 pill trials that disagree. Iron by vein is a labeled group, and the myth no longer uses the 4-point number. Sleep doctors' cutoff for pills is 75, not 75 to 100: at 75 to 100 their guideline says iron by vein only.",
+   "evidence_pmids": [
+    "10686463",
+    "19230757",
+    "30609006",
+    "39324694",
+    "41563785",
+    "38476079"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Houston's trial table confirms its two pill trials are Verdon and Vaucher. The three pill trials now come first, and 0.38 is labeled as pills and vein iron without Waldvogel. Consistency stays moderate (range clear of no effect, trials vary), so the grade stays B.",
+   "evidence_pmids": [
+    "29626044",
+    "12763985",
+    "22777991",
+    "22272750"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "partly",
+   "what": "The ferritin cutoff and who is seldom low are now in the first row. 'We found no iron trial in lifters' would be wrong: a trial of 22 volleyball players tested bench press, squat and power clean and found bigger gains on iron, so the page says that. 'Rarely need iron' became 'low far less often', because a US survey with the same cutoff of 30 finds about 10% of women over 50 and 3% to 7% of men low, against 34% of women under 50.",
+   "evidence_pmids": [
+    "25965846",
+    "30336598",
+    "39316402",
+    "40159291",
+    "42271116"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Added 'at least 4 hours apart' and said it's standard advice, not well tested. Sources are a 2025 review (3 to 4 hours), a study of 16 pregnant women where the gap seemed to work, and the 2026 case where it didn't. The drug label wasn't opened.",
+   "evidence_pmids": [
+    "1443969",
+    "42438581",
+    "12524672",
+    "41109285"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Bisglycinate now says the dose is often smaller, which may be part of why it's gentler (25 mg against 50 mg). Heme now says the sulfate dose was at least twice as big after surgery, and that the two tied at equal doses in babies.",
+   "evidence_pmids": [
+    "24152889",
+    "36728680",
+    "28779269",
+    "40803493"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added sources for black stools, and for iron build-up with thalassemia and transfusions. The liver disease warning now has a source too, on alcohol-related liver disease, and the page says 'especially from alcohol'.",
+   "evidence_pmids": [
+    "22068076",
+    "38868106",
+    "12957291"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "partly",
+   "what": "Constipation stays its own row, as the lead ruled. The order is unchanged because the page already lists letters first and safety rows after.",
+   "evidence_pmids": [
+    "27087396",
+    "25700159"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Renamed to Birth Weight. Early birth is a group inside it: 76 against 82 per 1,000, not a clear change.",
+   "evidence_pmids": [
+    "39145520"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Now 'about two-thirds' (14.5 or 15.7 down to 5.4).",
+   "evidence_pmids": [
+    "2610494"
+   ]
+  },
+  {
+   "id": "Birth Outcomes",
+   "action": "disputed",
+   "what": "Now Birth Weight, and C became B under the new line for things that happen or don't. 16% fewer is small, and the range (0.72 to 0.99) is clear of no effect. A decent review disagrees, which the rubric calls moderate consistency, not low. With 12 trials and some concerns, that's a B.",
+   "evidence_pmids": [
+    "39145520",
+    "39834271"
+   ]
+  },
+  {
+   "id": "Restless Legs",
+   "action": "fixed",
+   "what": "Row added at the reviewer's grade, D with 2 trials.",
+   "evidence_pmids": [
+    "10686463",
+    "19230757"
+   ]
+  },
+  {
+   "id": "Depression Symptoms",
+   "action": "disputed",
+   "what": "Same letter. We keep 3 trials and 'too little research': our three already include Beard 2005, and it found a benefit, so the trials don't all say no effect. The reviewer didn't name a fourth.",
+   "evidence_pmids": [
+    "22777991",
+    "22272750",
+    "15671224"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "fixed",
+   "what": "Quality moved down to serious concerns, as the reviewer had it: the 2010 review calls its trials small, short and methodologically weak, and only 1 of 14 clearly hid group assignment. The letter is still C.",
+   "evidence_pmids": [
+    "20100340"
+   ]
+  }
+ ]
 }

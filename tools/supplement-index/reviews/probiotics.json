@@ -1,12 +1,12 @@
 {
  "slug": "probiotics",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Buy one mainly to take alongside antibiotics, and pick a tested strain. A few IBS and constipation strains may help a little. Skip it for weight, muscle, eczema or 'rebuilding' your gut. Ask first if you are pregnant or seriously ill.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Diarrhea",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "moderate; consistency moderate; some_concerns",
    "my_studies": "42",
@@ -14,23 +14,23 @@
   },
   {
    "claim": "IBS Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small; consistency low; serious_concerns",
    "my_studies": "82",
-   "why_if_different": ""
+   "why_if_different": "Same letter. I marked study quality as serious concerns, they marked some concerns. Either gives C."
   },
   {
    "claim": "Bloating",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed; consistency low; some_concerns",
    "my_studies": "6 (hand count of trials in people without IBS)",
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted 6 trials by hand; they found two more."
   },
   {
    "claim": "Constipation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small; consistency low (only B. lactis clear); some_concerns",
    "my_studies": "30",
@@ -38,15 +38,15 @@
   },
   {
    "claim": "Respiratory Infections",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small (adults 10% fewer; Cochrane all ages 24%); consistency moderate; some_concerns",
    "my_studies": "16",
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted the 16 trials that measured catching at least one infection; they count the whole Cochrane review (24)."
   },
   {
    "claim": "Cold Duration",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small (about 1 day); consistency moderate; some_concerns",
    "my_studies": "6",
@@ -54,15 +54,15 @@
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small; consistency low; some_concerns",
    "my_studies": "18 to 20 (probiotic-only)",
-   "why_if_different": ""
+   "why_if_different": "Same letter. I used smaller reviews (18 to 20 trials); their 50 is confirmed in the full text of the review they cite."
   },
   {
    "claim": "Anxiety",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed; consistency low; some_concerns",
    "my_studies": "9 to 38 (depends on review)",
@@ -70,7 +70,7 @@
   },
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial (PSQI -0.7, line is 1.5; +14 min, line is 15)",
    "my_studies": "39 (10 with PSQI)",
@@ -78,7 +78,7 @@
   },
   {
    "claim": "Body Weight",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial (about -0.5 kg)",
    "my_studies": "12",
@@ -86,7 +86,7 @@
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small to moderate in people with type 2 diabetes; consistency moderate; some_concerns",
    "my_studies": "32",
@@ -94,7 +94,7 @@
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small; consistency low (pool sits on the 5 mg/dL line); some_concerns",
    "my_studies": "up to 155 in the review, LDL count not in abstract",
@@ -102,7 +102,7 @@
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small; consistency low (pools at -2.18 and -1.96 straddle the 2 mmHg line); some_concerns",
    "my_studies": "26",
@@ -110,15 +110,15 @@
   },
   {
    "claim": "Eczema",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed; consistency low; some_concerns",
    "my_studies": "18 prevention, 39 treatment",
-   "why_if_different": ""
+   "why_if_different": "They grade treatment alone: about 4 points on a 103-point score, where about 9 matters, and no clear change in how people feel. I blended in prevention in babies and the larger adult results and called it mixed. Keeping treatment apart is the better reading, so D stands."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "13",
@@ -126,7 +126,7 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed; consistency low (gain mainly in to-exhaustion tests); some_concerns",
    "my_studies": "12",
@@ -134,7 +134,7 @@
   },
   {
    "claim": "Gut Bacteria",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "7",
@@ -142,14 +142,252 @@
   },
   {
    "claim": "Preeclampsia",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "unsettled signal: RR 1.85 in 4 trials (2021), RR 1.14 not significant in 11 trials (2024)",
    "my_studies": "11",
    "why_if_different": ""
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Endurance (groups, Races and time trials)",
+   "problem": "The page says one small trial of L. plantarum PS128 found 'a faster time'. That is wrong for the PS128 triathlete trial. It had 16 athletes ride a bike at a fixed effort until they couldn't go on, and they lasted longer (about 1,998 vs 898 seconds). No race result is reported as better.",
+   "fix": "Move it to 'Lasting until you quit' and say they lasted longer. With it gone, no race or time-trial result on the page is positive, so say so plainly. Also put one real number for lasting until you quit in the visible text, since the rubric asks for both. The C stays.",
+   "evidence_pmids": [
+    "30736479",
+    "35276980"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Diarrhea",
+   "problem": "Children are missing. The Cochrane review in children is the clearest result in the whole subject: 33 trials, 6,352 children, 8% vs 19% got diarrhea. The row counts 42 adult trials and never says its numbers are adult-only up front, so a parent finds nothing.",
+   "fix": "Add a 'Children' group: about 80 in 1,000 got diarrhea with a probiotic, about 190 in 1,000 without. Add that very ill children, or those with weak immune systems or a central line, shouldn't take one without their care team. Say 'in adults' beside the 42.",
+   "evidence_pmids": [
+    "31039287"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Diarrhea",
+   "problem": "The rubric asks for numbers per 1,000 and there are none. The benefit in adults is given as 1 in 20. C. difficile, the serious outcome, is given only in percent, inside a group line.",
+   "fix": "Adults: about 50 fewer cases per 1,000 people (from the review's 1 in 20). C. difficile: about 16 per 1,000 vs 32 per 1,000, low certainty. Move the low-risk line up into the main text: if your antibiotic rarely causes diarrhea, you may gain nothing.",
+   "evidence_pmids": [
+    "34385227",
+    "40931979"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "low",
+   "where": "Diarrhea",
+   "problem": "The row states 'start within 2 days' as a rule for all antibiotic diarrhea. The evidence is for C. difficile in hospital adults, plus a review in older adults, and the main adult review could not test timing. Dose and safety does tie it to C. difficile; the row doesn't.",
+   "fix": "Say: 'Start with your first antibiotic dose, or within 2 days. That timing was tested for C. difficile in hospital patients.'",
+   "evidence_pmids": [
+    "28192108",
+    "35794520",
+    "34385227"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Diarrhea and myth 1 (2026 review of 170 trials)",
+   "problem": "The quote 'cannot be applied to individual products' is about the review's exploratory dose comparison, not its overall average. The review does make the page's point, but in its conclusion, where it also calls the evidence low certainty.",
+   "fix": "Swap the stored quote for the conclusion: 'do not show that any specific probiotic product is effective'. Tell readers the review rated this evidence low certainty, since it is the page's best grade.",
+   "evidence_pmids": [
+    "43010964"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Blood Pressure",
+   "problem": "The 2-point drop leans on fermented milk. In the main review, dairy products lowered the top number about 3.2 points, while powders and pills managed about 0.9, which could be chance. A pill buyer reads 'about 2 points'.",
+   "fix": "Add: 'Most of that came from fermented milk. Pills and powders lowered it by less than 1 point, which could be chance.' The C can stay.",
+   "evidence_pmids": [
+    "36655084"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Myth: vaginal probiotics and bacterial vaginosis",
+   "problem": "'Not proven' rests on one review with no clear effect. A review of 10 trials found fewer returns (14.8% vs 25.5%), and a 228-woman trial in a top journal found 30% vs 45% by week 12. The page mentions neither.",
+   "fix": "Replace the myth with a Vaginal Infections row, likely C (mixed, low consistency). See the report for wording. Keep the review that found nothing as evidence against.",
+   "evidence_pmids": [
+    "36204368",
+    "32402161",
+    "42234392",
+    "41547378"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Missing row: Blood Infections",
+   "problem": "The most serious risk has no row. The best controlled evidence is not cited either: in 2,650 people on breathing machines, 15 given L. rhamnosus GG had that germ turn up in a sample, such as a sterile site, against 1 on placebo, with no benefit.",
+   "fix": "Add a Caution row. Count only controlled trials that checked, and keep case reports out of the count. Name very ill people, weak immune systems, central lines and premature babies.",
+   "evidence_pmids": [
+    "34546300",
+    "34585799",
+    "34287140",
+    "31700189",
+    "40360772"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Respiratory Infections and Preeclampsia",
+   "problem": "Both are things that happen or don't, and both give only relative changes ('24% less likely', 'nearly double'). The rubric asks for how many per 1,000.",
+   "fix": "Take the with and without counts from the reviews' results tables and give both per 1,000. For Preeclampsia use the 11-trial review as well as the 4-trial one, so the reader sees both.",
+   "evidence_pmids": [
+    "36001877",
+    "33870484"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Constipation and Bloating",
+   "problem": "The main text says 'one of the best-known strains' and 'the Bacillus trials'. The strain names (HN019, MTCC 5856) appear only in the lines further down.",
+   "fix": "Name them where they are first mentioned.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Eczema",
+   "problem": "Prevention in babies has its own line, which is good. But the main text doesn't say it is about treating eczema people already have, or that most trials were in children. That is only in the note on how studies were counted.",
+   "fix": "Start with 'For people who already have eczema, mostly children in these trials'.",
+   "evidence_pmids": [
+    "40511642"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "IBS Symptoms dose",
+   "problem": "The dose line leaves out strain 35624, and 'IBS strains worked at 2 to 50 billion' doesn't fit it: it was tested from 0.1 billion.",
+   "fix": "Add 35624 with its tested dose, or change the range.",
+   "evidence_pmids": [
+    "41682832"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Forms (sources)",
+   "problem": "The statement about what US stomach doctors suggest has no guideline cited, and the label test that found 5 of 17 products correct was of products sold in China, which the page doesn't say.",
+   "fix": "Cite the guideline and add 'sold in China'.",
+   "evidence_pmids": [
+    "32531291"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Diarrhea",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Names L. rhamnosus GG, S. boulardii CNCM I-745 and the CL1285 and LBC80R mix as the best studied with antibiotics.",
+   "agree": "yes"
+  },
+  {
+   "claim": "IBS Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Modest and strain-specific; give it 4 to 8 weeks.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Constipation",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Mixed and strain-dependent.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Respiratory Infections",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Small favorable effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Modest, with very low to moderate certainty.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Anxiety",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Modest and mixed.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sleep Quality",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Small, inconsistent effects from few studies; differences between strains.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Reports the same 13 mg/dL fall in type 2 diabetes, rated very low certainty.",
+   "agree": "yes"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "A review of reviews found lower LDL and triglycerides.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Eczema",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Covers a favorable prevention trial of one strain in infants; nothing visible on treatment.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Preeclampsia",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "One study summary found no effect, low certainty.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Vaginal Infections",
+   "our_grade": "no row",
+   "their_grade": "not visible",
+   "their_view": "Study summaries on bacterial vaginosis returning are favorable; our page calls it not proven.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }
