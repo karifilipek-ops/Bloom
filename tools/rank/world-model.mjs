@@ -85,6 +85,8 @@ function table(t, s, who, everyone) {
   const order = S.map((_, i) => i).sort((a, b) => S[a] - S[b]);
   const world = spline(order.map((i) => pos(S[i])), order.map((i) => t.faster ? -Zs[i] : Zs[i]));
   const shape = (i) => s.shape.points ? line(s.shape.points[i].map(([z, x]) => [t.faster ? -z : z, x]))
+    // long_top: log-normal on a plain scale, for a score whose best are further above the middle than its worst are below it
+    : s.shape.long_top ? (x) => x > 0 ? Math.max(-40, Math.log(x / s.shape.median[i]) * s.shape.median[i] / s.shape.sd[i]) : -40
     : t.scale === "log" ? (x) => (x - Math.log(s.shape.median[i])) * s.shape.median[i] / s.shape.sd[i] : (x) => (x - s.shape.median[i]) / s.shape.sd[i];
   const all = mix(everyone.map(([i, w]) => [w, shape(i)])), some = mix(who.map(([i, w]) => [w, shape(i)]));
   const whole = who.length === everyone.length && who.every((b, i) => b[1] === everyone[i][1]);

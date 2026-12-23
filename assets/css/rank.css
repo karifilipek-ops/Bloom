@@ -349,6 +349,7 @@ body.rank .rk-expand::before { content: ""; position: absolute; inset: -9px; }
 }
 body.rank .rk-actions.rk-out { flex: none; grid-template-columns: minmax(0, 162fr) minmax(0, 181fr); gap: 13px; padding-bottom: 4px; }
 body.rank .rk-out button { min-height: 50px; text-transform: none; letter-spacing: 0 !important; font-size: 21.5px; }
+@media (max-width: 359px) { body.rank .rk-out button { gap: 7px; font-size: 18.5px; } }      /* the smallest phones: "Save sticker" stays inside its button */
 body.rank :is(#rk-send, #rk-share, #rk-share-sheet .rk-bottom-top) svg:first-of-type { width: 15px; height: 17px; }
 body.rank .rk-full { box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; }
 body.rank .rk-full[open] { display: grid; place-items: center; }

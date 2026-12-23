@@ -96,7 +96,8 @@ def table(t, s, w, everyone, x):
                 k = q[j][1] + (q[j + 1][1] - q[j][1]) * (at - q[j][0]) / (q[j + 1][0] - q[j][0])
             else:
                 median, sd = shape["median"][i], shape["sd"][i]
-                k = (at - math.log(median)) * median / sd if logs else (at - median) / sd
+                if shape.get("long_top"): k = -40 if at <= 0 else max(-40, (math.log(at) - math.log(median)) / (sd / median))
+                else: k = (at - math.log(median)) * median / sd if logs else (at - median) / sd
             total += n * phi(k)
         return total / sum(who)
     lo, hi = (-5, 30) if logs else (-2000, 4000)
