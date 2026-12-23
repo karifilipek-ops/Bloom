@@ -378,5 +378,156 @@
   "clarity": 8,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Row now covers 4 published reports and 5 people. Santos 2022 (transplant) is in, marked as read from its abstract, and so is Assis 2026 (doi 10.33448/rsd-v15i12.52183, published 2026-12-11), which adds two more cases. 'Both recovered' is gone, the man turned yellow about 3 days after the drink, and the stop signs come first.",
+   "evidence_pmids": [
+    "29237937"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Kim 2011 is now 'none' and its fermented group is left out: 3 of 5 found nothing, 2 split. Effect is none, C to D. People recounted as 199, because Poveda's 60 men included two groups on other supplements.",
+   "evidence_pmids": [
+    "36110519"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Endurance 2 to 5 g, Muscle Strength 2.1 to 5 g, Sperm Quality 1.75 to 5 g. Kang's full text says one 2,500 mg capsule twice a day, Weng's says 4.5 g a day, and Lee 2022 lists 5 g a day for Kim.",
+   "evidence_pmids": [
+    "38187794",
+    "39781531",
+    "36110519"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "The rubric is now applied to the pooled gain, and the effect is trivial, not too little research. D stays: +1.13 of 25 points is under the 2 points men with mild problems need on the related 30-point score (Rosen 2011). The reason line says this in one sentence.",
+   "evidence_pmids": [
+    "21855209"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Brooks and Stojanovska are out of Mood and count only under Menopause Symptoms. That leaves 2 trials, 1 split and 1 small win in men with erection problems, so Mood goes from C to D (too little research).",
+   "evidence_pmids": [
+    "27548190",
+    "19260845"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The reason line now counts healthy adults (1 of 4 clear, 3 split), the antidepressant trial and the two menopause trials separately.",
+   "evidence_pmids": [
+    "12472620",
+    "25954318",
+    "18784609",
+    "24931003"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Checked the listed affiliations: Yuhan Care and Green Medicine (Shin 2023) and Chanmacist (Kang 2023). They're in the funding fields, and company ties are named in the reason lines of Libido, Erectile Function, Testosterone, Sperm Quality, Menopause Symptoms, Endurance, Fatigue, Muscle Strength and Thyroid Function.",
+   "evidence_pmids": [
+    "36593713",
+    "38187794"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Forms now calls gelatinized a sensible default, not a proven winner, and says the review behind it and the 20% figure was mostly written by staff of a company that sells it. The Thyroid row just says to ask a doctor before taking any maca.",
+   "evidence_pmids": [
+    "38398854"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Row removed, as ruled. Dose and safety now says most trials saw no rise and one in people with metabolic syndrome saw the bottom number go up.",
+   "evidence_pmids": [
+    "27548190",
+    "18054420"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Row removed, as ruled. The false high reading is one line in Dose and safety and one in the Testosterone row.",
+   "evidence_pmids": [
+    "22700073"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The figure is from the table in Huerta Ojeda 2024 (63.83 against 64.04 minutes), now cited. The sister paper shows it includes a fixed first hour, so the text now says both groups lasted about 4 more minutes at a harder pace.",
+   "evidence_pmids": [
+    "39796542",
+    "39781531"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The nitrate warning cites Zusman 1999 and the speed of Viagra cites Langtry 1999. The FDA notice is only in unsure.",
+   "evidence_pmids": [
+    "10078541",
+    "10400408"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "'4 in 10' is replaced by the 1.6-point gap over placebo on a 6-point scale.",
+   "evidence_pmids": [
+    "20691074"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Now says only one or two more women got back to normal on maca than on placebo.",
+   "evidence_pmids": [
+    "25954318"
+   ]
+  },
+  {
+   "id": "Erectile Function",
+   "action": "disputed",
+   "what": "Kept D against the reviewer's C / small. The pooled gain is real but under the cut-off men can notice. Shin's bigger gain isn't pooled, its placebo group got worse, and three authors list a company.",
+   "evidence_pmids": [
+    "21855209",
+    "36593713",
+    "19260845"
+   ]
+  },
+  {
+   "id": "Sperm Quality",
+   "action": "fixed",
+   "what": "Accepted the reviewer's D / none on plain maca only.",
+   "evidence_pmids": [
+    "36110519"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "fixed",
+   "what": "No grade left to settle: the row was removed, as ruled, and the finding moved to Dose and safety.",
+   "evidence_pmids": [
+    "27548190",
+    "18054420"
+   ]
+  }
+ ]
 }

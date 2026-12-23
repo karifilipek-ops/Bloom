@@ -1,99 +1,276 @@
 {
  "slug": "alpha-gpc",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "It probably won't help my lifting or focus, and if I'm over 50 or have had a stroke or heart trouble there's an unproven stroke link I should ask a doctor about first.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Power Output",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "6 trials: Kerksick 2024, Marcus 2017, Parker 2015, Ziegenfuss 2008 and St-Arnaud 2018 none vs placebo on power; Cruse 2018 split (push-up peak force only)",
-   "why_if_different": ""
+   "why_if_different": "Same grade, different count. Ours has 5. I missed Barzanjeh 2022 (a real benefit, correctly counted); ours misses St-Arnaud 2018 (27 volleyball players, 4 weeks, no effect on jumps). With both it is 6 trials: 5 null, 1 benefit."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "4 trials: Ziegenfuss 2008 benefit (throw force), Bellar 2015 split, Cruse 2018 split (push-up force; no grip result seen), Marcus 2017 none",
-   "why_if_different": ""
+   "why_if_different": "Same grade. I counted Cruse 2018 and not Kerksick 2024; both belong, which makes 5."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "1 trial (Maldonado thesis, none)",
-   "why_if_different": ""
+   "why_if_different": "Agree."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "1 trial (Maldonado thesis, none)",
-   "why_if_different": ""
+   "why_if_different": "Agree."
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "healthy adults 3 trials: Kerksick 2024 split, Parker 2015 none, Kamioka 2025 split; patient trials belong in groups, not in this grade",
-   "why_if_different": ""
+   "why_if_different": "Same grade. I counted Kamioka 2025, but its summary only gives a before-and-after gain on the 3-back test, so leaving it out is right under the rubric. Ours (2) stands."
   },
   {
    "claim": "Reaction Time",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": "4 trials: Marcus 2017 none, Parker 2015 none, Kerksick 2024 split (one of several measures), Cruse 2018 split (accuracy, not speed)",
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted 4 trials, ours has 3 because Cruse 2018 was left out for a reason its summary contradicts."
   },
   {
    "claim": "Memory",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "2 trials: Kerksick 2024 none (N-back), Kamioka 2025 benefit (3-back)",
-   "why_if_different": ""
+   "why_if_different": "Same grade. As with Cognition, Kamioka's 3-back gain isn't given against placebo, so 1 trial is right."
   },
   {
    "claim": "Mood",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": "4 trials in healthy people: Tamura 2021 split, Cruse 2018 benefit, Kerksick 2024 none, Parker 2015 none; plus Lee 2025 none in diabetes with low mood",
-   "why_if_different": ""
+   "why_if_different": "Letter differs. Ours left out Cruse 2018, whose summary reports better mood than placebo (p = 0.023). With it there are 4 trials: 1 benefit, 1 split, 2 null. That is mixed with low consistency, so C by the rubric."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "0 trials of alpha-GPC alone (only a blend)",
-   "why_if_different": ""
+   "why_if_different": "Agree."
   },
   {
    "claim": "Dementia",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": "0 randomized trials with dementia as the outcome; two record studies disagree",
-   "why_if_different": ""
+   "why_if_different": "Agree."
   },
   {
    "claim": "Stroke",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "safety",
    "my_studies": "0 randomized trials; record studies disagree",
-   "why_if_different": ""
+   "why_if_different": "Agree."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Mood, Muscle Strength, Reaction Time (studies_basis, counts, Mood grade)",
+   "problem": "Cruse 2018 (Eastern Kentucky University thesis, 27 people, blinded crossover, 6 mg per kg, encompass.eku.edu/etd/518) is left out because its summary supposedly gives no result against placebo, or 'only compares with the starting point'. That is wrong. The summary reports three results against placebo: push-up peak force higher (p = 0.014), mood better (p = 0.023) and fewer wrong answers on the reaction test (p = 0.014). Only the fatigue result is against baseline. Mood never mentions the trial at all. Maldonado 2019 is counted from a summary, so the same standard should apply here.",
+   "fix": "Count Cruse from its summary. Muscle Strength: split, 5 trials, 115 people, stays C mixed (now three hopeful trials, so reword 'rests on two tiny trials'). Mood: benefit, 4 trials, 106 people, becomes mixed, low consistency, grade C. Reaction Time: split, 4 trials, 115 people; the gain was accuracy, not speed, so 'none' and D is my pick, and 'too little research' no longer fits. Say the thesis was never published, ran many uncorrected comparisons, and also reports no pre-to-post differences. Power Output: its '12% more upper body power' has no p-value that I saw, so leave it out there and say why.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Power Output (count, duration, text)",
+   "problem": "A placebo-controlled jump trial is missing and isn't in the search log: St-Arnaud 2018, Université de Montréal (doi 10.71781/25961, NCT02886130). 27 university volleyball players took 1,000 mg a day or placebo for 4 weeks each, in a crossover. No effect on any of 26 jump measures. It is the longest power trial and used the high dose, so 'or 7 days' and 'a benefit at higher doses can't be ruled out' no longer hold as written.",
+   "fix": "Count it as none: 6 trials, 134 people, 5 of 6 null. Change the text to 'Five of six small trials', the dose line to include 1,000 mg among the nulls, the length to 'one dose, or 1 to 4 weeks', and the evidence-against note. Grade stays D. I read the abstract only.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Stroke, 'The number' (shown on the page)",
+   "problem": "'Kim 2025: ischemic stroke HR about 0.81' is the figure for people who never progressed to dementia (0.813). For everyone with mild cognitive impairment, the group the row describes, it was 0.833 (0.794 to 0.874), and hemorrhagic stroke 0.847 (0.831 to 0.863).",
+   "fix": "Replace with: 'Kim 2025, everyone: ischemic stroke HR 0.83 (95% CI 0.79 to 0.87), hemorrhagic 0.85 (0.83 to 0.86); no clear difference in its 1:1 matched check.' Swap the quote for the matched-analysis sentence, since the current one is about a subgroup.",
+   "evidence_pmids": [
+    "40155153"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Cognition, patient groups",
+   "problem": "Two oral placebo trials in people with memory problems are missing, one of them the longest single-drug trial. Sohn 2025: 36 people with type 2 diabetes and mild memory decline, 1,200 mg a day for 12 months, 1.7 points better than placebo on the 30-point MMSE. ASCOMALVA: 113 people with Alzheimer's and blood vessel damage, 1,200 mg a day on top of donepezil, slower decline over 2 years. The list shows one null add-on trial but not the positive add-on trial.",
+   "fix": "Add both as group lines (ASCOMALVA counts once, though it has several papers). Leave the healthy-adult count at 2.",
+   "evidence_pmids": [
+    "39703111",
+    "24898643"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Cognition and Dementia, main text",
+   "problem": "The patient evidence sits in the right row but is two taps deep, under 'Numbers and studies'. The Cognition text says most research was in patients without saying what it found. Someone looking for a parent with dementia opens 'Dementia', sees D and 0 studies, and isn't told that trials in patients exist elsewhere.",
+   "fix": "Cognition: add 'Some trials in people with Alzheimer's or early memory loss found better scores, but not all did, and that says nothing about a healthy brain.' Dementia: open with 'This row is about preventing dementia. For people who already have it, see Cognition.'",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Cognition, early memory problems",
+   "problem": "'Beat placebo by about 1.4 points on one test in 100 people': 100 were randomized but only 74 were analysed (42 and 32), and the result was borderline (p = 0.048). It was also one of several tests.",
+   "fix": "Say 'in 74 people who were analysed, out of 100 who started' and call the result borderline.",
+   "evidence_pmids": [
+    "39300341"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Cognition, patient evidence and 'unsure' notes",
+   "problem": "The Korean re-evaluation trials now have wide press coverage (Asia Economy, 1 July 2026, and Herald Business): two Chong Kun Dang trials reported, and the main goal in all patients was missed, with gains only in secondary and per-protocol results. These would be the largest placebo trials of the drug (418 people planned in each, NCT05041790 and NCT05050604). The page tells readers patients did better and is silent on this.",
+   "fix": "I only saw search summaries, so don't count or grade from it. Open the articles, and if they hold up add one hedged line: 'Large Korean trials reportedly missed their main goal in 2026; the full results aren't published.'",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Dementia, 'Two record studies disagree'",
+   "problem": "They don't really disagree. The smaller study's range (0.59 to 1.26) easily contains the larger study's 0.90. It was too small to confirm or rule out a 10% difference. 'Found no difference' reads as a contradiction.",
+   "fix": "Say 'a smaller one was too small to tell' in the text, the reason and the group line.",
+   "evidence_pmids": [
+    "39512703",
+    "40155153"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Stroke, main text",
+   "problem": "The opening paragraph describes only the study that found harm. The second record study appears one line down in 'Why Caution', without saying who it covered or what it showed. It also never tells a younger buyer that the study started at age 50.",
+   "fix": "Add to the paragraph: 'A second Korean record study, in people with early memory problems, didn't find more strokes. Nobody under 50 was in the first study, so we can't say what it means for you if you're younger.'",
+   "evidence_pmids": [
+    "34817582",
+    "40155153"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Unsure notes",
+   "problem": "A finished, unpublished trial could move several rows: NCT07267845, 81 healthy active adults, 315 mg a day for 6 weeks, testing Stroop, reaction, bench throw and jump power against placebo (completed July 2026). NCT07397273 (20 people, lower-body performance) also finished in November 2026.",
+   "fix": "Add both to the unsure list as papers to watch for.",
+   "evidence_pmids": []
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Power Output",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Search results show one early trial with 14% more in a bench throw, and a later trial of 20 trained men with no apparent effect on power. They call it preliminary. The 14% was peak force; that trial found no gain in peak power, so our split into two rows is more exact.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Peak force described as preliminary.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No human alpha-GPC trial seen in the results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No human alpha-GPC trial seen in the results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "B for cognition in dementia; C for Alzheimer's symptoms; none seen for healthy adults",
+   "their_view": "Small gain in dementia, preliminary. Says no research shows a general cognitive boost in healthy people, though a newer study page reports better results on 1 of 3 tasks. Their B covers patients, ours covers healthy buyers, so these aren't the same claim.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Reaction Time",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Cites a caffeine and phosphatidylserine blend, plus the 1-of-3-tasks trial.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Memory",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Not shown in healthy humans.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Mood",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing specific seen.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Only a multi-ingredient cycling trial; nothing on alpha-GPC alone.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Dementia",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Discusses treating people who have it, not prevention.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Stroke",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Reports the 2021 Korean link as an association, not proof, and calls the TMAO link uncertain. The second record study wasn't seen in the results.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

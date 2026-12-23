@@ -382,5 +382,133 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Added the cirrhosis case as a source, a group and the plain text, replaced the 'nothing suggests' sentence, and relabelled the row 'Care with blood thinners'. Liver disease and bleeding disorders are now in talk_to_clinician_first. The case was read as an abstract only.",
+   "evidence_pmids": [
+    "29330279",
+    "11310527",
+    "9175175"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Fixed the count (8 trials, 493 people without metabolic disease), the quality (serious_concerns) and the 'blood tests only, up to 12 weeks' wording. Disputed 'keep Safe': it is now Caution, because a healthy 34-year-old on no other medicine had AST/ALT 5720/2164 after 8 weeks of fenugreek alone (Partiula 2017, doi 10.14309/00000434-201710001-02274), and the rubric sends case reports of real harm to Caution. A tea-mix case and the ribociclib case are listed too.",
+   "evidence_pmids": [
+    "42558777",
+    "40388649"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Recounted by hand: 3 placebo trials of fenugreek alone. Reeder 2013 (the null 26-mother trial, doi 10.1891/2158-0782.4.4.159), Brillante 2014 (benefit, 36 analysed, doi 10.1136/archdischild-2014-307384.271) and Rouhi 2025 (split). Teas, cookies and mixes are out of the count. Grade stays C as a real split; a strict reading could make it D.",
+   "evidence_pmids": [
+    "41239794",
+    "36921902",
+    "32421208"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Now 2 placebo trials and Moderate. Both numbers are right: Cochrane's 1.7 is after one cycle (4.3 against 6.0) and our gap of 2.7 is after two (3.3 against 6.0) in the same trial. Both are shown, with the painkiller note. The painkiller comparison moved to groups.",
+   "evidence_pmids": [
+    "27000311",
+    "24695380",
+    "37594100",
+    "27225291"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Kept D. No published ng/dL figure against placebo exists, and effect_number says so. The best sourced gap is about 14 ng/dL (55 men, not a clear difference). Added the positive 120-man trial and a note that trivial is our judgement. The reviewer's 20 to 50 estimate is not on the page because it has no source.",
+   "evidence_pmids": [
+    "42688439",
+    "30356905",
+    "26791805"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Now says staff from the same company helped write two of the three trials, with both funding notes filled in. The two Akay extracts are different products. The row leads with the 115-woman trial and says the summary gives no size.",
+   "evidence_pmids": [
+    "27406028",
+    "33025616",
+    "28707431"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The first sentence now says the drops are in people with type 2 diabetes, 'won't' became 'hasn't been shown to', and studies_basis gives the 22, 2 and 3 split. Added the single-dose leaf extract trial and softened the myth.",
+   "evidence_pmids": [
+    "41509111",
+    "11370345"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added the serotonin syndrome case to interactions and antidepressants to talk_to_clinician_first. The letter has no abstract, so the source is the 2026 scoping review, read in full. Also added a published case of a severe blistering skin reaction.",
+   "evidence_pmids": [
+    "41625343",
+    "26138328"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "One-liner now matches Period Pain (two small trials) and says the body fat and sex drive results are mostly from company-funded trials.",
+   "evidence_pmids": [
+    "24695380",
+    "42688439"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Dropped the 17-point figure because the review's supplementary table could not be opened to check for the mineral mix. The row opens with two positive trials and one null, and the effect is now mixed instead of small. Grade unchanged.",
+   "evidence_pmids": [
+    "42688439",
+    "21312304",
+    "39288153"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Filled in both funding notes: Libifem is a Gencor product, and several authors of the 46% study worked at Cepham, which developed Furosap.",
+   "evidence_pmids": [
+    "25914334",
+    "28138310"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "partly",
+   "what": "studies_basis now says the warnings come from patient cases, or from animal studies and human reports. Showing words in place of '0 studies' or '1 study' is a page display change, so that is for the lead.",
+   "evidence_pmids": [
+    "27498339",
+    "11310527"
+   ]
+  },
+  {
+   "id": "Appetite",
+   "action": "disputed",
+   "what": "Kept C. Chevassus 2010 (39 men) makes 4 trials, so 'too little research' no longer applies. The reviewer agrees in their own note.",
+   "evidence_pmids": [
+    "20020282",
+    "19809809",
+    "19353539",
+    "26251835"
+   ]
+  }
+ ]
 }

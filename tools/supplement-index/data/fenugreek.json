@@ -3,8 +3,8 @@
  "name": "Fenugreek",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "A curry spice sold as a testosterone booster. It barely moves testosterone, though it may help a little with sex drive, body fat and period pain. Skip it if you're pregnant, and be careful if you're allergic to peanuts or take medicine for blood sugar or blood thinning.",
+ "status": "reviewed",
+ "one_liner": "A curry spice sold as a testosterone booster, but it barely moves testosterone. It may help a little with body fat and sex drive, mostly in company-funded trials, and two small trials found less period pain. Skip it if you're pregnant. Ask a doctor first if you have liver disease, a peanut allergy, or take medicine for blood sugar or blood thinning.",
  "rows": [
   {
    "id": "testosterone",
@@ -14,15 +14,15 @@
    "effect": "trivial",
    "direction": "improves",
    "studies": 8,
-   "studies_basis": "Yang 2026 meta-analysis: 8 placebo-controlled trials in men measured testosterone (637 men enrolled). Six gave usable numbers for total testosterone (385 men) and five for free testosterone (334 men).",
+   "studies_basis": "Yang 2026 meta-analysis: 8 placebo-controlled trials in men measured testosterone (637 men enrolled). Six gave usable numbers for total testosterone (385 men) and five for free testosterone (334 men). \"Too small to matter\" is our own judgement from the trials that report ng/dL, not the review's wording. Most trials measured total testosterone in blood; free testosterone was often calculated from a formula instead of measured.",
    "participants": 637,
    "consistency": "moderate",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Pooled together, eight trials in men show a slight rise in total testosterone and no clear change in free testosterone. In one lifter trial the gap was only about 14 ng/dL. Another showed a far bigger gap, but mainly because testosterone fell on placebo. Most trials used the maker's product or money, and the review rated the evidence very low.",
+   "grade_reason": "Pooled together, eight trials in men show a slight rise in total testosterone and no clear change in free testosterone. In one trial of lifters the gap over placebo was only about 14 ng/dL, and it could be chance. One maker-funded trial in 120 older men did find a rise. Most trials used the maker's product or money, and the review rated the evidence very low.",
    "safety_label": null,
-   "effect_number": "Total testosterone in blood: SMD 0.25 (95% CI 0.02 to 0.48), a small nudge the review could not turn into ng/dL. One trial in lifters: about 14 ng/dL more than placebo, not a clear difference. Free testosterone: SMD 0.08 (-0.48 to 0.63), no clear change.",
+   "effect_number": "No review gives a ng/dL figure against placebo, so we can't show one. Pooled total testosterone in blood: SMD 0.25 (95% CI 0.02 to 0.48). Free testosterone: SMD 0.08 (-0.48 to 0.63), no clear change. Best single trial with ng/dL: about 14 ng/dL more than placebo (up 48 against up 34, 55 men), not a clear difference.",
    "real_life": "In 55 men who lifted for 8 weeks, testosterone went from 405 to 453 ng/dL on fenugreek and from 388 to 421 on placebo. You'd likely need a gap of around 100 to notice anything.",
    "groups": [
     {
@@ -44,7 +44,7 @@
    ],
    "dose": "500 to 600 mg a day of seed extract in most trials",
    "duration": "8 to 12 weeks",
-   "plain_english": "Fenugreek is in a lot of testosterone boosters, but don't expect much. It may nudge your total testosterone up a little, not enough to notice. Free testosterone, the part your body can actually use, didn't clearly change.",
+   "plain_english": "Fenugreek is in a lot of testosterone boosters, but don't expect much. In the one lifting trial with clean numbers, men on fenugreek ended up only about 14 ng/dL ahead of placebo, far too little to feel. Free testosterone, the part your body can actually use, didn't clearly change.",
    "sources": [
     {
      "pmid": "42688439",
@@ -128,7 +128,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "There was a significant increase in free testosterone and E2 in the active group",
-     "funding_or_coi": null
+     "funding_or_coi": "Tested Libifem, a Gencor product."
     }
    ],
    "counter_evidence": "A maker-funded 12-week trial in 120 men aged 43 to 70 found both total and free testosterone rose compared with placebo.",
@@ -152,18 +152,18 @@
    "claim": "Libido",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "mixed",
    "direction": "improves",
    "studies": 3,
    "studies_basis": "Counted by hand: trials of fenugreek against placebo that scored sex drive or sexual function. A fourth trial (Steels 2011, 60 men, positive) is left out of the count because its pill also had minerals added.",
    "participants": 295,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
    "grade_reason": "Two of three trials found a benefit, one in women with low sex drive and one in older men. Both tested the seller's own branded extract. The third, in men aged 40 to 80, found no difference from placebo.",
    "safety_label": null,
-   "effect_number": "Pooled sexual function questionnaire in men: about 17 points higher than placebo (95% CI 6 to 28). One trial scoring desire from 0 to 7: no difference.",
+   "effect_number": "No number we trust. A review's pooled score may include products with added minerals, so we left it out. One trial scoring desire from 0 to 7 found no difference from placebo.",
    "real_life": "In 80 women with low sex drive, desire and arousal rose more with 600 mg a day than with placebo over two menstrual cycles.",
    "groups": [
     {
@@ -181,7 +181,7 @@
    ],
    "dose": "600 mg a day of seed extract",
    "duration": "6 to 12 weeks",
-   "plain_english": "This may be the best reason to try it, but it's far from proven. Some people with a low sex drive felt a lift within about two months. The one trial that found nothing was in men who mostly rated their sex drive fairly high to begin with.",
+   "plain_english": "Two trials of company extracts found a lift in sex drive. A third trial found none. The two good results were in women with a low sex drive and in older men, within about two to three months. Most men in the third trial already rated their sex drive fairly high.",
    "sources": [
     {
      "pmid": "25914334",
@@ -193,7 +193,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "as well as sexual desire and arousal compared with the placebo group",
-     "funding_or_coi": null
+     "funding_or_coi": "Tested Libifem, a Gencor product."
     },
     {
      "pmid": "26791805",
@@ -206,18 +206,6 @@
      "read": "abstract",
      "finding_quote": "Sexual function improved, including number of morning erections and frequency of sexual activity.",
      "funding_or_coi": "Supplied or funded by Gencor, which sells the extract (per Yang 2026)."
-    },
-    {
-     "pmid": "42688439",
-     "doi": "10.3389/fnut.2026.1903508",
-     "title": "Effects of oral fenugreek-derived preparations on testosterone-related outcomes in adult men: a systematic review and meta-analysis of randomized placebo-controlled trials.",
-     "first_author": "Yang P",
-     "year": 2026,
-     "journal": "Frontiers in nutrition",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "DISF total score (MD:16.97, 95% CI: 6.06, 27.88)",
-     "funding_or_coi": null
     },
     {
      "pmid": "21312304",
@@ -279,7 +267,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three of seven trials found more strength, three found nothing extra and one was split. Pooled together, bench press went up but leg press didn't clearly move. Makers funded or supplied most of these trials.",
+   "grade_reason": "Three of seven trials found more strength, three found nothing extra and one was split. Pooled together, bench press went up but leg press didn't clearly move.",
    "safety_label": null,
    "effect_number": "Bench press: 4.9 kg more than placebo (95% CI 1.7 to 8.0). Leg press: no steady difference in the same review.",
    "real_life": "Pooled together, men taking fenugreek added about 5 kg (11 lb) more to their bench press than men on placebo. In women who trained, bench press gains were the same.",
@@ -295,7 +283,7 @@
    ],
    "dose": "500 to 600 mg a day of seed extract, with training",
    "duration": "8 to 12 weeks",
-   "plain_english": "It might add a little to your lifts, but the trials don't agree. Some found bigger gains and others found none. If you want something proven for strength, creatine is a much safer bet.",
+   "plain_english": "It might add a little to your lifts, but the trials don't agree. Some found bigger gains and others found none. Most were paid for or supplied by the company selling the extract.",
    "sources": [
     {
      "pmid": "42688439",
@@ -465,7 +453,7 @@
    ],
    "dose": "500 to 600 mg a day of seed extract, with training",
    "duration": "8 to 12 weeks",
-   "plain_english": "Don't count on it for size. A few trials saw a bit more muscle, but when researchers pool the results, there's no clear gain. Training, protein and creatine have far better proof.",
+   "plain_english": "Don't count on it for size. A few trials saw a bit more muscle, but when researchers pool the results, there's no clear gain.",
    "sources": [
     {
      "pmid": "37253363",
@@ -732,13 +720,13 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 22,
-   "studies_basis": "Chehregosha 2025 meta-analysis: 22 trials of fasting blood sugar, most in people with type 2 diabetes. Only two results came from healthy people.",
+   "studies_basis": "Chehregosha 2025 meta-analysis: 22 trials of fasting blood sugar, giving 27 results: 22 in people with type 2 diabetes, 2 in healthy people and 3 in people with other conditions.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Fasting blood sugar drops in people with type 2 diabetes but not in healthy people. The trials disagree wildly on how much, and many are small or poorly run.",
+   "grade_reason": "Fasting blood sugar drops in people with type 2 diabetes. In healthy people there are only two results, and together they show no drop. The trials disagree wildly on how much it helps, and many are small or poorly run.",
    "safety_label": null,
    "effect_number": "Healthy people: 3 mg/dL higher (95% CI 3 lower to 9 higher), no clear change. Type 2 diabetes: 21 mg/dL lower (13 to 30). At 1 g a day or less: 5 lower, not clear.",
    "real_life": "Healthy people who took 5 g of seed powder a day for 3 months saw no change in blood sugar.",
@@ -752,13 +740,17 @@
      "finding": "One 12-week trial of 500 mg a day found lower fasting blood sugar, but no change in HbA1c."
     },
     {
+     "group": "Healthy men, one dose",
+     "finding": "In 20 healthy men, one dose of a leaf extract lowered blood sugar about 13% four hours later. That is a short dip, not a lasting change."
+    },
+    {
      "group": "With a carb-heavy meal",
      "finding": "Two small trials in healthy people found a smaller sugar spike when fenugreek was baked into the bread. A third, using pure fenugreek fiber in adults with obesity, found no difference."
     }
    ],
    "dose": "5 g or more a day of seed powder; up to 1 g a day showed no clear effect",
    "duration": "4 to 12 weeks in most trials",
-   "plain_english": "If your blood sugar is normal, fenugreek won't change your fasting number. The good results you see quoted come from people with type 2 diabetes, usually eating spoonfuls of seed powder. If you take diabetes medicine, ask your doctor first, because the two together could drop you too low.",
+   "plain_english": "The drops you see quoted are in people with type 2 diabetes, usually eating spoonfuls of seed powder. In healthy people, fenugreek hasn't been shown to change fasting blood sugar. If you take diabetes medicine, ask your doctor first, because the two together could drop you too low.",
    "sources": [
     {
      "pmid": "41509111",
@@ -818,6 +810,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Fenugreek-supplemented chapattis significantly reduced postprandial glucose and insulin responses (p < 0.05) compared with control.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11370345",
+     "doi": null,
+     "title": "Hypoglycaemic effect of aqueous extract of the leaves of Trigonella foenum-graecum in healthy volunteers.",
+     "first_author": "Abdel-Barry JA",
+     "year": 2000,
+     "journal": "Eastern Mediterranean health journal = La revue de sante de la Mediterranee orientale = al-Majallah al-sihhiyah li-sharq al-mutawassit",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The extract significantly lowered blood glucose level by 13.4% 4 hours after ingestion.",
      "funding_or_coi": null
     }
    ],
@@ -1084,41 +1088,45 @@
    "applies_to": "Breastfeeding women",
    "effect": "mixed",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Khan 2018 review (5 trials, 122 women on fenugreek) plus one newer trial (Rouhi 2025, 68 women). Some of the older trials used teas that mix fenugreek with other herbs.",
-   "participants": null,
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials of fenugreek capsules on their own that measured milk volume. Teas, cookies and herbal mixes are left out. Brillante 2014 is a conference summary; it randomized 60 mothers and left 24 out of the results.",
+   "participants": 130,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One review found more milk with fenugreek, but the trials are small and some used herbal mixes. A large Cochrane review said it was very uncertain how much herbs like this help, and the newest trial found an early boost that faded.",
+   "grade_reason": "Three small placebo trials of fenugreek on its own disagree. One found more milk over 5 days, but left 24 of its 60 mothers out of the results. One found an early boost that faded. One found no difference over 3 weeks.",
    "safety_label": null,
-   "effect_number": "In one review, fenugreek beat placebo by 11 (95% CI 7 to 15) for milk volume; its summary does not give the unit. In the newest trial, milk volume was higher after a week but not clearly by day 15.",
+   "effect_number": "No pooled number for fenugreek alone. One trial: 25 ml an hour against 14 on placebo on day 5 (36 mothers). One trial: higher on day 7, not clearly on day 15 (68 mothers). One trial: no difference over 21 days (26 mothers).",
    "real_life": "In 68 mothers of premature babies, those on fenugreek pumped more milk after about a week. By day 15 the gap was no longer clear.",
    "groups": [
     {
      "group": "Mothers of premature babies",
-     "finding": "More milk at day 7, no clear difference by day 15, and no difference in the babies' weight."
+     "finding": "Two trials. One found more milk at day 7 but no clear difference by day 15. The other found no difference over 21 days."
+    },
+    {
+     "group": "Plain fenugreek tea",
+     "finding": "In 60 mothers, those drinking it pumped a little more on day 3 but not on days 8 or 15. There was no placebo drink."
     },
     {
      "group": "Lactation cookies",
      "finding": "A trial of 176 parents tested cookies with oats, brewer's yeast, flax and fenugreek. They made no more milk than people eating plain cookies."
     }
    ],
-   "dose": "About 1.5 g a day of capsules, or fenugreek tea",
-   "duration": "Days to 4 weeks",
-   "plain_english": "It's one of the most popular herbs for boosting milk, and the proof is weak. There may be a small early bump that doesn't last. If you're worried about supply, see a lactation consultant first, because feeding more often and a better latch matter more.",
+   "dose": "1.5 to 5.5 g a day of seed capsules",
+   "duration": "5 days to 3 weeks",
+   "plain_english": "It's one of the most popular herbs for boosting milk, and the proof is weak. There may be a small early bump that doesn't last. If you're worried about supply, see a lactation consultant first. A few serious reactions have been reported in new mothers taking it, including liver injury and a severe skin reaction.",
    "sources": [
     {
-     "pmid": "29193352",
-     "doi": "10.1002/ptr.5972",
-     "title": "Effectiveness of fenugreek as a galactagogue: A network meta-analysis.",
-     "first_author": "Khan TM",
-     "year": 2018,
-     "journal": "Phytotherapy research : PTR",
-     "type": "meta-analysis",
+     "pmid": null,
+     "doi": "10.1136/archdischild-2014-307384.271",
+     "title": "O-203 Triple-blind, Randomised Controlled Trial On The Use Of Fenugreek (trigonella Foenum-graecum L.) For Augmentation Of Breastmilk Volume Among Postpartum Mothers",
+     "first_author": "Brillante C",
+     "year": 2014,
+     "journal": "Archives of Disease in Childhood",
+     "type": "RCT",
      "read": "abstract",
-     "finding_quote": "The NMA results of 4 studies indicated that consumption of fenugreek significantly increased amount of the produced breast milk [11.11, CI 95% 6.77, 15.46] versus placebo.",
+     "finding_quote": "Fenugreek significantly increases the breastmilk volume produced by mothers on post-partum days 1 to 5 compared to placebo.",
      "funding_or_coi": null
     },
     {
@@ -1134,20 +1142,56 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "21261516",
-     "doi": "10.1089/acm.2010.0090",
-     "title": "The effect of galactagogue herbal tea on breast milk production and short-term catch-up of birth weight in the first week of life.",
-     "first_author": "Turkyılmaz C",
-     "year": 2011,
-     "journal": "Journal of alternative and complementary medicine (New York, N.Y.)",
+     "pmid": null,
+     "doi": "10.1016/j.epag.2018.07.003",
+     "title": "Evaluation of early postpartum fenugreek supplementation on expressed breast milk volume and prolactin levels variation",
+     "first_author": "Abdou RM",
+     "year": 2018,
+     "journal": "Egyptian Pediatric Association Gazette",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "The mean measured breast milk volume of the mothers who received galactagogue tea was significantly higher than the placebo and control groups (p < 0.05).",
+     "finding_quote": "Yet at day 8 & 15 the net daily volume showed no significant difference between both groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.14309/00000434-201710001-02274",
+     "title": "The Dangers of Herbal Supplements: A Case of Acute Liver Injury From Fenugreek",
+     "first_author": "Partiula B",
+     "year": 2017,
+     "journal": "The American Journal of Gastroenterology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "for which she had been taking Fenugreek to enhance her milk production for the past 8 weeks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26138328",
+     "doi": "10.1159/000433423",
+     "title": "The Phytotherapeutic Fenugreek as Trigger of Toxic Epidermal Necrolysis",
+     "first_author": "Bentele-Jaberg N",
+     "year": 2015,
+     "journal": "Dermatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The allergological workup identified fenugreek as the most likely causative agent.",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A Cochrane review of 41 trials of milk-boosting herbs and drugs was very uncertain about the size of any benefit. A cookie recipe that includes fenugreek did nothing.",
+   "counter_evidence": "A double-blind trial in 26 mothers of premature babies found no difference in milk. A Cochrane review of 41 trials of milk-boosting herbs and drugs was very uncertain about the size of any benefit.",
    "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1891/2158-0782.4.4.159",
+     "title": "The Effect of Fenugreek on Milk Production and Prolactin Levels in Mothers of Preterm Infants",
+     "first_author": "Reeder C",
+     "year": 2013,
+     "journal": "Clinical Lactation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Data analysis revealed no statistical difference between the mothers receiving fenugreek or those receiving placebo in terms of milk volume or PRL.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "32421208",
      "doi": "10.1002/14651858.CD011505.pub2",
@@ -1172,6 +1216,23 @@
      "finding_quote": "This study found no evidence for the effect of consuming LCs on HMPR, PIM, or breastfeeding self-efficacy",
      "funding_or_coi": null
     }
+   ],
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Reeder 2013, 26 mothers (doi 10.1891/2158-0782.4.4.159)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Brillante 2014, 36 mothers analysed (doi 10.1136/archdischild-2014-307384.271)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41239794",
+     "who": "Rouhi 2025, 68 mothers",
+     "result": "split"
+    }
    ]
   },
   {
@@ -1179,39 +1240,39 @@
    "claim": "Period Pain",
    "type": "benefit",
    "applies_to": "Women with period pain",
-   "effect": "large",
+   "effect": "moderate",
    "direction": "improves",
-   "studies": 4,
-   "studies_basis": "Hassanzadeh 2024 meta-analysis: 4 trials. Some compared fenugreek with placebo and others with a painkiller or another herb.",
-   "participants": null,
-   "consistency": "high",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo-controlled trials of fenugreek for period pain. A 2024 review has 4 trials, but it includes comparisons with a painkiller and with another herb. For Masoumi 2018 the summary states the gap over placebo for painkiller use, and the pain drop only within the fenugreek group.",
+   "participants": 201,
+   "consistency": "moderate",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The trials point the same way and the drop in pain is big, but there are only four and they are small. The review that pooled them called the result highly uncertain.",
+   "grade_reason": "Only two small placebo trials, both in students. Both favor fenugreek. The review that pooled them says the real effect is likely to be quite different from the number it got.",
    "safety_label": null,
-   "effect_number": "Against placebo: SMD -2.21 (95% CI -3.26 to -1.17), a large drop on paper. In a Cochrane review of one trial (101 women): 1.7 points lower on a 0 to 10 pain scale (1.1 to 2.4).",
-   "real_life": "In 101 students, average pain went from 6.4 to 3.3 out of 10 with fenugreek, and from 6.1 to 6.0 with placebo.",
+   "effect_number": "Cochrane review: 1.7 points lower than placebo on a 0 to 10 pain scale after one cycle (95% CI 1.1 to 2.4; 1 trial, 101 women). After two cycles the same trial shows a gap of about 2.7. Pooled against placebo in a 2024 review: SMD -2.21 (-3.26 to -1.17), rated highly uncertain.",
+   "real_life": "In 101 students, pain averaged 4.3 out of 10 with fenugreek and 6.0 with placebo after one cycle, and 3.3 against 6.0 after two. Both groups could take painkillers, and the fenugreek group took fewer.",
    "groups": [
     {
      "group": "Compared with a painkiller",
-     "finding": "In a small trial without blinding, pain fell about as much as with mefenamic acid, a prescription painkiller."
+     "finding": "In a small trial without blinding, pain fell about as much as with mefenamic acid, a prescription painkiller. That trial had no placebo group, so it is not counted."
     }
    ],
    "dose": "1.8 to 2.7 g of seed powder three times a day for the first 3 days of your period",
    "duration": "2 to 3 cycles",
-   "plain_english": "This one looks promising. Women who took seed powder for the first three days of their period had clearly less pain. The trials are few and small, so the real benefit is probably smaller than it looks. Skip it if you could be pregnant.",
+   "plain_english": "This one looks promising. Students who took seed powder for the first three days of their period had less pain than those on placebo. But that's only two small trials, so the real benefit could be smaller. Skip it if you could be pregnant.",
    "sources": [
     {
-     "pmid": "37594100",
-     "doi": "10.2174/2589977515666230818092814",
-     "title": "The Effect of Fenugreek on the Severity of Dysmenorrhea: A Systematic Review and Meta-analysis.",
-     "first_author": "Hassanzadeh R",
-     "year": 2024,
-     "journal": "Current drug research reviews",
-     "type": "meta-analysis",
+     "pmid": "27000311",
+     "doi": "10.1002/14651858.CD002124.pub2",
+     "title": "Dietary supplements for dysmenorrhoea.",
+     "first_author": "Pattanittum P",
+     "year": 2016,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
      "read": "abstract",
-     "finding_quote": "the pain intensity caused by primary dysmenorrhea decreased with fenugreek compared to placebo (pooled result SMD: -2.21; 95% CI: -3.26 to -1.17; Z: 4.17; p <0.001)",
+     "finding_quote": "There was very limited evidence of effectiveness for fenugreek (MD -1.71 points, 95% CI -2.35 to -1.07; one RCT, 101 women)",
      "funding_or_coi": null
     },
     {
@@ -1235,7 +1296,7 @@
      "journal": "The Iranian Journal of Obstetrics, Gynecology and Infertility",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "mean duration and severity of primary dysmenorrhea pain decreased significantly at the end of the first and second cycle of the intervention (P<0.01)",
+     "finding_quote": "mean number of the analgesics used in the intervention group significantly reduced compared to the control group at the end of the first and second cycle of the intervention",
      "funding_or_coi": null
     },
     {
@@ -1277,6 +1338,18 @@
      "finding_quote": "We judged all the evidence to be of low or very low quality.",
      "funding_or_coi": null
     }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "24695380",
+     "who": "Younesy 2014, 101 students",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Masoumi 2018, 100 students (doi 10.22038/ijogi.2018.11224)",
+     "result": "benefit"
+    }
    ]
   },
   {
@@ -1287,17 +1360,26 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 3,
-   "studies_basis": "Counted by hand: placebo-controlled trials of fenugreek extract alone. One mix with another herb is left out.",
+   "studies_basis": "Counted by hand: placebo-controlled trials of fenugreek extract alone that scored menopause symptoms such as hot flashes. A fourth (Thomas 2020, 10.1016/j.phanu.2020.100209) has no summary we could open. A seed powder trial that scored only low mood (Arak, 2013, no DOI, OpenAlex W2787197106) is under groups, and so is a comparison with hormone therapy (Tabriz, 2006, no DOI, OpenAlex W2298584689).",
    "participants": 251,
    "consistency": "high",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "All three trials beat placebo, but they are short, fairly small and each tested a different branded extract. Staff from the company behind one extract helped write its trial.",
+   "grade_reason": "All three trials beat placebo, but they are short and fairly small. Each tested a branded extract, and staff from the same company helped write two of the three.",
    "safety_label": null,
-   "effect_number": "No pooled number. One trial: about a third of women on extract had no hot flashes left after 90 days. Another: hot flash scores improved about 26% over 6 weeks.",
-   "real_life": "In 88 women with 3 to 5 hot flashes a day, a third of those on fenugreek had none after 90 days. The rest dropped to one or two a day.",
-   "groups": [],
+   "effect_number": "No pooled number, and the summaries give no gap over placebo. One trial: about a third of women on extract had no hot flashes left after 90 days. Another: hot flash scores improved about 26% over 6 weeks.",
+   "real_life": "In 115 women, those taking 600 mg a day for 12 weeks had clearly fewer daytime hot flashes and night sweats than those on placebo. The summary doesn't say how many fewer.",
+   "groups": [
+    {
+     "group": "Compared with hormone therapy",
+     "finding": "In a study of 50 women, 6 g of seed powder a day cut hot flashes less than hormone therapy did."
+    },
+    {
+     "group": "Low mood after menopause",
+     "finding": "In 60 women, 6 g of seed powder a day for 8 weeks did no better than a dummy treatment."
+    }
+   ],
    "dose": "500 to 1,000 mg a day of seed extract",
    "duration": "6 to 13 weeks",
    "plain_english": "It may take the edge off hot flashes and night sweats. All three trials found it beat a placebo. They're short and tied to branded products, so treat it as worth a try, not a sure thing. Check with your doctor first if you've had a hormone-related cancer.",
@@ -1311,7 +1393,7 @@
      "journal": "Phytotherapy research : PTR",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "There was a significant reduction in menopausal symptoms in the active group compared with placebo as assessed by total MENQOL score (p < 0.001)",
+     "finding_quote": "the active group reporting significantly less daytime hot flushes and night sweats at 12 weeks (p < 0.001)",
      "funding_or_coi": null
     },
     {
@@ -1324,7 +1406,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "32% of the subjects in the extract group reported no hot flashes after supplementation",
-     "funding_or_coi": "Some authors worked for Akay, which makes the extract."
+     "funding_or_coi": "Several authors worked for Akay, which makes the extract."
     },
     {
      "pmid": "33025616",
@@ -1336,7 +1418,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "especially for hot flashes (25.9%), night sweats (26.5%), depression (31.8%), and insomnia (21.6%)",
-     "funding_or_coi": null
+     "funding_or_coi": "Several authors worked for Akay, which makes the extract."
     }
    ],
    "counter_evidence": null,
@@ -1419,25 +1501,29 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 1,
-   "studies_basis": "One trial checked blood clotting directly (Bordia 1997). The warning comes from one published case.",
+   "studies_basis": "One trial checked blood clotting directly (Bordia 1997). The warning comes from two published patient cases, not from trials.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "One woman on warfarin had her blood get too thin twice, each time after taking fenugreek together with another herb, boldo. In a trial without warfarin, fenugreek did not change clotting.",
-   "safety_label": "Care if you take warfarin",
-   "effect_number": "One published case with warfarin. Without warfarin, no change in how blood platelets clump at 5 g a day for 3 months.",
-   "real_life": "The woman's clotting test went back to normal a week after she stopped the herbs, then rose again when she restarted them.",
+   "grade_reason": "The warning rests on two patient cases. One woman on warfarin had her blood get too thin twice, each time after taking fenugreek with another herb, boldo. One man with cirrhosis, a serious liver disease, had severe clotting trouble after eating a lot of fenugreek porridge.",
+   "safety_label": "Care with blood thinners",
+   "effect_number": "Two published cases: one with warfarin, one with cirrhosis. In healthy people, no change in clotting tests at 5 g a day for 3 months.",
+   "real_life": "The man's clotting recovered quickly once he stopped the porridge and got vitamin K. The woman's test went back to normal a week after she stopped the herbs, then rose again when she restarted.",
    "groups": [
     {
-     "group": "People not on blood thinners",
-     "finding": "5 g of seed powder a day for 3 months did not change clotting tests."
+     "group": "People with liver disease",
+     "finding": "One middle-aged man with stable cirrhosis had severe clotting trouble after eating large amounts. His report mentions no blood thinner."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "5 g of seed powder a day for 3 months did not change clotting tests in one trial."
     }
    ],
-   "dose": "Any dose if you take warfarin",
-   "duration": "Showed up within days of restarting in the one case",
-   "plain_english": "If you take warfarin or another blood thinner, don't add fenugreek without asking your doctor. If you don't take one, nothing we found suggests it makes you bleed.",
+   "dose": "Any dose if you take a blood thinner; large food amounts in the liver case",
+   "duration": "Within days of restarting in the warfarin case",
+   "plain_english": "If you take warfarin or another blood thinner, or have liver disease, don't take fenugreek without asking your doctor. In healthy people, one trial found no change in clotting. One man with liver disease had serious clotting trouble after eating a lot of it.",
    "sources": [
     {
      "pmid": "11310527",
@@ -1449,6 +1535,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "The herb-drug interaction was observed a second time after both products were reintroduced a few days later.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29330279",
+     "doi": "10.1136/bcr-2017-223479",
+     "title": "Rare cause of isolated severe coagulation failure in cirrhosis: traditional healing with fenugreek.",
+     "first_author": "Philips CA",
+     "year": 2018,
+     "journal": "BMJ case reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "isolated severe coagulation failure was found to be due to excessive use of fenugreek milk porridge as part of traditional healing",
      "funding_or_coi": null
     },
     {
@@ -1464,7 +1562,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The case involved two herbs, so fenugreek may not be the cause.",
+   "counter_evidence": "The warfarin case involved two herbs, so fenugreek may not be the cause. In healthy people clotting tests did not change.",
    "counter_sources": [
     {
      "pmid": "11310527",
@@ -1488,7 +1586,7 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No trial counted. The warning comes from reviews of animal studies and human reports.",
+   "studies_basis": "No trial counted, because nobody runs such trials in pregnancy. The warning comes from animal studies and human case reports, gathered in two reviews.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
@@ -1552,61 +1650,62 @@
    "id": "liver-injury",
    "claim": "Liver Injury",
    "type": "safety",
-   "applies_to": "Healthy adults at usual doses",
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 16,
-   "studies_basis": "Mohit 2026 meta-analysis: 16 trials with liver blood tests, 1,171 people.",
-   "participants": 1171,
-   "consistency": "high",
-   "quality": "some_concerns",
-   "grade": "Safe",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 8,
+   "studies_basis": "Mohit 2026 meta-analysis: the 8 trials (493 people) in people without diabetes, fatty liver or similar conditions. Its other 8 trials were in people with those conditions and are not counted. The trials checked blood tests only. The caution comes from published patient cases, not from the trials.",
+   "participants": 493,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Liver blood tests did not change across 16 trials. We found one published case of liver trouble, in a woman whose cancer drug is already known to cause it.",
-   "safety_label": "No harm found",
-   "effect_number": "ALT, a liver blood test: 1.4 IU/L lower (95% CI 3.1 lower to 0.3 higher), no clear change. AST, another one: no change.",
-   "real_life": "Across 1,171 people, liver tests looked the same with or without fenugreek.",
+   "grade_reason": "Eight trials in people without diabetes or similar conditions found no rise in liver blood tests over 6 to 12 weeks. They weren't set up to catch rare liver injury. A published case in a healthy woman who took nothing else keeps this from being called safe.",
+   "safety_label": "Rare liver injury reports",
+   "effect_number": "ALT, a liver blood test: 2.4 IU/L lower (95% CI 0.6 to 4.1 lower) in the 8 trials. AST, another one: no change. The review rated this evidence very low certainty. Three published cases of liver trouble.",
+   "real_life": "A healthy 34-year-old took fenugreek for 8 weeks to boost her breast milk. She went to the emergency room with belly pain, and her liver tests were extremely high. Other common causes were ruled out, and her tests came down after she stopped.",
    "groups": [
+    {
+     "group": "New mothers",
+     "finding": "Two of the three cases. The second woman drank a nursing tea that mixes fenugreek with other herbs. Her liver tests were mildly raised and went back to normal after she stopped."
+    },
     {
      "group": "People on cancer drugs",
      "finding": "One woman on ribociclib, a breast cancer drug, had liver trouble that settled after she stopped both the drug and a fenugreek supplement. Her doctors suspect the two interacted."
     },
     {
      "group": "Long-term use",
-     "finding": "Most trials lasted 3 months or less, so years of daily use are not well studied."
+     "finding": "The 8 trials lasted 6 to 12 weeks, so months or years of daily use are not well studied."
     }
    ],
-   "dose": "Usual supplement and seed powder doses",
-   "duration": "Mostly 12 weeks or less",
-   "plain_english": "Healthy people's liver tests stayed normal on fenugreek. If you take strong prescription medicine, especially for cancer, check with your doctor or pharmacist first.",
+   "dose": "Usual supplement doses in the trials; not given for the serious case",
+   "duration": "8 weeks before the serious case",
+   "plain_english": "Liver injury has been reported in a few users, one of them a healthy woman taking nothing else. Trials only checked liver blood tests for up to 12 weeks, and those looked fine. Stop and see a doctor if you get pain under your right ribs, dark urine or yellow skin. If you have liver disease, ask your doctor before taking it.",
    "sources": [
     {
-     "pmid": "42558777",
-     "doi": "10.1002/hsr2.72960",
-     "title": "The Effect of Fenugreek (Trigonella foenum-graecum) Supplementation on Liver Function Enzymes; a Systematic Review and Meta-Analysis of Controlled Clinical Trials.",
-     "first_author": "Mohit M",
-     "year": 2026,
-     "journal": "Health science reports",
-     "type": "meta-analysis",
+     "pmid": null,
+     "doi": "10.14309/00000434-201710001-02274",
+     "title": "The Dangers of Herbal Supplements: A Case of Acute Liver Injury From Fenugreek",
+     "first_author": "Partiula B",
+     "year": 2017,
+     "journal": "The American Journal of Gastroenterology",
+     "type": "other",
      "read": "abstract",
-     "finding_quote": "Fenugreek didn't affect ALT and AST.",
+     "finding_quote": "This case illustrates the potential hepatotoxic effects seen with Fenugreek use",
      "funding_or_coi": null
     },
     {
-     "pmid": "31828857",
-     "doi": "10.1002/ptr.6554",
-     "title": "The effect of Trigonella foenum-graecum extract on prostate-specific antigen, and prostate function in otherwise healthy men with benign prostate hyperplasia.",
-     "first_author": "Rao A",
-     "year": 2020,
-     "journal": "Phytotherapy research : PTR",
-     "type": "RCT",
+     "pmid": null,
+     "doi": "10.14309/00000434-201710001-02126",
+     "title": "Pressure to Breastfeed: More Harm Than Good? A Case of a Popular Supplement Promoted to Enhance Milk Supply Resulting in Elevated Liver Associated Tests",
+     "first_author": "Kumar AB",
+     "year": 2017,
+     "journal": "The American Journal of Gastroenterology",
+     "type": "other",
      "read": "abstract",
-     "finding_quote": "Hormone levels, safety markers, and prostate-specific antigen remained unchanged and within normal limits after 12 weeks",
-     "funding_or_coi": "Supplied or funded by Gencor, which sells the extract (per Yang 2026)."
-    }
-   ],
-   "counter_evidence": "One case report suspects fenugreek made liver damage from a cancer drug worse.",
-   "counter_sources": [
+     "finding_quote": "Following discontinuation of the Mother's Milk tea, her liver enzymes normalized",
+     "funding_or_coi": null
+    },
     {
      "pmid": "40388649",
      "doi": "10.1177/10781552251340911",
@@ -1617,6 +1716,33 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "suggesting a probable herb-drug interaction between ribociclib and fenugreek",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42558777",
+     "doi": "10.1002/hsr2.72960",
+     "title": "The Effect of Fenugreek (Trigonella foenum-graecum) Supplementation on Liver Function Enzymes; a Systematic Review and Meta-Analysis of Controlled Clinical Trials.",
+     "first_author": "Mohit M",
+     "year": 2026,
+     "journal": "Health science reports",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The overall certainty of evidence for all outcomes (ALP, AST, and ALT) was rated as very low",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Trials that checked liver blood tests found no rise with fenugreek.",
+   "counter_sources": [
+    {
+     "pmid": "42558777",
+     "doi": "10.1002/hsr2.72960",
+     "title": "The Effect of Fenugreek (Trigonella foenum-graecum) Supplementation on Liver Function Enzymes; a Systematic Review and Meta-Analysis of Controlled Clinical Trials.",
+     "first_author": "Mohit M",
+     "year": 2026,
+     "journal": "Health science reports",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Fenugreek didn't affect ALT and AST.",
      "funding_or_coi": null
     }
    ]
@@ -1740,7 +1866,7 @@
   },
   {
    "form": "Tea",
-   "what_we_know": "A strong cup eased hunger in nine women for a few hours, though they still ate the same lunch. It's also a classic nursing tea, but those blends usually mix several herbs, so check the label.",
+   "what_we_know": "A strong cup eased hunger in nine women for a few hours, though they still ate the same lunch. It's also a classic nursing tea. In one trial, plain fenugreek tea gave a little more milk on day 3 but not on days 8 or 15. Many nursing blends mix several herbs, so check the label.",
    "sources": [
     {
      "pmid": "26251835",
@@ -1755,15 +1881,27 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "21261516",
-     "doi": "10.1089/acm.2010.0090",
-     "title": "The effect of galactagogue herbal tea on breast milk production and short-term catch-up of birth weight in the first week of life.",
-     "first_author": "Turkyılmaz C",
-     "year": 2011,
-     "journal": "Journal of alternative and complementary medicine (New York, N.Y.)",
+     "pmid": null,
+     "doi": "10.1016/j.epag.2018.07.003",
+     "title": "Evaluation of early postpartum fenugreek supplementation on expressed breast milk volume and prolactin levels variation",
+     "first_author": "Abdou RM",
+     "year": 2018,
+     "journal": "Egyptian Pediatric Association Gazette",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Maternal galactagogue herbal tea supplementation seems to be useful for enhancing breast milk production",
+     "finding_quote": "Yet at day 8 & 15 the net daily volume showed no significant difference between both groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.14309/00000434-201710001-02126",
+     "title": "Pressure to Breastfeed: More Harm Than Good? A Case of a Popular Supplement Promoted to Enhance Milk Supply Resulting in Elevated Liver Associated Tests",
+     "first_author": "Kumar AB",
+     "year": 2017,
+     "journal": "The American Journal of Gastroenterology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "It is composed of fennel, anise, coriander, fenugreek and blessed thistle.",
      "funding_or_coi": null
     }
    ]
@@ -1819,9 +1957,9 @@
  ],
  "safety": {
   "upper_limit": "We found no official limit. Extract up to 1,800 mg a day for 12 weeks caused no reported side effects in a trial of 95 men. Longer or higher use isn't well studied.",
-  "side_effects": "Mostly mild stomach trouble: gas, bloating, loose stools or nausea. Your sweat, pee or skin may smell like maple syrup. That's harmless, and it fades when you stop. Allergic reactions are the serious one: hives, swelling, wheezing or fainting means get medical help right away.",
-  "interactions": "Blood sugar medicine or insulin: the two together may drop your blood sugar too low. Warfarin and other blood thinners: one case of blood getting too thin. Medicines or conditions that lower potassium: a leaf extract lowered it in one small trial. Ribociclib, a cancer drug: one case of liver trouble. Tested athletes: check the current banned list, and buy a batch tested by an outside lab.",
-  "talk_to_clinician_first": "Don't take it if you're pregnant or allergic to fenugreek. If you're allergic to peanuts, chickpeas or other legumes, skip it unless an allergist clears it, because reactions can cross over. Ask first if you have diabetes, asthma or a hormone-related cancer, are breastfeeding, or take a blood thinner or other daily medicine. If your baby smells like maple syrup, tell the doctor you took fenugreek, and still get the baby checked.",
+  "side_effects": "Mostly mild stomach trouble: gas, bloating, loose stools or nausea. Your sweat, pee or skin may smell like maple syrup. That's harmless, and it fades when you stop. Get medical help right away for hives, swelling, wheezing or fainting, or for a painful, blistering rash. Stop and see a doctor for dark urine, yellow skin or pain under your right ribs.",
+  "interactions": "Blood sugar medicine or insulin: the two together may drop your blood sugar too low. Warfarin and other blood thinners: one case of blood getting too thin. Antidepressants such as sertraline: one published case of serotonin syndrome, a dangerous build-up of serotonin. Medicines or conditions that lower potassium: a leaf extract lowered it in one small trial. Ribociclib, a cancer drug: one case of liver trouble. Tested athletes: check the current banned list, and buy a batch tested by an outside lab.",
+  "talk_to_clinician_first": "Don't take it if you're pregnant or allergic to fenugreek. If you're allergic to peanuts, chickpeas or other legumes, skip it unless an allergist clears it, because reactions can cross over. Ask first if you have liver disease, a bleeding disorder, diabetes, asthma or a hormone-related cancer, are breastfeeding, or take a blood thinner, an antidepressant or other daily medicine. If your baby smells like maple syrup, tell the doctor you took fenugreek, and still get the baby checked.",
   "sources": [
    {
     "pmid": "41625343",
@@ -1954,6 +2092,54 @@
     "read": "abstract",
     "finding_quote": "suggesting a probable herb-drug interaction between ribociclib and fenugreek",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "41625343",
+    "doi": "10.30476/ijms.2025.106073.4017",
+    "title": "Exploring the Adverse Effects of Fenugreek in Humans: A Scoping Review.",
+    "first_author": "Amiri Ardekani E",
+    "year": 2026,
+    "journal": "Iranian journal of medical sciences",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Fenugreek might also interact with serotonergic drugs, such as selective serotonin reuptake inhibitor (SSRI), increasing the risk of serotonin syndrome.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26138328",
+    "doi": "10.1159/000433423",
+    "title": "The Phytotherapeutic Fenugreek as Trigger of Toxic Epidermal Necrolysis",
+    "first_author": "Bentele-Jaberg N",
+    "year": 2015,
+    "journal": "Dermatology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The allergological workup identified fenugreek as the most likely causative agent.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29330279",
+    "doi": "10.1136/bcr-2017-223479",
+    "title": "Rare cause of isolated severe coagulation failure in cirrhosis: traditional healing with fenugreek.",
+    "first_author": "Philips CA",
+    "year": 2018,
+    "journal": "BMJ case reports",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "isolated severe coagulation failure was found to be due to excessive use of fenugreek milk porridge as part of traditional healing",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.14309/00000434-201710001-02274",
+    "title": "The Dangers of Herbal Supplements: A Case of Acute Liver Injury From Fenugreek",
+    "first_author": "Partiula B",
+    "year": 2017,
+    "journal": "The American Journal of Gastroenterology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This case illustrates the potential hepatotoxic effects seen with Fenugreek use",
+    "funding_or_coi": null
    }
   ]
  },
@@ -1972,7 +2158,7 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Free testosterone levels were improved up to 46% in 90% of the study population.",
-     "funding_or_coi": null
+     "funding_or_coi": "Several authors worked at Cepham, which developed the extract (Furosap)."
     },
     {
      "pmid": "42688439",
@@ -2020,7 +2206,7 @@
   },
   {
    "claim": "It lowers blood sugar for everyone",
-   "reality": "The drops are in people with type 2 diabetes, usually on grams of seed powder. In healthy people, fasting blood sugar didn't move.",
+   "reality": "The drops are in people with type 2 diabetes, usually on grams of seed powder. In healthy people, it hasn't been shown to change fasting blood sugar.",
    "sources": [
     {
      "pmid": "41509111",
@@ -2050,7 +2236,7 @@
   },
   {
    "claim": "Every nursing mom should take it for milk",
-   "reality": "A few small trials found a bit more milk, and in the newest one the gap had faded by day 15. A trial of lactation cookies that included fenugreek found no extra milk at all.",
+   "reality": "Three small placebo trials disagree. One found more milk, one found a gap that had faded by day 15, and one found no difference at all. Serious reactions in new mothers have also been reported, including one case of liver injury.",
    "sources": [
     {
      "pmid": "41239794",
@@ -2065,15 +2251,39 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "36921902",
-     "doi": "10.1016/j.ajcnut.2023.03.010",
-     "title": "Effectiveness of lactation cookies on human milk production rates: a randomized controlled trial.",
-     "first_author": "Palacios AM",
-     "year": 2023,
-     "journal": "The American journal of clinical nutrition",
+     "pmid": null,
+     "doi": "10.1891/2158-0782.4.4.159",
+     "title": "The Effect of Fenugreek on Milk Production and Prolactin Levels in Mothers of Preterm Infants",
+     "first_author": "Reeder C",
+     "year": 2013,
+     "journal": "Clinical Lactation",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Recommendations to consume LCs for increasing objective or subjective milk supply may deliver false hope and unnecessary financial costs at a vulnerable time.",
+     "finding_quote": "Data analysis revealed no statistical difference between the mothers receiving fenugreek or those receiving placebo in terms of milk volume or PRL.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1136/archdischild-2014-307384.271",
+     "title": "O-203 Triple-blind, Randomised Controlled Trial On The Use Of Fenugreek (trigonella Foenum-graecum L.) For Augmentation Of Breastmilk Volume Among Postpartum Mothers",
+     "first_author": "Brillante C",
+     "year": 2014,
+     "journal": "Archives of Disease in Childhood",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fenugreek significantly increases the breastmilk volume produced by mothers on post-partum days 1 to 5 compared to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.14309/00000434-201710001-02274",
+     "title": "The Dangers of Herbal Supplements: A Case of Acute Liver Injury From Fenugreek",
+     "first_author": "Partiula B",
+     "year": 2017,
+     "journal": "The American Journal of Gastroenterology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This case illustrates the potential hepatotoxic effects seen with Fenugreek use",
      "funding_or_coi": null
     }
    ]
@@ -2121,16 +2331,18 @@
  ],
  "unsure": [
   "Scite check pending: the daily limit was used up. All cited DOIs were checked in OpenAlex and none is flagged as retracted. Wankhede 2016 has a published correction (PMID 32099715) that we did not open.",
-  "Testosterone: the pooled result is SMD 0.25, which the general SMD rule would call small. We used the ng/dL cut-off (below 50 is trivial) because the one trial in lifters with clean ng/dL numbers shows a gap of about 14, and the best-measured trial shows about 9%, not clearly different from placebo. Calling it small would make the grade C.",
   "Testosterone: Wilborn 2010 gives a 307 ng/dL gap (up 97 against down 210), clearly above the cut-off. We treat it as an outlier driven by the placebo group. The six trials pooled for total testosterone are named only in a figure we could not read.",
   "Hand counts from abstracts: Rao 2020 (calisthenics) and Guo 2018 were read as abstracts only and are not in PubMed. Their body fat, lean mass and strength results against placebo may be coded one step too kindly or too harshly.",
   "Not counted: Tamoli 2025, a positive medRxiv preprint in 43 lifters (10.1101/2025.08.13.25333582), and Thakurdesai 2024 on endurance, which we could not open. An Endurance row was left off for that reason.",
-  "Milk Supply: the review count includes trials we could not open, some of herbal mixes. The unit of its pooled 11.11 is not in the abstract.",
-  "Period Pain: we could not confirm which four trials the 2024 review pooled, or whether Masoumi 2018 is one of them. The real life numbers come from the full text of Younesy 2014.",
   "LDL Cholesterol: 12 is the total number of trials in the review, so the number that measured LDL may be lower.",
-  "Liver Injury is graded Safe despite one case report, because the patient was on ribociclib, which is known to harm the liver. A strict reading of the rubric could make it Caution.",
-  "Serotonin syndrome: one 2019 letter (PMID 31379190) links fenugreek and sertraline. It has no abstract and we did not open it, so it is not on the page.",
-  "We searched PubMed for heavy metals and doping with fenugreek supplements and found nothing directly relevant. We did not check the banned list itself."
+  "We searched PubMed for heavy metals and doping with fenugreek supplements and found nothing directly relevant. We did not check the banned list itself.",
+  "Testosterone: the pooled SMD of 0.25 would be called small under the general rule, which would make the grade C. We used the ng/dL cut-off (below 50 is trivial) because the cleanest trial with units shows a gap of about 14, and the trial in men 40 to 80 shows about 9%, not clearly different from placebo. The reviewer estimates 20 to 50 ng/dL; no published source gives a figure.",
+  "Milk Supply: three small trials that conflict. We call that mixed (C). Read strictly as 0 to 3 trials with no clear answer, it would be D.",
+  "Period Pain: Masoumi 2018 was read as an abstract only. It gives the comparison with placebo for painkiller use, and the pain drop only within the fenugreek group.",
+  "Liver Injury: the reviewer suggested Safe. We went to Caution because of a published case in a healthy woman on no other medicine (a conference abstract). No case was confirmed by re-exposure.",
+  "Serotonin syndrome: the case letter (PMID 31379190) has no abstract. We rely on the 2026 scoping review that describes it (PMID 41625343, full text read).",
+  "Bleeding: the cirrhosis case (PMID 29330279) was read as an abstract only.",
+  "Menopause Symptoms: Thomas 2020 (10.1016/j.phanu.2020.100209), also linked to Akay, has no summary we could open, so its result is not counted."
  ],
  "search_log": [
   {
@@ -2244,6 +2456,21 @@
    "results": "7 hits"
   },
   {
+   "tool": "PubMed search_articles",
+   "query": "fenugreek AND hepatotoxicity case report",
+   "results": "1 hit"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "fenugreek lactation, placebo or randomized (second pass)",
+   "results": "21 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "fenugreek dysmenorrhea (second pass)",
+   "results": "6 hits"
+  },
+  {
    "tool": "OpenAlex search_works",
    "query": "fenugreek testosterone (calisthenics OR athletes OR \"resistance training\" OR endurance OR libido)",
    "results": "42 hits, 30 returned"
@@ -2259,9 +2486,29 @@
    "results": "7 hits"
   },
   {
+   "tool": "OpenAlex search_works",
+   "query": "fenugreek liver injury case reports",
+   "results": "8 hits"
+  },
+  {
+   "tool": "OpenAlex search_works",
+   "query": "fenugreek milk supply trials (second pass)",
+   "results": "67 hits, 40 returned; found Reeder 2013 and Brillante 2014"
+  },
+  {
+   "tool": "OpenAlex search_works",
+   "query": "fenugreek bleeding or serotonin cases",
+   "results": "60 hits, 25 returned"
+  },
+  {
+   "tool": "OpenAlex search_works",
+   "query": "fenugreek menopause placebo or randomized",
+   "results": "36 hits, 15 returned"
+  },
+  {
    "tool": "OpenAlex resolve_references",
-   "query": "50 cited references",
-   "results": "50 matched, 0 retracted"
+   "query": "50 cited references, then 11 added in review",
+   "results": "61 matched, 0 retracted"
   },
   {
    "tool": "Scite verify_papers",

@@ -3,8 +3,8 @@
  "name": "Maca",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "A Peruvian root sold for sex drive, energy and hormones. It might lift your sex drive or mood a little after 8 weeks or so, but the trials are small and split. It doesn't raise testosterone, and we'd skip it for performance.",
+ "status": "reviewed",
+ "one_liner": "A Peruvian root sold for sex drive, energy and hormones. It might lift your sex drive a little after 8 weeks or so, but the trials are small and split. It doesn't raise testosterone, and we'd skip it for performance.",
  "rows": [
   {
    "id": "libido",
@@ -14,7 +14,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 7,
-   "studies_basis": "Hand count of placebo-controlled trials of maca alone that measured sexual desire or sexual function: 2 found a benefit, 3 were split and 2 found none. Left out: Dording 2008 and Lee 2024 (no placebo group) and trials of mixes. The Stojanovska desire result is from a review. Jiannine 2019 (Journal of Exercise and Nutrition) has no DOI or PubMed record, so it's counted but can't be linked as a source.",
+   "studies_basis": "Hand count of placebo-controlled trials of maca alone that measured sexual desire or sexual function: 2 found a benefit, 3 were split and 2 found none. Left out: Dording 2008 and Lee 2024 (no placebo group) and trials of mixes. The Stojanovska desire result is from a review. Jiannine 2019 has no DOI or PubMed record, so its link is in the trial list. We read its abstract. It tested Lepidamax, a product made by Nutrition 21.",
    "counted_trials": [
     {
      "pmid": "12472620",
@@ -33,7 +33,7 @@
     },
     {
      "pmid": null,
-     "who": "Jiannine 2019: 47 adults. Men did better on a sexual behavior score, women didn't",
+     "who": "Jiannine 2019: 47 adults. Men did better on a sexual behavior score, women didn't. Link: https://www.journalofexerciseandnutrition.com/index.php/JEN/article/view/40",
      "result": "split"
     },
     {
@@ -57,10 +57,10 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Only 2 of 7 trials clearly beat placebo, and 3 were split. They're small, and most just asked people whether their desire had changed. A 2010 review called the evidence limited.",
+   "grade_reason": "In healthy adults, 1 of 4 trials clearly beat placebo and 3 were split. The antidepressant trial found no clear gain, and the two menopause trials disagree. They're small, and 3 of the 7 had some tie to a company that sells supplements or plant extracts.",
    "safety_label": null,
    "effect_number": "Healthy men: about 1.6 points higher than placebo on a 6-point desire scale (95% CI 1.07 to 2.21; one trial). Women on antidepressants: sexual function score improved 3.8 points on maca and 2.1 on placebo, not a clear difference.",
-   "real_life": "In the main trial, about 4 in 10 healthy men said they wanted sex more. It took around 8 weeks to show.",
+   "real_life": "In the main trial, healthy men rated their desire about 1.6 points higher than men on placebo, on a 6-point scale. It took around 8 weeks to show.",
    "groups": [
     {
      "group": "Healthy adults",
@@ -68,7 +68,7 @@
     },
     {
      "group": "People with antidepressant-related sexual problems",
-     "finding": "No clear benefit. In 45 women taking 3 g a day for 12 weeks, scores improved about as much on placebo. A few more women got back to normal on maca, but too few to rely on. We found no placebo-controlled trial in men on antidepressants."
+     "finding": "No clear benefit. In 45 women taking 3 g a day for 12 weeks, scores improved about as much on placebo. Only one or two more women got back to normal on maca than on placebo. We found no placebo-controlled trial in men on antidepressants."
     },
     {
      "group": "Women around menopause",
@@ -89,6 +89,18 @@
      "type": "systematic review",
      "read": "full_text",
      "finding_quote": "The results of our systematic review provide limited evidence for the effectiveness of maca in improving sexual function.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20691074",
+     "doi": "10.1186/1472-6882-10-44",
+     "title": "Maca (L. meyenii) for improving sexual function: a systematic review.",
+     "first_author": "Shin BC",
+     "year": 2010,
+     "journal": "BMC Complementary and Alternative Medicine",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "(MD, 1.64, 95% CIs, 1.07 to 2.21, P < 0.01)",
      "funding_or_coi": null
     },
     {
@@ -161,10 +173,10 @@
    "claim": "Erectile Function",
    "type": "benefit",
    "applies_to": null,
-   "effect": "too_little_research",
+   "effect": "trivial",
    "direction": "improves",
    "studies": 3,
-   "studies_basis": "Hand count: 3 placebo-controlled trials of maca alone. Two are pooled in Lee 2023 (Zenico and Ito, 79 people analyzed). Shin 2023 came out later. Ito was read only through that review.",
+   "studies_basis": "Hand count: 3 placebo-controlled trials of maca alone. Two are pooled in Lee 2023 (Zenico and Ito, 79 people analyzed). Shin 2023 came out later. Ito was read only through that review. The cut-off of 2 points for mild problems is from Rosen 2011 and is for the related 30-point erection score, not the 25-point one.",
    "counted_trials": [
     {
      "pmid": "19260845",
@@ -178,7 +190,7 @@
     },
     {
      "pmid": null,
-     "who": "Ito: 32 men, 1.2 g a day for 8 weeks (from a review)",
+     "who": "Ito: 32 men, 1.2 g a day for 8 weeks (from a review). Link: https://doi.org/10.22514/jomh.2023.003",
      "result": "none"
     }
    ],
@@ -187,10 +199,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three small trials aren't enough. Two beat placebo, but the pooled gain was about 1 point on a 25-point scale. In the third trial the placebo group got worse, which makes maca look better than it may be.",
+   "grade_reason": "The average gain was about 1 point on a 25-point scale. Men with mild problems need about 2 on a similar scale to notice, so that's too small to matter. A third trial saw far more, but its placebo group got worse and three of its authors list a company as their employer.",
    "safety_label": null,
    "effect_number": "Pooled from 2 trials: +1.13 points over placebo on a 25-point erection score (95% CI 0.64 to 1.61). Shin 2023, on a 75-point score: 33.2 to 47.2 on maca, 31.3 to 26.0 on placebo.",
-   "real_life": "Men with mild erection problems gained 1.6 points on maca and 0.5 on placebo, out of 25. Most men wouldn't notice a gap of about 1 point.",
+   "real_life": "Men with mild erection problems gained 1.6 points on maca and 0.5 on placebo, out of 25. You probably wouldn't notice a gap that small.",
    "groups": [
     {
      "group": "Men with mild erection problems",
@@ -198,12 +210,12 @@
     },
     {
      "group": "Men around 65 with low-testosterone symptoms",
-     "finding": "About 5 g a day for 12 weeks gave a much bigger gain, but the placebo group got worse at the same time. That needs repeating."
+     "finding": "About 5 g a day for 12 weeks gave a much bigger gain, but the placebo group got worse at the same time. The authors include company staff, so it needs repeating by someone else."
     }
    ],
    "dose": "1.2 to 5 g a day",
    "duration": "8 to 12 weeks",
-   "plain_english": "Maca is sold as a natural Viagra, and it isn't close. Two small trials found better erections than placebo, but the average gain was about 1 point on a 25-point scale. Erection trouble can also be an early sign of heart disease, so see a doctor before you self-treat.",
+   "plain_english": "Maca is sold as a natural Viagra, and it isn't close. Two of 3 small trials found better erections than placebo, but the average gain was only about 1 point on a 25-point scale. Erection trouble can also be an early sign of heart disease, so see a doctor before you self-treat.",
    "sources": [
     {
      "pmid": null,
@@ -228,6 +240,18 @@
      "read": "abstract",
      "finding_quote": "patients taking Maca experienced a more significant increase than those taking placebo (1.6 +/- 1.1 versus 0.5 +/- 0.6, P < 0.001)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "21855209",
+     "doi": "10.1016/j.eururo.2011.07.053",
+     "title": "Minimal clinically important differences in the erectile function domain of the International Index of Erectile Function scale.",
+     "first_author": "Rosen RC",
+     "year": 2011,
+     "journal": "European Urology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "MCIDs varied significantly (p<0.0001) according to baseline ED severity (mild: 2; moderate: 5; severe: 7).",
+     "funding_or_coi": "One author worked at Eli Lilly, which makes an erection drug."
     }
    ],
    "counter_evidence": "A third trial (32 men) found no difference from placebo, and the 2023 review rated the evidence as low certainty.",
@@ -282,7 +306,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "All 4 trials found no difference from placebo, at doses from 1.5 to about 5 g a day. The trials are small, but they all agree.",
+   "grade_reason": "All 4 trials found no difference from placebo, at doses from 1.5 to about 5 g a day. The trials are small, but they all agree. One was co-written by company staff, and it found nothing either.",
    "safety_label": null,
    "effect_number": "Men around 65: 440 to 441 ng/dL on maca, 546 to 473 on placebo. Healthy men aged 20 to 40: about 574 to 580 ng/dL on maca, 560 to 537 on placebo. Neither gap was clear.",
    "real_life": "In 80 men around 65, testosterone averaged 440 ng/dL before maca and 441 after 12 weeks.",
@@ -302,7 +326,7 @@
    ],
    "dose": "1.5 to 5 g a day",
    "duration": "12 to 16 weeks",
-   "plain_english": "It doesn't move. Four trials checked, and none found maca raised testosterone more than placebo. If a label calls maca a testosterone booster, don't believe it. If you think yours is low, get a blood test.",
+   "plain_english": "It doesn't move. Four trials checked, and none found maca raised testosterone more than placebo. If a label calls maca a testosterone booster, don't believe it. If you get your level checked, tell the lab you take maca. One older test read falsely high.",
    "sources": [
     {
      "pmid": "12525260",
@@ -326,7 +350,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "there was no statistically significant difference in serum total testosterone level between the two groups",
-     "funding_or_coi": "Capsules were made by Easter B&F, a supplement manufacturer."
+     "funding_or_coi": "Two authors work at Yuhan Care and the corresponding author lists Green Medicine Co., both companies in Korea. The capsules were made by Easter B&F, a supplement manufacturer."
     },
     {
      "pmid": "34585449",
@@ -338,6 +362,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "No statistically significant change in hormone levels was reported by using maca, except a decrease in the level of free testosterone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22700073",
+     "doi": "10.1136/bcr.01.2011.3781",
+     "title": "First case report of testosterone assay-interference in a female taking maca (Lepidium meyenii).",
+     "first_author": "Srikugan L",
+     "year": 2011,
+     "journal": "BMJ Case Reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Reanalysis of the original serum sample using Elecsys Testosterone II assay, a higher affinity assay, revealed a total testosterone level of 2.9 nmol/l.",
      "funding_or_coi": null
     },
     {
@@ -374,10 +410,10 @@
    "claim": "Sperm Quality",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 5,
-   "studies_basis": "The 5 placebo-controlled trials in the 2022 review by Lee: 3 split, 2 found nothing. Poveda 2013 and Kim 2011 were read only through that review.",
+   "studies_basis": "The 5 placebo-controlled trials in the 2022 review by Lee: 3 found nothing, 2 were split. Only plain maca counts, so Kim's fermented maca group is left out, and so are Poveda's two groups on other supplements. Both were read only through that review. Kim was linked to a company and never fully published.",
    "counted_trials": [
     {
      "pmid": "26421049",
@@ -396,21 +432,21 @@
     },
     {
      "pmid": null,
-     "who": "Poveda 2013: 60 men with fertility problems. Movement better, count and shape not (from a review)",
+     "who": "Poveda 2013: 30 men with fertility problems. Movement better, count and shape not (from a review). Link to the review: https://doi.org/10.3389/fphar.2022.934740",
      "result": "split"
     },
     {
      "pmid": null,
-     "who": "Kim 2011: 45 healthy men. Fermented maca helped one measure, plain maca didn't (from a review)",
-     "result": "split"
+     "who": "Kim 2011: 30 healthy men on plain maca or placebo (from a review). Link to the review: https://doi.org/10.3389/fphar.2022.934740",
+     "result": "none"
     }
    ],
-   "participants": 244,
-   "consistency": "low",
+   "participants": 199,
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "The trials don't agree on what improves. One found a higher count, one found better movement, and two found nothing. The review couldn't show a clear rise in count, and it warned that maker-backed studies looked rosier.",
+   "grade_reason": "Three of 5 trials found nothing, and two trials added together showed no clear rise in count. The other two trials each saw one part improve, but not the same part. The main review also warned that maker-backed studies looked rosier.",
    "safety_label": null,
    "effect_number": "Sperm count: +2.2 million per mL over placebo (95% CI -2.9 to 7.4; 2 trials), so it could be nothing.",
    "real_life": "In one trial, men ended with about 15 million sperm per mL on maca and 10 million on placebo. In another, count rose 40% on maca and 76% on placebo.",
@@ -424,9 +460,9 @@
      "finding": "Two small trials found no clear gain from plain maca."
     }
    ],
-   "dose": "1.75 to 2.8 g a day",
+   "dose": "1.75 to 5 g a day",
    "duration": "12 to 16 weeks",
-   "plain_english": "Don't count on maca to fix a fertility problem. A couple of small trials saw one part of the sperm test improve, but never the same part twice. If you've been trying for a while, get a sperm test and see a doctor instead of waiting on a powder.",
+   "plain_english": "Don't count on maca to fix a fertility problem. Most trials found nothing. Two small ones saw one part of the sperm test improve, but not the same part. If you've been trying for a while, get a sperm test and see a doctor instead of waiting on a powder.",
    "sources": [
     {
      "pmid": "36110519",
@@ -506,7 +542,7 @@
     },
     {
      "pmid": null,
-     "who": "Takewaka 2019: 42 Japanese women close to menopause. Better only in some symptoms and subgroups",
+     "who": "Takewaka 2019: 42 Japanese women close to menopause. Better only in some symptoms and subgroups. Link: https://doi.org/10.59566/ijbs.2019.15011",
      "result": "split"
     }
    ],
@@ -570,6 +606,18 @@
      "funding_or_coi": "The trial tested one brand, Maca-GO. The lead author worked at a private company (TTD International) and later co-wrote a review with staff of the firm that sells Maca-GO."
     },
     {
+     "pmid": "24931003",
+     "doi": "10.3109/13697137.2014.929649",
+     "title": "Maca reduces blood pressure and depression, in a pilot study in postmenopausal women.",
+     "first_author": "Stojanovska L",
+     "year": 2015,
+     "journal": "Climacteric",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant decreases in diastolic blood pressure and depression were apparent after Maca treatment",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "18784609",
      "doi": "10.1097/gme.0b013e3181732953",
      "title": "Beneficial effects of Lepidium meyenii (Maca) on psychological symptoms and measures of sexual dysfunction in postmenopausal women are not related to estrogen or androgen content.",
@@ -618,7 +666,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 4,
-   "studies_basis": "Hand count of placebo-controlled trials of maca alone: 3 found nothing, 1 found a benefit. Weng 2025 looks like the same men as Liu 2024, so it isn't added. The number of runners in Paschoal 2026 wasn't in the abstract.",
+   "studies_basis": "Hand count of placebo-controlled trials of maca alone: 3 found nothing, 1 found a benefit. Weng 2025 looks like the same men as Liu 2024, so it isn't added. It says the two groups were matched on fitness, not picked at random. The number of runners in Paschoal 2026 wasn't in the abstract.",
    "counted_trials": [
     {
      "pmid": "19781622",
@@ -627,12 +675,12 @@
     },
     {
      "pmid": null,
-     "who": "Liu 2024: 20 healthy men, 12 weeks",
+     "who": "Liu 2024: 20 healthy men, 12 weeks. Link: https://doi.org/10.3233/ies-240006",
      "result": "none"
     },
     {
      "pmid": null,
-     "who": "Paschoal 2026: amateur runners, one dose",
+     "who": "Paschoal 2026: amateur runners, one dose. Link: https://doi.org/10.1016/j.aimed.2026.100715",
      "result": "none"
     },
     {
@@ -646,10 +694,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three of 4 trials found no gain over placebo. The one win was in 8 teenage handball players. Most of the exciting results are in animals.",
+   "grade_reason": "Three of 4 trials found no gain over placebo. The one win was in 8 teenage handball players, and one of its authors lists a business that may have sold the capsules. One of the trials that found nothing also used a company's capsules.",
    "safety_label": null,
-   "effect_number": "Time to exhaustion: 63.8 minutes on maca, 64.0 on placebo (20 men, 12 weeks). Shuttle run: 97 against 92 laps in 8 handball players.",
-   "real_life": "After 12 weeks, men lasted about 64 minutes on a hard endurance test whether they took maca or placebo.",
+   "effect_number": "Total time to exhaustion, including a fixed first hour: 63.8 minutes on maca, 64.0 on placebo (20 men, 12 weeks). Shuttle run: 97 against 92 laps in 8 handball players.",
+   "real_life": "After an hour of exercise at a set pace, men on maca and men on placebo both lasted about 4 more minutes at a harder pace.",
    "groups": [
     {
      "group": "Cyclists",
@@ -657,10 +705,10 @@
     },
     {
      "group": "Elite teenage handball players",
-     "finding": "Ran about 5 more shuttle laps after 4 weeks of black maca. Only 8 players took part."
+     "finding": "Ran about 5 more shuttle laps after 4 weeks of black maca at 5 g a day. Only 8 players took part."
     }
    ],
-   "dose": "One dose, or 2 to 2.5 g a day",
+   "dose": "One dose, or 2 to 5 g a day",
    "duration": "One dose to 12 weeks",
    "plain_english": "Maca probably won't help you run or ride longer. Three of four small trials found nothing extra over placebo. The big endurance claims come mostly from animals: in the main review, 17 of 21 studies were in animals.",
    "sources": [
@@ -675,6 +723,30 @@
      "read": "full_text",
      "finding_quote": "the studies that evaluated the effect of LmW on physical performance in humans were scarce, which prevented a quantitative analysis",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39796542",
+     "doi": "10.3390/nu17010107",
+     "title": "Effects of Maca (Lepidium meyenii Walp.) on Physical Performance in Animals and Humans: A Systematic Review and Meta-Analysis.",
+     "first_author": "Huerta Ojeda Á",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "TTE (min) EG = 63.83 ± 3.44 vs. CG = 64.04 ± 2.76; p > 0.05",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39781531",
+     "doi": "10.7150/ijms.104812",
+     "title": "Enhancement of Interferon-γ Secretion by Lepidium meyenii Extract Supplementation After Exhaustive Endurance Exercise in Healthy Men: A Double-blind, Placebo-controlled Trial.",
+     "first_author": "Weng PW",
+     "year": 2025,
+     "journal": "International Journal of Medical Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "asked to increase the intensity to 90% of V̇O2max until they reached exhaustion",
+     "funding_or_coi": "The capsules came from Panion & BF Biotech, which is also listed on the trial registration."
     },
     {
      "pmid": null,
@@ -698,7 +770,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "no differences were noted on aerobic capacity markers",
-     "funding_or_coi": null
+     "funding_or_coi": "The capsules came from Panion & BF Biotech, which is also listed on the trial registration."
     },
     {
      "pmid": "19781622",
@@ -725,7 +797,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "the BM group had significantly higher results compared to the baseline and placebo groups in terms of 20 m-shuttle run",
-     "funding_or_coi": null
+     "funding_or_coi": "One author lists Chanmacist, a business in Seoul. The capsules were bought from \"Charmacist Pharmacy\" in Seoul, which may be the same one."
     }
    ]
   },
@@ -734,10 +806,10 @@
    "claim": "Mood",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "too_little_research",
    "direction": "improves",
-   "studies": 4,
-   "studies_basis": "Hand count of placebo-controlled trials of maca alone that reported a mood or well-being score against placebo: 3 found a benefit, 1 was split. The two menopause trials measured depression, not everyday mood. Gonzales 2002 measured depression and anxiety too, but its abstract gives no result against placebo, so it isn't counted.",
+   "studies": 2,
+   "studies_basis": "Hand count of placebo-controlled trials of maca alone that scored everyday mood or well-being against placebo: 1 found a benefit, 1 was split. Two trials that scored depression in women past menopause count under Menopause Symptoms instead. Gonzales 2002 measured mood too, but its abstract gives no result against placebo.",
    "counted_trials": [
     {
      "pmid": "27548190",
@@ -748,24 +820,14 @@
      "pmid": "19260845",
      "who": "Zenico 2009: 50 men with mild erection problems",
      "result": "benefit"
-    },
-    {
-     "pmid": "18784609",
-     "who": "Brooks 2008: 14 women past menopause",
-     "result": "benefit"
-    },
-    {
-     "pmid": "24931003",
-     "who": "Stojanovska 2015: 29 women past menopause",
-     "result": "benefit"
     }
    ],
-   "participants": 268,
+   "participants": 225,
    "consistency": "moderate",
-   "quality": "serious_concerns",
-   "grade": "C",
+   "quality": "some_concerns",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three of 4 trials beat placebo and the fourth was split. But the gains are small, and the biggest trial simply asked people if their mood had improved.",
+   "grade_reason": "Only 2 trials fit, and they don't settle it. The bigger one was split and simply asked people if their mood had improved. The other saw a small gain, but only in men with erection problems.",
    "safety_label": null,
    "effect_number": "Men with mild erection problems: +9 points on a well-being score with maca, +6 with placebo. Healthy adults near sea level: more people on maca than on placebo said their mood was better (P = 0.003 at week 12).",
    "real_life": "In the biggest trial, about 8 in 10 people on red maca said their mood was better at 12 weeks. At high altitude, that wasn't clearly more than on placebo.",
@@ -775,17 +837,17 @@
      "finding": "Better than placebo near sea level from the first week. No different from placebo at high altitude by week 12."
     },
     {
-     "group": "Women past menopause",
-     "finding": "Depression scores fell more on maca than placebo in two small trials (43 women). One of them also found less anxiety."
+     "group": "Men with mild erection problems",
+     "finding": "Felt a bit better than men on placebo after 12 weeks."
     },
     {
      "group": "People with diagnosed depression",
      "finding": "We found no trial testing maca as a treatment for it. Don't swap it for real care."
     }
    ],
-   "dose": "2.4 to 3.5 g a day",
-   "duration": "6 to 12 weeks",
-   "plain_english": "Maca may give your mood a small lift. Most trials found a bit more improvement than placebo, but they're small and the questions were simple. Placebo helped too, so part of any boost may just be expecting one.",
+   "dose": "2.4 to 3 g a day of extract",
+   "duration": "12 weeks",
+   "plain_english": "We can't tell yet if maca lifts your mood. Two trials checked, and only part of the bigger one beat placebo. People on placebo felt better too, so some of any boost may just be expecting one. Two small trials in women past menopause did see less depression, which we cover under Menopause Symptoms.",
    "sources": [
     {
      "pmid": "27548190",
@@ -810,30 +872,6 @@
      "read": "abstract",
      "finding_quote": "Both Maca- and placebo-treated subjects experienced a significant improvement in psychological performance-related SAT-P score, but the Maca group higher than that of placebo group (+9 +/- 6 versus +6 +/- 5, P < 0.05).",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "24931003",
-     "doi": "10.3109/13697137.2014.929649",
-     "title": "Maca reduces blood pressure and depression, in a pilot study in postmenopausal women.",
-     "first_author": "Stojanovska L",
-     "year": 2015,
-     "journal": "Climacteric",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "significant decreases in diastolic blood pressure and depression were apparent after Maca treatment",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "18784609",
-     "doi": "10.1097/gme.0b013e3181732953",
-     "title": "Beneficial effects of Lepidium meyenii (Maca) on psychological symptoms and measures of sexual dysfunction in postmenopausal women are not related to estrogen or androgen content.",
-     "first_author": "Brooks NA",
-     "year": 2008,
-     "journal": "Menopause",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "reduces psychological symptoms, including anxiety and depression, and lowers measures of sexual dysfunction in postmenopausal women independent of estrogenic and androgenic activity",
-     "funding_or_coi": "One author is listed at Sanitarium Health and Wellbeing, a food company."
     }
    ],
    "counter_evidence": "The biggest trial saw a strong placebo effect at high altitude, where maca wasn't better by week 12.",
@@ -860,7 +898,7 @@
    "effect": "too_little_research",
    "direction": "improves",
    "studies": 3,
-   "studies_basis": "Hand count of placebo-controlled trials of maca alone that asked people how tired or energetic they felt: 2 split, 1 found nothing. Jiannine 2019 (Journal of Exercise and Nutrition) has no DOI or PubMed record, so it's counted but can't be linked as a source.",
+   "studies_basis": "Hand count of placebo-controlled trials of maca alone that asked people how tired or energetic they felt: 2 split, 1 found nothing. Jiannine 2019 has no DOI or PubMed record, so its link is in the trial list. We read its abstract. It tested Lepidamax, a product made by Nutrition 21.",
    "counted_trials": [
     {
      "pmid": "27548190",
@@ -869,12 +907,12 @@
     },
     {
      "pmid": null,
-     "who": "Honma 2022: 60 tired women",
+     "who": "Honma 2022: 60 tired women. Link: https://doi.org/10.31989/ffhd.v12i4.912",
      "result": "none"
     },
     {
      "pmid": null,
-     "who": "Jiannine 2019: 47 adults. Men less tired, women no different",
+     "who": "Jiannine 2019: 47 adults. Men less tired, women no different. Link: https://www.journalofexerciseandnutrition.com/index.php/JEN/article/view/40",
      "result": "split"
     }
    ],
@@ -883,7 +921,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only 3 trials asked, and none gave a clean win. Each positive result showed up in just part of the group.",
+   "grade_reason": "Only 3 trials asked, and none gave a clean win. Each positive result showed up in just part of the group. One trial was run by the company that makes the extract, and another tested a company's branded maca.",
    "safety_label": null,
    "effect_number": "Tired women: 5.2 cm on maca and 5.7 cm on placebo on a 10 cm tiredness scale, not a clear difference. Adults near sea level: a large gain in self-rated energy over placebo (standardized effect about 1.0), but none at high altitude.",
    "real_life": "In 60 tired women, 4 weeks of maca extract didn't clearly beat placebo.",
@@ -954,11 +992,11 @@
    "effect": "too_little_research",
    "direction": "improves",
    "studies": 2,
-   "studies_basis": "Hand count: 2 small placebo-controlled trials of maca alone measured strength, and both were split. Jiannine 2019 (Journal of Exercise and Nutrition) has no DOI or PubMed record, so it's counted but can't be linked as a source.",
+   "studies_basis": "Hand count: 2 small placebo-controlled trials of maca alone measured strength, and both were split. Jiannine 2019 has no DOI or PubMed record, so its link is in the trial list. We read its abstract. It tested Lepidamax, a product made by Nutrition 21.",
    "counted_trials": [
     {
      "pmid": null,
-     "who": "Jiannine 2019: 47 adults, 28 days. Grip better in men, not in women",
+     "who": "Jiannine 2019: 47 adults, 28 days. Grip better in men, not in women. Link: https://www.journalofexerciseandnutrition.com/index.php/JEN/article/view/40",
      "result": "split"
     },
     {
@@ -972,7 +1010,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two small trials with split results. Neither tested maca alongside a lifting program.",
+   "grade_reason": "Two small trials with split results, and neither added maca to a lifting program. One tested a company's branded maca, and the other has an author who lists a business that may have sold the capsules.",
    "safety_label": null,
    "effect_number": "Grip strength in men: up 4.6 on maca, down 0.4 on placebo over 28 days (units not given in what we could read). Women: no difference.",
    "real_life": "Grip strength rose in men in one trial, but didn't change in women or in handball players.",
@@ -986,7 +1024,7 @@
      "finding": "No difference in the same trial. Eight elite handball players improved on some knee and trunk tests, but not on grip."
     }
    ],
-   "dose": "2.1 to 2.5 g a day",
+   "dose": "2.1 to 5 g a day",
    "duration": "4 weeks",
    "plain_english": "There's no good reason to buy maca for strength. Two small trials gave split results. We found no trial that put lifters on a training program and tested whether maca added kilos to the bar.",
    "sources": [
@@ -1000,7 +1038,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "BM supplementation can have a positive effect on improving the performance of elite handball players",
-     "funding_or_coi": null
+     "funding_or_coi": "One author lists Chanmacist, a business in Seoul. The capsules were bought from \"Charmacist Pharmacy\" in Seoul, which may be the same one."
     }
    ],
    "counter_evidence": "A trial of 10 trained basketball players found no gain in jump height or repeated sprints.",
@@ -1015,115 +1053,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Results showed no significant differences between the MACA and placebo conditions in countermovement jump height ( P = 0.352)",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
-   "id": "blood-pressure",
-   "claim": "Blood Pressure",
-   "type": "safety",
-   "applies_to": null,
-   "effect": "mixed",
-   "direction": "neutral",
-   "studies": 6,
-   "studies_basis": "Hand count of placebo-controlled trials of maca alone that reported blood pressure: 3 no change, 1 lower, 1 split, 1 higher. The people count leaves out Valentová 2008, whose abstract doesn't say how many took maca.",
-   "counted_trials": [
-    {
-     "pmid": "27548190",
-     "who": "Gonzales-Arimborgo 2016: 175 adults",
-     "result": "none"
-    },
-    {
-     "pmid": "36593713",
-     "who": "Shin 2023: 80 men around 65",
-     "result": "none"
-    },
-    {
-     "pmid": "23675006",
-     "who": "Meissner 2006, part III: 34 women past menopause",
-     "result": "none"
-    },
-    {
-     "pmid": "23674976",
-     "who": "Meissner 2006: 20 women close to menopause. Lower",
-     "result": "benefit"
-    },
-    {
-     "pmid": "24931003",
-     "who": "Stojanovska 2015: 29 women past menopause. Bottom number lower, no clear change reported for the top one",
-     "result": "split"
-    },
-    {
-     "pmid": "18054420",
-     "who": "Valentová 2008: adults with metabolic syndrome. Bottom number higher",
-     "result": "worse"
-    }
-   ],
-   "participants": 338,
-   "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "Unclear",
-   "grade_override": null,
-   "grade_reason": "The bigger trials found no change. Three small ones disagree: two saw it fall and one saw it rise. The rise was in people with metabolic syndrome (belly fat plus high blood sugar, fats or pressure).",
-   "safety_label": "Small trials disagree",
-   "effect_number": "No change in the two biggest trials (175 and 80 people). The amount of the rise wasn't given in what we could read.",
-   "real_life": "In healthy adults taking 3 g a day for 12 weeks, blood pressure didn't budge.",
-   "groups": [
-    {
-     "group": "Healthy adults",
-     "finding": "No change over 12 weeks at 3 g a day of extract."
-    },
-    {
-     "group": "Women around menopause",
-     "finding": "Lower in two small trials, no change in a third."
-    },
-    {
-     "group": "People with metabolic syndrome",
-     "finding": "The bottom number rose on just 0.6 g a day over 90 days. This is the group to be careful with."
-    }
-   ],
-   "dose": "0.6 to 5 g a day",
-   "duration": "6 weeks to 4 months",
-   "plain_english": "In healthy people, maca doesn't seem to do much to blood pressure. One trial in people with metabolic syndrome saw the bottom number go up. If yours is high or you take medicine for it, check it at home for the first few weeks and tell your doctor.",
-   "sources": [
-    {
-     "pmid": "27548190",
-     "doi": "10.3390/ph9030049",
-     "title": "Acceptability, Safety, and Efficacy of Oral Administration of Extracts of Black or Red Maca (Lepidium meyenii) in Adult Human Subjects: A Randomized, Double-Blind, Placebo-Controlled Study.",
-     "first_author": "Gonzales-Arimborgo C",
-     "year": 2016,
-     "journal": "Pharmaceuticals",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "systolic or diastolic blood pressure did not change after consumption of spray-dried extracts of red or black maca compared to the placebo",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "24931003",
-     "doi": "10.3109/13697137.2014.929649",
-     "title": "Maca reduces blood pressure and depression, in a pilot study in postmenopausal women.",
-     "first_author": "Stojanovska L",
-     "year": 2015,
-     "journal": "Climacteric",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "significant decreases in diastolic blood pressure and depression were apparent after Maca treatment",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "The trial in people with metabolic syndrome warned about both blood pressure and a liver test.",
-   "counter_sources": [
-    {
-     "pmid": "18054420",
-     "doi": "10.1016/j.fct.2007.10.031",
-     "title": "Maca (Lepidium meyenii) and yacon (Smallanthus sonchifolius) in combination with silymarin as food supplements: in vivo safety assessment.",
-     "first_author": "Valentová K",
-     "year": 2008,
-     "journal": "Food and Chemical Toxicology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "A moderate AST level and diastolic blood pressure increase was found in volunteers using maca (0.6 g/day).",
      "funding_or_coi": null
     }
    ]
@@ -1169,7 +1098,7 @@
    "quality": "some_concerns",
    "grade": "Likely Safe",
    "grade_override": null,
-   "grade_reason": "Four of 5 small trials found no change. One saw T3, an active thyroid hormone, dip slightly in one of its two groups. That's too few people to call it fully safe, and we found no trial in anyone with thyroid disease.",
+   "grade_reason": "Four of 5 small trials found no change. One saw T3, an active thyroid hormone, dip slightly in one of its two groups. That's too few people to call it fully safe, and we found no trial in anyone with thyroid disease. Two of the 5 came from a group with ties to a maca seller.",
    "safety_label": "No clear thyroid change",
    "effect_number": "T3 was 3.26 on maca and 3.53 on placebo in one group of one trial. The brain's thyroid signal (TSH) didn't clearly change in any of the 5 trials.",
    "real_life": "At 2 to 3 g a day for up to 4 months, thyroid blood tests stayed about the same.",
@@ -1185,7 +1114,7 @@
    ],
    "dose": "1.75 to 3.3 g a day",
    "duration": "6 weeks to 4 months",
-   "plain_english": "Usual doses haven't clearly changed thyroid tests in healthy people. The worry comes from natural compounds in maca, also found in cabbage, that can slow the thyroid in big amounts. If you have a thyroid problem, ask your doctor first and choose gelatinized over raw, since raw has more of them.",
+   "plain_english": "Usual doses haven't clearly changed thyroid tests in healthy people. The worry comes from natural compounds in maca, also found in cabbage, that can slow the thyroid in big amounts. If you have a thyroid problem, ask your doctor before you take any kind of maca.",
    "sources": [
     {
      "pmid": "24931003",
@@ -1247,43 +1176,73 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "worsens",
-   "studies": 2,
-   "studies_basis": "Two placebo-controlled trials reported liver blood tests on maca alone: one saw a rise, one didn't. The concern comes mainly from two published patient cases.",
+   "studies": 4,
+   "studies_basis": "4 published reports covering 5 people. These are case reports, not trials. We read the full paper for one and only the abstract for the other three (Reddy, Santos and Assis), so the dose isn't known for three people. Two placebo-controlled trials also ran liver blood tests: a liver test (AST) rose in Valentová 2008, and Honma 2022 found nothing worrying.",
    "counted_trials": [
     {
-     "pmid": "18054420",
-     "who": "Valentová 2008: adults with metabolic syndrome. One liver test (AST) rose",
+     "pmid": "29237937",
+     "who": "Xiao 2017: man, 30, after a maca liquor",
      "result": "worse"
     },
     {
      "pmid": null,
-     "who": "Honma 2022: 60 women, 4 weeks",
-     "result": "none"
+     "who": "Reddy 2024: woman, 34, on maca pills (conference abstract). Link: https://doi.org/10.14309/01.ajg.0001046332.54354.55",
+     "result": "worse"
+    },
+    {
+     "pmid": null,
+     "who": "Santos 2022: one person, liver failure and transplant (read from its abstract). Link: https://doi.org/10.20513/2447-6595.2022v62n1e62596p1-5",
+     "result": "worse"
+    },
+    {
+     "pmid": null,
+     "who": "Assis 2026: man, 29, and woman, 50, both on other supplements too (read from its abstract). Link: https://doi.org/10.33448/rsd-v15i12.52183",
+     "result": "worse"
     }
    ],
-   "participants": null,
+   "participants": 5,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Two people had liver injury their doctors blamed on maca, and one trial saw a liver test rise. The trials are too small to say how rare this is.",
-   "safety_label": "Rare liver injury reports",
-   "effect_number": "Two published cases. A liver enzyme (ALT) peaked at 1,886 units per liter in one and 986 in the other. Normal is usually under about 50.",
-   "real_life": "Both people recovered within 2 to 3 months of stopping.",
+   "grade_reason": "Four published reports describe 5 people with liver injury their doctors linked to maca, and 1 needed a transplant. At least three had taken something else that could be to blame. Nobody has a good count of how often it happens.",
+   "safety_label": "Rare but serious cases",
+   "effect_number": "5 published cases: 1 had a liver transplant and 4 improved after stopping. A liver enzyme (ALT) peaked at 1,886 units per liter in one and 986 in another. Normal at the second clinic was 10 to 42.",
+   "real_life": "One person needed a liver transplant. The other four got better after stopping, though one man's liver test was still slightly high 3 months later.",
    "groups": [
     {
+     "group": "Person in Brazil, transplant",
+     "finding": "Had sudden liver failure after using maca and needed a new liver. We could only read the summary, so we don't know the dose or what else they took."
+    },
+    {
      "group": "Man, 30",
-     "finding": "Turned yellow about 10 days after drinking 300 mL of maca-infused liquor. The drink was half alcohol and may have held other herbs, so maca isn't the only suspect."
+     "finding": "Turned yellow about 3 days after drinking 300 mL of maca-infused liquor. The drink was half alcohol and may have held other herbs, so maca isn't the only suspect."
     },
     {
      "group": "Woman, 34",
-     "finding": "No symptoms, but very high liver tests after 2 months of maca pills at 4.8 g a day."
+     "finding": "No symptoms, but very high liver tests after 2 months of maca pills at 4.8 g a day. They were back to normal some months after she stopped."
+    },
+    {
+     "group": "Man, 29, and woman, 50",
+     "finding": "Both turned yellow after taking maca for a long time along with other supplements. Both improved once they stopped."
     }
    ],
-   "dose": "0.6 to 4.8 g a day",
-   "duration": "One drink to 90 days",
-   "plain_english": "Liver injury from maca looks rare, but two cases have been published. Stop and see a doctor if your skin or eyes turn yellow, your urine goes dark, or you feel sick and worn out. Skip maca if you already have liver disease.",
+   "dose": "4.8 g a day in the one case with a clear dose",
+   "duration": "One drink to long-term use",
+   "plain_english": "Stop at once and see a doctor if your skin or eyes turn yellow, your urine goes dark, or you feel sick and worn out. Liver injury from maca looks rare, but 5 cases have been published and one person needed a transplant. Skip maca if you already have liver disease.",
    "sources": [
+    {
+     "pmid": null,
+     "doi": "10.20513/2447-6595.2022v62n1e62596p1-5",
+     "title": "Insuficiência hepática aguda associada ao uso de Lepidium Meyenii (Maca Peruana): relato de caso",
+     "first_author": "Santos JAS",
+     "year": 2022,
+     "journal": "Revista de Medicina da UFC",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A paciente apresentou insuficiência hepática aguda após o uso de “maca peruana” (Lepidium meyenii), sendo submetida ao transplante hepático.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "29237937",
      "doi": "10.4103/0366-6999.220314",
@@ -1297,18 +1256,6 @@
      "funding_or_coi": "The authors reported no conflicts of interest."
     },
     {
-     "pmid": "18054420",
-     "doi": "10.1016/j.fct.2007.10.031",
-     "title": "Maca (Lepidium meyenii) and yacon (Smallanthus sonchifolius) in combination with silymarin as food supplements: in vivo safety assessment.",
-     "first_author": "Valentová K",
-     "year": 2008,
-     "journal": "Food and Chemical Toxicology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "A moderate AST level and diastolic blood pressure increase was found in volunteers using maca (0.6 g/day).",
-     "funding_or_coi": null
-    },
-    {
      "pmid": null,
      "doi": "10.14309/01.ajg.0001046332.54354.55",
      "title": "Attack of the Maca: Drug-Induced Liver Injury Secondary to Lepidium meyenii",
@@ -1319,9 +1266,33 @@
      "read": "abstract",
      "finding_quote": "She was advised to stop the supplement due to concern for DILI.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.33448/rsd-v15i12.52183",
+     "title": "Injúria hepática induzida por ervas (HILI) e suplementos: Relato de casos envolvendo maca peruana",
+     "first_author": "Assis BHS",
+     "year": 2026,
+     "journal": "Research, Society and Development",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Ambos relataram o consumo prolongado de maca peruana, juntamente com outros suplementos alimentares.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18054420",
+     "doi": "10.1016/j.fct.2007.10.031",
+     "title": "Maca (Lepidium meyenii) and yacon (Smallanthus sonchifolius) in combination with silymarin as food supplements: in vivo safety assessment.",
+     "first_author": "Valentová K",
+     "year": 2008,
+     "journal": "Food and Chemical Toxicology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A moderate AST level and diastolic blood pressure increase was found in volunteers using maca (0.6 g/day).",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 4-week trial in 60 women found nothing worrying in blood tests, and a 2024 review calls maca generally safe.",
+   "counter_evidence": "A 4-week trial in 60 women, run by the maker, found nothing worrying in blood tests, and a 2024 review calls maca generally safe.",
    "counter_sources": [
     {
      "pmid": null,
@@ -1422,72 +1393,10 @@
      "funding_or_coi": null
     }
    ]
-  },
-  {
-   "id": "blood-test-errors",
-   "claim": "Blood Test Errors",
-   "type": "safety",
-   "applies_to": null,
-   "effect": "small",
-   "direction": "worsens",
-   "studies": 0,
-   "studies_basis": "No trial measures this. It rests on one published case.",
-   "counted_trials": [],
-   "participants": 0,
-   "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "Caution",
-   "grade_override": null,
-   "grade_reason": "One published case, but a clear one: the same blood sample read far lower on a better test.",
-   "safety_label": "False high testosterone test",
-   "effect_number": "One woman: 25.8 nmol/L (about 740 ng/dL) on the first test and 2.9 nmol/L (about 84 ng/dL) on a better one. The normal limit for women was 2.9.",
-   "real_life": "A woman's result came back in the normal range for a man. It was mostly a false reading.",
-   "groups": [
-    {
-     "group": "Women",
-     "finding": "The false high is easiest to spot here, because normal levels are low."
-    },
-    {
-     "group": "Men",
-     "finding": "Not reported. The trials that measured testosterone in men on maca didn't see a jump."
-    }
-   ],
-   "dose": "Not stated",
-   "duration": "Not stated",
-   "plain_english": "Maca may fool some testosterone blood tests into reading too high. We found only one case, and newer tests may not have the problem. Tell your doctor you take maca before any hormone test, and ask for a recheck with a different method if the number looks strange.",
-   "sources": [
-    {
-     "pmid": "22700073",
-     "doi": "10.1136/bcr.01.2011.3781",
-     "title": "First case report of testosterone assay-interference in a female taking maca (Lepidium meyenii).",
-     "first_author": "Srikugan L",
-     "year": 2011,
-     "journal": "BMJ Case Reports",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Reanalysis of the original serum sample using Elecsys Testosterone II assay, a higher affinity assay, revealed a total testosterone level of 2.9 nmol/l.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "In placebo-controlled trials, men taking maca didn't show raised testosterone readings.",
-   "counter_sources": [
-    {
-     "pmid": "12525260",
-     "doi": "10.1677/joe.0.1760163",
-     "title": "Effect of Lepidium meyenii (Maca), a root with aphrodisiac and fertility-enhancing properties, on serum reproductive hormone levels in adult healthy men.",
-     "first_author": "Gonzales GF",
-     "year": 2003,
-     "journal": "The Journal of Endocrinology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "treatment with Maca does not affect serum reproductive hormone levels.",
-     "funding_or_coi": null
-    }
-   ]
   }
  ],
  "dosing": {
-  "typical": "1.5 to 3 g a day of powder is the usual trial dose. Some trials went up to about 5 g. Extracts range from 0.3 to 3 g, so follow the label of the product that was tested. More hasn't been shown to work better.",
+  "typical": "1.5 to 3 g a day of powder is the usual trial dose. Some trials went up to about 5 g. Extracts range from 0.3 to 5 g, so follow the label of the product that was tested. More hasn't been shown to work better.",
   "timing": "Give it 8 to 12 weeks. In the main sex drive trial, nothing showed until week 8. Time of day hasn't been compared. Trials lasted up to 4 months, so year-round use is untested.",
   "with_food": "Not compared. Several trials gave it with meals, split into two doses. That's also the gentler choice if it upsets your stomach.",
   "sources": [
@@ -1532,7 +1441,7 @@
  "forms": [
   {
    "form": "Gelatinized powder",
-   "what_we_know": "The best default. It has been cooked with heat, moisture and pressure, which breaks down the starch so it's easier on the stomach. There's no gelatin in it, so it's fine for vegans. Many of the main trials used it. We found no trial comparing it with raw maca in people.",
+   "what_we_know": "A sensible default, but not a proven winner. It has been cooked with heat, moisture and pressure, which breaks down the starch and should make it easier to digest. We found no trial comparing it with raw maca in people. The main review praising it was mostly written by staff of Symphony Natural Health, which sells a gelatinized maca. There's no gelatin in it, so it's fine for vegans.",
    "sources": [
     {
      "pmid": "38398854",
@@ -1562,7 +1471,7 @@
   },
   {
    "form": "Raw powder",
-   "what_we_know": "Dried and ground, but not cooked. It's harder to digest, and it has about 20% more of the compounds that can slow the thyroid in big amounts. \"Raw\" isn't proven to work better. In Peru, the root is traditionally cooked.",
+   "what_we_know": "Dried and ground, but not cooked. It may have about 20% more of the compounds that can slow the thyroid in big amounts. That figure comes from the same review by staff of a company that sells gelatinized maca. \"Raw\" isn't proven to work better. In Peru, the root is traditionally cooked.",
    "sources": [
     {
      "pmid": "38398854",
@@ -1622,7 +1531,7 @@
   },
   {
    "form": "Yellow maca",
-   "what_we_know": "One of the three main colors, along with red and black. It's what the two sperm trials that found no clear gain used. A fair pick, since no color is proven better in people.",
+   "what_we_know": "One of the three main colors, along with red and black. It's what the three sperm trials that found no clear gain used. A fair pick, since no color is proven better in people.",
    "sources": [
     {
      "pmid": "34585449",
@@ -1634,6 +1543,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "to evaluate the effect of yellow maca on semen quality and serum hormone levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36110519",
+     "doi": "10.3389/fphar.2022.934740",
+     "title": "Maca (Lepidium meyenii Walp.) on semen quality parameters: A systematic review and meta-analysis.",
+     "first_author": "Lee HW",
+     "year": 2022,
+     "journal": "Frontiers In Pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Gelatinized yellow maca (L. meyenii Walp.)",
      "funding_or_coi": null
     }
    ]
@@ -1700,8 +1621,20 @@
   },
   {
    "form": "\"Male enhancement\" pills and blends",
-   "what_we_know": "The riskiest way to buy it. Lab tests have found hidden Viagra-type drugs in maca products sold for erections. A pill that works within an hour is a warning sign, because maca took weeks in trials.",
+   "what_we_know": "The riskiest way to buy it. Lab tests have found hidden Viagra-type drugs in maca products sold for erections. A pill that works within an hour is a warning sign, because Viagra works that fast and maca took weeks in trials.",
    "sources": [
+    {
+     "pmid": "10400408",
+     "doi": "10.2165/00003495-199957060-00015",
+     "title": "Sildenafil: a review of its use in erectile dysfunction.",
+     "first_author": "Langtry HD",
+     "year": 1999,
+     "journal": "Drugs",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Sildenafil is rapidly absorbed, with dose-proportional peak plasma concentrations within 1 hour of administration.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "27645562",
      "doi": "10.1080/19440049.2016.1236402",
@@ -1731,8 +1664,8 @@
  ],
  "safety": {
   "upper_limit": "We found no official safe limit. A 2026 review calls 1.5 to 3 g a day generally safe. Trials went up to about 5 g a day, for 4 months at most.",
-  "side_effects": "Usually mild: stomach upset, bloating, headache or feeling irritable. Starting low and picking gelatinized powder may help your stomach. There are single reports of a manic episode, psychosis and bleeding between periods in people taking maca. They can't prove maca was the cause.",
-  "interactions": "Some \"male enhancement\" maca pills contain hidden Viagra-type drugs. Mixed with nitrates for chest pain, those can drop your blood pressure dangerously. One case of restless legs was tied to taking maca with the antidepressant mianserin. Interactions with other medicines haven't been properly studied. If you compete in a tested sport, only use a batch certified for sport.",
+  "side_effects": "Usually mild: stomach upset, bloating, headache or feeling irritable. Start low if your stomach is sensitive. Most trials saw no rise in blood pressure, including one in 175 adults. But the bottom number went up in a trial of people with metabolic syndrome (belly fat plus high blood sugar, fats or pressure) on just 0.6 g a day. There are single reports of a manic episode, psychosis and bleeding between periods in people taking maca. They can't prove maca was the cause.",
+  "interactions": "Some \"male enhancement\" maca pills contain hidden Viagra-type drugs. Mixed with nitrates for chest pain, those can drop your blood pressure dangerously. Maca can also fool some older testosterone blood tests: one woman's result read about 9 times too high, so tell the lab you take it. One case of restless legs was tied to taking maca with the antidepressant mianserin. Interactions with other medicines haven't been properly studied. If you compete in a tested sport, only use a batch certified for sport.",
   "talk_to_clinician_first": "Anyone with thyroid disease, liver disease, high blood pressure, bipolar disorder or a past psychosis, or who takes antidepressants or heart medicine. Ask first if you've had breast, ovarian or uterine cancer, endometriosis or fibroids: a few trials saw estrogen rise, and maca extract made breast cancer cells move more in a lab dish. Skip it if you're pregnant or breastfeeding. We found only mouse studies, and lead has turned up in some maca.",
   "sources": [
    {
@@ -1805,6 +1738,54 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "In a maca-containing herbal supplement claimed to remedy erectile dysfunction, a new sildenafil analogue was found",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10078541",
+    "doi": "10.1016/s0002-9149(99)00046-6",
+    "title": "Overall cardiovascular profile of sildenafil citrate.",
+    "first_author": "Zusman RM",
+    "year": 1999,
+    "journal": "The American Journal of Cardiology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The combination is contraindicated because they synergistically potentiate vasodilation and may cause excessive reductions in blood pressure.",
+    "funding_or_coi": "Two authors worked at Pfizer, which makes Viagra."
+   },
+   {
+    "pmid": "27548190",
+    "doi": "10.3390/ph9030049",
+    "title": "Acceptability, Safety, and Efficacy of Oral Administration of Extracts of Black or Red Maca (Lepidium meyenii) in Adult Human Subjects: A Randomized, Double-Blind, Placebo-Controlled Study.",
+    "first_author": "Gonzales-Arimborgo C",
+    "year": 2016,
+    "journal": "Pharmaceuticals",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "systolic or diastolic blood pressure did not change after consumption of spray-dried extracts of red or black maca compared to the placebo",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18054420",
+    "doi": "10.1016/j.fct.2007.10.031",
+    "title": "Maca (Lepidium meyenii) and yacon (Smallanthus sonchifolius) in combination with silymarin as food supplements: in vivo safety assessment.",
+    "first_author": "Valentová K",
+    "year": 2008,
+    "journal": "Food and Chemical Toxicology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "A moderate AST level and diastolic blood pressure increase was found in volunteers using maca (0.6 g/day).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22700073",
+    "doi": "10.1136/bcr.01.2011.3781",
+    "title": "First case report of testosterone assay-interference in a female taking maca (Lepidium meyenii).",
+    "first_author": "Srikugan L",
+    "year": 2011,
+    "journal": "BMJ Case Reports",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Reanalysis of the original serum sample using Elecsys Testosterone II assay, a higher affinity assay, revealed a total testosterone level of 2.9 nmol/l.",
     "funding_or_coi": null
    },
    {
@@ -1890,7 +1871,7 @@
   },
   {
    "claim": "It's Peruvian Viagra",
-   "reality": "Not close. Viagra works within about an hour. Maca took weeks and added about 1 point on a 25-point erection score. If a maca pill works that fast, suspect a hidden drug.",
+   "reality": "Not close. Viagra peaks in your blood within an hour. Maca took weeks and added about 1 point on a 25-point erection score. If a maca pill works that fast, suspect a hidden drug.",
    "sources": [
     {
      "pmid": null,
@@ -1902,6 +1883,18 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "Our comprehensive review found limited evidence for the benefits of maca in improving EF.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10400408",
+     "doi": "10.2165/00003495-199957060-00015",
+     "title": "Sildenafil: a review of its use in erectile dysfunction.",
+     "first_author": "Langtry HD",
+     "year": 1999,
+     "journal": "Drugs",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Sildenafil is rapidly absorbed, with dose-proportional peak plasma concentrations within 1 hour of administration.",
      "funding_or_coi": null
     },
     {
@@ -2010,7 +2003,7 @@
   },
   {
    "claim": "People in Peru eat it every day, so it's safe in any amount",
-   "reality": "It's a normal food there, and trials at usual doses found few problems. But food use means a cooked root, not concentrated pills. Trials ran 4 months at most, and there are rare reports of liver injury, lead and spiked products.",
+   "reality": "It's a normal food there, and trials at usual doses found few problems. But food use means a cooked root, not concentrated pills. Trials ran 4 months at most, and there are rare reports of liver injury (one person needed a transplant), lead and spiked products.",
    "sources": [
     {
      "pmid": "28811221",
@@ -2035,29 +2028,36 @@
      "read": "full_text",
      "finding_quote": "limited long-term safety data",
      "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.20513/2447-6595.2022v62n1e62596p1-5",
+     "title": "Insuficiência hepática aguda associada ao uso de Lepidium Meyenii (Maca Peruana): relato de caso",
+     "first_author": "Santos JAS",
+     "year": 2022,
+     "journal": "Revista de Medicina da UFC",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A paciente apresentou insuficiência hepática aguda após o uso de “maca peruana” (Lepidium meyenii), sendo submetida ao transplante hepático.",
+     "funding_or_coi": null
     }
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Hidden Drugs",
-   "why": "Sildenafil-type drugs have been found in maca products sold for erections, and tongkat ali has the same problem. It's a bigger danger than the root itself, and today it can only go in Forms and Dose and safety."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up on 2026-12-23. All DOIs matched in OpenAlex and none were flagged as retracted. The four Meissner papers have no DOI and are cited by PMID.",
-  "FDA public notification 'Peru Maca contains hidden drug ingredient' (June 2019, sildenafil) was seen only as a web search summary, because fda.gov is blocked here. Open it before going public. The nitrate warning in the text rests on it and on general knowledge of these drugs.",
+  "Scite check pending: the trial limit is used up until 2026-12-24. All DOIs matched in OpenAlex and none were flagged as retracted. The four Meissner papers have no DOI and are cited by PMID.",
+  "FDA public notification 'Peru Maca contains hidden drug ingredient' (June 2019, sildenafil) was seen only as a web search summary, because fda.gov is blocked here. It isn't cited. Open it before adding it.",
   "Regulator pages (Germany's BfR 2007, Denmark's DTU 2020, Health Canada) were blocked, so nothing on the page relies on them. Search summaries say BfR couldn't set a safe intake and Health Canada asks for more data on high blood pressure. No EFSA opinion on maca was found.",
   "NIH LiverTox reportedly rates maca an unlikely cause of liver injury (as cited in the Reddy 2024 abstract). The page itself was blocked.",
-  "Jiannine 2019 counts in Libido, Fatigue and Muscle Strength but has no DOI or PMID, and it used a product from Nutrition 21.",
+  "Liver Injury: the two Brazilian reports (Santos 2022, Assis 2026) were read as abstracts only. The full papers are free but blocked here. Read them for dose and what else was taken. Assis came out on 2026-12-11 and adds two cases the review didn't have.",
+  "Jiannine 2019 counts in Libido, Fatigue and Muscle Strength but has no DOI or PMID. Its abstract was read in OpenAlex (https://openalex.org/W3197450841). The journal's own page was blocked here, so click that link once before publishing.",
   "Shin 2023 (erections): the placebo group fell from 31 to 26 out of 75, which is unusual and inflates the gap. The groups also started with different testosterone.",
-  "Erectile Function could be argued as C / small. We kept D because the pooled gain is about 1 point out of 25 and there are only 3 trials.",
-  "Mood mixes everyday mood with depression scores in women past menopause. Those could move to a Depression Symptoms row (2 trials).",
+  "Erectile Function: the 2-point cut-off is for the 30-point erection score. We found no published cut-off for the 25-point one.",
+  "Endurance: the Liu 2024 abstract says the men were assigned to groups, but the sister paper (Weng 2025) says they were matched, not randomized. Dropping it would leave 3 trials and the same D.",
   "Paschoal 2026, Liu 2024, Takewaka 2019, Zenico, Brooks, Stojanovska, Alcalde and Valentová were read as abstracts only. Valentová doesn't give the size of the blood pressure or AST rise there.",
   "Ito (erections), Poveda 2013 and Kim 2011 (sperm) were read only through reviews.",
-  "An unpublished US trial in women past menopause (NCT02624648, 144 planned) and a finished badminton trial (NCT07082985, 12 people) could change Menopause Symptoms and Endurance.",
-  "The normal liver enzyme limit (about 50) and how fast Viagra works are general medical knowledge, not from a cited source."
+  "An unpublished US trial in women past menopause (NCT02624648, 144 planned) and a finished badminton trial (NCT07082985, 12 people) could change Menopause Symptoms and Endurance."
  ],
  "search_log": [
   {
@@ -2139,6 +2139,21 @@
    "tool": "PubMed",
    "query": "maca AND strength, resistance training or muscle mass (no lifting trial found)",
    "results": 7
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "maca AND liver injury, hepatitis or acute liver failure, case reports (after review)",
+   "results": 7
+  },
+  {
+   "tool": "PubMed",
+   "query": "maca AND glucosinolates AND processing, drying or gelatinized (after review)",
+   "results": 17
+  },
+  {
+   "tool": "PubMed",
+   "query": "Sildenafil speed, sildenafil with nitrates, and the erection score cut-off (after review)",
+   "results": "3 papers opened"
   },
   {
    "tool": "ClinicalTrials.gov",
