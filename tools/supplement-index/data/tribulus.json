@@ -3,8 +3,8 @@
  "name": "Tribulus",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Sold as a natural testosterone booster, but it doesn't raise testosterone in healthy men or build muscle. It might help a little if you already have low sex drive or erection problems. There are rare but serious reports of liver and kidney damage.",
+ "status": "reviewed",
+ "one_liner": "Sold as a natural testosterone booster, but it doesn't raise testosterone in healthy men or build muscle. It might help a little if you already have low sex drive or erection problems. Serious liver and kidney injuries have been reported, though they look rare.",
  "rows": [
   {
    "id": "testosterone",
@@ -14,7 +14,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 12,
-   "studies_basis": "Hand count of randomized trials of tribulus alone, against placebo or a control group, that measured testosterone in blood: 7 found no difference, 2 were split, 3 found a rise. Ten were in men and two in women. Wilk 2012 was only read about in the 2022 review. Not counted: uncontrolled studies (Roaiah 2016 and 2017), a urine-only trial (Rogerson 2007), and two controlled studies that reviews do not describe as randomized (Milasius 2009, no difference; Poprzecki 2005, testosterone fell).",
+   "studies_basis": "Hand count of randomized trials of tribulus alone, against placebo or a control group, that measured testosterone in blood. All 12: 8 found no difference, 1 was split, 3 beat placebo. Ten in men: 7 no difference, 1 split, 2 beat placebo. Two in women: 1 no difference, 1 beat placebo. A trial counts as a win only if tribulus beat the comparison group, so GamalEl Din 2019, where only the gain inside the tribulus group is shown, counts as no difference. Wilk 2012 was read through the 2022 review, which reports the rise against the control group. Not counted: studies with no placebo group (Roaiah 2016 and 2017), a trial that tested urine only (Rogerson 2007), and two controlled studies the 2022 review does not describe as randomized (Milasius, no difference; Poprzecki 2005, testosterone lower on tribulus). Adding those two would not help tribulus. A 2026 pooled review (Suharyani) also found no difference in testosterone, but it probably includes blends, so it is not used.",
    "counted_trials": [
     {
      "pmid": "15994038",
@@ -54,17 +54,17 @@
     {
      "pmid": "34836225",
      "who": "30 CrossFit men: held steady while placebo fell",
-     "result": "split"
+     "result": "benefit"
     },
     {
      "pmid": null,
-     "who": "13 university athletes on a training break (Ataei 2025): held steady while placebo fell",
+     "who": "13 university athletes on a training break (Ataei 2025): held steady at rest while placebo fell, higher than placebo 2 hours after exercise",
      "result": "split"
     },
     {
      "pmid": "30253697",
-     "who": "70 men with erection problems and low testosterone",
-     "result": "benefit"
+     "who": "70 men with erection problems and low testosterone: rose from start to finish, no comparison with placebo seen",
+     "result": "none"
     },
     {
      "pmid": "29172782",
@@ -73,7 +73,7 @@
     },
     {
      "pmid": null,
-     "who": "14 active men aged 45 to 60 (Wilk 2012, via the 2022 review)",
+     "who": "14 active men aged 45 to 60 (Wilk 2012) (from a review)",
      "result": "benefit"
     }
    ],
@@ -82,9 +82,9 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Seven of 12 trials found no difference from placebo and two were split. A 2026 review that combined the trials in men with erection problems found no clear difference either. Where testosterone did rise, the trials were weak or the rise was tiny.",
+   "grade_reason": "Eight of 12 trials found no difference from placebo. Counting men only, it was 7 of 10. The biggest gaps came from small trials where testosterone dropped on placebo instead of rising on tribulus, or from gaps that could be chance.",
    "safety_label": null,
-   "effect_number": "Healthy men after 4 weeks: about 454 and 471 ng/dL on two doses of tribulus, 512 on placebo. Men with erection problems and normal levels: 417 to 409 ng/dL, against 443 to 466 on placebo. Men with low testosterone: about 215 to 273 ng/dL in one weak trial.",
+   "effect_number": "Healthy men after 4 weeks: about 454 and 471 ng/dL on two doses of tribulus, 512 on placebo. Men with erection problems and normal levels: 417 to 409 ng/dL, against 443 to 466 on placebo. Men with low testosterone: about 215 to 273 ng/dL on tribulus, before against after only. Gaps where placebo fell: about 150 ng/dL in CrossFit men (our reading of a likely unit misprint) and about 107 ng/dL in athletes on a break (534 vs 427).",
    "real_life": "In 21 healthy young men, testosterone averaged about 454 to 471 ng/dL on tribulus and 512 on placebo after 4 weeks. No boost.",
    "groups": [
     {
@@ -93,41 +93,33 @@
     },
     {
      "group": "Athletes in hard training or on a break",
-     "finding": "In two small trials testosterone stayed level on tribulus while it dropped on placebo. In CrossFit athletes, bench press improved more but squat, deadlift and total did not. In athletes on a training break, strength and muscle were no different."
+     "finding": "Two small trials found the biggest gaps, but tribulus did not raise testosterone in either. It stayed level while placebo fell. In 30 CrossFit men the gap was about 150 ng/dL, and the placebo group had started higher. In 13 university athletes on a training break, tribulus ended about 107 ng/dL above placebo, with no difference in strength or muscle."
     },
     {
      "group": "Active men aged 45 to 60",
-     "finding": "One trial of 14 men reported a rise over 12 weeks. We could only read about it in a review, so we do not know how big it was."
+     "finding": "One trial of 14 men reported a rise compared with placebo over 12 weeks. We could only read about it in a review, so we do not know how big it was."
     },
     {
      "group": "Men with low testosterone",
-     "finding": "In one weak trial of 70 men, levels went from about 215 to 273 ng/dL. That is still low, and we do not count a change as noticeable until about 100 ng/dL."
+     "finding": "In one weak trial of 70 men, levels rose about 58 ng/dL on tribulus, from about 215 to 273. That compares before with after, not with placebo. It is still low, and we do not count a change as noticeable until about 100 ng/dL."
     },
     {
      "group": "Men with erection problems and normal testosterone",
      "finding": "No change in two trials, including the biggest one, with 180 men."
     },
     {
+     "group": "Men with low sperm counts",
+     "finding": "Testosterone went from 516 to 600 ng/dL on tribulus and from 556 to 530 on placebo. That is a gap of about 109, but it could easily be chance."
+    },
+    {
      "group": "Women with low sex drive",
-     "finding": "Two small trials. One saw total testosterone end 6.6 ng/dL higher than placebo and the other found no clear difference."
+     "finding": "Two small trials. One saw testosterone end 6.6 ng/dL higher than placebo and the other found no clear difference."
     }
    ],
    "dose": "500 mg to about 4 g a day, or 12 g a day of a granule product",
    "duration": "2 weeks to 4 months",
-   "plain_english": "Save your money. Tribulus is sold as a natural testosterone booster, and in healthy men it doesn't boost it. In one weak trial, men with low testosterone went up by about 58 ng/dL, which is too little to notice and still left them low. If you think yours is low, get a blood test instead.",
+   "plain_english": "Save your money. Tribulus is sold as a natural testosterone booster, and in healthy men it doesn't boost it. In two small trials, athletes' levels held steady while the placebo group's dropped, but tribulus didn't push theirs up. If you think yours is low, get a blood test instead.",
    "sources": [
-    {
-     "pmid": "40360723",
-     "doi": "10.1038/s41443-025-01086-7",
-     "title": "Tribulus terrestris for management of patients with erectile dysfunction: a systematic review and meta-analysis of randomized trials.",
-     "first_author": "Suharyani S",
-     "year": 2026,
-     "journal": "International journal of impotence research",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "However, the two groups were not significantly different in terms of total testosterone levels.",
-     "funding_or_coi": null
-    },
     {
      "pmid": "40219032",
      "doi": "10.3390/nu17071275",
@@ -213,7 +205,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One trial in men with low testosterone and one in older active men reported rises, and two trials in athletes saw tribulus prevent a drop. The CrossFit paper prints its values in ng/dL, but the numbers (5.76 to 5.75, against 6.86 to 5.34) only make sense as ng/mL, so we do not quote them.",
+   "counter_evidence": "Three trials beat a control group: CrossFit men (level on tribulus, down on placebo), older active men (size of the rise unknown) and women with low desire (6.6 ng/dL). Athletes on a training break were split. The CrossFit paper prints its values in ng/dL, but the numbers (5.76 to 5.75, against 6.86 to 5.34) only make sense as ng/mL, so our 150 ng/dL gap is a conversion.",
    "counter_sources": [
     {
      "pmid": "30253697",
@@ -273,7 +265,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 5,
-   "studies_basis": "Hand count of placebo-controlled trials of tribulus alone that scored sexual desire: 2 found a benefit, 1 was split, 2 found no clear difference between groups. Four were in women with low desire and one in men with erection problems. Guazzelli 2014 (women past menopause) is not counted because only a total sexual function score is reported, with no comparison between groups.",
+   "studies_basis": "Hand count of placebo-controlled trials of tribulus alone that scored sexual desire: 2 found a benefit, 1 was split, 2 found no clear difference between groups. Four were in women with low desire and one in men with erection problems. Guazzelli 2014 (women past menopause) is not counted because only a total sexual function score is reported, with no comparison between groups. Vale 2021 (104 women) compared two dosing schedules with no placebo group, so it is not counted either.",
    "counted_trials": [
     {
      "pmid": "26902700",
@@ -389,7 +381,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two trials in women saw both groups improve on the main questionnaire, with no significant difference in overall score (p = 0.19 and p = 0.44).",
+   "counter_evidence": "Two trials in women saw both groups improve on the main questionnaire, with no clear difference in overall score (p = 0.19 and p = 0.44).",
    "counter_sources": [
     {
      "pmid": "27760089",
@@ -424,17 +416,12 @@
    "applies_to": "Men with erection problems",
    "effect": "small",
    "direction": "improves",
-   "studies": 4,
-   "studies_basis": "Hand count of placebo-controlled trials of tribulus alone that scored erections: 2 found a benefit, 2 found no difference. A 2026 review pooled 8 studies, but its abstract does not say how many used tribulus alone, so its total is not used. Trials of blends are not counted.",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo-controlled trials of tribulus alone in men with erection problems: 1 beat placebo and 2 did not. GamalEl Din 2019 counts as no difference because only the gain inside the tribulus group is shown. Sellandi 2012 is not counted because its men were recruited for low sperm counts, not erection problems (both groups improved). A 2026 review (Suharyani) pooled 8 studies, but we only found 3 of tribulus alone and its reference list includes trials of blends, so its total is not used.",
    "counted_trials": [
     {
      "pmid": "28364864",
      "who": "180 men with mild or moderate erection problems, 12 weeks",
-     "result": "benefit"
-    },
-    {
-     "pmid": "30253697",
-     "who": "70 men with erection problems and low testosterone, 3 months",
      "result": "benefit"
     },
     {
@@ -443,20 +430,20 @@
      "result": "none"
     },
     {
-     "pmid": "23723641",
-     "who": "72 men with low sperm counts, 60 days: both groups improved",
+     "pmid": "30253697",
+     "who": "70 men with erection problems and low testosterone, 3 months: better from start to finish, no comparison with placebo seen",
      "result": "none"
     }
    ],
-   "participants": 352,
+   "participants": 280,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two of 4 trials beat placebo and two did not. The biggest and best one found a real but small gain, less than most men would notice.",
+   "grade_reason": "Only 3 trials tested tribulus alone. The biggest and best one found a small gain over placebo. A 30-day trial found none, and the third only shows that men improved from start to finish, not that they beat placebo.",
    "safety_label": null,
-   "effect_number": "Largest trial: +2.70 points on an erection questionnaire vs placebo (95% CI 1.40 to 4.01). A change of about 4 points is what men usually notice (2 if the problem is mild, 5 if moderate). A 2026 review: +3.23 on the short version (95% CI 1.89 to 4.58).",
-   "real_life": "In the biggest trial, men gained 2.7 points more than placebo on an erection questionnaire. It usually takes about 4 points to notice.",
+   "effect_number": "Largest trial: +2.70 points on an erection questionnaire vs placebo (95% CI 1.40 to 4.01). Smallest change men notice: about 2 points if the problem is mild, 5 if moderate. Two trials pooled in a 2020 review: SMD 0.54 (95% CI 0.30 to 0.78).",
+   "real_life": "In the biggest trial, men gained 2.7 points more than placebo on an erection questionnaire. That's enough to notice if your problem is mild (about 2 points), but probably not if it's moderate (about 5).",
    "groups": [
     {
      "group": "Mild or moderate erection problems",
@@ -468,14 +455,14 @@
     },
     {
      "group": "Low testosterone and erection problems",
-     "finding": "Scores rose from 10.7 to 16.1 on tribulus in one weak trial of 70 men."
+     "finding": "In one weak trial of 70 men, scores rose from 10.7 to 16.1 on tribulus. That is before against after, not compared with placebo."
     },
     {
      "group": "Men without erection problems",
      "finding": "We found no trial that tested this."
     }
    ],
-   "dose": "750 to 1,500 mg a day of extract, or 12 g a day of a granule product",
+   "dose": "750 to 1,500 mg a day of extract",
    "duration": "1 to 3 months",
    "plain_english": "It might help a little if you have erection problems, but don't expect it to work like Viagra. The best trial found a small gain over 12 weeks and a smaller, shorter one found nothing. Erection problems can be an early sign of heart disease or diabetes, so see a doctor rather than just buying a supplement.",
    "sources": [
@@ -492,18 +479,6 @@
      "funding_or_coi": "One author is listed with Sopharma, the company that makes the Tribestan product tested."
     },
     {
-     "pmid": "40360723",
-     "doi": "10.1038/s41443-025-01086-7",
-     "title": "Tribulus terrestris for management of patients with erectile dysfunction: a systematic review and meta-analysis of randomized trials.",
-     "first_author": "Suharyani S",
-     "year": 2026,
-     "journal": "International journal of impotence research",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "[MD 3.23 (95%CI 1.89, 4.58), p < 0.00001] and IIEF-15 [MD 14.44 (95%CI 5.75, 23.14), p = 0.001], Tribulus terrestris outperformed placebo.",
-     "funding_or_coi": null
-    },
-    {
      "pmid": "21855209",
      "doi": "10.1016/j.eururo.2011.07.053",
      "title": "Minimal clinically important differences in the erectile function domain of the International Index of Erectile Function scale.",
@@ -512,7 +487,7 @@
      "journal": "European urology",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "The ROC-based MCID for the EF domain was 4, with estimated sensitivity and specificity of 0.74 and 0.73, respectively.",
+     "finding_quote": "MCIDs varied significantly (p<0.0001) according to baseline ED severity (mild: 2; moderate: 5; severe: 7).",
      "funding_or_coi": null
     },
     {
@@ -540,7 +515,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 30-day trial found no difference from placebo (P = .7914), and in men with low sperm counts both groups improved. A 2026 review of herbal products named ginseng and saffron as effective and found the evidence for tribulus insufficient.",
+   "counter_evidence": "A 30-day trial found no difference from placebo (P = .7914). A 2026 review of herbal products named ginseng and saffron as effective and found the evidence for tribulus insufficient.",
    "counter_sources": [
     {
      "pmid": "24630840",
@@ -590,7 +565,7 @@
     },
     {
      "pmid": null,
-     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013 conference abstract)",
+     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013) (conference abstract)",
      "result": "none"
     },
     {
@@ -624,12 +599,12 @@
     },
     {
      "group": "Beginners",
-     "finding": "No extra strength over 8 weeks of lifting."
+     "finding": "No extra strength over 8 weeks of lifting in 18 young men. We could only read a short conference summary of that trial."
     }
    ],
    "dose": "Roughly 250 mg to 4 g a day, usually 450 to 770 mg",
    "duration": "4 to 8 weeks",
-   "plain_english": "It won't add weight to your bar. In lifters, rugby players and beginners, people on placebo got just as strong. Creatine is a much better buy if strength is the goal.",
+   "plain_english": "It won't add weight to your bar. In trained lifters and elite rugby players, the placebo group got just as strong. Creatine is a much better buy if strength is the goal.",
    "sources": [
     {
      "pmid": "17530942",
@@ -866,7 +841,7 @@
     },
     {
      "pmid": null,
-     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013 conference abstract)",
+     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013) (conference abstract)",
      "result": "none"
     },
     {
@@ -887,12 +862,12 @@
    "grade_override": null,
    "grade_reason": "All 5 trials found no extra fat loss compared with placebo. They were small and lasted 8 weeks or less.",
    "safety_label": null,
-   "effect_number": "Beginners lifting for 8 weeks, body fat: 14.4% to 11.9% on tribulus, 14.0% to 11.3% on placebo.",
-   "real_life": "In 18 beginners who lifted for 8 weeks, body fat fell about 2.5 points on tribulus and 2.7 on placebo. The training did the work.",
+   "effect_number": "CrossFit men, fat mass over 6 weeks: 11.1 to 9.3 kg on tribulus, 10.6 to 9.6 kg on placebo, not clearly different (p = 0.506).",
+   "real_life": "In 30 CrossFit men, both groups lost fat over 6 weeks: about 1.8 kg (4 lb) on tribulus and 1 kg (2 lb) on placebo. That gap was small enough to be chance.",
    "groups": [
     {
      "group": "People who train",
-     "finding": "Any fat loss matched the placebo group."
+     "finding": "Five small trials, and none found clearly more fat loss than in the comparison group."
     },
     {
      "group": "People trying to lose weight",
@@ -901,7 +876,7 @@
    ],
    "dose": "Roughly 250 mg to 4 g a day, usually 650 to 1,250 mg",
    "duration": "4 to 8 weeks",
-   "plain_english": "Tribulus doesn't burn fat. People who trained lost the same amount of fat with or without it.",
+   "plain_english": "Tribulus doesn't burn fat. People who trained didn't clearly lose more fat with it than without it, and we found no trial that tested it for weight loss.",
    "sources": [
     {
      "pmid": "10861339",
@@ -1042,7 +1017,7 @@
      "year": 2022,
      "journal": "International journal of environmental research and public health",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "No significant (p > 0.05) decreases in muscle damage or inflammation biomarkers were observed, although a slight downward trend was observed after 6 weeks for supplemented athletes.",
      "funding_or_coi": null
     },
@@ -1174,8 +1149,8 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "neutral",
-   "studies": 3,
-   "studies_basis": "Hand count of placebo-controlled trials of tribulus alone that measured blood sugar: 1 found a benefit (women with type 2 diabetes) and 2 found no difference (people without diabetes). A second paper by Samani reports the same women, so it is counted once.",
+   "studies": 2,
+   "studies_basis": "Hand count of placebo-controlled trials of tribulus alone that measured blood sugar: 1 found a benefit (women with type 2 diabetes) and 1 found no difference (men without diabetes). Kaing 2013, a conference abstract, measured glucose but does not name it in the results, so it is not counted. A second paper by Samani reports the same women, so it is counted once.",
    "counted_trials": [
     {
      "pmid": "27255456",
@@ -1186,19 +1161,14 @@
      "pmid": "23723641",
      "who": "72 men with low sperm counts, no diabetes",
      "result": "none"
-    },
-    {
-     "pmid": null,
-     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013 conference abstract)",
-     "result": "none"
     }
    ],
-   "participants": 188,
+   "participants": 170,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only one trial tested it in people with diabetes. It looked good, but the tribulus group started with higher sugar. Two small trials in people without diabetes found no difference.",
+   "grade_reason": "Only one trial tested it in people with diabetes. It looked good, but the tribulus group started with higher sugar. The other trial, in men without diabetes, found no difference.",
    "safety_label": null,
    "effect_number": "Women with type 2 diabetes, fasting sugar over 3 months: 169 to 144 mg/dL on tribulus, 151 to 147 on placebo. HbA1c: 8.2% to 7.7%, against 7.3% to 7.5%.",
    "real_life": "In women with type 2 diabetes, fasting sugar fell from 169 to 144 mg/dL. On placebo it went from 151 to 147.",
@@ -1209,10 +1179,10 @@
     },
     {
      "group": "People with normal blood sugar",
-     "finding": "No difference in two small trials."
+     "finding": "No difference in the one trial that checked, in men with low sperm counts."
     }
    ],
-   "dose": "650 to 1,000 mg a day of extract, or 12 g a day of a granule product",
+   "dose": "1,000 mg a day of extract, or 12 g a day of a granule product",
    "duration": "2 to 3 months",
    "plain_english": "If your blood sugar is normal, don't expect a change. One trial in women with type 2 diabetes saw a real drop, but it hasn't been repeated and the tribulus group started out higher. Never swap it for your medicine, and ask your doctor before adding it, because the two together could take you too low.",
    "sources": [
@@ -1266,7 +1236,7 @@
     },
     {
      "pmid": null,
-     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013 conference abstract)",
+     "who": "18 untrained young men lifting for 8 weeks (Kaing 2013) (conference abstract)",
      "result": "none"
     }
    ],
@@ -1275,14 +1245,14 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "One trial in people with slightly high blood pressure found a useful drop. Two others, not designed around blood pressure, found no difference.",
+   "grade_reason": "One trial in people with slightly high blood pressure found a drop. Two others, not designed around blood pressure, found no difference.",
    "safety_label": null,
-   "effect_number": "Slightly high blood pressure: top number down 7.7 mmHg on 6 g a day of fruit powder, 1.9 on placebo.",
-   "real_life": "In people whose blood pressure was slightly high, the top number fell about 6 points more than on placebo.",
+   "effect_number": "Slightly high blood pressure, 6 g a day of fruit powder: bottom number down 5.5 mmHg, against 0.2 on placebo. Top number down 7.7 mmHg, against 1.9 on placebo.",
+   "real_life": "In people whose blood pressure was slightly high, the bottom number fell 5.5 points on tribulus and 0.2 on placebo. The top number fell 7.7 against 1.9.",
    "groups": [
     {
      "group": "Slightly high blood pressure",
-     "finding": "A useful drop in one trial that has not been repeated."
+     "finding": "Both numbers dropped more than on placebo in one trial. We could only read its summary, and it has not been repeated."
     },
     {
      "group": "Everyone else",
@@ -1291,7 +1261,7 @@
    ],
    "dose": "6 g a day of fruit powder, or 650 to 1,500 mg a day of extract",
    "duration": "8 to 12 weeks",
-   "plain_english": "Too early to call. One trial in people with slightly high blood pressure saw a useful drop, but two others found nothing. If you already take blood pressure medicine, ask your doctor first, because the two could add up.",
+   "plain_english": "Too early to call. One trial in people with slightly high blood pressure saw a drop, but two others found nothing. If you already take blood pressure medicine, ask your doctor first, because the two could add up.",
    "sources": [
     {
      "pmid": "33793146",
@@ -1328,8 +1298,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 2,
-   "studies_basis": "Two placebo-controlled trials of tribulus reported liver blood tests. The caution comes from three published case reports, not from the trials.",
+   "studies": 3,
+   "studies_basis": "Three placebo-controlled trials of tribulus reported liver blood tests. About 87 of their 172 men were given tribulus (37, 35 and 15). The caution comes from three published case reports, not from the trials.",
    "counted_trials": [
     {
      "pmid": "23723641",
@@ -1340,25 +1310,30 @@
      "pmid": "30253697",
      "who": "70 men with low testosterone, 3 months: one liver test rose from 26.5 to 27.8, too small to matter",
      "result": "none"
+    },
+    {
+     "pmid": "36498228",
+     "who": "30 CrossFit men, 6 weeks: both liver tests the same as placebo",
+     "result": "none"
     }
    ],
-   "participants": 142,
+   "participants": 172,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Three men have been reported with serious liver injury after taking it. Two small trials saw no liver harm, but trials that size cannot rule out something rare.",
+   "grade_reason": "Three men have been reported with serious liver injury after taking it. Three small trials saw no liver harm, but only about 85 men in them took tribulus, too few to rule out something rare.",
    "safety_label": "Rare liver injury reports",
    "effect_number": "Three published cases. In one, bilirubin (which turns skin yellow) peaked at 48 mg/dL; normal is about 1.",
-   "real_life": "A 46-year-old who lifted often took it daily for 2 months. He turned yellow, spent 3 weeks in the hospital and was put on a transplant list before he recovered.",
+   "real_life": "A 46-year-old who lifted often took it for 2 months, turned yellow and spent 3 weeks in the hospital. He recovered after a blood-filtering treatment. He also took lamotrigine, a medicine his doctors suspected first, so tribulus isn't proven to be the cause.",
    "groups": [
     {
      "group": "People in trials",
-     "finding": "No liver harm seen in 142 men over 2 to 3 months."
+     "finding": "No liver harm seen in about 85 men taking tribulus for 6 weeks to 3 months."
     },
     {
      "group": "The reported cases",
-     "finding": "All three were men, two of them young. All recovered or were recovering after stopping. None of the reports proves tribulus was the cause. The 46-year-old also took lamotrigine, a medicine doctors suspected at first."
+     "finding": "All three were men, and all recovered or were recovering after stopping. One had been drinking a home-made herbal water for 2 days, not a supplement. None of the reports proves tribulus was the cause. All three also had kidney trouble. Counting one more man with kidney failure alone, four men in total have been reported."
     }
    ],
    "dose": "Not clear; the reports do not show a safe cutoff",
@@ -1402,6 +1377,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "36498228",
+     "doi": "10.3390/ijerph192316158",
+     "title": "6-Week Supplementation with Tribulus terrestris L. to Trained Male CrossFit® Athletes on Muscle, Inflammation, and Antioxidant Biomarkers: A Randomized, Single-Blind, Placebo-Controlled Trial.",
+     "first_author": "Fernández-Lázaro D",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences (p > 0.05) between the time points (T1, T2, and T3) nor between CG and IG were detected for ALT, AST, Mb, aldolase, CK, CK-MB.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "34626781",
      "doi": "10.1016/j.jep.2021.114716",
      "title": "Terrestrosin D, a spirostanol saponin from Tribulus terrestris L. with potential hepatorenal toxicity.",
@@ -1438,7 +1425,7 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 1,
-   "studies_basis": "One small randomized trial, in boxers, reported a kidney marker (blood urea nitrogen). A second controlled study, in 32 endurance athletes, is not described as randomized and is not counted. The caution comes from four published case reports.",
+   "studies_basis": "One small randomized trial, in boxers, reported a kidney marker (blood urea nitrogen). A second controlled study, in 32 endurance athletes, is not described as randomized and is not counted. The 2022 CrossFit trial says it measured creatinine and urea but does not report the results. The caution comes from four published case reports.",
    "counted_trials": [
     {
      "pmid": "30356644",
@@ -1454,7 +1441,7 @@
    "grade_reason": "Four men have been reported with sudden kidney failure or injury after taking it, and two needed dialysis. The only trial that checked had 15 boxers, far too few to rule out something rare.",
    "safety_label": "Rare kidney failure reports",
    "effect_number": "Four published cases. In one, creatinine (a kidney blood test) peaked at 7.1 mg/dL; normal is about 1.",
-   "real_life": "Two men, aged 43 and 46, needed dialysis after taking tribulus. Both got their kidney function back.",
+   "real_life": "Two men, aged 43 and 46, needed dialysis after taking tribulus, and both recovered. Neither case proves tribulus did it: one had a long history of taking herbal medicines on his own, and the other also took lamotrigine, a medicine his doctors suspected first.",
    "groups": [
     {
      "group": "Healthy athletes",
@@ -1462,12 +1449,12 @@
     },
     {
      "group": "The reported cases",
-     "finding": "Three of the four men had liver injury at the same time. The 43-year-old had a long history of taking herbal medicines on his own, so the cause is less certain."
+     "finding": "Four men in total. Three of them had liver injury too, so they are the same men described under Liver Injury. One of those three had been drinking a home-made herbal water for 2 days, not taking a supplement."
     }
    ],
    "dose": "Not clear; the reports do not show a safe cutoff",
    "duration": "From 2 days to 2 months where the report gave a time",
-   "plain_english": "Sudden kidney failure looks rare, but it has been reported in healthy young men. Stop and get help if you're peeing much less, swelling up or feeling very sick. Don't take tribulus if you have kidney disease.",
+   "plain_english": "Sudden kidney failure looks rare, but it has been reported after taking tribulus. Stop and get help if you're peeing much less, swelling up or feeling very sick. Don't take tribulus if you have kidney disease.",
    "sources": [
     {
      "pmid": "25295577",
@@ -1537,7 +1524,7 @@
  ],
  "dosing": {
   "typical": "No dose reliably raises testosterone in healthy men, and none has been shown to build muscle. Trials for sex drive and erections used 750 to 1,500 mg a day of an extract with about 45% saponins, or more.",
-  "timing": "Trials split it into 2 or 3 doses a day. Most ran 1 to 3 months and the longest we counted ran 4, so nobody has tested year-round use. We found no trial of cycling on and off.",
+  "timing": "The sex drive and erection trials mostly split it into 2 or 3 doses a day, while some sport trials gave it once. In 104 women, one 280 mg dose a day and 94 mg three times a day both came with better sexual function scores, but there was no placebo group. Most trials ran 1 to 3 months and the longest we counted ran 4, so nobody has tested year-round use. We found no trial of cycling on and off.",
   "with_food": "The biggest trial gave it after meals. We found no comparison with an empty stomach, but food may help if it upsets your stomach.",
   "sources": [
    {
@@ -1565,6 +1552,30 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "34142638",
+    "doi": "10.1080/0092623X.2021.1938764",
+    "title": "Effect of Tribulus Terrestris in the Treatment of Female Sexual Dysfunction and Clitoral Vascularization. Results of a Randomized Study Comparing Two Different Dosage Regimes.",
+    "first_author": "Vale FBC",
+    "year": 2021,
+    "journal": "Journal of sex & marital therapy",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "A total of 104 women were randomly assigned to receive 94mg, three times/day (TT3) or 280mg once/day for 90 days (TT1).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17530942",
+    "doi": "10.1519/R-18395.1",
+    "title": "The effect of five weeks of Tribulus terrestris supplementation on muscle strength and body composition during preseason training in elite rugby league players.",
+    "first_author": "Rogerson S",
+    "year": 2007,
+    "journal": "Journal of strength and conditioning research",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "A T. terrestris extract (450 mg.d(-1)) or placebo capsules were consumed once daily for 5 weeks.",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "32736394",
     "doi": "10.1055/s-0040-1712123",
     "title": "Tribulus Terrestris for Female Sexual Dysfunction: A Systematic Review.",
@@ -1581,7 +1592,7 @@
  "forms": [
   {
    "form": "Extract with a stated saponin level",
-   "what_we_know": "This is what most trials used, so it's the one to buy if you want to try it. Saponins are the plant's main active compounds, and trial extracts usually listed 40% to 60%. We found no trial showing that a higher number works better. Products labeled 100% saponins gave conflicting testosterone results in small studies.",
+   "what_we_know": "This is the one most trials used. Saponins are the plant's main active compounds, and trial extracts usually listed 40% to 60%. We found no trial showing that a higher number works better. Products labeled 100% saponins gave conflicting testosterone results in small studies.",
    "sources": [
     {
      "pmid": "28364864",
@@ -1831,7 +1842,7 @@
  "myths": [
   {
    "claim": "It's a natural testosterone booster",
-   "reality": "Not in healthy men. In 21 men aged 20 to 36, two different doses did no better than placebo over 4 weeks. The best result came from men who started low, and they gained only about 58 ng/dL.",
+   "reality": "Not in healthy men. In 21 men aged 20 to 36, two different doses did no better than placebo over 4 weeks. In one trial, men who started low went up by about 58 ng/dL, but that's before against after, with no proof it beat placebo.",
    "sources": [
     {
      "pmid": "15994038",
@@ -1939,7 +1950,7 @@
   },
   {
    "claim": "It's just a plant, so it's safe",
-   "reality": "Most people in trials were fine. But a few men have ended up in the hospital with liver or kidney failure, and sheep that graze on the plant can get deadly liver damage. Natural doesn't mean harmless.",
+   "reality": "Most people in trials were fine. But four men have been reported with serious liver injury, sudden kidney failure or both after taking it. Those reports can't prove tribulus was the cause, and one man was also on a medicine his doctors suspected first. It looks rare, but being a plant doesn't rule it out.",
    "sources": [
     {
      "pmid": "38328764",
@@ -1950,7 +1961,19 @@
      "journal": "ACG case reports journal",
      "type": "other",
      "read": "full_text",
-     "finding_quote": "Tribulus has been linked to liver injury and death in animals",
+     "finding_quote": "He was deemed to have acute severe liver injury and had no features of liver failure",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25295577",
+     "doi": "10.5414/CN108324",
+     "title": "Acute kidney injury and hyperbilirubinemia in a young male after ingestion of Tribulus terrestris.",
+     "first_author": "Ryan M",
+     "year": 2015,
+     "journal": "Clinical nephrology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Although it is thought to be relatively safe, serious side effects have been reported before.",
      "funding_or_coi": null
     }
    ]
@@ -2000,16 +2023,18 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. All 45 DOIs matched in OpenAlex with no retraction flags.",
-  "Suharyani 2026 was read as an abstract only. We could not see which of its 8 studies used tribulus alone, so its pooled erection score may include blends.",
-  "Kaing 2013 is a conference abstract with no DOI or PMID, so it is counted in 4 rows but cannot be cited as a source.",
-  "Wilk 2012, Milasius 2009 and Poprzecki 2005 were read only through the 2022 review. The review dates Milasius to 2019 in its tables.",
-  "GamalEl Din 2019 is counted as a benefit because placebo reportedly did not change (Vilar Neto 2025); no head-to-head test was seen in the abstract. The review and the abstract round its testosterone values differently (215 to 273, and 2.2 to 2.7 ng/mL).",
+  "Scite check pending: the daily limit was used up. All DOIs matched in OpenAlex with no retraction flags.",
+  "Suharyani 2026 (PMID 40360723) is not used for any number. We could only read the abstract, and its reference list includes trials of blends. Get the full text and see which trials are in its pooled totals.",
+  "Kaing 2013 is a conference abstract with no DOI or PMID. It is counted as no difference in Muscle Strength, Body Fat and Blood Pressure because it compares the groups, but no number on the page comes from it.",
+  "Wilk 2012 was read only through the 2022 review, which gives a rise against the control group but no size. Milasius and Poprzecki 2005 were also read only there, and are not counted because the review does not say they were randomized.",
+  "GamalEl Din 2019 is counted as no difference in Testosterone and Erectile Function because we only saw before-to-after gains. The 2025 review says placebo did not change, so the full text could move it to a benefit. The review and the abstract round its testosterone values differently (215 to 273, and 2.2 to 2.7 ng/mL).",
+  "Testosterone sits right on the two-thirds line (8 of 12). It stays D because the wins are small trials, mostly from placebo falling, and nothing pooled shows a benefit.",
+  "Fernández-Lázaro 2021 testosterone units look misprinted; the 150 ng/dL gap assumes ng/mL.",
   "Kamenov 2017: we could not confirm whether the 2.70 points are on the 30-point erection part of the questionnaire. A 2020 meta-analysis lists final means of 23.2 and 20.5, which fits.",
-  "The number of people in the blood pressure trial (Siddiqui 2021) is not in its abstract.",
+  "Siddiqui 2021 (blood pressure) was read as an abstract only. It says both numbers beat placebo; our reviewer saw a summary elsewhere saying only the bottom number did. The number of people is not in the abstract. Check the full paper.",
   "Power Output is left out: one boxing trial saw slightly higher average power and one basketball trial (PMID 40880746) saw lower late jump power.",
   "No row for LDL Cholesterol: better in women with diabetes, no difference in two other trials.",
-  "Erection score is not in the cut-off table. We used a published smallest noticeable change of 4 points (Rosen 2011)."
+  "Erection score is not in the cut-off table. We used published smallest noticeable changes: 2 points if mild, 5 if moderate, 7 if severe, 4 overall (Rosen 2011)."
  ],
  "search_log": [
   {
@@ -2089,8 +2114,13 @@
   },
   {
    "tool": "OpenAlex",
-   "query": "resolve_references on 45 DOIs",
-   "results": 45
+   "query": "resolve_references on all cited DOIs",
+   "results": 46
+  },
+  {
+   "tool": "PubMed",
+   "query": "full text PMC9736311 (CrossFit liver enzymes)",
+   "results": 1
   }
  ]
 }

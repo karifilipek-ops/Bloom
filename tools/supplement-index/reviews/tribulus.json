@@ -320,5 +320,121 @@
   "clarity": 8,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Removed Suharyani's +3.23 and dropped that review from both rows' sources and reasons; it is only named in studies_basis as probably including blends. Erectile Function now shows the largest trial (+2.70) and a 2020 pooled result from two tribulus-only trials.",
+   "evidence_pmids": [
+    "40360723",
+    "28364864",
+    "24630840"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Body Fat's headline and effect number now come from Fernández-Lázaro 2021 (11.1 to 9.3 kg vs 10.6 to 9.6 kg). Kaing stays counted, marked '(conference abstract)', in Strength, Body Fat and Blood Pressure because its abstract says those did not differ between groups; it is out of Blood Glucose, where glucose is never named in the results.",
+   "evidence_pmids": [
+    "34836225"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "GamalEl Din is now none. Wilk stays, marked '(from a review)', because the 2022 review reports the rise relative to the control group. Fernández-Lázaro moves from split to benefit because its between-group test favored tribulus. Tally: 12 trials, 8 none, 1 split, 3 benefit (men 10: 7, 1, 2). Still none, D.",
+   "evidence_pmids": [
+    "30253697",
+    "35954909",
+    "34836225",
+    "29172782"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Dropped 'the rise was tiny'. Groups now give the gaps of about 150 (CrossFit), 107 (athletes on a break) and 109 ng/dL (men with low sperm counts), say who had them and why, and call the 58 ng/dL a before-to-after change.",
+   "evidence_pmids": [
+    "34836225",
+    "23723641",
+    "30253697"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Sellandi is out, leaving 3 trials (1 benefit, 2 none, with GamalEl Din as none) and 280 men. 10.7 to 16.1 is marked before against after, and the size line now says noticeable if mild, probably not if moderate. C small stays.",
+   "evidence_pmids": [
+    "23723641",
+    "30253697",
+    "28364864",
+    "21855209"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "The row now leads with the bottom number (5.5 vs 0.2) and gives the top number second. The top number stays because the paper's own abstract says both fell significantly against placebo; full text not available, so the conflict is logged in unsure. No head count is given.",
+   "evidence_pmids": [
+    "33793146"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Now 'about 85 men taking tribulus' (37, 35 and 15 assigned) in three trials. Added the CrossFit trial after reading its full text: ALT and AST did not differ between groups.",
+   "evidence_pmids": [
+    "23723641",
+    "30253697",
+    "36498228"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The headline story now names lamotrigine, says his doctors suspected it first and that tribulus isn't proven to be the cause. The transplant line is gone.",
+   "evidence_pmids": [
+    "38328764"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now 'serious liver injury, sudden kidney failure or both', with the reports' limits stated. The sheep line is gone and the one-liner is toned down to match.",
+   "evidence_pmids": [
+    "38328764",
+    "25295577"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Both rows now say four men in total, that three had both problems, and that one drank home-made herbal water for 2 days.",
+   "evidence_pmids": [
+    "38328764",
+    "25295577",
+    "20667992",
+    "42234880"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Timing now separates sex drive and erection trials from sport trials and adds Vale 2021, noting it had no placebo group. The forms line now says 'the one most trials used'.",
+   "evidence_pmids": [
+    "34142638",
+    "17530942"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "disputed",
+   "what": "Kept at D, too little research, and the reviewer now agrees: 3 trials, only one built around blood pressure, and that one has not been repeated.",
+   "evidence_pmids": [
+    "33793146",
+    "28364864"
+   ]
+  }
+ ]
 }

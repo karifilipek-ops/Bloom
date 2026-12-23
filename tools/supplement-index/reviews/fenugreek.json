@@ -1,0 +1,131 @@
+{
+ "slug": "fenugreek",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Testosterone",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 8,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Libido",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 22,
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 12,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Appetite",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Milk Supply",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Period Pain",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "large",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Menopause Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bleeding",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "case reports with warfarin and liver disease; no platelet effect in 1 trial",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Birth Defects",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "human reports and animal harm; no controlled human trials",
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": null,
+   "mine": "Safe",
+   "my_effect": "no change in liver enzymes; enzymes are all most trials checked",
+   "my_studies": 8,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
