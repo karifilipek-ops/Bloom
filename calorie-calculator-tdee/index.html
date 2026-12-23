@@ -95,10 +95,6 @@
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
-      <div class="unit-ask" id="w-ask" role="group" aria-labelledby="w-ask-q" tabindex="-1" hidden>
-        <p id="w-ask-q"></p>
-        <div class="seg"><button type="button" id="w-ask-same"></button><button type="button" id="w-ask-other"></button></div>
-      </div>
       </section>
 
       <div class="results calc-sec" id="results" hidden aria-live="polite">
@@ -505,50 +501,11 @@
       slider.addEventListener("input", function () { want = +slider.value; renderGoal(true); });
       setupGoal();
 
-      // A weight nobody has is an error. One that is far more likely in the other unit (82 with lb picked) is a question, asked
-      // once: the answer is kept in this tab, so Back, a refresh or signing in doesn't ask again.
-      var ask = document.getElementById("w-ask"), asked = "", SURE = "bm.weight-unit-ok";
-      function weightKey() { return document.getElementById("weight").value + " " + units(); }
-      function weightOk(w, metric) {
-        function fits(n, kg) { return kg ? n >= 30 && n <= 300 : n >= 66 && n <= 660; }
-        var here = metric ? " kg" : " lb", there = metric ? " lb" : " kg", real = fits(w, metric), sure = null;
-        try { sure = sessionStorage.getItem(SURE); } catch (e) {}
-        ask.hidden = true;
-        if (!fits(w, !metric) || real && !(metric ? w > 160 : w < (sex() === "m" ? 120 : 100))) {
-          return B.error(form, real ? "" : "Please check your weight: it should be between " + (metric ? "30 and 300 kg." : "66 and 660 lb."), "weight");
-        }
-        if (real && (sure === weightKey() || asked === "ok " + weightKey())) return true;
-        document.getElementById("w-ask-q").textContent = real ? "Is that " + w + here + " or " + w + there + "?"
-          : w + here + " is too " + (metric ? "high" : "low") + " to be right. Did you mean " + w + there + "?";
-        document.getElementById("w-ask-same").hidden = !real;
-        document.getElementById("w-ask-same").textContent = w + here;
-        document.getElementById("w-ask-other").textContent = (real ? "" : "Yes, ") + w + there;
-        asked = weightKey();
-        reveal(ask, true);
-        ask.focus({ preventScroll: true });
-        ask.scrollIntoView({ block: "nearest" });
-        return false;
-      }
-      function again() { if (form.requestSubmit) form.requestSubmit(); else form.querySelector('[type="submit"]').click(); }
-      document.getElementById("w-ask-same").addEventListener("click", function () {
-        try { sessionStorage.setItem(SURE, weightKey()); } catch (e) {}
-        asked = "ok " + weightKey(); again();
-      });
-      document.getElementById("w-ask-other").addEventListener("click", function () {
-        var box = document.getElementById("weight"), typed = box.value, to = units() === "metric" ? "imperial" : "metric";
-        form.querySelector('.seg[data-name="units"] [data-value="' + to + '"]').click();      // this converts the number, so what they typed goes back in
-        box.value = typed; box.dispatchEvent(new Event("input", { bubbles: true }));
-        again();
-      });
-      ["input", "change", "click"].forEach(function (ev) {
-        form.addEventListener(ev, function () { if (!ask.hidden && weightKey() !== asked) ask.hidden = true; });
-      });
-
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var u = units();
         var w = B.num("weight"), pct = bodyFat.value();
-        if (!B.error(form, !(w > 0) ? "Please enter your weight." : "", "weight") || !weightOk(w, u === "metric")) return;
+        if (!B.error(form, !(w > 0) ? "Please enter your weight." : "", "weight")) return;
 
         var lbm = w - w * pct * 0.01;                                   // in the units entered
         var lbmCoef = u === "metric" ? 21.61 : 9.82;
