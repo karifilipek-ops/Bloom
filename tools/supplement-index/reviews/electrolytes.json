@@ -248,5 +248,116 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Replaced the 96 against 75 minutes with what happened to most of the men: 6 of 8 reached the heat safety limit after 58 minutes instead of 46. The trial in 13 women (99 against 79) stays.",
+   "evidence_pmids": [
+    "17218894",
+    "17463297"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Dropped the milliseconds. The full text wasn't available to us and the abstract can't settle whether they are scores or changes.",
+   "evidence_pmids": [
+    "34503773"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The headline now comes from a salt-only trial (Evans 2017, 70% against 50% kept), followed by the review's estimate for sodium after accounting for sugar. The pooled 17.5% to 31.4% is gone. Pence 2020 (about 2 g of carbs per tablet) and Morris 2015 (people drank more) are out of the count, and Takamata 2026 is added as split: 29 trials, 15 benefit, 3 split, 11 none. Still a B.",
+   "evidence_pmids": [
+    "28253022",
+    "43179389",
+    "33023276",
+    "25811813",
+    "42356233",
+    "8549573",
+    "25162651"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "Morris 2015 is now split, with the reason in the row. Disputed for Convit 2025: the sister paper's methods say the salt group's drink contained sugar and the placebo pills were filled with sugar, 'to match carbohydrate intake between intervention and placebo'. So it was sugar-matched and stays a benefit.",
+   "evidence_pmids": [
+    "25811813",
+    "39591960",
+    "41373963"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Added Baker 2008 as none (8 runners, same 6% carb drink, only sodium differs). Endurance is now 15 trials: 6 benefit, 1 split, 8 none. Still mixed, so still a C.",
+   "evidence_pmids": [
+    "18450987"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Widened to about 2,400 to 4,100 mg in 21 to 47 oz. The top end is Convit: 30 mL per kg of 46.3 kg average fat-free mass at 7.5 g of salt per liter, about 1.4 L and 4,100 mg of sodium.",
+   "evidence_pmids": [
+    "17218894",
+    "17463297",
+    "41373963"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Cramp history is now the clue in both the group and the myth, and racing speed is gone. Added that potassium was slightly higher in people who cramped.",
+   "evidence_pmids": [
+    "42693659",
+    "39405382"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added Jung 2005 to the counter-evidence with both cramp counts and the later start, and said it isn't counted because it compared drinking with not drinking.",
+   "evidence_pmids": [
+    "15970952"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The count is now 85, from Filippini 2021, where every trial measured blood pressure. The size still comes from Graudal, which splits people by blood pressure, and studies_basis says so. The visible text now says most trials changed the salt in food.",
+   "evidence_pmids": [
+    "33586450",
+    "33314019"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Added 'We found no study testing electrolytes alone for lifting' to Endurance and to the first myth. The one-liner now opens by saying you can skip them for a normal gym workout.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The quote is now the full sentence.",
+   "evidence_pmids": [
+    "30899546"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Now 'better by about 6% to 8% (power or time) in three small time trials': Coles 7.8%, Hamouti 7.4%, Convit 6.4% (22.41 against 23.95 minutes). Morris is no longer part of the range.",
+   "evidence_pmids": [
+    "15776333",
+    "23253191",
+    "41373963"
+   ]
+  }
+ ]
 }
