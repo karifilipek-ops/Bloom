@@ -4,7 +4,7 @@
  "updated": "2026-12-23",
  "rubric": "1.3",
  "status": "draft",
- "one_liner": "Worth a try if stress is wrecking your sleep or your mood. Don't buy it for muscle, and skip it if you're pregnant or have liver or thyroid problems.",
+ "one_liner": "Worth a try if stress is wearing you down or wrecking your sleep. Don't buy it for muscle, and skip it if you're pregnant or have liver or thyroid problems.",
  "rows": [
   {
    "id": "stress",
@@ -117,7 +117,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "13 of 19 trials beat placebo, and the average drop is one you could feel. It isn't an A because the trials are small, many have ties to extract makers, and a 2025 review found no clear effect.",
+   "grade_reason": "13 of 19 trials beat placebo, and the average drop is a fair size. It isn't an A because most trials are small, many have ties to extract makers, and a 2025 review found no clear effect.",
    "safety_label": null,
    "effect_number": "4.7 points lower on a 0 to 40 stress score (95% CI 1.0 to 8.5). A 2025 review of 6 trials: SMD -0.36 (95% CI -1.19 to 0.47), not a clear drop.",
    "real_life": "About 5 points less on a 40-point stress quiz. In a 226-person trial, people went from 22 to 13 with ashwagandha and from 22 to 18 with placebo.",
@@ -356,7 +356,7 @@
    "grade_reason": "12 of 17 trials beat placebo, but the average drop is small and reviews rate the proof as low certainty.",
    "safety_label": null,
    "effect_number": "2.2 points lower on a 0 to 56 anxiety score (95% CI 0.6 to 3.8). In people with a diagnosed mental health condition: SMD -1.13 (95% CI -1.65 to -0.60), low certainty.",
-   "real_life": "Around 2 points off a 56-point anxiety score on average. That's a slight edge. In one 226-person trial of people with real anxiety it was closer to 6 points.",
+   "real_life": "Around 2 points off a 56-point anxiety score on average. That's a slight edge. In one 226-person trial of people with mild to moderate anxiety, it was closer to 6 points.",
    "groups": [
     {
      "group": "People with an anxiety disorder",
@@ -924,7 +924,7 @@
    ],
    "dose": "120 to 600 mg a day of extract",
    "duration": "6 to 10 weeks",
-   "plain_english": "It helps you drift off a little faster, by about 5 to 7 minutes. These trials picked people who already slept badly, so good sleepers may notice nothing. Give it a couple of months before you judge it.",
+   "plain_english": "It helps you drift off a little faster, by about 5 to 7 minutes. Most of the people tested already slept badly, so good sleepers may notice nothing. Give it a couple of months before you judge it.",
    "sources": [
     {
      "pmid": "31728244",
@@ -1059,7 +1059,7 @@
    "grade_override": null,
    "grade_reason": "6 of 10 trials beat placebo and the pooled rise is real but small. Three trials found no difference, and most trials are tiny.",
    "safety_label": null,
-   "effect_number": "57 ng/dL higher in men (p-value and range not given in the summary). In women: 5 ng/dL, no clear change. Another 2026 review of 7 trials: SMD 0.33 (95% CI 0.13 to 0.54).",
+   "effect_number": "57 ng/dL higher in men (the summary gives no range). In women: 5 ng/dL, no clear change. Another 2026 review of 7 trials: SMD 0.33 (95% CI 0.13 to 0.54).",
    "real_life": "A small bump on a blood test. For a man at 450 ng/dL, that's roughly 510. Probably not something you'd feel.",
    "groups": [
     {
@@ -1535,7 +1535,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "8 of 12 trials show better aerobic fitness, but the ones that timed people or tested trained athletes found no edge over placebo.",
+   "grade_reason": "8 of 12 trials show better aerobic fitness, but the one real time trial and three recent trials in athletes and trained men found no edge over placebo.",
    "safety_label": null,
    "effect_number": "VO2max, a lab measure of fitness: +3.0 mL/kg/min (95% CI 0.2 to 5.8, 4 trials). Finishing faster: no difference from placebo in a 7.5 km bike time trial.",
    "real_life": "Better scores on fitness tests, but no proof you'd finish a race faster.",
@@ -1549,13 +1549,17 @@
      "finding": "No benefit on top of the training in an 8-week trial."
     },
     {
-     "group": "Healthy adults in India",
-     "finding": "Most of the positive results come from here."
+     "group": "Elite cyclists in India",
+     "finding": "One 40-person trial found better fitness and a longer time to exhaustion."
+    },
+    {
+     "group": "Where the good results come from",
+     "finding": "All 8 positive trials were run in India."
     }
    ],
    "dose": "300 to 600 mg a day of extract",
    "duration": "8 to 12 weeks",
-   "plain_english": "Fitness test scores often go up, but that hasn't turned into faster times. Newer trials in trained people mostly found nothing extra. If you already train hard, don't expect much.",
+   "plain_english": "Fitness test scores often go up, but that hasn't turned into faster times. Recent trials in athletes found nothing extra. If you already train hard, don't expect much.",
    "sources": [
     {
      "pmid": "32316411",
@@ -2155,7 +2159,7 @@
      "finding": "No benefit over placebo in two trials that checked mood scores."
     }
    ],
-   "dose": "250 to 1,000 mg a day of extract",
+   "dose": "Varied",
    "duration": "6 to 12 weeks",
    "plain_english": "Too shaky to count on. Some trials saw low mood lift, others saw nothing. If you're dealing with depression, talk to a doctor first, and don't mix this with antidepressants on your own.",
    "sources": [
@@ -2396,7 +2400,7 @@
      "finding": "The biggest jump, in a 46-person trial at 675 mg a day."
     },
     {
-     "group": "Men with sexual complaints",
+     "group": "Healthy men aged 30 to 50",
      "finding": "Total count rose in two trials. Movement improved in only one of them."
     }
    ],
@@ -2634,7 +2638,7 @@
    ],
    "dose": "600 mg a day of extract, or root powder",
    "duration": "8 weeks",
-   "plain_english": "Don't count on it for erections. In the biggest trial, placebo did just as well. If this is a problem for you, see a doctor, because it can be an early sign of heart trouble.",
+   "plain_english": "Don't count on it for erections. In the biggest trial, placebo did just as well. If this is a problem for you, a doctor can help more than a supplement.",
    "sources": [
     {
      "pmid": "22529644",
@@ -2704,7 +2708,7 @@
    "grade_reason": "All 4 trials beat placebo. There are only 4, all small and all from India, so nobody outside has confirmed it yet.",
    "safety_label": null,
    "effect_number": "Largest gap seen: 8.1 points lower on a 0 to 44 menopause score, against 1.2 lower with placebo. No combined number exists.",
-   "real_life": "In these trials, women had fewer hot flashes, better sleep and better moods within 8 to 12 weeks.",
+   "real_life": "Milder symptoms overall within 8 to 12 weeks. Depending on the trial, that meant fewer hot flashes, better sleep or better mood.",
    "groups": [],
    "dose": "300 to 600 mg a day of root extract",
    "duration": "8 to 24 weeks",
@@ -2831,7 +2835,7 @@
    "grade_reason": "13 published reports describe 25 people with liver damage, 3 of whom died. Trials haven't seen it, but a rare harm can slip past trials this size.",
    "safety_label": "Rare but serious cases",
    "effect_number": "25 published cases: 20 recovered, 3 died (all had liver scarring already), 1 needed a transplant and 1 was lost to follow-up. In a 1,002-person trial, liver tests didn't change over 8 weeks.",
-   "real_life": "Very unlikely to happen to you, but serious if it does. Stop and see a doctor if your skin or eyes turn yellow or you get bad itching.",
+   "real_life": "It looks rare, though nobody has a good count of how often it happens. It's serious when it does. Stop and see a doctor if your skin or eyes turn yellow or you get bad itching.",
    "groups": [
     {
      "group": "People with liver disease",
@@ -3184,7 +3188,7 @@
  "forms": [
   {
    "form": "KSM-66 (root extract)",
-   "what_we_know": "The safest pick, because it has the most trials behind it. A 2026 review found it in 16 of 23 root extract trials, mostly at 600 mg a day. That makes it the best tested, not proven better. Its maker supplied many of those trials.",
+   "what_we_know": "The one to buy if you want what most trials used. A 2026 review found it in 16 of 23 root extract trials, mostly at 600 mg a day. That makes it the best tested, not proven better. Its maker supplied the extract in the trials we checked.",
    "sources": [
     {
      "pmid": "42198398",
@@ -3244,7 +3248,7 @@
   },
   {
    "form": "Shoden (concentrated root and leaf extract)",
-   "what_we_know": "Much stronger per milligram, so doses are smaller: 120 mg a day for sleep and 240 mg for stress in trials. Don't take 600 mg of this one.",
+   "what_we_know": "Much stronger per milligram, so doses are smaller: 120 mg a day for sleep and 240 mg for stress in trials. Don't copy the 600 mg dose used for other extracts.",
    "sources": [
     {
      "pmid": "39286132",
@@ -3304,7 +3308,7 @@
   },
   {
    "form": "Leaf extracts and unlabeled blends",
-   "what_we_know": "Skip these. Leaves have a different mix of compounds and very little human safety research. Lab checks have found leaves and stems mixed into products sold as root, so buy one with third-party testing.",
+   "what_we_know": "Skip these. Leaves have a different mix of compounds and very little human safety research. Lab checks have found leaves and stems mixed into products sold as root, so buy one with third-party testing. A 2025 check of 11 herbal stress supplements in Poland also found too much lead in some.",
    "sources": [
     {
      "pmid": "42835472",
@@ -3329,15 +3333,27 @@
      "read": "abstract",
      "finding_quote": "analytical surveys document adulteration of root materials with leaves and stems",
      "funding_or_coi": "Lead author works for India's Ministry of Ayush, which promotes traditional medicine."
+    },
+    {
+     "pmid": "41300272",
+     "doi": "10.3390/biology14111479",
+     "title": "Heavy Metal Contamination in Adaptogenic Herbal Dietary Supplements: Experimental, Assessment and Regulatory Safety Perspectives.",
+     "first_author": "Jasińska-Balwierz A",
+     "year": 2025,
+     "journal": "Biology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Pb concentrations exceeded permissible limits by up to 235%",
+     "funding_or_coi": null
     }
    ]
   }
  ],
  "safety": {
-  "upper_limit": "No agreed safe limit exists. Trials went up to 600 mg a day for about 6 months without serious problems, and one 12-week study used 2,000 mg a day. Danish experts said in 2020 that no safe dose could be set. Denmark banned it from supplements in 2023. The UK and US still allow it.",
-  "side_effects": "Usually mild: upset stomach, loose stools, headache and sleepiness, about as common as with placebo. Rare but serious: liver damage and an overactive thyroid. There's one report of anxiety and insomnia after stopping suddenly, and one of the body making too little cortisol after more than a year of high doses.",
+  "upper_limit": "No agreed safe limit exists. Most trials stopped at 600 mg a day and the longest ran about 6 months, with no serious problems tied to it. One 12-week study used 2,000 mg a day. Danish experts said in 2020 that no safe dose could be set, and Denmark banned it from supplements in 2023. It's still sold in the US and UK.",
+  "side_effects": "Usually mild: upset stomach, loose stools, headache and sleepiness, about as common as with placebo. Rare but serious: liver damage and an overactive thyroid. There's one report of anxiety and insomnia after stopping suddenly, and one of the body making too little cortisol after more than a year at about 950 mg a day.",
   "interactions": "Sleep aids, anti-anxiety medicine and alcohol: it may add to the drowsiness. Thyroid medicine: it can raise thyroid hormones. Diabetes medicine: it may lower blood sugar a little more. Medicines that calm the immune system: it may work against them. Antidepressants: a few people had side effects when they combined them. If you take any of these, ask your doctor or pharmacist first.",
-  "talk_to_clinician_first": "Don't take it if you're pregnant, trying to get pregnant or breastfeeding, or if you have liver disease or an overactive thyroid. Ask a doctor first if you have an autoimmune disease (it can stir up the immune system), take thyroid medicine, are under 18, or have surgery coming up. Drug-tested athletes: pick a batch-tested product.",
+  "talk_to_clinician_first": "Don't take it if you're pregnant, trying to get pregnant or breastfeeding: old texts link it to ending pregnancies, and nobody has shown it's safe. Also skip it if you have liver disease or an overactive thyroid. Ask a doctor first if you have an autoimmune disease (it can stir up the immune system), take thyroid medicine, or are under 18. Drug-tested athletes: pick a batch-tested product.",
   "sources": [
    {
     "pmid": "41420287",

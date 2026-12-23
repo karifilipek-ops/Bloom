@@ -1,0 +1,155 @@
+{
+ "slug": "l-carnitine",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": "7 (Yarizadh 2020 pooled 7 trials of muscle damage; the number measuring soreness is probably lower and isn't in the abstract)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": "7 at most (Yarizadh 2020, CK/LDH/myoglobin lower at 24 h only)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": "unknown, below 43 (43 and 37 are whole-review totals in the abstracts)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "unknown, well below 43 (fat mass fell, body fat % did not, high-quality trials did not confirm)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Metabolic Rate",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": null
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 12,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": null
+  },
+  {
+   "claim": "Fatigue",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "large",
+   "my_studies": 9,
+   "why_if_different": null
+  },
+  {
+   "claim": "Nerve Pain",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Sperm Quality",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 7,
+   "why_if_different": null
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": "47 arms (Askarpour 2019)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 38,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 22,
+   "why_if_different": null
+  },
+  {
+   "claim": "Testosterone",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Heart Disease",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "TMAO rises; carotid narrowing progressed in one 6-month trial of 157 people with metabolic syndrome",
+   "my_studies": 1,
+   "why_if_different": null
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

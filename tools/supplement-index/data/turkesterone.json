@@ -1,0 +1,893 @@
+{
+ "slug": "turkesterone",
+ "name": "Turkesterone",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Skip it. Turkesterone is a plant compound sold as a natural steroid, but the few small human trials found no extra muscle. In lab tests, most bottles held far less than the label promised.",
+ "rows": [
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo-controlled trials of turkesterone products lasting longer than one day. The Brazilian trial has no DOI or PMID, so it is counted but can't be listed as a source. Ecdysterone trials are a different compound and are not counted.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "31 active men and women, 500 mg a day for 4 weeks (Antonio 2024)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "24 young men and women, one capsule a day for 4 weeks (Crisanti 2025)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "20 men who lift, 8 weeks of Ajuga turkestanica extract (Domingues 2026, Brazil; no DOI or PMID)",
+     "result": "none"
+    }
+   ],
+   "participants": 75,
+   "consistency": "moderate",
+   "grade": "D",
+   "grade_reason": "All three trials found no extra muscle. They were small (75 people in total) and lasted 4 to 8 weeks, so they can't rule out a small effect.",
+   "effect_number": "Lean mass over 4 weeks: -0.6 kg with turkesterone vs -0.3 kg with placebo in one trial, and -0.2 kg vs +1.4 kg in another. Neither gap was clearly more than chance.",
+   "real_life": "In a 4-week trial at 500 mg a day, the turkesterone group lost about 1.3 lb of lean mass and the placebo group lost about 0.7 lb. That's no real difference.",
+   "groups": [
+    {
+     "group": "Men who lift",
+     "finding": "No extra muscle after 8 weeks, in 20 men."
+    },
+    {
+     "group": "Active men and women",
+     "finding": "No extra muscle in two 4-week trials. In the first, people were told to keep their usual exercise, not start a lifting program."
+    },
+    {
+     "group": "Ecdysterone, a related compound",
+     "finding": "A 10-week trial in 46 young men found more muscle. But four trials pooled in 2026 found no clear change in body composition."
+    }
+   ],
+   "dose": "500 mg of extract a day in the main trial",
+   "duration": "4 to 8 weeks",
+   "plain_english": "Turkesterone hasn't built extra muscle in any human trial we found. The trials are small and short, so the case isn't closed. The hype comes from animal studies and from ecdysterone, a related compound.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.53520/rdhs2024.104126",
+     "title": "A Preliminary Investigation of Turkesterone: It’s Not Deca",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Research Directs in Health Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Four weeks of supplementation with 500 mg of turkesterone did not affect body composition in active, healthy males and females",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1080/15502783.2025.2550140",
+     "title": "The effects of an ecdysteroid supplement on indices of physical and mental performance",
+     "first_author": "Crisanti A",
+     "year": 2025,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there is no evidence that this over-the-counter dietary supplement affects body composition, handgrip strength, POMS, or PSQI.",
+     "funding_or_coi": "No funding. One author runs a sports nutrition society that sometimes gets sponsorship from supplement companies."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.peh.2026.100457",
+     "title": "The current evidence of the performance enhancing effects of 20-hydroxyecdysone: A Scoping review with meta-analytical approach",
+     "first_author": "Lautner C",
+     "year": 2026,
+     "journal": "Performance Enhancement & Health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis revealed a small but statistically significant effect of 20E on lower body strength (SMD: 0.39; 95% CI: 0.03–0.76; p = 0.03), with no significant effects on upper body strength or body composition.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One ecdysterone trial in 46 young men found more muscle over 10 weeks. In mouse muscle cells, an extract of the turkesterone plant lowered the activity of a gene that limits muscle growth.",
+   "counter_sources": [
+    {
+     "pmid": "31123801",
+     "doi": "10.1007/s00204-019-02490-x",
+     "title": "Ecdysteroids as non-conventional anabolic agent: performance enhancement by ecdysterone supplementation in humans.",
+     "first_author": "Isenmann E",
+     "year": 2019,
+     "journal": "Archives of Toxicology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significantly higher increases in muscle mass were observed in those participants that were dosed with ecdysterone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.4236/cm.2012.34031",
+     "title": "In Vitro Characterization of the Efficacy and Safety Profile of a Proprietary Ajuga Turkestanica Extract",
+     "first_author": "Zubeldia JM",
+     "year": 2012,
+     "journal": "Chinese Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Our results indicate the potential for an ATE to support muscle mass without typical androgenic side effects of synthetic anabolic drugs.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Hand count. Both trials tested grip strength only. The grip result for the 31-person trial comes from a 2025 student symposium abstract about the same trial (p = 0.54), which has no DOI.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "31 active men and women, grip strength (same trial as Antonio 2024)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "24 young men and women, grip strength (Crisanti 2025)",
+     "result": "none"
+    }
+   ],
+   "participants": 55,
+   "consistency": "moderate",
+   "grade": "D",
+   "grade_reason": "Only two small trials checked strength, and both found no gain. They measured grip, which says little about your squat or bench.",
+   "effect_number": "Grip strength over 4 weeks: +2 kg with the supplement vs -3 kg with placebo in 24 people. Results varied so much that this could easily be chance (p = 0.245).",
+   "real_life": "Nothing shows you'd add weight to the bar. We found no turkesterone trial that tested a squat, bench press or deadlift.",
+   "groups": [
+    {
+     "group": "Active men and women",
+     "finding": "No clear grip strength gain in two 4-week trials."
+    },
+    {
+     "group": "Ecdysterone, a related compound",
+     "finding": "Four lifting trials pooled together found a small gain in lower-body strength and no clear gain in upper-body strength."
+    }
+   ],
+   "dose": "500 mg of extract a day, or one capsule a day",
+   "duration": "4 weeks",
+   "plain_english": "There's no good evidence turkesterone makes you stronger. Two small trials tested grip strength and found no clear gain. The strength claims you see online mostly borrow from ecdysterone, which is a different compound.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1080/15502783.2025.2550140",
+     "title": "The effects of an ecdysteroid supplement on indices of physical and mental performance",
+     "first_author": "Crisanti A",
+     "year": 2025,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there is no evidence that this over-the-counter dietary supplement affects body composition, handgrip strength, POMS, or PSQI.",
+     "funding_or_coi": "No funding. One author runs a sports nutrition society that sometimes gets sponsorship from supplement companies."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.peh.2026.100457",
+     "title": "The current evidence of the performance enhancing effects of 20-hydroxyecdysone: A Scoping review with meta-analytical approach",
+     "first_author": "Lautner C",
+     "year": 2026,
+     "journal": "Performance Enhancement & Health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis revealed a small but statistically significant effect of 20E on lower body strength (SMD: 0.39; 95% CI: 0.03–0.76; p = 0.03), with no significant effects on upper body strength or body composition.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Four ecdysterone lifting trials pooled together found a small lower-body strength gain. Only two of those four checked what was in the supplement.",
+   "counter_sources": [
+    {
+     "pmid": "31123801",
+     "doi": "10.1007/s00204-019-02490-x",
+     "title": "Ecdysteroids as non-conventional anabolic agent: performance enhancement by ecdysterone supplementation in humans.",
+     "first_author": "Isenmann E",
+     "year": 2019,
+     "journal": "Archives of Toxicology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significantly higher increases in muscle mass were observed in those participants that were dosed with ecdysterone.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no turkesterone trial that reports testosterone, after searches aimed at it in PubMed, OpenAlex and Consensus. We could only read the summary of the 8-week Brazilian trial, so it may have measured it.",
+   "participants": 0,
+   "consistency": "low",
+   "grade": "D",
+   "grade_reason": "We found no human trial reporting testosterone with turkesterone. The closest evidence, on ecdysterone, found no change.",
+   "effect_number": null,
+   "real_life": "Don't expect a change on a blood test. In 45 men who lift, 8 weeks of ecdysterone, a related compound, left testosterone where it was.",
+   "groups": [
+    {
+     "group": "Ecdysterone, a related compound",
+     "finding": "No change in testosterone in men who lift, at 200 mg a day for 8 weeks."
+    },
+    {
+     "group": "Lab tests",
+     "finding": "An extract of the turkesterone plant showed no testosterone-like activity in a cell test."
+    }
+   ],
+   "dose": null,
+   "duration": null,
+   "plain_english": "Turkesterone gets sold next to testosterone boosters, but nothing we found shows it raises testosterone in people. Even its fans say it works some other way. If you think yours is low, get a blood test instead.",
+   "sources": [
+    {
+     "pmid": "18500969",
+     "doi": "10.1186/1550-2783-3-2-19",
+     "title": "Effects of methoxyisoflavone, ecdysterone, and sulfo-polysaccharide supplementation on training adaptations in resistance-trained males.",
+     "first_author": "Wilborn CD",
+     "year": 2006,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In addition, no significant differences were seen from pre to post supplementation and/or training in AT, FT, or cortisol.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.4236/cm.2012.34031",
+     "title": "In Vitro Characterization of the Efficacy and Safety Profile of a Proprietary Ajuga Turkestanica Extract",
+     "first_author": "Zubeldia JM",
+     "year": 2012,
+     "journal": "Chinese Medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The extract showed no androgenic activity within the dose range used.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: turkesterone AND testosterone (PubMed); turkesterone with testosterone and placebo or randomized, full text (OpenAlex)",
+   "counter_sources": []
+  },
+  {
+   "type": "benefit",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": null,
+   "quality": "some_concerns",
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Hand count of trials that report fat mass. The 8-week Brazilian trial also found no change in body measurements, but its summary doesn't say whether fat was one of them, so it isn't counted here.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "31 active men and women, 500 mg a day for 4 weeks (Antonio 2024)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "24 young men and women, one capsule a day for 4 weeks (Crisanti 2025)",
+     "result": "none"
+    }
+   ],
+   "participants": 55,
+   "consistency": "moderate",
+   "grade": "D",
+   "grade_reason": "Both small trials found no clear difference in body fat, and they lasted only 4 weeks.",
+   "effect_number": "Fat mass over 4 weeks: +0.1 kg with turkesterone vs +0.5 kg with placebo in one trial (p = 0.06), and +0.1 kg vs -0.3 kg in the other (p = 0.55).",
+   "real_life": "Nobody got leaner. In both trials, the turkesterone groups ended with about 0.2 lb more fat than they started with.",
+   "groups": [
+    {
+     "group": "Active men and women",
+     "finding": "No clear fat loss in two 4-week trials."
+    },
+    {
+     "group": "Calories burned",
+     "finding": "In 11 active men, a single dose of 1,000 or 2,000 mg didn't raise calories or fat burned at rest over the next 3 hours."
+    }
+   ],
+   "dose": "500 mg of extract a day, or one capsule a day",
+   "duration": "4 weeks",
+   "plain_english": "Turkesterone hasn't been shown to burn fat. Two small trials found no clear difference from placebo after 4 weeks. A single large dose didn't make people burn more calories either.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.53520/rdhs2024.104126",
+     "title": "A Preliminary Investigation of Turkesterone: It’s Not Deca",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Research Directs in Health Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Four weeks of supplementation with 500 mg of turkesterone did not affect body composition in active, healthy males and females",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1080/15502783.2025.2550140",
+     "title": "The effects of an ecdysteroid supplement on indices of physical and mental performance",
+     "first_author": "Crisanti A",
+     "year": 2025,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there is no evidence that this over-the-counter dietary supplement affects body composition, handgrip strength, POMS, or PSQI.",
+     "funding_or_coi": "No funding. One author runs a sports nutrition society that sometimes gets sponsorship from supplement companies."
+    },
+    {
+     "pmid": "40757520",
+     "doi": "10.3390/muscles3040031",
+     "title": "The Effects of Multiple Acute Turkesterone Doses on Indirect Measures of Hypertrophy and Metabolic Measures: A Preliminary Investigation",
+     "first_author": "Harris DR",
+     "year": 2024,
+     "journal": "Muscles",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Subsequent analyses failed to reveal any significant main condition, time, or interaction main effects for serum IGF-1, RMR, lipid, and carbohydrate metabolism (p > 0.05).",
+     "funding_or_coi": "University and sports medicine student grants, per the matching conference abstract."
+    }
+   ],
+   "counter_evidence": "In the 31-person trial, the placebo group gained slightly more fat (0.5 kg vs 0.1 kg). It came close to counting as a real difference, but the gap is under 1 lb and the second trial leaned the other way.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.53520/rdhs2024.104126",
+     "title": "A Preliminary Investigation of Turkesterone: It’s Not Deca",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Research Directs in Health Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "fat mass kg - treatment 0.1±0.6, placebo 0.5±0.6",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "type": "safety",
+   "applies_to": null,
+   "grade_override": null,
+   "safety_label": "One liver injury report",
+   "quality": "some_concerns",
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 1,
+   "studies_basis": "One 8-week placebo-controlled trial says liver tests stayed normal. It has no DOI or PMID, so it can't be listed as a source. The caution comes from one published case report, not from the trial.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "20 men who lift, 8 weeks of Ajuga turkestanica extract (Domingues 2026, Brazil; no DOI or PMID)",
+     "result": "none"
+    }
+   ],
+   "participants": 20,
+   "consistency": "low",
+   "grade": "Caution",
+   "grade_reason": "One man has been reported with liver injury after 2 months on turkesterone. Liver tests stayed normal in one 8-week trial, but 20 men are far too few to catch something rare.",
+   "effect_number": "One published case. His liver tests recovered within 2 months of treatment.",
+   "real_life": "A 39-year-old man landed in the emergency room after 3 weeks of weakness, nausea and dark urine. He had been taking turkesterone for 2 months. Steroid medicine helped, and his liver tests recovered.",
+   "groups": [
+    {
+     "group": "People with past liver problems",
+     "finding": "The man in the report had a liver transplant years earlier, so his risk may not match yours. It does make this a clear skip if you have liver disease."
+    },
+    {
+     "group": "Healthy men who lift",
+     "finding": "Normal liver and kidney tests after 8 weeks, in 20 men."
+    }
+   ],
+   "dose": "About 160 mg of turkesterone in the reported case",
+   "duration": "2 months before the injury was found",
+   "plain_english": "One reported case isn't proof, but his doctors strongly suspected turkesterone. Stop and see a doctor if your urine goes dark, your skin or eyes turn yellow, or you feel sick and worn out. Skip it if you have liver disease or a transplant.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.14309/01.ajg.0001150152.25700.f4",
+     "title": "Not All That’s Herbal Is Healthy: A Case of Drug-Induced Liver Injury With Autoimmune Features From Turkesterone",
+     "first_author": "Tan AJN",
+     "year": 2025,
+     "journal": "American Journal of Gastroenterology (meeting abstract)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "strongly suggests turkesterone-related DILI with autoimmune features.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 8-week Brazilian trial reported no side effects and no change in liver or kidney tests. The case report doesn't say the product was lab tested, so a hidden ingredient is possible.",
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "No dose has been shown to work. Labels usually suggest 500 to 1,000 mg of extract a day. The main trial used 500 mg a day and found no benefit. A single 2,000 mg dose has been tested too, with no measurable effect.",
+  "timing": "We found no trial comparing times of day, or before and after a workout. The longest trial ran 8 weeks, so nobody knows what months of daily use does. The \"8 weeks on, 4 weeks off\" type of advice isn't based on any trial we found.",
+  "with_food": "Often sold as something to take with a fatty meal. We found no trial that compared it with and without food.",
+  "sources": [
+   {
+    "pmid": null,
+    "doi": "10.53520/rdhs2024.104126",
+    "title": "A Preliminary Investigation of Turkesterone: It’s Not Deca",
+    "first_author": "Antonio J",
+    "year": 2024,
+    "journal": "Research Directs in Health Sciences",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Four weeks of supplementation with 500 mg of turkesterone did not affect body composition in active, healthy males and females",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40757520",
+    "doi": "10.3390/muscles3040031",
+    "title": "The Effects of Multiple Acute Turkesterone Doses on Indirect Measures of Hypertrophy and Metabolic Measures: A Preliminary Investigation",
+    "first_author": "Harris DR",
+    "year": 2024,
+    "journal": "Muscles",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "most available turkesterone products are commonly standardized to 10%",
+    "funding_or_coi": "University and sports medicine student grants, per the matching conference abstract."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Ajuga turkestanica extract, 10% turkesterone",
+   "what_we_know": "The usual kind. Ajuga turkestanica is the plant turkesterone comes from. At 10%, a 500 mg capsule should hold about 50 mg of actual turkesterone. When researchers tested four European-market products like this, one matched its label. The others held 0.6, 6 and 40 mg.",
+   "sources": [
+    {
+     "pmid": "41976134",
+     "doi": "10.3390/molecules31071090",
+     "title": "Simultaneous LC-MS Profiling of Bioactive Ecdysteroids in Nutrient-Dense Plant Sources and Dietary Supplements.",
+     "first_author": "Todorova V",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Four products containing A. turkestanica extract standardized to 10% TS were analyzed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40757520",
+     "doi": "10.3390/muscles3040031",
+     "title": "The Effects of Multiple Acute Turkesterone Doses on Indirect Measures of Hypertrophy and Metabolic Measures: A Preliminary Investigation",
+     "first_author": "Harris DR",
+     "year": 2024,
+     "journal": "Muscles",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "most available turkesterone products are commonly standardized to 10%",
+     "funding_or_coi": "University and sports medicine student grants, per the matching conference abstract."
+    }
+   ]
+  },
+  {
+   "form": "Labels that just say \"Turkesterone 500 mg\"",
+   "what_we_know": "Be suspicious. That number is usually the weight of the plant extract, not the turkesterone in it. In a 2023 US test, two products labeled this way had no turkesterone that the lab could detect.",
+   "sources": [
+    {
+     "pmid": "37459101",
+     "doi": "10.1001/jamanetworkopen.2023.23879",
+     "title": "Presence and Quantity of Botanical Ingredients With Purported Performance-Enhancing Properties in Sports Supplements.",
+     "first_author": "Cohen PA",
+     "year": 2023,
+     "journal": "JAMA Network Open",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Eighty-nine percent of dietary supplement labels did not accurately declare the ingredients found in the products, and 12% of products contained FDA-prohibited ingredients.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Ecdysterone (20-hydroxyecdysone, beta-ecdysterone)",
+   "what_we_know": "A related compound, not the same thing. It comes from plants like Rhaponticum, Cyanotis and spinach, and it has better research. Four lifting trials pooled together found a small gain in lower-body strength and no clear change in muscle. Labels are unreliable here too: one trial's product held less than 0.1% of the ecdysterone it promised.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1016/j.peh.2026.100457",
+     "title": "The current evidence of the performance enhancing effects of 20-hydroxyecdysone: A Scoping review with meta-analytical approach",
+     "first_author": "Lautner C",
+     "year": 2026,
+     "journal": "Performance Enhancement & Health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis revealed a small but statistically significant effect of 20E on lower body strength (SMD: 0.39; 95% CI: 0.03–0.76; p = 0.03), with no significant effects on upper body strength or body composition.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40781783",
+     "doi": "10.1080/15502783.2025.2540408",
+     "title": "How reliable is the labeling of a commercial phytosteroid product? A 12-week randomized double-blind training study.",
+     "first_author": "Dissemond J",
+     "year": 2025,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the actual 20E content was less than 0.1% while the DSG content was only 10.4% of the amount claimed by the manufacturer",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Blends with several plant steroids",
+   "what_we_know": "Some products mix turkesterone with ecdysterone and similar compounds. You often can't tell how much of each you're getting. Even products sold as plain turkesterone can be mixed: one held about 25 mg of ecdysterone and under 1 mg of turkesterone.",
+   "sources": [
+    {
+     "pmid": "41976134",
+     "doi": "10.3390/molecules31071090",
+     "title": "Simultaneous LC-MS Profiling of Bioactive Ecdysteroids in Nutrient-Dense Plant Sources and Dietary Supplements.",
+     "first_author": "Todorova V",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "One preparation contained 24.98 ± 0.34 mg 20-HE and only 0.64 ± 0.06 mg TS",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official safe limit. Human safety data is thin: trials lasted 8 weeks at most, and the highest dose tested was a single 2,000 mg of extract in 11 men.",
+  "side_effects": "People in the trials mostly reported nothing. None of the 11 men given 1,000 or 2,000 mg had stomach trouble. Outside of trials, there's one published case of liver injury after 2 months of use. Stop if you get dark urine, yellow skin or eyes, or lasting nausea.",
+  "interactions": "We found no studies on mixing it with medicines, so \"no known interactions\" just means nobody has checked. Tested athletes: turkesterone wasn't on the banned list or the watch list when researchers checked in 2026. But the World Anti-Doping Agency has been watching ecdysterone since 2020, and turkesterone products often contain it. Check the current list, and only buy a batch certified for sport.",
+  "talk_to_clinician_first": "Anyone with liver disease or a transplant should skip it. Ask a doctor first if you take regular medicine or have a hormone-related condition or cancer, because the related compound ecdysterone seems to act on one of the body's estrogen receptors. Don't take it if you're pregnant or breastfeeding: we found no safety research.",
+  "sources": [
+   {
+    "pmid": "40757520",
+    "doi": "10.3390/muscles3040031",
+    "title": "The Effects of Multiple Acute Turkesterone Doses on Indirect Measures of Hypertrophy and Metabolic Measures: A Preliminary Investigation",
+    "first_author": "Harris DR",
+    "year": 2024,
+    "journal": "Muscles",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "None of the participants reported the presence of any symptoms throughout the course of this study between either turkesterone condition and placebo.",
+    "funding_or_coi": "University and sports medicine student grants, per the matching conference abstract."
+   },
+   {
+    "pmid": null,
+    "doi": "10.14309/01.ajg.0001150152.25700.f4",
+    "title": "Not All That’s Herbal Is Healthy: A Case of Drug-Induced Liver Injury With Autoimmune Features From Turkesterone",
+    "first_author": "Tan AJN",
+    "year": 2025,
+    "journal": "American Journal of Gastroenterology (meeting abstract)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "strongly suggests turkesterone-related DILI with autoimmune features.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41976134",
+    "doi": "10.3390/molecules31071090",
+    "title": "Simultaneous LC-MS Profiling of Bioactive Ecdysteroids in Nutrient-Dense Plant Sources and Dietary Supplements.",
+    "first_author": "Todorova V",
+    "year": 2026,
+    "journal": "Molecules",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "At present, TS is not included in the WADA Monitoring Program or the Prohibited List.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.3390/nutraceuticals6020031",
+    "title": "Ecdysterone: A Component of Dietary Supplements with Ergogenic Potential?",
+    "first_author": "Alonso León S",
+    "year": 2026,
+    "journal": "Nutraceuticals",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Experimental studies indicate that ecdysterone enhances protein synthesis and physical performance through estrogen receptor-beta activation",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It works like steroids without the side effects",
+   "reality": "Not in people, as far as anyone has shown. Three small trials found no extra muscle at all, which is nothing like a steroid. One of those papers is actually subtitled \"It's Not Deca\", after a well-known steroid.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.53520/rdhs2024.104126",
+     "title": "A Preliminary Investigation of Turkesterone: It’s Not Deca",
+     "first_author": "Antonio J",
+     "year": 2024,
+     "journal": "Research Directs in Health Sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Four weeks of supplementation with 500 mg of turkesterone did not affect body composition in active, healthy males and females",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1080/15502783.2025.2550140",
+     "title": "The effects of an ecdysteroid supplement on indices of physical and mental performance",
+     "first_author": "Crisanti A",
+     "year": 2025,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there is no evidence that this over-the-counter dietary supplement affects body composition, handgrip strength, POMS, or PSQI.",
+     "funding_or_coi": "No funding. One author runs a sports nutrition society that sometimes gets sponsorship from supplement companies."
+    }
+   ]
+  },
+  {
+   "claim": "Soviet research proved it builds muscle",
+   "reality": "The 1970s Soviet studies on turkesterone were done in mice and rats, not athletes. One found it raised protein building in mouse livers, much like an old steroid did. Decades later, the human trials haven't backed that up. The \"Russian secret\" stories about 1980s Olympians are about ecdysterone, and they were suspicions, not results.",
+   "sources": [
+    {
+     "pmid": "685188",
+     "doi": null,
+     "title": "[Effect of turkesterone and nerobol on the activity of the protein synthesizing system of mouse liver].",
+     "first_author": "Syrov VN",
+     "year": 1978,
+     "journal": "PubMed record (Russian-language journal)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Protein biosynthesis was stimulated in liver tissue in vivo and in vitro after administration into mice of either phytoecdizone of turkesterone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40757520",
+     "doi": "10.3390/muscles3040031",
+     "title": "The Effects of Multiple Acute Turkesterone Doses on Indirect Measures of Hypertrophy and Metabolic Measures: A Preliminary Investigation",
+     "first_author": "Harris DR",
+     "year": 2024,
+     "journal": "Muscles",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no reported adverse side effects compared with traditional anabolic androgenic steroids (AAS)",
+     "funding_or_coi": "University and sports medicine student grants, per the matching conference abstract."
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/nutraceuticals6020031",
+     "title": "Ecdysterone: A Component of Dietary Supplements with Ergogenic Potential?",
+     "first_author": "Alonso León S",
+     "year": 2026,
+     "journal": "Nutraceuticals",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "analysis of commercial supplements frequently reveals poor quality control and discrepancies between labeled and actual ecdysterone content",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Ecdysterone studies prove turkesterone works",
+   "reality": "They're two different compounds. And the ecdysterone research is mixed anyway: one 2019 trial found clear muscle gains, a 2006 trial found none, and four trials pooled in 2026 showed only a small lower-body strength gain.",
+   "sources": [
+    {
+     "pmid": "31123801",
+     "doi": "10.1007/s00204-019-02490-x",
+     "title": "Ecdysteroids as non-conventional anabolic agent: performance enhancement by ecdysterone supplementation in humans.",
+     "first_author": "Isenmann E",
+     "year": 2019,
+     "journal": "Archives of Toxicology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significantly higher increases in muscle mass were observed in those participants that were dosed with ecdysterone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18500969",
+     "doi": "10.1186/1550-2783-3-2-19",
+     "title": "Effects of methoxyisoflavone, ecdysterone, and sulfo-polysaccharide supplementation on training adaptations in resistance-trained males.",
+     "first_author": "Wilborn CD",
+     "year": 2006,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results indicate that M, E, and CSP3 supplementation do not affect body composition or training adaptations",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/j.peh.2026.100457",
+     "title": "The current evidence of the performance enhancing effects of 20-hydroxyecdysone: A Scoping review with meta-analytical approach",
+     "first_author": "Lautner C",
+     "year": 2026,
+     "journal": "Performance Enhancement & Health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Meta-analysis revealed a small but statistically significant effect of 20E on lower body strength (SMD: 0.39; 95% CI: 0.03–0.76; p = 0.03), with no significant effects on upper body strength or body composition.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "If the label says 500 mg, you're getting 500 mg of turkesterone",
+   "reality": "Almost never. Across two studies, labs tested 12 turkesterone products. Four had none they could detect, five had less than 1 mg, and only one matched its label. Most should have had 30 to 60 mg.",
+   "sources": [
+    {
+     "pmid": "37459101",
+     "doi": "10.1001/jamanetworkopen.2023.23879",
+     "title": "Presence and Quantity of Botanical Ingredients With Purported Performance-Enhancing Properties in Sports Supplements.",
+     "first_author": "Cohen PA",
+     "year": 2023,
+     "journal": "JAMA Network Open",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Eighty-nine percent of dietary supplement labels did not accurately declare the ingredients found in the products, and 12% of products contained FDA-prohibited ingredients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41976134",
+     "doi": "10.3390/molecules31071090",
+     "title": "Simultaneous LC-MS Profiling of Bioactive Ecdysteroids in Nutrient-Dense Plant Sources and Dietary Supplements.",
+     "first_author": "Todorova V",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Four products containing A. turkestanica extract standardized to 10% TS were analyzed.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You can get it from spinach",
+   "reality": "That's ecdysterone, not turkesterone. A concentrated spinach extract did help leg strength in one trial of adults over 50 who were training. That doesn't mean a salad will do it, and it says nothing about turkesterone.",
+   "sources": [
+    {
+     "pmid": "34959924",
+     "doi": "10.3390/nu13124373",
+     "title": "A 12-Week Randomized Double-Blind Placebo-Controlled Clinical Trial, Evaluating the Effect of Supplementation with a Spinach Extract on Skeletal Muscle Fitness in Adults Older Than 50 Years of Age.",
+     "first_author": "Pérez-Piñero S",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improved muscle-related variables and muscle quality",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41976134",
+     "doi": "10.3390/molecules31071090",
+     "title": "Simultaneous LC-MS Profiling of Bioactive Ecdysteroids in Nutrient-Dense Plant Sources and Dietary Supplements.",
+     "first_author": "Todorova V",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "dietary intake of ecdysteroids from natural foods seldom exceeds 100 mg per day",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's banned in sport",
+   "reality": "Not as far as we can tell. A 2026 paper says turkesterone is on neither the banned list nor the watch list. Its cousin ecdysterone is on the watch list, which means it's tracked but allowed. The risk is what else is in the bottle.",
+   "sources": [
+    {
+     "pmid": "41976134",
+     "doi": "10.3390/molecules31071090",
+     "title": "Simultaneous LC-MS Profiling of Bioactive Ecdysteroids in Nutrient-Dense Plant Sources and Dietary Supplements.",
+     "first_author": "Todorova V",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "At present, TS is not included in the WADA Monitoring Program or the Prohibited List.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Label Accuracy",
+   "why": "For turkesterone, what's in the bottle may matter more than any result: only 1 of 12 tested products matched its label. The same row would fit other plant extracts such as tongkat ali."
+  }
+ ],
+ "unsure": [
+  "Endurance is left out on purpose: no turkesterone trial measured it, so the row would only repeat that. claims.json still requires it, so validate.py reports one missing claim until the lead removes it.",
+  "Scite check pending: its limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted.",
+  "Domingues 2026 (Revista Brasileira de Nutrição Esportiva) has no DOI or PMID and the site was blocked, so we read only the abstract. It doesn't state the dose, whether groups were randomized, or whether fat, strength or testosterone were measured. It is counted in Muscle Mass and Liver Injury.",
+  "Antonio 2024 was read as an abstract only. Its grip result comes from a 2025 Nova Southeastern University symposium abstract with no DOI. The same trial also reported no effect on mood, sexual function or sleep.",
+  "Two of the three muscle trials come from the same Nova Southeastern University group.",
+  "Crisanti 2025 doesn't say how much turkesterone its product held, and didn't test it. The product name is Turk Builder; its current label lists ecdysterone too, so this may be a blend.",
+  "None of the turkesterone trial papers we could read in full reports testing its product. With labels this unreliable, some people in the trials may have taken very little turkesterone. That weakens the null results.",
+  "The product count (12) adds Cohen 2023 (8 products) and Todorova 2026 (4). Todorova 2023 (10.3390/pr11061786) tested 3 products that look like the same samples, so it isn't added.",
+  "The World Anti-Doping Agency site was blocked. Search summaries say ecdysterone is still on the 2026 and 2027 watch lists. Check the 2027 list before launch.",
+  "The liver case (Tan 2025) is a meeting abstract. It calls about 160 mg 'far exceeding' studied doses, which only makes sense if it means pure turkesterone rather than extract.",
+  "A 2023 Reactions Weekly note lists cramps, nausea and diarrhea after turkesterone (10.1007/s40278-023-32255-y). We saw only the title, so it isn't on the page.",
+  "The 1976 rat study (PMID 935080) has no readable abstract. We know it through Harris 2024.",
+  "The Alonso León 2026 review was read as an abstract plus passages. The '1980s Russian Olympians' line comes from a passage, not the abstract.",
+  "The \"8 weeks on, 4 weeks off\" and 'take with fat' tips are common marketing advice, not from a cited source."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "turkesterone",
+   "results": "37 hits, all returned titles read: one human trial (Harris 2024), the rest animal, cell, plant or product testing"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Ajuga turkestanica",
+   "results": "16 hits, no extra human trial"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(turkesterone OR ecdysterone OR 20-hydroxyecdysone) AND (meta-analysis OR systematic review)",
+   "results": "3 hits, none pooling turkesterone in people"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(ecdysterone OR 20-hydroxyecdysone) AND (randomized OR placebo)",
+   "results": "81 hits: Isenmann 2019, Dissemond 2025, Fielding 2025 and others, used as context"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "turkesterone AND (testosterone OR endurance OR pregnancy OR interaction)",
+   "results": "3 hits, none measuring testosterone or endurance in people"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(turkesterone OR ecdysterone OR ajuga) AND (liver injury OR hepatotoxicity OR hepatitis)",
+   "results": "14 hits, no human liver injury case"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(turkesterone OR ecdysterone) AND (cyclodextrin OR liposome OR bioavailability) AND human",
+   "results": "6 hits, no human absorption trial of turkesterone seen"
+  },
+  {
+   "tool": "OpenAlex search_works",
+   "query": "turkesterone, newest first",
+   "results": "92 hits, all titles read: Antonio 2024, Crisanti 2025, Domingues 2026, Harris 2024, Tan 2025"
+  },
+  {
+   "tool": "OpenAlex search_works",
+   "query": "turkesterone AND (testosterone OR endurance OR VO2max) AND (placebo OR randomized), full text",
+   "results": "47 hits, first 30 titles read, no new turkesterone trial"
+  },
+  {
+   "tool": "OpenAlex search_works",
+   "query": "turkesterone with liver or case report terms, full text",
+   "results": "168 hits, first 30 read: Tan 2025"
+  },
+  {
+   "tool": "ClinicalTrials.gov",
+   "query": "turkesterone, ecdysterone, ajuga, rhaponticum",
+   "results": "6 hits, none for turkesterone"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "3 searches: muscle and strength; endurance and testosterone; adverse effects and liver injury",
+   "results": "50, 40 and 20 papers read; same trials plus Lautner 2026"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "ecdysterone WADA monitoring program 2026 2027; turkesterone label tests; human trials",
+   "results": "Used for leads only, not cited"
+  }
+ ]
+}
