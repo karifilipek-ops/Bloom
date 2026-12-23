@@ -107,18 +107,34 @@ const PAGES = {
     },
     async "TDEE: no target below BMR"() {
       const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => { const e = document.getElementById(i); return parseInt((e.dataset.final || e.textContent).replace(/[^\d]/g, ""), 10); }, id), t = (id) => p.innerText("#" + id);
-      let floors = 0, bad = [];
-      for (const [sex, w, bf, steps, hours] of [["f", 155, 33, 4000, "0.5"], ["m", 185, 22, 8000, "3"], ["m", 200, 9, 14000, "7.5"], ["f", 98, 40, 1000, "0.5"], ["m", 320, 45, 1000, "0.5"]]) {
-        await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", hours); await go(p); const bmr = await n("r-bmr"), tdee = await n("r-tdee");
-        for (const [goal, k] of [["cut", 3], ["bulk", 3], ["recomp", 3]]) { await pick(p, "goal", goal); for (let i = 0; i < k; i++) {
-          await p.click(`#g-pace button >> nth=${i}`); const cal = await n("g-cal"), diff = await t("g-diff"), says = await p.locator("#g-tip").isVisible() && /stops at your BMR/.test(await t("g-tip"));
-          if (cal < bmr || says !== (cal === bmr)) bad.push([sex, w, goal, i, cal, bmr, says]);
-          if (cal === bmr) { floors++; if (goal === "cut") { const rate = parseFloat((await t("g-sub")).match(/-([\d.]+) lb/)[1]); if (Math.abs(rate - (tdee - cal) * 7 / 3500) > 0.06) bad.push(["rate", rate, tdee, cal]); } }
-          if (diff !== "At maintenance" && Math.abs(tdee - cal) !== parseInt(diff.replace(/[^\d]/g, ""), 10)) bad.push(["sum", tdee, cal, diff]);
-          ok(await shown(p), "TDEE: choosing a goal or pace keeps the result"); } }
+      let floors = 0, greys = 0, seen = 0; const bad = [];
+      const state = () => p.evaluate(() => { const q = (i) => document.getElementById(i), vis = (i) => !q(i).hidden; return { b: [...document.querySelectorAll("#g-pace button")].map((b) => [b.textContent, b.disabled, b.getAttribute("aria-pressed") === "true"]), note: vis("g-low") ? q("g-low").textContent : "", tip: vis("g-tip") ? q("g-tip").textContent : "", rate: q("g-rate").textContent }; });
+      for (const [sex, w, bf, steps, hours] of [["f", 155, 33, 4000, "0.5"], ["m", 185, 22, 8000, "3"], ["m", 200, 9, 14000, "7.5"], ["f", 98, 40, 1000, "0.5"], ["m", 320, 45, 1000, "0.5"], ["m", 180, 20, 7000, "5.5"]]) {
+        await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", hours); await go(p); const bmr = await n("r-bmr"), tdee = await n("r-tdee"), who = [sex, w];
+        for (const goal of ["cut", "bulk", "recomp"]) { await pick(p, "goal", goal); const s0 = await state(), low = s0.b.filter((x) => x[1]).map((x) => x[0]), all = low.length === 3;
+          // What each pace asks for: greyed out exactly when that is below BMR.
+          const asks = goal === "cut" ? [0.5, 0.75, 1].map((r) => tdee - w * r / 100 * 500) : (goal === "bulk" ? [1.08, 1.15, 1.3] : [0.92, 1, 1.08]).map((k) => tdee * k);
+          asks.forEach((a, k) => { if (Math.abs(a - bmr) > 2 && s0.b[k][1] !== a < bmr) bad.push(["grey", ...who, goal, k, a, bmr]); });
+          if (!!low.length !== !!s0.note || low.some((l) => !all && !s0.note.includes(l)) || (s0.note && !/an option for you: .*below your BMR/.test(s0.note))) bad.push(["note", ...who, goal, s0.note]);
+          if (s0.b.filter((x) => x[2]).length !== (all ? 0 : 1) || s0.b.some((x) => x[1] && x[2])) bad.push(["picked", ...who, goal, s0.b]);
+          greys += low.length;
+          for (let i = 0; i < 3; i++) { if (s0.b[i][1]) { const was = JSON.stringify(await state()); await p.evaluate((k) => document.querySelectorAll("#g-pace button")[k].click(), i); if (JSON.stringify(await state()) !== was) bad.push(["a grey pace did something", ...who, goal, i]); if (!all) continue; }
+            else await p.click(`#g-pace button >> nth=${i}`);
+            const cal = await n("g-cal"), diff = await t("g-diff"), sub = await t("g-sub"), st = await state(); seen++;
+            if (cal < bmr || (all && (cal !== bmr || !/Move more/.test(st.tip) || st.rate !== "At your BMR"))) bad.push(["target", ...who, goal, i, cal, bmr, st.tip, st.rate]);
+            if (all) floors++; else if (!st.b[i][2]) bad.push(["not picked", ...who, goal, i]);
+            if (goal === "cut") { const rate = parseFloat(sub.match(/-([\d.]+) lb/)[1]); if (Math.abs(rate - (tdee - cal) * 7 / 3500) > 0.06) bad.push(["rate", rate, tdee, cal]); }
+            if (diff !== "At maintenance" && Math.abs(tdee - cal) !== parseInt(diff.replace(/[^\d]/g, ""), 10)) bad.push(["sum", tdee, cal, diff]);
+            ok(await shown(p), "TDEE: choosing a goal or pace keeps the result"); } }
       }
+      ok(floors && greys > 6 && seen > 30 && !bad.length, `TDEE: ${seen} targets, ${greys} paces greyed out, ${floors} at BMR, wrong: ${JSON.stringify(bad.slice(0, 4))}`);
+      // Fast, then answers that make it too low: the fastest that fits takes its place, and Fast comes back when it fits again.
+      const sel = async () => (await state()).b.filter((x) => x[2]).map((x) => x[0])[0] || "none";
+      await pick(p, "sex", "m"); await p.fill("#weight", "180"); await slide(p, "bf", 20); await slide(p, "steps", 7000); await pick(p, "hours", "7.5"); await go(p); await pick(p, "goal", "cut"); await p.click("#g-pace button >> nth=2"); const got = [await sel()];
+      for (const h of ["5.5", "3", "0.5", "7.5"]) { await pick(p, "hours", h); await go(p); got.push(await sel()); }
+      eq(got, ["Fast", "Moderate", "Slow", "none", "Fast"], "TDEE: a pace that stops fitting steps down, and comes back");
       ok(!/(at your BMR to|right at it|pace slider)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");
-      ok(floors > 5 && !bad.length, `TDEE: 45 targets, ${floors} held at BMR, wrong: ${JSON.stringify(bad.slice(0, 4))}`); await p.context().close();
+      await p.context().close();
     },
   };
   const only = process.argv[2], jobs = Object.entries(PAGES).map((e) => [e[0], () => page(e)]).concat(Object.entries(others)).filter(([n]) => !only || n.includes(only));
