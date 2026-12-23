@@ -428,7 +428,7 @@
   // ---------- body fat, for FFMI: the slider and example pictures from calc.js, as on the Protein Calculator ----------
   // Like height, it starts somewhere ordinary for the sex picked and follows a change of sex until it is moved, and like
   // height it is grey and doesn't count until it is theirs: moved, tapped where it stands, or picked from the pictures.
-  var fat = B.bodyFat(), fatFor = null, drawing = false;
+  var fat = B.bodyFat(true), fatFor = null, drawing = false;
   function fatOf(v, sex) { return v ? Math.max(sex === "f" ? 10 : 3, +v) : sex === "f" ? 28 : 20; }      // as low as the leanest picture for that sex
   function fatNow() { return fatOf(mine().fat, A.sex); }
   function drawFat() {

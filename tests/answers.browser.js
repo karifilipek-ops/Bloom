@@ -1,0 +1,128 @@
+// Browser test: what the calculators do with your answers. Switching units converts the numbers, a changed answer clears the
+// old result, the strength levels agree with the table, no calorie target goes below BMR, and no result widens a phone's page.
+//   npm ci, then node tests/answers.browser.js
+const { chromium } = require("playwright");
+const fs = require("fs"), path_ = require("path"), ROOT = path_.join(__dirname, ".."), BASE = "https://www.bodymath.io";
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; if (process.env.VERBOSE) console.log("  ok  ", m); } else { fail++; console.log("  FAIL", m); } };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), m + (JSON.stringify(a) === JSON.stringify(b) ? "" : ": got " + JSON.stringify(a) + ", want " + JSON.stringify(b)));
+// Each page: what to type to get a result, and what those numbers become in metric. `set` clicks choices first.
+const PAGES = {
+  "1-rep-max-calculator": { fill: { weight: "225" }, metric: { weight: "102.1" } },
+  "calorie-calculator-tdee": { fill: { weight: "180" }, metric: { weight: "81.6" } },
+  "protein-calculator-1": { fill: { weight: "180" }, metric: { weight: "81.6" } },
+  "how-long-should-i-diet-calculator": { fill: { weight: "200", goal: "15" }, metric: { weight: "90.7", goal: "15" } },
+  "strength-standards-calculator": { fill: { bw: "180", "w-squat": "225", "r-squat": "5", "w-bench": "185", "w-deadlift": "315" }, metric: { bw: "81.6", "w-squat": "102.1", "r-squat": "5", "w-bench": "83.9", "w-deadlift": "142.9" } },
+  "muscle-gain-potential-calculator": { fill: { "height-ft": "5", "height-in": "10", weight: "180", wrist: "7", ankle: "9" }, metric: { "height-cm": "177.8", weight: "81.6", wrist: "17.78", ankle: "22.86" } },
+  "vo2-max-calculator": { set: [["method", "walk6"]], fill: { age: "30", weight: "170", rhr: "15", "w6-d": "0.4" }, metric: { age: "30", weight: "77.1", rhr: "15", "w6-d": "0.64" } },
+  "fiber-calculator": { set: [["mode", "estimate"], ["sex", "male"]], fill: { weight: "180" }, metric: { weight: "81.6" } },
+};
+(async () => {
+  const browser = await chromium.launch();
+  const open = async (dir, width, base = BASE) => {
+    const ctx = await browser.newContext({ viewport: { width: width || 390, height: 844 }, reducedMotion: "reduce" }), p = await ctx.newPage();
+    await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== base || u.pathname.startsWith("/ingest")) return r.abort(); await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
+    p.on("pageerror", (e) => ok(false, dir + ": " + e.message)); await p.goto(base + "/" + dir + "/"); await p.waitForTimeout(700); await p.evaluate(() => Promise.all(["16px VT323", "16px Silkscreen"].map((f) => document.fonts.load(f)))); return p;
+  };
+  const pick = (p, name, v) => p.click(`:is(.seg[data-name="${name}"], #${name}) button[data-value="${v}"]`);
+  const fill = async (p, o) => { for (const [k, v] of Object.entries(o)) await p.fill("#" + k, v); };
+  const read = (p, o) => p.evaluate((ids) => Object.fromEntries(ids.map((i) => [i, document.getElementById(i).value])), Object.keys(o));
+  const go = async (p) => { await p.click('#form button[type="submit"]'); await p.waitForTimeout(60); };
+  const shown = (p) => p.locator("#results").isVisible();
+  const slide = (p, id, v) => p.evaluate(([i, x]) => { const e = document.getElementById(i); e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, [id, v]);
+
+  const page = async ([dir, c]) => {
+    const p = await open(dir); for (const s of c.set || []) await pick(p, ...s);
+    await fill(p, c.fill); await go(p); ok(await shown(p), dir + ": gives a result");
+    await pick(p, "units", "metric"); eq(await read(p, c.metric), c.metric, dir + ": to metric"); ok(!await shown(p), dir + ": switching units clears the old result");
+    await go(p); ok(await shown(p), dir + ": the converted numbers give a result");
+    await pick(p, "units", "imperial"); eq(await read(p, c.fill), c.fill, dir + ": and straight back, exactly as typed");
+    await pick(p, "units", "metric"); eq(await read(p, c.metric), c.metric, dir + ": and to metric again"); await pick(p, "units", "imperial");
+    const box = Object.keys(c.fill).find((k) => /weight|^bw/.test(k));
+    await go(p); await p.fill("#" + box, "190"); ok(!await shown(p), dir + ": typing a new number clears the old result");
+    await go(p); ok(await shown(p), dir + ": and the button brings a new one");
+    await p.fill("#" + box, ""); await go(p); ok(!await shown(p), dir + ": an error never sits above an old result");
+    await fill(p, c.fill);
+    const sex = { "1-rep-max-calculator": ["reps", "5"], "fiber-calculator": ["sex", "female"] }[dir] || ["sex", "f"];
+    await go(p); await pick(p, ...sex); ok(!await shown(p), dir + ": a different choice clears the old result");
+    if (await p.locator("#bf").count()) { await go(p); await slide(p, "bf", "30"); ok(!await shown(p), dir + ": moving the body fat slider clears it"); await go(p); await p.evaluate(() => { document.querySelector(".bf-guide").open = true; }); await p.click(".bf-card >> nth=1"); ok(!await shown(p), dir + ": so does tapping a body fat picture"); }
+    await p.evaluate(() => { document.querySelectorAll("#form input[type=number]").forEach((i) => { i.value = ""; }); }); await pick(p, "units", "metric");
+    eq(await p.evaluate(() => [...document.querySelectorAll("#form input[type=number]")].filter((i) => i.value).map((i) => i.id)), [], dir + ": empty boxes stay empty");
+    // Back from Google sign-in, on a page that starts in the other unit: auth.js replays the answers, and the unit switch must not convert them again.
+    // (Accounts are off on the public address, so this part runs on localhost, with nothing outside it reachable.)
+    await p.context().close(); if (dir.startsWith("fiber")) return fits();
+    const l = await open(dir, 390, "http://localhost"); await resumed(l); await l.context().close(); return fits();
+    async function resumed(p) { for (const s of c.set || []) await pick(p, ...s); await fill(p, c.fill); await pick(p, "units", "metric"); await go(p); const was = await read(p, c.metric);
+    await p.evaluate(() => { const own = window.BMSaveSource && window.BMSaveSource.snapshot(), i = own ? own.inputs : {}, f = document.getElementById("form");
+      if (!own) { f.querySelectorAll(".seg[data-name]").forEach((g) => { if (g.dataset.value != null) i[g.dataset.name] = g.dataset.value; }); f.querySelectorAll("select[id]").forEach((e) => { i[e.id] = e.value; }); f.querySelectorAll("input[id]").forEach((e) => { if (!e.closest(".bm-save") && /number|range/.test(e.type) && e.value !== "") i[e.id] = parseFloat(e.value); }); }
+      localStorage.clear(); localStorage.setItem("bm.resume", JSON.stringify({ page: location.pathname, t: Date.now(), cid: "00000000-0000-4000-8000-000000000001", at: new Date().toISOString(), queued: false, inputs: i })); });
+    await p.reload(); await p.waitForTimeout(1500); eq(await read(p, c.metric), was, dir + ": the same numbers after signing in"); ok(await shown(p), dir + ": and the result with them"); }
+    async function fits() { for (const w of [320, 360, 375, 390]) for (const u of ["imperial", "metric"]) {      // no page slides sideways under a result
+      const q = await open(dir, w); for (const s of c.set || []) await pick(q, ...s);
+      await fill(q, c.fill); if (dir.startsWith("strength")) await fill(q, { bw: "440", "w-squat": "655" });
+      if (u === "metric") await pick(q, "units", u); await go(q);
+      ok(await shown(q) && await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll("#results .tbl-wrap")].every((t) => !t.offsetParent || t.scrollWidth <= t.clientWidth + 1)), `${dir}: fits ${w}px in ${u}`); await q.context().close();
+    } }
+  };
+
+  const FAT = Object.keys(PAGES).filter((d) => fs.readFileSync(path_.join(ROOT, d, "index.html"), "utf8").includes('id="bf"')), at = (p) => p.evaluate(() => [document.getElementById("bf").value, document.getElementById("bf-out").textContent, document.querySelector('.bf-card[aria-pressed="true"]').dataset.val]);
+  const others = {
+    async "body fat starts at 20% for men and 28% for women, until it's set"() {
+      ok(FAT.length === 4, "four pages with the slider");
+      for (const d of FAT) { const p = await open(d);
+        eq(await at(p), ["20", "20", "20"], d + ": men"); await pick(p, "sex", "f"); eq(await at(p), ["28", "28", "26"], d + ": women"); await pick(p, "sex", "m"); eq(await at(p), ["20", "20", "20"], d + ": and back");
+        await slide(p, "bf", "35"); await pick(p, "sex", "f"); eq((await at(p))[0], "35", d + ": a set number stays"); await p.context().close();
+        const q = await open(d); await q.evaluate(() => { document.querySelector(".bf-guide").open = true; }); await q.click(".bf-card >> nth=2"); await pick(q, "sex", "f"); eq((await at(q))[0], "10", d + ": so does a tapped picture"); await q.context().close(); }
+    },
+    async "the button always brings the answer into view"() {
+      for (const [d, c] of Object.entries(PAGES)) for (const [w, h] of [[390, 844], [390, 420], [844, 390]]) { const p = await open(d, w); await p.setViewportSize({ width: w, height: h });
+        for (const s of c.set || []) await pick(p, ...s); await fill(p, c.fill); const bad = [];
+        for (const y of [0.15, 0.5, 0.85]) { await p.evaluate((f) => { const b = document.querySelector('#form button[type="submit"]').getBoundingClientRect(); window.scrollBy(0, b.top - innerHeight * f); }, y);
+          await p.evaluate(() => document.querySelector('#form button[type="submit"]').click()); await p.waitForTimeout(80);
+          const v = await p.evaluate(() => { const r = (document.querySelector("#results .big.main .v") || document.querySelector("#results .v")).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }); if (v[0] < 0 || v[1] > v[2]) bad.push([y, ...v]); }
+        ok(!bad.length, `${d}: ${w}x${h} the number is on screen ${JSON.stringify(bad)}`); await p.context().close(); }
+    },
+    async "the distance unit on the 12-minute run"() {
+      const p = await open("vo2-max-calculator"); await pick(p, "method", "cooper"); await p.fill("#c-d", "1.5"); await pick(p, "distunit", "km"); eq(await p.inputValue("#c-d"), "2.41", "miles to km"); await pick(p, "distunit", "mi"); eq(await p.inputValue("#c-d"), "1.5", "and back"); await p.context().close();
+    },
+    async "an edit after a switch wins"() {
+      const p = await open("muscle-gain-potential-calculator"); await fill(p, { "height-ft": "5", "height-in": "11", weight: "180" }); await pick(p, "units", "metric"); await fill(p, { "height-cm": "183", weight: "80" }); await pick(p, "units", "imperial");
+      eq(await read(p, { "height-ft": 0, "height-in": 0, weight: 0 }), { "height-ft": "6", "height-in": "0", weight: "176.4" }, "edited height and weight"); await p.context().close();
+    },
+    async "strength: lift what the table says and you're at that level"() {
+      const p = await open("strength-standards-calculator"); let n = 0; const wrong = [];
+      for (const u of ["imperial", "metric"]) { await pick(p, "units", u); for (const sex of ["m", "f"]) { await pick(p, "sex", sex); for (const bw of u === "metric" ? [48, 61, 75, 82, 104.5] : [105, 135, 150, 180, 233]) {
+        await p.fill("#bw", String(bw));
+        const r = await p.evaluate(() => { const $ = (i) => document.getElementById(i), sub = () => document.querySelector('#form button[type="submit"]').click(), L = ["squat", "bench", "deadlift"], N = ["Beginner", "Novice", "Intermediate", "Advanced", "Elite"], out = [];
+          L.forEach((l) => { $("w-" + l).value = ""; $("r-" + l).value = "1"; }); sub();
+          const table = [...document.querySelectorAll("#r-table tr")].map((t) => [...t.cells].slice(1).map((x) => parseFloat(x.textContent.replace(/,/g, ""))));
+          N.forEach((name, i) => { const kg = document.querySelector('.seg[data-name="units"]').dataset.value === "metric", near = kg ? -1 : -2, under = kg ? -1.5 : -3;      // near: rounds up to the table's number
+            [0, near, under].forEach((d) => { L.forEach((l, k) => { $("w-" + l).value = table[k][i] + d; }); sub();
+              const got = [...document.querySelectorAll(".lift-card")].map((x) => [x.querySelector(".lvl").textContent, x.querySelector(".lift-sub").textContent]), want = d === under ? N[i - 1] || "Untrained" : name;
+              got.forEach(([lvl, line], k) => out.push([lvl === want && !/ · 0 /.test(line) && (d !== under || line.includes(" · " + -under + " ")), l_(k), table[k][i] + d, lvl, line])); }); });
+          function l_(k) { return L[k]; } return out; });
+        r.forEach((x) => { n++; if (!x[0]) wrong.push([u, sex, bw, ...x.slice(1)]); }); } } }
+      ok(n === 900 && !wrong.length, `strength: ${n} lifts on and just under the table's numbers, ${wrong.length} wrong ${JSON.stringify(wrong.slice(0, 3))}`);
+      const lvl = () => p.innerText(".lift-card .lvl"); await pick(p, "units", "imperial"); await pick(p, "sex", "m"); await fill(p, { bw: "180", "w-squat": "225", "w-bench": "", "w-deadlift": "" }); await go(p); eq(await lvl(), "NOVICE", "strength: 225 lb at 180"); await pick(p, "units", "metric"); await go(p); eq(await lvl(), "NOVICE", "strength: the same lift in kg"); await p.context().close();
+    },
+    async "TDEE: no target below BMR"() {
+      const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => { const e = document.getElementById(i); return parseInt((e.dataset.final || e.textContent).replace(/[^\d]/g, ""), 10); }, id), t = (id) => p.innerText("#" + id);
+      let floors = 0, bad = [];
+      for (const [sex, w, bf, steps, hours] of [["f", 155, 33, 4000, "0.5"], ["m", 185, 22, 8000, "3"], ["m", 200, 9, 14000, "7.5"], ["f", 98, 40, 1000, "0.5"], ["m", 320, 45, 1000, "0.5"]]) {
+        await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", hours); await go(p); const bmr = await n("r-bmr"), tdee = await n("r-tdee");
+        for (const [goal, k] of [["cut", 3], ["bulk", 3], ["recomp", 3]]) { await pick(p, "goal", goal); for (let i = 0; i < k; i++) {
+          await p.click(`#g-pace button >> nth=${i}`); const cal = await n("g-cal"), diff = await t("g-diff"), says = await p.locator("#g-tip").isVisible() && /stops at your BMR/.test(await t("g-tip"));
+          if (cal < bmr || says !== (cal === bmr)) bad.push([sex, w, goal, i, cal, bmr, says]);
+          if (cal === bmr) { floors++; if (goal === "cut") { const rate = parseFloat((await t("g-sub")).match(/-([\d.]+) lb/)[1]); if (Math.abs(rate - (tdee - cal) * 7 / 3500) > 0.06) bad.push(["rate", rate, tdee, cal]); } }
+          if (diff !== "At maintenance" && Math.abs(tdee - cal) !== parseInt(diff.replace(/[^\d]/g, ""), 10)) bad.push(["sum", tdee, cal, diff]);
+          ok(await shown(p), "TDEE: choosing a goal or pace keeps the result"); } }
+      }
+      ok(!/(at your BMR to|right at it|pace slider)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");
+      ok(floors > 5 && !bad.length, `TDEE: 45 targets, ${floors} held at BMR, wrong: ${JSON.stringify(bad.slice(0, 4))}`); await p.context().close();
+    },
+  };
+  const only = process.argv[2], jobs = Object.entries(PAGES).map((e) => [e[0], () => page(e)]).concat(Object.entries(others)).filter(([n]) => !only || n.includes(only));
+  const next = async () => { for (let j; (j = jobs.shift());) await j[1]().catch((e) => ok(false, j[0] + ": " + e.message.split("\n")[0])); };
+  await Promise.all([next(), next(), next(), next()]);
+  await browser.close(); console.log(`answers: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})();
