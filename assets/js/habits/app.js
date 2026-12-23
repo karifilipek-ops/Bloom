@@ -406,8 +406,7 @@
       '<ol class="hb-week" aria-label="Choose a day">' + strip + "</ol>" +
       '<div class="hb-weeknav' + (isToday ? " hb-ontoday" : "") + '">' + (canPrev ? '<button type="button" class="hb-link hb-wprev" data-act="day" data-d="' + L.addDays(ws, -7) + '">' + icon("back", 16) + " Earlier</button>" : "<span></span>") +
       (isToday ? "" : '<button type="button" class="hb-link hb-wtoday" data-act="day" data-d="' + S.today + '">Back to today</button>') +
-      (canNext ? '<button type="button" class="hb-link hb-wnext" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div></section>" +
-      (M ? '<p class="hb-peek" aria-hidden="true">' + (pending.length ? "Up next" : "Your habits") + icon("next", 16) + "</p>" : "");
+      (canNext ? '<button type="button" class="hb-link hb-wnext" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div></section>";
     if (M && ws <= editFrom()) main += '<p class="hb-small hb-older">' + esc(COPY_OLDER) + "</p>";   // the oldest week that can be changed
     if (M) main += tzCard();
     if (date > S.today) main += '<p class="hb-banner"><span>Planned for ' + esc(rel.toLowerCase() === "tomorrow" ? "tomorrow" : L.longDate(date)) + ". You can check these off on the day.</span></p>";
