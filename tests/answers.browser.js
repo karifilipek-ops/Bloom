@@ -101,6 +101,7 @@ const PAGES = {
           if (diff !== "At maintenance" && Math.abs(tdee - cal) !== parseInt(diff.replace(/[^\d]/g, ""), 10)) bad.push(["sum", tdee, cal, diff]);
           ok(await shown(p), "TDEE: choosing a goal or pace keeps the result"); } }
       }
+      ok(!/(at your BMR to|right at it)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");
       ok(floors > 5 && !bad.length, `TDEE: 45 targets, ${floors} held at BMR, wrong: ${JSON.stringify(bad.slice(0, 4))}`); await p.context().close();
     },
   };
