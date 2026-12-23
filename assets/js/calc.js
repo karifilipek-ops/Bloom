@@ -320,6 +320,33 @@ window.Bloom = (function () {
     } finally { refilling = false; }
   });
 
+  // "Next up" on a page marked data-carry takes what was typed along, so nobody enters the same body twice. Only the answers the
+  // next page also asks for, only through that button, and only once; it fills the form and leaves Calculate to the visitor.
+  var CARRY = "bm.carry", CARRIED = { choices: ["units", "sex"], fields: ["height-ft", "height-in", "height-cm", "weight", "bf"] };
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest("a.next-card[data-carry]"), form = document.getElementById("form");
+    if (!link || !form) return;
+    var a = { to: link.pathname, t: Date.now(), choices: {}, fields: {} };
+    CARRIED.choices.forEach(function (n) { var g = $('.seg[data-name="' + n + '"]', form); if (g) a.choices[n] = g.dataset.value; });
+    CARRIED.fields.forEach(function (id) { var f = document.getElementById(id); if (f && f.value) a.fields[id] = f.value; });
+    try { sessionStorage.setItem(CARRY, JSON.stringify(a)); } catch (err) {}
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var a = null, form = document.getElementById("form"), nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    try { a = JSON.parse(sessionStorage.getItem(CARRY)); sessionStorage.removeItem(CARRY); } catch (e) {}
+    if (!a || !form || a.to !== location.pathname || Date.now() - a.t > 60000 || (nav && nav.type !== "navigate")) return;
+    CARRIED.choices.forEach(function (n) {
+      var b = $('.seg[data-name="' + n + '"] button[data-value="' + a.choices[n] + '"]', form);
+      if (b && b.getAttribute("aria-pressed") !== "true") b.click();
+    });
+    CARRIED.fields.forEach(function (id) {
+      var f = document.getElementById(id);
+      if (!f || !form.contains(f) || a.fields[id] == null) return;
+      f.value = a.fields[id];
+      ["input", "change"].forEach(function (ev) { f.dispatchEvent(new Event(ev, { bubbles: true })); });
+    });
+  });
+
   // An error message. Given the id of the field it's about, that field is outlined red and the message sits
   // right under the Calculate button (where you are when you tap it); otherwise it goes above the button as before.
   function error(form, msg, fieldId) {
@@ -337,6 +364,19 @@ window.Bloom = (function () {
     }
     box.textContent = msg;
     box.hidden = false;
+    if (field && !window.BMSaveSource) {      // the box it means can be a screen or more above the button: offer the way there (1-Rep Max and Where Do You Rank have their own forms)
+      var at = field.getBoundingClientRect();
+      if (at.top < 0 || at.bottom > window.innerHeight) {
+        var go = document.createElement("button");
+        go.type = "button"; go.className = "err-go"; go.textContent = "Show me";
+        go.addEventListener("click", function () {
+          var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+          field.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+          (/^(INPUT|SELECT)$/.test(input.tagName) ? input : $("button", input) || input).focus({ preventScroll: true });
+        });
+        box.appendChild(document.createTextNode(" ")); box.appendChild(go);
+      }
+    }
     if (field) {
       field.classList.add("field-invalid");
       var clear = function () { field.classList.remove("field-invalid"); box.hidden = true; input.removeEventListener("input", clear); };
