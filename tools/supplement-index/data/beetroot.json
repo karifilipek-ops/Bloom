@@ -3,8 +3,8 @@
  "name": "Beetroot",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Worth a try for a few extra reps: the effect is small, it works the same day, and it won't raise your max.",
+ "status": "reviewed",
+ "one_liner": "Worth a try for an extra rep or two: the effect is small, it works the same day, and it won't raise your max.",
  "rows": [
   {
    "id": "muscle-endurance",
@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 22,
-   "studies_basis": "Poon 2025 umbrella review: 22 studies of muscular endurance pooled. A separate review of beetroot products only, in men, had 16 (Evangelista 2024).",
+   "studies": 16,
+   "studies_basis": "Evangelista 2024: 16 studies of beetroot products only, in men. The Poon 2025 umbrella review pooled 22 studies of nitrate from any source.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -22,7 +22,7 @@
    "grade_override": null,
    "grade_reason": "Several reviews point the same way, but the gain is small and most of the trials have weak spots.",
    "safety_label": null,
-   "effect_number": "SMD 0.48 (95% CI 0.23 to 0.74), 22 nitrate studies. Beetroot products only, in men: 0.31 (0.10 to 0.51), 16 studies.",
+   "effect_number": "Beetroot products only, in men: SMD 0.31 (95% CI 0.10 to 0.51), 16 studies. Nitrate from any source: 0.48 (0.23 to 0.74), 22 studies.",
    "real_life": "Roughly 1 or 2 extra reps on a set of 10, on average. Some people get nothing.",
    "groups": [
     {
@@ -35,25 +35,13 @@
     },
     {
      "group": "Over 12 weeks of lifting",
-     "finding": "No added gains in 27 adults averaging 56 years old who drank it daily while training."
+     "finding": "No added strength or muscle in 28 inactive adults averaging 56 years old who drank it daily while training. They did end up walking a bit faster than the placebo group."
     }
    ],
    "dose": "About 400 to 800 mg nitrate",
    "duration": "One dose, or 3 to 7 days",
-   "plain_english": "This is the best reason for a lifter to try it. People tend to squeeze out an extra rep or two before failing. That's a same-day boost, though. The one 12-week lifting trial we found saw no extra gains from drinking it every day.",
+   "plain_english": "This is the best reason for a lifter to try it. People tend to squeeze out an extra rep or two before failing. That's a same-day boost, though. The one 12-week lifting trial we found, in 28 middle-aged adults, saw no extra strength or muscle from daily use.",
    "sources": [
-    {
-     "pmid": "40085422",
-     "doi": "10.1007/s40279-025-02194-6",
-     "title": "Dietary Nitrate Supplementation and Exercise Performance: An Umbrella Review of 20 Published Systematic Reviews with Meta-analyses",
-     "first_author": "Poon",
-     "year": 2025,
-     "journal": "Sports Med",
-     "type": "umbrella review",
-     "read": "full_text",
-     "finding_quote": "muscular endurance (SMD: 0.48; 95% CI 0.23-0.74)",
-     "funding_or_coi": null
-    },
     {
      "pmid": "37167368",
      "doi": "10.1080/27697061.2023.2211318",
@@ -64,6 +52,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "BRS administration resulted in a positive effect on muscular endurance (SMD: 0.31; 95% confidence interval (CI): 0.10 to 0.51; p < 0.01; n = 16 studies).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40085422",
+     "doi": "10.1007/s40279-025-02194-6",
+     "title": "Dietary Nitrate Supplementation and Exercise Performance: An Umbrella Review of 20 Published Systematic Reviews with Meta-analyses",
+     "first_author": "Poon",
+     "year": 2025,
+     "journal": "Sports Med",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "muscular endurance (SMD: 0.48; 95% CI 0.23-0.74)",
      "funding_or_coi": null
     },
     {
@@ -91,8 +91,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the newest beetroot review, counting only sets taken to failure left an unclear result (0.51, -0.04 to 1.05). A 12-week trial found no added benefit.",
+   "counter_evidence": "In the newest beetroot review, counting only sets taken to failure left an unclear result (0.51, -0.04 to 1.05). A 12-week trial found no added strength or muscle, though a companion report found better walking speed.",
    "counter_sources": [
+    {
+     "pmid": "41525148",
+     "doi": "10.1152/ajpregu.00195.2025",
+     "title": "Limited effects of dietary nitrate supplementation with resistance training on skeletal muscle and vascular outcomes in middle-aged and older adults",
+     "first_author": "McIntosh",
+     "year": 2026,
+     "journal": "Am J Physiol Regul Integr Comp Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BRJ supplementation does not enhance RT adaptations in middle-aged and older adults",
+     "funding_or_coi": null
+    },
     {
      "pmid": "42829363",
      "doi": "10.1007/s00421-026-06460-x",
@@ -104,6 +116,18 @@
      "read": "abstract",
      "finding_quote": "However, BRJ supplementation did not confer additional benefits with any of the outcomes.",
      "funding_or_coi": "One author is affiliated with a lab named after the supplement company Nutrabolt."
+    },
+    {
+     "pmid": "41408034",
+     "doi": "10.1007/s11357-025-02048-z",
+     "title": "Beyond strength: dietary nitrate augments self-selected functional mobility after resistance training in middle-aged adults",
+     "first_author": "Peoples",
+     "year": 2026,
+     "journal": "Geroscience",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant between-group differences favoring the BRJ group for gait speed (adjusted means: 1.38 vs 1.27 m/s, p = .010)",
+     "funding_or_coi": null
     }
    ]
   },
@@ -115,17 +139,21 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 42,
-   "studies_basis": "Poon 2025 umbrella review: 42 studies of timed races or rides. It also pooled 41 studies of how long people last at a fixed pace. Some trials did both, so the two aren't added together.",
+   "studies_basis": "Poon 2025 umbrella review: 42 studies of timed races or rides, using nitrate from any source. It also pooled 41 studies of how long people last at a fixed pace. Some trials did both, so the two aren't added together. We found no review with a study count for beetroot alone. The closest one, on nitrate-rich foods and predominantly beetroot juice, agrees (d'Unienville 2021).",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "People last longer at a set pace (41 studies), but finishing times didn't improve (42 studies).",
+   "grade_reason": "People last longer at a set pace (41 studies), but finishing times barely move (42 studies). These are studies of nitrate, mostly from beetroot juice.",
    "safety_label": null,
-   "effect_number": "Time to exhaustion: SMD 0.33 (95% CI 0.19 to 0.47), about 25 seconds longer. Time trials: SMD -0.03 (-0.14 to 0.09), no clear change.",
+   "effect_number": "Nitrate from any source. Time to exhaustion: SMD 0.33 (95% CI 0.19 to 0.47), about 25 seconds longer. Time trials: SMD -0.03 (-0.14 to 0.09), no clear change.",
    "real_life": "You may hold a hard pace about 25 seconds longer. Don't count on a faster race time.",
    "groups": [
+    {
+     "group": "Nitrate-rich foods only, mostly beetroot juice",
+     "finding": "Same picture: people last a bit longer (0.31, 19 trials), while finishing times improve by too little to notice (0.12, 39 trials)."
+    },
     {
      "group": "Very fit endurance athletes",
      "finding": "No benefit. It fades as fitness goes up."
@@ -192,7 +220,7 @@
      "journal": "J Int Soc Sports Nutr",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "beetroot juice may confer the greatest benefit in males of lower fitness, particularly during TTE tests",
+     "finding_quote": "with studies predominantly using beetroot juice as the delivery method",
      "funding_or_coi": "Authors report no funding."
     },
     {
@@ -231,29 +259,29 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 27,
-   "studies_basis": "Poon 2025 umbrella review: 27 studies of peak power.",
+   "studies": 13,
+   "studies_basis": "Cai 2026: 13 trials of beetroot juice only that measured average power. Another 2026 review of beetroot juice had 7 trials of peak power and 6 of average power. The Poon 2025 umbrella review pooled 27 studies of nitrate from any source.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two big reviews found a gain and three others found none.",
+   "grade_reason": "Several reviews found a small gain and several found none, including one in athletes only.",
    "safety_label": null,
-   "effect_number": "Peak power: SMD 0.25 (95% CI 0.10 to 0.39) in the largest pooling. In athletes only: 0.13 (-0.07 to 0.32), not clear.",
+   "effect_number": "Beetroot juice only, average power: SMD 0.43 (95% CI 0.21 to 0.64, 13 trials) in one 2026 review, but 0.22 (-0.08 to 0.52, 6 trials) in another. Peak power: 0.19 (-0.05 to 0.43, 7 trials), not clear. Nitrate from any source, peak power: 0.25 (0.10 to 0.39, 27 studies).",
    "real_life": "At best about 5% more power on a single all-out effort. In athletes it may be nothing.",
    "groups": [
     {
      "group": "One dose before training",
-     "finding": "Better than several days of use in one review of 19 studies (0.54 against 0.22)."
+     "finding": "Better than several days of use in one review of 19 nitrate studies (0.54 against 0.22)."
+    },
+    {
+     "group": "Women",
+     "finding": "A small gain in one 2025 review of nitrate (0.38, 0.06 to 0.69)."
     },
     {
      "group": "Trained athletes",
-     "finding": "No clear gain across 12 studies."
-    },
-    {
-     "group": "Average power",
-     "finding": "One review found a small gain (0.20). Another, in athletes, found none (0.04)."
+     "finding": "No clear gain across 12 studies of nitrate."
     },
     {
      "group": "Jump height",
@@ -262,8 +290,20 @@
    ],
    "dose": "About 400 to 800 mg nitrate",
    "duration": "One dose, or up to 2 weeks",
-   "plain_english": "The reviews don't agree here. Some found a small bump in peak power, around 5%. Others, including one in athletes only, found nothing clear. If you want more power, creatine has stronger evidence.",
+   "plain_english": "The reviews don't agree here. Some found a small bump in power, around 5%. Others, looking at much the same kind of trials, found nothing clear. If you want more power, creatine has stronger evidence.",
    "sources": [
+    {
+     "pmid": "42445795",
+     "doi": "10.3389/fnut.2026.1844096",
+     "title": "Effectiveness of beetroot juice on aerobic and anaerobic exercise performance: systematic review and meta-analysis",
+     "first_author": "Cai",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "MPO (SMD = 0.43, 95% CI 0.21 to 0.64, p < 0.001)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "40085422",
      "doi": "10.1007/s40279-025-02194-6",
@@ -274,6 +314,30 @@
      "type": "umbrella review",
      "read": "full_text",
      "finding_quote": "peak power output (PPO; SMD: 0.25; 95% CI 0.10 to 0.39)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35604074",
+     "doi": "10.1080/07315724.2022.2037475",
+     "title": "The Effect of Dietary Nitrate on the Contractile Properties of Human Skeletal Muscle: A Systematic Review and Meta-Analysis",
+     "first_author": "Esen",
+     "year": 2023,
+     "journal": "J Am Nutr Assoc",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "supplementation demonstrated a small improvement in PPO (SMD = 0.25, P = 0.030) and MPO (SMD = 0.28, P = 0.030)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41010367",
+     "doi": "10.3390/life15091425",
+     "title": "Does Nitrate Supplementation Improve Muscle Strength, Power, and Sprint Performance in Females? A Systematic Review and Meta-Analysis",
+     "first_author": "Meng",
+     "year": 2025,
+     "journal": "Life (Basel)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "A statistically significant, small-to-moderate improvement was observed in power (SMD = 0.38, 95% CI: 0.06 to 0.69, p < 0.05).",
      "funding_or_coi": null
     },
     {
@@ -289,7 +353,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2026 review in athletes found no clear effect on peak or average power, and signs that unflattering results went unpublished. A 2026 sprint review and a 2023 review also found no peak power gain.",
+   "counter_evidence": "A 2026 review in athletes found no clear effect on peak or average power, and signs that unflattering results went unpublished. A 2026 sprint review of beetroot juice, a 2024 review of cycling sprints and a 2023 review also found no peak power gain, though the 2023 one did find slightly more average power (0.20).",
    "counter_sources": [
     {
      "pmid": "42931603",
@@ -316,6 +380,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "39203900",
+     "doi": "10.3390/nu16162764",
+     "title": "Effects of Dietary Nitrate Supplementation on High-Intensity Cycling Sprint Performance in Recreationally Active Adults: A Systematic Review and Meta-Analysis",
+     "first_author": "Tan",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "but not on mean power, peak power, or minimum power",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "37371924",
      "doi": "10.3390/antiox12061194",
      "title": "Effects of Dietary Nitrate Supplementation on Performance during Single and Repeated Bouts of Short-Duration High-Intensity Exercise: A Systematic Review and Meta-Analysis of Randomised Controlled Trials",
@@ -336,16 +412,16 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 27,
-   "studies_basis": "Poon 2025 umbrella review: 27 studies of muscular strength.",
+   "studies": 18,
+   "studies_basis": "Evangelista 2024: 18 studies of beetroot products only, in men. The Poon 2025 umbrella review pooled 27 studies of nitrate from any source.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Studied in 27 trials and your max doesn't move.",
+   "grade_reason": "Across 18 beetroot studies, strength when you're fresh didn't clearly change. The newest beetroot review also found no clear gain.",
    "safety_label": null,
-   "effect_number": "SMD 0.05 (95% CI -0.09 to 0.19). Beetroot only: 0.07 (-0.02 to 0.16).",
+   "effect_number": "Beetroot only, max strength: 0.07 (95% CI -0.02 to 0.16) in the newest review. Nitrate from any source: 0.05 (-0.09 to 0.19), 27 studies.",
    "real_life": "Don't expect a bigger one-rep max.",
    "groups": [
     {
@@ -382,7 +458,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2024 review in men found a small gain (0.26, 18 studies), but only when strength was tested in a tired state.",
+   "counter_evidence": "The 2024 review of 18 beetroot studies in men did find a small average gain (0.26, 0.03 to 0.48), but it came from tests done when people were already tired. Fresh strength showed no clear gain.",
    "counter_sources": [
     {
      "pmid": "37167368",
@@ -406,13 +482,13 @@
    "effect": "trivial",
    "direction": "improves",
    "studies": 13,
-   "studies_basis": "Szymocha 2026 review of team-sport athletes: 13 trials of repeated sprints. 4 found a benefit, 8 found no difference and 1 found it worse. 11 could be pooled.",
+   "studies_basis": "Szymocha 2026 review of nitrate, typically given as beetroot juice, in team-sport athletes: 13 trials of repeated sprints. 4 found a benefit, 8 found no difference and 1 found it worse. 11 could be pooled.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Most of the 13 trials found no difference, and the pooled gain is too small to notice.",
+   "grade_reason": "Most of the 13 trials found no difference, and the pooled gain is too small to notice. The trials used nitrate, typically from beetroot juice.",
    "safety_label": null,
    "effect_number": "Repeated sprints: g 0.09 (95% CI 0.01 to 0.17), 11 trials. 10 m and 20 m sprints: no clear change.",
    "real_life": "Your sprint times will look the same.",
@@ -478,27 +554,39 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 20,
-   "studies_basis": "Gao 2021 meta-analysis: 20 studies that asked people how hard the exercise felt.",
+   "studies": 13,
+   "studies_basis": "Eroglu 2026: 13 studies of beetroot juice that asked people how hard the exercise felt. Gao 2021 had 20 studies of nitrate from any source.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "20 studies asked how hard the exercise felt, and there was no difference.",
+   "grade_reason": "13 beetroot juice trials asked how hard the exercise felt, and there was no clear difference.",
    "safety_label": null,
-   "effect_number": "Effort rating: 0.11 points lower (95% CI 0.34 lower to 0.12 higher), not a clear change.",
+   "effect_number": "Beetroot juice: SMD -0.08 (95% CI -0.27 to 0.10), 13 trials. Nitrate from any source: 0.11 points lower on the effort scale (0.34 lower to 0.12 higher), 20 studies.",
    "real_life": "The same workout will feel just as hard.",
    "groups": [
     {
-     "group": "Sprint workouts",
-     "finding": "No difference across 13 trials."
+     "group": "Longer exercise",
+     "finding": "No clear difference across 20 studies of nitrate from any source."
     }
    ],
    "dose": "Varied",
    "duration": "One dose to about 2 weeks",
    "plain_english": "Hard sets still feel hard. Even when people last longer, they don't rate the work as easier. This is about effort during exercise, not everyday tiredness.",
    "sources": [
+    {
+     "pmid": "42588136",
+     "doi": "10.3390/nu18152513",
+     "title": "The Effects of Beetroot Juice Supplementation on Performance and Fatigue During Single and Repeated Sprints: A Systematic Review and Meta-Analysis",
+     "first_author": "Eroglu",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "BRJ supplementation did not significantly affect RPE (SMD = −0.08, 95% CI: −0.27 to 0.10, p = 0.371).",
+     "funding_or_coi": null
+    },
     {
      "pmid": "34243756",
      "doi": "10.1186/s12970-021-00450-4",
@@ -509,18 +597,6 @@
      "type": "meta-analysis",
      "read": "full_text",
      "finding_quote": "We found no significant difference on perceived exertion, time trial performance and work done.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "42588136",
-     "doi": "10.3390/nu18152513",
-     "title": "The Effects of Beetroot Juice Supplementation on Performance and Fatigue During Single and Repeated Sprints: A Systematic Review and Meta-Analysis",
-     "first_author": "Eroglu",
-     "year": 2026,
-     "journal": "Nutrients",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "No significant effects were observed for countermovement jump, peak or mean power, 10 m or 20 m sprint performance, perceived exertion, heart rate, or blood lactate.",
      "funding_or_coi": null
     }
    ],
@@ -535,7 +611,7 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 10,
-   "studies_basis": "Counted by hand from the tables in Xu 2026: 10 beetroot trials.",
+   "studies_basis": "Counted by hand from the tables in Xu 2026: 10 beetroot trials. 6 found less soreness, 2 found it only for some muscles or times, and 2 reported no difference.",
    "participants": 178,
    "consistency": "low",
    "quality": "some_concerns",
@@ -548,16 +624,16 @@
    "groups": [
     {
      "group": "People who already train",
-     "finding": "This is where the benefit showed up."
+     "finding": "This is where the benefit was clear at two days (SMD -1.92, -3.33 to -0.51)."
     },
     {
-     "group": "Beginners",
-     "finding": "No clear benefit."
+     "group": "Untrained or recreational",
+     "finding": "No clear benefit at two days."
     }
    ],
    "dose": "Beetroot juice, amounts varied",
    "duration": "1 to 7 days around the workout, often 3",
-   "plain_english": "Beetroot juice drinkers were less sore one and two days after hard exercise. The catch is that it's only about 180 people, and the result weakens when certain types of workout are left out. Promising, not proven.",
+   "plain_english": "Beetroot juice drinkers were less sore one and two days after hard exercise. The clearest benefit was in trained people. The catch is that it's only about 180 people, and the result weakens when certain types of workout are left out. Promising, not proven.",
    "sources": [
     {
      "pmid": "42959749",
@@ -598,6 +674,58 @@
      "finding_quote": "the sparse network, substantial heterogeneity, and low certainty of evidence preclude firm clinical conclusions",
      "funding_or_coi": null
     }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "40431460",
+     "who": "Salem 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39224139",
+     "who": "Ahmadpour 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26537365",
+     "who": "Clifford 2016 (drop jumps, two doses)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27548212",
+     "who": "Clifford 2016 (repeated sprints)",
+     "result": "split"
+    },
+    {
+     "pmid": "28165768",
+     "who": "Clifford 2017 (marathon)",
+     "result": "none"
+    },
+    {
+     "pmid": "27267689",
+     "who": "Clifford 2017 (repeated bout)",
+     "result": "none"
+    },
+    {
+     "pmid": "28719765",
+     "who": "Clifford 2017 (juice against sodium nitrate)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37686795",
+     "who": "Hemmatinafar 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40323707",
+     "who": "Daneshparvar 2025",
+     "result": "split"
+    },
+    {
+     "pmid": "32125249",
+     "who": "Daab 2021",
+     "result": "benefit"
+    }
    ]
   },
   {
@@ -607,16 +735,16 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Beba 2026 meta-analysis: 7 beetroot juice trials after muscle-damaging exercise. Strength was measured in 6 and jump height in 5.",
-   "participants": 174,
+   "studies": 6,
+   "studies_basis": "Beba 2026 meta-analysis of beetroot juice: 6 trials measured strength and 5 of those measured jump height. A seventh trial measured only a blood marker, so it isn't counted.",
+   "participants": 154,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The averages favor beetroot juice, but there are only 7 small trials and they vary a lot.",
+   "grade_reason": "The averages favor beetroot juice, but there are only 6 small trials. Jumping clearly improved in 3 of 5, strength in just 1 of 6.",
    "safety_label": null,
-   "effect_number": "Strength came back about 9 percentage points further (95% CI 7.6 to 10.3), jump height about 5 (4.1 to 5.3).",
+   "effect_number": "Jump height came back about 5 percentage points further (95% CI 4.1 to 5.3, 5 trials), strength about 9 (7.6 to 10.3, 6 trials).",
    "real_life": "You might bounce back a little faster after a brutal session.",
    "groups": [
     {
@@ -626,7 +754,7 @@
    ],
    "dose": "Beetroot juice, amounts varied",
    "duration": "A few days around the workout",
-   "plain_english": "In a handful of small trials, strength and jumping came back a bit faster with beetroot juice. The trials disagree on how much, and some had design problems. It makes most sense when you have to perform again within a day or two.",
+   "plain_english": "In a handful of small trials, jumping, and maybe strength, came back a bit faster with beetroot juice. The trials disagree on how much, and some had design problems. It makes most sense when you have to perform again within a day or two.",
    "sources": [
     {
      "pmid": "42583675",
@@ -789,30 +917,38 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Counted by hand from the tables in Celik 2026: 6 of its 13 nitrate trials used beetroot juice.",
+   "studies": 37,
+   "studies_basis": "Counted by hand from PubMed: 37 randomized trials of beetroot juice or powder that scanned how far an artery widens. 24 found a benefit, 3 found it only at some doses or in some people, and 10 found no difference. One more (Somani 2022) looks like the same women as a 2024 trial, so it isn't counted twice.",
    "participants": null,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "The average is positive, but only 6 of the trials used beetroot juice and results vary widely.",
+   "grade_reason": "24 of 37 beetroot trials found arteries opened wider, and the pooled gain is clear. It's small, and the size varies a lot between trials.",
    "safety_label": null,
-   "effect_number": "Arteries opened 1.5 percentage points wider (95% CI 0.7 to 2.3) across 13 trials of any nitrate source.",
+   "effect_number": "Arteries opened 1.6 percentage points wider (95% CI 0.6 to 2.6) with nitrate from food, mostly beetroot juice (10 comparisons). An older review of beetroot only found 0.6 points.",
    "real_life": "Something a lab scan can pick up. You won't feel it directly.",
    "groups": [
     {
+     "group": "Healthy people",
+     "finding": "Clear gain across nitrate trials (1.6 points, 0.5 to 2.7)."
+    },
+    {
      "group": "Within hours of a dose",
-     "finding": "A bigger effect than with daily use (1.9 against 0.9 points)."
+     "finding": "A bigger effect than with daily use (1.9 against 0.9 points, any nitrate source)."
+    },
+    {
+     "group": "Tiny vessels in the skin",
+     "finding": "No effect in a trial of younger and older adults."
     },
     {
      "group": "Women past menopause",
-     "finding": "No clear change across trials of nitrate or citrulline."
+     "finding": "No clear change in one review that pooled nitrate with citrulline."
     }
    ],
-   "dose": "Varied",
-   "duration": "One dose to several weeks",
-   "plain_english": "Your body turns the nitrate into nitric oxide, which helps blood vessels relax. Scans show arteries opening slightly more, but not in every trial. Nobody has shown that this means a better pump.",
+   "dose": "About 400 to 800 mg nitrate",
+   "duration": "One dose to 12 weeks",
+   "plain_english": "Your body turns the nitrate into nitric oxide, which helps blood vessels relax. In most beetroot trials, scans showed arteries opening slightly wider. About a quarter found no change. Nobody has shown that this means a better pump.",
    "sources": [
     {
      "pmid": "40679494",
@@ -825,10 +961,58 @@
      "read": "full_text",
      "finding_quote": "inorganic nitrate consumption improves FMD response by more than 1%, a clinically relevant magnitude for the prevention of cardiovascular disease",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "34119659",
+     "doi": "10.1016/j.niox.2021.06.002",
+     "title": "The effect of beetroot inorganic nitrate supplementation on cardiovascular risk factors: A systematic review and meta-regression of randomized controlled trials",
+     "first_author": "Bahrami",
+     "year": 2021,
+     "journal": "Nitric Oxide",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "increased Endothelial function (Flow Mediated Dilation: 0.62%, p = 0.002)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26607938",
+     "doi": "10.3945/ajcn.115.116244",
+     "title": "Dietary nitrate improves vascular function in patients with hypercholesterolemia: a randomized, double-blind, placebo-controlled study",
+     "first_author": "Velmurugan",
+     "year": 2016,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Dietary nitrate resulted in an absolute increase in the FMD response of 1.1% (an ∼24% improvement from baseline) with a worsening of 0.3% in the placebo group (P < 0.001).",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A trial of beetroot powder (200 mg nitrate) in 18 men after a fatty meal found no clear difference. A 2026 review in women past menopause found no clear change.",
+   "counter_evidence": "10 of the 37 trials found no difference, including one with 400 mg of nitrate in healthy young adults and one 12-week trial alongside lifting. The main review we use warns that unflattering results may have gone unpublished. A 2026 review in women past menopause found no clear change.",
    "counter_sources": [
+    {
+     "pmid": "42639731",
+     "doi": "10.1039/d6fo02338j",
+     "title": "Acute dietary nitrate supplementation attenuates caffeine-induced increase in arterial stiffness in healthy adults: a randomized cross-over trial",
+     "first_author": "McLellan",
+     "year": 2026,
+     "journal": "Food Funct",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "macrovascular endothelial function were not altered with BR or CAF compared to PL",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41525148",
+     "doi": "10.1152/ajpregu.00195.2025",
+     "title": "Limited effects of dietary nitrate supplementation with resistance training on skeletal muscle and vascular outcomes in middle-aged and older adults",
+     "first_author": "McIntosh",
+     "year": 2026,
+     "journal": "Am J Physiol Regul Integr Comp Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant group × time interactions were observed for whole body lean mass, mid-thigh muscle cross-sectional area, popliteal artery FMD outcomes",
+     "funding_or_coi": null
+    },
     {
      "pmid": "33207606",
      "doi": "10.3390/nu12113520",
@@ -839,6 +1023,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No significant differences between meals were observed for postprandial FMD (p = 0.45) levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35352014",
+     "doi": "10.1038/s41430-022-01115-4",
+     "title": "No effect of nitrate-rich beetroot juice on microvascular function and blood pressure in younger and older individuals: a randomised, placebo-controlled double-blind pilot study",
+     "first_author": "Rogerson",
+     "year": 2022,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Beetroot juice had no effect on blood pressure or microvascular endothelial function in young and older individuals.",
      "funding_or_coi": null
     },
     {
@@ -853,6 +1049,193 @@
      "finding_quote": "No significant effects were observed for flow-mediated dilation (FMD; MD 0.99 percentage points; 95% CI -0.95, 2.93)",
      "funding_or_coi": null
     }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "18250365",
+     "who": "Webb 2008",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24125415",
+     "who": "Joris 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26084693",
+     "who": "Lee 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26325324",
+     "who": "Bakker 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25421976",
+     "who": "Kapil 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26607938",
+     "who": "Velmurugan 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30229712",
+     "who": "Volino-Souza 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31051259",
+     "who": "Burleigh 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31382524",
+     "who": "Jones 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31035478",
+     "who": "Walker 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32866396",
+     "who": "Nogueira Soares 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34161745",
+     "who": "Pekas 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35652829",
+     "who": "Morishima 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34853156",
+     "who": "Pavitt 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37795531",
+     "who": "Hogwood 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38092272",
+     "who": "Benjamim 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38915856",
+     "who": "Delgado Spicuzza 2024 (7 days)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38998775",
+     "who": "Yuschen 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39922710",
+     "who": "Alsulayyim 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40939021",
+     "who": "Alvares 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40457872",
+     "who": "Morishima 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42810600",
+     "who": "Soonhuae 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42309820",
+     "who": "Majrshi 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41897467",
+     "who": "da Silva 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31414959",
+     "who": "Broxterman 2019",
+     "result": "split"
+    },
+    {
+     "pmid": "38901043",
+     "who": "Delgado Spicuzza 2024 (single dose)",
+     "result": "split"
+    },
+    {
+     "pmid": "41704173",
+     "who": "McLellan 2026 (three doses)",
+     "result": "split"
+    },
+    {
+     "pmid": "23395779",
+     "who": "Gilchrist 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "33207606",
+     "who": "Smeets 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "32240013",
+     "who": "Woessner 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "39571342",
+     "who": "Calvani 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "39053520",
+     "who": "Delacoste 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "39367530",
+     "who": "Caldwell 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "40615058",
+     "who": "Vanhatalo 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41525148",
+     "who": "McIntosh 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42639731",
+     "who": "McLellan 2026 (with caffeine)",
+     "result": "none"
+    },
+    {
+     "pmid": "43207350",
+     "who": "Lbban 2026",
+     "result": "none"
+    }
    ]
   },
   {
@@ -863,25 +1246,25 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 14,
-   "studies_basis": "Nguyen 2026 meta-analysis: 14 trials of thinking tests.",
+   "studies_basis": "Nguyen 2026 meta-analysis: 14 trials of nitrate, from any source, that used thinking tests. No beetroot-only count was found.",
    "participants": 383,
    "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "14 trials agree that there's no clear change in thinking.",
+   "grade_reason": "14 trials of nitrate, from beetroot juice and other sources, agree that there's no clear change in thinking.",
    "safety_label": null,
    "effect_number": "SMD 0.10 (95% CI -0.02 to 0.22), not a clear difference.",
    "real_life": "It won't make you sharper.",
    "groups": [
     {
      "group": "Thinking during exercise or at altitude",
-     "finding": "No effect across 11 trials."
+     "finding": "No effect across 11 trials, nearly all with beetroot."
     }
    ],
    "dose": "Varied",
    "duration": "Mostly short trials",
-   "plain_english": "Better blood flow to the brain sounds good, but it hasn't led to better thinking. Trials of 383 people found no clear benefit. They were small and short, so a tiny effect is still possible.",
+   "plain_english": "The idea is better blood flow to the brain, but trials haven't clearly shown that or better thinking. They covered 383 people in total. They were small and short, so a tiny effect is still possible.",
    "sources": [
     {
      "pmid": "43078359",
@@ -938,7 +1321,7 @@
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Beets are high in oxalate, which most kidney stones are made of. Very heavy juicing has harmed a few people's kidneys, though no trial has tested beetroot shots.",
+   "grade_reason": "Beets are high in oxalate, which most kidney stones are made of. Heavy juicing of high-oxalate vegetables has harmed the kidneys of a few people, most of them already at risk. No trial has tested beetroot shots.",
    "safety_label": "Care if you get kidney stones",
    "effect_number": null,
    "real_life": "Had a kidney stone or have kidney disease? Ask your doctor before drinking it daily.",
@@ -1002,7 +1385,7 @@
   }
  ],
  "dosing": {
-  "typical": "300 to 600 mg of nitrate before training. That's often 1 or 2 concentrated shots, but check the label for the nitrate amount.",
+  "typical": "About 400 to 800 mg of nitrate before training. That's 1 or 2 concentrated shots of roughly 400 mg each, but check the label for the nitrate amount.",
   "timing": "2 to 3 hours before you train. Taking it daily for more than 3 days may work better for endurance. Skip antibacterial mouthwash on those days: mouth bacteria do the first step of turning nitrate into something useful.",
   "with_food": "Not well tested. Try it on a normal training day first, since it can upset your stomach.",
   "sources": [
@@ -1161,12 +1544,73 @@
   },
   {
    "form": "Capsules",
-   "what_we_know": "Skip them for training. We found no exercise trials of beetroot capsules, and no lab tests of how much nitrate they hold.",
-   "sources": []
+   "what_we_know": "Not the one to buy. A few small trials tested low-nitrate beetroot extract, and results were mixed. One found a faster 5 km, another found no gain in running economy. They don't work the way shots do, so don't expect the results on this page.",
+   "sources": [
+    {
+     "pmid": "29910288",
+     "doi": "10.3390/sports4030040",
+     "title": "Betalain-Rich Concentrate Supplementation Improves Exercise Performance in Competitive Runners",
+     "first_author": "Van Hoorebeke",
+     "year": 2016,
+     "journal": "Sports (Basel)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BRC supplementation improved 5-km performance time in male competitive runners",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39994008",
+     "doi": "10.1007/s00421-025-05738-w",
+     "title": "Effects of a single dose of a betalain-rich concentrate on determinants of running performance and recovery muscle blood flow: a randomized, triple-blind, placebo-controlled, crossover trial",
+     "first_author": "Vitti",
+     "year": 2025,
+     "journal": "Eur J Appl Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A single dose of BRC did not enhance RE or VO_2max_.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32469260",
+     "doi": "10.1080/07315724.2020.1774441",
+     "title": "Beetroot (Beta Vulgaris L.) Extract Acutely Improves Heart Rate Variability Recovery Following Strength Exercise: A Randomized, Double-Blind, Placebo-Controlled Crossover Trial-Pilot Study",
+     "first_author": "Benjamim",
+     "year": 2021,
+     "journal": "J Am Coll Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Beetroot extract acutely improved cardiovascular and autonomic recovery after exercise.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28121183",
+     "doi": "10.1139/apnm-2016-0452",
+     "title": "Betalain-rich concentrate supplementation improves exercise performance and recovery in competitive triathletes",
+     "first_author": "Montenegro",
+     "year": 2017,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BRC supplementation improved 10-km TT performance in competitive male and female triathletes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30155761",
+     "doi": "10.1007/s00421-018-3973-1",
+     "title": "Effect of 1-week betalain-rich beetroot concentrate supplementation on cycling performance and select physiological parameters",
+     "first_author": "Mumford",
+     "year": 2018,
+     "journal": "Eur J Appl Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BLN supplementation improved average absolute power compared to PLA (231.6 ± 36.2 vs. 225.3 ± 35.8 W, p = 0.050, d = 0.02)",
+     "funding_or_coi": null
+    }
+   ]
   },
   {
    "form": "Nitrate salts (sodium or potassium nitrate)",
-   "what_we_know": "Not beetroot, and a step behind it. A large 2022 review found juice helped performance while salts didn't. A small trial also favored juice. Some experts still think salts work.",
+   "what_we_know": "Not beetroot. Reviews disagree on whether it works as well as juice. One found salts didn't help performance, but most of an expert panel says they do. One small trial found juice cut oxygen use a bit more, but it didn't test performance.",
    "sources": [
     {
      "pmid": "35580578",
@@ -1178,6 +1622,30 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "nitrate salts supplementation was not as effective (P = 0.629) as ingestion via beetroot juice (P <0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42931603",
+     "doi": "10.3390/sports14100466",
+     "title": "Dietary Nitrate Supplementation and Exercise Performance in Athletes: A Systematic Review and Meta-Analysis of Randomised Controlled Trials",
+     "first_author": "Xie",
+     "year": 2026,
+     "journal": "Sports (Basel)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "no significant difference between beetroot juice and inorganic nitrate salts for VO_2_max",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35604567",
+     "doi": "10.1007/s40279-022-01701-3",
+     "title": "Dietary Inorganic Nitrate as an Ergogenic Aid: An Expert Consensus Derived via the Modified Delphi Technique",
+     "first_author": "Shannon",
+     "year": 2022,
+     "journal": "Sports Med",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "Current evidence suggests that dietary nitrate is ergogenic when consumed in the form of beetroot juice or nitrate salts.",
      "funding_or_coi": null
     },
     {
@@ -1398,7 +1866,7 @@
   },
   {
    "claim": "Beet nitrate causes cancer, like bacon",
-   "reality": "Not shown. A week of beetroot juice did raise compounds in urine that can be cancer-causing in animals. No study has linked beetroot shots to cancer, but daily use for years hasn't been checked. Using it on key training days is the cautious choice.",
+   "reality": "Not shown. A week of beetroot juice did raise compounds in urine that can be cancer-causing in animals. Nitrite in food in general has been linked to stomach cancer. No study has linked beetroot shots to cancer, but daily use for years hasn't been checked. Using it on key training days is the cautious choice.",
    "sources": [
     {
      "pmid": "31072023",
@@ -1421,7 +1889,19 @@
      "journal": "Toxics",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "dietary nitrite is linked to GC and EC risks and dietary NDMA intake is associated with CRC",
+     "finding_quote": "dietary nitrite intake increased GC (RR = 1.33, 95% CI = 1.02-1.73)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35604567",
+     "doi": "10.1007/s40279-022-01701-3",
+     "title": "Dietary Inorganic Nitrate as an Ergogenic Aid: An Expert Consensus Derived via the Modified Delphi Technique",
+     "first_author": "Shannon",
+     "year": 2022,
+     "journal": "Sports Med",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "the safety of chronic nitrate supplementation requires further investigation",
      "funding_or_coi": null
     }
    ]
@@ -1440,7 +1920,10 @@
  "unsure": [
   "Blood Pressure B or C: clinic readings fall, 24-hour readings often don't. Bahadoran 2017 counts beetroot juice trials exactly but is old.",
   "Endurance C (mixed) could be argued as B on time to exhaustion or D on time trials.",
-  "Poon 2025 pools nitrate from any source. Most trials used beetroot juice, but the exact share per outcome isn't stated.",
+  "Endurance, Sprint Performance and Cognition still use study counts from reviews of nitrate from any source, because no beetroot-only count was found. The rows say so.",
+  "Blood Flow count (37) comes from abstracts found in one PubMed search, so a few trials may be missing. Pavitt 2020 also scanned arteries, but its abstract gives no result, so it is left out.",
+  "Blood Flow moved from C to B when the count went from 6 to 37 trials. A second reader should check the list.",
+  "Two of the Clifford soreness trials (26537365 and 27267689) used the same design and near-identical groups, so they may share participants. Xu 2026 counts them separately. The abstract of 27267689 reports no soreness difference between groups.",
   "Muscle Soreness: moderate by the standardized-effect rule, but some trials measured pressure pain instead of soreness ratings.",
   "Extra reps in real life (1 or 2 on a set of 10) is worked out from Lin 2026's 13% to 28%, which the authors call exploratory.",
   "Oxalate content of commercial beetroot shots: no measurement found.",
@@ -1461,7 +1944,7 @@
   {
    "tool": "PubMed",
    "query": "beetroot flow-mediated dilation",
-   "results": "Celik 2026, Lemos 2026, Smeets 2020, McLellan 2026"
+   "results": "Celik 2026, Lemos 2026, Bahrami 2021, plus 37 randomized beetroot trials listed in the Blood Flow row"
   },
   {
    "tool": "PubMed",
@@ -1476,7 +1959,7 @@
   {
    "tool": "PubMed",
    "query": "beetroot juice products nitrate content; beetroot vs sodium nitrate; powder; capsules",
-   "results": "Gallardo 2019, Flueck 2016, Silva 2022, McLellan 2026"
+   "results": "Gallardo 2019, Flueck 2016, Silva 2022, McLellan 2026. Capsules and betalain extract: Van Hoorebeke 2016, Montenegro 2017, Mumford 2018, Benjamim 2021, Vitti 2025"
   },
   {
    "tool": "PubMed",
@@ -1505,7 +1988,7 @@
   },
   {
    "tool": "OpenAlex",
-   "query": "resolve_references on 53 candidate papers",
+   "query": "resolve_references on 53 candidate papers, then 16 more after review",
    "results": "All matched, 0 retracted"
   }
  ]

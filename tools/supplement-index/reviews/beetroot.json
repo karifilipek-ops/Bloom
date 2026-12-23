@@ -363,5 +363,160 @@
   "clarity": 8,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Capsules text rewritten to say few trials with mixed results, and all five trials added. Full texts confirm capsules in Van Hoorebeke 2016 and Vitti 2025; Benjamim 2021 also used one.",
+   "evidence_pmids": [
+    "29910288",
+    "39994008",
+    "32469260",
+    "28121183",
+    "30155761"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Recovery is now 6 studies, 154 people. Sinaga 2020 measured only creatine kinase.",
+   "evidence_pmids": [
+    "42583675"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Beetroot-only counts: Muscle Endurance 16, Muscle Strength 18, Power Output 13, Fatigue 13. No beetroot-only count was found for Endurance, Sprint Performance or Cognition, so their Why lines now say the trials used nitrate and mostly or partly beetroot juice. All these grades hold on beetroot alone where it could be checked.",
+   "evidence_pmids": [
+    "37167368",
+    "43157291",
+    "42445795",
+    "42588136",
+    "34965876"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "One range everywhere: about 400 to 800 mg of nitrate, 1 or 2 shots of roughly 400 mg.",
+   "evidence_pmids": [
+    "35604567",
+    "29540367"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Tally removed. Cai 2026, Esen 2023, Meng 2025 and Tan 2024 added as sources.",
+   "evidence_pmids": [
+    "42445795",
+    "35604074",
+    "41010367",
+    "39203900",
+    "37371924"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Text now says the clearest benefit was in trained people. Group renamed Untrained or recreational.",
+   "evidence_pmids": [
+    "42959749"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Leads with jumping and says maybe strength. The Why line gives 3 of 5 trials for jumping and 1 of 6 for strength.",
+   "evidence_pmids": [
+    "42583675"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Now says trials haven't clearly shown better brain blood flow or better thinking.",
+   "evidence_pmids": [
+    "43078359"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Names 28 middle-aged adults. McIntosh 2026, the main report of the trial, measured muscle size and strength, so 'no extra strength or muscle' is now sourced. The walking-speed result is in the groups.",
+   "evidence_pmids": [
+    "41525148",
+    "42829363",
+    "41408034"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "The Why line now names high-oxalate vegetables and says most of the people were already at risk.",
+   "evidence_pmids": [
+    "23830537",
+    "29203127"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Salts text now says reviews disagree and most of an expert panel says they work. The small trial is described as measuring oxygen use.",
+   "evidence_pmids": [
+    "35604567",
+    "42931603",
+    "26988767",
+    "35580578"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Uses the food-source figure (1.59, 0.59 to 2.59). The hand count was redone from PubMed and is now 37 beetroot trials: 24 benefit, 3 split, 10 none, all in counted_trials.",
+   "evidence_pmids": [
+    "40679494",
+    "34119659",
+    "42639731"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "partly",
+   "what": "Moderate follows the RUBRIC rule for results reported only as a standardized effect (0.5 and up), so it stays here. The BCAAs page is outside this file; the lead needs to settle its effect word.",
+   "evidence_pmids": [
+    "42959749"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Myth now says nitrite in food in general has been linked to stomach cancer, and that daily use for years hasn't been checked.",
+   "evidence_pmids": [
+    "36851064",
+    "35604567"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Now reads 'Worth a try for an extra rep or two'.",
+   "evidence_pmids": [
+    "43157291"
+   ]
+  },
+  {
+   "id": "Blood Flow",
+   "action": "disputed",
+   "what": "Ours is now B and the reviewer's is C. The C rested on 6 to 8 trials. With 37 beetroot trials, two thirds positive and a pooled interval clear of zero but very uneven (I2 98%), the rubric's definition is moderate consistency, which gives B. Counter-case for C: possible publication bias, 10 null trials, and a smaller beetroot-only average (0.62 points).",
+   "evidence_pmids": [
+    "40679494",
+    "34119659",
+    "42639731",
+    "41525148"
+   ]
+  }
+ ]
 }

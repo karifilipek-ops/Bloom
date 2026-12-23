@@ -212,7 +212,7 @@
    "grade_reason": "Four of the 11 trials found some benefit and seven found none. The good result for jumps only shows up once a weak study is removed.",
    "safety_label": null,
    "effect_number": "Jumps: SMD 0.36 (95% CI 0.03 to 0.69), only after leaving out one low-quality study. A 2026 review: +3.7 cm (95% range 1.2 to 6.2), driven partly by teenagers.",
-   "real_life": "Maybe a slightly higher jump. No clear change in all-out bike power or explosive bench throws.",
+   "real_life": "Maybe a slightly higher jump. Combined, the trials show no clear gain in bike sprints or explosive bench throws.",
    "groups": [
     {
      "group": "Bike sprints",
@@ -225,7 +225,7 @@
    ],
    "dose": "2 to 5 g a day, usually 2.5 g",
    "duration": "1 to 14 weeks",
-   "plain_english": "It's a coin flip. A few small trials saw higher jumps or stronger bike sprints, and more of them saw nothing. The best jump result comes from teenage soccer players, so adults shouldn't expect the same.",
+   "plain_english": "Don't bank on it. A few small trials saw higher jumps or stronger bike sprints, but more of them saw nothing. The best jump result comes from teenage soccer players, so adults shouldn't expect the same.",
    "sources": [
     {
      "pmid": "39514262",
@@ -372,7 +372,7 @@
    "groups": [
     {
      "group": "CrossFit",
-     "finding": "43 trained people scored 8.7% better on a timed workout after 3 weeks of betaine. Their score didn't move on placebo."
+     "finding": "43 trained men scored 8.7% better on a timed workout after 3 weeks of betaine. Their score didn't move on placebo."
     },
     {
      "group": "Teen handball players",
@@ -638,7 +638,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An older 2019 review reported about 2.4 kg more fat loss than placebo, but the positive results behind it all came from the two trials by one research group.",
+   "counter_evidence": "An older 2019 review reported more than 2 kg of extra fat loss compared with placebo, but the positive results behind it all came from the two trials by one research group.",
    "counter_sources": [
     {
      "pmid": "31623137",
@@ -727,6 +727,10 @@
     {
      "group": "Cyclists",
      "finding": "21 cyclists finished 60 km about 1.4 minutes faster after 2 weeks at 3 g a day. A betaine maker sponsored the trial."
+    },
+    {
+     "group": "Teen soccer players",
+     "finding": "29 boys improved a fitness test (VO2max) more on betaine than on placebo over a 14-week season. Nobody was timed over a distance."
     },
     {
      "group": "Runners",
@@ -836,7 +840,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Five of 6 trials saw it drop and two reviews agree, but the drop is small and nobody has shown it prevents heart disease.",
+   "grade_reason": "Five of 6 trials saw it drop and two reviews agree. The drop is small, and several trials picked people whose level was already on the high side.",
    "safety_label": null,
    "effect_number": "-1.30 µmol/L (95% CI -1.61 to -0.98). By dose: 12% lower at 1.5 g, 15% at 3 g and 20% at 6 g a day.",
    "real_life": "A drop of about 10% to 20% on a blood test. You wouldn't feel it.",
@@ -969,8 +973,8 @@
     },
     {
      "pmid": "12730412",
-     "who": "Steenge 2003, lipids in Olthof 2005",
-     "result": "worse"
+     "who": "Steenge 2003, lipids in Olthof 2005 (assumed to be the unclear one)",
+     "result": "none"
     },
     {
      "pmid": "14652361",
@@ -1013,7 +1017,7 @@
    "quality": "some_concerns",
    "grade": "F",
    "grade_override": null,
-   "grade_reason": "The largest review found LDL goes up by about 10 mg/dL, and 5 of the 10 trials saw a rise. All five used 4 g a day or more.",
+   "grade_reason": "The largest review found LDL goes up by about 10 mg/dL, and 4 of the 10 trials saw a clear rise. All four used 4 g a day or more.",
    "safety_label": null,
    "effect_number": "+10.3 mg/dL (95% CI 6.1 to 14.4) across all doses. At 6 g a day: +14 mg/dL (10 to 18).",
    "real_life": "Roughly 10 points higher on a cholesterol test. That's enough to matter if yours already runs high.",
@@ -1088,7 +1092,7 @@
      "funding_or_coi": "The application came from DuPont, a betaine maker; the review was done by the European food safety authority."
     }
    ],
-   "counter_evidence": "A smaller review of 6 trials at 4 g a day or more found total cholesterol went up but the LDL rise was not clear. Two trials in active men and athletes found no LDL rise, even at 5 g a day.",
+   "counter_evidence": "A smaller review of 6 trials at 4 g a day or more found total cholesterol went up but the LDL rise was not clear. Trials in active men, athletes and people with prediabetes saw no clear LDL rise, even at 5 to 10 g a day.",
    "counter_sources": [
     {
      "pmid": "31809615",
@@ -1127,6 +1131,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "29860335",
+     "doi": "10.1210/jc.2018-00507",
+     "title": "Metabolic Effects of Betaine: A Randomized Clinical Trial of Betaine Supplementation in Prediabetes.",
+     "first_author": "Grizales AM",
+     "year": 2018,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum total cholesterol levels increased after betaine treatment compared with placebo (P = 0.032).",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "36009767",
      "doi": "10.3390/biology11081140",
      "title": "Effects of 6-Week Betaine Supplementation on Muscular Performance in Male Collegiate Athletes.",
@@ -1145,7 +1161,7 @@
    "claim": "Testosterone",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "trivial",
    "direction": "improves",
    "studies": 4,
    "studies_basis": "No pooled number exists. Hand count of placebo-controlled trials that measured testosterone.",
@@ -1174,16 +1190,16 @@
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Three of 4 trials saw it rise, but the big jumps were in teenage boys. The one trial in adult men found a rise too small to matter.",
+   "grade_reason": "The one trial in adult men found a rise too small to matter, and the one in women found none. The two big jumps were in teenage boys.",
    "safety_label": null,
    "effect_number": "Adult men: about 30 ng/dL more than placebo (up 7%). Women: no change.",
    "real_life": "For a grown man, about 30 ng/dL. We don't count a change as noticeable until about 100.",
    "groups": [
     {
      "group": "Adult men",
-     "finding": "43 CrossFit athletes went up by about 29 ng/dL in 3 weeks, against no change on placebo. They gained no extra muscle."
+     "finding": "43 trained men went up by about 29 ng/dL in 3 weeks, against no change on placebo. They gained no extra muscle."
     },
     {
      "group": "Teenage boys",
@@ -1427,7 +1443,7 @@
  "dosing": {
   "typical": "2.5 g of betaine anhydrous a day, the dose most lifting trials used. In a head-to-head trial, 5 g worked no better. Stay under 4 g a day, because that's where LDL cholesterol starts to climb.",
   "timing": "Take it daily rather than just before a workout. Trials ran for 1 to 14 weeks and often split it into two doses. We found no trial comparing times of day.",
-  "with_food": "Not tested. In trials people took it with sports drinks, with meals or as capsules.",
+  "with_food": "We found no trial comparing with food and without. Trials gave it in drinks or as capsules.",
   "sources": [
    {
     "pmid": "37409757",
@@ -1578,10 +1594,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "No US limit was found. The European food safety authority is much stricter than supplement labels: it calls about 400 mg a day on top of your food safe, and said 2.5 g a day had not been proven safe. It got there by taking 4 g, a dose that raised cholesterol in some people, and dividing it by 10 to be cautious.",
-  "side_effects": "Upset stomach is the main one: about 1 in 3 people with fatty liver reported mild, passing stomach trouble on 1 to 8 g a day, with no placebo group to compare. A 3-week trial in 43 active people reported no side effects at 2.5 or 5 g. LDL cholesterol can rise at 4 g a day or more.",
+  "upper_limit": "We didn't find a US limit. The European food safety authority is much stricter than supplement labels: it calls about 400 mg a day on top of your food safe, and said 2.5 g a day had not been proven safe. It got there by taking 4 g, a dose that raised cholesterol in some people, and dividing it by 10 to be cautious.",
+  "side_effects": "Upset stomach is the main one: about 1 in 3 people with fatty liver reported mild, passing stomach trouble on 1 to 8 g a day, with no placebo group to compare. A 3-week trial in 43 active men reported no side effects at 2.5 or 5 g. LDL cholesterol can rise at 4 g a day or more. Rare cases of brain swelling have been reported in people prescribed betaine for homocystinuria, an inherited condition, when another blood level climbed too high.",
   "interactions": "We found no good human studies of betaine with common medicines. If you take a cholesterol medicine, betaine could work against it by raising LDL, so tell your doctor.",
-  "talk_to_clinician_first": "Anyone with high cholesterol, heart, kidney or liver disease, or who is pregnant, breastfeeding or under 18. Higher betaine levels in pregnancy were linked to smaller babies in one study, which doesn't prove betaine was the cause. People with homocystinuria, a rare inherited condition, are prescribed betaine and need blood tests, because brain swelling has happened when another blood level climbs too high.",
+  "talk_to_clinician_first": "Anyone with high cholesterol, heart, kidney or liver disease, a rare inherited condition called homocystinuria, or who is pregnant, breastfeeding or under 18. Higher betaine levels in pregnancy were linked to smaller babies in one study, though that doesn't prove betaine was the cause.",
   "sources": [
    {
     "pmid": "32625349",
@@ -1768,7 +1784,7 @@
   },
   {
    "claim": "More is better",
-   "reality": "No. In 43 trained people, 5 g a day did no more than 2.5 g. Going higher mostly gets you higher cholesterol.",
+   "reality": "No. In 43 trained men, 5 g a day did no more than 2.5 g. Going higher mostly gets you higher cholesterol.",
    "sources": [
     {
      "pmid": "37409757",
@@ -1803,8 +1819,9 @@
   "LDL grade: F follows the rules (pooled +10.3 mg/dL), but the usual 2.5 g dose showed no clear rise. A Caution safety row saying 'Raises LDL at 4 g or more' is the main alternative.",
   "Ashtary-Larky 2022 (both papers), Zawieja 2024 and McRae 2013 were read as abstracts only, so trial counts per outcome are ours.",
   "Tiihonen 2016 and an unpublished DuPont trial in metabolic syndrome were read only through EFSA 2017.",
-  "Whether Grizales 2018 found any LDL change is taken from the discussion in Zawieja 2022, and McGregor 2002's LDL rise too; their abstracts mention only total cholesterol and 'small increases in lipids'.",
+  "Olthof 2005 says LDL rose clearly in 2 of its 3 betaine trials but shows which only in a picture we could not open. We assumed the smallest one (Steenge 2003) was the unclear one. The LDL results for Grizales 2018 (no change) and McGregor 2002 (up 10.3%) come from the discussion in Zawieja 2022.",
   "Gao 2019 prints two different numbers for fat mass (-2.53 kg in the abstract, -2.25 kg in its table).",
+  "Testosterone: graded for adults (trivial). An expert could call it mixed because of the large rises in teenage boys.",
   "Anti-doping status: supplement sites say betaine is not on the WADA list, but we could not confirm it on an official page, so the page doesn't say.",
   "TMAO, a blood marker linked to heart disease, leaned up on betaine in one trial (p = .053, Zawieja 2024 Nutr Res). Left off the page."
  ],

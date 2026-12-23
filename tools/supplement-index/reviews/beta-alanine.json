@@ -294,5 +294,145 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Count is now 18 (Georgiou 2024, 331 people) and studies_basis says where the lasting-longer and finishing-faster numbers come from. Huerta's time-trial result stays as evidence that times are unclear.",
+   "evidence_pmids": [
+    "39032921",
+    "32824885",
+    "27797728"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added Curran-Bowen 2024 as counter-evidence. Opened the full text: the authors do say it was likely underpowered. Also recorded one author's ties to a beta-alanine maker.",
+   "evidence_pmids": [
+    "38952910"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Lead ruled for the shared rule in RUBRIC.md: Endurance is now mixed / low / C, like beetroot and protein powder. I looked for proof that time trials improve and found a split (800 m, 4 km and 10 km trials positive; 5,000 m and 1-hour trials not), so no dispute. One-liner and row text updated.",
+   "evidence_pmids": [
+    "23630039",
+    "27467218",
+    "30135662",
+    "33305552",
+    "24457999",
+    "27797728",
+    "32824885"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Added Deng 2025 (peak and average power, very low certainty) as support and Bai 2026 as counter-evidence. Grade stays C.",
+   "evidence_pmids": [
+    "41323837",
+    "42384726"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Text now says all 17 trials were repeated sprints and that single sprints have less data. Van Thienen 2009 added as counter-evidence and as a group line. D stays.",
+   "evidence_pmids": [
+    "19276843",
+    "41971372",
+    "40717998"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Tally is now 4 nothing, 1 split, 2 some benefit. Furst 2018 and the military simulation papers are cited. D stays.",
+   "evidence_pmids": [
+    "30565426",
+    "32138563",
+    "33105353",
+    "29996843",
+    "35010566"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Every hand-counted row now has counted_trials. Rebuilding the lists with new PubMed searches found trials the first count missed and moved some verdicts: Muscle Endurance 23 to 28 (11 benefit, 4 split, 13 none), Power Output 20 to 29 (12, 5, 12), Muscle Strength 15 to 18 (2, 1, 15), Fatigue still 21 but a changed list (5, 1, 15). No letter changed. Single-dose trials are now left out.",
+   "evidence_pmids": [
+    "39064783",
+    "28828081",
+    "36294288",
+    "23595205",
+    "24500111",
+    "32833890",
+    "30656159",
+    "25894892",
+    "28349727",
+    "27967270",
+    "42218755",
+    "29246277",
+    "23630052",
+    "34069981",
+    "29515455",
+    "25539942",
+    "28349262",
+    "22697405"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added the blood sugar caution under interactions, saying the evidence mixes beta-alanine and carnosine.",
+   "evidence_pmids": [
+    "40999397"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now says 'in one calf muscle'.",
+   "evidence_pmids": [
+    "23439427"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Real-life line now uses the 16-trial body fat percentage. The kilogram figure is labelled as 6 trials.",
+   "evidence_pmids": [
+    "35813845"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Added that 10 g and 20 g were test doses, far above 2 g at a time, and shouldn't be copied.",
+   "evidence_pmids": [
+    "42347476"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Recorded Natural Alternatives International's product supply on every Ostfeld 2023 entry.",
+   "evidence_pmids": [
+    "36839281"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "fixed",
+   "what": "The reviewer's blind grade was B, same as our first one. Now C under the lead's shared rule for all supplements: lasting longer improves, finishing faster isn't clearly shown.",
+   "evidence_pmids": [
+    "27797728",
+    "32824885",
+    "38952910"
+   ]
+  }
+ ]
 }
