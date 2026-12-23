@@ -140,9 +140,9 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **One movement between steps** (`swap()` in `rank.js`): fade out, change, rise in, with the header and dropdown held still. The first screen is written out in the HTML because
   the trip from the home page measures it before the scripts have run; a test compares it with what the script draws.
 - **The What If marker is moved, not redrawn** (`ghost()` in `rank-chart.js`): the diamond stands exactly where the slider is, its label straight above it, always on the side of YOU its number belongs on. It slides across, or fades out and in where the word YOU is in the way.
-- **The What If starts on YOU** (Tony, Dec 2026): the slider opens on their own result with only YOU on the curve, and the white marker and its label come out of YOU when it moves
-  (`is-home`). Editing the result takes an untouched What If along. The slider can always come back to the result, even a 253 between two steps (`snap()`).
-- **The line under the slider says what the line under the chart says** (`change()` in `rank-tests.js`, which calls the same `phrase()`): "2:40 faster · Faster than 96% of runners".
+- **The What If starts on YOU** (Tony, Dec 2026): the slider opens on their own result, and from the start a white dashed line comes off YOU's mark to a label with their own number.
+  The diamond appears once the slider moves away. Editing the result takes an untouched What If along. The slider can always come back to the result, even a 253 between two steps (`snap()`).
+- **The line under the slider says what the line under the chart says** (`then()` in `rank-tests.js`, which calls the same `phrase()`): "Faster than 96% of men who run", and nothing else. Tony took "2:40 faster" out.
   Never "percentile" or "Top 4%": one page, one way of saying it. `node tools/rank/words.js` prints every line of words on all 18 tests, to be read side by side.
 - **Typing over the result** waits 0.3 s before re-ranking, so "315" never flashes the rank of 3 or 31.
 - **The reveal** is Tony's "Rise + Glide with rolling digits" (Dec 2026): 1.4 seconds on one clock. The timing is in `rank-chart.js` (`frame()` for the

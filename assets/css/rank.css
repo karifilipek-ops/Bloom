@@ -138,8 +138,6 @@ body.rank .rk-chart text { font-family: var(--f-type); }
 body.rank .rk-tick { font-size: 17.5px; fill: #d9d5ee; }
 body.rank .rk-youl { font-size: 20px; letter-spacing: .02em; fill: var(--rk-you); }
 /* The What If starts on YOU and comes out of it. It waits a moment before fading, so sliding past YOU never blinks. */
-@media (prefers-reduced-motion: no-preference) { body.rank .rk-ghost { transition: opacity .18s ease-out; } }
-body.rank .rk-ghost.is-home { opacity: 0; transition-delay: .12s; }
 body.rank .rk-whatl { font-size: 17.5px; fill: var(--rk-what); paint-order: stroke; stroke: #1f1d34; stroke-width: 3px; }
 html body.clean.rank main .rk-cap { margin: 9px 12px 0 25px; color: var(--rk-cyan); font-family: var(--f-type); font-size: 20px; line-height: 20px; letter-spacing: .027em; text-align: left; text-transform: uppercase; white-space: nowrap; }
 html body.clean.rank main .rk-cap .is-note { color: #d9d5ee; }      /* "Enter 10 to 1100 lb" is not a result, so not in the result's cyan */

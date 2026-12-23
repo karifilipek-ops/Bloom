@@ -316,23 +316,11 @@
     return r.worseShare > 0 ? "left" : "";
   }
   function caption(test, r) { return phrase(test, r).toUpperCase(); }
-  // ---------- the What If: how much changes, and where that would put you ----------
-  // 1560 s to 1400 s on the 5K -> "2:40 faster"
-  function difference(test, from, to, unit) {
-    var up = to > from, d = round(Math.abs(to - from), 1), k = test.kind;
-    if (k === "height" && unit === "in" && d >= 12) return feet(d) + (up ? " taller" : " shorter");      // heights are in feet everywhere else too
-    if (k === "reps") return d + (up ? " more " : " fewer ") + (d === 1 ? "rep" : "reps");
-    if (k === "time") return (d < 60 ? Math.round(d) + " sec" : clock(d)) + (test.than === "Faster" ? (up ? " slower" : " faster") : up ? " longer" : " shorter");
-    var u = unit === "ml/kg/min" || unit === "kg/m2" ? "" : " " + unit;
-    return d + u + (k === "lift" || k === "weight" ? (up ? " more" : " less") : k === "height" ? (up ? " taller" : " shorter") : k === "length" ? (up ? " larger" : " smaller") : up ? " higher" : " lower");
-  }
-  // -> { diff: "2:40 faster", to: "Faster than 96% of men who run" }: the same words as the line under the chart, always
-  // (Tony, Dec 2026). diff is empty while the What If still stands on their own result.
-  function change(test, ref, score, what, unit) {
-    var here = Math.abs(what - score) < 0.05;
-    return { diff: here ? "" : difference(test, score, what, unit), to: here ? "Slide to see where you\u2019d rank" : phrase(test, rank(ref, what, unit)) };
-  }
-  function changeText(c) { return c.diff ? c.diff + ", " + c.to : "same as your result"; }
+  // ---------- the line under the What If ----------
+  // The very words the line under the chart would use for that score, and nothing else (Tony, Dec 2026: no "97 lb more").
+  function onYou(score, what) { return Math.abs(what - score) < 0.05; }
+  function then(test, ref, score, what, unit) { return onYou(score, what) ? "Slide to see where you\u2019d rank" : phrase(test, rank(ref, what, unit)); }
+  function thenSaid(test, ref, score, what, unit) { return onYou(score, what) ? "same as your result" : phrase(test, rank(ref, what, unit)); }      // for screen readers
 
   // ---------- the same score against each age band and weight class ----------
   // -> { age: { head, rows }, weight: { head, rows } }, a row being { label, share (0-100), text }.
@@ -397,7 +385,7 @@
     whom: whom, groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, besideScore: besideScore, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach,
-    whole: whole, phrase: phrase, beaten: beaten, caption: caption, change: change, changeText: changeText,
+    whole: whole, phrase: phrase, beaten: beaten, caption: caption, onYou: onYou, then: then, thenSaid: thenSaid,
     SOURCE_LINE: SOURCE_LINE, about: about, crowdWho: crowdWho, crowdHow: crowdHow, round: round
   };
 });

@@ -652,12 +652,12 @@
   function thenSize() {
     var s = shown, t = s.test, room = $("rk-then").parentNode.clientWidth, refs = files[t.id].refs, key = [t.id, s.from.sex, s.from.entry.variant, s.score, s.what > s.axis.hi || s.what < s.axis.lo ? s.what : "", s.unit].join();
     if (longest.key !== key) {
-      longest = { key: key, em: 0, show: 1 };       // show: the most characters the What If field needs, so the question around it stands still
+      longest = { key: key, em: 0.4 * T.then(t, s.ref, s.score, s.score, s.unit).length, show: 1 };       // show: the most characters the What If field needs, so the question around it stands still
       (t.crowd ? [t.crowd, ""] : [""]).forEach(function (among) {
         var ref = among === s.among ? s.ref : T.pickGroup(t, refs, { sex: s.from.sex, variant: s.from.entry.variant, among: among });
         var ax = ref === s.ref ? s.axis : T.axis(t, ref, s.unit, [s.score, s.what]), g = T.limits(ref, s.unit), st = T.stepOf(t, s.unit);
         var lo = Math.max(g[0], ax.lo), hi = Math.min(g[1], ax.hi), by = st * Math.max(1, Math.ceil((hi - lo) / st / 120));
-        for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { var c = T.change(t, ref, s.score, T.round(v, 4), s.unit); longest.show = Math.max(longest.show, T.show(t, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * ((c.diff ? c.diff.length + 3 : 0) + c.to.length)); }
+        for (var v = Math.ceil(lo / st) * st; v <= hi; v += by) { longest.show = Math.max(longest.show, T.show(t, T.round(v, 4), s.unit).length); longest.em = Math.max(longest.em, 0.4 * T.then(t, ref, s.score, T.round(v, 4), s.unit).length); }
       });
     }
     return Math.max(11, Math.min(20.5, Math.floor((room - 6) / longest.em * 2) / 2));
@@ -668,23 +668,23 @@
     line.style.fontSize = size + "px";
     while (line.offsetWidth > room && size > 11) line.style.fontSize = (size -= 0.5) + "px";
   }
-  // "2:40 faster \u00b7 Faster than 96% of men who run"
-  function drawChange(c) {
-    var line = $("rk-then"), b = document.createElement(c.diff ? "b" : "span");
-    line.textContent = c.diff ? c.diff + " \u00b7 " : ""; b.textContent = c.to; line.appendChild(b);
+  // "Faster than 96% of men who run", for the score the slider is on
+  function drawThen(what) {
+    var s = shown, line = $("rk-then"), b = document.createElement(T.onYou(s.score, what) ? "span" : "b");
+    b.textContent = T.then(s.test, s.ref, s.score, what, s.unit); line.textContent = ""; line.appendChild(b);
   }
   // The two lines of words on their own, without touching the marks or the slider.
   function lines() {
     var s = shown;
-    $("rk-cap").textContent = T.caption(s.test, s.now); $("rk-cap").classList.remove("is-note"); drawChange(T.change(s.test, s.ref, s.score, s.what, s.unit)); fitCap();
+    $("rk-cap").textContent = T.caption(s.test, s.now); $("rk-cap").classList.remove("is-note"); drawThen(s.what); fitCap();
   }
   function render() {
     stopReveal();
-    var s = shown, t = s.test, change = T.change(t, s.ref, s.score, s.what, s.unit);
+    var s = shown, t = s.test;
     $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated, s.from.entry.variant); $("rk-score-u").textContent = T.besideScore(t, s.unit);
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
     $("rk-cap").textContent = T.caption(t, s.now); $("rk-cap").classList.remove("is-note");
-    drawChange(change);
+    drawThen(s.what);
     drawWho(); drawStack(); fit($("rk-score")); fitCap(); $("rk-what").style.setProperty("--most", longest.show); fit($("rk-what"));
     // slider: runs the same way as the axis, so a faster time is to the right
     var r = $("rk-range"), f = span().at(s.what);
@@ -695,7 +695,7 @@
   }
   function describe() {            // the slider and the chart, in words
     var s = shown, t = s.test, then = T.rank(s.ref, s.what, s.unit);
-    $("rk-range").setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.changeText(T.change(t, s.ref, s.score, s.what, s.unit)));
+    $("rk-range").setAttribute("aria-valuetext", T.full(t, s.what, s.unit) + ", " + T.thenSaid(t, s.ref, s.score, s.what, s.unit));
     $("rk-chart").setAttribute("aria-label", "Bell curve of " + T.whom(s.ref) + ". You: " + T.full(t, s.score, s.unit) + ", " + T.phrase(t, s.now, true) + "." + (atHome(s) ? "" : " What if: " + T.full(t, s.what, s.unit) + ", " + T.phrase(t, then, true) + "."));
   }
   // ---------- the same score by age and by body weight, underneath it all ----------
@@ -735,23 +735,22 @@
   }
   function model(withWhat) {
     var s = shown;
-    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, bright: T.beaten(s.test, s.now), what: withWhat ? s.what : null, home: atHome(s), whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
+    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, bright: T.beaten(s.test, s.now), what: withWhat ? s.what : null, whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
   }
   var chart = $("rk-chart");
   var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
   // The What If follows the finger: only its marker, its label and its line of words change, so nothing else is redrawn.
   // When its number passes YOU its label slides across to the other side. High on the card the word YOU is in the way:
   // there it fades out on one side and in on the other.
-  var slip = { on: false }, whatAt = 0, lean = {}, homeAt = 0;      // homeAt: since when the What If has stood on YOU
+  var slip = { on: false }, whatAt = 0, lean = {};
   function followWhat(v) {         // v: exactly where the slider is, between the steps the words go by
     if (!drawn || !drawn.what || playing || glide.on) return;
     whatAt = v;
-    var was = drawn.what, now = performance.now(), hidden = was.home && now - homeAt > 320;      // it had faded out: it comes back on the side it leaves by
+    var was = drawn.what, now = performance.now();
     // Its label stands on the side the number belongs on: 200 is never written to the right of a 208.
     var side = atHome(shown) ? was.side : (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1;
     var w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit), side);
-    w.home = atHome(shown); if (w.home && !was.home) homeAt = now;
-    if (w.side !== was.side && !hidden && !calm.matches) {
+    if (w.side !== was.side && !calm.matches) {
       var over = Chart.settle({ x: w.x, y: w.y, r: w.r, len: w.len, c: drawn.you.label }, drawn);
       slip = { on: true, by: was.c - w.c, from: now, fade: Math.min(was.box.t, w.box.t, over.box.t) <= 24, side: was.side }; requestAnimationFrame(slide);
     }
@@ -759,11 +758,10 @@
   }
   function atHome(s) { return s.what === s.score; }
   function placeWhat(w) {
-    if (w.home == null) w.home = drawn.what.home;
     var f = Math.min(1, (performance.now() - slip.from) / 220);
     if (slip.on && f < 1 && slip.fade) {
-      var home = w.home, side = w.side;
-      if (f < 0.5) { w = Chart.ghost(drawn, w.x, w.text, slip.side); w.home = home; w.side = side; }
+      var side = w.side;
+      if (f < 0.5) { w = Chart.ghost(drawn, w.x, w.text, slip.side); w.side = side; }
       w.seen *= Math.abs(1 - 2 * f);
     } else if (slip.on && f < 1) { w.c += slip.by * (1 - f * f * (3 - 2 * f)); Chart.settle(w, drawn); }      // starts and stops gently
     else slip.on = false;
@@ -789,7 +787,7 @@
   function paintChart(you, from, part) {
     var w = chart.clientWidth, m; if (!w || !shown) return;
     m = model(true); if (you != null) m.you = you; at = m.you; if (from) { m.from = from; m.part = part; }
-    slip.on = false; whatAt = shown.what; homeAt = 0;
+    slip.on = false; whatAt = shown.what;
     chart.innerHTML = Chart.svg(drawn = Chart.plan(m, w));
     if (playing) showFrame();
   }
@@ -911,7 +909,7 @@
     if (v === shown.what) return;
     var old = shown.what, ax = shown.axis;
     shown.what = v; fitAxis(shown); render(); if (shown.axis === ax) glideWhat(old, v);
-    say(T.full(shown.test, v, shown.unit) + ": " + T.changeText(T.change(shown.test, shown.ref, shown.score, v, shown.unit)) + ".");
+    say(T.full(shown.test, v, shown.unit) + ": " + T.thenSaid(shown.test, shown.ref, shown.score, v, shown.unit) + ".");
   }
   // Both number fields: update while typing, tidy up (or go back to the last good value) on leaving.
   function numberField(el, get, set) {
@@ -997,8 +995,8 @@
     range.parentNode.style.setProperty("--p", f.toFixed(4));
     if (v !== s.what) {
       s.what = v; $("rk-what").value = T.show(s.test, v, s.unit); fit($("rk-what")); $("rk-what-u").textContent = T.suffix(s.test, s.unit, v);
-      drawChange(T.change(s.test, s.ref, s.score, v, s.unit)); describe();
-      say(T.full(s.test, v, s.unit) + ": " + T.changeText(T.change(s.test, s.ref, s.score, v, s.unit)) + ".");
+      drawThen(v); describe();
+      say(T.full(s.test, v, s.unit) + ": " + T.thenSaid(s.test, s.ref, s.score, v, s.unit) + ".");
     }
     followWhat(raw);
   });
