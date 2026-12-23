@@ -130,9 +130,9 @@
   // row (or a heading) in half: phones hide the scroll bar, so that is what says there is more.
   function fitMenu() {
     var row = opts.filter(function (li) { return li.dataset.to === test.id; })[0], first = row.parentNode.firstChild, room = innerHeight - menu.getBoundingClientRect().top - 14;
-    if (room < 300) {              // a phone on its side: the page moves up to make room
+    if (room < 300) {              // a phone on its side: the page moves up to make room, and a double tap may not land on the row that slides under it
       var by = Math.min(document.documentElement.scrollHeight - innerHeight - scrollY, pickBtn.getBoundingClientRect().top - 8);
-      if (by > 0) { room += by; window.scrollBy({ top: by, behavior: calm.matches ? "auto" : "smooth" }); }
+      if (by > 0) { room += by; hush(500); window.scrollBy({ top: by, behavior: calm.matches ? "auto" : "smooth" }); }
     }
     menu.style.maxHeight = Math.max(156, Math.min(530, room)) + "px";
     var frame = menu.offsetHeight - menu.clientHeight, tall = menu.clientHeight, all = menu.scrollHeight, bottom = row.offsetTop + row.offsetHeight;
@@ -527,11 +527,16 @@
       var el = $(id), text = el.value;
       if (e.data && /^[:.\s]$/.test(e.data)) {
         el.value = text.replace(/\D/g, "").slice(0, 3);
-        if (id === "t-s") { if (el.value && test.hours && !$("t-h").value) { $("t-h").value = $("t-m").value; $("t-m").value = el.value; el.value = ""; } }
+        if (id === "t-s") {
+          var first = $("t-m").value;
+          if (el.value && test.hours && !$("t-h").value) { $("t-h").value = first; $("t-m").value = el.value; el.value = ""; }
+          else if (!test.hours && first.length === 2 && el.value.length === 1) { $("t-m").value = first + el.value; el.value = ""; }      // "105:00" is 105 minutes
+          else if (!test.hours && el.value && +first > 0 && +first < 4) { $("t-m").value = +first * 60 + +el.value; el.value = ""; }      // "1:05:00" is 65 minutes
+        }
         else if (el.value) $(id === "t-h" ? "t-m" : "t-s").focus();
         return;
       }
-      if (/[:.\s]/.test(text.trim())) {
+      if (/[:.\s]/.test(text.trim()) || (id === "t-m" && e.inputType === "insertFromPaste" && /^\d{3,6}$/.test(text.trim()))) {      // "2430" pasted is 24:30
         var s = T.readClock(text);
         if (isFinite(s)) {
           var h = Math.floor(s / 3600);
@@ -541,6 +546,9 @@
         return;
       }
       el.value = text.replace(/\D/g, "").slice(0, 3);
+      if (id === "t-s" && test.id === "one_mile" && e.data && el.value.length === 1 && +$("t-m").value >= 60 && $("t-m").value.length === 2) {      // "830" is 8:30: nobody's mile takes 83 minutes
+        el.value = $("t-m").value.charAt(1) + el.value; $("t-m").value = $("t-m").value.charAt(0);
+      }
       if (id === "t-m" && el.value.length === 2 && document.activeElement === el) $("t-s").focus();
     });
   });

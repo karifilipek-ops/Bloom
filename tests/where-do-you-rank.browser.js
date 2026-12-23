@@ -271,10 +271,13 @@ const CASES = {
 
   async "times typed key by key, with colons"() {
     const t = await open(), p = t.page;
-    for (const [id, box, keys, want] of [["run_5k", "#t-m", "24:30", ",24,30"], ["one_mile", "#t-m", "7:45", ",7,45"], ["run_5k", "#t-m", "52.10", ",52,10"]]) {
+    for (const [id, box, keys, want] of [["run_5k", "#t-m", "24:30", ",24,30"], ["one_mile", "#t-m", "7:45", ",7,45"], ["run_5k", "#t-m", "52.10", ",52,10"], ["run_5k", "#t-m", "2430", ",24,30"], ["run_5k", "#t-m", "1:05:00", ",65,00"], ["run_5k", "#t-m", "105:20", ",105,20"], ["run_5k", "#t-m", "65:00", ",65,00"], ["one_mile", "#t-m", "830", ",8,30"], ["one_mile", "#t-m", "1030", ",10,30"], ["one_mile", "#t-m", "10:05", ",10,05"]]) {
       await t.start(id); for (const b of ["#t-h", "#t-m", "#t-s"]) if (await p.isVisible(b)) await p.fill(b, "");
       await p.focus(box); await p.keyboard.type(keys); eq((await Promise.all(["#t-h", "#t-m", "#t-s"].map((b) => p.inputValue(b)))).join(), want, id + " " + keys); await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker");
     }
+    for (const [text, want] of [["2430", "24,30"], ["24:30", "24,30"], ["1:05:00", "65,00"], ["10500", "65,00"]]) {      // pasted into the first box
+      await t.start("run_5k"); await p.fill("#t-m", ""); await p.fill("#t-s", ""); await p.focus("#t-m"); await p.evaluate((x) => { const e = document.getElementById("t-m"); e.value = x; e.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertFromPaste" })); }, text);
+      eq([await p.inputValue("#t-m"), await p.inputValue("#t-s")].join(), want, text + " pasted"); await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker"); }
     await t.done("typed times");
   },
   async "typing a score: half-typed numbers leave nothing behind"() {
@@ -601,6 +604,11 @@ const CASES = {
       const b = await p.locator("#rk-submit").boundingBox(); for (let i = 0; i < 2; i++) { await p.touchscreen.tap(w / 2, b.y + b.height / 2); await p.waitForTimeout(300); } await p.waitForTimeout(900); eq(await t.view(), "results", `nor does it press Back to all tests, ${w}x${h}`); await t.done("double tap by the header"); }
     { const t = await open({ context: { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } } }), p = t.page; await t.start("run_5k"); await p.click("#sex [data-value=m]"); await p.fill("#t-m", "26"); await p.fill("#t-s", "0"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(1900); await p.evaluate(() => { const r = document.getElementById("rk-change").getBoundingClientRect(); scrollBy(0, r.top + r.height / 2 - 832); }); await p.waitForTimeout(80);
       const b = await p.locator("#rk-change").boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; await p.touchscreen.tap(x, y); await p.waitForTimeout(300); await p.touchscreen.tap(x, y); await p.waitForTimeout(700); eq([new URL(p.url()).pathname, await t.view()].join(), "/where-do-you-rank/,entry", "nor a link in the footer"); await t.done("double tap by the footer"); }
+  },
+  async "a double tap on the test's name, and Back and Forward to a result, change nothing"() {
+    const on = (p) => p.evaluate(() => [document.querySelector("#rk-who [aria-pressed=true]").textContent, document.querySelector("#rk-stack-who [aria-pressed=true]").textContent].join());
+    for (const [w, h] of [[844, 390], [375, 553], [390, 844]]) for (const gap of [120, 250, 400]) { const t = await open({ context: { hasTouch: true, isMobile: true, viewport: { width: w, height: h } } }), p = t.page; await t.start("bench_press"); await p.waitForFunction(() => !document.body.classList.contains("rk-hush"));
+      const b = await p.locator("#rk-pick").boundingBox(); for (let i = 0; i < 2; i++) { await p.touchscreen.tap(w / 2, b.y + b.height / 2); await p.waitForTimeout(gap); } await p.waitForTimeout(700); eq(await t.text("#rk-title"), "Bench Press", `a double tap on the test's name doesn't switch tests, ${w}x${h}, ${gap} ms`); await t.done("double tap on the name"); }
     const t = await open(), p = t.page, pop = () => p.click("#rk-who button:last-child"), entry = () => p.waitForFunction(() => document.body.dataset.view === "entry"); await t.bench(225); await pop(); await p.click("#rk-change"); await entry(); await p.click("#rk-submit"); await t.results(); eq(await on(p), "Vs lifters,Vs lifters", "changed details");
     await pop(); await p.goBack(); await entry(); await p.goForward(); await t.results(); eq(await on(p), "Vs lifters,Vs lifters", "Forward to it"); ok(/WHO LIFT|who lift/.test(await t.text("#rk-cap")), "and the line under the graph agrees"); await pop(); await t.to("squat"); await p.goBack(); await t.results(); eq(await on(p), "Vs lifters,Vs lifters", "Back to it"); await t.done("ways in");
   },
