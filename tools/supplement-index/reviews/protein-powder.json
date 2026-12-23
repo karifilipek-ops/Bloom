@@ -368,5 +368,145 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "partly",
+   "what": "You were right that 23 was wrong. The count is now 20, not 22, because the rubric counts only trials of the supplement itself: Bird 2013 (a multinutrient mix) and Naclerio 2020 (protein plus glutamine) also come out. All 20 are in counted_trials, and the same rule takes Recovery from 21 to 19.",
+   "evidence_pmids": [
+    "36513777",
+    "23684439",
+    "32058364"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Both doses now say 'Usually 20 to 40 g around the workout, sometimes repeated through the day', which matches Pearson's study table.",
+   "evidence_pmids": [
+    "36513777"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The group now reads 'No clear fitness gain: VO2max SMD 0.21 (-0.01 to 0.43, 10 trials)'.",
+   "evidence_pmids": [
+    "40851900"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "Arsenic is now in the label, text and sources, and studies is 0 with the 5 lab papers named. The Consumer Reports page could not be opened (site not reachable from this session), so it is left out and listed in unsure. Caution stays.",
+   "evidence_pmids": [
+    "33005567",
+    "41655677"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Muhaidat 2024 added as a source and a group, described as a link and not proof. Caution stays because case reports describe real flares, one of which came back on restarting whey.",
+   "evidence_pmids": [
+    "38633058",
+    "22988649",
+    "38291989"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "'Already trained' and 'New to lifting' groups added to both rows from Morton's forest plots. The other trained-lifter figure in the paper (0.75 kg, from a regression) is noted in unsure.",
+   "evidence_pmids": [
+    "28698222"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Reworded as you suggested: a best guess from 42 groups of lifters, total protein, range 1.0 to 2.2 g/kg.",
+   "evidence_pmids": [
+    "28698222"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Quality is now serious_concerns, the 19 comparisons are stated, and the plain text says the reviewers rate the certainty as very low. Safe stays.",
+   "evidence_pmids": [
+    "30383278"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "partly",
+   "what": "Both results are now in the evidence against the grade. The full text of Davis 2026 was not available, so the row says its numbers have no units and don't drive the grade. B and small stay.",
+   "evidence_pmids": [
+    "41454445",
+    "28698222"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "The text now says leg strength showed up best, and the 1.6 g/kg group gives the bench press result (SMD 0.13, -0.15 to 0.41).",
+   "evidence_pmids": [
+    "35187864"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Now says no type of whey clearly beat a placebo for lean mass.",
+   "evidence_pmids": [
+    "31480653"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Quality is good on both rows, matching Mohammadi's high certainty rating, and a Women group (-1.09 kg) is in Body Fat. Both stay D.",
+   "evidence_pmids": [
+    "41470822"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "The myth now says 'Not for muscle size' and mentions the leg press result. The timing line in Dose and safety says the same.",
+   "evidence_pmids": [
+    "40647175"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "LDL Cholesterol row added: D, trivial, 15 trials. The count comes from Amirani 2020, the only review opened with a separate LDL count for protein against a control group. The headline -3.45 mg/dL comes from Khosravi 2026.",
+   "evidence_pmids": [
+    "42632112",
+    "32958070",
+    "40471664",
+    "39939251",
+    "31006811"
+   ]
+  },
+  {
+   "id": "Muscle Soreness",
+   "action": "partly",
+   "what": "Same letter (D). The count is 20 rather than 22 for the reason in F1.",
+   "evidence_pmids": [
+    "36513777"
+   ]
+  },
+  {
+   "id": "Kidney Function",
+   "action": "fixed",
+   "what": "Same label (Safe). Quality now matches yours: serious_concerns. See F8.",
+   "evidence_pmids": [
+    "30383278"
+   ]
+  }
+ ]
 }
