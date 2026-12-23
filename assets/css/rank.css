@@ -26,6 +26,7 @@ body.rank .rk-tab[aria-selected="true"] { background: var(--tab); color: var(--t
 html body.clean.rank main .rk-tests .seg.multi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 html body.clean.rank main .rk-tests .seg.multi button { min-width: 0; min-height: var(--h-choice); padding: 4px 6px; white-space: normal; text-align: center; line-height: 19px; letter-spacing: .012em; }
 html body.clean.rank main .rk-tests .seg.multi button > span { min-width: 0; }
+html body.clean.rank main .rk-tests .seg.multi button:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* five strength tests: the last one fills its row */
 html body.clean.rank main #rk-picker .actions { margin-top: 22px; }
 html body.clean.rank main :is(#rk-picker, #rk-entry) .actions .btn { min-height: 62px; font-size: 31px; letter-spacing: .053em; }
 @media (max-width: 359px) { html body.clean.rank main :is(#rk-picker, #rk-entry) .actions .btn { font-size: 25px; letter-spacing: .02em; padding: 0 10px; } }
@@ -44,16 +45,21 @@ html body.clean.rank main #rk-pick {
 html body.clean.rank main #rk-pick:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tab-lip); }
 body.rank #rk-pick > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* its list: a white tile of 48px rows, in the site's own look on every phone */
+html body.clean.rank.rk-hush { pointer-events: none; }      /* a double tap, anywhere on the page: see hush() in rank.js */
 html body.clean.rank.rk-menu-open .hero.sm { position: relative; z-index: 20; }
 body.rank #rk-menu {
-  position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 20; box-sizing: border-box; margin: 0; padding: 6px; list-style: none; max-height: min(420px, 62vh); overflow-y: auto; overscroll-behavior: contain; outline: 0;
+  position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 20; box-sizing: border-box; margin: 0; padding: 6px; list-style: none; max-height: 530px; overflow-y: auto; overscroll-behavior: contain; outline: 0;
   background: #fff; border: 1px solid #c1c5e3; border-radius: 13px; box-shadow: 0 4px 0 var(--tab-lip), 0 14px 34px rgba(48, 42, 92, .16); -webkit-user-select: none; user-select: none; touch-action: manipulation;
 }
-body.rank #rk-menu li { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0; padding: 2px 34px 0; box-sizing: border-box; border-radius: 9px; color: var(--text); cursor: pointer; font-family: var(--f-type); font-size: 23px; line-height: 1; letter-spacing: .02em; }
-body.rank #rk-menu li.on { background: var(--tabs); }
-body.rank #rk-menu li[aria-selected="true"] { background: var(--lav-soft); }
-body.rank #rk-menu li[aria-selected="true"]::before { content: ""; position: absolute; left: 16px; top: 50%; width: 6px; height: 12px; margin-top: -9px; border: solid var(--accent-lip); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
-body.rank #rk-menu li.on[aria-selected="true"] { box-shadow: inset 0 0 0 1px var(--accent-edge); }
+body.rank #rk-menu ul { margin: 0; padding: 0; list-style: none; }
+body.rank .rk-group { margin: 0; padding: 0; }
+body.rank .rk-group + .rk-group { margin-top: 6px; border-top: 1px solid var(--tile-edge); }
+body.rank .rk-group > span { display: flex; align-items: center; justify-content: center; height: 34px; padding-top: 2px; box-sizing: border-box; color: var(--ink-soft); font-family: var(--f-type); font-size: 17px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; }
+body.rank #rk-menu [data-to] { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0; padding: 2px 34px 0; box-sizing: border-box; border-radius: 9px; color: var(--text); cursor: pointer; font-family: var(--f-type); font-size: 23px; line-height: 1; letter-spacing: .02em; }
+body.rank #rk-menu [data-to].on { background: var(--tabs); }
+body.rank #rk-menu [data-to][aria-selected="true"] { background: var(--lav-soft); }
+body.rank #rk-menu [data-to][aria-selected="true"]::before { content: ""; position: absolute; left: 16px; top: 50%; width: 6px; height: 12px; margin-top: -9px; border: solid var(--accent-lip); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+body.rank #rk-menu [data-to].on[aria-selected="true"] { box-shadow: inset 0 0 0 1px var(--accent-edge); }
 body.rank .rk-switch:has([aria-expanded="true"])::after { transform: translateY(5px) rotate(225deg); }
 @media (prefers-reduced-motion: no-preference) { body.rank .rk-switch::after { transition: transform .2s cubic-bezier(.22, 1, .36, 1); } }
 body.rank .rk-switch::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; margin-top: -8px; border: solid var(--ink-soft); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); pointer-events: none; }

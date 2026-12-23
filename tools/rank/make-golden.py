@@ -18,12 +18,12 @@ OUT = ROOT / "tests/fixtures/rank-golden.json"
 AGES = [(18, None), (18, 29), (30, 39), (40, 49), (50, 59), (60, 69), (70, None)]
 LIFT = [5, 20, 40, 60, 80, 100, 140, 180, 240, 320]
 SCORES = {
-    "bench_press": LIFT, "squat": LIFT, "deadlift": LIFT, "overhead_press": [5, 15, 25, 35, 45, 60, 80, 110],
-    "push_ups": [0, 1, 2, 5, 10, 20, 35, 60, 90], "pull_ups": [0, 1, 2, 5, 10, 15, 25], "plank": [5, 15, 30, 60, 90, 150, 300, 600],
+    "bench_press": LIFT, "squat": LIFT, "deadlift": LIFT,
+    "push_ups": [0, 1, 2, 5, 10, 20, 35, 60, 90], "pull_ups": [0, 1, 2, 5, 10, 15, 25],
     "vo2_max": [15, 25, 32, 40, 48, 60, 75], "resting_heart_rate": [42, 55, 63, 72, 80, 95, 120],
-    "one_mile": [250, 330, 420, 540, 720, 900, 1500], "run_5k": [900, 1200, 1500, 1800, 2400, 3390, 5400], "run_10k": [1900, 2700, 3600, 5400, 7800, 11000],
-    "marathon": [8100, 12600, 16200, 21600, 28800, 43200], "height": [150, 160, 168, 175, 183, 195], "ffmi": [13, 15, 17, 19, 21, 25, 30],
-    "arm_circumference": [22, 26, 29, 33, 38, 44], "waist_circumference": [60, 72, 80, 90, 105, 125], "grip_strength": [10, 20, 28, 36, 44, 52, 64],
+    "one_mile": [250, 330, 420, 540, 720, 900, 1500], "run_5k": [900, 1200, 1500, 1800, 2400, 3390, 5400],
+    "height": [150, 160, 168, 175, 183, 195], "ffmi": [13, 15, 17, 19, 21, 25, 30],
+    "arm_circumference": [22, 26, 29, 33, 38, 44], "waist_circumference": [60, 72, 80, 90, 105, 125],
 }
 phi = lambda z: math.erfc(-z / math.sqrt(2)) / 2
 N = NormalDist()
@@ -124,7 +124,7 @@ def shares(t, sex, w, everyone, x, crowd):
 
 
 # The people who lift or run, ranked among themselves: only their own ages count, each by how many of them there are.
-CROWDS = {**dict.fromkeys(["bench_press", "squat", "deadlift", "overhead_press", "push_ups", "pull_ups", "ffmi"], "lifters"), **dict.fromkeys(["one_mile", "run_5k", "run_10k"], "runners"), "marathon": "marathoners"}
+CROWDS = {**dict.fromkeys(["bench_press", "squat", "deadlift", "push_ups", "pull_ups", "ffmi"], "lifters"), **dict.fromkeys(["one_mile", "run_5k"], "runners")}
 
 groups = {}
 for name, world in P["tests"].items():
