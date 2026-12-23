@@ -37,7 +37,7 @@ Files in this folder (repo-only; `tools/` is excluded from Vercel deploys by `.v
 - `Tiny-Animation-Lab.html`: the lab, extracted unchanged from the v1.1 handoff (lines between BEGIN/END markers). Open it directly in a browser; no server needed.
 - `tiny-master-reference-v01.webp`: master reference sheet (8 views, 6 expressions).
 
-Calculator footers (Tiny V4, 2026-12-17): six calculator footers (calorie, protein, VO2 max, strength standards,
+Calculator footers (Tiny V4, 2026-12-17): six calculator footers (calorie, protein, VO2 max, strength standards (page retired 2026-12-23; its scene is still in the runtime),
 muscle gain, diet length) use Tony's approved Tiny V4 runtime, embedded unchanged in
 `assets/js/layout.js` between `// BEGIN Bodymath Tiny V4 calculators` and `// END Bodymath Tiny V4 calculators`.
 It draws each scene on one `canvas[data-tiny]` via `window.BodymathTiny.mount(footer, pathname)`. That code came from

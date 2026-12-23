@@ -15,7 +15,7 @@
     protein: { name: "Protein calculator", url: "/protein-calculator-1/" },
     vo2_max: { name: "VO2 max calculator", url: "/vo2-max-calculator/" },
     one_rep_max: { name: "1RM calculator", url: "/1-rep-max-calculator/" },
-    strength_standards: { name: "Strength standards", url: "/strength-standards-calculator/" },
+    strength_standards: { name: "Strength standards" },   // joined the 1RM calculator 2026-12-23; kept so past saves keep their label
     muscle_gain: { name: "Muscle gain calculator", url: "/muscle-gain-potential-calculator/" },
     creatine: { name: "Creatine calculator" },   // retired 2026-12-21 (see archive/creatine-calculator/); kept so past saves keep their label
     diet_length: { name: "Diet length calculator", url: "/how-long-should-i-diet-calculator/" },
@@ -68,10 +68,12 @@
           return { date: calcDate(r), text: r.results.r_1rm, unit: unitOf(r.inputs), lift: lift, based: inputsLine(r), row: r };
         });
       } },
-    { key: "strength", label: "Strength", kind: "estimated", url: "/strength-standards-calculator/",
+    { key: "strength", label: "Strength", kind: "estimated", url: "/1-rep-max-calculator/",
       entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "strength_standards" && r.results && r.results.r_overall; }).map(function (r) {
-          return { date: calcDate(r), text: r.results.r_overall, unit: "", based: inputsLine(r), row: r };
+        // a level for one lift (1RM calculator), or the overall level the old Strength Standards calculator gave
+        return d.rows.filter(function (r) { return r.results && (r.calculator === "one_rep_max" && r.results.r_level || r.calculator === "strength_standards" && r.results.r_overall); }).map(function (r) {
+          var lift = r.results.r_level && LIFT[(r.inputs || {}).lift];
+          return { date: calcDate(r), text: r.results.r_level || r.results.r_overall, unit: "", based: [lift ? lift.charAt(0).toUpperCase() + lift.slice(1) : "", inputsLine(r)].filter(Boolean).join(" · "), row: r };
         });
       } },
     { key: "vo2", label: "VO2 max", kind: "estimated", url: "/vo2-max-calculator/",

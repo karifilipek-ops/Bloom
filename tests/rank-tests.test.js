@@ -72,8 +72,8 @@ eq(T.SOURCE_LINE, "Worldwide estimate", "source line");
   // Tony, Dec 2026: "people who squat 315 and people who squat 405 look exactly the same and thats just not the case".
   const lifter = (id, sex, lb) => T.rank(crowd(B[id], sex), lb, "lb").percentile;
   ok(lifter("squat", "m", 315) > 83 && lifter("squat", "m", 315) < 92 && lifter("squat", "m", 405) > 96, "315 and 405 are far apart among lifters");
-  // His Strength Standards levels, for lifters under 35 at its reference body weights. "an intermediate lifter there beats roughly 8 in 10"
-  const RATIOS = eval("(" + fs.readFileSync(path.join(ROOT, "strength-standards-calculator/index.html"), "utf8").match(/var RATIOS = (\{[\s\S]*?\n {6}\});/)[1] + ")");
+  // His strength levels (the 1-Rep Max page), for lifters under 35 at its reference body weights. "an intermediate lifter there beats roughly 8 in 10"
+  const RATIOS = eval("(" + fs.readFileSync(path.join(ROOT, "1-rep-max-calculator/index.html"), "utf8").match(/var RATIOS = (\{[\s\S]*?\n {6}\});/)[1] + ")");
   for (const [sex, kg] of [["m", 80], ["f", 60]]) for (const [id, key] of [["squat", "squat"], ["bench_press", "bench"], ["deadlift", "deadlift"]]) {
     const g = model.group(P, id, sex === "m" ? "male" : "female", { lo: 18, hi: 200, kg, among: "lifters" });
     const beat = RATIOS[sex][key].map((r) => 100 * E.ndtr(g.z(r * kg)));
@@ -109,7 +109,8 @@ eq(stack("vo2_max", { sex: "m" }, 45, "ml/kg/min").head, "Better than this % of 
 
 // One-rep max: the 1-Rep Max calculator's own formula (Brzycki).
 const calc = fs.readFileSync(path.join(ROOT, "1-rep-max-calculator/index.html"), "utf8") + fs.readFileSync(path.join(ROOT, "assets/js/calc.js"), "utf8");
-ok(/36\s*\/\s*\(\s*37\s*-/.test(calc), "the 1RM page still uses Brzycki");
+const share = calc.match(/function share\(r\) (\{[^}]*\})/), brz = share && new Function("r", share[1]);
+ok(brz && /w \/ share\(r\)/.test(calc) && [1, 5, 10, 12].every((r) => Math.abs(225 / brz(r) - T.oneRepMax(225, r)) < 1e-9), "the 1RM page still uses Brzycki");
 eq(T.oneRepMax(225, 1), 225, "1 rep is the max"); eq(T.round(T.oneRepMax(225, 5), 1), 253.1, "225 x 5"); eq(T.round(T.oneRepMax(225, 12), 1), 324, "225 x 12");
 
 // Times and heights as people write them.

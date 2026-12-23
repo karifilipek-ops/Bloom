@@ -46,7 +46,6 @@
     ["/fiber-calculator/", "Fiber Calculator"],
     ["/vo2-max-calculator/", "VO2 Max Calculator"],
     ["/1-rep-max-calculator/", "One-Rep Max Calculator"],
-    ["/strength-standards-calculator/", "Strength Standards"],
     ["/muscle-gain-potential-calculator/", "Muscle Gain Calculator"],
     ["/how-long-should-i-diet-calculator/", "How Long to Diet"],
     ["/where-do-you-rank/", "Where Do You Rank?"]
@@ -128,7 +127,7 @@
   }
 
   // BEGIN Bodymath Tiny V4 calculators
-  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/strength-standards-calculator","/muscle-gain-potential-calculator","/how-long-should-i-diet-calculator","/fiber-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
+  if (["/calorie-calculator-tdee","/protein-calculator-1","/vo2-max-calculator","/muscle-gain-potential-calculator","/how-long-should-i-diet-calculator","/fiber-calculator"].includes(location.pathname.replace(/\/(?:index\.html)?$/, ""))) {
 /* Tiny • Bodymath footer animations
    The original 22 × 27 homepage poses are the source of truth. Every scene shares
    their native pixel grid. Creatine switches to Bodymath’s original demon cels.
