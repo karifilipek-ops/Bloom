@@ -1,83 +1,253 @@
 {
  "slug": "glucosamine",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "Skip it if your joints are fine; with knee arthritis you probably won't feel a difference, and don't start it on warfarin without telling whoever checks your blood.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Joint Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": 17,
-   "why_if_different": null,
+   "why_if_different": "Ours is mixed, mine is trivial. The page leads with 4 points of 100, under the 5-point line. Larger averages shrink to nothing once small-study bias, funding or weak concealment is handled. C is reachable through the low-consistency rule, because the Rotta brand's 3 low-bias trials come to about 7 points (my conversion). Ours counts 25 trials (2014 review), mine 17 (newest review).",
    "my_inputs": "moderate consistency, some_concerns. Large trials pooled: 4 points of 100 (CrI 1 to 7), clear but under the 5-point line. All-trial pools read 9 to 13 points but shrink to about zero after small-study correction. 17 = newest meta-analysis (PMID 43214720); 25 in Eriksen 2014."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
-   "why_if_different": null,
+   "why_if_different": "Same grade and count.",
    "my_inputs": "One trial of glucosamine alone (Nakamura, rheumatoid arthritis, CRP and ESR flat). One 18-person crossover of glucosamine plus chondroitin saw CRP 23% lower, p=0.048."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
-   "why_if_different": null,
+   "why_if_different": "Same grade. Ours counts 10, using six from a review; mine was a floor of 5. See F7 for two left out.",
    "my_inputs": "Five placebo-controlled trials aimed at sugar, glucosamine alone (Tannis, Muniyappa, Albert, PMID 30375553, Gommans), all null. A floor: several arthritis trials also tracked glucose."
   },
   {
    "claim": "Heart Disease",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
-   "why_if_different": null,
+   "why_if_different": "Same.",
    "my_inputs": "No trials. Cohorts disagree: UK Biobank HR 0.85, Beijing claims HR 1.10."
   },
   {
    "claim": "All-Cause Mortality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
-   "why_if_different": null,
+   "why_if_different": "Same.",
    "my_inputs": "No trials. UK Biobank HR 0.85; NHANES HR 1.02; selection bias can produce the gap."
   },
   {
    "claim": "Bleeding",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "warfarin users: raised INR and some bleeds in case reports",
    "my_studies": 0,
-   "why_if_different": null,
+   "why_if_different": "Same grade; the number of reports is understated (F3).",
    "my_inputs": "40+ case reports (EFSA 2011, PMID 42015979), no controlled trial."
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "rare case reports including one death",
    "my_studies": 0,
-   "why_if_different": null,
+   "why_if_different": "Same.",
    "my_inputs": "Case reports of real harm, so not Likely Safe."
   },
   {
    "claim": "Allergic Reactions",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "reactions reported, shellfish link not shown",
    "my_studies": 1,
-   "why_if_different": null,
+   "why_if_different": "Same grade. I counted the 15-person challenge as 1 trial; ours leaves it out because the tablets also held chondroitin. That is fair.",
    "my_inputs": "One double-blind challenge in 15 shrimp-allergic people, no reactions (PMID 17083356); 263 reported hypersensitivity reactions in Australia."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Joint Pain: effect and grade",
+   "problem": "Graded C, mixed, but the number the row leads with is 4 points of 100 (1 to 7), clear of zero and under the rubric's 5-point line, which the rubric says is trivial even when trials disagree. The split is explained by bias: independent trials found nothing (Runhaar, 1,625 people), other brands -0.11 (-0.46 to 0.24), and the newest pool falls from -0.35 to 0.09 (-0.31 to 0.49) after small-study correction. The page's own summary already says you probably won't feel a difference.",
+   "fix": "Set effect to trivial, which gives D, and keep the brand split in the text. If C stays, say in grade_reason that it rests on the one-pool-over, one-pool-under rule and name the Rotta 3-trial result (-0.27) as the pool over the line.",
+   "evidence_pmids": [
+    "20847017",
+    "24905534",
+    "28754801",
+    "43214720"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Joint Pain: people without arthritis",
+   "problem": "A lifter with achy knees and no arthritis gets no direct answer, and 'For athletes and people with healthy joints, there's no good sign it helps' leaves out two relevant placebo trials. Braham 2003 (46 people with regular knee pain, 2,000 mg, 12 weeks; some may have had arthritis) had split results: no difference on function tests, better on some questionnaires. The page cites it only for dose. Gu 2026 (60 endurance-trained adults, arthritis excluded, 20 per group) found glucosamine plus chondroitin 1.4 points of 10 better on knee pain (0.4 to 2.3), but it missed the main outcome.",
+   "fix": "Add a group 'Achy knees, no arthritis diagnosis' with both trials, saying they are small and split and that Gu tested the combination. Reword the athlete sentence to say the evidence is thin and split.",
+   "evidence_pmids": [
+    "12547742",
+    "43092902"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Bleeding: number of reports",
+   "problem": "'It rests on one published case plus 20 FDA reports' is wrong. The abstract of the cited paper also gives 21 WHO reports of raised INR, 17 of which settled on stopping, and a second published case. The European Food Safety Authority counted more than 40 reports in 2011, some with bleeding, and concluded there is evidence of a risk in some people.",
+   "fix": "Say more than 40 reports, cite EFSA 2011, and correct grade_reason, studies_basis and effect_number. The Caution grade stays.",
+   "evidence_pmids": [
+    "18363538",
+    "42015979"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Joint Pain: sources and count",
+   "problem": "The count comes from a 2014 review. The newest meta-analysis (trials to June 2025: 17 trials of glucosamine alone, 2,802 people, very low certainty) is missing, though the rubric asks for the newest good one.",
+   "fix": "Add it and use 17, or explain in studies_basis why 25 is the better count.",
+   "evidence_pmids": [
+    "43214720"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Missing row: Eye Pressure",
+   "problem": "Two controlled trials measured this harm and disagree: 34.1% vs 12.5% had a rise of 2 mmHg or more over 3 months (88 people), and no difference over 6 months (42 people, no placebo). UK and Finnish data link use to higher pressure and glaucoma. That is more controlled evidence than liver or allergy has, yet it sits in side effects.",
+   "fix": "Add a safety row with 2 trials. Caution fits (signal not settled), aimed at people with glaucoma or high eye pressure. Say the average rise was small and what it means for the eye is unknown.",
+   "evidence_pmids": [
+    "27768119",
+    "31104873",
+    "38031296"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Missing row: Cartilage Loss",
+   "problem": "Protecting cartilage is a main reason to buy it, trials measured it for 2 to 3 years, and the answer is only in a myth. Pools disagree: -0.32 (-0.51 to -0.13) in Li 2026, -0.10 (-0.23 to 0.04) in Knapik 2018. Glucosamine alone also did nothing in the 605-person Fransen trial, which the myth leaves out.",
+   "fix": "Add the row as mixed, C, with glucosamine alone and the combination kept apart. Say slower narrowing on X-ray isn't regrowth.",
+   "evidence_pmids": [
+    "42643227",
+    "30566740",
+    "11214126",
+    "12374520",
+    "18821708",
+    "18283204",
+    "24395557"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Blood Glucose: count",
+   "problem": "Two placebo trials of glucosamine alone are left out: Saghafi 2016 (40 people without diabetes, 90 days, no change) and the 15-person Almada abstract, whose result against placebo is in the Simon review (glucose flat, insulin and insulin resistance worse). The rubric says abstracts reported that way count, for good and bad news alike. Scroggie 2003, a 90-day trial of glucosamine plus chondroitin in type 2 diabetes with no HbA1c change, is also missing.",
+   "fix": "Count 12, with Almada as split. Change 'All 10 trials found no clear change' to match. Add Scroggie to the diabetes group, marked as a combination. The grade stays D.",
+   "evidence_pmids": [
+    "30375553",
+    "21218504",
+    "12860582"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "With chondroitin",
+   "problem": "Most joint pills are the combination, but the page never gives its pooled number, or one for chondroitin alone. Wandel has all three: glucosamine 4 points, chondroitin 3 (0 to 7), both 5 (0 to 9).",
+   "fix": "Add the combination number to the With chondroitin form and group, and one line that chondroitin alone did no better.",
+   "evidence_pmids": [
+    "20847017"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Kidney cases",
+   "problem": "In one kidney case, function recovered on stopping and fell again on restarting. That is stronger evidence of cause than the liver case the page describes, where restarting wasn't tried, but kidneys get only a line in side effects.",
+   "fix": "Give the reason liver has a row and kidneys don't, or treat them alike.",
+   "evidence_pmids": [
+    "27397418",
+    "16504980",
+    "23239775"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Joint Pain",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Mixed and not robust for arthritis. A search summary showed D for painkiller use and C for function, but the pain grade was blank.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Inflammation",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No apparent effect on inflammation markers in trials.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Unlikely to matter at 1,500 mg a day; higher doses might raise fasting sugar.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Heart Disease",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Observational studies point both ways.",
+   "agree": "yes"
+  },
+  {
+   "claim": "All-Cause Mortality",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Covers observational links to longer life; no verdict visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Bleeding",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Rates a warfarin interaction as possible but severe.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Advises caution with impaired liver function; no case detail visible.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Allergic Reactions",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Advises caution with shellfish allergy.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

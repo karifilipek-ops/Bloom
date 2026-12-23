@@ -16,6 +16,7 @@ One scale, one color per grade. No "helps / doesn't help / studies disagree" gro
 | F | Makes this outcome worse | red |
 | Safe / Likely Safe / Unclear / Caution / Harm | Safety rows only | green / light green / grey / orange / red |
 
+Barely tested claims stay a D, not a question mark (Tony, 2026-12-23). The effect column says "Too little research".
 The grade answers "how well does research support this claim?" It is about the claim, never the whole supplement.
 
 ## Claim names (hard rule, checked by validate.py)
