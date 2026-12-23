@@ -4,84 +4,498 @@
  "visitor_conclusion": "On its own theanine shaves a few milliseconds off reaction tests and may make a night feel a bit better rated; the real reason to buy it is to take the edge off caffeine, and the caffeine is doing most of the work.",
  "right_conclusion": true,
  "blind_grades": [
-  {"claim":"Reaction Time","ours":"B","mine":"B","my_effect":"small","my_studies":9,"why_if_different":null},
-  {"claim":"Cognition","ours":"C","mine":"C","my_effect":"small","my_studies":10,"why_if_different":null},
-  {"claim":"Alertness","ours":"D","mine":"D","my_effect":"none","my_studies":4,"why_if_different":null},
-  {"claim":"Stress","ours":"C","mine":"C","my_effect":"small","my_studies":8,"why_if_different":null},
-  {"claim":"Anxiety","ours":"D","mine":"D","my_effect":"none","my_studies":6,"why_if_different":null},
-  {"claim":"Mood","ours":"D","mine":"D","my_effect":"none","my_studies":4,"why_if_different":null},
-  {"claim":"Depression Symptoms","ours":"D","mine":"C","my_effect":"mixed","my_studies":4,"why_if_different":"I counted 4 (Shamabadi MDD, Shamabadi schizophrenia, Hidese, plus the pooled single-dose healthy-adult analysis in Gerolymos 2026) and read the pooled SMD 0.69 as a real if fragile moderate effect, which under 4-study rules gives C. The file counts 3 and calls it too_little_research. After reading I accept D is defensible for a hand count of 3, but the row cites a significant pooled result from a 31-trial meta while grading the claim as barely studied, which clashes. See F9."},
-  {"claim":"Sleep Quality","ours":"C","mine":"B","my_effect":"small","my_studies":9,"why_if_different":"I graded off Bulman 2025's pooled SMD 0.43 (12 trials) and called it small with moderate consistency. The file is right that most of that pool used blends, so my B is too generous. But its own number, about 1 point on a 0 to 21 scale, sits under the 1.5 we call trivial, and melatonin was graded D trivial on 1.24 points for this same claim. I now land on D, not B and not C. See F1."},
-  {"claim":"Falling Asleep","ours":"D","mine":"D","my_effect":"trivial","my_studies":10,"why_if_different":"Same letter. I would label the effect trivial rather than none, since the pooled SMD 0.15 is statistically real but below the threshold; the file's own hand count of 4 of 5 nulls makes none defensible too."},
-  {"claim":"Cortisol","ours":"C","mine":"C","my_effect":"mixed","my_studies":4,"why_if_different":null},
-  {"claim":"ADHD Symptoms","ours":"D","mine":"D","my_effect":"too_little_research","my_studies":0,"why_if_different":null},
-  {"claim":"Muscle Strength","ours":"D","mine":"D","my_effect":"too_little_research","my_studies":2,"why_if_different":null},
-  {"claim":"Blood Pressure","ours":"Safe","mine":"Safe","my_effect":"none","my_studies":5,"why_if_different":null},
-  {"claim":"Heart Rate","ours":"Safe","mine":"Safe","my_effect":"none","my_studies":5,"why_if_different":null}
+  {
+   "claim": "Reaction Time",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 9,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 10,
+   "why_if_different": null
+  },
+  {
+   "claim": "Alertness",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 4,
+   "why_if_different": null
+  },
+  {
+   "claim": "Stress",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 8,
+   "why_if_different": null
+  },
+  {
+   "claim": "Anxiety",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": null
+  },
+  {
+   "claim": "Mood",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 4,
+   "why_if_different": null
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": "D",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": "I counted 4 (Shamabadi MDD, Shamabadi schizophrenia, Hidese, plus the pooled single-dose healthy-adult analysis in Gerolymos 2026) and read the pooled SMD 0.69 as a real if fragile moderate effect, which under 4-study rules gives C. The file counts 3 and calls it too_little_research. After reading I accept D is defensible for a hand count of 3, but the row cites a significant pooled result from a 31-trial meta while grading the claim as barely studied, which clashes. See F9."
+  },
+  {
+   "claim": "Sleep Quality",
+   "ours": "C",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 9,
+   "why_if_different": "I graded off Bulman 2025's pooled SMD 0.43 (12 trials) and called it small with moderate consistency. The file is right that most of that pool used blends, so my B is too generous. But its own number, about 1 point on a 0 to 21 scale, sits under the 1.5 we call trivial, and melatonin was graded D trivial on 1.24 points for this same claim. I now land on D, not B and not C. See F1."
+  },
+  {
+   "claim": "Falling Asleep",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 10,
+   "why_if_different": "Same letter. I would label the effect trivial rather than none, since the pooled SMD 0.15 is statistically real but below the threshold; the file's own hand count of 4 of 5 nulls makes none defensible too."
+  },
+  {
+   "claim": "Cortisol",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": null
+  },
+  {
+   "claim": "ADHD Symptoms",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "Safe",
+   "mine": "Safe",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Heart Rate",
+   "ours": "Safe",
+   "mine": "Safe",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": null
+  }
  ],
  "findings": [
-  {"id":"F1","severity":"high","where":"Sleep Quality",
-   "problem":"The row grades mixed / C while stating that the pooled gain is 'roughly 1 point on a 21 point sleep questionnaire, under the 1.5 points we treat as too small to notice'. Under the rubric a trivial effect is a D, and compare.py shows melatonin graded D / trivial on this same claim for a larger and more consistent pooled gain (PSQI 1.24 points, 23 trials). Two of the four trials counted as wins are also not the typical buyer (98 boys with ADHD, 120 cancer patients with insomnia); in healthy adults it is 2 of 5. Sleep is the second reason people buy theanine, so the letter carries weight.",
-   "fix":"Either regrade to D / trivial, or keep C and state in grade_reason why about 1 point is mixed here while 1.24 points was trivial for melatonin. Also split the headline count so the 4-of-8 figure is not carried by children and cancer patients.",
-   "evidence_pmids":["40056718","22214254","38846134","31623400"]},
-  {"id":"F2","severity":"high","where":"Sleep Quality (Moulin 2024)",
-   "problem":"Moulin 2024 is counted as a sleep-quality 'benefit', but its objective result was that the theanine group slept LESS: 'decreased time asleep after 28 days and significantly reduced light sleep'. The trial also tested the maker's branded ingredient. Nothing in the row or its groups tells the reader that the one 28-day sleep win includes less total sleep.",
-   "fix":"Recount it as split (questionnaire better, measured sleep time lower) or keep it as a benefit only with the actigraphy result named in the row. Say in plain_english that total sleep time fell.",
-   "evidence_pmids":["38758503"]},
-  {"id":"F3","severity":"medium","where":"Anxiety and Cognition (Ramani 2024)",
-   "problem":"Ramani 2024 is a cannabidiol plus L-theanine beverage trial, counted in both rows and described in counted_trials as '102 healthy young adults, 8 weeks of a theanine drink'. Both rows' studies_basis say they count theanine on its own, and the rubric says to count only trials of the supplement itself. It inflates Anxiety to 10 and Cognition to 13.",
-   "fix":"Drop it from both counts (Anxiety 9, Cognition 12) and keep it as described counter-evidence, named as a CBD plus theanine drink.",
-   "evidence_pmids":[]},
-  {"id":"F4","severity":"medium","where":"Reaction Time and Cognition (Buzdagli 2026)",
-   "problem":"This trial is L-theanine plus L-arginine in 15 air rifle shooters, is not indexed in PubMed, and is counted as a 'benefit' in two rows on the quote 'reaction times were reduced under L-THE supplementation and were fastest in the combined group'. That quote does not report theanine beating the control group, which is exactly what the row's own basis says a benefit requires.",
-   "fix":"Either quote the between-group comparison against placebo for the theanine-alone arm, or recount as none/split. With it recounted, Reaction Time is 3 wins in 14 and the consistency rating needs a second look.",
-   "evidence_pmids":[]},
-  {"id":"F5","severity":"medium","where":"Dose and safety, talk_to_clinician_first",
-   "problem":"'Children: the only paediatric trials are in boys with ADHD' is wrong. The 2026 ADHD trial of the caffeine combination enrolled 21 adolescents including 3 girls, there is an open-label trial of L-theanine with vitamin B6 in 34 children with Tourette syndrome or chronic tics (30 boys, 4 girls), and a GABA/theanine tea trial in 9 children with autism (5 boys, 4 girls).",
-   "fix":"Rewrite as: the paediatric trials are small, in ADHD, tics and autism, mostly boys, all supervised, and none measured long-term safety.",
-   "evidence_pmids":["42096377","35215501","31060476","22214254"]},
-  {"id":"F6","severity":"medium","where":"Dose and safety, pregnancy and breastfeeding",
-   "problem":"'We found no human trials, so there is no evidence either way' understates what exists. In rats fed theanine after birth, theanine was detected in the pups' serum and pup brain neurotransmitters and NGF mRNA rose, so it reaches a nursing infant. Examine's public page also states theanine crosses the placenta and appears in breast milk. A reader is being told nothing is known when the transfer evidence is what makes skipping it sensible.",
-   "fix":"Keep the advice and give the reason: no human trials, but animal work shows it passes into milk and reaches the nursing young, so skip it.",
-   "evidence_pmids":["17904164"]},
-  {"id":"F7","severity":"medium","where":"Cognition (Kahathuduwa 2020)",
-   "problem":"A proof-of-concept crossover in 5 boys aged 8 to 15 with ADHD is counted as one of the 3 benefits in the general Cognition row, which is graded for a healthy adult buyer. The rubric says never to let a result in ill or diagnosed people read as a result for everyone; the same trial is already described in the ADHD group and in the ADHD Symptoms row.",
-   "fix":"Move it out of the headline count into the Children and teenagers with ADHD group (Cognition then has 2 wins), keeping the note about worse impulse control.",
-   "evidence_pmids":["32753637"]},
-  {"id":"F8","severity":"medium","where":"Falling Asleep, studies_basis",
-   "problem":"'The pooled 15 minute figure often quoted comes from 10 trials' confuses Bulman 2025's SMD of 0.15 with 15 minutes. No cited source reports a 15-minute pooled change in sleep onset latency; the row's own effect_number has the SMD right.",
-   "fix":"Reword to 'the pooled SMD of 0.15 comes from 10 trials, most of them blends', and make sure no reader-facing text repeats a 15-minute figure.",
-   "evidence_pmids":["40056718"]},
-  {"id":"F9","severity":"medium","where":"Depression Symptoms",
-   "problem":"The row is D / too_little_research on 3 hand-counted trials, yet its effect_number quotes a significant pooled result from a 31-trial meta-analysis (single dose in healthy people, SMD 0.69, 95% CI 0.13 to 1.25). Grading a claim as barely studied while citing a pooled benefit reads as a clash, and the per-outcome trial counts of that meta are partly discoverable (search results for it report 7 trials for choice reaction time, 4 for simple reaction time and 7 for anxiety), so the depression count may be obtainable too.",
-   "fix":"Get the number of trials behind the depression pool and count from it, or state in grade_reason that the pooled figure cannot be counted because its trial list is not available, and that the row therefore rests on 3 trials.",
-   "evidence_pmids":["42410082","37084960","31623400","37697164"]},
-  {"id":"F10","severity":"low","where":"Heart Rate (safety row)",
-   "problem":"The row does not earn its place. All five counted trials found no harm, the only movement is a few beats lower during a stressful task, which the Stress row already covers, and the effect column reads 'Lower in stress, no harm', a benefit phrased inside a safety grade (house style elsewhere is 'No harm found', 'No kidney harm seen'). Across the index, Heart Rate rows exist only as Caution (caffeine, berberine, yohimbine); theanine is the only Safe one.",
-   "fix":"Fold heart rate into the Blood Pressure row's groups or into dose and safety, and keep the stress-task drop in the Stress row. Blood Pressure does earn its row: buyers on blood pressure medicine ask, caffeine carries a Caution row for the same claim, and the rat-study 'theanine lowers blood pressure' myth needs a home.",
-   "evidence_pmids":["16930802","32210015","38758503"]},
-  {"id":"F11","severity":"low","where":"Sleep Quality, Falling Asleep, Forms (Lyon 2011)",
-   "problem":"Maker funding is flagged thoroughly everywhere else (Taiyo Kagaku, AlphaWave, ITO EN, Unilever, Lipton, British American Tobacco), but Lyon 2011 carries funding_or_coi: null in every row that cites it, although its co-authors Kapoor and Juneja are Taiyo Kagaku researchers and the trial tested Suntheanine. It is the largest standalone sleep trial and one of the counted wins.",
-   "fix":"Add the same note used for Kimura 2007 and Hidese 2019.",
-   "evidence_pmids":["22214254"]},
-  {"id":"F12","severity":"low","where":"Reaction Time and Cognition, quality field",
-   "problem":"Both rows record quality some_concerns, while the cited meta-analysis says the certainty of evidence was 'consistently low or very low'. Where an outcome's GRADE is very low the rubric maps to serious_concerns, which would pull Reaction Time to C.",
-   "fix":"Record the GRADE per outcome from Matyus Table 5 and say which rating was used, or add a grade_reason line explaining why some_concerns was chosen for a low-to-very-low body of evidence.",
-   "evidence_pmids":["41227106"]},
-  {"id":"F13","severity":"low","where":"Reaction Time basis, Anxiety dose, upper_limit",
-   "problem":"Three precision slips. The Reaction Time basis says caffeine-combination trials 'are not in this number', but Yilmaz 2023 and Razazan 2025 are combination trials (counted fairly, since each has a theanine-alone arm). '450 to 900 mg for 10 weeks' describes Sarris 2019, whose double-blind dosing ran 8 weeks inside a 10-week study. The upper_limit cites the 13-week rat NOAEL without the paper's increased renal tubular adenomas in high-dose females, which its authors put down to genetic predisposition rather than toxicity.",
-   "fix":"Say 'combination trials are counted only where they had a theanine-only arm'; say 8 weeks of dosing; add one clause on the renal finding and why the authors discounted it.",
-   "evidence_pmids":["37815006","40977612","30580081","16759779"]}
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Sleep Quality",
+   "problem": "The row grades mixed / C while stating that the pooled gain is 'roughly 1 point on a 21 point sleep questionnaire, under the 1.5 points we treat as too small to notice'. Under the rubric a trivial effect is a D, and compare.py shows melatonin graded D / trivial on this same claim for a larger and more consistent pooled gain (PSQI 1.24 points, 23 trials). Two of the four trials counted as wins are also not the typical buyer (98 boys with ADHD, 120 cancer patients with insomnia); in healthy adults it is 2 of 5. Sleep is the second reason people buy theanine, so the letter carries weight.",
+   "fix": "Either regrade to D / trivial, or keep C and state in grade_reason why about 1 point is mixed here while 1.24 points was trivial for melatonin. Also split the headline count so the 4-of-8 figure is not carried by children and cancer patients.",
+   "evidence_pmids": [
+    "40056718",
+    "22214254",
+    "38846134",
+    "31623400"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Sleep Quality (Moulin 2024)",
+   "problem": "Moulin 2024 is counted as a sleep-quality 'benefit', but its objective result was that the theanine group slept LESS: 'decreased time asleep after 28 days and significantly reduced light sleep'. The trial also tested the maker's branded ingredient. Nothing in the row or its groups tells the reader that the one 28-day sleep win includes less total sleep.",
+   "fix": "Recount it as split (questionnaire better, measured sleep time lower) or keep it as a benefit only with the actigraphy result named in the row. Say in plain_english that total sleep time fell.",
+   "evidence_pmids": [
+    "38758503"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Anxiety and Cognition (Ramani 2024)",
+   "problem": "Ramani 2024 is a cannabidiol plus L-theanine beverage trial, counted in both rows and described in counted_trials as '102 healthy young adults, 8 weeks of a theanine drink'. Both rows' studies_basis say they count theanine on its own, and the rubric says to count only trials of the supplement itself. It inflates Anxiety to 10 and Cognition to 13.",
+   "fix": "Drop it from both counts (Anxiety 9, Cognition 12) and keep it as described counter-evidence, named as a CBD plus theanine drink.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Reaction Time and Cognition (Buzdagli 2026)",
+   "problem": "This trial is L-theanine plus L-arginine in 15 air rifle shooters, is not indexed in PubMed, and is counted as a 'benefit' in two rows on the quote 'reaction times were reduced under L-THE supplementation and were fastest in the combined group'. That quote does not report theanine beating the control group, which is exactly what the row's own basis says a benefit requires.",
+   "fix": "Either quote the between-group comparison against placebo for the theanine-alone arm, or recount as none/split. With it recounted, Reaction Time is 3 wins in 14 and the consistency rating needs a second look.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Dose and safety, talk_to_clinician_first",
+   "problem": "'Children: the only paediatric trials are in boys with ADHD' is wrong. The 2026 ADHD trial of the caffeine combination enrolled 21 adolescents including 3 girls, there is an open-label trial of L-theanine with vitamin B6 in 34 children with Tourette syndrome or chronic tics (30 boys, 4 girls), and a GABA/theanine tea trial in 9 children with autism (5 boys, 4 girls).",
+   "fix": "Rewrite as: the paediatric trials are small, in ADHD, tics and autism, mostly boys, all supervised, and none measured long-term safety.",
+   "evidence_pmids": [
+    "42096377",
+    "35215501",
+    "31060476",
+    "22214254"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Dose and safety, pregnancy and breastfeeding",
+   "problem": "'We found no human trials, so there is no evidence either way' understates what exists. In rats fed theanine after birth, theanine was detected in the pups' serum and pup brain neurotransmitters and NGF mRNA rose, so it reaches a nursing infant. Examine's public page also states theanine crosses the placenta and appears in breast milk. A reader is being told nothing is known when the transfer evidence is what makes skipping it sensible.",
+   "fix": "Keep the advice and give the reason: no human trials, but animal work shows it passes into milk and reaches the nursing young, so skip it.",
+   "evidence_pmids": [
+    "17904164"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Cognition (Kahathuduwa 2020)",
+   "problem": "A proof-of-concept crossover in 5 boys aged 8 to 15 with ADHD is counted as one of the 3 benefits in the general Cognition row, which is graded for a healthy adult buyer. The rubric says never to let a result in ill or diagnosed people read as a result for everyone; the same trial is already described in the ADHD group and in the ADHD Symptoms row.",
+   "fix": "Move it out of the headline count into the Children and teenagers with ADHD group (Cognition then has 2 wins), keeping the note about worse impulse control.",
+   "evidence_pmids": [
+    "32753637"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Falling Asleep, studies_basis",
+   "problem": "'The pooled 15 minute figure often quoted comes from 10 trials' confuses Bulman 2025's SMD of 0.15 with 15 minutes. No cited source reports a 15-minute pooled change in sleep onset latency; the row's own effect_number has the SMD right.",
+   "fix": "Reword to 'the pooled SMD of 0.15 comes from 10 trials, most of them blends', and make sure no reader-facing text repeats a 15-minute figure.",
+   "evidence_pmids": [
+    "40056718"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Depression Symptoms",
+   "problem": "The row is D / too_little_research on 3 hand-counted trials, yet its effect_number quotes a significant pooled result from a 31-trial meta-analysis (single dose in healthy people, SMD 0.69, 95% CI 0.13 to 1.25). Grading a claim as barely studied while citing a pooled benefit reads as a clash, and the per-outcome trial counts of that meta are partly discoverable (search results for it report 7 trials for choice reaction time, 4 for simple reaction time and 7 for anxiety), so the depression count may be obtainable too.",
+   "fix": "Get the number of trials behind the depression pool and count from it, or state in grade_reason that the pooled figure cannot be counted because its trial list is not available, and that the row therefore rests on 3 trials.",
+   "evidence_pmids": [
+    "42410082",
+    "37084960",
+    "31623400",
+    "37697164"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Heart Rate (safety row)",
+   "problem": "The row does not earn its place. All five counted trials found no harm, the only movement is a few beats lower during a stressful task, which the Stress row already covers, and the effect column reads 'Lower in stress, no harm', a benefit phrased inside a safety grade (house style elsewhere is 'No harm found', 'No kidney harm seen'). Across the index, Heart Rate rows exist only as Caution (caffeine, berberine, yohimbine); theanine is the only Safe one.",
+   "fix": "Fold heart rate into the Blood Pressure row's groups or into dose and safety, and keep the stress-task drop in the Stress row. Blood Pressure does earn its row: buyers on blood pressure medicine ask, caffeine carries a Caution row for the same claim, and the rat-study 'theanine lowers blood pressure' myth needs a home.",
+   "evidence_pmids": [
+    "16930802",
+    "32210015",
+    "38758503"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Sleep Quality, Falling Asleep, Forms (Lyon 2011)",
+   "problem": "Maker funding is flagged thoroughly everywhere else (Taiyo Kagaku, AlphaWave, ITO EN, Unilever, Lipton, British American Tobacco), but Lyon 2011 carries funding_or_coi: null in every row that cites it, although its co-authors Kapoor and Juneja are Taiyo Kagaku researchers and the trial tested Suntheanine. It is the largest standalone sleep trial and one of the counted wins.",
+   "fix": "Add the same note used for Kimura 2007 and Hidese 2019.",
+   "evidence_pmids": [
+    "22214254"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Reaction Time and Cognition, quality field",
+   "problem": "Both rows record quality some_concerns, while the cited meta-analysis says the certainty of evidence was 'consistently low or very low'. Where an outcome's GRADE is very low the rubric maps to serious_concerns, which would pull Reaction Time to C.",
+   "fix": "Record the GRADE per outcome from Matyus Table 5 and say which rating was used, or add a grade_reason line explaining why some_concerns was chosen for a low-to-very-low body of evidence.",
+   "evidence_pmids": [
+    "41227106"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Reaction Time basis, Anxiety dose, upper_limit",
+   "problem": "Three precision slips. The Reaction Time basis says caffeine-combination trials 'are not in this number', but Yilmaz 2023 and Razazan 2025 are combination trials (counted fairly, since each has a theanine-alone arm). '450 to 900 mg for 10 weeks' describes Sarris 2019, whose double-blind dosing ran 8 weeks inside a 10-week study. The upper_limit cites the 13-week rat NOAEL without the paper's increased renal tubular adenomas in high-dose females, which its authors put down to genetic predisposition rather than toxicity.",
+   "fix": "Say 'combination trials are counted only where they had a theanine-only arm'; say 8 weeks of dosing; add one clause on the renal finding and why the authors discounted it.",
+   "evidence_pmids": [
+    "37815006",
+    "40977612",
+    "30580081",
+    "16759779"
+   ]
+  }
  ],
  "examine": [
-  {"claim":"Reaction Time","our_grade":"B","their_grade":"C","their_view":"Attention is graded C, small improvement, on the database page (a conditions page shows B for attention, so the letters conflict). Their summary of the 2026 meta reports improved choice reaction time from 7 trials and no effect on simple reaction time from 4, and a five-trial meta finding nothing on simple reaction time or Stroop.","agree":"yes"},
-  {"claim":"Cognition","our_grade":"C","their_grade":"not visible","their_view":"No grade cell visible for cognition. Their reading is that theanine alone is unconvincing, that a recent meta could not confirm theanine enhances caffeine's cognitive effects, and that benefits in one longer trial were largely undetectable at 12 weeks.","agree":"yes"},
-  {"claim":"Stress","our_grade":"C","their_grade":"not visible","their_view":"Conflicting letters on their own page (an A in the grade key for stress signs and symptoms, B and C in the tables), so nothing reliable is visible. Their text says theanine may help during acutely stressful situations, that 3 of 7 trials in the 2026 meta found no stress effect, and that a 4-week trial at 400 mg changed neither cortisol nor perceived stress.","agree":"partly"},
-  {"claim":"Anxiety","our_grade":"D","their_grade":"not visible","their_view":"Letters conflict between B and C on their pages. Their summary of the 2026 meta says a single dose had no effect on anxiety across 7 trials in people without a mental health condition, and the GAD trial showed no clear benefit.","agree":"yes"},
-  {"claim":"Depression Symptoms","our_grade":"D","their_grade":"not visible","their_view":"Blank, and deliberately so: they chose not to report depression from the 31-trial meta because some trials labelled depression actually measured mood. They note small studies hinting at lower depression scores in healthy adults and in MDD.","agree":"yes"},
-  {"claim":"Sleep Quality","our_grade":"C","their_grade":"not visible","their_view":"Grade column blank with 10 studies listed. They read the 13-trial review as unconvincing because 2 of the 5 positive trials were before-and-after designs, and they single out the 4-week 400 mg trial for reporting decreased total time asleep versus placebo with an author tied to the ingredient's developer.","agree":"partly"},
-  {"claim":"ADHD Symptoms","our_grade":"D","their_grade":"not visible","their_view":"No efficacy grade. They say evidence in ADHD is very limited and not statistically significant, that the caffeine combination is the more suggestive lead, and that 400 mg a day for 6 weeks appears safe in children with ADHD aged 8 to 12.","agree":"yes"},
-  {"claim":"Blood Pressure","our_grade":"Safe","their_grade":"not visible","their_view":"Safety described as acceptable up to 400 mg a day for 2 months, with 900 mg a day tolerated and little evidence past 3 months. They flag a theoretical interaction with blood pressure medicine from animal data with no direct human evidence, plus two things our page lacks: placental transfer and presence in breast milk, and a case of mild tics in a child that stopped when theanine was withdrawn.","agree":"partly"}
+  {
+   "claim": "Reaction Time",
+   "our_grade": "B",
+   "their_grade": "C",
+   "their_view": "Attention is graded C, small improvement, on the database page (a conditions page shows B for attention, so the letters conflict). Their summary of the 2026 meta reports improved choice reaction time from 7 trials and no effect on simple reaction time from 4, and a five-trial meta finding nothing on simple reaction time or Stroop.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No grade cell visible for cognition. Their reading is that theanine alone is unconvincing, that a recent meta could not confirm theanine enhances caffeine's cognitive effects, and that benefits in one longer trial were largely undetectable at 12 weeks.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Stress",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Conflicting letters on their own page (an A in the grade key for stress signs and symptoms, B and C in the tables), so nothing reliable is visible. Their text says theanine may help during acutely stressful situations, that 3 of 7 trials in the 2026 meta found no stress effect, and that a 4-week trial at 400 mg changed neither cortisol nor perceived stress.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Anxiety",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Letters conflict between B and C on their pages. Their summary of the 2026 meta says a single dose had no effect on anxiety across 7 trials in people without a mental health condition, and the GAD trial showed no clear benefit.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Blank, and deliberately so: they chose not to report depression from the 31-trial meta because some trials labelled depression actually measured mood. They note small studies hinting at lower depression scores in healthy adults and in MDD.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sleep Quality",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Grade column blank with 10 studies listed. They read the 13-trial review as unconvincing because 2 of the 5 positive trials were before-and-after designs, and they single out the 4-week 400 mg trial for reporting decreased total time asleep versus placebo with an author tied to the ingredient's developer.",
+   "agree": "partly"
+  },
+  {
+   "claim": "ADHD Symptoms",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No efficacy grade. They say evidence in ADHD is very limited and not statistically significant, that the caffeine combination is the more suggestive lead, and that 400 mg a day for 6 weeks appears safe in children with ADHD aged 8 to 12.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "Safe",
+   "their_grade": "not visible",
+   "their_view": "Safety described as acceptable up to 400 mg a day for 2 months, with 900 mg a day tolerated and little evidence past 3 months. They flag a theoretical interaction with blood pressure medicine from animal data with no direct human evidence, plus two things our page lacks: placental transfer and presence in breast milk, and a case of mild tics in a child that stopped when theanine was withdrawn.",
+   "agree": "partly"
+  }
  ],
- "overall": {"accuracy":7,"clarity":9,"organization":8,"ready":"after fixes"}
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 8,
+  "ready": "after fixes"
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Regraded Sleep Quality C to D, effect mixed to trivial. Deleted the invented 'roughly 1 point' figure (it was my own guess from an assumed spread) and replaced it with the real gap in the best standalone trial in healthy adults: Hidese's total PSQI fell 1.37 on theanine and 0.03 on placebo, a 1.34 point gap at p = 0.073, under our 1.5 trivial line. The headline count now separates healthy adults (0 clean wins in 5) from the boys with ADHD and the cancer patients, who sit in groups.",
+   "evidence_pmids": [
+    "31623400",
+    "40056718",
+    "22214254",
+    "38846134"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "partly",
+   "what": "Disputed the 'split' the ruling asked for, after reading the full text: the HPSQI showed no significant between-group difference at all, so there is no matching questionnaire win to pair with the worse actigraphy, and our rule makes that 'none', not 'split'. Counted as none, and the row, plain_english, real_life and the sleeping-pill myth now all say measured time asleep and light sleep went down versus placebo. Also recounted Moulin as none for Reaction Time, Stress, Mood and Cognition (no between-group differences) and noted the DASS-21 favoured placebo.",
+   "evidence_pmids": [
+    "38758503"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "disputed",
+   "what": "Kept Ramani 2024 in both counts as 'none', because the trial has a theanine-only arm: 'vehicle containing only L-theanine (LTV; n = 24)' against 'a calorie-matched placebo (PLAC; n = 25)'. That is a theanine-versus-placebo comparison, so the rubric's no-blends rule does not exclude it, and it is a null result either way. Its description now names the CBD design and the theanine-only arm, and an unsure line flags that the abstract gives no theanine dose. Ocean Spray funding added.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Recounted Buzdagli 2026 as none in both Reaction Time and Cognition. The OpenAlex abstract gives a between-group result only for shooting performance ('significantly improved shooting performance compared with placebo'), which is not a claim we grade; the reaction-time and attention sentences never compare theanine with the control. The quote in sources was swapped for the shooting sentence so nothing reads as a reaction-time win.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Rewritten as asked, after checking each source: the paediatric trials are small, in ADHD, tics and autism, mostly boys, all supervised, and none measured long-term safety. Rizzo 2022 (34 children, 30 boys and 4 girls, open-label, theanine with vitamin B6) and Hannant 2021 (9 children, 5 male and 4 female, GABA oolong tea with an L-theanine condition) are now cited.",
+   "evidence_pmids": [
+    "35215501",
+    "31060476",
+    "22214254",
+    "42096377"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "Fixed the understatement using the primary source: in rats fed theanine after giving birth, theanine was detected in the pups' serum and pup brain neurotransmitters and NGF mRNA rose, so it reaches the nursing young. Did not add placental transfer or presence in human breast milk: those come from Examine's page, I found no primary source for either, and an unsure line now says so.",
+   "evidence_pmids": [
+    "17904164"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Kahathuduwa 2020 (5 boys with ADHD) is out of the Cognition count and sits in the Children and teenagers with ADHD group, with the worse-impulse-control note kept.",
+   "evidence_pmids": [
+    "32753637"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Reworded to 'the pooled standardized effect of 0.15 comes from 10 trials, most of them blends', and added that no review reports a pooled result in minutes. No reader-facing text now contains a 15-minute figure.",
+   "evidence_pmids": [
+    "40056718"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Made the one attempt and failed: a targeted web search returned only press coverage of the meta-analysis, with no per-outcome trial counts. studies_basis and grade_reason now say in plain words that the review does not give the number of trials behind its depression pool, that we could not find it, and that the row therefore rests on the three trials we counted.",
+   "evidence_pmids": [
+    "42410082",
+    "37084960",
+    "31623400",
+    "37697164"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Heart Rate row dropped. Its content is now a group finding in Blood Pressure (no harmful change, lower rise during a stress task, caffeine tachycardia 92% to 17% with the combination) and a group finding in Stress. No claims.json edit was needed: Heart Rate is not in that supplement's list.",
+   "evidence_pmids": [
+    "16930802",
+    "32210015",
+    "38758503"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Added. Lyon 2011 now carries: tested Suntheanine supplied by Taiyo Kagaku, with co-authors Kapoor and Juneja being Taiyo Kagaku researchers. The author list and the Taiyo Kagaku affiliations of Kapoor and Juneja were both confirmed this run.",
+   "evidence_pmids": [
+    "22214254"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Recorded the GRADE per outcome from Matyus Table 5: Low for time to process visual stimuli and for simple reaction time, Very low for the incongruent Stroop. Reaction Time keeps some_concerns and names the Low rating in grade_reason; Cognition, whose outcome is the Stroop, moved to serious_concerns, which with a trivial pooled effect makes it D.",
+   "evidence_pmids": [
+    "41227106"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "All three. Every row now says combination trials are counted only where they had a theanine-only arm tested against the control; Sarris is described as 8 weeks of double-blind dosing; and upper_limit now carries the increased kidney tubule adenomas in high-dose females with the authors' reason for discounting them.",
+   "evidence_pmids": [
+    "37815006",
+    "40977612",
+    "30580081",
+    "16759779"
+   ]
+  },
+  {
+   "id": "Depression Symptoms",
+   "action": "fixed",
+   "what": "Grade unchanged at D on 3 trials, and the clash you named is gone: the row now states that the pooled single-dose figure cannot be counted because the review does not give its trial count and we could not find it. Also corrected the MDD trial to six weeks, not eight.",
+   "evidence_pmids": [
+    "37084960",
+    "42410082"
+   ]
+  },
+  {
+   "id": "Sleep Quality",
+   "action": "fixed",
+   "what": "Settled at D, which is where your second look landed too, and consistent with melatonin's D on 1.24 PSQI points. Not B: the pooled SMD 0.43 is mostly blends. Not C: no trial of theanine alone in a healthy adult cleanly beat placebo, and the only quantifiable gap, 1.34 PSQI points, is under the trivial line and not significant.",
+   "evidence_pmids": [
+    "31623400",
+    "40056718",
+    "38758503"
+   ]
+  },
+  {
+   "id": "Reaction Time",
+   "action": "partly",
+   "what": "Grade stays B, matching your blind grade, but the basis changed: recounting against the comparison group leaves only 3 clear wins in 14 (Kahathuduwa 2018, Dassanayake 2023, Baba 2021), with Kahathuduwa 2017 moved to none because its RVRT result is a within-treatment p value. The pooled intervals still clear zero at 100 and 400 mg, which under our rules is moderate consistency, so B rather than C, and grade_reason now says 3 of 14 outright.",
+   "evidence_pmids": [
+    "26869148",
+    "29420994",
+    "36263942",
+    "33751906"
+   ]
+  },
+  {
+   "id": "Cognition",
+   "action": "fixed",
+   "what": "Regraded C to D, effect mixed to trivial, against your blind C. Ten of 14 found nothing and two found theanine worse (Haskell's subtractions, and Giles, where theanine worsened flanker conflict scores, which my draft wrongly described as doing nothing). The one clear pooled gain is RVIP accuracy at 400 mg, 1.21 percentage points, SMD 0.17, below the 0.2 trivial line, and the Stroop evidence is very low certainty.",
+   "evidence_pmids": [
+    "28044450",
+    "18006208",
+    "40314930",
+    "41227106"
+   ]
+  },
+  {
+   "id": "Anxiety",
+   "action": "fixed",
+   "what": "Still D, but the count went 10 to 11: Evans 2021 added as none (no between-group state anxiety after dosing), and Sangmanee moved from split to none, since the trial reports only a within-group change and no between-group test.",
+   "evidence_pmids": [
+    "34562208"
+   ]
+  },
+  {
+   "id": "Cortisol",
+   "action": "fixed",
+   "what": "Still C on 4 trials, but the trials changed and my grade_reason was false. Giles 2017 reports no theanine cortisol result, so it is out; Hidese is in as none (no effect on salivary or serum cortisol). 'Both positive trials were run for its maker' was wrong, since Lim is an independent archery trial, so the sentence now says one of them was. Added that in Lim, cortisol was higher than placebo after the match.",
+   "evidence_pmids": [
+    "31623400",
+    "39934632",
+    "28044450"
+   ]
+  }
+ ]
 }
