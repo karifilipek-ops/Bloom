@@ -267,10 +267,10 @@
   },
   {
    "claim": "Anxiety",
-   "our_grade": "C",
+   "our_grade": "D",
    "their_grade": "not visible",
    "their_view": "Reports no change in anxiety in the bowel disease trial and lists anxiety as a side effect of high doses. No panic trial showed up.",
-   "agree": "partly"
+   "agree": "yes"
   },
   {
    "claim": "Sleep Quality",
@@ -355,5 +355,128 @@
   "clarity": 9,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Now two published cases everywhere: Patel 2017 with sertraline (read in full) and Ostabal Artigas 2015 with linezolid (title and index record only, and the page says so). 'So it looks rare' is gone; 'mild cases are easy to miss' is backed by Francescangeli 2019. Studies stays 0.",
+   "evidence_pmids": [
+    "25978918",
+    "28839121",
+    "31075831"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Added Maron 2004 as 'none' because its main comparison wasn't clear (p = 0.13). That makes 6 trials, 340 people, 4 with nothing and no pooled benefit, so C becomes D. The panic and anxiety disorder trials keep their own lines in groups, and the line about clashing medicines stays.",
+   "evidence_pmids": [
+    "15260907"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Added Parkinson's medicines with carbidopa (15.4 times the exposure in 12 men) and cyclobenzaprine to interactions and to the Serotonin Syndrome groups. Also noted under Depression Symptoms, where a Parkinson's trial is cited.",
+   "evidence_pmids": [
+    "11910264",
+    "28839121"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "Reworded to 'We couldn't confirm an official limit'. Scleroderma is on the ask-first list, backed by Sternberg 1980. Health Canada's page couldn't be opened, so its limits are in unsure as a pre-launch check, not on the page.",
+   "evidence_pmids": [
+    "6997735"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "partly",
+   "what": "Sleep Quality now says that without the one new trial it would be a D. The Venter 2026 paper couldn't be opened (its site is blocked here, and PubMed, OpenAlex and Consensus hold only the summary or nothing), so its funding is marked as not checked and is a pre-launch check.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "The full paper couldn't be opened, so the snippet scores aren't on the page; they're in unsure as unconfirmed. The sentence stays, reworded to say we could only open the summary, which leaves the scores out.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Now 'young adults with low mood and poor sleep', and says the score mixes mood, worry and stress. The cortisol fall in that trial sits next to the rise in the carbidopa study. Its size isn't in the summary, so the page doesn't call it small.",
+   "evidence_pmids": [
+    "35940251",
+    "18308795"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added Gendle 2013 as 'worse': 5 trials, 322 people, and 150 mg in the dose line. The letter stays D.",
+   "evidence_pmids": [
+    "23609610"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "partly",
+   "what": "The myth and the Body Weight row now give the small, borderline fat mass dip. The trial registry (NCT05216406) shows NURA provided the 5-HTP, so the page says a company supplied it. The page saying NURA paid couldn't be opened, so that is in unsure only.",
+   "evidence_pmids": [
+    "35583055"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "RUBRIC.md sets small by kilograms or a standardized size, and we have neither, so the effect is now mixed. Still a C. The main text says how much isn't known, and the unconfirmed pound figures stay off the page.",
+   "evidence_pmids": [
+    "1384305",
+    "9705024"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Read the full report and added it: a man on the MAOI phenelzine added 300 mg of 5-HTP, became manic in under two weeks and needed a hospital stay. The page says steroids may have played a part.",
+   "evidence_pmids": [
+    "21963353"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Added a line to tell your doctor before a 24-hour urine 5-HIAA test, citing Hallin 2013.",
+   "evidence_pmids": [
+    "23086978"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "The main text now lists a racing heart and twitchy or stiff muscles. The case now says legs and right forearm, as the full report does.",
+   "evidence_pmids": [
+    "28839121"
+   ]
+  },
+  {
+   "id": "Anxiety",
+   "action": "fixed",
+   "what": "Moved from C to D with the reviewer. See F2.",
+   "evidence_pmids": [
+    "15260907"
+   ]
+  },
+  {
+   "id": "Headaches",
+   "action": "disputed",
+   "what": "Kept at D, and the reviewer agrees. Longo 1984 improved only against its own start, which the rubric counts as 'none', so 3 of 4 trials found nothing.",
+   "evidence_pmids": [
+    "6397729"
+   ]
+  }
+ ]
 }

@@ -802,12 +802,17 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 4,
-   "studies_basis": "Counted by hand: 4 trials of pills with vitamins and minerals and no herbs. 2 found a benefit, 1 was split and 1 found none. A floor, because the abstract of the Long and Benton 2013 review doesn't name its 8 trials. Left out: Ford 2019 and Pipingas 2013 (pills with herbs), the trials with omega-3 or CoQ10, and Oliver-Baxter 2018 (we couldn't check what was in the pills).",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 trials of pills with vitamins and minerals and no herbs. 3 found a benefit, 1 was split and 1 found none. A floor, because the abstract of the Long and Benton 2013 review doesn't name its 8 trials. Left out: Ford 2019 and Pipingas 2013 (pills with herbs), the trials with omega-3 or CoQ10, and Oliver-Baxter 2018 (we couldn't check what was in the pills).",
    "counted_trials": [
     {
      "pmid": "10907676",
      "who": "Carroll 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11234653",
+     "who": "Schlebusch 2000 (well-being score)",
      "result": "benefit"
     },
     {
@@ -827,15 +832,15 @@
     }
    ],
    "studies_min": true,
-   "participants": 581,
+   "participants": 881,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "A review of 8 older trials found a small lift. Of the 4 trials we could check, 2 found a gain, 1 found it on just one of its mood scores and 1 found none.",
+   "grade_reason": "A review of 8 older trials found a small lift. Of the 5 trials we could check, 3 found a gain, 1 found it on just one of its mood scores and 1 found none.",
    "safety_label": null,
    "effect_number": "Review of 8 trials: mild mental health symptoms 0.30 standard deviations better (95% CI 0.18 to 0.43); depression score 0.20 (-0.03 to 0.42, not clear).",
-   "real_life": "Both clear wins came from Berocca, a tablet with a lot of B vitamins, taken for about a month. Don't expect the same from a basic multivitamin.",
+   "real_life": "All three clear wins came from Berocca, a tablet with a lot of B vitamins, taken for about a month. Don't expect the same from a basic multivitamin.",
    "groups": [
     {
      "group": "High-B formulas",

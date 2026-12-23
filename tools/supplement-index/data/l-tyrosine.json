@@ -4,7 +4,7 @@
  "updated": "2026-12-23",
  "rubric": "1.3",
  "status": "draft",
- "one_liner": "A stress supplement rather than a daily focus pill: it has held attention and memory together in the cold, after a night awake or while juggling tasks, and the doses that did that were 7 to 11 g, not the 500 mg in a capsule.",
+ "one_liner": "A stress supplement, not a daily focus pill. In the cold, after a night awake or while juggling tasks, big doses have held attention and memory together. Those doses were 7 to 11 g, not the 500 mg in a capsule.",
  "rows": [
   {
    "id": "cognition",
@@ -166,7 +166,7 @@
    "grade_reason": "The wins and the misses split along one line: 12 of the 28 trials found a gain and most of those put people under cold, sleep loss, noise or heavy multitasking. In rested people the picture is messy, two trials in people over 60 came out worse, and the trials are small, mostly 8 to 30 people.",
    "safety_label": null,
    "effect_number": "No pooled estimate exists. Of 28 trials: 12 found a benefit, 8 found a benefit on one measure and nothing on another, 7 found nothing, 1 found tyrosine worse. Trial sizes 8 to 80.",
-   "real_life": "Under real strain, like a cold night or a shift without sleep, it has kept people from sliding rather than made them sharper than usual. On an ordinary day at your desk, expect nothing.",
+   "real_life": "Under real strain, a cold night or a shift without sleep, it kept people from sliding rather than made them sharper. On an ordinary day at your desk, expect nothing.",
    "groups": [
     {
      "group": "People under cold, heat, noise or sleep loss",
@@ -174,16 +174,16 @@
     },
     {
      "group": "Rested adults doing demanding lab tasks",
-     "finding": "Results are split. Several small trials found better task switching and better stopping of an unwanted response, and others found nothing or worse scores, including one where 2 g made card-sorting worse under high load."
+     "finding": "Results are split. Several small trials found better task switching and better stopping of an unwanted response; others found nothing, or worse scores, including one where 2 g made card-sorting worse under heavy load."
     },
     {
      "group": "Adults over 60",
-     "finding": "Two trials point the wrong way: the older the person, the more tyrosine slowed their anticipatory braking on a stop task, and higher doses went with worse working memory."
+     "finding": "Two trials point the wrong way: the older the person, the more tyrosine slowed their anticipatory braking on a stop task, and higher doses went with worse memory."
     }
    ],
-   "dose": "100 to 150 mg per kg of body weight in the stress trials, which is 7 to 11 g for a 75 kg person. The lab trials used a flat 2 g. Nobody has tested 500 mg on its own.",
-   "duration": "Nearly all of these were a single dose taken 1 to 2 hours before testing. The longest was 5 days.",
-   "plain_english": "This is tyrosine's best case, and it comes with a big asterisk. When people are cold, sleep deprived or juggling several tasks at once, a large dose has kept attention and thinking from dropping as much as on placebo. In rested people the trials disagree, and a few found it made things worse. The doses that did anything were 7 to 11 g, not the 500 mg in a capsule.",
+   "dose": "100 to 150 mg per kg of body weight in the stress trials, which is 7 to 11 g for a 75 kg (165 lb) person. The lab trials used a flat 2 g. Nobody has tested 500 mg on its own.",
+   "duration": "Almost always a single dose, 1 to 2 hours before testing. The longest was 5 days.",
+   "plain_english": "This is tyrosine's best case, with a big asterisk. When people are cold, short of sleep or juggling tasks, a large dose has kept attention and thinking from dropping as much as on placebo. In rested people the trials disagree, and a few found it made things worse. The memory, reaction time and alertness rows draw on these same trials, so don't add the counts up.",
    "sources": [
     {
      "pmid": "26424423",
@@ -414,20 +414,20 @@
    "grade_reason": "Seven of 12 trials found better memory, and the clearest ones were in the cold or on a hard version of a task. But the trials are tiny, several come from the same two labs, and the two trials in older adults went the other way, one of them worse at higher doses.",
    "effect_number": "No pooled estimate exists. Of 12 trials: 7 found a benefit, 2 found it only in part of the sample, 2 found nothing, 1 found worse memory. Trials ran 8 to 49 people.",
    "safety_label": null,
-   "real_life": "In the clearest cold-water trial, people on placebo scored 18 percent lower on a memory matching task than they had in the warm, and people on tyrosine scored like their warm day.",
+   "real_life": "In the clearest cold-water trial, people scored 18 percent lower on a memory matching task than in the warm; on tyrosine they scored like their warm day.",
    "groups": [
     {
      "group": "People in the cold",
-     "finding": "Three separate military trials found tyrosine protected working memory during cold air or cold water immersion, at 150 to 300 mg per kg."
+     "finding": "Three military trials found tyrosine protected memory during cold air or cold water immersion, at 150 to 300 mg per kg."
     },
     {
      "group": "Adults over 60",
-     "finding": "In a dose test using 100, 150 and 200 mg per kg, working memory on the harder levels got worse as the dose went up."
+     "finding": "In a dose test using 100, 150 and 200 mg per kg, memory on the harder levels got worse as the dose went up."
     }
    ],
-   "dose": "150 to 300 mg per kg in the cold and sleep loss trials, which is 11 to 22 g for a 75 kg person. The N-back lab trials used 2 g.",
+   "dose": "150 to 300 mg per kg in the cold and sleep loss trials, which is 11 to 22 g for a 75 kg (165 lb) person. The lab memory trials used 2 g.",
    "duration": "Single dose, 1 to 2 hours before the test, in every trial but one that ran 5 days.",
-   "plain_english": "Protecting memory under physical stress is the thing tyrosine has done most often. Soldiers immersed in cold water remembered a sequence better on tyrosine than on a dummy bar, and so did people kept awake all night. The trials are small, and two in people over 60 found memory got worse, not better, especially at the higher doses. Nothing here is about remembering where you left your keys on a normal day.",
+   "plain_english": "Protecting memory under physical stress is the thing tyrosine has done most often. Soldiers in cold water remembered a sequence better on tyrosine than on a dummy bar, and so did people kept awake all night. The trials are small, and two in people over 60 found memory got worse, especially at higher doses.",
    "sources": [
     {
      "pmid": "8029265",
@@ -595,16 +595,16 @@
    "grade_reason": "Five of nine trials found faster responses and four found none. Two of the positive ones come from one laboratory testing people in 45 C (113 F) heat, and we could only read the second of those two as an abstract, so the heat evidence may rest on one group of volunteers. The largest reported gain, 10 to 15 percent faster, is far bigger than anything else in this field and has not been repeated.",
    "effect_number": "No pooled estimate exists. Of 9 trials, 5 found faster reaction times and 4 found no change. The reported gains range from a few hundredths of a second to a claimed 10 to 15 percent in one 2026 trial.",
    "safety_label": null,
-   "real_life": "One dose made no difference to how fast cyclists hit a button after an hour of mental work. Where it has helped, people were in the heat or had just been drained by a long task.",
+   "real_life": "One dose made no difference to how fast cyclists hit a button after an hour of mental work.",
    "groups": [
     {
      "group": "People in the heat",
      "finding": "In two trials at 45 C from one Indian military lab, 6.5 g of tyrosine kept reaction times near their normal level while placebo slowed down."
     }
    ],
-   "dose": "6.5 g in the heat trials, 150 mg per kg in the football trial, 2 g in the lab tests.",
+   "dose": "6.5 g in the heat trials, 150 mg per kg (about 11 g for a 75 kg or 165 lb person) in the football trial, 2 g in the lab tests.",
    "duration": "Single dose, 60 to 90 minutes before testing.",
-   "plain_english": "Nothing you would notice on a normal day. Tyrosine has sped people up mainly when something had already slowed them down, like 90 minutes in 45 C heat. The eye-catching result, footballers responding 10 to 15 percent faster after a hard sprint test, is one trial of 24 players and much larger than anything in the rest of this research, so treat it as a lead, not a fact.",
+   "plain_english": "Nothing you would notice on a normal day. Tyrosine has sped people up mainly when something had already slowed them down, like 90 minutes in 45 C (113 F) heat. The eye-catching result, footballers responding 10 to 15 percent faster, is one trial of 24 players and far larger than anything else here.",
    "sources": [
     {
      "pmid": "24141022",
@@ -757,16 +757,16 @@
    "grade_reason": "Three of six trials found better vigilance, and all three had people who were short of sleep or working in the heat. The other three found nothing, and no trial has tested whether a rested person feels more awake.",
    "effect_number": "No pooled estimate exists. Of 6 trials, 3 found fewer missed signals or better vigilance and 3 found no change. The sleep loss benefit lasted about 3 hours.",
    "safety_label": null,
-   "real_life": "After a night awake, people on tyrosine missed fewer signals on a watch-keeping task for about 3 hours. It is not a stimulant and it does not keep you up.",
+   "real_life": "After a night awake, people on tyrosine missed fewer signals on a watch-keeping task. It is not a stimulant and it won't keep you up.",
    "groups": [
     {
      "group": "People awake overnight",
      "finding": "At 150 mg per kg given 6 hours into a night shift, people missed fewer signals on a vigilance task and their psychomotor scores held up, for about 3 hours."
     }
    ],
-   "dose": "150 mg per kg in the sleep loss trials, which is about 11 g for a 75 kg person.",
-   "duration": "Single dose. The effect in the night shift trial lasted roughly 3 hours.",
-   "plain_english": "Not a wake-up pill. Where tyrosine has helped, people were already running on empty: after a night without sleep they missed fewer signals on a monitoring task, and the lift lasted about 3 hours. In trials where people were fresh, or doing simple monitoring tasks, it did nothing. A sleep deprivation study that measured sleep itself found it changed nothing about falling asleep.",
+   "dose": "150 mg per kg in the sleep loss trials, about 11 g for a 75 kg (165 lb) person.",
+   "duration": "Single dose. The benefit in the night shift trial lasted roughly 3 hours.",
+   "plain_english": "Not a wake-up pill. Where it helped, people were already running on empty: after a night without sleep they missed fewer signals on a monitoring task for about 3 hours. In fresh people it did nothing, and a sleep study found it changed nothing about falling asleep.",
    "sources": [
     {
      "pmid": "7794222",
@@ -906,11 +906,11 @@
    "grade_reason": "Five of six trials found no change in how stressed people felt or in their stress hormones, including trials run during mock interrogations and a simulated active shooter drill. The sixth found less distress only in the people who reacted most to cold and thin air.",
    "effect_number": "5 of 6 trials found no difference from placebo in perceived stress, tension, cortisol or heart rate. One found lower distress in the subgroup who responded most strongly to the stressor.",
    "safety_label": null,
-   "real_life": "Military trainees going through mock captivity rated their tension the same on tyrosine as on placebo, and their saliva cortisol was the same too.",
+   "real_life": "Military trainees in mock captivity rated their tension the same on tyrosine as on placebo, and their saliva cortisol matched too.",
    "groups": [],
-   "dose": "100 to 300 mg per kg in these trials, and 2 g in the shooter drill trial.",
+   "dose": "100 to 300 mg per kg, which is 7 to 22 g for a 75 kg (165 lb) person, and 2 g in the shooter drill trial.",
    "duration": "Single dose, 60 to 90 minutes before the stressful event.",
-   "plain_english": "It does not calm you down. The trials that put people through genuinely stressful things, mock interrogations, cold water, a virtual active shooter drill, measured tension and stress hormones and found tyrosine made no difference. One trial even found more anger on tyrosine during severe stress. Its case is about holding performance together under strain, not about feeling better.",
+   "plain_english": "It does not calm you down. Trials that put people through genuinely stressful things, mock interrogations, cold water, a virtual active shooter drill, measured tension and stress hormones and found no difference. One found more anger on tyrosine. Its case is holding performance together, not feeling better.",
    "sources": [
     {
      "pmid": "25220844",
@@ -1026,16 +1026,16 @@
    "grade_reason": "Three of six trials found no mood change, and a fourth found one only in the people who reacted most to cold and thin air. The one clear improvement took 12 g a day through an Antarctic winter, three times the highest dose anyone has checked for safety, and another trial found more anger under severe stress.",
    "effect_number": "4 of 6 trials found no change in mood. One found a 47 percent improvement in mood scores over an Antarctic winter at 12 g a day; one found higher anger ratings during mock captivity.",
    "safety_label": null,
-   "real_life": "Cadets, students under noise and soldiers in the cold all rated their mood the same on tyrosine as on a dummy drink.",
+   "real_life": "Cadets, students under noise and soldiers in the cold all rated their mood the same as on a dummy drink.",
    "groups": [
     {
      "group": "People wintering in Antarctica",
      "finding": "At 12 g a day for about 4 months of polar winter, mood scores improved by about half compared with placebo, and thyroid stimulating hormone fell by about a quarter."
     }
    ],
-   "dose": "100 to 300 mg per kg in the short trials. The Antarctic trial used 12 g a day mixed into applesauce.",
+   "dose": "100 to 300 mg per kg in the short trials, which is 7 to 22 g for a 75 kg (165 lb) person. The Antarctic trial used 12 g a day in applesauce.",
    "duration": "Single dose in most trials, 5 days in the cadet trial, about 3 to 5 months in Antarctica.",
-   "plain_english": "Don't buy it to feel better. Most trials asked people how they felt and found no difference from placebo. The exception is strange and specific: 12 g a day through an Antarctic winter improved mood, at a dose nobody has tested for safety. In a trial of mock captivity, tyrosine raised anger ratings rather than lowering them.",
+   "plain_english": "Don't buy it to feel better. Most trials asked people how they felt and found no difference from placebo. The exception is odd and specific: 12 g a day through an Antarctic winter improved mood, at a dose nobody has tested for safety. In mock captivity it raised anger instead.",
    "sources": [
     {
      "pmid": "10230711",
@@ -1179,7 +1179,7 @@
    "grade_reason": "The pooled result across 8 trials is flat for both kinds of endurance test, and the authors rated that evidence moderate quality. Seven of the 9 trials we list found nothing, including every self-paced time trial.",
    "effect_number": "Pooled across 8 trials: no difference for time to exhaustion or for time trials. 7 of 9 trials found nothing.",
    "safety_label": null,
-   "real_life": "In the two trials that found something, people rode about 11 minutes and about 1 minute longer before quitting at a fixed workload. In the trials that asked people to cover a set distance as fast as they could, which is closer to a race, nothing changed.",
+   "real_life": "In the two trials that found something, people rode about 11 minutes and about 1 minute longer before quitting. In the race-style trials, nothing changed.",
    "groups": [
     {
      "group": "Riding to exhaustion at a fixed pace",
@@ -1190,9 +1190,9 @@
      "finding": "No trial has found a gain. That includes a cycling time trial in the heat, a 2.4 km loaded march, 90 minutes of soccer simulation and three doses up to 400 mg per kg."
     }
    ],
-   "dose": "150 mg per kg in most trials, which is about 11 g for a 75 kg person. One trial tested 300 and 400 mg per kg and found no gain at any dose.",
+   "dose": "150 mg per kg in most trials, about 11 g for a 75 kg (165 lb) person. One trial tested 300 and 400 mg per kg and found no gain at any dose.",
    "duration": "Single dose, 30 to 120 minutes before exercise.",
-   "plain_english": "Skip it for training and racing. Pooling the trials shows no change in how long you last or how fast you finish, and the reviewers rated that answer reasonably solid. Two trials are exceptions, both of the lasting-longer kind: one in the heat and one after an hour of mentally draining work. Every trial that asked people to race a set distance found nothing.",
+   "plain_english": "Skip it for training and racing. Pooling the trials shows no change in how long you last or how fast you finish, and the reviewers called that answer reasonably solid. Two trials are exceptions, both of the lasting-longer kind. Every trial that asked people to race a set distance found nothing.",
    "sources": [
     {
      "pmid": "38290812",
@@ -1321,7 +1321,7 @@
    "safety_label": null,
    "real_life": "Nothing here suggests more weight on the bar.",
    "groups": [],
-   "dose": "150 mg per kg, about 11 g for a 75 kg person, 30 minutes before.",
+   "dose": "150 mg per kg, about 11 g for a 75 kg (165 lb) person, 30 minutes before.",
    "duration": "Single dose.",
    "plain_english": "Barely tested. The one trial gave 20 men a large dose before a two-hour loaded march and found no difference in grip strength, pull-ups or stair stepping. No trial has tested a squat, bench press or deadlift. D here means not studied, not disproven.",
    "sources": [
@@ -1466,7 +1466,7 @@
    ],
    "dose": "400 mg to 4 g a day in the usual-dose trials, and single doses of 100 to 150 mg per kg, which is 7 to 11 g for a 75 kg (165 lb) person, in the rest.",
    "duration": "Single dose up to 4 weeks. Nothing longer has been measured.",
-   "plain_english": "It reads as safe for blood pressure in healthy adults. Twelve trials measured it, including four weeks at up to 4 g a day, and none found a harmful change at rest. If anything it drifted down. What nobody has tested is tyrosine alongside MAOI antidepressants, the one combination to avoid.",
+   "plain_english": "It reads as safe for blood pressure in healthy adults. Twelve trials measured it, including four weeks at up to 4 g a day, and none found a harmful change at rest. If anything it drifted down. Nobody has tested it with MAOI antidepressants, the one combination to avoid.",
    "sources": [
     {
      "pmid": "42356406",
@@ -1596,9 +1596,9 @@
   }
  ],
  "dosing": {
-  "typical": "The trials that found anything used 100 to 150 mg per kg of body weight, which is 7 to 11 g for a 75 kg person, or a flat 2 g in the lab studies of attention and memory. A 500 mg capsule, or the 500 mg to 2 g in a pre-workout, has never been tested on its own. For scale, a normal diet already supplies about 2.8 g a day for a 70 kg adult, so a single capsule adds under a fifth of what you eat anyway.",
+  "typical": "The trials that found anything used 100 to 150 mg per kg of body weight, which is 7 to 11 g for a 75 kg (165 lb) person, or a flat 2 g in the lab trials. A 500 mg capsule has never been tested on its own. For scale, a normal diet already supplies about 2.8 g a day.",
   "timing": "About 60 minutes before the thing you want it for. Blood levels peak 1 to 2 hours after a dose, and the one trial that tracked how long the benefit lasted put it at roughly 3 hours.",
-  "with_food": "Take it away from a protein meal. Tyrosine shares its ride into the brain with the other amino acids in protein, and the trials that worked measured a 2.5 to 8 fold jump in tyrosine relative to those competitors. A protein shake or a steak at the same time works against that. Trials gave it in water or a sugar-free drink, or in a food bar on an empty stomach.",
+  "with_food": "Take it away from a protein meal. Tyrosine shares its ride into the brain with the other amino acids in protein, so a shake or a steak at the same time works against it. Trials used water, a sugar-free drink or a food bar on an empty stomach.",
   "sources": [
    {
     "pmid": "42356406",
@@ -1653,7 +1653,7 @@
  "forms": [
   {
    "form": "Plain L-tyrosine powder or capsules",
-   "what_we_know": "This is what nearly every trial used, as crystalline L-tyrosine in water, a sugar-free drink or a food bar. Powder is the practical choice if you want a tested dose: 500 mg capsules would mean 14 to 22 of them to match a trial dose. It dissolves poorly, which is why trials shook it into flavored drinks.",
+   "what_we_know": "What nearly every trial used, stirred into water, a sugar-free drink or a food bar. Powder is the practical choice for a tested dose: 500 mg capsules would mean 14 to 22 of them. It dissolves poorly, which is why trials used flavored drinks.",
    "sources": [
     {
      "pmid": "21437603",
@@ -1683,7 +1683,7 @@
   },
   {
    "form": "N-acetyl-L-tyrosine, also sold as NALT or acetyl-L-tyrosine",
-   "what_we_know": "Sold as the better absorbed version, and we could find no human trial of it taken by mouth for anything, cognition included. What exists is drip-feed research from hospital nutrition, and it is not encouraging: when 5 g went straight into a vein, blood tyrosine rose only about 25 percent while 56 percent of the dose came out in urine unchanged, and a second study found no rise in blood tyrosine at all, with 60 percent lost in urine. A third found about 35 percent lost that way, but judged that enough was kept to cover daily needs in drip feeding. Until someone tests the capsules, plain L-tyrosine is the form with the evidence.",
+   "what_we_know": "Sold as the better absorbed version, and we found no human trial of it taken by mouth for anything. The only human data are from hospital drip feeding: 5 g into a vein raised blood tyrosine about 25 percent while 56 percent came out in urine unchanged, a second study found no rise at all with 60 percent lost, and a third lost about 35 percent but judged enough was kept for daily needs. Until the capsules are tested, plain L-tyrosine is the form with the evidence.",
    "sources": [
     {
      "pmid": "2507878",
@@ -1725,7 +1725,7 @@
   },
   {
    "form": "Pre-workout and nootropic blends",
-   "what_we_know": "Usually 250 mg to 2 g of tyrosine next to caffeine and other ingredients, which is both below the tested dose and impossible to separate from everything else in the tub. The one trial that pulled the ingredients apart gave footballers tyrosine alone, carnosine alone and both: the power and sprint gains came from the carnosine, and only the thinking tests moved on tyrosine.",
+   "what_we_know": "Usually 250 mg to 2 g of tyrosine next to caffeine and other things, below the tested dose and impossible to separate from the rest of the tub. The one trial that pulled the ingredients apart found the power gains came from the carnosine, not the tyrosine.",
    "sources": [
     {
      "pmid": "42676602",
@@ -1743,7 +1743,7 @@
   },
   {
    "form": "Food",
-   "what_we_know": "Tyrosine comes from protein: dairy, soy, meat and eggs. A normal diet gives roughly 2.8 g a day for a 70 kg adult, which is already more than most supplement doses and well above the 500 mg in a capsule. That is also why food timing matters more than brand choice.",
+   "what_we_know": "Tyrosine comes from protein: dairy, soy, meat and eggs. A normal diet gives roughly 2.8 g a day for a 70 kg (154 lb) adult, more than most supplement doses. That is also why timing it away from meals matters more than brand choice.",
    "sources": [
     {
      "pmid": "42356406",
@@ -1761,7 +1761,7 @@
   }
  ],
  "safety": {
-  "upper_limit": "There is no official limit. The one dose-ranging safety trial took 30 healthy men up to 4 g a day for 4 weeks, with blood work, blood pressure and side effects no different from placebo, and called 4 g a day the highest intake with no observed problems. Single doses up to 400 mg per kg, about 30 g for a 75 kg person, have been given in exercise trials without reported harm. The 12 g a day used for an Antarctic winter is far above anything that has been checked properly.",
+  "upper_limit": "There is no official limit. The one dose-ranging safety trial took 30 healthy men up to 4 g a day for 4 weeks with blood work, blood pressure and side effects no different from placebo, and called 4 g a day the highest intake with no observed problems. Single doses up to 400 mg per kg, about 30 g for a 75 kg (165 lb) person, have been given without reported harm. The 12 g a day used for an Antarctic winter is far above anything properly checked.",
   "side_effects": "Mild and uncommon in the trials that asked. In the 4-week dose trial, the number of side effects on tyrosine matched placebo and none were serious. Cyclists given 300 mg per kg reported no more stomach upset, heartburn or nausea than on placebo. The one repeated psychological finding is that under severe stress, in a mock captivity trial, people on tyrosine rated themselves angrier.",
   "interactions": "Levodopa for Parkinson's disease: tyrosine competes with levodopa for the same carrier out of the gut and into the brain, which is why protein timing matters for people on that medicine, so ask the neurologist before adding a supplement version. MAOI antidepressants such as phenelzine or tranylcypromine: never tested with tyrosine, and because these drugs leave people open to a blood pressure crisis from tyramine, a compound closely related to tyrosine, don't combine them without your prescriber. Thyroid medicine: tyrosine is the backbone the body builds thyroid hormone from, and in the Antarctic trial 12 g a day lowered thyroid stimulating hormone by about a quarter and nudged free T3 up, so anyone on levothyroxine or with an overactive thyroid should ask first. Hereditary tyrosinemia: this is the one condition where tyrosine is restricted on purpose, with a diet built to keep blood levels down, so a supplement works against the treatment. Any supplement can also be contaminated, so tested athletes should pick a batch certified for sport and check the current prohibited list themselves.",
   "talk_to_clinician_first": "Anyone with thyroid disease or on thyroid medicine, anyone with Parkinson's disease on levodopa, and anyone on an MAOI antidepressant. Anyone with hereditary tyrosinemia, or on a tyrosine-restricted diet or nitisinone for it, should not take it at all without their metabolic team: in that condition tyrosine has to be kept down, not added. Also ask if you are pregnant or breastfeeding, because no trial has looked. Adults over 60 should know that the two trials in their age group found thinking got worse, not better, and worse at higher doses. Kidney or liver disease is worth a mention too: the people who cleared tyrosine slowly in the drip-feed studies were patients with failing livers or on dialysis.",
@@ -1879,7 +1879,7 @@
  "myths": [
   {
    "claim": "It's a dopamine booster, so you'll feel it",
-   "reality": "Nobody has shown a feeling. Trials that asked people directly how they felt found no mood change against placebo, and the one trial under severe stress found more anger, not more drive. Tyrosine is raw material: it only seems to matter when your body is burning through these brain chemicals faster than it makes them, which is what cold, sleep loss and heavy multitasking do.",
+   "reality": "Nobody has shown a feeling. Trials that asked people how they felt found no mood change against placebo, and the one under severe stress found more anger, not more drive. Tyrosine is raw material: it only seems to matter when cold, sleep loss or heavy multitasking is draining the brain chemicals it builds.",
    "sources": [
     {
      "pmid": "10230711",
@@ -1921,7 +1921,7 @@
   },
   {
    "claim": "It works like ADHD medicine",
-   "reality": "It doesn't. Both trials that tried it for attention deficit disorder came up empty: in 12 adults, 8 seemed better for two weeks and then the effect wore off by week six, and in 7 children nothing improved at all. Both are small and from the 1980s, and no proper placebo trial has been run since. Never swap or stop prescribed treatment for it.",
+   "reality": "It doesn't. Both trials that tried it came up empty: in 12 adults, 8 seemed better for two weeks and then it wore off, and in 7 children nothing improved. Both are small and from the 1980s. Never swap or stop prescribed treatment for it.",
    "sources": [
     {
      "pmid": "3300376",
@@ -1951,7 +1951,7 @@
   },
   {
    "claim": "The 500 mg in my pre-workout is doing something",
-   "reality": "No trial has ever tested 500 mg on its own. The stress trials used 100 to 150 mg per kg, which is 7 to 11 g for a 75 kg person, and the lab trials used 2 g. You already eat about 2.8 g a day in ordinary food, so one capsule adds less than a fifth of your normal intake.",
+   "reality": "No trial has tested 500 mg on its own. The stress trials used 7 to 11 g and the lab trials 2 g. You already eat about 2.8 g a day in ordinary food, so one capsule adds less than a fifth of your normal intake.",
    "sources": [
     {
      "pmid": "42356406",
@@ -1981,7 +1981,7 @@
   },
   {
    "claim": "More is better",
-   "reality": "It isn't. One exercise trial pushed the dose to 300 and 400 mg per kg and got the same flat result as placebo. In older adults, working memory on the harder levels got worse as the dose rose from 100 to 200 mg per kg. Higher blood levels do not buy better performance.",
+   "reality": "It isn't. One exercise trial pushed the dose to 300 and 400 mg per kg and got the same flat result as placebo. In older adults, memory on the harder levels got worse as the dose rose.",
    "sources": [
     {
      "pmid": "31834099",
@@ -2011,7 +2011,7 @@
   },
   {
    "claim": "N-acetyl-L-tyrosine is the upgraded version",
-   "reality": "There's no human evidence for the capsules at all. The only human data come from hospital drip feeding, where blood tyrosine rose about 25 percent in one study and not at all in another, while a third to half of the dose was lost in urine. Two of those research teams concluded it wasn't a useful way to deliver tyrosine.",
+   "reality": "There's no human evidence for the capsules. The only human data come from hospital drip feeding, where blood tyrosine rose about 25 percent in one study and not at all in another, while a third to half of the dose was lost in urine.",
    "sources": [
     {
      "pmid": "2507878",
@@ -2041,7 +2041,7 @@
   },
   {
    "claim": "It helps you train in the heat",
-   "reality": "That came from one trial where people cycled 11 minutes longer at a fixed pace in 30 C heat. Four later trials in the heat, including ones using time trials, loaded marches and soccer simulations and doses up to 400 mg per kg, found nothing for either performance or thinking.",
+   "reality": "That came from one trial where people cycled 11 minutes longer at a fixed pace in 30 C (86 F) heat. Four later trials in the heat, with doses up to 400 mg per kg, found nothing.",
    "sources": [
     {
      "pmid": "21437603",
@@ -2095,7 +2095,7 @@
   },
   {
    "claim": "Take it every day like a vitamin",
-   "reality": "Almost everything known about tyrosine and the brain comes from a single dose taken an hour before a test. The longest cognitive trial ran 5 days. Daily use has only been studied for safety, up to 4 g a day for 4 weeks, which showed it was tolerated but tested nothing about thinking.",
+   "reality": "Almost everything known about tyrosine and the brain comes from one dose taken an hour before a test. The longest cognitive trial ran 5 days. Daily use has only been checked for safety, 4 g a day for 4 weeks.",
    "sources": [
     {
      "pmid": "42356406",
