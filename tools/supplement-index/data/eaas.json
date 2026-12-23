@@ -3,160 +3,57 @@
  "name": "EAAs (Essential Amino Acids)",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "EAAs beat BCAAs on paper because they have all nine amino acids your body can't make, but protein powder has all nine too, and better proof.",
+ "status": "reviewed",
+ "one_liner": "If you lift and already eat enough protein, EAAs probably won't add anything. They beat BCAAs on paper, but protein powder has all nine essential amino acids too, and better proof.",
  "rows": [
   {
    "id": "muscle-mass",
    "claim": "Muscle Mass",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 17,
-   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Randomized trials of EAAs against a placebo, no supplement or the same training without EAAs, lasting 4 weeks or more, that measured lean mass or muscle size. Participants are the people randomized, all arms. Coded on the gap between groups: 'split' means the gain showed up in only one measure, one arm or within the EAA group. Left out: whole-protein, BCAA-only and leucine-only trials, bed-rest studies, hospital patients and trials with no control group.",
-   "participants": 1124,
-   "consistency": "low",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 16,
+   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Randomized trials of EAAs against a placebo, no supplement or the same training without EAAs, lasting 4 weeks or more, that measured lean mass or muscle size. A trial counts as a benefit only if the EAA group beat the comparison group. 'Split' means it did on one measure, time point or arm but not the others. A gain inside the EAA group alone counts as none. We count adults living at home and leave out people being treated as patients (in hospital, around surgery or for an illness) and people kept in bed for a study. Losing muscle with age didn't rule anyone out. Participants are the people randomized, all arms. Adding the one rehab-hospital trial (Rondanelli 2018) gives 12 of 17 with no benefit, the same grade. Adding all 8 patient trials we found (hospital, knee surgery, lung and heart disease; PMIDs 31023972, 24135139, 30280129, 36856692, 23193843, 20499791, 20368909, 18835539) gives 15 of 24, which would be mixed, grade C. Also left out: whole-protein, BCAA-only and leucine-only trials, and one trial that only gave EAAs with tea extract. Read as abstracts only: Antonio, Bird, Vieillevoye, Dillon, Markofski, Hirsch, both Kim trials, both Tokuda trials and Solerte.",
+   "participants": 965,
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Nine of 17 trials found no extra muscle, four found some and four were split. Most of the good results come from small trials or ones without a placebo.",
+   "grade_reason": "Twelve of 16 trials found no extra muscle compared with the other group. Three were split. The one clear win was run by the people who made the product.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. In the newest positive trial, muscle rose 0.8 kg with lifting plus EAAs and 0.3 kg with lifting alone over 12 weeks.",
-   "real_life": "In the newest trial where EAAs worked, they added about half a kilo of muscle on top of 12 weeks of lifting, in women 65 and up.",
+   "effect_number": "No pooled number exists. 12 of 16 trials found no extra muscle over the comparison group.",
+   "real_life": "In a trial of 130 older women who exercised for 3 months, those on 3 g of EAAs a day gained no more muscle than those on a placebo.",
    "groups": [
+    {
+     "group": "People already eating enough protein",
+     "finding": "In 48 older adults who dieted and lifted for 5 months while eating about 1 g of protein per kg a day, 8 g of EAAs a day added nothing. We found no long trial in trained lifters on a high-protein diet."
+    },
     {
      "group": "EAAs vs whey",
      "finding": "Only one training trial we found compared them directly for muscle. In 75 men over 12 weeks, muscle rose 4.1 kg with 3 g of a mostly-BCAA EAA product, 2.9 kg with 20 g of whey and 2.8 kg with placebo. The people who made the product ran the study, and the men ate little protein (about 55 g a day), so one trial doesn't settle it."
     },
     {
-     "group": "Older adults with low muscle",
-     "finding": "Mixed. A year and a half of 8 g a day raised lean mass in 41 people, but the study wasn't blinded. In trials of 3 to 6 g a day, EAAs added no clear muscle on top of exercise or placebo."
+     "group": "Older adults in a rehab hospital",
+     "finding": "This is where EAAs look better. In a trial of patients around 80 years old who did daily exercise, 4 g a day for 4 weeks added about 2.6 kg of fat-free mass compared with placebo. Some of that could be water, and grip strength didn't change. Check with the care team first."
     },
     {
-     "group": "Younger adults",
-     "finding": "In untrained women, 18 g a day for 6 weeks changed nothing. In adults with extra weight doing intervals for 8 weeks, thigh muscle grew 0.22 kg with EAAs and 0.17 kg without, which isn't a real difference."
+     "group": "People having a knee replaced",
+     "finding": "Three placebo-controlled trials found people on EAAs kept or regained more thigh muscle. In one, the thigh on the operated leg shrank 8.5% in six weeks instead of 13.4%, but strength was no better. Ask the surgeon before starting."
+    },
+    {
+     "group": "Older adults losing muscle at home",
+     "finding": "Not much luck so far. In trials of 3 to 6 g a day, EAAs added no clear muscle on top of exercise. One 18-month trial saw lean mass rise on EAAs, but it wasn't blinded and its summary doesn't compare that with the placebo."
     },
     {
      "group": "People stuck in bed",
      "finding": "In a 28-day bed-rest study, people who took 16.5 g of EAAs plus sugar three times a day kept their leg muscle (+0.2 kg), while the others lost 0.4 kg."
     }
    ],
-   "dose": "3 to 18 g a day",
+   "dose": "3 to 21 g a day",
    "duration": "4 weeks to 18 months, mostly about 12 weeks",
-   "plain_english": "EAAs do switch on muscle building for a few hours, but that hasn't turned into reliable extra muscle. About half the trials found nothing, and most of the wins came from small or unblinded studies. If you already eat enough protein, don't expect to see a difference. They make more sense if you struggle to eat enough.",
+   "plain_english": "EAAs do switch on muscle building for a few hours, but in most trials that hasn't turned into extra muscle. If you lift and already eat enough protein, don't expect to see a difference. They look more useful for older people in hospital or recovering from surgery.",
    "sources": [
-    {
-     "pmid": "41863133",
-     "doi": "10.1080/15502783.2026.2646626",
-     "title": "Combined resistance exercise and essential amino acid intake enhance follistatin/myostatin ratio and muscle fitness in older women: a randomized controlled trial.",
-     "first_author": "Jeong D",
-     "year": 2026,
-     "journal": "Journal of the International Society of Sports Nutrition",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "A 12-week intervention combining resistance exercise and essential amino acid supplementation was superior to either intervention alone in enhancing muscle mass",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "19208731",
-     "doi": "10.1210/jc.2008-1564",
-     "title": "Amino acid supplementation increases lean body mass, basal muscle protein synthesis, and insulin-like growth factor-I expression in older women.",
-     "first_author": "Dillon EL",
-     "year": 2009,
-     "journal": "The Journal of clinical endocrinology and metabolism",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "LBM increased in SUP only (P < 0.05). One-repetition maximum strength remained unchanged in both groups.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "18514630",
-     "doi": "10.1016/j.amjcard.2008.03.004",
-     "title": "Nutritional supplements with oral amino acid mixtures increases whole-body lean mass and insulin sensitivity in elderly subjects with sarcopenia.",
-     "first_author": "Solerte SB",
-     "year": 2008,
-     "journal": "The American journal of cardiology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "nutritional supplements with the oral AA mixture significantly increased whole-body lean mass in elderly subjects with sarcopenia",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": null,
-     "doi": "10.4236/fns.2025.164020",
-     "title": "The Effects of BCAA-Enriched Essential Amino Acid Mixtures and Exercise on the Muscles: A Randomized, Single-Blind, Placebo-Controlled Trial",
-     "first_author": "Hirashima Y",
-     "year": 2025,
-     "journal": "Food and Nutrition Sciences",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "Whole-body muscle mass and lower-limb muscle mass showed statistical significance in the BEAA group compared to the PLA group (P < 0.05), whereas there was no difference between the WHEY group and the PLA group.",
-     "funding_or_coi": "The authors developed the product being tested."
-    },
-    {
-     "pmid": "16456674",
-     "doi": "10.1007/s00421-005-0127-z",
-     "title": "Independent and combined effects of liquid carbohydrate/essential amino acid ingestion on hormonal and muscular adaptations following resistance training in untrained men.",
-     "first_author": "Bird SP",
-     "year": 2006,
-     "journal": "European journal of applied physiology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "CHO + EAA ingestion enhances muscle anabolism following resistance training to a greater extent than either CHO or EAA consumed independently",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "20521064",
-     "doi": "10.1007/s00421-010-1520-9",
-     "title": "Effects of a combined essential amino acids/carbohydrate supplementation on muscle mass, architecture and maximal strength following heavy-load training.",
-     "first_author": "Vieillevoye S",
-     "year": 2010,
-     "journal": "European journal of applied physiology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Training resulted in significant increase in muscle mass and strength in both PLA and EAA groups.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "38892621",
-     "doi": "10.3390/nu16111688",
-     "title": "Effects of Resistance Exercise and Essential Amino Acid Intake on Muscle Quality, Myokine, and Inflammation Factors in Young Adult Males.",
-     "first_author": "Jeong D",
-     "year": 2024,
-     "journal": "Nutrients",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "Lean body mass had increased in only the RE + EAA group.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "34191423",
-     "doi": "10.6133/apjcn.202106_30(2).0005",
-     "title": "Effect of ingestion of essential amino acids and tea catechins after resistance exercise on the muscle mass, physical performance, and quality of life of healthy older people: A randomized controlled trial.",
-     "first_author": "Tokuda Y",
-     "year": 2021,
-     "journal": "Asia Pacific journal of clinical nutrition",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "the exercise group did not show an increase in the skeletal muscle mass index",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "15356032",
-     "doi": "10.1210/jc.2003-032159",
-     "title": "Essential amino acid and carbohydrate supplementation ameliorates muscle protein loss in humans during 28 days bedrest.",
-     "first_author": "Paddon-Jones D",
-     "year": 2004,
-     "journal": "The Journal of clinical endocrinology and metabolism",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "Lean leg mass was maintained throughout bedrest in the EXP group (+0.2 +/- 0.3 kg), but fell in the CON group (-0.4 +/- 0.1 kg).",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Nine trials found nothing extra, including two of the larger ones: 130 older women who exercised with 3 g a day or a placebo, and 66 adults doing intervals.",
-   "counter_sources": [
     {
      "pmid": "32978751",
      "doi": "10.1007/s40520-020-01713-x",
@@ -168,6 +65,18 @@
      "read": "abstract",
      "finding_quote": "additional effects were not observed in primary outcomes including muscle mass and strength in this population",
      "funding_or_coi": "Some of the authors work for Ajinomoto, which sells amino acids."
+    },
+    {
+     "pmid": "39940276",
+     "doi": "10.3390/nu17030418",
+     "title": "Effects of a Hypocaloric Diet Plus Resistance Training with and Without Amino Acids in Older Participants with Dynapenic Obesity: A Randomized Clinical Trial.",
+     "first_author": "Muollo V",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "amino acid supplementation, along with a balanced hypocaloric diet providing 1 g of proteins per kg and RT, did not show any additional effect on body composition, physical performance, and muscle strength",
+     "funding_or_coi": null
     },
     {
      "pmid": "33369879",
@@ -230,6 +139,54 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "41863133",
+     "doi": "10.1080/15502783.2026.2646626",
+     "title": "Combined resistance exercise and essential amino acid intake enhance follistatin/myostatin ratio and muscle fitness in older women: a randomized controlled trial.",
+     "first_author": "Jeong D",
+     "year": 2026,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Paired t-tests showed that the RE + EAA group had a significant increase in muscle mass after 12 weeks relative to baseline (p < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19208731",
+     "doi": "10.1210/jc.2008-1564",
+     "title": "Amino acid supplementation increases lean body mass, basal muscle protein synthesis, and insulin-like growth factor-I expression in older women.",
+     "first_author": "Dillon EL",
+     "year": 2009,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "LBM increased in SUP only (P < 0.05). One-repetition maximum strength remained unchanged in both groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18514630",
+     "doi": "10.1016/j.amjcard.2008.03.004",
+     "title": "Nutritional supplements with oral amino acid mixtures increases whole-body lean mass and insulin sensitivity in elderly subjects with sarcopenia.",
+     "first_author": "Solerte SB",
+     "year": 2008,
+     "journal": "The American journal of cardiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significant increases in whole-body lean mass in all areas were seen after 6 months and more consistently after 18 months of oral nutritional supplementation with AAs.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34191423",
+     "doi": "10.6133/apjcn.202106_30(2).0005",
+     "title": "Effect of ingestion of essential amino acids and tea catechins after resistance exercise on the muscle mass, physical performance, and quality of life of healthy older people: A randomized controlled trial.",
+     "first_author": "Tokuda Y",
+     "year": 2021,
+     "journal": "Asia Pacific journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the exercise group did not show an increase in the skeletal muscle mass index",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "35512762",
      "doi": "10.1080/07315724.2022.2025546",
      "title": "Essential Amino Acid and Tea Catechin Supplementation after Resistance Exercise Improves Skeletal Muscle Mass in Older Adults with Sarcopenia: An Open-Label, Pilot, Randomized Controlled Trial.",
@@ -249,20 +206,107 @@
      "year": 2018,
      "journal": "Geriatrics (Basel, Switzerland)",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "supplementation with eAA plus M increased total fat-free mass (vs. P: +2190 g; p < 0.01; vs. M: +2107 g; p < 0.05)",
+     "read": "full_text",
+     "finding_quote": "both supplementation with eAA plus M and supplementation with eAA only increased fat-free mass",
      "funding_or_coi": null
     },
     {
-     "pmid": "39940276",
-     "doi": "10.3390/nu17030418",
-     "title": "Effects of a Hypocaloric Diet Plus Resistance Training with and Without Amino Acids in Older Participants with Dynapenic Obesity: A Randomized Clinical Trial.",
-     "first_author": "Muollo V",
-     "year": 2025,
-     "journal": "Nutrients",
+     "pmid": "30280129",
+     "doi": "10.2106/JBJS.OA.18.00006",
+     "title": "Essential Amino Acid Supplementation Mitigates Muscle Atrophy After Total Knee Arthroplasty: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Dreyer HC",
+     "year": 2018,
+     "journal": "JB & JS open access",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "EAA supplementation did not provide additional benefits",
+     "finding_quote": "the EAA group had significantly less decrease in mean quadriceps muscle volume compared with the placebo group in the involved leg (-8.5% ± 2.5% compared with -13.4% ± 1.9%; p = 0.033)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24135139",
+     "doi": "10.1172/JCI70160",
+     "title": "Essential amino acid supplementation in patients following total knee arthroplasty.",
+     "first_author": "Dreyer HC",
+     "year": 2013,
+     "journal": "The Journal of clinical investigation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "EAA treatment attenuated muscle atrophy and accelerated the return of functional mobility in older adults following TKA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36856692",
+     "doi": "10.2106/JBJS.22.00675",
+     "title": "Perioperative Essential Amino Acid Supplementation Facilitates Quadriceps Muscle Strength and Volume Recovery After TKA: A Double-Blinded Randomized Controlled Trial.",
+     "first_author": "Ueyama H",
+     "year": 2023,
+     "journal": "The Journal of bone and joint surgery. American volume",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Perioperative EAA supplementation contributes to the recovery of rectus femoris muscle volume and quadriceps muscle strength in the 2 years after TKA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15356032",
+     "doi": "10.1210/jc.2003-032159",
+     "title": "Essential amino acid and carbohydrate supplementation ameliorates muscle protein loss in humans during 28 days bedrest.",
+     "first_author": "Paddon-Jones D",
+     "year": 2004,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Lean leg mass was maintained throughout bedrest in the EXP group (+0.2 +/- 0.3 kg), but fell in the CON group (-0.4 +/- 0.1 kg).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 12-week trial in 75 young men found more muscle than placebo. Three others were split: the EAA group came out ahead on one measure, only with added carbs, or after starting with more muscle.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.4236/fns.2025.164020",
+     "title": "The Effects of BCAA-Enriched Essential Amino Acid Mixtures and Exercise on the Muscles: A Randomized, Single-Blind, Placebo-Controlled Trial",
+     "first_author": "Hirashima Y",
+     "year": 2025,
+     "journal": "Food and Nutrition Sciences",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Whole-body muscle mass and lower-limb muscle mass showed statistical significance in the BEAA group compared to the PLA group (P < 0.05), whereas there was no difference between the WHEY group and the PLA group.",
+     "funding_or_coi": "The authors developed the product being tested."
+    },
+    {
+     "pmid": "16456674",
+     "doi": "10.1007/s00421-005-0127-z",
+     "title": "Independent and combined effects of liquid carbohydrate/essential amino acid ingestion on hormonal and muscular adaptations following resistance training in untrained men.",
+     "first_author": "Bird SP",
+     "year": 2006,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CHO + EAA ingestion enhances muscle anabolism following resistance training to a greater extent than either CHO or EAA consumed independently",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20521064",
+     "doi": "10.1007/s00421-010-1520-9",
+     "title": "Effects of a combined essential amino acids/carbohydrate supplementation on muscle mass, architecture and maximal strength following heavy-load training.",
+     "first_author": "Vieillevoye S",
+     "year": 2010,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "EAA ingestion resulted in greater changes in GM muscle architecture.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38892621",
+     "doi": "10.3390/nu16111688",
+     "title": "Effects of Resistance Exercise and Essential Amino Acid Intake on Muscle Quality, Myokine, and Inflammation Factors in Young Adult Males.",
+     "first_author": "Jeong D",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Lean body mass had increased in only the RE + EAA group.",
      "funding_or_coi": null
     }
    ],
@@ -285,7 +329,7 @@
     {
      "pmid": "19208731",
      "who": "Dillon 2009",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "29750251",
@@ -315,7 +359,7 @@
     {
      "pmid": "41863133",
      "who": "Jeong 2026",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "38892621",
@@ -325,7 +369,7 @@
     {
      "pmid": "34191423",
      "who": "Tokuda 2021",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "35512762",
@@ -335,11 +379,6 @@
     {
      "pmid": "18514630",
      "who": "Solerte 2008",
-     "result": "benefit"
-    },
-    {
-     "pmid": "31023972",
-     "who": "Rondanelli 2018",
      "result": "none"
     },
     {
@@ -361,30 +400,34 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 13,
-   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Randomized trials of EAAs lasting 4 weeks or more that tested lifting, grip or leg strength. Left out: whole-protein, BCAA-only and leucine-only trials, bed-rest studies, hospital patients and a 4-week overtraining study whose amino acid mix we couldn't confirm.",
-   "participants": 939,
-   "consistency": "moderate",
+   "studies": 12,
+   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Randomized trials of EAAs lasting 4 weeks or more that tested lifting, grip or leg strength. A trial counts as a benefit only if the EAA group beat the comparison group. 'Split' means it did on one measure, time point or arm but not the others. A gain inside the EAA group alone counts as none. We count adults living at home and leave out people being treated as patients (in hospital, around surgery or for an illness) and people kept in bed for a study. Losing muscle with age didn't rule anyone out. One rehab-hospital trial left out for that reason (Rondanelli 2018) also found no gain in grip strength. Also left out: whole-protein, BCAA-only and leucine-only trials and a 4-week overtraining study whose amino acid mix we couldn't confirm. Read as abstracts only: Antonio, Vieillevoye, Dillon, Markofski, both Kim trials and Azhar.",
+   "participants": 780,
+   "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Ten of 13 trials found no extra strength. The wins came from older people who started out with low muscle or low fitness, or in one trial only alongside cardio.",
+   "grade_reason": "None of the 12 trials showed EAAs beating the comparison group for strength. In a few, strength rose in an EAA group, but no direct win over the others was reported.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. 10 of 13 trials found no added strength.",
+   "effect_number": "No pooled number exists. 0 of 12 trials showed more strength than the comparison group.",
    "real_life": "In 75 young men who trained for 12 weeks, leg strength ended up the same with EAAs as with a placebo.",
    "groups": [
     {
      "group": "Older women with low muscle",
-     "finding": "Among 155 women aged 75 and up, knee strength rose 9.3% with exercise plus 6 g a day. It didn't rise clearly with exercise or EAAs alone."
+     "finding": "Among 155 women aged 75 and up, knee strength rose 9.3% with exercise plus 6 g a day and didn't rise clearly with exercise alone. The summary doesn't say whether the gap between those two groups was real."
     },
     {
      "group": "Older adults with low fitness",
-     "finding": "After 12 weeks of an EAA drink, people walked 35 m farther in 6 minutes, a bigger gain than with whey. Grip and leg strength improved too."
+     "finding": "After 12 weeks of an EAA drink, people walked 35 m farther in 6 minutes, a bigger gain than with whey. Grip and leg strength also went up in that group, but the summary doesn't compare that with the others."
+    },
+    {
+     "group": "People having a knee replaced",
+     "finding": "Mixed. One trial found stronger thighs two years after surgery with EAAs than with placebo. Another found no difference in strength at six weeks."
     }
    ],
-   "dose": "3 to 18 g a day",
+   "dose": "3 to 21 g a day",
    "duration": "4 weeks to 6 months",
-   "plain_english": "EAAs don't seem to make healthy people stronger. Lifting did the work in these trials, and adding EAAs usually changed nothing. Older people who are already weak or out of shape may be the exception.",
+   "plain_english": "EAAs don't seem to make people stronger. Lifting did the work in these trials, and adding EAAs didn't clearly beat going without. Older people who are weak or out of shape saw some hopeful gains, but nothing solid yet.",
    "sources": [
     {
      "pmid": null,
@@ -442,24 +485,36 @@
      "year": 2025,
      "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "EAA supplementation did not provide additional benefits",
      "funding_or_coi": null
     },
     {
-     "pmid": "31023972",
-     "doi": "10.3390/geriatrics4010004",
-     "title": "Is a Combination of Melatonin and Amino Acids Useful to Sarcopenic Elderly Patients? A Randomized Trial.",
-     "first_author": "Rondanelli M",
+     "pmid": "30280129",
+     "doi": "10.2106/JBJS.OA.18.00006",
+     "title": "Essential Amino Acid Supplementation Mitigates Muscle Atrophy After Total Knee Arthroplasty: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Dreyer HC",
      "year": 2018,
-     "journal": "Geriatrics (Basel, Switzerland)",
+     "journal": "JB & JS open access",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "No significant changes in inflammation or strength were reported.",
+     "finding_quote": "There were no differences between the groups in terms of functional measures or strength.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36856692",
+     "doi": "10.2106/JBJS.22.00675",
+     "title": "Perioperative Essential Amino Acid Supplementation Facilitates Quadriceps Muscle Strength and Volume Recovery After TKA: A Double-Blinded Randomized Controlled Trial.",
+     "first_author": "Ueyama H",
+     "year": 2023,
+     "journal": "The Journal of bone and joint surgery. American volume",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Perioperative EAA supplementation contributes to the recovery of rectus femoris muscle volume and quadriceps muscle strength in the 2 years after TKA.",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Three trials did find something. Knee strength rose only with exercise plus EAAs in older women with low muscle, strength rose only with cardio plus EAAs in healthy older adults, and an EAA drink improved grip and leg strength in older adults with low fitness.",
+   "counter_evidence": "A few trials saw strength rise in an EAA group: with exercise in older women with low muscle, with cardio in healthy older adults, and with an EAA drink in older adults with low fitness. None reported a direct win over the comparison group.",
    "counter_sources": [
     {
      "pmid": "22142410",
@@ -517,12 +572,12 @@
     {
      "pmid": "29750251",
      "who": "Markofski 2019",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "22142410",
      "who": "Kim 2012",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "32978751",
@@ -545,11 +600,6 @@
      "result": "none"
     },
     {
-     "pmid": "31023972",
-     "who": "Rondanelli 2018",
-     "result": "none"
-    },
-    {
      "pmid": "39940276",
      "who": "Muollo 2025",
      "result": "none"
@@ -562,7 +612,7 @@
     {
      "pmid": "33475727",
      "who": "Azhar 2021",
-     "result": "benefit"
+     "result": "none"
     }
    ]
   },
@@ -571,16 +621,16 @@
    "claim": "Recovery",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "mixed",
    "direction": "improves",
    "studies": 5,
-   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Placebo-controlled trials that tracked strength or performance after a hard workout. 'Split' means one test improved and others didn't, or the gain was only shown within the EAA group.",
+   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Placebo-controlled trials that tracked strength or performance after a hard workout. A trial counts as a benefit only if the EAA group beat the comparison group. 'Split' means it did on one measure, time point or arm but not the others. A gain inside the EAA group alone counts as none. Read as an abstract only: Sugita.",
    "participants": 114,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two small trials showed strength holding up better, two were split and one found nothing. Every trial had 42 people or fewer.",
+   "grade_reason": "Two small trials showed strength coming back better than with placebo, one was split and two found no benefit. Every trial had 42 people or fewer.",
    "safety_label": null,
    "effect_number": "No pooled number exists. In one trial of 20 men, leg strength was about 10% higher over 4 days with EAAs than with placebo.",
    "real_life": "In a trial of 20 active men, legs lost about 21% of their strength two days after a hard session. EAAs softened the drop but didn't erase it.",
@@ -592,7 +642,7 @@
    ],
    "dose": "About 11 g a day, split into 2 or 3 servings",
    "duration": "1 to 7 days around a hard workout",
-   "plain_english": "EAAs might help you get your strength back a little faster after a brutal workout. The best trial found stronger legs over the next four days, but another small one found no difference. Nobody has shown they do this better than regular protein.",
+   "plain_english": "EAAs might help you get your strength back a little faster after a brutal workout, but the trials don't agree. The best one found stronger legs over the next four days, while two other small ones found no clear edge over placebo. Nobody has shown they do this better than regular protein.",
    "sources": [
     {
      "pmid": "32290521",
@@ -626,10 +676,13 @@
      "year": 2018,
      "journal": "Frontiers in physiology",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Following REP a significant decrease of MVC was observed in PLA (P < 0.05), while no statistical differences were found in EAA between pre-REP and post-REP.",
+     "read": "full_text",
+     "finding_quote": "At the same force level TtT was longer in EAA compared to PLA, with a significant TtT Δ% between groups (P < 0.001).",
      "funding_or_coi": null
-    },
+    }
+   ],
+   "counter_evidence": "A crossover trial in 10 untrained men found strength came back at the same speed with EAAs and with placebo. In 42 beginners, running times improved in the EAA group over three days, but weren't shown to beat placebo.",
+   "counter_sources": [
     {
      "pmid": null,
      "doi": "10.53520/jen2024.103172",
@@ -639,12 +692,9 @@
      "journal": "Journal of Exercise and Nutrition",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "this randomized and double-blinded study of high doses of essential amino acids during the beginning of a training protocol was able to improve exercise performance outcomes in young sedentary individuals",
+     "finding_quote": "the EAA group improved by 0.55 + 0.7 min (p=0.002)by day 3 and the Placebo group decreased by 0.031 + 1.23 min (p=0.48)",
      "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "A crossover trial in 10 untrained men found strength came back at the same speed with EAAs and with placebo.",
-   "counter_sources": [
+    },
     {
      "pmid": "30774214",
      "doi": "10.1589/jpts.31.95",
@@ -682,7 +732,7 @@
     {
      "pmid": null,
      "who": "Szych 2024",
-     "result": "split"
+     "result": "none"
     }
    ]
   },
@@ -694,7 +744,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 7,
-   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Placebo-controlled trials that rated soreness for 1 to 7 days after hard exercise. Participants are approximate, because one abstract doesn't give its number. 'Split' means it helped at one time point or in one of two experiments.",
+   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Placebo-controlled trials that rated soreness for 1 to 7 days after hard exercise. Participants are approximate, because one abstract doesn't give its number. A trial counts as a benefit only if the EAA group beat the comparison group. 'Split' means it did on one measure, time point or arm but not the others. A gain inside the EAA group alone counts as none. Read as abstracts only: Nosaka and An.",
    "participants": 150,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -852,7 +902,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 6,
-   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Placebo-controlled trials that measured creatine kinase or myoglobin after hard exercise. Participants are approximate, because one abstract doesn't give its number. Left out: a cycling trial of a carb drink with 1% amino acids, because its abstract doesn't say which amino acids were used. It did find lower creatine kinase.",
+   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Placebo-controlled trials that measured creatine kinase or myoglobin after hard exercise. Participants are approximate, because one abstract doesn't give its number. Left out: a cycling trial of a carb drink with 1% amino acids, because its abstract doesn't say which amino acids were used. It did find lower creatine kinase. A trial counts as a benefit only if the EAA group beat the comparison group. 'Split' means it did on one measure, time point or arm but not the others. A gain inside the EAA group alone counts as none. Read as abstracts only: Nosaka and An.",
    "participants": 125,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -981,23 +1031,23 @@
    "claim": "Endurance",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 4,
-   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Randomized trials that measured time to exhaustion, a timed run or aerobic fitness. The interval-training trial also reported aerobic fitness in a second paper, counted once here. Left out: a cycling trial of a carb drink with 1% amino acids, because its abstract doesn't say which amino acids were used.",
+   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Randomized trials that measured time to exhaustion, a timed run or aerobic fitness. A trial counts as a benefit only if the EAA group beat the comparison group. 'Split' means it did on one measure, time point or arm but not the others. A gain inside the EAA group alone counts as none. The interval-training trial also reported aerobic fitness in a second paper, counted once here. Left out: a cycling trial of a carb drink with 1% amino acids, because its abstract doesn't say which amino acids were used. Read as abstracts only: Antonio, Markofski and Hirsch.",
    "participants": 150,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two trials found no benefit and two small ones saw gains, but those two only showed that the EAA group improved, not that it clearly beat placebo.",
+   "grade_reason": "None of the four trials showed EAAs beating the comparison group. In two small ones the EAA group got faster or lasted longer, but that was never shown to be better than placebo.",
    "safety_label": null,
-   "effect_number": "Time to exhaustion: 13.2 to 14.7 minutes with EAAs and no clear change with placebo in one trial, no difference in another. Timed 1.5-mile run: about half a minute faster by day 3 with EAAs, no change with placebo.",
+   "effect_number": "No pooled number exists. 0 of 4 trials showed a clear edge over the comparison group.",
    "real_life": "Over 8 weeks of interval training, people who took EAAs lasted no longer and progressed no faster than people who didn't.",
    "groups": [
     {
      "group": "Beginners",
-     "finding": "Both positive results came from untrained people: 21 women training for 6 weeks and 42 inactive adults over 3 days."
+     "finding": "In 21 untrained women over 6 weeks and 42 inactive adults over 3 days, the EAA groups improved their times and the placebo groups didn't. Neither study showed that the gap between groups was real."
     },
     {
      "group": "Healthy older adults",
@@ -1006,35 +1056,8 @@
    ],
    "dose": "7 to 18 g a day",
    "duration": "3 days to 24 weeks",
-   "plain_english": "EAAs probably won't do much for your cardio. Two small studies in beginners saw better times, but the longer ones found nothing extra. We found no EAA trial in trained runners or cyclists that settles it.",
+   "plain_english": "EAAs probably won't do much for your cardio. Your training does the work, and people who skipped the EAAs did about as well. We found no EAA trial in trained runners or cyclists that settles it.",
    "sources": [
-    {
-     "pmid": "11118822",
-     "doi": "10.1016/s0899-9007(00)00434-2",
-     "title": "Effects of exercise training and amino-acid supplementation on body composition and physical performance in untrained women.",
-     "first_author": "Antonio J",
-     "year": 2000,
-     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Treadmill time to exhaustion (TTE) improved significantly (P < 0.05) in the EAA group",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": null,
-     "doi": "10.53520/jen2024.103172",
-     "title": "Attenuation of Delayed Onset Muscle Soreness with Acute Consumption of Essential Amino Acids",
-     "first_author": "Szych K",
-     "year": 2024,
-     "journal": "Journal of Exercise and Nutrition",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "the EAA group improved by 0.55 + 0.7 min (p=0.002)by day 3 and the Placebo group decreased by 0.031 + 1.23 min (p=0.48)",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "The two longest trials found no added benefit for time to exhaustion or aerobic fitness.",
-   "counter_sources": [
     {
      "pmid": "35512775",
      "doi": "10.1080/07315724.2022.2060373",
@@ -1072,11 +1095,38 @@
      "funding_or_coi": null
     }
    ],
+   "counter_evidence": "Two small studies in beginners saw better times inside the EAA group: 13.2 to 14.7 minutes on a treadmill, and about half a minute off a 1.5-mile run. Neither showed a clear win over placebo.",
+   "counter_sources": [
+    {
+     "pmid": "11118822",
+     "doi": "10.1016/s0899-9007(00)00434-2",
+     "title": "Effects of exercise training and amino-acid supplementation on body composition and physical performance in untrained women.",
+     "first_author": "Antonio J",
+     "year": 2000,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Treadmill time to exhaustion (TTE) improved significantly (P < 0.05) in the EAA group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.53520/jen2024.103172",
+     "title": "Attenuation of Delayed Onset Muscle Soreness with Acute Consumption of Essential Amino Acids",
+     "first_author": "Szych K",
+     "year": 2024,
+     "journal": "Journal of Exercise and Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the EAA group improved by 0.55 + 0.7 min (p=0.002)by day 3 and the Placebo group decreased by 0.031 + 1.23 min (p=0.48)",
+     "funding_or_coi": null
+    }
+   ],
    "counted_trials": [
     {
      "pmid": "11118822",
      "who": "Antonio 2000",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "29750251",
@@ -1091,7 +1141,7 @@
     {
      "pmid": null,
      "who": "Szych 2024",
-     "result": "split"
+     "result": "none"
     }
    ]
   },
@@ -1102,24 +1152,24 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 8,
-   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Randomized trials of EAAs lasting 4 weeks or more that measured fat mass or body fat percentage.",
-   "participants": 552,
-   "consistency": "moderate",
+   "studies": 7,
+   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Randomized trials of EAAs lasting 4 weeks or more that measured fat mass or body fat percentage. A trial counts as a benefit only if the EAA group beat the comparison group. 'Split' means it did on one measure, time point or arm but not the others. A gain inside the EAA group alone counts as none. We count adults living at home and leave out people being treated as patients (in hospital, around surgery or for an illness) and people kept in bed for a study. Losing muscle with age didn't rule anyone out. Read as abstracts only: Antonio, Hirsch and Azhar.",
+   "participants": 393,
+   "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Six of eight trials found no extra fat loss, including one where everyone was on a diet.",
+   "grade_reason": "None of the seven trials showed more fat loss than the comparison group, including one where everyone was on a diet.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. 6 of 8 trials found no added fat loss.",
+   "effect_number": "No pooled number exists. 0 of 7 trials showed added fat loss.",
    "real_life": "In 48 older adults dieting and lifting for 5 months, the EAA group lost 3.7 kg of fat and the group without EAAs lost 3.8 kg.",
    "groups": [
     {
      "group": "Older adults with low fitness",
-     "finding": "One 12-week trial of an EAA drink reported lower body weight and fat mass, but the summary doesn't say by how much."
+     "finding": "One 12-week trial of an EAA drink reported lower body weight and fat mass, but the summary doesn't say by how much or whether it beat the other groups."
     }
    ],
-   "dose": "4 to 18 g a day",
+   "dose": "7 to 21 g a day",
    "duration": "4 weeks to 5 months",
    "plain_english": "EAAs don't burn fat. In trials where people exercised or dieted, they lost the same amount of fat with or without EAAs.",
    "sources": [
@@ -1131,7 +1181,7 @@
      "year": 2025,
      "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "EAA supplementation did not provide additional benefits",
      "funding_or_coi": null
     },
@@ -1172,7 +1222,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two trials in older adults hinted at fat loss: one found less fat mass overall, the other only a lower fat percentage around the belly and hips.",
+   "counter_evidence": "Two trials hinted at fat loss. One in older adults with low fitness found less fat mass inside the EAA group. One in rehab-hospital patients, left out of the count, found about 2 points less fat than placebo at the hips only.",
    "counter_sources": [
     {
      "pmid": "33475727",
@@ -1194,8 +1244,8 @@
      "year": 2018,
      "journal": "Geriatrics (Basel, Switzerland)",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "M and eAA seemed to lower the percentage of gynoid fat (p < 0.05) and android fat (p < 0.01).",
+     "read": "full_text",
+     "finding_quote": "the analysis showed lower gynoid fat in the eAA group vs. P (−2.23%, p < 0.05)",
      "funding_or_coi": null
     }
    ],
@@ -1231,14 +1281,9 @@
      "result": "none"
     },
     {
-     "pmid": "31023972",
-     "who": "Rondanelli 2018",
-     "result": "split"
-    },
-    {
      "pmid": "33475727",
      "who": "Azhar 2021",
-     "result": "benefit"
+     "result": "none"
     }
    ]
   },
@@ -1250,7 +1295,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 4,
-   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Placebo-controlled or no-supplement trials that asked people how hard exercise felt. 'Split' means a gap on the first day only.",
+   "studies_basis": "Counted by hand, because no meta-analysis pools EAA-only trials for this. Placebo-controlled or no-supplement trials that asked people how hard exercise felt. A trial counts as a benefit only if the EAA group beat the comparison group. 'Split' means it did on one measure, time point or arm but not the others. A gain inside the EAA group alone counts as none. Szych 2024 is split because effort felt lower than with placebo on the first day but not the last. Read as abstracts only: Hirsch and An.",
    "participants": 124,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1347,7 +1392,7 @@
   }
  ],
  "dosing": {
-  "typical": "No best dose has been proven. Trials used 3 to 18 g a day, usually split in two. Sports nutrition researchers suggest no more than 15 g per serving.",
+  "typical": "No best dose has been proven. Trials used 3 to 21 g a day, usually split in two. Sports nutrition researchers suggest no more than 15 g per serving.",
   "timing": "Not settled. Short lab studies suggest just before or after a workout both work. No long trial shows that timing changes your results.",
   "with_food": "Either is fine as far as we know. One lab study found 15 g didn't blunt the muscle-building effect of the next meal, and an older-adult trial gave them with breakfast and dinner.",
   "sources": [
@@ -1494,11 +1539,23 @@
   }
  ],
  "safety": {
-  "upper_limit": "No health agency has set a limit for amino acid supplements. Researchers suggest staying under about 35 g a day of leucine for young adults and 30 g for older adults. A normal EAA serving has only a few grams.",
+  "upper_limit": "No health agency has set a limit for amino acid supplements. Researchers suggest staying under about 35 g a day of leucine for young adults and 30 g for older adults. A normal EAA serving has only a few grams. Lysine is the one to watch if you take several scoops: the same review found no problems up to 6 g a day but side effects at 7.5 g. In a common blend, 6 g of lysine is about 35 g of EAAs.",
   "side_effects": "Bitter taste and mild stomach upset are the main complaints. Trials haven't shown serious harm, but most lasted 6 months or less and many didn't report side effects at all. One 6-month study in older adults checked kidney function and saw no change.",
   "interactions": "Levodopa (Parkinson's): several EAAs compete with it for a way into the brain. In a small 1984 study, a single dose of about 7 g for a 70 kg person of leucine, isoleucine or phenylalanine cancelled out its effect. Antidepressants that raise serotonin: high-dose tryptophan can rarely cause a dangerous serotonin overload with them. EAA blends usually contain only a tiny amount, but tell your doctor.",
   "talk_to_clinician_first": "Check first if you take levodopa or an antidepressant, or have kidney or liver disease. If you have PKU or maple syrup urine disease, don't take EAAs unless your care team says so, because your body can't break some of them down. We found no good safety research in pregnancy. If you compete in a tested sport, pick a product checked by an outside lab, since supplements can be contaminated.",
   "sources": [
+   {
+    "pmid": "37062432",
+    "doi": "10.1016/j.advnut.2023.04.004",
+    "title": "Tolerable Upper Intake Level for Individual Amino Acids in Humans: A Narrative Review of Recent Clinical Studies.",
+    "first_author": "Elango R",
+    "year": 2023,
+    "journal": "Advances in nutrition (Bethesda, Md.)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "NOAEL and LOAEL for lysine at 6 and 7.5 g/d, respectively",
+    "funding_or_coi": "The dose studies were run under an initiative of the International Council on Amino Acid Science, described as a nonprofit organization."
+   },
    {
     "pmid": "37062432",
     "doi": "10.1016/j.advnut.2023.04.004",
@@ -1727,18 +1784,35 @@
  ],
  "unsure": [
   "No meta-analysis pools EAA-only trials for any row, so every count is by hand. A 2026 sarcopenia meta-analysis (PMID 41540398) mixes EAAs, BCAAs, leucine and HMB. Its EAA-only grip result was unclear (SMD 0.46, 95% CI -0.51 to 1.44).",
+  "Muscle Mass depends on who counts. At-home adults only: 12 of 16 null, D. Plus the rehab-hospital trial: 12 of 17, still D. Plus all 8 patient trials we found: 15 of 24, which would be mixed, C. We didn't run a full search for patient trials.",
+  "Muscle Mass: Jeong 2026 calls EAAs plus lifting superior and its overall test was positive (p=0.003), but its group-by-group test wasn't, so we coded it none. Coding it split gives 11 of 16, still D. Tokuda 2023 recruited partly from a care center. Leaving it out gives 11 of 15, still D.",
+  "Muscle Mass: Solerte 2008's daily dose isn't clear from its summary (8 g once a day or twice), so we don't give one.",
   "Muscle Soreness and Muscle Damage sit right at the two-thirds line for 'none' (5 of 7 and 4 of 6 null). If the cycling drink trial (Skillen 2008) turns out to be a full EAA mix, Muscle Damage becomes mixed, grade C.",
-  "Muscle Mass: several 'benefit' and 'split' trials had no placebo or only showed gains within the EAA group.",
   "Nosaka 2006 and Sugita 2003 used 9 essential plus 3 non-essential amino acids. Negro 2018 added cysteine and tyrosine, and Jeong 2026 added arginine. We counted them because EAAs were the main ingredient.",
   "Hirashima 2025, Vieillevoye 2019 and Szych 2024 aren't in PubMed. We read long passages of the full papers, not every page. Hirashima's product was 84% BCAAs, so it's a borderline EAA product.",
   "Nosaka 2006 doesn't give its number of participants in the abstract, so participants for soreness and damage are approximate.",
   "The 6-month kidney check is reported second-hand in a 2026 review. We didn't open that trial.",
   "Left out: a 105-person trial of seven of the nine EAAs that found one attention test improved at 6 g a day (PMID 33324669, run by the company that makes it). It isn't a full EAA blend.",
-  "Scite check pending: the daily limit was used up on 2026-12-23. All 44 DOIs matched the right paper in OpenAlex, with none flagged as retracted.",
+  "Scite check pending: the daily limit was used up on 2026-12-23. All 47 DOIs matched the right paper in OpenAlex, with none flagged as retracted.",
   "The 2026 review of leucine-enriched EAAs (PMID 42797007) was written mostly by Ajinomoto staff. Ajinomoto sells amino acids and supplied or helped run several of the trials counted here.",
   "Bed-rest study (Paddon-Jones 2004) gave EAAs with 30 g of sugar, so EAAs alone may not explain it."
  ],
  "search_log": [
+  {
+   "tool": "PubMed search",
+   "query": "essential amino acids AND patients (hospital, surgery, stroke, rehab) AND muscle mass AND randomized",
+   "results": "52 hits"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "essential amino acids AND (arthroplasty OR COPD OR heart failure OR cancer OR inpatient) AND muscle AND randomized",
+   "results": "96 hits, first 60 screened"
+  },
+  {
+   "tool": "PubMed search",
+   "query": "essential amino acids AND (arthroplasty OR heart failure OR nursing home OR sarcopenic) AND muscle mass AND randomized",
+   "results": "31 hits"
+  },
   {
    "tool": "PubMed search",
    "query": "\"essential amino acid\"[TiAb] AND supplementation AND (meta-analysis[PT] OR systematic review[TiAb])",
@@ -1861,8 +1935,8 @@
   },
   {
    "tool": "OpenAlex resolve_references",
-   "query": "All 44 cited DOIs",
-   "results": "44 exact matches, 0 retracted"
+   "query": "All 47 cited DOIs",
+   "results": "47 exact matches, 0 retracted"
   }
  ]
 }

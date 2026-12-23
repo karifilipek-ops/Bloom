@@ -1,0 +1,1196 @@
+{
+ "slug": "shilajit",
+ "name": "Shilajit",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "A tar-like resin from mountain rock, sold for testosterone and energy. It may raise testosterone a little, but the research is thin and mostly tests companies' own products. Heavy metals are the real worry, so only buy one with a lab report.",
+ "rows": [
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo-controlled trials of shilajit alone that measured testosterone in blood. Not counted: a fertility study and a 28-day resin pilot (no placebo group in either), and trials of mixes. People counts are those who started.",
+   "counted_trials": [
+    {
+     "pmid": "26395129",
+     "who": "96 men aged 45 to 55 with symptoms of low testosterone (75 analyzed)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "100 trained men aged 21 to 50 (Yadav 2026, training preprint)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "100 men aged 35 to 55 with erection problems (Yadav 2026, erection preprint)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 296,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "All three trials found a rise, but none is strong proof. In the first, the groups didn't start equal, and the extract's maker paid for it. The other two tested one brand's resin and haven't been peer reviewed.",
+   "safety_label": null,
+   "effect_number": "Men 45 to 55: 484 to 583 ng/dL with shilajit vs 582 to 445 ng/dL with placebo over 90 days. Trained men: +15.6% vs -3.8% (d 0.43). Men with erection problems: +46.1% vs +10.0% (d 0.44). The two preprints' abstracts give no ng/dL.",
+   "real_life": "In the first trial, men went from about 484 to 583 ng/dL in 90 days. That's right around the size of rise you might notice.",
+   "groups": [
+    {
+     "group": "Men 45 to 55 with low-testosterone symptoms",
+     "finding": "Their average was already 484 ng/dL, which isn't low. The placebo group started about 100 ng/dL higher and then dropped to 445 for no clear reason, so the gap at the end looks bigger than it should."
+    },
+    {
+     "group": "Men who lift",
+     "finding": "Total testosterone rose 15.6% with resin and fell 3.8% with placebo over 90 days."
+    },
+    {
+     "group": "Women",
+     "finding": "We found no placebo-controlled trial that measured testosterone in women."
+    }
+   ],
+   "dose": "500 mg a day, split into two doses",
+   "duration": "90 days",
+   "plain_english": "Shilajit may raise testosterone a little, and it has more behind it than most \"boosters\". But the evidence is three trials of branded products, so don't treat it as settled. If you think yours is low, get a blood test first.",
+   "sources": [
+    {
+     "pmid": "26395129",
+     "doi": "10.1111/and.12482",
+     "title": "Clinical evaluation of purified Shilajit on testosterone levels in healthy volunteers.",
+     "first_author": "Pandit S",
+     "year": 2016,
+     "journal": "Andrologia",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Treatment with Shilajit for consecutive 90 days revealed that it has significantly (P < 0.05) increased total testosterone, free testosterone and dehydroepiandrosterone (DHEAS) compared with placebo.",
+     "funding_or_coi": "Paid for by Natreon, the company that makes the PrimaVie extract tested."
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.07.27.26358996",
+     "title": "TruBlk™ Shilajit Resin Supplementation Improves Muscle Strength, Endurance, and Exercise Recovery in Males Undertaking Resistance Training: A Randomised, Double-Blind, Placebo-Controlled, Multicenter Trial",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "medRxiv (preprint)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "total testosterone (+15.6% vs −3.8%; p=0.038, d=0.43)",
+     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.23.26366294",
+     "title": "TruBlk™ Shilajit Resin Improves Sexual Function in Men with Erectile Dysfunction: A Randomised, Double-Blind, Placebo-Controlled, Multicenter Trial",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "medRxiv (preprint)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant increases in total testosterone (+46.1% vs. +10.0%; d=0.44, p=0.030)",
+     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+    }
+   ],
+   "counter_evidence": "A 28-day pilot of the same resin, with no placebo group, saw no rise (394 to 383 ng/dL). A 2024 review of testosterone boosters found that most fail and called shilajit only \"possibly effective\", based on one trial.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.7759/cureus.102372",
+     "title": "Safety and Efficacy of TruBlk™ Shilajit Resin Supplementation on Physical Performance and Blood Biomarkers in Healthy Adults: A 28-Day Open-Label Pilot Study",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Total testosterone (ng/dL) | 394.06 (152.94) | 383.25 (150.47)",
+     "funding_or_coi": "Tests the TruBlk brand's own resin. No placebo group."
+    },
+    {
+     "pmid": "37697053",
+     "doi": "10.1038/s41443-023-00763-9",
+     "title": "Do \"testosterone boosters\" really increase serum total testosterone? A systematic review.",
+     "first_author": "Morgado A",
+     "year": 2024,
+     "journal": "International Journal of Impotence Research",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Our findings indicate that most fail to increase total testosterone.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Hand count of placebo-controlled trials of shilajit alone that measured maximum strength: one found nothing, one found a gain.",
+   "counted_trials": [
+    {
+     "pmid": "30728074",
+     "who": "63 active men around 21, 8 weeks, no set training plan",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "100 trained men aged 21 to 50, 90 days (Yadav 2026, training preprint)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 163,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two trials disagree. The peer-reviewed one found no extra strength. The one that found a gain tested a brand's own resin and hasn't been peer reviewed.",
+   "safety_label": null,
+   "effect_number": "Leg press 1RM: +26.0% with resin vs +18.4% with placebo over 90 days (d 0.74). Grip: +12.5% vs +7.9% (d 0.77). The other trial: no effect of 250 or 500 mg a day on maximum leg strength.",
+   "real_life": "In the positive trial, a 200 lb leg press would grow to about 252 lb with resin and 237 lb with placebo.",
+   "groups": [
+    {
+     "group": "Men who already lift",
+     "finding": "The newer trial found about 8 points more leg press gain than placebo over 90 days. Reps to failure (+111% vs +81%) and soreness also improved more."
+    },
+    {
+     "group": "Active men not on a training plan",
+     "finding": "No change in maximum leg strength after 8 weeks. The strongest half of the men lost less strength during a hard set of leg extensions (9% vs 16%), but that came from splitting the group afterward."
+    }
+   ],
+   "dose": "250 to 500 mg a day",
+   "duration": "8 to 13 weeks",
+   "plain_english": "It might help a little if you already train hard, but only one trial says so. Wait for a second one before you pay for strength gains.",
+   "sources": [
+    {
+     "pmid": "30728074",
+     "doi": "10.1186/s12970-019-0270-2",
+     "title": "The effects of Shilajit supplementation on fatigue-induced decreases in muscular strength and serum hydroxyproline levels.",
+     "first_author": "Keller JL",
+     "year": 2019,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "8 weeks of PrimaVie® Shilajit supplementation had no effects on the pre-fatigue MVIC, pre-fatigue concentric peak torque, or body weight values",
+     "funding_or_coi": "The PrimaVie extract came from its maker, Natreon."
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.07.27.26358996",
+     "title": "TruBlk™ Shilajit Resin Supplementation Improves Muscle Strength, Endurance, and Exercise Recovery in Males Undertaking Resistance Training: A Randomised, Double-Blind, Placebo-Controlled, Multicenter Trial",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "medRxiv (preprint)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "1RM leg press (+26.0% vs +18.4%; p=0.0003, d=0.74)",
+     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+    }
+   ],
+   "counter_evidence": "The 2019 trial in 63 men is the counter-evidence: no gain in maximum strength at either dose.",
+   "counter_sources": []
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Hand count of placebo-controlled trials of shilajit alone that scored felt tiredness or effort. A 28-day pilot without placebo isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "100 trained men aged 21 to 50, effort during exercise (Yadav 2026, training preprint)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "100 men aged 35 to 55 with erection problems, fatigue scale (Yadav 2026, erection preprint)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 200,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Both trials look good, but they come from the same research group, test the same brand and haven't been peer reviewed. Neither picked people because they were tired.",
+   "safety_label": null,
+   "effect_number": "Fatigue Severity Scale: -51.8% with resin vs -27.4% with placebo over 90 days (d -1.13). Effort during exercise also fell more (p = 0.002, size not given in the abstract).",
+   "real_life": "In men with erection problems, tiredness scores fell by about half with resin and by about a quarter with placebo.",
+   "groups": [
+    {
+     "group": "Men with erection problems and low-testosterone symptoms",
+     "finding": "This is where the large drop in tiredness was seen. It may not carry over to healthy people."
+    },
+    {
+     "group": "Men who lift",
+     "finding": "Exercise felt easier than with placebo after 90 days, but the abstract doesn't say by how much."
+    }
+   ],
+   "dose": "500 mg a day, split into two doses",
+   "duration": "90 days",
+   "plain_english": "The early results are promising, but they need repeating by someone without a product to test. Notice that placebo alone cut tiredness by about a quarter.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.23.26366294",
+     "title": "TruBlk™ Shilajit Resin Improves Sexual Function in Men with Erectile Dysfunction: A Randomised, Double-Blind, Placebo-Controlled, Multicenter Trial",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "medRxiv (preprint)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "FSS scores decreasing by 51.8% vs. 27.4% from baseline, a large between-group effect at Day 90 (d=−1.13, p<0.0001)",
+     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+    },
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.07.27.26358996",
+     "title": "TruBlk™ Shilajit Resin Supplementation Improves Muscle Strength, Endurance, and Exercise Recovery in Males Undertaking Resistance Training: A Randomised, Double-Blind, Placebo-Controlled, Multicenter Trial",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "medRxiv (preprint)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "All primary outcomes showed significantly steeper improvement in the active group",
+     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+    }
+   ],
+   "counter_evidence": "none found after searching: shilajit AND fatigue; shilajit randomized trials in PubMed, OpenAlex and Consensus",
+   "counter_sources": []
+  },
+  {
+   "id": "sperm-quality",
+   "claim": "Sperm Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Hand count: one placebo-controlled trial checked sperm, in part of its group. The well-known 2010 fertility study had no placebo group, so it isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "57 of 100 men aged 35 to 55 with erection problems (Yadav 2026, erection preprint)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 57,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one placebo-controlled trial checked sperm, and only in 57 of its 100 men as a side test. It hasn't been peer reviewed.",
+   "safety_label": null,
+   "effect_number": "Sperm concentration rose more than with placebo (effect size 0.53, n = 57). Forward movement also improved (d 0.82, n = 40). Without placebo: total count +61.4% in 28 men with low counts.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Men with low sperm counts",
+     "finding": "In a 2010 study, total count rose 61% in the 28 men who finished 90 days. There was no placebo group, and sperm counts swing a lot on their own."
+    }
+   ],
+   "dose": "200 to 500 mg a day",
+   "duration": "90 days",
+   "plain_english": "The often quoted \"61% more sperm\" has no placebo group behind it. If you're trying for a baby, see a doctor for a semen test before you spend money here.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.23.26366294",
+     "title": "TruBlk™ Shilajit Resin Improves Sexual Function in Men with Erectile Dysfunction: A Randomised, Double-Blind, Placebo-Controlled, Multicenter Trial",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "medRxiv (preprint)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In an exploratory semen-analysis subset (n=57), sperm concentration increased with TruBlk™ relative to placebo (δ=0.53, p<0.001)",
+     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+    },
+    {
+     "pmid": "20078516",
+     "doi": "10.1111/j.1439-0272.2009.00956.x",
+     "title": "Clinical evaluation of spermatogenic activity of processed Shilajit in oligospermia.",
+     "first_author": "Biswas TK",
+     "year": 2010,
+     "journal": "Andrologia",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Twenty-eight patients who completed the treatment showed significant (P < 0.001) improvement in spermia (+37.6%), total sperm count (+61.4%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: shilajit AND (sperm OR semen OR infertility). The only pooled analysis we found was in animals.",
+   "counter_sources": []
+  },
+  {
+   "id": "bone-density",
+   "claim": "Bone Density",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Hand count: one placebo-controlled trial measured bone density. The broken-leg trial measured healing time, not density, so it isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "35933897",
+     "who": "60 women aged 45 to 65 with low bone density after menopause, 48 weeks",
+     "result": "benefit"
+    }
+   ],
+   "participants": 60,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One 48-week trial in 60 women found less bone loss than with placebo. It's a good start, but a single small trial can't settle it.",
+   "safety_label": null,
+   "effect_number": "Spine and hip bone density fell on placebo and fell less with 250 or 500 mg a day (p < 0.001 at 24 and 48 weeks). The abstract gives no size.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Women after menopause with low bone density",
+     "finding": "Both doses slowed bone loss at the spine and hip over 48 weeks, and 500 mg did more than 250 mg."
+    },
+    {
+     "group": "People with a broken shin bone",
+     "finding": "In 160 patients, the bone joined in about 129 days with shilajit (1,000 mg a day for 28 days) and 153 days with placebo. That's healing, not density."
+    }
+   ],
+   "dose": "250 to 500 mg a day of extract",
+   "duration": "48 weeks",
+   "plain_english": "It may slow bone loss after menopause, but nobody has tested it in people with normal bones. Don't swap it for a bone medicine your doctor gave you.",
+   "sources": [
+    {
+     "pmid": "35933897",
+     "doi": "10.1016/j.phymed.2022.154334",
+     "title": "Shilajit extract reduces oxidative stress, inflammation, and bone loss to dose-dependently preserve bone mineral density in postmenopausal women with osteopenia: A randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Pingali U",
+     "year": 2022,
+     "journal": "Phytomedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BMD of both the LS and FN progressively decreased in women receiving placebo but was dose-dependently attenuated with shilajit extract supplementation",
+     "funding_or_coi": "Funding not stated in the abstract. We couldn't open the full paper."
+    },
+    {
+     "pmid": "32310691",
+     "doi": "10.1089/acm.2019.0453",
+     "title": "Efficacy of Momiai in Tibia Fracture Repair: A Randomized Double-Blinded Placebo-Controlled Clinical Trial.",
+     "first_author": "Sadeghi SMH",
+     "year": 2020,
+     "journal": "Journal of Alternative and Complementary Medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the mean time of tibial bone union was 129 days in the experimental group, while it was 153 days in the placebo group (p < 0.049)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: shilajit AND (bone OR osteopenia OR fracture)",
+   "counter_sources": []
+  },
+  {
+   "id": "erectile-function",
+   "claim": "Erectile Function",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Hand count: one placebo-controlled trial scored erections.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "100 men aged 35 to 55 with mild to moderate erection problems (Yadav 2026, erection preprint)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 100,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial of a branded resin found better erection scores than placebo. It hasn't been peer reviewed, and nobody has repeated it.",
+   "safety_label": null,
+   "effect_number": "Total sexual function score: +32.1% with resin vs +13.6% with placebo over 90 days (d 0.67, p = 0.005). Erections alone also improved more (d 0.52 to 0.61 across four parts of the test).",
+   "real_life": "Scores improved about a third with resin, and about a seventh with placebo.",
+   "groups": [
+    {
+     "group": "Men with no erection problems",
+     "finding": "We found no trial."
+    }
+   ],
+   "dose": "500 mg a day, split into two doses",
+   "duration": "90 days",
+   "plain_english": "It's worth watching, but it isn't proven. Erection problems can be an early sign of heart disease or diabetes, so see a doctor rather than guessing with a supplement.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.23.26366294",
+     "title": "TruBlk™ Shilajit Resin Improves Sexual Function in Men with Erectile Dysfunction: A Randomised, Double-Blind, Placebo-Controlled, Multicenter Trial",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "medRxiv (preprint)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "IIEF total score improved significantly more in the TruBlk™ group (+32.1% vs. +13.6%; d=0.67, p=0.005)",
+     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+    }
+   ],
+   "counter_evidence": "none found after searching: shilajit AND (erectile OR sexual function)",
+   "counter_sources": []
+  },
+  {
+   "id": "libido",
+   "claim": "Libido",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Hand count of placebo-controlled trials that scored sexual desire: one in men (no clear difference), one in women (better).",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "100 men aged 35 to 55 with erection problems (Yadav 2026, erection preprint)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "48 women aged 18 to 45, 43 analyzed (Mosavi 2023)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 148,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two small trials disagree. Men's sex drive wasn't clearly better than with placebo. Women's was, but only 43 women were analyzed.",
+   "safety_label": null,
+   "effect_number": "Men: d 0.44, p = 0.109, not clear. Women: desire 2.8 to 4.2 out of 6 with shilajit and 3.2 to 3.1 with placebo after 60 days of use (p = 0.011).",
+   "real_life": "In women, the overall sexual function score ended at 29 out of 36 with shilajit and 22 with placebo.",
+   "groups": [
+    {
+     "group": "Women aged 18 to 45",
+     "finding": "Desire, arousal and satisfaction scored higher than with placebo. Orgasm, pain and quality of sex life didn't clearly change."
+    },
+    {
+     "group": "Men with erection problems",
+     "finding": "Erections improved more than desire did. The change in desire could be chance."
+    }
+   ],
+   "dose": "400 to 500 mg a day",
+   "duration": "60 to 90 days",
+   "plain_english": "This is what shilajit is famous for, and it has hardly been tested. The one good result is in a small group of women in Iran, so treat it as a maybe.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.10.23.26366294",
+     "title": "TruBlk™ Shilajit Resin Improves Sexual Function in Men with Erectile Dysfunction: A Randomised, Double-Blind, Placebo-Controlled, Multicenter Trial",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "medRxiv (preprint)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "sexual desire showed a smaller, non-significant improvement (d=0.44, p=0.109)",
+     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+    },
+    {
+     "pmid": null,
+     "doi": "10.53388/tmr20230305002",
+     "title": "Effects of oral Shilajit tablets on sexual function and sexual quality of life among reproductive-aged women: a triple-blind randomized clinical trial",
+     "first_author": "Mosavi SM",
+     "year": 2023,
+     "journal": "Traditional Medicine Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was a significant difference in the FSFI (P < 0.001) and most of its domains such as desire (P = 0.011)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The men's trial is the counter-evidence: no clear gain in desire. In the women's trial, quality of sex life didn't differ from placebo (p = 0.094).",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.53388/tmr20230305002",
+     "title": "Effects of oral Shilajit tablets on sexual function and sexual quality of life among reproductive-aged women: a triple-blind randomized clinical trial",
+     "first_author": "Mosavi SM",
+     "year": 2023,
+     "journal": "Traditional Medicine Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the difference was not statistically significant (P = 0.094)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Hand count of placebo-controlled trials of shilajit alone that measured or estimated VO2max.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "100 trained men aged 21 to 50, 90 days (Yadav 2026, training preprint)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "24 male taekwondo athletes aged 18 to 29, 7 days (Abdi 2026)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 124,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One trial found a gain too small to feel. The other claims a jump in one week that's too big to believe. Neither timed a race or a real workout.",
+   "safety_label": null,
+   "effect_number": "VO2max (how much oxygen you can use): +3.8% with resin vs +2.9% with placebo over 90 days (d 0.41). In 24 taekwondo athletes, estimated VO2max rose 16.8% in 7 days.",
+   "real_life": "In the bigger trial, the difference from placebo was about 1 percentage point.",
+   "groups": [
+    {
+     "group": "Taekwondo athletes",
+     "finding": "A 16.8% rise in 7 days is more than most people gain from months of training, and it was estimated from a treadmill test. Peak and average power didn't change."
+    }
+   ],
+   "dose": "500 mg a day",
+   "duration": "7 to 90 days",
+   "plain_english": "Don't buy it for cardio. The more careful trial shows almost no difference, and nobody has tested whether it makes you faster.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.07.27.26358996",
+     "title": "TruBlk™ Shilajit Resin Supplementation Improves Muscle Strength, Endurance, and Exercise Recovery in Males Undertaking Resistance Training: A Randomised, Double-Blind, Placebo-Controlled, Multicenter Trial",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "medRxiv (preprint)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a modest improvement in VO₂max (+3.8% vs +2.9%; p=0.032, d=0.41)",
+     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1163/17552559-bja10107",
+     "title": "Effects of short-term Shilajit supplementation on Bruce-derived estimated VO2max, anaerobic power and fatigue index in young male taekwondo athletes",
+     "first_author": "Abdi H",
+     "year": 2026,
+     "journal": "Comparative Exercise Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The Shilajit group showed a 16.8% increase in Bruce-derived estimated VO2 max and a 39.4% improvement in fatigue index",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the taekwondo trial, peak and average power didn't improve.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.1163/17552559-bja10107",
+     "title": "Effects of short-term Shilajit supplementation on Bruce-derived estimated VO2max, anaerobic power and fatigue index in young male taekwondo athletes",
+     "first_author": "Abdi H",
+     "year": 2026,
+     "journal": "Comparative Exercise Physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant effects were observed for peak or mean power",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "heavy-metals",
+   "claim": "Heavy Metals",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "The count is 0 because this rests on lab tests of products, not trials in people.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Several lab tests found lead, mercury or thallium in shilajit, and one purified batch used in a trial had about 17 times the usual lead limit for herbal products. Other tests came back clean, so it depends on the jar.",
+   "safety_label": "Lead found in some products",
+   "effect_number": "Lead: 0.017% (170 ppm) in one purified powder, against a 10 ppm limit for herbal products. Thallium: found in 5 of 6 supplements, up to 0.5 ppm. Mercury: about 0.7 ppm in one product bought online, against a 1 ppm limit.",
+   "real_life": "At the 1,000 mg a day used in that trial, the 170 ppm batch works out to about 170 mcg of lead a day. The FDA's benchmark for women who could get pregnant is 12.5 mcg a day from all food.",
+   "groups": [
+    {
+     "group": "Purified shilajit",
+     "finding": "Purifying doesn't guarantee clean. The batch with 170 ppm of lead had been purified the traditional way."
+    },
+    {
+     "group": "Raw shilajit",
+     "finding": "Samples from India and Pakistan had lead, arsenic and other metals above allowed limits. Another lab tested 12 samples from different places and found toxic metals below safety limits."
+    },
+    {
+     "group": "Finished supplements",
+     "finding": "Some had more thallium than raw shilajit did. The amount per pill was tiny (under 0.1 mcg), but none of the packages listed metals."
+    }
+   ],
+   "dose": "Depends on the product, not the dose",
+   "duration": "Builds up with daily use",
+   "plain_english": "Shilajit seeps out of rock, so it can carry lead, mercury and other metals with it. Buy only from a brand that shows a recent outside lab report for your batch, with real numbers. If there isn't one, skip it.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.25259/ijpp_447_2022",
+     "title": "Effect of purified Shilajit (Asphaltum punjabianum) on oxidative stress, arterial stiffness and endothelial function in elderly with hypertension: A randomised controlled study",
+     "first_author": "Patil SG",
+     "year": 2023,
+     "journal": "Indian Journal of Physiology and Pharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "lead (0.017 ± 0.0015%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34800280",
+     "doi": "10.1007/s12011-021-03014-4",
+     "title": "Rapid Determination and Quantification of Nutritional and Poisonous Metals in Vastly Consumed Ayurvedic Herbal Medicine (Rejuvenator Shilajit) by Humans Using Three Advanced Analytical Techniques.",
+     "first_author": "Aldakheel RK",
+     "year": 2022,
+     "journal": "Biological Trace Element Research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Indian and Pakistani Shilajits were highly enriched with Ca, S, and K nutrients and contained Al, Sr, Mn, Ba, Zn, Ni, B, Cr, Pb, As, and Hg toxins in amounts that exceeded the standard permissible limit.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39827344",
+     "doi": "10.1186/s13065-025-01384-7",
+     "title": "Quantifying of thallium in Shilajit and its supplements to unveil the potential risk of consumption of this popular traditional medicine.",
+     "first_author": "Kamgar E",
+     "year": 2025,
+     "journal": "BMC Chemistry",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the concentration of thallium in some supplements was higher than in crude Shilajit",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23710181",
+     "doi": "10.1155/2013/628397",
+     "title": "Determination of mercury in ayurvedic dietary supplements that are not rasa shastra using the hydra-C direct mercury analyzer.",
+     "first_author": "Abdalla AA",
+     "year": 2013,
+     "journal": "International Journal of Analytical Chemistry",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Levels of mercury ranged from 0.002 to 56 μg/g in samples of dietary supplements.",
+     "funding_or_coi": "First author works at the US Food and Drug Administration."
+    },
+    {
+     "pmid": "38393486",
+     "doi": "10.1007/s12011-024-04109-4",
+     "title": "Hazardous or Advantageous: Uncovering the Roles of Heavy Metals and Humic Substances in Shilajit (Phyto-mineral) with Emphasis on Heavy Metals Toxicity and Their Detoxification Mechanisms.",
+     "first_author": "Hussain A",
+     "year": 2024,
+     "journal": "Biological Trace Element Research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The recommended levels of heavy metals by WHO and FDA in herbal drugs is 0.20 and 0.30 ppm for Cd, 1 ppm for Hg, 10.00 ppm for As and Pb",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31707132",
+     "doi": "10.1016/j.yrtph.2019.104516",
+     "title": "U.S. Food and Drug Administration's interim reference levels for dietary lead exposure in children and women of childbearing age.",
+     "first_author": "Flannery BM",
+     "year": 2020,
+     "journal": "Regulatory Toxicology and Pharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The IRLs of 3 μg/day for children and 12.5 μg/day for WOCBA should serve as useful benchmarks",
+     "funding_or_coi": "Written by US Food and Drug Administration staff."
+    }
+   ],
+   "counter_evidence": "Twelve samples from different regions had toxic metals below safety limits, and a 2024 review says most published results are under the limits too.",
+   "counter_sources": [
+    {
+     "pmid": "42364294",
+     "doi": "10.1016/j.jtemb.2026.127913",
+     "title": "Characterization of metal composition and molecular weight distribution in Shilajit.",
+     "first_author": "Kamgar E",
+     "year": 2026,
+     "journal": "Journal of Trace Elements in Medicine and Biology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Toxic metals were present below established toxicity thresholds.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38393486",
+     "doi": "10.1007/s12011-024-04109-4",
+     "title": "Hazardous or Advantageous: Uncovering the Roles of Heavy Metals and Humic Substances in Shilajit (Phyto-mineral) with Emphasis on Heavy Metals Toxicity and Their Detoxification Mechanisms.",
+     "first_author": "Hussain A",
+     "year": 2024,
+     "journal": "Biological Trace Element Research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The levels of reported metals in Shilajit were found to be lower than the permissible limits set by WHO and FDA, except in few studies where exceeded levels were reported.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "500 mg a day, usually 250 mg twice a day, is what most trials used. Trials ranged from 200 to 1,000 mg a day. We found no sign that more works better for testosterone or strength.",
+  "timing": "Not compared. Trials split it between morning and evening. Give it about 90 days before you judge it, since that's how long the testosterone trials ran.",
+  "with_food": "Trials gave it with or after meals. We found no comparison with an empty stomach.",
+  "sources": [
+   {
+    "pmid": "26395129",
+    "doi": "10.1111/and.12482",
+    "title": "Clinical evaluation of purified Shilajit on testosterone levels in healthy volunteers.",
+    "first_author": "Pandit S",
+    "year": 2016,
+    "journal": "Andrologia",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "at a dose of 250 mg twice a day",
+    "funding_or_coi": "Paid for by Natreon, the company that makes the PrimaVie extract tested."
+   },
+   {
+    "pmid": null,
+    "doi": "10.7759/cureus.102372",
+    "title": "Safety and Efficacy of TruBlk™ Shilajit Resin Supplementation on Physical Performance and Blood Biomarkers in Healthy Adults: A 28-Day Open-Label Pilot Study",
+    "first_author": "Yadav D",
+    "year": 2026,
+    "journal": "Cureus",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "dissolved in approximately 200 mL of warm water and taken with meals",
+    "funding_or_coi": "Tests the TruBlk brand's own resin. No placebo group."
+   },
+   {
+    "pmid": "32310691",
+    "doi": "10.1089/acm.2019.0453",
+    "title": "Efficacy of Momiai in Tibia Fracture Repair: A Randomized Double-Blinded Placebo-Controlled Clinical Trial.",
+    "first_author": "Sadeghi SMH",
+    "year": 2020,
+    "journal": "Journal of Alternative and Complementary Medicine",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "received two 500 mg capsules of momiai or placebo for 28 days",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Purified extract (PrimaVie)",
+   "what_we_know": "This is the most studied kind before 2026, usually sold in capsules. It's behind the first testosterone trial and the trial that found no extra strength. The catch: its maker, Natreon, paid for the first and supplied the extract for the second. Purified means filtered and standardized, so you still want a lab report.",
+   "sources": [
+    {
+     "pmid": "26395129",
+     "doi": "10.1111/and.12482",
+     "title": "Clinical evaluation of purified Shilajit on testosterone levels in healthy volunteers.",
+     "first_author": "Pandit S",
+     "year": 2016,
+     "journal": "Andrologia",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Purified Shilajit, an Ayurvedic rasayana, was evaluated in healthy volunteers of age between 45 and 55 years",
+     "funding_or_coi": "Paid for by Natreon, the company that makes the PrimaVie extract tested."
+    },
+    {
+     "pmid": "30728074",
+     "doi": "10.1186/s12970-019-0270-2",
+     "title": "The effects of Shilajit supplementation on fatigue-induced decreases in muscular strength and serum hydroxyproline levels.",
+     "first_author": "Keller JL",
+     "year": 2019,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The results of the present study demonstrated that 8 weeks of PrimaVie® Shilajit supplementation at 500 mg·d^- 1^ promoted the retention of maximal muscular strength",
+     "funding_or_coi": "The PrimaVie extract came from its maker, Natreon."
+    }
+   ]
+  },
+  {
+   "form": "Resin",
+   "what_we_know": "The sticky black paste you dissolve in warm water. Two 2026 trials used one brand's resin (TruBlk) at 250 mg twice a day, so the results belong to that product, not every jar. A \"pea-sized\" scoop is a guess, so weigh it. We found no trial comparing resin with capsules.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.64898/2026.07.27.26358996",
+     "title": "TruBlk™ Shilajit Resin Supplementation Improves Muscle Strength, Endurance, and Exercise Recovery in Males Undertaking Resistance Training: A Randomised, Double-Blind, Placebo-Controlled, Multicenter Trial",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "medRxiv (preprint)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Participants received 250 mg twice daily of standardised TruBlk™ Shilajit resin (≥60% fulvic acid; ≥10% shilarathenes™) or matched placebo for 90 days",
+     "funding_or_coi": "Tests one company's own branded resin, and lead author Divya Yadav also ran that brand's earlier pilot. Preprint, not peer reviewed. We couldn't open the full paper to see who paid."
+    }
+   ]
+  },
+  {
+   "form": "Powder and capsules",
+   "what_we_know": "Easier to dose than resin, and fine if the brand shows a metal test. But a capsule can hide the same problems: the powder with 170 ppm of lead was purified, dried and put in capsules.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.25259/ijpp_447_2022",
+     "title": "Effect of purified Shilajit (Asphaltum punjabianum) on oxidative stress, arterial stiffness and endothelial function in elderly with hypertension: A randomised controlled study",
+     "first_author": "Patil SG",
+     "year": 2023,
+     "journal": "Indian Journal of Physiology and Pharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "After complete drying shilajit was collected from plate, powdered and encapsulated (500 mg).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Raw or unpurified shilajit",
+   "what_we_know": "Skip it. Straight from the rock, it can carry metals, mold toxins and debris from microbes. \"Raw\" and \"wild\" are warnings here, not selling points.",
+   "sources": [
+    {
+     "pmid": "22557121",
+     "doi": null,
+     "title": "Shilajit: evalution of its effects on blood chemistry of normal human subjects.",
+     "first_author": "Sharma P",
+     "year": 2003,
+     "journal": "Ancient Science of Life",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Native Shilajit is found to be contaminated with polymeric quinines, microbial debris and heavy metals",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34800280",
+     "doi": "10.1007/s12011-021-03014-4",
+     "title": "Rapid Determination and Quantification of Nutritional and Poisonous Metals in Vastly Consumed Ayurvedic Herbal Medicine (Rejuvenator Shilajit) by Humans Using Three Advanced Analytical Techniques.",
+     "first_author": "Aldakheel RK",
+     "year": 2022,
+     "journal": "Biological Trace Element Research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "amounts that exceeded the standard permissible limit",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Gummies and blends",
+   "what_we_know": "Check the milligrams. One tested blend had just 6 to 12 mg of shilajit, far below the 500 mg used in most trials. If a blend works, you can't tell which ingredient did it.",
+   "sources": [
+    {
+     "pmid": "40573153",
+     "doi": "10.3390/nu17122042",
+     "title": "Effects of 12 Weeks of Chromium, Phyllanthus emblica Fruit Extract, and Shilajit Supplementation on Markers of Cardiometabolic Health, Fitness, and Weight Loss in Men and Women with Risk Factors to Metabolic Syndrome Initiating an Exercise and Diet Intervention: A Randomized Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Martinez V",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "400 µg of trivalent chromium (Cr) with 6 mg of PE and 6 mg of SJ (Cr-400)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Fulvic acid drops and drinks",
+   "what_we_know": "Fulvic acid is one part of shilajit, not the same thing. In a 332-person trial of a fulvic acid drink in people with HIV, it caused more stomach upset than placebo, and the trial stopped too early to show any benefit. We found no trial of it for testosterone or strength. A high fulvic acid percentage also tells you nothing about lead.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1080/20786190.2017.1397381",
+     "title": "Carbohydrate-derived fulvic acid wellness drink: its tolerability, safety and effect on disease markers in pre-ART HIV-1 positive subjects",
+     "first_author": "Botes ME",
+     "year": 2017,
+     "journal": "South African Family Practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The only notable side effect of the active medication was gastrointestinal intolerance such as diarrhoea, nausea and vomiting, which were more frequently experienced compared with placebo.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official safe limit. The longest trial we counted ran 48 weeks at up to 500 mg a day, so taking it for years is untested. Your real limit depends on how much lead is in the jar.",
+  "side_effects": "Trials report few problems, mostly mild stomach upset. There are two serious case reports. One woman had a life-threatening allergic reaction after doubling her dose, though shilajit was only a possible trigger. One pregnant woman developed high blood pressure and low potassium after 6 months of use.",
+  "interactions": "We found no human trials of shilajit with medicines. Because of that high blood pressure and low potassium case, be careful with blood pressure pills, water pills, steroids and licorice. It also contains iron: one tested powder had about 4 mg in 500 mg, so don't stack it with iron pills unless your doctor says so. Tested athletes: we found no sign shilajit itself is banned, but check the current list and only use a batch certified for sport.",
+  "talk_to_clinician_first": "Don't take it if you're pregnant or breastfeeding: it can contain lead, and the blood pressure case was in pregnancy. Skip it if you have hemochromatosis (your body stores too much iron), thalassemia or sickle cell disease, since the women's trial left those people out. Ask first if you have high blood pressure, kidney or heart disease, or severe allergies. Don't give it to children.",
+  "sources": [
+   {
+    "pmid": "29933704",
+    "doi": "10.1080/09513590.2018.1480713",
+    "title": "Pseudohyperaldosteronism due to mumijo consumption during pregnancy: a licorice-like syndrome.",
+    "first_author": "Stavropoulos K",
+    "year": 2018,
+    "journal": "Gynecological Endocrinology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "we report a case of a 37-year-old pregnant woman, who was referred from obstetrics department to our department due to persistent hypertension and hypokalemia",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30863761",
+    "doi": "10.12998/wjcc.v7.i5.623",
+    "title": "Exercise-induced anaphylaxis with an Ayurvedic drug as cofactor: A case report.",
+    "first_author": "Losa F",
+    "year": 2019,
+    "journal": "World Journal of Clinical Cases",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "These substances can be cofactors of anaphylaxis in patients with risk factors.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.25259/ijpp_447_2022",
+    "title": "Effect of purified Shilajit (Asphaltum punjabianum) on oxidative stress, arterial stiffness and endothelial function in elderly with hypertension: A randomised controlled study",
+    "first_author": "Patil SG",
+    "year": 2023,
+    "journal": "Indian Journal of Physiology and Pharmacology",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "iron (0.77 ± 0.015%)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.53388/tmr20230305002",
+    "title": "Effects of oral Shilajit tablets on sexual function and sexual quality of life among reproductive-aged women: a triple-blind randomized clinical trial",
+    "first_author": "Mosavi SM",
+    "year": 2023,
+    "journal": "Traditional Medicine Research",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "hemosiderosis, hemochromatosis, thalassemia, hyperuricemia, and sickle cell anemia",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35933897",
+    "doi": "10.1016/j.phymed.2022.154334",
+    "title": "Shilajit extract reduces oxidative stress, inflammation, and bone loss to dose-dependently preserve bone mineral density in postmenopausal women with osteopenia: A randomized, double-blind, placebo-controlled trial.",
+    "first_author": "Pingali U",
+    "year": 2022,
+    "journal": "Phytomedicine",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Sixty postmenopausal women aged 45 - 65 years with osteopenia were randomized to receive 1 of 3 treatments daily for 48 weeks",
+    "funding_or_coi": "Funding not stated in the abstract. We couldn't open the full paper."
+   },
+   {
+    "pmid": "31707132",
+    "doi": "10.1016/j.yrtph.2019.104516",
+    "title": "U.S. Food and Drug Administration's interim reference levels for dietary lead exposure in children and women of childbearing age.",
+    "first_author": "Flannery BM",
+    "year": 2020,
+    "journal": "Regulatory Toxicology and Pharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Because no safe level of lead exposure has yet been identified for children's health",
+    "funding_or_coi": "Written by US Food and Drug Administration staff."
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It's natural testosterone therapy",
+   "reality": "Not the same thing. In the first trial, men went from about 484 to 583 ng/dL, and both numbers are normal. We found no trial in men with testosterone low enough on a blood test to need treatment.",
+   "sources": [
+    {
+     "pmid": "26395129",
+     "doi": "10.1111/and.12482",
+     "title": "Clinical evaluation of purified Shilajit on testosterone levels in healthy volunteers.",
+     "first_author": "Pandit S",
+     "year": 2016,
+     "journal": "Andrologia",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "significantly (P < 0.05) increased total testosterone",
+     "funding_or_coi": "Paid for by Natreon, the company that makes the PrimaVie extract tested."
+    }
+   ]
+  },
+  {
+   "claim": "Purified means it's safe",
+   "reality": "Not on its own. One purified batch used in a trial had 170 ppm of lead, about 17 times the usual limit for herbal products. Ask for the lab report, not the word \"purified\".",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.25259/ijpp_447_2022",
+     "title": "Effect of purified Shilajit (Asphaltum punjabianum) on oxidative stress, arterial stiffness and endothelial function in elderly with hypertension: A randomised controlled study",
+     "first_author": "Patil SG",
+     "year": 2023,
+     "journal": "Indian Journal of Physiology and Pharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "lead (0.017 ± 0.0015%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38393486",
+     "doi": "10.1007/s12011-024-04109-4",
+     "title": "Hazardous or Advantageous: Uncovering the Roles of Heavy Metals and Humic Substances in Shilajit (Phyto-mineral) with Emphasis on Heavy Metals Toxicity and Their Detoxification Mechanisms.",
+     "first_author": "Hussain A",
+     "year": 2024,
+     "journal": "Biological Trace Element Research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "10.00 ppm for As and Pb",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "A GMP label proves it's clean",
+   "reality": "It doesn't. When researchers bought 193 Ayurvedic products online (traditional Indian remedies in general, not only shilajit), about 1 in 5 had lead, mercury or arsenic. Of those, 75% claimed Good Manufacturing Practices.",
+   "sources": [
+    {
+     "pmid": "18728265",
+     "doi": "10.1001/jama.300.8.915",
+     "title": "Lead, mercury, and arsenic in US- and Indian-manufactured Ayurvedic medicines sold via the Internet.",
+     "first_author": "Saper RB",
+     "year": 2008,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Among the metal-containing products, 95% were sold by US Web sites and 75% claimed Good Manufacturing Practices.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It works because of its 85 minerals",
+   "reality": "The amounts are tiny. In one tested powder, 500 mg had about 2.4 mg of magnesium and 0.7 mg of zinc. You get far more from a handful of nuts. And some of those \"minerals\" are lead and aluminum.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.25259/ijpp_447_2022",
+     "title": "Effect of purified Shilajit (Asphaltum punjabianum) on oxidative stress, arterial stiffness and endothelial function in elderly with hypertension: A randomised controlled study",
+     "first_author": "Patil SG",
+     "year": 2023,
+     "journal": "Indian Journal of Physiology and Pharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "magnesium (0.48 ± 0.005%)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You'll feel it in a few days",
+   "reality": "Unlikely. The testosterone trials ran 90 days. In a 28-day test of one resin, testosterone hadn't moved (394 to 383 ng/dL).",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.7759/cureus.102372",
+     "title": "Safety and Efficacy of TruBlk™ Shilajit Resin Supplementation on Physical Performance and Blood Biomarkers in Healthy Adults: A 28-Day Open-Label Pilot Study",
+     "first_author": "Yadav D",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Total testosterone (ng/dL) | 394.06 (152.94) | 383.25 (150.47)",
+     "funding_or_coi": "Tests the TruBlk brand's own resin. No placebo group."
+    }
+   ]
+  },
+  {
+   "claim": "It's proven to fix male fertility",
+   "reality": "The famous study gave it to men with low sperm counts and had no placebo group. Counts go up and down on their own, so we can't tell how much was shilajit.",
+   "sources": [
+    {
+     "pmid": "20078516",
+     "doi": "10.1111/j.1439-0272.2009.00956.x",
+     "title": "Clinical evaluation of spermatogenic activity of processed Shilajit in oligospermia.",
+     "first_author": "Biswas TK",
+     "year": 2010,
+     "journal": "Andrologia",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Twenty-eight patients who completed the treatment showed significant (P < 0.001) improvement",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Allergic Reactions",
+   "why": "One published case of a severe allergic reaction with shilajit as a possible trigger. It would also fit spirulina, bee products and protein powders."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: its limit was used up. DOIs were checked in OpenAlex: all 24 we looked up matched and none were flagged as retracted. Martinez 2025 (PMID 40573153) and Sharma 2003 (PMID 22557121) weren't matched there by PMID, but PubMed lists both.",
+  "The two TruBlk trials are preprints from 2026 and were read as abstracts only (medrxiv.org was blocked). Who paid, the ng/dL values, how the sperm subset was picked and whether authors work for the brand still need checking.",
+  "Testosterone could be argued as D (too little research), since two of three trials are unreviewed and the third has unequal groups. We kept C because all three point the same way.",
+  "Pandit 2016: the placebo group fell from 582 to 445 ng/dL with no explanation. We use the shilajit group's own rise of about 99 ng/dL, not the 138 ng/dL gap at the end.",
+  "The 170 ppm lead figure is from one composition table (0.017%) in Patil 2023. It could be a reporting error, since the authors don't comment on it. The 170 mcg a day is our own math at 1,000 mg a day.",
+  "Bone Density: we only read the abstract, which gives no size and no funder. We couldn't confirm whether the extract was PrimaVie.",
+  "Niranjan 2016 (40 people with type 2 diabetes, 12 weeks) reported better vessel function and lower LDL. It has no DOI or PMID and its site was blocked, so it isn't cited. Patil 2023 found no change in artery stiffness in 60 older adults with high blood pressure. We left cholesterol and blood vessel rows out.",
+  "Sharma 2003 reports lower LDL and triglycerides at 2 g a day, but only compares before and after, in 30 students, and doesn't say people were randomized.",
+  "A search summary says ConsumerLab tested eight products in 2024 and found metals below levels of concern, and that Health Canada named shilajit in a 2005 metals warning. We couldn't open either, so neither is cited. Check before launch.",
+  "The World Anti-Doping Agency list was not opened (site blocked). Check before launch.",
+  "Iron overload: we found no human case or trial. The advice rests on measured iron in one product and on who the women's trial excluded."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "shilajit",
+   "results": "162 hits; titles read for the 100+ most relevant, older Russian and Asian papers not opened"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "shilajit trials and meta-analyses; (shilajit OR mumie OR fulvic acid) AND meta-analysis or systematic review in title",
+   "results": "17 and 5 hits. No pooled analysis of human trials: Morgado 2024 (boosters), two cancer lab reviews, a review protocol"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "shilajit AND (metals OR toxicity OR case report); AND (poisoning OR hepatotoxicity OR intoxication); AND (iron OR ferritin OR hemochromatosis)",
+   "results": "29, 5 and 3 hits: product tests, two case reports, a rat iron study"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "fulvic acid AND (randomized OR oral)",
+   "results": "7 hits, animal or crop studies"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "2 searches: shilajit human trials; shilajit reviews of testosterone, strength, fatigue, sperm",
+   "results": "60 and 20 papers; found both TruBlk preprints, Mosavi 2023, Abdi 2026 and an animal meta-analysis (Srinivasan 2026)"
+  },
+  {
+   "tool": "OpenAlex search_works",
+   "query": "(shilajit OR mumie OR mumijo OR salajeet OR momiai) AND (randomized OR placebo OR clinical trial)",
+   "results": "91 hits, all titles read; found Niranjan 2016 and Botes 2017"
+  },
+  {
+   "tool": "ClinicalTrials.gov",
+   "query": "shilajit",
+   "results": "7 hits, including two PrimaVie trials and one chromium mix"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "shilajit FDA or Health Canada warnings; independent metal tests; WADA status",
+   "results": "Mostly sellers' blogs; no official page could be opened"
+  }
+ ]
+}

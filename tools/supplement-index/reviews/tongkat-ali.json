@@ -1,99 +1,280 @@
 {
  "slug": "tongkat-ali",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "It might nudge testosterone up a little if mine is low, but as a healthy lifter I shouldn't expect more testosterone, strength or muscle, and the safety questions make it hard to justify.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed (low consistency): moderate in small trials of men with low levels, about 20 to 30 ng/dL net in the largest low-testosterone trial, none in most trained or healthy groups after more than 2 weeks",
    "my_studies": 11,
-   "why_if_different": null
+   "why_if_different": "Same letter and same count."
   },
   {
    "claim": "Libido",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research: one trial in healthy men split, one menopause trial on a sexual-symptom domain",
    "my_studies": 2,
-   "why_if_different": null
+   "why_if_different": "Same letter and same count."
   },
   {
    "claim": "Erectile Function",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed: about 1.4 points on a 30-point scale in men with no dysfunction; pooled 0.91 (-1.50 to 3.33) not clear",
    "my_studies": 3,
-   "why_if_different": null
+   "why_if_different": "I graded it C for a split between trials. With only 3 trials and no clear answer the rubric calls that too little research, so D is right. See F5 on how two of the trials are counted."
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research: one trial, no overall difference, only low-baseline subgroup",
    "my_studies": 1,
-   "why_if_different": null
+   "why_if_different": "Same letter and same count."
   },
   {
    "claim": "Stress",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none by the two-thirds rule: one small sponsor-funded trial better on tension, others no difference",
    "my_studies": 4,
-   "why_if_different": null
+   "why_if_different": "Same letter. I counted 4 trials and called it no effect; ours counts 2 because it only takes trials with a tension score. Either way it is a D."
   },
   {
    "claim": "Cortisol",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none: 1 of 4 placebo trials lower, other 3 no between-group difference",
    "my_studies": 4,
-   "why_if_different": null
+   "why_if_different": "Same letter. I missed Razali 2021, so 5 is the better count."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed, low consistency: older or low-testosterone men sometimes gain, young and trained people do not",
    "my_studies": 9,
-   "why_if_different": null
+   "why_if_different": "I graded it C because the trials split between men with low testosterone and everyone else, and I weighed the older positive studies (Hamzah 2003, Ooi 2015) that ours leaves out. On the 8 trials ours counts, 6 found nothing, so D follows the rubric. With both older studies in, it is 6 of 10 and C. The letter hangs on that choice: see F2."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none in the fully reported trials; the positive ones are old conference abstracts",
    "my_studies": 3,
-   "why_if_different": null
+   "why_if_different": "Same letter and same count on file. Not clean agreement: my working notes, made before I opened the page, had this row at C (mixed). The saved blind file says D, I recorded no reason for the change, and I left it alone because the brief says never to change it. Count this row as a possible C against D. D holds with the 3 trials that could be read."
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none by the two-thirds rule: one very large benefit in low-testosterone men, no between-group effect in the other placebo trials",
    "my_studies": 5,
-   "why_if_different": null
+   "why_if_different": "Same letter. I had 5 trials against our 4, by including the general mood score in Antonio 2024. Not clean agreement: my working notes, made before I opened the page, had this row at C (mixed). The saved blind file says D, I recorded no reason for the change, and I left it alone because the brief says never to change it. Count this row as a possible C against D. On reflection D fits the rubric, since 3 of 4 trials found nothing."
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "case reports of jaundice, lab tests normal in trials",
    "my_studies": 4,
-   "why_if_different": null
+   "why_if_different": "Same grade. Ours counts 6 trials with liver blood tests; I had 4."
   },
   {
    "claim": "Heavy Metals",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "26 to 36% of Malaysian products over the mercury limit in tests from around 2004 to 2006",
    "my_studies": 0,
-   "why_if_different": null
+   "why_if_different": "Same grade and same count."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Testosterone, 'In real life'",
+   "problem": "The sentence says men 'ended about 22 to 30 ng/dL above placebo'. They didn't. At week 12 the averages were 203.8 (100 mg), 225.0 (200 mg) and 177.9 (placebo), so they ended about 26 and 47 above. The 22 and 30 are how much more they gained, after allowing for different starting levels (187.3, 200.5 and 183.0).",
+   "fix": "Say: 'In the biggest trial, men who started around 190 ng/dL gained about 22 to 30 ng/dL more than men on placebo.' The myth and 'Why C' already word it as a gain. In groups, change 'All of them stayed in the low range' to 'The group averages stayed in the low range'; the paper gives averages, not every man.",
+   "evidence_pmids": [
+    "34262417"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Muscle Strength and Testosterone, trial counts",
+   "problem": "Two standards for studies known only second-hand. Lim 2017 is counted as a testosterone benefit though it was read only through a review. Hamzah 2003 and Ooi 2015 are left out of Muscle Strength for exactly that reason, and both are positive. This decides the letter: 6 of 8 with no benefit is 'No effect' (D), but 6 of 10 is 60%, under the two-thirds line, which would be Mixed (C).",
+   "fix": "Pick one rule. Either drop Lim 2017 (Testosterone becomes 4 of 10, still C) and keep Strength at D, or count all three and move Strength to C. Dropping Lim is cleaner, because the Hamzah and Ooi results aren't available in enough detail to confirm they beat placebo.",
+   "evidence_pmids": [
+    "36013514",
+    "31367282",
+    "23705671"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Testosterone, visible text",
+   "problem": "A visitor can place themselves only if they are a young lifter or already know their level is low. The visible text never says what 'low' means, though our own groups use under 300 ng/dL. It says nothing to healthy men aged 30 to 55 who aren't low (109 men, no change), and nothing about the 37% rise in stressed adults, a number that suits marketing. Both sit in the groups list, behind a second 'Numbers and studies' fold. The groups themselves are kept apart correctly.",
+   "fix": "Add two short sentences to plain_english, for example: 'Low usually means under about 300 ng/dL on a blood test. If yours is normal, the longest trial in healthy men found no change.' Mention in 'Why C' that the 37% figure is one maker-funded saliva test in stressed adults.",
+   "evidence_pmids": [
+    "23243445",
+    "23705671",
+    "34262417"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Myth: 200:1 is stronger than 100:1",
+   "problem": "'Just 11 of those had the recommended amount' leaves out that 9 more had above the recommended level. It reads as if 13 of the 24 were too weak, when only 4 were below.",
+   "fix": "Say: 'only 24 contained any eurycomanone. Of those, 11 had the recommended amount, 9 had more and 4 had less.'",
+   "evidence_pmids": [
+    "36013514"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Erectile Function, trial counts and 'Why D'",
+   "problem": "'All three trials lean positive' is stronger than the evidence. The Chan thesis gain was within the group only, which the rubric counts as 'none', not 'split'. Leitao 2021 is counted as a benefit from its abstract, which says both treatments improved erections but reports no comparison with placebo. Examine's summary of what looks like the same trial says there was no added benefit over training alone.",
+   "fix": "Count Chan as 'none' and Leitao as 'split' unless the full paper shows it beat placebo. Reword to: 'One trial beat placebo by a small amount. The other two improved, but we can't confirm either beat placebo.' The D doesn't change.",
+   "evidence_pmids": [
+    "33541567",
+    "23243445"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "DNA damage, whole page",
+   "problem": "The most serious open safety question, that European regulators could not call any dose safe because of possible DNA damage, appears only under the upper limit and in one myth. Someone who reads only the table sees liver and metals. It also says 'rats' stomachs', but the opinion reports the damage in the duodenum too, and higher there.",
+   "fix": "Approve the proposed DNA Damage claim and give it a Caution row, or name it in the one-liner. Change to 'the stomach and upper gut of rats'.",
+   "evidence_pmids": [
+    "34987621"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Liver Injury",
+   "problem": "Two liver sources are missing. The same EFSA opinion records that UK reviewers raised adverse effects 'especially in liver and kidneys' in a 12-month rat study. The NIH LiverTox page on tongkat ali isn't cited; secondary sites say it rates it a possible rare cause (score D). I couldn't open that page either.",
+   "fix": "Add the rat finding to counter-evidence or groups in plain words. Open LiverTox before launch and cite it. The Caution grade stands.",
+   "evidence_pmids": [
+    "34987621",
+    "39527684",
+    "38646387"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "Cortisol, 'the other four trials that checked'",
+   "problem": "Talbott 2013 also describes an endurance cyclist trial with cortisol 32% lower than placebo. It is known only second-hand, like the strength studies, but unlike them it isn't mentioned.",
+   "fix": "Add it to studies_basis as described but not counted. With it, 4 of 6 still found nothing, so D holds.",
+   "evidence_pmids": [
+    "23705671"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "'Healthy men aged 30 to 55' (several rows)",
+   "problem": "Ismail 2012 also allowed men with stable, controlled diabetes or high blood pressure, and about 63% were overweight or obese.",
+   "fix": "Say 'mostly healthy men' where space allows.",
+   "evidence_pmids": [
+    "23243445"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Testosterone",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Some evidence in men with low testosterone, but the data aren't convincing; one independent trial in healthy men found no rise.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Libido",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Preliminary; suggests 200 to 400 mg a day for libido.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Erectile Function",
+   "our_grade": "D",
+   "their_grade": "B",
+   "their_view": "Listed among herbs that appear to help, with limited evidence. Their summary of the 6-month trial says no added benefit over training alone. Settled from the studies: the pooled result is 0.91 points (-1.50 to 3.33), and one of its two trials tested a mix, so our D stands.",
+   "agree": "no"
+  },
+  {
+   "claim": "Sperm Quality",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Cites a 65.5% rise in sperm concentration at 9 months. That appears to be the 2010 infertility study, which had no placebo group.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Stress",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Four weeks of use linked to better self-reported stress.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Cortisol",
+   "our_grade": "D",
+   "their_grade": "C",
+   "their_view": "Small decrease. Settled from the studies: 1 of the 5 trials we count found a drop, so our D stands.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Limited and mixed: the 2003 pilot gained more, while trials with training found no added benefit.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Limited and mixed: the 2003 pilot gained lean mass.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on fatigue in the results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Describes the 47-year-old man's case; otherwise calls it safe for the liver in people.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Heavy Metals",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Notes lead and mercury above permitted limits in Malaysian products.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }
