@@ -105,6 +105,44 @@ const PAGES = {
       ok(n === 900 && !wrong.length, `strength: ${n} lifts on and just under the table's numbers, ${wrong.length} wrong ${JSON.stringify(wrong.slice(0, 3))}`);
       const lvl = () => p.innerText(".lift-card .lvl"); await pick(p, "units", "imperial"); await pick(p, "sex", "m"); await fill(p, { bw: "180", "w-squat": "225", "w-bench": "", "w-deadlift": "" }); await go(p); eq(await lvl(), "NOVICE", "strength: 225 lb at 180"); await pick(p, "units", "metric"); await go(p); eq(await lvl(), "NOVICE", "strength: the same lift in kg"); await p.context().close();
     },
+    async "TDEE adds up: BMR + steps + workouts + food"() {
+      const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => parseInt(document.getElementById(i).textContent.replace(/[^\d]/g, ""), 10), id);
+      // [sex, lb, body fat, steps, hours]: worked out here from the formula on its own, digesting food being 10% of the total.
+      for (const [sex, w, bf, steps, tile, hrs] of [["m", 175, 20, 7000, "0.5", 0.5], ["m", 175, 20, 1000, "0.5", 0.5], ["f", 150, 28, 9000, "3", 3], ["m", 200, 10, 12000, "7.5", 7.5], ["m", 300, 42, 7000, "5.5", 5.5]]) {
+        await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", await p.evaluate((h) => [...document.querySelectorAll(".seg[data-name=hours] button")][["0.5", "3", "5.5", "7.5"].indexOf(h)].dataset.value, tile)); await go(p);
+        const bmr = 370 + 9.82 * w * (1 - bf / 100), neat = steps * 0.0005 * w / 2.20462, eat = bmr * 0.0625 * hrs, want = (bmr + neat + eat) / 0.9, who = `TDEE ${sex} ${w} lb ${tile} h`;
+        ok(Math.abs(await n("r-tdee") - want) <= 1, `${who}: ${await n("r-tdee")}, want ${Math.round(want)}`);
+        const bar = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#r-legend strong")].map((e) => [e.textContent.split(" ")[0], parseInt(e.textContent.split(" ")[1], 10)])));
+        ok(Math.abs(bar.BMR - await n("r-bmr") / await n("r-tdee") * 100) <= 1.6 && bar.TEF === 10 && Object.values(bar).reduce((a, b) => a + b) === 100, `${who}: the bar agrees with the numbers above it ${JSON.stringify(bar)}`);
+      }
+      await p.context().close();
+    },
+    async "Back and refresh: the same answers and the same result"() {
+      const SETS = { "calorie-calculator-tdee": [["sex", "f"], ["hours", 2], ["units", "metric"]], "protein-calculator-1": [["sex", "f"], ["goal", "build"]], "1-rep-max-calculator": [["lift", "bench"], ["reps", "5"], ["units", "metric"]], "vo2-max-calculator": [["method", "walk6"], ["sex", "f"]] };
+      const all = (p) => p.evaluate(() => { if (window.Bloom) Bloom.finishCount(); const q = (s) => [...document.querySelectorAll(s)]; return JSON.stringify([q("#form .seg[data-name]").map((g) => [g.dataset.name, g.dataset.value, g.querySelectorAll('[aria-pressed="true"]').length]), q("#form input[id], #form select[id]").map((e) => [e.id, e.value]), q('#form [id$="-out"]').map((e) => e.textContent), document.getElementById("results").hidden, document.getElementById("results").hidden ? "" : document.getElementById("results").innerText]); });
+      await Promise.all(Object.entries(PAGES).filter(([d]) => !d.startsWith("fiber")).map(async ([d, c]) => {
+        const p = await open(d), used = () => p.evaluate(() => scrollY);
+        for (const [k, v] of SETS[d] || [["sex", "f"], ["units", "metric"]]) await (typeof v === "number" ? p.click(`.seg[data-name="${k}"] button >> nth=${v}`) : pick(p, k, v));
+        await fill(p, (await p.evaluate(() => document.querySelector('.seg[data-name="units"]').dataset.value)) === "metric" ? c.metric : c.fill);
+        if (await p.locator("#bf").count()) await slide(p, "bf", "33"); if (await p.locator("#steps").count()) await slide(p, "steps", "11000");
+        await go(p); if (d.startsWith("calorie")) { await pick(p, "goal", "bulk"); await p.click("#g-pace button >> nth=2"); await p.waitForTimeout(700); }
+        ok(await shown(p), d + ": a result to come back to"); await p.evaluate(() => scrollTo(0, document.getElementById("results").getBoundingClientRect().top + scrollY + 60)); const was = await all(p), y = await used();
+        await p.goto(BASE + "/"); await p.goBack(); await p.waitForTimeout(900); eq(await all(p), was, d + ": after Back"); ok(Math.abs(await used() - y) < 3, `${d}: back at the same place ${y} ${await used()}`);
+        await p.reload(); await p.waitForTimeout(900); eq(await all(p), was, d + ": after a refresh");
+        const box = Object.keys(c.fill).find((k) => /weight|^bw/.test(k)); await p.fill("#" + box, "77"); ok(!await shown(p), d + ": a changed answer still clears it"); const now = await all(p);
+        await p.goto(BASE + "/"); await p.goBack(); await p.waitForTimeout(900); eq(await all(p), now, d + ": no result up, none brought back");
+        await p.goto(BASE + "/"); await p.goto(BASE + "/" + d + "/"); await p.waitForTimeout(700); eq([await p.inputValue("#" + box), await shown(p)], ["", false], d + ": arriving by a link starts fresh"); await p.context().close();
+      }));
+    },
+    async "Back between calculators: never two pages of text at once"() {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage();
+      await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== BASE || u.pathname.startsWith("/ingest")) return r.abort(); await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
+      await p.addInitScript(() => addEventListener("pagereveal", (e) => { if (!e.viewTransition) return; const t = window.__seen = { over: [], done: false };
+        const look = () => { const old = document.getAnimations().find((a) => a.effect && /view-transition-old\(page-/.test(a.effect.pseudoElement || "")); if (old && old.playState === "running" && old.effect.getComputedTiming().progress < 0.8) [...document.querySelectorAll("main.wrap > *:not(.hero)")].forEach((n) => { if (+getComputedStyle(n).opacity > 0.15) t.over.push(n.className); }); };
+        e.viewTransition.ready.then(() => { const f = () => { look(); if (!t.done) requestAnimationFrame(f); }; f(); }, () => {}); e.viewTransition.finished.then(() => { t.done = true; }); }));
+      await p.goto(BASE + "/calorie-calculator-tdee/"); await p.waitForTimeout(1500); await p.fill("#weight", "150"); await go(p); await p.waitForTimeout(1200); await p.click("a.next-card"); await p.waitForTimeout(1800); await p.goBack(); await p.waitForTimeout(1800);
+      const t = await p.evaluate(() => window.__seen); ok(t && t.done && !t.over.length, "the old page clears before the new one shows " + JSON.stringify(t && [...new Set(t.over)])); ok(await shown(p) && await p.evaluate(() => [...document.querySelectorAll("main.wrap > *")].every((n) => +getComputedStyle(n).opacity === 1)), "and then all of it is there"); await ctx.close();
+    },
     async "TDEE: no target below BMR"() {
       const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => { const e = document.getElementById(i); return parseInt((e.dataset.final || e.textContent).replace(/[^\d]/g, ""), 10); }, id), t = (id) => p.innerText("#" + id);
       let floors = 0, greys = 0, seen = 0; const bad = [];
@@ -130,7 +168,7 @@ const PAGES = {
       ok(floors && greys > 6 && seen > 30 && !bad.length, `TDEE: ${seen} targets, ${greys} paces greyed out, ${floors} at BMR, wrong: ${JSON.stringify(bad.slice(0, 4))}`);
       // Fast, then answers that make it too low: the fastest that fits takes its place, and Fast comes back when it fits again.
       const sel = async () => (await state()).b.filter((x) => x[2]).map((x) => x[0])[0] || "none";
-      await pick(p, "sex", "m"); await p.fill("#weight", "180"); await slide(p, "bf", 20); await slide(p, "steps", 7000); await pick(p, "hours", "7.5"); await go(p); await pick(p, "goal", "cut"); await p.click("#g-pace button >> nth=2"); const got = [await sel()];
+      await pick(p, "sex", "m"); await p.fill("#weight", "180"); await slide(p, "bf", 28); await slide(p, "steps", 1000); await pick(p, "hours", "7.5"); await go(p); await pick(p, "goal", "cut"); await p.click("#g-pace button >> nth=2"); const got = [await sel()];
       for (const h of ["5.5", "3", "0.5", "7.5"]) { await pick(p, "hours", h); await go(p); got.push(await sel()); }
       eq(got, ["Fast", "Moderate", "Slow", "none", "Fast"], "TDEE: a pace that stops fitting steps down, and comes back");
       ok(!/(at your BMR to|right at it|pace slider)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");

@@ -574,6 +574,10 @@
       else if (st.dir === "back" && home()) { var tile = tileFor(st.path); if (tile && seen(tile.querySelector("img.ic") || tile)) el = prep(tile); }
     }
     if (!el) {                                           // an ordinary arrival
+      if (vt && root.classList.contains("loading")) {    // Back or Forward from another page of the site: enter as after a tap, once the old page has cleared (they smeared together)
+        root.classList.remove("loading"); root.classList.add("nav-in", "nav-again");
+        document.dispatchEvent(new Event("bloom:shown"));
+      }
       var start = function () { skyGo(); floatSoon(); };
       if (vt) vt.ready.then(start, start);
       else { sky(root.classList.contains("nav-in")); floatSoon(); }   // opened on its own (address bar, refresh, new tab): the sky is simply there

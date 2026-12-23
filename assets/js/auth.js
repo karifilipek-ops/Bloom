@@ -562,7 +562,11 @@
     var r = null;
     try { r = JSON.parse(get(RESUME_KEY) || "null"); } catch (e) {}
     del(RESUME_KEY);
-    if (!r || r.page !== page || !calculator || Date.now() - r.t > RESUME_MAX_AGE || !r.inputs) return;
+    if (!r || r.page !== page || !calculator || Date.now() - r.t > RESUME_MAX_AGE || !r.inputs) {
+      var up = document.getElementById("results");         // calc.js put a result back (browser Back) before this file was here to add its card
+      if (calculator && !window.BMSaveSource && up && !up.hidden && !up.querySelector(".bm-save")) makeCard(null);
+      return;
+    }
     var form = document.getElementById("form");
     if (!form) return;
     if (window.BMSaveSource) {                           // the page refills itself, then the same submit as below

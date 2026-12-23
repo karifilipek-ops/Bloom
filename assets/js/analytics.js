@@ -102,7 +102,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", shield); else shield();
   document.addEventListener("submit", function (e) {
     var form = e.target;
-    if (!calculator || !form || form.id !== "form") return;
+    if (!calculator || !form || form.id !== "form" || !e.isTrusted) return;      // not trusted: calc.js putting a result back after Back
     setTimeout(function () {                       // let the page's own handler finish first
       var err = form.querySelector(".form-error");
       var results = document.getElementById("results");
