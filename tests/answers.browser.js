@@ -147,7 +147,7 @@ const PAGES = {
       const p = await open("calorie-calculator-tdee"), n = (id) => p.evaluate((i) => { const e = document.getElementById(i); return parseInt((e.dataset.final || e.textContent).replace(/[^\d]/g, ""), 10); }, id), t = (id) => p.innerText("#" + id);
       let floors = 0, greys = 0, seen = 0; const bad = [];
       const state = () => p.evaluate(() => { const q = (i) => document.getElementById(i), vis = (i) => !q(i).hidden; return { b: [...document.querySelectorAll("#g-pace button")].map((b) => [b.textContent, b.disabled, b.getAttribute("aria-pressed") === "true"]), note: vis("g-low") ? q("g-low").textContent : "", tip: vis("g-tip") ? q("g-tip").textContent : "", rate: q("g-rate").textContent }; });
-      for (const [sex, w, bf, steps, hours] of [["f", 155, 33, 4000, "0.5"], ["m", 185, 22, 8000, "3"], ["m", 200, 9, 14000, "7.5"], ["f", 98, 40, 1000, "0.5"], ["m", 320, 45, 1000, "0.5"], ["m", 180, 20, 7000, "5.5"]]) {
+      for (const [sex, w, bf, steps, hours] of [["f", 155, 33, 4000, "0.5"], ["m", 185, 22, 8000, "3"], ["m", 200, 9, 14000, "7.5"], ["f", 98, 40, 1000, "0.5"], ["m", 320, 45, 1000, "0.5"], ["m", 180, 20, 7000, "5.5"], ["f", 110, 33, 3000, "0.5"]]) {
         await pick(p, "sex", sex); await p.fill("#weight", String(w)); await slide(p, "bf", bf); await slide(p, "steps", steps); await pick(p, "hours", hours); await go(p); const bmr = await n("r-bmr"), tdee = await n("r-tdee"), who = [sex, w];
         for (const goal of ["cut", "bulk", "recomp"]) { await pick(p, "goal", goal); const s0 = await state(), low = s0.b.filter((x) => x[1]).map((x) => x[0]), all = low.length === 3;
           // What each pace asks for: greyed out exactly when that is below BMR.
@@ -159,7 +159,7 @@ const PAGES = {
           for (let i = 0; i < 3; i++) { if (s0.b[i][1]) { const was = JSON.stringify(await state()); await p.evaluate((k) => document.querySelectorAll("#g-pace button")[k].click(), i); if (JSON.stringify(await state()) !== was) bad.push(["a grey pace did something", ...who, goal, i]); if (!all) continue; }
             else await p.click(`#g-pace button >> nth=${i}`);
             const cal = await n("g-cal"), diff = await t("g-diff"), sub = await t("g-sub"), st = await state(); seen++;
-            if (cal < bmr || (all && (cal !== bmr || !/Move more/.test(st.tip) || st.rate !== "At your BMR"))) bad.push(["target", ...who, goal, i, cal, bmr, st.tip, st.rate]);
+            if (cal < bmr || (all && (cal !== bmr || !(cal < 1200 ? /Try moving more first/ : /Want to lose faster\? Move more/).test(st.tip) || st.rate !== "At your BMR"))) bad.push(["target", ...who, goal, i, cal, bmr, st.tip, st.rate]);
             if (all) floors++; else if (!st.b[i][2]) bad.push(["not picked", ...who, goal, i]);
             if (goal === "cut") { const rate = parseFloat(sub.match(/-([\d.]+) lb/)[1]); if (Math.abs(rate - (tdee - cal) * 7 / 3500) > 0.06) bad.push(["rate", rate, tdee, cal]); }
             if (diff !== "At maintenance" && Math.abs(tdee - cal) !== parseInt(diff.replace(/[^\d]/g, ""), 10)) bad.push(["sum", tdee, cal, diff]);

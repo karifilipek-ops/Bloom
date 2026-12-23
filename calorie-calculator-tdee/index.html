@@ -474,7 +474,7 @@
         reveal(tip, tipOn);
         reveal(document.getElementById("g-note"), cals < 1200);
         var moreCals = B.fmt(Math.round(more / 10) * 10);
-        if (floored) tip.innerHTML = "<strong>Want to lose faster? Move more instead of eating less.</strong> An extra 3,000 steps a day plus 2 more hours of workouts a week burns roughly " +
+        if (floored && cals >= 1200) tip.innerHTML = "<strong>Want to lose faster? Move more instead of eating less.</strong> An extra 3,000 steps a day plus 2 more hours of workouts a week burns roughly " +
           moreCals + " more calories a day for you.";
         else if (tipOn) tip.innerHTML = "<strong>Try moving more first.</strong> Your target is on the low side. If you can, add movement before cutting more food. An extra 3,000 steps a day (about a 30-minute walk) plus 2 more hours of workouts a week burns roughly " +
           moreCals + " more calories a day for you, so you could eat that much more and still lose at the same pace.";
