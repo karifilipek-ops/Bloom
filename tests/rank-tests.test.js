@@ -200,5 +200,20 @@ for (const t of T.TESTS) for (const r of Object.values(refs[t.id]).filter((x) =>
 const raw = JSON.stringify(docs);
 ["commercial_reuse", "status_reason", "small_group_note", "Do not launch", "recruitment"].forEach((w) => ok(!raw.includes(w), "public data has no " + w));
 
+// Two things in rank.js with one name: the later one silently wins, and the form forgets what was typed (Dec 2026).
+const sharedNames = (code) => {
+  const names = [...code.matchAll(/^  function (\w+)/gm)].map((m) => m[1]);
+  for (const m of code.matchAll(/^  var /gm)) {
+    let i = m.index + 6, depth = 0, quote = "", start = i;
+    const name = () => { const n = /^\s*(\w+)/.exec(code.slice(start, i)); if (n) names.push(n[1]); };
+    for (; i < code.length; i++) { const c = code[i];
+      if (quote) { if (c === "\\") i++; else if (c === quote) quote = ""; } else if (c === '"' || c === "'") quote = c;
+      else if ("([{".includes(c)) depth++; else if (")]}".includes(c)) depth--;
+      else if (!depth && (c === "," || c === ";")) { name(); start = i + 1; if (c === ";") break; } } }
+  return [names.length, names.filter((n, i) => names.indexOf(n) !== i).join()];
+};
+const [named, twice] = sharedNames(fs.readFileSync(path.join(ROOT, "assets/js/rank.js"), "utf8")); ok(named > 100, "names read: " + named); eq(twice, "", "every name in rank.js is used once");
+eq(sharedNames('  var a = f(1, "x, b"), wide = 2;\n  function wide() {}\n')[1], "wide", "and a clash is caught");
+
 console.log(`rank-tests: ${pass} passed, ${fail} failed (${groups} group choices)`);
 process.exit(fail ? 1 : 0);

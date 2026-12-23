@@ -126,17 +126,23 @@
     menu.setAttribute("aria-activedescendant", all[spot].id);
     var li = all[spot]; if (!spot) menu.scrollTop = 0; else if (li.offsetTop < menu.scrollTop) menu.scrollTop = li.offsetTop; else if (li.offsetTop + li.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = li.offsetTop + li.offsetHeight - menu.clientHeight;
   }
-  // It opens on the current category. Its last row is cut in half when there is more below, and half a row shows above
-  // when there is more above: phones hide the scroll bar, so that is what says the list goes on.
+  // It opens on the current category with the current test in view. Wherever the list goes on, up or down, its edge cuts a
+  // row (or a heading) in half: phones hide the scroll bar, so that is what says there is more.
   function fitMenu() {
-    var row = opts.filter(function (li) { return li.dataset.to === test.id; })[0], group = row.closest(".rk-group");
-    menu.style.maxHeight = Math.max(236, Math.min(530, innerHeight - menu.getBoundingClientRect().top - 14)) + "px";
-    menu.scrollTop = group === menu.firstChild ? 0 : group.offsetTop - 24;
-    var end = menu.scrollTop + menu.clientHeight;
-    if (end < menu.scrollHeight - 2) {
-      var cut = opts.map(function (li) { return li.offsetTop + li.offsetHeight / 2; }).filter(function (y) { return y <= end; }).pop();
-      menu.style.maxHeight = cut - menu.scrollTop + menu.offsetHeight - menu.clientHeight + "px";
+    var row = opts.filter(function (li) { return li.dataset.to === test.id; })[0], first = row.parentNode.firstChild, room = innerHeight - menu.getBoundingClientRect().top - 14;
+    if (room < 300) {              // a phone on its side: the page moves up to make room
+      var by = Math.min(document.documentElement.scrollHeight - innerHeight - scrollY, pickBtn.getBoundingClientRect().top - 8);
+      if (by > 0) { room += by; window.scrollBy({ top: by, behavior: calm.matches ? "auto" : "smooth" }); }
     }
+    menu.style.maxHeight = Math.max(156, Math.min(530, room)) + "px";
+    var frame = menu.offsetHeight - menu.clientHeight, tall = menu.clientHeight, all = menu.scrollHeight, bottom = row.offsetTop + row.offsetHeight;
+    var mid = function (n) { return n.offsetTop + n.offsetHeight / 2; }, rows = opts.map(mid), heads = [].map.call(menu.querySelectorAll(".rk-group > span"), mid), cuts = rows.concat(heads).sort(function (a, b) { return a - b; });
+    var top = first === opts[0] ? 0 : mid(opts[opts.indexOf(first) - 1]);
+    top = Math.min(Math.max(top, bottom + 24 - tall), all - tall);
+    if (top > 0) top = cuts.filter(function (y) { return y >= top - 0.5; })[0];
+    var fits = function (y) { return y > bottom && y <= top + tall + 0.5; };
+    var end = all <= top + tall + 1 ? all : rows.filter(fits).pop() || heads.filter(fits).pop() || top + tall;
+    menu.style.maxHeight = end - top + frame + "px"; menu.scrollTop = top;
   }
   function openMenu() {
     if (menuOpen() || leaving) return;
@@ -182,6 +188,8 @@
     }
   });
   menu.addEventListener("focusout", function (e) { if (e.relatedTarget !== pickBtn) closeMenu(false); });
+  var widthWas = innerWidth;
+  window.addEventListener("resize", function () { if (innerWidth !== widthWas) { widthWas = innerWidth; closeMenu(false); } });      // a phone turned on its side
   document.addEventListener("pointerdown", function (e) { if (menuOpen() && !e.target.closest("#rk-switch")) closeMenu(false); });
 
   // ---------- views: picker > entry > results, each one a step the browser's Back button understands ----------
@@ -240,11 +248,12 @@
   function settle() { if (pending) pending(); }          // something else is about to happen: finish the change now
   // A second tap on the button that was here must not press what took its place. With the keyboard up, "See where I
   // rank" sits right where "Vs gen pop" lands, so results opened on the wrong group (Tony, Dec 2026).
-  var landT = 0;
-  function land(to) {
-    clearTimeout(landT); body.classList.add("rk-landing");
-    landT = setTimeout(function () { body.classList.remove("rk-landing"); }, to === "results" ? 700 : 340);
+  var hushT = 0;
+  function hush(ms) {
+    clearTimeout(hushT); body.classList.add("rk-hush");
+    hushT = setTimeout(function () { body.classList.remove("rk-hush"); }, ms);
   }
+  function land(to) { hush(to === "results" ? 700 : 340); }
   function swap(to, after, stay, quiet) {
     settle(); turnNow();
     var head = document.querySelector(".site-header"), acct = document.querySelector(".bm-acct"), hero = document.querySelector("main > .hero"), foot = document.querySelector(".site-footer");
@@ -287,15 +296,15 @@
     var s = e.state && e.state.rk || "picker", link = document.querySelector(".site-header a.alltools:not(.rk-back)");
     if (leaving && link) { link.style.pointerEvents = "none"; setTimeout(function () { link.style.pointerEvents = ""; }, 500); }
     // A swipe back on a phone has already slid the page across; playing ours as well would show the change twice.
-    var led = false, quiet = e.hasUAVisualTransition || (!leaving && matchMedia("(pointer: coarse)").matches);
+    var quiet = e.hasUAVisualTransition || (!leaving && matchMedia("(pointer: coarse)").matches);
     leaving = false; settle();
     if ($("rk-sheet").open) $("rk-sheet").close();
     if (view === "entry") keep();
     if (s === "results" && !kept[e.state.rkShown]) s = "picker";
-    if (s === "results") { if (kept[e.state.rkShown] !== shown) putOn(kept[e.state.rkShown]); test = shown.test; led = lead(shown); }
+    if (s === "results") { if (kept[e.state.rkShown] !== shown) putOn(kept[e.state.rkShown]); test = shown.test; lead(shown); }      // not a change of theirs: a saved copy stays as they saved it
     else if (s === "entry" && T.BY_ID[e.state.rkTest]) test = T.BY_ID[e.state.rkTest];
     if (s !== "picker") { picked.cat = test.cat; picked.by[test.cat] = test.id; }
-    swap(s, led ? resultChanged : null, false, quiet);
+    swap(s, null, false, quiet);
   });
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";      // every step starts at its top
   if (history.state && history.state.rk && history.state.rk !== "picker") {      // a reload in a later step: same test, first step
@@ -462,7 +471,7 @@
   $("bf-sex").addEventListener("click", function (e) {      // the same choice as the one at the top of the form
     var b = e.target.closest("button"); if (!b) return;
     seg("sex").querySelector('[data-value="' + b.dataset.value + '"]').click();
-    $("bf-cards").firstChild.focus({ preventScroll: true });
+    hush(700); $("bf-hint").focus({ preventScroll: true });      // the pictures took the buttons' place: neither a second tap nor a held key may pick one
   });
   $("bf-cards").addEventListener("click", function (e) { if (e.target.closest(".bf-card")) setFat(); });      // calc.js has moved the slider by now
   // What the weight and body fat come to, so nobody has to know their lean mass.
@@ -679,8 +688,7 @@
     s.now = T.rank(s.ref, s.score, s.unit);
   }
   // Every result opens on the people who do it, an earlier one from the browser's history too (Tony, Dec 2026).
-  function lead(s) { var c = s.test.crowd || ""; if (s.among === c) return false; regroup(s, c); return true; }
-  function resultChanged() { document.dispatchEvent(new CustomEvent("bm:result-changed")); }
+  function lead(s) { var c = s.test.crowd || ""; if (s.among !== c) regroup(s, c); }
   function rankAmong(among) {
     var s = shown, curve = chart.clientWidth && !playing ? drawn : null, thumb = +range.value;
     if (s.among === among) return;
@@ -694,7 +702,7 @@
     if (!b || b.dataset.among === shown.among) return;
     rankAmong(b.dataset.among);
     say(T.phrase(shown.test, shown.now) + ".");
-    resultChanged();
+    document.dispatchEvent(new CustomEvent("bm:result-changed"));
   }); });
   function drawWho() {
     whoTabs(who, shown.among);

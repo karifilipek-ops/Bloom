@@ -44,7 +44,7 @@ html body.clean.rank main #rk-pick {
 html body.clean.rank main #rk-pick:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tab-lip); }
 body.rank #rk-pick > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* its list: a white tile of 48px rows, in the site's own look on every phone */
-html body.clean.rank.rk-landing main { pointer-events: none; }      /* a double tap: see land() in rank.js */
+html body.clean.rank.rk-hush { pointer-events: none; }      /* a double tap, anywhere on the page: see hush() in rank.js */
 html body.clean.rank.rk-menu-open .hero.sm { position: relative; z-index: 20; }
 body.rank #rk-menu {
   position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 20; box-sizing: border-box; margin: 0; padding: 6px; list-style: none; max-height: 530px; overflow-y: auto; overscroll-behavior: contain; outline: 0;
