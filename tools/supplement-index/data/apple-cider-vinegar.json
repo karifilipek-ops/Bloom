@@ -16,11 +16,11 @@
    "groups": [
     {
      "group": "Adults with overweight or obesity",
-     "finding": "This is who most of the weight trials studied. The trials also tended to test it alongside a diet, so don't expect it to do the work alone."
+     "finding": "Three trials studied this group and all three found a loss. Two of them paired it with a diet, so don't expect it to do the work alone."
     },
     {
      "group": "People with type 2 diabetes",
-     "finding": "Split. Three trials found more weight lost than the comparison group and three found no difference."
+     "finding": "Split. Three trials found more loss than in the comparison group and three found no difference."
     },
     {
      "group": "Lean, healthy people",
@@ -120,7 +120,7 @@
    ],
    "grade_reason": "The loss is small, and a lot of the trials are weak. In many, people knew they were getting vinegar, and some paired it with a diet. The biggest review calls the result solid, but we don't trust it that much.",
    "effect_number": "Pooled: 1.06 kg (about 2.3 lb) lost versus the comparison group (95% CI 0.52 to 1.60 kg), 12 vinegar trials, 918 people, without the retracted trial. A second pool of 11 vinegar trials: 0.73 kg (0.01 to 1.45).",
-   "real_life": "Picture about 2 lb over roughly 1 to 3 months. In the best-known trial, people drinking 1 or 2 tablespoons a day lost about 3 to 4 lb while the placebo group gained about 1 lb. It was run by a vinegar company.",
+   "real_life": "Picture about 2 lb over roughly 1 to 3 months. In a Japanese trial of 155 people with obesity, those drinking 1 or 2 tablespoons a day lost about 3 to 4 lb while the placebo group gained about 1 lb. A vinegar company ran that one.",
    "dose": "1 to 2 tablespoons (15 to 30 mL) a day in water",
    "duration": "4 to 12 weeks in most trials",
    "plain_english": "It may take off a couple of pounds, which is a lot less than the internet promises. The famous study claiming about 15 lb in 12 weeks was pulled in 2025, because its results couldn't be reproduced and its data didn't look right. We left it out. Without it, vinegar trials average about 2 lb.",
@@ -170,8 +170,20 @@
      "journal": "Nutrients",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "Sensitivity analyses excluding high-risk-of-bias studies confirmed the robustness of ACV",
+     "finding_quote": "Sensitivity analyses excluding high-risk-of-bias studies confirmed the robustness of ACV's beneficial effects on body weight and BMI.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "42588197",
+     "doi": "10.3390/nu18152574",
+     "title": "The Case for Vinegar Ingestion",
+     "first_author": "Johnston CS",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Total body weight decreased 1.2–1.9 kg in the acetic acid groups compared to a 0.4 kg increase in the control group.",
+     "funding_or_coi": "Same Arizona State University research group that ran several of the vinegar trials."
     },
     {
      "pmid": "41789013",
@@ -398,7 +410,7 @@
    ],
    "grade_reason": "D is for healthy adults, where the change is too small to matter. In people with type 2 diabetes the drop is much bigger, but most of those trials are weak.",
    "effect_number": "Weeks of use, no diabetes: fasting blood sugar 3.5 mg/dL lower (95% CI 0.4 to 6.7), from one trial. Type 2 diabetes: 21.9 mg/dL lower (14.7 to 29.2), 7 trials, 463 people.",
-   "real_life": "In people without diabetes, fasting blood sugar fell by about 3.5 mg/dL. A normal fasting reading is somewhere under 100, so you'd never notice that.",
+   "real_life": "In people without diabetes, fasting blood sugar fell by about 3.5 mg/dL. That's too small to feel or to change anything about your health that we know of.",
    "dose": "1 to 2 tablespoons (15 to 30 mL) a day in water, with a meal",
    "duration": "5 days to 12 weeks",
    "plain_english": "If you're healthy, daily vinegar barely moves your blood sugar. It can take the edge off the spike after a starchy meal, though nobody has shown that helps a healthy person in the long run. The bigger drops are in people with type 2 diabetes.",
@@ -448,7 +460,7 @@
      "journal": "Sci Rep",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "ACV supplementation may offer a beneficial adjunctive strategy for improving metabolic and quality-of-life parameters in women with MetS, IR, and PCOS.",
+     "finding_quote": "the intervention group showed a significant reduction in FPG compared to the control group (p = 0.001)",
      "funding_or_coi": null
     },
     {
@@ -476,7 +488,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Panetta 2013, the largest blinded apple cider vinegar trial in people without diabetes (114 people), found no clear change in long-term blood sugar. A 2012 single-meal test in 15 people found no effect, and a 2022 review of all vinegars called the single-meal evidence very uncertain."
+   "counter_evidence": "Panetta 2013, a blinded trial of 114 people without diabetes, found no clear change in long-term blood sugar. A 2012 single-meal test in 15 people found no effect, and a 2022 review of all vinegars called the single-meal evidence very uncertain."
   },
   {
    "id": "ldl-cholesterol",
@@ -562,7 +574,7 @@
    "real_life": "In a blinded trial, 114 adults without diabetes took 2 tablespoons of vinegar or a placebo daily for 8 weeks. Their cholesterol ended up about the same.",
    "dose": "1 to 2 tablespoons (15 to 30 mL) a day",
    "duration": "1 to 3 months",
-   "plain_english": "Don't count on it for your \"bad\" cholesterol. Most trials found no change, including the best one in people without diabetes. Two trials did see a drop, one in people with type 2 diabetes and one in people who were also dieting.",
+   "plain_english": "Don't count on it for your \"bad\" cholesterol. Most trials found no change, including a blinded one in people without diabetes. Two trials did see a drop, one in people with type 2 diabetes and one in people who were also dieting.",
    "sources": [
     {
      "pmid": null,
@@ -708,7 +720,7 @@
    "real_life": "You might see your number drop, or see nothing. The trials that found a drop mostly studied people who were overweight or had health problems. A blinded trial in 114 adults without diabetes found no change.",
    "dose": "1 to 2 tablespoons (15 to 30 mL) a day",
    "duration": "1 to 3 months",
-   "plain_english": "Triglycerides are a type of fat in your blood. Vinegar lowered them in about half the trials, mainly in people who were overweight or had a condition like PCOS. In healthy adults the evidence isn't there.",
+   "plain_english": "Triglycerides are a type of fat in your blood. Vinegar lowered them in about half the trials, mainly in people who were overweight or had a condition like PCOS. For healthy adults at a normal weight, there's no good evidence it does anything.",
    "sources": [
     {
      "pmid": "19661687",
@@ -747,7 +759,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The best trial in people without diabetes found no change. The 2026 umbrella review of all vinegars and a 25-trial apple cider vinegar review found no clear effect."
+   "counter_evidence": "A blinded trial of 114 people without diabetes found no change. The 2026 umbrella review of all vinegars and a 25-trial apple cider vinegar review found no clear effect."
   },
   {
    "id": "blood-pressure",
@@ -829,7 +841,7 @@
      "journal": "Sci Rep",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "resolution of MetS was significantly higher in the ACV group (74.5%) than controls (40.4%) (p = 0.001)",
+     "finding_quote": "the intervention group demonstrated a significant reduction in SBP compared to the control group (p = 0.001)",
      "funding_or_coi": null
     },
     {
@@ -870,7 +882,7 @@
      "journal": "Sci Rep",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "Significant reductions in IR (p = 0.01), hirsutism (p = 0.003), and improvements in sexual function (p < 0.001) and quality of life (p = 0.001) were observed in the intervention group.",
+     "finding_quote": "The intervention group exhibited a significant decrease in HOMA-IR scores (p = 0.004), while the control group remained unchanged (p = 0.42).",
      "funding_or_coi": null
     }
    ],
@@ -906,7 +918,7 @@
    ],
    "grade_reason": "One trial found better, one found worse and two found no difference. None of the four reviews that pooled this found a clear effect.",
    "effect_number": "Measured with HOMA-IR, where lower is better. All vinegars: 0.13 higher (95% CI 0.37 lower to 0.64 higher), 8 trials, 669 people. Apple cider vinegar: 0.31 lower (0.80 lower to 0.17 higher). Type 2 diabetes: 0.63 higher (0.99 lower to 2.25 higher).",
-   "real_life": "Nothing you'd expect to see on a blood test. Losing weight and training have far more behind them than vinegar does here.",
+   "real_life": "Nothing you'd expect to see on a blood test. If you want to improve this, don't build your plan around vinegar.",
    "dose": "4 teaspoons to 2 tablespoons (20 to 30 mL) a day, or 1,500 mg in capsules",
    "duration": "8 to 12 weeks",
    "plain_english": "Daily vinegar hasn't been shown to make your body respond better to insulin. It's often sold that way because it can soften the sugar spike after one meal. Over weeks, the average effect is close to zero.",
@@ -970,7 +982,20 @@
    "grade_override": null,
    "safety_label": null,
    "groups": [],
-   "counter_sources": [],
+   "counter_sources": [
+    {
+     "pmid": "39064748",
+     "doi": "10.3390/nu16142305",
+     "title": "Daily Vinegar Ingestion Improves Depression and Enhances Niacin Metabolism in Overweight Adults: A Randomized Controlled Trial",
+     "first_author": "Barrong H",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a non-significant difference between groups, and mean PHQ-9 scores fell 42% and 18% for VIN and CON participants (p = 0.036)",
+     "funding_or_coi": null
+    }
+   ],
    "effect": "too_little_research",
    "direction": "improves",
    "studies": 1,
@@ -1097,7 +1122,7 @@
    "participants": null,
    "studies_basis": "The count is 0 because this rests on one published case report, not on a trial. We found no apple cider vinegar trial designed to check liver safety.",
    "counted_trials": [],
-   "grade_reason": "It's a single report, and one case can't prove the vinegar did it. But it was serious, doctors ruled out other common causes, and he got better after stopping.",
+   "grade_reason": "It's a single report, and one case can't prove the vinegar did it. But it was serious, doctors ruled out several other causes, and he got better after stopping.",
    "effect_number": "One published case. A key liver enzyme (ALT) reached 1,792 U/L, where the normal limit is about 41. It was down to 324 three months later.",
    "real_life": "A 60-year-old man drank about 2 tablespoons three times a week for four years. He turned yellow, had dark urine and spent 5 days in the hospital. His liver tests had improved a lot 3 months later but weren't back to normal.",
    "dose": "About 30 mL three times a week in the reported case",
@@ -1122,8 +1147,8 @@
  ],
  "dosing": {
   "typical": "Trials mostly used 1 to 2 tablespoons (15 to 30 mL) of liquid vinegar a day. Always dilute it in a big glass of water, about 1 to 2 cups. Never drink it straight.",
-  "timing": "Take it with a meal if you're after the blood sugar effect. In one set of small tests, vinegar with the meal worked better than vinegar 5 hours before. Most trials ran 1 to 3 months, so nobody knows what years of daily use does.",
-  "with_food": "Yes. It works on starchy food, so an empty stomach has no advantage there. A vinegar dressing on your food is an easy way to get it.",
+  "timing": "Take it with a meal if you're after the blood sugar effect. In one set of small tests, vinegar with the meal worked better than vinegar 5 hours before. Most trials ran 1 to 3 months, so what years of daily use does is unknown.",
+  "with_food": "Yes. It works on starchy food, so there's little point on an empty stomach. A vinegar dressing on your food is an easy way to get it.",
   "sources": [
    {
     "pmid": "20068289",
@@ -1166,7 +1191,7 @@
  "forms": [
   {
    "form": "Liquid, diluted",
-   "what_we_know": "The form nearly all the research used, and the cheapest. A tablespoon of normal 5% vinegar has about 750 mg of acetic acid, the sour part thought to do the work. The downsides are the taste and the acid on your teeth.",
+   "what_we_know": "The form nearly all the research used. A tablespoon of normal 5% vinegar has about 750 mg of acetic acid, the sour part thought to do the work. The downsides are the taste and the acid on your teeth.",
    "sources": [
     {
      "pmid": "42588197",
@@ -1184,7 +1209,7 @@
   },
   {
    "form": "Tablets and capsules",
-   "what_we_know": "Usually far weaker than a tablespoon of liquid. Many pills have under 40 mg of acetic acid, and researchers have used store-bought ones as the \"does nothing\" pill in trials. Even strong tablets (1,500 mg on the label) didn't soften the sugar spike in 12 people, while liquid cut it by 31%. One trial of 1,500 mg a day in capsules did help women with PCOS on metformin.",
+   "what_we_know": "Usually far weaker than a tablespoon of liquid. Many pills have under 40 mg of acetic acid, and researchers have used store-bought ones as the \"does nothing\" pill in trials. Even strong tablets (1,500 mg on the label) didn't soften the sugar spike in 12 people, while liquid cut it by 31%. The exception: capsules made for one trial (three 500 mg capsules a day) did help women with PCOS on metformin. The maker says those held about as much acid as 1.5 tablespoons of liquid.",
    "sources": [
     {
      "pmid": "42588197",
@@ -1231,7 +1256,7 @@
      "journal": "Sci Rep",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "randomized 1:1 to receive either ACV capsules (1500 mg/day) or placebo",
+     "finding_quote": "This is comparable to the content of approximately 20–22 mL of standard 5% liquid ACV.",
      "funding_or_coi": null
     }
    ]
@@ -1450,7 +1475,7 @@
   },
   {
    "claim": "It burns fat",
-   "reality": "The one trial that measured it found no extra calories or fat burned, at rest or on a bike. If you lose a little weight, eating less is the likelier reason.",
+   "reality": "The one trial that measured it found no extra calories or fat burned, at rest or on a bike. It was a 4-day test, so it doesn't settle everything, but nobody has shown vinegar burning fat in people.",
    "sources": [
     {
      "pmid": "34055150",
@@ -1504,7 +1529,7 @@
   },
   {
    "claim": "It can replace diabetes medicine",
-   "reality": "No. In most trials people with type 2 diabetes who took it stayed on their usual care, and five of the seven trials in the latest review had serious design problems. Stopping your medicine is dangerous.",
+   "reality": "No. We found no trial that tested it as a swap for medicine, and five of the seven trials in the latest review had serious design problems. Stopping your medicine is dangerous.",
    "sources": [
     {
      "pmid": "39949546",

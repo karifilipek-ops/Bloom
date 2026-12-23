@@ -3,18 +3,18 @@
  "name": "Glycine",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "A cheap, sweet-tasting amino acid sold for sleep on the back of three tiny trials, most of them run by a company that sells it, so treat 3 g before bed as worth testing on yourself rather than proven.",
+ "status": "reviewed",
+ "one_liner": "A cheap, sweet amino acid sold mostly for sleep. The early results look good, but they come from two tiny trials run with staff of a company that sells it.",
  "rows": [
   {
    "id": "sleep-quality",
    "claim": "Sleep Quality",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "too_little_research",
    "direction": "improves",
    "studies": 2,
-   "studies_basis": "Hand count. No meta-analysis exists: the 2024 systematic review of 50 glycine studies says pooling was impossible, and the 2026 scoping review found three glycine sleep trials in all. We count the two that measured sleep itself. The third (Bannai 2012) measured how people felt the next day, so it sits in the Fatigue row instead.",
+   "studies_basis": "Hand count. No meta-analysis exists: the 2024 systematic review of 50 glycine studies couldn't pool them, and the 2026 scoping review found three glycine sleep trials in all. We count the two that measured sleep itself. The third (Bannai 2012) measured how people felt the next day, so it sits in the Fatigue row.",
    "counted_trials": [
     {
      "pmid": null,
@@ -28,23 +28,23 @@
     }
    ],
    "participants": 30,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two tiny crossover trials, both positive, both run with staff of a glycine maker and rated at high risk of bias by the review that collected them. Under 4 trials and serious concerns both land this at C.",
+   "grade_reason": "Only two tiny trials, 30 people in all, and neither gives a size we can state. Both came out in favour of glycine, and both were run with staff of Ajinomoto, a company that sells it.",
    "safety_label": null,
-   "effect_number": "No pooled number. Two crossover trials of 11 and 19 people, 3 g an hour before bed, reported better self-rated sleep; neither reports a score we can convert to PSQI points.",
-   "real_life": "People in both trials said they slept better and woke up clearer-headed. Nobody can tell you how much better, in points or minutes.",
+   "effect_number": "No size we can state. Two trials of 19 and 11 people reported better self-rated sleep on 3 g than on placebo.",
+   "real_life": "People said they slept better. Nobody can tell you how much better.",
    "groups": [
     {
      "group": "People who sleep badly",
-     "finding": "Both trials recruited people with ongoing sleep complaints, not good sleepers, so this is the group the 3 g result belongs to."
+     "finding": "Both trials picked people unhappy with their sleep: 19 women in one, 11 people (73% women) in the other. Neither tells us about good sleepers."
     }
    ],
    "dose": "3 g, about an hour before bed",
    "duration": "2 to 4 nights",
-   "plain_english": "The whole case for glycine and sleep is a handful of very small Japanese trials, two of which measured sleep. People taking 3 g before bed rated their sleep better and felt clearer the next morning. Most of the authors worked for Ajinomoto, which sells glycine, and the trials ran 11 to 19 people for a few nights, so this is a hint rather than a finding. It is cheap and mild enough that trying it for a week tells you as much as the research does.",
+   "plain_english": "The early results look good: people who slept badly rated their sleep better on 3 g before bed than on placebo. But that's a handful of people, 19 women in one trial and 11 people in the other, over 2 to 4 nights. Staff of Ajinomoto, a company that sells glycine, worked on both. Until someone else repeats it in more people, it's a hint, not proof.",
    "sources": [
     {
      "pmid": "37851316",
@@ -68,7 +68,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Glycine improved subjective sleep quality and sleep efficacy (sleep time/in-bed time), and shortened PSG latency both to sleep onset and to slow wave sleep without changes in the sleep architecture.",
-     "funding_or_coi": "Three of the six authors are Ajinomoto staff, per the author affiliations; Ajinomoto sells glycine. The paper's own funding statement is behind a paywall we could not open."
+     "funding_or_coi": "Three of the six authors are Ajinomoto staff, per the author affiliations; Ajinomoto sells glycine. We couldn't open the full paper, so we haven't seen its funding statement."
     },
     {
      "pmid": null,
@@ -104,10 +104,10 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Recently, we found that glycine subjectively and objectively improved sleep quality in humans who suffered from repeated sleep complaints",
-     "funding_or_coi": "The volunteers and the authors were Ajinomoto employees and Ajinomoto's review board approved the study, yet the paper declares the research was conducted with no commercial relationships."
+     "funding_or_coi": "Three of the five authors and all the volunteers worked for Ajinomoto, which sells glycine, and its own review board approved the study. The paper declares no commercial relationships that could be a conflict."
     }
    ],
-   "counter_evidence": "There is no null trial to weigh against these, which is itself the problem: three small positive trials from one research line, no independent replication, and no pooled estimate. The 2024 review could not run a meta-analysis at all, and rated the sleep work at high risk of bias.",
+   "counter_evidence": "We found no trial where glycine failed to help sleep, but there's almost nothing to go on: two small positive trials from one research group and no independent repeat. The 2024 review couldn't pool the results and rated the sleep work at high risk of bias.",
    "counter_sources": [
     {
      "pmid": "37851316",
@@ -144,14 +144,14 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "One crossover trial of 11 people reported shorter sleep latency. That is too little to answer the question either way, so the row stays grey rather than being graded on one small result.",
+   "grade_reason": "One trial of 11 people found they fell asleep sooner. That's too little to answer the question either way.",
    "safety_label": null,
-   "effect_number": "One crossover trial of 11 people, 3 g an hour before bed, shortened measured latency to sleep onset. The paper is behind a paywall we could not open, so we cannot give the minutes.",
+   "effect_number": "One crossover trial of 11 people, 3 g an hour before bed, found a shorter time to fall asleep. We couldn't open the full paper, so we can't give the minutes.",
    "real_life": "We cannot tell you whether this is 2 minutes or 20. Our bar for a change you would notice is 10 minutes.",
    "groups": [],
    "dose": "3 g, about an hour before bed",
    "duration": "2 nights",
-   "plain_english": "One tiny trial with overnight brain-wave recording found people drifted off sooner on 3 g of glycine. We could not open the full paper, so we cannot tell you how many minutes it saved, and 11 people is not enough to count on. If falling asleep is your problem, treat this as untested rather than proven.",
+   "plain_english": "One tiny trial recorded brain waves overnight and found people drifted off sooner on 3 g of glycine. We couldn't open the full paper, so we can't tell you how many minutes it saved. With 11 people and staff of a glycine seller among the authors, this is barely tested, not proven.",
    "sources": [
     {
      "pmid": null,
@@ -163,7 +163,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Glycine improved subjective sleep quality and sleep efficacy (sleep time/in-bed time), and shortened PSG latency both to sleep onset and to slow wave sleep without changes in the sleep architecture.",
-     "funding_or_coi": "Three of the six authors are Ajinomoto staff, per the author affiliations; Ajinomoto sells glycine. The paper's own funding statement is behind a paywall we could not open."
+     "funding_or_coi": "Three of the six authors are Ajinomoto staff, per the author affiliations; Ajinomoto sells glycine. We couldn't open the full paper, so we haven't seen its funding statement."
     },
     {
      "pmid": "37851316",
@@ -178,7 +178,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "No trial has reported glycine failing to shorten sleep onset either. The newest scoping review, searched to July 2026, still found only three glycine sleep trials in total, so there is almost nothing on either side.",
+   "counter_evidence": "We found no trial where glycine failed to shorten the time to fall asleep. The newest scoping review, searched to July 2026, found only three glycine sleep trials in total, so there's almost nothing on either side.",
    "counter_sources": [
     {
      "pmid": "42687500",
@@ -199,10 +199,10 @@
    "claim": "Fatigue",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "too_little_research",
    "direction": "improves",
    "studies": 2,
-   "studies_basis": "Hand count of the two randomized trials that rated tiredness after bedtime glycine. Bannai 2012 counts as split: next-day tiredness was lower on day 1 but no different by day 3.",
+   "studies_basis": "Hand count of the two randomized trials that rated tiredness after bedtime glycine. Bannai 2012 counts as split: next-day tiredness was lower on day 1 but no different on day 3. Yamadera 2007 rated daytime sleepiness, not tiredness, so it isn't counted here.",
    "counted_trials": [
     {
      "pmid": "22529837",
@@ -218,21 +218,21 @@
    "participants": 26,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two small trials, one of them only on the first day of three, from the company that sells glycine. Low consistency and serious concerns, so C.",
-   "effect_number": "Day 1 tiredness on a 0 to 100 scale: 33.6, 35.4 and 51 on glycine against 48.3, 53.1 and 59.6 on placebo at 10:00, 14:00 and 18:00 (treatment effect p = 0.022, significant at 14:00 only on follow-up testing). On day 3 there was no difference.",
+   "grade_reason": "Only two tiny trials, 26 people in all, both run with staff of a company that sells glycine. The one with numbers found less tiredness on day 1 and no difference on day 3.",
+   "effect_number": "Day 1 tiredness, 0 to 100 scale: 33.6, 35.4 and 51 on glycine against 48.3, 53.1 and 59.6 on placebo at 10:00, 14:00 and 18:00 (p = 0.022 overall; only 14:00 was clear by itself). Day 3: no difference.",
    "safety_label": null,
-   "real_life": "Roughly 15 points out of 100 less tiredness on the day after one short night, and nothing by the third short night.",
+   "real_life": "About 14 points out of 100 less tired, on average, the day after one short night. By day 3 there was no difference.",
    "groups": [
     {
      "group": "People cutting their sleep short",
-     "finding": "In 7 men sleeping a quarter less than usual for 3 nights, glycine cut next-day tiredness on day 1 and not on day 3."
+     "finding": "All 7 men worked for the company, and the trial was single-blind, so only one side was kept from knowing who got what."
     }
    ],
    "dose": "3 g, 30 minutes to an hour before bed",
    "duration": "3 nights",
-   "plain_english": "The one trial with real numbers took men whose sleep was cut short and gave them 3 g before bed. They felt less tired the next day, though the effect had gone by the third day. There were 7 men in the analysis, all employees of the glycine maker that ran the study. Nothing has tested glycine against ordinary day-to-day tiredness in people sleeping normally.",
+   "plain_english": "The early results look good, but they come from a handful of people and a company that sells glycine. In one trial, 7 men slept a quarter less than usual and felt less tired the next day if they'd had 3 g before bed. By day 3 there was no difference. In the other, 19 women who slept badly felt less tired in the morning, but we have no numbers for it.",
    "sources": [
     {
      "pmid": "22529837",
@@ -244,7 +244,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Data from the VAS test showed significant effects on fatigue on day 1 (p = 0.022); however, no significant effects were observed for sleepiness (p = 0.098, Table 1).",
-     "funding_or_coi": "The volunteers and the authors were Ajinomoto employees and Ajinomoto's review board approved the study, yet the paper declares the research was conducted with no commercial relationships."
+     "funding_or_coi": "Three of the five authors and all the volunteers worked for Ajinomoto, which sells glycine, and its own review board approved the study. The paper declares no commercial relationships that could be a conflict."
     },
     {
      "pmid": null,
@@ -271,7 +271,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the same trial, the sleepiness score (p = 0.098) and the total fatigue questionnaire score (p = 0.08) did not reach significance, and the benefit did not survive to day 3. Seven people is small enough that one or two responders move the average.",
+   "counter_evidence": "In the same 7-man trial, the sleepiness score (p = 0.098) and the total fatigue questionnaire (p = 0.08) showed no clear difference, and nothing was left by day 3.",
    "counter_sources": [
     {
      "pmid": "22529837",
@@ -283,7 +283,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "On day 3, no significant difference was observed between the placebo and glycine treatment groups.",
-     "funding_or_coi": "The volunteers and the authors were Ajinomoto employees and Ajinomoto's review board approved the study, yet the paper declares the research was conducted with no commercial relationships."
+     "funding_or_coi": "Three of the five authors and all the volunteers worked for Ajinomoto, which sells glycine, and its own review board approved the study. The paper declares no commercial relationships that could be a conflict."
     }
    ]
   },
@@ -292,20 +292,15 @@
    "claim": "Blood Glucose",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "too_little_research",
    "direction": "improves",
-   "studies": 4,
-   "studies_basis": "Hand count from the 2024 systematic review plus the trial abstracts. No meta-analysis exists. Diaz-Flores 2013 is counted from the review's table (from a review), because its own abstract reports oxidative stress and blood pressure rather than glucose. Trials of glycine in mixtures, and the uncontrolled 2025 obesity study, are left out.",
+   "studies": 3,
+   "studies_basis": "Hand count; no meta-analysis exists. Diaz-Flores 2013 is counted from the 2024 review, which gives results against placebo (glucose higher in women, A1C lower), because the trial's own abstract doesn't report blood sugar. Gonzalez-Ortiz 2001 was dropped from the count: it reports insulin, not blood sugar. Glycine mixtures and the 2025 obesity study, which had no placebo group, are left out.",
    "counted_trials": [
     {
      "pmid": "12450897",
      "who": "Gannon 2002",
      "result": "benefit"
-    },
-    {
-     "pmid": "11456285",
-     "who": "Gonzalez-Ortiz 2001",
-     "result": "none"
     },
     {
      "pmid": "18852529",
@@ -318,28 +313,32 @@
      "result": "split"
     }
    ],
-   "participants": 155,
+   "participants": 143,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Four small trials pointing different ways, three of them in people with diabetes or metabolic syndrome rather than healthy buyers, and no pooled result. Mixed effect and low consistency both give C.",
+   "grade_reason": "Three small trials in three different groups, and only one of them, a single drink in 9 people, was in healthy adults. The two longer trials disagree on fasting sugar. That's too little to call.",
    "safety_label": null,
-   "effect_number": "No pooled number. A single dose of about 4 to 5 g taken with glucose cut the blood sugar rise by more than half in 9 healthy people. Three months of 5 g three times a day lowered A1C against placebo in 74 people with type 2 diabetes.",
-   "real_life": "Taken with a sugary drink it clearly blunts that one spike. Whether daily glycine moves your fasting number is unsettled, and the two long trials were in people who were already ill.",
+   "effect_number": "Healthy people: one dose of about 4 to 5 g cut the rise after a glucose drink by more than half (9 people). Type 2 diabetes: 15 g a day for 3 months lowered A1C, the 3-month average, more than placebo (74 people; size not in the summary we could read).",
+   "real_life": "If you don't have diabetes, all we have is one sugary drink in 9 people. That says nothing about your everyday blood sugar.",
    "groups": [
     {
+     "group": "Healthy people",
+     "finding": "9 people took it once, with a glucose drink. The blood sugar rise was less than half of what it was with the glucose drink alone."
+    },
+    {
      "group": "People with type 2 diabetes",
-     "finding": "5 g three times a day for 3 months lowered A1C against placebo in 74 patients."
+     "finding": "5 g three times a day for 3 months lowered A1C more than placebo in 74 people."
     },
     {
      "group": "People with metabolic syndrome",
-     "finding": "The same dose for 3 months lowered A1C but fasting glucose rose from where it started, per the review that tabulated the trial."
+     "finding": "Same dose, 3 months, 60 people. Against where they started, A1C fell but fasting sugar rose. Against placebo, a review lists lower A1C but higher blood sugar in women."
     }
    ],
-   "dose": "4 to 5 g with a meal, or 15 g a day in the long trials",
-   "duration": "one meal to 3 months",
-   "plain_english": "Glycine does something to blood sugar, but almost all of it was measured in people with diabetes or metabolic syndrome. Swallowed with a glucose drink, it flattens that spike by more than half. Taken daily at 15 g for three months, it improved long-term sugar control in one diabetes trial while a near-identical trial saw fasting sugar drift upward. Nobody has tested whether the 3 g sleep dose does anything to blood sugar in a healthy person.",
+   "dose": "About 4 to 5 g once, or 15 g a day in the longer trials",
+   "duration": "One drink, or 3 months",
+   "plain_english": "Three small trials have tested this: 9 healthy people, 74 with type 2 diabetes and 60 with metabolic syndrome. In the healthy group, one dose taken with a sugary drink cut the blood sugar spike by more than half. In diabetes, 15 g a day for 3 months lowered the 3-month average more than placebo. In metabolic syndrome that average fell too, but fasting sugar went up, and both of those are against where they started, not against placebo.",
    "sources": [
     {
      "pmid": "12450897",
@@ -366,6 +365,21 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "37851316",
+     "doi": "10.1007/s11357-023-00970-8",
+     "title": "The effect of glycine administration on the characteristics of physiological systems in human adults: A systematic review.",
+     "first_author": "Soh",
+     "year": 2024,
+     "journal": "GeroScience",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "decreased A1C (%), but increased fasting blood glucose and total cholesterol levels when compared to baseline",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The metabolic syndrome trial saw fasting sugar go up, not down. In 12 healthy relatives of people with type 2 diabetes, 5 g raised the insulin response but didn't change how well insulin worked. We found no trial of a 3 g bedtime dose and blood sugar.",
+   "counter_sources": [
+    {
      "pmid": "11456285",
      "doi": "10.1055/s-2001-15421",
      "title": "Effect of glycine on insulin secretion and action in healthy first-degree relatives of type 2 diabetes mellitus patients.",
@@ -386,22 +400,7 @@
      "journal": "GeroScience",
      "type": "systematic review",
      "read": "full_text",
-     "finding_quote": "decreased A1C (%), but increased fasting blood glucose and total cholesterol levels when compared to baseline",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "The two long trials used a starch placebo in people on diabetes medication, the metabolic syndrome trial saw fasting glucose go up rather than down, and genetic work questions whether glycine itself drives the blood sugar link seen in blood tests. No trial has tested glucose in healthy people taking a sleep dose.",
-   "counter_sources": [
-    {
-     "pmid": "37851316",
-     "doi": "10.1007/s11357-023-00970-8",
-     "title": "The effect of glycine administration on the characteristics of physiological systems in human adults: A systematic review.",
-     "first_author": "Soh",
-     "year": 2024,
-     "journal": "GeroScience",
-     "type": "systematic review",
-     "read": "full_text",
-     "finding_quote": "could not be performed due to the large heterogeneity",
+     "finding_quote": "increased blood levels of glucose and high-density lipoprotein (HDL) in females",
      "funding_or_coi": null
     }
    ]
@@ -414,7 +413,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "Hand count. One placebo-controlled trial has measured muscle size on glycine, in intensive care. The dialysis trials compared glycine with branched-chain amino acids and had no placebo group, so they are not counted. No trial has tested glycine in healthy people who lift.",
+   "studies_basis": "Hand count. One placebo-controlled trial has measured muscle size on glycine, in intensive care. The dialysis trial (Genton 2021) compared glycine with branched-chain amino acids and had no placebo group, so it isn't counted. We found no trial in healthy people who lift.",
    "counted_trials": [
     {
      "pmid": "41109034",
@@ -427,10 +426,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "A single 29-person trial in ventilated patients, and nothing at all in healthy lifters. Too little research to grade the claim either way.",
+   "grade_reason": "One 29-person trial in patients on ventilators, and nothing we could find in healthy people who lift. Too little to grade either way.",
    "safety_label": null,
-   "effect_number": "Quadriceps thickness differed by 0.11 cm (95% CI -0.10 to 0.31, p = 0.299) between high-dose glycine and placebo in 29 ventilated intensive care patients, with no difference in muscle fibre diameter.",
-   "real_life": "Nothing here speaks to a lifter. Our bar for a real change is 1.5 kg of lean mass, and no glycine trial has measured that.",
+   "effect_number": "Thigh muscle thickness differed by 0.11 cm (95% CI -0.10 to 0.31, p = 0.299) between high-dose glycine and placebo in intensive care patients, so no clear difference. Muscle fibre size didn't change.",
+   "real_life": "Nothing here speaks to someone who lifts.",
    "groups": [
     {
      "group": "People on dialysis",
@@ -439,7 +438,7 @@
    ],
    "dose": "0.2 to 0.4 g per kg a day in the one placebo trial",
    "duration": "up to 7 days",
-   "plain_english": "Nobody has tested glycine for muscle in healthy people who train. The only placebo-controlled trial was in intensive care patients on ventilators, and muscle thickness and fibre size came out the same. A dialysis trial found glycine held fat-free mass better than branched-chain amino acids, but with no placebo group you cannot tell whether glycine helped or the other supplement hurt. Collagen, which is about a third glycine, is a separate question.",
+   "plain_english": "We found no trial of glycine for muscle in healthy people who train. The only placebo-controlled one was in intensive care patients on ventilators, and it saw no clear difference in muscle. A dialysis trial found people kept more fat-free mass on glycine than on branched-chain amino acids, but with no placebo you can't tell whether glycine helped or the other one hurt. Collagen is a separate question, covered on our Collagen page.",
    "sources": [
     {
      "pmid": "41109034",
@@ -478,7 +477,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The dialysis result is the strongest-looking one and it has no placebo arm, so it cannot show that glycine builds anything. A single bolus of free amino acids matching collagen's profile, glycine included, did not raise muscle or connective tissue protein synthesis after lifting.",
+   "counter_evidence": "The dialysis result looks strongest, but it has no placebo group, so it can't show that glycine builds anything. In 45 young adults, one 30 g dose of free amino acids matching collagen, rich in glycine, didn't raise muscle building after lifting.",
    "counter_sources": [
     {
      "pmid": "40523226",
@@ -502,7 +501,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "Hand count. One crossover trial in trained men used glycine as a comparison arm against glutamine and a calorie-free placebo. The 2024 review of glycine in sport found no other strength trial.",
+   "studies_basis": "Hand count. One crossover trial in trained men gave glycine as a comparison drink against glutamine and plain juice. The dialysis trial (Genton 2021) had no placebo group, so it isn't counted. The 2024 sports review of glycine lists no strength trial of glycine alone.",
    "counted_trials": [
     {
      "pmid": "11834123",
@@ -518,11 +517,11 @@
    "grade_reason": "Six men, one workout, no difference between glycine, glutamine and plain juice. That is too little research rather than a real answer.",
    "safety_label": null,
    "effect_number": "No usable number. Reps to failure on leg press and bench press did not differ between a single 0.3 g per kg dose of glycine, the same dose of glutamine, and plain juice in 6 trained men.",
-   "real_life": "Six men doing one session tells you nothing you can act on.",
+   "real_life": "Six men doing one session tells you next to nothing.",
    "groups": [],
    "dose": "0.3 g per kg once, about 23 g for a 75 kg lifter",
    "duration": "a single session",
-   "plain_english": "The only human strength data comes from a study that used glycine as the comparison drink while testing glutamine. Nobody lifted more reps on any of the three drinks. Six trained men in one session is the entire record, so the honest answer is that this has barely been looked at.",
+   "plain_english": "The only strength trial we found used glycine as the comparison drink while testing glutamine. Nobody lifted more reps on any of the three drinks. That's six trained men in one session, so this has barely been looked at.",
    "sources": [
     {
      "pmid": "11834123",
@@ -561,7 +560,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: glycine supplementation resistance training lean body mass randomized; glycine title plus randomized or placebo 2024 to 2026; and the 2024 sports review of glycine, which lists no strength trial beyond this one.",
+   "counter_evidence": "none found after searching: glycine supplementation resistance training lean body mass randomized; glycine in titles plus randomized, trial or placebo, 2024 to 2026 (newest 38 of 108 titles read); and the 2024 sports review of glycine.",
    "counter_sources": []
   },
   {
@@ -571,9 +570,14 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "neutral",
-   "studies": 3,
-   "studies_basis": "Hand count of randomized trials that ran thinking tests on glycine alone. Two are the bedtime sleep trials; the third gave a single high dose. Studies of brain-wave and startle measures are not thinking tests, so they sit in counter-evidence. Trials in schizophrenia, which use very high doses as an add-on to medication, are left out.",
+   "studies": 4,
+   "studies_basis": "Hand count of randomized trials that ran thinking tests on glycine alone. File 1999 is read from its abstract: a double-blind crossover that beat the comparison on memory, but the abstract doesn't name the placebo, the dose or how many people took part, so we give no total. Yamadera 2007 is split because a later paper reports better memory recognition but no change in reaction time. Brain-wave and startle studies are in counter-evidence. Schizophrenia trials, which add very high doses to medication, are left out.",
    "counted_trials": [
+    {
+     "pmid": "10587285",
+     "who": "File 1999",
+     "result": "split"
+    },
     {
      "pmid": "17972276",
      "who": "Palmer 2008",
@@ -587,28 +591,44 @@
     {
      "pmid": null,
      "who": "Yamadera 2007",
-     "result": "benefit"
+     "result": "split"
     }
    ],
-   "participants": 31,
+   "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three small trials that point different ways: nothing on a big single dose, faster reaction time after a short night, better word recognition in another. Mixed and low consistency, so C.",
+   "grade_reason": "Four small trials that point different ways: better recall in one, nothing at all after one huge dose, and one test out of several improving in each of two sleep trials. Mixed results, so C.",
    "safety_label": null,
-   "effect_number": "No pooled number. Reaction time on a vigilance task was faster on glycine on day 1 (p = 0.003) and day 3 (p = 0.05) in 7 sleep-restricted men, while memory and arithmetic in the same trial, and every test after a single 0.8 g per kg dose in 13 healthy people, showed nothing.",
-   "real_life": "At best this looks like being slightly sharper after a short night, not sharper than your rested self.",
+   "effect_number": "No pooled number. After short nights, reaction time on one attention test was faster on glycine (p = 0.003 on day 1, p = 0.05 on day 3; 7 men). A single dose of 0.8 g per kg changed nothing in 13 healthy men.",
+   "real_life": "Maybe slightly better recall, maybe quicker reactions after a short night. Neither has been repeated by another team.",
    "groups": [
     {
+     "group": "Rested, healthy adults",
+     "finding": "In the 1999 trial, students (average age 21) and middle-aged men (average 59) recalled more. Only the middle-aged men got better at staying focused over time."
+    },
+    {
      "group": "People cutting their sleep short",
-     "finding": "The one reaction-time gain came in 7 men sleeping a quarter less than usual for 3 nights."
+     "finding": "7 men sleeping a quarter less than usual reacted faster on one test, with no clear change in memory or arithmetic."
     }
    ],
-   "dose": "3 g before bed, or a single 0.8 g per kg dose in the high-dose studies",
-   "duration": "one night to 3 nights",
-   "plain_english": "Two of the bedtime sleep trials bolted thinking tests on, and the results are a muddle: faster reaction times after a short night in one, better word recognition in another, nothing on memory or arithmetic. A separate trial gave healthy people a single huge dose, about 56 g for a 70 kg adult, and found nothing on memory or attention at all. There is no sign that glycine makes a well-rested person think better.",
+   "dose": "3 g before bed, or one dose of 0.8 g per kg. The 1999 trial's dose isn't in its summary",
+   "duration": "One dose to 3 nights",
+   "plain_english": "It's a mix. One older trial in healthy adults found better recall with a branded glycine called Bioglycin, but no better focus or multitasking, and the summary we could read doesn't say who paid for it. One huge dose, about 56 g for a 70 kg adult, did nothing in another trial. Two small sleep trials, run with staff of a company that sells glycine, each saw one test improve and others stay flat.",
    "sources": [
+    {
+     "pmid": "10587285",
+     "doi": "10.1097/00004714-199912000-00004",
+     "title": "Beneficial effects of glycine (bioglycin) on memory and attention in young and middle-aged adults.",
+     "first_author": "File",
+     "year": 1999,
+     "journal": "Journal of clinical psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Bioglycin significantly improved retrieval from episodic memory in both the young and the middle-aged groups, but it did not affect focused or divided attention.",
+     "funding_or_coi": "The product, Bioglycin, is made by Konapharma (Switzerland). The abstract doesn't say who paid for the trial."
+    },
     {
      "pmid": "17972276",
      "doi": "10.1002/hup.904",
@@ -631,7 +651,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "In the psychomotor vigilance test, reaction time was significantly decreased in glycine group on both day 1 and day 3",
-     "funding_or_coi": "The volunteers and the authors were Ajinomoto employees and Ajinomoto's review board approved the study, yet the paper declares the research was conducted with no commercial relationships."
+     "funding_or_coi": "Three of the five authors and all the volunteers worked for Ajinomoto, which sells glycine, and its own review board approved the study. The paper declares no commercial relationships that could be a conflict."
     },
     {
      "pmid": null,
@@ -643,7 +663,19 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Glycine lessened daytime sleepiness and improved performance of memory recognition tasks.",
-     "funding_or_coi": "Three of the six authors are Ajinomoto staff, per the author affiliations; Ajinomoto sells glycine. The paper's own funding statement is behind a paywall we could not open."
+     "funding_or_coi": "Three of the six authors are Ajinomoto staff, per the author affiliations; Ajinomoto sells glycine. We couldn't open the full paper, so we haven't seen its funding statement."
+    },
+    {
+     "pmid": "37874350",
+     "doi": "10.1007/s00394-023-03267-w",
+     "title": "Collagen peptide supplementation before bedtime reduces sleep fragmentation and improves cognitive function in physically active males with sleep complaints.",
+     "first_author": "Thomas",
+     "year": 2024,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "found no effect of glycine intake on daytime RT but an increase in the proportion of correct responses in a memory recognition task",
+     "funding_or_coi": "Two co-authors work for Rousselot, a collagen maker."
     },
     {
      "pmid": "37851316",
@@ -658,7 +690,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Large single doses look mildly unhelpful rather than helpful for brain function. A 0.8 g per kg dose blunted prepulse inhibition, a measure of how well the brain filters input, and attenuated mismatch negativity, a pre-attentive change-detection signal, in healthy men.",
+   "counter_evidence": "Large single doses don't look helpful for the brain. In healthy men, 0.8 g per kg weakened two lab measures: how well the brain filters out repeated noise, and how it reacts to a change in sound.",
    "counter_sources": [
     {
      "pmid": "20615931",
@@ -694,30 +726,43 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "No randomized trial of glycine on its own for joint pain was found. Searched PubMed for glycine with osteoarthritis, joint pain, arthritis and tendinopathy, and checked the 2024 systematic review of 50 glycine studies, which lists no joint or pain outcome.",
+   "studies_basis": "We found no randomized trial of glycine alone for joint pain. PubMed searches for glycine with osteoarthritis, joint pain, arthritis and tendons turned up none (we read all the titles), and the 2024 review of 50 glycine studies, searched to April 2022, reports no joint pain result.",
    "counted_trials": [],
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "No trials at all, so nothing to grade. Grey, not a verdict.",
+   "grade_reason": "No trials that we could find, so there's nothing to grade yet.",
    "safety_label": null,
    "effect_number": "No trials, so no number.",
    "real_life": "Nothing is known about glycine on its own for sore joints.",
    "groups": [],
    "dose": "Not studied",
    "duration": "Not studied",
-   "plain_english": "We looked and found no trial of glycine by itself for joint pain. The idea comes from collagen, which is roughly a third glycine, but collagen results are collagen results. If joints are what you care about, read the collagen research rather than buying glycine powder.",
-   "sources": [],
-   "counter_evidence": "none found after searching: glycine osteoarthritis supplementation; glycine joint pain randomized; glycine tendinopathy; plus the 2024 systematic review of glycine in human adults, which reports no joint outcome.",
+   "plain_english": "We looked and found no trial of glycine by itself for joint pain. The idea comes from collagen, which is rich in glycine, but a collagen result isn't a glycine result. The joint research is on our Collagen page.",
+   "sources": [
+    {
+     "pmid": "37851316",
+     "doi": "10.1007/s11357-023-00970-8",
+     "title": "The effect of glycine administration on the characteristics of physiological systems in human adults: A systematic review.",
+     "first_author": "Soh",
+     "year": 2024,
+     "journal": "GeroScience",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "The skeletal system was not assessed in healthy populations.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: glycine osteoarthritis supplementation; glycine joint pain randomized; glycine tendinopathy; plus the 2024 systematic review of glycine in human adults, which reports no joint pain result.",
    "counter_sources": []
   }
  ],
  "dosing": {
-  "typical": "3 g a night is the sleep dose used in every trial. The metabolic trials used 5 g three times a day, and single doses up to 0.8 g per kg have been given in brain research.",
-  "timing": "About an hour before bed for sleep. For blood sugar it was taken with the meal or drink.",
-  "with_food": "Fine either way. The sleep trials gave it in water on its own; the blood sugar trial mixed it into a glucose drink. It tastes sweet, so it dissolves into tea or water easily.",
+  "typical": "All three sleep trials used 3 g a night. The longer blood sugar trials used 5 g three times a day, and brain research has used single doses of 0.8 g per kg.",
+  "timing": "30 minutes to an hour before bed in the sleep trials. In the healthy-adult blood sugar trial it was taken with the glucose drink.",
+  "with_food": "Nobody has compared the two. The sleep trials gave it as a flavoured supplement before bed, and the blood sugar trial gave it with a glucose drink. It tastes sweet.",
   "sources": [
    {
     "pmid": null,
@@ -729,7 +774,7 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "Glycine improved subjective sleep quality and sleep efficacy (sleep time/in-bed time), and shortened PSG latency both to sleep onset and to slow wave sleep without changes in the sleep architecture.",
-    "funding_or_coi": "Three of the six authors are Ajinomoto staff, per the author affiliations; Ajinomoto sells glycine. The paper's own funding statement is behind a paywall we could not open."
+    "funding_or_coi": "Three of the six authors are Ajinomoto staff, per the author affiliations; Ajinomoto sells glycine. We couldn't open the full paper, so we haven't seen its funding statement."
    },
    {
     "pmid": "12450897",
@@ -754,13 +799,25 @@
     "read": "abstract",
     "finding_quote": "They were allocated to one of two treatments, 5 g/d glycine or 5 g/d placebo, po tid, for 3 months.",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "22529837",
+    "doi": "10.3389/fneur.2012.00061",
+    "title": "The effects of glycine on subjective daytime performance in partially sleep-restricted healthy volunteers.",
+    "first_author": "Bannai",
+    "year": 2012,
+    "journal": "Frontiers in neurology",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "each participant took flavored glycine (3 g) or flavored placebo (a reduced form of malt sugar with the same flavor as glycine) 30 min before bedtime",
+    "funding_or_coi": "Three of the five authors and all the volunteers worked for Ajinomoto, which sells glycine, and its own review board approved the study. The paper declares no commercial relationships that could be a conflict."
    }
   ]
  },
  "forms": [
   {
    "form": "Plain glycine powder",
-   "what_we_know": "Free glycine, the form in every sleep trial, usually 3 g stirred into water. It is sweet, which is why it ends up in drink mixes. Nothing suggests one brand or grade works better than another.",
+   "what_we_know": "Free glycine is what the sleep trials used, at 3 g with flavouring added. It's naturally sweet, which is why it turns up in drink mixes. We found no trial comparing one brand or grade with another.",
    "sources": [
     {
      "pmid": null,
@@ -772,7 +829,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Glycine improved subjective sleep quality and sleep efficacy (sleep time/in-bed time), and shortened PSG latency both to sleep onset and to slow wave sleep without changes in the sleep architecture.",
-     "funding_or_coi": "Three of the six authors are Ajinomoto staff, per the author affiliations; Ajinomoto sells glycine. The paper's own funding statement is behind a paywall we could not open."
+     "funding_or_coi": "Three of the six authors are Ajinomoto staff, per the author affiliations; Ajinomoto sells glycine. We couldn't open the full paper, so we haven't seen its funding statement."
     },
     {
      "pmid": null,
@@ -790,7 +847,7 @@
   },
   {
    "form": "Magnesium glycinate or bisglycinate",
-   "what_we_know": "Magnesium bound to glycine, sold for sleep. The trial behind it tested 250 mg of elemental magnesium and found a small benefit on insomnia scores. Read those results as magnesium results: the label is sold on its magnesium, and the glycine that rides along is a fraction of the 3 g used in the glycine trials.",
+   "what_we_know": "Magnesium bound to glycine, sold for sleep. In a trial of 155 adults, 250 mg of magnesium came with about 1.5 g of glycine, half the 3 g in the glycine trials, and insomnia scores improved a little more than on placebo. The trial can't tell you which half did the work, so it isn't a glycine result.",
    "sources": [
     {
      "pmid": "40918053",
@@ -800,15 +857,27 @@
      "year": 2025,
      "journal": "Nature and science of sleep",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "The effect size was small (Cohen's d = 0.2), indicating a modest benefit.",
+     "funding_or_coi": "Product made by Biogena (Austria). Funding statement not found in what we could read."
+    },
+    {
+     "pmid": "40918053",
+     "doi": "10.2147/NSS.S524348",
+     "title": "Magnesium Bisglycinate Supplementation in Healthy Adults Reporting Poor Sleep: A Randomized, Placebo-Controlled Trial",
+     "first_author": "Schuster",
+     "year": 2025,
+     "journal": "Nature and science of sleep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "providing a total daily dose of 250 mg of magnesium and 1523 mg of glycine",
      "funding_or_coi": "Product made by Biogena (Austria). Funding statement not found in what we could read."
     }
    ]
   },
   {
    "form": "Glycine with N-acetylcysteine (GlyNAC)",
-   "what_we_know": "Two supplements at once, studied for ageing rather than sleep. A 24-person trial reported broad improvements in older adults, but a larger 114-person trial from Nestle missed its main glutathione target. Either way, these are results for the pair, not for glycine.",
+   "what_we_know": "Two supplements at once, studied for ageing, not sleep. A trial of 24 older adults reported broad improvements, but a 114-person trial by Nestle staff missed its main target, raising the antioxidant glutathione. Either way, those are results for the pair, not for glycine.",
    "sources": [
     {
      "pmid": "35975308",
@@ -838,7 +907,7 @@
   },
   {
    "form": "Collagen peptides",
-   "what_we_know": "Collagen is roughly a third glycine, which is why people treat it as a glycine source. A bedtime collagen trial in 13 active men cut the number of awakenings but changed nothing about how fast or how long they slept, and the scoping review says nobody has tested whether glycine is what does the work.",
+   "what_we_know": "Collagen is rich in glycine: 15 g has about 3.5 g. In 13 active men, 15 g before bed cut the number of times they woke, but not how fast they fell asleep or how long they slept. The 2026 review says nobody has tested whether glycine is what does it.",
    "sources": [
     {
      "pmid": "37874350",
@@ -848,7 +917,7 @@
      "year": 2024,
      "journal": "European journal of nutrition",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "CP supplementation did not influence sleep quantity, latency, or efficiency, but reduced awakenings and improved cognitive function in physically active males with sleep complaints.",
      "funding_or_coi": "Two co-authors work for Rousselot, a collagen maker."
     },
@@ -863,15 +932,27 @@
      "read": "abstract",
      "finding_quote": "current evidence supports biological plausibility for glycine as a candidate mechanism that may contribute to collagen-related sleep effects, but mediation has not been directly tested",
      "funding_or_coi": "Authors are listed at Think Healthy Group, LLC, a nutrition consultancy."
+    },
+    {
+     "pmid": "37874350",
+     "doi": "10.1007/s00394-023-03267-w",
+     "title": "Collagen peptide supplementation before bedtime reduces sleep fragmentation and improves cognitive function in physically active males with sleep complaints.",
+     "first_author": "Thomas",
+     "year": 2024,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A 15 g CP dose was selected as it contains ~ 3.5 g of glycine, an amount shown to enhance sleep quality",
+     "funding_or_coi": "Two co-authors work for Rousselot, a collagen maker."
     }
    ]
   }
  ],
  "safety": {
-  "upper_limit": "There is no official upper limit. Trials have used 3 g a night for a few nights, 15 g a day for 3 months in people with diabetes or metabolic syndrome, and 30 to 60 g a day in psychiatric research. Nobody has tested years of daily use in healthy people.",
-  "side_effects": "Stomach upset and soft stools are the usual complaints, and they turn up as the dose climbs. A small safety study of a 9 g bedtime dose found digestive symptoms that the authors called not serious, and no extra daytime sleepiness. Splitting or lowering the dose is the obvious fix. Glycine is sweet, so it can taste cloying in large amounts.",
-  "interactions": "Clozapine is the one that matters. Two placebo-controlled trials added 30 to 60 g a day of glycine to clozapine in schizophrenia; neither improved symptoms, and in one the clozapine-only group got better on positive symptoms while the glycine group did not, which the authors read as glycine working against the drug. Those doses are 10 to 20 times a sleep dose, and no one has tested 3 g with clozapine.",
-  "talk_to_clinician_first": "If you take clozapine or another antipsychotic. If you are pregnant: isotope work suggests the body needs more glycine in late pregnancy, which is sometimes read as a reason to supplement, but no trial has tested a glycine supplement in pregnancy for either benefit or safety. If you have kidney or liver disease, where amino acid handling changes.",
+  "upper_limit": "We don't have an official limit to point to. Trials have tested 3 g for up to 4 nights, 9 g in one safety study, 15 g a day for 3 months in people with diabetes or metabolic syndrome, and 30 to 60 g a day in psychiatric research. Nobody we found has tested months or years of nightly use in healthy people.",
+  "side_effects": "At 3 g, the trials covered 37 people for a few nights. What we could read mentions no side effects, but doesn't say anyone checked. At 9 g, a safety study by a company that sells glycine saw stomach symptoms after the bedtime dose, which it called not serious, and no extra daytime sleepiness. At 60 g a day, 8 of 12 people in one trial quit over the taste or nausea.",
+  "interactions": "Clozapine is the one that matters. Two placebo-controlled trials added 30 or 60 g of glycine a day to clozapine in schizophrenia, and neither improved symptoms. In one, people on clozapine and placebo improved while the glycine group didn't, so the authors think glycine may get in the drug's way. Those doses are 10 to 20 times a sleep dose, and we found no trial of 3 g with clozapine.",
+  "talk_to_clinician_first": "If you take clozapine or another antipsychotic. If you're pregnant: a study of 17 women suggests the body needs more glycine late in pregnancy, but we found no trial testing a glycine supplement in pregnancy for benefit or safety. If you have kidney or liver disease: the trials in healthy adults don't cover you.",
   "sources": [
    {
     "pmid": null,
@@ -932,13 +1013,25 @@
     "read": "full_text",
     "finding_quote": "regular glycine supplementation has not been studied to be safe for humans",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "29955481",
+    "doi": "10.9740/mhc.2016.11.266",
+    "title": "Glycinergic signaling in the human nervous system: An overview of therapeutic drug targets and clinical effects.",
+    "first_author": "Schmidt",
+    "year": 2016,
+    "journal": "The mental health clinician",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "8 dropped out of the treatment group due to intolerance of taste and/or nausea prior to study completion",
+    "funding_or_coi": null
    }
   ]
  },
  "myths": [
   {
-   "claim": "Magnesium glycinate is a way of getting your glycine",
-   "reality": "It is a way of getting magnesium. The sleep trial behind magnesium bisglycinate dosed 250 mg of elemental magnesium, and its small benefit belongs to the magnesium. The glycine attached is far short of the 3 g the glycine trials used, so if you want the glycine dose, buy glycine.",
+   "claim": "Magnesium glycinate gives you a full dose of glycine",
+   "reality": "About half. In the main sleep trial, the daily dose held 250 mg of magnesium and about 1.5 g of glycine, against 3 g in the glycine sleep trials. It helped insomnia scores slightly, but nobody can say whether that was the magnesium, the glycine or both.",
    "sources": [
     {
      "pmid": "40918053",
@@ -948,15 +1041,15 @@
      "year": 2025,
      "journal": "Nature and science of sleep",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Participants were randomly assigned to either magnesium bisglycinate supplementation (250 mg elemental magnesium, daily) or placebo capsules.",
+     "read": "full_text",
+     "finding_quote": "providing a total daily dose of 250 mg of magnesium and 1523 mg of glycine",
      "funding_or_coi": "Product made by Biogena (Austria). Funding statement not found in what we could read."
     }
    ]
   },
   {
    "claim": "Collagen helps sleep because of its glycine",
-   "reality": "Possible, untested. The bedtime collagen trial reduced awakenings but did not change sleep length, latency or efficiency, and collagen trials against other proteins have not shown collagen ahead. The 2026 review says the glycine explanation has never been tested directly.",
+   "reality": "Possible, but untested. In a bedtime trial of 13 men, collagen cut the number of wake-ups but didn't change how long they slept or how fast they fell asleep. In trials against a milk protein it didn't come out ahead. The 2026 review says the glycine explanation has never been tested directly.",
    "sources": [
     {
      "pmid": "42687500",
@@ -978,7 +1071,7 @@
      "year": 2024,
      "journal": "European journal of nutrition",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "CP supplementation did not influence sleep quantity, latency, or efficiency, but reduced awakenings and improved cognitive function in physically active males with sleep complaints.",
      "funding_or_coi": "Two co-authors work for Rousselot, a collagen maker."
     }
@@ -986,7 +1079,7 @@
   },
   {
    "claim": "The GlyNAC anti-ageing results show what glycine does",
-   "reality": "They show what glycine plus N-acetylcysteine did in 24 people. A bigger 114-person trial of the same pair in healthy older adults missed its main glutathione endpoint. Neither tells you anything about glycine alone, and neither was about sleep.",
+   "reality": "They show what glycine plus N-acetylcysteine did, in a trial of 24 older adults. A bigger trial of the same pair in 114 healthy older adults missed its main target. Neither one tells you anything about glycine alone.",
    "sources": [
     {
      "pmid": "35821844",
@@ -1004,7 +1097,7 @@
   },
   {
    "claim": "Glycine is a proven sleep aid",
-   "reality": "Three small trials, 11 to 19 people each, a few nights long, with authors from the company that sells it. No meta-analysis could be run. That is enough to make it worth trying and not enough to call it proven.",
+   "reality": "Not yet. Only two trials measured sleep itself, with 19 and 11 people, for 2 to 4 nights, and staff of a company that sells glycine worked on both. The results look good, but nobody has repeated them in a bigger, independent trial.",
    "sources": [
     {
      "pmid": "37851316",
@@ -1034,7 +1127,7 @@
   },
   {
    "claim": "A bigger dose works better",
-   "reality": "Nothing supports that. At 9 g before bed the main extra finding was digestive symptoms, and single doses around 0.8 g per kg, about 56 g for a 70 kg adult, did nothing for memory or attention and dented two brain filtering measures. Every sleep result comes from 3 g.",
+   "reality": "We found nothing to support that. All three sleep trials used 3 g. At 9 g before bed, a safety study saw stomach symptoms. One dose of about 56 g for a 70 kg adult did nothing for memory or attention.",
    "sources": [
     {
      "pmid": null,
@@ -1065,14 +1158,16 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Yamadera 2007 is the only trial that measured sleep latency with polysomnography, and the full text is on Wiley, which this session's network blocks. We have the direction from the abstract but not the minutes, so the Falling Asleep row has no number.",
-  "Both Inagawa 2006 papers (the sleep trial and the 9 g safety study) are on J-STAGE, which we could not reach, so they were read as abstracts only.",
-  "Scite check pending: the daily limit was used up on 2026-12-23. Every cited DOI was checked in OpenAlex instead and none came back retracted. Re-check the two Sleep and Biological Rhythms papers first, since the sleep rows lean on them.",
-  "Study counts for sleep are a judgement call. The reviews say three glycine sleep trials; we score Sleep Quality as 2 because Bannai 2012 rated next-day tiredness rather than sleep. A reviewer could reasonably put Sleep Quality at 3 and Fatigue at 1.",
-  "Diaz-Flores 2013's glucose results come from the table in Soh 2024, not from the paper itself, whose abstract reports oxidative stress and blood pressure. Its fasting glucose rise is described against baseline, not against placebo.",
-  "Blood Pressure was considered as a row and left out: only one randomized glycine trial reports it (systolic down in men in Diaz-Flores 2013, p = 0.043) and a non-randomized pilot. Worth adding if the reviewer thinks buyers look for it.",
-  "No glycine trial we found used the PSQI, so the Sleep Quality cut-off in the rubric could not be applied to the numbers.",
-  "Nothing was found for joint pain, and nothing in healthy people who lift. We state that as searched-and-not-found, not as a null result."
+  "File 1999 (Cognition) was read from its abstract only. It is a double-blind, randomized crossover of Bioglycin in healthy adults, but the abstract does not name the placebo, the dose, the number of people or who paid, and no review we could open fills those in. Get the full paper. Without this trial, Cognition has three trials and would drop to D (too little research).",
+  "File 1999 is marked split, not benefit: recall improved in both age groups, focused and divided attention did not. This matches how Bannai 2012 and Yamadera 2007 are counted.",
+  "Yamadera 2007 is open access, but this session's network can't reach the publisher. We have the direction from the abstract, not the minutes, so Falling Asleep has no number.",
+  "Both Inagawa 2006 papers (the sleep trial and the 9 g safety study) were read as abstracts only. The number of people in the safety study isn't in its abstract.",
+  "Scite check pending: the daily limit was used up on 2026-12-23. Every cited DOI was matched in OpenAlex instead and none came back retracted. Re-check the two Sleep and Biological Rhythms papers first.",
+  "Diaz-Flores 2013's blood sugar results come from the 2024 review, not the paper. The review gives directions only, no sizes.",
+  "Blood Pressure was left out as a row: one randomized glycine trial reports it (top number down in men, Diaz-Flores 2013, p = 0.043).",
+  "No glycine trial reports a change in PSQI score. Bannai 2012 used the PSQI once, at the start (4.7).",
+  "The Collagen page this file points to (Joint Pain, Muscle Mass) has no data file yet.",
+  "Nothing was found for joint pain or for healthy people who lift. That is searched and not found, not a null result."
  ],
  "search_log": [
   {
@@ -1093,22 +1188,22 @@
   {
    "tool": "PubMed",
    "query": "glycine[Title] AND (randomized OR trial OR placebo) AND 2024:2026[pdat]",
-   "results": "108 hits, newest 40 scanned; no new glycine-alone sleep, glucose or muscle trial beyond Ali Abdelhamid 2025 and Tan 2025 (uncontrolled)."
+   "results": "108 hits; titles of the newest 38 read, the other 70 not. Nothing new for our rows. Two recent glycine trials on outcomes we don't cover: alcohol craving (41189445, no effect) and brain waves under ketamine (41800586). Tan 2025 in severe obesity (41107432) had no placebo group."
   },
   {
    "tool": "PubMed",
    "query": "glycine[Title] AND (glucose OR HbA1c OR insulin OR glycemic)[Title] AND (randomized OR placebo)",
-   "results": "13 hits; the usable ones are Gannon 2002 and Gonzalez-Ortiz 2001. No newer glucose trial of glycine alone."
+   "results": "13 hits; all titles read. Gannon 2002 and Gonzalez-Ortiz 2001 are the only trials of oral glycine alone on blood sugar or insulin. The rest are surgical irrigation fluid, rehydration drinks, zinc lozenges, gut absorption and intravenous glycine."
   },
   {
    "tool": "PubMed",
    "query": "glycine supplementation resistance training lean body mass randomized trial healthy adults",
-   "results": "1 hit, not a glycine trial. No trial of glycine in healthy lifters found."
+   "results": "1 hit (28351156), a soy isoflavone and exercise trial. No trial of glycine in healthy lifters found."
   },
   {
    "tool": "PubMed",
    "query": "glycine osteoarthritis / joint pain / arthritis / tendinopathy supplementation trials",
-   "results": "9 hits, none a glycine-alone joint trial."
+   "results": "9 hits; all titles read, none a joint trial of glycine alone. A second search (glycine in the title plus joint, arthritis, tendon or cartilage, humans) gave 0 hits."
   },
   {
    "tool": "PubMed",
@@ -1118,7 +1213,7 @@
   {
    "tool": "PubMed",
    "query": "glycine[Title] AND (tolerability OR adverse OR safety) AND (oral OR supplementation)",
-   "results": "52 hits; nearly all are dental powder, ferrous bis-glycinate or unrelated drugs. No dedicated safety trial of supplemental glycine in healthy adults."
+   "results": "126 hits on re-run; not screened in full, so we don't claim that no safety trial exists. The 9 g study (Inagawa 2006) isn't in PubMed; it came from OpenAlex."
   },
   {
    "tool": "PubMed",
@@ -1139,6 +1234,26 @@
    "tool": "Consensus",
    "query": "glycine supplementation sleep quality randomized controlled trials",
    "results": "Returned the same Japanese trials plus reviews; no additional glycine-alone trial."
+  },
+  {
+   "tool": "PubMed",
+   "query": "glycine or Bioglycin with memory, attention or cognition in healthy volunteers",
+   "results": "10 hits; all titles read. Adds File 1999. The others are Palmer 2008, a glycine, glutamine and niacin mixture, a glycine prodrug (milacemide), glycine transporter drugs, and schizophrenia papers."
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "bioglycin (full text); works citing File 1999; File 1999 record",
+   "results": "No open paper gives the trial's placebo, dose, number of people or funder. Schmidt 2016 and Thomas 2024 were opened in full and only mention it in passing."
+  },
+  {
+   "tool": "Consensus",
+   "query": "Bioglycin oral glycine versus placebo memory attention healthy young and middle-aged adults File 1999 dose",
+   "results": "20 papers; no further trial of oral glycine alone on thinking in healthy adults, and no extra detail on File 1999."
+  },
+  {
+   "tool": "PubMed Central",
+   "query": "Full texts of Thomas 2024, Schuster 2025, Schmidt 2016 and Ramos-Jimenez 2024",
+   "results": "Thomas gives Yamadera 2007's reaction-time result and collagen's glycine content; Schuster gives 1,523 mg of glycine a day; Schmidt gives dropouts at 60 g a day."
   }
  ]
 }

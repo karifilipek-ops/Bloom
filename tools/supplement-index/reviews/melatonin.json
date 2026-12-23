@@ -1,131 +1,356 @@
 {
  "slug": "melatonin",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "Melatonin is a body-clock signal, not a sleeping pill: it gets you to sleep a few minutes sooner, does little for sleep quality, and earns its place mainly for jet lag and a late body clock. Take 0.5 to 5 mg half an hour to two hours before the bedtime you want, skip the 10 mg gummies, and keep them away from children.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Falling Asleep",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 17,
-   "why_if_different": "Pooled SOL about -7 min (Ferracioli-Oda 2013, fixed; -10 min random), Brzezinski 2005 -4 min, Maruani 2023 PR melatonin -6.3 min subjective / -5.1 objective. Cut-off table: 10 min noticeable, 5 trivial, so small. 15-19 trials, consistent direction, low-to-moderate trial quality. Much bigger in delayed sleep phase (-23 min, van Geijlswijk 2010) which belongs in groups, not the headline."
+   "why_if_different": "Pooled SOL about -7 min (Ferracioli-Oda 2013, fixed; -10 min random), Brzezinski 2005 -4 min, Maruani 2023 PR melatonin -6.3 min subjective / -5.1 objective. Cut-off table: 10 min noticeable, 5 trivial, so small. 15-19 trials, consistent direction, low-to-moderate trial quality. Much bigger in delayed sleep phase (-23 min, van Geijlswijk 2010) which belongs in groups, not the headline. | AGREE on B. Our count differs: the file says 19 trials, which is Ferracioli-Oda's whole-review total; the sleep-latency pool was 15 (Q df = 14). I said 17 from Brzezinski; 15 is the right number under the counting rule."
   },
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": 23,
-   "why_if_different": "Fatemeh 2022 pooled PSQI -1.24 (23 RCTs, I2 81%) is below the 1.5-point trivial line in RUBRIC's table; Ferracioli-Oda SMD 0.22 sits right on the small/trivial boundary. Rubric says judge real-life units first, so trivial -> D. Honestly borderline: a defensible C if the SMD is treated as the main result. Subgroups are disease populations (respiratory -2.20, metabolic -2.74), not healthy buyers."
+   "why_if_different": "Fatemeh 2022 pooled PSQI -1.24 (23 RCTs, I2 81%) is below the 1.5-point trivial line in RUBRIC's table; Ferracioli-Oda SMD 0.22 sits right on the small/trivial boundary. Rubric says judge real-life units first, so trivial -> D. Honestly borderline: a defensible C if the SMD is treated as the main result. Subgroups are disease populations (respiratory -2.20, metabolic -2.74), not healthy buyers. | AGREE on D, same number, same reasoning. Keep it: vitamin-d's C on an almost identical PSQI change is the row that is out of step, not this one."
   },
   {
    "claim": "Jet Lag",
-   "ours": null,
+   "ours": "A",
    "mine": "B",
    "my_effect": "moderate",
    "my_studies": 10,
-   "why_if_different": "Only evidence is Cochrane Herxheimer 2001 (10 trials, 9 usable, search last updated 2008, no new trials found). 8 of 10 trials positive, NNT 2, but every outcome is a subjective jet-lag rating and there is no modern replication or GRADE rating. Consistent but old and soft, so B rather than A."
+   "why_if_different": "Only evidence is Cochrane Herxheimer 2001 (10 trials, 9 usable, search last updated 2008, no new trials found). 8 of 10 trials positive, NNT 2, but every outcome is a subjective jet-lag rating and there is no modern replication or GRADE rating. Consistent but old and soft, so B rather than A. | DIFFER: ours A/large, mine B/moderate. Mechanically A is reachable (10 trials, high consistency, NNT 2 read as a large effect), so this is a judgement call, not a rule breach. I still think B is the honest grade: the only source's last search was 2008, every outcome is a subjective jet-lag rating, the NNT came from the 2 trials that reported usable data, and no pooled effect size exists. If A stays it needs a grade_override saying so."
   },
   {
    "claim": "Anxiety",
-   "ours": null,
+   "ours": "B",
    "mine": "A",
    "my_effect": "moderate",
    "my_studies": 18,
-   "why_if_different": "Cochrane Madsen 2020: preoperative anxiety VAS -11.69 (95% CI -13.80 to -9.59), 18 trials, 1264 participants, moderate certainty; postoperative much smaller (-5.04). Crosses the 10-point noticeable line on a 0-100 scale. Mechanically A. But this is a hospital premedication claim, 50-120 min after a tablet before surgery, not everyday anxiety."
+   "why_if_different": "Cochrane Madsen 2020: preoperative anxiety VAS -11.69 (95% CI -13.80 to -9.59), 18 trials, 1264 participants, moderate certainty; postoperative much smaller (-5.04). Crosses the 10-point noticeable line on a 0-100 scale. Mechanically A. But this is a hospital premedication claim, 50-120 min after a tablet before surgery, not everyday anxiety. | DIFFER: ours B, mine A. Theirs follows its own inputs (consistency moderate + effect small -> B), mine read 11.7 mm on a 0 to 100 scale as moderate against the nearest cut-off line (Pain 0 to 100, noticeable 10). I concede B as defensible and withdraw the A: with no Anxiety line in the cut-off table, the cautious reading wins. The table should gain that line."
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 23,
-   "why_if_different": "Mohammadi 2025 SBP -2.34 mmHg (95% CI -4.13 to -0.55, 23 trials, I2 70%, GRADE low), DBP null. Just over the 2 mmHg trivial line and well under the 5 mmHg noticeable line. Grossman 2011 found -6.1 for controlled-release only and nothing for fast-release; Lee 2022 asleep SBP -3.57 with CI crossing zero; Lauritzen 2026 (n=15, T2D) null. Borderline C."
+   "why_if_different": "Mohammadi 2025 SBP -2.34 mmHg (95% CI -4.13 to -0.55, 23 trials, I2 70%, GRADE low), DBP null. Just over the 2 mmHg trivial line and well under the 5 mmHg noticeable line. Grossman 2011 found -6.1 for controlled-release only and nothing for fast-release; Lee 2022 asleep SBP -3.57 with CI crossing zero; Lauritzen 2026 (n=15, T2D) null. Borderline C. | DIFFER: ours C, mine B. Theirs set consistency low where I set moderate, which is the better call given GRADE low, I2 70% and three reviews that disagree. I concede C."
   },
   {
    "claim": "Migraines",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 9,
-   "why_if_different": "Two 2026 meta-analyses of the same ~9 RCTs disagree: PMID 41627537 reports -1.54 headache days and response rate RR 1.38, while the network meta-analysis PMID 41139810 finds no significant difference vs placebo. Trials split too: Goncalves 2016 positive vs placebo, Alstadhaug 2010 Class I negative, Ebrahimi-Monfared 2017 only as add-on. Real split -> mixed -> C."
+   "why_if_different": "Two 2026 meta-analyses of the same ~9 RCTs disagree: PMID 41627537 reports -1.54 headache days and response rate RR 1.38, while the network meta-analysis PMID 41139810 finds no significant difference vs placebo. Trials split too: Goncalves 2016 positive vs placebo, Alstadhaug 2010 Class I negative, Ebrahimi-Monfared 2017 only as add-on. Real split -> mixed -> C. | AGREE on C and on mixed. Count differs: ours 3 (hand count of adult placebo-controlled trials), mine 9 (the two 2026 meta-analyses). The rubric says take the count from the newest good meta-analysis, so 9."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
-   "why_if_different": "Guo 2026 pooled endurance SMD 0.58, but its own split shows time-to-exhaustion 0.62 (p=0.008) and time trials 0.38 (p=0.4, I2 65%). RUBRIC's endurance rule: if only time to exhaustion improves, the row is mixed with low consistency. Drummond 2024 found nothing for time trial or VO2. Trials are tiny (10-30 people, 266 across 19 studies)."
+   "why_if_different": "Guo 2026 pooled endurance SMD 0.58, but its own split shows time-to-exhaustion 0.62 (p=0.008) and time trials 0.38 (p=0.4, I2 65%). RUBRIC's endurance rule: if only time to exhaustion improves, the row is mixed with low consistency. Drummond 2024 found nothing for time trial or VO2. Trials are tiny (10-30 people, 266 across 19 studies). | AGREE on C, mixed, 8 trials. Quality: they call it good on Guo's high GRADE rating; I would say some_concerns given 266 participants across 19 trials, but it does not move the grade."
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 7,
-   "why_if_different": "Guo 2026 CK SMD 0.59 (7 trials, I2 0%) with funnel asymmetry flagged by the authors; LDH 0.45 non-significant. Drummond 2024 concludes melatonin is not ergogenic but may aid recovery. Nearly all from one Tunisian group, n=10-20 soccer players, mostly adolescents, biomarker-led rather than soreness or performance in ordinary lifters."
+   "why_if_different": "Guo 2026 CK SMD 0.59 (7 trials, I2 0%) with funnel asymmetry flagged by the authors; LDH 0.45 non-significant. Drummond 2024 concludes melatonin is not ergogenic but may aid recovery. Nearly all from one Tunisian group, n=10-20 soccer players, mostly adolescents, biomarker-led rather than soreness or performance in ordinary lifters. | AGREE on C. Count 6 against my 7, which is a hand-count boundary, not a disagreement."
   },
   {
    "claim": "Alertness",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 11,
-   "why_if_different": "Direction depends entirely on timing. Sumsuzzman 2021: daytime melatonin cut accuracy in healthy adults (SMD -0.74, 95% CI -1.03 to -0.45); Atkinson 2005 lowered alertness and short-term memory; Suhner 1998 flagged subjective sleepiness while driving. Against that, PR melatonin improved next-morning alertness in 55+ insomnia patients (Lemoine 2007 -15.7 vs -6.8 mm; Wade 2007 responder 26% vs 15%). Genuinely two-directional -> C."
+   "why_if_different": "Direction depends entirely on timing. Sumsuzzman 2021: daytime melatonin cut accuracy in healthy adults (SMD -0.74, 95% CI -1.03 to -0.45); Atkinson 2005 lowered alertness and short-term memory; Suhner 1998 flagged subjective sleepiness while driving. Against that, PR melatonin improved next-morning alertness in 55+ insomnia patients (Lemoine 2007 -15.7 vs -6.8 mm; Wade 2007 responder 26% vs 15%). Genuinely two-directional -> C. | AGREE on C and on mixed. Count 8 against my 11; theirs is a clean hand count of the trials in the row, mine included three from the prolonged-release side."
   },
   {
    "claim": "Muscle Damage",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 7,
-   "why_if_different": "Guo 2026: CK SMD 0.59 (95% CI 0.29 to 0.89, 7 trials, I2 0%), LDH 0.45 non-significant, ASAT 0.99 with I2 80%. Authors report funnel asymmetry for LDH and ASAT and caution on CK. Under 10 trials so not A; 4 or more and one direction so not C. A blood marker, so the row should say plainly that it is not soreness or strength."
+   "why_if_different": "Guo 2026: CK SMD 0.59 (95% CI 0.29 to 0.89, 7 trials, I2 0%), LDH 0.45 non-significant, ASAT 0.99 with I2 80%. Authors report funnel asymmetry for LDH and ASAT and caution on CK. Under 10 trials so not A; 4 or more and one direction so not C. A blood marker, so the row should say plainly that it is not soreness or strength. | AGREE on B. Effect differs: ours moderate, mine small. SMD 0.59 is over the 0.5 line, so moderate is right and I withdraw small."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 27,
-   "why_if_different": "The newest dedicated review, Dias 2026 (31 RCTs, 27 for fasting glucose), found no significant reduction in fasting glucose; Lauritzen 2021 also null (g -0.07, 95% CI -0.22 to 0.08). Mohammadi 2025's -11.63 mg/dL is the outlier and is driven by cardiometabolic-disease trials with high heterogeneity and GRADE low. Two of three pooled results null -> none -> D."
+   "why_if_different": "The newest dedicated review, Dias 2026 (31 RCTs, 27 for fasting glucose), found no significant reduction in fasting glucose; Lauritzen 2021 also null (g -0.07, 95% CI -0.22 to 0.08). Mohammadi 2025's -11.63 mg/dL is the outlier and is driven by cardiometabolic-disease trials with high heterogeneity and GRADE low. Two of three pooled results null -> none -> D. | DIFFER: ours C/mixed, mine D/none. Two of the three pooled results (Dias 2026, Lauritzen 2021) are null for fasting glucose; only Mohammadi 2025 is positive, with GRADE low. But the acute near-meal impairment is real and documented, so direction neutral with mixed is defensible, and C keeps the row visible where D might hide a warning. I concede C, noting the pooled fasting-glucose result is null."
   },
   {
    "claim": "Natural Melatonin",
-   "ours": null,
+   "ours": "Likely Safe",
    "mine": "Likely Safe",
    "my_effect": "none",
    "my_studies": 3,
-   "why_if_different": "Few trials measured own production directly. Wright 1986 (2 mg, 3-4 weeks) found no change in LH, GH, T4, testosterone or cortisol, and endogenous melatonin onset advanced 1-3 h in 5 of 12 people, a timing shift rather than shutdown. Lemoine 2007 found no rebound insomnia or withdrawal after 3 weeks of PR 2 mg. Nagl 2026 describes a dose-dependent phase shift, not suppression. 1-3 direct measurements and nothing long-term -> Likely Safe, not Safe."
+   "why_if_different": "Few trials measured own production directly. Wright 1986 (2 mg, 3-4 weeks) found no change in LH, GH, T4, testosterone or cortisol, and endogenous melatonin onset advanced 1-3 h in 5 of 12 people, a timing shift rather than shutdown. Lemoine 2007 found no rebound insomnia or withdrawal after 3 weeks of PR 2 mg. Nagl 2026 describes a dose-dependent phase shift, not suppression. 1-3 direct measurements and nothing long-term -> Likely Safe, not Safe. | AGREE on Likely Safe. Their count is 1 (Wright 1986 alone, the only direct measurement), mine was 3 (adding the two withdrawal trials). 1 is the stricter and better reading of 'measured directly'."
   },
   {
    "claim": "Heart Failure",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Caution",
    "my_effect": "too_little_research",
    "my_studies": 0,
-   "why_if_different": "A real but unsettled signal: Nnadi et al., AHA Scientific Sessions 2025, TriNetX records of 130,828 adults with insomnia, melatonin a year or longer, heart failure 4.6% vs 2.7%, HR 1.89 (95% CI 1.78-2.00), plus more HF hospitalisation and double all-cause death. Conference abstract, not peer reviewed, confounding by indication, no insomnia severity. NHANES (Khan 2026) found no association (HF aOR 0.88, 95% CI 0.43 to 1.80) but captures only 30-day use and prevalent disease. Conflicting, so Caution, not Unclear and not Harm. No randomised evidence either way."
+   "why_if_different": "A real but unsettled signal: Nnadi et al., AHA Scientific Sessions 2025, TriNetX records of 130,828 adults with insomnia, melatonin a year or longer, heart failure 4.6% vs 2.7%, HR 1.89 (95% CI 1.78-2.00), plus more HF hospitalisation and double all-cause death. Conference abstract, not peer reviewed, confounding by indication, no insomnia severity. NHANES (Khan 2026) found no association (HF aOR 0.88, 95% CI 0.43 to 1.80) but captures only 30-day use and prevalent disease. Conflicting, so Caution, not Unclear and not Harm. No randomised evidence either way. | DIFFER: ours Unclear, mine Caution. By the letter of the rubric Unclear fits (results conflict, nobody has measured it directly). But the row's own safety label, 'Signal not settled, no trials', is word for word the rubric's definition of Caution, so the grade and the label contradict each other. Pick one, and either way give the abstract's numbers."
   },
   {
    "claim": "Birth Outcomes",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Caution",
    "my_effect": "too_little_research",
    "my_studies": 2,
-   "why_if_different": "No trial of ordinary supplement doses in healthy pregnancy. Nagl 2026 reports melatonin crosses the placenta unchanged and reaches breast milk, that a phase I trial of 30 mg/day in early-onset preeclampsia saw more small-for-gestational-age babies than historical controls, and that a 10-60 mg intrapartum trial saw more special care nursery admissions, with no breastfeeding pharmacokinetic or safety trials at all. German BfR advises avoidance. Caution on a precautionary basis, with the reason stated."
+   "why_if_different": "No trial of ordinary supplement doses in healthy pregnancy. Nagl 2026 reports melatonin crosses the placenta unchanged and reaches breast milk, that a phase I trial of 30 mg/day in early-onset preeclampsia saw more small-for-gestational-age babies than historical controls, and that a 10-60 mg intrapartum trial saw more special care nursery admissions, with no breastfeeding pharmacokinetic or safety trials at all. German BfR advises avoidance. Caution on a precautionary basis, with the reason stated. | DIFFER: ours Unclear, mine Caution. Theirs rests on 'no trial has reported harm from supplement doses', which is true. Mine rests on what the opened source does report at higher doses (more small-for-gestational-age infants at 30 mg/day, more special-care-nursery admissions at 10 to 60 mg intrapartum), placental and breast-milk transfer, no breastfeeding data at all, and a national risk assessor advising avoidance. The page already tells people to avoid it, so the grade is lagging its own text."
   },
   {
    "claim": "Serotonin Syndrome",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Unclear",
    "my_effect": "too_little_research",
    "my_studies": 0,
-   "why_if_different": "Nobody has measured this directly. Erland 2017 found undeclared serotonin in 8 of 31 products at 1-75 micrograms, which is a labelling problem rather than a demonstrated interaction, and my searches found no case report of melatonin-induced serotonin syndrome. Fluvoxamine raises melatonin levels (a CYP1A2 interaction, drowsiness), which is not the same thing. Unclear, never orange, and I doubt this row earns a place on the page."
+   "why_if_different": "Nobody has measured this directly. Erland 2017 found undeclared serotonin in 8 of 31 products at 1-75 micrograms, which is a labelling problem rather than a demonstrated interaction, and my searches found no case report of melatonin-induced serotonin syndrome. Fluvoxamine raises melatonin levels (a CYP1A2 interaction, drowsiness), which is not the same thing. Unclear, never orange, and I doubt this row earns a place on the page. | AGREE on Unclear, and it matches the rhodiola row (Caution there, where real case reports exist). I still think the row should go."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Blood Pressure, groups",
+   "problem": "The group 'Controlled release at night' reports '6.1 mmHg lower (95% CI 1.5 to 10.7) with controlled release in 7 trials and 221 people'. In Grossman 2011 the 7 trials and 221 participants are the whole review (3 controlled-release plus 4 fast-release), and the pooled result across all 7 was not significant; the 6.1 mmHg comes from the 3 controlled-release trials only. The next group repeats the shape: Lee 2022's 3.57 mmHg is a controlled-release subgroup, but it is reported 'in 4 trials', which is that review's total.",
+   "fix": "Write '6.1 mmHg lower in the 3 controlled-release trials, while all 7 trials pooled (221 people) showed no effect', and give Lee's controlled-release pool its own trial count or drop the count.",
+   "evidence_pmids": [
+    "21966222",
+    "35388609"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Jet Lag, finding_quote and effect_number",
+   "problem": "The row quotes 'Nine of the ten trials found that melatonin...' and repeats '9 of 10 trials positive' in effect_number, plain_english and the 'It is a sleeping pill' myth. That sentence matches the 2001 PubMed abstract, but the current Cochrane version of the same review (PMC8958662, updating search 12 February 2008, no new trials found) says 'Eight of the ten trials'. The page states a count its own source now contradicts.",
+   "fix": "Quote the current Cochrane text and change every '9 of 10' to 'eight of ten'; note that the 2008 update found no new trials.",
+   "evidence_pmids": [
+    "11279722"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Heart Failure",
+   "problem": "Two problems in the page's most consequential row. (1) It never gives the signal's size: the AHA 2025 abstract covered 130,828 propensity-matched adults with insomnia and reported heart failure in 4.6% against 2.7%, HR 1.89 (95% CI 1.78 to 2.00), about three times the heart-failure hospitalisation and roughly double all-cause death. Those figures are in Nagl 2026, which this file read in full, so a reader cannot tell whether 'more heart failure' means a sliver or an 89% relative rise. (2) The grade is Unclear while the safety label reads 'Signal not settled, no trials', which is word for word the rubric's definition of Caution.",
+   "fix": "Add one calm sentence with the numbers and the design in the same breath ('4.6% against 2.7% over 5 years, HR 1.89, from matched health records of 130,828 adults with insomnia, presented as a conference abstract that cannot show cause'), then settle grade and label: Caution with this label, or Unclear with a label that claims no signal.",
+   "evidence_pmids": [
+    "43176672",
+    "42167796"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Falling Asleep, studies",
+   "problem": "studies is 19, which is Ferracioli-Oda 2013's whole-review total. Only 15 trials contributed the sleep-onset latency pool that the headline 7.06 minutes comes from (heterogeneity reported with df = 14); total sleep time came from 13. The rubric forbids using the review total. grade_reason also says 'Nineteen trials agree that melatonin shortens sleep onset' when the row itself cites Choi 2022, which found no effect in adults.",
+   "fix": "studies 15, studies_basis 'sleep-latency pool in Ferracioli-Oda 2013'; soften 'agree' to 'point the same way, with one review finding no effect in adults'.",
+   "evidence_pmids": [
+    "23691095",
+    "36179487"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Falling Asleep, headline against applies_to",
+   "problem": "applies_to is null, meaning generally healthy adults, but the headline 7.1 minutes comes from trials in people with primary sleep disorders. The row's own first group gives the healthy and insomnia-only figure as 4.0 minutes, which is below the 5-minute trivial line in the cut-off table. The number a healthy buyer should read is the smaller one.",
+   "fix": "Lead with 'about 4 to 7 minutes, depending on who was studied' and say in effect_number which population each figure is from.",
+   "evidence_pmids": [
+    "23691095",
+    "15649737"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Jet Lag, grade",
+   "problem": "A is reachable from the recorded inputs, but it rests on a single review whose last search was 2008, on outcomes that are all subjective jet-lag ratings, and on an NNT of 2 that the reviewers derived from only the two trials reporting usable data; no pooled effect size exists. A fresh PubMed sweep of melatonin and jet lag from 2002 onwards found no newer meta-analysis and no new randomised trial in real travellers, only simulated-jet-lag and narrative work. A is the strongest grade on the page sitting on its oldest and softest evidence.",
+   "fix": "Grade B, or keep A with a grade_override recording the age and subjectivity, and say plainly in the row that nothing has tested this in travellers for over twenty years.",
+   "evidence_pmids": [
+    "11279722",
+    "32303523"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Birth Outcomes, and the 'It lowers testosterone' myth",
+   "problem": "Luboshitzky 2002 is described in both places as 'an uncontrolled 6-month study of 3 mg in 8 healthy men'. PubMed indexes it as a 6-month double-blind, placebo-controlled crossover randomised trial, and the file's own source entry types it 'RCT'. Calling the one study that shows a reproductive signal 'uncontrolled' understates it, and a semen-quality study is not a birth outcome in the first place.",
+   "fix": "Describe it as a small double-blind placebo-controlled crossover trial, and move it out of Birth Outcomes into a fertility line or the myths section.",
+   "evidence_pmids": [
+    "12065466"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Birth Outcomes, counter_evidence and grade",
+   "problem": "counter_evidence says 'No trial has reported harm to a pregnancy from supplement doses either; the gap is in research'. True of supplement doses, but the page omits what its own full-text source reports at higher doses: a phase I trial of 30 mg a day in early-onset preeclampsia had more small-for-gestational-age infants than historical controls, a 10 to 60 mg intrapartum trial had more special-care-nursery admissions, there is no breastfeeding pharmacokinetic or safety trial at all, and the German BfR advises avoidance. A reader is told to avoid it while the grade says Unclear.",
+   "fix": "Add both findings with their doses, keep the 'high dose, not supplement dose' qualifier, and move the grade to Caution on a stated precautionary basis.",
+   "evidence_pmids": [
+    "43176672"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Migraines, studies and sources",
+   "problem": "studies is 3, a hand count of adult placebo-controlled trials, while the two 2026 meta-analyses each pooled 9 randomised trials (about 780 patients); the rubric says take the count from the newest good meta-analysis. The row also cites only the null 2026 network meta-analysis and not the other 2026 meta-analysis, which found 1.54 fewer headache days a month, a response-rate RR of 1.38 and a large drop in attack duration. As written, the row reads as if the newest pooled evidence is uniformly null when two 2026 pools disagree.",
+   "fix": "studies 9 from the newest pool, add the second 2026 meta-analysis as a source, and say in grade_reason that the two 2026 analyses disagree. C and mixed still stand.",
+   "evidence_pmids": [
+    "41139810",
+    "41627537",
+    "32347977"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Serotonin Syndrome",
+   "problem": "The row has 0 studies, grade Unclear, and its substance (serotonin in 26% of tested products) already appears under Forms, label accuracy; the fluvoxamine point belongs in interactions, where it also already appears. Its 'What is missing' group ends with 'We did not run a dedicated case-report search', which is internal process language on a visitor-facing page. I ran that search: PubMed returns no case report of melatonin-induced serotonin syndrome.",
+   "fix": "Drop the row and keep the contamination finding in Forms. If it stays, replace the internal note with 'A search for case reports found none'.",
+   "evidence_pmids": [
+    "27855744",
+    "43176672"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Sleep Duration (missing row)",
+   "problem": "Extra minutes slept has nowhere to live, as proposed_claims already notes, and it is the second thing a buyer asks. The numbers exist in sources the file has already read: about 8 minutes more total sleep in Ferracioli-Oda 2013 (fixed effect; the random-effects estimate was not significant, p = 0.184, and objective total sleep time did not move), 12.8 minutes in Brzezinski 2005, 0.38 hours in children, and 24 minutes of daytime sleep after a night shift in Liira 2014. It is a different outcome in different units from a questionnaire score, so it should not be a line under Sleep Quality.",
+   "fix": "Add a Sleep Duration row with those four figures; on any reasonable cut-off it grades D or C, and saying '8 to 13 minutes' plainly is more useful to a buyer than burying it in a quote.",
+   "evidence_pmids": [
+    "23691095",
+    "15649737",
+    "25113164",
+    "31982807"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "Sleep Quality, against the same claim on vitamin-d (compare.py)",
+   "problem": "Melatonin is graded D/trivial on a pooled PSQI change of 1.24 points from 23 trials. Vitamin D is graded C/mixed on a pooled PSQI change of 1.32 points from 5 trials. Same scale, same outcome, both below the rubric's 1.5-point trivial line, different grades. Melatonin's row is the stricter and better-supported one.",
+   "fix": "Leave melatonin at D and re-check the vitamin-d Sleep Quality row against the cut-off table.",
+   "evidence_pmids": [
+    "33417003"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "medium",
+   "where": "Anxiety, and RUBRIC's cut-off table",
+   "problem": "The cut-off table has no line for anxiety scores, so this row called 11.7 mm on a 0 to 100 VAS 'small'; the nearest line (Pain, 0 to 100: noticeable 10, trivial below 5) puts 11.7 just past clearly noticeable. Four supplements now carry an Anxiety row, so the standard should be written down rather than decided per file. Separately, this row is surgical premedication only: the page says so clearly in applies_to and plain_english, but any view that lines claims up side by side shows 'Anxiety B' next to ashwagandha's everyday-anxiety B.",
+   "fix": "Add an anxiety line to the cut-off table, then regrade all four rows against it; carry the 'before an operation' qualifier into any comparison view.",
+   "evidence_pmids": [
+    "33319916"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "Safety, children",
+   "problem": "The safety block gives 260,435 paediatric ingestions over ten years but not what came of them, in either direction: of those, 27,795 were treated at a health facility, about 1% needed intensive care, 5 were ventilated and 2 died, while CDC emergency-department data for under-fives show 93.5% were discharged without admission.",
+   "fix": "Add one sentence with both halves, so a parent can judge the size of the risk rather than only its count.",
+   "evidence_pmids": [
+    "35653284",
+    "43176672"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "low",
+   "where": "Safety, interactions finding_quote",
+   "problem": "The quote from Nagl 2026 drops the parenthesis '(as contraceptives or hormone replacement therapy)' from the middle of the sentence without an ellipsis. Every other quote I checked against its source was verbatim.",
+   "fix": "Restore the words or mark the omission.",
+   "evidence_pmids": [
+    "43176672"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Falling Asleep",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Search results describe a modest effect and cite a 26-trial analysis of about 9 minutes faster, called a small effect; the letter grade for sleep latency did not render.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sleep Quality",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Cites the same 23-trial pool, about 1 point on the PSQI, and says that is generally not considered clinically meaningful; notes the benefit was smaller again in people with a sleep disorder.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sleep Duration (we have no row)",
+   "our_grade": "no row",
+   "their_grade": "B",
+   "their_view": "Graded B with a small improvement on their sleep topic page. This is the clearest gap: they grade the outcome we have not yet created.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Jet Lag",
+   "our_grade": "A",
+   "their_grade": "not visible",
+   "their_view": "Says melatonin can reduce jet lag and help adjust to a new time zone, citing the same 2002 Cochrane review, and elsewhere calls circadian-problem evidence limited. The jet lag rows in their table showed no grade or effect size.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Listed as grade B, 'Small Improvement', under high blood pressure. Nothing visible on night-time or controlled-release specifically.",
+   "agree": "no"
+  },
+  {
+   "claim": "Migraines",
+   "our_grade": "C",
+   "their_grade": "A (migraine duration)",
+   "their_view": "Their table grades migraine duration A with a moderate decrease; frequency and severity appeared without a grade. Settled from the studies, not from their grade: the two 2026 pooled analyses disagree on frequency, and the one we are missing reports a large drop in attack duration, which is where their A sits. C stays, and the duration number should be added.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Endurance and Muscle Damage",
+   "our_grade": "C and B",
+   "their_grade": "B (power output)",
+   "their_view": "Grades power output B, small improvement, and summarises the same 19-trial, 266-participant review: evening dosing helps next-day performance, pre-exercise dosing does not, muscle-damage evidence less settled.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Safety, dose and children",
+   "our_grade": "Caution-level text, no single grade",
+   "their_grade": "not applicable",
+   "their_view": "Typical 3 to 10 mg, studied 0.1 to 25 mg, doses to 75 mg without serious adverse events; most common effects daytime drowsiness, headache, abnormal dreams, dizziness, lower body temperature; cites the CDC paediatric-ingestion report including two infant deaths; says many products do not contain what the label claims; pregnancy use not established and discouraged.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }
