@@ -19,10 +19,10 @@ const PAGES = {
 };
 (async () => {
   const browser = await chromium.launch();
-  const open = async (dir, width) => {
+  const open = async (dir, width, base = BASE) => {
     const ctx = await browser.newContext({ viewport: { width: width || 390, height: 844 }, reducedMotion: "reduce" }), p = await ctx.newPage();
-    await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== BASE || u.pathname.startsWith("/ingest")) return r.abort(); await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
-    p.on("pageerror", (e) => ok(false, dir + ": " + e.message)); await p.goto(BASE + "/" + dir + "/"); await p.waitForTimeout(700); return p;
+    await ctx.route("**/*", async (r) => { const u = new URL(r.request().url()), f = path_.join(ROOT, path_.normalize(decodeURIComponent(u.pathname)), u.pathname.endsWith("/") ? "index.html" : ""); if (u.origin !== base || u.pathname.startsWith("/ingest")) return r.abort(); await (fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" })).catch(() => {}); });
+    p.on("pageerror", (e) => ok(false, dir + ": " + e.message)); await p.goto(base + "/" + dir + "/"); await p.waitForTimeout(700); return p;
   };
   const pick = (p, name, v) => p.click(`:is(.seg[data-name="${name}"], #${name}) button[data-value="${v}"]`);
   const fill = async (p, o) => { for (const [k, v] of Object.entries(o)) await p.fill("#" + k, v); };
@@ -48,13 +48,21 @@ const PAGES = {
     if (await p.locator("#bf").count()) { await go(p); await slide(p, "bf", "30"); ok(!await shown(p), dir + ": moving the body fat slider clears it"); await go(p); await p.evaluate(() => { document.querySelector(".bf-guide").open = true; }); await p.click(".bf-card >> nth=1"); ok(!await shown(p), dir + ": so does tapping a body fat picture"); }
     await p.evaluate(() => { document.querySelectorAll("#form input[type=number]").forEach((i) => { i.value = ""; }); }); await pick(p, "units", "metric");
     eq(await p.evaluate(() => [...document.querySelectorAll("#form input[type=number]")].filter((i) => i.value).map((i) => i.id)), [], dir + ": empty boxes stay empty");
-    await p.context().close();
-    for (const w of [320, 360, 375, 390]) for (const u of ["imperial", "metric"]) {      // no page slides sideways under a result
+    // Back from Google sign-in, on a page that starts in the other unit: auth.js replays the answers, and the unit switch must not convert them again.
+    // (Accounts are off on the public address, so this part runs on localhost, with nothing outside it reachable.)
+    await p.context().close(); if (dir.startsWith("fiber")) return fits();
+    const l = await open(dir, 390, "http://localhost"); await resumed(l); await l.context().close(); return fits();
+    async function resumed(p) { for (const s of c.set || []) await pick(p, ...s); await fill(p, c.fill); await pick(p, "units", "metric"); await go(p); const was = await read(p, c.metric);
+    await p.evaluate(() => { const own = window.BMSaveSource && window.BMSaveSource.snapshot(), i = own ? own.inputs : {}, f = document.getElementById("form");
+      if (!own) { f.querySelectorAll(".seg[data-name]").forEach((g) => { if (g.dataset.value != null) i[g.dataset.name] = g.dataset.value; }); f.querySelectorAll("select[id]").forEach((e) => { i[e.id] = e.value; }); f.querySelectorAll("input[id]").forEach((e) => { if (!e.closest(".bm-save") && /number|range/.test(e.type) && e.value !== "") i[e.id] = parseFloat(e.value); }); }
+      localStorage.clear(); localStorage.setItem("bm.resume", JSON.stringify({ page: location.pathname, t: Date.now(), cid: "00000000-0000-4000-8000-000000000001", at: new Date().toISOString(), queued: false, inputs: i })); });
+    await p.reload(); await p.waitForTimeout(1500); eq(await read(p, c.metric), was, dir + ": the same numbers after signing in"); ok(await shown(p), dir + ": and the result with them"); }
+    async function fits() { for (const w of [320, 360, 375, 390]) for (const u of ["imperial", "metric"]) {      // no page slides sideways under a result
       const q = await open(dir, w); for (const s of c.set || []) await pick(q, ...s);
       await fill(q, c.fill); if (dir.startsWith("strength")) await fill(q, { bw: "260", "w-squat": "655" });
       if (u === "metric") await pick(q, "units", u); await go(q);
       ok(await shown(q) && await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll("#results .tbl-wrap")].every((t) => !t.offsetParent || t.scrollWidth <= t.clientWidth + 1)), `${dir}: fits ${w}px in ${u}`); await q.context().close();
-    }
+    } }
   };
 
   const others = {
