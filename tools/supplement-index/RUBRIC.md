@@ -1,85 +1,92 @@
-# Supplement Research Index: grading rules (pilot v0.2)
+# Supplement Research Index: grading rules (v1.0)
 
-Status: PILOT, not approved by Tony. Internal research. Nothing here is published (`tools/` never deploys).
+Status: approved direction (Tony, 2026-12-23), being tested on 5 supplements. Internal; `tools/` never deploys.
+Replaces v0.2, which split "does it help" from "how sure are we" and confused readers.
 
-## The core idea: two separate answers
-Each benefit gets a **verdict** (what the research shows) and an **evidence grade** (how sure we can be).
-They are independent. "BCAAs don't add muscle if you already eat enough protein" can have a high grade:
-the grade means "we know", never "it works".
+## What a visitor sees
+One row per claim: **claim name | grade | effect | studies**. Nothing else on the row except, when needed, who it applies to.
+One scale, one color per grade. No "helps / doesn't help / studies disagree" groups.
 
-### Verdict (one per outcome)
-- `works`: consistent benefit people would notice or care about
-- `probably_helps`: leans positive, with real limits (small effect, narrower group, weaker trials)
-- `mixed`: good-faith trials disagree, or the effect vanishes in the better ones
-- `probably_no_effect`: leans null
-- `no_effect`: consistent, adequately sized null results
-- `possible_harm`: evidence leans toward harm
-- `unknown`: too little human research to lean either way
+| Grade | Plain meaning | Color |
+|---|---|---|
+| A | Many studies agree, and the effect is at least moderate | green |
+| B | Good support, but the effect is smaller or less consistent | light green |
+| C | Early, small or conflicting results | yellow |
+| D | Barely studied, or studied and it doesn't work (the effect column says which) | grey |
+| F | Makes this outcome worse | red |
+| Safe / Caution / Harm | Safety rows only | green / orange / red |
 
-Safety questions (`kind: safety`) use their own verdicts, so good news never reads as a failure:
-`no_harm_seen` / `possible_harm` / `harm` / `unclear`. "No harm seen" is not "proven safe".
+The grade answers "how well does research support this claim?" It is about the claim, never the whole supplement.
 
-### Kind (what sort of result this is)
-- `felt`: something a person could notice or that matters to their life (strength, soreness, fractures, living longer)
-- `lab_marker`: a number from a test (muscle protein synthesis, blood level, triglycerides, blood pressure). It can be
-  certain and still not mean a felt benefit. Say so in `plain_english`. Lab markers never headline a supplement.
-- `safety`: a harm question
+## Claim names (hard rule, checked by validate.py)
+- Names come from `claims.json`, spelled exactly. Need a new one? Propose it in `proposed_claims`; don't use it.
+- The plain name of the outcome, 1 to 3 words, title case: "Blood Pressure", "Cognition", "Cancer Mortality".
+- Never a direction ("Lower", "Better", "Fewer", "Preventing"), a group ("in older adults"), a dose, a bracket, "(lab)", or two things
+  joined with "and", "&" or "/".
+- One row per claim. Different results in different groups go inside the row, in `groups`.
+- Same thing = same name on every supplement.
 
-### Evidence grade (certainty only)
-- **A**: a systematic review/meta-analysis (or very large trials) with roughly 10+ RCTs or 1,000+ people, broadly
-  consistent, and no serious bias problem that could flip the answer. Consistent with GRADE high/moderate.
-- **B**: meta-analysis of several RCTs (about 4+) or 2+ solid independent RCTs, mostly consistent, with a real
-  limitation (small trials, heterogeneity, narrow population, some bias).
-- **C**: a few small or short RCTs, or a larger set that conflicts or is badly biased. The answer could change.
-- **D**: one small trial, or only observational, animal or mechanistic evidence.
-Tie-breakers (added in v0.2):
-- **The authors' own GRADE rating is the starting point when reported:** high = A, moderate = B, low = C, very low = C or D.
-  Going one step higher needs a stated reason; never go two.
-- **Count the trials behind this exact claim,** not the whole review, and remember that overlapping meta-analyses reuse
-  the same trials. Ten reviews of the same 15 small trials are 15 small trials.
-- **The grade covers the claim exactly as worded.** If part of it is solid and part is shaky, split it.
-- **Lean mass is not muscle.** Whole-body lean/fat-free mass and directly measured muscle size are separate outcomes.
-- **Null subgroup or wide interval = not enough data,** not proof of no effect. C at best.
-- **When good meta-analyses conflict,** verdict `mixed`, grade C, unless a clear quality difference settles it.
-- **Trials of a different ingredient** (leucine alone for BCAAs) are supporting context. They can't set the grade.
-- **Suspicious positives** (inconsistent numbers, no dropouts, undeclared sponsor) go in `counter_evidence`, with the reason.
-- **One very large, well-run trial** can earn a B on its own.
-Guides, not a calculator: when a grade departs from the counts, say why in `grade_reason`. If the paper's own GRADE
-rating is reported, quote it; do not grade more than one level above it without a stated reason.
-Observational links never earn above D for "taking it causes X" (rare exception: explain).
+## How the grade is worked out
+Record five inputs; `validate.py` works out the letter from them.
+1. `effect`: `large` / `moderate` / `small` / `mixed` / `none` / `too_little_research`
+   - Judge size by real-life meaning first (kg, mmHg, points on a scale against the smallest change that matters), then SMD
+     (about 0.2 small, 0.5 moderate, 0.8 large). Use the main pooled result for the row's group.
+   - `mixed`: good trials or reviews point different ways. `none`: studied (4+ trials, or one very large one) and it doesn't move.
+   - `too_little_research`: 0 or 1 trials, or a couple of tiny ones that can't answer it.
+2. `direction`: `improves` / `worsens` / `neutral`
+3. `studies`: how many separate human randomized trials tested this exact claim. Always a number, never null, never the whole review's
+   total. Take it from the newest good meta-analysis for this outcome; if none, count the trials yourself. Say which in `studies_basis`.
+4. `consistency`: `high` (nearly all point the same way, pooled interval clear of zero) / `moderate` (interval clear of zero, but trials
+   vary a lot or a decent review disagrees) / `low`
+5. `quality`: `good` / `some_concerns` / `serious_concerns` (use the authors' GRADE or risk-of-bias rating: high = good, moderate or
+   low = some, very low = serious)
 
-### Effect size (benefit actually seen, in the named group)
-`none` / `small` / `moderate` / `large` / `unclear`. Use the pooled number (SMD about 0.2 / 0.5 / 0.8, or absolute
-units: kg, %, mmHg, minutes) and always record the number with its confidence interval. Judge practical size over the
-SMD when they disagree, and say so. Real-world units (kg, points on a scale, minutes) always win over the SMD. Relative-risk claims need the absolute difference too where reported.
+Letter:
+- worsens -> F
+- none, or too_little_research -> D
+- mixed, or low consistency, or serious_concerns, or fewer than 4 studies -> C
+- 10+ studies, high consistency, moderate or large effect -> A
+- everything else -> B
+You may move one letter with `grade_override` = a specific reason. Expect to use it rarely.
 
-### Who it's for
-Every outcome names its population: healthy, trained, untrained, older, deficient/low intake, or a named condition.
-Every outcome also names its comparator (`placebo`, `no supplement`, `more protein`...).
-Never let a result in deficient or ill people read as a result for everyone. Split the outcome if they differ.
+## Who the row is for
+Grade the typical buyer: a generally healthy adult. If a claim only makes sense in a group (joint pain in rheumatoid arthritis, migraines),
+name it in `applies_to`. If only a subgroup benefits, grade the general result and put the subgroup in `groups` with its own numbers.
+Never let a result in deficient or ill people read as a result for everyone.
+
+## Safety rows (`type: safety`)
+Real worries people have or that trials measured (kidneys, heart rhythm, hair loss, stomach). Grades are words:
+- `Safe`: 4+ trials at usual doses in healthy people, and no sign of real harm. Effect column: "No harm found". Always add who it covers, and
+  what isn't known (long-term, existing disease) in `groups` or `plain_english`. A harmless test quirk (creatinine on creatine) is not harm.
+- `Caution`: harm at high doses, in some people, or a signal not yet settled. The effect column says what.
+- `Harm`: harm at usual doses in ordinary users.
+- Fewer than 4 trials and no signal: `Caution` with effect "Too little research", or leave it as a note in `safety`.
+
+## Not rows
+Lab mechanisms nobody buys a supplement for (muscle protein synthesis) go inside the related claim. Medical uses in serious illness
+(BCAAs in liver disease) go in `medical_notes`.
+Lean mass and muscle size are one row, "Muscle Mass"; explain water weight inside when it matters, and grade the row as a whole.
 
 ## Evidence rules
-1. Every outcome needs 1 to 4 key sources you actually opened in this run through a tool (abstract at minimum; full
-   text when free and it matters). Record `read`: `abstract` or `full_text`. Never cite from memory.
-2. Copy PMID, DOI, title, year and numbers from the tool result. `finding_quote` is verbatim, under 40 words.
-3. Prefer the newest good meta-analysis, plus the strongest evidence AGAINST your verdict. Look for it on purpose
-   (search "no effect", null trials, critiques). Record it in `counter_evidence`, or say none was found.
-4. Check every cited DOI with Scite `verify_papers`. Never use retracted papers; note corrections and concerns.
-5. Note industry funding / conflicts where the abstract or text states them. Don't guess.
-6. Don't know = say so. Null, "unclear" and "not reported" are good answers. Invented precision is the worst failure.
+1. Only cite sources you opened in this run through a tool. Record `read`: `abstract` or `full_text`. Never cite from memory.
+2. Copy PMID, DOI, title, year and numbers from the tool result. `finding_quote` is verbatim, 40 words or fewer, and about THIS claim.
+3. Prefer the newest good meta-analysis of randomized trials, plus the strongest evidence against your grade. Search for it on purpose.
+4. Check cited DOIs with Scite `verify_papers`. Never use retracted papers; note corrections.
+5. Note industry funding where stated. Null means not seen, never "none".
+6. A number belongs to the group and comparison it came from. Don't attach a whole-review number to one claim.
+7. Don't know = say so. Invented precision is the worst failure.
+8. Don't look at Examine.com while researching. Comparison is the fresh-eyes reviewer's job, so the two stay independent.
 
-## Outcomes to cover
-6 to 14 per supplement (split by population before merging): the reasons people actually buy it (including popular claims that turn out weak), gym,
-body composition and health. Include at least one popular claim that the evidence does not support, if one exists.
-
-## Myths
-Each myth gets an evidence grade too: how sure we are of the `reality` line.
-
-## Safety
-Each major safety worry that has trial data is a graded outcome (`kind: safety`), not only a note.
-Upper limit (with authority), common side effects, medication interactions, who should talk to a clinician first.
-Sourced like everything else. Education, not medical advice. No disease-treatment claims in reader copy.
+## Coverage
+Do every claim listed for the supplement in `claims.json` (`supplements`), then add any other claim from the vocabulary with real trial
+data that a buyer would look for. If a listed claim truly has no trials, keep the row as D / too_little_research with `studies: 0`.
+Order rows by what buyers care about most.
 
 ## Writing
-`plain_english` is for a smart friend with no science background: short, casual, direct, accurate, hedged honestly.
-No em dashes. No hype. Say what the number means in real life.
+`plain_english`: 2 to 4 short sentences to a smart friend. Casual, direct, hedged honestly. No em dashes, no hype, no jargon without
+a plain gloss. Say what the number means in real life. Education, not medical advice; no disease-treatment promises.
+
+## Review order
+1. Researcher writes the file. 2. Fact-checker re-opens the studies and corrects numbers, counts and grades.
+3. Fresh-eyes reviewer, who has not seen this file's reasoning, reads it as a visitor and compares it with Examine's public results. Gaps are
+settled from the studies, never by copying Examine.
