@@ -164,8 +164,17 @@
     scale: '<path fill-rule="evenodd" d="M7.6 3.5h8.8a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H7.6a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4zM8.8 7v3.2h6.4V7z"/>',
     tape: '<path fill-rule="evenodd" d="M10 3.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm0 5.2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6z"/><rect x="10" y="15.9" width="11.5" height="2.6" rx="1"/>'
   };
-  function hicon(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (F[n] || F.check) + "</svg>"; }
-  function icon(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || I.check) + "</svg>"; }
+  // The shared line icon family (P12, assets/icons via assets/js/line-icons.js) through BMMembers.lic, wherever both are
+  // loaded (the members page). Saved habits keep their icon names: LIC_ALIAS maps the four whose file has another name,
+  // and a name the family doesn't have draws the check. The classic/demo page (no members.js or no line-icons.js) keeps
+  // the drawings above.
+  var LIC_ALIAS = { apple: "fiber", flame: "tdee", scale: "weight", tape: "muscle" };
+  function licName(n) { var k = LIC_ALIAS[n] || n, A = window.BMLineIcons; return A && A[k] ? k : "check"; }
+  function lic(n, size) { var M = window.BMMembers; return M && M.lic && window.BMLineIcons ? M.lic(licName(n), size || 24) : ""; }
+  function hicon(n, size) { return lic(n, size) || hiconOwn(n, size); }
+  function icon(n, size) { return lic(n, size) || iconOwn(n, size); }
+  function hiconOwn(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (F[n] || F.check) + "</svg>"; }
+  function iconOwn(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || I.check) + "</svg>"; }
   var ICONS = ["steps", "walk", "dumbbell", "heart", "stretch", "flame", "plate", "leaf", "drop", "apple", "jar", "pot", "book", "moon", "pen", "phone", "scale", "tape", "star", "check"];
   function fmtN(n) { return Number(n || 0).toLocaleString("en-US"); }   // 8000 -> 8,000
   // one color per category: Move, Fuel, Focus (habits you make yourself: neutral)
@@ -666,7 +675,7 @@
     main += '<form class="hb-form mb-hbform" data-form="habit" novalidate><section class="mb-card mb-main mb-hbedit">' +
       '<div class="mb-hbname">' + '<span class="hb-ic ' + catClass(t && t.group) + '">' + hicon(f.icon || (t && t.icon) || "check") + "</span>" +
       (S.renaming || !f.name || S.formErrors.name ? '<div class="hb-field" style="flex:1;margin:0"><label class="hb-sr" for="hb-name">Habit name</label><input class="hb-input" id="hb-name" data-f="name" maxlength="60" autocomplete="off" value="' + esc(f.name) + '" placeholder="Name your habit"' + (S.formErrors.name ? ' aria-invalid="true" aria-describedby="err-name"' : "") + ">" + ferr("name") + "</div>"
-        : '<div class="mb-hbnm"><b>' + esc(f.name) + "</b><small>" + esc(src) + '</small></div><button type="button" class="mb-hbpen" data-act="rename" aria-label="Rename">' + ICON_PEN + "</button>") + "</div>";
+        : '<div class="mb-hbnm"><b>' + esc(f.name) + "</b><small>" + esc(src) + '</small></div><button type="button" class="mb-hbpen" data-act="rename" aria-label="Rename">' + (lic("pen", 20) || ICON_PEN) + "</button>") + "</div>";
     if (t && t.options) main += '<div class="hb-focus"><span class="hb-label">Focus</span><div class="hb-chips" role="group" aria-label="Focus">' + t.options.map(function (o) {
       return '<button type="button" data-opt="' + esc(o.template) + '" aria-pressed="' + (o.template === f.template) + '">' + esc(o.label) + "</button>"; }).join("") + "</div></div>";
     main += '<div class="hb-field"><span class="hb-label" id="lbl-track">Track by</span>' + seg("Track by", [["binary", "Done / not done"], ["amount", "Amount"]], weekly ? "binary" : f.kind, weekly) + "</div>";
@@ -1853,5 +1862,5 @@
   if (window.BMAuth) onAuth();
   // if the account system never loads (blocked script), say so rather than spin forever
   setTimeout(function () { if (!window.BMAuth && root.querySelector(".hb-loading")) { S.gateMsg = "Sign-in didn't load. Check your connection."; renderError(); } }, 8000);
-  window.__habits = Object.assign(window.__habits || {}, { state: function () { return S; }, render: render, player: function () { return player(); }, xpGainText: xpGainText });   // tests only (errors.js adds errText)
+  window.__habits = Object.assign(window.__habits || {}, { state: function () { return S; }, render: render, player: function () { return player(); }, xpGainText: xpGainText, icons: { names: ICONS, alias: LIC_ALIAS, hicon: hicon, icon: icon, licName: licName } });   // tests only (errors.js adds errText)
 })();

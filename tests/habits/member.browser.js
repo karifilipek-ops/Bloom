@@ -16,6 +16,7 @@ const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const { member, standIn, SEEDS } = require("../members-harness");
 const { hitbox } = require("../lib/hitbox");
+const BASE_URL = () => process.env.BASE || "http://localhost:8765";
 const L = require(path.join(__dirname, "..", "..", "assets/js/habits/logic.js"));
 
 let pass = 0, fail = 0;
@@ -1731,6 +1732,35 @@ const PM_SPY = () => {
     ok(!!r && r.undoInCtrl && !r.rowact && r.dy <= 1 && Math.abs(r.h - before) <= 1, width + " px at " + dpr + "x: the done row keeps its height (" + Math.round(before) + " -> " + (r && Math.round(r.h)) + "), Undo beside its check " + JSON.stringify(r));
     noErrors(m, width + " px at " + dpr + "x hero");
     await m.ctx.close();
+  }
+
+  console.log("23. H9 icons: Habits draws the shared line icon family (BMMembers.lic); every habit icon name resolves to art");
+  {
+    const m = await open(b, { sample: false, width: 390 }); const p = m.page;
+    const r = await p.evaluate(() => {
+      const H = window.__habits.icons, A = window.BMLineIcons || {}, box = document.createElement("div");
+      const art = (html) => { box.innerHTML = html; const svg = box.querySelector("svg"); return { ic: svg && svg.getAttribute("data-ic"), lic: !!(svg && svg.classList.contains("mb-lic")), n: svg ? svg.querySelectorAll("path, circle, rect, line, polyline, polygon, ellipse").length : 0 }; };
+      const names = H.names.concat(Object.keys(H.alias)), bad = [];
+      names.forEach((n) => { const want = H.alias[n] || n, a = art(H.hicon(n)); if (!A[want] || !A[want].trim() || a.ic !== want || !a.lic || !a.n) bad.push(n + "->" + want + " " + JSON.stringify(a)); });
+      ["back", "bell", "check", "next", "phone", "plus", "ring", "share", "star", "pen"].forEach((n) => { const a = art(H.icon(n)); if (!A[n] || a.ic !== n || !a.n) bad.push("ui:" + n + " " + JSON.stringify(a)); });
+      const unknown = art(H.hicon("no-such-icon"));
+      const rows = [...document.querySelectorAll(".hb-row .hb-ic svg")].map((s) => s.classList.contains("mb-lic") && !!s.getAttribute("data-ic"));
+      return { count: names.length, bad, unknown, rows };
+    });
+    ok(r.count >= 24 && !r.bad.length, "every habit icon name (" + r.count + ", aliases apple/flame/scale/tape included) and every UI icon draws non-empty art from the family" + (r.bad.length ? " -> " + r.bad.join("; ") : ""));
+    ok(r.unknown.ic === "check" && r.unknown.n > 0, "an icon name the family doesn't have draws the check " + JSON.stringify(r.unknown));
+    ok(r.rows.length >= 4 && r.rows.every(Boolean), "Today's row icons are line icons (" + r.rows.length + ")");
+    noErrors(m, "line icons");
+    await m.ctx.close();
+  }
+  {
+    // the classic demo page loads neither members.js nor line-icons.js: it keeps its own drawings
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
+    await p.goto(BASE_URL() + "/habits/demo/"); await p.waitForSelector(".hb-row .hb-ic svg", { timeout: 15000 });
+    const d = await p.evaluate(() => ({ lic: !!window.BMLineIcons, svgs: [...document.querySelectorAll(".hb-row .hb-ic svg")].map((s) => s.getAttribute("viewBox") + ":" + s.innerHTML.length) }));
+    ok(!d.lic && d.svgs.length >= 1 && d.svgs.every((x) => /^0 0 24 24:[1-9]/.test(x)), "the demo page falls back to its own icons " + JSON.stringify(d.svgs.slice(0, 3)));
+    ok(!errs.length, "the demo page: no page errors" + (errs.length ? " (" + errs.join(" | ") + ")" : ""));
+    await ctx.close();
   }
 
   await b.close();
