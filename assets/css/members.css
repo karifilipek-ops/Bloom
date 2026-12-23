@@ -96,10 +96,13 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-row > svg:not(.mb-chev) { width: 20px; height: 20px; flex: none; }
 /* pixel icons at a whole number of screen pixels per art pixel (8-pixel art: 16/24px; the 12-pixel gear and lock: 24px) */
 .mb-row > svg[shape-rendering]:not(.mb-chev) { width: 24px; height: 24px; }
-/* The tool icon family drawn inline (BMMembers.lic, P12): Dusk Ink at full opacity like every tool icon (DESIGN.md
-   "Tool icons"), sized by its box: 26 px in a row (as the calculator icons in Saved results), 24 px on a key and in the
-   header, 22 px beside a card title, 20 px after the profile name. */
-svg.mb-lic { flex: none; display: block; color: #4d5170; }
+/* The tool icon family drawn inline (BMMembers.lic, P12) takes its context's colour (currentColor), so a badge or a
+   state can colour it. Where it stands for a tool (Profile and its Settings lists, the body-entry keys, home's My tools,
+   the header gear, the weigh-in date row) it is Dusk Ink at full opacity like every tool icon (DESIGN.md "Tool icons").
+   Sized by its box: 26 px in a row (as the calculator icons in Saved results), 24 px on a key and in the header, 22 px
+   beside a card title, 20 px after the profile name. */
+svg.mb-lic { flex: none; display: block; }
+#profile svg.mb-lic, .mb-mt > svg.mb-lic, .mb-gear > svg.mb-lic, .mb-daterow > svg.mb-lic { color: #4d5170; }
 .mb-row > svg.mb-lic { width: 26px; height: 26px; }
 .mb-btn > svg.mb-lic { width: 24px; height: 24px; }
 .mb-k > svg.mb-lic { width: 22px; height: 22px; }

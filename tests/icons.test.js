@@ -6,6 +6,8 @@
 //   2. assets/js/line-icons.js and members.js's line-icons:embed block are what tools/build-line-icons.mjs makes from the
 //      files (node tools/build-line-icons.mjs --check), the map holds exactly the family's files, and every entry draws
 //      in currentColor only.
+//   3. Mirrored pairs are exact mirrors across the box's centre line (x = 496): back.svg is next.svg flipped, so the two
+//      read as one pair (Habits, P12 follow-up: back had a shaft, next was a bare chevron).
 // Run: node tests/icons.test.js   (npm test)
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -55,6 +57,17 @@ const stray = Object.keys(map).filter((k) => /#[0-9a-fA-F]{3,8}\b/.test(map[k]) 
 ok(!stray.length, "every entry draws in currentColor only" + (stray.length ? " (not: " + stray.join(", ") + ")" : ""));
 const mjs = fs.readFileSync(path.join(ROOT, "assets/js/members.js"), "utf8");
 ok(/function lic\(name, size, cls\)/.test(mjs) && /\blic: lic\b/.test(mjs) && /viewBox="0 0 992 992"/.test(mjs), "members.js draws them with BMMembers.lic(name, size, cls) on the 992 box");
+
+console.log("3. mirrored pairs");
+// the geometry of a stroke-family file: its paths' d values as absolute numbers (M/L/H/V pairs only, which is all these use)
+const pathsOf = (n) => { const src = fs.readFileSync(path.join(DIR, n + ".svg"), "utf8"); return [...src.matchAll(/<path d="([^"]+)"/g)].map((m) => m[1]); };
+const pts = (d) => (/^[ML0-9 .,-]+$/.test(d) ? d.replace(/[ML]/g, " ").trim().split(/[\s,]+/).map(Number) : null);
+for (const [a, b] of [["back", "next"]]) {
+  const pa = pathsOf(a).map(pts), pb = pathsOf(b).map(pts);
+  const flip = (p) => p && p.map((v, i) => (i % 2 ? v : 992 - v));
+  const same = pa.length === pb.length && pa.length > 0 && pa.every((p, i) => p && pb[i] && JSON.stringify(flip(p)) === JSON.stringify(pb[i]));
+  ok(same, a + ".svg is " + b + ".svg mirrored across x = 496 (" + pathsOf(a).join(" / ") + " vs " + pathsOf(b).join(" / ") + ")");
+}
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
