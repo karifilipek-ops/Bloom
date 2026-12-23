@@ -364,7 +364,7 @@
      "journal": "American Journal of Men's Health",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "This case series highlights a natural alternative for male health to support the body's production of testosterone, especially when hormone therapy is not medically indicated or desired by the patient, or there are concerns about hormone therapy reducing the body's production of testosterone.",
+     "finding_quote": "One man experienced an increase in total testosterone levels and fertility parameters, including sperm concentration, sperm motility, and total sperm count.",
      "funding_or_coi": "Written by authors with ties to the maker of the product."
     }
    ]
@@ -515,10 +515,10 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Every clearly positive trial is from one group tied to the company selling the product. Many women dropped out, and placebo helped a lot too. The other trials saw gains only in some symptoms.",
+   "grade_reason": "Every clearly positive trial is from one group with ties to the company selling the product. Many women dropped out, and placebo helped a lot too. The other trials saw gains only in some symptoms.",
    "safety_label": null,
    "effect_number": "Maker-linked trials: the symptom score fell from 22 to 10 in one, and was 6 to 10 points lower than on placebo in another. The other trials found gains in mood, sexual problems or sleep only.",
-   "real_life": "In the maker's biggest trial, women's symptom scores roughly halved. Independent trials haven't shown a drop like that.",
+   "real_life": "In the biggest maker-linked trial, women's symptom scores roughly halved. Independent trials haven't shown a drop like that.",
    "groups": [
     {
      "group": "Hot flashes and night sweats",
@@ -531,7 +531,7 @@
    ],
    "dose": "2 to 3.5 g a day of powder, or 300 mg of an extract",
    "duration": "6 weeks to 4 months",
-   "plain_english": "Maca might ease some menopause symptoms, but the glowing results come from the company that sells it. Independent trials saw better mood, not proof of fewer hot flashes. If hot flashes are wrecking your sleep, ask your doctor about treatments that are proven.",
+   "plain_english": "Maca might ease some menopause symptoms, but the glowing results come from one group with ties to the seller. Independent trials saw better mood, not proof of fewer hot flashes. If hot flashes are wrecking your sleep, ask your doctor about treatments that are proven.",
    "sources": [
     {
      "pmid": "21840656",
@@ -555,7 +555,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Maca-GO significantly reduced both frequency and severity of individual menopausal symptoms (hot flushes and night sweating in particular)",
-     "funding_or_coi": "Lead author worked for the company group behind Maca-GO, the product tested."
+     "funding_or_coi": "The trial tested one brand, Maca-GO. The lead author worked at a private company (TTD International) and later co-wrote a review with staff of the firm that sells Maca-GO."
     },
     {
      "pmid": "23675006",
@@ -567,7 +567,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "alleviated (P<0.001) menopausal symptoms",
-     "funding_or_coi": "Lead author worked for the company group behind Maca-GO, the product tested."
+     "funding_or_coi": "The trial tested one brand, Maca-GO. The lead author worked at a private company (TTD International) and later co-wrote a review with staff of the firm that sells Maca-GO."
     },
     {
      "pmid": "18784609",
@@ -582,7 +582,7 @@
      "funding_or_coi": "One author is listed at Sanitarium Health and Wellbeing, a food company."
     }
    ],
-   "counter_evidence": "Reviews from 2011 and 2024 both say the evidence isn't enough. The company's own first pilot also saw a clear placebo effect.",
+   "counter_evidence": "Reviews from 2011 and 2024 both say the evidence isn't enough. One of the maker-linked trials also saw a clear placebo effect.",
    "counter_sources": [
     {
      "pmid": null,
@@ -606,7 +606,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "There was a distinctive placebo effect observed at the beginning of the study.",
-     "funding_or_coi": "Lead author worked for the company group behind Maca-GO, the product tested."
+     "funding_or_coi": "The trial tested one brand, Maca-GO. The lead author worked at a private company (TTD International) and later co-wrote a review with staff of the firm that sells Maca-GO."
     }
    ]
   },
@@ -662,7 +662,7 @@
    ],
    "dose": "One dose, or 2 to 2.5 g a day",
    "duration": "One dose to 12 weeks",
-   "plain_english": "Maca probably won't help you run or ride longer. Three of four small trials found nothing extra over placebo. The big endurance claims come mostly from mice and rats: in the main review, 17 of 21 studies were in animals.",
+   "plain_english": "Maca probably won't help you run or ride longer. Three of four small trials found nothing extra over placebo. The big endurance claims come mostly from animals: in the main review, 17 of 21 studies were in animals.",
    "sources": [
     {
      "pmid": "39796542",
@@ -767,8 +767,8 @@
    "grade_override": null,
    "grade_reason": "Three of 4 trials beat placebo and the fourth was split. But the gains are small, and the biggest trial simply asked people if their mood had improved.",
    "safety_label": null,
-   "effect_number": "Men with mild erection problems: +9 points on a well-being score with maca, +6 with placebo. Healthy adults near sea level: more reported a better mood than on placebo (P = 0.003 at week 12).",
-   "real_life": "In the biggest trial, about 8 in 10 people on red maca said their mood was better at 12 weeks. At high altitude, just as many said so on placebo.",
+   "effect_number": "Men with mild erection problems: +9 points on a well-being score with maca, +6 with placebo. Healthy adults near sea level: more people on maca than on placebo said their mood was better (P = 0.003 at week 12).",
+   "real_life": "In the biggest trial, about 8 in 10 people on red maca said their mood was better at 12 weeks. At high altitude, that wasn't clearly more than on placebo.",
    "groups": [
     {
      "group": "Healthy adults",
@@ -1171,7 +1171,7 @@
    "grade_override": null,
    "grade_reason": "Four of 5 small trials found no change. One saw T3, an active thyroid hormone, dip slightly in one of its two groups. That's too few people to call it fully safe, and we found no trial in anyone with thyroid disease.",
    "safety_label": "No clear thyroid change",
-   "effect_number": "T3 was 3.26 on maca and 3.53 on placebo in one group of one trial. The brain's thyroid signal (TSH) didn't change in any of the 5 trials.",
+   "effect_number": "T3 was 3.26 on maca and 3.53 on placebo in one group of one trial. The brain's thyroid signal (TSH) didn't clearly change in any of the 5 trials.",
    "real_life": "At 2 to 3 g a day for up to 4 months, thyroid blood tests stayed about the same.",
    "groups": [
     {
@@ -1236,7 +1236,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "suppressed (P<0.05) blood FSH, Thyroid (T3) and Adrenocorticotropic hormones, Cortisol, and BMI",
-     "funding_or_coi": "Lead author worked for the company group behind Maca-GO, the product tested."
+     "funding_or_coi": "The trial tested one brand, Maca-GO. The lead author worked at a private company (TTD International) and later co-wrote a review with staff of the firm that sells Maca-GO."
     }
    ]
   },
@@ -1317,7 +1317,7 @@
      "journal": "The American Journal of Gastroenterology",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "Attack of the Maca: Drug-Induced Liver Injury Secondary to Lepidium meyenii",
+     "finding_quote": "She was advised to stop the supplement due to concern for DILI.",
      "funding_or_coi": null
     }
    ],
@@ -1487,7 +1487,7 @@
   }
  ],
  "dosing": {
-  "typical": "1.5 to 3 g a day of powder is the usual trial dose. Some trials went up to about 5 g. Extracts range from 0.3 to 3 g, so follow the label of the product that was tested. More hasn't been shown to work better: 1.5 g raised desire as well as 3 g did in healthy men.",
+  "typical": "1.5 to 3 g a day of powder is the usual trial dose. Some trials went up to about 5 g. Extracts range from 0.3 to 3 g, so follow the label of the product that was tested. More hasn't been shown to work better.",
   "timing": "Give it 8 to 12 weeks. In the main sex drive trial, nothing showed until week 8. Time of day hasn't been compared. Trials lasted up to 4 months, so year-round use is untested.",
   "with_food": "Not compared. Several trials gave it with meals, split into two doses. That's also the gentler choice if it upsets your stomach.",
   "sources": [
@@ -1513,7 +1513,7 @@
     "type": "other",
     "read": "full_text",
     "finding_quote": "with or without food, with the total amount ranging between 300 mg and 5000 mg daily",
-    "funding_or_coi": "Most authors work for Symphony Natural Health, a company tied to the Maca-GO product."
+    "funding_or_coi": "Most authors work for Symphony Natural Health, which sells Maca-GO."
    },
    {
     "pmid": "23674976",
@@ -1525,7 +1525,7 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "Two 500mg hard capsules with Maca-GO or Placebo were self-administered by participants twice daily with meals (total 2g/day).",
-    "funding_or_coi": "Lead author worked for the company group behind Maca-GO, the product tested."
+    "funding_or_coi": "The trial tested one brand, Maca-GO. The lead author worked at a private company (TTD International) and later co-wrote a review with staff of the firm that sells Maca-GO."
    }
   ]
  },
@@ -1544,7 +1544,7 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "Gelatinization involves an extrusion process incorporating short-term high pressure, temperature, and moisture after drying and pulverization into a powder",
-     "funding_or_coi": "Most authors work for Symphony Natural Health, a company tied to the Maca-GO product."
+     "funding_or_coi": "Most authors work for Symphony Natural Health, which sells Maca-GO."
     },
     {
      "pmid": "12525260",
@@ -1574,7 +1574,7 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "Raw maca may be about 20% higher in glucosinolates compared with the gelatinized format",
-     "funding_or_coi": "Most authors work for Symphony Natural Health, a company tied to the Maca-GO product."
+     "funding_or_coi": "Most authors work for Symphony Natural Health, which sells Maca-GO."
     },
     {
      "pmid": "28811221",
@@ -1616,13 +1616,13 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "Most studies do not document details on the methods related to the preparation of the maca product, whether it has been dried, gelatinized, or extracted",
-     "funding_or_coi": "Most authors work for Symphony Natural Health, a company tied to the Maca-GO product."
+     "funding_or_coi": "Most authors work for Symphony Natural Health, which sells Maca-GO."
     }
    ]
   },
   {
    "form": "Yellow maca",
-   "what_we_know": "The most common and usually the cheapest color. It's what the two sperm trials that found no clear gain used. A fair pick, since no color is proven better in people.",
+   "what_we_know": "One of the three main colors, along with red and black. It's what the two sperm trials that found no clear gain used. A fair pick, since no color is proven better in people.",
    "sources": [
     {
      "pmid": "34585449",
@@ -1694,7 +1694,7 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "research differentiating the colors of maca and clinical applications remains limited",
-     "funding_or_coi": "Most authors work for Symphony Natural Health, a company tied to the Maca-GO product."
+     "funding_or_coi": "Most authors work for Symphony Natural Health, which sells Maca-GO."
     }
    ]
   },
@@ -1829,7 +1829,7 @@
     "type": "RCT",
     "read": "full_text",
     "finding_quote": "Maca-GO significantly stimulated production of E2 (P<0.001)",
-    "funding_or_coi": "Lead author worked for the company group behind Maca-GO, the product tested."
+    "funding_or_coi": "The trial tested one brand, Maca-GO. The lead author worked at a private company (TTD International) and later co-wrote a review with staff of the firm that sells Maca-GO."
    },
    {
     "pmid": null,
@@ -1920,7 +1920,7 @@
   },
   {
    "claim": "Red for women, black for men, yellow for everyone",
-   "reality": "That's marketing. The color differences come almost entirely from rats and mice. A review of lab studies even reported samples that could be told apart by where they grew, but not by color.",
+   "reality": "That's marketing. The claims about what each color does rest almost entirely on animal studies, mainly in rats. A review of lab studies even reported samples that could be told apart by where they grew, but not by color.",
    "sources": [
     {
      "pmid": "38398854",
@@ -1932,7 +1932,7 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "research differentiating the colors of maca and clinical applications remains limited",
-     "funding_or_coi": "Most authors work for Symphony Natural Health, a company tied to the Maca-GO product."
+     "funding_or_coi": "Most authors work for Symphony Natural Health, which sells Maca-GO."
     },
     {
      "pmid": "41596907",
@@ -1950,7 +1950,7 @@
   },
   {
    "claim": "It balances your hormones",
-   "reality": "The trials don't back this up. Studies tied to one maca brand reported shifts in estrogen, but two trials from other groups in women past menopause found no change in hormones at all.",
+   "reality": "The trials don't agree on this. Studies tied to one maca brand reported shifts in estrogen, but two trials from other groups in women past menopause found no change in hormones at all.",
    "sources": [
     {
      "pmid": "18784609",
@@ -1974,13 +1974,13 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Maca-GO significantly stimulated production of E2 (P<0.001)",
-     "funding_or_coi": "Lead author worked for the company group behind Maca-GO, the product tested."
+     "funding_or_coi": "The trial tested one brand, Maca-GO. The lead author worked at a private company (TTD International) and later co-wrote a review with staff of the firm that sells Maca-GO."
     }
    ]
   },
   {
-   "claim": "It's a natural energy and workout booster",
-   "reality": "Mostly shown in animals. Three of four human trials found no extra endurance, and basketball players didn't jump or sprint better. Maca has no meaningful caffeine-like kick proven in people.",
+   "claim": "It's a natural workout booster",
+   "reality": "Mostly shown in animals. Three of four human trials found no extra endurance, and basketball players didn't jump or sprint better. Some people do report more energy on it, but the results are split.",
    "sources": [
     {
      "pmid": "40960048",

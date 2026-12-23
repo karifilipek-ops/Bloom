@@ -3,7 +3,7 @@
  "name": "L-Carnitine",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Most people can skip it: it won't burn fat for you, build muscle or give you energy. It may ease soreness a little and take off about 2.5 lb if you're overweight. It also raises TMAO, a compound linked to heart disease.",
  "rows": [
   {
@@ -19,11 +19,11 @@
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "C",
-   "grade_override": "The numbers alone would give a B. We hold it at C because most of the trials we could check had 6 to 21 people, one was only single-blind, and the maker supplied the product in the biggest one.",
-   "grade_reason": "The trials point the same way, but most of the ones we could check had only 6 to 21 people. The one bigger trial found a small gain using a product supplied by its maker.",
+   "grade_override": "The rules give a B. We hold it at C because no pooled size was found, and the one trial that gave a size showed a gap of 0.4 points out of 10. That is below our 0.7 line for a change that matters.",
+   "grade_reason": "The trials point the same way, but the one with a clear size found a gap of less than half a point out of 10.",
    "safety_label": null,
    "effect_number": "In the biggest trial (73 people), a 0 to 10 recovery and soreness score, adjusted for how much work people did, dropped 1.2 points on carnitine and 1.6 on placebo (95% CI for the gap 0.1 to 0.8).",
-   "real_life": "A bit less sore in the days after a hard leg workout. Not a night and day difference.",
+   "real_life": "Maybe a bit less sore after a hard leg workout. Too small for a lot of people to notice.",
    "groups": [
     {
      "group": "New to lifting",
@@ -40,7 +40,7 @@
    ],
    "dose": "1 to 3 g of carnitine a day, usually as L-carnitine L-tartrate",
    "duration": "2 to 5 weeks before the hard workout",
-   "plain_english": "If carnitine does anything for lifters, this is it. People who took the tartrate form for a few weeks were a little less sore after a brutal leg day. The studies are small, so treat it as a maybe, not a must-buy.",
+   "plain_english": "If carnitine does anything for lifters, this is it. People who took it for a few weeks, usually the tartrate form, were a little less sore after a brutal leg day. The gain looks small, so treat it as a maybe, not a must-buy.",
    "sources": [
     {
      "pmid": "32154768",
@@ -126,7 +126,7 @@
      "journal": "Journal of the American College of Nutrition",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "findings from trials vary substantially across studies",
+     "finding_quote": "Pooled data from seven studies showed that L-Carnitine resulted in significant improvements in muscle soreness (MS) at the five follow-up time points",
      "funding_or_coi": null
     }
    ]
@@ -138,14 +138,14 @@
    "applies_to": "A blood marker, not how you feel",
    "effect": "small",
    "direction": "improves",
-   "studies": 8,
-   "studies_basis": "7 trials pooled in Yarizadeh 2020, plus one later and larger trial (Stefan 2021).",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 7 placebo-controlled trials that measured blood markers of muscle damage. The Yarizadeh 2020 review also pooled 7 trials. We couldn't see its trial list, so we counted our own. The two Kraemer papers on the same 10 men count once.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Blood markers were lower at 24 hours but not at other times, and only after lifting or in untrained people.",
+   "grade_reason": "6 of 7 trials saw lower blood markers, but when a review pooled the trials, the drop was only there at 24 hours.",
    "safety_label": null,
    "effect_number": "Creatine kinase, myoglobin and LDH (three blood markers of muscle damage) were lower 24 hours after exercise, with no clear drop later. In the biggest trial (73 people), creatine kinase was about 28% higher on placebo (p = 0.016).",
    "real_life": "You wouldn't notice this one. It shows up on a blood test the day after a hard workout.",
@@ -165,7 +165,7 @@
    ],
    "dose": "1 to 3 g of carnitine a day",
    "duration": "2 to 5 weeks",
-   "plain_english": "Hard workouts leak muscle proteins into your blood, and carnitine seems to lower that a bit the next day. It fits with the small drop in soreness. It hasn't turned into more muscle or strength.",
+   "plain_english": "Hard workouts leak muscle proteins into your blood, and carnitine seems to lower that a bit the next day. It fits with the small drop in soreness. It hasn't turned into more muscle.",
    "sources": [
     {
      "pmid": "32154768",
@@ -176,7 +176,7 @@
      "journal": "Journal of the American College of Nutrition",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "L-carnitine supplementation ameliorated muscle damage only in resistance training groups and untrained population.",
+     "finding_quote": "Pooled data from seven studies showed that L-Carnitine resulted in significant improvements in muscle soreness (MS) at the five follow-up time points",
      "funding_or_coi": null
     },
     {
@@ -198,6 +198,42 @@
      "first_author": "Volek JS",
      "year": 2002,
      "journal": "American journal of physiology. Endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17313301",
+     "doi": "10.1519/00124278-200702000-00046",
+     "title": "Responses of criterion variables to different supplemental doses of L-carnitine L-tartrate.",
+     "first_author": "Spiering BA",
+     "year": 2007,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "both the 1- and 2-g doses were effective in mediating various markers of metabolic stress and of muscle soreness",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20045157",
+     "doi": "10.1016/j.metabol.2009.11.012",
+     "title": "l-Carnitine l-tartrate supplementation favorably affects biochemical markers of recovery from physical exertion in middle-aged men and women.",
+     "first_author": "Ho JY",
+     "year": 2010,
+     "journal": "Metabolism: clinical and experimental",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8858401",
+     "doi": "10.1055/s-2007-972854",
+     "title": "Effects of prolonged L-carnitine administration on delayed muscle pain and CK release after eccentric effort.",
+     "first_author": "Giamberardino MA",
+     "year": 1996,
+     "journal": "International journal of sports medicine",
      "type": "RCT",
      "read": "abstract",
      "finding_quote": null,
@@ -230,6 +266,43 @@
      "finding_quote": null,
      "funding_or_coi": null
     }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "11788381",
+     "who": "Volek 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17313301",
+     "who": "Spiering 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20045157",
+     "who": "Ho 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8858401",
+     "who": "Giamberardino 1996",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25834706",
+     "who": "Parandak 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34684429",
+     "who": "Stefan 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8803503",
+     "who": "Colombani 1996",
+     "result": "none"
+    }
    ]
   },
   {
@@ -239,21 +312,21 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 43,
-   "studies_basis": "43 trials in the Askarpour 2020 meta-analysis.",
+   "studies": 17,
+   "studies_basis": "Counted by hand: 17 trials of carnitine pills that compared weight with a placebo or control group. The big reviews don't say how many of their trials measured weight, and we couldn't open every trial in them, so there are more. We left out one positive trial because its journal has published a formal concern about it, plus trials that mixed carnitine with other supplements.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
-   "grade_override": "The numbers alone would give a B. We hold it at C because the loss wasn't seen in people who aren't overweight, so it doesn't hold for everyone who might buy it.",
-   "grade_reason": "The average loss is small, about 1 kg, and it showed up only in people with extra weight. It also shrinks in longer trials.",
+   "grade_override": null,
+   "grade_reason": "When reviews pool the trials, people end up about 1 kg lighter. But 12 of the 17 trials we could check found no clear loss on their own.",
    "safety_label": null,
-   "effect_number": "1.1 kg lighter than placebo (95% CI 0.7 to 1.6). An earlier review of 37 trials and 2,292 people: 1.2 kg (0.7 to 1.7).",
+   "effect_number": "1.1 kg lighter than placebo (95% CI 0.7 to 1.6) in a review of 43 trials in total. An earlier review of 37 trials: 1.2 kg (0.7 to 1.7). Trial by trial, 3 of 17 helped, 2 were split and 12 found nothing.",
    "real_life": "About 2.5 lb more than placebo over a few months, if you have weight to lose.",
    "groups": [
     {
      "group": "Overweight or obese",
-     "finding": "The only people who lost weight in the 43-trial review."
+     "finding": "The only people who lost weight in the 43-trial review, and mostly when they also changed diet or exercise."
     },
     {
      "group": "Not overweight",
@@ -261,16 +334,24 @@
     },
     {
      "group": "Type 2 diabetes",
-     "finding": "About 1.6 kg lighter than placebo."
+     "finding": "About 1.6 kg lighter than placebo, from 6 trials."
     },
     {
      "group": "Lifters",
      "finding": "No change in 23 trained men on 2 g a day for 9 weeks."
+    },
+    {
+     "group": "By form",
+     "finding": "Nearly all of these trials used plain L-carnitine, and that's the form behind this grade. Two tartrate trials found no change. We found too little on the acetyl form to say it helps with weight."
+    },
+    {
+     "group": "On dialysis",
+     "finding": "No change. The reviews include some dialysis trials, and some may have used IV carnitine. Our own count is pills only."
     }
    ],
    "dose": "About 2 g a day; more did not help more",
    "duration": "8 to 30 weeks",
-   "plain_english": "Carnitine helps a little if you're overweight. We're talking about 2.5 lb over months. If you're already lean, don't expect the scale to move.",
+   "plain_english": "Carnitine may help a little if you're overweight and also eating better or moving more. We're talking about 2.5 lb over months, and most single trials saw no clear loss. If you're already lean, don't expect the scale to move.",
    "sources": [
     {
      "pmid": "31743774",
@@ -319,9 +400,69 @@
      "read": "abstract",
      "finding_quote": null,
      "funding_or_coi": null
+    },
+    {
+     "pmid": "20683173",
+     "doi": "10.1507/endocrj.k10e-049",
+     "title": "Orlistat and L-carnitine compared to orlistat alone on insulin resistance in obese diabetic patients.",
+     "first_author": "Derosa G",
+     "year": 2010,
+     "journal": "Endocrine journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We observed a faster, and better decrease of body weight, HbA(1c), FPG, PPG, LDL-C, HOMA-IR with orlistat plus L-carnitine compared to orlistat.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20720348",
+     "doi": "10.2169/internalmedicine.49.3401",
+     "title": "Sibutramine and L-carnitine compared to sibutramine alone on insulin resistance in diabetic patients.",
+     "first_author": "Derosa G",
+     "year": 2010,
+     "journal": "Internal medicine (Tokyo, Japan)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Sibutramine plus L-carnitine gave a faster improvement of lipid profile, insulin resistance parameters, glycemic control, and body weight compared to sibutramine.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23818692",
+     "doi": "10.1113/jphysiol.2013.255364",
+     "title": "Skeletal muscle carnitine loading increases energy expenditure, modulates fuel metabolism gene networks and prevents body fat accumulation in humans.",
+     "first_author": "Stephens FB",
+     "year": 2013,
+     "journal": "The Journal of physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/s0261-5614(17)30566-6",
+     "title": "SUN-P061: Effects of L-Carnitine Supplementation on Body Composition in Patients with Nonalcoholic Steatohepatitis",
+     "first_author": "Amiri Moghadam S",
+     "year": 2017,
+     "journal": "Clinical Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After adjusting for covariates, L-carnitine supplement decreased weight (P=0.03), BMI (P=0.02) and fat mass (kg) (P=0.018) compared to placebo group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33596883",
+     "doi": "10.1186/s12891-021-04059-1",
+     "title": "The effect of L-Carnitine supplementation on clinical symptoms, C-reactive protein and malondialdehyde in obese women with knee osteoarthritis: a double blind randomized controlled trial.",
+     "first_author": "Baghban F",
+     "year": 2021,
+     "journal": "BMC musculoskeletal disorders",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The 12-week L-carnitine supplementation could improve BMI, but had no significant effect on other anthropometric and body composition measures",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An earlier review of 9 trials found the loss gets smaller the longer people take it. In 36 overweight women, 4 g a day plus walking did nothing extra over 8 weeks.",
+   "counter_evidence": "12 of the 17 trials we could check found no clear weight loss. In 36 overweight women, 4 g a day plus walking did nothing extra over 8 weeks. An earlier review of 9 trials found the loss gets smaller the longer people take it.",
    "counter_sources": [
     {
      "pmid": "27335245",
@@ -358,6 +499,216 @@
      "read": "full_text",
      "finding_quote": "LCR supplementation did not influence body weight, fat mass, or fat-free mass compared to the PLA group (p>0.05).",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "17042889",
+     "doi": "10.1111/j.1399-5618.2006.00345.x",
+     "title": "Carnitine does not improve weight loss outcomes in valproate-treated bipolar patients consuming an energy-restricted, low-fat diet.",
+     "first_author": "Elmslie JL",
+     "year": 2006,
+     "journal": "Bipolar disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "l-carnitine had no effect on mean weight loss compared with placebo (-1.9 kg versus - 0.9 kg)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24393648",
+     "doi": null,
+     "title": "The effects of oral L-carnitine treatment on blood lipid metabolism and the body fat content in the diabetic patient.",
+     "first_author": "Liang Y",
+     "year": 1998,
+     "journal": "Asia Pacific journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no significant changes in body weight, high density lipoprotein cholesterol, apolipoprotein A or apolipoprotein B",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20414546",
+     "doi": "10.1590/s0004-27302010000100007",
+     "title": "[The supplementation of L-carnitine does not promote alterations in the resting metabolic rate and in the use of energetic substrates in physically active individuals].",
+     "first_author": "Faria Coelho Cd",
+     "year": 2010,
+     "journal": "Arquivos brasileiros de endocrinologia e metabologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with L-carnitine caused no changes in the variables analyzed in this study.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25600905",
+     "doi": null,
+     "title": "Effect of L-carnitine supplementation in comparison with moderate aerobic training on serum inflammatory parameters in healthy obese women.",
+     "first_author": "Rafraf M",
+     "year": 2015,
+     "journal": "The Journal of sports medicine and physical fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Interventions had no significant effects on body weight, BMI, daily dietary intake and serum IL-10 levels of subjects in all groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29473908",
+     "doi": "10.3390/nu10020255",
+     "title": "l-Carnitine Supplementation in Older Women. A Pilot Study on Aging Skeletal Muscle Mass and Function.",
+     "first_author": "Sawicka AK",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34684429",
+     "doi": "10.3390/nu13103432",
+     "title": "L-Carnitine Tartrate Supplementation for 5 Weeks Improves Exercise Recovery in Men and Women: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Stefan M",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The trial achieved its two primary objectives. Both serum creatine kinase levels and Perceived Recovery Status and Soreness Scale results were significantly different between groups.",
+     "funding_or_coi": "Supplement made by Lonza, which sells the Carnipure carnitine tartrate tested."
+    },
+    {
+     "pmid": "28115977",
+     "doi": "10.1186/s12986-016-0158-y",
+     "title": "Efficacy of a novel formulation of L-Carnitine, creatine, and leucine on lean body mass and functional muscle strength in healthy older adults: a randomized, double-blind placebo-controlled study.",
+     "first_author": "Evans M",
+     "year": 2017,
+     "journal": "Nutrition & metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": "One author worked for Lonza, which makes the Carnipure carnitine tartrate tested."
+    },
+    {
+     "pmid": "27225722",
+     "doi": null,
+     "title": "Effects of Oral L-Carnitine Supplementation on Leptin and Adiponectin Levels and Body Weight of Hemodialysis Patients: a Randomized Clinical Trial.",
+     "first_author": "Ahmadi S",
+     "year": 2016,
+     "journal": "Iranian journal of kidney diseases",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not affect leptin and adiponectin levels or the body weight or body mass index of hemodialysis patients",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.18502/jnfs.v5i3.3801",
+     "title": "The Effect of L-Carnitine Supplementation on Weight and Body Composition in Women with Polycystic Ovary Syndrome: A Double-Blind Randomized Clinical Trial",
+     "first_author": "Pakravanfar F",
+     "year": 2020,
+     "journal": "Journal of Nutrition and Food Security",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "patients treated with L-carnitine showed a significant decrease in waist circumference compared to the PG",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.32592/smmr.202501.04.07",
+     "title": "Effects of L-Carnitine Supplementation on Lipid Profiles in Adults with Type 2 Diabetes: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Lotfi Z",
+     "year": 2025,
+     "journal": "Studies in Multidisciplinary Medical Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "10861338",
+     "who": "Villani 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "17042889",
+     "who": "Elmslie 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "24393648",
+     "who": "Liang 1998",
+     "result": "none"
+    },
+    {
+     "pmid": "20414546",
+     "who": "Faria Coelho 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "25600905",
+     "who": "Rafraf 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "27225722",
+     "who": "Ahmadi 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "28115977",
+     "who": "Evans 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "29473908",
+     "who": "Sawicka 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "30661327",
+     "who": "Koozehchian 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "34684429",
+     "who": "Stefan 2021",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.18502/jnfs.v5i3.3801",
+     "who": "Pakravanfar 2020",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.32592/smmr.202501.04.07",
+     "who": "Lotfi 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "33596883",
+     "who": "Baghban 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "20720348",
+     "who": "Derosa 2010 (with sibutramine)",
+     "result": "split"
+    },
+    {
+     "pmid": "20683173",
+     "who": "Derosa 2010 (with orlistat)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23818692",
+     "who": "Stephens 2013 (with carbs)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/s0261-5614(17)30566-6",
+     "who": "Amiri Moghadam 2017 (conference abstract)",
+     "result": "benefit"
     }
    ]
   },
@@ -368,16 +719,16 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 43,
-   "studies_basis": "43 trials in the Askarpour 2020 meta-analysis. That's the whole review: its summary doesn't say how many of them measured fat.",
+   "studies": 9,
+   "studies_basis": "Counted by hand: 9 trials of carnitine pills that compared body fat with a placebo or control group. The big reviews don't say how many of their trials measured fat. A 1998 diabetes trial is left out because its summary only gives a before and after change.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Pounds of fat went down a little, but body fat percentage and waist size didn't. The better-run trials didn't confirm the fat loss.",
+   "grade_reason": "4 of the 9 trials we could check found less fat and 5 found nothing. Pooled, fat mass drops a little, but body fat percentage and waist size don't clearly change.",
    "safety_label": null,
-   "effect_number": "Fat mass: 1.2 kg lower than placebo (95% CI 0.6 to 1.8). Body fat percentage: 0.9 points lower (from 1.9 lower to 0.1 higher), so not clear.",
+   "effect_number": "Fat mass: 1.2 kg lower than placebo (95% CI 0.6 to 1.8) in a review of 43 trials in total. Body fat percentage: 0.9 points lower (from 1.9 lower to 0.1 higher), so not clear.",
    "real_life": "At best, 2 to 3 lb of fat. Your waistband may not notice.",
    "groups": [
     {
@@ -386,16 +737,24 @@
     },
     {
      "group": "Lifters",
-     "finding": "No change in fat in 23 trained men on 2 g a day for 9 weeks."
+     "finding": "No change in fat in 23 trained men on 2 g a day for 9 weeks. A 73-person trial of the tartrate form found none either."
+    },
+    {
+     "group": "Older adults",
+     "finding": "Two Italian trials found about 2.5 kg less fat than placebo, in people who tired easily and in people about 100 years old."
     },
     {
      "group": "With 80 g of carbs twice a day",
      "finding": "In 12 men over 12 weeks, the carbs alone added 1.8 kg of fat. The men who got carnitine with the carbs did not gain it."
+    },
+    {
+     "group": "By form",
+     "finding": "Most of these trials used plain L-carnitine pills. We found no fat-loss trial of the acetyl form."
     }
    ],
    "dose": "About 2 g a day",
    "duration": "8 to 30 weeks",
-   "plain_english": "This is what most people buy it for, and the results don't line up. Some reviews find a couple of pounds of fat lost, but waist size and body fat percentage stay put. Food and training do nearly all the work here.",
+   "plain_english": "This is what most people buy it for, and the results don't line up. Pooled together, trials show a couple of pounds of fat lost, but waist size and body fat percentage barely move. Trials in healthy, active people found nothing. Food and training do nearly all the work here.",
    "sources": [
     {
      "pmid": "31743774",
@@ -406,7 +765,7 @@
      "journal": "Pharmacological research",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "did not change body fat percentage",
+     "finding_quote": "subgroup analysis revealed that l-carnitine showed anti-obesity effects only in overweight and obese subjects",
      "funding_or_coi": null
     },
     {
@@ -418,7 +777,7 @@
      "journal": "Clinical nutrition ESPEN",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "No significant effect was seen for waist circumference (WC) and body fat percent.",
+     "finding_quote": "The meta-analysis of high-quality RCTs only confirmed the effect on body weight.",
      "funding_or_coi": null
     },
     {
@@ -431,6 +790,42 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12875611",
+     "doi": "10.2165/00002512-200320100-00004",
+     "title": "Levocarnitine administration in elderly subjects with rapid muscle fatigue: effect on body composition, lipid profile and fatigue.",
+     "first_author": "Pistone G",
+     "year": 2003,
+     "journal": "Drugs & aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18065594",
+     "doi": "10.1093/ajcn/86.5.1738",
+     "title": "L-Carnitine treatment reduces severity of physical and mental fatigue and increases cognitive functions in centenarians: a randomized and controlled clinical trial.",
+     "first_author": "Malaguarnera M",
+     "year": 2007,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/s0261-5614(17)30566-6",
+     "title": "SUN-P061: Effects of L-Carnitine Supplementation on Body Composition in Patients with Nonalcoholic Steatohepatitis",
+     "first_author": "Amiri Moghadam S",
+     "year": 2017,
+     "journal": "Clinical Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After adjusting for covariates, L-carnitine supplement decreased weight (P=0.03), BMI (P=0.02) and fat mass (kg) (P=0.018) compared to placebo group.",
      "funding_or_coi": null
     }
    ],
@@ -459,6 +854,103 @@
      "read": "abstract",
      "finding_quote": null,
      "funding_or_coi": null
+    },
+    {
+     "pmid": "30661327",
+     "doi": "10.20463/jenb.2018.0026",
+     "title": "Effects of nine weeks L-Carnitine supplementation on exercise performance, anaerobic power, and exercise-induced oxidative stress in resistance-trained males.",
+     "first_author": "Koozehchian MS",
+     "year": 2018,
+     "journal": "Journal of exercise nutrition & biochemistry",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "LCR supplementation did not influence body weight, fat mass, or fat-free mass compared to the PLA group (p>0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34684429",
+     "doi": "10.3390/nu13103432",
+     "title": "L-Carnitine Tartrate Supplementation for 5 Weeks Improves Exercise Recovery in Men and Women: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Stefan M",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The trial achieved its two primary objectives. Both serum creatine kinase levels and Perceived Recovery Status and Soreness Scale results were significantly different between groups.",
+     "funding_or_coi": "Supplement made by Lonza, which sells the Carnipure carnitine tartrate tested."
+    },
+    {
+     "pmid": "33596883",
+     "doi": "10.1186/s12891-021-04059-1",
+     "title": "The effect of L-Carnitine supplementation on clinical symptoms, C-reactive protein and malondialdehyde in obese women with knee osteoarthritis: a double blind randomized controlled trial.",
+     "first_author": "Baghban F",
+     "year": 2021,
+     "journal": "BMC musculoskeletal disorders",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The 12-week L-carnitine supplementation could improve BMI, but had no significant effect on other anthropometric and body composition measures",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.18502/jnfs.v5i3.3801",
+     "title": "The Effect of L-Carnitine Supplementation on Weight and Body Composition in Women with Polycystic Ovary Syndrome: A Double-Blind Randomized Clinical Trial",
+     "first_author": "Pakravanfar F",
+     "year": 2020,
+     "journal": "Journal of Nutrition and Food Security",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "patients treated with L-carnitine showed a significant decrease in waist circumference compared to the PG",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "10861338",
+     "who": "Villani 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "30661327",
+     "who": "Koozehchian 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "34684429",
+     "who": "Stefan 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "33596883",
+     "who": "Baghban 2021",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "doi": "10.18502/jnfs.v5i3.3801",
+     "who": "Pakravanfar 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "12875611",
+     "who": "Pistone 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "18065594",
+     "who": "Malaguarnera 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23818692",
+     "who": "Stephens 2013 (with carbs)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "doi": "10.1016/s0261-5614(17)30566-6",
+     "who": "Amiri Moghadam 2017 (conference abstract)",
+     "result": "benefit"
     }
    ]
   },
@@ -469,30 +961,34 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 9,
-   "studies_basis": "Counted by hand: 9 placebo or control trials that measured calories or fat burned at rest or during exercise. Most were tiny (7 to 36 people).",
+   "studies": 4,
+   "studies_basis": "Counted by hand: 4 placebo or control trials that measured calories burned, at rest or during exercise. Trials that only measured which fuel was burned (fat or carbs) are described below but not counted.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "6 of 9 trials found no extra calories or fat burned. The two that did needed about 3 to 6 months of carnitine with 160 g of carbs a day.",
+   "grade_reason": "3 of 4 trials found no extra calories burned. The one that did gave carnitine with 160 g of carbs a day for 12 weeks.",
    "safety_label": null,
-   "effect_number": "6 of 9 trials saw no change. In one that did, 12 weeks of carnitine plus 80 g of carbs twice a day raised calorie burn during easy exercise by 6%.",
+   "effect_number": "3 of 4 trials saw no change in calories burned. In the other, 12 weeks of carnitine plus 80 g of carbs twice a day raised calorie burn during easy exercise by 6%.",
    "real_life": "No extra calories burned at rest or on a run at normal doses.",
    "groups": [
     {
      "group": "Taken alone",
-     "finding": "No change in resting calorie burn or fat burning in 21 overweight adults on 1.8 g a day for 30 days."
+     "finding": "No change in resting calorie burn in 21 overweight adults on 1.8 g a day for 30 days, or in overweight women on 4 g a day."
     },
     {
-     "group": "With 80 g of carbs twice a day",
-     "finding": "Two trials from one lab saw muscles burn less stored carbohydrate or more calories during easy exercise."
+     "group": "With carbs, for months",
+     "finding": "One small trial in young men saw 6% more calories burned. One in older men saw no extra calories."
+    },
+    {
+     "group": "Burning fat instead of carbs",
+     "finding": "That's a different question from calories. Four trials without added carbs saw no more fat burned during exercise. In 14 older men, 25 weeks with a carb and protein drink raised it by about 20%."
     }
    ],
    "dose": "1.8 to 4 g a day",
    "duration": "One dose to 24 weeks",
-   "plain_english": "Your muscles do need carnitine to burn fat, and that's where the \"fat burner\" label comes from. But you already make enough, and swallowing more barely reaches the muscle. In most trials, people burned the same fuel with or without it.",
+   "plain_english": "Your muscles do need carnitine to burn fat, and that's where the \"fat burner\" label comes from. But you already make enough, and swallowing more barely reaches the muscle. A few trials shifted people toward burning more fat, but almost none saw them burn more calories.",
    "sources": [
     {
      "pmid": "20414546",
@@ -505,6 +1001,30 @@
      "read": "abstract",
      "finding_quote": "Supplementation with L-carnitine caused no changes in the variables analyzed in this study.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "10861338",
+     "doi": "10.1123/ijsnem.10.2.199",
+     "title": "L-Carnitine supplementation combined with aerobic training does not promote weight loss in moderately obese women.",
+     "first_author": "Villani RG",
+     "year": 2000,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33464721",
+     "doi": "10.1111/acel.13303",
+     "title": "Increasing skeletal muscle carnitine content in older individuals increases whole-body fat oxidation during moderate-intensity exercise.",
+     "first_author": "Chee C",
+     "year": 2021,
+     "journal": "Aging cell",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Placebo ingestion had no effect on muscle carnitine content or total fat oxidation during exercise",
+     "funding_or_coi": "The carnitine tested was Carnipure, made by Lonza."
     },
     {
      "pmid": "16286670",
@@ -528,18 +1048,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Four weeks LCLT supplementation had no effect on substrate utilization or endurance performance.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "10861338",
-     "doi": "10.1123/ijsnem.10.2.199",
-     "title": "L-Carnitine supplementation combined with aerobic training does not promote weight loss in moderately obese women.",
-     "first_author": "Villani RG",
-     "year": 2000,
-     "journal": "International journal of sport nutrition and exercise metabolism",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": null,
      "funding_or_coi": null
     },
     {
@@ -591,20 +1099,8 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "When carbs and months of use did raise muscle carnitine, two small trials saw changes: less stored carbohydrate used in 14 men, and 6% more calories burned during easy exercise in 12 men.",
+   "counter_evidence": "With carbs for 12 weeks, 6 men burned 6% more calories during easy exercise. In a tiny Japanese study, one 750 mg dose raised fat burning after exercise but not calories.",
    "counter_sources": [
-    {
-     "pmid": "21224234",
-     "doi": "10.1113/jphysiol.2010.201343",
-     "title": "Chronic oral ingestion of L-carnitine and carbohydrate increases muscle carnitine content and alters muscle fuel metabolism during exercise in humans.",
-     "first_author": "Wall BT",
-     "year": 2011,
-     "journal": "The Journal of physiology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "This is the first demonstration that human muscle TC can be increased by dietary means",
-     "funding_or_coi": null
-    },
     {
      "pmid": "23818692",
      "doi": "10.1113/jphysiol.2013.255364",
@@ -616,6 +1112,30 @@
      "read": "abstract",
      "finding_quote": null,
      "funding_or_coi": null
+    },
+    {
+     "pmid": "32350175",
+     "doi": "10.3177/jnsv.66.136",
+     "title": "Liver-Oriented Acute Metabolic Effects of A Low Dose of L-Carnitine under Fat-Mobilizing Conditions: Pilot Human Clinical Trial.",
+     "first_author": "Odo S",
+     "year": 2020,
+     "journal": "Journal of nutritional science and vitaminology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The 750 mg LC treatment significantly facilitated fat oxidation during the recovery phases (p<0.05) without elevating EE.",
+     "funding_or_coi": "One or more authors worked for the Japanese arm of Lonza, a carnitine maker."
+    },
+    {
+     "pmid": "21224234",
+     "doi": "10.1113/jphysiol.2010.201343",
+     "title": "Chronic oral ingestion of L-carnitine and carbohydrate increases muscle carnitine content and alters muscle fuel metabolism during exercise in humans.",
+     "first_author": "Wall BT",
+     "year": 2011,
+     "journal": "The Journal of physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This is the first demonstration that human muscle TC can be increased by dietary means",
+     "funding_or_coi": null
     }
    ],
    "counted_trials": [
@@ -625,44 +1145,19 @@
      "result": "none"
     },
     {
-     "pmid": "16286670",
-     "who": "Abramowicz 2005",
-     "result": "none"
-    },
-    {
-     "pmid": "16521850",
-     "who": "Broad 2005",
-     "result": "none"
-    },
-    {
      "pmid": "10861338",
      "who": "Villani 2000",
      "result": "none"
     },
     {
-     "pmid": "8803503",
-     "who": "Colombani 1996",
+     "pmid": "33464721",
+     "who": "Chee 2021",
      "result": "none"
-    },
-    {
-     "pmid": "16193341",
-     "who": "Stuessi 2005",
-     "result": "none"
-    },
-    {
-     "pmid": "21224234",
-     "who": "Wall 2011",
-     "result": "benefit"
     },
     {
      "pmid": "23818692",
-     "who": "Stephens 2013",
+     "who": "Stephens 2013 (with carbs)",
      "result": "benefit"
-    },
-    {
-     "pmid": "29541331",
-     "who": "Burrus 2018",
-     "result": "split"
     }
    ]
   },
@@ -673,16 +1168,16 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 11,
-   "studies_basis": "Counted by hand: 11 placebo or control trials in healthy people that measured a race, time trial, work done or time to exhaustion.",
+   "studies": 12,
+   "studies_basis": "Counted by hand: 12 placebo or control trials in healthy people that measured a race, time trial, work done or time to exhaustion. They used plain L-carnitine, the tartrate form or GPLC.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "4 of 11 trials found a benefit. None of those was a race. A marathon and a 20 km bike time trial came out no better.",
+   "grade_reason": "4 of 12 trials found a benefit, and none of those was a race. The gains came from lab tests, such as running until you quit. A marathon and a 20 km bike time trial came out no better.",
    "safety_label": null,
-   "effect_number": "4 of 11 trials helped, 7 found nothing. In the best one, 14 men did 11% more work in 30 minutes after 24 weeks of carnitine plus 80 g of carbs twice a day.",
+   "effect_number": "4 of 12 trials helped, 8 found nothing. In the best one, 14 men did 11% more work in 30 minutes than when they started, after 24 weeks of carnitine plus 80 g of carbs twice a day. The control group didn't improve.",
    "real_life": "No faster races so far. You might last a little longer in a ride-till-you-quit test.",
    "groups": [
     {
@@ -699,7 +1194,11 @@
     },
     {
      "group": "CrossFit",
-     "finding": "One dose did not add reps: 202 against 204."
+     "finding": "One 3 g dose of the tartrate form did not add reps: 202 against 204."
+    },
+    {
+     "group": "By form",
+     "finding": "Tartrate, the usual sports form, helped in one trial (taken with carbs for 24 weeks) and did nothing in a 20 km time trial or CrossFit. GPLC didn't help. The other wins came from single doses of plain L-carnitine."
     }
    ],
    "dose": "2 to 4 g",
@@ -727,7 +1226,7 @@
      "journal": "The Journal of physiology",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "This is the first demonstration that human muscle TC can be increased by dietary means",
      "funding_or_coi": null
     },
     {
@@ -775,7 +1274,7 @@
      "journal": "European journal of applied physiology and occupational physiology",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "caused no significant change in marathon running time",
+     "finding_quote": null,
      "funding_or_coi": null
     },
     {
@@ -849,6 +1348,18 @@
      "read": "abstract",
      "finding_quote": null,
      "funding_or_coi": null
+    },
+    {
+     "pmid": "34959912",
+     "doi": "10.3390/nu13124359",
+     "title": "Effect of Acute and Chronic Oral l-Carnitine Supplementation on Exercise Performance Based on the Exercise Intensity: A Systematic Review.",
+     "first_author": "Mielgo-Ayuso J",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "led to a 35% improvement in work capacity in an “all out” test",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A 2026 review of 18 studies says carnitine may help some endurance results. It rated none of the 18 as low risk of bias.",
@@ -862,7 +1373,7 @@
      "journal": "International journal of sport nutrition and exercise metabolism",
      "type": "systematic review",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "its reputation as a \"fat-burning\" ergogenic aid is not supported by current evidence",
      "funding_or_coi": null
     }
    ],
@@ -921,6 +1432,11 @@
      "pmid": "3305002",
      "who": "Greig 1987",
      "result": "none"
+    },
+    {
+     "pmid": "40944177",
+     "who": "Devrim-Lanpir 2025 (CrossFit)",
+     "result": "none"
     }
    ]
   },
@@ -929,23 +1445,31 @@
    "claim": "Muscle Strength",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 6,
-   "studies_basis": "Counted by hand: 6 placebo or control trials that measured strength or lifting performance.",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 7 placebo or control trials that measured strength or lifting performance.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "4 of 6 trials found no strength gain. One in frail older adults improved grip, and one in lifters was split.",
+   "grade_reason": "3 of 7 trials found nothing, 3 were split and 1 helped. The gains were in things like leg press volume, or losing less strength. None showed a bigger max lift.",
    "safety_label": null,
-   "effect_number": "4 of 6 trials found no gain. In 23 lifters on 2 g a day for 9 weeks, leg press volume went up (p = 0.01) but bench press did not clearly beat placebo.",
-   "real_life": "No extra weight on the bar.",
+   "effect_number": "1 of 7 trials helped, 3 were split and 3 found nothing. In 23 lifters on 2 g a day for 9 weeks, leg press volume went up (p = 0.01) but bench press did not clearly beat placebo.",
+   "real_life": "Don't expect more weight on the bar.",
    "groups": [
     {
      "group": "Lifters",
-     "finding": "One 9-week trial: more leg press volume, no clear bench gain. It did not test a one-rep max."
+     "finding": "One 9-week trial: more leg press volume, no clear bench gain. It did not test whether anyone's one-rep max went up."
+    },
+    {
+     "group": "After a hard session",
+     "finding": "In a 73-person trial of the tartrate form, strength dropped less in the days after a brutal workout. Overall strength was no different."
+    },
+    {
+     "group": "Healthy adults 55 to 70",
+     "finding": "On the tartrate form, leg strength held steady for 8 weeks while it slipped on placebo. Arm strength was no different."
     },
     {
      "group": "Older women",
@@ -954,28 +1478,12 @@
     {
      "group": "Older adults becoming frail",
      "finding": "One trial: grip strength rose 7% on carnitine and fell 4% on placebo."
-    },
-    {
-     "group": "Recovery after a hard session",
-     "finding": "In the 73-person trial, strength bounced back a little better."
     }
    ],
    "dose": "1 to 2 g a day",
    "duration": "3 to 24 weeks",
-   "plain_english": "Carnitine won't make you stronger. Most trials found nothing, and the one lifting study with a good result only saw it on leg press. If you want strength from a tub, get creatine.",
+   "plain_english": "A few trials found small wins, like more leg press reps or losing less strength after a hard session. Just as many found nothing, and none showed a bigger max. If you want strength from a tub, get creatine.",
    "sources": [
-    {
-     "pmid": "29473908",
-     "doi": "10.3390/nu10020255",
-     "title": "l-Carnitine Supplementation in Older Women. A Pilot Study on Aging Skeletal Muscle Mass and Function.",
-     "first_author": "Sawicka AK",
-     "year": 2018,
-     "journal": "Nutrients",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": null,
-     "funding_or_coi": null
-    },
     {
      "pmid": "28115977",
      "doi": "10.1186/s12986-016-0158-y",
@@ -983,6 +1491,57 @@
      "first_author": "Evans M",
      "year": 2017,
      "journal": "Nutrition & metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": "One author worked for Lonza, which makes the Carnipure carnitine tartrate tested."
+    },
+    {
+     "pmid": "34684429",
+     "doi": "10.3390/nu13103432",
+     "title": "L-Carnitine Tartrate Supplementation for 5 Weeks Improves Exercise Recovery in Men and Women: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Stefan M",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The trial achieved its two primary objectives. Both serum creatine kinase levels and Perceived Recovery Status and Soreness Scale results were significantly different between groups.",
+     "funding_or_coi": "Supplement made by Lonza, which sells the Carnipure carnitine tartrate tested."
+    },
+    {
+     "pmid": "30661327",
+     "doi": "10.20463/jenb.2018.0026",
+     "title": "Effects of nine weeks L-Carnitine supplementation on exercise performance, anaerobic power, and exercise-induced oxidative stress in resistance-trained males.",
+     "first_author": "Koozehchian MS",
+     "year": 2018,
+     "journal": "Journal of exercise nutrition & biochemistry",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "LCR supplementation did not influence body weight, fat mass, or fat-free mass compared to the PLA group (p>0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27895474",
+     "doi": "10.2147/CIA.S113287",
+     "title": "Efficacy of L-carnitine supplementation on frailty status and its biomarkers, nutritional status, and physical and cognitive function among prefrail older adults: a double-blind, randomized, placebo-controlled clinical trial.",
+     "first_author": "Badrasawi M",
+     "year": 2016,
+     "journal": "Clinical interventions in aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three trials found no strength benefit at all: two in older women and one after a hard leg workout.",
+   "counter_sources": [
+    {
+     "pmid": "29473908",
+     "doi": "10.3390/nu10020255",
+     "title": "l-Carnitine Supplementation in Older Women. A Pilot Study on Aging Skeletal Muscle Mass and Function.",
+     "first_author": "Sawicka AK",
+     "year": 2018,
+     "journal": "Nutrients",
      "type": "RCT",
      "read": "abstract",
      "finding_quote": null,
@@ -1011,56 +1570,12 @@
      "read": "abstract",
      "finding_quote": null,
      "funding_or_coi": null
-    },
-    {
-     "pmid": "30661327",
-     "doi": "10.20463/jenb.2018.0026",
-     "title": "Effects of nine weeks L-Carnitine supplementation on exercise performance, anaerobic power, and exercise-induced oxidative stress in resistance-trained males.",
-     "first_author": "Koozehchian MS",
-     "year": 2018,
-     "journal": "Journal of exercise nutrition & biochemistry",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": null,
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Grip strength improved in a trial of older adults who were becoming frail. In lifters, leg press volume went up.",
-   "counter_sources": [
-    {
-     "pmid": "27895474",
-     "doi": "10.2147/CIA.S113287",
-     "title": "Efficacy of L-carnitine supplementation on frailty status and its biomarkers, nutritional status, and physical and cognitive function among prefrail older adults: a double-blind, randomized, placebo-controlled clinical trial.",
-     "first_author": "Badrasawi M",
-     "year": 2016,
-     "journal": "Clinical interventions in aging",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": null,
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "30661327",
-     "doi": "10.20463/jenb.2018.0026",
-     "title": "Effects of nine weeks L-Carnitine supplementation on exercise performance, anaerobic power, and exercise-induced oxidative stress in resistance-trained males.",
-     "first_author": "Koozehchian MS",
-     "year": 2018,
-     "journal": "Journal of exercise nutrition & biochemistry",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": null,
-     "funding_or_coi": null
     }
    ],
    "counted_trials": [
     {
      "pmid": "29473908",
      "who": "Sawicka 2018",
-     "result": "none"
-    },
-    {
-     "pmid": "28115977",
-     "who": "Evans 2017",
      "result": "none"
     },
     {
@@ -1074,14 +1589,24 @@
      "result": "none"
     },
     {
-     "pmid": "27895474",
-     "who": "Badrasawi 2016",
-     "result": "benefit"
+     "pmid": "28115977",
+     "who": "Evans 2017",
+     "result": "split"
     },
     {
      "pmid": "30661327",
      "who": "Koozehchian 2018",
      "result": "split"
+    },
+    {
+     "pmid": "34684429",
+     "who": "Stefan 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "27895474",
+     "who": "Badrasawi 2016",
+     "result": "benefit"
     }
    ]
   },
@@ -1130,7 +1655,7 @@
      "journal": "Journal of exercise nutrition & biochemistry",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "LCR supplementation had no significant influence on muscle mass",
+     "finding_quote": "LCR supplementation did not influence body weight, fat mass, or fat-free mass compared to the PLA group (p>0.05).",
      "funding_or_coi": null
     },
     {
@@ -1155,7 +1680,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": null,
-     "funding_or_coi": null
+     "funding_or_coi": "One author worked for Lonza, which makes the Carnipure carnitine tartrate tested."
     },
     {
      "pmid": "36259583",
@@ -1255,24 +1780,24 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 9,
-   "studies_basis": "Counted by hand: 9 placebo or control trials that scored tiredness.",
+   "studies_basis": "Counted by hand: 9 placebo or control trials that scored tiredness, all with pills. Six used plain L-carnitine, two used the acetyl form and one used acetyl plus propionyl. That last one counts as no proven benefit, because its summary doesn't compare carnitine directly with placebo.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "5 of 9 trials helped, but 4 of those 5 share a research team and all were in older or unwell people. The one trial in healthy adults found nothing.",
+   "grade_reason": "4 of 9 trials helped, but all 4 come from linked Italian teams and were in older or unwell people. The one trial in healthy adults found nothing.",
    "safety_label": null,
-   "effect_number": "5 of 9 trials helped, 2 were split and 2 found nothing. The biggest, in 376 people with cancer, found no difference from placebo (p = 0.57).",
+   "effect_number": "4 of 9 trials helped, 2 were split and 3 found nothing clear. The biggest, in 376 people with cancer, found no difference from placebo (p = 0.57).",
    "real_life": "Healthy and tired? The one trial that fits you found no difference.",
    "groups": [
     {
      "group": "Healthy adults",
-     "finding": "No effect in 18 people on 1 g a day for 8 days."
+     "finding": "No effect in 18 people on 1 g of plain L-carnitine a day for 8 days."
     },
     {
      "group": "Older adults who tire easily",
-     "finding": "Less physical and mental fatigue in three trials from linked Italian teams."
+     "finding": "Less physical and mental fatigue in three trials from linked Italian teams. Two used plain L-carnitine and one used the acetyl form."
     },
     {
      "group": "Cancer fatigue",
@@ -1424,18 +1949,18 @@
     },
     {
      "pmid": "17658628",
-     "who": "Malaguarnera 2008",
+     "who": "Malaguarnera 2008 (acetyl form)",
      "result": "benefit"
     },
     {
      "pmid": "21310833",
-     "who": "Malaguarnera 2011",
+     "who": "Malaguarnera 2011 (acetyl form)",
      "result": "benefit"
     },
     {
      "pmid": "15072869",
-     "who": "Cavallini 2004",
-     "result": "benefit"
+     "who": "Cavallini 2004 (acetyl plus propionyl)",
+     "result": "none"
     },
     {
      "pmid": "17693145",
@@ -1467,24 +1992,24 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 6,
-   "studies_basis": "Counted by hand: 6 placebo-controlled trials in people without dementia. One was only described inside the Cochrane 2017 review.",
+   "studies_basis": "Counted by hand: 6 placebo-controlled trials in people without dementia. Four used plain L-carnitine and two used the acetyl form. We know one only from the Cochrane 2017 review, which says it found no effect but gives no numbers.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "3 of 6 trials helped, all in older adults and all from one team. Both trials in younger people found nothing.",
+   "grade_reason": "3 of 6 trials helped, all in older adults and all from one team. Both trials in healthy young people, with plain L-carnitine, found nothing.",
    "safety_label": null,
    "effect_number": "Three trials in older adults, all from one team, saw better memory test scores: about 3 to 3.5 points more than placebo out of 30 in the two that gave numbers.",
    "real_life": "No sharper memory or focus for healthy young adults.",
    "groups": [
     {
      "group": "Healthy young adults",
-     "finding": "No clear benefit from 500 mg a day for 3 days in 400 young women, or from a single dose in 18 people."
+     "finding": "No clear benefit from 500 mg of plain L-carnitine a day for 3 days in 400 young women, or from a single dose in 18 people. We found no trial of the acetyl form in healthy young people."
     },
     {
      "group": "Tired or frail older adults",
-     "finding": "Better scores in three trials, all from one Italian team. A Malaysian trial found no change."
+     "finding": "Better scores in three trials, all from one Italian team. Two used the acetyl form and one used plain L-carnitine. A Malaysian trial of plain L-carnitine found no change."
     },
     {
      "group": "Mild memory problems or early Alzheimer's",
@@ -1493,7 +2018,7 @@
    ],
    "dose": "500 mg to 4 g a day",
    "duration": "One dose to 6 months",
-   "plain_english": "Acetyl-L-carnitine is sold as a brain booster, but the two trials in healthy young people found nothing. The good results are all in older adults and all from the same team. Cochrane reviewers found too little to back it for healthy people.",
+   "plain_english": "The acetyl form is sold as a brain booster, but we found no trial of it in healthy young people. Two trials of plain L-carnitine in that group found nothing. The good results are all in older adults and all from the same team.",
    "sources": [
     {
      "pmid": "28349514",
@@ -1598,32 +2123,32 @@
    "counted_trials": [
     {
      "pmid": "14760514",
-     "who": "Benton 2004",
+     "who": "Benton 2004 (plain L-carnitine)",
      "result": "none"
     },
     {
      "pmid": "28349514",
-     "who": "18-person crossover trial (in Cochrane 2017)",
+     "who": "18-person crossover trial, plain L-carnitine (from a review)",
      "result": "none"
     },
     {
      "pmid": "27895474",
-     "who": "Badrasawi 2016",
+     "who": "Badrasawi 2016 (plain L-carnitine)",
      "result": "none"
     },
     {
      "pmid": "18065594",
-     "who": "Malaguarnera 2007",
+     "who": "Malaguarnera 2007 (plain L-carnitine)",
      "result": "benefit"
     },
     {
      "pmid": "17658628",
-     "who": "Malaguarnera 2008",
+     "who": "Malaguarnera 2008 (acetyl form)",
      "result": "benefit"
     },
     {
      "pmid": "36043711",
-     "who": "Malaguarnera 2022",
+     "who": "Malaguarnera 2022 (acetyl form)",
      "result": "benefit"
     }
    ]
@@ -1704,7 +2229,7 @@
      "journal": "Neuropsychiatric disease and treatment",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "Older literature with high risk of bias.",
+     "finding_quote": "Overall GRADE would probably be low with high risk of publication bias.",
      "funding_or_coi": null
     }
    ]
@@ -1739,11 +2264,15 @@
     {
      "group": "During taxane chemotherapy",
      "finding": "Do not take it for this. In 409 women, 3 g a day made nerve problems worse by 24 weeks."
+    },
+    {
+     "group": "Other forms and other nerve pain",
+     "finding": "This result doesn't cover tartrate or plain L-carnitine, or nerve pain from other causes."
     }
    ],
    "dose": "1.5 to 3 g of acetyl-L-carnitine a day",
    "duration": "6 to 12 months",
-   "plain_english": "High doses of the acetyl form may take the edge off nerve pain from diabetes. The proof is weak, and the companies selling it were involved in the trials. During some chemo, it made nerve damage worse.",
+   "plain_english": "This is about the acetyl form only, in people with nerve pain from diabetes. High doses may take the edge off, but the proof is weak, and the companies selling it were involved in the trials. During some chemo, it made nerve damage worse.",
    "sources": [
     {
      "pmid": "31201734",
@@ -1767,7 +2296,7 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": null,
-     "funding_or_coi": null
+     "funding_or_coi": "Two corrections were published in 2015 (PMID 26065423 and 26398892)."
     }
    ],
    "counter_evidence": "Low doses did nothing, and all four trials Cochrane found had ties to a maker. In women on taxane chemo, it raised nerve damage.",
@@ -1793,18 +2322,22 @@
    "applies_to": "Men with fertility problems",
    "effect": "small",
    "direction": "improves",
-   "studies": 8,
-   "studies_basis": "8 trials in the Khaw 2020 review. Most combined L-carnitine with acetyl-L-carnitine.",
+   "studies": 7,
+   "studies_basis": "7 trials pooled for sperm movement in the Khaw 2020 review (8 trials in total). Most combined L-carnitine with acetyl-L-carnitine.",
    "participants": null,
    "consistency": "low",
-   "quality": "serious_concerns",
+   "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "More sperm were moving, but sperm count didn't change and the best review found no clear rise in pregnancies. The evidence was rated low or very low certainty.",
+   "grade_reason": "More sperm were moving, but trials and reviews disagree on whether sperm count goes up, and the best review found no clear rise in pregnancies.",
    "safety_label": null,
-   "effect_number": "11 percentage points more moving sperm (95% CI 4 to 17.5; 7 trials, 459 men). Normal shape: 2.4 points more (0.8 to 4.0). Count: no change.",
+   "effect_number": "11 percentage points more moving sperm (95% CI 4 to 17.5; 7 trials, 459 men). Normal shape: 2.4 points more (0.8 to 4.0). Count: no change in this review.",
    "real_life": "A better lab report. More babies has not been shown.",
    "groups": [
+    {
+     "group": "Sperm count",
+     "finding": "Not settled. Two reviews found no rise. A 2025 review of 4 placebo trials and a 2025 trial did find one."
+    },
     {
      "group": "Pregnancy",
      "finding": "No clear increase in the 2020 review. A 2020 review by another team did find more pregnancies, so this is not settled."
@@ -1841,6 +2374,30 @@
      "read": "abstract",
      "finding_quote": null,
      "funding_or_coi": null
+    },
+    {
+     "pmid": "40350672",
+     "doi": "10.22514/j.androl.2025.004",
+     "title": "Meta-analysis of the efficacy and safety of L-carnitine and N-acetylcysteine monotherapy for male idiopathic infertility.",
+     "first_author": "Ma X",
+     "year": 2025,
+     "journal": "Revista internacional de andrologia",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LC increased serum testosterone levels (p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41509099",
+     "doi": "10.1080/20905998.2025.2509424",
+     "title": "Evaluation of monotherapy of Coenzyme Q10, L-carnitine or combined therapy on semen parameters in idiopathic male infertility: A placebo-controlled double blind randomized clinical trial.",
+     "first_author": "Higazy A",
+     "year": 2026,
+     "journal": "Arab journal of urology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A rise in testosterone level and a drop in LH level was seen in groups 1,2 and 3 while no change was seen in group 4.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A trial of 21 men found no gain from carnitine. A 2022 review called the studies poor quality and found no difference in pregnancies.",
@@ -1868,6 +2425,18 @@
      "read": "abstract",
      "finding_quote": "The quality of studies is poor",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "33906513",
+     "doi": "10.1177/15579883211011371",
+     "title": "A Meta-Analysis of the Efficacy of L-Carnitine/L-Acetyl-Carnitine or N-Acetyl-Cysteine in Men With Idiopathic Asthenozoospermia.",
+     "first_author": "Wei G",
+     "year": 2021,
+     "journal": "American journal of men's health",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "NAC had a significantly greater increase in sperm concentration (p < .00001) and ejaculate volume (p = .002) compared with the placebo group, and there was no significant difference in LC/LAC",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1878,21 +2447,21 @@
    "applies_to": null,
    "effect": "trivial",
    "direction": "improves",
-   "studies": 51,
-   "studies_basis": "51 trials pooled in the Musazadeh 2023 umbrella review.",
-   "participants": 6751,
-   "consistency": "moderate",
+   "studies": 44,
+   "studies_basis": "Askarpour 2019 pooled 47 comparisons for LDL. That's at least 44 separate trials, since the whole review had 58 comparisons from 55 trials. It mixes pills and IV, and includes people on dialysis.",
+   "participants": null,
+   "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The average drop is under 5 points, too small to matter. At 2 g a day or less, it was about half a point.",
+   "grade_reason": "The average drop is about 5.5 points, right around our 5-point line. Lower doses and IV did nothing in that review, so we grade it for the usual dose of 2 g a day or less.",
    "safety_label": null,
-   "effect_number": "4.8 mg/dL lower (95% CI 3.6 to 6.0). At 2 g a day or less: 0.6 lower (0.1 to 1.1). Above 2 g: 11 lower (3 to 19).",
+   "effect_number": "All doses pooled: 5.5 mg/dL lower (95% CI 2.5 to 8.5). Another review: 6.3 lower (3.2 to 9.3). At 2 g a day or less, a 2023 review of reviews found 0.6 lower (0.1 to 1.1). Above 2 g: 11 lower (3 to 19).",
    "real_life": "At the usual dose, your cholesterol test would look the same.",
    "groups": [
     {
      "group": "2 g a day or less",
-     "finding": "About half a point lower. You would never notice."
+     "finding": "No clear drop in one review, about half a point in another. That second number leans partly on people with kidney or liver disease."
     },
     {
      "group": "More than 2 g a day",
@@ -1901,6 +2470,10 @@
     {
      "group": "People with diabetes",
      "finding": "About 8 to 13 points lower, depending on the review."
+    },
+    {
+     "group": "On dialysis, or given by IV",
+     "finding": "No change."
     },
     {
      "group": "People with metabolic syndrome",
@@ -1912,18 +2485,6 @@
    "plain_english": "At a normal dose, carnitine barely touches your LDL, the \"bad\" cholesterol. Higher doses may lower it more, mainly in people with diabetes. But high doses also raise TMAO, covered under Heart Disease, so that's not a trade we'd make without a doctor.",
    "sources": [
     {
-     "pmid": "37727632",
-     "doi": "10.3389/fnut.2023.1214734",
-     "title": "The effect of L-carnitine supplementation on lipid profile in adults: an umbrella meta-analysis on interventional meta-analyses.",
-     "first_author": "Musazadeh V",
-     "year": 2023,
-     "journal": "Frontiers in nutrition",
-     "type": "umbrella review",
-     "read": "full_text",
-     "finding_quote": null,
-     "funding_or_coi": "Authors report no conflicts."
-    },
-    {
      "pmid": "31561944",
      "doi": "10.1016/j.numecd.2019.07.012",
      "title": "Efficacy of l-carnitine supplementation for management of blood lipids: A systematic review and dose-response meta-analysis of randomized controlled trials.",
@@ -1933,7 +2494,7 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": null,
-     "funding_or_coi": null
+     "funding_or_coi": "A correction was published in 2020 (PMID 31917021)."
     },
     {
      "pmid": "31470778",
@@ -1948,6 +2509,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "37727632",
+     "doi": "10.3389/fnut.2023.1214734",
+     "title": "The effect of L-carnitine supplementation on lipid profile in adults: an umbrella meta-analysis on interventional meta-analyses.",
+     "first_author": "Musazadeh V",
+     "year": 2023,
+     "journal": "Frontiers in nutrition",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": "Authors report no conflicts."
+    },
+    {
      "pmid": "39085907",
      "doi": "10.1186/s13098-024-01415-8",
      "title": "The effects of L-carnitine supplementation on cardiovascular risk factors in participants with impaired glucose tolerance and diabetes: a systematic review and dose-response meta-analysis.",
@@ -1960,7 +2533,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 6-month trial in people with metabolic syndrome saw LDL go up on carnitine compared with placebo.",
+   "counter_evidence": "Two reviews that pooled every dose found drops of 5.5 and 6.3 points, just past our 5-point line, so a higher grade is arguable for big doses. Going the other way, LDL went up on carnitine in a 6-month trial in people with metabolic syndrome.",
    "counter_sources": [
     {
      "pmid": "35366920",
@@ -1971,7 +2544,7 @@
      "journal": "Nutrition & metabolism",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "Known L-C adverse effects recorded included: gastrointestinal symptoms, a fishy body odour, and occurrence of a seizure.",
      "funding_or_coi": null
     }
    ]
@@ -2002,6 +2575,10 @@
     {
      "group": "People with diabetes",
      "finding": "About 4 to 7 points lower, depending on the review. The newest one could not rule out chance."
+    },
+    {
+     "group": "By form",
+     "finding": "Most trials used plain L-carnitine pills. The review also mixes in acetyl, propionyl, GPLC and tartrate, and doesn't give a separate result for each."
     }
    ],
    "dose": "Usually 1 to 3 g a day",
@@ -2044,61 +2621,10 @@
      "journal": "Frontiers in nutrition",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "L-carnitine could reduce the levels of FBG, HbA1c, and HOMA-IR.",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
-   "id": "blood-pressure",
-   "claim": "Blood Pressure",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 22,
-   "studies_basis": "22 trials in the Mansouri Zarandi 2026 meta-analysis.",
-   "participants": 1361,
-   "consistency": "moderate",
-   "quality": "serious_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "Two reviews of 22 trials each found no clear change in the top number.",
-   "safety_label": null,
-   "effect_number": "Top number: 0.5 mmHg lower (from 2.1 lower to 1.1 higher). Bottom number: 0.6 lower (from 1.8 lower to 0.7 higher). Neither is a clear change.",
-   "real_life": "No change on a blood pressure cuff.",
-   "groups": [],
-   "dose": "Mostly 2 g a day or less",
-   "duration": "Weeks to months",
-   "plain_english": "Carnitine doesn't lower blood pressure. The average change is under 1 point, which could easily be chance.",
-   "sources": [
-    {
-     "pmid": "43229263",
-     "doi": "10.1186/s12986-026-01246-6",
-     "title": "The effect of carnitine supplementation on glycemic control and blood pressure in adults: an umbrella review and updated meta-analysis of randomized controlled trials.",
-     "first_author": "Mansouri Zarandi MJ",
-     "year": 2026,
-     "journal": "Nutrition & metabolism",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "carnitine does not significantly affect SBP",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "38101999",
-     "doi": "10.1016/j.clinthera.2023.11.002",
-     "title": "The Effects of L-Carnitine Supplementation on Blood Pressure in Adults: A Systematic Review and Dose-response Meta-analysis.",
-     "first_author": "Anaraki SR",
-     "year": 2024,
-     "journal": "Clinical therapeutics",
-     "type": "meta-analysis",
-     "read": "abstract",
      "finding_quote": null,
      "funding_or_coi": null
     }
-   ],
-   "counter_evidence": null,
-   "counter_sources": []
+   ]
   },
   {
    "id": "testosterone",
@@ -2108,33 +2634,33 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 3,
-   "studies_basis": "Counted by hand: 3 trials in men that measured testosterone.",
+   "studies_basis": "Counted by hand: 3 placebo-controlled trials in men without fertility problems. Two tested the tartrate form in healthy lifters. One tested acetyl plus propionyl in older men. Trials in infertile men are covered separately below, because they're a different group.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "All three trials found no rise in testosterone, but only three have checked.",
+   "grade_reason": "None of the three trials saw testosterone go up, but three small trials aren't enough to close the case. Results in infertile men are different, so we list them separately.",
    "safety_label": null,
-   "effect_number": "No clear change in any of the 3 trials. One found more testosterone receptors in muscle, but not more testosterone.",
-   "real_life": "Your testosterone number stays where it is.",
+   "effect_number": "No rise in any of the 3 trials. One found more testosterone receptors in muscle, but not more testosterone.",
+   "real_life": "No sign of higher testosterone in healthy men.",
    "groups": [
     {
-     "group": "Lifters",
-     "finding": "Two small trials of 2 g a day for 3 weeks: no rise in testosterone."
+     "group": "Healthy lifters",
+     "finding": "Two small trials of 2 g a day for 3 weeks, both in 10 men: no rise in testosterone."
     },
     {
      "group": "Older men with low testosterone symptoms",
      "finding": "120 men, 6 months: a testosterone drug raised levels, carnitine did not."
     },
     {
-     "group": "Men with fertility problems",
-     "finding": "One 2025 review reports a rise, but its summary does not say how big."
+     "group": "Infertile men only",
+     "finding": "A small rise is possible. In a 2025 trial, testosterone went from 457 to 497 ng/dL on 1 g a day for 3 months and barely moved on placebo (386 to 393). The paper didn't compare the two groups directly. A 2025 review also reports a rise over placebo, but its summary gives no size."
     }
    ],
    "dose": "2 to 4 g a day",
    "duration": "3 weeks to 6 months",
-   "plain_english": "Ads say carnitine boosts testosterone. What it did in one study was raise the number of docking spots (receptors) for testosterone in muscle. The hormone itself didn't budge, and nobody has shown that adds muscle.",
+   "plain_english": "Ads say carnitine boosts testosterone. In healthy men it hasn't. One study found more docking spots (receptors) for testosterone in muscle, but the hormone itself didn't go up. Men with fertility problems may see a small rise, and that doesn't tell you much if you're healthy.",
    "sources": [
     {
      "pmid": "12930169",
@@ -2158,7 +2684,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": null,
-     "funding_or_coi": null
+     "funding_or_coi": "A correction was published (Med Sci Sports Exerc, October 2006, 38(10):1861)."
     },
     {
      "pmid": "15072869",
@@ -2173,7 +2699,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2025 review of men with fertility problems reports higher testosterone on L-carnitine.",
+   "counter_evidence": "In infertile men, a 2025 review and two trials report higher testosterone on L-carnitine. One of those trials had no placebo group, and the other didn't compare carnitine directly with placebo.",
    "counter_sources": [
     {
      "pmid": "40350672",
@@ -2185,6 +2711,30 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "LC increased serum testosterone levels (p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41509099",
+     "doi": "10.1080/20905998.2025.2509424",
+     "title": "Evaluation of monotherapy of Coenzyme Q10, L-carnitine or combined therapy on semen parameters in idiopathic male infertility: A placebo-controlled double blind randomized clinical trial.",
+     "first_author": "Higazy A",
+     "year": 2026,
+     "journal": "Arab journal of urology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A rise in testosterone level and a drop in LH level was seen in groups 1,2 and 3 while no change was seen in group 4.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35856361",
+     "doi": "10.26355/eurrev_202207_29194",
+     "title": "Comparison of L-Carnitine vs. Coq10 and Vitamin E for idiopathic male infertility: a randomized controlled trial.",
+     "first_author": "Ma L",
+     "year": 2022,
+     "journal": "European review for medical and pharmacological sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Testosterone and LH levels were also higher in the study group compared to the control group.",
      "funding_or_coi": null
     }
    ],
@@ -2220,14 +2770,18 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Carnitine pills raise TMAO, a compound linked to heart disease, many times over. In the one artery trial, plaque amount was the same, but arteries narrowed a bit more on carnitine.",
+   "grade_reason": "Carnitine pills raise TMAO, a compound linked to heart disease, many times over. In the one artery trial, plaque, the main thing it measured, was no different. A side measure showed slightly more narrowing on carnitine.",
    "safety_label": "Raises TMAO, risk not settled",
    "effect_number": "TMAO rose from 2.8 to 53.6 micromoles per liter on 1.5 g a day. In the artery trial, narrowing grew 9.3% more than on placebo (95% CI 1.6 to 17.6), while total plaque did not differ.",
    "real_life": "We found no trial showing more heart attacks in healthy users. No trial has ruled it out either.",
    "groups": [
     {
      "group": "People with metabolic syndrome",
-     "finding": "2 g a day for 6 months: same plaque amount, but slightly more narrowing in the neck arteries."
+     "finding": "2 g a day for 6 months: same plaque amount, but slightly more narrowing in the neck arteries. Narrowing wasn't the trial's main measure, so it's a warning sign, not proof."
+    },
+    {
+     "group": "After a heart attack",
+     "finding": "Pointing the other way: in 13 older trials with 3,629 patients, fewer people on carnitine died, though repeat heart attacks were no rarer. That was medical care, not a supplement."
     },
     {
      "group": "Healthy older women",
@@ -2251,7 +2805,7 @@
      "journal": "Nutrition & metabolism",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "there was a concerning progression of carotid plaque stenosis",
+     "finding_quote": "Known L-C adverse effects recorded included: gastrointestinal symptoms, a fishy body odour, and occurrence of a seizure.",
      "funding_or_coi": null
     },
     {
@@ -2291,8 +2845,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2020 review of long-term use in healthy people found that higher TMAO did not come with more inflammation. In older women, TMAO was back to normal four months after they stopped.",
+   "counter_evidence": "In 13 trials of 3,629 people treated after a heart attack, deaths from any cause were 27% lower on carnitine (odds ratio 0.73, 95% CI 0.54 to 0.99). In healthy people, a 2020 review found higher TMAO without more inflammation.",
    "counter_sources": [
+    {
+     "pmid": "23597877",
+     "doi": "10.1016/j.mayocp.2013.02.007",
+     "title": "L-carnitine in the secondary prevention of cardiovascular disease: systematic review and meta-analysis.",
+     "first_author": "DiNicolantonio JJ",
+     "year": 2013,
+     "journal": "Mayo Clinic proceedings",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "with no reduction in the development of heart failure (RR, 0.85; 95% CI, 0.67-1.09; P=.21) or myocardial reinfarction (RR, 0.78; 95% CI, 0.41-1.48; P=.45)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "32958033",
      "doi": "10.1186/s12970-020-00377-2",
@@ -2334,7 +2900,7 @@
     "journal": "Clinical nutrition ESPEN",
     "type": "meta-analysis",
     "read": "abstract",
-    "finding_quote": "ingestion of 2000 mg l-carnitine per day provides the maximum effect in adults",
+    "finding_quote": "The meta-analysis of high-quality RCTs only confirmed the effect on body weight.",
     "funding_or_coi": null
    },
    {
@@ -2346,7 +2912,7 @@
     "journal": "The Journal of physiology",
     "type": "RCT",
     "read": "abstract",
-    "finding_quote": null,
+    "finding_quote": "This is the first demonstration that human muscle TC can be increased by dietary means",
     "funding_or_coi": null
    },
    {
@@ -2449,7 +3015,7 @@
      "journal": "Journal of strength and conditioning research",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "both the 1- and 2-g doses were effective in mediating various markers of metabolic stress and of muscle soreness",
      "funding_or_coi": null
     },
     {
@@ -2468,7 +3034,7 @@
   },
   {
    "form": "Plain L-carnitine",
-   "what_we_know": "Used in many of the weight and blood test trials. Your body absorbs very little of a big dose: less than 5% in a 2025 study. The rest goes to your gut bacteria.",
+   "what_we_know": "Used in most of the weight and blood test trials. Your body absorbs very little of a big dose: less than 5% in a 2025 study. The rest goes to your gut bacteria.",
    "sources": [
     {
      "pmid": "41243468",
@@ -2479,7 +3045,7 @@
      "journal": "Molecular nutrition & food research",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "bioavailability was less than 5%",
+     "finding_quote": "Approximately 90% of both supplements were metabolized to TMAO",
      "funding_or_coi": "Funded by the Latvian Council of Science; authors report no conflicts."
     },
     {
@@ -2491,14 +3057,14 @@
      "journal": "Pharmacological research",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "subgroup analysis revealed that l-carnitine showed anti-obesity effects only in overweight and obese subjects",
      "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Acetyl-L-carnitine (ALCAR)",
-   "what_we_know": "The \"brain\" form. It's the one tested for depression, nerve pain and memory in older adults. Those results don't carry over to other forms. It isn't better absorbed: in a 2025 study, far less of it got into the blood than plain L-carnitine, and TMAO went up about as much.",
+   "what_we_know": "The \"brain\" form. It's the one tested for depression, diabetic nerve pain and memory in older adults. Those results don't carry over to other forms. It isn't better absorbed: in a 2025 study, far less of it got into the blood than plain L-carnitine, and TMAO went up about as much.",
    "sources": [
     {
      "pmid": "41243468",
@@ -2509,7 +3075,7 @@
      "journal": "Molecular nutrition & food research",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": null,
+     "finding_quote": "Approximately 90% of both supplements were metabolized to TMAO",
      "funding_or_coi": "Funded by the Latvian Council of Science; authors report no conflicts."
     },
     {
@@ -2533,7 +3099,7 @@
      "journal": "The Cochrane database of systematic reviews",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "We are very uncertain whether ALC causes a reduction in pain after 6 to 12 months",
      "funding_or_coi": "Of the four trials reviewed, two were funded by the maker of acetyl-L-carnitine and two had an author who consulted for a maker."
     }
    ]
@@ -2582,8 +3148,20 @@
   },
   {
    "form": "Injections",
-   "what_we_know": "A prescription treatment for people who truly lack carnitine, including some on dialysis. It isn't a supplement. We found no trial showing that shots melt fat in healthy people, and a 2019 review found the IV kind didn't improve cholesterol.",
+   "what_we_know": "A treatment given in clinics, not a supplement. The closest thing to proof for fat-loss shots is a one-week trial. 30 people with metabolic syndrome fasted, and those given 4 g a day by IV lost 4.6 kg against 3.2 kg on salt water. A week of fasting can't tell you about lasting fat loss. A 2019 review found the IV kind didn't improve cholesterol.",
    "sources": [
+    {
+     "pmid": "25424121",
+     "doi": "10.1186/1475-2891-13-110",
+     "title": "L-carnitine ameliorated fasting-induced fatigue, hunger, and metabolic abnormalities in patients with metabolic syndrome: a randomized controlled study.",
+     "first_author": "Zhang JJ",
+     "year": 2014,
+     "journal": "Nutrition journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were significant differences in weight loss (LC -4.6 ± 0.9 vs. CT -3.2 ± 1.1 kg, P = 0.03)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "31561944",
      "doi": "10.1016/j.numecd.2019.07.012",
@@ -2594,7 +3172,7 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": null,
-     "funding_or_coi": null
+     "funding_or_coi": "A correction was published in 2020 (PMID 31917021)."
     }
    ]
   },
@@ -2618,10 +3196,10 @@
   }
  ],
  "safety": {
-  "upper_limit": "We found no official limit. A 2006 safety review found good evidence for up to 2 g a day long term and not enough data above that. A review in athletes says up to 6 g a day looks safe for healthy adults, but it doesn't settle the TMAO question.",
+  "upper_limit": "We found no official limit. A 2006 safety review, written by a supplement trade group, found good evidence for up to 2 g a day long term and not enough data above that. A review in athletes says up to 6 g a day looks safe for healthy adults, but it doesn't settle the TMAO question.",
   "side_effects": "Nausea and diarrhea are the main ones. In one trial of 4 g a day, 5 of 18 women quit because of them. Some people get a fishy body smell. In one small study of a single dose, about 1 in 10 had trouble sleeping.",
-  "interactions": "Warfarin-type blood thinners: case reports describe carnitine making them stronger, so get your blood checked. Thyroid pills: 2 to 4 g a day blocked some of the effects of thyroid hormone in a trial of 50 women. Taxane chemo: acetyl-L-carnitine made nerve damage worse. Tested athletes: IV drips or shots over 100 mL per 12 hours are banned no matter what's in them. We couldn't confirm carnitine pills against the list itself, so check first.",
-  "talk_to_clinician_first": "Ask a doctor first if you've ever had seizures. The US label for prescription carnitine reports seizures in some patients, though a 2016 review found no published case in people taking it with the seizure drug valproate. Also ask if you have heart disease, kidney disease or a thyroid problem, take a blood thinner, are having chemo, or are pregnant or breastfeeding.",
+  "interactions": "Blood thinners: two case reports suggest carnitine can make acenocoumarol, a drug like warfarin, stronger. If you take either one, talk to your doctor and get your blood checked. Thyroid pills: 2 to 4 g a day blocked some of the effects of thyroid hormone in a trial of 50 women. Taxane chemo: acetyl-L-carnitine made nerve damage worse.",
+  "talk_to_clinician_first": "Ask a doctor first if you've ever had a seizure. A 2022 trial listed seizures as a known side effect and kept out anyone at risk of one. Nobody in it had a seizure, and a 2016 review found no published case in people taking it with the seizure drug valproate. Also ask if you have heart disease, kidney disease or a thyroid problem, take a blood thinner, are having chemo, or are pregnant or breastfeeding.",
   "sources": [
    {
     "pmid": "16901595",
@@ -2633,7 +3211,7 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "the data for intakes above 2000mg/day are not sufficient for a confident conclusion of long-term safety.",
-    "funding_or_coi": null
+    "funding_or_coi": "The author worked for the Council for Responsible Nutrition, a supplement trade group."
    },
    {
     "pmid": "30341034",
@@ -2656,7 +3234,7 @@
     "journal": "International journal of sport nutrition and exercise metabolism",
     "type": "RCT",
     "read": "abstract",
-    "finding_quote": "Five of the L-C group experienced nausea or diarrhea and consequently did not complete the study.",
+    "finding_quote": null,
     "funding_or_coi": null
    },
    {
@@ -2740,7 +3318,7 @@
     "journal": "Nutrition & metabolism",
     "type": "RCT",
     "read": "full_text",
-    "finding_quote": null,
+    "finding_quote": "Known L-C adverse effects recorded included: gastrointestinal symptoms, a fishy body odour, and occurrence of a seizure.",
     "funding_or_coi": null
    }
   ]
@@ -2748,7 +3326,7 @@
  "myths": [
   {
    "claim": "It burns fat",
-   "reality": "Not on its own. Carnitine does carry fat into the part of the cell that burns it, but you already have enough. In most trials, people burned the same amount of fat with or without it.",
+   "reality": "Not on its own. Carnitine does carry fat into the part of the cell that burns it, but you already have enough. In most trials of the pill alone, people burned the same amount of fat and the same calories with or without it.",
    "sources": [
     {
      "pmid": "42887880",
@@ -2771,7 +3349,7 @@
      "journal": "Arquivos brasileiros de endocrinologia e metabologia",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "Supplementation with L-carnitine caused no changes in the variables analyzed in this study.",
      "funding_or_coi": null
     },
     {
@@ -2784,6 +3362,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "No effects on fat oxidation or hematological responses were noted in either gender group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16521850",
+     "doi": "10.1123/ijsnem.15.6.665",
+     "title": "Effects of four weeks L-carnitine L-tartrate ingestion on substrate utilization during prolonged exercise.",
+     "first_author": "Broad EM",
+     "year": 2005,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Four weeks LCLT supplementation had no effect on substrate utilization or endurance performance.",
      "funding_or_coi": null
     }
    ]
@@ -2825,14 +3415,14 @@
      "journal": "The Journal of physiology",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": null,
+     "finding_quote": "This is the first demonstration that human muscle TC can be increased by dietary means",
      "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "It boosts testosterone",
-   "reality": "Nope. One small study found more testosterone receptors in muscle. Testosterone itself didn't go up in any of the three trials we counted.",
+   "reality": "Not in healthy men. One small study found more testosterone receptors in muscle, but testosterone itself didn't go up in any of the three trials we counted. Infertile men may see a small rise.",
    "sources": [
     {
      "pmid": "16826026",
@@ -2844,7 +3434,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": null,
-     "funding_or_coi": null
+     "funding_or_coi": "A correction was published (Med Sci Sports Exerc, October 2006, 38(10):1861)."
     },
     {
      "pmid": "12930169",
@@ -2869,12 +3459,24 @@
      "read": "abstract",
      "finding_quote": null,
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41509099",
+     "doi": "10.1080/20905998.2025.2509424",
+     "title": "Evaluation of monotherapy of Coenzyme Q10, L-carnitine or combined therapy on semen parameters in idiopathic male infertility: A placebo-controlled double blind randomized clinical trial.",
+     "first_author": "Higazy A",
+     "year": 2026,
+     "journal": "Arab journal of urology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A rise in testosterone level and a drop in LH level was seen in groups 1,2 and 3 while no change was seen in group 4.",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "ALCAR makes healthy people smarter",
-   "reality": "No sign of it. The two trials in healthy young adults found no benefit. The better test scores came from older, frail or tired people.",
+   "reality": "No proof of it. Two trials of L-carnitine in healthy young adults found nothing. We found no trial of the acetyl form in healthy young people. The better test scores came from older, frail or tired people.",
    "sources": [
     {
      "pmid": "28349514",
@@ -2895,6 +3497,18 @@
      "first_author": "Benton D",
      "year": 2004,
      "journal": "Psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17658628",
+     "doi": "10.1016/j.archger.2007.03.012",
+     "title": "Acetyl L-carnitine (ALC) treatment in elderly patients with fatigue.",
+     "first_author": "Malaguarnera M",
+     "year": 2008,
+     "journal": "Archives of gerontology and geriatrics",
      "type": "RCT",
      "read": "abstract",
      "finding_quote": null,
@@ -2953,16 +3567,21 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the Scite quota ran out before any DOI on this page could be checked. DOIs were checked against OpenAlex instead, which does not show every retraction or correction.",
-  "Body Weight: rule grade is B, moved to C by override because the loss was only seen in overweight people and alongside other changes. A reviewer may prefer B with applies_to for overweight adults.",
-  "Muscle Soreness: rule grade is B (one umbrella review rates it moderate certainty), moved to C by override for tiny trials. The full text of the 7-trial review was not open, so no pooled size is given.",
-  "Body Fat: the abstracts do not say how many of the 43 trials measured fat mass.",
-  "LDL Cholesterol: the average (4.8 mg/dL) sits just under the 5 mg/dL cut-off. Another review gives 5.5, which would make it C small.",
-  "Seizures, fishy smell and stronger blood-thinner effects on the US prescription label were seen only in search results. The FDA and DailyMed pages were blocked, so the label has no source entry.",
-  "The 100 mL per 12 hours IV rule came from search results of anti-doping pages. The banned list itself was not opened.",
-  "Some trials pooled for weight, cholesterol and blood sugar gave carnitine by IV to dialysis patients, or used mixed forms. The summaries do not split results by form.",
-  "The 18-person thinking trial is known only through the Cochrane review, which used a conference abstract.",
+  "Scite check pending: the Scite quota ran out before any DOI on this page could be checked. DOIs were checked against OpenAlex and PubMed notices instead, which may miss a retraction or correction.",
+  "Blood Pressure row dropped on the lead's ruling after review: 22 trials, no clear change, and few buyers would look for it.",
+  "Body Weight and Body Fat: no open review gives a trial count for each outcome, so both are hand counts of trials we could open or find (17 and 9). The true totals are higher. Askarpour 2020 and Talenezhad 2020 full texts were blocked.",
+  "Body Weight: Samimi 2016 (PMID 26666519, 2.7 kg lost on 250 mg a day) is left out because the journal published an expression of concern in 2023 (PMID 36852455). Two Derosa trials added carnitine to a weight-loss drug, and one drug (sibutramine) has been pulled from the market. A second Derosa orlistat paper (PMID 21077943) looks like the same patients and is not counted.",
+  "Body Weight: Stephens 2013 counts as a benefit because the control group gained weight on 160 g of extra carbs a day. Carnitine didn't cause a loss.",
+  "Muscle Soreness: rule grade is B, moved to C by override. The full text of the 7-trial review was not open, so no pooled size is given.",
+  "Muscle Strength moved from D to C after review: Evans 2017 recoded as split and Stefan 2021 added.",
+  "LDL Cholesterol: two reviews of all doses give 5.5 and 6.3 mg/dL, which would make it C small. We grade the usual dose, where one review found no effect and another half a point. The trial count (44) is a floor worked out from arms.",
+  "Endurance: Wall 2011 counts as a benefit from its abstract and a 2021 review's table. Its full text was not open.",
+  "Testosterone: the 2025 review in infertile men gives a p-value but no size, and doesn't say how many of its 4 trials measured testosterone.",
+  "Anti-doping: the rule on IV volume was cut because no anti-doping page could be opened. The site needs a line on tested sport from someone who can open the USADA or WADA page.",
+  "Seizures, fishy smell and stronger blood-thinner effects also appear on the US prescription label according to search results, but the label pages were blocked, so the page cites Johri 2022 and the case reports instead.",
   "The case reports on blood thinners (Bachmann 2004, Martinez 1993) have no abstract, so only their titles were read.",
+  "Some trials pooled by the weight, cholesterol and blood sugar reviews used IV carnitine, dialysis patients or other forms. The summaries don't split every result by form.",
+  "The 18-person thinking trial is known only through the Cochrane review, which used a conference abstract.",
   "No good study of label accuracy for carnitine products was found."
  ],
  "search_log": [
@@ -3124,7 +3743,42 @@
   {
    "tool": "OpenAlex",
    "query": "resolve DOIs and PMIDs of every cited source",
-   "results": "pending"
+   "results": "All cited sources matched, none marked retracted. One trial has an expression of concern (Samimi 2016), so it was left out."
+  },
+  {
+   "tool": "PubMed",
+   "query": "Review follow-up: carnitine umbrella or network meta-analysis AND weight",
+   "results": "6"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Review follow-up: carnitine[Title] AND (fat mass OR body composition)",
+   "results": "33"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Review follow-up: carnitine or acetylcarnitine AND (weight OR obesity) trials",
+   "results": "109"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Review follow-up: carnitine AND obesity AND (exercise OR diet)",
+   "results": "24"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Review follow-up: carnitine[Title] AND testosterone AND men",
+   "results": "5"
+  },
+  {
+   "tool": "Consensus",
+   "query": "L-carnitine supplementation body weight fat mass body fat percentage randomized placebo-controlled trial",
+   "results": "59"
+  },
+  {
+   "tool": "WebFetch",
+   "query": "USADA page on IV infusions",
+   "results": "Blocked"
   }
  ]
 }
