@@ -46,8 +46,10 @@ html body .bm-signin input.bm-si-code { font-size: 28px; letter-spacing: .4em; t
 }
 .bm-si-link:disabled { cursor: default; color: var(--si-soft); text-decoration: none; }
 .bm-si-copy { text-align: center; }
-.bm-legal { font-family: var(--vt-native, monospace); font-size: 17px; line-height: 1.45; letter-spacing: .02em; color: var(--si-soft); margin: 6px 0 0; }
-.bm-legal-links { white-space: nowrap; }
+/* the consent line under the sign-in buttons: centred like the card's title, in balanced lines (no orphaned "the Terms
+   and Privacy Policy." line), with each link kept whole and a clear gap above so it reads as a footnote to the buttons */
+.bm-legal { font-family: var(--vt-native, monospace); font-size: 17px; line-height: 1.25; letter-spacing: .02em; color: var(--si-soft); margin: 18px auto 0; max-width: 34ch; text-align: center; text-wrap: balance; }
+.bm-legal a { white-space: nowrap; }
 .bm-legal a { position: relative; display: inline-block; color: var(--si-ink); text-decoration: underline; text-underline-offset: 3px; }
 .bm-legal a::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 48px); height: 48px; transform: translate(-50%, -50%); }
 .bm-signin :is(.bm-si-alt, .bm-si-go, .bm-si-input, .bm-si-link, .bm-legal a):focus-visible { outline: 3px solid #1d1b2e; outline-offset: 2px; }
