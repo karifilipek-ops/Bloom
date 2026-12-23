@@ -3,8 +3,8 @@
  "name": "Betaine",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Most lifters can skip it: the strength and fat loss results are shaky, and at 4 g a day or more it can raise your LDL cholesterol.",
+ "status": "reviewed",
+ "one_liner": "Most lifters can skip it: any strength gain is small and unreliable, it doesn't clearly burn fat, and 6 g a day raises LDL cholesterol.",
  "rows": [
   {
    "id": "muscle-strength",
@@ -855,7 +855,7 @@
     },
     {
      "group": "Compared with folic acid",
-     "finding": "In one trial folic acid lowered it more: 2.7 µmol/L against 1.8 with betaine."
+     "finding": "Folic acid lowered it more in two trials: 2.7 µmol/L against 1.8 with betaine, and 2.0 against 1.2."
     }
    ],
    "dose": "1.5 to 6 g a day",
@@ -909,6 +909,18 @@
      "read": "full_text",
      "finding_quote": "BET supplementation may be beneficial for homocysteine concentration in healthy, physically active males, with no detrimental effect on lipid profile.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "16871332",
+     "doi": "10.1371/journal.pctr.0010010",
+     "title": "Effect of folic acid and betaine supplementation on flow-mediated dilation: a randomized, controlled study in healthy volunteers.",
+     "first_author": "Olthof MR",
+     "year": 2006,
+     "journal": "PLoS clinical trials",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Folic acid supplementation lowered fasting homocysteine by 20% (−2.0 μmol/l, 95% confidence interval [CI]: −2.3; −1.6), and betaine supplementation lowered fasting plasma homocysteine by 12% (−1.2 μmol/l; −1.6; −0.8) relative to placebo.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "A 6-month trial in healthy young adults saw no clear change, and people with kidney failure who already took folic acid and vitamin B6 got no extra drop in their fasting level.",
@@ -947,211 +959,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "It is not known whether this potential of betaine to \"stabilize\" circulating homocysteine concentrations lowers the risk of cardiovascular disease.",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
-   "id": "ldl-cholesterol",
-   "claim": "LDL Cholesterol",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "moderate",
-   "direction": "worsens",
-   "studies": 10,
-   "studies_basis": "Ashtary-Larky 2022 gives the pooled number but its summary doesn't say how many trials fed it, so we counted published trials ourselves. Olthof 2005 reports three separate trials together.",
-   "counted_trials": [
-    {
-     "pmid": "12399266",
-     "who": "Schwab 2002",
-     "result": "worse"
-    },
-    {
-     "pmid": "11849459",
-     "who": "McGregor 2002 (kidney failure)",
-     "result": "worse"
-    },
-    {
-     "pmid": "12730412",
-     "who": "Steenge 2003, lipids in Olthof 2005 (assumed to be the unclear one)",
-     "result": "none"
-    },
-    {
-     "pmid": "14652361",
-     "who": "Olthof 2003, lipids in Olthof 2005",
-     "result": "worse"
-    },
-    {
-     "pmid": "16871332",
-     "who": "Olthof 2006, lipids in Olthof 2005",
-     "result": "worse"
-    },
-    {
-     "pmid": "20978525",
-     "who": "Schwab 2011",
-     "result": "none"
-    },
-    {
-     "pmid": null,
-     "who": "Tiihonen 2016, read in EFSA 2017",
-     "result": "none"
-    },
-    {
-     "pmid": "29860335",
-     "who": "Grizales 2018",
-     "result": "none"
-    },
-    {
-     "pmid": "36005603",
-     "who": "Zawieja 2022",
-     "result": "none"
-    },
-    {
-     "pmid": "36009767",
-     "who": "Yang 2022",
-     "result": "none"
-    }
-   ],
-   "participants": null,
-   "consistency": "moderate",
-   "quality": "some_concerns",
-   "grade": "F",
-   "grade_override": null,
-   "grade_reason": "The largest review found LDL goes up by about 10 mg/dL, and 4 of the 10 trials saw a clear rise. All four used 4 g a day or more.",
-   "safety_label": null,
-   "effect_number": "+10.3 mg/dL (95% CI 6.1 to 14.4) across all doses. At 6 g a day: +14 mg/dL (10 to 18).",
-   "real_life": "Roughly 10 points higher on a cholesterol test. That's enough to matter if yours already runs high.",
-   "groups": [
-    {
-     "group": "Under 4 g a day",
-     "finding": "No clear rise. In one trial LDL leaned up at 1.5 and 3 g, but that could be chance."
-    },
-    {
-     "group": "2.5 or 5 g a day, active men",
-     "finding": "No change after 3 weeks in 43 men."
-    },
-    {
-     "group": "4 g a day",
-     "finding": "No clear change in healthy young adults after 6 months. It rose in an unpublished study of people with metabolic syndrome (belly fat, high blood pressure and high blood sugar)."
-    },
-    {
-     "group": "6 g a day",
-     "finding": "Up about 11% after 6 weeks in healthy adults, and visible within 2 weeks."
-    }
-   ],
-   "dose": "1.5 to about 10 g a day",
-   "duration": "3 weeks to 6 months",
-   "plain_english": "Yes, betaine can raise your LDL, the \"bad\" cholesterol. The clear rises came at 4 g a day or more. At the usual 2.5 g, trials haven't shown a clear rise, but they were short. If your cholesterol is already high, check it again after a couple of months or skip betaine.",
-   "sources": [
-    {
-     "pmid": "33764214",
-     "doi": "10.1080/10408398.2021.1902938",
-     "title": "Effects of betaine supplementation on cardiovascular markers: A systematic review and Meta-analysis.",
-     "first_author": "Ashtary-Larky D",
-     "year": 2022,
-     "journal": "Critical reviews in food science and nutrition",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "low-density lipoprotein (LDL) (MD: 10.26 mg/dl, 95% CI: 6.14 to 14.38)",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "15916468",
-     "doi": "10.1371/journal.pmed.0020135",
-     "title": "Effect of homocysteine-lowering nutrients on blood lipids: results from four randomised, placebo-controlled studies in healthy humans.",
-     "first_author": "Olthof MR",
-     "year": 2005,
-     "journal": "PLoS medicine",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "Betaine supplementation (6 g/d) for 6 wk increased blood LDL cholesterol concentrations by 0.36 mmol/l (95% confidence interval: 0.25-0.46)",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "12399266",
-     "doi": "10.1093/ajcn/76.5.961",
-     "title": "Betaine supplementation decreases plasma homocysteine concentrations but does not affect body weight, body composition, or resting energy expenditure in human subjects.",
-     "first_author": "Schwab U",
-     "year": 2002,
-     "journal": "The American journal of clinical nutrition",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Serum total and LDL-cholesterol concentrations were higher in the betaine group than in the control group (P < 0.05).",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "32625349",
-     "doi": "10.2903/j.efsa.2017.5057",
-     "title": "Safety of betaine as a novel food pursuant to Regulation (EC) No 258/97.",
-     "first_author": "Turck D",
-     "year": 2017,
-     "journal": "EFSA journal. European Food Safety Authority",
-     "type": "guideline",
-     "read": "full_text",
-     "finding_quote": "The Panel considers that the results indicate that 4 g/day betaine and above may increase total and LDL‐cholesterol concentrations",
-     "funding_or_coi": "The application came from DuPont, a betaine maker; the review was done by the European food safety authority."
-    }
-   ],
-   "counter_evidence": "A smaller review of 6 trials at 4 g a day or more found total cholesterol went up but the LDL rise was not clear. Trials in active men, athletes and people with prediabetes saw no clear LDL rise, even at 5 to 10 g a day.",
-   "counter_sources": [
-    {
-     "pmid": "31809615",
-     "doi": "10.1080/19390211.2019.1699223",
-     "title": "Betaine Supplementation Moderately Increases Total Cholesterol Levels: A Systematic Review and Meta-Analysis.",
-     "first_author": "Zawieja EE",
-     "year": 2021,
-     "journal": "Journal of dietary supplements",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "No significant effect was observed for LDL, HDL, or TG.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "36005603",
-     "doi": "10.3390/metabo12080731",
-     "title": "The Effect of 3-Week Betaine Supplementation on Blood Biomarkers of Cardiometabolic Health in Young Physically Active Males.",
-     "first_author": "Zawieja EE",
-     "year": 2022,
-     "journal": "Metabolites",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "BET supplementation may be beneficial for homocysteine concentration in healthy, physically active males, with no detrimental effect on lipid profile.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "20978525",
-     "doi": "10.1038/ejcn.2010.230",
-     "title": "Long-term effect of betaine on risk factors associated with the metabolic syndrome in healthy subjects.",
-     "first_author": "Schwab U",
-     "year": 2011,
-     "journal": "European journal of clinical nutrition",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Betaine had no effect on serum lipid profile in long term in young healthy subjects. The lowering effect on plasma homocysteine concentration was weak.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "29860335",
-     "doi": "10.1210/jc.2018-00507",
-     "title": "Metabolic Effects of Betaine: A Randomized Clinical Trial of Betaine Supplementation in Prediabetes.",
-     "first_author": "Grizales AM",
-     "year": 2018,
-     "journal": "The Journal of clinical endocrinology and metabolism",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Serum total cholesterol levels increased after betaine treatment compared with placebo (P = 0.032).",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "36009767",
-     "doi": "10.3390/biology11081140",
-     "title": "Effects of 6-Week Betaine Supplementation on Muscular Performance in Male Collegiate Athletes.",
-     "first_author": "Yang MT",
-     "year": 2022,
-     "journal": "Biology",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "5 g/day of betaine supplementation in collegiate athletes of Division I during the preparatory period had no negative effect on blood lipid profiles.",
      "funding_or_coi": null
     }
    ]
@@ -1368,11 +1175,15 @@
     {
      "group": "People with fatty liver and high ALT",
      "finding": "ALT, a liver blood test, fell on 2 to 8 g a day in small pilot trials, but there was no placebo group. A year-long placebo trial of 20 g a day did not improve liver fat."
+    },
+    {
+     "group": "Fatty liver, mixed product",
+     "finding": "One placebo trial in 191 people did see liver blood tests improve, but the product mixed a form of betaine with other active ingredients, so we can't credit betaine."
     }
    ],
    "dose": "2.5 to 6 g a day",
    "duration": "3 weeks to 6 months",
-   "plain_english": "Betaine is often sold for liver support, but it didn't change liver blood tests when compared with a placebo. A few small trials in people with fatty liver look promising, but none of those people got a placebo. If you have liver disease, that's a conversation for your doctor.",
+   "plain_english": "Betaine is often sold for liver support, but it didn't change liver blood tests when compared with a placebo. Small trials in people with fatty liver look promising, but the ones using betaine alone had no placebo group to compare. If you have liver disease, that's a conversation for your doctor.",
    "sources": [
     {
      "pmid": "33764214",
@@ -1436,12 +1247,228 @@
      "read": "abstract",
      "finding_quote": "Compared to placebo, betaine did not improve hepatic steatosis but may protect against worseningsteatosis [corrected].",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "10994156",
+     "doi": "10.1055/s-0031-1300279",
+     "title": "Efficacy and safety of oral betaine glucuronate in non-alcoholic steatohepatitis. A double-blind, randomized, parallel-group, placebo-controlled prospective clinical study.",
+     "first_author": "Miglio F",
+     "year": 2000,
+     "journal": "Arzneimittel-Forschung",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The verum treatment provoked a significant reduction of the increased liver transaminases (ALT, AST and gamma-GT) while placebo was ineffective.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "worsens",
+   "studies": 9,
+   "studies_basis": "Counted by hand: published trials of betaine in people without kidney failure where we know the LDL result. Olthof 2005 reports three trials together and LDL rose clearly in two. The third is counted as no clear rise. Ashtary-Larky 2022 gives the pooled number, but its summary doesn't say how many trials fed it.",
+   "counted_trials": [
+    {
+     "pmid": "12399266",
+     "who": "Schwab 2002",
+     "result": "worse"
+    },
+    {
+     "pmid": "15916468",
+     "who": "Olthof 2005, first of the two trials with a clear rise",
+     "result": "worse"
+    },
+    {
+     "pmid": "15916468",
+     "who": "Olthof 2005, second of the two trials with a clear rise",
+     "result": "worse"
+    },
+    {
+     "pmid": "15916468",
+     "who": "Olthof 2005, the third trial, with no clear rise (not named in the text)",
+     "result": "none"
+    },
+    {
+     "pmid": "20978525",
+     "who": "Schwab 2011",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Tiihonen 2016, read in EFSA 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "29860335",
+     "who": "Grizales 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "36005603",
+     "who": "Zawieja 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "36009767",
+     "who": "Yang 2022",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Three of the 9 trials we counted saw a clear rise, all at 6 g a day. No trial at the usual 2.5 g has shown one.",
+   "safety_label": "Raises LDL at 6 g a day",
+   "effect_number": "At 6 g a day: +14 mg/dL (95% CI 10 to 18). All doses combined in the largest review: +10.3 mg/dL (6.1 to 14.4).",
+   "real_life": "At 6 g a day, about 14 points higher on a cholesterol test. At 2.5 g, no clear change so far.",
+   "groups": [
+    {
+     "group": "About 2.5 g a day (the usual dose)",
+     "finding": "No change after 3 weeks in active men. A 2022 review also saw no rise in blood fats under 4 g a day."
+    },
+    {
+     "group": "1.5 to 3 g a day",
+     "finding": "LDL leaned up in two small trials, but not by enough to rule out chance."
+    },
+    {
+     "group": "4 g a day",
+     "finding": "A gray zone. No clear change in healthy young adults after 6 months, but the European food safety authority says 4 g and up may raise LDL."
+    },
+    {
+     "group": "5 to 10 g a day",
+     "finding": "Not every trial saw a rise. College athletes on 5 g and people with prediabetes on about 10 g showed no clear LDL change."
+    },
+    {
+     "group": "6 g a day",
+     "finding": "Up about 11% after 6 weeks in healthy adults. The rise already showed at 2 weeks."
+    }
+   ],
+   "dose": "Clear rise at 6 g a day",
+   "duration": "2 to 12 weeks",
+   "plain_english": "At high doses, betaine raises LDL, the \"bad\" cholesterol. The clear rises all came at 6 g a day, more than double the usual 2.5 g. At the usual dose trials haven't shown a clear rise, but they were small and short. If your cholesterol is already high, ask your doctor first.",
+   "sources": [
+    {
+     "pmid": "15916468",
+     "doi": "10.1371/journal.pmed.0020135",
+     "title": "Effect of homocysteine-lowering nutrients on blood lipids: results from four randomised, placebo-controlled studies in healthy humans.",
+     "first_author": "Olthof MR",
+     "year": 2005,
+     "journal": "PLoS medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Betaine supplementation (6 g/d) for 6 wk increased blood LDL cholesterol concentrations by 0.36 mmol/l (95% confidence interval: 0.25-0.46)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33764214",
+     "doi": "10.1080/10408398.2021.1902938",
+     "title": "Effects of betaine supplementation on cardiovascular markers: A systematic review and Meta-analysis.",
+     "first_author": "Ashtary-Larky D",
+     "year": 2022,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "low-density lipoprotein (LDL) (MD: 10.26 mg/dl, 95% CI: 6.14 to 14.38)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12399266",
+     "doi": "10.1093/ajcn/76.5.961",
+     "title": "Betaine supplementation decreases plasma homocysteine concentrations but does not affect body weight, body composition, or resting energy expenditure in human subjects.",
+     "first_author": "Schwab U",
+     "year": 2002,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum total and LDL-cholesterol concentrations were higher in the betaine group than in the control group (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36005603",
+     "doi": "10.3390/metabo12080731",
+     "title": "The Effect of 3-Week Betaine Supplementation on Blood Biomarkers of Cardiometabolic Health in Young Physically Active Males.",
+     "first_author": "Zawieja EE",
+     "year": 2022,
+     "journal": "Metabolites",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "BET supplementation may be beneficial for homocysteine concentration in healthy, physically active males, with no detrimental effect on lipid profile.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32625349",
+     "doi": "10.2903/j.efsa.2017.5057",
+     "title": "Safety of betaine as a novel food pursuant to Regulation (EC) No 258/97.",
+     "first_author": "Turck D",
+     "year": 2017,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "The Panel considers that the results indicate that 4 g/day betaine and above may increase total and LDL‐cholesterol concentrations",
+     "funding_or_coi": "The application came from DuPont, a betaine maker; the review was done by the European food safety authority."
+    }
+   ],
+   "counter_evidence": "A smaller review of 6 trials at 4 g a day or more found total cholesterol went up, but the LDL rise was not clear.",
+   "counter_sources": [
+    {
+     "pmid": "31809615",
+     "doi": "10.1080/19390211.2019.1699223",
+     "title": "Betaine Supplementation Moderately Increases Total Cholesterol Levels: A Systematic Review and Meta-Analysis.",
+     "first_author": "Zawieja EE",
+     "year": 2021,
+     "journal": "Journal of dietary supplements",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant effect was observed for LDL, HDL, or TG.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20978525",
+     "doi": "10.1038/ejcn.2010.230",
+     "title": "Long-term effect of betaine on risk factors associated with the metabolic syndrome in healthy subjects.",
+     "first_author": "Schwab U",
+     "year": 2011,
+     "journal": "European journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Betaine had no effect on serum lipid profile in long term in young healthy subjects. The lowering effect on plasma homocysteine concentration was weak.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29860335",
+     "doi": "10.1210/jc.2018-00507",
+     "title": "Metabolic Effects of Betaine: A Randomized Clinical Trial of Betaine Supplementation in Prediabetes.",
+     "first_author": "Grizales AM",
+     "year": 2018,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Serum total cholesterol levels increased after betaine treatment compared with placebo (P = 0.032).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36009767",
+     "doi": "10.3390/biology11081140",
+     "title": "Effects of 6-Week Betaine Supplementation on Muscular Performance in Male Collegiate Athletes.",
+     "first_author": "Yang MT",
+     "year": 2022,
+     "journal": "Biology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "5 g/day of betaine supplementation in collegiate athletes of Division I during the preparatory period had no negative effect on blood lipid profiles.",
+     "funding_or_coi": null
     }
    ]
   }
  ],
  "dosing": {
-  "typical": "2.5 g of betaine anhydrous a day, the dose most lifting trials used. In a head-to-head trial, 5 g worked no better. Stay under 4 g a day, because that's where LDL cholesterol starts to climb.",
+  "typical": "2.5 g of betaine anhydrous a day, the dose most lifting trials used. In a head-to-head trial, 5 g worked no better. Stay under 4 g a day: LDL cholesterol clearly rises at 6 g, and 4 g is a gray zone.",
   "timing": "Take it daily rather than just before a workout. Trials ran for 1 to 14 weeks and often split it into two doses. We found no trial comparing times of day.",
   "with_food": "We found no trial comparing with food and without. Trials gave it in drinks or as capsules.",
   "sources": [
@@ -1594,9 +1621,9 @@
   }
  ],
  "safety": {
-  "upper_limit": "We didn't find a US limit. The European food safety authority is much stricter than supplement labels: it calls about 400 mg a day on top of your food safe, and said 2.5 g a day had not been proven safe. It got there by taking 4 g, a dose that raised cholesterol in some people, and dividing it by 10 to be cautious.",
-  "side_effects": "Upset stomach is the main one: about 1 in 3 people with fatty liver reported mild, passing stomach trouble on 1 to 8 g a day, with no placebo group to compare. A 3-week trial in 43 active men reported no side effects at 2.5 or 5 g. LDL cholesterol can rise at 4 g a day or more. Rare cases of brain swelling have been reported in people prescribed betaine for homocystinuria, an inherited condition, when another blood level climbed too high.",
-  "interactions": "We found no good human studies of betaine with common medicines. If you take a cholesterol medicine, betaine could work against it by raising LDL, so tell your doctor.",
+  "upper_limit": "We didn't find a US limit. The European food safety authority is much stricter than supplement labels: it calls about 400 mg a day on top of your food safe, and said 2.5 g a day had not been proven safe. It got there by taking 4 g, a dose that raised cholesterol in some people, and dividing it by 10 to be cautious. It kept the same limit in 2019.",
+  "side_effects": "Upset stomach is the main one: about 1 in 3 people with fatty liver reported mild, passing stomach trouble on 1 to 8 g a day, with no placebo group to compare. A 3-week trial in 43 active men reported no side effects at 2.5 or 5 g. LDL cholesterol goes up at 6 g a day. Rare cases of brain swelling have been reported in people prescribed betaine for homocystinuria, an inherited condition, when another blood level climbed too high.",
+  "interactions": "We found no good human studies of betaine with common medicines. If you take a cholesterol medicine, a high dose of betaine could work against it by raising LDL, so tell your doctor.",
   "talk_to_clinician_first": "Anyone with high cholesterol, heart, kidney or liver disease, a rare inherited condition called homocystinuria, or who is pregnant, breastfeeding or under 18. Higher betaine levels in pregnancy were linked to smaller babies in one study, though that doesn't prove betaine was the cause.",
   "sources": [
    {
@@ -1622,6 +1649,18 @@
     "read": "full_text",
     "finding_quote": "The Panel concludes that the safety of the NF, betaine, at the intended uses and use levels as proposed by the applicant (2.5 g/day) has not been established.",
     "funding_or_coi": "The application came from DuPont, a betaine maker; the review was done by the European food safety authority."
+   },
+   {
+    "pmid": "32626284",
+    "doi": "10.2903/j.efsa.2019.5658",
+    "title": "Safety of betaine as a novel food pursuant to Regulation (EU) 2015/2283.",
+    "first_author": "Turck D",
+    "year": 2019,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "The resulting ranges for the mean and high-level estimated intakes of betaine for the general population do not exceed the safe level of intake previously established.",
+    "funding_or_coi": null
    },
    {
     "pmid": "40758380",
@@ -1784,7 +1823,7 @@
   },
   {
    "claim": "More is better",
-   "reality": "No. In 43 trained men, 5 g a day did no more than 2.5 g. Going higher mostly gets you higher cholesterol.",
+   "reality": "No. In 43 trained men, 5 g a day did no more than 2.5 g. Going as high as 6 g raises LDL cholesterol.",
    "sources": [
     {
      "pmid": "37409757",
@@ -1799,15 +1838,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "39270852",
-     "doi": "10.1016/j.tjnut.2024.08.030",
-     "title": "Decoding Betaine: A Critical Analysis of Therapeutic Potential Compared with Marketing Hype-A Narrative Review.",
-     "first_author": "Nikrandt G",
-     "year": 2024,
-     "journal": "The Journal of nutrition",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "it does increase total cholesterol and low-density lipoprotein cholesterol levels at doses ≥4 g/d",
+     "pmid": "15916468",
+     "doi": "10.1371/journal.pmed.0020135",
+     "title": "Effect of homocysteine-lowering nutrients on blood lipids: results from four randomised, placebo-controlled studies in healthy humans.",
+     "first_author": "Olthof MR",
+     "year": 2005,
+     "journal": "PLoS medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Betaine supplementation (6 g/d) for 6 wk increased blood LDL cholesterol concentrations by 0.36 mmol/l (95% confidence interval: 0.25-0.46)",
      "funding_or_coi": null
     }
    ]
@@ -1816,10 +1855,13 @@
  "proposed_claims": [],
  "unsure": [
   "Scite check pending: the daily limit was used up on 2026-12-23. All DOIs were matched in OpenAlex, which showed no retractions.",
-  "LDL grade: F follows the rules (pooled +10.3 mg/dL), but the usual 2.5 g dose showed no clear rise. A Caution safety row saying 'Raises LDL at 4 g or more' is the main alternative.",
+  "LDL is a Caution row by the lead's ruling, because the harm shows up above the usual dose. The usual dose rests on short, small trials: 2.5 g for 3 weeks (Zawieja 2022). LDL leaned up at 1.5 and 3 g (Olthof 2003 data in Olthof 2005) and at 3 g (Tiihonen 2016).",
+  "Not counted for LDL: McGregor 2002 (kidney failure, compared with folic acid plus B6; LDL up 10.3% at 4 g a day, read secondhand in Zawieja 2022).",
   "Ashtary-Larky 2022 (both papers), Zawieja 2024 and McRae 2013 were read as abstracts only, so trial counts per outcome are ours.",
   "Tiihonen 2016 and an unpublished DuPont trial in metabolic syndrome were read only through EFSA 2017.",
-  "Olthof 2005 says LDL rose clearly in 2 of its 3 betaine trials but shows which only in a picture we could not open. We assumed the smallest one (Steenge 2003) was the unclear one. The LDL results for Grizales 2018 (no change) and McGregor 2002 (up 10.3%) come from the discussion in Zawieja 2022.",
+  "Olthof 2005 pools three trials (Steenge 2003, Olthof 2003, Olthof 2006). EFSA 2017 says LDL rose clearly in two of them. Which two is only in a table we could not open, so two are counted as rises and the third as no clear rise.",
+  "Grizales 2018's LDL result (no change) comes from the discussion in Zawieja 2022, not from its own abstract.",
+  "Cholewa 2013 contradicts itself on lean mass: its change column says +2.4 kg, but its before and after averages (69.5 to 71.2 kg) give +1.7 kg. We show the reported change.",
   "Gao 2019 prints two different numbers for fat mass (-2.53 kg in the abstract, -2.25 kg in its table).",
   "Testosterone: graded for adults (trivial). An expert could call it mixed because of the large rises in teenage boys.",
   "Anti-doping status: supplement sites say betaine is not on the WADA list, but we could not confirm it on an official page, so the page doesn't say.",

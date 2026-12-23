@@ -257,5 +257,83 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "partly",
+   "what": "McGregor 2002 is out of the count (kidney failure, no placebo pill comparison, LDL figure read secondhand). The third trial inside Olthof 2005 is out too, because the text doesn't say which of the three had no clear rise. The count is now 8 trials, 3 with a clear rise, all at 6 g a day. The F was not kept: see LDL Cholesterol.",
+   "evidence_pmids": [
+    "11849459",
+    "36005603",
+    "15916468",
+    "12399266",
+    "32625349"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The closed row now carries the dose ('Raises LDL at 6 g a day'), and real_life and the plain text give 6 g and 2.5 g separately. We used 6 g, not 4 g, because the clear rises were at 6 g; 4 g is described as a gray zone.",
+   "evidence_pmids": [
+    "15916468",
+    "33764214",
+    "36005603",
+    "20978525",
+    "32625349"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Added Miglio 2000 as a group and counter source, not counted because the product was a mix. The plain text now says only the trials of betaine alone had no placebo group.",
+   "evidence_pmids": [
+    "10994156",
+    "40758380",
+    "19824078"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Added the 2019 EFSA opinion as a source and the line 'It kept the same limit in 2019.'",
+   "evidence_pmids": [
+    "32626284"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Now says folic acid lowered it more in two trials: 2.7 against 1.8 and 2.0 against 1.2 µmol/L.",
+   "evidence_pmids": [
+    "12730412",
+    "16871332"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "One-liner rewritten close to the suggested text, with 6 g a day instead of 4 g to match the LDL row.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Kept 2.4 kg, the reported change, and noted the mismatch (69.5 to 71.2 kg is 1.7 kg) in unsure.",
+   "evidence_pmids": [
+    "23967897"
+   ]
+  },
+  {
+   "id": "LDL Cholesterol",
+   "action": "fixed",
+   "what": "Blind grade matched our F, but the lead's new safety rule replaces it: harm only above the usual dose is a Caution row. Changed from F to Caution. No trial at 2.5 g showed a clear rise.",
+   "evidence_pmids": [
+    "15916468",
+    "12399266",
+    "36005603",
+    "33764214"
+   ]
+  }
+ ]
 }

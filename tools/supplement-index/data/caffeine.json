@@ -720,19 +720,19 @@
    "claim": "Body Fat",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "trivial",
    "direction": "improves",
    "studies": 13,
    "studies_basis": "13 randomized trials in the 2019 dose-response meta-analysis of caffeine and weight loss.",
    "participants": 606,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "The pooled analysis found more weight and fat lost at higher caffeine intakes, but the trials disagreed enormously (I-squared 91%) and the result is a slope, not an amount of fat.",
+   "grade_reason": "The pooled analysis found more weight and fat lost at higher caffeine intakes, but it reports a slope rather than kilograms, the trials disagreed enormously (I-squared 91%), and the implied loss is under a kilogram. We grade that trivial, the same way we grade a sub-kilogram fat change on any other supplement.",
    "safety_label": null,
    "effect_number": "Doubling caffeine intake lined up with about 22% more weight lost (pooled Beta 0.29 on a double-log scale, 95% CI 0.19 to 0.40, I-squared 91.2%)",
-   "real_life": "There is no absolute number here, only a slope, so treat it as a nudge on top of whatever is already making you lose fat, not fat loss on its own.",
+   "real_life": "There is no absolute number here, only a slope. In a trial where people lost 3 kg, it works out to well under an extra kilogram, so treat it as a nudge on top of whatever is already making you lose fat, not fat loss on its own.",
    "groups": [
     {
      "group": "Without a diet change",
@@ -741,7 +741,7 @@
    ],
    "dose": "Trials used a wide range; the analysis modelled intake rather than one dose",
    "duration": "weeks to months",
-   "plain_english": "Caffeine is in nearly every fat burner, and the honest answer is that it helps a little, in the context of people who are already losing weight. The trials behind that conclusion disagree wildly with each other. When caffeine was added to training without a diet change for eight weeks, body composition did not budge.",
+   "plain_english": "Caffeine is in nearly every fat burner, and the honest answer is that it adds a nudge to people who are already losing weight. The trials behind that conclusion disagree wildly with each other, and the result is a dose-response slope rather than kilograms lost. When caffeine was added to training without a diet change for eight weeks, body composition did not budge.",
    "sources": [
     {
      "pmid": "30335479",
@@ -2336,7 +2336,8 @@
   "The Alertness and Reaction Time rows both take their study count from the same 31-trial attention meta-analysis, for different outcomes within it. If the reviewer dislikes that, the alternative bases are the 7-trial military sleep-loss review for Alertness and the 24-trial athlete review for Reaction Time, which would move Reaction Time to C.",
   "Insulin Sensitivity is flagged Caution on a large short-term effect with no long-term follow-up and observational data pointing the other way. It could reasonably be Unclear instead.",
   "We could not check DOIs through Scite: the connector reported its free call limit reached until 2026-12-24. All 55 cited DOIs were instead resolved through OpenAlex, which matched every one exactly and flagged no retractions.",
-  "Muscle Soreness pools a 6-trial count from a 2026 narrative systematic review against a newer three-level meta-analysis that found nothing. A reviewer may prefer D over C."
+  "Muscle Soreness pools a 6-trial count from a 2026 narrative systematic review against a newer three-level meta-analysis that found nothing. A reviewer may prefer D over C.",
+  "Body Fat is graded D rather than C. The 13-trial dose-response meta-analysis is statistically significant, which would support a small effect, but it reports only a slope (22% more weight lost per doubling of intake) with I-squared of 91%, and the implied change is under a kilogram. Protein powder's measured -0.66 kg is graded D on this index, so caffeine gets the same treatment. A reviewer who weighs the significant pooled result more heavily could argue C."
  ],
  "search_log": [
   {
