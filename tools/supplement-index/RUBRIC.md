@@ -52,6 +52,7 @@ Record five inputs; `validate.py` works out the letter from them.
    | Sleep Quality (PSQI, 0 to 21) | 3, house rule | 1.5 |
    | Pain (0 to 100) | 10, house rule | 5 |
    | Testosterone (ng/dL, men) | 100, house rule | 50 |
+   | Metabolic Rate (extra calories a day) | 150, house rule | 50 |
    | Anything reported only as a standardized effect | house rule, 0.5 | 0.2 |
 
    **Endurance has two kinds of test.** Lasting longer at a set pace (time to exhaustion) and finishing faster (time trials, races). Finishing faster is what a

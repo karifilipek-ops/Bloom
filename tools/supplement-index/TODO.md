@@ -5,3 +5,4 @@
 - Recheck hand counts on pages signed off before the "must beat the comparison group" rule (added 2026-12-23): creatine, magnesium, vitamin-d, bcaas,
   fish-oil, beta-alanine, citrulline, beetroot, hmb, protein-powder, betaine, sodium-bicarbonate, glutamine. The first five also have no
   `counted_trials` list on their 32 hand-counted rows, so list every trial with its result, recount, then re-apply the rubric.
+- Tongkat Ali: the NIH LiverTox page (PMID 39527684) wouldn't open. Open it and check it against the Liver Injury row.
