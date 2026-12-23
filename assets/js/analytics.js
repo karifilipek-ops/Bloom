@@ -38,7 +38,6 @@
     "/protein-calculator-1/": "protein",
     "/vo2-max-calculator/": "vo2_max",
     "/1-rep-max-calculator/": "one_rep_max",
-    "/strength-standards-calculator/": "strength_standards",
     "/muscle-gain-potential-calculator/": "muscle_gain",
     "/how-long-should-i-diet-calculator/": "diet_length",
     "/fiber-calculator/": "fiber",

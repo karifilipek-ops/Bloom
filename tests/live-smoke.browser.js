@@ -31,7 +31,7 @@ const ALIAS = "https://trainbloom-calculators.vercel.app";
 const EXPECT_HEADERS = process.env.LIVE_EXPECT_HEADERS === "1";
 const EXPECT_HOTFIX = process.env.LIVE_EXPECT_HOTFIX === "1";
 const CALCULATORS = ["/protein-calculator-1/", "/calorie-calculator-tdee/", "/1-rep-max-calculator/",
-  "/how-long-should-i-diet-calculator/", "/muscle-gain-potential-calculator/", "/strength-standards-calculator/", "/vo2-max-calculator/"];
+  "/how-long-should-i-diet-calculator/", "/muscle-gain-potential-calculator/", "/vo2-max-calculator/"];
 const NOT_DEPLOYED = ["/docs/ops.md", "/docs/launch-runbook.md"];
 
 let pass = 0, fail = 0;

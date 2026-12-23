@@ -31,7 +31,6 @@
     "/protein-calculator-1/": "protein",
     "/vo2-max-calculator/": "vo2_max",
     "/1-rep-max-calculator/": "one_rep_max",
-    "/strength-standards-calculator/": "strength_standards",
     "/muscle-gain-potential-calculator/": "muscle_gain",
     "/how-long-should-i-diet-calculator/": "diet_length",
     "/where-do-you-rank/": "rank"
@@ -220,7 +219,7 @@
   }
 
   // ---------- reading a calculation off the page ----------
-  // A page can hand over its own calculation instead (window.BMSaveSource, used by "Where Do You Rank?"):
+  // A page can hand over its own calculation instead (window.BMSaveSource, used by "Where Do You Rank?" and the 1-Rep Max page):
   // snapshot() -> { inputs, results }, and resume(inputs) -> a promise that settles once the form is refilled.
   function snapshot() {
     var own = window.BMSaveSource && window.BMSaveSource.snapshot();
@@ -267,8 +266,7 @@
     tdee: ":scope > #g-note",                   // end of "Find your daily target" (the profile's calorie goal), above the activity table
     protein: ":scope > #r-basis",               // the protein targets and the line under them
     vo2_max: ":scope > #r-method",              // VO2 max, rating meter and stats (before the norms table)
-    one_rep_max: ":scope > .big",               // the 1RM (before the percentage table)
-    strength_standards: ":scope > #r-lifts",    // overall level and each lift (before the standards table)
+    one_rep_max: ":scope > #lvl",               // the 1RM and the strength level (before the percentage table)
     muscle_gain: ":scope > #gauge",             // the potential number and gauge (before the tables and timeline)
     creatine: ":scope > .stats",                // the daily dose and its stats (before the loading tip)
     diet_length: ":scope > .stats",             // weeks and stats (before the chart)
@@ -337,7 +335,7 @@
   }
   function pendingDeletes() { try { var p = JSON.parse(get(DEL_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
   document.addEventListener("bm:result-changed", function () {
-    if (window.BMSaveSource) {                             // the score was edited on the results page
+    if (window.BMSaveSource) {                             // the score (or the strength level) changed on the results page
       cards.forEach(function (card) {
         if (!card.isConnected) return;
         if (card.dataset.state === "local") {              // still only on this device: keep that copy in step

@@ -85,7 +85,7 @@ window.Bloom = (function () {
     });
     var initial = remembered && buttons.some(function (b) { return b.dataset.value === remembered; })
       ? remembered
-      : (buttons.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || buttons[0]).dataset.value;
+      : (buttons.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || (group.hasAttribute("data-unset") ? { dataset: { value: "" } } : buttons[0])).dataset.value;      // data-unset: nothing is picked until they pick it
     set(initial);
     return function () { return group.dataset.value; };
   }
@@ -161,7 +161,7 @@ window.Bloom = (function () {
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var jobs = [];
     $$(COUNT_SEL, root).forEach(function (el) {
-      if (el.closest(".goal")) return; // the TDEE goal picker animates itself
+      if (el.closest(".goal, [data-still]")) return; // the TDEE goal picker animates itself; a table of fixed reps and shares stays still
       var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), node, i = 0;
       var prev = el.__counted || {};
       el.__counted = {};
@@ -269,10 +269,10 @@ window.Bloom = (function () {
     shownFor = answers(results);
   }
 
-  function show(el) {
+  function show(el, stay) {                            // stay: put back as it was (Back button), so no count-up and no scrolling
     el.hidden = false;
     hideWhenStale(el);
-    if (refilling) return;
+    if (stay || refilling) return;
     countUp(el);
     // Go to the result unless its headline card is already fully in view (a short or sideways screen, a phone keyboard).
     var main = el.querySelector(".big.main") || el, vv = window.visualViewport;
@@ -286,7 +286,7 @@ window.Bloom = (function () {
   // Coming back to a calculator (Back, Forward or a refresh). The browser puts typed numbers and sliders back by itself but
   // knows nothing of the buttons or the result, so the page showed one set of answers and worked out another. The answers
   // are kept in this tab as the page is left, and put back through the page's own handlers, with the result if it was up.
-  // Arriving by a link starts fresh. Not on Fiber (it promises to store nothing) or Where Do You Rank (it keeps its own).
+  // Arriving by a link starts fresh. Not on Fiber (it promises to store nothing), 1-Rep Max or Where Do You Rank (they keep their own).
   var KEEP = "bm.answers:" + location.pathname;
   function keeps() { return document.getElementById("form") && document.getElementById("results") && !window.BloomFiber && !window.BMSaveSource; }
   window.addEventListener("pagehide", function () {

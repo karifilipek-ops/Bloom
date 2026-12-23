@@ -3,7 +3,7 @@
 // Visible spacing, from pixels: full-page screenshot, then for each box: last ink row of the title, first ink row of
 // question 1; and for stacked questions: bottom edge of a control to the first ink row of the next question.
 const { chromium, devices } = require("playwright"); const { PNG } = require("pngjs");
-const pages = ["calorie-calculator-tdee","protein-calculator-1","how-long-should-i-diet-calculator","strength-standards-calculator","muscle-gain-potential-calculator","vo2-max-calculator","1-rep-max-calculator","fiber-calculator","where-do-you-rank"];
+const pages = ["calorie-calculator-tdee","protein-calculator-1","how-long-should-i-diet-calculator","muscle-gain-potential-calculator","vo2-max-calculator","1-rep-max-calculator","fiber-calculator","where-do-you-rank"];
 (async () => { const b = await chromium.launch(); const port = process.argv[2] || 8765;
   for (const [dn, d] of [["p13", devices["iPhone 13"]], ["se", devices["iPhone SE"]], ["desk", { viewport: { width: 1280, height: 900 } }]]) {
     const p = await (await b.newContext({ ...d, deviceScaleFactor: 1, reducedMotion: "reduce" })).newPage();

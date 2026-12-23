@@ -41,7 +41,7 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 
 ## Capabilities and Constraints
 
-**Live calculators (9):** TDEE / Calorie, Protein, Fiber, VO2 Max, One-Rep Max, Strength Standards, Muscle Gain Potential, How Long to Diet, Where Do You Rank?. Their URLs match the old Wix site and must keep working. The Creatine calculator was retired on 2026-12-21: its URL redirects to the home page and the page is kept in `archive/creatine-calculator/`.
+**Live calculators (8):** TDEE / Calorie, Protein, Fiber, VO2 Max, One-Rep Max (with your strength level), Muscle Gain Potential, How Long to Diet, Where Do You Rank?. Their URLs match the old Wix site and must keep working. The Creatine calculator was retired on 2026-12-21: its URL redirects to the home page and the page is kept in `archive/creatine-calculator/`. The Strength Standards calculator joined the One-Rep Max page on 2026-12-23: its URL redirects there and the old page is kept in `archive/strength-standards-calculator/`.
 
 **Built but held behind the launch switch** (`ACCOUNTS_LIVE` in `assets/js/layout.js`):
 - Continue with Google accounts and saved results
