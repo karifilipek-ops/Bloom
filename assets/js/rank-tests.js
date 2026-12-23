@@ -13,27 +13,27 @@
   // toward: which way the first What If goes. first: how far the first What If goes, for a waist, which then heads for the middle. card: the name on the result card. floor: the lowest it suggests. crowd: the people who do this, whom a result is ranked against first. Everyone is one tap away.
   var TESTS = [
     { id: "bench_press", crowd: "lifters", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift", cta: "Enter my lift",
-      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85] },
+      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I benched", noun: "bench press", eg: [185, 85], egF: [95, 42.5] },
     { id: "squat", crowd: "lifters", cat: "strength", name: "Squat", icon: "squat", kind: "lift", cta: "Enter my lift",
-      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I squatted", noun: "squat", eg: [275, 125] },
+      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I squatted", noun: "squat", eg: [275, 125], egF: [135, 60] },
     { id: "deadlift", crowd: "lifters", cat: "strength", name: "Deadlift", icon: "deadlift", kind: "lift", cta: "Enter my lift",
-      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I deadlifted", noun: "deadlift", eg: [315, 145] },
+      hint: "Use any weight for up to 12 reps. No need to test your max.", ask: "What if I deadlifted", noun: "deadlift", eg: [315, 145], egF: [185, 85] },
     { id: "overhead_press", crowd: "lifters", cat: "strength", name: "Overhead Press", icon: "overhead-press", kind: "lift", cta: "Enter my lift",
-      hint: "Use a strict press for up to 12 reps. No need to test your max.", ask: "What if I pressed", noun: "overhead press", eg: [115, 52.5] },
+      hint: "Use a strict press for up to 12 reps. No need to test your max.", ask: "What if I pressed", noun: "overhead press", eg: [115, 52.5], egF: [65, 30] },
     { id: "push_ups", crowd: "lifters", cat: "strength", name: "Push-Ups", icon: "push-ups", kind: "reps", cta: "Enter my reps",
-      hint: "Use the most push-ups you can do in one set.", ask: "What if I did", eg: [25, 25] },
+      hint: "Use the most push-ups you can do in one set.", ask: "What if I did", eg: [25, 25], egF: [10, 10] },
     { id: "pull_ups", crowd: "lifters", cat: "strength", name: "Pull-Ups", icon: "pull-ups", kind: "reps", cta: "Enter my reps",
-      hint: "Use the most strict pull-ups you can do in one set.", ask: "What if I did", eg: [6, 6] },
+      hint: "Use the most strict pull-ups you can do in one set.", ask: "What if I did", eg: [6, 6], egF: [1, 1] },
     { id: "plank", cat: "strength", name: "Plank", icon: "plank", kind: "time", hours: false, step: 5, cta: "Enter my time",
       hint: "Use your longest forearm plank before your hips drop.", ask: "What if I held", label: "Longest plank", noun: "plank time" },
     { id: "grip_strength", cat: "strength", name: "Grip Strength", icon: "grip-strength", kind: "weight", steps: { imperial: 2, metric: 1 }, cta: "Enter my grip",
-      hint: "Use a grip tester (dynamometer) reading from one or both hands.", ask: "What if I squeezed", label: "Grip strength", card: "Grip", noun: "grip", eg: [180, 82],
-      variant: { name: "How was it measured?", options: [["both", "Both hands added"], ["one", "Best one hand"]] } },
+      hint: "Use a reading from a grip tester (dynamometer).", ask: "What if I squeezed", label: "Grip strength", card: "Grip", noun: "grip", eg: [90, 41], egF: [55, 25],
+      variant: { name: "How was it measured?", options: [["one", "Best one hand"], ["both", "Both hands added"]] } },
 
     { id: "vo2_max", cat: "cardio", name: "VO\u2082 Max", icon: "vo2-max", kind: "vo2", step: 0.5, cta: "Enter my VO\u2082 max",
-      hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42] },
+      hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO\u2082 max was", label: "VO\u2082 max", noun: "VO\u2082 max", eg: [42, 42], egF: [35, 35] },
     { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, cta: "Enter my pulse", than: "Higher", smaller: "Lower", top: "Highest", bottom: "Lowest", toward: -1, floor: 40,
-      hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68] },
+      hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68], egF: [72, 72] },
     { id: "one_mile", crowd: "runners", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, cta: "Enter my time", than: "Faster", low: "Slowest",
       hint: "Use your best mile.", ask: "What if I ran", label: "Mile time", noun: "mile time" },
     { id: "run_5k", crowd: "runners", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, cta: "Enter my time", than: "Faster", low: "Slowest",
@@ -48,9 +48,9 @@
     { id: "ffmi", crowd: "lifters", cat: "body", name: "Muscle Mass", called: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, cta: "Find my score", than: "More muscular",
       hint: "How much muscle you carry for your height. Your score is called FFMI.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)" },
     { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my arm size", than: "Larger", top: "Largest", low: "Smallest",
-      hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", card: "Arm", noun: "arm measurement", eg: [14, 35] },
+      hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", card: "Arm", noun: "arm measurement", eg: [14, 35], egF: [12, 30] },
     { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, cta: "Enter my waist", than: "Larger", top: "Largest", bottom: "Smallest",
-      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", card: "Waist", first: { "in": 3, cm: 8 }, noun: "waist measurement", smaller: "Smaller", eg: [36, 91] }
+      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", card: "Waist", first: { "in": 3, cm: 8 }, noun: "waist measurement", smaller: "Smaller", eg: [36, 91], egF: [33, 84] }
   ];
   TESTS.forEach(function (t) { t.icon = "/assets/icons/rank/" + t.icon + ".svg"; });
   var BY_ID = {};
@@ -304,7 +304,7 @@
     var move = test.first ? test.first[unit] : Math.max(step, ref.direction === "lower_better" ? score * 0.1 : ax.own * 0.11), v = Math.round((score + way * move) / step) * step;
     if (test.floor && way < 0 && v < test.floor) return round(score + move, 0);      // a pulse of 30 is no goal
     var end = way > 0 ? g[1] : g[0];
-    if ((end - score) * way >= step) v = way > 0 ? Math.min(v, end) : Math.max(v, end);      // close to the record: the record, not a step back
+    if ((end - score) * way >= (unit === "s" ? 1 : step)) v = way > 0 ? Math.min(v, end) : Math.max(v, end);      // close to the record: the record, not a step back
     else if (v > g[1] || v < g[0] || (v - end) * way > 0) v = Math.round((score - way * move) / step) * step;   // at it or past it: the only way is back
     return round(Math.min(g[1], Math.max(g[0], v)), 4);
   }

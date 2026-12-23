@@ -328,7 +328,8 @@
 
     // the main number
     setName($("value-l"), lift ? "Weight lifted" : work ? "Weight" : test.kind === "reps" ? "Reps in one set" : test.label || "");
-    var st = $("value-st"), step = work ? [1, 1] : [T.stepOf(test, T.unitOf(test, "imperial")), T.stepOf(test, T.unitOf(test, "metric"))], eg = work ? [180, 82] : test.eg || [0, 0];
+    var st = $("value-st"), step = work ? [1, 1] : [T.stepOf(test, T.unitOf(test, "imperial")), T.stepOf(test, T.unitOf(test, "metric"))], her = A.sex === "f", eg = work ? her ? [140, 64] : [180, 82] : her && test.egF || test.eg || [0, 0];
+    if (test.variant && m.variant === "both") eg = [eg[0] * 2, eg[1] * 2];
     st.dataset.stepLb = step[0]; st.dataset.stepKg = step[1];
     var v = $("value");
     v.dataset.egLb = eg[0]; v.dataset.egKg = eg[1]; v.placeholder = "e.g. " + eg[A.units === "metric" ? 1 : 0];
@@ -393,7 +394,7 @@
   function fatNow() { return mine().fat ? +mine().fat : A.sex === "f" ? 28 : 20; }
   function drawFat() {
     var s = A.sex || "m";
-    drawing = true; $("bf").min = s === "f" ? 10 : 3; $("bf").value = fatNow();      // as low as the leanest picture for that sex
+    drawing = true; $("bf").min = s === "f" ? 10 : 3; $("bf-lo").textContent = $("bf").min + "%"; $("bf").value = fatNow();      // as low as the leanest picture for that sex
     if (fatFor !== s) { fatFor = s; fat.render(s); }
     $("bf").dispatchEvent(new Event("input", { bubbles: true })); drawing = false;
     drawLean();
