@@ -3,9 +3,122 @@
  "name": "Multivitamin",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Worth it if you could become pregnant (for the folic acid), have had weight loss surgery, or don't eat enough to cover the basics. If you eat reasonably well, it won't help you live longer or get stronger, and any memory gain is tiny.",
  "rows": [
+  {
+   "id": "birth-defects",
+   "claim": "Birth Defects",
+   "type": "benefit",
+   "applies_to": "Women who could become pregnant",
+   "effect": "large",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "5 trials in the 2015 Cochrane review of folic acid, taken alone or in a multivitamin. The people number is births. It includes the Hungarian trial of a multivitamin with 0.8 mg of folic acid.",
+   "participants": 6708,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "All 5 trials together show about 69% fewer of these birth defects, and US experts are highly certain it works. It's a B only because an A needs at least 10 trials.",
+   "safety_label": null,
+   "effect_number": "Relative risk 0.31 (95% CI 0.17 to 0.58) for defects of the brain and spine, rated high quality by Cochrane.",
+   "real_life": "In a Hungarian trial, 6 of 2,052 pregnancies without the vitamins had one of these defects. With a multivitamin containing folic acid, it was 0 of 2,104. That's about 3 in every 1,000 against none.",
+   "groups": [
+    {
+     "group": "It's the folic acid",
+     "finding": "In a trial of 1,817 women, folic acid cut the risk by 72%. A mix of 7 other vitamins without it didn't clearly help."
+    },
+    {
+     "group": "A past affected pregnancy",
+     "finding": "In that same trial, all the women had been through this before. It happened again in 6 pregnancies with folic acid and 21 without, or about 10 against 35 in every 1,000."
+    },
+    {
+     "group": "Too much vitamin A does the opposite",
+     "finding": "Among women who took more than 10,000 IU (3,000 mcg) a day of preformed vitamin A in pills, the researchers blamed it for birth defects in about 1 baby in 57."
+    }
+   ],
+   "dose": "A tablet with 400 to 800 mcg of folic acid a day",
+   "duration": "Start at least a month before pregnancy and keep going through the first two months",
+   "plain_english": "This is the strongest reason to take one. If you could become pregnant, a daily tablet with folic acid greatly lowers the chance of serious defects of the baby's brain and spine. It's the folic acid that does this, so a plain folic acid pill works too. If a past pregnancy was affected, ask your doctor, since you may need a much higher dose.",
+   "sources": [
+    {
+     "pmid": "26662928",
+     "doi": "10.1002/14651858.CD007950.pub3",
+     "title": "Effects and safety of periconceptional oral folate supplementation for preventing birth defects.",
+     "first_author": "De-Regil",
+     "year": 2015,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "show a protective effect of daily folic acid supplementation (alone or in combination with other vitamins and minerals) in preventing NTDs",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1307234",
+     "doi": "10.1056/NEJM199212243272602",
+     "title": "Prevention of the first occurrence of neural-tube defects by periconceptional vitamin supplementation.",
+     "first_author": "Czeizel",
+     "year": 1992,
+     "journal": "N Engl J Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were six cases of neural-tube defects in the group receiving the trace-element supplement, as compared with none in the vitamin-supplement group (P = 0.029).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37526713",
+     "doi": "10.1001/jama.2023.12876",
+     "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: US Preventive Services Task Force Reaffirmation Recommendation Statement.",
+     "first_author": "US Preventive Services Task Force",
+     "year": 2023,
+     "journal": "JAMA",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "The USPSTF recommends that all persons planning to or who could become pregnant take a daily supplement containing 0.4 to 0.8 mg (400 to 800 μg) of folic acid.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35691683",
+     "doi": "10.1016/j.jogc.2022.04.004",
+     "title": "Guideline No. 427: Folic Acid and Multivitamin Supplementation for Prevention of Folic Acid-Sensitive Congenital Anomalies.",
+     "first_author": "Wilson",
+     "year": 2022,
+     "journal": "J Obstet Gynaecol Can",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "High-dosage folic acid supplementation is recommended only for women who can become pregnant and have had a previous pregnancy affected by a neural tube defect or other folate-sensitive congenital anomaly.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The other vitamins don't do this on their own, and high-dose vitamin A causes birth defects.",
+   "counter_sources": [
+    {
+     "pmid": "1677062",
+     "doi": null,
+     "title": "Prevention of neural tube defects: results of the Medical Research Council Vitamin Study. MRC Vitamin Study Research Group.",
+     "first_author": "",
+     "year": 1991,
+     "journal": "Lancet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The other vitamins showed no significant protective effect (relative risk 0.80, 95% Cl 0.32-1.72).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7477116",
+     "doi": "10.1056/NEJM199511233332101",
+     "title": "Teratogenicity of high vitamin A intake.",
+     "first_author": "Rothman",
+     "year": 1995,
+     "journal": "N Engl J Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "we estimate that about 1 infant in 57 had a malformation attributable to the supplement.",
+     "funding_or_coi": null
+    }
+   ]
+  },
   {
    "id": "all-cause-mortality",
    "claim": "All-Cause Mortality",
@@ -13,17 +126,35 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 22,
-   "studies_basis": "21 trials in the Macpherson 2013 meta-analysis (91,074 people) plus COSMOS (21,442 people), which came later. The 2013 review includes some basic mixes of a few vitamins and minerals, not only full multivitamins.",
-   "participants": 112516,
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 trials of a full multivitamin (vitamins and minerals together) that reported deaths. A floor, because the Macpherson 2013 review of 21 trials (91,074 people) also includes mixes of just a few nutrients and its abstract doesn't say which are which.",
+   "counted_trials": [
+    {
+     "pmid": "23117775",
+     "who": "Sesso 2012 (PHS II)",
+     "result": "none"
+    },
+    {
+     "pmid": "35294969",
+     "who": "Sesso 2022 (COSMOS)",
+     "result": "none"
+    },
+    {
+     "pmid": "8360932",
+     "who": "Li 1993 (Linxian, precancer trial)",
+     "result": "none"
+    }
+   ],
+   "studies_min": true,
+   "participants": 39401,
    "consistency": "high",
    "quality": "good",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Trials with more than 112,000 people agree that a daily multivitamin doesn't clearly change the odds of dying.",
+   "grade_reason": "Three trials with more than 39,000 people found no clear change in the odds of dying. An older review of 21 trials, some of simpler mixes, agrees.",
    "safety_label": null,
-   "effect_number": "21 trials: relative risk 0.98 (95% CI 0.94 to 1.02). COSMOS: hazard ratio 0.93 (0.81 to 1.08). Physicians' Health Study II: hazard ratio 0.94 (0.88 to 1.02).",
-   "real_life": "In a separate study that followed 390,124 mostly healthy US adults for up to 27 years, daily users didn't live longer than people who took none.",
+   "effect_number": "21 trials, some of basic mixes: relative risk 0.98 (95% CI 0.94 to 1.02). COSMOS: hazard ratio 0.93 (0.81 to 1.08). Physicians' Health Study II: hazard ratio 0.94 (0.88 to 1.02). Linxian: relative risk 0.93 (0.75 to 1.16).",
+   "real_life": "In the longest trial, 184 of every 1,000 men on the multivitamin died over about 11 years, against 193 of every 1,000 on the dummy pill. That gap is small enough to be chance.",
    "groups": [
     {
      "group": "Followed for up to 27 years",
@@ -35,7 +166,7 @@
     }
    ],
    "dose": "One standard tablet a day",
-   "duration": "About 3.6 years on average, up to 11 years",
+   "duration": "3.6 to 11.2 years",
    "plain_english": "Living longer is a common reason to take a multivitamin, and it doesn't hold up. People given a multivitamin died at about the same rate as people given a dummy pill. The longest trial ran for more than 11 years.",
    "sources": [
     {
@@ -73,6 +204,18 @@
      "read": "full_text",
      "finding_quote": "A daily multivitamin was also not significantly associated with total mortality (HR, 0.94; 95% CI, 0.88-1.02; P = .13).",
      "funding_or_coi": "Funded by the US National Institutes of Health, BASF, Pfizer and DSM Nutritional Products. Pfizer made the multivitamin (Centrum Silver)."
+    },
+    {
+     "pmid": "8360932",
+     "doi": "10.1093/jnci/85.18.1492",
+     "title": "Nutrition intervention trials in Linxian, China: multiple vitamin/mineral supplementation, cancer incidence, and disease-specific mortality among adults with esophageal dysplasia.",
+     "first_author": "Li",
+     "year": 1993,
+     "journal": "J Natl Cancer Inst",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A total of 324 deaths occurred during the 6-year intervention period; 167 occurred in the control (placebo) group and 157 occurred in the supplement group.",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "The 2013 review saw a hint of fewer deaths in trials of people who started out healthy (relative risk 0.94, 0.89 to 1.00), but it wasn't clear. The big 2024 study of habits points slightly the other way.",
@@ -111,7 +254,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 2,
-   "studies_basis": "Counted by hand: the two big trials of a daily multivitamin that tracked heart attacks, strokes and heart deaths. Both are large enough to settle it.",
+   "studies_basis": "Counted by hand: the two big trials of a daily multivitamin that tracked heart attacks, strokes and heart deaths. Both are large enough to settle it. A trial in rural China counted stroke deaths but not heart attacks, so it's in the groups instead.",
    "counted_trials": [
     {
      "pmid": "23117775",
@@ -132,7 +275,7 @@
    "grade_reason": "Two very large trials looked for this directly, one of them for more than 11 years. Neither found fewer heart attacks, strokes or heart deaths.",
    "safety_label": null,
    "effect_number": "Physicians' Health Study II: hazard ratio 1.01 (95% CI 0.91 to 1.10). COSMOS: hazard ratio 0.98 (0.86 to 1.12).",
-   "real_life": "Over a year, 11.0 of every 1,000 men on the multivitamin had a major heart problem or stroke, against 10.8 of every 1,000 on the dummy pill.",
+   "real_life": "Over a year, 11.0 of every 1,000 men on the multivitamin had a major heart problem or stroke, against 10.8 of every 1,000 on the dummy pill. In COSMOS it was 40 against 41 of every 1,000 people over 3.6 years.",
    "groups": [
     {
      "group": "People who already had heart disease",
@@ -145,6 +288,10 @@
     {
      "group": "Women",
      "finding": "COSMOS included 12,666 women aged 65 and over and found no benefit overall."
+    },
+    {
+     "group": "Poor diets in rural China",
+     "finding": "In a 6-year trial of 3,318 people, men on the multivitamin had fewer stroke deaths. Women didn't, and the overall result wasn't clear."
     }
    ],
    "dose": "One standard tablet a day",
@@ -186,6 +333,18 @@
      "read": "abstract",
      "finding_quote": "The results suggest that baseline nutritional status does not influence the effect of randomized long-term multivitamin use on major CVD events.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "8651227",
+     "doi": "10.1093/oxfordjournals.aje.a008798",
+     "title": "Lowered risks of hypertension and cerebrovascular disease after vitamin/mineral supplementation: the Linxian Nutrition Intervention Trial.",
+     "first_author": "Mark",
+     "year": 1996,
+     "journal": "Am J Epidemiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This benefit was greater for men (RR = 0.42, 95 percent CI 0.19-0.93) than for women (RR = 0.93, 95 percent CI 0.44-1.98).",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "When studies of habits are mixed in, multivitamin users had 12% fewer new cases of coronary heart disease. That gap disappeared when only the randomized trials were counted.",
@@ -211,17 +370,34 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 4,
-   "studies_basis": "The 4 trials pooled in the 2022 evidence review for the US Preventive Services Task Force. One of them, SU.VI.MAX, used a small mix of antioxidant vitamins and minerals, not a full multivitamin.",
-   "participants": 48859,
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 trials of a full multivitamin that counted new cancers. The pooled number comes from a 2022 US evidence review of 4 trials. One of those, SU.VI.MAX, used a small mix of antioxidants, so we don't count it.",
+   "counted_trials": [
+    {
+     "pmid": "23162860",
+     "who": "Gaziano 2012 (PHS II)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35294969",
+     "who": "Sesso 2022 (COSMOS)",
+     "result": "none"
+    },
+    {
+     "pmid": "8360932",
+     "who": "Li 1993 (Linxian, precancer trial)",
+     "result": "none"
+    }
+   ],
+   "participants": 39401,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Put together, the trials show slightly fewer cancers. But one long trial in male doctors drives that, the newer trial that included women found no clear drop, and deaths from cancer didn't clearly fall.",
+   "grade_reason": "A review that pooled 4 trials found slightly fewer cancers. But one long trial in male doctors drives that, the other two multivitamin trials found no clear drop, and deaths from cancer didn't clearly fall.",
    "safety_label": null,
-   "effect_number": "4 trials: odds ratio 0.93 (95% CI 0.87 to 0.99); 0.2 to 1.2 percentage points fewer cancers. Physicians' Health Study II: hazard ratio 0.92 (0.86 to 0.998). COSMOS: 0.97 (0.86 to 1.09).",
-   "real_life": "In the men's trial, 17.0 of every 1,000 men a year got cancer on the multivitamin, against 18.3 of every 1,000 on the dummy pill. Over 10 years that's about 13 fewer cases per 1,000 men.",
+   "effect_number": "4 pooled trials: odds ratio 0.93 (95% CI 0.87 to 0.99); 0.2 to 1.2 percentage points fewer cancers. Physicians' Health Study II: hazard ratio 0.92 (0.86 to 0.998). COSMOS: 0.97 (0.86 to 1.09).",
+   "real_life": "In the men's trial, 176 of every 1,000 men on the multivitamin got cancer over about 11 years, against 188 of every 1,000 on the dummy pill. In COSMOS it was about 48 against 50 of every 1,000 people over 3.6 years, too close to call.",
    "groups": [
     {
      "group": "Men",
@@ -230,6 +406,10 @@
     {
      "group": "Women",
      "finding": "No difference in the same three trials."
+    },
+    {
+     "group": "Rural China, people with early throat changes",
+     "finding": "After 6 years, cancer was about as common with or without the multivitamin among 3,318 people with poor diets."
     },
     {
      "group": "Lung cancer",
@@ -242,7 +422,7 @@
    ],
    "dose": "One standard tablet a day",
    "duration": "3.6 to 11.2 years",
-   "plain_english": "There might be a small effect here, but it isn't something to count on. One trial of 14,641 male doctors found slightly fewer cancers over 11 years. A newer trial of 21,442 older men and women found no clear difference, and US health experts say there isn't enough evidence to recommend multivitamins for this.",
+   "plain_english": "There might be a small effect here, but it isn't something to count on. One trial of 14,641 male doctors found slightly fewer cancers over 11 years. A newer trial of 21,442 older men and women found no clear difference, and women saw no drop when the trials were put together. US health experts say there isn't enough evidence to recommend multivitamins for this.",
    "sources": [
     {
      "pmid": "35727272",
@@ -316,19 +496,55 @@
    "applies_to": null,
    "effect": "trivial",
    "direction": "improves",
-   "studies": 12,
-   "studies_basis": "10 trials in the Grima 2012 review (3,200 people), plus the Physicians' Health Study II (5,947) and COSMOS (5,203 across its three memory and thinking studies, counted as one trial). A floor: a few small trials since 2012 aren't added.",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 trials of a full multivitamin (vitamins and minerals together). 2 found a benefit, 3 found none and 1 was split. COSMOS counts once, though it ran three thinking studies. A floor, because the abstract of the Grima 2012 review doesn't name its 10 trials. Pills with herbs, guarana or fish oil, and vitamin-only pills, are left out.",
+   "counted_trials": [
+    {
+     "pmid": "38244989",
+     "who": "Vyas 2024 (COSMOS)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24490265",
+     "who": "Grodstein 2013 (PHS II)",
+     "result": "none"
+    },
+    {
+     "pmid": "17474991",
+     "who": "McNeill 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "20737518",
+     "who": "Haskell 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20454891",
+     "who": "Kennedy 2010",
+     "result": "split"
+    },
+    {
+     "pmid": "26529011",
+     "who": "White 2015",
+     "result": "none"
+    }
+   ],
    "studies_min": true,
-   "participants": 14350,
+   "participants": 12549,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
    "grade_reason": "COSMOS found a real but very small gain. An earlier trial that tested men over 12 years found none, and no trial shows fewer cases of dementia.",
    "safety_label": null,
-   "effect_number": "COSMOS, three sub-studies pooled: 0.07 standard deviations better overall thinking (95% CI 0.03 to 0.11). Physicians' Health Study II: -0.01 (-0.04 to 0.02).",
+   "effect_number": "COSMOS, three sub-studies pooled: 0.07 standard deviations better overall thinking (95% CI 0.03 to 0.11). Physicians' Health Study II: -0.01 (-0.04 to 0.02). COSMOS-Mind: 110 new cases of mild cognitive impairment and 14 of dementia, no difference by group.",
    "real_life": "The COSMOS team says the gain equals about 2 years less mental aging over 2 to 3 years. That sounds bigger than it is: it's about a third of the smallest gain we'd call worth noticing.",
    "groups": [
+    {
+     "group": "Dementia",
+     "finding": "The one trial that counted cases saw no difference over 3 years in 2,262 people. Only 14 got dementia, which is too few to tell either way."
+    },
     {
      "group": "COSMOS by phone (2,262 people, 3 years)",
      "finding": "Slightly better scores for overall thinking, memory, and planning and focus."
@@ -351,8 +567,8 @@
     }
    ],
    "dose": "One standard tablet a day",
-   "duration": "1 month to 12 years",
-   "plain_english": "This is the most talked-about reason to take one after 60. The COSMOS trial did find slightly better test scores on a daily multivitamin, but the gain is so small you wouldn't notice it. A longer trial in 5,947 older men found nothing.",
+   "duration": "4 weeks to 12 years",
+   "plain_english": "This is the most talked-about reason to take one after 60. The COSMOS trial did find slightly better test scores, but the gain is too small to notice, and a longer trial in 5,947 older men found nothing. Nobody has shown it prevents dementia. The maker of Centrum supplied the COSMOS pills, and most people tested were white and had been to college.",
    "sources": [
     {
      "pmid": "38244989",
@@ -379,6 +595,18 @@
      "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
     },
     {
+     "pmid": "37035889",
+     "doi": "10.1002/alz.13078",
+     "title": "Impact of multivitamin-mineral and cocoa extract on incidence of mild cognitive impairment and dementia: Results from the COcoa Supplement and Multivitamin Outcomes Study for the Mind (COSMOS-Mind).",
+     "first_author": "Sachs",
+     "year": 2023,
+     "journal": "Alzheimers Dement",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Multivitamin-mineral supplementation did not reduce risks for cognitive impairment.",
+     "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
+    },
+    {
      "pmid": "22330823",
      "doi": "10.3233/JAD-2011-111751",
      "title": "The effects of multivitamins on cognitive performance: a systematic review and meta-analysis.",
@@ -391,7 +619,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The Physicians' Health Study II found no benefit over 12 years. Its authors note that the men may have been too well nourished to gain anything. A 2026 COSMOS study also found no change in three blood markers linked to brain disease.",
+   "counter_evidence": "The Physicians' Health Study II found no benefit over 12 years. Its authors note that the men may have been too well nourished to gain anything. A 2026 COSMOS study also found no change in three blood markers linked to brain disease. In COSMOS-Mind, people who did develop mild memory problems had declined less the year before if they took the multivitamin.",
    "counter_sources": [
     {
      "pmid": "24490265",
@@ -416,6 +644,18 @@
      "read": "abstract",
      "finding_quote": "Daily supplementation with MVM or CE compared to placebo did not affect two-year changes in NfL, NT1, and oAβ.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "37035889",
+     "doi": "10.1002/alz.13078",
+     "title": "Impact of multivitamin-mineral and cocoa extract on incidence of mild cognitive impairment and dementia: Results from the COcoa Supplement and Multivitamin Outcomes Study for the Mind (COSMOS-Mind).",
+     "first_author": "Sachs",
+     "year": 2023,
+     "journal": "Alzheimers Dement",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Multivitamin-mineral therapy may provide cognitive resilience, countering conversion to MCI, but not significantly reduce its incidence over 3 years.",
+     "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
     }
    ]
   },
@@ -476,7 +716,7 @@
    ],
    "dose": "One standard tablet a day",
    "duration": "12 weeks to 12 years",
-   "plain_english": "A daily multivitamin gave older adults a slightly better memory score in the COSMOS trial. The gain is real but tiny, about a tenth of a word on a 10-word list. Other trials found no gain at all.",
+   "plain_english": "A daily multivitamin gave older adults a slightly better memory score in the COSMOS trial. The gain is real but tiny, about a tenth of a word on a 10-word list. An older review of small trials found more for repeating a list straight back, but nothing after a delay. The two biggest trials don't back that up.",
    "sources": [
     {
      "pmid": "38244989",
@@ -556,83 +796,46 @@
    ]
   },
   {
-   "id": "dementia",
-   "claim": "Dementia",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "Counted by hand: COSMOS-Mind, the one trial of a daily multivitamin we found that tracked new cases.",
-   "counted_trials": [
-    {
-     "pmid": "37035889",
-     "who": "Sachs 2023 (COSMOS-Mind)",
-     "result": "none"
-    }
-   ],
-   "participants": 2262,
-   "consistency": "moderate",
-   "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "One trial has looked, and only 14 people got dementia during it. That's too few to tell either way.",
-   "safety_label": null,
-   "effect_number": "110 new cases of mild cognitive impairment and 14 of dementia over 3 years; rates didn't differ by group.",
-   "real_life": "Better scores on a memory test aren't the same as avoiding dementia. No one has shown a multivitamin does that.",
-   "groups": [],
-   "dose": "One standard tablet a day",
-   "duration": "3 years",
-   "plain_english": "Headlines about multivitamins and memory can make it sound like they prevent dementia. The one trial that counted cases found no difference. It was too short and too small to be the last word.",
-   "sources": [
-    {
-     "pmid": "37035889",
-     "doi": "10.1002/alz.13078",
-     "title": "Impact of multivitamin-mineral and cocoa extract on incidence of mild cognitive impairment and dementia: Results from the COcoa Supplement and Multivitamin Outcomes Study for the Mind (COSMOS-Mind).",
-     "first_author": "Sachs",
-     "year": 2023,
-     "journal": "Alzheimers Dement",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Multivitamin-mineral supplementation did not reduce risks for cognitive impairment.",
-     "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
-    }
-   ],
-   "counter_evidence": "People on the multivitamin who did develop mild memory problems had declined less in the year before. The researchers call that a possible sign of resilience, not prevention.",
-   "counter_sources": [
-    {
-     "pmid": "37035889",
-     "doi": "10.1002/alz.13078",
-     "title": "Impact of multivitamin-mineral and cocoa extract on incidence of mild cognitive impairment and dementia: Results from the COcoa Supplement and Multivitamin Outcomes Study for the Mind (COSMOS-Mind).",
-     "first_author": "Sachs",
-     "year": 2023,
-     "journal": "Alzheimers Dement",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Multivitamin-mineral therapy may provide cognitive resilience, countering conversion to MCI, but not significantly reduce its incidence over 3 years.",
-     "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
-    }
-   ]
-  },
-  {
    "id": "mood",
    "claim": "Mood",
    "type": "benefit",
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 12,
-   "studies_basis": "8 trials in the Long and Benton 2013 review plus 4 later trials: White 2015 (one of its mood scores better), and Docherty 2025, Ford 2019 and Oliver-Baxter 2018 (no gain on the main mood scores). Later trials of pills with herbs, omega-3 or CoQ10 are left out, including the Swisse trial (Pipingas 2013). Some of the 8 older trials may have used mixes too. The abstract of the 2013 review doesn't give its total number of people.",
+   "studies": 4,
+   "studies_basis": "Counted by hand: 4 trials of pills with vitamins and minerals and no herbs. 2 found a benefit, 1 was split and 1 found none. A floor, because the abstract of the Long and Benton 2013 review doesn't name its 8 trials. Left out: Ford 2019 and Pipingas 2013 (pills with herbs), the trials with omega-3 or CoQ10, and Oliver-Baxter 2018 (we couldn't check what was in the pills).",
+   "counted_trials": [
+    {
+     "pmid": "10907676",
+     "who": "Carroll 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20454891",
+     "who": "Kennedy 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26529011",
+     "who": "White 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "39363110",
+     "who": "Docherty 2025",
+     "result": "none"
+    }
+   ],
    "studies_min": true,
-   "participants": null,
+   "participants": 581,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "A review of 8 older trials found a small lift. Of the 4 trials since then, 3 found no gain and 1 found a gain on just one of its mood scores.",
+   "grade_reason": "A review of 8 older trials found a small lift. Of the 4 trials we could check, 2 found a gain, 1 found it on just one of its mood scores and 1 found none.",
    "safety_label": null,
-   "effect_number": "8 trials: mild mental health symptoms 0.30 standard deviations better (95% CI 0.18 to 0.43); depression score 0.20 (-0.03 to 0.42, not clear).",
-   "real_life": "In a 6-month trial, 108 adults felt better whether they got the vitamins or the dummy pill.",
+   "effect_number": "Review of 8 trials: mild mental health symptoms 0.30 standard deviations better (95% CI 0.18 to 0.43); depression score 0.20 (-0.03 to 0.42, not clear).",
+   "real_life": "Both clear wins came from Berocca, a tablet with a lot of B vitamins, taken for about a month. Don't expect the same from a basic multivitamin.",
    "groups": [
     {
      "group": "High-B formulas",
@@ -648,8 +851,8 @@
     }
    ],
    "dose": "One tablet a day, often a high-B formula",
-   "duration": "4 weeks to 6 months",
-   "plain_english": "Some people do feel a bit better on one, but the research doesn't agree on whether the vitamins are the reason. Older trials found a small lift. In most newer ones, people on the dummy pill felt just as good.",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Some people do feel a bit better on one, but the research doesn't agree on whether the vitamins are the reason. Older trials, mostly of tablets high in B vitamins, found a small lift. Newer ones found little or nothing.",
    "sources": [
     {
      "pmid": "23362497",
@@ -664,6 +867,30 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "10907676",
+     "doi": "10.1007/s002130000406",
+     "title": "The effects of an oral multivitamin combination with calcium, magnesium, and zinc on psychological well-being in healthy young male volunteers: a double-blind placebo-controlled trial.",
+     "first_author": "Carroll",
+     "year": 2000,
+     "journal": "Psychopharmacology (Berl)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "treatment with Berocca was associated with consistent and statistically significant reductions in anxiety and perceived stress.",
+     "funding_or_coi": "Tested the brand Berocca. One author is listed in OpenAlex at the drug company Hoffmann-La Roche."
+    },
+    {
+     "pmid": "20454891",
+     "doi": "10.1007/s00213-010-1870-3",
+     "title": "Effects of high-dose B vitamin complex with vitamin C and minerals on subjective mood and performance in healthy males.",
+     "first_author": "Kennedy",
+     "year": 2010,
+     "journal": "Psychopharmacology (Berl)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Specifically, supplementation led to improved ratings of stress, mental health and vigour",
+     "funding_or_coi": "Tested the brand Berocca. Funding not stated in the text we read."
+    },
+    {
      "pmid": "26529011",
      "doi": "10.3390/nu7115451",
      "title": "Effects of Four-Week Supplementation with a Multi-Vitamin/Mineral Preparation on Mood and Blood Biomarkers in Young Adults: A Randomised, Double-Blind, Placebo-Controlled Trial.",
@@ -676,7 +903,7 @@
      "funding_or_coi": "The tablets (Berocca) and dummy pills were made by Bayer."
     }
    ],
-   "counter_evidence": "Three later trials found no gain on their main mood scores. In a larger trial of adults at risk of depression, a multivitamin with omega-3 was linked to slightly worse mood scores.",
+   "counter_evidence": "The newest trial found no gain in overall wellbeing, and a trial in distressed women found none either. In a larger trial of adults at risk of depression, a multivitamin with omega-3 was linked to slightly worse mood scores.",
    "counter_sources": [
     {
      "pmid": "39363110",
@@ -688,18 +915,6 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "MVM supplementation had no effect on the primary outcome of wellbeing (p = 0.29 in males, p = 0.421 in females)",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "31612139",
-     "doi": "10.3389/fnut.2019.00156",
-     "title": "Increased Posterior Cingulate Functional Connectivity Following 6-Month High-Dose B-Vitamin Multivitamin Supplementation: A Randomized, Double-Blind, Placebo-Controlled Trial.",
-     "first_author": "Downey",
-     "year": 2019,
-     "journal": "Front Nutr",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "These findings reveal a substantial intervention effect for both active and placebo treatments, which could in part be associated with a placebo effect in subjective measures.",
      "funding_or_coi": null
     },
     {
@@ -735,22 +950,53 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 11,
-   "studies_basis": "8 trials in the Long and Benton 2013 review plus 3 later trials that measured felt stress: White 2015, Ford 2019 and Docherty 2025. None of the 3 found a gain on the main stress scale. The Swisse trial (Camfield 2013) is left out because its pills had herbs too; it found no gain either. Not every one of the 8 older trials may have measured stress, and the abstract doesn't say.",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 trials of pills with vitamins and minerals and no herbs. 3 found a benefit and 2 found none. A floor, because the abstract of the Long and Benton 2013 review doesn't name its 8 trials. Left out: Ford 2019 and Stough 2011 (the pills also had passion flower and oats; Stough found a gain, Ford didn't) and Camfield 2013 (pills with herbs).",
+   "counted_trials": [
+    {
+     "pmid": "10907676",
+     "who": "Carroll 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11234653",
+     "who": "Schlebusch 2000",
+     "result": "benefit"
+    },
+    {
+     "pmid": "20454891",
+     "who": "Kennedy 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26529011",
+     "who": "White 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "39363110",
+     "who": "Docherty 2025",
+     "result": "none"
+    }
+   ],
    "studies_min": true,
-   "participants": null,
+   "participants": 881,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The older trials found people felt a little less stressed. The 3 since then found no gain on the main stress questionnaire, so it isn't settled.",
+   "grade_reason": "Three older trials found people felt less stressed, all on Berocca tablets that are high in B vitamins. The 2 since then found no gain on the main stress questionnaire, so it isn't settled.",
    "safety_label": null,
-   "effect_number": "8 trials: 0.35 standard deviations less stress (95% CI 0.22 to 0.47).",
-   "real_life": "Two of the older wins came from Berocca, a high-dose B vitamin tablet, taken for about a month. Don't expect the same from a basic multivitamin.",
+   "effect_number": "Review of 8 trials: 0.35 standard deviations less stress (95% CI 0.22 to 0.47).",
+   "real_life": "The wins came from about a month on one brand, Berocca. Don't expect the same from a basic multivitamin.",
    "groups": [
     {
-     "group": "High-B formulas",
-     "finding": "In 215 working men, about a month of Berocca lowered stress scores and raised vigor."
+     "group": "Very stressed adults",
+     "finding": "In 300 South African adults with high stress, both groups improved over 30 days, and those on the vitamins improved more."
+    },
+    {
+     "group": "Working men",
+     "finding": "In 215 men, about a month of Berocca lowered stress scores and raised vigor."
     },
     {
      "group": "Young adults",
@@ -762,7 +1008,7 @@
     }
    ],
    "dose": "One tablet a day, usually a high-B formula",
-   "duration": "4 weeks to 6 months",
+   "duration": "4 to 12 weeks",
    "plain_english": "Formulas with a lot of B vitamins may take the edge off a little. The older studies say yes, the newer ones say no. A plain once-a-day multivitamin is less likely to do much here.",
    "sources": [
     {
@@ -802,7 +1048,7 @@
      "funding_or_coi": "Tested the brand Berocca. One author is listed in OpenAlex at the drug company Hoffmann-La Roche."
     }
    ],
-   "counter_evidence": "Every later trial we found missed on the main stress scale. In one of them, both groups felt less stressed by the end.",
+   "counter_evidence": "Both newer trials we counted missed on the main stress scale. In a 6-month trial of a high-B pill that also had herbs, both groups felt less stressed by the end.",
    "counter_sources": [
     {
      "pmid": "26529011",
@@ -817,6 +1063,18 @@
      "funding_or_coi": "The tablets (Berocca) and dummy pills were made by Bayer."
     },
     {
+     "pmid": "39363110",
+     "doi": "10.1038/s41430-024-01517-6",
+     "title": "Improvements to mood, stress and loneliness following 12-week multivitamin supplementation in older adults: a randomised, placebo-controlled, trial.",
+     "first_author": "Docherty",
+     "year": 2025,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "In males, following MVM, there were lower levels of prolonged stress reactivity (p = 0.007), lower overall stress reactivity (p = 0.019)",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "31612139",
      "doi": "10.3389/fnut.2019.00156",
      "title": "Increased Posterior Cingulate Functional Connectivity Following 6-Month High-Dose B-Vitamin Multivitamin Supplementation: A Randomized, Double-Blind, Placebo-Controlled Trial.",
@@ -829,15 +1087,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "39363110",
-     "doi": "10.1038/s41430-024-01517-6",
-     "title": "Improvements to mood, stress and loneliness following 12-week multivitamin supplementation in older adults: a randomised, placebo-controlled, trial.",
-     "first_author": "Docherty",
-     "year": 2025,
-     "journal": "Eur J Clin Nutr",
-     "type": "RCT",
+     "pmid": "25533338",
+     "doi": "10.1186/1475-2891-13-122",
+     "title": "Reducing occupational stress with a B-vitamin focussed intervention: a randomized clinical trial: study protocol.",
+     "first_author": "Stough",
+     "year": 2014,
+     "journal": "Nutr J",
+     "type": "other",
      "read": "full_text",
-     "finding_quote": "In males, following MVM, there were lower levels of prolonged stress reactivity (p = 0.007), lower overall stress reactivity (p = 0.019)",
+     "finding_quote": "Passiflora incarnata (Passion flower) extract equiv. to dry herb",
      "funding_or_coi": null
     }
    ]
@@ -909,7 +1167,7 @@
    ],
    "dose": "One tablet a day; both wins used branded formulas (Berocca, Supradyn)",
    "duration": "4 weeks to 11 years",
-   "plain_english": "Lots of people buy a multivitamin for energy, and the evidence is shaky. A couple of trials found people felt less drained during long mental tasks. Most found no difference in how tired people felt.",
+   "plain_english": "Lots of people buy a multivitamin for energy, and the evidence is shaky. A couple of trials found people felt less drained during long mental tasks. Most found no difference in how tired people felt, though an older review of 8 trials did find them a little less tired.",
    "sources": [
     {
      "pmid": "20454891",
@@ -989,75 +1247,6 @@
    ]
   },
   {
-   "id": "quality-of-life",
-   "claim": "Quality of Life",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "trivial",
-   "direction": "improves",
-   "studies": 11,
-   "studies_basis": "10 randomized trials in the Gan 2026 review plus COSMOS, which asked about daily symptoms and ability. The review's 12,378 people include two studies that weren't randomized trials, so we don't give a total.",
-   "participants": null,
-   "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "Small trials often find one thing that improves among many they ask about. The two biggest trials found nothing or a gain too small to feel.",
-   "safety_label": null,
-   "effect_number": "COSMOS: 0.33 points better on a 100-point health score (95% CI 0.09 to 0.57). The Gan 2026 review didn't pool its trials.",
-   "real_life": "In COSMOS the gain was about a third of one point on a 100-point scale.",
-   "groups": [
-    {
-     "group": "The largest trial in the review",
-     "finding": "About 6 years of a low-dose vitamin and mineral mix made no difference to quality of life scores."
-    }
-   ],
-   "dose": "One standard tablet a day",
-   "duration": "4 weeks to 6 years",
-   "plain_english": "This one is about how healthy you feel overall. Many small trials found something that got a little better, like energy or mental wellbeing. The biggest trials found no change, or one too small to feel.",
-   "sources": [
-    {
-     "pmid": "43106830",
-     "doi": "10.1016/j.cdnut.2026.109565",
-     "title": "Quality of Life Effects of Multivitamin and Multimineral Supplementation: A Systematic Review.",
-     "first_author": "Gan",
-     "year": 2026,
-     "journal": "Curr Dev Nutr",
-     "type": "systematic review",
-     "read": "full_text",
-     "finding_quote": "Eight studies reported statistically significant improvements in ≥1 QoL domain, most commonly mental health, vitality, stress, or general well-being.",
-     "funding_or_coi": "The lead author got a publication award from Haleon, which makes Centrum. Two authors work for Haleon."
-    },
-    {
-     "pmid": "43050015",
-     "doi": "10.1007/s11357-026-02657-2",
-     "title": "Effect of multivitamin-mineral supplementation on cardiovascular-related functional health status in older adults: secondary findings from the COSMOS randomized clinical trial.",
-     "first_author": "Bekele",
-     "year": 2026,
-     "journal": "Geroscience",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "daily MVM supplementation, but not CE, is associated with small improvements in cardiovascular-related functional health status among older adults",
-     "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
-    }
-   ],
-   "counter_evidence": "A one-year trial of 910 Scottish adults aged 65 and over found no change in quality of life.",
-   "counter_sources": [
-    {
-     "pmid": "16081445",
-     "doi": "10.1136/bmj.331.7512.324",
-     "title": "Effect of multivitamin and multimineral supplements on morbidity from infections in older people (MAVIS trial): pragmatic, randomised, double blind, placebo controlled trial.",
-     "first_author": "Avenell",
-     "year": 2005,
-     "journal": "BMJ",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Quality of life was not affected by supplementation.",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
    "id": "respiratory-infections",
    "claim": "Respiratory Infections",
    "type": "benefit",
@@ -1099,10 +1288,10 @@
    "quality": "good",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "4 of 5 trials found no fewer infections. The one win was small and came entirely from people with type 2 diabetes.",
+   "grade_reason": "4 of 5 trials found no fewer infections. The one win was a small trial, and the whole benefit came from people with type 2 diabetes.",
    "safety_label": null,
    "effect_number": "Graat 2002: rate ratio 0.95 (95% CI 0.75 to 1.15) for airway infections. MAVIS: 1.07 (0.90 to 1.27) for days with an infection. COSMOS: hazard ratio 0.93 (0.81 to 1.07) for COVID-19.",
-   "real_life": "In a one-year trial of 910 adults aged 65 and over, people on a multivitamin spent as many days sick as people on a dummy pill.",
+   "real_life": "In a one-year trial of 910 adults aged 65 and over, people on a multivitamin spent as many days sick as people on a dummy pill. In COSMOS, about 42 of every 1,000 people on it caught COVID-19 in 2020, against about 44 of every 1,000 on the dummy pill.",
    "groups": [
     {
      "group": "People with type 2 diabetes",
@@ -1206,7 +1395,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 3,
-   "studies_basis": "Counted by hand: 3 trials of a full multivitamin against a dummy pill. All 3 found fewer cataracts of at least one kind.",
+   "studies_basis": "Counted by hand: 3 trials of a full multivitamin against a dummy pill. All 3 found fewer cataracts of at least one kind. Men who already had cataracts when the big trial began aren't in the people number.",
    "counted_trials": [
     {
      "pmid": "24268861",
@@ -1224,23 +1413,23 @@
      "result": "benefit"
     }
    ],
-   "participants": 17802,
+   "participants": 14658,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "All 3 trials point to slightly fewer cataracts, but 3 is a short list. In one of them, cataracts at the back of the lens became more common.",
+   "grade_reason": "All 3 trials point to slightly fewer cataracts, but 3 is a short list. In a smaller trial, cataracts at the back of the lens became more common, but the biggest trial didn't see that.",
    "safety_label": null,
-   "effect_number": "Physicians' Health Study II: hazard ratio 0.91 (95% CI 0.83 to 0.99). Italian-American trial: 0.82 (0.68 to 0.98) for any lens change; 0.66 (0.50 to 0.88) for cataracts in the center of the lens; 2.00 (1.35 to 2.98) for those at the back.",
-   "real_life": "In the men's trial, about 119 of every 1,000 men got a cataract over 11 years on the multivitamin, against about 129 of every 1,000 on the dummy pill.",
+   "effect_number": "Physicians' Health Study II: hazard ratio 0.91 (95% CI 0.83 to 0.99) for any cataract, 0.89 (0.80 to 0.99) for cataract operations, 0.87 (0.79 to 0.96) for the center of the lens and 0.98 (0.82 to 1.17) for the back. Italian-American trial: 0.82 (0.68 to 0.98) for any lens change; 0.66 (0.50 to 0.88) for cataracts in the center of the lens; 2.00 (1.35 to 2.98) for those at the back.",
+   "real_life": "In the men's trial, 152 of every 1,000 men on the multivitamin got a cataract over about 11 years, against 164 of every 1,000 on the dummy pill. Cataract operations were 111 against 122 of every 1,000.",
    "groups": [
     {
      "group": "Center of the lens",
-     "finding": "Cataracts here fell by about a third in two trials."
+     "finding": "Cataracts here fell by 13% in the biggest trial and by about a third in the other two."
     },
     {
      "group": "Back of the lens",
-     "finding": "This type doubled in one trial of 1,020 people."
+     "finding": "This type doubled in one trial of 1,020 people. The biggest trial saw no difference, with 247 cases against 248."
     },
     {
      "group": "Poor diets",
@@ -1249,7 +1438,7 @@
    ],
    "dose": "One standard tablet a day",
    "duration": "9 to 11 years in the two longest trials",
-   "plain_english": "This is one of the few places a multivitamin seems to do something. Older adults who took one for years got slightly fewer cataracts. It's a small edge, and it didn't mean fewer cataract operations in the trial that checked.",
+   "plain_english": "This is one of the few places a multivitamin seems to do something. Older adults who took one for years got slightly fewer cataracts. It's a small edge. Cataract operations fell slightly in the big men's trial but not in a smaller one.",
    "sources": [
     {
      "pmid": "24268861",
@@ -1259,8 +1448,8 @@
      "year": 2014,
      "journal": "Ophthalmology",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "long-term daily multivitamin use modestly and significantly decreased the risk of cataract but had no significant effect on visually significant AMD.",
+     "read": "full_text",
+     "finding_quote": "there was a significant 9% lower risk of cataract in the multivitamin group compared to placebo",
      "funding_or_coi": "Funded by the US National Institutes of Health, BASF, Pfizer and DSM Nutritional Products. Pfizer made the multivitamin (Centrum Silver)."
     },
     {
@@ -1300,7 +1489,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "In the 1,020-person trial, cataracts at the back of the lens became twice as common, and there was no difference in cataract surgery or vision loss.",
+   "counter_evidence": "In the 1,020-person trial, cataracts at the back of the lens became twice as common, and there was no clear difference in cataract surgery or vision loss. The much bigger men's trial saw neither problem.",
    "counter_sources": [
     {
      "pmid": "18387406",
@@ -1317,99 +1506,41 @@
    ]
   },
   {
-   "id": "eye-disease",
-   "claim": "Eye Disease",
-   "type": "benefit",
-   "applies_to": "Macular degeneration",
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "Counted by hand: the Physicians' Health Study II, one very large trial. The AREDS trials tested a high-dose eye formula, which is a different product, so they aren't counted.",
-   "counted_trials": [
-    {
-     "pmid": "24268861",
-     "who": "Christen 2014 (PHS II)",
-     "result": "none"
-    }
-   ],
-   "participants": 14641,
-   "consistency": "moderate",
-   "quality": "some_concerns",
-   "grade": "D",
-   "grade_override": null,
-   "grade_reason": "One very large trial found no protection. If anything, slightly more men on the multivitamin got the disease.",
-   "safety_label": null,
-   "effect_number": "Cases that affected vision: hazard ratio 1.19 (95% CI 0.94 to 1.50). Any case, from the Cochrane review of the same trial: relative risk 1.21 (1.02 to 1.43).",
-   "real_life": "152 men on the multivitamin got macular degeneration that hurt their vision, against 129 on the dummy pill, out of 14,641 men over 11 years.",
-   "groups": [
-    {
-     "group": "People who already have it",
-     "finding": "A special high-dose eye formula (AREDS) slows it down in people with moderate disease. A normal multivitamin isn't that formula."
-    }
-   ],
-   "dose": "One standard tablet a day",
-   "duration": "11.2 years",
-   "plain_english": "Macular degeneration blurs the center of your vision as you age. An ordinary multivitamin doesn't prevent it. If an eye doctor has told you that you have it, ask about an AREDS formula instead.",
-   "sources": [
-    {
-     "pmid": "24268861",
-     "doi": "10.1016/j.ophtha.2013.09.038",
-     "title": "Effects of multivitamin supplement on cataract and age-related macular degeneration in a randomized trial of male physicians.",
-     "first_author": "Christen",
-     "year": 2014,
-     "journal": "Ophthalmology",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "For visually significant AMD, there were 152 cases in the multivitamin group and 129 cases in the placebo group (HR, 1.19; 95% CI, 0.94-1.50; P = 0.15).",
-     "funding_or_coi": "Funded by the US National Institutes of Health, BASF, Pfizer and DSM Nutritional Products. Pfizer made the multivitamin (Centrum Silver)."
-    },
-    {
-     "pmid": "28756617",
-     "doi": "10.1002/14651858.CD000253.pub4",
-     "title": "Antioxidant vitamin and mineral supplements for preventing age-related macular degeneration.",
-     "first_author": "Evans",
-     "year": 2017,
-     "journal": "Cochrane Database Syst Rev",
-     "type": "systematic review",
-     "read": "abstract",
-     "finding_quote": "There was a slight increased risk of any AMD (RR 1.21, 95% CI 1.02 to 1.43; moderate-certainty evidence)",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "The AREDS formula did slow the disease in people who already had it, but it has far more zinc and antioxidants than a normal multivitamin.",
-   "counter_sources": [
-    {
-     "pmid": "11594942",
-     "doi": "10.1001/archopht.119.10.1417",
-     "title": "A randomized, placebo-controlled, clinical trial of high-dose supplementation with vitamins C and E, beta carotene, and zinc for age-related macular degeneration and vision loss: AREDS report no. 8.",
-     "first_author": "Age-Related Eye Disease Study Research Group",
-     "year": 2001,
-     "journal": "Arch Ophthalmol",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Both zinc and antioxidants plus zinc significantly reduced the odds of developing advanced AMD in this higher-risk group.",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
    "id": "blood-pressure",
    "claim": "Blood Pressure",
    "type": "benefit",
    "applies_to": null,
    "effect": "trivial",
    "direction": "improves",
-   "studies": 13,
-   "studies_basis": "12 trials in the Li 2018 meta-analysis (8 measured blood pressure, 4 counted new cases of high blood pressure) plus COSMOS. The abstracts don't give one total for people.",
-   "participants": null,
-   "consistency": "moderate",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 trials of a full multivitamin. A floor, because we couldn't confirm the pills in every trial. The Li 2018 review pooled 12 trials, but many tested something else: minerals only, vitamins only, antioxidant mixes, or pills with herbs.",
+   "counted_trials": [
+    {
+     "pmid": "41264477",
+     "who": "COSMOS 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "8651227",
+     "who": "Mark 1996 (Linxian)",
+     "result": "split"
+    },
+    {
+     "pmid": "19329405",
+     "who": "Wang 2009",
+     "result": "benefit"
+    }
+   ],
+   "studies_min": true,
+   "participants": 12351,
+   "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The average drop is about 1 point, under the 2 points we'd call worth having. COSMOS found no drop and no fewer cases of high blood pressure.",
+   "grade_reason": "The average drop in an older review is about 1 point, under the 2 points we'd call worth having. COSMOS, the biggest trial, found no drop and no fewer cases of high blood pressure.",
    "safety_label": null,
-   "effect_number": "Top number: -1.31 mmHg (95% CI -2.48 to -0.14); bottom number: -0.71 mmHg (-1.43 to 0.00). COSMOS: hazard ratio 0.98 (0.90 to 1.06) for new high blood pressure.",
-   "real_life": "A drop from 130 to about 129.",
+   "effect_number": "Li 2018 review, 8 trials of mixed products. Top number: -1.31 mmHg (95% CI -2.48 to -0.14); bottom number: -0.71 mmHg (-1.43 to 0.00). COSMOS: hazard ratio 0.98 (0.90 to 1.06) for new high blood pressure.",
+   "real_life": "A drop from 130 to about 129. In COSMOS, 229 of every 1,000 people on the multivitamin got high blood pressure over 3.4 years, against 236 of every 1,000 on the dummy pill.",
    "groups": [
     {
      "group": "People with high blood pressure",
@@ -1418,10 +1549,14 @@
     {
      "group": "Weaker diets",
      "finding": "In COSMOS, people who ate worst got high blood pressure 19% less often on the multivitamin, while those who ate best got it 14% more often. That needs a repeat."
+    },
+    {
+     "group": "Poor diets in rural China",
+     "finding": "After 6 years, men on the multivitamin were less than half as likely to have high blood pressure. Women saw no clear difference."
     }
    ],
    "dose": "One standard tablet a day",
-   "duration": "Weeks to several years",
+   "duration": "6 months to 6 years",
    "plain_english": "A multivitamin moves blood pressure by about one point, which is too little to matter. In the biggest trial it didn't stop people from getting high blood pressure.",
    "sources": [
     {
@@ -1449,8 +1584,20 @@
      "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
     }
    ],
-   "counter_evidence": "A handful of small trials in people with high blood pressure or other long-term illness found a bigger drop, but the review says there were too few people to be sure.",
+   "counter_evidence": "A handful of small trials in people with high blood pressure or other long-term illness found a bigger drop, but the review says there were too few people to be sure. A 26-week trial in 128 obese Chinese women also found a drop.",
    "counter_sources": [
+    {
+     "pmid": "8651227",
+     "doi": "10.1093/oxfordjournals.aje.a008798",
+     "title": "Lowered risks of hypertension and cerebrovascular disease after vitamin/mineral supplementation: the Linxian Nutrition Intervention Trial.",
+     "first_author": "Mark",
+     "year": 1996,
+     "journal": "Am J Epidemiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RR for men = 0.43, 95% CI 0.28-0.65; RR for women = 0.92, 95 percent CI 0.68-1.24",
+     "funding_or_coi": null
+    },
     {
      "pmid": "30081527",
      "doi": "10.3390/nu10081018",
@@ -1489,7 +1636,7 @@
    "grade_reason": "One very large trial found no fewer broken bones. The numbers leaned slightly the wrong way, but not clearly.",
    "safety_label": null,
    "effect_number": "Hazard ratio 1.09 (95% CI 1.00 to 1.19) for any fracture; 1.06 (0.80 to 1.42) for hip fracture.",
-   "real_life": "The trial saw 2,083 broken bones in 21,442 older adults, and the multivitamin didn't lower that.",
+   "real_life": "Over 3.6 years, 101 of every 1,000 people on the multivitamin broke a bone, against 93 of every 1,000 on the dummy pill. That's close enough to be chance.",
    "groups": [
     {
      "group": "High vitamin A intake",
@@ -1669,103 +1816,6 @@
    ]
   },
   {
-   "id": "birth-defects",
-   "claim": "Birth Defects",
-   "type": "benefit",
-   "applies_to": "Women who could become pregnant",
-   "effect": "large",
-   "direction": "improves",
-   "studies": 5,
-   "studies_basis": "5 trials in the 2015 Cochrane review of folic acid, taken alone or in a multivitamin. The people number is births. It includes the Hungarian trial of a multivitamin with 0.8 mg of folic acid.",
-   "participants": 6708,
-   "consistency": "high",
-   "quality": "good",
-   "grade": "B",
-   "grade_override": null,
-   "grade_reason": "All 5 trials together show about 69% fewer of these birth defects, and US experts are highly certain it works. It's a B only because an A needs at least 10 trials.",
-   "safety_label": null,
-   "effect_number": "Relative risk 0.31 (95% CI 0.17 to 0.58) for defects of the brain and spine, rated high quality by Cochrane.",
-   "real_life": "In a Hungarian trial, 6 of 2,052 pregnancies without the vitamins had one of these defects. With a multivitamin containing folic acid, it was 0 of 2,104.",
-   "groups": [
-    {
-     "group": "It's the folic acid",
-     "finding": "In a trial of 1,817 women, folic acid cut the risk by 72%. A mix of 7 other vitamins without it didn't clearly help."
-    },
-    {
-     "group": "Too much vitamin A does the opposite",
-     "finding": "Among women who took more than 10,000 IU a day of preformed vitamin A in pills, the researchers blamed it for birth defects in about 1 baby in 57."
-    }
-   ],
-   "dose": "A tablet with 400 to 800 mcg of folic acid a day",
-   "duration": "From at least a month before pregnancy through the first two months",
-   "plain_english": "This is the strongest reason to take one. If you could become pregnant, a daily tablet with folic acid greatly lowers the chance of serious defects of the baby's brain and spine. Start at least a month before you're pregnant, like the women in the trial did. Pick one with little or no preformed vitamin A.",
-   "sources": [
-    {
-     "pmid": "26662928",
-     "doi": "10.1002/14651858.CD007950.pub3",
-     "title": "Effects and safety of periconceptional oral folate supplementation for preventing birth defects.",
-     "first_author": "De-Regil",
-     "year": 2015,
-     "journal": "Cochrane Database Syst Rev",
-     "type": "systematic review",
-     "read": "abstract",
-     "finding_quote": "show a protective effect of daily folic acid supplementation (alone or in combination with other vitamins and minerals) in preventing NTDs",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "1307234",
-     "doi": "10.1056/NEJM199212243272602",
-     "title": "Prevention of the first occurrence of neural-tube defects by periconceptional vitamin supplementation.",
-     "first_author": "Czeizel",
-     "year": 1992,
-     "journal": "N Engl J Med",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "There were six cases of neural-tube defects in the group receiving the trace-element supplement, as compared with none in the vitamin-supplement group (P = 0.029).",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "37526713",
-     "doi": "10.1001/jama.2023.12876",
-     "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: US Preventive Services Task Force Reaffirmation Recommendation Statement.",
-     "first_author": "US Preventive Services Task Force",
-     "year": 2023,
-     "journal": "JAMA",
-     "type": "guideline",
-     "read": "abstract",
-     "finding_quote": "The USPSTF recommends that all persons planning to or who could become pregnant take a daily supplement containing 0.4 to 0.8 mg (400 to 800 μg) of folic acid.",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "The other vitamins don't do this on their own, and high-dose vitamin A causes birth defects.",
-   "counter_sources": [
-    {
-     "pmid": "1677062",
-     "doi": null,
-     "title": "Prevention of neural tube defects: results of the Medical Research Council Vitamin Study. MRC Vitamin Study Research Group.",
-     "first_author": "",
-     "year": 1991,
-     "journal": "Lancet",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "The other vitamins showed no significant protective effect (relative risk 0.80, 95% Cl 0.32-1.72).",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "7477116",
-     "doi": "10.1056/NEJM199511233332101",
-     "title": "Teratogenicity of high vitamin A intake.",
-     "first_author": "Rothman",
-     "year": 1995,
-     "journal": "N Engl J Med",
-     "type": "observational",
-     "read": "abstract",
-     "finding_quote": "we estimate that about 1 infant in 57 had a malformation attributable to the supplement.",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
    "id": "iron-overload",
    "claim": "Iron Overload",
    "type": "safety",
@@ -1791,11 +1841,19 @@
     {
      "group": "People with hemochromatosis",
      "finding": "Their body already stores too much iron, mainly in the liver, so pick a formula without it."
+    },
+    {
+     "group": "Who's short on iron",
+     "finding": "In a US survey from 1988 to 1994, about 1 in 10 teen girls and women of childbearing age were low in iron. It was 1% or less in young men and 7% or less after 50."
+    },
+    {
+     "group": "Older adults",
+     "finding": "Among 1,016 older adults in Massachusetts, about 3% were short on iron and 13% had high stores."
     }
    ],
    "dose": "Depends on the child's weight and how much iron is in each pill",
    "duration": "One accidental swallow can be enough",
-   "plain_english": "Some multivitamins have iron, and that's a real danger to a small child who swallows a handful. Lock them up, gummies included. If you have hemochromatosis, buy one with no iron. If you don't know whether you need iron, a blood test can tell you.",
+   "plain_english": "Some multivitamins have iron, and that's a real danger to a small child who swallows a handful, so lock them up, gummies included. Most men, and women past menopause, don't need added iron. If you have hemochromatosis, buy one with no iron. Not sure? A blood test can tell you.",
    "sources": [
     {
      "pmid": "10798501",
@@ -1832,6 +1890,30 @@
      "read": "abstract",
      "finding_quote": "Evidence-based consensus guidelines have determined that the threshold for referral to a healthcare facility is 40 mg/kg of elemental iron in the form of adult iron formulations.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "9091669",
+     "doi": "10.1001/jama.1997.03540360041028",
+     "title": "Prevalence of iron deficiency in the United States.",
+     "first_author": "Looker",
+     "year": 1997,
+     "journal": "JAMA",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Iron deficiency occurred in no more than 7% of older children or those older than 50 years, and in no more than 1% of teenage boys and young men.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11237943",
+     "doi": "10.1093/ajcn/73.3.638",
+     "title": "Iron status of the free-living, elderly Framingham Heart Study cohort: an iron-replete population with a high prevalence of elevated iron stores.",
+     "first_author": "Fleming",
+     "year": 2001,
+     "journal": "Am J Clin Nutr",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The elderly subjects had a low prevalence of ID (2.7%), IDA (1.2%), and depleted iron stores (3%; SF < 12 microg/L).",
+     "funding_or_coi": null
     }
    ],
    "counter_evidence": "Swallowing a children's multivitamin usually ends fine. In a one-year study of 602 children there were no deaths or severe poisonings.",
@@ -1846,6 +1928,86 @@
      "type": "observational",
      "read": "abstract",
      "finding_quote": "No deaths or severe poisonings were reported, and 93% of children in both groups were asymptomatic.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "eye-disease",
+   "claim": "Eye Disease",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 1,
+   "studies_basis": "Counted by hand: the Physicians' Health Study II, one very large trial in men, leaving out those who already had macular degeneration. The AREDS trials tested a high-dose eye formula, which is a different product, so they aren't counted. COSMOS tracked this disease too, but we only found its cocoa results.",
+   "counted_trials": [
+    {
+     "pmid": "24268861",
+     "who": "Christen 2014 (PHS II)",
+     "result": "worse"
+    }
+   ],
+   "participants": 14233,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "One large trial, in men only, saw slightly more macular degeneration on the multivitamin. The rise wasn't clear for cases that hurt vision, and we found no other trial that has reported on it, so it needs a repeat.",
+   "safety_label": "One trial saw slightly more",
+   "effect_number": "Any macular degeneration: hazard ratio 1.22 (95% CI 1.03 to 1.44), 294 cases against 244. Cases that affected vision: 1.19 (0.94 to 1.50), 152 against 129. Advanced cases: 1.22 (0.88 to 1.70), 79 against 65. Cochrane rates the first result moderate certainty.",
+   "real_life": "Over about 11 years, 41 of every 1,000 men on the multivitamin got it, against 34 of every 1,000 on the dummy pill. For cases that hurt vision it was 21 against 18, close enough to be chance.",
+   "groups": [
+    {
+     "group": "People who already have it",
+     "finding": "A special high-dose eye formula (AREDS) slows it down in people with moderate disease. A normal multivitamin isn't that formula."
+    },
+    {
+     "group": "Women",
+     "finding": "The trial was only in men, so nobody knows if the same is true for women."
+    }
+   ],
+   "dose": "One standard tablet a day",
+   "duration": "11.2 years",
+   "plain_english": "Macular degeneration blurs the center of your vision as you age, and an ordinary multivitamin doesn't prevent it. In the one big trial, slightly more men on the multivitamin got it: 41 of every 1,000 against 34. That's one trial, and cases that hurt vision weren't clearly different. If you already have it, ask your eye doctor about an AREDS formula, which is a different product.",
+   "sources": [
+    {
+     "pmid": "24268861",
+     "doi": "10.1016/j.ophtha.2013.09.038",
+     "title": "Effects of multivitamin supplement on cataract and age-related macular degeneration in a randomized trial of male physicians.",
+     "first_author": "Christen",
+     "year": 2014,
+     "journal": "Ophthalmology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "For visually significant AMD, there were 152 cases in the multivitamin group and 129 cases in the placebo group (HR, 1.19; 95% CI, 0.94-1.50; P = 0.15).",
+     "funding_or_coi": "Funded by the US National Institutes of Health, BASF, Pfizer and DSM Nutritional Products. Pfizer made the multivitamin (Centrum Silver)."
+    },
+    {
+     "pmid": "28756617",
+     "doi": "10.1002/14651858.CD000253.pub4",
+     "title": "Antioxidant vitamin and mineral supplements for preventing age-related macular degeneration.",
+     "first_author": "Evans",
+     "year": 2017,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "There was a slight increased risk of any AMD (RR 1.21, 95% CI 1.02 to 1.43; moderate-certainty evidence)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The rise wasn't clear for cases that hurt vision or for advanced disease. The AREDS formula slowed the disease in people who already had it, but it has far more zinc and antioxidants than a normal multivitamin.",
+   "counter_sources": [
+    {
+     "pmid": "11594942",
+     "doi": "10.1001/archopht.119.10.1417",
+     "title": "A randomized, placebo-controlled, clinical trial of high-dose supplementation with vitamins C and E, beta carotene, and zinc for age-related macular degeneration and vision loss: AREDS report no. 8.",
+     "first_author": "Age-Related Eye Disease Study Research Group",
+     "year": 2001,
+     "journal": "Arch Ophthalmol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both zinc and antioxidants plus zinc significantly reduced the odds of developing advanced AMD in this higher-risk group.",
      "funding_or_coi": null
     }
    ]
@@ -1866,8 +2028,8 @@
    "grade_override": null,
    "grade_reason": "A hospital described 41 people with liver damage from vitamin A, and 6 died of it. They took far more than a normal multivitamin has.",
    "safety_label": "High-dose vitamin A only",
-   "effect_number": "Lowest daily dose that led to cirrhosis: 25,000 IU for 6 years.",
-   "real_life": "The lowest dose that scarred someone's liver was 25,000 IU a day for 6 years.",
+   "effect_number": "Lowest daily dose that led to cirrhosis: 25,000 IU (7,500 mcg) for 6 years.",
+   "real_life": "The lowest dose that scarred someone's liver was 25,000 IU (7,500 mcg) a day for 6 years.",
    "groups": [
     {
      "group": "Stacking",
@@ -1878,7 +2040,7 @@
      "finding": "Look for retinol, retinyl palmitate or retinyl acetate on the label. Those are the forms to limit."
     }
    ],
-   "dose": "25,000 IU a day or more of preformed vitamin A",
+   "dose": "25,000 IU (7,500 mcg) a day or more of preformed vitamin A",
    "duration": "Years",
    "plain_english": "A normal multivitamin isn't known for hurting the liver. Large doses of vitamin A are, and the damage can be permanent. Don't add separate vitamin A pills unless a doctor tells you to.",
    "sources": [
@@ -1981,7 +2143,7 @@
   }
  ],
  "dosing": {
-  "typical": "One standard tablet a day, with most nutrients near 100% of the daily value. More isn't better, so skip formulas with several times that. If you could become pregnant, check that it has 400 to 800 mcg of folic acid. On a GLP-1 medicine and eating a lot less, a basic one is a reasonable way to cover gaps, though we found no trial testing that. More than 60% of users in one review got too little calcium and iron, so ask about blood tests.",
+  "typical": "One standard tablet a day, with most nutrients near 100% of the daily value. More isn't better, so skip formulas with several times that. Being over 60 isn't a reason on its own. Eating little or being low on something is. If you could become pregnant, check that it has 400 to 800 mcg of folic acid. On a GLP-1 medicine and eating a lot less, a basic one is a reasonable way to cover gaps, though we found no trial testing that. More than 60% of GLP-1 users in one review got too little calcium and iron, so ask about blood tests.",
   "timing": "Any time of day you'll remember. If you take thyroid medicine or an antibiotic, keep them apart, because minerals in the tablet can block them. For pregnancy, start at least a month before trying.",
   "with_food": "Take it with your main meal and a glass of water. That's how one recent 12-week trial had people take it.",
   "sources": [
@@ -2008,6 +2170,30 @@
     "read": "abstract",
     "finding_quote": "More than 60% of users consumed below estimated requirements for calcium and iron, and vitamin D intake averaged 20% of recommendations.",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "31502930",
+    "doi": "10.1080/21551197.2019.1656135",
+    "title": "Multivitamin/Multimineral Supplement Use is Associated with Increased Micronutrient Intakes and Biomarkers and Decreased Prevalence of Inadequacies and Deficiencies in Middle-Aged and Older Adults in the United States.",
+    "first_author": "Wallace",
+    "year": 2019,
+    "journal": "J Nutr Gerontol Geriatr",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "MVM use was associated with higher nutrient intake and lower prevalence of inadequacies of almost all micronutrients examined",
+    "funding_or_coi": "Three authors work for Pfizer Consumer Healthcare, which made Centrum."
+   },
+   {
+    "pmid": "35294969",
+    "doi": "10.1093/ajcn/nqac056",
+    "title": "Multivitamins in the prevention of cancer and cardiovascular disease: the COcoa Supplement and Multivitamin Outcomes Study (COSMOS) randomized clinical trial.",
+    "first_author": "Sesso",
+    "year": 2022,
+    "journal": "Am J Clin Nutr",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "MVM use did not significantly affect all-cause mortality (HR: 0.93; 95% CI: 0.81, 1.08).",
+    "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
    },
    {
     "pmid": "41368199",
@@ -2087,6 +2273,36 @@
      "read": "full_text",
      "finding_quote": "testing an MVM supplement (Centrum Silver®, supplied by Pfizer Consumer Healthcare, now a part of GSK Consumer Healthcare)",
      "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
+    }
+   ]
+  },
+  {
+   "form": "Men's, women's and whole food versions",
+   "what_we_know": "Check the iron line first. Women who have periods are the most likely to need it, and most men don't. We found no trial showing that whole food versions work better. In one 30-day trial of 62 adults, organic and synthetic vitamins changed blood levels by about the same amount. The big trials used an ordinary tablet, so there's no proven reason to pay more.",
+   "sources": [
+    {
+     "pmid": "9091669",
+     "doi": "10.1001/jama.1997.03540360041028",
+     "title": "Prevalence of iron deficiency in the United States.",
+     "first_author": "Looker",
+     "year": 1997,
+     "journal": "JAMA",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Iron deficiency and iron deficiency anemia are still relatively common in toddlers, adolescent girls, and women of childbearing age.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42005784",
+     "doi": "10.1016/j.cdnut.2026.107676",
+     "title": "Evaluation of Organically Versus Synthetically Derived Multivitamin and Mineral Supplementation on Circulatory Concentration in Healthy Humans: A Single-Blinded Randomized Intervention Study.",
+     "first_author": "Churm",
+     "year": 2026,
+     "journal": "Curr Dev Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both ORG and SYN produced comparable changes in circulating micronutrient concentrations across 2-h and 30-d ingestion protocols, with no significant changes between groups for all vitamins and minerals.",
+     "funding_or_coi": "Funded by Innovate UK. One author works for BIOVIT, which supplied both products."
     }
    ]
   },
@@ -2242,7 +2458,7 @@
   }
  ],
  "safety": {
-  "upper_limit": "There's no set limit for a multivitamin itself. The nutrients to watch are vitamin A, iron and folic acid. Keep preformed vitamin A from pills under 10,000 IU a day, and well under that if you could become pregnant. Don't stack a multivitamin with other fortified products or single vitamins without adding up the labels.",
+  "upper_limit": "There's no set limit for a multivitamin itself. The nutrients to watch are vitamin A, iron and folic acid. Keep preformed vitamin A from pills under 10,000 IU (3,000 mcg) a day, and well under that if you could become pregnant. Don't stack a multivitamin with other fortified products or single vitamins without adding up the labels.",
   "side_effects": "Usually none. In COSMOS, people on the multivitamin had slightly less stomach upset and diarrhea than people on the dummy pill. The men's trial saw slightly more skin rashes, and COSMOS saw slightly fewer.",
   "interactions": "Warfarin: the vitamin K in some multivitamins can weaken it, so keep your brand the same and tell whoever checks your blood. Thyroid medicine: calcium and iron cut how much you absorb, so take them hours apart. Some antibiotics: minerals can block them. One woman's pneumonia didn't improve until her antibiotic was moved 6 hours away from her multivitamin.",
   "talk_to_clinician_first": "If you're pregnant or trying, take warfarin, thyroid medicine or antibiotics, have hemochromatosis, or have had weight loss surgery. If you smoke or used to, avoid high-dose beta-carotene pills, which raised lung cancer in trials.",
@@ -2348,7 +2564,7 @@
  "myths": [
   {
    "claim": "It's cheap insurance for a longer life",
-   "reality": "It fills small gaps in your diet, but it doesn't buy you years. Across trials with more than 112,000 people, those on a multivitamin died at about the same rate as those on a dummy pill.",
+   "reality": "It fills small gaps in your diet, but it doesn't buy you years. In three trials with more than 39,000 people, those on a multivitamin died at about the same rate as those on a dummy pill.",
    "sources": [
     {
      "pmid": "23255568",
@@ -2420,7 +2636,7 @@
   },
   {
    "claim": "It keeps your brain 2 years younger",
-   "reality": "That line comes from a real trial, COSMOS, but it's a translation of a tiny change in test scores. On a 10-word memory list it works out to about a tenth of a word. Nobody has shown it prevents dementia.",
+   "reality": "That line comes from a real trial, COSMOS, but it's a translation of a tiny change in test scores. On a 10-word memory list it works out to about a tenth of a word. A 2026 study found two of five DNA aging tests moved a little. Nobody knows if that means better health, and nobody has shown a multivitamin prevents dementia.",
    "sources": [
     {
      "pmid": "38244989",
@@ -2432,6 +2648,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "the magnitude of effect on global cognition was equivalent to reducing cognitive aging by 2 y.",
+     "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
+    },
+    {
+     "pmid": "41803341",
+     "doi": "10.1038/s41591-026-04239-3",
+     "title": "Effects of daily multivitamin-multimineral and cocoa extract supplementation on epigenetic aging clocks in the COSMOS randomized clinical trial.",
+     "first_author": "Li",
+     "year": 2026,
+     "journal": "Nat Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "additional studies are needed to determine the clinical relevance of daily MVM supplementation on epigenetic clocks",
      "funding_or_coi": "The multivitamin (Centrum Silver) was supplied by Pfizer Consumer Healthcare, now Haleon. The trial's cocoa extract was supplied by Mars Edge."
     },
     {
@@ -2468,7 +2696,7 @@
   },
   {
    "claim": "What's on the label is what's inside",
-   "reality": "Close, but often a bit more. In US government testing of adult multivitamins, almost every nutrient ran over the label, by about 25% for selenium and iodine. In children's products, 23 of 26 had more manganese than listed. Traces of lead are common, but none of 47 prenatal products went over the US limit.",
+   "reality": "Close, but often a bit more. In US government testing of adult multivitamins, almost every nutrient ran over the label, by about 25% for selenium and iodine. In children's products, 23 of 26 had more manganese than listed, and 9 could push a child over the safe limit on top of a normal diet. Traces of lead are common, but none of 47 prenatal products went over the US limit.",
    "sources": [
     {
      "pmid": "27974309",
@@ -2492,6 +2720,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Of the 26 products with supplemental Mn on their labels, 23 (88.5%) contained more Mn than shown on the label",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41849337",
+     "doi": "10.1371/journal.pone.0343600",
+     "title": "Excessive manganese content in children's multivitamin supplements: Potential for neurodevelopmental harm and other adverse health outcomes.",
+     "first_author": "Frisbie",
+     "year": 2026,
+     "journal": "PLoS One",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "9 (34.6%) would exceed IOM ULs based on measured concentrations if used as supplements to ordinary diets.",
      "funding_or_coi": null
     },
     {
@@ -2558,17 +2798,17 @@
   }
  ],
  "unsure": [
-  "Cancer, cataract, birth defect, infection, death and heart outcomes aren't in the RUBRIC cut-off table. We judged them on the drop in risk in real numbers. Cancer (7% fewer) and cataracts (9% fewer) are called small; an expert could call either too small to matter.",
-  "Eye Disease: Cochrane reads the one trial as a slight rise in any macular degeneration (1.21, 1.02 to 1.43). The trial's own main result, cases that hurt vision, wasn't clear, so we call it no effect and say it leaned the wrong way.",
+  "Cancer (7% fewer) and cataracts (9% fewer) clear our 5% line for things that happen or don't, so both are small. An expert could still call either too small to matter.",
+  "Eye Disease is a safety row resting on one trial in men. The rise in any macular degeneration was clear (22% more), but cases that hurt vision weren't clearly different.",
   "Stress is small with low agreement, not mixed, because the pooled number is clear. Mixed would also be a C.",
-  "Mood and Stress: the abstract of the Long and Benton 2013 review doesn't list its 8 trials or their size, so the counts are floors and the number of people is blank.",
-  "Quality of Life sits at too small to matter because the two biggest trials found nothing or about a third of a point. The 2026 review, with authors from the maker of Centrum, is more positive.",
+  "Mood, Stress and Blood Pressure: the pooled numbers come from reviews that include products other than a full multivitamin. The counts are only the trials we could confirm.",
+  "The Berocca trials used tablets with many B vitamins, vitamin C and a few minerals. That's narrower than a one-a-day, so the rows say the wins came from that brand.",
   "Memory: the older review's gain for recall right away (0.32) is above our small cut-off. We went with the two biggest trials.",
   "Fatigue: 4 of 6 trials found nothing, which is close to no effect. We kept it mixed because the older pooled number is clear (0.27).",
-  "Ford 2019 tested Blackmores Executive B Stress Formula. We couldn't see its full ingredient table, so check for herbs before counting it for good.",
-  "Scite check pending: the daily limit was used up on 2026-12-23. All 73 DOIs matched exactly in OpenAlex, none marked retracted.",
+  "Scite check pending: the daily limit was used up on 2026-12-23. All DOIs matched exactly in OpenAlex, none marked retracted.",
   "Funding for the older eye trials (CTNS, Linxian) wasn't in the abstracts.",
-  "Heston 2026 is a one-author check of Amazon labels in a small journal. It's used only for what labels say.",
+  "Heston 2026 is a one-author check of Amazon labels in a small journal. We read the abstract, which has the numbers we use, but the full text wouldn't open. It's used only for what labels say.",
+  "No source we opened compares men's and women's formulas directly, so Forms says to check the iron line instead of saying how they usually differ.",
   "We found no trial showing that people on GLP-1 medicines do better with a multivitamin. The advice rests on two reviews of shortfalls."
  ],
  "search_log": [
@@ -2580,12 +2820,12 @@
   {
    "tool": "PubMed",
    "query": "multivitamin and cognition, memory or dementia (COSMOS, PHS II, reviews)",
-   "results": "COSMOS sub-studies, PHS II, 1 meta-analysis and 2 smaller trials used"
+   "results": "COSMOS sub-studies, PHS II, 1 meta-analysis and 4 smaller trials used"
   },
   {
    "tool": "PubMed",
-   "query": "multivitamin and mood, stress, anxiety, fatigue or quality of life",
-   "results": "2 reviews and 9 trials used; trials with herbs, CoQ10 or omega-3 left out"
+   "query": "multivitamin and mood, stress, anxiety or fatigue",
+   "results": "1 review and 6 trials counted by hand; trials with herbs, CoQ10 or omega-3 left out of the counts"
   },
   {
    "tool": "PubMed",
@@ -2595,7 +2835,7 @@
   {
    "tool": "PubMed",
    "query": "multivitamin and cataract, macular degeneration, fractures or blood pressure",
-   "results": "3 cataract trials, 1 macular degeneration trial, 1 fracture trial and 1 blood pressure meta-analysis used"
+   "results": "3 cataract trials, 1 macular degeneration trial, 1 fracture trial, 1 blood pressure meta-analysis and 3 blood pressure trials used"
   },
   {
    "tool": "PubMed",
@@ -2621,6 +2861,31 @@
    "tool": "PubMed",
    "query": "GLP-1 or bariatric surgery and micronutrient deficiency or multivitamin",
    "results": "2 GLP-1 reviews, 1 guideline and 1 surgery cohort used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(semaglutide OR tirzepatide OR GLP-1) AND (multivitamin OR micronutrient supplement) AND randomized",
+   "results": "6 papers, none a multivitamin trial"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(whole food OR food-based OR food-derived) multivitamin randomized trial; organic or natural against synthetic multivitamin",
+   "results": "1 trial of organic against synthetic used; none showing whole food versions work better"
+  },
+  {
+   "tool": "PubMed",
+   "query": "COSMOS multivitamin and cataract or macular degeneration; multivitamin eye trials since 2017",
+   "results": "no new multivitamin eye result; COSMOS has only published its cocoa result"
+  },
+  {
+   "tool": "PubMed",
+   "query": "men or women multivitamin formulas, label iron content",
+   "results": "nothing found"
+  },
+  {
+   "tool": "PubMed",
+   "query": "iron deficiency prevalence in US men and older adults",
+   "results": "1 national survey and 1 cohort used"
   },
   {
    "tool": "Consensus",

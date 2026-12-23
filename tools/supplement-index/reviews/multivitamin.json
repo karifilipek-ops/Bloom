@@ -431,7 +431,7 @@
    "claim": "Fatigue",
    "our_grade": "C",
    "their_grade": "not visible",
-   "their_view": "Small benefit in the 2013 review; that pool isn't in our text (F17).",
+   "their_view": "Small benefit in the 2013 review. We mention that review too, but the trials we counted are split.",
    "agree": "partly"
   },
   {
@@ -443,10 +443,10 @@
   },
   {
    "claim": "Eye Disease",
-   "our_grade": "D",
+   "our_grade": "Caution",
    "their_grade": "not visible",
-   "their_view": "Benefit is for slowing late disease, mainly from AREDS, a high-dose formula. Same distinction as ours. Their view of the rise in new cases wasn't visible.",
-   "agree": "yes"
+   "their_view": "Benefit is for slowing late disease, mainly from AREDS, a high-dose formula. Same distinction as ours. Their view of the rise in new cases, which we flag as a caution, wasn't visible.",
+   "agree": "partly"
   },
   {
    "claim": "Blood Pressure",
@@ -459,22 +459,8 @@
    "claim": "Birth Defects",
    "our_grade": "B",
    "their_grade": "not visible",
-   "their_view": "Multivitamins appear to lower the risk, credited mainly to the folic acid; women with a past affected pregnancy may need 4 to 5 mg.",
+   "their_view": "Multivitamins appear to lower the risk, credited mainly to the folic acid; women with a past affected pregnancy may need 4 to 5 mg. We give the same advice to ask a doctor about a higher dose.",
    "agree": "yes"
-  },
-  {
-   "claim": "Dementia",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Nothing on multivitamins for this claim in the search results.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Quality of Life",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Nothing on multivitamins for this claim in the search results.",
-   "agree": "cannot tell"
   },
   {
    "claim": "Respiratory Infections",
@@ -524,5 +510,192 @@
   "clarity": 8,
   "organization": 6,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Opened the full text on PMC. Operations fell slightly in the men's trial (636 against 701, 0.89, 0.80 to 0.99) but not in the smaller one. Text, numbers and counter evidence corrected, and the source is marked full_text.",
+   "evidence_pmids": [
+    "24268861",
+    "18387406"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Now 152 against 164 of every 1,000 men over about 11 years, from the 11,497 men with no cataract at the start. Participants are 14,658 across the 3 trials.",
+   "evidence_pmids": [
+    "24268861"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Eye Disease is now a safety row, Caution, 'One trial saw slightly more', with 41 against 34 per 1,000 in the main text, the unclear result for cases that hurt vision, and AREDS as a different product. We searched for a second trial: COSMOS has published only its cocoa result.",
+   "evidence_pmids": [
+    "24268861",
+    "28756617",
+    "40146119"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The reason and groups now say the biggest trial saw no rise at the back of the lens (247 against 248). The center-of-lens drop is given as 13% to about a third.",
+   "evidence_pmids": [
+    "24268861",
+    "18387406"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "The Memory text now has the older review's gain for repeating a list straight back, and says why it didn't win. Still trivial, a D.",
+   "evidence_pmids": [
+    "22330823",
+    "38244989"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "13 is now 3+, all full multivitamins: COSMOS, Mark 1996 (Linxian) and Wang 2009. Trials of minerals only, vitamins only, antioxidant mixes and herb pills in the Li 2018 review are left out. Still a D.",
+   "evidence_pmids": [
+    "41264477",
+    "8651227",
+    "19329405",
+    "30081527"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "SU.VI.MAX is out and the COSMOS numbers and the result in women are in the main text. The count is 3, not 2: the Linxian precancer trial gave 14 vitamins and 12 minerals to 3,318 people and reported cancer incidence (nearly the same in both groups). Still a C.",
+   "evidence_pmids": [
+    "23162860",
+    "35294969",
+    "8360932"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Both counts now list confirmed trials only: Stress 5+ (adds Schlebusch 2000), Mood 4+. Ford 2019 and Stough 2011 are out because the trial protocol lists passion flower and oats in the pills. Both stay a C.",
+   "evidence_pmids": [
+    "25533338",
+    "31612139",
+    "21905094",
+    "11234653",
+    "10907676",
+    "20454891",
+    "26529011",
+    "39363110"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The Quality of Life row was dropped, as the lead ruled, so the count no longer appears.",
+   "evidence_pmids": [
+    "43106830"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Cognition now says the maker of Centrum supplied the COSMOS pills and that most people tested were white and had been to college (89% white and 88% with some college or more in COSMOS-Mind).",
+   "evidence_pmids": [
+    "36102337",
+    "35294969"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Added to the '2 years younger' myth: two of five DNA aging tests moved a little, and nobody knows if that means better health.",
+   "evidence_pmids": [
+    "41803341"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Birth Defects is first in the file and the only B, so it sorts to the top. The text now says a plain folic acid pill works too, and that a past affected pregnancy needs a doctor's advice on a higher dose, backed by a Canadian guideline.",
+   "evidence_pmids": [
+    "26662928",
+    "1677062",
+    "35691683"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "partly",
+   "what": "Added a Forms entry on men's, women's and whole food versions and price. No source we opened says how men's and women's formulas usually differ, so it says to check the iron line instead. Searches found no whole food trial, and one trial where organic and synthetic vitamins did the same.",
+   "evidence_pmids": [
+    "42005784",
+    "9091669",
+    "35294969"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Added the line, backed by a US survey (iron deficiency in 1% or fewer of young men and 7% or fewer after 50) and the Framingham older adults (about 3% short, 13% with high stores).",
+   "evidence_pmids": [
+    "9091669",
+    "11237943"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Vitamin A limits now show both units: 10,000 IU (3,000 mcg) and 25,000 IU (7,500 mcg), in the safety text, Birth Defects and Liver Injury.",
+   "evidence_pmids": [
+    "7477116",
+    "2019375"
+   ]
+  },
+  {
+   "id": "F16",
+   "action": "fixed",
+   "what": "Added to Dose: being over 60 isn't a reason on its own, eating little or being low on something is.",
+   "evidence_pmids": [
+    "35294969",
+    "31502930"
+   ]
+  },
+  {
+   "id": "F17",
+   "action": "fixed",
+   "what": "The Fatigue text now has the older review of 8 trials that found people a little less tired. Still mixed, a C.",
+   "evidence_pmids": [
+    "23362497"
+   ]
+  },
+  {
+   "id": "F18",
+   "action": "fixed",
+   "what": "Added that 9 of the 26 children's products could push a child over the safe limit on top of a normal diet.",
+   "evidence_pmids": [
+    "41849337"
+   ]
+  },
+  {
+   "id": "F19",
+   "action": "fixed",
+   "what": "Dementia is folded into Cognition and Quality of Life is dropped, leaving 18 rows. Liver Injury stays, as the lead ruled. claims.json already had both names removed.",
+   "evidence_pmids": [
+    "37035889"
+   ]
+  },
+  {
+   "id": "Birth Defects",
+   "action": "disputed",
+   "what": "Stays a B. The rules need at least 10 trials for an A and there are 5. The reviewer agreed the B follows the rules, and the row says that's the only reason.",
+   "evidence_pmids": [
+    "26662928"
+   ]
+  }
+ ]
 }
