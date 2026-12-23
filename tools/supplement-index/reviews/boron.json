@@ -1,20 +1,20 @@
 {
  "slug": "boron",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "Don't buy boron for testosterone, muscle or strength. Calcium fructoborate might ease sore knees, but mostly the maker says so. Never swallow borax. Skip it if pregnant, and ask a doctor first with kidney disease or a hormone-sensitive condition.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
-   "why_if_different": null
+   "why_if_different": "Same letter. Study count differs: I counted 1. Naghii 1997 is described in readable sources only as a single-blind crossover, with no placebo named, so whether it counts depends on the full paper. The grade is D either way."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -30,15 +30,15 @@
   },
   {
    "claim": "Joint Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate",
    "my_studies": 4,
-   "why_if_different": null
+   "why_if_different": "Same letter and effect. Study count differs: I counted 4, leaving out the rheumatoid arthritis trial. After reading the row I accept 5, because it is labeled for people with arthritic joints."
   },
   {
    "claim": "Inflammation",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 4,
@@ -46,7 +46,7 @@
   },
   {
    "claim": "Bone Density",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -54,7 +54,7 @@
   },
   {
    "claim": "Period Pain",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -62,7 +62,7 @@
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
@@ -70,14 +70,204 @@
   },
   {
    "claim": "Menopause Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
    "why_if_different": null
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Inflammation (counted_trials, groups, grade_reason, plain_english)",
+   "problem": "Rogoveanu 2015, the row's 'clearest trial', is described as '90 people with sore knees'. It wasn't. Its full text says all subjects were clinically healthy, aged 40 to 60, with raised CRP and cholesterol, and people with inflammatory disorders were excluded. This makes 'nearly all of this comes from people with arthritis or an illness' and 'most involved people with joint disease' wrong too.",
+   "fix": "Change to '90 healthy adults aged 40 to 60 with raised CRP, 30 days (78 finished)'. Give this trial its own group. In plain English say: 'One trial was in healthy middle-aged adults. The others were in people with arthritis or COVID-19. None was in lifters.' Also say that two other signals, IL-6 and MCP-1, beat placebo at both doses.",
+   "evidence_pmids": [
+    "25433580"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Inflammation (Scorei 2011 mark)",
+   "problem": "Marked 'split', but the paper's tables only test each group against its own start. No test against placebo is shown, although the abstract claims one. The counting rules make a within-group gain 'none'. 'All four trials split' is then wrong.",
+   "fix": "Mark it 'none'. Say 'Three of the four trials split, and the fourth showed no proper test against placebo.' Still mixed and still C.",
+   "evidence_pmids": [
+    "21607703"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Testosterone and the 'free testosterone in a week' myth",
+   "problem": "The myth explains the 8-man study well, but it never mentions the '28%' figure that sellers quote. The row also never gives free testosterone from the placebo trial, which is the direct answer. Total testosterone alone (540 to 720 against 540 to 650) can look like a win for boron.",
+   "fix": "Add to the row: 'Free testosterone, the number in the ads, went from 17.3 to 19.9 pg/mL with boron and 19.5 to 20.9 with a dummy pill, no clear difference.' In the myth, say the '28%' that sellers quote is linked to this study. We found that figure only on seller and blog pages, and the study's abstract gives no percentage, so don't present it as checked.",
+   "evidence_pmids": [
+    "7889885",
+    "21129941"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Testosterone (Naghii 1997)",
+   "problem": "The row says two trials 'compared boron with placebo'. Neither the cited abstract nor its index terms names a placebo for the 18-man study. They call it a single-blind crossover.",
+   "fix": "Read the full paper. Until then write 'a small crossover trial', say in studies_basis that a placebo isn't confirmed, and cite Naghii 1999, which describes the design. D either way.",
+   "evidence_pmids": [
+    "9197924",
+    "10376277"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Dose and safety (typical, upper_limit)",
+   "problem": "The page lists trial doses up to 10 mg a day and a European limit of 10 mg a day that counts food, but never joins the two. A 10 mg pill plus 1 to 2 mg from food goes over the European limit.",
+   "fix": "Add to upper_limit: 'A 10 mg pill plus normal food puts you over the European limit.' Repeat it briefly in the Period Pain dose.",
+   "evidence_pmids": [
+    "34257728",
+    "10076586"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Menopause Symptoms",
+   "problem": "'About twice as many women got worse as got better' is given without saying what happened on placebo, which the abstract we have doesn't show. Marking it 'split' needs a result against placebo. The page also leans on it for firm advice.",
+   "fix": "Mark it 'none' unless the full paper gives the placebo result. Add: 'The summary doesn't say how many got worse on the dummy pill.' Lead with the Penland 1998 review, which found little support for boron here.",
+   "evidence_pmids": [
+    "10050926",
+    "22433045"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Bone Density (real_life)",
+   "problem": "It gives only the athletes, where placebo did slightly better. In the non-athletes boron looked better (+0.012 against -0.024 g/cm²). Showing one half looks one-sided.",
+   "fix": "Say: 'Bone density rose slightly less with boron in the athletes and held up slightly better in the non-athletes. The researchers found no clear effect.'",
+   "evidence_pmids": [
+    "7889886"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "proposed_claims: Boron Poisoning",
+   "problem": "Proposed as 'Harm'. RUBRIC.md keeps Harm for harm at usual doses in ordinary users, which boron pills haven't shown. Iron Poisoning on the iron page is the precedent: Caution, 0 studies.",
+   "fix": "Ask for the claim name, then add a row: Caution, 0 studies, label such as 'Borax can poison you'. Describe the case reports in words (seven babies with seizures, deaths in adults and children) and give no amounts. Be fair that most reported poison-center swallowings weren't severe, while still saying to get help at once.",
+   "evidence_pmids": [
+    "33485927",
+    "6625636",
+    "8492348",
+    "17456100",
+    "3370093"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Joint Pain (funding and Travers 1990)",
+   "problem": "Three gaps. Hussain 2017 used the maker's calcium fructoborate, but funding_or_coi is empty. Pietrzkowski 2018 has an erratum naming the maker as funder (seen in search results only). Newnham's article gives conflicting counts for Travers 1990: 5 of 10 improved in one place, 7 in another.",
+   "fix": "Fill in both funding notes. Add 'by the author's count, which isn't consistent in the paper' to the 20-person trial.",
+   "evidence_pmids": [
+    "28163961",
+    "7889887"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Dose and safety (sources for the limits)",
+   "problem": "The European 10 mg limit is cited to a 2026 review, though the EFSA 2021 paper already cited states it directly. The US 20 mg limit rests on a review abstract.",
+   "fix": "Use this EFSA 2021 quote: 'a UL of 10 mg per day in adults'. For the US figure, add the NIH Office of Dietary Supplements boron fact sheet once someone can open it.",
+   "evidence_pmids": [
+    "34257728",
+    "26770156"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Cognition (real_life)",
+   "problem": "The study was in women, but the comparison given is the average American man's intake.",
+   "fix": "Use the same source's figure for women: about 1 mg a day.",
+   "evidence_pmids": [
+    "10076586"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Testosterone",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Not enough evidence. Mentions the one-week rise in free testosterone, an unclear upward trend at 4 weeks, and no difference in bodybuilders.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Lists the bodybuilder trial. No lean mass result visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Lists the bodybuilder trial. No strength result visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Joint Pain",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "May reduce osteoarthritis, rheumatoid arthritis and knee pain symptoms, but good trials are lacking.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Inflammation",
+   "our_grade": "C",
+   "their_grade": "B (reported by the search summary for CRP, not seen on the page itself)",
+   "their_view": "Points to a fall in CRP in the 8-man study, and says more research is needed. That study had no control group, so our C stands.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Bone Density",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "One bone study listed, no effect shown.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Period Pain",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "May reduce period pain, but the evidence is limited.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing found.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Menopause Symptoms",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Two studies listed, no result visible.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
