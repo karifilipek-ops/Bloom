@@ -1326,8 +1326,8 @@
     },
     {
      "pmid": "31623042",
-     "who": "Yu 2019 (sleep apnea, rhodiola alone, no placebo)",
-     "result": "none"
+     "who": "Yu 2019 (sleep apnea: worse on rhodiola alone, better when added to a breathing machine, no placebo)",
+     "result": "split"
     }
    ],
    "participants": null,
@@ -1335,7 +1335,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "2 of 5 trials found better mood and 3 did not. The two trials in people with depression disagree. Of the two wins, one had no placebo. In a trial of people with sleep apnea, mood scores got worse on rhodiola alone.",
+   "grade_reason": "2 of 5 trials found better mood, 2 did not and 1 was split. The two trials in people with depression disagree. Of the two wins, one had no placebo. The split one was in people with sleep apnea: mood scores got worse on rhodiola alone, but better when it was added to a breathing machine.",
    "safety_label": null,
    "effect_number": "Mao 2015, 12 weeks: depression score down 5.1 points with rhodiola, 8.2 with sertraline and 4.6 with placebo (p = 0.79, no clear difference).",
    "real_life": "In a 12-week trial of 57 people with depression, scores fell 5.1 points with rhodiola and 4.6 with placebo. A half-point gap is nothing you would feel.",
@@ -1431,8 +1431,8 @@
     },
     {
      "pmid": "31623042",
-     "who": "Yu 2019 (sleep apnea, rhodiola alone, no placebo)",
-     "result": "none"
+     "who": "Yu 2019 (sleep apnea: worse on rhodiola alone, better when added to a breathing machine, no placebo)",
+     "result": "split"
     }
    ],
    "participants": null,
@@ -1440,7 +1440,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only two controlled trials used an anxiety score. One found less anxiety. In the other, scores got worse on rhodiola alone. Neither used a placebo. A small placebo trial in women with PMS looked good, but it asked just one anxiety question, so we don't count it.",
+   "grade_reason": "Only two controlled trials used an anxiety score. One found less anxiety. In the other, scores got worse on rhodiola alone but better when it was added to a breathing machine for sleep apnea. Neither used a placebo. A small placebo trial in women with PMS looked good, but it asked just one anxiety question, so we don't count it.",
    "safety_label": null,
    "effect_number": "No usable number. One trial (80 people, 14 days) reported lower anxiety than taking nothing. In the other (90 people, 3 months), scores rose in the group on rhodiola alone. Neither summary gives a size.",
    "real_life": "80 mildly anxious people were split into 400 mg a day or nothing. The rhodiola group felt less anxious after 2 weeks, but they knew they were taking it.",
@@ -1456,7 +1456,7 @@
    ],
    "dose": "400 mg of extract a day",
    "duration": "2 weeks to 3 months",
-   "plain_english": "Nobody knows yet if rhodiola calms anxiety. The trial people quote had no placebo, and in another, people on rhodiola alone scored worse than before. It can also make some people jittery, which is the last thing you want.",
+   "plain_english": "Nobody knows yet if rhodiola calms anxiety. The trial people quote had no placebo, and a second one was split. It can also make some people jittery, which is the last thing you want.",
    "sources": [
     {
      "pmid": "26502953",

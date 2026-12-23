@@ -7,3 +7,5 @@
   `counted_trials` list on their 32 hand-counted rows, so list every trial with its result, recount, then re-apply the rubric.
 - Tongkat Ali: the NIH LiverTox page (PMID 39527684) wouldn't open. Open it and check it against the Liver Injury row.
 - Alpha-GPC: Cruse 2018 (thesis, encompass.eku.edu/etd/518) was read from its abstract only. Open the full text and check mood, reaction errors and push-up force. Also look for published results of the Korean dementia-prevention trials reported in the press in 2026.
+- Rhodiola: Jia and Zhao marathon papers weren't found (known only from Wang 2025's table); Whig 2022 (mania case) seen by title only. Duncan 2015 and Zheng 2023 read as abstracts.
+- Glycine: File 1999 read as an abstract; open the full paper for the placebo, dose and number of people. Cognition's C depends on it.
