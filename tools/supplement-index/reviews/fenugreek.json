@@ -1,36 +1,36 @@
 {
  "slug": "fenugreek",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "It's sold as a testosterone booster but barely moves testosterone; it might help a little with other things, and you shouldn't take it if you're pregnant.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Testosterone",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": 8,
-   "why_if_different": ""
+   "why_if_different": "Same grade. Not fully blind: the task said ours was called trivial. SMD 0.25 has no published ng/dL value. My estimate from trial spreads is about 20 to 50 ng/dL, so trivial holds, but only just."
   },
   {
    "claim": "Libido",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I called the effect mixed because the positive trials used maker extracts and the null one didn't agree; ours says small. My 4 included the mineral mix; 3 is right."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 6,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I called it small from the pooled bench press; mixed is fairer because leg press didn't clearly move. Ours adds Guo 2018, which I had not opened."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
@@ -38,15 +38,15 @@
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "Same grade and effect. Ours adds one trial (Guo 2018)."
   },
   {
    "claim": "Blood Glucose",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 22,
@@ -54,39 +54,39 @@
   },
   {
    "claim": "LDL Cholesterol",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 12,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I went by the pooled 6.6 mg/dL, which is small on our cut-off. Mixed is fair because healthy people showed nothing."
   },
   {
    "claim": "Appetite",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "DIFFERENT GRADE (mine D, ours C). I missed Chevassus 2010 (39 men), which makes 4 trials, so too_little_research no longer applies. Ours is right."
   },
   {
    "claim": "Milk Supply",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I counted only fenugreek-alone trials with a result I could see; ours counts 6 including mixes and unopened trials (F3)."
   },
   {
    "claim": "Period Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "large",
    "my_studies": 2,
-   "why_if_different": ""
+   "why_if_different": "Same grade. I counted the 2 placebo trials I could identify; ours counts all 4 trials in the review (F4). Not fully blind: the task gave our effect and count."
   },
   {
    "claim": "Menopause Symptoms",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "moderate",
    "my_studies": 3,
@@ -94,7 +94,7 @@
   },
   {
    "claim": "Blood Pressure",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 6,
@@ -102,30 +102,285 @@
   },
   {
    "claim": "Bleeding",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "case reports with warfarin and liver disease; no platelet effect in 1 trial",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Birth Defects",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "human reports and animal harm; no controlled human trials",
    "my_studies": 0,
-   "why_if_different": ""
+   "why_if_different": "Same grade."
   },
   {
    "claim": "Liver Injury",
-   "ours": null,
+   "ours": "Safe",
    "mine": "Safe",
    "my_effect": "no change in liver enzymes; enzymes are all most trials checked",
    "my_studies": 8,
-   "why_if_different": ""
+   "why_if_different": "Same grade, but I counted 8 trials in people without metabolic disease; ours counts all 16 under a healthy-adults label (F2). Not fully blind: the task gave our grade and count."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Bleeding",
+   "problem": "The page says that if you don't take a blood thinner, 'nothing we found suggests it makes you bleed'. A published case shows otherwise: a man with stable cirrhosis and no blood thinner mentioned had severe clotting failure after eating large amounts of fenugreek porridge. It reversed when he stopped and took vitamin K. The page never warns people with liver disease.",
+   "fix": "Add the case as a source and a group ('People with liver disease'). Replace the sentence with: 'In healthy people a trial found no change in clotting. One man with liver disease had serious clotting trouble after eating a lot of it.' Add liver disease and bleeding disorders to talk_to_clinician_first. Consider the label 'Care with blood thinners', since the text covers more than warfarin.",
+   "evidence_pmids": [
+    "29330279",
+    "11310527",
+    "9175175"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Liver Injury",
+   "problem": "The row is labelled 'Healthy adults' and says 'Healthy people's liver tests stayed normal', but the 16 trials and 1,171 people are the whole review. Half the trials were in people with diabetes or prediabetes, fatty liver or PCOS. What was checked was liver enzymes (ALT, AST, ALP), for 6 to 12 weeks. Not every trial gave every enzyme: the review gives 14 or 15 trials for ALT. Its authors rated the evidence very low, yet our quality says some_concerns.",
+   "fix": "Keep Safe, but count only trials in people without metabolic disease (8 in the review), drop 1,171 as a healthy-people number, and set quality to serious_concerns. Say plainly: 'Trials checked liver enzymes for up to 12 weeks. They weren't set up to catch rare liver injury.' The review also cites case reports suggesting liver damage (its refs 28 and 29); open them before writing 'we found one published case'.",
+   "evidence_pmids": [
+    "42558777",
+    "40388649",
+    "37637219"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Milk Supply",
+   "problem": "The count of 6 breaks the counting rule. It adds 5 trials from a review read only as an abstract to one new trial, and includes teas. The tea trial we cite tested a 'galactagogue herbal tea', not fenugreek alone, and the review's own placebo result came from 4 studies, not 5. It also leaves out a null trial: LactMed (seen in search results, not opened) describes 26 mothers on 1,725 mg three times a day for 21 days, with no difference in milk volume.",
+   "fix": "Replace the count with a hand count of placebo trials of fenugreek alone whose result we have seen, with counted_trials filled in. I can support 2: Rouhi 2025 (split) and the 26-mother trial (none), once its source is opened. Move teas and cookies to groups. The grade stays C or drops to D if the final count has no clear answer.",
+   "evidence_pmids": [
+    "29193352",
+    "41239794",
+    "21261516",
+    "36921902"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "high",
+   "where": "Period Pain",
+   "problem": "'Large, 4 studies' overstates the proof. The review's 4 trials include comparisons with a painkiller and with another herbal product, so at most about 2 compare fenugreek with placebo (Younesy 2014 and Masoumi 2018 are the two I could identify). For the 101-student trial, Cochrane calculated 1.7 points out of 10, but our real-life line shows a gap of about 3. The pooling authors say the true effect is 'likely to be substantially different'.",
+   "fix": "Count placebo trials only (2, listed by hand) and move the painkiller trial to groups. Change the effect to moderate, or keep large and say 'large on paper, from 2 small trials'. Give the 1.7-point figure beside the real-life example and say painkillers were allowed. The grade stays C under the fewer-than-4 rule.",
+   "evidence_pmids": [
+    "37594100",
+    "27000311",
+    "24695380",
+    "27225291"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Testosterone",
+   "problem": "D and trivial are defensible, but the page shows only the smallest gap (14 ng/dL, 55 men). The visible text never mentions the 120-man maker-funded trial where total and free testosterone both rose. The review gives no ng/dL figure. My estimate: SMD 0.25 is about 20 to 50 ng/dL depending on the spread used, so it sits near our 50 cut-off. Without the prostate trial the SMD is 0.34, which could cross it.",
+   "fix": "Keep D. Add to the grade reason: 'One maker-funded trial in 120 older men did find a rise.' State in studies_basis that trivial is our judgement from the trials that report units, not the review's. Who was studied and total against free are handled well.",
+   "evidence_pmids": [
+    "42688439",
+    "30356905",
+    "26791805",
+    "39288153",
+    "21116018"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Menopause Symptoms",
+   "problem": "'Staff from the company behind one extract helped write its trial' is wrong. Akay staff are authors on two of the three trials (Shamshad Begum 2016 and Khanna 2020), and funding_or_coi is null for Khanna. The real-life line (a third had no hot flashes) gives no placebo figure, so a reader can't judge it.",
+   "fix": "Change to 'Staff from the same company helped write two of the three trials', fill in the Khanna funding note, and check whether those two extracts are really different. Say the summary gives no placebo figure, or lead with the 115-woman trial.",
+   "evidence_pmids": [
+    "27406028",
+    "33025616",
+    "28707431"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Blood Glucose",
+   "problem": "The text is clear that the benefit is in type 2 diabetes, but someone who only reads the header sees 'Mixed, 22 studies'. 'Won't change your fasting number' is also too firm: it rests on 2 comparisons with a range of 3 lower to 9 higher. A trial we already cite for potassium found a leaf extract cut blood sugar 13.4% four hours after a dose in 20 healthy men, and the row leaves it out.",
+   "fix": "Say 'hasn't been shown to change' in place of 'won't change'. Put the split in the first words of the row and in studies_basis (27 results: 22 in type 2 diabetes, 2 in healthy people). Add the leaf-extract trial to groups. The myth reality line needs the same softening.",
+   "evidence_pmids": [
+    "41509111",
+    "11370345",
+    "24438170"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Dose and safety: interactions",
+   "problem": "A published case report of serotonin syndrome after fenugreek seed is left off the page and only noted in unsure. Examine's summary, seen in search, describes it as a breastfeeding mother who had started sertraline. That is a serious reaction, and nursing mothers are a main audience here.",
+   "fix": "Open the letter, then add: 'Antidepressants such as sertraline: one published case of serotonin syndrome.' Add antidepressants to talk_to_clinician_first.",
+   "evidence_pmids": [
+    "31379190"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "One-liner",
+   "problem": "It says fenugreek 'may help a little' with period pain, while the row says Large. It also puts sex drive and body fat first, both resting mostly on maker-funded trials.",
+   "fix": "Make the two agree once F4 is settled, and add 'mostly in company-funded trials' to the sentence.",
+   "evidence_pmids": [
+    "37594100",
+    "42688439"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Libido",
+   "problem": "The headline number (17 points higher, 'in men') is a pooled figure that probably includes the fenugreek-plus-minerals trial we left out of the count; the review warns that some of these pools were affected by formulation. 'This may be the best reason to try it' reads as a recommendation built on two maker-extract trials.",
+   "fix": "Check the review's supplementary table (I haven't seen it), then say the figure includes a mineral mix or drop it. Open with what was found instead: 'Two trials of company extracts found a lift. A third trial found none.'",
+   "evidence_pmids": [
+    "42688439",
+    "21312304",
+    "39288153"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Funding notes",
+   "problem": "The quality setting does reflect maker funding: serious_concerns on testosterone, libido, strength, muscle and body fat is right. Some notes are still empty where the link is visible: the Libifem trial in women (Rao 2015) and the 46% myth study, whose authors include Cepham staff.",
+   "fix": "Fill in funding_or_coi for both.",
+   "evidence_pmids": [
+    "25914334",
+    "28138310"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Bleeding and Birth Defects headers",
+   "problem": "'1 studies' and '0 studies' sit beside a warning. '0 studies' next to 'Avoid while pregnant' could read as no reason to worry.",
+   "fix": "On safety rows with 0 or 1 trials show 'Case reports' or 'Animal studies and case reports' in place of the count.",
+   "evidence_pmids": [
+    "27498339",
+    "11310527"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Testosterone",
+   "our_grade": "D",
+   "their_grade": "D (free testosterone, no effect); total testosterone not visible",
+   "their_view": "Trials mixed and poor quality; a 2024 trial raised saliva but not blood levels",
+   "agree": "yes"
+  },
+  {
+   "claim": "Libido",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Improved in two trials in men; most funded by makers",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No strength grade seen; the study shown is small, flawed and supplier-funded",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "C",
+   "their_grade": "D",
+   "their_view": "No effect, 179 participants",
+   "agree": "partly"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "C",
+   "their_grade": "C",
+   "their_view": "Small decrease",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "C",
+   "their_grade": "B (HbA1c: A)",
+   "their_view": "About 20 mg/dL lower fasting glucose in type 2 diabetes, moderate certainty",
+   "agree": "partly"
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "About 29 mg/dL lower in type 2 diabetes, high certainty",
+   "agree": "partly"
+  },
+  {
+   "claim": "Appetite",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Cut fat intake without a clear appetite effect",
+   "agree": "yes"
+  },
+  {
+   "claim": "Milk Supply",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Evidence mixed; likely safe while nursing",
+   "agree": "yes"
+  },
+  {
+   "claim": "Period Pain",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Shows promise",
+   "agree": "partly"
+  },
+  {
+   "claim": "Menopause Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Shows promise",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "May lower it; care with blood pressure medicine",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Bleeding",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Lists the cirrhosis clotting case in its references",
+   "agree": "partly"
+  },
+  {
+   "claim": "Birth Defects",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Potentially harmful in pregnancy, avoid; animal data at high doses",
+   "agree": "yes"
+  },
+  {
+   "claim": "Liver Injury",
+   "our_grade": "Safe",
+   "their_grade": "not visible",
+   "their_view": "Liver enzymes listed, grade blank",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

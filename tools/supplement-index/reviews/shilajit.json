@@ -244,5 +244,90 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "170 ppm and 170 mcg are gone from every visitor line and kept only in `unsure`. Saper 2008 (Table 3, full text read) replaces them, dated 2005 and described as a US-made shilajit sold as a traditional Indian remedy. The iron, magnesium and zinc amounts from the same doubtful Patil table were removed too. Small correction to the finding: Saper's footnote says the maker claimed GMP 'or testing for metals', so the page says that, not GMP alone.",
+   "evidence_pmids": [
+    "18728265",
+    "42364294"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Now 8.8 mcg a day, citing Flannery 2022 in place of 2020. The abstract says 8.8 covers females of childbearing age and 2.2 covers children. It gives no number for men, so the page doesn't imply one.",
+   "evidence_pmids": [
+    "35690180"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "'In real life' now gives the 138 ng/dL gap against placebo at 90 days, and says the shilajit group only reached 583, where placebo had started (582), before placebo fell to 445. 'The size of rise you might notice' is deleted and the myth is rewritten the same way.",
+   "evidence_pmids": [
+    "26395129"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "C kept. Each trial was checked against placebo: Pandit tested day 90 against placebo (P < 0.05), and the preprints report +15.6% vs -3.8% (p = 0.038) and +46.1% vs +10.0% (p = 0.030). The row's first lines and the one-line summary now say two of the three aren't peer reviewed and that all three tested companies' own products.",
+   "evidence_pmids": [
+    "26395129"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Added the group for men with erection problems and low-testosterone symptoms (+46.1% vs +10.0%), and the lifters' group now says it is the only trial in men not picked for symptoms.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Groups are now raw, sold with no lab report, and batch tested. The mercury result is stated as under its limit and thallium as under 0.1 mcg a pill. The row says a tested batch can be low, and Forms has a new entry on what to check on a lab report. The abstracts for the 12 samples and the India and Pakistan samples don't call them raw, so they sit under 'no lab report'.",
+   "evidence_pmids": [
+    "42364294",
+    "41613504",
+    "22557121"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "Added one ShilAbsorb gummy trial: total testosterone about 9% above placebo in 66 active men over 60 days, from a mix that includes ashwagandha. That abstract was read, but both full papers were blocked. We couldn't confirm the 25% figure from the second trial, so it isn't used. The chromium blend is now described correctly, not as a gummy.",
+   "evidence_pmids": [
+    "40573153"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Now says studies ranged from 200 to 2,000 mg a day, citing Sharma 2003.",
+   "evidence_pmids": [
+    "22557121"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now gives the day 60 scores, taken at the end of use (28.5 vs 22 out of 36), and says the gap was still there a month after they stopped.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "action": "partly",
+   "what": "Agreed, but it's in the page script, not this data file, so nothing changed here. The lead needs to fix '1 studies' there.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Fatigue",
+   "action": "partly",
+   "what": "No letter differs on any row. Our count stays at 2, because effort ratings count as Fatigue in claims.json and on other pages, which the reviewer accepted.",
+   "evidence_pmids": []
+  }
+ ]
 }
