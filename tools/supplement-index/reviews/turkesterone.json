@@ -182,5 +182,79 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The transplant and the unsettled biopsy are now in the main text, 'In real life', 'Why Caution' and the label ('One report, transplant patient'). The text also says the only trial that checked saw no liver change in 20 men, which neither blames nor clears it. Grade stays Caution; effect moved from small/worsens to too little research/neutral.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The row opens with 'Nobody has tested this in people, as far as we can find.' The prediction is gone and ecdysterone sits only in groups, called a different compound. The hedge stays because the Brazilian trial's full text couldn't be opened.",
+   "evidence_pmids": [
+    "18500969"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Read the full text. Methods: 100 mg a day of extract standardized for 30 mg of 20-hydroxyecdysone; abstract: 200 mg. The page now uses about 30 mg and explains the mismatch. No other data file cites this paper.",
+   "evidence_pmids": [
+    "18500969"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "'Why D' under Muscle Mass now says we found no sign the trials checked their capsules. The group line says the 24-person trial didn't give the turkesterone amount.",
+   "evidence_pmids": [
+    "37459101",
+    "41976134"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "'In real life' now compares with placebo in both trials (0.4 kg each way, neither clear).",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "The cramps, nausea and diarrhea report is now in side effects, from its title only, so it isn't listed as a source. The 2026 platelet case stays off the page: its abstract says 'multiple dietary supplements' and doesn't name turkesterone.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "Sex drive is now a sentence and a group line in Testosterone. No separate Libido row, because the only source is a student abstract with no DOI or PMID and a counted row needs one. Sleep and mood get one line in side effects.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Recounted from both tables. 10 of 12 labels gave a turkesterone amount (6 of 8 in Cohen, 4 of 4 in Todorova). One came close (54.77 mg against at least 50), one had 67%, eight had 12.5% or less. The myth says it is our count and names the studies.",
+   "evidence_pmids": [
+    "37459101",
+    "41976134"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Now says both trials told people to keep their usual exercise (checked in Crisanti 2025). 'Studies counted' says the Brazilian summary doesn't state how people were assigned.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Quote swapped for the bench press one, and the bench press gain added to the ecdysterone line and the counter evidence.",
+   "evidence_pmids": [
+    "31123801"
+   ]
+  }
+ ]
 }
