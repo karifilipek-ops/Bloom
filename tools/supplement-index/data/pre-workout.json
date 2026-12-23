@@ -14,7 +14,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 25,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Trials whose only comparison was a caffeinated drink (Kruszewski 2022, Ellerbroek 2019, Kedia 2014) are left out of the count and reported in the caffeine comparison. The 8 caffeine comparisons are Kruszewski 2022, Snyder 2024, Blake 2020, Lane 2019, Kaczka 2022, Prins 2018, Ellerbroek 2019 and Kedia 2014. A floor, because small sports-nutrition journals are not all in PubMed.",
+   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Nicoll 2023 is counted from its conclusion that performance improved; its abstract gives no numbers. Trials whose only comparison was a caffeinated drink (Kruszewski 2022, Ellerbroek 2019, Kedia 2014) are left out of the count and reported in the caffeine comparison. The 8 caffeine comparisons are Kruszewski 2022, Snyder 2024, Blake 2020, Lane 2019, Kaczka 2022, Prins 2018, Ellerbroek 2019 and Kedia 2014. A floor, because small sports-nutrition journals are not all in PubMed.",
    "counted_trials": [
     {
      "pmid": "38321990",
@@ -386,18 +386,23 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 21,
+   "studies": 22,
    "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. The abstract for Kendall 2014 does not give its size, so it is not in the participant total. Kendall's gain was inside the supplement group only.",
    "counted_trials": [
     {
-     "pmid": "19656392",
-     "who": "Shelmadine 2009",
+     "pmid": "22050827",
+     "who": "Spillane 2011 (mixes before and after training)",
      "result": "benefit"
     },
     {
      "pmid": "33182295",
      "who": "Kaczka 2020",
      "result": "benefit"
+    },
+    {
+     "pmid": "19656392",
+     "who": "Shelmadine 2009",
+     "result": "split"
     },
     {
      "pmid": "24107586",
@@ -496,19 +501,19 @@
     }
    ],
    "studies_min": true,
-   "participants": 515,
+   "participants": 534,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "14 of 21 trials found no strength gain over placebo, 5 found it on one lift or test only, and 2 found a clear gain.",
+   "grade_reason": "14 of 22 trials found no strength gain over placebo, 6 found it on one lift or test only, and 2 found a clear gain.",
    "safety_label": null,
    "effect_number": "No usable pooled number. Lowery 2013: bench +18.4% vs +9.6% over 8 weeks, leg press not different (p = .08). Schwarz 2019: squat +23.9 vs +14.2 kg over 4 weeks. Jung 2017 (80 men, 8 weeks): no overall difference.",
    "real_life": "In the biggest trial, 80 men lifted for 8 weeks. Those on a pre-workout ended up about as strong as those on placebo.",
    "groups": [
     {
      "group": "Weeks of use",
-     "finding": "9 trials ran from 8 days to 14 weeks and measured strength in people training. One found a clear gain and two found it on one lift only. All three of those mixes contained creatine."
+     "finding": "13 trials gave the mix for 8 days to 14 weeks. One found a clear gain and 3 found it on one lift only. All 4 of those mixes contained creatine."
     },
     {
      "group": "One dose",
@@ -567,9 +572,21 @@
      "year": 2009,
      "journal": "J Int Soc Sports Nutr",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": null
+     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+    },
+    {
+     "pmid": "22050827",
+     "doi": "10.1186/1743-7075-8-78",
+     "title": "Effects of 28 days of resistance exercise while consuming commercially available pre- and post-workout supplements, NO-Shotgun® and NO-Synthesize® on body composition, muscle strength and mass, markers of protein synthesis, and clinical safety markers in males",
+     "first_author": "Spillane",
+     "year": 2011,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
+     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "23153110",
@@ -668,19 +685,19 @@
      "funding_or_coi": "Funded by Driven Sports, Inc., which also donated the product"
     }
    ],
-   "counter_evidence": "Shelmadine 2009 and Kaczka 2020 found clear gains. Lowery 2013 and Schwarz 2019 found gains on one lift over 4 to 8 weeks, with mixes that contain creatine.",
+   "counter_evidence": "Spillane 2011 and Kaczka 2020 found clear gains. Shelmadine 2009, Lowery 2013 and Schwarz 2019 found gains on one lift over 4 to 8 weeks, with mixes that contain creatine.",
    "counter_sources": [
     {
-     "pmid": "19656392",
-     "doi": "10.1186/1550-2783-6-16",
-     "title": "Effects of 28 days of resistance exercise and consuming a commercially available pre-workout supplement, NO-Shotgun(R), on body composition, muscle strength and mass, markers of satellite cell activation, and clinical safety markers in males",
-     "first_author": "Shelmadine",
-     "year": 2009,
-     "journal": "J Int Soc Sports Nutr",
+     "pmid": "22050827",
+     "doi": "10.1186/1743-7075-8-78",
+     "title": "Effects of 28 days of resistance exercise while consuming commercially available pre- and post-workout supplements, NO-Shotgun® and NO-Synthesize® on body composition, muscle strength and mass, markers of protein synthesis, and clinical safety markers in males",
+     "first_author": "Spillane",
+     "year": 2011,
+     "journal": "Nutr Metab (Lond)",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": null
+     "read": "full_text",
+     "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
+     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "33182295",
@@ -693,6 +710,18 @@
      "read": "abstract",
      "finding_quote": "Mean 3-RM was significantly greater in supplemented condition (p = 0.001).",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "19656392",
+     "doi": "10.1186/1550-2783-6-16",
+     "title": "Effects of 28 days of resistance exercise and consuming a commercially available pre-workout supplement, NO-Shotgun(R), on body composition, muscle strength and mass, markers of satellite cell activation, and clinical safety markers in males",
+     "first_author": "Shelmadine",
+     "year": 2009,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
+     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
     },
     {
      "pmid": "24107586",
@@ -727,7 +756,7 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 25,
+   "studies": 26,
    "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Ormsbee 2012 is counted as no difference because its gain was inside the supplement group only.",
    "counted_trials": [
     {
@@ -854,15 +883,20 @@
      "pmid": null,
      "who": "Koozehchian 2017 (doi 10.1089/jcr.2017.0001)",
      "result": "none"
+    },
+    {
+     "pmid": "27924138",
+     "who": "Köhne 2016",
+     "result": "none"
     }
    ],
    "studies_min": true,
-   "participants": 563,
+   "participants": 571,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "5 of 25 trials found more power, 4 found it on one test only and 16 found nothing. Wins show up more on all-out bike tests and bar speed than on jumps.",
+   "grade_reason": "5 of 26 trials found more power, 4 found it on one test only and 17 found nothing. Wins show up more on all-out bike tests and bar speed than on jumps.",
    "safety_label": null,
    "effect_number": "No usable pooled number. Martinez 2016, 30-second bike test: peak 782 vs 722 W, average 569 vs 535 W; jump, throw and bench max unchanged. Bobos 2020: upper-body power improved, low quality.",
    "real_life": "In 13 people, one scoop raised average power in a 30-second all-out bike test from 535 to 569 watts. Their jump didn't change.",
@@ -989,7 +1023,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "16 of 25 trials found no gain in power.",
+   "counter_evidence": "17 of 26 trials found no gain in power.",
    "counter_sources": [
     {
      "pmid": "33467333",
@@ -1123,7 +1157,7 @@
    ],
    "dose": "About 200 mg of caffeine plus the rest of the mix in the trial that helped",
    "duration": "One dose, about 35 minutes before",
-   "plain_english": "It may help you hang on longer in a hard effort. Getting you to the finish line faster is less certain. Plain caffeine has much stronger proof here: 48 trials put it at about 2% faster.",
+   "plain_english": "It may help you hang on longer in a hard effort. Getting you to the finish line faster is less certain. Plain caffeine has much stronger proof here. The 48 trials on our caffeine page put it at about 2% faster.",
    "sources": [
     {
      "pmid": "32232597",
@@ -1452,12 +1486,17 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 14,
+   "studies": 15,
    "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Smith 2010 and Kendall 2014 report gains over time, not a clear difference from placebo. Kendall's size is not in the abstract, so it is not in the participant total. Cabre 2022 also gave a protein drink after training.",
    "counted_trials": [
     {
      "pmid": "19656392",
      "who": "Shelmadine 2009",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22050827",
+     "who": "Spillane 2011 (mixes before and after training)",
      "result": "benefit"
     },
     {
@@ -1526,19 +1565,19 @@
      "result": "none"
     }
    ],
-   "participants": 382,
+   "participants": 401,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "10 of 14 trials found no extra muscle over placebo. All 4 that found some used mixes containing creatine, and 2 of those mixes also had protein.",
+   "grade_reason": "10 of 15 trials found no extra muscle over placebo. All 5 that found some used mixes with creatine, and at least 3 of those also had protein.",
    "safety_label": null,
-   "effect_number": "No pooled number. Gains over placebo in the four positive trials: about +2.3 kg lean mass (Schwarz 2019), about +1.5 kg (Ormsbee 2012), 7.8% vs 3.6% (Lowery 2013), greater gain, size not given in the abstract (Shelmadine 2009). Jung 2017 (n = 80), Nelson 2019, Kreipke 2021 and Puente-Fernández 2025: no difference.",
+   "effect_number": "No pooled number. Lean mass gained in the five positive trials: +3.2 vs +0.9 kg (Schwarz 2019), +2.5 vs +1.0 kg (Shelmadine 2009), +2.1 vs +0.6 kg (Spillane 2011), +2.8 vs +1.3 kg (Ormsbee 2012), 7.8% vs 3.6% (Lowery 2013). Jung 2017 (n = 80), Nelson 2019, Kreipke 2021 and Puente-Fernández 2025: no difference.",
    "real_life": "In 43 middle-aged adults who lifted for 6 weeks, the pre-workout group gained 2.0 lb of lean mass. The group on plain carbs gained 1.8 lb.",
    "groups": [
     {
      "group": "How much is the creatine",
-     "finding": "We can't give an exact share, because we found no trial that ran a pre-workout against the same dose of creatine for weeks. Creatine alone adds about 2 to 3 lb, partly water. That's enough to cover much of what the winning mixes showed."
+     "finding": "We can't give an exact share, because we found no trial that ran a pre-workout against the same dose of creatine for weeks. As a rough guide, the winning mixes added about 3 to 5 lb more than placebo. Creatine alone adds about 2 to 3 lb, partly water, so it could explain about half of that or more."
     },
     {
      "group": "Creatine doesn't guarantee it",
@@ -1609,9 +1648,21 @@
      "year": 2009,
      "journal": "J Int Soc Sports Nutr",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": null
+     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+    },
+    {
+     "pmid": "22050827",
+     "doi": "10.1186/1743-7075-8-78",
+     "title": "Effects of 28 days of resistance exercise while consuming commercially available pre- and post-workout supplements, NO-Shotgun® and NO-Synthesize® on body composition, muscle strength and mass, markers of protein synthesis, and clinical safety markers in males",
+     "first_author": "Spillane",
+     "year": 2011,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
+     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "30761195",
@@ -1710,7 +1761,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Four trials lasting 4 to 8 weeks found more lean mass than placebo, all with creatine in the mix. At least two of them were funded by the maker.",
+   "counter_evidence": "Five trials lasting 4 to 8 weeks found more lean mass than placebo, all with creatine in the mix. All five had ties to a supplement company.",
    "counter_sources": [
     {
      "pmid": "23153110",
@@ -1756,9 +1807,21 @@
      "year": 2009,
      "journal": "J Int Soc Sports Nutr",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": null
+     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+    },
+    {
+     "pmid": "22050827",
+     "doi": "10.1186/1743-7075-8-78",
+     "title": "Effects of 28 days of resistance exercise while consuming commercially available pre- and post-workout supplements, NO-Shotgun® and NO-Synthesize® on body composition, muscle strength and mass, markers of protein synthesis, and clinical safety markers in males",
+     "first_author": "Spillane",
+     "year": 2011,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
+     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
     }
    ]
   },
@@ -1769,9 +1832,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 13,
+   "studies": 14,
    "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. Kendall's size is not in the abstract, so it is not in the participant total.",
    "counted_trials": [
+    {
+     "pmid": "22050827",
+     "who": "Spillane 2011 (mixes before and after training)",
+     "result": "benefit"
+    },
     {
      "pmid": "19656392",
      "who": "Shelmadine 2009",
@@ -1838,14 +1906,14 @@
      "result": "none"
     }
    ],
-   "participants": 362,
+   "participants": 381,
    "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "All 13 trials found no extra fat loss compared with placebo.",
+   "grade_reason": "13 of 14 trials found no extra fat loss compared with placebo. The other was a small 4-week trial paid for by the maker.",
    "safety_label": null,
-   "effect_number": "No pooled number. Puente-Fernández 2025: -1.4 vs -1.0 kg over 6 weeks, not different. Ormsbee 2013: body fat -1.2 vs -0.9 points, not different. Jung 2017, 80 men, 8 weeks: no difference.",
+   "effect_number": "No pooled number. Puente-Fernández 2025: -1.4 vs -1.0 kg over 6 weeks, not different. Ormsbee 2013: body fat -1.2 vs -0.9 points, not different. Jung 2017, 80 men, 8 weeks: no difference. Spillane 2011: -0.8 vs +0.4 kg (p = 0.026).",
    "real_life": "After 6 weeks of lifting, one group lost 3.1 lb of fat on a pre-workout. The other lost 2.2 lb on plain carbs. That gap could be chance.",
    "groups": [
     {
@@ -1855,7 +1923,7 @@
    ],
    "dose": "One scoop. The average top seller has about 254 mg of caffeine",
    "duration": "8 days to 14 weeks",
-   "plain_english": "A pre-workout won't make you leaner, even if the tub says it burns fat. In every trial that checked, people lost about the same with or without it. What you eat matters far more.",
+   "plain_english": "A pre-workout won't make you leaner, even if the tub says it burns fat. In 13 of 14 trials, people lost about the same with or without it. What you eat matters far more.",
    "sources": [
     {
      "pmid": "40512050",
@@ -1978,8 +2046,21 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "none found after searching: preworkout body composition; multi-ingredient performance supplement fat mass resistance training",
-   "counter_sources": []
+   "counter_evidence": "Spillane 2011 found about 2.6 lb less fat than placebo after 4 weeks in 19 men, using a mix before and another after training.",
+   "counter_sources": [
+    {
+     "pmid": "22050827",
+     "doi": "10.1186/1743-7075-8-78",
+     "title": "Effects of 28 days of resistance exercise while consuming commercially available pre- and post-workout supplements, NO-Shotgun® and NO-Synthesize® on body composition, muscle strength and mass, markers of protein synthesis, and clinical safety markers in males",
+     "first_author": "Spillane",
+     "year": 2011,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
+     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
+    }
+   ]
   },
   {
    "id": "fatigue",
@@ -3087,7 +3168,7 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 21,
-   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. For safety, Kedia 2014 and Vogel 2015 are also counted. Case reports are not counted: a 2023 review lists 30 reports in 35 people. Kendall's size is not in the abstract, so it is not in the participant total.",
+   "studies_basis": "Counted by hand from abstracts: randomized trials of a full pre-workout mix against placebo, or against a drink without the active ingredients. For safety, Kedia 2014 (compared with the same caffeine) and Vogel 2015 (compared with no supplement) are also counted. Case reports are not counted: a 2023 review lists 30 reports in 35 people. Kendall's size is not in the abstract, so it is not in the participant total.",
    "counted_trials": [
     {
      "pmid": "24465156",
@@ -3200,9 +3281,9 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Only 2 of 21 trials saw a faster measured heart rate. But a pounding or racing heart is a common complaint among users, and there are rare case reports of heart attacks and dangerous rhythms.",
+   "grade_reason": "Only 2 of 21 trials measured a faster heart rate than with the comparison drink. But a pounding or racing heart is a common complaint among users, and there are rare case reports of heart attacks and dangerous rhythms.",
    "safety_label": "Can make your heart race",
-   "effect_number": "Kedia 2014: heart rate about 5 to 6 beats a minute higher than with the same caffeine, 1 to 2 hours after a dose. Survey of 872 users: 23.4% reported heart symptoms such as palpitations. 2023 review: 30 case reports covering 35 patients.",
+   "effect_number": "Kedia 2014: 5 to 6 beats a minute higher than with the same caffeine, 1 to 2 hours after a dose, because it dropped on caffeine and held steady on the blend. Survey of 872 users: 23.4% reported heart symptoms such as palpitations. 2023 review: 30 case reports covering 35 patients.",
    "real_life": "In a survey of 872 regular users, about 1 in 4 said they'd had a racing or pounding heart or something similar.",
    "groups": [
     {
@@ -3220,7 +3301,7 @@
    ],
    "dose": "More likely with two scoops, or with other caffeine on top",
    "duration": "Hours after a dose",
-   "plain_english": "Most trials found no change in measured heart rate, but many users say their heart pounds or races. Serious heart trouble is rare, and most reports involve strong stimulants or several at once. Get help right away for chest pain, fainting or a heartbeat that won't settle.",
+   "plain_english": "Most trials found no change in measured heart rate, but many users say their heart pounds or races. Serious heart trouble looks rare, and many of the reports involve strong stimulants or several at once. Get help right away for chest pain, fainting or a heartbeat that won't settle.",
    "sources": [
     {
      "pmid": "31014016",
@@ -3331,7 +3412,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "19 of 21 trials found no change in measured heart rate, and trials that recorded the heart's electrical signal found no problem.",
+   "counter_evidence": "19 of 21 trials found no change in measured heart rate. Two trials that also recorded the heart's electrical signal found no problem.",
    "counter_sources": [
     {
      "pmid": "28096758",
@@ -3397,7 +3478,7 @@
    ],
    "dose": "About 220 mg of caffeine or more, which most scoops have",
    "duration": "Lasts up to about 13 hours",
-   "plain_english": "An evening scoop can cost you sleep. Researchers worked out that a typical serving, about 220 mg of caffeine, needs about 13 hours to stop cutting into your night. Many scoops have more than that. Losing sleep hurts your training more than the powder helps it.",
+   "plain_english": "An evening scoop can cost you sleep. Researchers worked out that a typical serving, about 220 mg of caffeine, needs about 13 hours to stop cutting into your night. Many scoops have more than that.",
    "sources": [
     {
      "pmid": "36870101",
@@ -3447,12 +3528,17 @@
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 8,
-   "studies_basis": "Controlled trials that ran safety blood tests, counted by hand. Vogel 2015 compared with no supplement and Kedia 2014 with the same caffeine. Case reports are not counted: Bastola 2020 and Altaf 2024 (one person each), Ordway 2023 (up to 5), and OxyELITE Pro clusters in Foley 2014 (7) and Johnston 2016 (36 exposed). Kendall's size is not in the abstract, so it is not in the participant total.",
+   "studies": 9,
+   "studies_basis": "Controlled trials that ran safety blood tests, counted by hand. Joy 2015 and Vogel 2015 compared with no supplement, and Kedia 2014 with the same caffeine. Case reports are not counted: Bastola 2020 and Altaf 2024 (one person each), Ordway 2023 (up to 5), and OxyELITE Pro clusters in Foley 2014 (7) and Johnston 2016 (36 exposed). Kendall's size is not in the abstract, so it is not in the participant total.",
    "counted_trials": [
     {
      "pmid": "19656392",
      "who": "Shelmadine 2009",
+     "result": "none"
+    },
+    {
+     "pmid": "22050827",
+     "who": "Spillane 2011 (mixes before and after training)",
      "result": "none"
     },
     {
@@ -3462,7 +3548,7 @@
     },
     {
      "pmid": "26085481",
-     "who": "Joy 2015",
+     "who": "Joy 2015 (compared with no supplement)",
      "result": "none"
     },
     {
@@ -3492,14 +3578,14 @@
     }
    ],
    "studies_min": true,
-   "participants": 260,
+   "participants": 279,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "The 8 trials we could confirm found no liver trouble, but they were small and lasted 8 weeks at most. Outside trials we found two single cases tied to workout supplements, a military review with 5 more linked to steroids or pre-workouts, and two clusters tied to one fat-burning product.",
+   "grade_reason": "The 9 trials we could confirm found no liver trouble, but they were small and lasted 8 weeks at most. Outside trials we found two single cases tied to workout supplements, a military review with 5 more linked to steroids or pre-workouts, and two clusters tied to one fat-burning product.",
    "safety_label": "Rare but serious cases",
-   "effect_number": "No rate known. 8 controlled trials, 1 to 8 weeks: liver blood tests stayed in the normal range. Case reports: 2 single cases; up to 5 of 27 severe military cases; 7 and 36 people exposed to one DMAA-era product.",
+   "effect_number": "No rate known. 9 controlled trials, 1 to 8 weeks: liver blood tests stayed in the normal range. Case reports: 2 single cases; up to 5 of 27 severe military cases; 7 and 36 people exposed to one DMAA-era product.",
    "real_life": "One 21-year-old man got hepatitis after 4 months on a workout supplement, and then his bone marrow failed. No other cause was found.",
    "groups": [
     {
@@ -3517,7 +3603,7 @@
    ],
    "dose": "Not known. The trials used 1 to 2 scoops a day",
    "duration": "The single hepatitis case came after 4 months",
-   "plain_english": "Liver injury from a pre-workout looks rare, but the few cases on record were serious. Healthy people had normal liver tests in trials of up to 8 weeks. Nobody has studied years of use. Stop and see a doctor if your urine turns dark or your skin or eyes turn yellow.",
+   "plain_english": "Liver injury from a pre-workout looks rare, but the few cases on record were serious. Healthy people had normal liver tests in trials of up to 8 weeks. We found no trial that checked over years of use. Stop and see a doctor if your urine turns dark or your skin or eyes turn yellow.",
    "sources": [
     {
      "pmid": "26085481",
@@ -3575,9 +3661,21 @@
      "year": 2009,
      "journal": "J Int Soc Sports Nutr",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": null
+     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+    },
+    {
+     "pmid": "22050827",
+     "doi": "10.1186/1743-7075-8-78",
+     "title": "Effects of 28 days of resistance exercise while consuming commercially available pre- and post-workout supplements, NO-Shotgun® and NO-Synthesize® on body composition, muscle strength and mass, markers of protein synthesis, and clinical safety markers in males",
+     "first_author": "Spillane",
+     "year": 2011,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
+     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "31744521",
@@ -3664,7 +3762,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Eight controlled trials found no harmful change in liver blood tests.",
+   "counter_evidence": "Nine controlled trials found no harmful change in liver blood tests.",
    "counter_sources": [
     {
      "pmid": "26085481",
@@ -4145,7 +4243,7 @@
   },
   {
    "claim": "It builds muscle",
-   "reality": "Not by itself. 10 of 14 trials found no extra muscle. The 4 that did all used mixes with creatine, and two of those also had protein. Creatine does that job alone. Just under half of top sellers contain it, at about 2 g a scoop instead of the 3 to 5 g a day that works.",
+   "reality": "Not by itself. 10 of 15 trials found no extra muscle. The 5 that did all used mixes with creatine, and at least three of those also had protein. Creatine does that job alone. Just under half of top sellers contain it, at about 2 g a scoop instead of the 3 to 5 g a day that works.",
    "sources": [
     {
      "pmid": "28096757",
@@ -4203,9 +4301,21 @@
      "year": 2009,
      "journal": "J Int Soc Sports Nutr",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
-     "funding_or_coi": null
+     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
+    },
+    {
+     "pmid": "22050827",
+     "doi": "10.1186/1743-7075-8-78",
+     "title": "Effects of 28 days of resistance exercise while consuming commercially available pre- and post-workout supplements, NO-Shotgun® and NO-Synthesize® on body composition, muscle strength and mass, markers of protein synthesis, and clinical safety markers in males",
+     "first_author": "Spillane",
+     "year": 2011,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
+     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
     },
     {
      "pmid": "30678328",
@@ -4295,7 +4405,7 @@
   },
   {
    "claim": "The studies prove it works",
-   "reality": "Check who paid. Of the 4 trials that found extra muscle, two were funded by the maker and a third had two authors who worked for a supplement company. We couldn't confirm who paid for the fourth. A company-funded trial can still be honest: the biggest one, with 80 men, was paid for by the maker and found no lasting benefit. But a head-to-head with no outside funding found plain caffeine did slightly better.",
+   "reality": "Check who paid. All 5 trials that found extra muscle had ties to a supplement company. In three, the maker paid for the study. In one, the maker gave the product and had paid the lead researcher. In one, two authors worked for a supplement company. A company-funded trial can still be honest: the biggest one, with 80 men, was paid for by the maker and found no lasting benefit. But a head-to-head with no outside funding found plain caffeine did slightly better.",
    "sources": [
     {
      "pmid": "23153110",
@@ -4320,6 +4430,30 @@
      "read": "abstract",
      "finding_quote": "lean body mass (3.15 kg, 95% CI, 1.80 kg, 4.49 kg vs. 0.89 kg, 95% CI, - 0.14 kg, 1.93 kg)",
      "funding_or_coi": "Funded by Vital Pharmaceuticals, Inc.; one author has been paid by the company to speak"
+    },
+    {
+     "pmid": "22050827",
+     "doi": "10.1186/1743-7075-8-78",
+     "title": "Effects of 28 days of resistance exercise while consuming commercially available pre- and post-workout supplements, NO-Shotgun® and NO-Synthesize® on body composition, muscle strength and mass, markers of protein synthesis, and clinical safety markers in males",
+     "first_author": "Spillane",
+     "year": 2011,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Both groups increased fat-free mass (p = 0.001); however, the increases were greater with NOSS (p = 0.023).",
+     "funding_or_coi": "Funded by a research grant from VPX, the maker; the lead researcher had been a paid consultant for it"
+    },
+    {
+     "pmid": "19656392",
+     "doi": "10.1186/1550-2783-6-16",
+     "title": "Effects of 28 days of resistance exercise and consuming a commercially available pre-workout supplement, NO-Shotgun(R), on body composition, muscle strength and mass, markers of satellite cell activation, and clinical safety markers in males",
+     "first_author": "Shelmadine",
+     "year": 2009,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "fat-free mass did increase with training (p = 0.001), and NO was significantly greater than PL (p = 0.001)",
+     "funding_or_coi": "University grant; product donated by VPX, the maker, which had paid the lead researcher"
     },
     {
      "pmid": "24107586",
@@ -4356,31 +4490,20 @@
      "read": "full_text",
      "finding_quote": "These results indicate that MIPS supplementation is less ergogenic and cost effective than caffeine alone.",
      "funding_or_coi": "No outside funding; authors declare no conflict"
-    },
-    {
-     "pmid": "38321990",
-     "doi": "10.3389/fnut.2024.1323408",
-     "title": "A single dose multi-ingredient pre-workout supplement enhances upper body resistance exercise performance",
-     "first_author": "Beyer",
-     "year": 2024,
-     "journal": "Front Nutr",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "total number of repetitions completed significantly increased (p = 0.003) during the MIPS (96.90 ± 21.31 repetitions) trial compared to PLA (89.50 ± 18.37 repetitions)",
-     "funding_or_coi": "Funded by SHIFTED LLC; one author is its Chief Scientific Officer"
     }
    ]
   }
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. 80 DOIs were checked with OpenAlex instead: all matched and none is marked retracted.",
+  "Scite check pending: the daily limit was used up. All 75 DOIs cited as sources were checked with OpenAlex instead: every one matched and none is marked retracted.",
   "Winkels 2026 (doi 10.1016/j.cdnut.2026.109330) compared a pre-workout with coffee and placebo. We could only open its aims, not its results, so it is not in the caffeine comparison. Read it before publishing.",
   "Prins 2018, one of the 8 caffeine comparisons, has no DOI or PMID, so it is counted but cannot be listed as a source. It found the pre-workout and 150 mg of caffeine equally good on leg press.",
   "In most of the 8 caffeine comparisons the caffeine dose was matched. The Snyder 2024 abstract does not say how much caffeine each drink had. In Kaczka 2022 the comparison drink was caffeine plus guarana.",
-  "Muscle Strength and Muscle Mass are D under the two-thirds rule (14 of 21 and 10 of 14 found nothing). An expert could argue for a C, because the trials of 4 to 8 weeks that found gains used mixes with creatine.",
+  "Muscle Strength and Muscle Mass are D under the two-thirds rule (14 of 22 and 10 of 15 found nothing), but only just. An expert could argue for a C, because trials of 4 to 8 weeks using mixes with creatine did find gains.",
   "Sleep Quality is a safety row here but an F letter row on the caffeine page, because no trial measured sleep after a full mix. Decide if the two pages should match.",
-  "One product tested against caffeine (Kedia 2014) was later found by another lab to contain an untested stimulant related to methamphetamine (Cohen 2014, doi 10.1002/dta.1578). That could affect its blood pressure result. It is not named on the page.",
+  "One product tested against caffeine (Kedia 2014) was later found by another lab to contain an untested stimulant related to methamphetamine (Cohen 2014, doi 10.1002/dta.1578). The trial paper says its own batch was tested and had none. The product and this history are not named on the page.",
+  "Kraemer 2007 (doi 10.1007/s00421-007-0535-3, 9 people, 7 days) found more reps and jump power from a multi-nutrient mix. It is left out because the abstract does not say it is a pre-workout.",
   "Most trials were read as abstracts, so funding is known only for those where we could open the statement.",
   "DMAA wording: the 2013 US ban comes from Foley 2014, not from an FDA page."
  ],
@@ -4436,9 +4559,14 @@
    "results": "Added Prins 2018, Ellerbroek 2019, Goodwin 2026, Magee 2023, Koozehchian 2017 and Winkels 2026"
   },
   {
+   "tool": "PubMed",
+   "query": "NO-Shotgun OR NO-Synthesize OR (multi-nutrient supplement AND resistance exercise)",
+   "results": "9 hits, added Spillane 2011 and Köhne 2016"
+  },
+  {
    "tool": "OpenAlex",
-   "query": "80 DOIs checked with resolve_references",
-   "results": "80 exact matches, 0 retracted"
+   "query": "75 cited DOIs checked with resolve_references",
+   "results": "75 exact matches, 0 retracted"
   }
  ]
 }

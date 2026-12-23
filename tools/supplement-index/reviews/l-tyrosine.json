@@ -1,29 +1,257 @@
 {
   "slug": "l-tyrosine",
   "reviewed": "2026-12-23",
-  "visitor_conclusion": "PENDING",
+  "visitor_conclusion": "It's a stress supplement, not a focus pill: it has held attention and memory together for soldiers in cold water and people kept awake all night, at 7 to 11 g, and the 500 mg in my pre-workout has never been tested on its own.",
   "right_conclusion": true,
   "blind_grades": [
-    {"claim": "Cognition", "ours": null, "mine": "C", "my_effect": "mixed", "my_studies": 24,
-     "why_if_different": "Reviews split: Jongkees 2015 and Hase 2015 say it helps only when catecholamines are temporarily depleted (cold, heat, sleep loss, high load); Attipoe 2015 (10 RCTs + 4 CCTs, GRADE) could make only a weak recommendation and called the evidence insufficient. In rested, everyday conditions the trials genuinely split: benefits in Colzato 2013 (2-back), Colzato 2014 (stop-signal), Steenbergen 2015 (task switching), partial in Stock 2018 (Simon yes, Flanker no); no average effect in Jongkees 2020 (baseline-dependent, low performers up and high performers down), none for tyrosine alone in Lim 2021, faster responses without better accuracy in Mathar 2022, WORSE cognitive flexibility in Robson 2020 under high cognitive load, and a dose-dependent DECLINE in older adults in van de Rest 2017 plus age-dependent harm in Bloemendaal 2018. Nearly all trials are n=8-45, single-dose, one-task. Mixed effect and low consistency both force C."},
-    {"claim": "Memory", "ours": null, "mine": "C", "my_effect": "mixed", "my_studies": 8,
-     "why_if_different": "The positive working-memory trials are nearly all cold-stress: Shurtleff 1994 (4C, n=8, helped only at the longest delay), O'Brien 2006 (cold-water immersion, n=15), Mahoney 2007 (10C immersion, n=19). Thomas 1999 helped only the multitask battery, not the simple one. Colzato 2013 is the one rested trial (n=22 women, 2-back only). Against them: Jongkees 2020 no average effect on updating, van de Rest 2017 worse with higher doses in older adults, Waters 2003 and Magill 2003 mixed under sleep loss. Small, mostly cold-exposure trials with a rested-condition result that does not clearly replicate."},
-    {"claim": "Reaction Time", "ours": null, "mine": "C", "my_effect": "small", "my_studies": 4,
-     "why_if_different": "Thin and nearly all under heat or fatigue: Kishore 2013 (heat, n=10, P300/CNV latency), Mathar 2022 (faster RTs via lower decision thresholds, no accuracy gain), Solon-Junior 2026 (mentally fatigued cyclists, RPE slope), and an L-tyrosine arm in Bilgin 2026. Kishore 2021 looks like the same group and paradigm as Kishore 2013 and may not be a separate sample. Faster responding with unchanged accuracy is a speed-accuracy shift, not better performance. Fewer than 4 clean separate trials in rested people forces C at best."},
-    {"claim": "Alertness", "ours": null, "mine": "C", "my_effect": "small", "my_studies": 5,
-     "why_if_different": "Every positive result is under sleep loss or heat: Neri 1995 (one night awake, n=20, benefit lasted about 3 h), Magill 2003 (after 36 h awake, better than placebo but weaker than D-amphetamine), Coull 2015 (soccer in 25C, vigilance hits up). Against: Thomas 1999 no effect on visual or auditory monitoring, Waters 2003 no effect on any sleep or alertness measure after 36 h awake, Elwes 1989 in narcolepsy found a mild stimulant signal on 3 of 28 scales that was not clinically meaningful. Alertness in rested, everyday use is essentially untested."},
-    {"claim": "Stress", "ours": null, "mine": "D", "my_effect": "none", "my_studies": 6,
-     "why_if_different": "The two best trials measured stress directly and found nothing. Lieberman 2015 (SERE school, n=72, 300 mg/kg): cortisol and heart rate unchanged, tension/depression/fatigue/confusion unchanged, and anger significantly HIGHER on tyrosine at two sessions. McAllister 2024 (n=80): salivary alpha-amylase, SIgA, heart rate and state anxiety all unmoved. Banderet 1989 helped only a subgroup who reacted most to cold plus hypoxia. Deijen 1994 and Deijen 1999 found no mood effect. Marketed to lower stress; the measured stress response does not move."},
-    {"claim": "Mood", "ours": null, "mine": "D", "my_effect": "none", "my_studies": 7,
-     "why_if_different": "Deijen 1994 no mood effect, Deijen 1999 no mood effect, Colzato 2013 no mood change, Soranzo 2019 explicitly no mood change, Gelenberg 1990 (n=65 major depression, 100 mg/kg/day, 4 weeks) found no antidepressant activity. Lieberman 2015 found mood WORSE on one subscale (anger). The only clear benefit is Palinkas 2007, 12 g/day over an Antarctic winter, a setting nothing like ordinary use. Four or more trials, nearly all null, no clear pooled benefit."},
-    {"claim": "Endurance", "ours": null, "mine": "D", "my_effect": "none", "my_studies": 8,
-     "why_if_different": "Solon-Junior 2023 meta-analysis (10 interventions from 8 studies, GRADE moderate) found nothing for either kind of test: time to exhaustion SMD 0.02 (p=0.94) and time trial SMD -0.04 (p=0.85). The single positive trial, Tumilty 2011 (+15% TTE in the heat, n=8), was not reproduced by the same group in Tumilty 2014 (self-paced TT, null) or Tumilty 2020 (low/medium/high dose, all null). Watson 2012, Chinevere 2002, Sutton 2005, Coull 2016 and Donnan 2025 are all null. Solon-Junior 2026 (+16% TTE in mentally fatigued cyclists, n=12) is a different question and the authors call it preliminary. A clear pooled null with good quality is a D, not a C."},
-    {"claim": "Muscle Strength", "ours": null, "mine": "D", "my_effect": "none", "my_studies": 2,
-     "why_if_different": "Sutton 2005 (n=20, 150 mg/kg, after load carriage) found no effect on handgrip strength or endurance, stair-stepping power or anaerobic power. Bilgin 2026 is the only other trial and its power and sprint gains belong to L-carnosine and to the carnosine-plus-tyrosine arm; the paper states L-tyrosine alone primarily improved cognition. Two trials, no effect: D either way."},
-    {"claim": "Blood Pressure", "ours": null, "mine": "Safe", "my_effect": "No harm found", "my_studies": 9,
-     "why_if_different": "No controlled trial shows a blood pressure rise. Matsumoto 2026 (n=30 healthy men, graded doses to 4 g/day for 4 weeks, NOAEL design) found no change in systolic or diastolic pressure or heart rate. Sole 1985 (2.5 g three times a day, 2 weeks, 13 untreated mild hypertensives) found no change in pressure or plasma noradrenaline. Deijen 1999 and Deijen 1994 found pressure going DOWN, not up. DiFrancisco-Donoghue 2014 (1 g/day, 7 days, Parkinson's with orthostatic hypotension) reported it safe and well tolerated with no pressure effect. Colzato 2013 and 2014, Shurtleff 1994, Neri 1995 and Belza 2009 all measured pressure or heart rate without a signal. Lang 2017 and Lang 2020 show stronger cold-induced vasoconstriction in older adults, which is a thermoregulatory effect at 150 mg/kg, not a resting pressure rise. Counting only controlled trials that actually checked, the count is clearly above 4, so Safe is right, but the row must say that the only hypertensive data is 13 people for 2 weeks in 1985."}
+    {
+      "claim": "Cognition",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "mixed",
+      "my_studies": 24,
+      "why_if_different": "Reviews split: Jongkees 2015 and Hase 2015 say it helps only when catecholamines are temporarily depleted (cold, heat, sleep loss, high load); Attipoe 2015 (10 RCTs + 4 CCTs, GRADE) could make only a weak recommendation and called the evidence insufficient. In rested, everyday conditions the trials genuinely split: benefits in Colzato 2013 (2-back), Colzato 2014 (stop-signal), Steenbergen 2015 (task switching), partial in Stock 2018 (Simon yes, Flanker no); no average effect in Jongkees 2020 (baseline-dependent, low performers up and high performers down), none for tyrosine alone in Lim 2021, faster responses without better accuracy in Mathar 2022, WORSE cognitive flexibility in Robson 2020 under high cognitive load, and a dose-dependent DECLINE in older adults in van de Rest 2017 plus age-dependent harm in Bloemendaal 2018. Nearly all trials are n=8-45, single-dose, one-task. Mixed effect and low consistency both force C. AFTER COMPARING: same letter and effect. Ours counts 28 (floor), mine 24; the extra trials are real ones I had not reached (Dennison 2019 PMID 30552060 and Frobose 2020 PMID 32084218, both verified as randomized tyrosine trials). Every result label in counted_trials checks out against the abstracts, and '12 of the 28 found a gain' tallies exactly (12 benefit, 8 split, 7 none, 1 worse). van de Rest 2017 is correctly kept out of this row (no placebo arm, only a dose comparison) and placed in Memory as 'worse', which is the honest reading. The retracted Jongkees 2017 is named and excluded in studies_basis. My only objection is overlap: all 9 Reaction Time trials and all 6 Alertness trials are also inside this 28, and the page never says so (finding F3)."
+    },
+    {
+      "claim": "Memory",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "mixed",
+      "my_studies": 8,
+      "why_if_different": "The positive working-memory trials are nearly all cold-stress: Shurtleff 1994 (4C, n=8, helped only at the longest delay), O'Brien 2006 (cold-water immersion, n=15), Mahoney 2007 (10C immersion, n=19). Thomas 1999 helped only the multitask battery, not the simple one. Colzato 2013 is the one rested trial (n=22 women, 2-back only). Against them: Jongkees 2020 no average effect on updating, van de Rest 2017 worse with higher doses in older adults, Waters 2003 and Magill 2003 mixed under sleep loss. Small, mostly cold-exposure trials with a rested-condition result that does not clearly replicate. AFTER COMPARING: same letter and effect. Ours 12 (floor) against my 8; the difference is Jongkees 2020, Frobose 2020, Hase 2019 and Colzato 2016, which belong. 'Seven of 12 found better memory' tallies exactly. Counting van de Rest 2017 as 'worse' here rather than as evidence in the Cognition count is the right call, and the groups block states the dose-dependent decline in older adults plainly."
+    },
+    {
+      "claim": "Reaction Time",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "small",
+      "my_studies": 4,
+      "why_if_different": "Thin and nearly all under heat or fatigue: Kishore 2013 (heat, n=10, P300/CNV latency), Mathar 2022 (faster RTs via lower decision thresholds, no accuracy gain), Solon-Junior 2026 (mentally fatigued cyclists, RPE slope), and an L-tyrosine arm in Bilgin 2026. Kishore 2021 looks like the same group and paradigm as Kishore 2013 and may not be a separate sample. Faster responding with unchanged accuracy is a speed-accuracy shift, not better performance. Fewer than 4 clean separate trials in rested people forces C at best. AFTER COMPARING: same letter. Ours 9 against my 4, and ours is right: Magill 2003, Colzato 2014 and Coull 2016 all reported a reaction-time measure with no effect, and Solon-Junior 2026 measured PVT and Stroop response time (its full text: 'No significant main effect of condition was found between TYR and PLA conditions for response time'), so the 'none' label is earned. I was wrong to doubt the Bilgin 2026 figure: the full text says verbatim 'Compared to placebo, L-TYR reduced reaction times in the neutral, congruent, and incongruent conditions by approximately 15, 7, and 10%', for L-TYR alone against placebo, so the row's '10 to 15 percent' is correctly attributed and not the combined arm. Two problems remain: the Solon-Junior quote on this row is about time-to-exhaustion, not reaction time (F5), and two of the five positive trials are Kishore 2013 and Kishore 2021 from one lab, with Kishore 2021 unopenable (F9)."
+    },
+    {
+      "claim": "Alertness",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "small",
+      "my_studies": 5,
+      "why_if_different": "Every positive result is under sleep loss or heat: Neri 1995 (one night awake, n=20, benefit lasted about 3 h), Magill 2003 (after 36 h awake, better than placebo but weaker than D-amphetamine), Coull 2015 (soccer in 25C, vigilance hits up). Against: Thomas 1999 no effect on visual or auditory monitoring, Waters 2003 no effect on any sleep or alertness measure after 36 h awake, Elwes 1989 in narcolepsy found a mild stimulant signal on 3 of 28 scales that was not clinically meaningful. Alertness in rested, everyday use is essentially untested. AFTER COMPARING: same letter, ours 'mixed' against my 'small', and mixed is the better label given 3 of 6 null. Ours 6 against my 5; Coull 2015 is the one I had not placed here. Every positive trial is under sleep loss or heat and the row says so. Note the Thomas 1999 quote on this row is about working memory, though its closing clause does cover the visual and auditory monitoring tasks, so it just about earns its place."
+    },
+    {
+      "claim": "Stress",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": 6,
+      "why_if_different": "The two best trials measured stress directly and found nothing. Lieberman 2015 (SERE school, n=72, 300 mg/kg): cortisol and heart rate unchanged, tension/depression/fatigue/confusion unchanged, and anger significantly HIGHER on tyrosine at two sessions. McAllister 2024 (n=80): salivary alpha-amylase, SIgA, heart rate and state anxiety all unmoved. Banderet 1989 helped only a subgroup who reacted most to cold plus hypoxia. Deijen 1994 and Deijen 1999 found no mood effect. Marketed to lower stress; the measured stress response does not move. AFTER COMPARING: identical letter, effect and count. 'Five of six found no change' tallies exactly against counted_trials (5 none, 1 split). Banderet 1989 is counted as 'split' rather than 'benefit', which is correct because the benefit was confined to the subgroup with average-or-greater responses. Lieberman 2015's anger result is reported in the row and again in safety side_effects, in proportion."
+    },
+    {
+      "claim": "Mood",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": 7,
+      "why_if_different": "Deijen 1994 no mood effect, Deijen 1999 no mood effect, Colzato 2013 no mood change, Soranzo 2019 explicitly no mood change, Gelenberg 1990 (n=65 major depression, 100 mg/kg/day, 4 weeks) found no antidepressant activity. Lieberman 2015 found mood WORSE on one subscale (anger). The only clear benefit is Palinkas 2007, 12 g/day over an Antarctic winter, a setting nothing like ordinary use. Four or more trials, nearly all null, no clear pooled benefit. AFTER COMPARING: same letter and effect, ours 6 against my 7 (I had counted Gelenberg 1990 in depressed outpatients, which studies_basis deliberately excludes, and that exclusion is right). One real error: grade_reason says 'Four of six trials found no mood change at all' but counted_trials holds three 'none' plus Banderet 1989 'split', Palinkas 'benefit' and Lieberman 'worse' (F6). The Antarctic trial is correctly quarantined in groups with its 12 g a day flagged against the 4 g safety ceiling."
+    },
+    {
+      "claim": "Endurance",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": 8,
+      "why_if_different": "Solon-Junior 2023 meta-analysis (10 interventions from 8 studies, GRADE moderate) found nothing for either kind of test: time to exhaustion SMD 0.02 (p=0.94) and time trial SMD -0.04 (p=0.85). The single positive trial, Tumilty 2011 (+15% TTE in the heat, n=8), was not reproduced by the same group in Tumilty 2014 (self-paced TT, null) or Tumilty 2020 (low/medium/high dose, all null). Watson 2012, Chinevere 2002, Sutton 2005, Coull 2016 and Donnan 2025 are all null. Solon-Junior 2026 (+16% TTE in mentally fatigued cyclists, n=12) is a different question and the authors call it preliminary. A clear pooled null with good quality is a D, not a C. AFTER COMPARING: identical letter and effect, ours 9 (floor) against my 8 because ours adds Coull 2015. 'Seven of the 9 found nothing' tallies exactly. The pooled numbers are verbatim from the 2023 meta-analysis abstract (TTE SMD 0.02 p=0.94, TT SMD -0.04 p=0.85) and studies_basis says outright that the meta-analysis was read as an abstract only, which is the honest disclosure the rubric asks for. The 'about 11 minutes and about 1 minute longer' in real_life matches Tumilty 2011 (80.3 vs 69.2 min) and Solon-Junior 2026 (61.2 s) exactly."
+    },
+    {
+      "claim": "Muscle Strength",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": 2,
+      "why_if_different": "Sutton 2005 (n=20, 150 mg/kg, after load carriage) found no effect on handgrip strength or endurance, stair-stepping power or anaerobic power. Bilgin 2026 is the only other trial and its power and sprint gains belong to L-carnosine and to the carnosine-plus-tyrosine arm; the paper states L-tyrosine alone primarily improved cognition. Two trials, no effect: D either way. AFTER COMPARING: same letter. Ours labels it 'too_little_research' with 1 trial where I said 'none' with 2; ours is correct under the rubric, since 'none' needs 4 or more trials and 1 to 3 is too_little_research. But Bilgin 2026 is cited as a source on this row and described in plain_english while being left out of the count without explanation, and its full text shows L-TYR alone was not a clean null on power ('Time to peak power was significantly shorter under all three supplementation conditions than under PLA'); see F7. The quote attached to Bilgin here is about Stroop reaction time, not strength (F5)."
+    },
+    {
+      "claim": "Blood Pressure",
+      "ours": "Safe",
+      "mine": "Safe",
+      "my_effect": "No harm found",
+      "my_studies": 9,
+      "why_if_different": "No controlled trial shows a blood pressure rise. Matsumoto 2026 (n=30 healthy men, graded doses to 4 g/day for 4 weeks, NOAEL design) found no change in systolic or diastolic pressure or heart rate. Sole 1985 (2.5 g three times a day, 2 weeks, 13 untreated mild hypertensives) found no change in pressure or plasma noradrenaline. Deijen 1999 and Deijen 1994 found pressure going DOWN, not up. DiFrancisco-Donoghue 2014 (1 g/day, 7 days, Parkinson's with orthostatic hypotension) reported it safe and well tolerated with no pressure effect. Colzato 2013 and 2014, Shurtleff 1994, Neri 1995 and Belza 2009 all measured pressure or heart rate without a signal. Lang 2017 and Lang 2020 show stronger cold-induced vasoconstriction in older adults, which is a thermoregulatory effect at 150 mg/kg, not a resting pressure rise. Counting only controlled trials that actually checked, the count is clearly above 4, so Safe is right, but the row must say that the only hypertensive data is 13 people for 2 weeks in 1985. AFTER COMPARING: same grade and the same reasoning, ours 7 against my 9. Ours is the undercount: Belza 2009 (PMID 17882140, 400 mg tyrosine, BP and heart rate hourly for 4 h, 'No significant difference in haemodynamics was observed between treatments') and Dollins 1995 (PMID 7716196, 100 mg/kg, double-blind placebo-controlled, n=20) both measured it and neither is counted, and studies_min is not set, so the count reads as complete when it is a floor (F2). Dollins also contradicts the row's absolute real_life claim. Separately, applies_to says 'Healthy adults at usual doses' while two of the seven counted trials are in patients and three used 7 to 11 g single doses (F4). The grade itself is right and is applied the same way as l-theanine's Blood Pressure safety row (Safe, same applies_to wording), with caffeine and yohimbine at Caution, so the row is not graded by a different standard."
+    }
   ],
-  "findings": [],
-  "examine": [],
-  "overall": {"accuracy": 0, "clarity": 0, "organization": 0, "ready": "no"}
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "where": "forms[1] N-acetyl-L-tyrosine what_we_know; myths[3] 'N-acetyl-L-tyrosine is the upgraded version'",
+      "problem": "Two statements misread their own sources. 'Blood tyrosine did not rise at all in two of those studies' is true of one study only: Druml 1991 reports 'Plasma Tyr did not increase with NAc-Tyr in either group', which is two groups in one trial, while Magnusson 1989 found plasma tyrosine rose (about 20 to 25 percent) and Hoffer 2003 reports no plasma non-rise at all. The myth also says 'The researchers concluded it wasn't a useful way to deliver tyrosine' with Hoffer 2003 attached, but Hoffer's stated conclusion is the opposite: enough NAT was retained that the product 'exceeded the combined recommended dietary allowance for aromatic amino acids'. Examine independently describes blood tyrosine rising about 20 percent after IV NALT, and notes the kidney can convert NALT back to tyrosine.",
+      "fix": "Rewrite as: blood tyrosine rose only about 20 to 25 percent despite far larger rises in blood NALT, and one study found no rise at all. Attach the non-rise to Druml 1991 alone. Restrict 'concluded it wasn't useful' to Magnusson 1989 and Druml 1991, and either drop Hoffer 2003 from that sentence or use it only for the 35 percent urinary loss, which it does support verbatim. The headline conclusion (no human trial of oral NALT; the parenteral data are discouraging) stands and should stay.",
+      "evidence_pmids": [
+        "2507878",
+        "1996632",
+        "14621123"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "where": "rows[8] Blood Pressure: real_life, studies_basis, studies",
+      "problem": "A safety row makes an absolute claim that an uncited placebo-controlled trial contradicts. real_life says 'tyrosine has not pushed blood pressure up in any trial that measured it'. Dollins 1995 (n=20, 100 mg/kg, double-blind, placebo-controlled) reports 'an overall increase in pulse pressure (LBNP typically reduces pulse pressure)' under orthostatic stress. Examine likewise notes that blood pressure and heart rate changes appear in some studies. The count compounds it: studies_basis states 'Seven controlled trials measured blood pressure or heart rate on tyrosine, counted by hand' as though complete, studies_min is not set, and at least Belza 2009 and Dollins 1995 also measured it.",
+      "fix": "Narrow the claim to resting blood pressure: 'no trial has found a rise in resting blood pressure'. Add Dollins 1995 to counted_trials with its orthostatic-stress context, add Belza 2009, and set studies_min true so the count reads as a floor.",
+      "evidence_pmids": [
+        "7716196",
+        "17882140"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "where": "rows[0-3] Cognition, Memory, Reaction Time, Alertness: studies_basis",
+      "problem": "The four brain rows show 28+, 12+, 9+ and 6+, which a reader adds to 55 trials. They rest on 33 distinct trials. Every one of the 9 Reaction Time trials and all 6 Alertness trials are also counted inside Cognition's 28, and 7 of the 12 Memory trials are too. Across all nine rows the visible counts sum to 78 against 44 distinct trials. Nothing on the page says the rows share trials, and the splitting rule is stated only once (Cognition's basis notes that memory-only trials go in the Memory row).",
+      "fix": "Add one clause to each of the four studies_basis fields saying the row is one outcome drawn from the same body of about 33 trials, most of which measured several outcomes, so the counts should not be added together.",
+      "evidence_pmids": []
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "where": "rows[8] Blood Pressure: applies_to, counted_trials",
+      "problem": "applies_to is 'Healthy adults at usual doses', but two of the seven counted trials are in patients (Sole 1985, 13 untreated mild hypertensives at 7.5 g a day; DiFrancisco-Donoghue 2014, Parkinson's disease on levodopa) and three used single doses of 7 to 11 g (Deijen 1994, Lang 2017, and Deijen 1999's 2 g a day is the only other usual-dose arm). Only Matsumoto 2026 and Deijen 1999 are healthy adults at a dose a buyer would take. Belza 2009 gave 400 mg, almost exactly a capsule, and measured blood pressure and heart rate hourly for 4 hours with no difference, and it is missing.",
+      "fix": "Add Belza 2009 and say in studies_basis which trials are the usual-dose healthy-adult evidence (Matsumoto 2026, Deijen 1999, Belza 2009) and which are large single doses or patient groups. The grade_reason already says 'in healthy adults or treated patients'; applies_to should match it.",
+      "evidence_pmids": [
+        "17882140",
+        "3891616",
+        "30363894"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "where": "rows[2] Reaction Time sources (Solon-Junior 2026); rows[7] Muscle Strength sources (Bilgin 2026)",
+      "problem": "Two finding_quotes are not about the claim on the row they sit on, which the rubric requires. The Reaction Time row quotes Solon-Junior 2026 on time-to-exhaustion and RPE slope. The Muscle Strength row quotes Bilgin 2026 on Stroop reaction times. Both papers were read in full and both contain a quote that fits.",
+      "fix": "For Reaction Time use Solon-Junior 2026's own line, 'No significant main effect of condition was found between TYR and PLA conditions for response time', or 'Both groups showed a similar decline in response time following the Stroop task.' For Muscle Strength use Bilgin 2026's power result for the tyrosine-alone arm (peak power rose 0.82 percent with L-TYR alone against 17 percent for the combination).",
+      "evidence_pmids": [
+        "41818465",
+        "42676602"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "where": "rows[5] Mood: grade_reason",
+      "problem": "'Four of six trials found no mood change at all' does not match counted_trials, which holds three 'none' (Deijen 1994, Deijen 1999, Mahoney 2007) plus Banderet 1989 'split', Palinkas 2007 'benefit' and Lieberman 2015 'worse'. The same sentence feeds the cross-supplement comparison view.",
+      "fix": "Either 'Three of six trials found no mood change, and a fourth found one only in the subgroup who reacted most to cold and thin air', or relabel Banderet as 'none' for this outcome and drop 'at all'.",
+      "evidence_pmids": [
+        "2736402"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "medium",
+      "where": "rows[7] Muscle Strength: studies, studies_basis, plain_english",
+      "problem": "The row says 1 study and studies_basis says 'One placebo-controlled trial of tyrosine alone measured strength: Sutton 2005', yet Bilgin 2026 is listed as a source and described in plain_english as having tested tyrosine alone against placebo on peak power. A reader sees two trials described and a count of one, with no reason given. The full text also shows the tyrosine-alone arm was not a clean null on power: 'Time to peak power was significantly shorter under all three supplementation conditions than under PLA', while peak power itself rose only 0.82 percent.",
+      "fix": "Either count Bilgin 2026 (studies 2, result split) or add a line to studies_basis saying Wingate anaerobic power is not the strength claim and is why the trial is cited but not counted. Either way the grade stays D.",
+      "evidence_pmids": [
+        "42676602",
+        "16089275"
+      ]
+    },
+    {
+      "id": "F8",
+      "severity": "low",
+      "where": "safety.talk_to_clinician_first, safety.interactions",
+      "problem": "Hereditary tyrosinemia, the one condition in which tyrosine genuinely has to be restricted, is not mentioned anywhere. It appears only as a NOT term in a search_log query. Examine flags skin and eye lesions above recommended intake in hereditary tyrosinemia. Melanoma and stimulant combinations are also absent, but for those silence is in proportion: there is no human evidence either way, and the Alertness row already says tyrosine is not a stimulant.",
+      "fix": "Add hereditary tyrosinemia (and anyone on a tyrosine-restricted diet or nitisinone) to talk_to_clinician_first, in one clause. Leave melanoma and stimulants out.",
+      "evidence_pmids": []
+    },
+    {
+      "id": "F9",
+      "severity": "low",
+      "where": "rows[2] Reaction Time: grade_reason, counted_trials (Kishore 2021); rows[4] and rows[8] (Hase 2019)",
+      "problem": "Kishore 2021 and Hase 2019 have no PubMed record and could not be opened in this review. Kishore 2021 supplies one of the five positive Reaction Time results and one of the two heat trials the grade_reason leans on, and it comes from the same lab and paradigm as Kishore 2013, so the positive heat evidence may rest on one sample. Hase 2019 is counted in Stress, Memory and Blood Pressure. unsure[] discloses both honestly, but grade_reason presents 'two trials at 45 C from one Indian military lab' as settled.",
+      "fix": "Keep them, and add 'neither of us could open Kishore 2021, and it may share a sample with Kishore 2013' to the Reaction Time basis, as the groups note already hints.",
+      "evidence_pmids": [
+        "24141022"
+      ]
+    },
+    {
+      "id": "F10",
+      "severity": "low",
+      "where": "myths",
+      "problem": "ADHD is not addressed anywhere, although it is one of the commonest reasons people buy tyrosine and the page already answers the neighbouring 'dopamine booster' belief. The evidence is clean and favours the page's position: Reimherr 1987, an open trial in 12 adults, saw 8 respond and then develop tolerance by 6 weeks, and Eisenberg 1988, single-blind in 7 children, found no improvement. Examine's ADHD references are the same 1987 trial.",
+      "fix": "Add a myth, 'It works like a natural Adderall', answered with those two trials and a line that nobody should swap prescribed treatment for it. The existing myth about not feeling a dopamine boost is the right neighbour for it.",
+      "evidence_pmids": [
+        "3300376",
+        "3284877"
+      ]
+    }
+  ],
+  "examine": [
+    {
+      "claim": "Cognition",
+      "our_grade": "C",
+      "their_grade": "B",
+      "their_view": "Attention is graded B, described as a small improvement in cognitive tasks; the research page says the benefit is in restoring catecholamines under acute stress and that it does not help unstressed people much. Examine's page summary lists B attention plus 1 or 2 more, C for 8 outcomes and D for 29.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Memory",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "No grade is shown for memory; the research page says there is no evidence tyrosine improves memory from baseline, only that it may blunt a stress-induced decline, citing the same cold-room and sleep-deprivation trials we count.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Reaction Time",
+      "our_grade": "C",
+      "their_grade": "D",
+      "their_view": "Graded D, no effect.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Alertness",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "No separate alertness grade appeared; attention is the nearest outcome, at B.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Stress",
+      "our_grade": "D",
+      "their_grade": "D",
+      "their_view": "Cortisol is graded D, no effect, and 'Stress Signs and Symptoms' is listed without a clear effect. Examine frames the benefit as protecting cognition under stress rather than reducing stress itself, which is our one_liner.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Mood",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "No mood grade surfaced; nothing in the results supports tyrosine for depression, and Examine calls the clinical evidence thin and dated.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Endurance",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "No grade surfaced, but the research page says tyrosine 'does not appear to enhance performance systemically' and is taken to offset mental fatigue. Examine's reference list carries the same split we report (Tumilty 2011 positive, Tumilty 2014 and 2020 null) and a summary of the 2026 cyclist trial noting the gain appeared only when a cognitive task came first.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Muscle Strength",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Nothing on strength surfaced in the search results.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Blood Pressure",
+      "our_grade": "Safe",
+      "their_grade": "not visible",
+      "their_view": "No grade. Examine says short-term use up to 3 months at up to 150 mg/kg a day (which it puts at up to 12 g a day) appears safe, that most studies report no adverse effects, and that blood pressure and heart rate changes appear in some studies; it also flags hereditary tyrosinemia, MAOIs, L-dopa and thyroid conditions. Its ceiling is far more permissive than ours, which stops at the 4 g a day actually tested; ours is the more defensible after Matsumoto 2026, but their note on blood pressure changes supports finding F2.",
+      "agree": "partly"
+    }
+  ],
+  "overall": {
+    "accuracy": 7,
+    "clarity": 9,
+    "organization": 9,
+    "ready": "after fixes"
+  }
 }
