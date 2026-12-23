@@ -1,0 +1,25 @@
+{
+ "slug": "l-theanine",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "PENDING",
+ "right_conclusion": true,
+ "blind_grades": [
+  {"claim":"Reaction Time","ours":null,"mine":"B","my_effect":"small","my_studies":9,"why_if_different":null},
+  {"claim":"Cognition","ours":null,"mine":"C","my_effect":"small","my_studies":10,"why_if_different":null},
+  {"claim":"Alertness","ours":null,"mine":"D","my_effect":"none","my_studies":4,"why_if_different":null},
+  {"claim":"Stress","ours":null,"mine":"C","my_effect":"small","my_studies":8,"why_if_different":null},
+  {"claim":"Anxiety","ours":null,"mine":"D","my_effect":"none","my_studies":6,"why_if_different":null},
+  {"claim":"Mood","ours":null,"mine":"D","my_effect":"none","my_studies":4,"why_if_different":null},
+  {"claim":"Depression Symptoms","ours":null,"mine":"C","my_effect":"mixed","my_studies":4,"why_if_different":null},
+  {"claim":"Sleep Quality","ours":null,"mine":"B","my_effect":"small","my_studies":9,"why_if_different":null},
+  {"claim":"Falling Asleep","ours":null,"mine":"D","my_effect":"trivial","my_studies":10,"why_if_different":null},
+  {"claim":"Cortisol","ours":null,"mine":"C","my_effect":"mixed","my_studies":4,"why_if_different":null},
+  {"claim":"ADHD Symptoms","ours":null,"mine":"D","my_effect":"too_little_research","my_studies":0,"why_if_different":null},
+  {"claim":"Muscle Strength","ours":null,"mine":"D","my_effect":"too_little_research","my_studies":2,"why_if_different":null},
+  {"claim":"Blood Pressure","ours":null,"mine":"Safe","my_effect":"none","my_studies":5,"why_if_different":null},
+  {"claim":"Heart Rate","ours":null,"mine":"Safe","my_effect":"none","my_studies":5,"why_if_different":null}
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {"accuracy":0,"clarity":0,"organization":0,"ready":"no"}
+}

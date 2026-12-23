@@ -1,0 +1,2117 @@
+{
+ "slug": "cla",
+ "name": "CLA",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Most people can skip it: CLA takes off about 1 lb of fat on average, and in the best-run trials almost none. The big fat loss was in mice. It is usually easy to tolerate, but a few people have had serious liver injuries.",
+ "rows": [
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": "A one-year trial of 180 overweight adults found 7 to 9% less body fat on CLA than on placebo. A review of 20 trials that paired CLA with exercise also found less fat than exercise alone, mostly in women and in people who were overweight.",
+   "counter_sources": [
+    {
+     "pmid": "15159244",
+     "doi": "10.1093/ajcn/79.6.1118",
+     "title": "Conjugated linoleic acid supplementation for 1 y reduces body fat mass in healthy overweight humans.",
+     "first_author": "Gaullier JM",
+     "year": 2004,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Long-term supplementation with CLA-FFA or CLA-triacylglycerol reduces BFM in healthy overweight adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36048508",
+     "doi": "10.1093/nutrit/nuac060",
+     "title": "Effects of conjugated linoleic acid and exercise on body composition and obesity: a systematic review and meta-analysis.",
+     "first_author": "Liang CW",
+     "year": 2023,
+     "journal": "Nutrition reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CLA combined with exercise is generally safe and can lower body fat and insulin resistance but does not reduce body weight, enhance exercise performance, or improve lipid profiles.",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 23,
+   "studies_basis": "At least 23 trials. The newest review (Asbaghi 2024) pools 49 comparisons for fat mass, but some trials tested several doses. It has 26 more comparisons than trials, so 49 comparisons means 23 trials or more.",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "CLA beats placebo by only about 1 lb of fat, half of our 2.2 lb line for a loss that matters. In the best-run trials the gap shrinks to about 0.2 lb, which could be chance.",
+   "effect_number": "Fat mass 0.44 kg lower than placebo (95% CI 0.23 to 0.66), 49 comparisons. High-quality trials only: 0.09 kg lower (0.57 lower to 0.39 higher), 11 comparisons. Under 12 weeks 0.45 kg; 12 weeks or more 0.44 kg. Body fat percentage 0.77 points lower (0.45 to 1.09); high-quality trials 0.45 (1.06 lower to 0.14 higher).",
+   "real_life": "About 1 lb (0.44 kg) less fat than people on a placebo. You would not see it in the mirror.",
+   "groups": [
+    {
+     "group": "Overweight",
+     "finding": "About 1.4 lb (0.63 kg) less fat than placebo. In people with obesity it was about 0.6 lb (0.27 kg)."
+    },
+    {
+     "group": "Overweight, 6 months or longer",
+     "finding": "A 2012 review of 7 long trials found about 2.9 lb (1.33 kg) less fat. Four of those trials had serious gaps in how they were reported."
+    },
+    {
+     "group": "Not overweight",
+     "finding": "No clear loss."
+    },
+    {
+     "group": "People who lift",
+     "finding": "Two small lifting trials disagree. In one, 76 people lifted for 7 weeks and the CLA group ended up about 2.6 lb (1.2 kg) better on fat. In the other, 23 experienced lifters saw nothing."
+    },
+    {
+     "group": "Keeping it off after a diet",
+     "finding": "In a one-year trial of 101 people who had just lost weight, CLA did not stop the fat from coming back."
+    }
+   ],
+   "dose": "3 g or more of CLA a day",
+   "duration": "4 weeks to 1 year; the gap was the same before and after 12 weeks",
+   "plain_english": "This is why people buy it, and it mostly lets them down. On average CLA takes off about 1 lb of fat, and the most careful trials found almost nothing. Taking it for more than 12 weeks did not make the gap bigger. The dramatic fat loss you may have read about was in mice.",
+   "sources": [
+    {
+     "pmid": "37671495",
+     "doi": "10.1017/S0007114523001861",
+     "title": "The effects of conjugated linoleic acid supplementation on anthropometrics and body composition indices in adults: a systematic review and dose-response meta-analysis.",
+     "first_author": "Asbaghi O",
+     "year": 2024,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "data from high-quality studies failed to show CLA's body fat-lowering properties",
+     "funding_or_coi": "No funding; authors declare no conflicts."
+    },
+    {
+     "pmid": "21990002",
+     "doi": "10.1007/s00394-011-0253-9",
+     "title": "The efficacy of long-term conjugated linoleic acid (CLA) supplementation on body composition in overweight and obese individuals: a systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Onakpoya IJ",
+     "year": 2012,
+     "journal": "European journal of nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The evidence from RCTs does not convincingly show that CLA intake generates any clinically relevant effects on body composition on the long term.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29672124",
+     "doi": "10.1080/10408398.2018.1466107",
+     "title": "The effects of supplementation with conjugated linoleic acid on anthropometric indices and body composition in overweight and obese subjects: A systematic review and meta-analysis.",
+     "first_author": "Namazi N",
+     "year": 2019,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "its efficacy was not clinically considerable",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16531905",
+     "doi": "10.1249/01.mss.0000183860.42853.15",
+     "title": "The effects of conjugated linoleic acid supplementation during resistance training.",
+     "first_author": "Pinkoski C",
+     "year": 2006,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with CLA during resistance training results in relatively small changes in body composition",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12173945",
+     "doi": null,
+     "title": "Effects of conjugated linoleic acid supplementation during resistance training on body composition, bone density, strength, and selected hematological markers.",
+     "first_author": "Kreider RB",
+     "year": 2002,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA supplementation did not significantly affect (p > 0.05) changes in total body mass, fat-free mass, fat mass, percent body fat, bone mass, strength",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16522907",
+     "doi": "10.1093/ajcn.83.3.606",
+     "title": "Conjugated linoleic acid supplementation for 1 y does not prevent weight or body fat regain.",
+     "first_author": "Larsen TM",
+     "year": 2006,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.2903/j.efsa.2015.3953",
+     "title": "Scientific Opinion on the substantiation of a health claim related to an equimolar mixture of the CLA isomers c9,t11 and t10,c12 marketed as Clarinol® and Tonalin® and “contributes to a reduction in body fat mass” pursuant to Article 13(5) of Regulation (EC) No 1924/2006",
+     "first_author": "EFSA NDA Panel",
+     "year": 2015,
+     "journal": "EFSA Journal",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "does not establish that a reduction in body fat mass, when accompanied by an increase in markers of lipid peroxidation and inflammation, is a beneficial physiological effect",
+     "funding_or_coi": "Claim application filed by BASF and Stepan, which make CLA oils. EFSA is a public agency."
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": "A 2019 review of 13 trials in overweight people found a bigger drop in trials longer than 12 weeks, about 2.8 lb (1.3 kg). The larger 2024 review did not see longer trials do better.",
+   "counter_sources": [
+    {
+     "pmid": "29672124",
+     "doi": "10.1080/10408398.2018.1466107",
+     "title": "The effects of supplementation with conjugated linoleic acid on anthropometric indices and body composition in overweight and obese subjects: A systematic review and meta-analysis.",
+     "first_author": "Namazi N",
+     "year": 2019,
+     "journal": "Critical reviews in food science and nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "with longer duration (more than 12 weeks) (WMD: -1.29 kg, 95% CI: -2.29, -0.29",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 57,
+   "studies_basis": "At least 57 trials. Asbaghi 2024 pools 83 comparisons for body weight and has 26 more comparisons than trials, so 83 comparisons means 57 trials or more.",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Dozens of trials agree on a drop, but it is under 1 lb. That is well short of our 2.2 lb line for weight loss that matters.",
+   "effect_number": "0.35 kg lighter than placebo (95% CI 0.15 to 0.54), 83 comparisons. High-quality trials: 0.69 kg (0.33 to 1.05). Under 12 weeks 0.45 kg; 12 weeks or more 0.33 kg. Overweight 0.57 kg; not overweight 0.07 kg (0.39 lower to 0.24 higher).",
+   "real_life": "About 0.8 lb (0.35 kg) lighter than placebo. Too little to notice on a bathroom scale.",
+   "groups": [
+    {
+     "group": "Overweight",
+     "finding": "About 1.3 lb (0.57 kg) lighter than placebo."
+    },
+    {
+     "group": "Overweight, 6 months or longer",
+     "finding": "About 1.5 lb (0.7 kg) lighter, from 7 trials."
+    },
+    {
+     "group": "Not overweight",
+     "finding": "No clear change."
+    },
+    {
+     "group": "People who exercise",
+     "finding": "Adding CLA to a training program did not lower body weight in a review of 20 trials."
+    },
+    {
+     "group": "Best-run trials",
+     "finding": "About 1.5 lb (0.7 kg) lighter, so weight held up better than fat loss did in careful trials."
+    }
+   ],
+   "dose": "3 g or more of CLA a day",
+   "duration": "4 weeks to 1 year",
+   "plain_english": "Don't expect the scale to say much. Across dozens of trials, people on CLA ended up less than 1 lb lighter than people on placebo. If you're overweight it's closer to 1.5 lb, and if you're already lean it's basically nothing.",
+   "sources": [
+    {
+     "pmid": "37671495",
+     "doi": "10.1017/S0007114523001861",
+     "title": "The effects of conjugated linoleic acid supplementation on anthropometrics and body composition indices in adults: a systematic review and dose-response meta-analysis.",
+     "first_author": "Asbaghi O",
+     "year": 2024,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "the weight-loss properties of CLA were small and may not reach clinical importance",
+     "funding_or_coi": "No funding; authors declare no conflicts."
+    },
+    {
+     "pmid": "21990002",
+     "doi": "10.1007/s00394-011-0253-9",
+     "title": "The efficacy of long-term conjugated linoleic acid (CLA) supplementation on body composition in overweight and obese individuals: a systematic review and meta-analysis of randomized clinical trials.",
+     "first_author": "Onakpoya IJ",
+     "year": 2012,
+     "journal": "European journal of nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The magnitude of these effects is small, and the clinical relevance is uncertain.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36048508",
+     "doi": "10.1093/nutrit/nuac060",
+     "title": "Effects of conjugated linoleic acid and exercise on body composition and obesity: a systematic review and meta-analysis.",
+     "first_author": "Liang CW",
+     "year": 2023,
+     "journal": "Nutrition reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "supplementation with CLA during exercise programs was not effective for body-weight control, exercise performance enhancement, or lipid-profile improvement",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12821971",
+     "doi": "10.1038/sj.ijo.0802304",
+     "title": "The effect of conjugated linoleic acid supplementation after weight loss on body weight regain, body composition, and resting metabolic rate in overweight subjects.",
+     "first_author": "Kamphuis MM",
+     "year": 2003,
+     "journal": "International journal of obesity and related metabolic disorders : journal of the International Association for the Study of Obesity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "it did not result in improved body weight maintenance after weight loss",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": "The best-run trials found a bigger gap, about 1.4 lb (0.65 kg) of lean mass. A trial in 66 Chinese adults with high body fat also found CLA kept more muscle around the trunk over 12 weeks.",
+   "counter_sources": [
+    {
+     "pmid": "32684362",
+     "doi": "10.1016/j.numecd.2020.05.029",
+     "title": "Conjugated linoleic acid supplements preserve muscle in high-body-fat adults: A double-blind, randomized, placebo trial.",
+     "first_author": "Chang H",
+     "year": 2020,
+     "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "may be effective in preserving MM, especially in the trunk region",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 19,
+   "studies_basis": "At least 19 trials. Asbaghi 2024 pools 45 comparisons for lean mass and has 26 more comparisons than trials, so 45 comparisons means 19 trials or more.",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "The average gain is about 0.6 lb of lean mass, just under our line for a gain that matters. The two lifting trials disagree with each other.",
+   "effect_number": "Fat-free mass 0.27 kg higher than placebo (95% CI 0.09 to 0.45), 45 comparisons. High-quality trials 0.65 kg (0.08 to 1.22). 12 weeks or more 0.39 kg (0.17 to 0.61); shorter trials 0.07 kg, not clear.",
+   "real_life": "About 0.6 lb (0.27 kg) more lean mass than placebo. Lean mass also counts water, so not all of that is muscle.",
+   "groups": [
+    {
+     "group": "People who lift",
+     "finding": "In 76 people lifting for 7 weeks, lean mass went up 3.1 lb (1.4 kg) on CLA and 0.4 lb (0.2 kg) on placebo. In 23 experienced lifters over 4 weeks, CLA added nothing."
+    },
+    {
+     "group": "Overweight or obese",
+     "finding": "No clear gain."
+    },
+    {
+     "group": "Not overweight",
+     "finding": "About 0.8 lb (0.35 kg) more lean mass than placebo."
+    },
+    {
+     "group": "12 weeks or longer",
+     "finding": "About 0.9 lb (0.4 kg) more lean mass than placebo."
+    }
+   ],
+   "dose": "3 to 6 g of CLA a day",
+   "duration": "4 weeks to 1 year",
+   "plain_english": "CLA is not a muscle builder. The average gain is about half a pound of lean mass. One lifting trial looked promising, but when 17 of those people switched over and tried the other pill, little changed. In experienced lifters it did nothing.",
+   "sources": [
+    {
+     "pmid": "37671495",
+     "doi": "10.1017/S0007114523001861",
+     "title": "The effects of conjugated linoleic acid supplementation on anthropometrics and body composition indices in adults: a systematic review and dose-response meta-analysis.",
+     "first_author": "Asbaghi O",
+     "year": 2024,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "CLA intake resulted in small but significant increases in FFM",
+     "funding_or_coi": "No funding; authors declare no conflicts."
+    },
+    {
+     "pmid": "19935864",
+     "doi": "10.1139/H09-080",
+     "title": "A meta-analysis of the effects of conjugated linoleic acid on fat-free mass in humans.",
+     "first_author": "Schoeller DA",
+     "year": 2009,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "We conclude that FFM does increase in humans during CLA treatment, but the onset of the increase is rapid and the total increase is small (<1%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16531905",
+     "doi": "10.1249/01.mss.0000183860.42853.15",
+     "title": "The effects of conjugated linoleic acid supplementation during resistance training.",
+     "first_author": "Pinkoski C",
+     "year": 2006,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 7 wk the CLA group had greater increases in lean tissue mass (LTM) (+1.4 vs +0.2 kg; P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12173945",
+     "doi": null,
+     "title": "Effects of conjugated linoleic acid supplementation during resistance training on body composition, bone density, strength, and selected hematological markers.",
+     "first_author": "Kreider RB",
+     "year": 2002,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA supplementation did not significantly affect (p > 0.05) changes in total body mass, fat-free mass",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "participants": 164,
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": null,
+   "counter_sources": [],
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 placebo-controlled trials of CLA on its own. Trials that mixed CLA with creatine or protein are left out.",
+   "counted_trials": [
+    {
+     "pmid": "12173945",
+     "who": "Kreider 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "16531905",
+     "who": "Pinkoski 2006",
+     "result": "split"
+    },
+    {
+     "pmid": "27521997",
+     "who": "Jenkins 2016",
+     "result": "none"
+    }
+   ],
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Only 3 trials, with 164 people. Two found nothing. In the third, only one lift improved, and only in men.",
+   "effect_number": "Kreider: no difference in bench press or leg press max. Pinkoski: leg press and knee strength the same, bench press went up more in men on CLA (p < 0.05). Jenkins: no difference in handgrip strength.",
+   "real_life": "Nothing here suggests you'd add weight to the bar.",
+   "groups": [
+    {
+     "group": "Experienced lifters",
+     "finding": "No extra strength in 23 lifters taking 6 g a day for 4 weeks."
+    },
+    {
+     "group": "People lifting 3 days a week",
+     "finding": "In 76 people over 7 weeks, bench press improved more in men on CLA. Leg press did not."
+    },
+    {
+     "group": "Around age 72",
+     "finding": "No change in grip strength in 65 people over 8 weeks."
+    }
+   ],
+   "dose": "5 to 6 g a day",
+   "duration": "4 to 8 weeks",
+   "plain_english": "There's no good sign that CLA makes you stronger. In one trial men on CLA gained a bit more on the bench, but their leg press didn't budge. The other two trials found nothing.",
+   "sources": [
+    {
+     "pmid": "12173945",
+     "doi": null,
+     "title": "Effects of conjugated linoleic acid supplementation during resistance training on body composition, bone density, strength, and selected hematological markers.",
+     "first_author": "Kreider RB",
+     "year": 2002,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA supplementation did not significantly affect (p > 0.05) changes in total body mass, fat-free mass, fat mass, percent body fat, bone mass, strength",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16531905",
+     "doi": "10.1249/01.mss.0000183860.42853.15",
+     "title": "The effects of conjugated linoleic acid supplementation during resistance training.",
+     "first_author": "Pinkoski C",
+     "year": 2006,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Changes between groups were similar for all other measurements, except for a greater increase in bench press strength for males on CLA (P < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27521997",
+     "doi": "10.1016/j.exger.2016.08.004",
+     "title": "Effects of rumenic acid rich conjugated linoleic acid supplementation on cognitive function and handgrip performance in older men and women.",
+     "first_author": "Jenkins NDM",
+     "year": 2016,
+     "journal": "Experimental gerontology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no treatment differences (p>0.05) for handgrip strength, handgrip fatigue",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "participants": 204,
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": "In a trial of 10 student athletes, exercise time went up more on CLA than on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "28626143",
+     "doi": "10.5650/jos.ess17053",
+     "title": "Effect of Conjugated Linoleic Acid Intake on Endurance Exercise Performance and Anti-fatigue in Student Athletes.",
+     "first_author": "Terasawa N",
+     "year": 2017,
+     "journal": "Journal of oleo science",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA intake for 14 days might have an effect on endurance performance and anti-fatigue in student athletes",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 placebo-controlled or control-group trials that tested endurance. None timed a race. The two papers on the same training study (Jenkins 2014) count once.",
+   "counted_trials": [
+    {
+     "pmid": "26003683",
+     "who": "Tajmanesh 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "25034667",
+     "who": "Jenkins 2014",
+     "result": "none"
+    },
+    {
+     "pmid": "28626143",
+     "who": "Terasawa 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17119522",
+     "who": "Colakoglu 2006",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Pina 2016 (DOI 10.1590/1678-98652016000600004)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Hung 2012 (DOI 10.5297/ser.1404.010)",
+     "result": "none"
+    }
+   ],
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "5 of 6 trials found no gain. The one that did had 10 athletes and lasted 2 weeks.",
+   "effect_number": "Largest trial (80 men, 8 weeks): no change in VO2 max (p = 0.5) or time to exhaustion (p = 0.51). Overweight women: time to exhaustion up 7.1% on CLA and 8.6% on placebo.",
+   "real_life": "You won't run or ride any longer because of it.",
+   "groups": [
+    {
+     "group": "Untrained young men",
+     "finding": "No change in fitness or in how long they lasted, in 80 men over 8 weeks."
+    },
+    {
+     "group": "Overweight women",
+     "finding": "Training made them fitter. CLA added nothing on top."
+    },
+    {
+     "group": "Student athletes",
+     "finding": "10 athletes lasted longer on a bike after 2 weeks on about 0.9 g a day. Nobody has backed this up in a bigger group that we found."
+    }
+   ],
+   "dose": "0.9 to 5.6 g a day",
+   "duration": "One dose up to 8 weeks",
+   "plain_english": "CLA doesn't give you more stamina. The biggest trial gave it to 80 men for 8 weeks and saw no change at all. The claim that it boosts endurance leans mostly on mice that swam or ran longer.",
+   "sources": [
+    {
+     "pmid": "26003683",
+     "doi": "10.1007/s11745-015-4031-y",
+     "title": "Conjugated Linoleic Acid Supplementation has no Impact on Aerobic Capacity of Healthy Young Men.",
+     "first_author": "Tajmanesh M",
+     "year": 2015,
+     "journal": "Lipids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Our results suggest that CLA has no significant effect on VO2 max, time to exhaustion",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25034667",
+     "doi": "10.1007/s11745-014-3929-0",
+     "title": "CLA supplementation and aerobic exercise lower blood triacylglycerol, but have no effect on peak oxygen uptake or cardiorespiratory fatigue thresholds.",
+     "first_author": "Jenkins ND",
+     "year": 2014,
+     "journal": "Lipids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA may be ineffective for enhancing aerobic exercise performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17119522",
+     "doi": null,
+     "title": "Cumulative effects of conjugated linoleic acid and exercise on endurance development, body composition, serum leptin and insulin levels.",
+     "first_author": "Colakoglu S",
+     "year": 2006,
+     "journal": "The Journal of sports medicine and physical fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ineffective on endurance performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1590/1678-98652016000600004",
+     "title": "Conjugated linoleic acid supplementation does not maximize motor performance and abdominal and trunk fat loss induced by aerobic training in overweight women",
+     "first_author": "Pina FLC",
+     "year": 2016,
+     "journal": "Revista de Nutrição",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "conjugated linoleic acid supplementation does not maximize motor performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5297/ser.1404.010",
+     "title": "Effect of Post-Exercise Oral Conjugated Linoleic Acid Supplementation on Subsequent Endurance Exercise Performance",
+     "first_author": "Hung TC",
+     "year": 2012,
+     "journal": "Sports & Exercise Research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "post-exercise oral CLA supplementation could not enhance the subsequent endurance exercise performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20828310",
+     "doi": "10.1089/jmf.2009.1358",
+     "title": "Dietary conjugated linoleic acid increases endurance capacity of mice during treadmill exercise.",
+     "first_author": "Kim JH",
+     "year": 2010,
+     "journal": "Journal of medicinal food",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "metabolic-rate",
+   "claim": "Metabolic Rate",
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": "One trial after a crash diet found a higher resting burn on CLA, and one small substudy found a difference during sleep.",
+   "counter_sources": [
+    {
+     "pmid": "12821971",
+     "doi": "10.1038/sj.ijo.0802304",
+     "title": "The effect of conjugated linoleic acid supplementation after weight loss on body weight regain, body composition, and resting metabolic rate in overweight subjects.",
+     "first_author": "Kamphuis MM",
+     "year": 2003,
+     "journal": "International journal of obesity and related metabolic disorders : journal of the International Association for the Study of Obesity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the regain of fat-free mass was favorably, dose-independently affected by a 13-week consumption of 1.8 or 3.6 g CLA/day and consequently increased the resting metabolic rate",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17823448",
+     "doi": "10.1093/ajcn/86.3.797",
+     "title": "Conjugated linoleic acid supplementation alters the 6-mo change in fat oxidation during sleep.",
+     "first_author": "Close RN",
+     "year": 2007,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 placebo-controlled trials that measured calories burned at rest.",
+   "counted_trials": [
+    {
+     "pmid": "10941879",
+     "who": "Zambell 2000",
+     "result": "none"
+    },
+    {
+     "pmid": "12821971",
+     "who": "Kamphuis 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16531905",
+     "who": "Pinkoski 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "16924272",
+     "who": "Watras 2007",
+     "result": "split"
+    },
+    {
+     "pmid": "17381964",
+     "who": "Lambert 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "17298695",
+     "who": "Nazare 2007",
+     "result": "none"
+    }
+   ],
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "4 of 6 trials found no extra calories burned. One was split, and the one clear win came from people regaining more lean mass after a crash diet.",
+   "effect_number": "Resting metabolic rate after a 3-week crash diet (Kamphuis): up 12 to 13.7% on CLA and 8.6 to 9.1% on placebo. Watras: no effect on resting rate. In a substudy, calories burned during sleep held steady on CLA and dropped by about 43 kcal on placebo.",
+   "real_life": "It won't turn up your metabolism in any way you'd notice.",
+   "groups": [
+    {
+     "group": "People who exercise",
+     "finding": "No change in calories burned in 62 regular exercisers over 12 weeks, or in 76 people who were lifting."
+    },
+    {
+     "group": "Overweight",
+     "finding": "No change at rest in 40 people over 6 months. A closer look at some of them found a small difference during sleep."
+    },
+    {
+     "group": "After a crash diet",
+     "finding": "People on CLA regained more lean mass, so they burned a bit more at rest. They still regained the same amount of weight."
+    }
+   ],
+   "dose": "3 to 5 g a day in most trials",
+   "duration": "7 weeks to 6 months",
+   "plain_english": "Fat burners are supposed to help you burn more. CLA mostly doesn't. Four of six trials found no change in calories burned at rest.",
+   "sources": [
+    {
+     "pmid": "10941879",
+     "doi": "10.1007/s11745-000-0585-z",
+     "title": "Conjugated linoleic acid supplementation in humans: effects on body composition and energy expenditure.",
+     "first_author": "Zambell KL",
+     "year": 2000,
+     "journal": "Lipids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA had no significant effect on energy expenditure, fat oxidation, or respiratory exchange ratio at rest or during exercise.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17381964",
+     "doi": "10.1017/S0007114507172822",
+     "title": "Conjugated linoleic acid versus high-oleic acid sunflower oil: effects on energy metabolism, glucose tolerance, blood lipids, appetite and body composition in regularly exercising individuals.",
+     "first_author": "Lambert EV",
+     "year": 2007,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no CLA-specific effects on body composition, energy expenditure or appetite",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16924272",
+     "doi": "10.1038/sj.ijo.0803437",
+     "title": "The role of conjugated linoleic acid in reducing body fat and preventing holiday weight gain.",
+     "first_author": "Watras AC",
+     "year": 2007,
+     "journal": "International journal of obesity (2005)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA had no effect on RMR, physical activity or dietary intake.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17298695",
+     "doi": "10.1017/S0007114507191911",
+     "title": "Daily intake of conjugated linoleic acid-enriched yoghurts: effects on energy metabolism and adipose tissue gene expression in healthy subjects.",
+     "first_author": "Nazare JA",
+     "year": 2007,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16531905",
+     "doi": "10.1249/01.mss.0000183860.42853.15",
+     "title": "The effects of conjugated linoleic acid supplementation during resistance training.",
+     "first_author": "Pinkoski C",
+     "year": 2006,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Changes between groups were similar for all other measurements",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": "A one-year trial of 180 overweight adults found no change in fasting blood sugar.",
+   "counter_sources": [
+    {
+     "pmid": "15159244",
+     "doi": "10.1093/ajcn/79.6.1118",
+     "title": "Conjugated linoleic acid supplementation for 1 y reduces body fat mass in healthy overweight humans.",
+     "first_author": "Gaullier JM",
+     "year": 2004,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Fasting blood glucose concentrations remained unchanged in all 3 groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "trivial",
+   "direction": "worsens",
+   "studies": 10,
+   "studies_basis": "10 studies of fasting blood sugar in people at risk of heart disease (Ghodoosi 2023). An older review of 32 trials in healthy adults does not say how many measured blood sugar, so it is not added in.",
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_reason": "It goes the wrong way, by about 4.5 points. That is just under our 5-point line for a change that matters, and it only shows up in people with health risks.",
+   "effect_number": "People at risk of heart disease: fasting glucose 4.49 mg/dL higher than placebo (95% CI 2.39 to 6.59), very low certainty. Trials of 12 weeks or more: 6.24 mg/dL higher. HbA1c, the 3-month average: no change. Healthy adults: no change (standardized difference 0.075, 95% CI -0.099 to 0.249).",
+   "real_life": "You would not feel it. It could show up on a blood test if your sugar already runs high.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "No clear change in fasting blood sugar."
+    },
+    {
+     "group": "At risk of heart disease",
+     "finding": "Fasting sugar about 4.5 mg/dL higher than placebo, and about 6 mg/dL higher in trials of 12 weeks or more."
+    },
+    {
+     "group": "Type 2 diabetes",
+     "finding": "In 32 people, fasting sugar rose about 6% in 8 weeks on 3 g a day."
+    }
+   ],
+   "dose": "About 3 to 4 g a day",
+   "duration": "8 weeks or longer",
+   "plain_english": "CLA doesn't help your blood sugar. In healthy people nothing happens. In people with heart risks such as extra weight or diabetes, fasting sugar went up a little, so skip it if yours is already high.",
+   "sources": [
+    {
+     "pmid": "37794481",
+     "doi": "10.1186/s12937-023-00876-3",
+     "title": "The effects of conjugated linoleic acid supplementation on glycemic control, adipokines, cytokines, malondialdehyde and liver function enzymes in patients at risk of cardiovascular disease: a GRADE-assessed systematic review and dose-response meta-analysis.",
+     "first_author": "Ghodoosi N",
+     "year": 2023,
+     "journal": "Nutrition journal",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "CLA supplementation led to a significant increment in fasting blood glucose (FBG) (WMD: 4.49 mg/dL; 95%CI: 2.39 to 6.59; P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28176632",
+     "doi": "10.2174/1570161115999170207113803",
+     "title": "Effect of Conjugated Linoleic Acid as a Supplement or Enrichment in Foods on Blood Glucose and Waist Circumference in Humans: A Metaanalysis.",
+     "first_author": "Rahbar AR",
+     "year": 2017,
+     "journal": "Endocrine, metabolic & immune disorders drug targets",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CLA supplement consumption did not significantly influence FBG",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15447895",
+     "doi": "10.1093/ajcn/80.4.887",
+     "title": "Conjugated linoleic acid supplementation, insulin sensitivity, and lipoprotein metabolism in patients with type 2 diabetes mellitus.",
+     "first_author": "Moloney F",
+     "year": 2004,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA supplementation had an adverse effect on insulin and glucose metabolism.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "insulin-sensitivity",
+   "claim": "Insulin Sensitivity",
+   "type": "benefit",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": "A review of CLA plus exercise found slightly lower insulin resistance than with exercise alone. In a tiny trial (10 people on CLA, 6 on placebo), insulin sensitivity rose from where the CLA group started.",
+   "counter_sources": [
+    {
+     "pmid": "36048508",
+     "doi": "10.1093/nutrit/nuac060",
+     "title": "Effects of conjugated linoleic acid and exercise on body composition and obesity: a systematic review and meta-analysis.",
+     "first_author": "Liang CW",
+     "year": 2023,
+     "journal": "Nutrition reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CLA combined with exercise is generally safe and can lower body fat and insulin resistance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15126715",
+     "doi": "10.1249/01.mss.0000126391.42896.31",
+     "title": "Conjugated linoleic acid improves insulin sensitivity in young, sedentary humans.",
+     "first_author": "Eyjolfson V",
+     "year": 2004,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a common dosage of a commercially available CLA supplement can improve ISI in young, sedentary individuals",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 15,
+   "studies_basis": "Counted by hand: 15 trials of CLA on its own that compared insulin sensitivity or an insulin resistance score with a placebo oil. Trials that only checked fasting insulin are left out, and so are fish oil mixes. A 2023 review pooled 9 studies and found no clear change.",
+   "counted_trials": [
+    {
+     "pmid": "12196420",
+     "who": "Risérus 2002",
+     "result": "split"
+    },
+    {
+     "pmid": "15277146",
+     "who": "Risérus 2004",
+     "result": "worse"
+    },
+    {
+     "pmid": "15126715",
+     "who": "Eyjolfson 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "15447895",
+     "who": "Moloney 2004",
+     "result": "worse"
+    },
+    {
+     "pmid": "16522907",
+     "who": "Larsen 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "16924272",
+     "who": "Watras 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "17031391",
+     "who": "Syvertsen 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "17381964",
+     "who": "Lambert 2007",
+     "result": "split"
+    },
+    {
+     "pmid": "19923377",
+     "who": "Sluijs 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "21593349",
+     "who": "Joseph 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "21697535",
+     "who": "Pfeuffer 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "22399314",
+     "who": "Rubin 2012",
+     "result": "split"
+    },
+    {
+     "pmid": "23073171",
+     "who": "Bulut 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "24506387",
+     "who": "López-Plaza 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "31256599",
+     "who": "Esmaeili Shahmirzadi 2019",
+     "result": "none"
+    }
+   ],
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "10 of 15 trials found no difference from placebo, 3 were split and 2 got worse. Not one was a clear win.",
+   "effect_number": "Insulin resistance score (HOMA-IR) 0.34 higher than placebo (95% CI 0.11 lower to 0.81 higher), 9 studies. Pure t10,c12 in obese men: insulin resistance up 19%. Pure c9,t11 in obese men: insulin sensitivity down 15%.",
+   "real_life": "Nothing you would feel. With the usual mixed pills, most trials see no change either way.",
+   "groups": [
+    {
+     "group": "Men with obesity, pure t10,c12",
+     "finding": "Insulin resistance got 19% worse in 12 weeks on 3.4 g a day. The usual 50/50 mix, tested in the same trial, did not do that."
+    },
+    {
+     "group": "Men with obesity, pure c9,t11",
+     "finding": "Insulin sensitivity dropped 15% in 25 men over 3 months."
+    },
+    {
+     "group": "Overweight, usual 50/50 mix",
+     "finding": "No change after 6 months, using the most accurate lab test there is (49 people)."
+    },
+    {
+     "group": "Type 2 diabetes",
+     "finding": "Insulin worked less well after 8 weeks on 3 g a day, in 32 people."
+    },
+    {
+     "group": "Women who exercise",
+     "finding": "Insulin after a sugar drink was a bit lower on CLA in a trial of 62 exercisers. Men saw no change."
+    }
+   ],
+   "dose": "3 to 4 g a day",
+   "duration": "4 weeks to 1 year",
+   "plain_english": "With the usual mixed pills, most trials found insulin works about the same as on placebo. The worry is one half of the mix. Taken alone, the t10,c12 form made insulin resistance clearly worse in men with obesity. If you have diabetes or prediabetes, this is not the pill for you.",
+   "sources": [
+    {
+     "pmid": "37794481",
+     "doi": "10.1186/s12937-023-00876-3",
+     "title": "The effects of conjugated linoleic acid supplementation on glycemic control, adipokines, cytokines, malondialdehyde and liver function enzymes in patients at risk of cardiovascular disease: a GRADE-assessed systematic review and dose-response meta-analysis.",
+     "first_author": "Ghodoosi N",
+     "year": 2023,
+     "journal": "Nutrition journal",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "there was no effect on hemoglobin A1c (HbA1c), homeostatic model assessment for insulin resistance (HOMA-IR)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12196420",
+     "doi": "10.2337/diacare.25.9.1516",
+     "title": "Treatment with dietary trans10cis12 conjugated linoleic acid causes isomer-specific insulin resistance in obese men with the metabolic syndrome.",
+     "first_author": "Risérus U",
+     "year": 2002,
+     "journal": "Diabetes care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Unexpectedly, t10c12 CLA increased insulin resistance (19%;",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15277146",
+     "doi": "10.1093/ajcn/80.2.279",
+     "title": "Effects of cis-9,trans-11 conjugated linoleic acid supplementation on insulin sensitivity, lipid peroxidation, and proinflammatory markers in obese men.",
+     "first_author": "Risérus U",
+     "year": 2004,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "c9,t11 CLA decreased insulin sensitivity by 15% (P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17031391",
+     "doi": "10.1038/sj.ijo.0803482",
+     "title": "The effect of 6 months supplementation with conjugated linoleic acid on insulin resistance in overweight and obese.",
+     "first_author": "Syvertsen C",
+     "year": 2007,
+     "journal": "International journal of obesity (2005)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA does not affect glucose metabolism or insulin sensitivity in a population of overweight or obese volunteers.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15447895",
+     "doi": "10.1093/ajcn/80.4.887",
+     "title": "Conjugated linoleic acid supplementation, insulin sensitivity, and lipoprotein metabolism in patients with type 2 diabetes mellitus.",
+     "first_author": "Moloney F",
+     "year": 2004,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA supplementation had an adverse effect on insulin and glucose metabolism.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17381964",
+     "doi": "10.1017/S0007114507172822",
+     "title": "Conjugated linoleic acid versus high-oleic acid sunflower oil: effects on energy metabolism, glucose tolerance, blood lipids, appetite and body composition in regularly exercising individuals.",
+     "first_author": "Lambert EV",
+     "year": 2007,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "mixed-isomer CLA supplementation had a favourable effect on serum insulin and NEFA response to oral glucose in non-obese, regularly exercising women",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22399314",
+     "doi": "10.1007/s12263-012-0289-3",
+     "title": "Influence of different CLA isomers on insulin resistance and adipocytokines in pre-diabetic, middle-aged men with PPARγ2 Pro12Ala polymorphism.",
+     "first_author": "Rubin D",
+     "year": 2012,
+     "journal": "Genes & nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with c9, t11 CLA and CLA isomer mix improving, but t10, c12 CLA isomer worsening",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "participants": 1192,
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": "A 6-month trial of 401 overweight adults, using a pill that was mostly the c9,t11 form, found no change in CRP.",
+   "counter_sources": [
+    {
+     "pmid": "19923377",
+     "doi": "10.3945/ajcn.2009.28192",
+     "title": "Dietary supplementation with cis-9,trans-11 conjugated linoleic acid and aortic stiffness in overweight and obese adults.",
+     "first_author": "Sluijs I",
+     "year": 2010,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no effect of c9,t11 CLA supplementation on blood pressure, body composition, insulin resistance, or concentrations of lipid, glucose, and C-reactive protein.",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 20,
+   "studies_basis": "20 studies that measured CRP, a common blood marker of inflammation (Rastgoo 2023). The same review pooled 15 studies for IL-6 and 16 for TNF-alpha.",
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_reason": "The blood markers point in opposite directions. CRP goes up a little, while two others (IL-6 and TNF-alpha) go down in the newest review.",
+   "effect_number": "CRP 0.26 mg/L higher than placebo (95% CI 0.00 to 0.52), 20 studies; 0.49 mg/L higher at 3 g a day or more. IL-6 0.66 pg/mL lower (15 studies). TNF-alpha 0.99 pg/mL lower (16 studies). A 2018 review of 11 trials: CRP 0.89 mg/L higher and TNF-alpha 0.39 pg/mL higher.",
+   "real_life": "You wouldn't feel this. It shows up on a blood test, and the tests don't agree.",
+   "groups": [
+    {
+     "group": "3 g a day or more",
+     "finding": "The rise in CRP was bigger, about 0.5 mg/L."
+    },
+    {
+     "group": "Men with obesity, pure t10,c12",
+     "finding": "CRP rose 110% compared with placebo, and a marker of damage to fats in the body rose nearly sixfold."
+    },
+    {
+     "group": "Usual 50/50 mix",
+     "finding": "In 53 people on 4.2 g a day for 3 months, CRP went up compared with placebo."
+    }
+   ],
+   "dose": "About 3 g a day",
+   "duration": "Weeks to months",
+   "plain_english": "Don't take CLA to calm inflammation. CRP, the marker doctors check most, tends to creep up on it. Two other markers dropped in the newest review, but an older review saw one of them rise. So nobody can say it helps.",
+   "sources": [
+    {
+     "pmid": "36911696",
+     "doi": "10.3389/fimmu.2023.1092077",
+     "title": "The effects of conjugated linoleic acid supplementation on inflammatory cytokines and adipokines in adults: A GRADE-assessed systematic review and dose–response meta-analysis",
+     "first_author": "Rastgoo S",
+     "year": 2023,
+     "journal": "Frontiers in immunology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "CLA supplementation increased CRP levels and decreased TNF-α and IL-6 levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29288248",
+     "doi": "10.1038/s41430-017-0048-z",
+     "title": "Effect of conjugated linoleic acid on blood inflammatory markers: a systematic review and meta-analysis on randomized controlled trials.",
+     "first_author": "Haghighatdoost F",
+     "year": 2018,
+     "journal": "European journal of clinical nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CLA supplementation may increase inflammatory markers (CRP and TNF-α)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16277783",
+     "doi": "10.1079/bjn20041419",
+     "title": "Conjugated linoleic acid increased C-reactive protein in human subjects.",
+     "first_author": "Smedman A",
+     "year": 2005,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA supplementation increased levels of C-reactive protein (P=0.003) compared with the control group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12370214",
+     "doi": "10.1161/01.cir.0000033589.15413.48",
+     "title": "Supplementation with conjugated linoleic acid causes isomer-dependent oxidative stress and elevated C-reactive protein: a potential link to fatty acid-induced insulin resistance.",
+     "first_author": "Risérus U",
+     "year": 2002,
+     "journal": "Circulation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "t10c12 CLA supplementation increases oxidative stress and inflammatory biomarkers in obese men.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "participants": 3217,
+   "grade_override": null,
+   "safety_label": null,
+   "counter_evidence": "In a one-year trial of 180 people, LDL rose from the starting point with one type of CLA, and HDL fell with the other.",
+   "counter_sources": [
+    {
+     "pmid": "15159244",
+     "doi": "10.1093/ajcn/79.6.1118",
+     "title": "Conjugated linoleic acid supplementation for 1 y reduces body fat mass in healthy overweight humans.",
+     "first_author": "Gaullier JM",
+     "year": 2004,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "LDL increased in the CLA-FFA group (P = 0.008), HDL decreased in the CLA-triacylglycerol group (P = 0.003)",
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 49,
+   "studies_basis": "At least 49 trials. Asbaghi 2022 pools 66 comparisons for LDL and has 17 more comparisons than trials, so 66 comparisons means 49 trials or more.",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_reason": "Dozens of trials average out to a change of half a point, which could easily be zero.",
+   "effect_number": "LDL 0.49 mg/dL higher than placebo (95% CI 1.75 lower to 2.74 higher), 66 comparisons. HDL 0.40 mg/dL lower (0.07 to 0.72). Triglycerides 1.76 mg/dL higher (1.65 lower to 5.19 higher). Lipoprotein(a) 16.68 mg/L higher (5.43 to 27.93), 6 studies.",
+   "real_life": "Your LDL result should look the same with or without it.",
+   "groups": [
+    {
+     "group": "Not overweight",
+     "finding": "LDL went up about 3 mg/dL, too little to matter much."
+    },
+    {
+     "group": "Very high intake",
+     "finding": "About 20 g a day, far more than any pill gives you, raised LDL by about 9 mg/dL in 3 weeks."
+    },
+    {
+     "group": "Lipoprotein(a)",
+     "finding": "This LDL-like particle is tied to heart disease. It rose slightly in a review of 6 studies, and more in trials of 6 months or longer."
+    }
+   ],
+   "dose": "About 3 g a day",
+   "duration": "Weeks to 1 year",
+   "plain_english": "CLA doesn't lower your LDL, the \"bad\" cholesterol, and it doesn't clearly raise it at normal doses. HDL, the \"good\" kind, slips by less than half a point. The one thing to watch is lipoprotein(a), a particle tied to heart disease, which rose a little.",
+   "sources": [
+    {
+     "pmid": "36438733",
+     "doi": "10.3389/fnut.2022.953012",
+     "title": "The effects of conjugated linoleic acid supplementation on lipid profile in adults: A systematic review and dose-response meta-analysis.",
+     "first_author": "Asbaghi O",
+     "year": 2022,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": "Funded by Shiraz University of Medical Sciences; authors declare no conflicts."
+    },
+    {
+     "pmid": "33815928",
+     "doi": null,
+     "title": "Adverse effects of conjugated linoleic acids supplementation on circulating lipoprotein (a) levels in overweight and obese individuals: results of a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Leilami K",
+     "year": 2021,
+     "journal": "American journal of cardiovascular disease",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The results showed a significant increase in circulating Lp (a) levels after CLA supplementation (WMD: 16.68 mg/L, 95% CI: 5.43-27.93; P=0.004)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20140250",
+     "doi": "10.1371/journal.pone.0009000",
+     "title": "Effect of a high intake of conjugated linoleic acid on lipoprotein levels in healthy human subjects.",
+     "first_author": "Wanders AJ",
+     "year": 2010,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "High intakes of an 80:20 mixture of cis-9, trans-11 and trans-10, cis-12 CLA raise the total to HDL cholesterol ratio in healthy volunteers.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "participants": null,
+   "grade_override": null,
+   "safety_label": "Rare liver injury reports",
+   "counter_evidence": "In a one-year trial of a high dose (6 g a day) in people with obesity, liver blood tests were part of the safety checks and the CLA group had no more side effects than placebo.",
+   "counter_sources": [
+    {
+     "pmid": "15354322",
+     "doi": "10.1016/j.fct.2004.06.008",
+     "title": "Safety profile of conjugated linoleic acid in a 12-month trial in obese humans.",
+     "first_author": "Whigham LD",
+     "year": 2004,
+     "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ],
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 22,
+   "studies_basis": "22 trials in a 2022 review of liver blood tests, most of which measured ALT and AST. Separately, 3 published case reports of liver injury.",
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_reason": "Liver blood tests stayed normal on average in trials. But three women have been reported with liver injury soon after starting CLA, and one needed a transplant. A harm that rare can slip past trials this small.",
+   "effect_number": "No change in ALT or AST versus placebo (19 comparisons each). In people at risk of heart disease, AST rose 2.54 IU/L (95% CI 0.06 to 5.01) and ALT did not change. Case reports: 3.",
+   "real_life": "Most people will be fine. Stop and see a doctor if you get dark urine, yellow skin or eyes, or strong tiredness.",
+   "groups": [
+    {
+     "group": "The three reports",
+     "finding": "Women aged 26, 46 and 63. Two recovered after stopping it. The 63-year-old had liver failure and needed a transplant."
+    },
+    {
+     "group": "Overweight adults, liver fat",
+     "finding": "A scan found no extra liver fat in a 12-week trial of 40 people."
+    },
+    {
+     "group": "Mice",
+     "finding": "The t10,c12 form gave mice fatty livers. We have not seen that in human trials."
+    }
+   ],
+   "dose": "About 3 g a day in trials; the case reports do not all give a dose",
+   "duration": "In the reports, trouble started within about a month",
+   "plain_english": "This one is rare but serious. In trials, liver tests barely move. Outside of trials, three women got liver injury soon after starting CLA, and one ended up needing a new liver. If you already have liver trouble, don't take it.",
+   "sources": [
+    {
+     "pmid": "36270407",
+     "doi": "10.1016/j.phrs.2022.106518",
+     "title": "The effects of conjugated linoleic acid supplementation on liver function enzymes and malondialdehyde in adults: A GRADE-assessed systematic review and dose-response meta-analysis.",
+     "first_author": "Haghighat N",
+     "year": 2022,
+     "journal": "Pharmacological research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "ALT and AST levels did not change after CLA supplementation compared with control group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22345346",
+     "doi": null,
+     "title": "Fulminant hepatitis during self-medication with conjugated linoleic acid.",
+     "first_author": "Nortadas R",
+     "year": 2012,
+     "journal": "Annals of hepatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "a 63-year-old female who presented with fulminant hepatic failure requiring liver transplantation caused by a weight loss dietary supplement containing conjugated linoleic acid (CLA)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18720003",
+     "doi": "10.1007/s10620-008-0461-1",
+     "title": "Conjugated linoleic acid-induced toxic hepatitis: first case report.",
+     "first_author": "Ramos R",
+     "year": 2009,
+     "journal": "Digestive diseases and sciences",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "After the patient ceased to ingest CLA, liver enzymes levels normalized.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26240766",
+     "doi": "10.1155/2015/807354",
+     "title": "Linoleic Acid Induced Acute Hepatitis: A Case Report and Review of the Literature.",
+     "first_author": "Bilal M",
+     "year": 2015,
+     "journal": "Case reports in hepatology",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the first case of CLA induced acute hepatitis in the United States and only the third case in the worldwide literature",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16339498",
+     "doi": "10.1161/01.ATV.0000199679.40501.ac",
+     "title": "Conjugated linoleic acid impairs endothelial function.",
+     "first_author": "Taylor JS",
+     "year": 2006,
+     "journal": "Arteriosclerosis, thrombosis, and vascular biology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "abdominal or liver fat content",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12235171",
+     "doi": "10.1194/jlr.m20008-jlr200",
+     "title": "Dietary trans-10,cis-12 conjugated linoleic acid induces hyperinsulinemia and fatty liver in the mouse.",
+     "first_author": "Clément L",
+     "year": 2002,
+     "journal": "Journal of lipid research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "developed lipoatrophy, hyperinsulinemia, and fatty liver",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "Trials mostly use 3 to 4 g of actual CLA a day. That's about 4 or 5 of the usual 1 g softgels, because only about 75 to 80% of the oil is CLA. More isn't better: in a 60-person trial, going above 3.4 g a day took off no extra fat.",
+  "timing": "We searched for trials comparing times of day, or before and after a workout, and found none. European regulators only signed off on 6 months of use, so don't treat it as a forever pill.",
+  "with_food": "We found no trial comparing it with food and on an empty stomach. It's an oil and upset stomachs are the most common complaint, so taking it with a meal is a sensible guess, not a proven tip.",
+  "sources": [
+   {
+    "pmid": "11110851",
+    "doi": "10.1093/jn/130.12.2943",
+    "title": "Conjugated linoleic acid reduces body fat mass in overweight and obese humans.",
+    "first_author": "Blankson H",
+    "year": 2000,
+    "journal": "The Journal of nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "no additional effect on BFM is achieved with doses > 3.4 g CLA/d",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17823448",
+    "doi": "10.1093/ajcn/86.3.797",
+    "title": "Conjugated linoleic acid supplementation alters the 6-mo change in fat oxidation during sleep.",
+    "first_author": "Close RN",
+    "year": 2007,
+    "journal": "The American journal of clinical nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": null,
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.2903/j.efsa.2012.2700",
+    "title": "Statement on the safety of the “conjugated linoleic acid (CLA)-rich oils” Clarinol® and Tonalin® TG 80 as Novel Food ingredients",
+    "first_author": "EFSA NDA Panel",
+    "year": 2012,
+    "journal": "EFSA Journal",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "The safety of CLA consumption for periods longer than six months has not been established under the proposed conditions of use.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "50/50 mix (most pills)",
+   "what_we_know": "Two forms of CLA, called c9,t11 and t10,c12, in equal parts. It is made from plant oils like safflower. Almost everything on this page comes from this mix. It takes off about 1 lb of fat on average.",
+   "sources": [
+    {
+     "pmid": "37671495",
+     "doi": "10.1017/S0007114523001861",
+     "title": "The effects of conjugated linoleic acid supplementation on anthropometrics and body composition indices in adults: a systematic review and dose-response meta-analysis.",
+     "first_author": "Asbaghi O",
+     "year": 2024,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": "No funding; authors declare no conflicts."
+    },
+    {
+     "pmid": "37644566",
+     "doi": "10.1186/s12986-023-00758-9",
+     "title": "The effect of conjugated linoleic acids on inflammation, oxidative stress, body composition and physical performance: a comprehensive review of putative molecular mechanisms.",
+     "first_author": "Putera HD",
+     "year": 2023,
+     "journal": "Nutrition & metabolism",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "The usual 1 g softgel",
+   "what_we_know": "1 g is the weight of the oil, not the CLA. The oils used in trials are about 76 to 80% CLA, so a 1 g softgel holds roughly 0.75 to 0.8 g. In one 6-month trial, 4 g of oil gave 3.2 g of CLA. Look for the CLA amount in the small print.",
+   "sources": [
+    {
+     "pmid": "17823448",
+     "doi": "10.1093/ajcn/86.3.797",
+     "title": "Conjugated linoleic acid supplementation alters the 6-mo change in fat oxidation during sleep.",
+     "first_author": "Close RN",
+     "year": 2007,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25034667",
+     "doi": "10.1007/s11745-014-3929-0",
+     "title": "CLA supplementation and aerobic exercise lower blood triacylglycerol, but have no effect on peak oxygen uptake or cardiorespiratory fatigue thresholds.",
+     "first_author": "Jenkins ND",
+     "year": 2014,
+     "journal": "Lipids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "5.63 g of total CLA isomers",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Pure t10,c12",
+   "what_we_know": "The form behind the fat loss in mice. In people it is the worrying one: men with obesity who took 3.4 g a day for 12 weeks had 19% worse insulin resistance and higher CRP, a marker of inflammation. In an 18-week trial it took off no more fat than placebo. Avoid it.",
+   "sources": [
+    {
+     "pmid": "12196420",
+     "doi": "10.2337/diacare.25.9.1516",
+     "title": "Treatment with dietary trans10cis12 conjugated linoleic acid causes isomer-specific insulin resistance in obese men with the metabolic syndrome.",
+     "first_author": "Risérus U",
+     "year": 2002,
+     "journal": "Diabetes care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Unexpectedly, t10c12 CLA increased insulin resistance (19%;",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12370214",
+     "doi": "10.1161/01.cir.0000033589.15413.48",
+     "title": "Supplementation with conjugated linoleic acid causes isomer-dependent oxidative stress and elevated C-reactive protein: a potential link to fatty acid-induced insulin resistance.",
+     "first_author": "Risérus U",
+     "year": 2002,
+     "journal": "Circulation",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "markedly increased 8-iso-PGF(2alpha) (578%) and C-reactive protein (110%) compared with placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15090626",
+     "doi": "10.1038/oby.2004.68",
+     "title": "Effects of two conjugated linoleic Acid isomers on body fat mass in overweight humans.",
+     "first_author": "Malpuech-Brugère C",
+     "year": 2004,
+     "journal": "Obesity research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Changes among the groups were not significantly different (p = 0.444).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Pure or mostly c9,t11",
+   "what_we_know": "The form found in milk and beef, also called rumenic acid. A mostly c9,t11 pill did nothing for body fat, blood sugar or cholesterol in 401 people over 6 months. In a smaller trial of men with obesity, it made insulin work 15% less well.",
+   "sources": [
+    {
+     "pmid": "19923377",
+     "doi": "10.3945/ajcn.2009.28192",
+     "title": "Dietary supplementation with cis-9,trans-11 conjugated linoleic acid and aortic stiffness in overweight and obese adults.",
+     "first_author": "Sluijs I",
+     "year": 2010,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no effect of c9,t11 CLA supplementation on blood pressure, body composition, insulin resistance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15277146",
+     "doi": "10.1093/ajcn/80.2.279",
+     "title": "Effects of cis-9,trans-11 conjugated linoleic acid supplementation on insulin sensitivity, lipid peroxidation, and proinflammatory markers in obese men.",
+     "first_author": "Risérus U",
+     "year": 2004,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "c9,t11 CLA decreased insulin sensitivity by 15% (P < 0.05)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Beef and dairy",
+   "what_we_know": "Food gives you far less, and mostly a different form. People in one small UK study ate about 0.1 g a day, next to about 3 g in the trials. It was nearly all c9,t11, with almost none of the t10,c12 in pills. Grass-fed beef has more CLA than grain-fed, but nowhere near a pill.",
+   "sources": [
+    {
+     "pmid": "19968893",
+     "doi": "10.1017/S000711450999328X",
+     "title": "Estimation of cis-9, trans-11 conjugated linoleic acid content in UK foods and assessment of dietary intake in a cohort of healthy adults.",
+     "first_author": "Mushtaq S",
+     "year": 2010,
+     "journal": "The British journal of nutrition",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The trans-10, cis-12 CLA isomer was undetected or negligible in the food samples examined.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20219103",
+     "doi": "10.1186/1475-2891-9-10",
+     "title": "A review of fatty acid profiles and antioxidant content in grass-fed and grain-fed beef.",
+     "first_author": "Daley CA",
+     "year": 2010,
+     "journal": "Nutrition journal",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Triglyceride or free fatty acid",
+   "what_we_know": "Two ways of packing the same oil. A one-year trial tested both, and people ended up with about 9% and 7% less body fat than placebo, so there is no clear reason to pay more for either.",
+   "sources": [
+    {
+     "pmid": "15159244",
+     "doi": "10.1093/ajcn/79.6.1118",
+     "title": "Conjugated linoleic acid supplementation for 1 y reduces body fat mass in healthy overweight humans.",
+     "first_author": "Gaullier JM",
+     "year": 2004,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BFM in the CLA-triacylglycerol and CLA-FFA groups was 8.7 +/- 9.1% and 6.9 +/- 9.1%, respectively, lower than that in the placebo group (P < 0.001).",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "Europe cleared two brand-name CLA oils at 3 to 3.5 g of CLA a day for up to 6 months. Beyond 6 months, or if you have type 2 diabetes, its reviewers said safety has not been shown. One trial gave people with obesity 6 g a day and saw no more side effects than on placebo.",
+  "side_effects": "Mostly stomach stuff: diarrhea, soft stools, nausea, constipation. In a Spanish survey of 1,235 people using CLA foods, about 2% reported a side effect. In trials, people on CLA dropped out or complained about as often as people on placebo. Rarer but serious: three reports of liver injury. One 12-week trial also found arteries relaxed a little less well, though a later trial did not see that.",
+  "interactions": "In people with high blood pressure, CLA made the blood pressure drug ramipril work more strongly, so ask before mixing them. It can nudge blood sugar up, which works against diabetes medicine. We found no studies on mixing it with blood thinners or statins. That means nobody has checked, not that it's safe.",
+  "talk_to_clinician_first": "Skip it if you have liver disease, or if you have type 2 diabetes or prediabetes. Don't take it while pregnant: we found no safety trials of CLA alone, and one study of 70 births linked more CLA in the baby's blood to a shorter pregnancy. That doesn't prove CLA was the cause. Avoid it while breastfeeding too. It passes into milk, and one of three small trials found it lowered the fat in the milk. Don't give it to children: in one trial, kids on CLA built less bone than kids on placebo.",
+  "sources": [
+   {
+    "pmid": null,
+    "doi": "10.2903/j.efsa.2012.2700",
+    "title": "Statement on the safety of the “conjugated linoleic acid (CLA)-rich oils” Clarinol® and Tonalin® TG 80 as Novel Food ingredients",
+    "first_author": "EFSA NDA Panel",
+    "year": 2012,
+    "journal": "EFSA Journal",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "The safety of CLA consumption by type-2 diabetic subjects has not been established.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.2903/j.efsa.2010.1601",
+    "title": "Scientific Opinion on the safety of “conjugated linoleic acid (CLA)-rich oil” (Clarinol®) as a Novel Food ingredient",
+    "first_author": "EFSA NDA Panel",
+    "year": 2010,
+    "journal": "EFSA Journal",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": null,
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15354322",
+    "doi": "10.1016/j.fct.2004.06.008",
+    "title": "Safety profile of conjugated linoleic acid in a 12-month trial in obese humans.",
+    "first_author": "Whigham LD",
+    "year": 2004,
+    "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": null,
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21990002",
+    "doi": "10.1007/s00394-011-0253-9",
+    "title": "The efficacy of long-term conjugated linoleic acid (CLA) supplementation on body composition in overweight and obese individuals: a systematic review and meta-analysis of randomized clinical trials.",
+    "first_author": "Onakpoya IJ",
+    "year": 2012,
+    "journal": "European journal of nutrition",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Adverse events included constipation, diarrhea, and soft stools.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11110851",
+    "doi": "10.1093/jn/130.12.2943",
+    "title": "Conjugated linoleic acid reduces body fat mass in overweight and obese humans.",
+    "first_author": "Blankson H",
+    "year": 2000,
+    "journal": "The Journal of nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "no differences among treatment groups were found regarding adverse events",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "16339498",
+    "doi": "10.1161/01.ATV.0000199679.40501.ac",
+    "title": "Conjugated linoleic acid impairs endothelial function.",
+    "first_author": "Taylor JS",
+    "year": 2006,
+    "journal": "Arteriosclerosis, thrombosis, and vascular biology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Brachial artery FMD declined (-1.3%, P=0.013)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "21697535",
+    "doi": "10.1080/07315724.2011.10719940",
+    "title": "CLA does not impair endothelial function and decreases body weight as compared with safflower oil in overweight and obese male subjects.",
+    "first_author": "Pfeuffer M",
+    "year": 2011,
+    "journal": "Journal of the American College of Nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "CLA did not impair endothelial function.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "19300423",
+    "doi": "10.1038/ajh.2009.56",
+    "title": "Conjugated linoleic acid supplementation enhances antihypertensive effect of ramipril in Chinese patients with obesity-related hypertension.",
+    "first_author": "Zhao WS",
+    "year": 2009,
+    "journal": "American journal of hypertension",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Treatment with CLA significantly enhanced the reduction effect of ramipril on systolic BP and diastolic BP (P < 0.05).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11273857",
+    "doi": "10.1093/ajcn/73.4.807",
+    "title": "Infant plasma trans, n-6, and n-3 fatty acids and conjugated linoleic acids are related to maternal plasma fatty acids, length of gestation, and birth weight and length.",
+    "first_author": "Elias SL",
+    "year": 2001,
+    "journal": "The American journal of clinical nutrition",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": null,
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11908905",
+    "doi": "10.1007/s11745-002-0872-8",
+    "title": "Maternal supplementation with CLA decreases milk fat in humans.",
+    "first_author": "Masters N",
+    "year": 2002,
+    "journal": "Lipids",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "it would be prudent that lactating women not consume commercially available CLA supplements at this time",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17610100",
+    "doi": "10.1007/s11745-007-3087-8",
+    "title": "Supplemental conjugated linoleic acid consumption does not influence milk macronutrient contents in all healthy lactating women.",
+    "first_author": "Mosley SA",
+    "year": 2007,
+    "journal": "Lipids",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "we detected neither a change in overall macronutrient composition nor infant milk consumption",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17694344",
+    "doi": "10.1007/s11745-007-3086-9",
+    "title": "Consumption of c9,t11-18:2 or t10,c12-18:2 enriched dietary supplements does not influence milk macronutrients in healthy, lactating women.",
+    "first_author": "Hasin A",
+    "year": 2007,
+    "journal": "Lipids",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Both CLA isomers were transferred into milk fat at relatively high efficiency",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20200257",
+    "doi": "10.3945/ajcn.2009.28404",
+    "title": "Effect of conjugated linoleic acid on body fat accretion in overweight or obese children.",
+    "first_author": "Racine NM",
+    "year": 2010,
+    "journal": "The American journal of clinical nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Bone mineral accretion was lower (P = 0.04) in the CLA group",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "CLA melts fat",
+   "reality": "It does in mice. In the study that started the hype, mice fed CLA had about 57 to 60% less body fat. People lose about 1 lb more than on placebo, and almost nothing in the most careful trials.",
+   "sources": [
+    {
+     "pmid": "9270977",
+     "doi": "10.1007/s11745-997-0109-x",
+     "title": "Effect of conjugated linoleic acid on body composition in mice.",
+     "first_author": "Park Y",
+     "year": 1997,
+     "journal": "Lipids",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Mice fed CLA-supplemented diet exhibited 57% and 60% lower body fat",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37671495",
+     "doi": "10.1017/S0007114523001861",
+     "title": "The effects of conjugated linoleic acid supplementation on anthropometrics and body composition indices in adults: a systematic review and dose-response meta-analysis.",
+     "first_author": "Asbaghi O",
+     "year": 2024,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "data from high-quality studies failed to show CLA's body fat-lowering properties",
+     "funding_or_coi": "No funding; authors declare no conflicts."
+    }
+   ]
+  },
+  {
+   "claim": "It raises testosterone",
+   "reality": "It did in a dish of cells. When 10 trained men took 6 g a day for 3 weeks, their testosterone was no different from placebo, before or after lifting.",
+   "sources": [
+    {
+     "pmid": "22614148",
+     "doi": "10.1519/JSC.0b013e318231ab78",
+     "title": "Effect of conjugated linoleic acid on testosterone levels in vitro and in vivo after an acute bout of resistance exercise.",
+     "first_author": "Macaluso F",
+     "year": 2012,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CLA supplementation induced an increase in testosterone levels in Leydig cells in vitro after 48 hours but not in vivo before and after a resistance exercise bout.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Grass-fed beef and butter do the same thing",
+   "reality": "You can't eat that much. The richest foods in one UK survey had about 7 mg of CLA per gram of fat. To reach 3 g you'd need more than 400 g of pure fat a day, close to a pound. And it's mostly a different form from the pills.",
+   "sources": [
+    {
+     "pmid": "19968893",
+     "doi": "10.1017/S000711450999328X",
+     "title": "Estimation of cis-9, trans-11 conjugated linoleic acid content in UK foods and assessment of dietary intake in a cohort of healthy adults.",
+     "first_author": "Mushtaq S",
+     "year": 2010,
+     "journal": "The British journal of nutrition",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "7.3 mg/g lipid (processed cheese)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's a natural fat, so it can't hurt you",
+   "reality": "Pills hold about 30 times what one group of UK adults got from food, and half of it is a form that food barely contains. That form, taken alone, made insulin resistance worse in men with obesity. Three people have also had liver injury after taking CLA.",
+   "sources": [
+    {
+     "pmid": "19968893",
+     "doi": "10.1017/S000711450999328X",
+     "title": "Estimation of cis-9, trans-11 conjugated linoleic acid content in UK foods and assessment of dietary intake in a cohort of healthy adults.",
+     "first_author": "Mushtaq S",
+     "year": 2010,
+     "journal": "The British journal of nutrition",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The mean daily intake of cis-9, trans-11 CLA was estimated to be 97.5 (sd 73.3) mg/d.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12196420",
+     "doi": "10.2337/diacare.25.9.1516",
+     "title": "Treatment with dietary trans10cis12 conjugated linoleic acid causes isomer-specific insulin resistance in obese men with the metabolic syndrome.",
+     "first_author": "Risérus U",
+     "year": 2002,
+     "journal": "Diabetes care",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Unexpectedly, t10c12 CLA increased insulin resistance (19%;",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26240766",
+     "doi": "10.1155/2015/807354",
+     "title": "Linoleic Acid Induced Acute Hepatitis: A Case Report and Review of the Literature.",
+     "first_author": "Bilal M",
+     "year": 2015,
+     "journal": "Case reports in hepatology",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You just need to take it longer",
+   "reality": "Trials longer than 12 weeks found the same 1 lb gap as shorter ones. When people from a one-year trial kept taking it for a second year, they didn't lose any more fat.",
+   "sources": [
+    {
+     "pmid": "37671495",
+     "doi": "10.1017/S0007114523001861",
+     "title": "The effects of conjugated linoleic acid supplementation on anthropometrics and body composition indices in adults: a systematic review and dose-response meta-analysis.",
+     "first_author": "Asbaghi O",
+     "year": 2024,
+     "journal": "The British journal of nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": null,
+     "funding_or_coi": "No funding; authors declare no conflicts."
+    },
+    {
+     "pmid": "15795434",
+     "doi": "10.1093/jn/135.4.778",
+     "title": "Supplementation with conjugated linoleic acid for 24 months is well tolerated by and reduces body fat mass in healthy, overweight humans.",
+     "first_author": "Gaullier JM",
+     "year": 2005,
+     "journal": "The Journal of nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It keeps the weight off after a diet",
+   "reality": "Two trials gave it to people right after they lost weight, one for 13 weeks and one for a year. In both, the weight came back just as fast as on placebo.",
+   "sources": [
+    {
+     "pmid": "16522907",
+     "doi": "10.1093/ajcn.83.3.606",
+     "title": "Conjugated linoleic acid supplementation for 1 y does not prevent weight or body fat regain.",
+     "first_author": "Larsen TM",
+     "year": 2006,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12821971",
+     "doi": "10.1038/sj.ijo.0802304",
+     "title": "The effect of conjugated linoleic acid supplementation after weight loss on body weight regain, body composition, and resting metabolic rate in overweight subjects.",
+     "first_author": "Kamphuis MM",
+     "year": 2003,
+     "journal": "International journal of obesity and related metabolic disorders : journal of the International Association for the Study of Obesity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "it did not result in improved body weight maintenance after weight loss",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Testosterone",
+   "why": "One trial in 10 trained men found no change. It is covered as a myth, because one tiny trial is too thin for its own row."
+  }
+ ],
+ "unsure": [
+  "Trial counts for Body Fat (23), Body Weight (57), Muscle Mass (19) and LDL (49) are lower bounds worked out from comparisons minus extra arms. The reviews do not print trial counts per outcome.",
+  "Asbaghi 2024 includes a couple of trials that mixed CLA with other ingredients and some repeat papers on the same people. They could not be taken out of the pooled numbers.",
+  "Muscle Mass is a close call: 0.27 kg sits just under the 0.3 kg line, and the high-quality trials show 0.65 kg.",
+  "Insulin Sensitivity could be argued as a harm (Caution) because of the pure t10,c12 result. Few people buy that form, so the row stays on the usual mix and the harm is in the groups, forms and safety text.",
+  "For three insulin trials (Eyjolfson 2004, Bulut 2013, Esmaeili Shahmirzadi 2019) the summary only gives a before and after change, so they count as no difference from placebo.",
+  "Pina 2016 and Hung 2012 are not in PubMed. They were read as summaries in Consensus.",
+  "We could not see funding for most single trials. Several of the positive long trials (Gaullier 2004, 2005 and 2007) used maker-branded oils."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "\"conjugated linoleic\"[Title] AND (meta-analysis OR systematic review OR umbrella)",
+   "results": 28
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND weight or body fat AND review",
+   "results": 35
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA randomized trials in humans",
+   "results": 140
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND training, strength or endurance, randomized",
+   "results": 55
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND strength, 1RM or handgrip, randomized, humans",
+   "results": 8
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND endurance or VO2max, humans",
+   "results": 11
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND energy expenditure or metabolic rate, randomized, humans",
+   "results": 12
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND glucose or insulin AND meta-analysis",
+   "results": 8
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND insulin sensitivity, HOMA or clamp, randomized, humans",
+   "results": 41
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND hepatitis or liver injury, case reports",
+   "results": 3
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND hepatitis, hepatotoxicity or steatosis, humans",
+   "results": 25
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND steatosis AND mice (15 viewed)",
+   "results": 58
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND safety, EFSA or adverse (60 viewed)",
+   "results": 97
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA in title AND adverse, safety or toxicity (30 viewed)",
+   "results": 117
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND pregnancy or lactation (40 viewed)",
+   "results": 117
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND warfarin, drug interaction, statin or platelet (20 viewed)",
+   "results": 27
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND supplements, label or content (40 viewed)",
+   "results": 73
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND dairy or beef intake",
+   "results": 1
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND grass-fed beef fatty acid profile (10 viewed)",
+   "results": 32
+  },
+  {
+   "tool": "PubMed",
+   "query": "CLA AND timing, with meals, fasted state or bioavailability, randomized, humans",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "\"conjugated linoleic\"[Title] supplementation, 2023 to 2026",
+   "results": 19
+  },
+  {
+   "tool": "Consensus",
+   "query": "CLA supplementation with resistance training and exercise performance",
+   "results": 50
+  },
+  {
+   "tool": "Consensus",
+   "query": "EFSA safety opinion on CLA-rich oils",
+   "results": 10
+  }
+ ]
+}
