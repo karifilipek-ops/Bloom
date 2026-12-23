@@ -1,0 +1,2115 @@
+{
+ "slug": "creatine",
+ "name": "Creatine",
+ "updated": "2026-12-23",
+ "rubric": "1.1",
+ "status": "pilot",
+ "one_liner": "Worth it if you lift: it adds strength and a little lean mass, it's cheap, and no kidney harm has been found in healthy people.",
+ "rows": [
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 34,
+   "studies_basis": "Wang 2026 meta-analysis: 34 studies measured leg strength (1,094 people) and 31 measured upper-body strength (1,273 people). Many studies did both, so they are not added together. A separate 2025 review counted 49 studies for bench or chest press alone.",
+   "participants": 1094,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "A",
+   "grade_override": null,
+   "grade_reason": "34 studies, both upper and lower body point the same way, and the average effect is moderate. The caution: small positive studies seem over-represented, and correcting for that shrinks the effect to small.",
+   "safety_label": null,
+   "effect_number": "Lower body: g 0.66 (95% CI 0.47 to 0.85). Upper body: g 0.54 (95% CI 0.37 to 0.71). After correcting for small-study bias: about 0.35 for both.",
+   "real_life": "On top of a lifting program: about 11 lb (5 kg) more on squat and 5 lb (2 kg) more on bench than lifting with a placebo.",
+   "groups": [
+    {
+     "group": "Women",
+     "finding": "Leg strength improved (g 0.76, 0.28 to 1.25). Upper-body strength was not clearly better (g 0.45, -0.18 to 1.09)."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "They gain too, but less: a small effect across 11 trials (g 0.31, 0.18 to 0.45)."
+    },
+    {
+     "group": "Postmenopausal women",
+     "finding": "One 2-year trial in 237 women found no extra strength on bench press or hack squat."
+    }
+   ],
+   "dose": "3 to 5 g/day of creatine monohydrate, with lifting",
+   "duration": "4 to 12 weeks in most trials",
+   "plain_english": "This is what creatine is best at. If you lift, it helps you get stronger than lifting alone. Expect a few extra pounds on the bar, not a transformation. It won't do much if you don't train.",
+   "sources": [
+    {
+     "pmid": "42765482",
+     "doi": "10.1080/15502783.2026.2718316",
+     "title": "Resistance training combined with creatine supplementation: a three-level meta-analysis of multidimensional outcomes from strength enhancement to body composition remodeling",
+     "first_author": "Wang",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Compared with resistance training alone, resistance training combined with creatine supplementation significantly enhanced muscle strength and lean body mass, without a significant effect on fat mass.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40944139",
+     "doi": "10.3390/nu17172748",
+     "title": "The Effects of Creatine Supplementation on Upper- and Lower-Body Strength and Power: A Systematic Review and Meta-Analysis",
+     "first_author": "Kazeminasab",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "creatine supplementation, especially when combined with resistance training, significantly improves strength in key compound lifts such as the bench or chest press and squat",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42712402",
+     "doi": "10.3389/fnut.2026.1919884",
+     "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis",
+     "first_author": "Yao",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2-year trial in 237 postmenopausal women found no added strength. The 2025 review found no overall gain for leg press or grip strength. Correcting for missing small negative studies cuts the main effect roughly in half.",
+   "counter_sources": [
+    {
+     "pmid": "37144634",
+     "doi": "10.1249/MSS.0000000000003202",
+     "title": "A 2-yr Randomized Controlled Trial on Creatine Supplementation during Exercise for Postmenopausal Bone Health",
+     "first_author": "Chilibeck",
+     "year": 2023,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "had no effect on muscular strength (i.e., one-repetition maximum) during bench press",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40944139",
+     "doi": "10.3390/nu17172748",
+     "title": "The Effects of Creatine Supplementation on Upper- and Lower-Body Strength and Power: A Systematic Review and Meta-Analysis",
+     "first_author": "Kazeminasab",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No overall improvement was observed for handgrip strength or leg press strength",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 44,
+   "studies_basis": "Wang 2026 meta-analysis: 44 studies measured lean mass (1,175 people), all with lifting. Ashtary-Larky 2025 also pooled 44 studies for lean mass. Muscle size measured directly by scan: 10 studies (Burke 2023).",
+   "participants": 1175,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "44 studies agree that lean mass goes up, but the gain is small and part of it is water. The studies that scanned the muscle itself found a very small effect.",
+   "safety_label": null,
+   "effect_number": "Lean mass: g 0.30 (95% CI 0.18 to 0.41), or +1.39 kg (1.07 to 1.70) in Ashtary-Larky 2025 and +0.82 kg (0.57 to 1.06) in Pashayee-Khamene 2024. Muscle thickness: standardized effect 0.11 (95% credible interval -0.02 to 0.25), about 1 to 1.6 mm.",
+   "real_life": "About 2 to 3 lb (0.8 to 1.4 kg) more lean mass than placebo. Some of that is water stored with the creatine.",
+   "groups": [
+    {
+     "group": "People who do not exercise",
+     "finding": "No gain: +0.03 kg (-0.65 to 0.70)."
+    },
+    {
+     "group": "Women",
+     "finding": "A smaller, unclear gain: +0.29 kg (-0.43 to 1.01), against +1.46 kg (0.47 to 2.46) for men."
+    },
+    {
+     "group": "Postmenopausal women",
+     "finding": "A smaller gain: +0.37 kg (0.05 to 0.69) across 5 trials."
+    },
+    {
+     "group": "Muscle measured by scan",
+     "finding": "Very small benefit across 10 trials, clearer in younger adults than in older ones."
+    },
+    {
+     "group": "Scale weight",
+     "finding": "People weigh about 2 lb more on average (+0.89 kg, 95% CI 0.76 to 1.01). It is water and lean mass, not fat."
+    }
+   ],
+   "dose": "3 to 5 g/day, with lifting",
+   "duration": "4 weeks or longer",
+   "plain_english": "Creatine plus lifting adds a couple of pounds of lean mass over lifting alone. Some of that is water, because creatine pulls water into your body. When researchers scan the muscle itself, the extra growth is real but tiny. Without training, don't expect much.",
+   "sources": [
+    {
+     "pmid": "42765482",
+     "doi": "10.1080/15502783.2026.2718316",
+     "title": "Resistance training combined with creatine supplementation: a three-level meta-analysis of multidimensional outcomes from strength enhancement to body composition remodeling",
+     "first_author": "Wang",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Compared with resistance training alone, resistance training combined with creatine supplementation significantly enhanced muscle strength and lean body mass, without a significant effect on fat mass.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41433021",
+     "doi": "10.1080/15502783.2025.2586523",
+     "title": "Creatine supplementation and resistance training: a comparison between novice and experienced lifters - a systematic review and dose-response meta-analysis",
+     "first_author": "Ashtary-Larky",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "A pooled analysis of 61 trials revealed that Cr supplementation significantly increased FFM (weighted mean difference [WMD]: 1.39 kg",
+     "funding_or_coi": "The review counted funding of its 61 included trials: 37 (60.7%) had partial or complete industry sponsorship."
+    },
+    {
+     "pmid": "39042054",
+     "doi": "10.1080/15502783.2024.2380058",
+     "title": "Creatine supplementation protocols with or without training interventions on body composition: a GRADE-assessed systematic review and dose-response meta-analysis",
+     "first_author": "Pashayee-Khamene",
+     "year": 2024,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Creatine supplementation has a small effect on body mass and estimates of fat-free mass and body fat percentage.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37432300",
+     "doi": "10.3390/nu15092116",
+     "title": "The Effects of Creatine Supplementation Combined with Resistance Training on Regional Measures of Muscle Hypertrophy: A Systematic Review with Meta-Analysis",
+     "first_author": "Burke",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "creatine supplementation combined with RT promotes a small increase in the direct measures of skeletal muscle hypertrophy in both the upper and lower body",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12937471",
+     "doi": null,
+     "title": "Creatine Supplementation Increases Total Body Water Without Altering Fluid Distribution",
+     "first_author": "Powers",
+     "year": 2003,
+     "journal": "J Athl Train",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The Cr supplementation protocol was effective for increasing muscle Cr concentrations, body mass, and TBW; however, fluid distribution was not changed.",
+     "funding_or_coi": "No DOI in PubMed, so Scite could not verify it. Record taken from PubMed only."
+    }
+   ],
+   "counter_evidence": "A 2025 trial found the creatine group gained 0.51 kg of lean mass in the first week, before any lifting, then grew at the same rate as the placebo group over 12 weeks. A 2-year trial of 3 g/day without training found no lean mass gain in older women.",
+   "counter_sources": [
+    {
+     "pmid": "40292479",
+     "doi": "10.3390/nu17061081",
+     "title": "The Effect of Creatine Supplementation on Lean Body Mass with and Without Resistance Training",
+     "first_author": "Desai",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After the 7-day wash-in, the supplement group gained 0.51 ± 1.79 kg more lean body mass than the control group (p = 0.03).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31257405",
+     "doi": "10.1093/gerona/glz162",
+     "title": "Creatine Supplementation (3 g/d) and Bone Health in Older Women: A 2-Year, Randomized, Placebo-Controlled Trial",
+     "first_author": "Sales",
+     "year": 2020,
+     "journal": "J Gerontol A Biol Sci Med Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Creatine supplementation more than 2 years did not improve bone health in older, postmenopausal women with osteopenia, nor did it affect lean mass or muscle function in this population.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35986981",
+     "doi": "10.1016/j.nut.2022.111791",
+     "title": "Influence of age, sex, and type of exercise on the efficacy of creatine supplementation on lean body mass: A systematic review and meta-analysis of randomized clinical trials",
+     "first_author": "Delpino",
+     "year": 2022,
+     "journal": "Nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was no statistically significant effect of creatine on LBM when combined with mixed exercise (MD, 0.74 kg; 95% CI, -3.89 to 5.36) or without exercise (MD, 0.03 kg; 95% CI, -0.65 to 0.70).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "power-output",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 23,
+   "studies_basis": "Kazeminasab 2025 meta-analysis: 23 studies measured vertical jump and 12 measured peak power on an all-out bike test (Wingate). The larger set is shown.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Jumps and all-out bike power both improve, but the gains are small and results vary a lot from study to study.",
+   "safety_label": null,
+   "effect_number": "Vertical jump: +1.48 cm (95% CI 0.30 to 2.66). Wingate peak power: +47.8 watts (15.6 to 80.1).",
+   "real_life": "About half an inch (1.5 cm) on your jump, and a noticeable bump in all-out bike power.",
+   "groups": [
+    {
+     "group": "Women",
+     "finding": "No clear improvement yet, but only 5 jump studies and 3 bike studies were women only."
+    },
+    {
+     "group": "Young men",
+     "finding": "Peak bike power rose by 71 watts on average in a 2026 review."
+    }
+   ],
+   "dose": "3 to 5 g/day, or about 20 g/day for a short loading phase",
+   "duration": "Mostly under 8 weeks",
+   "plain_english": "Creatine helps with short, explosive efforts. Your jump goes up a little and your all-out bike power goes up a bit more. It shows up more clearly in men, partly because few studies looked at women.",
+   "sources": [
+    {
+     "pmid": "40944139",
+     "doi": "10.3390/nu17172748",
+     "title": "The Effects of Creatine Supplementation on Upper- and Lower-Body Strength and Power: A Systematic Review and Meta-Analysis",
+     "first_author": "Kazeminasab",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Based on 35 intervention arms (23 studies), creatine supplementation combined with exercise training resulted in significantly greater main effect increases in vertical jump [WMD = 1.48 cm (95% CI: 0.30 to 2.66), p = 0.01]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42027564",
+     "doi": "10.3389/fnut.2026.1800546",
+     "title": "Creatine supplementation in young men under resistance versus non-resistance training: a systematic review and meta-analysis of strength, performance, and lean mass",
+     "first_author": "Gu",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Wingate peak and mean power both increased in both contexts (peak power +71.27 W; mean power +39.69 W), with no evidence that training context modified these results.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42384726",
+     "doi": "10.1080/15502783.2026.2695133",
+     "title": "Effects of combined versus single supplementation of creatine and beta-alanine on aerobic and anerobic performance: a systematic review and network meta-analysis",
+     "first_author": "Bai",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Cr supplementation significantly improved sprint performance (SMD = -0.64; p = 0.04), jump performance (SMD = 0.33; p = 0.002)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Results differ a lot between studies (I² 71% for jumps), and women did not show a clear gain. The 2026 review of young men also warned that its jump result was unreliable for the same reason.",
+   "counter_sources": [
+    {
+     "pmid": "42027564",
+     "doi": "10.3389/fnut.2026.1800546",
+     "title": "Creatine supplementation in young men under resistance versus non-resistance training: a systematic review and meta-analysis of strength, performance, and lean mass",
+     "first_author": "Gu",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "this estimate should be interpreted with caution due to high heterogeneity",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sprint-performance",
+   "claim": "Sprint Performance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "Glaister 2022 meta-analysis: 14 double-blind randomized trials of repeated sprints of 10 seconds or less.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Average power across repeated sprints improves by a moderate amount, but top power and fatigue did not clearly change, and swimmers saw no benefit.",
+   "safety_label": null,
+   "effect_number": "Average power across repeated sprints: standardized effect 0.61 (95% CI 0.23 to 1.00). Peak power: 0.41, not clear (p = 0.10).",
+   "real_life": "You hold a bit more power when you repeat short sprints with little rest. No reliable figure in seconds was found.",
+   "groups": [
+    {
+     "group": "Swimmers",
+     "finding": "No clear benefit for single or repeated sprints (17 studies, 361 people)."
+    },
+    {
+     "group": "Pro cyclists",
+     "finding": "One small trial during heavy training found no benefit."
+    }
+   ],
+   "dose": "About 20 g/day, split up, in the main review",
+   "duration": "3 to 7 days in the main review",
+   "plain_english": "If your sport is short sprints with short rests, creatine can help you keep your power up. It's less clear for one single sprint. Swimmers didn't clearly benefit, maybe because extra body weight matters in the water.",
+   "sources": [
+    {
+     "pmid": "36041731",
+     "doi": "10.1123/ijsnem.2022-0072",
+     "title": "Short-Term Creatine Supplementation and Repeated Sprint Ability-A Systematic Review and Meta-Analysis",
+     "first_author": "Glaister",
+     "year": 2022,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "creatine supplementation may increase mean power output during repeated sprint tests, although the absence of corresponding effects on peak power and fatigue means that more research",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42384726",
+     "doi": "10.1080/15502783.2026.2695133",
+     "title": "Effects of combined versus single supplementation of creatine and beta-alanine on aerobic and anerobic performance: a systematic review and network meta-analysis",
+     "first_author": "Bai",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Cr supplementation alone yields the most consistent improvements in high-intensity and anaerobic performance",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review of 17 swimming studies found no benefit for single sprints (SMD -0.05) or repeated ones (SMD -0.11).",
+   "counter_sources": [
+    {
+     "pmid": "39441446",
+     "doi": "10.1186/s40798-024-00784-8",
+     "title": "Effects of Creatine Supplementation on the Performance, Physiological Response, and Body Composition Among Swimmers: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Huang",
+     "year": 2024,
+     "journal": "Sports Med Open",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Creatine supplementation exhibited ineffectiveness in enhancing the performance, physiological response, and body composition among swimmers.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38606895",
+     "doi": "10.1080/15502783.2024.2340574",
+     "title": "High-dose short-term creatine supplementation without beneficial effects in professional cyclists: a randomized controlled trial",
+     "first_author": "Barranco-Gil",
+     "year": 2024,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "High-dose short-term creatine supplementation seems to exert no consistent beneficial effects on recovery, body composition or performance indicators during a strenuous training period in professional cyclists.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 13,
+   "studies_basis": "Fernández-Landa 2023 meta-analysis: 13 placebo-controlled studies of endurance performance in trained people (277). VO2max was pooled separately in 19 trials (Gras, 424 people).",
+   "participants": 277,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Studied in 13 trials and it does not improve endurance performance.",
+   "safety_label": null,
+   "effect_number": "Endurance performance: SMD -0.07 (95% CI -0.32 to 0.18), meaning no change.",
+   "real_life": "No faster times and no longer runs or rides.",
+   "groups": [
+    {
+     "group": "VO2max",
+     "finding": "Both groups improved with training, but the creatine group improved slightly less (effect -0.32, -0.51 to -0.12) across 19 trials."
+    }
+   ],
+   "dose": "Varied",
+   "duration": "Varied",
+   "plain_english": "Creatine won't make you a better distance runner or cyclist. One review even found aerobic fitness (VO2max) rose slightly less on creatine, possibly because you weigh a bit more. It may still help with a sprint finish, but that's a different claim.",
+   "sources": [
+    {
+     "pmid": "36877404",
+     "doi": "10.1007/s40279-023-01823-2",
+     "title": "Effects of Creatine Monohydrate on Endurance Performance in a Trained Population: A Systematic Review and Meta-analysis",
+     "first_author": "Fernández-Landa",
+     "year": 2023,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Creatine monohydrate supplementation was shown to be ineffective on endurance performance in a trained population.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34859731",
+     "doi": "10.1080/10408398.2021.2008864",
+     "title": "Creatine supplementation and VO2max: a systematic review and meta-analysis",
+     "first_author": "Gras",
+     "year": 2023,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "VO_2_max increased in both groups but increased less after creatine supplementation than placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Evidence in favor is thin: a 2026 scoping review of 38 studies found gains mostly in sprint-type and high-intensity efforts, not steady endurance.",
+   "counter_sources": [
+    {
+     "pmid": "42280321",
+     "doi": "10.3390/nu18111677",
+     "title": "Creatine Supplementation in Endurance and Mixed-Sport Contexts: A Scoping Review of Performance, Recovery, and Body Composition",
+     "first_author": "Wesołowski",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Creatine supplementation was most often associated with reported favorable changes in repeated-sprint performance and high-intensity power output",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 35,
+   "studies_basis": "Wang 2026 meta-analysis: 35 studies measured fat mass (904 people), all with lifting.",
+   "participants": 904,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "35 studies and no clear change in fat mass.",
+   "safety_label": null,
+   "effect_number": "Fat mass: g -0.10 (95% CI -0.23 to 0.03), meaning no clear change. Body fat percentage: g -0.14 (-0.26 to -0.02), a tiny drop.",
+   "real_life": "No fat loss you would notice. Your body fat percentage may dip a fraction because you gain lean mass.",
+   "groups": [
+    {
+     "group": "Adults under 50 who lift",
+     "finding": "A smaller 2024 review (12 studies) did find about 0.7 kg less fat than lifting alone."
+    }
+   ],
+   "dose": "3 to 5 g/day, with lifting",
+   "duration": "4 weeks or longer",
+   "plain_english": "Creatine doesn't burn fat, and it doesn't add any either. Your body fat percentage might drop a touch, mostly because lean mass goes up. If the scale rises, it isn't fat.",
+   "sources": [
+    {
+     "pmid": "42765482",
+     "doi": "10.1080/15502783.2026.2718316",
+     "title": "Resistance training combined with creatine supplementation: a three-level meta-analysis of multidimensional outcomes from strength enhancement to body composition remodeling",
+     "first_author": "Wang",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Compared with resistance training alone, resistance training combined with creatine supplementation significantly enhanced muscle strength and lean body mass, without a significant effect on fat mass.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41433021",
+     "doi": "10.1080/15502783.2025.2586523",
+     "title": "Creatine supplementation and resistance training: a comparison between novice and experienced lifters - a systematic review and dose-response meta-analysis",
+     "first_author": "Ashtary-Larky",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "without significant effects on FM, BMI, and BFP",
+     "funding_or_coi": "The review counted funding of its 61 included trials: 37 (60.7%) had partial or complete industry sponsorship."
+    }
+   ],
+   "counter_evidence": "A 2024 review of 12 studies in adults under 50 found 0.73 kg (0.11 to 1.34) less fat mass with creatine plus lifting.",
+   "counter_sources": [
+    {
+     "pmid": "39074168",
+     "doi": "10.1519/JSC.0000000000004862",
+     "title": "The Effect of Creatine Supplementation on Resistance Training-Based Changes to Body Composition: A Systematic Review and Meta-analysis",
+     "first_author": "Desai",
+     "year": 2024,
+     "journal": "J Strength Cond Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "reduced body fat percentage by -0.88% (95% CI -1.66 to -0.11) and body fat mass by -0.73 kg (95% CI -1.34 to -0.11)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Doma 2022 meta-analysis covers 23 studies, but only 8 of them rated soreness (counted from its description of the soreness scales used). A 2021 review of 13 trials reached the same answer.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two reviews found no reliable drop in soreness. Individual trials disagree with each other.",
+   "safety_label": null,
+   "effect_number": "Soreness 24 hours after a hard session: SMD -0.66, not statistically clear. At 48 hours: -0.49, also not clear.",
+   "real_life": "Do not expect to feel less sore the next day.",
+   "groups": [
+    {
+     "group": "Trained men",
+     "finding": "One small crossover trial (10 men) did report less soreness."
+    }
+   ],
+   "dose": "Varied",
+   "duration": "From a few days to several weeks before the hard session",
+   "plain_english": "Creatine doesn't reliably make you less sore. A few small studies say it helps, but pooled together the result isn't convincing. Buy it for strength, not recovery.",
+   "sources": [
+    {
+     "pmid": "35218552",
+     "doi": "10.1007/s40279-022-01640-z",
+     "title": "The Paradoxical Effect of Creatine Monohydrate on Muscle Damage Markers: A Systematic Review and Meta-Analysis",
+     "first_author": "Doma",
+     "year": 2022,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The current meta-analysis did not identify significant inter-group differences in DOMS between the CrM and placebo groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33631721",
+     "doi": "10.1123/ijsnem.2020-0282",
+     "title": "The Effect of Creatine Supplementation on Markers of Exercise-Induced Muscle Damage: A Systematic Review and Meta-Analysis of Human Intervention Trials",
+     "first_author": "Northeast",
+     "year": 2021,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Creatine supplementation did not alter muscle strength, muscle soreness, range of motion, or inflammation at each of the five follow-up times after exercise",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 crossover trial in 10 lifters reported less soreness after three days of creatine. Several newer small trials are not in the reviews yet.",
+   "counter_sources": [
+    {
+     "pmid": "41579075",
+     "doi": "10.1080/15502783.2026.2617283",
+     "title": "Short-term creatine supplementation enhances strength, reduces fatigue, and accelerates recovery in resistance-trained athletes: a double-blind, randomized, crossover trial",
+     "first_author": "Salem",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "DOMS was reduced in upper and lower limbs",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "claim": "Memory",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "Counted by hand from the study table in Xu 2024: 12 of its 16 trials tested memory. The review itself says 24 because it counted some trials several times, once per memory test.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average looks like a small benefit, but the main reviews counted the same people more than once. When the authors of one re-ran it properly, the overall benefit was no longer clear.",
+   "safety_label": null,
+   "effect_number": "SMD 0.31 (95% CI 0.18 to 0.44) in Xu 2024, likely inflated by double counting.",
+   "real_life": "At best, a slightly better score on a memory test. No trial shows you would notice it day to day.",
+   "groups": [
+    {
+     "group": "Adults 66 to 76",
+     "finding": "The most promising group: a large effect (SMD 0.88, 0.22 to 1.55), but from only 2 studies."
+    },
+    {
+     "group": "Adults 11 to 31",
+     "finding": "No benefit (SMD 0.03, -0.14 to 0.20)."
+    },
+    {
+     "group": "Sleep-deprived people",
+     "finding": "See Cognition: one large single dose helped in two small lab studies."
+    }
+   ],
+   "dose": "3 to 20 g/day",
+   "duration": "5 days to 24 weeks",
+   "plain_english": "Maybe a little, and mostly if you're older. The studies people quote for this counted some participants more than once, which makes the benefit look stronger than it is. Healthy young adults didn't improve.",
+   "sources": [
+    {
+     "pmid": "39070254",
+     "doi": "10.3389/fnut.2024.1424972",
+     "title": "The effects of creatine supplementation on cognitive function in adults: a systematic review and meta-analysis",
+     "first_author": "Xu",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Creatine supplementation showed significant positive effects on memory (SMD = 0.31, 95% CI: 0.18-0.44",
+     "funding_or_coi": "A correction was published in 2025 (10.3389/fnut.2025.1570800)."
+    },
+    {
+     "pmid": "35984306",
+     "doi": "10.1093/nutrit/nuac064",
+     "title": "Effects of creatine supplementation on memory in healthy individuals: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Prokopidis",
+     "year": 2023,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Creatine supplementation enhanced measures of memory performance in healthy individuals, especially in older adults (66-76 years).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A published letter and a 2026 commentary explain the double counting. After re-analysis the 2023 result only held up in older adults.",
+   "counter_sources": [
+    {
+     "pmid": "42039906",
+     "doi": "10.3389/fnut.2026.1716285",
+     "title": "Commentary: The effects of creatine supplementation on cognitive function in adults: a systematic review and meta-analysis",
+     "first_author": "Citherlet",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "When Prokopidis and colleagues re-analyzed their data using an appropriate method, the overall effect of creatine on memory reported in their 2023 study was no longer significant, except in older adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36644917",
+     "doi": "10.1093/nutrit/nuac108",
+     "title": "Letter to the Editor: Double-counting due to inadequate statistics leads to false-positive findings in \"Effects of creatine supplementation on memory in healthy individuals: a systematic review and meta-analysis of randomized controlled trials\"",
+     "first_author": "Eckert",
+     "year": 2023,
+     "journal": "Nutr Rev",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "concerns were raised regarding the validity of their statistical analyses, which may have led to misleading conclusions",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 13,
+   "studies_basis": "Counted by hand from the study table in Xu 2024: 13 of its 16 trials tested overall thinking, attention, planning or processing speed.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Overall thinking scores did not clearly improve, some speed tests did, and the European food safety authority said the claim is not established.",
+   "safety_label": null,
+   "effect_number": "Overall thinking: SMD 0.34 (95% CI -0.20 to 0.88), not clear. Faster on attention tests (SMD -0.31, -0.58 to -0.03) and processing speed tests (-0.51, -1.01 to -0.01).",
+   "real_life": "If you are healthy and well rested, you probably will not notice a difference.",
+   "groups": [
+    {
+     "group": "Sleep-deprived people",
+     "finding": "One big dose (0.2 to 0.35 g per kg of body weight, about 16 to 28 g for a 175 lb person) helped people think better during a night awake. Two small lab studies, 15 and 29 people."
+    },
+    {
+     "group": "Adults over 60",
+     "finding": "No faster on attention tests (SMD 0.12, -0.34 to 0.58, 3 comparisons)."
+    },
+    {
+     "group": "Women",
+     "finding": "Faster on processing speed tests (SMD -0.87, -1.53 to -0.21, 4 comparisons). A 2026 trial during perimenopause found no difference from placebo on a thinking test."
+    }
+   ],
+   "dose": "3 to 20 g/day",
+   "duration": "7 days to 18 months",
+   "plain_english": "The brain hype is ahead of the science. Results are mixed, and the largest trial in this review (123 healthy adults) found little to nothing. The most interesting result is when you're badly short on sleep, but those studies are tiny and used big doses.",
+   "sources": [
+    {
+     "pmid": "39070254",
+     "doi": "10.3389/fnut.2024.1424972",
+     "title": "The effects of creatine supplementation on cognitive function in adults: a systematic review and meta-analysis",
+     "first_author": "Xu",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "no significant improvements were found on overall cognitive function or executive function",
+     "funding_or_coi": "A correction was published in 2025 (10.3389/fnut.2025.1570800)."
+    },
+    {
+     "pmid": "42075005",
+     "doi": "10.3390/nu18081192",
+     "title": "Single-Dose Creatine Reduces Sleep Deprivation-Induced Deterioration in Cognitive Performance",
+     "first_author": "Gordji-Nejad",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a dose of 0.2 g/kg creatine is associated with a reduced deterioration in cognitive performance during sleep deprivation",
+     "funding_or_coi": "The creatine used was AlzChem's Creavitalis (Scite methods excerpt). Funding statement not seen."
+    },
+    {
+     "pmid": "38418482",
+     "doi": "10.1038/s41598-024-54249-9",
+     "title": "Single dose creatine improves cognitive performance and induces changes in cerebral high energy phosphates during sleep deprivation",
+     "first_author": "Gordji-Nejad",
+     "year": 2024,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a high single dose of creatine can partially reverse metabolic alterations and fatigue-related cognitive deterioration",
+     "funding_or_coi": "The creatine used was made by AlzChem (methods section). Funding statement not seen."
+    },
+    {
+     "pmid": "42926218",
+     "doi": "10.1007/s00421-026-06481-6",
+     "title": "Creatine supplementation effects on cognition, sleep, and menopause symptoms in response to six weeks of high-intensity resistance training in perimenopausal females",
+     "first_author": "Baker",
+     "year": 2026,
+     "journal": "Eur J Appl Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Stroop reaction time improved over time (congruent: p < 0.001; incongruent: p = 0.004) with no group differences.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "European regulators reviewed the evidence in 2024 and were not convinced. The largest healthy-adult trial (123 people, 5 g/day for 6 weeks) had borderline to null results.",
+   "counter_sources": [
+    {
+     "pmid": "39564533",
+     "doi": "10.2903/j.efsa.2024.9100",
+     "title": "Creatine and improvement in cognitive function: Evaluation of a health claim pursuant to article 13(5) of regulation (EC) No 1924/2006",
+     "first_author": "EFSA NDA Panel (Turck)",
+     "year": 2024,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "a cause-and-effect relationship has not been established between creatine supplementation and an improvement in cognitive function in one or more of its domains",
+     "funding_or_coi": "Independent regulator opinion. The health claim application came from the creatine maker Alzchem Trostberg GmbH."
+    },
+    {
+     "pmid": "37968687",
+     "doi": "10.1186/s12916-023-03146-5",
+     "title": "The effects of creatine supplementation on cognitive performance-a randomised controlled study",
+     "first_author": "Sandkühler",
+     "year": 2023,
+     "journal": "BMC Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no indication that creatine improved the performance of our exploratory cognitive tasks.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "kidney-function",
+   "claim": "Kidney Function",
+   "type": "safety",
+   "applies_to": "Healthy adults at usual doses",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 26,
+   "studies_basis": "de Souza Almeida 2026 meta-analysis: 26 randomized trials that measured kidney function. Most were in people without kidney disease; a few were in patients, including two small dialysis trials.",
+   "participants": 1036,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Safe",
+   "grade_override": null,
+   "grade_reason": "26 trials found no sign of kidney damage. The one blood marker that rises is a known quirk of creatine, not harm.",
+   "safety_label": "No harm found",
+   "effect_number": "Filtration measured directly: +5.89 mL/min (95% CI -0.30 to 12.08), no change. Creatinine, the blood marker: +0.14 mg/dL (0.05 to 0.22).",
+   "real_life": "No kidney harm found in healthy people. Tell your doctor you take creatine before a kidney blood test.",
+   "groups": [
+    {
+     "group": "Healthy, active adults",
+     "finding": "12 trials (356 people) found no harm, though only one small trial measured filtration directly."
+    },
+    {
+     "group": "Long-term use",
+     "finding": "Only 4 of the 26 trials ran longer than 6 months, so years of daily use are less studied."
+    },
+    {
+     "group": "People with kidney disease",
+     "finding": "Not covered by this result. No trials were found in people with kidney disease who are not on dialysis, so ask your doctor first."
+    }
+   ],
+   "dose": "Varied",
+   "duration": "Mostly 6 months or less",
+   "plain_english": "No harm found in healthy people. Creatine naturally turns into creatinine, the thing kidney blood tests look for, so your test can look worse while your kidneys are fine. When researchers measured filtration directly, nothing got worse. Long trials are few, and this doesn't cover people who already have kidney disease.",
+   "sources": [
+    {
+     "pmid": "42507286",
+     "doi": "10.1007/s11255-026-05287-x",
+     "title": "Impact of creatine supplementation on kidney health: a systematic review and meta-analysis",
+     "first_author": "de Souza Almeida",
+     "year": 2026,
+     "journal": "Int Urol Nephrol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "These findings likely reflect altered creatinine metabolism rather than kidney injury, given the absence of changes when assessed using Cr-EDTA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42035842",
+     "doi": "10.1053/j.jrn.2026.04.010",
+     "title": "The Effect of Creatine Supplementation on Kidney Function: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Tsiaras",
+     "year": 2026,
+     "journal": "J Ren Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Cre supplementation seems to relate to an increase in serum Crn, but this is not related to significant alterations in urea concentrations and eGFR.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31375416",
+     "doi": "10.1053/j.jrn.2019.05.004",
+     "title": "Effects of Creatine Supplementation on Renal Function: A Systematic Review and Meta-Analysis",
+     "first_author": "de Souza E Silva",
+     "year": 2019,
+     "journal": "J Ren Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The findings indicate that creatine supplementation does not induce renal damage in the studied amounts and durations.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "No trial evidence of harm was found. The strongest criticism is that most trials used the creatinine test, which creatine throws off, and that long trials are missing.",
+   "counter_sources": [
+    {
+     "pmid": "43050022",
+     "doi": "10.1007/s11255-026-05495-5",
+     "title": "Creatine supplementation and kidney function in healthy, physically active adults: a systematic review and meta-analysis and the evidence gap in directly measured glomerular filtration",
+     "first_author": "Raihan",
+     "year": 2026,
+     "journal": "Int Urol Nephrol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The evidence is compatible with no effect of creatine on kidney function in healthy adults but, being largely indirect and of low certainty, does not establish renal safety.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "hair-loss",
+   "claim": "Hair Loss",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: one trial that measured hair (Lak 2025, 45 people enrolled, 38 finished) and one that measured only the hormone DHT (van der Merwe 2009, 20 people).",
+   "participants": 65,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "The only trial that looked at hair found no loss. The rules need at least 4 trials before calling anything safe.",
+   "safety_label": "Too little research",
+   "effect_number": "No difference from placebo in hair growth or DHT after 12 weeks at 5 g/day. The older trial saw DHT rise 56% in one week but never checked hair.",
+   "real_life": "No proof that creatine causes hair loss.",
+   "groups": [
+    {
+     "group": "People prone to baldness",
+     "finding": "Not studied separately, so slow effects over years cannot be ruled out."
+    }
+   ],
+   "dose": "5 g/day (hair trial); 25 g/day then 5 g/day (hormone trial)",
+   "duration": "12 weeks; 3 weeks",
+   "plain_english": "The only study that actually checked people's hair found no loss. The scare comes from a 2009 study of 20 rugby players that saw a hormone go up but never looked at anyone's hair. It's marked Caution because two small studies aren't enough to close the case, not because harm was found.",
+   "sources": [
+    {
+     "pmid": "40265319",
+     "doi": "10.1080/15502783.2025.2495229",
+     "title": "Does creatine cause hair loss? A 12-week randomized controlled trial",
+     "first_author": "Lak",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences in DHT levels, DHT-to-testosterone ratio, or hair growth parameters between the creatine and placebo groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 2009 trial found DHT, a hormone linked to hair loss, rose 56% after a week of loading. The 2025 trial did not see that rise.",
+   "counter_sources": [
+    {
+     "pmid": "19741313",
+     "doi": "10.1097/JSM.0b013e3181b8b52f",
+     "title": "Three weeks of creatine monohydrate supplementation affects dihydrotestosterone to testosterone ratio in college-aged rugby players",
+     "first_author": "van der Merwe",
+     "year": 2009,
+     "journal": "Clin J Sport Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "levels of DHT increased by 56% after 7 days of creatine loading and remained 40% above baseline after 14 days maintenance (P < 0.001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-cramps",
+   "claim": "Muscle Cramps",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 20,
+   "studies_basis": "Kreider 2025 safety review: 20 creatine studies reported any cramping or muscle pain (6 placebo studies did). This is the number that reported it, not the number that set out to test it.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Cramps or muscle pain were reported a little more often with creatine, but they were rare and the difference between people was not statistically clear.",
+   "safety_label": "Rare, not settled",
+   "effect_number": "People reporting cramps or muscle pain: 0.52% on creatine, 0.07% on placebo (p = 0.085). Studies reporting it: 2.9% against 0.9% (p = 0.008).",
+   "real_life": "About 1 in 200 people on creatine reported cramps or muscle pain.",
+   "groups": [
+    {
+     "group": "College football players",
+     "finding": "Creatine users cramped less than non-users over one season (72 players), but players chose for themselves whether to take it."
+    }
+   ],
+   "dose": "Varied",
+   "duration": "Varied",
+   "plain_english": "Probably not something to worry about. Across hundreds of studies, about 1 in 200 people on creatine reported cramps or muscle pain. That's slightly more than on placebo, but some studies only wrote down side effects for the creatine group, which skews the count. In one football season, creatine users actually cramped less.",
+   "sources": [
+    {
+     "pmid": "40198156",
+     "doi": "10.1080/15502783.2025.2488937",
+     "title": "Safety of creatine supplementation: analysis of the prevalence of reported side effects in clinical trials and adverse event reports",
+     "first_author": "Kreider",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "muscle cramping/pain (PLA 0.9%, Cr 2.9%, p = 0.008) were significantly higher in the Cr group",
+     "funding_or_coi": "Disclosure statement could not be read. Check before publishing."
+    },
+    {
+     "pmid": "19295968",
+     "doi": "10.4085/1062-6050-44.2.215",
+     "title": "Does creatine supplementation hinder exercise heat tolerance or hydration status? A systematic review with meta-analyses",
+     "first_author": "Lopez",
+     "year": 2009,
+     "journal": "J Athl Train",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "No evidence supports the concept that creatine supplementation either hinders the body's ability to dissipate heat or negatively affects the athlete's body fluid balance.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2003 study of 72 college football players found less cramping in creatine users, but it was not randomized or blinded.",
+   "counter_sources": [
+    {
+     "pmid": "14608430",
+     "doi": null,
+     "title": "Cramping and Injury Incidence in Collegiate Football Players Are Reduced by Creatine Supplementation",
+     "first_author": "Greenwood",
+     "year": 2003,
+     "journal": "J Athl Train",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The incidence of cramping or injury in Division IA football players was significantly lower or proportional for creatine users compared with nonusers.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "Eckert 2025 meta-analysis: 11 trials (1,093 people), with and without depression.",
+   "participants": 1093,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average drop in symptoms is too small to matter, the trials disagree, and the review rated its own evidence very low.",
+   "safety_label": null,
+   "effect_number": "SMD -0.34 (95% CI -0.68 to -0.00), about 2.2 points on a 17-question depression scale. A change of 3 points is the least that matters.",
+   "real_life": "On average, less change than a person would be likely to notice.",
+   "groups": [
+    {
+     "group": "People with diagnosed depression",
+     "finding": "Effects looked larger, but the review found signs of bias in favor of creatine."
+    },
+    {
+     "group": "People with bipolar disorder",
+     "finding": "2 of 17 people on creatine had a manic or hypomanic episode. Talk to your doctor first."
+    }
+   ],
+   "dose": "2 to 10 g/day",
+   "duration": "Mostly 4 to 8 weeks in the trials of people with a diagnosis",
+   "plain_english": "Early and shaky. Depression scores dropped slightly more on creatine, but by less than what doctors count as a real difference. It isn't a replacement for treatment.",
+   "sources": [
+    {
+     "pmid": "41189312",
+     "doi": "10.1017/S0007114525105588",
+     "title": "Creatine supplementation for treating symptoms of depression: a systematic review and meta-analysis",
+     "first_author": "Eckert",
+     "year": 2025,
+     "journal": "Br J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "average effects were not clinically important and the true effect may be trivial or null",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41558805",
+     "doi": "10.1177/07067437251408171",
+     "title": "The Effect of Creatine Monohydrate on Mental Disorders: A Systematic Review of Randomized Controlled Trials: Effet du monohydrate de créatine sur les troubles mentaux : examen systématique des essais contrôlés à répartition aléatoire",
+     "first_author": "Jeryous Fares",
+     "year": 2026,
+     "journal": "Can J Psychiatry",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Two CrM out of 17 participants experienced hypomania/mania.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The review itself is the strongest criticism: very low certainty and substantial bias favoring creatine.",
+   "counter_sources": [
+    {
+     "pmid": "41189312",
+     "doi": "10.1017/S0007114525105588",
+     "title": "Creatine supplementation for treating symptoms of depression: a systematic review and meta-analysis",
+     "first_author": "Eckert",
+     "year": 2025,
+     "journal": "Br J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "subgroup analyses and trim-and-fill adjustments indicated substantial bias favouring creatine",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "bone-density",
+   "claim": "Bone Density",
+   "type": "benefit",
+   "applies_to": "Mostly women past menopause",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: the 5 trials in Forbes 2018 (193 people), plus Lobo 2015, Sales 2020 and Chilibeck 2023. One of the 5 combined creatine with another supplement (CLA).",
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Eight trials, including two that ran for 2 years, and bone density does not improve.",
+   "safety_label": null,
+   "effect_number": "Hip (femoral neck) bone density: 0.00 g/cm² difference (95% CI -0.01 to 0.01). Spine: 0.01 (-0.01 to 0.03).",
+   "real_life": "No denser bones on a scan.",
+   "groups": [
+    {
+     "group": "Women past menopause who lift",
+     "finding": "A 2-year trial in 237 women found no change in density, but parts of the hip bone kept a stronger shape."
+    }
+   ],
+   "dose": "1 g/day to about 0.14 g per kg a day",
+   "duration": "12 weeks to 2 years",
+   "plain_english": "Creatine doesn't build bone. Two big 2-year trials found no change in bone density. One did see the hip bone hold its shape a little better, but nobody has shown that means fewer fractures.",
+   "sources": [
+    {
+     "pmid": "29740583",
+     "doi": "10.3389/fnut.2018.00027",
+     "title": "Creatine Supplementation During Resistance Training Does Not Lead to Greater Bone Mineral Density in Older Humans: A Brief Meta-Analysis",
+     "first_author": "Forbes",
+     "year": 2018,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Our meta-analyses revealed no significant effect on whole body, hip, femoral neck, or lumbar spine BMD when comparing creatine and resistance training to resistance training alone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37144634",
+     "doi": "10.1249/MSS.0000000000003202",
+     "title": "A 2-yr Randomized Controlled Trial on Creatine Supplementation during Exercise for Postmenopausal Bone Health",
+     "first_author": "Chilibeck",
+     "year": 2023,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "creatine supplementation had no effect on BMD of the femoral neck",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31257405",
+     "doi": "10.1093/gerona/glz162",
+     "title": "Creatine Supplementation (3 g/d) and Bone Health in Older Women: A 2-Year, Randomized, Placebo-Controlled Trial",
+     "first_author": "Sales",
+     "year": 2020,
+     "journal": "J Gerontol A Biol Sci Med Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Creatine supplementation more than 2 years did not improve bone health in older, postmenopausal women with osteopenia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42141930",
+     "doi": "10.1080/15502783.2026.2668435",
+     "title": "Creatine monohydrate for lean mass, strength, and bone density in postmenopausal women: a systematic review and meta-analysis",
+     "first_author": "Naddafha",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "creatine does not improve DXA BMD as a standalone intervention",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 1-year trial (33 women analyzed) found creatine plus lifting slowed bone loss at the hip. The larger 2-year follow-up trial did not confirm it.",
+   "counter_sources": [
+    {
+     "pmid": "25386713",
+     "doi": "10.1249/MSS.0000000000000571",
+     "title": "Effects of Creatine and Resistance Training on Bone Health in Postmenopausal Women",
+     "first_author": "Chilibeck",
+     "year": 2015,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Twelve months of Cr supplementation during a resistance training program preserves femoral neck BMD",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_basis": "Delpino 2022 meta-analysis: 9 studies of blood sugar or insulin outcomes. Its abstract does not say how many of the 9 went into the fasting glucose number.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Fasting blood sugar did not change when the trials were pooled.",
+   "safety_label": null,
+   "effect_number": "Fasting glucose: SMD 0.05 (95% CI -0.53 to 0.63), meaning no change.",
+   "real_life": "No change in fasting blood sugar for healthy people.",
+   "groups": [
+    {
+     "group": "People with type 2 diabetes",
+     "finding": "One 25-person trial with exercise saw HbA1c, a 3-month blood sugar average, drop 1.1 points (0.4 to 1.9). A review of 3 small trials (87 people) rated the evidence low certainty."
+    },
+    {
+     "group": "Healthy inactive men",
+     "finding": "One 22-person trial with cardio found better handling of a sugar drink but no change in insulin sensitivity."
+    }
+   ],
+   "dose": "Varied; about 10 g/day in the trial of healthy men",
+   "duration": "12 weeks in the trial of healthy men",
+   "plain_english": "For healthy people, creatine doesn't change blood sugar. There's an interesting early result in people with type 2 diabetes who also exercise, but it comes from very small trials. If you have diabetes, talk to your doctor before adding it.",
+   "sources": [
+    {
+     "pmid": "35063192",
+     "doi": "10.1016/j.clnesp.2021.11.006",
+     "title": "Does creatine supplementation improve glycemic control and insulin resistance in healthy and diabetic patients? A systematic review and meta-analysis",
+     "first_author": "Delpino",
+     "year": 2022,
+     "journal": "Clin Nutr ESPEN",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there are no significant effect on fasting blood glucose [SMD: 0.05; CI95%: -0.53, 0.63; p = 0.28; I2 = 22%]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34931982",
+     "doi": "10.2174/1573399817666210712151737",
+     "title": "Creatine Supplementation in Type 2 Diabetic Patients: A Systematic Review of Randomized Clinical Trials",
+     "first_author": "Mancini de Sousa",
+     "year": 2022,
+     "journal": "Curr Diabetes Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Based on the low certainty of evidence, creatine supplementation was shown to be a hypoglycemic intervention for patients with type 2 diabetes",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two small trials point to a benefit when creatine is combined with exercise.",
+   "counter_sources": [
+    {
+     "pmid": "20881878",
+     "doi": "10.1249/MSS.0b013e3181fcee7d",
+     "title": "Creatine in type 2 diabetes: a randomized, double-blind, placebo-controlled trial",
+     "first_author": "Gualano",
+     "year": 2011,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Creatine supplementation combined with an exercise program improves glycemic control in type 2 diabetic patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17396216",
+     "doi": "10.1007/s00726-007-0508-1",
+     "title": "Effects of creatine supplementation on glucose tolerance and insulin sensitivity in sedentary healthy males undergoing aerobic training",
+     "first_author": "Gualano",
+     "year": 2008,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "can improve glucose tolerance but does not affect insulin sensitivity",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 14,
+   "studies_basis": "Counted by hand: 12 studies listed in a 2021 expert review (Antonio), plus van der Merwe 2009 and Lak 2025. The 2021 review does not say how many of its 12 were randomized.",
+   "participants": null,
+   "consistency": "high",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Most studies found no change in testosterone.",
+   "safety_label": null,
+   "effect_number": "No pooled number exists. 12 of 14 studies saw no change; 2 saw small rises too minor to matter.",
+   "real_life": "Creatine is not a testosterone booster or a steroid.",
+   "groups": [],
+   "dose": "3 to 25 g/day",
+   "duration": "6 days to 12 weeks",
+   "plain_english": "Creatine doesn't raise testosterone in any way that matters. It isn't a steroid and doesn't act like one. Your strength gains come from having more quick energy for hard sets.",
+   "sources": [
+    {
+     "pmid": "33557850",
+     "doi": "10.1186/s12970-021-00412-w",
+     "title": "Common questions and misconceptions about creatine supplementation: what does the scientific evidence really show?",
+     "first_author": "Antonio",
+     "year": 2021,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the current body of evidence does not indicate that creatine supplementation increases total testosterone",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40265319",
+     "doi": "10.1080/15502783.2025.2495229",
+     "title": "Does creatine cause hair loss? A 12-week randomized controlled trial",
+     "first_author": "Lak",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no group-by-time interactions observed for any hormones or hair-related outcomes (p > 0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two short studies reported small rises in total testosterone after 6 to 7 days.",
+   "counter_sources": [
+    {
+     "pmid": "33557850",
+     "doi": "10.1186/s12970-021-00412-w",
+     "title": "Common questions and misconceptions about creatine supplementation: what does the scientific evidence really show?",
+     "first_author": "Antonio",
+     "year": 2021,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Two studies reported small, physiologically insignificant increases in total testosterone after six and seven days of supplementation",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "de Camargo 2026 meta-analysis: 8 randomized trials of inflammation markers. The abstract does not say how many measured CRP specifically.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Eight trials found no change in inflammation markers.",
+   "safety_label": null,
+   "effect_number": "CRP with ongoing use: SMD -0.11 (95% CI -0.69 to 0.48), meaning no change.",
+   "real_life": "No change on a blood test for inflammation.",
+   "groups": [],
+   "dose": "Varied",
+   "duration": "Varied",
+   "plain_english": "Creatine doesn't lower inflammation in your blood. Some studies saw a drop after brutal endurance events, but overall there's no effect.",
+   "sources": [
+    {
+     "pmid": "41798953",
+     "doi": "10.3389/fimmu.2026.1743603",
+     "title": "Impact of creatine supplementation on inflammation: evidence from a systematic review and meta-analysis of randomized double-blind placebo trials",
+     "first_author": "de Camargo",
+     "year": 2026,
+     "journal": "Front Immunol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Creatine supplementation does not significantly reduce inflammatory biomarkers in humans based on current evidence.",
+     "funding_or_coi": "A correction was published in 2026 (10.3389/fimmu.2026.1840983)."
+    }
+   ],
+   "counter_evidence": "The same review notes some benefit after intense endurance exercise, with inconsistent results.",
+   "counter_sources": [
+    {
+     "pmid": "41798953",
+     "doi": "10.3389/fimmu.2026.1743603",
+     "title": "Impact of creatine supplementation on inflammation: evidence from a systematic review and meta-analysis of randomized double-blind placebo trials",
+     "first_author": "de Camargo",
+     "year": 2026,
+     "journal": "Front Immunol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Although certain benefits were observed under intense endurance conditions, results remain inconsistent across populations.",
+     "funding_or_coi": "A correction was published in 2026 (10.3389/fimmu.2026.1840983)."
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Gimenez 2026 meta-analysis: 8 randomized trials of blood fats. The abstract does not say how many measured LDL specifically.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Eight trials found no clear change in LDL.",
+   "safety_label": null,
+   "effect_number": "+4.08 mg/dL (95% CI -2.55 to 10.70), meaning no clear change.",
+   "real_life": "No meaningful change on a cholesterol test.",
+   "groups": [],
+   "dose": "Varied",
+   "duration": "Varied",
+   "plain_english": "Creatine doesn't help or hurt your cholesterol in any clear way. HDL and triglycerides didn't move either.",
+   "sources": [
+    {
+     "pmid": "42180567",
+     "doi": "10.3389/fnut.2026.1787009",
+     "title": "Does creatine affect lipid profile? a systematic review and meta-analysis of randomized placebo-controlled trials",
+     "first_author": "Gimenez",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Creatine supplementation did not demonstrate clinically relevant effects on lipid profiles.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: creatine[Title] with lipid, cholesterol and safety terms in meta-analyses and systematic reviews",
+   "counter_sources": []
+  }
+ ],
+ "medical_notes": [
+  {
+   "note": "Dialysis: small trials in people on dialysis hint at better muscle and nutrition scores, but the review says better trials are needed. Only under a kidney doctor.",
+   "sources": [
+    {
+     "pmid": "43076467",
+     "doi": "10.1111/hdi.70130",
+     "title": "Effect of Creatine Supplementation on Nutritional Status in Patients on Maintenance Hemodialysis: A Systematic Review",
+     "first_author": "Figueiredo",
+     "year": 2026,
+     "journal": "Hemodial Int",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Most of the included studies reported possible signals of benefit that require confirmation in adequately powered and low-bias trials.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "note": "Bipolar disorder: 2 of 17 people taking creatine in one bipolar depression trial had a manic or hypomanic episode. Speak to a doctor first.",
+   "sources": [
+    {
+     "pmid": "41558805",
+     "doi": "10.1177/07067437251408171",
+     "title": "The Effect of Creatine Monohydrate on Mental Disorders: A Systematic Review of Randomized Controlled Trials: Effet du monohydrate de créatine sur les troubles mentaux : examen systématique des essais contrôlés à répartition aléatoire",
+     "first_author": "Jeryous Fares",
+     "year": 2026,
+     "journal": "Can J Psychiatry",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Two CrM out of 17 participants experienced hypomania/mania.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "3 to 5 g of creatine monohydrate a day, every day.",
+  "timing": "Any time of day. Loading is optional: 20 g/day (four 5 g doses) for about 6 days fills your muscles in a week, while 3 g/day gets to about the same place in 4 weeks. If you load, split the doses to spare your stomach.",
+  "with_food": "With or without food. Adding carbs did not build more muscle in a 2024 review.",
+  "sources": [
+   {
+    "pmid": "8828669",
+    "doi": "10.1152/jappl.1996.81.1.232",
+    "title": "Muscle creatine loading in men",
+    "first_author": "Hultman",
+    "year": 1996,
+    "journal": "J Appl Physiol (1985)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The ingestion of 3 g creatine/day is in the long term likely to be as effective at raising tissue levels as this higher dose.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18373286",
+    "doi": "10.1080/15438620701693280",
+    "title": "Gastrointestinal distress after creatine supplementation in athletes: are side effects dose dependent?",
+    "first_author": "Ostojic",
+    "year": 2008,
+    "journal": "Res Sports Med",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The risk of diarrhoea may be increased, however, following intake of 10 grams of creatine per single serving.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39074168",
+    "doi": "10.1519/JSC.0000000000004862",
+    "title": "The Effect of Creatine Supplementation on Resistance Training-Based Changes to Body Composition: A Systematic Review and Meta-analysis",
+    "first_author": "Desai",
+    "year": 2024,
+    "journal": "J Strength Cond Res",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Concurrent carbohydrate ingestion did not enhance the hypertrophy benefits of creatine.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42280432",
+    "doi": "10.3390/nu18111789",
+    "title": "Acute Creatine Ingestion Before Resistance Training Enhances Strength Performance More than Ingestion During or After Training: A Randomized Crossover Pilot Trial",
+    "first_author": "Ben Maaoui",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the findings are exploratory and have to be confirmed with a higher sample size and robust placebo/control structures",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Creatine monohydrate",
+   "what_we_know": "The one to buy. It was used in 275 of 343 trials (80%), so nearly every result here is about this form. A 2022 market check also found it the cheapest.",
+   "sources": [
+    {
+     "pmid": "42654277",
+     "doi": "10.3390/nu18162697",
+     "title": "Methodological Approaches to Bioavailability of Oral Creatine in Randomized Controlled Trials: A Meta-Research Study",
+     "first_author": "Bučević Popović",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Creatine monohydrate was the most commonly used formulation, reported in 275 (80.2%) trials",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36000773",
+     "doi": "10.1519/JSC.0000000000003873",
+     "title": "Efficacy of Alternative Forms of Creatine Supplementation on Improving Performance and Body Composition in Healthy Subjects: A Systematic Review",
+     "first_author": "Fazio",
+     "year": 2022,
+     "journal": "J Strength Cond Res",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "CrM remains as the most extensively studied form of creatine that shows efficacy, safety, and lowest cost to consumer",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Creatine HCl",
+   "what_we_know": "No good reason to pay more yet. An 8-week lifting trial (40 people) found it no better than monohydrate. A 4-week trial in 40 soccer players found it did better on jumps and sprints. They conflict, and each group had only about 10 people.",
+   "sources": [
+    {
+     "pmid": "39545789",
+     "doi": "10.33549/physiolres.935323",
+     "title": "Supplementing With Which Form of Creatine (Hydrochloride or Monohydrate) Alongside Resistance Training Can Have More Impacts on Anabolic/Catabolic Hormones, Strength and Body Composition?",
+     "first_author": "Eghbali",
+     "year": 2024,
+     "journal": "Physiol Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "with Cr-HCl showing no benefit over CrM",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42720250",
+     "doi": "10.1080/15502783.2026.2721147",
+     "title": "Creatine formulations and repeated sprint training: effects on physical and physiological adaptations in soccer players during the short-term preparation phase",
+     "first_author": "Duan",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the Ee and Hcl forms of Cr showed superior gains (p < 0.05) in physical performance and peak power compared to the Mon form after the 4-week intervention",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Creatine ethyl ester",
+   "what_we_know": "Skip it for now. A 7-week trial in 30 men found it worse than monohydrate at raising creatine in blood and muscle. The 2026 soccer trial found the opposite for performance. Both are small.",
+   "sources": [
+    {
+     "pmid": "19228401",
+     "doi": "10.1186/1550-2783-6-6",
+     "title": "The effects of creatine ethyl ester supplementation combined with heavy resistance training on body composition, muscle performance, and serum and muscle creatine levels",
+     "first_author": "Spillane",
+     "year": 2009,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "when compared to creatine monohydrate, creatine ethyl ester was not as effective at increasing serum and muscle creatine levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42720250",
+     "doi": "10.1080/15502783.2026.2721147",
+     "title": "Creatine formulations and repeated sprint training: effects on physical and physiological adaptations in soccer players during the short-term preparation phase",
+     "first_author": "Duan",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the Ee and Hcl forms of Cr showed superior gains (p < 0.05) in physical performance and peak power compared to the Mon form after the 4-week intervention",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Buffered creatine (Kre-Alkalyn)",
+   "what_we_know": "One 28-day trial in 36 lifters found it no better than monohydrate. A monohydrate maker paid for that study.",
+   "sources": [
+    {
+     "pmid": "22971354",
+     "doi": "10.1186/1550-2783-9-43",
+     "title": "A buffered form of creatine does not promote greater changes in muscle creatine content, body composition, or training adaptations than creatine monohydrate",
+     "first_author": "Jagim",
+     "year": 2012,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A buffered form of creatine does not promote greater changes in muscle creatine content, body composition, or training adaptations than creatine monohydrate.",
+     "funding_or_coi": "Funded by AlzChem AG, a creatine monohydrate maker (a competitor of the buffered product), through a grant to Texas A&M University."
+    }
+   ]
+  },
+  {
+   "form": "Nitrate, citrate, malate, pyruvate, magnesium chelate",
+   "what_we_know": "Barely tested against monohydrate (3 direct trials in a 2022 review), with no consistent benefit over placebo.",
+   "sources": [
+    {
+     "pmid": "36000773",
+     "doi": "10.1519/JSC.0000000000003873",
+     "title": "Efficacy of Alternative Forms of Creatine Supplementation on Improving Performance and Body Composition in Healthy Subjects: A Systematic Review",
+     "first_author": "Fazio",
+     "year": 2022,
+     "journal": "J Strength Cond Res",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "CrM remains as the most extensively studied form of creatine that shows efficacy, safety, and lowest cost to consumer",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No official government limit was found. Industry-linked scientists set 5 g/day as a well-supported long-term level in 2006. A sports nutrition society says up to 30 g/day for 5 years has been safe in healthy people.",
+  "side_effects": "About 2 lb (0.9 kg) of weight gain. Upset stomach or diarrhea in some people, more likely with 10 g at once. Across 685 trials, side effects came up about as often as with placebo (13.7% against 13.2% of studies).",
+  "interactions": "Blood tests: creatine can make a standard kidney test look worse than it is, so tell whoever orders your labs. Medicines that can harm the kidneys: ask your doctor first.",
+  "talk_to_clinician_first": "Anyone with kidney disease, taking medicines that can harm the kidneys, pregnant, under 18, or with bipolar disorder.",
+  "sources": [
+   {
+    "pmid": "16814437",
+    "doi": "10.1016/j.yrtph.2006.05.005",
+    "title": "Risk assessment for creatine monohydrate",
+    "first_author": "Shao",
+    "year": 2006,
+    "journal": "Regul Toxicol Pharmacol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the data for intakes above 5 g/d are not sufficient for a confident conclusion of long-term safety",
+    "funding_or_coi": "Listed author affiliation is the Council for Responsible Nutrition."
+   },
+   {
+    "pmid": "28615996",
+    "doi": "10.1186/s12970-017-0173-z",
+    "title": "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine",
+    "first_author": "Kreider",
+    "year": 2017,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "These studies show that short and long-term supplementation (up to 30 g/day for 5 years) is safe and well-tolerated in healthy individuals",
+    "funding_or_coi": "Several authors list company affiliations in PubMed (for example Post Active Nutrition, Vitargo Global Sciences, Supplement Safety Solutions)."
+   },
+   {
+    "pmid": "40198156",
+    "doi": "10.1080/15502783.2025.2488937",
+    "title": "Safety of creatine supplementation: analysis of the prevalence of reported side effects in clinical trials and adverse event reports",
+    "first_author": "Kreider",
+    "year": 2025,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Side effects were reported in 13.2% of studies in the PLA groups and 13.7% of studies in the Cr-supplemented groups, with no significant differences observed between the groups (p = 0.776).",
+    "funding_or_coi": "Disclosure statement could not be read. Check before publishing."
+   },
+   {
+    "pmid": "18373286",
+    "doi": "10.1080/15438620701693280",
+    "title": "Gastrointestinal distress after creatine supplementation in athletes: are side effects dose dependent?",
+    "first_author": "Ostojic",
+    "year": 2008,
+    "journal": "Res Sports Med",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The risk of diarrhoea may be increased, however, following intake of 10 grams of creatine per single serving.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42507286",
+    "doi": "10.1007/s11255-026-05287-x",
+    "title": "Impact of creatine supplementation on kidney health: a systematic review and meta-analysis",
+    "first_author": "de Souza Almeida",
+    "year": 2026,
+    "journal": "Int Urol Nephrol",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Creatine supplementation was associated with a significant increase in serum creatinine levels (MD, 0.14 mg/dL; 95% CI 0.05-0.22; P = .002; I^2^ = 93.9%)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15273072",
+    "doi": "10.1080/j157v04n01_01",
+    "title": "Effects of creatine supplementation on renal function",
+    "first_author": "Yoshizumi",
+    "year": 2004,
+    "journal": "J Herb Pharmacother",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "In people with a history of renal disease or those taking nephrotoxic medications, creatine may be associated with an increased risk of renal dysfunction.",
+    "funding_or_coi": "DOI came from Scite; PubMed lists none."
+   },
+   {
+    "pmid": "41404326",
+    "doi": "10.3389/fnut.2025.1682746",
+    "title": "A short review of the most common safety concerns regarding creatine ingestion",
+    "first_author": "Longobardi",
+    "year": 2025,
+    "journal": "Front Nutr",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "caution is advised for those with pre-existing kidney conditions and pregnant women, as evidence is lacking for these populations",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39553021",
+    "doi": "10.7759/cureus.71638",
+    "title": "Creatine Supplementation in Depression: A Review of Mechanisms, Efficacy, Clinical Outcomes, and Future Directions",
+    "first_author": "Juneja",
+    "year": 2024,
+    "journal": "Cureus",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "caution is warranted due to potential side effects such as manic episodes in bipolar disorder and renal function impairment in patients with kidney dysfunction",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Creatine wrecks your kidneys",
+   "reality": "No harm found in healthy people across 26 trials. Creatine turns into creatinine, the thing kidney tests look for, so the test can look worse while your kidneys are fine.",
+   "sources": [
+    {
+     "pmid": "42507286",
+     "doi": "10.1007/s11255-026-05287-x",
+     "title": "Impact of creatine supplementation on kidney health: a systematic review and meta-analysis",
+     "first_author": "de Souza Almeida",
+     "year": 2026,
+     "journal": "Int Urol Nephrol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "These findings likely reflect altered creatinine metabolism rather than kidney injury, given the absence of changes when assessed using Cr-EDTA.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Creatine makes your hair fall out",
+   "reality": "The scare comes from a 2009 study of 20 rugby players that measured a hormone, not hair. The first trial to check hair (2025, 12 weeks) found no loss. It's one short trial, so it isn't the last word.",
+   "sources": [
+    {
+     "pmid": "40265319",
+     "doi": "10.1080/15502783.2025.2495229",
+     "title": "Does creatine cause hair loss? A 12-week randomized controlled trial",
+     "first_author": "Lak",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences in DHT levels, DHT-to-testosterone ratio, or hair growth parameters between the creatine and placebo groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19741313",
+     "doi": "10.1097/JSM.0b013e3181b8b52f",
+     "title": "Three weeks of creatine monohydrate supplementation affects dihydrotestosterone to testosterone ratio in college-aged rugby players",
+     "first_author": "van der Merwe",
+     "year": 2009,
+     "journal": "Clin J Sport Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "levels of DHT increased by 56% after 7 days of creatine loading and remained 40% above baseline after 14 days maintenance (P < 0.001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Creatine dehydrates you",
+   "reality": "Trials of exercise in the heat found no problem with body temperature or fluid balance at normal doses.",
+   "sources": [
+    {
+     "pmid": "19295968",
+     "doi": "10.4085/1062-6050-44.2.215",
+     "title": "Does creatine supplementation hinder exercise heat tolerance or hydration status? A systematic review with meta-analyses",
+     "first_author": "Lopez",
+     "year": 2009,
+     "journal": "J Athl Train",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "No evidence supports the concept that creatine supplementation either hinders the body's ability to dissipate heat or negatively affects the athlete's body fluid balance.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Creatine makes you puffy",
+   "reality": "You do hold more water. In a 32-person study, it was spread through the body in the normal way, not pooled in one place. It is a small, older study.",
+   "sources": [
+    {
+     "pmid": "12937471",
+     "doi": null,
+     "title": "Creatine Supplementation Increases Total Body Water Without Altering Fluid Distribution",
+     "first_author": "Powers",
+     "year": 2003,
+     "journal": "J Athl Train",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The Cr supplementation protocol was effective for increasing muscle Cr concentrations, body mass, and TBW; however, fluid distribution was not changed.",
+     "funding_or_coi": "No DOI in PubMed, so Scite could not verify it. Record taken from PubMed only."
+    }
+   ]
+  },
+  {
+   "claim": "You have to do a loading phase",
+   "reality": "Nope. Loading just gets you there faster: about 1 week instead of about 4.",
+   "sources": [
+    {
+     "pmid": "8828669",
+     "doi": "10.1152/jappl.1996.81.1.232",
+     "title": "Muscle creatine loading in men",
+     "first_author": "Hultman",
+     "year": 1996,
+     "journal": "J Appl Physiol (1985)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A similar, but more gradual, 20% increase in muscle total creatine concentration was observed over a period of 28 days when supplementation was undertaken at a rate of 3 g/day.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Caffeine cancels out creatine",
+   "reality": "Not proven. A coffee before training after you have loaded seems fine. Daily caffeine during a loading phase had mixed results in a few small studies.",
+   "sources": [
+    {
+     "pmid": "35016154",
+     "doi": "10.1123/ijsnem.2021-0262",
+     "title": "Interaction Between Caffeine and Creatine When Used as Concurrent Ergogenic Supplements: A Systematic Review",
+     "first_author": "Elosegui",
+     "year": 2022,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "CRE loading does not seem to interfere in the acute effect of CAF. However, chronic SUP of CAF during CRE loading could interfere in the beneficial effect of CRE.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34845944",
+     "doi": "10.1080/10408398.2021.2007470",
+     "title": "Effects of creatine and caffeine ingestion in combination on exercise performance: A systematic review",
+     "first_author": "Marinho",
+     "year": 2023,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The combination CAF + CRE seems to provide additional benefits to exercise performance when CAF is acutely ingested after a CRE loading.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "surprises": [
+  {
+   "finding": "In a 2025 trial, people gained about 1 lb of extra lean mass in the first week on creatine, before any lifting. Over the next 12 weeks of training, both groups grew the same.",
+   "hook_angle": "Your creatine gains might have happened before you touched a weight.",
+   "sources": [
+    {
+     "pmid": "40292479",
+     "doi": "10.3390/nu17061081",
+     "title": "The Effect of Creatine Supplementation on Lean Body Mass with and Without Resistance Training",
+     "first_author": "Desai",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After the 7-day wash-in, the supplement group gained 0.51 ± 1.79 kg more lean body mass than the control group (p = 0.03).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "The studies behind \"creatine boosts memory\" counted some people more than once. When one team re-ran its numbers properly, the overall benefit was no longer clear, except in older adults.",
+   "hook_angle": "The study behind \"creatine makes you smarter\" counted people twice.",
+   "sources": [
+    {
+     "pmid": "42039906",
+     "doi": "10.3389/fnut.2026.1716285",
+     "title": "Commentary: The effects of creatine supplementation on cognitive function in adults: a systematic review and meta-analysis",
+     "first_author": "Citherlet",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the overall effect of creatine on memory reported in their 2023 study was no longer significant, except in older adults",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "In a 2026 survey of 2,178 creatine users, brain power was the top reason to take it (67.8%). About 64% of those people noticed no brain benefit.",
+   "hook_angle": "The top reason people take creatine now isn't muscle.",
+   "sources": [
+    {
+     "pmid": "42479961",
+     "doi": "10.1080/15502783.2026.2702952",
+     "title": "Real-world creatine supplementation: a large-scale cross-sectional study of use, knowledge, and experiences",
+     "first_author": "Burridge",
+     "year": 2026,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Cognitive performance was the most commonly endorsed goal (67.8%) yet showed the largest within-person unmet-expectation rate (64.4% of cognitive-goal endorsers did not perceive a matched cognitive benefit",
+     "funding_or_coi": "Two of the four authors list SuppCo Inc., whose app users were surveyed."
+    }
+   ]
+  },
+  {
+   "finding": "The hair loss scare leans on one 2009 study that never looked at hair. The first trial to measure hair came out in 2025 and found no loss.",
+   "hook_angle": "The study that started the creatine hair loss panic never checked anyone's hair.",
+   "sources": [
+    {
+     "pmid": "40265319",
+     "doi": "10.1080/15502783.2025.2495229",
+     "title": "Does creatine cause hair loss? A 12-week randomized controlled trial",
+     "first_author": "Lak",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This study was the first to directly assess hair follicle health following creatine supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19741313",
+     "doi": "10.1097/JSM.0b013e3181b8b52f",
+     "title": "Three weeks of creatine monohydrate supplementation affects dihydrotestosterone to testosterone ratio in college-aged rugby players",
+     "first_author": "van der Merwe",
+     "year": 2009,
+     "journal": "Clin J Sport Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "College-aged rugby players (n = 20) volunteered for the study",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "Of 61 creatine and lifting trials in a 2025 review, 37 (about 61%) had at least some industry sponsorship.",
+   "hook_angle": "Creatine works. But look who paid for the studies.",
+   "sources": [
+    {
+     "pmid": "41433021",
+     "doi": "10.1080/15502783.2025.2586523",
+     "title": "Creatine supplementation and resistance training: a comparison between novice and experienced lifters - a systematic review and dose-response meta-analysis",
+     "first_author": "Ashtary-Larky",
+     "year": 2025,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "37 studies (60.7%) received partial or complete industry sponsorship",
+     "funding_or_coi": "The review counted funding of its 61 included trials: 37 (60.7%) had partial or complete industry sponsorship."
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "Muscle Strength is graded A by the rules, but it is close: corrected for small-study bias the effect is small (about 0.35), and the main review rates its evidence low to moderate.",
+  "Body Weight has no good or bad direction for creatine, so the direction is set to neutral and the grade only says how sure the gain is.",
+  "Memory (12) and Cognition (13) counts were made by hand from the study table in Xu 2024. The same trials appear in both.",
+  "Newer small trials of cognition, soreness and hair may exist beyond the reviews used and are not all in the counts.",
+  "Muscle Cramps: no pooled analysis of trials designed to test cramps was found. The 20 is studies that reported cramps or muscle pain, and muscle pain cannot be separated from cramps.",
+  "Digestive Side Effects: the count covers women-only studies. Kreider 2025 prints two different shares of creatine studies reporting stomach issues (4.9% and 9.2%), so that figure was not used.",
+  "Blood Glucose, Inflammation and LDL Cholesterol: the count is studies in a review of that topic; the exact number behind each single marker is not in the abstract.",
+  "Endurance: 13 performance studies were used rather than the 19 VO2max trials, because times and distances matter more to a buyer. The 19 trials point slightly the wrong way.",
+  "No clean figure for how much of the early lean mass gain is water was found.",
+  "Kidney reviews partly disagree on the creatinine-based filtration estimate: it fell by 10.75 mL/min in de Souza Almeida 2026 and was not clearly lower in Tsiaras 2026. Both read it as a testing quirk. Naeini 2025 (PMID 41199218) prints creatinine in units that look wrong, so it was not used.",
+  "The corrected memory analysis is known only through the 2026 commentary.",
+  "Industry disclosure for the big safety paper (Kreider 2025) could not be read. An empty funding field means not seen, never none.",
+  "Under-18s are listed under talk to a clinician as a precaution; adolescent safety reviews were not opened in full."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "creatine[Title] meta-analysis or systematic review titles from 2022",
+   "results": "78"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine soreness, muscle damage, recovery reviews",
+   "results": "16"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine soreness or muscle damage randomized or placebo from 2020",
+   "results": "14"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine glucose, HbA1c, insulin reviews",
+   "results": "5"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine glucose randomized",
+   "results": "47"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine depression reviews or trials",
+   "results": "32"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine cramps",
+   "results": "24"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine \"muscle cramps\" placebo",
+   "results": "2"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine bone reviews",
+   "results": "9"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine bone randomized",
+   "results": "32"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine cognition or memory randomized or meta-analysis from 2023",
+   "results": "34"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine VO2max, aerobic, endurance meta-analyses",
+   "results": "45"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine sprint or anaerobic meta-analyses",
+   "results": "11"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine hair, DHT, testosterone",
+   "results": "20"
+  },
+  {
+   "tool": "PubMed",
+   "query": "creatine safety, adverse events, gastrointestinal reviews",
+   "results": "27"
+  },
+  {
+   "tool": "PubMed",
+   "query": "Prokopidis creatine memory",
+   "results": "3"
+  }
+ ]
+}

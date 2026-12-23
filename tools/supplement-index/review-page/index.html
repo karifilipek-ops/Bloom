@@ -2,96 +2,69 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Supplement pilot review</title>
-<meta name="claude:search" content="Draft evidence review of five supplements (creatine, magnesium, vitamin D, BCAAs, fish oil) for a supplement research index. A board sorts every benefit by what the studies show, each with a letter for how sure the evidence is. Tap one to read the plain-English answer, the numbers, the best evidence against it and the studies. Pixel type on pale lavender.">
+<meta name="claude:search" content="Draft evidence tables for five supplements (creatine, magnesium, vitamin D, BCAAs, fish oil) for a supplement research index. Pick a supplement and read one row per claim: grade, effect size and number of studies. Open a row for the plain-English answer and the studies behind it. Pixel type on pale lavender.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7ebf8,#1a1830);--card:light-dark(#fff,#28254a);--soft:light-dark(#f7f8fd,#211f3d);--ink:light-dark(#1d1b2e,#f1effb);--ink2:light-dark(#4d5170,#c2c4e0);--line:light-dark(#d5d8ee,#423e6e);--lav:light-dark(#bcb2f6,#6e62bd);
---yes:light-dark(#dff3e7,#1d4a37);--yesi:light-dark(#155d3b,#b4f0cf);--may:light-dark(#fbf0d6,#51411a);--mayi:light-dark(#6b4a06,#f7dfa3);--no:light-dark(#e3e6f4,#3a3862);--noi:light-dark(#3f4462,#d3d5ee);--bad:light-dark(#fdecee,#5a2230);--badi:light-dark(#a51f30,#ffc4cb)}
+:root{color-scheme:light dark;--bg:light-dark(#e7ebf8,#1a1830);--card:light-dark(#fff,#28254a);--soft:light-dark(#f7f8fd,#211f3d);--ink:light-dark(#1d1b2e,#f1effb);--ink2:light-dark(#4d5170,#c2c4e0);--line:light-dark(#d5d8ee,#423e6e);--lav:light-dark(#bcb2f6,#6e62bd);--onlav:light-dark(#1d1b2e,#fff);
+--A:#2f9e63;--Ai:#fff;--B:#a9dfbd;--Bi:#0f4429;--C:#f5d06b;--Ci:#4a3600;--D:#c6c9da;--Di:#2c2f49;--F:#d94557;--Fi:#fff;--O:#f3a55a;--Oi:#4a2500}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:21px/1.32 VT323,"Courier New",monospace;overflow-x:clip}
-.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+.band{padding:clamp(24px,4vw,44px) max(4vw,16px)}.band>*{max-width:980px;margin-inline:auto}
 h1{font-size:clamp(38px,6vw,52px);line-height:1;font-weight:400;margin-block:0 10px;text-wrap:balance}
-h2{font-size:36px;line-height:1;font-weight:400;margin-block:0 12px}h3{font-size:27px;line-height:1.1;font-weight:400;margin:26px 0 8px}
-p{margin:0 0 10px}.band>.lead{padding-right:max(0px,calc(100% - 46em))}.mut{color:var(--ink2)}
-a{color:inherit;text-underline-offset:3px}
+h2{font-size:36px;line-height:1;font-weight:400;margin-block:0 12px}h3{font-size:27px;line-height:1.1;font-weight:400;margin:28px 0 8px}
+p{margin:0 0 10px}.mut{color:var(--ink2)}a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
-#board{display:grid;gap:12px;margin-top:22px}
-.row{background:var(--card);border-radius:16px;padding:14px 16px 16px;box-shadow:0 4px 0 var(--line)}
-.row header{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:8px}.row header b{font-weight:400;font-size:29px}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.cols h4{font-weight:400;font-size:18px;margin:0 0 6px;color:var(--ink2)}
-.chip{display:flex;width:100%;align-items:center;gap:8px;min-height:44px;margin-bottom:6px;padding:5px 8px 5px 6px;border:0;border-radius:10px;font:inherit;font-size:19px;line-height:1.05;text-align:left;cursor:pointer;text-decoration:none}
-.g{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--card);color:var(--ink);font:26px/1 "Jersey 10",VT323,monospace}
-.yes{background:var(--yes);color:var(--yesi)}.may{background:var(--may);color:var(--mayi)}.no{background:var(--no);color:var(--noi)}.bad{background:var(--bad);color:var(--badi)}
-.dec{background:var(--lav);color:light-dark(#1d1b2e,#fff)}
-#calls{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-#calls article{background:var(--card);color:var(--ink);border-radius:16px;padding:18px}#calls h3{margin-top:0}
-.pick{background:var(--soft);border-radius:10px;padding:8px 12px;margin:10px 0 0}
-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-nav button{flex:none;min-height:48px;padding:8px 18px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:inherit;box-shadow:0 3px 0 var(--line);cursor:pointer}nav [aria-selected=true]{background:var(--lav);color:light-dark(#1d1b2e,#fff)}
-details{background:var(--card);border-radius:14px;margin-bottom:8px}
-summary{display:flex;gap:10px;align-items:center;min-height:52px;padding:8px 12px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-summary .t{flex:1;line-height:1.1}summary .t small{display:block;font-size:18px;color:var(--ink2);margin-top:3px}
-summary .g{background:var(--soft)}
-.tag{flex:none;padding:4px 10px;border-radius:8px;font-size:18px;line-height:1.1}
-.in{padding:2px 16px 16px}.in dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:12px 0}.in dt{color:var(--ink2)}.in dd{margin:0}
+.g{display:inline-grid;place-items:center;min-width:38px;height:34px;padding:0 9px;border-radius:8px;font:26px/1 "Jersey 10",VT323,monospace;background:var(--D);color:var(--Di)}
+.gA,.gSafe{background:var(--A);color:var(--Ai)}.gB{background:var(--B);color:var(--Bi)}.gC{background:var(--C);color:var(--Ci)}.gF,.gHarm{background:var(--F);color:var(--Fi)}.gCaution{background:var(--O);color:var(--Oi)}
+.gSafe,.gCaution,.gHarm{font-size:21px}
+#key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px 22px;padding:0;list-style:none;margin-top:16px}
+#key li{display:flex;gap:10px;align-items:center;line-height:1.1}#key .g{flex:none;width:72px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+nav button{flex:none;min-height:48px;padding:8px 18px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:inherit;box-shadow:0 3px 0 var(--line);cursor:pointer}nav [aria-selected=true]{background:var(--lav);color:var(--onlav)}
+.tbl{background:var(--card);border-radius:16px;padding:6px 0;box-shadow:0 4px 0 var(--line);margin-top:14px}
+.r,.hd{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,210px) 70px 18px;gap:12px;align-items:center;padding:8px 16px}
+.hd{color:var(--ink2);font-size:19px}.r{min-height:54px;cursor:pointer;list-style:none;border-top:1px solid var(--line);line-height:1.08}.r::-webkit-details-marker{display:none}
+.r .c{font-size:24px}.r small{display:block;font-size:18px;color:var(--ink2);margin-top:2px}.r .n{text-align:right}.hd :nth-child(4){text-align:right}
+.r::after{content:"+";color:var(--ink2);text-align:right}[open]>.r::after{content:"-"}
+@media(hover:hover){.r:hover{background:var(--soft)}}
+.in{padding:4px 16px 18px;background:var(--soft)}.in>p:first-child{padding-top:10px;max-width:44em}
+dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:12px 0}dt{color:var(--ink2)}dd{margin:0}
 .src{margin:6px 0 0;padding:0;list-style:none}.src li{padding:7px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.2;overflow-wrap:anywhere}
-.two{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px}th,td{text-align:left;font-weight:400;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--ink2);border:0}.scroll{overflow-x:auto}
+.f{background:var(--card);border-radius:14px;margin-bottom:8px;overflow:hidden}.f>summary{min-height:52px;padding:12px 16px;cursor:pointer;line-height:1.15}
 ul{padding-left:1.1em;margin:0 0 10px}li{margin-bottom:5px}
-@media(max-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.in dl{grid-template-columns:minmax(0,1fr);gap:0}.in dd{margin-bottom:8px}summary{flex-wrap:wrap}summary .t{flex-basis:calc(100% - 44px)}.tag{margin-left:40px}}
+.dec{background:var(--lav);color:var(--onlav)}.dec article{background:var(--card);color:var(--ink);border-radius:16px;padding:18px}.dec article h3{margin-top:0}
+#calls{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+@media(max-width:620px){.r,.hd{grid-template-columns:minmax(0,1fr) auto minmax(0,88px) 42px;gap:9px;padding-inline:12px}.r::after{display:none}.r .c{font-size:22px}.r .e{font-size:19px}.hd{font-size:18px}.g{min-width:34px;padding:0 7px}.gSafe,.gCaution,.gHarm{font-size:18px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}#key .g{width:66px}}
 </style></head><body>
-<section class="band">
-<h1 id="head">Five supplements, graded</h1>
-<p class="lead" id="lead"></p>
-<p class="lead mut">Draft for Tony to check. Not published, not medical advice. The letter is how sure the evidence is, never how good the supplement is: an A under "doesn't help" means we're sure it doesn't. Tap anything to see why.</p>
-<div id="board"><p>Loading the board…</p></div>
-</section>
-<section class="band dec"><h2>What I need from you</h2><div id="calls"><article><h3>1. Letters or words for the evidence?</h3><p>Fish oil and heart attacks gets an A, because we're very sure it mostly doesn't help. A visitor skimming will read that A as "great supplement". Your live teaser shows letters too.</p><p class="pick">My pick: words, with the answer first. "Doesn't help, strong evidence." Keep A to D behind the scenes.</p></article>
-<article><h3>2. Can something "work" on thin evidence?</h3><p>Magnesium for constipation is marked Works, but on two trials with 94 people (a C). It's the only clash like this in the pilot, and it will come up again across 50 supplements.</p><p class="pick">My pick: no. "Works" needs an A or B, so this becomes "Probably helps".</p></article>
-<article><h3>3. Is this strict enough, or too strict?</h3><p>Creatine for strength dropped from A to B in review: the newest big analysis rates its own evidence low to moderate, and small positive studies are over-represented. No benefit you'd actually feel earned an A in this pilot.</p><p class="pick">My pick: keep it strict. If even creatine only gets a B, the other grades are easier to believe.</p></article></div></section>
-<section class="band"><h2>What the review changed</h2><p class="lead">Two reviewers graded the studies without seeing most of our grades, then checked our work. We made 173 fixes. The grades that moved:</p><div class="scroll"><table><thead><tr><th>Claim</th><th>Draft</th><th>Now</th></tr></thead><tbody>
-<tr><td>Creatine: strength</td><td>Works, A</td><td>Works, B</td></tr>
-<tr><td>Creatine: fat loss</td><td>Probably doesn't help, A</td><td>Probably doesn't help, B</td></tr>
-<tr><td>Magnesium: gym performance</td><td>Probably doesn't help, B</td><td>Probably doesn't help, C</td></tr>
-<tr><td>BCAAs: soreness</td><td>Probably helps, B</td><td>Probably helps, C</td></tr>
-<tr><td>BCAAs: endurance</td><td>Studies disagree, C</td><td>Probably doesn't help, C (close call)</td></tr>
-<tr><td>Prescription omega-3: heart events</td><td>Studies disagree, B</td><td>Studies disagree, C</td></tr>
-<tr><td>Fish oil: irregular heartbeat</td><td>Possible harm, B</td><td>Harm, B (high doses, people with heart risks)</td></tr>
-</tbody></table></div></section>
-<section class="band" id="detail"><h2>Check the details</h2><nav role="tablist" aria-label="Supplement" id="tabs"></nav><div id="panel" role="tabpanel" tabindex="-1"></div></section>
+<section class="band"><h1>Five supplements, re-graded</h1>
+<p>Private draft for Tony. One row per claim, one color per grade. The grade is how well research backs the claim. Tap a row for the why.</p>
+<ul id="key"><li><span class="g gA">A</span>Many studies agree, at least a moderate effect</li><li><span class="g gB">B</span>Good support, but smaller or less consistent</li><li><span class="g gC">C</span>Early, small or conflicting results</li><li><span class="g gD">D</span>Barely studied, or it doesn't work</li><li><span class="g gF">F</span>Makes it worse</li><li><span class="g gSafe">Safe</span>No harm found (safety rows only)</li></ul></section>
+<section class="band" style="padding-top:0"><nav role="tablist" aria-label="Supplement" id="tabs"></nav><div id="panel" role="tabpanel"><p>Loading…</p></div></section>
+<!--CALLS-->
 <script>
 {
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const V={works:['Works','yes'],probably_helps:['Probably helps','yes'],mixed:['Studies disagree','may'],unknown:['Not studied enough','may'],unclear:['Unclear','may'],probably_no_effect:["Probably doesn't help",'no'],no_effect:["Doesn't help",'no'],no_harm_seen:['No harm seen','yes'],possible_harm:['Possible harm','bad'],harm:['Harm','bad']};
-const K={felt:'',lab_marker:"A lab number, not something you'd feel",safety:'Safety question'};
+const cap={large:'Large',moderate:'Moderate',small:'Small',mixed:'Mixed',none:'No effect',too_little_research:'Too little research'};
+const eff=r=>r.type==='safety'?r.safety_label:r.direction==='worsens'?`${cap[r.effect]}, wrong way`:cap[r.effect];
 const src=l=>l?.length?`<ul class="src">${l.map(s=>`<li><a href="${e(s.u)}">${e(s.n)}</a>, ${e(s.y)}${s.r==='full_text'?', read in full':''}. ${e(s.t)}${s.q?`<br><span class="mut">"${e(s.q)}"</span>`:''}${s.c?`<br>Funding or conflicts: ${e(s.c)}`:''}</li>`).join('')}</ul>`:'';
-const row=(t,v)=>v||v===0?`<dt>${t}</dt><dd>${e(v)}</dd>`:'';
-const val=v=>Array.isArray(v)?v.join('; '):v;
+const dl=a=>`<dl>${a.filter(x=>x[1]||x[1]===0).map(([t,v])=>`<dt>${t}</dt><dd>${e(Array.isArray(v)?v.join('; '):v)}</dd>`).join('')}</dl>`;
 let D=[],cur=0;
-const out=(o,d)=>`<details id="${d.id}-${o.id}"><summary><span class="g" title="How sure: ${o.g}">${o.g}</span><span class="t">${e(o.o)}<small>${e(o.p)}</small></span><span class="tag ${V[o.v][1]}">${V[o.v][0]}</span></summary><div class="in"><p>${e(o.plain)}</p><dl>${row('Real-life size',o.abs)}${row('The number',o.num)}${row('Compared with',o.cmp)}${row('Studies',[o.tr&&o.tr+' trials',o.n&&o.n.toLocaleString('en-US')+' people'].filter(Boolean).join(', '))}${row('Dose',o.dose)}${row('How long',o.dur)}${row('Type',K[o.k])}${row('Why '+o.g,o.why)}${row('Best evidence against',o.con)}</dl>${src(o.s)}${o.cs.length?'<p style="margin:12px 0 0">Studies on the other side</p>'+src(o.cs):''}</div></details>`;
-const fold=(t,b,g)=>`<details><summary>${g?`<span class="g" title="How sure: ${g}">${g}</span>`:''}<span class="t">${e(t)}</span></summary><div class="in">${b}</div></details>`;
-const show=(i,f)=>{cur=i;const d=D[i];
+const row=r=>`<details id="${r.id}"><summary class="r"><span class="c">${e(r.claim)}${r.applies_to?`<small>${e(r.applies_to)}</small>`:''}</span><span><span class="g g${r.grade}">${r.grade}</span></span><span class="e">${e(eff(r))}</span><span class="n">${r.studies}</span></summary><div class="in"><p>${e(r.plain_english)}</p>${r.groups.length?`<ul>${r.groups.map(g=>`<li>${e(g.group)}: ${e(g.finding)}</li>`).join('')}</ul>`:''}${dl([['In real life',r.real_life],['Why '+r.grade,r.grade_reason],['Moved one grade',r.grade_override],['The number',r.effect_number],['Dose',r.dose],['How long',r.duration],['Studies counted',r.studies_basis],['People',r.participants&&r.participants.toLocaleString('en-US')],['Evidence against',r.counter_evidence]])}${src(r.s)}${r.cs.length?'<p style="margin:12px 0 0">Studies on the other side</p>'+src(r.cs):''}</div></details>`;
+const fold=(t,b)=>`<details class="f"><summary>${e(t)}</summary><div class="in">${b}</div></details>`;
+const sec=(t,h)=>h?`<h3>${t}</h3>${h}`:'';
+const show=i=>{cur=i;const d=D[i];
 $('tabs').innerHTML=D.map((x,j)=>`<button role="tab" id="tab-${x.id}" aria-controls="panel" aria-selected="${j===i}" data-i="${j}">${e(x.name)}</button>`).join('');
-$('panel').innerHTML=`<h3>${e(d.line)}</h3><div class="two"><div><p class="mut">Worth it for</p><ul>${d.worth.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div><p class="mut">Skip it if</p><ul>${d.skip.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div></div>
-<h3>Every benefit and safety question</h3>${d.outcomes.map(o=>out(o,d)).join('')}
-<h3>Forms</h3>${d.forms.map(x=>fold(x.f,`<p>${e(x.w)}</p>${src(x.s)}`,x.g)).join('')}
-<h3>Myths</h3>${d.myths.map(x=>fold(x.c,`<p>${e(x.r)}</p>${src(x.s)}`,x.g)).join('')}
-<h3>Reel fuel</h3>${d.surprises.map(x=>fold(x.h,`<p>${e(x.f)}</p>${src(x.s)}`)).join('')}
-<h3>Dose and safety</h3><div class="row"><div class="in" style="padding:0"><dl style="margin:0">${[...Object.entries(d.dosing),...Object.entries(d.safety)].map(([k,v])=>row({typical:'Typical dose',loading_or_timing:'Timing',with_food:'With food',upper_limit:'Upper limit',side_effects:'Side effects',interactions:'Interactions',talk_to_clinician_first:'Ask a doctor first'}[k]||k,val(v))).join('')}</dl></div></div>
-<h3>Still unsure</h3><ul>${d.unsure.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`;
-if(f){const t=f===true?$('panel'):$(f);if(t){if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView({block:'start'});(t.querySelector('summary')||t).focus({preventScroll:true})}}};
+$('panel').innerHTML=`<p>${e(d.line)}</p><div class="tbl"><div class="hd"><span>Claim</span><span>Grade</span><span>Effect</span><span>Studies</span></div>${d.rows.map(row).join('')}</div>`
++sec('Compared with Examine',d.examine.length?`<ul>${d.examine.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'')
++sec('Forms',d.forms.map(x=>fold(x.f,`<p>${e(x.w)}</p>${src(x.s)}`)).join(''))
++sec('Myths',d.myths.map(x=>fold(x.c,`<p>${e(x.r)}</p>${src(x.s)}`)).join(''))
++sec('Reel fuel',d.surprises.map(x=>fold(x.h,`<p>${e(x.f)}</p>${src(x.s)}`)).join(''))
++sec('Dose and safety',`<div class="f"><div class="in" style="background:none">${dl([...Object.entries(d.dosing),...Object.entries(d.safety)].map(([k,v])=>[{typical:'Typical dose',timing:'Timing',with_food:'With food',upper_limit:'Upper limit',side_effects:'Side effects',interactions:'Interactions',talk_to_clinician_first:'Ask a doctor first'}[k]||k,v]))}</div></div>`)
++sec('Medical uses',d.medical.map(x=>`<p>${e(x.t)}</p>${src(x.s)}`).join(''))
++sec('Still unsure',d.unsure.length?`<ul>${d.unsure.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'')};
 $('tabs').onclick=x=>{const b=x.target.closest('button');if(b)show(+b.dataset.i)};
 $('tabs').onkeydown=x=>{const s={ArrowRight:1,ArrowLeft:-1}[x.key];if(s){show((cur+s+D.length)%D.length);$('tab-'+D[cur].id).focus()}};
-document.addEventListener('click',x=>{const b=x.target.closest('[data-go]');if(b){x.preventDefault();const[s,o]=b.dataset.go.split('/');show(D.findIndex(d=>d.id===s),s+'-'+o)}});
-const cols=[['Helps',o=>['works','probably_helps'].includes(o.v)],['Studies disagree',o=>['mixed','unknown'].includes(o.v)],["Doesn't help",o=>['probably_no_effect','no_effect'].includes(o.v)],['Safety',o=>o.k==='safety']];
-const rank=o=>'ABCD'.indexOf(o.g)+(o.k==='lab_marker'?.5:0);
-fetch('supplements.json').then(r=>r.json()).then(j=>{D=j;
-const all=D.flatMap(d=>d.outcomes).filter(o=>o.k!=='safety'),ben=all.filter(o=>cols[0][1](o)),sure=ben.filter(o=>'AB'.includes(o.g)&&o.k==='felt');
-$('lead').textContent=`We checked ${all.length} benefits people buy these for. ${ben.length} lean positive, but only ${sure.length} of those matter in real life (not just on a lab test) and rest on solid evidence (A or B).`;
-$('board').innerHTML=D.map(d=>`<div class="row"><header><b>${e(d.name)}</b><span class="mut">${d.trials.toLocaleString('en-US')} human trials on PubMed</span></header><div class="cols">${cols.map(([t,f])=>{const l=d.outcomes.filter(f).sort((a,b)=>rank(a)-rank(b));return`<div><h4>${t}</h4>${l.map(o=>`<a class="chip ${V[o.v][1]}" href="#detail" data-go="${d.id}/${o.id}"><span class="g">${o.g}</span><span>${e(o.o.split(' (')[0])}${o.k==='lab_marker'?' <small>(lab)</small>':''}</span></a>`).join('')||'<p class="mut">None</p>'}</div>`}).join('')}</div></div>`).join('');
-show(0)}).catch(()=>{$('board').innerHTML="<p>The data didn't load. Reload the page to try again.</p>"});
+fetch('supplements.json').then(r=>r.json()).then(j=>{D=j;show(0)}).catch(()=>{$('panel').innerHTML="<p>The data didn't load. Reload the page to try again.</p>"});
 }
 </script></body></html>

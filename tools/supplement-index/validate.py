@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Checks data/*.json against SCHEMA.md and RUBRIC.md v1.0. Usage: python3 validate.py [--dir DIR] [slug ...]"""
+"""Checks data/*.json against SCHEMA.md and RUBRIC.md v1.1. Usage: python3 validate.py [--dir DIR] [slug ...]"""
 import argparse, json, re, sys, pathlib
 H = pathlib.Path(__file__).parent
 ap = argparse.ArgumentParser(); ap.add_argument("--dir", default=H / "data"); ap.add_argument("slugs", nargs="*"); A = ap.parse_args()
 C = json.loads((H / "claims.json").read_text()); VOC = C["vocabulary"]
 ORD = "ABCDF"
-EN = {"effect": {"large","moderate","small","mixed","none","too_little_research"}, "direction": {"improves","worsens","neutral"},
+EN = {"effect": {"large","moderate","small","trivial","mixed","none","too_little_research"}, "direction": {"improves","worsens","neutral"},
       "consistency": {"high","moderate","low"}, "quality": {"good","some_concerns","serious_concerns"}, "type": {"benefit","safety"}}
 TOP = ["slug","name","updated","rubric","status","one_liner","rows","medical_notes","dosing","forms","safety","myths","surprises","proposed_claims","unsure","search_log"]
 ROW = ["id","claim","type","applies_to","effect","direction","studies","studies_basis","participants","consistency","quality","grade","grade_override","grade_reason","safety_label","effect_number","real_life","groups","dose","duration","plain_english","sources","counter_evidence","counter_sources"]
 BANNED = re.compile(r"[()&/,+]|\b(and|or|in|with|for|lower|higher|better|less|fewer|more|preventing|improved|reduced|lab)\b", re.I)
 def letter(r):
+    if r["effect"] in ("none", "trivial", "too_little_research"): return "D"
     if r["direction"] == "worsens": return "F"
-    if r["effect"] in ("none", "too_little_research"): return "D"
     if r["effect"] == "mixed" or r["consistency"] == "low" or r["quality"] == "serious_concerns" or r["studies"] < 4: return "C"
     if r["studies"] >= 10 and r["consistency"] == "high" and r["effect"] in ("moderate", "large"): return "A"
     return "B"
@@ -46,7 +46,7 @@ if __name__ == "__main__":
                 if r[k] not in s: err(i, f"{k}={r[k]}")
             if type(r["studies"]) is not int: err(i, "studies must be a number"); continue
             if r["type"] == "safety":
-                if r["grade"] not in ("Safe", "Caution", "Harm"): err(i, f"safety grade {r['grade']}")
+                if r["grade"] not in ("Safe", "Unclear", "Caution", "Harm"): err(i, f"safety grade {r['grade']}")
                 if not r["safety_label"] or len(r["safety_label"]) > 30: err(i, "safety_label missing or over 30 characters")
                 if r["grade"] == "Safe" and (r["studies"] < 4 or r["direction"] == "worsens"): err(i, "Safe needs 4+ studies and no harm")
             else:

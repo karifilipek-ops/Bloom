@@ -1,4 +1,4 @@
-# Supplement Research Index: grading rules (v1.0)
+# Supplement Research Index: grading rules (v1.1)
 
 Status: approved direction (Tony, 2026-12-23), being tested on 5 supplements. Internal; `tools/` never deploys.
 Replaces v0.2, which split "does it help" from "how sure are we" and confused readers.
@@ -14,7 +14,7 @@ One scale, one color per grade. No "helps / doesn't help / studies disagree" gro
 | C | Early, small or conflicting results | yellow |
 | D | Barely studied, or studied and it doesn't work (the effect column says which) | grey |
 | F | Makes this outcome worse | red |
-| Safe / Caution / Harm | Safety rows only | green / orange / red |
+| Safe / Unclear / Caution / Harm | Safety rows only | green / grey / orange / red |
 
 The grade answers "how well does research support this claim?" It is about the claim, never the whole supplement.
 
@@ -28,14 +28,18 @@ The grade answers "how well does research support this claim?" It is about the c
 
 ## How the grade is worked out
 Record five inputs; `validate.py` works out the letter from them.
-1. `effect`: `large` / `moderate` / `small` / `mixed` / `none` / `too_little_research`
+1. `effect`: `large` / `moderate` / `small` / `trivial` / `mixed` / `none` / `too_little_research`
    - Judge size by real-life meaning first (kg, mmHg, points on a scale against the smallest change that matters), then SMD
      (about 0.2 small, 0.5 moderate, 0.8 large). Use the main pooled result for the row's group.
-   - `mixed`: good trials or reviews point different ways. `none`: studied (4+ trials, or one very large one) and it doesn't move.
-   - `too_little_research`: 0 or 1 trials, or a couple of tiny ones that can't answer it.
+   - `trivial`: real in the statistics but too small to matter to a person, in either direction (HDL up 1 or 2 mg/dL, LDL up 3).
+   - `none`: studied (4+ trials, or one very large one) and it doesn't move. Also use `none` when about two thirds or more of the trials
+     found nothing and there is no clear pooled benefit. `mixed` is for a real split: good trials or reviews point different ways.
+   - `too_little_research`: 0 to 3 trials with no clear answer (one very large trial is the exception).
 2. `direction`: `improves` / `worsens` / `neutral`
 3. `studies`: how many separate human randomized trials tested this exact claim. Always a number, never null, never the whole review's
    total. Take it from the newest good meta-analysis for this outcome; if none, count the trials yourself. Say which in `studies_basis`.
+   Count trials, not comparisons or treatment arms, and count each trial once. Count only trials of the supplement itself: mineral water
+   isn't a magnesium pill, leucine isn't BCAAs.
 4. `consistency`: `high` (nearly all point the same way, pooled interval clear of zero) / `moderate` (interval clear of zero, but trials
    vary a lot or a decent review disagrees) / `low`
 5. `quality`: `good` / `some_concerns` / `serious_concerns` (use the authors' GRADE or risk-of-bias rating: high = good, moderate or
@@ -43,7 +47,7 @@ Record five inputs; `validate.py` works out the letter from them.
 
 Letter:
 - worsens -> F
-- none, or too_little_research -> D
+- none, trivial, or too_little_research -> D (checked first, so a trivial worsening is a D, not an F)
 - mixed, or low consistency, or serious_concerns, or fewer than 4 studies -> C
 - 10+ studies, high consistency, moderate or large effect -> A
 - everything else -> B
@@ -60,9 +64,11 @@ Real worries people have or that trials measured (kidneys, heart rhythm, hair lo
   what isn't known (long-term, existing disease) in `groups` or `plain_english`. A harmless test quirk (creatinine on creatine) is not harm.
 - `Caution`: harm at high doses, in some people, or a signal not yet settled. The effect column says what.
 - `Harm`: harm at usual doses in ordinary users.
-- Fewer than 4 trials and no signal: `Caution` with effect "Too little research", or leave it as a note in `safety`.
+- `Unclear`: fewer than 4 trials and no sign of harm. Label it neutrally ("No sign so far, 1 trial"). Never orange: missing research isn't a warning.
+- `Caution` is for real concerns only. Mild nuisances (upset stomach, fishy taste, loose stools) go in `safety.side_effects`, not a row.
 
 ## Not rows
+Body Weight is a row only when people take the supplement to lose weight. Weight gained as muscle or water goes inside Muscle Mass.
 Lab mechanisms nobody buys a supplement for (muscle protein synthesis) go inside the related claim. Medical uses in serious illness
 (BCAAs in liver disease) go in `medical_notes`.
 Lean mass and muscle size are one row, "Muscle Mass"; explain water weight inside when it matters, and grade the row as a whole.

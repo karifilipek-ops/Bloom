@@ -1,15 +1,15 @@
-# data/<slug>.json (v1.0, valid JSON, UTF-8, indent 1)
+# data/<slug>.json (v1.1, valid JSON, UTF-8, indent 1)
 {
- "slug","name","updated":"2026-12-23","rubric":"1.0","status":"pilot",
+ "slug","name","updated":"2026-12-23","rubric":"1.1","status":"pilot",
  "one_liner":"one plain sentence: who it's worth it for and why",
  "rows":[{
    "id":"kebab-case","claim":"exact name from claims.json","type":"benefit|safety",
    "applies_to":"short group, or null for generally healthy adults",
-   "effect":"large|moderate|small|mixed|none|too_little_research",
+   "effect":"large|moderate|small|trivial|mixed|none|too_little_research",
    "direction":"improves|worsens|neutral",
    "studies":int,"studies_basis":"which meta-analysis or how counted","participants":int|null,
    "consistency":"high|moderate|low","quality":"good|some_concerns|serious_concerns",
-   "grade":"A|B|C|D|F  (safety rows: Safe|Caution|Harm)","grade_override":null|"reason","grade_reason":"one or two sentences",
+   "grade":"A|B|C|D|F  (safety rows: Safe|Unclear|Caution|Harm)","grade_override":null|"reason","grade_reason":"one or two sentences",
    "safety_label": null | "safety rows only, max 30 characters, e.g. 'No harm found', 'Raises risk at high doses'",
    "effect_number":"pooled number + CI + units","real_life":"what that means in real life, or null",
    "groups":[{"group":"e.g. Adults over 60","finding":"one plain sentence with the number"}],

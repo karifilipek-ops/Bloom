@@ -1,0 +1,2678 @@
+{
+ "slug": "magnesium",
+ "name": "Magnesium",
+ "updated": "2026-12-23",
+ "rubric": "1.1",
+ "status": "pilot",
+ "one_liner": "Good for constipation, a small help for high blood pressure, and mostly unproven for sleep, stress, cramps and gym gains.",
+ "rows": [
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "Newest systematic review (Lopresti, 2026): 12 randomized trials on sleep, insomnia or poor sleep. It left out 3 more trials about leg cramps or restless legs.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Twelve trials, but some help and some don't. The reviewers rated the evidence low to very low.",
+   "safety_label": null,
+   "effect_number": "No overall number: the 12 trials were too different to combine. In the largest glycinate trial, insomnia scores fell 3.9 points with magnesium and 2.3 with placebo (0 to 28 scale).",
+   "real_life": "In that trial the extra gain was 1.6 points. A drop of about 6 is the size people usually notice.",
+   "groups": [
+    {
+     "group": "Adults who sleep badly",
+     "finding": "250 mg a day as glycinate beat placebo by 1.6 points on a 28 point insomnia scale (155 people)."
+    },
+    {
+     "group": "Older adults with insomnia",
+     "finding": "Fell asleep about 17 minutes sooner than on placebo. That is only 3 small trials and 151 people."
+    },
+    {
+     "group": "Lifters who already sleep fine",
+     "finding": "ZMA (zinc plus magnesium) did not improve sleep in 3 small trials of active men."
+    }
+   ],
+   "dose": "Usually 200 to 500 mg a day",
+   "duration": "2 to 8 weeks",
+   "plain_english": "Magnesium might help a little if you sleep badly. Some trials found better sleep, others found nothing, and the gains were small. If you already sleep well, don't expect to feel a difference.",
+   "sources": [
+    {
+     "pmid": "42661485",
+     "doi": "10.1080/19390211.2026.2719670",
+     "title": "Magnesium Supplementation for Sleep in Adults: A Systematic Review of Randomized Controlled Trials",
+     "first_author": "Lopresti",
+     "year": 2026,
+     "journal": "Journal of dietary supplements",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Current evidence does not support oral magnesium as a routine treatment for insomnia.",
+     "funding_or_coi": "Lead author Lopresti also ran the 2025 Magtein (L-threonate) trial cited here."
+    },
+    {
+     "pmid": "40918053",
+     "doi": "10.2147/NSS.S524348",
+     "title": "Magnesium Bisglycinate Supplementation in Healthy Adults Reporting Poor Sleep: A Randomized, Placebo-Controlled Trial",
+     "first_author": "Schuster",
+     "year": 2025,
+     "journal": "Nature and science of sleep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The effect size was small (Cohen's d = 0.2), indicating a modest benefit.",
+     "funding_or_coi": "Product made by Biogena (Austria). Funding statement not found in the text we could search."
+    },
+    {
+     "pmid": "33865376",
+     "doi": "10.1186/s12906-021-03297-z",
+     "title": "Oral magnesium supplementation for insomnia in older adults: a Systematic Review & Meta-Analysis",
+     "first_author": "Mah",
+     "year": 2021,
+     "journal": "BMC complementary medicine and therapies",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Pooled analysis showed that post-intervention sleep onset latency time was 17.36 min less after magnesium supplementation compared to placebo (95% CI - 27.27 to - 7.44, p = 0.0006).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "For a better grade: an earlier review found 5 of 8 sleep studies improved, and one L-threonate trial found better sleep scores on a ring. For a worse grade: a later L-threonate trial found no sleep difference, and ZMA did nothing in men who slept normally or were kept short of sleep.",
+   "counter_sources": [
+    {
+     "pmid": "38817505",
+     "doi": "10.7759/cureus.59317",
+     "title": "Examining the Effects of Supplemental Magnesium on Self-Reported Anxiety and Sleep Quality: A Systematic Review",
+     "first_author": "Rawji",
+     "year": 2024,
+     "journal": "Cureus",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Five out of eight sleep-related studies reported improvements in sleep parameters, while two studies reported no improvements, and one reported mixed results.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39252819",
+     "doi": "10.1016/j.sleepx.2024.100121",
+     "title": "Magnesium-L-threonate improves sleep quality and daytime functioning in adults with self-reported sleep problems: A randomized controlled trial",
+     "first_author": "Hausenblas",
+     "year": 2024,
+     "journal": "Sleep medicine: X",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The MgT group maintained good sleep quality and daytime functioning, while placebo declined.",
+     "funding_or_coi": "Three authors are listed at the company AIDP. An erratum was published in 2025; we could not open its text."
+    },
+    {
+     "pmid": "41601871",
+     "doi": "10.3389/fnut.2025.1729164",
+     "title": "The effects of magnesium L-threonate (Magtein^®^) on cognitive performance and sleep quality in adults: a randomised, double-blind, placebo-controlled trial",
+     "first_author": "Lopresti",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no group differences in sleep outcomes",
+     "funding_or_coi": "Tested a branded ingredient (Magtein). The paper mentions a study sponsor holding the bottle codes; we could not confirm who it was."
+    },
+    {
+     "pmid": "38257144",
+     "doi": "10.3390/nu16020251",
+     "title": "Effects of Supplementing Zinc Magnesium Aspartate on Sleep Quality and Submaximal Weightlifting Performance, following Two Consecutive Nights of Partial Sleep Deprivation",
+     "first_author": "Gallagher",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation of ZMA for two nights of partial sleep deprivation had no effect on sleep or subsequent morning performance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39125347",
+     "doi": "10.3390/nu16152466",
+     "title": "Effects of an Acute Dose of Zinc Monomethionine Asparate and Magnesium Asparate (ZMA) on Subsequent Sleep and Next-Day Morning Performance (Countermovement Jumps, Repeated Sprints and Stroop Test)",
+     "first_author": "Edwards",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ZMA supplementation had no beneficial effect on RSP or performance in the Stroop test",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39062445",
+     "doi": "10.3390/bs14070622",
+     "title": "In Males with Adequate Dietary Needs Who Present No Sleep Disturbances, Is an Acute Intake of Zinc Magnesium Aspartate, Following Either Two Consecutive Nights of 8 or 4 h of Sleep Deprivation, Beneficial for Sleep and Morning Stroop Interference Performance?",
+     "first_author": "Edwards",
+     "year": 2024,
+     "journal": "Behavioral sciences (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No main effect for \"Pill\" was found other than the mood state depression",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Newest systematic review with a count for anxiety (Rawji, 2024): 7 trials. Several gave magnesium together with vitamin B6 or herbs.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "5 of 7 trials looked good, but they were small, old or mixed with other ingredients. Newer placebo trials of magnesium alone found nothing.",
+   "safety_label": null,
+   "effect_number": "5 of 7 trials reported lower anxiety. No combined number exists.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "People with mild anxiety",
+     "finding": "About half of the trials were positive, mostly with vitamin B6 or herbs added."
+    },
+    {
+     "group": "Women after giving birth",
+     "finding": "No difference from placebo after 8 weeks."
+    }
+   ],
+   "dose": "Usually 100 to 400 mg a day",
+   "duration": "1 to 12 weeks",
+   "plain_english": "Magnesium might take the edge off mild anxiety, but nobody has shown it clearly. Many of the good results come from products that also had vitamin B6 or herbs. We can't tell how much the magnesium did.",
+   "sources": [
+    {
+     "pmid": "38817505",
+     "doi": "10.7759/cureus.59317",
+     "title": "Examining the Effects of Supplemental Magnesium on Self-Reported Anxiety and Sleep Quality: A Systematic Review",
+     "first_author": "Rawji",
+     "year": 2024,
+     "journal": "Cureus",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Five out of seven studies measuring anxiety-related outcomes reported improvements in self-reported anxiety.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28445426",
+     "doi": "10.3390/nu9050429",
+     "title": "The Effects of Magnesium Supplementation on Subjective Anxiety and Stress-A Systematic Review",
+     "first_author": "Boyle",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "the quality of the existing evidence is poor",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A good placebo trial of 250 mg a day in 155 poor sleepers found no change in anxiety (it wasn't built to test that). A trial after childbirth found none either. One trial with a big drop in anxiety had no placebo, so it can't settle it.",
+   "counter_sources": [
+    {
+     "pmid": "40918053",
+     "doi": "10.2147/NSS.S524348",
+     "title": "Magnesium Bisglycinate Supplementation in Healthy Adults Reporting Poor Sleep: A Randomized, Placebo-Controlled Trial",
+     "first_author": "Schuster",
+     "year": 2025,
+     "journal": "Nature and science of sleep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences were observed in other psychological outcomes.",
+     "funding_or_coi": "Product made by Biogena (Austria). Funding statement not found in the text we could search."
+    },
+    {
+     "pmid": "27617502",
+     "doi": "10.1080/03630242.2016.1235074",
+     "title": "Effects of zinc and magnesium supplements on postpartum depression and anxiety: A randomized controlled clinical trial",
+     "first_author": "Fard",
+     "year": 2017,
+     "journal": "Women & health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This study concluded magnesium and zinc did not reduce postpartum anxiety and depressive symptoms.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28654669",
+     "doi": "10.1371/journal.pone.0180067",
+     "title": "Role of magnesium supplementation in the treatment of depression: A randomized clinical trial",
+     "first_author": "Tarleton",
+     "year": 2017,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "net improvement in Generalized Anxiety Disorders-7 scores of -4.5 points (CI -6.6, -2.4; P<0.001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "claim": "Stress",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo trials of magnesium that scored felt stress. They are Macian 2022, Schuster 2025, and a fermented milk trial described in Boyle 2017. Trials of magnesium with herbs were left out.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 3 placebo trials measured stress, and none found less stress overall.",
+   "safety_label": null,
+   "effect_number": "Perceived Stress Scale: 0.4 points better than placebo (95% CI 1.7 worse to 2.5 better) after 4 weeks at 250 mg a day.",
+   "real_life": "0.4 points on a 40 point scale is nothing you would feel.",
+   "groups": [
+    {
+     "group": "People with fibromyalgia",
+     "finding": "Stress scores matched placebo overall (21.8 vs 21.6). A smaller group with mild or moderate stress did improve."
+    }
+   ],
+   "dose": "48 to 250 mg a day",
+   "duration": "4 weeks",
+   "plain_english": "Magnesium is sold for stress everywhere, but almost nobody has tested it against a placebo. The three trials that did found no clear drop in stress. The famous stress study gave everyone magnesium, so it can't show what magnesium did.",
+   "sources": [
+    {
+     "pmid": "40918053",
+     "doi": "10.2147/NSS.S524348",
+     "title": "Magnesium Bisglycinate Supplementation in Healthy Adults Reporting Poor Sleep: A Randomized, Placebo-Controlled Trial",
+     "first_author": "Schuster",
+     "year": 2025,
+     "journal": "Nature and science of sleep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "indicating that the magnesium bisglycinate intervention had little to no measurable effect on stress within the four-week period",
+     "funding_or_coi": "Product made by Biogena (Austria). Funding statement not found in the text we could search."
+    },
+    {
+     "pmid": "35631229",
+     "doi": "10.3390/nu14102088",
+     "title": "Short-Term Magnesium Therapy Alleviates Moderate Stress in Patients with Fibromyalgia: A Randomized Double-Blind Clinical Trial",
+     "first_author": "Macian",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 1 month of treatment, the DASS-42 score decreased in the magnesium and placebo groups but not significantly",
+     "funding_or_coi": "Tested a branded magnesium chloride product (Chronomag)."
+    },
+    {
+     "pmid": "28445426",
+     "doi": "10.3390/nu9050429",
+     "title": "The Effects of Magnesium Supplementation on Subjective Anxiety and Stress-A Systematic Review",
+     "first_author": "Boyle",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "No study administered a validated measure of subjective stress as an outcome",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An 8 week trial in stressed adults with low blood magnesium saw stress fall a lot, but both groups took magnesium (one with vitamin B6) and there was no placebo.",
+   "counter_sources": [
+    {
+     "pmid": "30562392",
+     "doi": "10.1371/journal.pone.0208454",
+     "title": "Superiority of magnesium and vitamin B6 over magnesium alone on severe stress in healthy adults with low magnesemia: A randomized, single-blind clinical trial",
+     "first_author": "Pouteau",
+     "year": 2018,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These findings suggest oral Mg supplementation alleviated stress in healthy adults with low magnesemia and the addition of vitamin B6 to Mg was not superior to Mg supplementation alone.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-cramps",
+   "claim": "Muscle Cramps",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 5 trials of ordinary night cramps in the Cochrane review (2020) plus 2 newer placebo trials (Barna 2021, Kuusipalo 2026). Pregnancy trials are not in this count.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Most trials in adults with night cramps found magnesium no better than a dummy pill.",
+   "safety_label": null,
+   "effect_number": "0.42 fewer cramps a week than placebo (95% CI 1.15 fewer to 0.31 more), not a clear difference. From 4 pooled trials, about 396 adults.",
+   "real_life": "Less than one cramp every two weeks, and it could easily be zero.",
+   "groups": [
+    {
+     "group": "Older adults with night leg cramps",
+     "finding": "No clear benefit in the pooled trials."
+    },
+    {
+     "group": "Pregnant women",
+     "finding": "Results conflict. A 2026 review of 4 trials found 35% more women improved than on placebo, but Cochrane rated the pregnancy trials high risk of bias."
+    },
+    {
+     "group": "Cramps during exercise",
+     "finding": "No trials found by Cochrane, so nobody knows."
+    }
+   ],
+   "dose": "Usually 200 to 500 mg a day",
+   "duration": "2 to 8 weeks",
+   "plain_english": "This is the classic reason people buy magnesium, and it mostly doesn't hold up. In adults with night leg cramps it did about as well as a dummy pill. For cramps during a workout, there are no trials to go on.",
+   "sources": [
+    {
+     "pmid": "32956536",
+     "doi": "10.1002/14651858.CD009402.pub3",
+     "title": "Magnesium for skeletal muscle cramps",
+     "first_author": "Garrison",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "It is unlikely that magnesium supplementation provides clinically meaningful cramp prophylaxis to older adults experiencing skeletal muscle cramps.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41812583",
+     "doi": "10.1016/j.identj.2026.109488",
+     "title": "The Role of Electrolytes in Muscle Pain Syndromes: A Systematic Review and Meta-Analysis With Implications for Temporomandibular Disorder",
+     "first_author": "Patil",
+     "year": 2026,
+     "journal": "International dental journal",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no significant effect was found (MD -0.42 cramps/week, 95% CI: -1.15 to 0.31, P = .26)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41680812",
+     "doi": "10.1186/s13063-025-09370-z",
+     "title": "Secondary prevention of leg cramps using compression stockings or magnesium supplements: a three-arm randomized clinical trial",
+     "first_author": "Kuusipalo",
+     "year": 2026,
+     "journal": "Trials",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant difference was observed between the magnesium and placebo groups, with an adjusted mean difference of -0.20 (95% CI -1.49 to 1.09; P = 0.929).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial of 175 people found a small win for a special form of magnesium oxide: 3.4 fewer cramps vs 2.6 fewer on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "34719399",
+     "doi": "10.1186/s12937-021-00747-9",
+     "title": "A randomized, double-blind, placebo-controlled, multicenter study assessing the efficacy of magnesium oxide monohydrate in the treatment of nocturnal leg cramps",
+     "first_author": "Barna",
+     "year": 2021,
+     "journal": "Nutrition journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "indicating a higher decrease in the MOMH group as compared to the placebo group (- 3.4 vs - 2.6, respectively)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: trials that scored soreness after hard exercise. Two used pills (22 and 9 people) and one used a gel (35 people). A 2024 review lists 4 studies, but 2 of them only measured blood markers of muscle damage.",
+   "participants": 66,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two tiny pill trials looked good and a gel trial found nothing. That is too little to go on.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Pills",
+     "finding": "Less soreness than placebo in two tiny trials, 31 people in total."
+    },
+    {
+     "group": "Magnesium gel",
+     "finding": "No less soreness than a dummy gel in 35 people."
+    }
+   ],
+   "dose": "350 to 500 mg a day",
+   "duration": "7 to 10 days",
+   "plain_english": "Two tiny studies found less soreness after hard exercise with magnesium pills. Together that is 31 people, so it could be luck. It's worth a proper trial, but it isn't proof yet.",
+   "sources": [
+    {
+     "pmid": "33009349",
+     "doi": "10.1519/JSC.0000000000003827",
+     "title": "Effects of Magnesium Supplementation on Muscle Soreness and Performance",
+     "first_author": "Reno",
+     "year": 2022,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results show significantly reduced muscle soreness",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31624951",
+     "doi": "10.1007/s00421-019-04238-y",
+     "title": "One week of magnesium supplementation lowers IL-6, muscle soreness and increases post-exercise blood glucose in response to downhill running",
+     "first_author": "Steward",
+     "year": 2019,
+     "journal": "European journal of applied physiology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Magnesium supplementation reduced the IL-6 response, enhanced recovery of blood glucose, and muscle soreness after strenuous exercise, but did not improve performance or functional measures of recovery.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38970118",
+     "doi": "10.1186/s12967-024-05434-x",
+     "title": "Effects of magnesium supplementation on muscle soreness in different type of physical activities: a systematic review",
+     "first_author": "Tarsitano",
+     "year": 2024,
+     "journal": "Journal of translational medicine",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "few studies investigated the isolated MgS to reduce soreness and improve muscle performance and recovery",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A magnesium gel did not reduce soreness or muscle damage compared with a dummy gel.",
+   "counter_sources": [
+    {
+     "pmid": "40537122",
+     "doi": "10.1123/ijsnem.2025-0034",
+     "title": "No Effect of Topical Application of a Commercial Magnesium Gel on Exercise Recovery in Active Individuals",
+     "first_author": "Coates",
+     "year": 2025,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The Mg gel did not reduce muscle soreness or muscle damage markers after unaccustomed exercise compared with Pla.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 14,
+   "studies_basis": "Meta-analysis (Wang, 2017): 14 randomized trials of strength, power or torque, 542 people. The summary doesn't say how many of the 14 measured strength itself, so the exact number may be lower.",
+   "participants": 542,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Across 14 trials, magnesium didn't clearly raise strength, power or torque.",
+   "safety_label": null,
+   "effect_number": "Strength: +0.87 vs placebo (95% CI -0.12 to 1.86, units not given in the summary), not a clear difference",
+   "real_life": "No measurable change in what you can lift.",
+   "groups": [
+    {
+     "group": "Trained lifters",
+     "finding": "8 weeks of ZMA did not change bench press or leg press in 42 trained men."
+    },
+    {
+     "group": "Older adults or people low in magnesium",
+     "finding": "Gains looked bigger here, but this isn't settled."
+    },
+    {
+     "group": "Beginners",
+     "finding": "One small trial from 1992 (26 people) found bigger leg strength gains with magnesium."
+    }
+   ],
+   "dose": "Usually 200 to 500 mg a day",
+   "duration": null,
+   "plain_english": "Magnesium won't add weight to your bar if you already eat a normal diet. Fourteen trials found no clear gain in strength or power. People who are low in magnesium may be different.",
+   "sources": [
+    {
+     "pmid": "29637897",
+     "doi": "10.1684/mrh.2018.0430",
+     "title": "The effect of magnesium supplementation on muscle fitness: a meta-analysis and systematic review",
+     "first_author": "Wang",
+     "year": 2017,
+     "journal": "Magnesium research",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Evidence does not support a beneficial effect of Mg supplementation on muscle fitness in most athletes and physically active individuals who have a relatively high Mg status.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18500945",
+     "doi": "10.1186/1550-2783-1-2-12",
+     "title": "Effects of Zinc Magnesium Aspartate (ZMA) Supplementation on Training Adaptations and Markers of Anabolism and Catabolism",
+     "first_author": "Wilborn",
+     "year": 2004,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant differences were observed between groups in anabolic or catabolic hormone status, body composition, 1-RM bench press and leg press",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 1992 trial in 26 untrained people found bigger leg strength gains, and older women on 300 mg a day walked faster and got out of a chair quicker than women given nothing.",
+   "counter_sources": [
+    {
+     "pmid": "1619184",
+     "doi": "10.1080/07315724.1992.10718233",
+     "title": "Effect of magnesium supplementation on strength training in humans",
+     "first_author": "Brilla",
+     "year": 1992,
+     "journal": "Journal of the American College of Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significant differences in T gains after strength training were demonstrated in M vs C.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25008857",
+     "doi": "10.3945/ajcn.113.080168",
+     "title": "Effect of oral magnesium supplementation on physical performance in healthy elderly women involved in a weekly exercise program: a randomized controlled trial",
+     "first_author": "Veronese",
+     "year": 2014,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Daily magnesium oxide supplementation for 12 wk seems to improve physical performance in healthy elderly women.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "constipation",
+   "claim": "Constipation",
+   "type": "benefit",
+   "applies_to": "People with constipation",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 2 placebo trials of magnesium oxide (pooled in van der Schoot, 2023) plus 4 trials of magnesium-rich mineral water (Dupont 2014, Naumann 2016, Bothe 2017, Mansouri 2026).",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Magnesium oxide clearly beat placebo, and mineral water trials mostly agree. Only 2 of the 6 trials tested pills, and they were small.",
+   "safety_label": null,
+   "effect_number": "Magnesium oxide: 68% improved vs 19% on placebo (3.3 times as many, 95% CI 1.6 to 6.9), and 3.7 more bowel movements a week (95% CI 1.4 to 6.0)",
+   "real_life": "Roughly half a bowel movement more per day.",
+   "groups": [
+    {
+     "group": "Magnesium oxide pills",
+     "finding": "2 trials, 94 people. This is the strong part of the evidence."
+    },
+    {
+     "group": "Magnesium-rich mineral water",
+     "finding": "About 47% more people improved than on plain water in 3 trials. Some of that effect faded after 2 or 3 weeks."
+    }
+   ],
+   "dose": "1.5 g of magnesium oxide a day (about 900 mg of actual magnesium), or about 1 liter of mineral water",
+   "duration": "3 to 6 weeks",
+   "plain_english": "This is what magnesium does best. It pulls water into your gut and gets things moving. The trials used a laxative dose, well above the daily limit for supplements, so check with a doctor before using it that way, especially if you have kidney problems.",
+   "sources": [
+    {
+     "pmid": "37243443",
+     "doi": "10.1111/nmo.14613",
+     "title": "The effect of food, vitamin, or mineral supplements on chronic constipation in adults: A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "van der Schoot",
+     "year": 2023,
+     "journal": "Neurogastroenterology and motility",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Overall, 68% responded to magnesium oxide and 19% to control (RR 3.32 [1.59, 6.92]; p = 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32969946",
+     "doi": "10.14309/ajg.0000000000000942",
+     "title": "Senna Versus Magnesium Oxide for the Treatment of Chronic Constipation: A Randomized, Placebo-Controlled Trial",
+     "first_author": "Morishita",
+     "year": 2021,
+     "journal": "The American journal of gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The response rate for overall improvement was 11.7% in the placebo group, 69.2% in the senna group, and 68.3% in the MgO group (P < 0.0001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41081381",
+     "doi": "10.1111/nmo.70173",
+     "title": "British Dietetic Association Guidelines for the Dietary Management of Chronic Constipation in Adults",
+     "first_author": "Dimidi",
+     "year": 2025,
+     "journal": "Neurogastroenterology and motility",
+     "type": "guideline",
+     "read": "full_text",
+     "finding_quote": "Magnesium oxide supplements increase the number of people with constipation who have a clinical benefit.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24342746",
+     "doi": "10.1016/j.cgh.2013.12.005",
+     "title": "Efficacy and safety of a magnesium sulfate-rich natural mineral water for patients with functional constipation",
+     "first_author": "Dupont",
+     "year": 2014,
+     "journal": "Clinical gastroenterology and hepatology : the official clinical practice journal of the American Gastroenterological Association",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "daily consumption of 1 L Hépar reduced constipation and hard or lumpy stools in a greater percentage of women with functional constipation than natural low-mineral water",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26582579",
+     "doi": "10.1007/s00394-015-1094-8",
+     "title": "Efficacy and safety of a natural mineral water rich in magnesium and sulphate for bowel function: a double-blind, randomized, placebo-controlled study",
+     "first_author": "Bothe",
+     "year": 2017,
+     "journal": "European journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "improved bowel movement frequency and stool consistency in subjects with functional constipation",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "US gut doctors only gave magnesium oxide a conditional recommendation. Two mineral water trials no longer beat plain water at their main checkpoint (week 6 in one, week 3 in the other).",
+   "counter_sources": [
+    {
+     "pmid": "37211380",
+     "doi": "10.1053/j.gastro.2023.03.214",
+     "title": "American Gastroenterological Association-American College of Gastroenterology Clinical Practice Guideline: Pharmacological Management of Chronic Idiopathic Constipation",
+     "first_author": "Chang",
+     "year": 2023,
+     "journal": "Gastroenterology",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Conditional recommendations were made for the use of fiber, lactulose, senna, magnesium oxide, and lubiprostone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27924798",
+     "doi": "10.1159/000449436",
+     "title": "Effects of Sulfate-Rich Mineral Water on Functional Constipation: A Double-Blind, Randomized, Placebo-Controlled Study",
+     "first_author": "Naumann",
+     "year": 2016,
+     "journal": "Forschende Komplementarmedizin (2006)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 6 weeks of treatment there was no statistical difference between the groups (p = 0.163).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42851413",
+     "doi": "10.3389/fnut.2026.1924028",
+     "title": "Daily consumption of sulfate- and magnesium-rich mineral water enhances bowel function in adults with chronic constipation: a randomized double-blind real-world trial",
+     "first_author": "Mansouri",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the between-group difference at the registered primary endpoint (week three) was not statistically significant",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 52,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026). We counted 52 separate trials in its blood pressure chart (55 comparisons, because some trials had more than one magnesium group).",
+   "participants": 3011,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Many trials point to a small drop, but results vary a lot and people with normal blood pressure don't clearly benefit.",
+   "safety_label": null,
+   "effect_number": "2.5 points lower on the top number (95% CI 0.9 to 4.1) and 1.6 lower on the bottom number (0.7 to 2.5), in mmHg",
+   "real_life": "For example 135/85 down to about 132/83. Useful alongside other changes, not a fix by itself.",
+   "groups": [
+    {
+     "group": "High blood pressure",
+     "finding": "About 3 points lower on the top number and 2 on the bottom (17 trials)."
+    },
+    {
+     "group": "On blood pressure medication",
+     "finding": "About 7.7 points lower on the top number and 3 on the bottom, but that is only 6 trials."
+    },
+    {
+     "group": "High blood pressure, no medication",
+     "finding": "No clear drop in the top number (0.9 points, 9 trials)."
+    },
+    {
+     "group": "Normal blood pressure",
+     "finding": "No clear change (8 trials)."
+    },
+    {
+     "group": "Low magnesium in the blood",
+     "finding": "About 6 points lower on the top number (8 trials)."
+    }
+   ],
+   "dose": "Usually about 365 mg a day",
+   "duration": "About 12 weeks or longer",
+   "plain_english": "Magnesium lowers blood pressure a little, mostly in people whose blood pressure is already high. The biggest drops were in people also taking blood pressure medication, so tell your doctor before adding it. If yours is normal, don't expect a change.",
+   "sources": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Mg supplementation was associated with significant improvements in several CMRFs, including body weight, lipid and glycemic profiles, blood pressure, and interleukin-6 levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41000008",
+     "doi": "10.1161/HYPERTENSIONAHA.125.25129",
+     "title": "Magnesium Supplementation and Blood Pressure: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Argeros",
+     "year": 2025,
+     "journal": "Hypertension (Dallas, Tex. : 1979)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Hypertensive individuals on BP-lowering medication and individuals with hypomagnesemia yielded greater systolic BP reductions of -7.68 and -5.97 mm Hg, respectively",
+     "funding_or_coi": "One author reports speaker honoraria from drug and device companies and a national research grant."
+    }
+   ],
+   "counter_evidence": "A 2026 review of 12 trials on blood vessel health found no clear drop in blood pressure, and a 24 week trial comparing three forms of magnesium found none either.",
+   "counter_sources": [
+    {
+     "pmid": "42946992",
+     "doi": "10.1186/s12872-026-06476-3",
+     "title": "The effects of oral magnesium supplements on vascular and endothelial function: an updated systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Amiri",
+     "year": 2026,
+     "journal": "BMC cardiovascular disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "blood pressure reductions were not statistically significant (p > 0.3)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41000008",
+     "doi": "10.1161/HYPERTENSIONAHA.125.25129",
+     "title": "Magnesium Supplementation and Blood Pressure: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Argeros",
+     "year": 2025,
+     "journal": "Hypertension (Dallas, Tex. : 1979)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "In normotensive groups, statistical significance was not reached. We identified high heterogeneity across studies.",
+     "funding_or_coi": "One author reports speaker honoraria from drug and device companies and a national research grant."
+    },
+    {
+     "pmid": "35253448",
+     "doi": "10.1161/JAHA.121.021783",
+     "title": "Effects of Magnesium Citrate, Magnesium Oxide, and Magnesium Sulfate Supplementation on Arterial Stiffness: A Randomized, Double-Blind, Placebo-Controlled Intervention Trial",
+     "first_author": "Schutten",
+     "year": 2022,
+     "journal": "Journal of the American Heart Association",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral magnesium citrate supplementation for 24 weeks did not significantly change arterial stiffness or blood pressure.",
+     "funding_or_coi": "Authors include one listed at Nedmag B.V. and one at the Magnesium Health Institute."
+    }
+   ]
+  },
+  {
+   "id": "migraines",
+   "claim": "Migraines",
+   "type": "benefit",
+   "applies_to": "People who get migraines",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Widest meta-analysis of daily magnesium pills for prevention (Chiu, 2016): 10 randomized trials.",
+   "participants": 789,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Older reviews found fewer migraines, but two 2026 reviews found no clear drop in how often they come.",
+   "safety_label": null,
+   "effect_number": "About 0.8 fewer migraines a month than placebo (95% CI 2.0 fewer to 0.1 more), not a clear difference. From 3 trials in a 2026 review.",
+   "real_life": "Maybe one less migraine a month, maybe none.",
+   "groups": [],
+   "dose": "Usually 360 to 600 mg a day",
+   "duration": "About 12 weeks",
+   "plain_english": "Magnesium might cut migraines for some people, but the reviews don't agree. Older ones were positive, newer and stricter ones are not. The doses used were high enough to give many people loose stools.",
+   "sources": [
+    {
+     "pmid": "26752497",
+     "doi": null,
+     "title": "Effects of Intravenous and Oral Magnesium on Reducing Migraine: A Meta-analysis of Randomized Controlled Trials",
+     "first_author": "Chiu",
+     "year": 2016,
+     "journal": "Pain physician",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Oral magnesium significantly alleviated the frequency and intensity of migraine (ORs = 0.20 and 0.27).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39404918",
+     "doi": "10.1007/s10072-024-07794-0",
+     "title": "Effects of selected dietary supplements on migraine prophylaxis: A systematic review and dose-response meta-analysis of randomized controlled trials",
+     "first_author": "Talandashti",
+     "year": 2025,
+     "journal": "Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Magnesium supplementation reduced migraine attacks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39467289",
+     "doi": "10.7326/ANNALS-24-00551",
+     "title": "2023 U.S. Department of Veterans Affairs and U.S. Department of Defense Clinical Practice Guideline for the Management of Headache",
+     "first_author": "Sico",
+     "year": 2024,
+     "journal": "Annals of internal medicine",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Medications to prevent episodic migraine (EM) include angiotensin-receptor blockers, lisinopril, magnesium, topiramate, valproate, memantine, the newer CGRP monoclonal antibodies, and atogepant.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two 2026 reviews that compared many supplements at once found no clear drop in migraine frequency with magnesium, though one of them saw less severe pain in 3 trials. One of the original 1996 trials was stopped because it wasn't working.",
+   "counter_sources": [
+    {
+     "pmid": "42985988",
+     "doi": "10.1111/head.70268",
+     "title": "Comparative efficacy of vitamins and nutraceuticals for migraine prevention: A systematic review and network meta-analysis of randomized controlled trials",
+     "first_author": "Ahmed",
+     "year": 2026,
+     "journal": "Headache",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Magnesium showed no detected benefit; adverse-event proportions were descriptive only and not comparative evidence.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42707444",
+     "doi": "10.3389/fnut.2026.1911863",
+     "title": "Nutritional supplements for migraine prevention: evaluating evidence sufficiency and effect modifiers through network meta-analysis, trial sequential analysis, and meta-regression",
+     "first_author": "Peng",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Magnesium showed non-significant benefits (MD = -0.82, 95% CI - 2.03 to 0.13)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8902254",
+     "doi": "10.1046/j.1468-2982.1996.1606436.x",
+     "title": "Magnesium in the prophylaxis of migraine--a double-blind placebo-controlled study",
+     "first_author": "Pfaffenrath",
+     "year": 1996,
+     "journal": "Cephalalgia : an international journal of headache",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "With regard to the number of migraine days or migraine attacks there was no benefit with magnesium compared to placebo.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": "People with depression",
+   "effect": "large",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Newest meta-analysis (Moabedi, 2023): 7 randomized trials. One of them gave magnesium through a drip, so 6 tested pills.",
+   "participants": 325,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The result looks big, but the 7 trials are small and only 2 had a low risk of bias.",
+   "safety_label": null,
+   "effect_number": "Standardized effect 0.92 (95% CI 0.40 to 1.44) better than placebo, which counts as large on paper",
+   "real_life": "Small, weak trials often show effects that shrink later, so don't count on this size.",
+   "groups": [
+    {
+     "group": "People without depression",
+     "finding": "No change in mood scores in 155 healthy poor sleepers."
+    }
+   ],
+   "dose": "40 to 500 mg a day",
+   "duration": "1 to 8 weeks",
+   "plain_english": "In people with depression, small trials found magnesium helped, sometimes on top of regular treatment. The trials are small and most have quality problems, so the real effect is probably smaller. It doesn't replace treatment, so talk to your doctor first.",
+   "sources": [
+    {
+     "pmid": "38213402",
+     "doi": "10.3389/fpsyt.2023.1333261",
+     "title": "Magnesium supplementation beneficially affects depression in adults with depressive disorder: a systematic review and meta-analysis of randomized clinical trials",
+     "first_author": "Moabedi",
+     "year": 2023,
+     "journal": "Frontiers in psychiatry",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Our findings from the meta-analysis showed a significant decline in depression scores due to intervention with magnesium supplements [standardized mean difference (SMD): -0.919, 95% CI: -1.443 to -0.396, p = 0.001].",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28654669",
+     "doi": "10.1371/journal.pone.0180067",
+     "title": "Role of magnesium supplementation in the treatment of depression: A randomized clinical trial",
+     "first_author": "Tarleton",
+     "year": 2017,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Consumption of magnesium chloride for 6 weeks resulted in a clinically significant net improvement in PHQ-9 scores of -6.0 points (CI -7.9, -4.2; P<0.001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Magnesium did not improve mood scores in healthy poor sleepers, or depression after childbirth.",
+   "counter_sources": [
+    {
+     "pmid": "27617502",
+     "doi": "10.1080/03630242.2016.1235074",
+     "title": "Effects of zinc and magnesium supplements on postpartum depression and anxiety: A randomized controlled clinical trial",
+     "first_author": "Fard",
+     "year": 2017,
+     "journal": "Women & health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "This study concluded magnesium and zinc did not reduce postpartum anxiety and depressive symptoms.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40918053",
+     "doi": "10.2147/NSS.S524348",
+     "title": "Magnesium Bisglycinate Supplementation in Healthy Adults Reporting Poor Sleep: A Randomized, Placebo-Controlled Trial",
+     "first_author": "Schuster",
+     "year": 2025,
+     "journal": "Nature and science of sleep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no changes in mood-related parameters (PHQ-4, PANAS) were observed",
+     "funding_or_coi": "Product made by Biogena (Austria). Funding statement not found in the text we could search."
+    }
+   ]
+  },
+  {
+   "id": "pms-symptoms",
+   "claim": "PMS Symptoms",
+   "type": "benefit",
+   "applies_to": "Women with PMS",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand, no meta-analysis found: 5 placebo trials of magnesium pills (Facchinetti 1991, Walker 1998, De Souza 2000, Walker 2002, Fathizadeh 2010).",
+   "participants": 315,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Five small trials that disagree. Some found better mood or less bloating, one found the placebo did better.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Magnesium with vitamin B6",
+     "finding": "Did a bit better than magnesium alone in 2 trials."
+    }
+   ],
+   "dose": "200 to 500 mg a day",
+   "duration": "1 to 4 cycles",
+   "plain_english": "Magnesium might ease some PMS symptoms, like low mood or bloating, but the trials are small and don't agree. Pairing it with vitamin B6 looked slightly better. It can take two cycles before anything shows.",
+   "sources": [
+    {
+     "pmid": "2067759",
+     "doi": null,
+     "title": "Oral magnesium successfully relieves premenstrual mood changes",
+     "first_author": "Facchinetti",
+     "year": 1991,
+     "journal": "Obstetrics and gynecology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These data indicate that Mg supplementation could represent an effective treatment of premenstrual symptoms related to mood changes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9861593",
+     "doi": "10.1089/jwh.1998.7.1157",
+     "title": "Magnesium supplementation alleviates premenstrual symptoms of fluid retention",
+     "first_author": "Walker",
+     "year": 1998,
+     "journal": "Journal of women's health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In the second month there was a greater reduction (p = 0.009) of symptoms of PMS-H (weight gain, swelling of extremities, breast tenderness, abdominal bloating) with Mg supplementation compared with placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22069417",
+     "doi": null,
+     "title": "Evaluating the effect of magnesium and magnesium plus vitamin B6 supplement on the severity of premenstrual syndrome",
+     "first_author": "Fathizadeh",
+     "year": 2010,
+     "journal": "Iranian journal of nursing and midwifery research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The decrease was the greatest in the Mg plus vitamin B6 group, and was the least in the placebo group.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial found no overall difference between treatments. Another compared three doses with a sorbitol placebo, and the placebo group did better.",
+   "counter_sources": [
+    {
+     "pmid": "10746516",
+     "doi": "10.1089/152460900318623",
+     "title": "A synergistic effect of a daily supplement for 1 month of 200 mg magnesium plus 50 mg vitamin B6 for the relief of anxiety-related premenstrual symptoms: a randomized, double-blind, crossover study",
+     "first_author": "De Souza",
+     "year": 2000,
+     "journal": "Journal of women's health & gender-based medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ANOVA showed no overall difference between individual treatments",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12018972",
+     "doi": "10.1054/mehy.2001.1407",
+     "title": "Unexpected benefit of sorbitol placebo in Mg intervention study of premenstrual symptoms: implications for choice of placebo in RCTs",
+     "first_author": "Walker",
+     "year": 2002,
+     "journal": "Medical hypotheses",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Unexpectedly, sorbitol (1305 mg) reduced anxiety-related and total premenstrual symptoms after 2 months compared with Mg treatments (P<0.001 and P<0.001, respectively).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 44,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 44 comparisons for fasting blood sugar. The review counts trial comparisons, and a few trials had two or three magnesium groups, so the number of separate trials is slightly lower.",
+   "participants": 2514,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Many trials show a small drop, mostly in people with high blood sugar. Results vary a lot between trials.",
+   "safety_label": null,
+   "effect_number": "Fasting blood sugar 3.6 mg/dL lower (95% CI 1.1 to 6.1). HbA1c 0.15 points lower (0.03 to 0.26, 27 comparisons)",
+   "real_life": "For example 110 down to about 106 mg/dL. Too small to replace treatment.",
+   "groups": [
+    {
+     "group": "Type 2 diabetes",
+     "finding": "A 2025 review of 23 trials found fasting sugar about 10 mg/dL lower."
+    },
+    {
+     "group": "Prediabetes",
+     "finding": "5 trials: no clear drop in fasting sugar, but lower sugar after a sugary drink."
+    },
+    {
+     "group": "Healthy adults",
+     "finding": "Very few trials. The drop only showed up when fasting sugar started at 100 mg/dL or more."
+    }
+   ],
+   "dose": "Usually 300 mg a day or more",
+   "duration": "12 weeks or longer",
+   "plain_english": "If your blood sugar runs high, magnesium can bring it down a little after about three months. If your blood sugar is normal, there's no good sign it does anything. It's an extra, not a replacement for medication.",
+   "sources": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "and FBG (WMD: −3.60 mg/dL, 95% CI: −6.13, −1.06) in comparison with the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40641714",
+     "doi": "10.18295/2075-0528.2848",
+     "title": "Effect of Magnesium Supplements on Improving Glucose Control, Blood Pressure and Lipid Profile in Patients With Type 2 Diabetes Mellitus: A systematic review and meta-analysis",
+     "first_author": "Maqrashi",
+     "year": 2025,
+     "journal": "Sultan Qaboos University medical journal",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "reduced fasting blood glucose levels (WMD = -0.58, 95% CI: -0.87 to -0.28)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In prediabetes the drop in fasting sugar was not clear, and a 24 week trial of 350 mg a day in overweight adults changed nothing.",
+   "counter_sources": [
+    {
+     "pmid": "41641401",
+     "doi": "10.1007/s40200-025-01853-9",
+     "title": "Impact of oral magnesium supplementation on glycemic and cardiometabolic outcomes in prediabetic adults: a systematic review and meta-analysis",
+     "first_author": "Basit",
+     "year": 2026,
+     "journal": "Journal of diabetes and metabolic disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Magnesium supplementation showed a non-significant reduction in FPG (MD - 4.13 mg/dL).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28273891",
+     "doi": "10.1038/s41598-017-00205-9",
+     "title": "Effects of long-term magnesium supplementation on endothelial function and cardiometabolic risk markers: A randomized controlled trial in overweight/obese adults",
+     "first_author": "Joris",
+     "year": 2017,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no effects on serum lipids, plasma glucose, insulin sensitivity, and low-grade systemic inflammation were observed",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "insulin-sensitivity",
+   "claim": "Insulin Sensitivity",
+   "type": "benefit",
+   "applies_to": "Mostly tested in people with metabolic problems",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 27,
+   "studies_basis": "Newest wide meta-analysis (Mohammadi, 2026): 27 comparisons for HOMA-IR, the usual score for this. The review counts trial comparisons, and a few trials had two or three magnesium groups, so the number of separate trials is slightly lower.",
+   "participants": 1655,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "One 2026 review found a small improvement. Another 2026 review, in people with diabetes or prediabetes, found none.",
+   "safety_label": null,
+   "effect_number": "HOMA-IR 0.48 points better (95% CI 0.18 to 0.79)",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Diabetes or prediabetes",
+     "finding": "15 trials, 1,085 people: no clear improvement."
+    },
+    {
+     "group": "Prediabetes only",
+     "finding": "5 trials: a clear improvement, but only 384 people."
+    }
+   ],
+   "dose": "Usually 300 mg a day or more",
+   "duration": "12 weeks or longer",
+   "plain_english": "Magnesium might help your body respond to insulin a little better, but two large reviews from the same year disagree. If there is a benefit, it's small. For a healthy lifter there's no good reason to buy it for this.",
+   "sources": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Mg supplementation significantly reduced HOMA-IR (WMD: −0.48, 95% CI: −0.79, −0.18)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41641401",
+     "doi": "10.1007/s40200-025-01853-9",
+     "title": "Impact of oral magnesium supplementation on glycemic and cardiometabolic outcomes in prediabetic adults: a systematic review and meta-analysis",
+     "first_author": "Basit",
+     "year": 2026,
+     "journal": "Journal of diabetes and metabolic disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Oral magnesium supplementation modestly improved insulin sensitivity, post-load glucose, and lipid profiles in prediabetic adults",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The review that looked only at diabetes and prediabetes found no clear effect on insulin or HOMA-IR.",
+   "counter_sources": [
+    {
+     "pmid": "42426860",
+     "doi": "10.1186/s40795-026-01424-y",
+     "title": "Oral magnesium supplements and insulin resistance in individuals with diabetes and pre-diabetes: an updated systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Amiri",
+     "year": 2026,
+     "journal": "BMC nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Magnesium supplementation does not appear to improve insulin resistance in individuals with diabetes or prediabetes significantly.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 1 ZMA (zinc plus magnesium) trial in 42 trained men and 1 magnesium trial in 64 women with PCOS. A third study of ZMA in 14 men is not counted, because its summary does not mention a placebo.",
+   "participants": 106,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 2 small placebo trials measured it, and neither found a change.",
+   "safety_label": null,
+   "effect_number": "No clear change in either trial",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Trained men on ZMA",
+     "finding": "No change in testosterone after 8 weeks (42 men). A second small study in 14 men agreed."
+    }
+   ],
+   "dose": "A ZMA product before bed, or 250 mg a day",
+   "duration": "Up to 10 weeks",
+   "plain_english": "ZMA is sold as a natural testosterone booster. In the studies we could open, it didn't raise testosterone in men who train. Save your money if this is the reason you're buying.",
+   "sources": [
+    {
+     "pmid": "18500945",
+     "doi": "10.1186/1550-2783-1-2-12",
+     "title": "Effects of Zinc Magnesium Aspartate (ZMA) Supplementation on Training Adaptations and Markers of Anabolism and Catabolism",
+     "first_author": "Wilborn",
+     "year": 2004,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant differences were observed between groups in anabolic or catabolic hormone status, body composition, 1-RM bench press and leg press",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17882141",
+     "doi": "10.1038/sj.ejcn.1602899",
+     "title": "Serum testosterone and urinary excretion of steroid hormone metabolites after administration of a high-dose zinc supplement",
+     "first_author": "Koehler",
+     "year": 2009,
+     "journal": "European journal of clinical nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "No significant changes in serum total and serum free testosterone were observed in response to ZMA use.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36620514",
+     "doi": "10.1002/hsr2.1013",
+     "title": "Effect of magnesium supplementation in improving hyperandrogenism, hirsutism, and sleep quality in women with polycystic ovary syndrome: A randomized, placebo-controlled clinical trial",
+     "first_author": "Gholizadeh-Moghaddam",
+     "year": 2023,
+     "journal": "Health science reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Magnesium supplementation had no significant effect on hyperandrogenism (p = 0.51 for dehydroepiandrosterone sulfates, p = 0.27 for testosterone)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching PubMed: magnesium with exercise, strength, athletes and performance trials. An older positive ZMA study that sellers quote is not in PubMed, so we could not check it.",
+   "counter_sources": []
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 9,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 9 comparisons for body fat percentage. The review counts trial comparisons, and a few trials had two or three magnesium groups, so the number of separate trials is slightly lower.",
+   "participants": 400,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Nine trial comparisons found no change, and the reviewers rated that evidence high certainty.",
+   "safety_label": null,
+   "effect_number": "0.02 percentage points lower (95% CI 0.46 lower to 0.43 higher)",
+   "real_life": "No change. Body weight fell 0.7 kg on average, which is too small to notice.",
+   "groups": [],
+   "dose": "Usually 300 mg a day or more",
+   "duration": "3 to 52 weeks",
+   "plain_english": "Magnesium won't make you leaner. Body fat didn't budge in the trials that measured it. Weight dropped by less than a kilo, and that small drop may be partly down to which studies got published.",
+   "sources": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "High-certainty evidence was identified for BFP and TNF-α.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The same review found body weight 0.7 kg lower (24 comparisons), with signs that some negative studies were never published. BMI and waist size did not change.",
+   "counter_sources": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Egger’s test revealed possible publication bias for LDL-C and BW",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 placebo trials of magnesium L-threonate (Liu 2016, Zhang 2022, Lopresti 2025).",
+   "participants": 253,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Three small trials were positive, but all tested the same brand and one mixed in other ingredients.",
+   "safety_label": null,
+   "effect_number": "Overall thinking score better than placebo in 100 adults over 6 weeks (p = 0.043). No combined number exists.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Adults 50 to 70 with memory or thinking complaints",
+     "finding": "A bigger improvement in 44 people over 12 weeks."
+    },
+    {
+     "group": "Healthy adults",
+     "finding": "Small gains in 100 adults who slept badly, and in 109 adults on a mix that also had phosphatidylserine and vitamins."
+    }
+   ],
+   "dose": "1.5 to 2 g a day of L-threonate (about 110 to 145 mg of actual magnesium)",
+   "duration": "4 to 12 weeks",
+   "plain_english": "One form, L-threonate, gave small gains on memory and thinking tests. All three trials tested the same branded ingredient, so we need independent ones. We found no good trials of regular magnesium for this.",
+   "sources": [
+    {
+     "pmid": "41601871",
+     "doi": "10.3389/fnut.2025.1729164",
+     "title": "The effects of magnesium L-threonate (Magtein^®^) on cognitive performance and sleep quality in adults: a randomised, double-blind, placebo-controlled trial",
+     "first_author": "Lopresti",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "was associated with greater improvements in overall cognitive performance as measured by the NIH Total Cognition Composite (p = 0.043)",
+     "funding_or_coi": "Tested a branded ingredient (Magtein). The paper mentions a study sponsor holding the bottle codes; we could not confirm who it was."
+    },
+    {
+     "pmid": "26519439",
+     "doi": "10.3233/JAD-150538",
+     "title": "Efficacy and Safety of MMFS-01, a Synapse Density Enhancer, for Treating Cognitive Impairment in Older Adults: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Liu",
+     "year": 2016,
+     "journal": "Journal of Alzheimer's disease : JAD",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "With MMFS-01 treatment, overall cognitive ability improved significantly relative to placebo (p = 0.003; Cohen's d = 0.91).",
+     "funding_or_coi": "Authors include staff listed at Neurocentria, Inc."
+    },
+    {
+     "pmid": "36558392",
+     "doi": "10.3390/nu14245235",
+     "title": "A Magtein^®^, Magnesium L-Threonate, -Based Formula Improves Brain Cognitive Functions in Healthy Chinese Adults",
+     "first_author": "Zhang",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Results indicated significant benefits of Magtein^®^PS in improving memory and cognition in healthy Chinese adults.",
+     "funding_or_coi": "Tested a branded formula (Magtein PS). At least one author is listed at Nutrasource (Canada)."
+    }
+   ],
+   "counter_evidence": "We found no trial that failed. We also found no independent repeat, and one trial in people with depression had no placebo.",
+   "counter_sources": [
+    {
+     "pmid": "42374947",
+     "doi": "10.12809/eaap2617",
+     "title": "Effects of magnesium supplementation on serum brain-derived neurotrophic factor levels and cognitive function in patients undergoing fluoxetine therapy for depression",
+     "first_author": "Noor",
+     "year": 2026,
+     "journal": "East Asian archives of psychiatry : official journal of the Hong Kong College of Psychiatrists = Dong Ya jing shen ke xue zhi : Xianggang jing shen ke yi xue yuan qi kan",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Magnesium supplementation as an adjunct to fluoxetine was associated with greater improvement in cognitive function than fluoxetine alone in patients with depression.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 30,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 30 comparisons for LDL. The review counts trial comparisons, and a few trials had two or three magnesium groups, so the number of separate trials is slightly lower.",
+   "participants": 1571,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "A tiny drop, and the reviewers rated the evidence very low certainty.",
+   "safety_label": null,
+   "effect_number": "3.2 mg/dL lower (95% CI 1.2 to 5.3)",
+   "real_life": "For example 130 down to about 127 mg/dL. Too small to matter on its own.",
+   "groups": [],
+   "dose": "Usually 300 mg a day or more",
+   "duration": "12 weeks or longer",
+   "plain_english": "Magnesium may nudge LDL (the bad cholesterol) down by about 3 points. That's tiny, and the evidence is shaky. Don't buy it for your cholesterol.",
+   "sources": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Very low-certainty evidence was detected for TG and LDL-C.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In prediabetes there was no clear change in LDL, and a 24 week trial in overweight adults found no change in blood fats.",
+   "counter_sources": [
+    {
+     "pmid": "41641401",
+     "doi": "10.1007/s40200-025-01853-9",
+     "title": "Impact of oral magnesium supplementation on glycemic and cardiometabolic outcomes in prediabetic adults: a systematic review and meta-analysis",
+     "first_author": "Basit",
+     "year": 2026,
+     "journal": "Journal of diabetes and metabolic disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Blood pressure, adiposity measures, LDL-C, and hs-CRP showed no significant changes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28273891",
+     "doi": "10.1038/s41598-017-00205-9",
+     "title": "Effects of long-term magnesium supplementation on endothelial function and cardiometabolic risk markers: A randomized controlled trial in overweight/obese adults",
+     "first_author": "Joris",
+     "year": 2017,
+     "journal": "Scientific reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no effects on serum lipids, plasma glucose, insulin sensitivity, and low-grade systemic inflammation were observed",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "inflammation",
+   "claim": "Inflammation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 17,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 17 comparisons for CRP, the standard blood test for inflammation. The review counts trial comparisons, and a few trials had two or three magnesium groups, so the number of separate trials is slightly lower.",
+   "participants": 777,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "CRP, the main marker, didn't fall across 17 trial comparisons.",
+   "safety_label": null,
+   "effect_number": "CRP 0.15 mg/L higher (95% CI 0.01 lower to 0.30 higher), not a clear difference",
+   "real_life": null,
+   "groups": [],
+   "dose": "Usually 300 mg a day or more",
+   "duration": "3 to 52 weeks",
+   "plain_english": "Magnesium doesn't clearly lower inflammation. The main blood marker didn't move. One other marker did fall, but we don't know if that changes how anyone feels.",
+   "sources": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "no significant changes were observed in CRP (WMD: 0.15 mg/L, 95% CI: −0.01, 0.30) or TNF-α",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the same review, a different marker (IL-6) fell by 1.1 pg/mL across 8 comparisons.",
+   "counter_sources": [
+    {
+     "pmid": "42588058",
+     "doi": "10.3390/nu18152435",
+     "title": "Comprehensive Effects of Magnesium Supplementation on Cardiometabolic Risk Factors: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Mohammadi",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Mg supplementation significantly reduced serum IL-6 levels (WMD: −1.10 pg/mL, 95% CI: −1.93, −0.27) in comparison with the control group",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "bone-density",
+   "claim": "Bone Density",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: only 2 randomized trials of magnesium pills measured bone mass or density (girls aged 8 to 14, and 19 people with kidney disease).",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 2 small trials, and neither was in healthy adults.",
+   "safety_label": null,
+   "effect_number": null,
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Girls aged 8 to 14",
+     "finding": "Slightly more hip bone gained over a year on 300 mg a day. The spine did not clearly change."
+    },
+    {
+     "group": "Older adults",
+     "finding": "People who eat more magnesium tend to have denser hips, but no trial has tested pills for this."
+    }
+   ],
+   "dose": "300 to 360 mg a day",
+   "duration": "12 to 15 months",
+   "plain_english": "Your bones contain a lot of magnesium, so this claim sounds right. But nobody has properly tested whether pills make adult bones denser. For now it's a guess.",
+   "sources": [
+    {
+     "pmid": "34666201",
+     "doi": "10.1016/j.bone.2021.116233",
+     "title": "Impact of magnesium on bone health in older adults: A systematic review and meta-analysis",
+     "first_author": "Groenendijk",
+     "year": 2022,
+     "journal": "Bone",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "large and long-term randomized controlled trials in older adults are needed to determine whether an increase in magnesium (supplementation) intake can improve bone health",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17018656",
+     "doi": "10.1210/jc.2006-1391",
+     "title": "A randomized controlled study of effects of dietary magnesium oxide supplementation on bone mineral content in healthy girls",
+     "first_author": "Carpenter",
+     "year": 2006,
+     "journal": "The Journal of clinical endocrinology and metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A positive effect of Mg supplementation on integrated hip BMC was evident in this small cohort.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In people with kidney disease, bone density did not change after 15 months.",
+   "counter_sources": [
+    {
+     "pmid": "39547778",
+     "doi": "10.1016/j.nefroe.2024.11.001",
+     "title": "Bone and vascular effects of magnesium supplements in CKD patients (the MagicalBone Pilot Study)",
+     "first_author": "Pendón-Ruiz de Mier",
+     "year": 2024,
+     "journal": "Nefrologia",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "BMD did not change following treatment",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "medical_notes": [
+  {
+   "note": "Hospitals give magnesium through a drip for seizures in pregnancy (pre-eclampsia) and for a dangerous heart rhythm. That is medical care and says nothing about pills.",
+   "sources": [
+    {
+     "pmid": "26069818",
+     "doi": "10.1093/ndtplus/sfr165",
+     "title": "Magnesium in disease",
+     "first_author": "Geiger",
+     "year": 2012,
+     "journal": "Clinical kidney journal",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Magnesium sulphate as an intravenous infusion also has an important established therapeutic role in pregnant women with pre-eclampsia as it decreases the risk of eclamptic seizures by half compared with placebo.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "note": "US guidelines for veterans list magnesium as one option for preventing occasional migraines. Newer reviews are less positive, so ask a doctor if you want to try it.",
+   "sources": [
+    {
+     "pmid": "39467289",
+     "doi": "10.7326/ANNALS-24-00551",
+     "title": "2023 U.S. Department of Veterans Affairs and U.S. Department of Defense Clinical Practice Guideline for the Management of Headache",
+     "first_author": "Sico",
+     "year": 2024,
+     "journal": "Annals of internal medicine",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Medications to prevent episodic migraine (EM) include angiotensin-receptor blockers, lisinopril, magnesium, topiramate, valproate, memantine, the newer CGRP monoclonal antibodies, and atogepant.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "Most trials used about 250 to 450 mg of actual (\"elemental\") magnesium a day. Look for the word elemental on the label, because the total weight of the powder is much higher: 2 g of L-threonate is only about 145 mg.",
+  "timing": "Any time you'll remember. One sleep trial had people take it 30 to 60 minutes before bed, but we found no trial comparing times of day. It works over weeks, not hours.",
+  "with_food": "Taking it with food, or splitting the dose, may be easier on your stomach. The proof for this is thin.",
+  "sources": [
+   {
+    "pmid": "41000008",
+    "doi": "10.1161/HYPERTENSIONAHA.125.25129",
+    "title": "Magnesium Supplementation and Blood Pressure: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+    "first_author": "Argeros",
+    "year": 2025,
+    "journal": "Hypertension (Dallas, Tex. : 1979)",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "We found no dose-response relationship between magnesium and BP changes (all P≥0.20).",
+    "funding_or_coi": "One author reports speaker honoraria from drug and device companies and a national research grant."
+   },
+   {
+    "pmid": "40918053",
+    "doi": "10.2147/NSS.S524348",
+    "title": "Magnesium Bisglycinate Supplementation in Healthy Adults Reporting Poor Sleep: A Randomized, Placebo-Controlled Trial",
+    "first_author": "Schuster",
+    "year": 2025,
+    "journal": "Nature and science of sleep",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "They were instructed to take two capsules daily, 30–60 minutes before bedtime",
+    "funding_or_coi": "Product made by Biogena (Austria). Funding statement not found in the text we could search."
+   },
+   {
+    "pmid": "37487817",
+    "doi": "10.1016/j.advnut.2023.06.008",
+    "title": "Perspective: Call for Re-evaluation of the Tolerable Upper Intake Level for Magnesium Supplementation in Adults",
+    "first_author": "Costello",
+    "year": 2023,
+    "journal": "Advances in nutrition (Bethesda, Md.)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "These updated data indicate that doses above the current UL for Mg supplements can be consumed without adverse events.",
+    "funding_or_coi": "One author holds a patent on a magnesium cream product. Self-funded by the Center for Magnesium Education and Research."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Glycinate (bisglycinate)",
+   "what_we_know": "Sold for sleep and as the best absorbed. For sleep, one decent trial of 155 poor sleepers found a real but tiny edge over placebo. Each dose also had about 1.5 g of glycine, so the magnesium may not get all the credit. For absorption, it isn't proven to beat citrate. It does seem gentle on the stomach.",
+   "sources": [
+    {
+     "pmid": "40918053",
+     "doi": "10.2147/NSS.S524348",
+     "title": "Magnesium Bisglycinate Supplementation in Healthy Adults Reporting Poor Sleep: A Randomized, Placebo-Controlled Trial",
+     "first_author": "Schuster",
+     "year": 2025,
+     "journal": "Nature and science of sleep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The effect size was small (Cohen's d = 0.2)",
+     "funding_or_coi": "Product made by Biogena (Austria). Funding statement not found in the text we could search."
+    },
+    {
+     "pmid": "39770988",
+     "doi": "10.3390/nu16244367",
+     "title": "Comparative Clinical Study on Magnesium Absorption and Side Effects After Oral Intake of Microencapsulated Magnesium (MAGSHAPE^TM^ Microcapsules) Versus Other Magnesium Sources",
+     "first_author": "Pajuelo",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "However, no significant increase in Mg levels was observed upon the intake of Mg-BG.",
+     "funding_or_coi": "Study introduces a branded magnesium ingredient (MAGSHAPE); authors include staff listed at Lubrizol Life Science."
+    },
+    {
+     "pmid": "7815675",
+     "doi": "10.1177/0148607194018005430",
+     "title": "Bioavailability of magnesium diglycinate vs magnesium oxide in patients with ileal resection",
+     "first_author": "Schuette",
+     "year": 1994,
+     "journal": "JPEN. Journal of parenteral and enteral nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "was better tolerated by all patients",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Citrate",
+   "what_we_know": "The safest pick for absorption. It raised magnesium levels more than oxide in a 60 day trial. Being absorbed better hasn't been shown to make you feel better, though. It can loosen your stools at higher doses. About 16% of the weight is magnesium. Percentages like this are worked out from the chemical formula, so go by the label.",
+   "sources": [
+    {
+     "pmid": "14596323",
+     "doi": null,
+     "title": "Mg citrate found more bioavailable than other Mg preparations in a randomised, double-blind study",
+     "first_author": "Walker",
+     "year": 2003,
+     "journal": "Magnesium research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mg citrate led to the greatest mean serum Mg concentration compared with other treatments following both acute (P = 0.026) and chronic (P = 0.006) supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35253448",
+     "doi": "10.1161/JAHA.121.021783",
+     "title": "Effects of Magnesium Citrate, Magnesium Oxide, and Magnesium Sulfate Supplementation on Arterial Stiffness: A Randomized, Double-Blind, Placebo-Controlled Intervention Trial",
+     "first_author": "Schutten",
+     "year": 2022,
+     "journal": "Journal of the American Heart Association",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral magnesium citrate supplementation for 24 weeks did not significantly change arterial stiffness or blood pressure.",
+     "funding_or_coi": "Authors include one listed at Nedmag B.V. and one at the Magnesium Health Institute."
+    }
+   ]
+  },
+  {
+   "form": "Oxide",
+   "what_we_know": "Cheap, and the only pill form with proper constipation trials. It usually absorbs worst (about 4% in one study), but a 24 week trial found it raised blood levels about as much as citrate. Loose stools are common at high doses. It packs the most magnesium per pill, about 60% by weight.",
+   "sources": [
+    {
+     "pmid": "11794633",
+     "doi": null,
+     "title": "Bioavailability of US commercial magnesium preparations",
+     "first_author": "Firoz",
+     "year": 2001,
+     "journal": "Magnesium research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Results indicated relatively poor bioavailability of magnesium oxide (fractional absorption 4 per cent)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35253448",
+     "doi": "10.1161/JAHA.121.021783",
+     "title": "Effects of Magnesium Citrate, Magnesium Oxide, and Magnesium Sulfate Supplementation on Arterial Stiffness: A Randomized, Double-Blind, Placebo-Controlled Intervention Trial",
+     "first_author": "Schutten",
+     "year": 2022,
+     "journal": "Journal of the American Heart Association",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Effects on plasma magnesium were similar among the magnesium supplementation groups",
+     "funding_or_coi": "Authors include one listed at Nedmag B.V. and one at the Magnesium Health Institute."
+    },
+    {
+     "pmid": "37243443",
+     "doi": "10.1111/nmo.14613",
+     "title": "The effect of food, vitamin, or mineral supplements on chronic constipation in adults: A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "van der Schoot",
+     "year": 2023,
+     "journal": "Neurogastroenterology and motility",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Magnesium oxide supplements are effective at improving cardinal symptoms of chronic constipation.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "L-threonate (Magtein)",
+   "what_we_know": "Sold as the one that reaches your brain. We found no human study showing it raises brain magnesium more than other forms. Three small trials found better memory or thinking scores, all testing the same brand. Results for sleep are split. You get little magnesium for the price, about 145 mg from 2 g.",
+   "sources": [
+    {
+     "pmid": "41601871",
+     "doi": "10.3389/fnut.2025.1729164",
+     "title": "The effects of magnesium L-threonate (Magtein^®^) on cognitive performance and sleep quality in adults: a randomised, double-blind, placebo-controlled trial",
+     "first_author": "Lopresti",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no group differences in sleep outcomes",
+     "funding_or_coi": "Tested a branded ingredient (Magtein). The paper mentions a study sponsor holding the bottle codes; we could not confirm who it was."
+    },
+    {
+     "pmid": "26519439",
+     "doi": "10.3233/JAD-150538",
+     "title": "Efficacy and Safety of MMFS-01, a Synapse Density Enhancer, for Treating Cognitive Impairment in Older Adults: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Liu",
+     "year": 2016,
+     "journal": "Journal of Alzheimer's disease : JAD",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the effects of MMFS-01 on sleep and anxiety could not be determined",
+     "funding_or_coi": "Authors include staff listed at Neurocentria, Inc."
+    },
+    {
+     "pmid": "43030278",
+     "doi": "10.3390/nu18213651",
+     "title": "Mechanisms of Magnesium Transport Through Cell Membranes: The Primacy of the Free Divalent Cation and Implications for Magnesium Supplementation",
+     "first_author": "Vormann",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Claims of organ-specific magnesium delivery based on salt form therefore lack a demonstrated mechanistic basis.",
+     "funding_or_coi": "Narrative review; funding not checked."
+    }
+   ]
+  },
+  {
+   "form": "Taurate",
+   "what_we_know": "Sold for the heart and blood pressure. We found no placebo trial in people. One 2026 study saw blood pressure drop, but it had no comparison group and also gave potassium and lifestyle advice. The marketing is far ahead of the proof. About 9% of the weight is magnesium.",
+   "sources": [
+    {
+     "pmid": "42439043",
+     "doi": "10.1684/mrh.2026.0552",
+     "title": "Effects of magnesium taurate-potassium citrate on blood pressure and vascular stiffness in low-risk adults with elevated blood pressure",
+     "first_author": "Dereli",
+     "year": 2026,
+     "journal": "Magnesium research",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "As this was a single-arm observational study with routine lifestyle counselling, causal inference was limited, underscoring the need for randomized trials.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43030278",
+     "doi": "10.3390/nu18213651",
+     "title": "Mechanisms of Magnesium Transport Through Cell Membranes: The Primacy of the Free Divalent Cation and Implications for Magnesium Supplementation",
+     "first_author": "Vormann",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Claims of organ-specific magnesium delivery based on salt form therefore lack a demonstrated mechanistic basis.",
+     "funding_or_coi": "Narrative review; funding not checked."
+    }
+   ]
+  },
+  {
+   "form": "Malate",
+   "what_we_know": "Sold for energy and muscle pain. The one blinded trial, in 24 people with fibromyalgia, found no clear effect on pain. We found no trial for exercise or energy. It does get absorbed. About 15 to 21% of the weight is magnesium, depending on the type.",
+   "sources": [
+    {
+     "pmid": "8587088",
+     "doi": null,
+     "title": "Treatment of fibromyalgia syndrome with Super Malic: a randomized, double blind, placebo controlled, crossover pilot study",
+     "first_author": "Russell",
+     "year": 1995,
+     "journal": "The Journal of rheumatology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No clear treatment effect attributable to Super Malic was seen in the blinded, fixed low dose trial.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29425476",
+     "doi": "10.1080/07315724.2017.1398686",
+     "title": "Scottsdale Magnesium Study: Absorption, Cellular Uptake, and Clinical Effectiveness of a Timed-Release Magnesium Supplement in a Standard Adult Clinical Population",
+     "first_author": "Weiss",
+     "year": 2018,
+     "journal": "Journal of the American College of Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "suggesting magnesium absorption and uptake into red blood cells over time",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Chloride (pills or liquid)",
+   "what_we_know": "Absorbs well, much better than oxide in one study. It looked great for mood in one trial, but that trial had no placebo. In a small trial of regular exercisers, 9 days of it made sprint power slightly worse. About 12% of the weight is magnesium.",
+   "sources": [
+    {
+     "pmid": "11794633",
+     "doi": null,
+     "title": "Bioavailability of US commercial magnesium preparations",
+     "first_author": "Firoz",
+     "year": 2001,
+     "journal": "Magnesium research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "significantly higher and equivalent bioavailability of magnesium chloride, magnesium lactate and magnesium aspartate",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28654669",
+     "doi": "10.1371/journal.pone.0180067",
+     "title": "Role of magnesium supplementation in the treatment of depression: A randomized clinical trial",
+     "first_author": "Tarleton",
+     "year": 2017,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Magnesium is effective for mild-to-moderate depression in adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40077784",
+     "doi": "10.3390/nu17050915",
+     "title": "Short-Term Magnesium Supplementation Has Modest Detrimental Effects on Cycle Ergometer Exercise Performance and Skeletal Muscle Mitochondria and Negligible Effects on the Gut Microbiota: A Randomized Crossover Clinical Trial",
+     "first_author": "Bomar",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "decreased the mean power output during a 30 s sprint (439 ± 88 vs. 415 ± 88 W; p = 0.03)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Epsom salt baths",
+   "what_we_know": "We found no study showing a bath raises your magnesium or helps gym soreness. One small trial in people with knee arthritis reported less pain, but it wasn't compared with a plain warm bath. Enjoy the bath, just don't count on the salt.",
+   "sources": [
+    {
+     "pmid": "41334264",
+     "doi": "10.4103/jehp.jehp_2165_24",
+     "title": "Exploring the therapeutic potential of epsom salt bath on pain and intensity of knee osteoarthritis: Randomized controlled trial",
+     "first_author": "Kumar",
+     "year": 2025,
+     "journal": "Journal of education and health promotion",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Epsom salt reduces pain and improves the activity of daily living.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28788060",
+     "doi": "10.3390/nu9080813",
+     "title": "Myth or Reality-Transdermal Magnesium?",
+     "first_author": "Gröber",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the propagation of transdermal magnesium is scientifically unsupported",
+     "funding_or_coi": "One author's contact email is at Protina."
+    }
+   ]
+  },
+  {
+   "form": "Magnesium oil, creams and gels",
+   "what_we_know": "Sold as a way to skip your gut. A cream trial of 25 people found no clear rise in magnesium overall. A gel did no better than a dummy gel for soreness in 35 people. The one plus is that it won't upset your stomach.",
+   "sources": [
+    {
+     "pmid": "28403154",
+     "doi": "10.1371/journal.pone.0174817",
+     "title": "Effect of transdermal magnesium cream on serum and urinary magnesium levels in humans: A pilot study",
+     "first_author": "Kass",
+     "year": 2017,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "statistical significance was achieved only for serum Mg2+ in a subgroup of non-athletes",
+     "funding_or_coi": "One author is listed at the Center for Magnesium Education & Research."
+    },
+    {
+     "pmid": "40537122",
+     "doi": "10.1123/ijsnem.2025-0034",
+     "title": "No Effect of Topical Application of a Commercial Magnesium Gel on Exercise Recovery in Active Individuals",
+     "first_author": "Coates",
+     "year": 2025,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The Mg gel did not reduce muscle soreness or muscle damage markers after unaccustomed exercise compared with Pla.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37486715",
+     "doi": "10.1089/jpm.2023.0229",
+     "title": "Transdermal Magnesium for the Treatment of Peripheral Neuropathy in Chronic Kidney Disease: A Single-Arm, Open-Label Pilot Study",
+     "first_author": "Athavale",
+     "year": 2023,
+     "journal": "Journal of palliative medicine",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Serum magnesium concentration did not change significantly during the study.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "ZMA (aspartate with zinc)",
+   "what_we_know": "Sold to lifters for testosterone, strength and sleep. In 42 trained men, 8 weeks changed none of their hormones, muscle or strength. It also didn't help sleep in active men. Aspartate itself absorbs well.",
+   "sources": [
+    {
+     "pmid": "18500945",
+     "doi": "10.1186/1550-2783-1-2-12",
+     "title": "Effects of Zinc Magnesium Aspartate (ZMA) Supplementation on Training Adaptations and Markers of Anabolism and Catabolism",
+     "first_author": "Wilborn",
+     "year": 2004,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ZMA supplementation during training does not appear to enhance training adaptations in resistance trained populations",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39062445",
+     "doi": "10.3390/bs14070622",
+     "title": "In Males with Adequate Dietary Needs Who Present No Sleep Disturbances, Is an Acute Intake of Zinc Magnesium Aspartate, Following Either Two Consecutive Nights of 8 or 4 h of Sleep Deprivation, Beneficial for Sleep and Morning Stroop Interference Performance?",
+     "first_author": "Edwards",
+     "year": 2024,
+     "journal": "Behavioral sciences (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No main effect for \"Pill\" was found other than the mood state depression",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11794633",
+     "doi": null,
+     "title": "Bioavailability of US commercial magnesium preparations",
+     "first_author": "Firoz",
+     "year": 2001,
+     "journal": "Magnesium research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "significantly higher and equivalent bioavailability of magnesium chloride, magnesium lactate and magnesium aspartate",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Everything else (lactate, gluconate, hydroxide, sulfate pills, citrate malate)",
+   "what_we_know": "All of them raise your magnesium. Lactate absorbs about as well as chloride. Hydroxide matched citrate when the magnesium dose was the same. Sulfate pills raised blood levels about as much as citrate over 24 weeks. None of them has a special benefit that we could find.",
+   "sources": [
+    {
+     "pmid": "11794633",
+     "doi": null,
+     "title": "Bioavailability of US commercial magnesium preparations",
+     "first_author": "Firoz",
+     "year": 2001,
+     "journal": "Magnesium research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "significantly higher and equivalent bioavailability of magnesium chloride, magnesium lactate and magnesium aspartate",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1468087",
+     "doi": null,
+     "title": "Blood and urinary magnesium kinetics after oral magnesium supplements",
+     "first_author": "White",
+     "year": 1992,
+     "journal": "Clinical therapeutics",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "there were no major differences in the overall effect of these supplements on total serum, ultrafiltrable, and leukocyte magnesium concentrations",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40955524",
+     "doi": "10.1177/1096620X251380191",
+     "title": "Comparing the Bioavailability of Two Seawater-Derived Magnesium Preparations",
+     "first_author": "McFarlin",
+     "year": 2025,
+     "journal": "Journal of medicinal food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "did not differ from each other when standardized on magnesium dose",
+     "funding_or_coi": "Tested a branded ingredient (Aquamin)."
+    },
+    {
+     "pmid": "35253448",
+     "doi": "10.1161/JAHA.121.021783",
+     "title": "Effects of Magnesium Citrate, Magnesium Oxide, and Magnesium Sulfate Supplementation on Arterial Stiffness: A Randomized, Double-Blind, Placebo-Controlled Intervention Trial",
+     "first_author": "Schutten",
+     "year": 2022,
+     "journal": "Journal of the American Heart Association",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Effects on plasma magnesium were similar among the magnesium supplementation groups",
+     "funding_or_coi": "Authors include one listed at Nedmag B.V. and one at the Magnesium Health Institute."
+    },
+    {
+     "pmid": "32625777",
+     "doi": "10.2903/j.efsa.2018.5484",
+     "title": "Magnesium citrate malate as a source of magnesium added for nutritional purposes to food supplements",
+     "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+     "year": 2018,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The Panel concludes that MgCM is a source from which magnesium is bioavailable, but the extent of its bioavailability cannot be established.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "350 mg a day from supplements for adults in the US, 250 mg a day in Europe. This doesn't count magnesium from food. The limit is there because of loose stools. Some researchers think it's too strict.",
+  "side_effects": "Loose stools, stomach cramps and nausea, mostly at higher doses. Dangerously high blood magnesium is rare. It mostly happens in people with weak kidneys or at high laxative doses.",
+  "interactions": "Quinolone antibiotics (like ciprofloxacin): magnesium can block them, so ask a pharmacist how far apart to take them. Thyroid medication (levothyroxine): keep them apart too, since products containing magnesium have been linked to a weaker effect. Blood pressure or diabetes medication: magnesium can add a little to the effect. Other medications can clash too, so check yours.",
+  "talk_to_clinician_first": "Anyone with kidney problems, older adults using it as a daily laxative, anyone pregnant, and anyone taking antibiotics or thyroid, blood pressure or diabetes medication.",
+  "sources": [
+   {
+    "pmid": "31230494",
+    "doi": "10.1080/19390211.2019.1629146",
+    "title": "Magnesium Bioavailability and Tolerability Do Not Differ between Two Supplements with Different Release Properties",
+    "first_author": "Greupner",
+    "year": 2020,
+    "journal": "Journal of dietary supplements",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "the European Food Safety Authority and the Institute of Medicine set the upper intake level",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31379418",
+    "doi": "10.3164/jcbn.18-117",
+    "title": "Clinical features of hypermagnesemia in patients with functional constipation taking daily magnesium oxide",
+    "first_author": "Mori",
+    "year": 2019,
+    "journal": "Journal of clinical biochemistry and nutrition",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "renal function and magnesium oxide dosage, but not age, were associated with hypermagnesemia",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30136128",
+    "doi": "10.1007/s13730-018-0359-5",
+    "title": "Severe hypermagnesemia induced by magnesium oxide ingestion: a case series",
+    "first_author": "Yamaguchi",
+    "year": 2019,
+    "journal": "CEN case reports",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "All of the patients were older than 65 years and with renal dysfunction.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2570456",
+    "doi": "10.1093/clinids/11.supplement_5.s1083",
+    "title": "Drug interactions with quinolones",
+    "first_author": "Davies",
+    "year": 1989,
+    "journal": "Reviews of infectious diseases",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Absorption of all quinolones from the stomach and small intestine is greatly reduced by antacids containing magnesium or aluminium salts",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10193669",
+    "doi": "10.1111/j.1600-0773.1999.tb00883.x",
+    "title": "Intestinal adsorption of levothyroxine by antacids and laxatives: case stories and in vitro experiments",
+    "first_author": "Mersebach",
+    "year": 1999,
+    "journal": "Pharmacology & toxicology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "consumption of antacids/laxatives in patients with levothyroxine-treated hypothyroidism may lead to serious undersubstitution with levothyroxine",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Leg cramps mean you need magnesium.",
+   "reality": "In adults with night cramps, magnesium did about as well as a dummy pill in most trials. Athletes who cramped actually had more magnesium in their blood after the race, not less.",
+   "sources": [
+    {
+     "pmid": "32956536",
+     "doi": "10.1002/14651858.CD009402.pub3",
+     "title": "Magnesium for skeletal muscle cramps",
+     "first_author": "Garrison",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "It is unlikely that magnesium supplementation provides clinically meaningful cramp prophylaxis to older adults experiencing skeletal muscle cramps.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42693659",
+     "doi": "10.1002/mus.70389",
+     "title": "Risk Factors for Exercise-Associated Muscle Cramps: A Systematic Review With Meta-Analysis",
+     "first_author": "Costa",
+     "year": 2026,
+     "journal": "Muscle & nerve",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Higher post-race serum potassium (moderate evidence) and magnesium (limited evidence) concentrations were also observed in individuals with EAMC.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Glycinate is the best absorbed form.",
+   "reality": "Nobody has shown that. When an amino acid form like glycinate went up against citrate for 60 days, citrate gave the highest blood levels. Glycinate's real plus is that it seems easy on the stomach.",
+   "sources": [
+    {
+     "pmid": "14596323",
+     "doi": null,
+     "title": "Mg citrate found more bioavailable than other Mg preparations in a randomised, double-blind study",
+     "first_author": "Walker",
+     "year": 2003,
+     "journal": "Magnesium research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mg citrate led to the greatest mean serum Mg concentration compared with other treatments following both acute (P = 0.026) and chronic (P = 0.006) supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39770988",
+     "doi": "10.3390/nu16244367",
+     "title": "Comparative Clinical Study on Magnesium Absorption and Side Effects After Oral Intake of Microencapsulated Magnesium (MAGSHAPE^TM^ Microcapsules) Versus Other Magnesium Sources",
+     "first_author": "Pajuelo",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "However, no significant increase in Mg levels was observed upon the intake of Mg-BG.",
+     "funding_or_coi": "Study introduces a branded magnesium ingredient (MAGSHAPE); authors include staff listed at Lubrizol Life Science."
+    }
+   ]
+  },
+  {
+   "claim": "Threonate goes to your brain and taurate goes to your heart.",
+   "reality": "There's no good evidence for either. Your body handles it as plain magnesium, whatever it was attached to.",
+   "sources": [
+    {
+     "pmid": "43030278",
+     "doi": "10.3390/nu18213651",
+     "title": "Mechanisms of Magnesium Transport Through Cell Membranes: The Primacy of the Free Divalent Cation and Implications for Magnesium Supplementation",
+     "first_author": "Vormann",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Claims of organ-specific magnesium delivery based on salt form therefore lack a demonstrated mechanistic basis.",
+     "funding_or_coi": "Narrative review; funding not checked."
+    }
+   ]
+  },
+  {
+   "claim": "Epsom salt baths and magnesium oil top you up through your skin.",
+   "reality": "Tests of creams and sprays mostly show no real rise in magnesium, and we found no human study showing it for baths.",
+   "sources": [
+    {
+     "pmid": "28403154",
+     "doi": "10.1371/journal.pone.0174817",
+     "title": "Effect of transdermal magnesium cream on serum and urinary magnesium levels in humans: A pilot study",
+     "first_author": "Kass",
+     "year": 2017,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "statistical significance was achieved only for serum Mg2+ in a subgroup of non-athletes",
+     "funding_or_coi": "One author is listed at the Center for Magnesium Education & Research."
+    },
+    {
+     "pmid": "28788060",
+     "doi": "10.3390/nu9080813",
+     "title": "Myth or Reality-Transdermal Magnesium?",
+     "first_author": "Gröber",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the propagation of transdermal magnesium is scientifically unsupported",
+     "funding_or_coi": "One author's contact email is at Protina."
+    }
+   ]
+  },
+  {
+   "claim": "ZMA raises testosterone and builds muscle.",
+   "reality": "Not in the trials we could open. Eight weeks of ZMA matched placebo for hormones, muscle and strength in 42 trained men.",
+   "sources": [
+    {
+     "pmid": "18500945",
+     "doi": "10.1186/1550-2783-1-2-12",
+     "title": "Effects of Zinc Magnesium Aspartate (ZMA) Supplementation on Training Adaptations and Markers of Anabolism and Catabolism",
+     "first_author": "Wilborn",
+     "year": 2004,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant differences were observed between groups in anabolic or catabolic hormone status, body composition, 1-RM bench press and leg press",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17882141",
+     "doi": "10.1038/sj.ejcn.1602899",
+     "title": "Serum testosterone and urinary excretion of steroid hormone metabolites after administration of a high-dose zinc supplement",
+     "first_author": "Koehler",
+     "year": 2009,
+     "journal": "European journal of clinical nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "No significant changes in serum total and serum free testosterone were observed in response to ZMA use.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Magnesium oxide is useless.",
+   "reality": "It usually absorbs poorly, but it's the form with real constipation trials behind it.",
+   "sources": [
+    {
+     "pmid": "11794633",
+     "doi": null,
+     "title": "Bioavailability of US commercial magnesium preparations",
+     "first_author": "Firoz",
+     "year": 2001,
+     "journal": "Magnesium research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Results indicated relatively poor bioavailability of magnesium oxide (fractional absorption 4 per cent)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37243443",
+     "doi": "10.1111/nmo.14613",
+     "title": "The effect of food, vitamin, or mineral supplements on chronic constipation in adults: A systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "van der Schoot",
+     "year": 2023,
+     "journal": "Neurogastroenterology and motility",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Overall, 68% responded to magnesium oxide and 19% to control (RR 3.32 [1.59, 6.92]; p = 0.001).",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "surprises": [
+  {
+   "finding": "Compression stockings cut night leg cramps by about 1.4 a week compared with placebo. Magnesium in the same trial did not beat placebo.",
+   "hook_angle": "They tested magnesium against socks for leg cramps. The socks won.",
+   "sources": [
+    {
+     "pmid": "41680812",
+     "doi": "10.1186/s13063-025-09370-z",
+     "title": "Secondary prevention of leg cramps using compression stockings or magnesium supplements: a three-arm randomized clinical trial",
+     "first_author": "Kuusipalo",
+     "year": 2026,
+     "journal": "Trials",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The baseline-adjusted mean difference in leg cramp frequency between the compression stockings and placebo group was -1.43 (95% CI -2.36 to -0.50; P = .001).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "Athletes who cramped had more magnesium in their blood after racing, not less. The evidence is limited and doesn't show that magnesium causes cramps.",
+   "hook_angle": "You cramped, so you must be low on magnesium, right? The blood tests say the opposite.",
+   "sources": [
+    {
+     "pmid": "42693659",
+     "doi": "10.1002/mus.70389",
+     "title": "Risk Factors for Exercise-Associated Muscle Cramps: A Systematic Review With Meta-Analysis",
+     "first_author": "Costa",
+     "year": 2026,
+     "journal": "Muscle & nerve",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Higher post-race serum potassium (moderate evidence) and magnesium (limited evidence) concentrations were also observed in individuals with EAMC.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "In a head-to-head of 40 people, glycinate did not clearly raise blood magnesium after a single dose. The study was run to promote a different ingredient.",
+   "hook_angle": "The fancy magnesium versus the cheap one, on a blood test.",
+   "sources": [
+    {
+     "pmid": "39770988",
+     "doi": "10.3390/nu16244367",
+     "title": "Comparative Clinical Study on Magnesium Absorption and Side Effects After Oral Intake of Microencapsulated Magnesium (MAGSHAPE^TM^ Microcapsules) Versus Other Magnesium Sources",
+     "first_author": "Pajuelo",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "However, no significant increase in Mg levels was observed upon the intake of Mg-BG.",
+     "funding_or_coi": "Study introduces a branded magnesium ingredient (MAGSHAPE); authors include staff listed at Lubrizol Life Science."
+    }
+   ]
+  },
+  {
+   "finding": "In 15 regular exercisers, 9 days of magnesium chloride came with lower fitness (VO2max 44.4 to 41.3) and lower sprint power (439 to 415 watts). It's one tiny study, and a 10 km time trial didn't change.",
+   "hook_angle": "Can a recovery supplement make your workout worse? One small study says maybe.",
+   "sources": [
+    {
+     "pmid": "40077784",
+     "doi": "10.3390/nu17050915",
+     "title": "Short-Term Magnesium Supplementation Has Modest Detrimental Effects on Cycle Ergometer Exercise Performance and Skeletal Muscle Mitochondria and Negligible Effects on the Gut Microbiota: A Randomized Crossover Clinical Trial",
+     "first_author": "Bomar",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We recommend that regular exercisers, free from hypomagnesemia, should not supplement their diet with magnesium.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "finding": "Two similar migraine trials from 1996 gave opposite answers. In one, attacks fell 41.6% with magnesium and 15.8% with placebo. In the other, about 29% of people responded in both groups.",
+   "hook_angle": "Same supplement, same year, opposite results. This is why one study is never enough.",
+   "sources": [
+    {
+     "pmid": "8792038",
+     "doi": "10.1046/j.1468-2982.1996.1604257.x",
+     "title": "Prophylaxis of migraine with oral magnesium: results from a prospective, multi-center, placebo-controlled and double-blind randomized study",
+     "first_author": "Peikert",
+     "year": 1996,
+     "journal": "Cephalalgia : an international journal of headache",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In weeks 9-12 the attack frequency was reduced by 41.6% in the magnesium group and by 15.8% in the placebo group compared to the baseline (p < 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8902254",
+     "doi": "10.1046/j.1468-2982.1996.1606436.x",
+     "title": "Magnesium in the prophylaxis of migraine--a double-blind placebo-controlled study",
+     "first_author": "Pfaffenrath",
+     "year": 1996,
+     "journal": "Cephalalgia : an international journal of headache",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The number of responders was 10 in each group (28.6% under magnesium and 29.4% under placebo).",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "Study counts taken from Mohammadi 2026 (blood glucose, insulin sensitivity, LDL, inflammation, body fat) are trial comparisons. The true number of trials is a little lower because some trials had more than one magnesium group.",
+  "Mohammadi 2026 is mostly people with diabetes, high blood pressure or other conditions. About 7 of its 78 trials were in healthy people.",
+  "Muscle strength: the 14 trials in Wang 2017 cover strength, power and torque together. Only the abstract could be opened, so the count for strength alone is unknown.",
+  "Anxiety: the 7 trials in Rawji 2024 include products with vitamin B6 or herbs. We could not find a pooled number for magnesium alone.",
+  "Stress: Boyle 2017 says no study used a validated stress score as an outcome, but its own table lists the Perceived Stress Scale in the fermented milk trial. We counted that trial and did not open it ourselves.",
+  "PMS: Ebrahimi 2012 and Fathizadeh 2010 look like the same trial (same city, same years), so they are counted once. The number of women (about 315) adds up those trials.",
+  "Constipation: US guideline authors were less sure about magnesium oxide than the British dietitians, who rated it moderate certainty. Mineral waters also contain sulfate, which loosens stools too.",
+  "The migraine count (10 trials) comes from a 2016 review. Newer reviews accept only 3 to 5 of them.",
+  "The exact blood pressure number for people with normal blood pressure is not printed in the text we could read.",
+  "The 2025 review of type 2 diabetes never prints a unit for fasting glucose. Its baseline table is on the mmol/L scale, so we read 0.58 as mmol/L (about 10 mg/dL).",
+  "An older ZMA study with positive strength and testosterone results is often quoted by sellers. It is not in PubMed and we could not open it.",
+  "Whether magnesium mainly helps people who eat too little of it. Several trials hint at this, few were designed to test it.",
+  "Corrections were published for Mah 2021, Hausenblas 2024, Lopresti 2025 and the headache guideline. We did not find any retraction, but could not read what changed in Hausenblas 2024.",
+  "Who paid for several product trials. Where funding is blank, we did not see a statement.",
+  "The percentage of actual magnesium in each form is our own calculation from the chemical formulas."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND (anxiety OR stress) AND (meta-analysis OR systematic review)",
+   "results": "17 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND (C-reactive protein OR inflammation OR inflammatory) AND supplementation AND (meta-analysis OR systematic review)",
+   "results": "18 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium AND migraine AND prophylaxis AND (meta-analysis OR systematic review)",
+   "results": "5 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium supplementation AND sleep AND (meta-analysis[Publication Type] OR systematic review[Publication Type])",
+   "results": "8 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND (depression OR depressive) AND (meta-analysis OR systematic review)",
+   "results": "18 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium AND constipation AND (meta-analysis OR systematic review)",
+   "results": "30 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND blood pressure AND supplementation AND (meta-analysis OR systematic review)",
+   "results": "23 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND (glucose OR glycemic OR insulin resistance OR HOMA-IR) AND supplementation AND (meta-analysis OR systematic review)",
+   "results": "34 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND (exercise OR muscle strength OR muscle soreness OR performance) AND (meta-analysis OR systematic review)",
+   "results": "189 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium AND (premenstrual syndrome OR premenstrual) AND (randomized OR meta-analysis OR systematic review)",
+   "results": "24 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium supplementation AND (muscle strength OR muscle mass OR muscle soreness OR athletes) AND (meta-analysis[Title] OR systematic review[Title])",
+   "results": "11 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND bone AND (supplementation OR supplement) AND (randomized OR meta-analysis OR systematic review) AND (mineral density OR osteoporosis)",
+   "results": "14 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND (premenstrual[Title/Abstract] OR menstrual migraine[Title/Abstract]) AND (Clinical Trial[Publication Type] OR randomized[Title/Abstract])",
+   "results": "8 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title/Abstract] AND migraine[Title] AND (randomized[Title/Abstract] OR placebo[Title/Abstract] OR double-blind[Title/Abstract]) AND (prophylaxis OR prevention OR oral) NOT intravenous[Title]",
+   "results": "40 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(Fathizadeh[Author] OR Ebrahimi[Author]) AND magnesium AND premenstrual syndrome",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(magnesium oxide OR magnesium hydroxide OR magnesium sulfate mineral water OR magnesium-rich water) AND constipation AND (randomized OR placebo OR double-blind) AND adults",
+   "results": "29 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND (sleep[Title/Abstract] OR insomnia[Title/Abstract]) AND (Randomized Controlled Trial[Publication Type] OR randomized[Title/Abstract] OR placebo[Title/Abstract])",
+   "results": "65 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND (anxiety[Title/Abstract] OR stress[Title/Abstract] OR DASS[Title/Abstract]) AND (Randomized Controlled Trial[Publication Type] OR randomized[Title/Abstract]) AND (oral OR supplementation OR supplement OR bisglycinate OR threonate)",
+   "results": "46 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND (exercise OR strength OR performance OR soreness OR DOMS OR athletes OR resistance training) AND (Randomized Controlled Trial[Publication Type] OR placebo[Title/Abstract]) AND (supplementation OR supplement)",
+   "results": "147 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium AND premenstrual AND sorbitol placebo",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(magnesium threonate OR magnesium supplementation) AND (cognition OR cognitive OR memory) AND Randomized Controlled Trial[Publication Type] AND oral",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral magnesium supplementation AND (adverse events OR safety OR tolerability) AND systematic review AND 49 trials",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium[Title] AND (adverse[Title] OR safety[Title] OR \"side effects\"[Title] OR tolerab*[Title]) AND oral AND (systematic review OR meta-analysis)",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed",
+   "query": "magnesium oxide OR magnesium supplementation AND diarrhea incidence AND randomized placebo AND healthy adults AND 2025:2026[pdat]",
+   "results": "0 hits"
+  },
+  {
+   "tool": "Scite",
+   "query": "verify_papers on cited DOIs",
+   "results": "All cited DOIs found, no retraction or concern notices. Papers without a DOI were read in PubMed only."
+  }
+ ]
+}
