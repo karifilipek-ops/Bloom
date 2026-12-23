@@ -120,6 +120,8 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **Lean body mass was dropped** (Dec 2026): it overlapped with FFMI, which is the fairer comparison.
 - **"Muscle Mass" is an FFMI.** Tony picked the name; the number and the method text still say FFMI, because the score is lean mass for height, not pounds of muscle. It is worked out from weight, height and body fat, with the same slider and example pictures as the Protein Calculator
   (`bodyFat()` in `calc.js`). It is labelled "Est FFMI", because the people it is compared with had a DXA scan. The slider starts at 20% for men and 28% for women, but like the height it is only a suggestion: grey, and nobody is ranked on it until they move it, tap it or pick a picture.
+- **Muscle Mass asks for everything still missing in one note** (`missing()`, `askFor()` in `rank.js`): weight, height and body fat, all marked red. As they are answered the note shortens to what is left, without scrolling. The other tests ask for one thing at a time.
+- **The body fat pictures open into view** (`follow()` in `rank.js`): the form scrolls with them as they unfold, down from their own button, so their percentages are never under "See where I rank". They are loaded when the form opens.
 - **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
 - **The form never asks who to compare with.** "How you stack up" under the result ranks the same score
   inside each age band (`stack()` in `rank-tests.js`). Never by body weight: a lift is ranked against all men or all women (Tony, Dec 2026).
