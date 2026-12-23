@@ -102,6 +102,8 @@
   "Liver Enzymes": "ALT, AST; fatty liver.",
   "Liver Injury": "Liver damage cases (safety row).",
   "Heart Rate": "Heart rate or palpitations (safety row).",
+  "Eye Pressure": "Pressure inside the eye, tied to glaucoma (safety row).",
+  "Cartilage Loss": "Joint space narrowing or cartilage loss on X-ray or MRI.",
   "Tooth Erosion": "Tooth enamel worn away by acid (safety row).",
   "Heart Rhythm": "Dangerous or irregular rhythms such as a long QT interval (safety row).",
   "Kidney Stones": "New stones (safety row).",
@@ -436,6 +438,7 @@
   ],
   "melatonin": [
    "Falling Asleep",
+   "Sleep Duration",
    "Sleep Quality",
    "Jet Lag",
    "Anxiety",

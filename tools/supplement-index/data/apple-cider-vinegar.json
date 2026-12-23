@@ -1759,7 +1759,7 @@
   }
  ],
  "unsure": [
-  "Scite check pending: its daily limit was used up. All cited DOIs matched in OpenAlex and none were flagged as retracted, except the 2024 Lebanese trial, which we name but never cite as evidence.",
+  "Scite check pending: its daily limit was used up. All cited DOIs matched in OpenAlex except Mohammadpourhodki 2018 (10.4172/0032-745x.1000316), which came from Consensus and isn't in OpenAlex under that DOI. None were flagged as retracted, except the 2024 Lebanese trial, which we name but never cite as evidence.",
   "Retracted trial: Abou-Khalil 2024 (doi 10.1136/bmjnph-2023-000823, PMID 38966098), retracted 23 September 2025. Castagna 2025 still pools it and rated it low risk of bias. It isn't pooled in the umbrella review (Shahmohammadi 2026), Arjmandfard 2025, Hadi 2021, Tehrani 2025 or Sohouli 2022.",
   "Body Weight could be argued up. The umbrella review rates the certainty as high, but it pools two trials of other vinegars and many unblinded trials, and half of the 10 trials in Castagna had a high risk of bias.",
   "Kondo 2009: we couldn't open the full paper (this session's network settings block the journal site), so it counts only for weight and triglycerides, which its abstract reports. It isn't counted for blood sugar, LDL or insulin. The abstract also says only 'vinegar'. The reviews class it as apple cider vinegar. The same goes for Johnston 2005 and Johnston 2013.",
@@ -1853,7 +1853,7 @@
   {
    "tool": "OpenAlex resolve_references",
    "query": "all cited DOIs",
-   "results": "all matched exactly, 0 retracted"
+   "results": "all matched exactly except Mohammadpourhodki 2018 (not found), 0 retracted"
   },
   {
    "tool": "ClinicalTrials.gov",

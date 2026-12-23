@@ -3,67 +3,67 @@
  "name": "Melatonin",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Worth it for jet lag and a body clock that runs late; for ordinary bad sleep it buys you about 5 to 7 minutes and barely moves sleep quality scores.",
+ "status": "reviewed",
+ "one_liner": "Worth it for jet lag and a body clock that runs late. For ordinary bad sleep it buys you about 4 to 7 minutes, which most people won't notice.",
  "rows": [
   {
    "id": "falling-asleep",
    "claim": "Falling Asleep",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "trivial",
    "direction": "improves",
-   "studies": 19,
-   "studies_basis": "Ferracioli-Oda 2013, the largest meta-analysis of placebo-controlled trials reporting sleep onset latency (19 trials, 1,683 adults and children with primary sleep disorders)",
-   "participants": 1683,
+   "studies": 8,
+   "studies_basis": "Maruani 2023, the 8 placebo-controlled trials behind its diary result in adults with insomnia (6 prolonged release, 2 immediate release). We grade on this review because it is the newest one that covers adults only and gives both minutes and a trial count. Choi 2022, one year older, found no significant effect in adults but its abstract gives no minutes. Cruz-Sanabria 2024 is newer but its abstract gives no minutes either.",
+   "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Nineteen trials agree that melatonin shortens sleep onset, but the average is about 7 minutes, below the 10 minutes we call clearly noticeable, and one 2022 review found no clear effect in adults with chronic insomnia.",
+   "grade_reason": "The effect is real but tiny. In the newest adults-only review that reports minutes, it was 4.7 minutes across 8 trials, just under the 5 minutes we need to call an effect worthwhile. Another review of adults found no clear effect at all.",
    "safety_label": null,
-   "effect_number": "7.1 minutes faster to fall asleep (95% CI 4.4 to 9.8), 19 trials; an older meta-analysis of 17 trials found 4.0 minutes (95% CI 2.5 to 5.4)",
-   "real_life": "If you normally take 25 minutes to drop off, expect about 18 to 21 minutes. Useful, but not the knockout people expect.",
+   "effect_number": "About 4 to 7 minutes faster, depending on who was studied: 4.7 minutes in adults with insomnia (8 trials, by sleep diary; 4.8 minutes when measured by device, 15 studies), 4.0 minutes in mostly healthy or insomnia-only sleepers (95% CI 2.5 to 5.4), and 7.1 minutes in adults and children with sleep disorders (95% CI 4.4 to 9.8, 15 trials)",
+   "real_life": "If you normally take 25 minutes to drop off, expect about 18 to 21 minutes. Most people wouldn't notice that on a given night.",
    "groups": [
     {
-     "group": "Generally healthy adults",
-     "finding": "Sleep onset 4.0 minutes faster (95% CI 2.5 to 5.4) across 17 trials in mostly healthy or insomnia-only sleepers, with sleep efficiency up 2.2%."
+     "group": "Adults with insomnia",
+     "finding": "4.7 minutes faster by sleep diary (8 trials) and 4.8 minutes when measured by device (15 studies). Prolonged release did a little better on its own, at 6.3 minutes by diary and 5.1 by device."
     },
     {
-     "group": "Adults with chronic insomnia",
-     "finding": "A 2022 review of 24 trials found melatonin was not significantly better than placebo for sleep onset latency, total sleep time or sleep efficiency in adults."
+     "group": "Mostly healthy or insomnia-only sleepers",
+     "finding": "4.0 minutes faster (95% CI 2.5 to 5.4) in a 2005 review of 17 studies."
     },
     {
-     "group": "People over 55 on prolonged release 2 mg",
-     "finding": "Sleep onset 6.3 minutes faster by diary and 5.1 minutes faster when measured objectively; in one 354-person trial 26% improved on both sleep quality and morning alertness versus 15% on placebo."
+     "group": "Adults and children with sleep disorders, together",
+     "finding": "7.1 minutes faster (95% CI 4.4 to 9.8) across 15 trials in a 2013 review. This group includes people with a delayed body clock, who respond more."
     },
     {
-     "group": "Delayed body clock (night owls diagnosed with DSWPD)",
-     "finding": "Sleep onset latency 23 minutes shorter across 9 trials, and 0.5 mg an hour before the target bedtime plus a fixed schedule moved sleep onset 34 minutes earlier (95% CI 8 to 60) in a 116-person trial."
+     "group": "People diagnosed with a delayed body clock",
+     "finding": "23 minutes faster to fall asleep across trials in adults and children. In a 116-person trial, 0.5 mg an hour before the target bedtime plus a fixed schedule moved sleep 34 minutes earlier (95% CI 8 to 60)."
     },
     {
-     "group": "Children and teenagers with sleep onset insomnia",
-     "finding": "Sleep onset time moved 0.62 hours earlier (about 37 minutes) than placebo across 7 trials in 387 children."
+     "group": "Children and teenagers with trouble falling asleep",
+     "finding": "They fell asleep about 37 minutes earlier on the clock than with placebo, across 7 trials in 387 children."
     },
     {
      "group": "Night shift workers",
-     "finding": "The 2026 American Academy of Sleep Medicine guideline makes a conditional suggestion for melatonin for daytime sleep after a night shift, from 10 trials, at very low certainty, and calls the benefit small."
+     "finding": "No faster than placebo at falling asleep after a shift (0.4 minutes, 5 trials, 74 people)."
     }
    ],
-   "dose": "0.5 to 5 mg, 30 minutes to 2 hours before the bedtime you want. 0.3 mg is the lowest dose shown to work.",
-   "duration": "Most trials ran 1 to 4 weeks. Effects did not fade with continued use in the 2013 review.",
-   "plain_english": "Melatonin does make you fall asleep faster, by roughly 5 to 7 minutes on average. That is real but small, and it is not what most buyers are expecting from a 10 mg gummy. Where it does something bigger is when your body clock is in the wrong place: jet lag, or a night owl pattern, where sleep onset moved 23 to 34 minutes earlier. Timing matters more than dose.",
+   "dose": "0.5 to 4 mg. Trials that gave it 1 to 3 hours before bed tended to do better than ones that gave it right at bedtime.",
+   "duration": "A few weeks in most trials",
+   "plain_english": "Melatonin helps you fall asleep about 4 to 7 minutes faster. That's real, but too small for most people to notice, and it's a long way from what a 10 mg gummy promises. It does more when your body clock is in the wrong place: people diagnosed with a delayed body clock fell asleep about 23 minutes faster.",
    "sources": [
     {
-     "pmid": "23691095",
-     "doi": "10.1371/journal.pone.0063773",
-     "title": "Meta-analysis: melatonin for the treatment of primary sleep disorders.",
-     "first_author": "Ferracioli-Oda",
-     "year": 2013,
-     "journal": "PLoS One",
+     "pmid": "37434463",
+     "doi": "10.1111/jsr.13939",
+     "title": "Efficacy of melatonin and ramelteon for the acute and long-term management of insomnia disorder in adults: A systematic review and meta-analysis.",
+     "first_author": "Maruani",
+     "year": 2023,
+     "journal": "J Sleep Res",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Melatonin demonstrated significant efficacy in reducing sleep latency (weighted mean difference (WMD) = 7.06 minutes [95% CI 4.37 to 9.75], Z = 5.15, p<0.001) and increasing total sleep time (WMD = 8.25 minutes [95% CI 1.74 to 14.75]",
+     "read": "full_text",
+     "finding_quote": "PR melatonin appears efficacious with a small to medium effect size on subjective sleep onset latency (sSOL) (p = 0.031; weighted difference = -6.30 min), objective sleep onset latency (oSOL) (p < 0.001; weighted difference = -5.05 min)",
      "funding_or_coi": null
     },
     {
@@ -79,15 +79,27 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "37434463",
-     "doi": "10.1111/jsr.13939",
-     "title": "Efficacy of melatonin and ramelteon for the acute and long-term management of insomnia disorder in adults: A systematic review and meta-analysis.",
-     "first_author": "Maruani",
-     "year": 2023,
-     "journal": "J Sleep Res",
+     "pmid": "23691095",
+     "doi": "10.1371/journal.pone.0063773",
+     "title": "Meta-analysis: melatonin for the treatment of primary sleep disorders.",
+     "first_author": "Ferracioli-Oda",
+     "year": 2013,
+     "journal": "PLoS One",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "PR melatonin appears efficacious with a small to medium effect size on subjective sleep onset latency (sSOL) (weighted difference = -6.30 min), objective sleep onset latency (oSOL) (weighted difference = -5.05 min)",
+     "finding_quote": "Melatonin demonstrated significant efficacy in reducing sleep latency (weighted mean difference (WMD) = 7.06 minutes [95% CI 4.37 to 9.75], Z = 5.15, p<0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38888087",
+     "doi": "10.1111/jpi.12985",
+     "title": "Optimizing the Time and Dose of Melatonin as a Sleep-Promoting Drug: A Systematic Review of Randomized Controlled Trials and Dose-Response Meta-Analysis.",
+     "first_author": "Cruz-Sanabria",
+     "year": 2024,
+     "journal": "J Pineal Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Dose-response meta-analysis showed that melatonin gradually reduces sleep onset latency and increases total sleep time, peaking at 4 mg/day.",
      "funding_or_coi": null
     },
     {
@@ -99,7 +111,7 @@
      "journal": "Sleep",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "The 5 trials including 91 adults and 4 trials including 226 children showed that melatonin treatment advanced mean endogenous melatonin onset by 1.18 hours and clock hour of sleep onset by 0.67 hours. Melatonin decreased sleep-onset latency by 23.27 minutes",
+     "finding_quote": "Melatonin decreased sleep-onset latency by 23.27 minutes (95% CI: 4.83 -41.72 min).",
      "funding_or_coi": null
     },
     {
@@ -127,32 +139,32 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "17875243",
-     "doi": "10.1185/030079907X233098",
-     "title": "Efficacy of prolonged release melatonin in insomnia patients aged 55-80 years: quality of sleep and next-day alertness outcomes.",
-     "first_author": "Wade",
-     "year": 2007,
-     "journal": "Curr Med Res Opin",
-     "type": "RCT",
+     "pmid": "25113164",
+     "doi": "10.1002/14651858.CD009776.pub2",
+     "title": "Pharmacological interventions for sleepiness and sleep disturbances caused by shift work.",
+     "first_author": "Liira",
+     "year": 2014,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Significant differences in favour of PR-melatonin vs. placebo treatment were found in concomitant and clinically relevant improvements in quality of sleep and morning alertness, demonstrated by responder analysis (26% vs.",
-     "funding_or_coi": "Authors include employees of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
-    },
-    {
-     "pmid": "42925456",
-     "doi": "10.1007/s44470-026-00084-w",
-     "title": "Management of shift work disorder: an American Academy of Sleep Medicine clinical practice guideline",
-     "first_author": "Wright",
-     "year": 2026,
-     "journal": "J Clin Sleep Med",
-     "type": "guideline",
-     "read": "full_text",
-     "finding_quote": "The TF identified 10 RCTs for the use of melatonin for improving daytime sleep following the night shift in which the pooled estimates demonstrated improved sleep quality",
+     "finding_quote": "Melatonin may lead to similar sleep latency times as placebo (MD 0.37minutes, 95% CI - 1.55 to 2.29; five trials, 74 participants, low quality evidence).",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Choi 2022 pooled 24 trials in chronic insomnia and found melatonin was not significantly effective in adults for sleep onset latency, total sleep time or sleep efficiency; it only worked in children and adolescents. The older Brzezinski meta-analysis puts the average at 4.0 minutes, which is below our trivial cut-off of 5 minutes.",
+   "counter_evidence": "The case for a better grade: prolonged release alone cleared 5 minutes in the 2023 review, and the 2013 review found 7.1 minutes. The case against any effect: Choi 2022 pooled trials in chronic insomnia and found no significant improvement in adults, and every trial in the 2023 review had a high or unclear risk of bias somewhere.",
    "counter_sources": [
+    {
+     "pmid": "23691095",
+     "doi": "10.1371/journal.pone.0063773",
+     "title": "Meta-analysis: melatonin for the treatment of primary sleep disorders.",
+     "first_author": "Ferracioli-Oda",
+     "year": 2013,
+     "journal": "PLoS One",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Melatonin demonstrated significant efficacy in reducing sleep latency (weighted mean difference (WMD) = 7.06 minutes [95% CI 4.37 to 9.75], Z = 5.15, p<0.001)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "36179487",
      "doi": "10.1016/j.smrv.2022.101692",
@@ -163,6 +175,60 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "In adults group, melatonin was not significantly effective in improving sleep onset latency, total sleep time, and sleep efficiency.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sleep-duration",
+   "claim": "Sleep Duration",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 13,
+   "studies_basis": "Ferracioli-Oda 2013, the 13 trials behind its total sleep time result. The newer Maruani 2023 found no significant change in adults with insomnia, but gives its result as a standardized score, not minutes.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The average gain is 8 to 13 minutes a night, under the 15 minutes we need to call an effect worthwhile. It also disappears under stricter statistics, and recordings of actual sleep barely moved.",
+   "safety_label": null,
+   "effect_number": "8.3 more minutes a night (95% CI 1.7 to 14.8, 13 trials) in people with sleep disorders, and 12.8 minutes (95% CI 2.9 to 22.8) in mostly healthy or insomnia-only sleepers",
+   "real_life": "Call it 10 extra minutes on a good reading of the evidence. You'd get more from going to bed a quarter of an hour earlier.",
+   "groups": [
+    {
+     "group": "Asked versus measured",
+     "finding": "People reported about 12 extra minutes, but recordings showed 0.3 minutes (95% CI minus 11.2 to 11.9)."
+    },
+    {
+     "group": "Adults with insomnia",
+     "finding": "No significant change in the 2023 review, by diary or by device."
+    },
+    {
+     "group": "Children and teenagers with trouble falling asleep",
+     "finding": "About 23 minutes more sleep a night than with placebo (0.38 hours, 95% CI 0.09 to 0.66)."
+    },
+    {
+     "group": "Night shift workers",
+     "finding": "24 more minutes of daytime sleep after a night shift (95% CI 9.8 to 38.9, 7 trials, 263 people) and 17 more minutes at night (3 trials, 234 people). The evidence was rated low quality, and 10 mg did no better than 1 mg."
+    }
+   ],
+   "dose": "1 to 10 mg in the shift work trials. In a 2024 analysis the gain peaked at about 4 mg a day.",
+   "duration": "Single nights to a few weeks",
+   "plain_english": "Expect about 8 to 13 more minutes of sleep a night, which is too little to feel. When sleep was recorded instead of self-reported, the gain was close to zero. Night shift workers are the exception worth knowing about: they slept about 24 minutes longer during the day, though that evidence is low quality.",
+   "sources": [
+    {
+     "pmid": "23691095",
+     "doi": "10.1371/journal.pone.0063773",
+     "title": "Meta-analysis: melatonin for the treatment of primary sleep disorders.",
+     "first_author": "Ferracioli-Oda",
+     "year": 2013,
+     "journal": "PLoS One",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "increasing total sleep time (WMD = 8.25 minutes [95% CI 1.74 to 14.75]",
      "funding_or_coi": null
     },
     {
@@ -175,6 +241,45 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Melatonin treatment significantly reduced sleep onset latency by 4.0 min (95% CI 2.5, 5.4); increased sleep efficiency by 2.2% (95% CI 0.2, 4.2), and increased total sleep duration by 12.8 min (95% CI 2.9, 22.8).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25113164",
+     "doi": "10.1002/14651858.CD009776.pub2",
+     "title": "Pharmacological interventions for sleepiness and sleep disturbances caused by shift work.",
+     "first_author": "Liira",
+     "year": 2014,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Melatonin (1 to 10 mg) after the night shift may increase sleep length during daytime sleep (mean difference (MD) 24 minutes, 95% confidence interval (CI) 9.8 to 38.9; seven trials, 263 participants, low quality evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31982807",
+     "doi": "10.1016/j.sleep.2019.02.017",
+     "title": "Efficacy and safety of melatonin for sleep onset insomnia in children and adolescents: a meta-analysis of randomized controlled trials.",
+     "first_author": "Wei",
+     "year": 2020,
+     "journal": "Sleep Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "SOL decreased and TST increased, MD = -0.36 h (95% CI -0.49, -0.24) and MD = 0.38 h (95% CI 0.09, 0.66), respectively.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Under a random-effects model, which allows for differences between trials, the 2013 result was no longer significant (8.5 minutes, 95% CI minus 4.0 to 21.0). Choi 2022 also found no significant change in total sleep time in adults with chronic insomnia.",
+   "counter_sources": [
+    {
+     "pmid": "36179487",
+     "doi": "10.1016/j.smrv.2022.101692",
+     "title": "Efficacy of melatonin for chronic insomnia: Systematic reviews and meta-analyses.",
+     "first_author": "Choi",
+     "year": 2022,
+     "journal": "Sleep Med Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In adults group, melatonin was not significantly effective in improving sleep onset latency, total sleep time, and sleep efficiency.",
      "funding_or_coi": null
     }
    ]
@@ -213,7 +318,7 @@
    ],
    "dose": "2 to 5 mg at night in most trials",
    "duration": "3 weeks to 6 months",
-   "plain_english": "This is the gap between what melatonin is sold for and what it does. Across 23 trials it moved sleep quality scores by about one point out of 21, and the trials were mostly in people with other illnesses, not healthy adults. People who take it often say they slept better, and the questionnaires mostly do not back that up. If your sleep is broken for other reasons, like pain, alcohol, stress or apnoea, melatonin is not the fix.",
+   "plain_english": "This is the gap between what melatonin is sold for and what it does. Across 23 trials it moved sleep quality scores by about one point out of 21, and those trials were in people with other illnesses, not healthy adults. If your sleep is broken for another reason, like pain, alcohol, stress or sleep apnoea, melatonin isn't the fix.",
    "sources": [
     {
      "pmid": "33417003",
@@ -236,7 +341,7 @@
      "journal": "J Neurol",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Subgroup analysis based on health status revealed melatonin intervention in subjects with Respiratory diseases (WMD: - 2.20), Metabolic disorders (WMD: - 2.74) and sleep disorders (WMD: - 0.67; 95% CI - 0.98, - 0.37) has significant effect on sleep quality.",
+     "finding_quote": "and sleep disorders (WMD: - 0.67; 95% CI - 0.98, - 0.37, p = 0.000) has significant effect on sleep quality.",
      "funding_or_coi": null
     },
     {
@@ -264,7 +369,7 @@
      "funding_or_coi": "Two authors are employees of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
     }
    ],
-   "counter_evidence": "Ferracioli-Oda 2013 found a statistically significant improvement in overall sleep quality (SMD 0.22), which is right at the bottom of what counts as a small standardized effect, and the prolonged-release trials in over-55s did show consistent improvements on the Leeds questionnaire. Choi 2022 found no significant benefit in adults with chronic insomnia.",
+   "counter_evidence": "Ferracioli-Oda 2013 found a statistically significant improvement in overall sleep quality (SMD 0.22), right at the bottom of what counts as a small effect, and two prolonged-release trials in over-55s found better sleep quality ratings. Choi 2022 found no significant gain in sleep efficiency in adults with chronic insomnia.",
    "counter_sources": [
     {
      "pmid": "23691095",
@@ -297,23 +402,23 @@
    "claim": "Jet Lag",
    "type": "benefit",
    "applies_to": null,
-   "effect": "large",
+   "effect": "moderate",
    "direction": "improves",
    "studies": 10,
-   "studies_basis": "Cochrane review (Herxheimer 2002), 10 randomized trials in air travellers, airline staff and military personnel",
+   "studies_basis": "Cochrane review (Herxheimer), 10 randomized trials in air travellers, airline staff and military personnel. Its last search was in 2008.",
    "participants": null,
-   "consistency": "high",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "A",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Nine of ten randomized trials found less jet lag when melatonin was taken near destination bedtime, with about one traveller helped for every two treated. The trials are small and old, and nobody has pooled a number since 2002.",
+   "grade_reason": "Eight of ten trials found less jet lag. But travellers rated it themselves, the review gives no average size for the benefit, and its last search was in 2008. We found no newer trial in real travellers.",
    "safety_label": null,
-   "effect_number": "9 of 10 trials positive; the reviewers put the number needed to treat at 2 for flights crossing 5 or more time zones. No pooled effect size was calculated.",
-   "real_life": "Taken at bedtime where you land, roughly one traveller in two feels clearly less wrecked. This is the one use where melatonin earns its reputation.",
+   "effect_number": "Eight of ten trials found less jet lag after flights crossing 5 or more time zones. The reviewers estimated one person helped for every two treated, but only two trials gave the data for that. The review gives no average effect size.",
+   "real_life": "Taken at bedtime where you land, a good share of travellers feel less wrecked. This is the use where melatonin earns its reputation.",
    "groups": [
     {
      "group": "Flights crossing 5 or more time zones, especially eastward",
-     "finding": "This is where the benefit was found. The reviewers recommend it for adult travellers crossing 5 or more zones who have had jet lag before."
+     "finding": "This is where the benefit was found. The reviewers expect more help the more zones you cross, and less on westward flights."
     },
     {
      "group": "Dose",
@@ -325,12 +430,12 @@
     },
     {
      "group": "Athletes",
-     "finding": "A 2020 review found only 12 jet lag studies in athletes and rated the evidence low quality."
+     "finding": "A 2020 review rated the evidence on managing jet lag in athletes as low quality."
     }
    ],
-   "dose": "0.5 to 5 mg taken close to target bedtime at the destination, between 10 pm and midnight local time",
-   "duration": "The day of arrival and the following 2 to 4 days",
-   "plain_english": "For crossing several time zones this is the best evidence melatonin has. Nine of ten trials found less jet lag when it was taken near bedtime at the destination, and the reviewers estimated about one in two travellers is helped. Timing is the whole trick: taken in the local morning it makes you sleepy and slows your clock down even further. More than 5 mg is not better.",
+   "dose": "0.5 to 5 mg taken close to bedtime at the destination, between 10 pm and midnight local time",
+   "duration": "Around the flight and the first few nights after landing",
+   "plain_english": "Crossing five or more time zones is where melatonin has its best evidence. Eight of ten trials found less jet lag when people took it near bedtime at the destination. The catch is age: the main review last searched for studies in 2008, and we found no newer trial in real travellers. Timing matters, because taking it early in the day makes you sleepy and slows your adjustment.",
    "sources": [
     {
      "pmid": "11279722",
@@ -341,7 +446,31 @@
      "journal": "Cochrane Database Syst Rev",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Nine of the ten trials found that melatonin, taken close to the target bedtime at the destination (10pm to midnight), decreased jet-lag from flights crossing five or more time zones.",
+     "finding_quote": "Eight of the ten trials found that melatonin, taken close to the target bedtime at the destination (10pm to midnight), decreased jet-lag from flights crossing five or more time zones.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11279722",
+     "doi": "10.1002/14651858.CD001520",
+     "title": "Melatonin for preventing and treating jet lag.",
+     "first_author": "Herxheimer",
+     "year": 2001,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The estimated number needed to treat (NNT) is 2, based on the only two trials that gave the necessary data.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11279722",
+     "doi": "10.1002/14651858.CD001520",
+     "title": "Melatonin for preventing and treating jet lag.",
+     "first_author": "Herxheimer",
+     "year": 2001,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "An updating search was carried out on 12/2/2008 but no new studies were identified.",
      "funding_or_coi": null
     },
     {
@@ -379,9 +508,33 @@
      "read": "abstract",
      "finding_quote": "The relative ineffectiveness of 2mg slow-release melatonin suggests that a short-lived higher peak concentration of melatonin works better.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "26731279",
+     "doi": "10.5867/medwave.2015.6343",
+     "title": "Is melatonin useful for jet lag?",
+     "first_author": "Tortorolo",
+     "year": 2015,
+     "journal": "Medwave",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "We concluded the use of oral melatonin probably reduces symptoms associated with jet lag syndrome.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12959951",
+     "doi": "10.1152/japplphysiol.00940.2002",
+     "title": "Caffeine or melatonin effects on sleep and sleepiness after rapid eastward transmeridian travel.",
+     "first_author": "Beaumont",
+     "year": 2004,
+     "journal": "J Appl Physiol (1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In conclusion, both drugs have positive effects on some jet lag symptoms after an eastbound flight: SRC on daytime sleepiness, and Mlt on sleep.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The Cochrane review dates from 2002, its trials were small and used subjective jet lag ratings, and no newer meta-analysis has been published. A 2020 systematic review in athletes rated the evidence for managing jet lag as low quality. The full text of the Cochrane review is not available, so only the abstract was read.",
+   "counter_evidence": "Two of the ten trials found no benefit, and every trial relied on people rating their own jet lag. A 2020 review in athletes called the evidence low quality. On the other side, a 2015 analysis that combined 11 trials from earlier reviews concluded melatonin probably helps, and a small flight trial published in 2004 (27 people in three groups, seven time zones east) found it helped sleep but not daytime sleepiness.",
    "counter_sources": [
     {
      "pmid": "32303523",
@@ -392,7 +545,7 @@
      "journal": "Br J Sports Med",
      "type": "systematic review",
      "read": "abstract",
-     "finding_quote": "For jet lag, only 12 athlete-specific studies were available (six non-RCTs, six RCTs). Evidence for the successful management of jet lag in athletes was of low quality.",
+     "finding_quote": "Evidence for the successful management of jet lag in athletes was of low quality.",
      "funding_or_coi": null
     }
    ]
@@ -411,7 +564,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Eighteen trials and 1,264 patients give a consistent 11.7 mm drop on a 100 mm scale at moderate certainty, but no trial was at low risk of bias in every domain and this is anxiety before surgery, not everyday anxiety.",
+   "grade_reason": "Eighteen trials with 1,264 patients agree on a drop of 11.7 points out of 100. That only just passes the 10 points we call clearly noticeable, no trial was free of bias concerns, and this is anxiety before surgery, not everyday anxiety.",
    "safety_label": null,
    "effect_number": "11.7 mm less anxiety on a 0 to 100 mm scale (95% CI 9.6 to 13.8), 18 trials, 1,264 participants, moderate certainty",
    "real_life": "About a tenth of the scale, measured 50 to 120 minutes after the tablet. The reviewers call it potentially clinically relevant.",
@@ -422,12 +575,16 @@
     },
     {
      "group": "Versus midazolam or alprazolam",
-     "finding": "Little or no difference in preoperative anxiety (0.78 mm, 95% CI minus 2.02 to 3.58, 7 trials), with less impairment of memory and coordination than the benzodiazepines."
+     "finding": "Little or no difference in anxiety before surgery (0.8 mm, 95% CI minus 2.0 to 3.6, 7 trials). In general the sedatives impaired thinking and coordination more, though melatonin also made people sleepier than placebo."
+    },
+    {
+     "group": "Everyday anxiety",
+     "finding": "Barely tested. In 70 men in residential recovery from substance use, 5 mg a night for 28 days did no better than placebo."
     }
    ],
-   "dose": "3 to 10 mg, or 0.05 to 0.2 mg per kg, given 50 to 120 minutes before surgery",
+   "dose": "A single dose, by tablet or under the tongue, 50 to 120 minutes before anxiety was measured",
    "duration": "A single dose",
-   "plain_english": "This evidence is all about the hour before an operation, where melatonin calms people about as much as a benzodiazepine without the grogginess. That is a real finding, and it is not the same as taking a gummy for everyday worry: we found no trials of melatonin for general anxiety. If anxiety is keeping you awake, the sleep rows above are the honest guide.",
+   "plain_english": "This evidence is all about the hours before an operation. There, melatonin calmed people about as much as sedatives like midazolam. That isn't the same as taking a gummy for everyday worry: the one trial we found outside surgery, in 70 men recovering from substance use, saw no difference from placebo after 28 days.",
    "sources": [
     {
      "pmid": "33319916",
@@ -466,8 +623,21 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The Cochrane authors note that no included study was at low risk of bias in all domains, the postoperative effect was much smaller, and adverse events were poorly reported. No trials of melatonin for everyday anxiety were found in the reviews read here.",
-   "counter_sources": []
+   "counter_evidence": "No trial in the Cochrane review was at low risk of bias in every area, the effect after surgery was much smaller, and side effects were poorly reported. Outside surgery, a 28-day trial of 5 mg in 70 men in residential recovery found no difference from placebo on a standard anxiety questionnaire.",
+   "counter_sources": [
+    {
+     "pmid": "29351138",
+     "doi": "10.1097/ADM.0000000000000386",
+     "title": "The Effect of Melatonin Upon Postacute Withdrawal Among Males in a Residential Treatment Program (M-PAWS): A Randomized, Double-blind, Placebo-controlled Trial.",
+     "first_author": "Bondi",
+     "year": 2018,
+     "journal": "J Addict Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Intention-to-treat analysis for all the measured outcomes revealed no statistically significant between-group differences for same day comparisons.",
+     "funding_or_coi": null
+    }
+   ]
   },
   {
    "id": "blood-pressure",
@@ -483,27 +653,31 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The pooled 2.3 mmHg drop is barely above trivial, heterogeneity was 70% and GRADE certainty low, and the reviews disagree: two found the effect only with controlled release, and a 2026 trial in type 2 diabetes found nothing significant.",
+   "grade_reason": "The pooled 2.3 mmHg drop is barely above what we call trivial, the trials vary a lot, and certainty was rated low. Two smaller reviews found a drop only with controlled release, and a 2026 trial in type 2 diabetes found nothing significant.",
    "safety_label": null,
    "effect_number": "Top number 2.34 mmHg lower (95% CI 0.55 to 4.13), 23 trials, 1,157 people, I-squared 70%, low certainty; bottom number unchanged (0.88 mmHg, 95% CI minus 0.43 to 2.19)",
-   "real_life": "Two points off the top number is less than cutting salt or losing a few kilos. It will not replace a blood pressure tablet.",
+   "real_life": "Two points off the top number is too little to feel, and it won't replace a blood pressure tablet.",
    "groups": [
     {
      "group": "Controlled release at night",
-     "finding": "Night-time top number 6.1 mmHg lower (95% CI 1.5 to 10.7) with controlled release in 7 trials and 221 people, while fast release did nothing (0.3 mmHg)."
+     "finding": "Night-time top number 6.1 mmHg lower (95% CI 1.5 to 10.7) in the 3 controlled-release trials. The 4 fast-release trials showed nothing (0.3 mmHg), and all 7 together (221 people) showed no significant effect."
     },
     {
-     "group": "People with hypertension",
-     "finding": "Controlled release lowered asleep systolic pressure by 3.57 mmHg in 4 trials, but the interval crossed zero (95% CI minus 7.88 to 0.73) and certainty was low to very low."
+     "group": "People with high blood pressure",
+     "finding": "In 3 controlled-release trials, the top number fell 4.7 mmHg during sleep (95% CI 0.6 to 8.8). The daytime drop of 3.6 mmHg wasn't clear of zero (95% CI minus 7.9 to 0.7). Certainty was rated low."
+    },
+    {
+     "group": "People taking nifedipine",
+     "finding": "5 mg of immediate release raised 24-hour blood pressure by 6.5 over 4.9 mmHg in a 47-person trial."
     },
     {
      "group": "People with type 2 diabetes",
-     "finding": "10 mg a night for three months changed night-time systolic pressure by 6 mmHg, not statistically significant (p = 0.08), and arterial stiffness not at all."
+     "finding": "10 mg a night for three months lowered night-time top number by 6 mmHg, which wasn't statistically significant (p = 0.08) in a 17-person trial."
     }
    ],
-   "dose": "2 to 10 mg at night; the night-time benefit shows up with controlled release, not immediate release",
+   "dose": "2 to 10 mg at night. The night-time drop shows up with controlled release, not immediate release.",
    "duration": "4 weeks to 3 months",
-   "plain_english": "There is a small signal here, mostly for night-time pressure and mostly with the controlled release form. The pooled figure is about 2 mmHg off the top number, which is close to nothing you would feel, and the reviews do not agree with each other. Nobody should swap a prescribed blood pressure tablet for melatonin, and if you take one already, check with whoever prescribed it.",
+   "plain_english": "There's a small signal here, mostly for night-time pressure and only with controlled release. The average is about 2 mmHg off the top number. If you take blood pressure medicine, check first: in one trial of people on nifedipine, immediate-release melatonin raised their blood pressure instead.",
    "sources": [
     {
      "pmid": "41515249",
@@ -527,7 +701,7 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Systolic blood pressure decreased significantly with controlled-release melatonin (-6.1 mmHg; 95% confidence interval [CI] -10.7 to -1.5; P = 0.009) but not fast-release melatonin (-0.3 mmHg; 95% CI -5.9 to 5.30; P = 0.92).",
-     "funding_or_coi": "Two authors are employees of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
+     "funding_or_coi": "One author is an employee of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
     },
     {
      "pmid": "35388609",
@@ -537,8 +711,8 @@
      "year": 2022,
      "journal": "J Clin Hypertens (Greenwich)",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Only controlled-release melatonin (not an immediate-release preparation) reduced asleep systolic blood pressure by 3.57 mm Hg (95% confidence interval: -7.88 to .73; I2 = 0%).",
+     "read": "full_text",
+     "finding_quote": "CR melatonin was used in three RCTs and reduced asleep SBP by –4.67 mm Hg (95% confidence interval (CI): –8.79 to –.55, I^2^ = 0%).",
      "funding_or_coi": null
     },
     {
@@ -554,7 +728,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Grossman 2011 found no effect at all when all seven trials were pooled, and only controlled release helped on subgroup analysis. Lee 2022's 3.57 mmHg estimate crossed zero. The 2026 crossover trial in people with type 2 diabetes found no significant change in blood pressure or pulse wave velocity after three months of 10 mg.",
+   "counter_evidence": "Grossman 2011 pooled all seven trials it found and saw no significant effect; only the controlled-release ones showed a drop. In a trial of 47 people taking nifedipine, 5 mg of immediate release raised 24-hour blood pressure by 6.5 over 4.9 mmHg. The 2026 trial in type 2 diabetes found no significant change after three months of 10 mg.",
    "counter_sources": [
     {
      "pmid": "21966222",
@@ -566,7 +740,19 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Systolic blood pressure decreased significantly with controlled-release melatonin (-6.1 mmHg; 95% confidence interval [CI] -10.7 to -1.5; P = 0.009) but not fast-release melatonin (-0.3 mmHg; 95% CI -5.9 to 5.30; P = 0.92).",
-     "funding_or_coi": "Two authors are employees of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
+     "funding_or_coi": "One author is an employee of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
+    },
+    {
+     "pmid": "35388609",
+     "doi": "10.1111/jch.14482",
+     "title": "Controlled-release oral melatonin supplementation for hypertension and nocturnal hypertension: A systematic review and meta-analysis.",
+     "first_author": "Lee",
+     "year": 2022,
+     "journal": "J Clin Hypertens (Greenwich)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "IR melatonin increased 24-h SBP by 6.5 mm Hg (95% CI: 2.3–10.7 mm Hg, p < .001) and 24-h DBP by 4.9 mm Hg",
+     "funding_or_coi": null
     },
     {
      "pmid": "42584690",
@@ -589,38 +775,21 @@
    "applies_to": "People who get migraines",
    "effect": "mixed",
    "direction": "improves",
-   "studies": 3,
-   "studies_basis": "Hand count of randomized trials of melatonin against placebo for migraine prevention in adults; two more trials in children and teenagers are described in the row",
+   "studies": 4,
+   "studies_basis": "Abouelmagd 2026, the 4 trials comparing melatonin with placebo in its largest pooled result (how many people had their headaches cut by half). The review lists nine trials, but some compared melatonin with other medicines and one tested a different drug, agomelatine.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Only three adult trials have tested melatonin against placebo and they disagree: two found one to two fewer migraine days a month, one found nothing, and the newest pooled analysis of nine studies found no clear difference.",
-   "counted_trials": [
-    {
-     "pmid": "27165014",
-     "who": "Goncalves 2016",
-     "result": "benefit"
-    },
-    {
-     "pmid": "20975054",
-     "who": "Alstadhaug 2010",
-     "result": "none"
-    },
-    {
-     "pmid": "28800342",
-     "who": "Ebrahimi-Monfared 2017",
-     "result": "benefit"
-    }
-   ],
+   "grade_reason": "Two 2026 analyses disagree. One found about 1.5 fewer headache days a month than placebo, from two trials. The other found no difference between melatonin and placebo.",
    "safety_label": null,
-   "effect_number": "3 mg immediate release: 1.6 fewer migraine days a month than placebo in a 178-person trial (2.7 versus 1.1 days of improvement); a 2026 network meta-analysis of 9 studies found no significant difference from placebo (0.49 days, 95% CrI minus 1.6 to 2.7)",
-   "real_life": "If it works for you, one or two fewer migraine days a month. Two of three adult trials found that; the newest pooled analysis found nothing.",
+   "effect_number": "1.5 fewer headache days a month than placebo (95% CI 0.6 to 2.5, 2 trials), and 38% more people had their headaches cut by half (4 trials). A second 2026 analysis found no significant difference from placebo in monthly headaches (0.49, 95% CrI minus 1.6 to 2.7).",
+   "real_life": "If it works for you, expect one or two fewer headache days a month. The two newest analyses don't agree that it does.",
    "groups": [
     {
      "group": "Form matters",
-     "finding": "The two positive trials used 3 mg immediate release at bedtime. The negative trial used 2 mg prolonged release and reported Class I evidence of no effect."
+     "finding": "Positive adult trials used 3 mg at bedtime. The negative one used 2 mg prolonged release and found no effect beyond placebo."
     },
     {
      "group": "Children and teenagers",
@@ -628,13 +797,37 @@
     },
     {
      "group": "Versus other preventives",
-     "finding": "Melatonin matched amitriptyline 25 mg with fewer side effects in the 2016 trial, and the 2026 network analysis found no significant difference from amitriptyline, naproxen, valproate, topiramate or propranolol."
+     "finding": "Melatonin matched amitriptyline 25 mg with fewer side effects in a 2016 trial. Pooled together, trials favour amitriptyline for shorter and milder attacks, while melatonin caused about half as much sleepiness."
     }
    ],
    "dose": "3 mg immediate release at bedtime",
    "duration": "2 to 3 months",
-   "plain_english": "Two adult trials found 3 mg at bedtime cut migraine days by one to two a month, about as well as amitriptyline and with less weight gain and fewer side effects. A third trial of the slow release form found nothing, and a 2026 pooled analysis of nine studies found no clear difference from placebo. So it is worth a try for a couple of months if your doctor agrees, with the immediate release form, but do not expect it to be reliable.",
+   "plain_english": "Researchers can't agree on this one. One 2026 analysis found melatonin cut about a day and a half of headaches a month compared with placebo, while another from the same year found no difference. The trials that worked used 3 mg of immediate release at bedtime, and a trial of 2 mg slow release found nothing. It's worth raising with your doctor, but don't count on it.",
    "sources": [
+    {
+     "pmid": "41627537",
+     "doi": "10.1007/s11916-025-01461-5",
+     "title": "Efficacy and Safety of Melatonin in Migraine Prophylaxis: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Abouelmagd",
+     "year": 2026,
+     "journal": "Curr Pain Headache Rep",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Versus placebo, melatonin reduced attack duration (MD -4.98 h; 95% CI -9.30 to -0.67; p = 0.02), headache days (MD -1.54 days; 95% CI -2.50 to -0.58; p < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41627537",
+     "doi": "10.1007/s11916-025-01461-5",
+     "title": "Efficacy and Safety of Melatonin in Migraine Prophylaxis: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Abouelmagd",
+     "year": 2026,
+     "journal": "Curr Pain Headache Rep",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Melatonin also increased the response rate (≥ 50% reduction in monthly headache frequency) (RR 1.38; 95% CI 1.11–1.70; p < 0.01)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "27165014",
      "doi": "10.1136/jnnp-2016-313458",
@@ -684,7 +877,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The newest network meta-analysis (9 studies, 783 patients, 2026) found no statistically significant difference between melatonin and placebo or any active drug, directly contradicting the 2020 pilot network meta-analysis that ranked melatonin best. A published reviewer comment on the 2026 analysis exists but has no readable full text.",
+   "counter_evidence": "Araujo Gouhie 2026 (9 studies, 783 people) found no significant difference between melatonin and placebo or any of the standard preventive medicines. Abouelmagd 2026 found no significant drop in the number of attacks when all three trials that measured it were pooled. Older work from 2020 had ranked melatonin among the best options.",
    "counter_sources": [
     {
      "pmid": "41139810",
@@ -695,7 +888,7 @@
      "journal": "Can J Neurol Sci",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "The network meta-analysis showed no statistically significant differences related to monthly headache frequency between melatonin and amitriptyline (SD: -1.8; 95% Crl [-5.2, 1.0]); naproxen; valproic acid; topiramate; propanolol and placebo (SD: 0.49; 95% Crl [-1.6, 2.7]).",
+     "finding_quote": "This systematic review and network meta-analysis found no substantial support for the efficacy of melatonin treatment in patients with episodic migraine",
      "funding_or_coi": null
     }
    ]
@@ -714,14 +907,14 @@
    "quality": "good",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Lasting longer at a fixed pace improved, finishing a time trial faster did not, which is the split our rules treat as mixed with low consistency on every supplement.",
+   "grade_reason": "People lasted longer at a fixed pace, but they didn't finish time trials clearly faster. A second review of 19 studies found no performance benefit at all.",
    "safety_label": null,
    "effect_number": "Time to exhaustion SMD 0.62 (p = 0.008, I-squared 17%, 4 trials); time trials SMD 0.38 (p = 0.4, I-squared 65%, 3 trials), not significant; a second meta-analysis found no effect on time trials at all (minus 0.04, 95% CI minus 0.51 to 0.44)",
    "real_life": "You may last longer at a fixed pace. Nothing shows you finish a race faster, which is the part that counts.",
    "groups": [
     {
      "group": "Timing",
-     "finding": "Evening dosing, more than 6 hours before exercise, is where the endurance benefit sits. Taken within 2 hours or during the day it does nothing, and 3 trials documented drowsiness or reduced alertness from daytime doses."
+     "finding": "Evening doses, more than 6 hours before exercise, are where the benefit showed up. Three trials reported drowsiness or reduced alertness from daytime doses."
     },
     {
      "group": "Dose",
@@ -734,7 +927,7 @@
    ],
    "dose": "5 to 10 mg in the evening in most trials, or 30 minutes before exercise in the acute trials",
    "duration": "Single doses up to 6 day training camps",
-   "plain_english": "Melatonin looks better on paper than on the clock. Riders and runners last longer when told to hold a set pace until they quit, but in self-paced time trials, which is what races are, the pooled effect is not there. One review of 19 studies concluded flatly that melatonin is not an ergogenic hormone. Taking it in the daytime before training is actively a bad idea: it makes people sleepy and slower.",
+   "plain_english": "Melatonin looks better on paper than on the clock. People last longer when told to hold a set pace until they quit, but in self-paced time trials, which is what races are, there's no clear gain. One review concluded flatly that it isn't a performance aid. Taking it in the daytime before training is a bad idea, because it can make you drowsy.",
    "sources": [
     {
      "pmid": "41769636",
@@ -809,13 +1002,13 @@
    "effect": "small",
    "direction": "improves",
    "studies": 6,
-   "studies_basis": "Hand count of placebo-controlled trials that measured performance recovery after hard exercise or a congested training block",
+   "studies_basis": "Hand count of placebo-controlled trials that measured performance after hard exercise, a hard training block or the night before. No review has pooled this.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Five of six trials found better performance the next day or after a hard week, but all are tiny crossovers, nearly all from two research groups, and no pooled estimate exists.",
+   "grade_reason": "Four of six trials found better performance the next day or after a hard week, one was split and one found nothing. All are tiny (10 to 20 people) and most come from the same research groups.",
    "counted_trials": [
     {
      "pmid": "38329497",
@@ -825,7 +1018,7 @@
     {
      "pmid": "29846091",
      "who": "Cheikh 2018",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "31790604",
@@ -849,21 +1042,21 @@
     }
    ],
    "safety_label": null,
-   "effect_number": "No pooled number exists. 5 of 6 trials found better next-day or post-camp performance, for example jump, sprint and repeated sprint times holding up through a 6 day camp while placebo deteriorated.",
-   "real_life": "In young team-sport players it seems to blunt the drop in performance after a brutal week. The trials are tiny and nearly all from the same two research groups.",
+   "effect_number": "No average exists. Four of six trials found better next-day or after-camp performance, one found gains on two tests and none on three, and one found no difference (under 1% on strength and a 4 km time trial).",
+   "real_life": "In young team-sport players it seems to soften the drop in performance after a brutal week. The trials are tiny, so don't bank on it.",
    "groups": [
     {
      "group": "Timing",
-     "finding": "Every positive trial gave it at night after evening exercise or before sleep during a training block. The one trial testing a 5 mg bedtime dose in recreationally active adults found no next-morning effect on grip strength or a 4 km time trial."
+     "finding": "Every positive trial gave it at night. In physically active adults, 5 mg at bedtime made no difference to next-morning grip strength or a 4 km time trial."
     },
     {
      "group": "Who was studied",
-     "finding": "Mostly 15 to 23 year old soccer players and student athletes, 10 to 20 per trial, in Tunisia and Iran."
+     "finding": "Mostly young male soccer players and teenage athletes, 10 to 20 per trial."
     }
    ],
    "dose": "5 to 10 mg at night after training",
    "duration": "One night to 6 days",
-   "plain_english": "Five of six small trials found athletes performed better the next morning, or lost less performance across a hard week, when they took melatonin at night. That is encouraging but thin: the trials are tiny crossovers, nearly all from two research groups, and nobody has pooled them. A meta-analysis that found no performance benefit still concluded melatonin improves post-exercise recovery. If you sleep badly after late games, that is probably the mechanism.",
+   "plain_english": "In four of six small trials, athletes who took melatonin at night performed better the next morning or lost less across a hard week. That's encouraging but thin, with only 10 to 20 people per trial and most of the work from the same research groups. The one trial in ordinary active adults found nothing.",
    "sources": [
     {
      "pmid": "38329497",
@@ -886,7 +1079,7 @@
      "journal": "Chronobiol Int",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Total sleep time, sleep efficiency, stage-3 sleep (N3 sleep) and rapid-eye-movement sleep were significantly higher with MEL in comparison with PLA.",
+     "finding_quote": "Morning YYIRT-1 (Δ = 82 m; p < 0.001) and 5-JT (Δ = 0.08 m; p < 0.05) performances were significantly higher with MEL in comparison with PLA.",
      "funding_or_coi": null
     },
     {
@@ -950,7 +1143,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Atkinson 2001 found no hangover effect and no performance benefit the morning after 5 mg in 12 physically active adults, with differences under 1% for strength and a 4 km time trial. All the positive trials are small single-centre crossovers in young athletes.",
+   "counter_evidence": "Atkinson 2001 found no benefit the morning after 5 mg in 12 physically active adults, with differences under 1% for strength and a 4 km time trial. In Cheikh 2018, two of five performance tests improved and three didn't.",
    "counter_sources": [
     {
      "pmid": "11354528",
@@ -980,7 +1173,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The answer depends entirely on when you take it: daytime doses measurably cut accuracy and raise sleepiness, while night-time prolonged release left next-morning alertness unharmed or better.",
+   "grade_reason": "The answer depends on when you take it. Daytime doses cut accuracy and raise sleepiness, while night-time prolonged release left next-morning alertness the same or better.",
    "counted_trials": [
     {
      "pmid": "16338717",
@@ -990,7 +1183,7 @@
     {
      "pmid": "27030631",
      "who": "Ghattassi 2016",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "33845710",
@@ -1005,7 +1198,7 @@
     {
      "pmid": "9772309",
      "who": "Suhner 1998",
-     "result": "worse"
+     "result": "split"
     },
     {
      "pmid": "18763235",
@@ -1025,7 +1218,7 @@
    ],
    "safety_label": null,
    "effect_number": "Daytime dosing in healthy adults: accuracy worse, SMD minus 0.74 (95% CI minus 1.03 to minus 0.45), pooled across the healthy-subject trials. Night-time prolonged release in over-55s: morning alertness 15.7 mm better versus 6.8 mm on placebo.",
-   "real_life": "Take it at night and next-morning alertness is unchanged or slightly better. Take it in the daytime and you are measurably less sharp for hours.",
+   "real_life": "Take it at night and next-morning alertness is usually unchanged. Take it in the daytime and you can be less sharp for hours.",
    "groups": [
     {
      "group": "Daytime dosing",
@@ -1033,7 +1226,7 @@
     },
     {
      "group": "Night-time dosing",
-     "finding": "Prolonged release 2 mg did not impair psychomotor function, memory or driving at 1 hour, 4 hours or the next morning, while zolpidem did, and two trials in over-55s found morning alertness improved."
+     "finding": "In 16 healthy people over 55, 2 mg of prolonged release didn't impair thinking, memory or driving 1 hour, 4 hours or a morning later, while zolpidem did. Two trials in over-55s with insomnia found morning alertness improved."
     },
     {
      "group": "After a bad night",
@@ -1042,7 +1235,7 @@
    ],
    "dose": "2 mg prolonged release 1 to 2 hours before bed in the positive trials; 5 to 6 mg in the daytime trials",
    "duration": "Single doses to 3 weeks",
-   "plain_english": "This row splits cleanly by when you take it. At night it does not leave you foggy the next morning, and in people over 55 taking prolonged release it actually improved morning alertness. In the daytime it does what the hormone is for: accuracy dropped by about three quarters of a standard deviation in healthy adults, and people felt sleepier. Do not take it before driving, a shift or anything that needs attention.",
+   "plain_english": "It comes down to when you take it. In people over 55, prolonged release at night didn't leave them foggy the next morning, and two trials found they felt more alert. Those trials used 2 mg, so they don't clear a 10 mg gummy. Taken in the daytime it makes healthy adults less accurate and sleepier, so don't take it before driving or a shift.",
    "sources": [
     {
      "pmid": "33957167",
@@ -1077,7 +1270,7 @@
      "journal": "J Travel Med",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Just one of the 16 main variables of the driving computer test battery, the selective attention tested by signal-detection, was significantly affected by melatonin (p < .05). Subjective sleepiness was increased by melatonin",
+     "finding_quote": "Just one of the 16 main variables of the driving computer test battery, the selective attention tested by signal-detection, was significantly affected by melatonin (p < .05).",
      "funding_or_coi": null
     },
     {
@@ -1113,7 +1306,7 @@
      "journal": "Curr Med Res Opin",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Significant differences in favour of PR-melatonin vs. placebo treatment were found in concomitant and clinically relevant improvements in quality of sleep and morning alertness, demonstrated by responder analysis (26% vs.",
+     "finding_quote": "concomitant and clinically relevant improvements in quality of sleep and morning alertness, demonstrated by responder analysis (26% vs. 15%; p = 0.014) as well as on each of these parameters separately.",
      "funding_or_coi": "Authors include employees of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
     },
     {
@@ -1153,7 +1346,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The two trials that found better morning alertness were both of prolonged-release melatonin and both had authors employed by the company that sells it. The daytime impairment finding comes from a pooled analysis whose healthy-subject arm also included memory studies.",
+   "counter_evidence": "Both trials that found better morning alertness tested prolonged release and had authors employed by the company that sells it. Reviews of high doses (10 mg and up) found more sleepiness, headache and dizziness.",
    "counter_sources": [
     {
      "pmid": "18036082",
@@ -1176,8 +1369,20 @@
      "journal": "Curr Med Res Opin",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Significant differences in favour of PR-melatonin vs. placebo treatment were found in concomitant and clinically relevant improvements in quality of sleep and morning alertness, demonstrated by responder analysis (26% vs.",
+     "finding_quote": "concomitant and clinically relevant improvements in quality of sleep and morning alertness, demonstrated by responder analysis (26% vs. 15%; p = 0.014) as well as on each of these parameters separately.",
      "funding_or_coi": "Authors include employees of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
+    },
+    {
+     "pmid": "43176672",
+     "doi": "10.3390/molecules31234240",
+     "title": "Health Risks of Melatonin-Containing Food Supplements",
+     "first_author": "Nagl",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "melatonin administration was found to significantly increase the risk of adverse effects such as sleepiness, headaches, and dizziness (rate ratio = 1.40 [CI: 1.15, 1.69])",
+     "funding_or_coi": null
     }
    ]
   },
@@ -1211,7 +1416,7 @@
    ],
    "dose": "5 to 10 mg at night",
    "duration": "Single doses to 6 days",
-   "plain_english": "Melatonin reliably lowers creatine kinase, the enzyme that leaks out of damaged muscle after hard training. Every trial pointed the same way, which is unusual. It is still a blood test, not a feeling: the same review found no benefit for sprint speed or strength, so treat this as a plausible recovery mechanism rather than a reason to expect more from your legs.",
+   "plain_english": "Melatonin lowers creatine kinase, the enzyme that leaks out of damaged muscle after hard training, and the seven trials that tested it agree. It's still a blood test, not a feeling: the same review found no benefit for sprint speed or strength. Treat it as a hint about recovery, not a reason to expect more from your legs.",
    "sources": [
     {
      "pmid": "41769636",
@@ -1280,27 +1485,27 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two pooled analyses found no change in fasting glucose and a third found a clear drop, and the acute effect near a meal goes the other way, so the evidence genuinely conflicts.",
+   "grade_reason": "Two pooled analyses found no change in fasting glucose and a third found a clear drop. A dose close to a meal can push blood sugar the other way, so the evidence really does conflict.",
    "safety_label": null,
-   "effect_number": "Fasting glucose: no significant reduction across 27 trials (Dias 2026) and no change in an earlier pooled analysis (Hedges g minus 0.07, 95% CI minus 0.22 to 0.08), against 11.6 mg/dL lower in a 2025 dose-response meta-analysis of 63 trials",
-   "real_life": "Two large pooled analyses say nothing moves; one says fasting glucose drops. Insulin resistance markers look slightly better. Nobody should count on it.",
+   "effect_number": "Fasting glucose: no significant change across 27 trials in 2026, and none in a 2021 analysis (Hedges g minus 0.07, 95% CI minus 0.22 to 0.08). A third analysis found it 11.6 mg/dL lower (95% CI 4.1 to 19.2), with results that varied a lot between trials.",
+   "real_life": "Two pooled analyses say fasting glucose doesn't move, and one says it drops. Don't count on it.",
    "groups": [
     {
      "group": "Insulin markers",
-     "finding": "HbA1c, fasting insulin and HOMA-IR improved in the 2026 analysis, and fasting insulin was lower by a small amount (Hedges g minus 0.27) in the 2021 analysis."
+     "finding": "HbA1c, fasting insulin and insulin resistance improved in the 2026 analysis. In 2021, fasting insulin fell slightly but HbA1c didn't change."
     },
     {
      "group": "Taken near food",
-     "finding": "Melatonin taken in the evening near mealtimes can impair glucose tolerance, an acute effect seen at 1 to 4 mg in healthy adults."
+     "finding": "An evening dose near mealtimes can impair glucose tolerance, an acute effect seen at 1 or 4 mg a day in healthy adults."
     },
     {
      "group": "Carriers of the common MTNR1B variant",
-     "finding": "The type 2 diabetes risk allele at this melatonin receptor gene affects at least 30% of Europeans, and carriers handle an evening dose worse in glucose tolerance testing."
+     "finding": "In a 21-person trial, a single 5 mg dose worsened glucose tolerance only in carriers of this common type 2 diabetes risk variant. At least 30% of Europeans carry it."
     }
    ],
    "dose": "1 to 10 mg a day in the pooled trials",
    "duration": "14 to 365 days",
-   "plain_english": "The headline here is not the pooled average, it is the timing. Long-term melatonin does not reliably change fasting glucose, though markers of insulin resistance look a little better. But taking it close to a late meal can blunt your glucose handling for that meal, and roughly a third of people of European descent carry a receptor variant that makes this worse. If you have diabetes or prediabetes, leave a gap between eating and the tablet and talk to your clinician.",
+   "plain_english": "Taking melatonin for weeks doesn't reliably change fasting blood sugar. Timing may matter more: taken in the evening close to a meal, it can make your body handle sugar worse for a while. In one small trial that happened only in people with a common gene variant, found in at least 30% of Europeans. If you have diabetes or prediabetes, leave a gap after eating and talk to your clinician.",
    "sources": [
     {
      "pmid": "42070664",
@@ -1311,7 +1516,7 @@
      "journal": "Diabetes Res Clin Pract",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Quantitative synthesis comprised 27 studies reporting fasting glucose, nine studies reporting HbA1c, seven studies reporting fasting insulin, and four studies reporting HOMA-IR. The meta-analysis showed no significant reduction in fasting glucose levels.",
+     "finding_quote": "The meta-analysis showed no significant reduction in fasting glucose levels.",
      "funding_or_coi": null
     },
     {
@@ -1323,7 +1528,7 @@
      "journal": "Clin Endocrinol (Oxf)",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Melatonin supplementation did not significantly reduce fasting glucose but may improve markers of glycemic control and insulin sensitivity",
+     "finding_quote": "Long-term treatment with melatonin did not change fasting glucose significantly compared with placebo (g: -0.07 [-0.22 to 0.08], n = 603) but it reduced fasting insulin levels slightly (g: -0.27 [-0.50 to -0.04], n = 278)",
      "funding_or_coi": null
     },
     {
@@ -1359,11 +1564,23 @@
      "journal": "Molecules",
      "type": "systematic review",
      "read": "full_text",
-     "finding_quote": "this risk allele is relatively common in the European population, affecting at least 30% of individuals, based on minor allele frequency",
+     "finding_quote": "this risk allele is relatively common in the European population, affecting at least 30% of individuals",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43176672",
+     "doi": "10.3390/molecules31234240",
+     "title": "Health Risks of Melatonin-Containing Food Supplements",
+     "first_author": "Nagl",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "A single dose of melatonin acutely impaired glucose tolerance and reduced glucose-stimulated first-phase insulin secretion by approximately 40%, but only in individuals with the risk allele.",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Mohammadi 2025 pooled 63 trials and did report significantly lower fasting glucose, which contradicts the two analyses above; its certainty for that outcome was rated low and heterogeneity was high.",
+   "counter_evidence": "Mohammadi 2025 did report lower fasting glucose, which contradicts the two analyses above, but its trials varied widely.",
    "counter_sources": [
     {
      "pmid": "41515249",
@@ -1374,7 +1591,7 @@
      "journal": "Nutrients",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "This meta-analysis of 63 RCTs revealed that melatonin supplementation substantially reduced HC, SBP, and serum levels of FBG, TC, LDL-C, CRP, MDA, TNF-alpha, IL-6, and ALT.",
+     "finding_quote": "fasting blood glucose (WMD: -11.63 mg/dL, 95% CI: -19.16, -4.10)",
      "funding_or_coi": null
     }
    ]
@@ -1386,21 +1603,21 @@
    "applies_to": "Healthy adults at usual doses",
    "effect": "none",
    "direction": "neutral",
-   "studies": 1,
-   "studies_basis": "One placebo-controlled crossover study that measured 24-hour endogenous melatonin after a month of dosing (Wright 1986); no later trial has measured this directly in the reviews read here",
-   "participants": 12,
+   "studies": 2,
+   "studies_basis": "Two placebo-controlled studies in healthy adults and night workers that measured the body's own melatonin after repeated doses (Wright 1986, Matsumoto 1997)",
+   "participants": 33,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "Likely Safe",
    "grade_override": null,
-   "grade_reason": "The one study that measured it found no suppression of the body's own melatonin after a month of 2 mg daily, and no trial has reported shutdown since, but the evidence is a single 12-person study and nobody has looked at long-term use.",
-   "safety_label": "Own output not suppressed",
-   "effect_number": "No change in the levels or 24-hour rhythm of the body's own melatonin after 2 mg daily for 1 month in 12 healthy volunteers; in 5 of them their own secretion started 1 to 3 hours earlier",
-   "real_life": "Taking it does not appear to switch off your own supply. It can shift when your own supply starts, which is the point of using it for a delayed clock.",
+   "grade_reason": "Neither placebo-controlled study in generally healthy people reported a drop in the body's own melatonin. But they were tiny (33 people), short (up to a month) and used 0.5 to 2 mg, and a 10 mg study in patients saw a possible drop.",
+   "safety_label": "No drop seen in small tests",
+   "effect_number": "After 0.5 mg a night for 7 days in 21 night workers, the amount of their own melatonin was unchanged. After 2 mg a day for a month in 12 volunteers, 5 of them released their own melatonin 1 to 3 hours earlier.",
+   "real_life": "Short-term, low-dose use doesn't appear to switch off your own supply. It can shift when your supply starts, which is the point of using it for a delayed clock.",
    "groups": [
     {
-     "group": "What was not tested",
-     "finding": "One month at 2 mg in 12 people. No trial has measured endogenous melatonin after months or years of the 5 to 10 mg doses sold today."
+     "group": "High doses",
+     "finding": "In five people with bipolar disorder taking 10 mg for 12 weeks, two may have made less of their own melatonin. One blind person took 50 mg a day for 37 days with no change."
     },
     {
      "group": "Stopping",
@@ -1411,10 +1628,22 @@
      "finding": "The same study found no change in LH, growth hormone, thyroxine, testosterone or cortisol."
     }
    ],
-   "dose": "2 mg daily at 5 pm",
-   "duration": "1 month in spring, 3 weeks in autumn, double-blind crossover",
-   "plain_english": "The fear that melatonin makes your body stop producing its own is not supported by the one study that actually measured it: after a month of 2 mg a day, the 24-hour rhythm was unchanged, though in 5 of 12 people their own release started a few hours earlier. That is a shift, not a shutdown. The honest caveat is that this is one small study from 1986 and nobody has checked what years of 10 mg gummies do.",
+   "dose": "0.5 mg at bedtime, or 2 mg at 5 pm",
+   "duration": "7 days to 1 month",
+   "plain_english": "Low doses don't seem to shut down your own melatonin. A week of 0.5 mg left it unchanged in 21 night workers, and a month of 2 mg shifted its timing in some people without a reported drop. The caveat is a 12-week study of 10 mg in five people with bipolar disorder, where two may have made less of their own. Nobody has checked what years of 10 mg gummies do.",
    "sources": [
+    {
+     "pmid": "9062869",
+     "doi": "10.1111/j.1600-079x.1997.tb00301.x",
+     "title": "The amplitude of endogenous melatonin production is not affected by melatonin treatment in humans.",
+     "first_author": "Matsumoto",
+     "year": 1997,
+     "journal": "J Pineal Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The amplitude of endogenous melatonin secretion was unchanged by treatment.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "3742833",
      "doi": "10.1111/j.1365-2265.1986.tb01641.x",
@@ -1424,7 +1653,19 @@
      "journal": "Clin Endocrinol (Oxf)",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Melatonin administration had no effect on the levels or 24-h rhythm of LH, GH, T4, testosterone or cortisol. In five of the subjects, the secretion of endogenous melatonin was advanced by 1-3 h in the presence of exogenous melatonin.",
+     "finding_quote": "In five of the subjects, the secretion of endogenous melatonin was advanced by 1-3 h in the presence of exogenous melatonin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3742833",
+     "doi": "10.1111/j.1365-2265.1986.tb01641.x",
+     "title": "The effects of exogenous melatonin on endocrine function in man.",
+     "first_author": "Wright",
+     "year": 1986,
+     "journal": "Clin Endocrinol (Oxf)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Melatonin administration had no effect on the levels or 24-h rhythm of LH, GH, T4, testosterone or cortisol.",
      "funding_or_coi": null
     },
     {
@@ -1452,18 +1693,18 @@
      "funding_or_coi": "Two authors are employees of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
     }
    ],
-   "counter_evidence": "Nobody has measured endogenous melatonin production after long-term use of the high doses now on sale, and the 2026 risk review notes that long-term endocrine data are lacking. A dedicated search for suppression studies returned nothing beyond this trial.",
+   "counter_evidence": "Leibenluft 1997 gave 10 mg a night for 12 weeks to five people with rapid-cycling bipolar disorder who were also on other medicines. In two of them there was evidence that it may have suppressed their own melatonin. We found no study that measured this after years of use.",
    "counter_sources": [
     {
-     "pmid": "43176672",
-     "doi": "10.3390/molecules31234240",
-     "title": "Health Risks of Melatonin-Containing Food Supplements",
-     "first_author": "Nagl",
-     "year": 2026,
-     "journal": "Molecules",
-     "type": "systematic review",
-     "read": "full_text",
-     "finding_quote": "These studies suggested that administering exogenous melatonin did not lead to a detectable increase in serious adverse effects",
+     "pmid": "9378688",
+     "doi": "10.4088/jcp.v58n0902",
+     "title": "Effects of exogenous melatonin administration and withdrawal in five patients with rapid-cycling bipolar disorder.",
+     "first_author": "Leibenluft",
+     "year": 1997,
+     "journal": "J Clin Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in both this and a second patient, there is evidence that the administration of exogenous melatonin may have suppressed the secretion of endogenous melatonin.",
      "funding_or_coi": null
     }
    ]
@@ -1474,36 +1715,60 @@
    "type": "safety",
    "applies_to": null,
    "effect": "too_little_research",
-   "direction": "neutral",
+   "direction": "worsens",
    "studies": 0,
-   "studies_basis": "No randomized trial has measured heart failure as an outcome. The 2025 signal is a conference abstract analysing electronic health records, and the counterweight is a national survey analysis.",
+   "studies_basis": "No trial has tested whether long-term melatonin causes heart failure. The signal comes from a record study of 130,828 adults with insomnia, presented as a conference abstract. A national survey and another record study found no clear link.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "Unclear",
+   "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "The alarming number comes from an unpublished conference abstract reading health records, where people who take melatonin differ from people who do not; a national survey analysis found no association, and no trial has looked.",
+   "grade_reason": "One large record study linked long-term use to more heart failure, and smaller analyses found no clear link. No trial has tested it, so the signal isn't settled either way.",
    "safety_label": "Signal not settled, no trials",
-   "effect_number": "Health-record analysis presented at the American Heart Association in November 2025: more heart failure over 5 years in long-term melatonin users with insomnia. NHANES 1999 to 2018: heart failure odds ratio 0.88 (95% CI 0.43 to 1.80), not significant.",
-   "real_life": "Nobody knows yet. People who take melatonin for months have insomnia, depression and worse health to begin with, which is exactly what makes this kind of study unreliable.",
+   "effect_number": "Heart failure in 4.6% of long-term users against 2.7% of similar non-users over 5 years, an 89% higher rate (HR 1.89, 95% CI 1.78 to 2.00), from health records that can't show cause. A US survey found no significant link (odds ratio 0.88, 95% CI 0.43 to 1.80).",
+   "real_life": "Out of 100 people with insomnia, that's about 5 with heart failure instead of 3 over five years. Nobody knows whether melatonin was the reason.",
    "groups": [
     {
-     "group": "What kind of study the signal was",
-     "finding": "A retrospective analysis of anonymised electronic health records in adults diagnosed with insomnia, presented as a conference abstract and not peer reviewed at the time, which the authors said cannot establish cause."
+     "group": "What kind of study it was",
+     "finding": "A look back at health records of 130,828 adults with insomnia, half with at least a year of recorded melatonin and half matched on age, illnesses and medicines. It was a conference abstract, not a peer-reviewed paper."
+    },
+    {
+     "group": "Other results in the same study",
+     "finding": "Death from any cause was 7.8% in users against 4.3%, and hospital stays linked to heart failure were about three times as common. The same limits apply."
     },
     {
      "group": "Who takes melatonin",
-     "finding": "In the national survey, 57.9% of melatonin users reported sleep disturbance versus 20.5% of non-users, and 13.3% versus 5.5% reported depression."
-    },
-    {
-     "group": "What would settle it",
-     "finding": "Pragmatic trials in people with persistent insomnia, or target trial emulation with proper measurement of dose, timing and duration."
+     "finding": "In the US survey, 57.9% of users reported disturbed sleep against 20.5% of non-users, and 13.3% against 5.5% had depression. That makes fair comparisons hard."
     }
    ],
    "dose": "Not applicable; exposure in both studies was whatever people took",
    "duration": "More than 365 days of recorded use in the signal study; 30 days of self-reported use in the survey",
-   "plain_english": "In late 2025 headlines said melatonin raises the risk of heart failure. That came from a conference abstract looking back at health records of people diagnosed with insomnia, not from a trial, and the authors themselves said it cannot show cause. A peer-reviewed analysis of a nationally representative survey found no link. Neither proves melatonin is safe long term either. If you have heart failure or are on heart medicines, mention it to your clinician.",
+   "plain_english": "A 2025 study of health records found heart failure in 4.6% of adults with insomnia on long-term melatonin against 2.7% of similar people not taking it (an 89% higher rate), but this kind of study can't show that melatonin was the cause. People who need it every night may be sicker to begin with. A US survey found no clear link, and no trial has tested it. If you have heart disease, or you've taken it nightly for months, bring it up with your clinician.",
    "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1161/circ.152.suppl_3.4371606",
+     "title": "Abstract 4371606: Effect of Long-term Melatonin Supplementation on Incidence of Heart Failure in Patients with Insomnia",
+     "first_author": "Nnadi",
+     "year": 2025,
+     "journal": "Circulation",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "During 5-year follow-up, incident HF occurred in 3,021 melatonin users (4.6%) versus 1, 797 controls (2.7%), corresponding to an HR of 1.89 (95% CI 1.78–2.00)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43176672",
+     "doi": "10.3390/molecules31234240",
+     "title": "Health Risks of Melatonin-Containing Food Supplements",
+     "first_author": "Nagl",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "The authors themselves emphasise that the study design cannot establish causality.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "42167796",
      "doi": "10.1136/openhrt-2026-004108",
@@ -1525,7 +1790,7 @@
      "journal": "Open Heart",
      "type": "observational",
      "read": "full_text",
-     "finding_quote": "Corresponding estimates were 0.88 (95% CI 0.43 to 1.80) in the core model and 0.67 (95% CI 0.33 to 1.38) in the clinical-burden model.",
+     "finding_quote": "recent melatonin use was not significantly associated with prevalent composite cardiovascular disease or heart failure.",
      "funding_or_coi": null
     },
     {
@@ -1541,8 +1806,21 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The conference abstract itself was not opened in this run; its design and findings are reported through the peer-reviewed Open Heart article that was read in full. That article stresses the null survey result is also hypothesis-generating and does not establish long-term safety.",
-   "counter_sources": []
+   "counter_evidence": "The US national survey (1999 to 2018) found no significant link with heart failure, though it only asked about the past 30 days. Another record study found no independent link. The 2025 abstract counted melatonin only when it was in the medical record, so people buying it off the shelf could have ended up in the comparison group. None of this proves long-term use is safe.",
+   "counter_sources": [
+    {
+     "pmid": "42167796",
+     "doi": "10.1136/openhrt-2026-004108",
+     "title": "Melatonin and cardiovascular risk: an NHANES reality check after recent heart failure concerns",
+     "first_author": "Khan",
+     "year": 2026,
+     "journal": "Open Heart",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "recent melatonin use was not significantly associated with prevalent composite cardiovascular disease or heart failure.",
+     "funding_or_coi": null
+    }
+   ]
   },
   {
    "id": "birth-outcomes",
@@ -1550,32 +1828,48 @@
    "type": "safety",
    "applies_to": "Pregnancy and breastfeeding",
    "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 0,
-   "studies_basis": "The 2026 risk review found only a few small interventional studies in pregnancy, all for therapeutic use in complications, and none in healthy pregnancies",
-   "participants": null,
+   "direction": "worsens",
+   "studies": 1,
+   "studies_basis": "One placebo-controlled trial checked newborns (Quach 2024, 189 women whose labour was being induced). A second study of 20 women had no placebo group, so it isn't counted.",
+   "participants": 189,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "Unclear",
+   "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Melatonin crosses the placenta and gets into breast milk, and the handful of trials in pregnancy were small and aimed at treating complications, so there is nothing to grade for ordinary use.",
-   "safety_label": "Barely studied in pregnancy",
-   "effect_number": "No trials in healthy pregnancy. The existing studies are small interventional trials in pregnancy complications such as early-onset preeclampsia.",
-   "real_life": "We cannot tell you it is safe or unsafe. German risk assessors advise against supplement use while pregnant, breastfeeding or trying to conceive, on the grounds that the data are missing.",
+   "grade_reason": "Two studies of very high doses hint at problems for babies. One result is borderline and the other had no proper comparison group, so neither is settled. Normal sleep doses haven't been properly tested in pregnancy.",
+   "safety_label": "High-dose signals, unsettled",
+   "effect_number": "In labour, up to 40 mg in total: 18.5% of babies went to the special care nursery against 8.1% on placebo (relative risk 2.26, 95% CI 1.00 to 5.10), mostly to watch their blood sugar.",
+   "real_life": "Those doses were 10 to 40 mg, against the 0.5 to 5 mg people take for sleep. Nobody can tell you a normal dose is safe in pregnancy, so leave it out unless your doctor says otherwise.",
    "groups": [
     {
-     "group": "What is known",
-     "finding": "Maternal melatonin levels rise naturally through the third trimester, and taken melatonin crosses the placenta and enters breast milk."
+     "group": "10 mg doses during labour, up to 40 mg",
+     "finding": "18.5% of babies went to the special care nursery against 8.1% on placebo, a borderline result. Low blood sugar itself was not clearly more common (11.7% against 7.0%), and no babies died."
     },
     {
-     "group": "Trying to conceive",
-     "finding": "One uncontrolled 6-month study of 3 mg in 8 healthy men found sperm concentration and motility fell in 2 of them, still abnormal in 1 man six months after stopping."
+     "group": "30 mg a day with early preeclampsia",
+     "finding": "More babies of 20 treated women were small for their age than in past patients. The condition itself slows growth, and the study's authors called the treatment safe."
+    },
+    {
+     "group": "Breastfeeding",
+     "finding": "Melatonin occurs naturally in breast milk, and extra from a pill may pass into it. A 2026 review found no trial that tested safety while breastfeeding."
     }
    ],
-   "dose": "Not established",
-   "duration": "Not established",
-   "plain_english": "There is no useful evidence either way. The few trials in pregnant women were treating specific complications, not testing a sleep supplement, and melatonin does reach the baby through the placenta and breast milk. Risk assessors advise leaving it alone if you are pregnant, breastfeeding or trying. That is caution about missing data, not a known harm.",
+   "dose": "No safe dose is established. The signals came from 10 to 40 mg during labour and 30 mg a day in pregnancy.",
+   "duration": "A single labour, or from diagnosis to birth",
+   "plain_english": "Skip melatonin in pregnancy and while breastfeeding unless your doctor recommends it. Two studies using far more than a normal sleep dose raised questions: more babies needed extra monitoring after 10 to 40 mg in labour, and more were small at birth after 30 mg a day in women with severe pregnancy complications. Both findings are shaky, and a usual 0.5 to 5 mg dose hasn't been properly tested.",
    "sources": [
+    {
+     "pmid": "39446608",
+     "doi": "10.1111/aogs.14951",
+     "title": "A double-blind, randomized, placebo-controlled trial of melatonin as an adjuvant agent for induction of labor: The MILO trial.",
+     "first_author": "Quach",
+     "year": 2024,
+     "journal": "Acta Obstet Gynecol Scand",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Babies born in the melatonin group were more likely to need admission to the special care nursery, namely for hypoglycemic monitoring (18.5% vs. 8.1% RR 2.26; 95% CI 1.00-5.10).",
+     "funding_or_coi": null
+    },
     {
      "pmid": "43176672",
      "doi": "10.3390/molecules31234240",
@@ -1585,90 +1879,55 @@
      "journal": "Molecules",
      "type": "systematic review",
      "read": "full_text",
-     "finding_quote": "Only a few clinical interventional studies have investigated the effects of exogenous melatonin during pregnancy, focusing on its therapeutic use. The results of these studies cannot, therefore, be generalised directly to all pregnant or breastfeeding women.",
+     "finding_quote": "Infants of melatonin-treated mothers had a higher rate of being small for gestational age at birth (<10th percentile) compared to historical controls",
      "funding_or_coi": null
     },
     {
-     "pmid": "12065466",
-     "doi": null,
-     "title": "Melatonin administration alters semen quality in healthy men.",
-     "first_author": "Luboshitzky",
-     "year": 2002,
-     "journal": "J Androl",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "In 2 men, during the melatonin treatment period, sperm concentration decreased to 3 x 10(6)/mL and 12 x 10(6)/mL, and motility declined to 32% and 30%.",
+     "pmid": "43176672",
+     "doi": "10.3390/molecules31234240",
+     "title": "Health Risks of Melatonin-Containing Food Supplements",
+     "first_author": "Nagl",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "these trials involve specific clinical conditions or situations and doses that may not reflect typical use of food supplements",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43176672",
+     "doi": "10.3390/molecules31234240",
+     "title": "Health Risks of Melatonin-Containing Food Supplements",
+     "first_author": "Nagl",
+     "year": 2026,
+     "journal": "Molecules",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "pregnant or breastfeeding women or women planning to become pregnant should avoid the uncontrolled use of melatonin-containing supplements as a precautionary measure",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "No trial has reported harm to a pregnancy from supplement doses either; the gap is in research, not in positive findings of damage.",
-   "counter_sources": []
-  },
-  {
-   "id": "serotonin-syndrome",
-   "claim": "Serotonin Syndrome",
-   "type": "safety",
-   "applies_to": "People on serotonergic medicines",
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 0,
-   "studies_basis": "No trials. The concern comes from product testing that found serotonin as a contaminant, plus a known interaction with fluvoxamine",
-   "participants": null,
-   "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "Unclear",
-   "grade_override": null,
-   "grade_reason": "Eight of 31 tested supplements contained serotonin, which should not be in them at all, but no study has looked at whether that causes serotonin syndrome in people taking antidepressants.",
-   "safety_label": "Serotonin found in some pills",
-   "effect_number": "Serotonin was identified in 8 of 31 Canadian supplements at 1 to 75 micrograms per unit; 26% of products contained it",
-   "real_life": "The amounts are small, and nobody has tested what they do in someone on an SSRI. It is a reason to buy a tested product, not a reason to panic.",
-   "groups": [
+   "counter_evidence": "The labour trial's result only just reached significance, and other newborn safety measures were similar between groups. The authors of the 30 mg study reported it as safe for mothers and babies.",
+   "counter_sources": [
     {
-     "group": "Medicine interaction",
-     "finding": "Fluvoxamine strongly raises melatonin blood levels by blocking the enzyme that clears it, so the same dose hits much harder."
-    },
-    {
-     "group": "What is missing",
-     "finding": "No case series or trial has linked a melatonin supplement to serotonin syndrome. We did not run a dedicated case-report search."
-    }
-   ],
-   "dose": "Not applicable",
-   "duration": "Not applicable",
-   "plain_english": "When Canadian researchers tested 31 melatonin products, a quarter of them contained serotonin, a controlled substance that has no business being in a supplement. In theory that matters most for people on antidepressants, who already have more serotonin in play. In practice nobody has studied it. If you take an SSRI or similar, mention melatonin to your prescriber and pick a product with third-party testing.",
-   "sources": [
-    {
-     "pmid": "27855744",
-     "doi": "10.5664/jcsm.6462",
-     "title": "Melatonin Natural Health Products and Supplements: Presence of Serotonin and Significant Variability of Melatonin Content.",
-     "first_author": "Erland",
-     "year": 2017,
-     "journal": "J Clin Sleep Med",
+     "pmid": "29766570",
+     "doi": "10.1111/jpi.12508",
+     "title": "Melatonin improves endothelial function in vitro and prolongs pregnancy in women with early-onset preeclampsia.",
+     "first_author": "Hobson",
+     "year": 2018,
+     "journal": "J Pineal Res",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "Melatonin content did not meet label within a 10% margin of the label claim in more than 71% of supplements and an additional 26% were found to contain serotonin.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "43176672",
-     "doi": "10.3390/molecules31234240",
-     "title": "Health Risks of Melatonin-Containing Food Supplements",
-     "first_author": "Nagl",
-     "year": 2026,
-     "journal": "Molecules",
-     "type": "systematic review",
-     "read": "full_text",
-     "finding_quote": "pharmaceutical active ingredients that, on the basis of pharmacokinetic interactions, might raise plasma melatonin levels if used alongside melatonin include the antidepressant fluvoxamine, the photosensitising active ingredients 5- or 8-methoxypsoralen, exogenously administered oestrogens, the H2 antihistamine cimetidine and quinolone antibiotics",
+     "finding_quote": "Melatonin therapy was safe for mothers and their fetuses",
      "funding_or_coi": null
     }
-   ],
-   "counter_evidence": "The quantities found were micrograms, far below a pharmacological serotonin dose, and no adverse events have been tied to them in the sources read here.",
-   "counter_sources": []
+   ]
   }
  ],
  "dosing": {
-  "typical": "0.5 to 5 mg. The lowest dose shown to promote sleep is 0.3 mg, and even 0.5 mg puts more melatonin in your blood than your body ever makes at night. The 5 and 10 mg gummies on shelves are 15 to 30 times the minimum effective dose, and higher doses mainly buy you more next-day grogginess. Above 5 mg was no better for jet lag.",
-  "timing": "For ordinary sleep, 30 minutes to 2 hours before the bedtime you want. For jet lag, take it at bedtime where you have landed, between 10 pm and midnight local time. For a body clock that runs late, a small dose about an hour before your target bedtime, with a fixed wake time. Never in the local morning or before driving or a shift: it makes you sleepy and less accurate for hours.",
-  "with_food": "Not well studied. Caffeine raises melatonin blood levels and smoking lowers them. Taking it near a late meal can blunt your glucose handling for that meal, so leave a gap if you have diabetes or prediabetes.",
+  "typical": "0.5 to 5 mg. The lowest dose shown to promote sleep is 0.3 mg, and even 0.5 mg can put more melatonin in your blood than your body makes at night. The 5 and 10 mg gummies on shelves are about 17 to 33 times that lowest dose. In a 2024 analysis of 26 trials the sleep benefit peaked at about 4 mg a day, and doses above 5 mg were no better for jet lag.",
+  "timing": "For ordinary sleep, 1 to 3 hours before the bedtime you want. A 2024 analysis suggests about 3 hours works better than right before bed. For jet lag, take it close to bedtime where you've landed, between 10 pm and midnight local time. For a diagnosed delayed body clock, the best-known trial used 0.5 mg an hour before the target bedtime with a fixed schedule. Don't take it before driving or a shift.",
+  "with_food": "Not well studied. Caffeine raises melatonin blood levels and smoking lowers them. An evening dose close to a meal can make your body handle sugar worse for a while, so leave a gap if you have diabetes or prediabetes.",
   "sources": [
    {
     "pmid": "43176672",
@@ -1680,6 +1939,18 @@
     "type": "systematic review",
     "read": "full_text",
     "finding_quote": "Previous studies have indicated that 0.3 mg of melatonin is the minimum efficacious single dose of melatonin to promote sleep",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38888087",
+    "doi": "10.1111/jpi.12985",
+    "title": "Optimizing the Time and Dose of Melatonin as a Sleep-Promoting Drug: A Systematic Review of Randomized Controlled Trials and Dose-Response Meta-Analysis.",
+    "first_author": "Cruz-Sanabria",
+    "year": 2024,
+    "journal": "J Pineal Res",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Dose-response meta-analysis showed that melatonin gradually reduces sleep onset latency and increases total sleep time, peaking at 4 mg/day.",
     "funding_or_coi": null
    },
    {
@@ -1735,7 +2006,7 @@
  "forms": [
   {
    "form": "Immediate release tablets and capsules",
-   "what_we_know": "What almost every trial used. It gives a short sharp peak, which is what seems to work for resetting the clock: 2 mg slow release was relatively ineffective for jet lag. Capsules and chewables showed the widest gap between label and contents in product testing.",
+   "what_we_know": "The usual form in trials outside the over-55s. It gives a short, sharp peak, which seems to work best for resetting your clock: 2 mg of slow release was relatively ineffective for jet lag. On its own it didn't clearly speed up sleep in adults with insomnia when measured by device (4 trials).",
    "sources": [
     {
      "pmid": "11279722",
@@ -1760,12 +2031,24 @@
      "read": "full_text",
      "finding_quote": "there is significant variability in the dose and timing of melatonin administration relative to daytime sleep with doses in the studies included for this analysis ranging from 0.1-40 mg taken prior to a daytime sleep opportunity",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "37434463",
+     "doi": "10.1111/jsr.13939",
+     "title": "Efficacy of melatonin and ramelteon for the acute and long-term management of insomnia disorder in adults: A systematic review and meta-analysis.",
+     "first_author": "Maruani",
+     "year": 2023,
+     "journal": "J Sleep Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "PR melatonin appears efficacious with a small to medium effect size on subjective sleep onset latency (sSOL) (p = 0.031; weighted difference = -6.30 min), objective sleep onset latency (oSOL) (p < 0.001; weighted difference = -5.05 min)",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Prolonged or extended release",
-   "what_we_know": "Sold on prescription in Europe as 2 mg for insomnia in people over 55, where it improved sleep quality and morning alertness with no rebound or withdrawal when stopped. It is also the only form that lowered night-time blood pressure, and the only one that did not impair driving or memory. It did nothing for jet lag or for migraine.",
+   "what_we_know": "Approved in Europe as a 2 mg medicine for insomnia in people over 55. In that group it improved sleep quality and morning alertness, with no rebound or withdrawal when people stopped. It's also the form that lowered night-time blood pressure. It was relatively ineffective for jet lag, and one trial found no effect on migraine.",
    "sources": [
     {
      "pmid": "18036082",
@@ -1801,7 +2084,7 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Systolic blood pressure decreased significantly with controlled-release melatonin (-6.1 mmHg; 95% confidence interval [CI] -10.7 to -1.5; P = 0.009) but not fast-release melatonin (-0.3 mmHg; 95% CI -5.9 to 5.30; P = 0.92).",
-     "funding_or_coi": "Two authors are employees of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
+     "funding_or_coi": "One author is an employee of Neurim Pharmaceuticals, which sells prolonged-release melatonin"
     },
     {
      "pmid": "20975054",
@@ -1819,7 +2102,7 @@
   },
   {
    "form": "Gummies",
-   "what_we_know": "The worst form for knowing what you are taking and the most dangerous to have in the house. An FDA survey of 110 children's products found melatonin at 0% to 667% of the label, worst in gummies, and a separate analysis of 25 gummies labelled 1 to 10 mg found 74% to 347% of the declared amount. Gummies look like sweets: they were the form in 47.3% of the estimated 10,930 US emergency department visits for unsupervised melatonin swallowing by under-fives between 2019 and 2022, and 64.3% of the melatonin given to children by their parents.",
+   "what_we_know": "The hardest form to dose and the riskiest to have around kids. A US survey of 110 children's products found melatonin at 0% to 667% of the label, and gummies were especially likely to hold more than they claimed. A separate test of 25 gummies found 74% to 347% of the label. Gummies look like sweets, and they were the most common form in an estimated 10,930 US emergency visits by children aged 5 and under between 2019 and 2022 (47.3%).",
    "sources": [
     {
      "pmid": "39482109",
@@ -1854,7 +2137,7 @@
      "journal": "Molecules",
      "type": "systematic review",
      "read": "full_text",
-     "finding_quote": "1 mg per dose, with melatonin contents ranging from 74% to 347% of the declared melatonin amounts.",
+     "finding_quote": "The analysed melatonin quantity ranged from 1.3 to 13.1 mg per dose, with melatonin contents ranging from 74% to 347% of the declared melatonin amounts.",
      "funding_or_coi": null
     },
     {
@@ -1878,32 +2161,32 @@
      "journal": "Molecules",
      "type": "systematic review",
      "read": "full_text",
-     "finding_quote": "Solid dosage forms were implicated in 95.7% of visits, with gummy formulations being the most commonly documented (47.3%), and access to 10 or more units was documented in more than one-third (35.8%) of solid-product ingestions",
+     "finding_quote": "Solid dosage forms were implicated in 95.7% of visits, with gummy formulations being the most commonly documented (47.3%)",
      "funding_or_coi": null
     }
    ]
   },
   {
-   "form": "Liquids and drops",
-   "what_we_know": "No trial has compared liquids with tablets, and the product surveys did not report drops separately. In a 2025 EU survey of 50 products, those from legal retailers held 71% to 182% of their label with a median dose of 0.24 mg, while products from rogue online pharmacies held up to 23 mg a dose.",
+   "form": "Liquids, drops and sprays",
+   "what_we_know": "We found no trial comparing liquids with tablets for sleep. In 14 healthy men, a 1 mg under-the-tongue spray peaked in about 23 minutes, against 64 minutes for a 1.9 mg slow-release tablet, and reached about twice the level. That shows it gets in faster, not that you sleep better.",
    "sources": [
     {
-     "pmid": "40572610",
-     "doi": "10.3390/molecules30122647",
-     "title": "Validated UHPLC Methods for Melatonin Quantification Reveal Regulatory Violations in EU Online Dietary Supplements Commerce.",
-     "first_author": "Vanhee",
-     "year": 2025,
-     "journal": "Molecules",
-     "type": "other",
+     "pmid": "37438493",
+     "doi": "10.1007/s40268-023-00431-9",
+     "title": "Bioavailability of Melatonin after Administration of an Oral Prolonged-Release Tablet and an Immediate-Release Sublingual Spray in Healthy Male Volunteers.",
+     "first_author": "Ait Abdellah",
+     "year": 2023,
+     "journal": "Drugs R D",
+     "type": "RCT",
      "read": "abstract",
-     "finding_quote": "12% of legal supply chain samples violated current legislation through unauthorized health claims or contained at least triple the melatonin amount permitted in Belgium.",
-     "funding_or_coi": null
+     "finding_quote": "Pulverization of the spray resulted in an early, high plasma melatonin peak (C_max_: 2332 ± 950 pg/mL; T_max_: 23.3 ± 6.5 min), whereas tablet intake produced a lower peak",
+     "funding_or_coi": "Several authors work for PiLeJe, a supplement company"
     }
    ]
   },
   {
    "form": "Any form, label accuracy",
-   "what_we_know": "Across 31 Canadian products the melatonin content ran from 83% below to 478% above the label, more than 71% were outside a 10% margin, and 26% contained serotonin, which should not be there at all. A product with third-party testing is worth the extra money here more than for almost any other supplement.",
+   "what_we_know": "Across 31 Canadian products, melatonin ran from 83% below to 478% above the label, and more than 71% were off by over 10%. About a quarter contained serotonin, which shouldn't be there at all. In a European test of 50 products, legal shops' products held 71% to 182% of the label, while some from suspicious websites held up to 23 mg a dose. Look for third-party testing.",
    "sources": [
     {
      "pmid": "27855744",
@@ -1928,15 +2211,27 @@
      "read": "abstract",
      "finding_quote": "Melatonin content did not meet label within a 10% margin of the label claim in more than 71% of supplements and an additional 26% were found to contain serotonin.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "40572610",
+     "doi": "10.3390/molecules30122647",
+     "title": "Validated UHPLC Methods for Melatonin Quantification Reveal Regulatory Violations in EU Online Dietary Supplements Commerce.",
+     "first_author": "Vanhee",
+     "year": 2025,
+     "journal": "Molecules",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Our findings confirmed previous reports of high melatonin content in online products, especially when purchased through rogue internet pharmacies.",
+     "funding_or_coi": null
     }
    ]
   }
  ],
  "safety": {
-  "upper_limit": "No official upper limit. Supplement doses in Europe are usually 0.1 to 5 mg, most commonly 1 mg, and 10 mg and above is mainly sold online. A review of trials using 10 mg or more found no detectable rise in serious adverse events but more sleepiness, headache and dizziness. Higher is not better: 0.3 mg already works and jet lag trials found nothing above 5 mg.",
-  "side_effects": "Next-day grogginess, headache, dizziness, nausea, vivid dreams or nightmares, a lower body temperature and brief dips in blood pressure. Doses from 0.5 mg make people sleepy and less accurate for several hours, which is why it belongs at bedtime and nowhere near driving or a shift.",
-  "interactions": "Fluvoxamine, oestrogens in the pill or HRT, cimetidine, quinolone antibiotics and the photosensitisers 5- and 8-methoxypsoralen all raise melatonin blood levels by blocking the enzyme that clears it. Caffeine raises levels too; smoking lowers them. Melatonin adds to sleeping pills and sedatives: 2 or 5 mg with 10 mg zolpidem impaired alertness, thinking and coordination more than zolpidem alone. Case reports suggest people with epilepsy and people taking warfarin may come to harm.",
-  "talk_to_clinician_first": "Pregnancy, breastfeeding or trying to conceive; children and teenagers; epilepsy; autoimmune disease; liver or kidney problems; diabetes, prediabetes or a family history of it; anyone taking sleeping pills, sedatives, antidepressants, warfarin or blood pressure medicines. Keep it locked away from children: US poison centres logged 260,435 child melatonin ingestions between 2012 and 2021, a 530% rise, and hospital admissions rose with them.",
+  "upper_limit": "We found no official upper limit. Supplements sold in Germany are usually labelled 0.1 to 5 mg a day, most often 1 mg. A review of trials using 10 mg or more found no detectable rise in serious side effects, though it couldn't rule one out, and about 40% more sleepiness, headache and dizziness.",
+  "side_effects": "Next-day grogginess, headache, dizziness, nausea, nightmares, a small drop in body temperature and low blood pressure. Doses from 0.5 mg up can make people sleepy and slow their reactions, so keep it to bedtime and away from driving or a shift.",
+  "interactions": "Fluvoxamine, oestrogens in the pill or HRT, cimetidine, quinolone antibiotics and the photosensitisers 5- and 8-methoxypsoralen might all raise melatonin blood levels. Caffeine raises levels too; smoking lowers them. Melatonin adds to sleeping pills and sedatives: 2 or 5 mg with 10 mg zolpidem impaired alertness, thinking and coordination more than zolpidem alone. Case reports suggest people with epilepsy and people taking warfarin may come to harm. In one trial of people taking nifedipine for blood pressure, 5 mg of immediate release raised their blood pressure.",
+  "talk_to_clinician_first": "Pregnancy, breastfeeding or trying to conceive; children and teenagers; heart disease; epilepsy; autoimmune disease; liver or kidney problems; diabetes, prediabetes or a family history of it; anyone taking sleeping pills, sedatives, antidepressants, warfarin or blood pressure medicines. Keep it locked away from children. US poison centres logged 260,435 child ingestions between 2012 and 2021, a 530% rise over the decade. Most (84.4%) had no symptoms. Of the 27,795 treated at a health facility, about 1% needed intensive care, five needed a ventilator and two died, though it wasn't established that melatonin caused the deaths. In emergency visits by children aged 5 and under, 93.5% didn't lead to a hospital stay.",
   "sources": [
    {
     "pmid": "43176672",
@@ -1959,7 +2254,7 @@
     "journal": "Molecules",
     "type": "systematic review",
     "read": "full_text",
-    "finding_quote": "pharmaceutical active ingredients that, on the basis of pharmacokinetic interactions, might raise plasma melatonin levels if used alongside melatonin include the antidepressant fluvoxamine, the photosensitising active ingredients 5- or 8-methoxypsoralen, exogenously administered oestrogens, the H2 antihistamine cimetidine and quinolone antibiotics",
+    "finding_quote": "might raise plasma melatonin levels if used alongside melatonin include the antidepressant fluvoxamine, the photosensitising active ingredients 5- or 8-methoxypsoralen, exogenously administered oestrogens (as contraceptives or hormone replacement therapy), the H2 antihistamine cimetidine and quinolone antibiotics",
     "funding_or_coi": null
    },
    {
@@ -2007,7 +2302,7 @@
     "journal": "MMWR Morb Mortal Wkly Rep",
     "type": "observational",
     "read": "abstract",
-    "finding_quote": "Pediatric hospitalizations and more serious outcomes due to melatonin ingestions increased during the study period, primarily related to an increase in unintentional ingestions among children aged <=5 years.",
+    "finding_quote": "Five children required mechanical ventilation, and two died.",
     "funding_or_coi": null
    },
    {
@@ -2033,13 +2328,49 @@
     "read": "full_text",
     "finding_quote": "The TF judged the beneficial effects of melatonin for sleep after a night shift to be small. Undesirable effects of melatonin were judged to be trivial and include headaches, dizziness, nausea, and drowsiness.",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "43176672",
+    "doi": "10.3390/molecules31234240",
+    "title": "Health Risks of Melatonin-Containing Food Supplements",
+    "first_author": "Nagl",
+    "year": 2026,
+    "journal": "Molecules",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "the vast majority (93.5%) did not result in hospitalisation",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43176672",
+    "doi": "10.3390/molecules31234240",
+    "title": "Health Risks of Melatonin-Containing Food Supplements",
+    "first_author": "Nagl",
+    "year": 2026,
+    "journal": "Molecules",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "melatonin administration was found to significantly increase the risk of adverse effects such as sleepiness, headaches, and dizziness (rate ratio = 1.40 [CI: 1.15, 1.69])",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35388609",
+    "doi": "10.1111/jch.14482",
+    "title": "Controlled-release oral melatonin supplementation for hypertension and nocturnal hypertension: A systematic review and meta-analysis.",
+    "first_author": "Lee",
+    "year": 2022,
+    "journal": "J Clin Hypertens (Greenwich)",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "IR melatonin increased 24-h SBP by 6.5 mm Hg (95% CI: 2.3–10.7 mm Hg, p < .001) and 24-h DBP by 4.9 mm Hg",
+    "funding_or_coi": null
    }
   ]
  },
  "myths": [
   {
    "claim": "It is addictive, and you cannot stop once you start",
-   "reality": "Trials that looked for this did not find it. A 170-person trial of prolonged-release melatonin specifically tested what happened after stopping and found no rebound insomnia and no withdrawal effects, and reviews of short and long-term use report no dependence or tolerance. What has not been studied is years of 10 mg gummies, so the honest answer covers prescription-style doses for up to six months.",
+   "reality": "Trials that looked for this didn't find it. In a 170-person trial of 2 mg prolonged release, stopping after three weeks caused no rebound insomnia or withdrawal, and a review of trials lasting up to six months reported no dependence. Nobody has properly tested years of 10 mg gummies.",
    "sources": [
     {
      "pmid": "18036082",
@@ -2069,8 +2400,20 @@
   },
   {
    "claim": "It shuts down your own melatonin production",
-   "reality": "The one study that measured the body's own 24-hour melatonin rhythm after a month of daily dosing found it unchanged. In 5 of 12 people their own secretion started 1 to 3 hours earlier, which is a shift in timing, not a shutdown. Long-term data are missing.",
+   "reality": "Not at low doses over a few weeks. A week of 0.5 mg left it unchanged in 21 night workers, and a month of 2 mg moved the timing earlier in 5 of 12 people. But in a 12-week study of 10 mg in five people with bipolar disorder, two may have made less of their own. Long-term use at gummy doses hasn't been tested.",
    "sources": [
+    {
+     "pmid": "9062869",
+     "doi": "10.1111/j.1600-079x.1997.tb00301.x",
+     "title": "The amplitude of endogenous melatonin production is not affected by melatonin treatment in humans.",
+     "first_author": "Matsumoto",
+     "year": 1997,
+     "journal": "J Pineal Res",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The amplitude of endogenous melatonin secretion was unchanged by treatment.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "3742833",
      "doi": "10.1111/j.1365-2265.1986.tb01641.x",
@@ -2080,14 +2423,26 @@
      "journal": "Clin Endocrinol (Oxf)",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Melatonin administration had no effect on the levels or 24-h rhythm of LH, GH, T4, testosterone or cortisol. In five of the subjects, the secretion of endogenous melatonin was advanced by 1-3 h in the presence of exogenous melatonin.",
+     "finding_quote": "In five of the subjects, the secretion of endogenous melatonin was advanced by 1-3 h in the presence of exogenous melatonin.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9378688",
+     "doi": "10.4088/jcp.v58n0902",
+     "title": "Effects of exogenous melatonin administration and withdrawal in five patients with rapid-cycling bipolar disorder.",
+     "first_author": "Leibenluft",
+     "year": 1997,
+     "journal": "J Clin Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in both this and a second patient, there is evidence that the administration of exogenous melatonin may have suppressed the secretion of endogenous melatonin.",
      "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "It lowers testosterone",
-   "reality": "No. The same study measured testosterone, LH, growth hormone, thyroxine and cortisol over 24 hours after a month of 2 mg a day and found no change in any of them. The one real reproductive signal is different and smaller: in an uncontrolled 6-month study of 3 mg in 8 healthy men, sperm concentration and motility fell in 2 of them.",
+   "reality": "Two small placebo-controlled trials say no. A month of 2 mg a day didn't change testosterone in 12 volunteers. In a six-month crossover trial of 3 mg in 8 healthy men, testosterone didn't fall either, but sperm count and movement dropped in 2 of them, and one still hadn't recovered six months after stopping. If you're trying for a baby, that's worth knowing.",
    "sources": [
     {
      "pmid": "3742833",
@@ -2098,7 +2453,7 @@
      "journal": "Clin Endocrinol (Oxf)",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Melatonin administration had no effect on the levels or 24-h rhythm of LH, GH, T4, testosterone or cortisol. In five of the subjects, the secretion of endogenous melatonin was advanced by 1-3 h in the presence of exogenous melatonin.",
+     "finding_quote": "Melatonin administration had no effect on the levels or 24-h rhythm of LH, GH, T4, testosterone or cortisol.",
      "funding_or_coi": null
     },
     {
@@ -2117,8 +2472,20 @@
   },
   {
    "claim": "A bigger dose works better",
-   "reality": "Jet lag trials found 0.5 mg and 5 mg about equally effective and nothing better above 5 mg, and 0.3 mg is the minimum dose that promotes sleep at all. What bigger doses reliably add is next-day grogginess, headache and dizziness.",
+   "reality": "Only up to a point. In a 2024 analysis of 26 trials the sleep benefit grew with dose and peaked at about 4 mg a day. For jet lag, 0.5 mg and 5 mg worked about equally well, though people fell asleep faster on 5 mg, and going higher added nothing. What 10 mg and up does add is more sleepiness, headache and dizziness.",
    "sources": [
+    {
+     "pmid": "38888087",
+     "doi": "10.1111/jpi.12985",
+     "title": "Optimizing the Time and Dose of Melatonin as a Sleep-Promoting Drug: A Systematic Review of Randomized Controlled Trials and Dose-Response Meta-Analysis.",
+     "first_author": "Cruz-Sanabria",
+     "year": 2024,
+     "journal": "J Pineal Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Dose-response meta-analysis showed that melatonin gradually reduces sleep onset latency and increases total sleep time, peaking at 4 mg/day.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "11279722",
      "doi": "10.1002/14651858.CD001520",
@@ -2140,14 +2507,14 @@
      "journal": "Molecules",
      "type": "systematic review",
      "read": "full_text",
-     "finding_quote": "Previous studies have indicated that 0.3 mg of melatonin is the minimum efficacious single dose of melatonin to promote sleep",
+     "finding_quote": "melatonin administration was found to significantly increase the risk of adverse effects such as sleepiness, headaches, and dizziness (rate ratio = 1.40 [CI: 1.15, 1.69])",
      "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "Gummies are a safe, precise way to dose a child",
-   "reality": "They are neither. In an FDA survey of 110 children's products, melatonin content ranged from 0% to 667% of the label, and gummies look enough like sweets that children help themselves: 260,435 paediatric ingestions were reported to US poison centres over ten years.",
+   "reality": "They're neither. In a US survey of 110 children's products, melatonin ranged from 0% to 667% of the label. Gummies also look enough like sweets that children help themselves: US poison centres logged 260,435 child ingestions of melatonin, in all forms, over ten years.",
    "sources": [
     {
      "pmid": "39482109",
@@ -2189,7 +2556,7 @@
   },
   {
    "claim": "It is a sleeping pill",
-   "reality": "It is a timing signal. That is why the effect on falling asleep is minutes, while shifting a delayed body clock or landing in a new time zone moves sleep onset by 23 to 34 minutes and clearly reduces jet lag. If your problem is staying asleep or poor quality sleep rather than a clock in the wrong place, this is the wrong tool.",
+   "reality": "It's closer to a timing signal. For ordinary sleep it saves you about 4 to 7 minutes. In people with a delayed body clock it was about 23 minutes, and eight of ten trials found it eased jet lag. If your problem is staying asleep, or poor sleep for another reason, this is the wrong tool.",
    "sources": [
     {
      "pmid": "11279722",
@@ -2200,7 +2567,7 @@
      "journal": "Cochrane Database Syst Rev",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "Nine of the ten trials found that melatonin, taken close to the target bedtime at the destination (10pm to midnight), decreased jet-lag from flights crossing five or more time zones.",
+     "finding_quote": "Eight of the ten trials found that melatonin, taken close to the target bedtime at the destination (10pm to midnight), decreased jet-lag from flights crossing five or more time zones.",
      "funding_or_coi": null
     },
     {
@@ -2212,7 +2579,7 @@
      "journal": "Sleep",
      "type": "meta-analysis",
      "read": "abstract",
-     "finding_quote": "The 5 trials including 91 adults and 4 trials including 226 children showed that melatonin treatment advanced mean endogenous melatonin onset by 1.18 hours and clock hour of sleep onset by 0.67 hours. Melatonin decreased sleep-onset latency by 23.27 minutes",
+     "finding_quote": "Melatonin decreased sleep-onset latency by 23.27 minutes (95% CI: 4.83 -41.72 min).",
      "funding_or_coi": null
     },
     {
@@ -2230,21 +2597,20 @@
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Sleep Duration",
-   "why": "Three meta-analyses report total sleep time in minutes (8 to 13 minutes more than placebo), and 'how much longer will I actually sleep' is the second question every buyer asks after 'will I fall asleep faster'. It currently has nowhere to live: Sleep Quality is a questionnaire score and Falling Asleep is latency."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
-  "Scite verify_papers hit its free-trial call limit, so every cited DOI was checked with OpenAlex resolve_references instead: all 50 matched exactly, none retracted or flagged. Scite check pending.",
-  "The heart failure conference abstract (American Heart Association 2025) was not opened directly; its design and numbers come from the peer-reviewed Open Heart article read in full. Someone should open the abstract before this goes public.",
-  "A published reviewer comment on the 2026 migraine network meta-analysis (PMID 41527505) has no readable full text, so the dispute between that null result and the 2020 network meta-analysis is unresolved.",
-  "The Cochrane jet lag review is from 2002 and its full text would not load, so the Jet Lag row rests on the abstract. An A grade on 24-year-old subjective-outcome trials is the most arguable call in this file.",
-  "Sleep Quality is graded D because the pooled PSQI change (1.24 points) sits below our 1.5-point trivial cut-off. A reviewer could reasonably argue for C given the positive SMD of 0.22 and the prolonged-release trials.",
-  "No trials of melatonin for everyday (non-surgical) anxiety were found in the reviews read, so the Anxiety row covers only the hour before an operation.",
-  "Liquids and drops were not reported separately in any of the product analyses read.",
-  "Four planned searches (shift work, drug interactions, glucose tolerance in MTNR1B carriers, pregnancy) were interrupted mid-run; those topics were covered instead from the 2026 risk review full text and the 2026 AASM shift work guideline full text."
+  "Falling Asleep sits right on the line: 4.65 minutes by diary in Maruani 2023 against a 5-minute cut-off. Prolonged release alone (6.3 minutes) would clear it, as would the 2013 review (7.1). D follows the newest adults-only number.",
+  "Cruz-Sanabria 2024 and Choi 2022 were read as abstracts. Their effect sizes in minutes, if reported, could move Falling Asleep or Sleep Duration.",
+  "The 2015 Medwave jet lag analysis pooled 11 trials, but only its abstract could be read, so its size isn't on the page.",
+  "The Cochrane jet lag review was read as an abstract (the current version on PubMed Central). PubMed's own copy of the abstract still says nine of ten trials; the current text says eight of ten.",
+  "Natural Melatonin is Likely Safe for healthy adults at usual doses. A stricter reader could call it Unclear because of the possible drop in two of five patients on 10 mg.",
+  "Migraines counts 4 trials (the largest melatonin against placebo pool in Abouelmagd 2026), not the review's 9: one of the nine tested agomelatine and others had no placebo group.",
+  "Lee 2022 contradicts itself: its abstract gives 3.57 mmHg as the drop during sleep, while its results section gives 4.67 during sleep and 3.57 in the daytime. We used the results section.",
+  "The heart failure study is a conference abstract read in full as an abstract. No peer-reviewed paper was found. It reports more hospital stays linked to heart failure (19.0%) than new heart failure diagnoses (4.6%) in the same group, which it doesn't explain.",
+  "The 30 mg preeclampsia result (more small babies than past patients) comes from the 2026 risk review; the study's own abstract doesn't mention it.",
+  "Farjallah 2022 (Recovery) reports p > 0.05 beside a claimed performance benefit. It is counted as a benefit because the authors describe a better result than placebo.",
+  "Scite verify_papers was at its call limit, so cited DOIs were checked with OpenAlex: all matched exactly, none retracted.",
+  "Four phase-one searches (shift work, drug interactions, glucose tolerance in MTNR1B carriers, pregnancy) were cut short. Those topics rest on the 2026 risk review, the 2026 AASM guideline, Liira 2014 and the trials opened directly."
  ],
  "search_log": [
   {
@@ -2255,7 +2621,7 @@
   {
    "tool": "PubMed search_articles",
    "query": "melatonin jet lag randomized; jet lag athletes interventions",
-   "results": "Cochrane 2002 (Herxheimer) and the 2020 BJSM athlete review; no newer meta-analysis exists"
+   "results": "Cochrane review (Herxheimer), the 2020 BJSM athlete review; later searches also found Tortorolo 2015 and Beaumont 2004"
   },
   {
    "tool": "PubMed search_articles",
@@ -2265,7 +2631,7 @@
   {
    "tool": "PubMed search_articles",
    "query": "melatonin AND migraine prophylaxis AND randomized controlled trial[pt]",
-   "results": "7 records; 3 adult placebo-controlled trials (Goncalves 2016, Alstadhaug 2010, Ebrahimi-Monfared 2017) plus 2 paediatric trials"
+   "results": "7 records; adult placebo-controlled trials (Goncalves 2016, Alstadhaug 2010, Ebrahimi-Monfared 2017) plus paediatric trials"
   },
   {
    "tool": "PubMed search_articles",
@@ -2291,6 +2657,31 @@
    "tool": "OpenAlex resolve_references",
    "query": "50 cited DOIs",
    "results": "50 exact matches, 0 retracted (used because the Scite tool hit its call limit)"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "melatonin jet lag, 2002 onwards and 2008 onwards (review follow-up)",
+   "results": "28 and 65 records; no melatonin trial in real travellers published after the Cochrane review's 2008 search; Beaumont 2004 and Tortorolo 2015 found"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "endogenous melatonin suppression after exogenous melatonin (review follow-up)",
+   "results": "Matsumoto 1997, Leibenluft 1997, plus two uncontrolled studies not counted"
+  },
+  {
+   "tool": "PubMed get_full_text_article",
+   "query": "PMC12864225 (Abouelmagd 2026), PMC9106086 (Lee 2022), PMC11609988 (Quach 2024), PMC8958662 (Cochrane jet lag)",
+   "results": "Trial counts per pooled result, sleep and daytime blood pressure, newborn outcomes, and the current eight of ten wording"
+  },
+  {
+   "tool": "Consensus",
+   "query": "Maruani 2023 full text; Nnadi 2025 abstract",
+   "results": "Minutes and trial counts for sleep onset; heart failure numbers, matching and sample size"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "DOIs added or left over after the review",
+   "results": "All exact matches, 0 retracted"
   }
  ]
 }

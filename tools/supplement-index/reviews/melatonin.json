@@ -352,5 +352,199 @@
   "clarity": 9,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "6.1 mmHg now belongs to the 3 controlled-release trials, with all 7 pooled showing no significant effect. Lee's full text shows 3 controlled-release trials, 4.67 mmHg lower asleep and 3.57 by day (its abstract mislabels the 3.57 as asleep), so the row uses the full text. Added the rise in blood pressure seen with nifedipine.",
+   "evidence_pmids": [
+    "21966222",
+    "35388609"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Every count now says eight of ten, quoted from the current Cochrane text, and the row says the last search was in 2008 with no new studies found.",
+   "evidence_pmids": [
+    "11279722"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Unclear to Caution. The conference abstract was opened: 4.6% against 2.7%, HR 1.89, 130,828 adults with insomnia, in one sentence that says it can't show cause. Studies stays 0.",
+   "evidence_pmids": [
+    "43176672",
+    "42167796"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "19 is gone, but the count is 8, not 15: the row is now graded on Maruani 2023 (adults only), and 8 trials sit behind its 4.65 minutes. The 15-trial pool is shown with its own 7.06 minutes.",
+   "evidence_pmids": [
+    "37434463",
+    "23691095",
+    "36179487"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Leads with about 4 to 7 minutes and names who each number comes from. The adults-only figure (4.65 minutes) is under the 5-minute line, so the effect is trivial and the grade moves from B to D.",
+   "evidence_pmids": [
+    "37434463",
+    "15649737",
+    "23691095"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "partly",
+   "what": "A to B with no override: moderate consistency, moderate effect. The row says the search ended in 2008 and that we found no newer trial in real travellers. One correction: a later meta-analysis does exist (Tortorolo 2015, 11 trials, 'probably reduces symptoms'), and one small flight trial was published in 2004. Both are now cited.",
+   "evidence_pmids": [
+    "11279722",
+    "26731279",
+    "12959951",
+    "32303523"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Luboshitzky 2002 is out of Birth Outcomes and described in the testosterone myth as a six-month placebo-controlled crossover trial. Testosterone didn't fall; semen quality did in 2 of 8 men.",
+   "evidence_pmids": [
+    "12065466"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "partly",
+   "what": "Unclear to Caution with both signals and their doses. The labour trial was opened in full: the maximum was 40 mg, not 60, and the special care result is borderline (RR 2.26, 95% CI 1.00 to 5.10). The 30 mg study compared with past patients and its authors called it safe, so the row calls both findings shaky.",
+   "evidence_pmids": [
+    "39446608",
+    "29766570",
+    "43176672"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "partly",
+   "what": "Both 2026 analyses are cited and the row says they disagree. The count is 4, not 9: in the full text one of the nine trials tested agomelatine and others had no placebo group, and the largest melatonin against placebo pool holds 4 trials. C and mixed stand.",
+   "evidence_pmids": [
+    "41627537",
+    "41139810"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Row dropped. The serotonin finding stays in Forms and fluvoxamine stays in interactions. It was not in the claims.json list, so nothing to remove there.",
+   "evidence_pmids": [
+    "27855744",
+    "43176672"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Sleep Duration row added (D, trivial, 13 trials) with all four figures checked at source, and added to melatonin's list in claims.json.",
+   "evidence_pmids": [
+    "23691095",
+    "15649737",
+    "25113164",
+    "31982807"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Melatonin's Sleep Quality stays D. The vitamin D row is not this file's to change.",
+   "evidence_pmids": [
+    "33417003"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Checked against the new anxiety line: 11.7 only just passes 10, so small and B stay. Also corrected our claim that no trial tested anxiety outside surgery: Bondi 2018 did and found no difference.",
+   "evidence_pmids": [
+    "33319916",
+    "29351138"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Added what came of the ingestions: 84.4% no symptoms, 27,795 treated, about 1% intensive care, 5 ventilated, 2 deaths with cause not established, and 93.5% of under-fives' emergency visits without a hospital stay.",
+   "evidence_pmids": [
+    "35653284",
+    "43176672"
+   ]
+  },
+  {
+   "id": "F15",
+   "action": "fixed",
+   "what": "Parenthesis restored. A check of every quote against its source found 15 that were altered, joined or, in one case, from the wrong paper. All were replaced with exact text.",
+   "evidence_pmids": [
+    "43176672"
+   ]
+  },
+  {
+   "id": "Jet Lag",
+   "action": "fixed",
+   "what": "A to B, matching the reviewer. See F6.",
+   "evidence_pmids": [
+    "11279722"
+   ]
+  },
+  {
+   "id": "Anxiety",
+   "action": "disputed",
+   "what": "Stays B, as the reviewer conceded: 11.7 of 100 only just passes the 10-point line, and no trial was at low risk of bias in every area.",
+   "evidence_pmids": [
+    "33319916"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "disputed",
+   "what": "Stays C, as the reviewer conceded: heterogeneity 70%, low certainty, and reviews that disagree.",
+   "evidence_pmids": [
+    "41515249",
+    "21966222",
+    "35388609"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "disputed",
+   "what": "Stays C, as the reviewer conceded: two pools are null, one shows a clear drop, and a dose near a meal can worsen glucose handling.",
+   "evidence_pmids": [
+    "42070664",
+    "34370338",
+    "41515249"
+   ]
+  },
+  {
+   "id": "Heart Failure",
+   "action": "fixed",
+   "what": "Unclear to Caution. See F3.",
+   "evidence_pmids": [
+    "42167796",
+    "43176672"
+   ]
+  },
+  {
+   "id": "Birth Outcomes",
+   "action": "fixed",
+   "what": "Unclear to Caution. See F8.",
+   "evidence_pmids": [
+    "39446608",
+    "43176672"
+   ]
+  }
+ ]
 }

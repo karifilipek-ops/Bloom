@@ -1,0 +1,155 @@
+{
+ "slug": "curcumin",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Joint Pain",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate, knee arthritis only",
+   "my_studies": "About 10 placebo trials (Feng 2022: 15 trials, 10 with placebo). Main number: pain -1.77 on 0-10 (about 18 on 0-100), clearly past the 10 line. Moderate consistency (I2 87%), some concerns.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "About 35 trials for CRP inside a 66-trial review. Main number: CRP -0.58 mg/L, nearly all in ill people. Trials in healthy people (Santos-Parker 2017, runners 2025) found nothing. No cut-off line exists for CRP.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": "About 18 hand-counted trials; 12 pooled. Main number: Liu 2024 -0.61 on 0-10, under the 0.7 line. Oxley 2024 found nothing clear at any time point. Later days alone (-0.8 to -1.2) sit over the line.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "About 18 trials. Overall CK falls (-137 IU/L) but no single time point is clear, nothing in trained people, Oxley none, most single trials none.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Recovery",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "About 11 trials of strength, jump or sprint recovery: 3 or 4 benefit, 4 split, 3 none; Oxley strength result not clear.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate, very shaky",
+   "my_studies": "About 19 to 26 trials. Main number: SMD -0.76 in diagnosed depression (8 trials), -0.53 for symptoms; the Hamilton scale result is not clear; 5 of 7 depression trials high risk of bias. Serious concerns and low consistency.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Anxiety",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "large on paper, very shaky",
+   "my_studies": "8 to 15 trials. SMD -1.56 to -1.67 with I2 about 96%; size not believable; best single trials show a trend or nothing.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "10 trials (Yu 2025). Overall not clear (0.14, -0.78 to 1.07); working memory better; Wang 2025 says benefit but on doubtful data.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small to moderate, people with high blood sugar only",
+   "my_studies": "34 trials, -10.15 mg/dL in diabetes or prediabetes. All adults: -4.60, under the 5 line. Healthy people: no change.",
+   "why_if_different": null
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, low consistency",
+   "my_studies": "72 trials for all blood fats. -5.84 mg/dL (-11.63 to -0.05), I2 98%, just over the 5 line; other wide review -4.89, just under. Not clear once high-risk trials are removed; nothing in healthy people.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Triglycerides",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": "72 trials for all blood fats. -13.15 mg/dL (-17.31 to -8.98); holds without the high-risk trials; nothing in healthy people. No cut-off line exists.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": "Up to 35 trials. Top number -2.02 mmHg, right on the 2 line (range -2.85 to -1.18).",
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": "Up to 50 to 60 trials. -0.59 to -0.82 kg, under the 1 kg line.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Liver Enzymes",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "Up to 31 trials. ALT -4.09, AST -3.81, mostly fatty liver; not clear in diabetes (10 trials) or with piperine. No cut-off line exists.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "rare, can be serious",
+   "my_studies": "Case reports only for the harm itself: 10 US network cases (1 death), 7 in Tuscany, others. Controlled trials checked liver tests and saw no injury.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Bleeding",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "only with blood thinners",
+   "my_studies": "1 controlled trial (PMID 28732813, 25 healthy people, with and without aspirin): no effect on clotting. Case reports of raised INR on warfarin-type drugs.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Kidney Stones",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "people prone to stones, turmeric powder",
+   "my_studies": "1 small feeding trial (11 healthy people) of urinary oxalate, never of stones; 1 case report of oxalate kidney damage (38427579).",
+   "why_if_different": null
+  },
+  {
+   "claim": "Heavy Metals",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "lead in some turmeric powder",
+   "my_studies": "0 trials. Market surveys of kitchen turmeric in South Asia, not of supplements.",
+   "why_if_different": null
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
