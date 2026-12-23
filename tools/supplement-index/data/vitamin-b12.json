@@ -1,0 +1,2560 @@
+{
+ "slug": "vitamin-b12",
+ "name": "Vitamin B12",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Fixes a shortage very well, and simple pills usually do the job. If your level is already normal, don't expect more energy, a sharper mind or better workouts.",
+ "rows": [
+  {
+   "id": "vitamin-b12-levels",
+   "claim": "Vitamin B12 Levels",
+   "type": "benefit",
+   "applies_to": "A blood test, not a health benefit",
+   "effect": "large",
+   "direction": "improves",
+   "studies": 13,
+   "studies_basis": "Hand count of controlled trials of B12 alone that reported blood B12 against placebo or no treatment. There are probably more, so this is a floor. Trials of fortified foods, folic acid mixes and repeat reports on the same people are left out.",
+   "participants": 1487,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "A",
+   "grade_override": null,
+   "grade_reason": "All 13 trials raised it, usually by a lot. This grade is about the blood test, not about how you feel.",
+   "safety_label": null,
+   "effect_number": "641 vs 231 pmol/L on placebo after 12 months at 1,000 mcg a day (Dangour 2015). Pooled before/after rise with pills, under-the-tongue or shots: +402.6 pg/mL (95% CI 293.6 to 511.5; Mazur 2025).",
+   "real_life": "In British adults 75 and over with mildly low levels, 1,000 mcg a day for a year put the average near 870 pg/mL, against about 310 on placebo. US doctors usually call under 180 low and 180 to 350 borderline.",
+   "groups": [
+    {
+     "group": "Small doses",
+     "finding": "In older adults, 50 mcg a day clearly raised it. 10 mcg a day didn't clearly beat placebo in that trial."
+    },
+    {
+     "group": "Metformin users",
+     "finding": "Pills still work. In a maker-run trial of 50 people, 1,000 mcg a day raised levels within 3 weeks."
+    },
+    {
+     "group": "Older adults",
+     "finding": "Some need more time or a bigger dose. After 8 weeks at 500 mcg a day, 8 in 100 were still low."
+    }
+   ],
+   "dose": "50 to 1,000 mcg a day",
+   "duration": "3 weeks to 12 months",
+   "plain_english": "If your level is low, B12 brings it up, and pills do it too. That matters, because a real shortage can damage nerves and cause anemia. If your level is already normal, a higher number hasn't been shown to make you feel or perform better.",
+   "sources": [
+    {
+     "pmid": "26135351",
+     "doi": "10.3945/ajcn.115.110775",
+     "title": "Effects of vitamin B-12 supplementation on neurologic and cognitive function in older people: a randomized controlled trial",
+     "first_author": "Dangour",
+     "year": 2015,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "allocation to vitamin B-12 was associated with a 177% increase in serum concentration of vitamin B-12 (641 compared with 231 pmol/L)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41487531",
+     "doi": "10.3389/fphar.2025.1602976",
+     "title": "Efficacy of sublingual and oral vitamin B12 versus intramuscular administration: insights from a systematic review and meta-analysis",
+     "first_author": "Mazur",
+     "year": 2025,
+     "journal": "Front Pharmacol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Sublingual and oral B12 supplementation appear to be as effective as intramuscular (IM) injections in improving cobalamin status and reducing homocysteine levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12028259",
+     "doi": "10.1046/j.1532-5415.2002.50020.x",
+     "title": "A randomized, double-blind, placebo-controlled study of oral vitamin B12 supplementation in older patients with subnormal or borderline serum vitamin B12 concentrations",
+     "first_author": "Seal",
+     "year": 2002,
+     "journal": "J Am Geriatr Soc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cyanocobalamin supplementation of 50 microg but not 10 microg daily produced a significant increase in serum vitamin B12.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16155269",
+     "doi": "10.1093/ajcn.82.3.568",
+     "title": "Effect of supplementation with cobalamin carried either by a milk product or a capsule in mildly cobalamin-deficient elderly Dutch persons",
+     "first_author": "Dhonukshe-Rutten",
+     "year": 2005,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in the cobalamin-capsule group, the mean increase in serum cobalamin was 281 +/- 136 pmol/L",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16895884",
+     "doi": "10.1093/ajcn/84.1.361",
+     "title": "Effect of oral vitamin B-12 with or without folic acid on cognitive function in older people with mild vitamin B-12 deficiency: a randomized, placebo-controlled trial",
+     "first_author": "Eussen",
+     "year": 2006,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "oral vitamin B-12 supplementation corrected mild vitamin B-12 deficiency",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21232119",
+     "doi": "10.1186/1471-2296-12-2",
+     "title": "Oral vitamin B12 for patients suspected of subtle cobalamin deficiency: a multicentre pragmatic randomised controlled trial",
+     "first_author": "Favrat",
+     "year": 2011,
+     "journal": "BMC Fam Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A significant change was observed for the B12 serum level, but not for the homocysteine level",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22659999",
+     "doi": "10.1007/s12603-012-0036-x",
+     "title": "Vitamin B-12 supplementation improves arterial function in vegetarians with subnormal vitamin B-12 status",
+     "first_author": "Kwok",
+     "year": 2012,
+     "journal": "J Nutr Health Aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Vitamin B-12 supplementation improved arterial function in vegetarians with subnormal vitamin B-12 levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22915298",
+     "doi": "10.3945/jn.112.165712",
+     "title": "Vitamin B-12 supplementation of rural Mexican women changes biochemical vitamin B-12 status indicators but does not affect hematology or a bone turnover marker",
+     "first_author": "Shahab-Ferdows",
+     "year": 2012,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation increased serum vitamin B-12 and holoTC and lowered MMA and tHcy",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17215186",
+     "doi": "10.6133/apjcn.2007.16.1.13",
+     "title": "Oral vitamin B12 supplementation reduces plasma total homocysteine concentration in women in India",
+     "first_author": "Yajnik",
+     "year": 2007,
+     "journal": "Asia Pac J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Plasma vitamin B12 and tHcy concentrations did not change in those who did not receive vitamin B12",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24598885",
+     "doi": "10.3945/jn.113.187278",
+     "title": "Vitamin B-12 supplementation during pregnancy and early lactation increases maternal, breast milk, and infant measures of vitamin B-12 status",
+     "first_author": "Duggan",
+     "year": 2014,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral supplementation of urban Indian women with vitamin B-12 throughout pregnancy and early lactation significantly increases vitamin B-12 status of mothers and infants.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25648738",
+     "doi": "10.1007/s00394-015-0845-x",
+     "title": "Vitamin B12 supplementation during pregnancy and postpartum improves B12 status of both mothers and infants but vaccine response in mothers only: a randomized clinical trial in Bangladesh",
+     "first_author": "Siddiqua",
+     "year": 2016,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with 250 μg/day B12 during pregnancy and lactation substantially improved maternal, infant and breast milk B12 status.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33513879",
+     "doi": "10.3390/nu13020395",
+     "title": "Vitamin B12 Supplementation in Diabetic Neuropathy: A 1-Year, Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Didangelos",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "from 232.0 ± 71.8 at baseline to 776.7 ± 242.3 pmol/L at follow-up, p < 0.0001, in the active group but not in the control group",
+     "funding_or_coi": "Tablets supplied by UNI-PHARMA"
+    },
+    {
+     "pmid": "41754978",
+     "doi": "10.3390/pharmaceutics18020237",
+     "title": "Rapid Restoration of Circulating Vitamin B12 Levels by Using Oral Sucrosomial^®^ Vitamin B12 in Metformin-Associated B12 Deficiency: Results from a Double-Blind, Placebo-Controlled Randomized Clinical Trial",
+     "first_author": "Conti",
+     "year": 2026,
+     "journal": "Pharmaceutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "resulted in rapid and sustained increases in circulating vitamin B12 levels, with early separation from placebo",
+     "funding_or_coi": "Authors work for PharmaNutra, which makes the product"
+    },
+    {
+     "pmid": "40961307",
+     "doi": null,
+     "title": "Vitamin B12 Deficiency: Common Questions and Answers",
+     "first_author": "Patel",
+     "year": 2025,
+     "journal": "Am Fam Physician",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Symptoms vary based on the severity of vitamin B12 deficiency but may include fatigue, brain fog, depression, peripheral neuropathy, and ataxia",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Low doses can fall short: 10 mcg a day didn't clearly beat placebo, and after 8 weeks at 500 mcg a day 8% of older adults still had a low level.",
+   "counter_sources": [
+    {
+     "pmid": "23236022",
+     "doi": "10.3945/jn.112.169193",
+     "title": "A vitamin B-12 supplement of 500 μg/d for eight weeks does not normalize urinary methylmalonic acid or other biomarkers of vitamin B-12 status in elderly people with moderately poor vitamin B-12 status",
+     "first_author": "Hill",
+     "year": 2013,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "even 500 μg/d for 8 wk did not normalize plasma vitamin B-12 in 8% and serum holoTC in 12% of people",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "12028259",
+     "who": "Seal 2002",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16155269",
+     "who": "Dhonukshe-Rutten 2005",
+     "result": "benefit"
+    },
+    {
+     "pmid": "16895884",
+     "who": "Eussen 2006",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17215186",
+     "who": "Yajnik 2007",
+     "result": "benefit"
+    },
+    {
+     "pmid": "21232119",
+     "who": "Favrat 2011",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22659999",
+     "who": "Kwok 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22915298",
+     "who": "Shahab-Ferdows 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23236022",
+     "who": "Hill 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24598885",
+     "who": "Duggan 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26135351",
+     "who": "Dangour 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25648738",
+     "who": "Siddiqua 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33513879",
+     "who": "Didangelos 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41754978",
+     "who": "Conti 2026",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo-controlled trials of B12 alone that measured tiredness or energy: Scholten 2018, Hvas 2003 and Ellis 1973.",
+   "participants": 263,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 3 trials. The best one was a clear no, one saw nothing for energy, and a small 1973 study was split.",
+   "safety_label": null,
+   "effect_number": "Fatigue score change: -8.1 with 1,000 mcg a day vs -8.3 with placebo over 8 weeks (Scholten 2018).",
+   "real_life": "In people who were tired with a normal level, B12 and placebo eased tiredness by almost exactly the same amount.",
+   "groups": [
+    {
+     "group": "If your level is normal",
+     "finding": "Don't expect more energy. The only trial aimed at this found no difference in 95 people with gut conditions."
+    },
+    {
+     "group": "If your level is low",
+     "finding": "Tiredness is a known sign of a shortage, and treating it is real medicine. With only a mild shortage, weekly shots for 4 weeks didn't change energy scores in 140 people."
+    },
+    {
+     "group": "Shots for tiredness",
+     "finding": "In a 1973 study of 28 tired people, those who got placebo first felt better on B12. Those who got B12 first noticed no difference."
+    }
+   ],
+   "dose": "1,000 mcg a day, or shots",
+   "duration": "2 to 12 weeks",
+   "plain_english": "B12 is sold as energy, but it isn't a stimulant. It fixes tiredness that comes from being short on B12. If your level is fine, the best trial found it works no better than a dummy pill. Tired all the time? A blood test tells you more than a bottle of B12.",
+   "sources": [
+    {
+     "pmid": "29460813",
+     "doi": "10.1016/j.clnesp.2017.10.004",
+     "title": "Surplus vitamin B12 use does not reduce fatigue in patients with Irritable Bowel Syndrome or inflammatory bowel disease: A randomized double-blind placebo-controlled trial",
+     "first_author": "Scholten",
+     "year": 2018,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "surplus treatment with vitamin B_12_ in IBS and IBD patients suffering from fatigue has no beneficial clinical effect",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12542554",
+     "doi": "10.1046/j.1365-2796.2003.01067.x",
+     "title": "Vitamin B-12 treatment has limited effect on health-related quality of life among individuals with elevated plasma methylmalonic acid: a randomized placebo-controlled study",
+     "first_author": "Hvas",
+     "year": 2003,
+     "journal": "J Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no change was observed after treatment with vitamin B-12 for seven of eight health dimensions",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "4583554",
+     "doi": "10.1079/bjn19730033",
+     "title": "A pilot study of vitamin B12 in the treatment of tiredness",
+     "first_author": "Ellis",
+     "year": 1973,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42197057",
+     "doi": "10.3390/nu18101597",
+     "title": "Vitamin B12 Supplementation: Is More Always Better?",
+     "first_author": "Yepes-Calderón",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "supplementation has not shown consistent benefits in populations without overt clinical or biochemical B_12_ deficiency, with no clear improvements in fatigue, mood, cognition, or cardiovascular outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40961307",
+     "doi": null,
+     "title": "Vitamin B12 Deficiency: Common Questions and Answers",
+     "first_author": "Patel",
+     "year": 2025,
+     "journal": "Am Fam Physician",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Symptoms vary based on the severity of vitamin B12 deficiency but may include fatigue, brain fog, depression, peripheral neuropathy, and ataxia",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the 1973 crossover study, the people who got placebo first reported better general well-being on B12 shots.",
+   "counter_sources": [
+    {
+     "pmid": "4583554",
+     "doi": "10.1079/bjn19730033",
+     "title": "A pilot study of vitamin B12 in the treatment of tiredness",
+     "first_author": "Ellis",
+     "year": 1973,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "29460813",
+     "who": "Scholten 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "12542554",
+     "who": "Hvas 2003",
+     "result": "none"
+    },
+    {
+     "pmid": "4583554",
+     "who": "Ellis 1973",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "mood",
+   "claim": "Mood",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Hand count of placebo-controlled trials of B12 alone that rated mood or well-being in people not being treated for depression.",
+   "participants": 328,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "3 of 4 trials found no change. The fourth, from 1973, was split.",
+   "safety_label": null,
+   "effect_number": "No pooled number. Bryan 2002: no effect on mood in 211 women (all groups). Okawa 1997: no difference in mood ratings on 3 mg a day.",
+   "real_life": "After five weeks of daily pills, women on B12 rated their mood the same as women on placebo.",
+   "groups": [
+    {
+     "group": "Low level, no other symptoms",
+     "finding": "In 39 older people with low B12, it was no better than placebo for well-being. Both groups felt better just from being in the study."
+    }
+   ],
+   "dose": "15 to 3,000 mcg a day, or shots",
+   "duration": "About 2 to 5 weeks",
+   "plain_english": "B12 doesn't seem to lift your mood if you're generally well. These trials were small and short, so they could miss a slight change. A real shortage can affect mood, and that's a reason to test and treat it, not to guess.",
+   "sources": [
+    {
+     "pmid": "12042457",
+     "doi": "10.1093/jn/132.6.1345",
+     "title": "Short-term folate, vitamin B-12 or vitamin B-6 supplementation slightly affects memory performance but not mood in women of various ages",
+     "first_author": "Bryan",
+     "year": 2002,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation had a significant positive effect on some measures of memory performance only, and no effect on mood.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "4911774",
+     "doi": "10.1136/bmj.2.5707.458",
+     "title": "Clinical trial of the effect of vitamin B12 in elderly subjects with low serum B12 levels",
+     "first_author": "Hughes",
+     "year": 1970,
+     "journal": "Br Med J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The study produced no evidence which suggests that in such subjects B(12) is superior to placebo in effecting an improvement in psychiatric state or general well-being.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9413873",
+     "doi": "10.1111/j.1440-1819.1997.tb03198.x",
+     "title": "Vitamin B12 treatment for delayed sleep phase syndrome: a multi-center double-blind study",
+     "first_author": "Okawa",
+     "year": 1997,
+     "journal": "Psychiatry Clin Neurosci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences were observed between the 2 groups in subjective evaluations of mood or drowsiness during the daytime",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "4583554",
+     "doi": "10.1079/bjn19730033",
+     "title": "A pilot study of vitamin B12 in the treatment of tiredness",
+     "first_author": "Ellis",
+     "year": 1973,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42197057",
+     "doi": "10.3390/nu18101597",
+     "title": "Vitamin B12 Supplementation: Is More Always Better?",
+     "first_author": "Yepes-Calderón",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "supplementation has not shown consistent benefits in populations without overt clinical or biochemical B_12_ deficiency, with no clear improvements in fatigue, mood, cognition, or cardiovascular outcomes",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the 1973 study of 28 tired people, half the group reported better well-being on B12 shots. The other half didn't.",
+   "counter_sources": [
+    {
+     "pmid": "4583554",
+     "doi": "10.1079/bjn19730033",
+     "title": "A pilot study of vitamin B12 in the treatment of tiredness",
+     "first_author": "Ellis",
+     "year": 1973,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": null,
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "4911774",
+     "who": "Hughes 1970",
+     "result": "none"
+    },
+    {
+     "pmid": "12042457",
+     "who": "Bryan 2002",
+     "result": "none"
+    },
+    {
+     "pmid": "9413873",
+     "who": "Okawa 1997",
+     "result": "none"
+    },
+    {
+     "pmid": "4583554",
+     "who": "Ellis 1973",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Hand count of controlled trials of B12 alone, or added to the same antidepressant, that scored depression symptoms.",
+   "participants": 335,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "3 of 4 trials found nothing. The one that did gave shots without a dummy shot for the other group, so hope alone could explain part of it.",
+   "safety_label": null,
+   "effect_number": "Pooled B12 with or without other B vitamins: standardized difference -0.049 (95% CI -0.146 to 0.047; Markun 2021). Only one trial in that pool used B12 alone.",
+   "real_life": "B12 isn't a treatment for depression on its own, and it shouldn't replace one.",
+   "groups": [
+    {
+     "group": "On an antidepressant with a borderline level",
+     "finding": "In 73 people, everyone given weekly B12 shots improved by at least a fifth, against 69 in 100 without them. They knew they were getting shots, so this needs a fairer test."
+    },
+    {
+     "group": "Winter depression",
+     "finding": "4,500 mcg a day for 2 weeks was no better than placebo in 27 people."
+    }
+   ],
+   "dose": "1,000 to 4,500 mcg a day, or weekly shots",
+   "duration": "2 weeks to 3 months",
+   "plain_english": "For most people, B12 doesn't ease depression. The open question is people who take an antidepressant and have a borderline level: one trial looked good, but it wasn't blinded. If you're being treated for depression, it's fair to ask your doctor for a B12 test.",
+   "sources": [
+    {
+     "pmid": "33809274",
+     "doi": "10.3390/nu13030923",
+     "title": "Effects of Vitamin B12 Supplementation on Cognitive Function, Depressive Symptoms, and Fatigue: A Systematic Review, Meta-Analysis, and Meta-Regression",
+     "first_author": "Markun",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Vitamin B12 supplementation is likely ineffective for improving cognitive function and depressive symptoms in patients without advanced neurological disorders.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15337331",
+     "doi": "10.1016/S0165-0327(03)00169-1",
+     "title": "No effect of vitamin B-12 treatment on cognitive function and depression: a randomized placebo controlled study",
+     "first_author": "Hvas",
+     "year": 2004,
+     "journal": "J Affect Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "vitamin B-12 treatment did not improve cognitive function or symptoms of depression within the 3-months study period",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7852661",
+     "doi": "10.1016/0165-0327(94)90018-3",
+     "title": "A controlled trial of cyanocobalamin (vitamin B12) in the treatment of winter seasonal affective disorder",
+     "first_author": "Oren",
+     "year": 1994,
+     "journal": "J Affect Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Cyanocobalamin does not appear to be an effective short-term treatment for depression in SAD patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29460813",
+     "doi": "10.1016/j.clnesp.2017.10.004",
+     "title": "Surplus vitamin B12 use does not reduce fatigue in patients with Irritable Bowel Syndrome or inflammatory bowel disease: A randomized double-blind placebo-controlled trial",
+     "first_author": "Scholten",
+     "year": 2018,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no positive effect was observed on depression or quality of life",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Syed 2013 found a clear gain from adding weekly shots to an antidepressant, but the comparison group got no dummy shots.",
+   "counter_sources": [
+    {
+     "pmid": "24339839",
+     "doi": "10.2174/1874205X01307010044",
+     "title": "Vitamin B12 supplementation in treating major depressive disorder: a randomized controlled trial",
+     "first_author": "Syed",
+     "year": 2013,
+     "journal": "Open Neurol J",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Vitamin B12 supplementation with antidepressants significantly improved depressive symptoms in our cohort.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "15337331",
+     "who": "Hvas 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "7852661",
+     "who": "Oren 1994",
+     "result": "none"
+    },
+    {
+     "pmid": "29460813",
+     "who": "Scholten 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "24339839",
+     "who": "Syed 2013",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Hand count of controlled trials of B12 alone that tested thinking. Markun 2021 pooled 4 of them. Trials of B-vitamin mixes are left out.",
+   "participants": 1183,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "5 of 7 trials found no change, and 4 of them pooled together land on zero. The one clear positive trial wasn't blinded.",
+   "safety_label": null,
+   "effect_number": "B12 alone, standardized: overall 0.02 (95% CI -0.17 to 0.21), planning 0.09 (-0.09 to 0.28), speed -0.10 (-0.23 to 0.04).",
+   "real_life": "Diabetics 70 and over with a borderline level took 1,000 mcg a day for more than 2 years. Their thinking slipped just as much as on placebo.",
+   "groups": [
+    {
+     "group": "Older adults with a mildly low level",
+     "finding": "This is who most of the trials tested, and they still didn't get sharper."
+    },
+    {
+     "group": "People with a real shortage",
+     "finding": "Brain fog can be a sign of it. That needs testing and treatment, and it isn't what these trials looked at."
+    },
+    {
+     "group": "B12 mixed with folic acid or B6",
+     "finding": "A separate question. One 2025 review of B-vitamin trials found a very small benefit in older adults."
+    }
+   ],
+   "dose": "15 to 1,000 mcg a day, or shots",
+   "duration": "5 weeks to 27 months",
+   "plain_english": "B12 won't make you think faster or clearer if you're not short on it. Even in older adults with mildly low levels, the good trials show no gain. If you have brain fog plus numbness, balance trouble or tiredness, get your level checked.",
+   "sources": [
+    {
+     "pmid": "33809274",
+     "doi": "10.3390/nu13030923",
+     "title": "Effects of Vitamin B12 Supplementation on Cognitive Function, Depressive Symptoms, and Fatigue: A Systematic Review, Meta-Analysis, and Meta-Regression",
+     "first_author": "Markun",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Vitamin B12 supplementation is likely ineffective for improving cognitive function and depressive symptoms in patients without advanced neurological disorders.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27823800",
+     "doi": "10.1016/j.clnu.2016.10.018",
+     "title": "A randomized placebo controlled trial of vitamin B12 supplementation to prevent cognitive decline in older diabetic people with borderline low serum vitamin B12",
+     "first_author": "Kwok",
+     "year": 2017,
+     "journal": "Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "supplementation did not prevent cognitive decline in older diabetic patients with borderline vitamin B_12_ status",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26135351",
+     "doi": "10.3945/ajcn.115.110775",
+     "title": "Effects of vitamin B-12 supplementation on neurologic and cognitive function in older people: a randomized controlled trial",
+     "first_author": "Dangour",
+     "year": 2015,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was also no evidence of an effect on any secondary peripheral nerve or central motor function outcome, or on cognitive function or clinical examination.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16895884",
+     "doi": "10.1093/ajcn/84.1.361",
+     "title": "Effect of oral vitamin B-12 with or without folic acid on cognitive function in older people with mild vitamin B-12 deficiency: a randomized, placebo-controlled trial",
+     "first_author": "Eussen",
+     "year": 2006,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral supplementation with vitamin B-12 alone or in combination with folic acid for 24 wk does not improve cognitive function.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15337331",
+     "doi": "10.1016/S0165-0327(03)00169-1",
+     "title": "No effect of vitamin B-12 treatment on cognitive function and depression: a randomized placebo controlled study",
+     "first_author": "Hvas",
+     "year": 2004,
+     "journal": "J Affect Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No improvement was found in cognitive function comparing the treatment and placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9777425",
+     "doi": "10.1002/(sici)1099-1166(199809)13:9<611::aid-gps832>3.0.co;2-o",
+     "title": "Randomized trial of the effect of supplementation on the cognitive function of older people with subnormal cobalamin levels",
+     "first_author": "Kwok",
+     "year": 1998,
+     "journal": "Int J Geriatr Psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplemented subjects improved in performance IQ, but the amount of improvement was not significantly more than that of control subjects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12042457",
+     "doi": "10.1093/jn/132.6.1345",
+     "title": "Short-term folate, vitamin B-12 or vitamin B-6 supplementation slightly affects memory performance but not mood in women of various ages",
+     "first_author": "Bryan",
+     "year": 2002,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation had a significant positive effect on some measures of memory performance only, and no effect on mood.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40961307",
+     "doi": null,
+     "title": "Vitamin B12 Deficiency: Common Questions and Answers",
+     "first_author": "Patel",
+     "year": 2025,
+     "journal": "Am Fam Physician",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Symptoms vary based on the severity of vitamin B12 deficiency but may include fatigue, brain fog, depression, peripheral neuropathy, and ataxia",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An unblinded 2023 trial in 115 people with thinking problems saw better attention after B12 shots and pills. A 2025 review of B-vitamin mixes found a very small gain in older adults.",
+   "counter_sources": [
+    {
+     "pmid": "37334792",
+     "doi": "10.20960/nh.04394",
+     "title": "Vitamin B12 supplementation improves cognitive function in middle aged and elderly patients with cognitive impairment",
+     "first_author": "Zhou",
+     "year": 2023,
+     "journal": "Nutr Hosp",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "vitamin B12 supplementation may improve frontal function in patients with cognitive decline",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40966571",
+     "doi": "10.1093/nutrit/nuaf155",
+     "title": "Efficacy of B Vitamin Supplementation on Global Cognitive Function in Older Adults: A Systematic Review and Meta-analysis",
+     "first_author": "Berg",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "vitamin B6, B9, or B12 supplementation has a very small benefit on global cognitive function in older adults",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "26135351",
+     "who": "Dangour 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "16895884",
+     "who": "Eussen 2006",
+     "result": "none"
+    },
+    {
+     "pmid": "15337331",
+     "who": "Hvas 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "27823800",
+     "who": "Kwok 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "9777425",
+     "who": "Kwok 1998",
+     "result": "none"
+    },
+    {
+     "pmid": "12042457",
+     "who": "Bryan 2002",
+     "result": "split"
+    },
+    {
+     "pmid": "37334792",
+     "who": "Zhou 2023",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "claim": "Memory",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Hand count of placebo-controlled trials of B12 alone that tested memory. Four of them are pooled in Markun 2021.",
+   "participants": 1018,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "3 of 5 trials found no change and one found placebo did better. The pooled result is close to zero.",
+   "safety_label": null,
+   "effect_number": "B12 alone, standardized: 0.04 (95% CI -0.19 to 0.26; Markun 2021).",
+   "real_life": "In one trial of people 70 and over, memory scores improved more on placebo than on B12.",
+   "groups": [
+    {
+     "group": "Healthy women",
+     "finding": "15 mcg a day for 5 weeks went with better scores on a few memory tests but not others."
+    }
+   ],
+   "dose": "15 to 1,000 mcg a day",
+   "duration": "5 weeks to 27 months",
+   "plain_english": "We wouldn't take B12 to sharpen your memory. Most trials were in older adults with slightly low levels, the people you'd expect to gain, and they didn't. Memory trouble can come from a real shortage, so it's worth a blood test if it's new.",
+   "sources": [
+    {
+     "pmid": "33809274",
+     "doi": "10.3390/nu13030923",
+     "title": "Effects of Vitamin B12 Supplementation on Cognitive Function, Depressive Symptoms, and Fatigue: A Systematic Review, Meta-Analysis, and Meta-Regression",
+     "first_author": "Markun",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Vitamin B12 supplementation is likely ineffective for improving cognitive function and depressive symptoms in patients without advanced neurological disorders.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16895884",
+     "doi": "10.1093/ajcn/84.1.361",
+     "title": "Effect of oral vitamin B-12 with or without folic acid on cognitive function in older people with mild vitamin B-12 deficiency: a randomized, placebo-controlled trial",
+     "first_author": "Eussen",
+     "year": 2006,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Improvement in memory function was greater in the placebo group than in the group who received vitamin B-12 alone (P = 0.0036).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26135351",
+     "doi": "10.3945/ajcn.115.110775",
+     "title": "Effects of vitamin B-12 supplementation on neurologic and cognitive function in older people: a randomized controlled trial",
+     "first_author": "Dangour",
+     "year": 2015,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was also no evidence of an effect on any secondary peripheral nerve or central motor function outcome, or on cognitive function or clinical examination.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27823800",
+     "doi": "10.1016/j.clnu.2016.10.018",
+     "title": "A randomized placebo controlled trial of vitamin B12 supplementation to prevent cognitive decline in older diabetic people with borderline low serum vitamin B12",
+     "first_author": "Kwok",
+     "year": 2017,
+     "journal": "Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At month 27, there was no significant group difference in changes in CDR or NTB z-scores.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15337331",
+     "doi": "10.1016/S0165-0327(03)00169-1",
+     "title": "No effect of vitamin B-12 treatment on cognitive function and depression: a randomized placebo controlled study",
+     "first_author": "Hvas",
+     "year": 2004,
+     "journal": "J Affect Disord",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No improvement was found in cognitive function comparing the treatment and placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 5-week trial in healthy women found better scores on some memory tests with 15 mcg a day.",
+   "counter_sources": [
+    {
+     "pmid": "12042457",
+     "doi": "10.1093/jn/132.6.1345",
+     "title": "Short-term folate, vitamin B-12 or vitamin B-6 supplementation slightly affects memory performance but not mood in women of various ages",
+     "first_author": "Bryan",
+     "year": 2002,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation had a significant positive effect on some measures of memory performance only, and no effect on mood.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "26135351",
+     "who": "Dangour 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "16895884",
+     "who": "Eussen 2006",
+     "result": "worse"
+    },
+    {
+     "pmid": "15337331",
+     "who": "Hvas 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "27823800",
+     "who": "Kwok 2017",
+     "result": "none"
+    },
+    {
+     "pmid": "12042457",
+     "who": "Bryan 2002",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "homocysteine",
+   "claim": "Homocysteine",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 21,
+   "studies_basis": "Sohouli 2024, a meta-analysis of 21 randomized trials of B12.",
+   "participants": 1625,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "21 trials pooled show a clear drop. It isn't an A because results vary: people who start low on B12 drop a lot, and others barely move.",
+   "safety_label": null,
+   "effect_number": "-4.15 µmol/L (95% CI -4.86 to -3.45) vs control.",
+   "real_life": "A drop of about 4 points on a blood test where 12 is a typical Western level. You wouldn't feel it.",
+   "groups": [
+    {
+     "group": "People low in B12",
+     "finding": "The biggest drops. In an Indian trial, just 2 mcg a day cut it by about 6 points in a year."
+    },
+    {
+     "group": "People already taking folic acid",
+     "finding": "B12 only takes off about 7% more."
+    }
+   ],
+   "dose": "2 to 1,000 mcg a day; bigger drops above 500 mcg",
+   "duration": "Bigger drops after 12 weeks",
+   "plain_english": "Homocysteine is something in your blood that's linked to heart disease when it runs high. B12 lowers it, mostly if you were short on B12. But a better number hasn't meant fewer heart attacks: in 12,064 heart attack survivors, folic acid plus B12 cut it by 28% but didn't prevent heart attacks or strokes.",
+   "sources": [
+    {
+     "pmid": "37495210",
+     "doi": "10.1093/nutrit/nuad091",
+     "title": "A comprehensive review and meta-regression analysis of randomized controlled trials examining the impact of vitamin B12 supplementation on homocysteine levels",
+     "first_author": "Sohouli",
+     "year": 2024,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Hcy levels were significantly lower after B12 supplementation compared with the control group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11339443",
+     "doi": null,
+     "title": "Lowering blood homocysteine with folic acid-based supplements: meta-analysis of randomised trials",
+     "first_author": "Clarke",
+     "year": 2000,
+     "journal": "Indian Heart J",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Vitamin B12 (mean 0.5 mg daily) produced an additional 7 percent (3%-10%) reduction in blood homocysteine.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20216560",
+     "doi": "10.1038/ejcn.2010.15",
+     "title": "Effect of physiological doses of oral vitamin B12 on plasma homocysteine: a randomized, placebo-controlled, double-blind trial in India",
+     "first_author": "Deshmukh",
+     "year": 2010,
+     "journal": "Eur J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Daily oral supplementation with physiological doses of B(12) is an effective community intervention to reduce tHcy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20571015",
+     "doi": "10.1001/jama.2010.840",
+     "title": "Effects of homocysteine-lowering with folic acid plus vitamin B12 vs placebo on mortality and major morbidity in myocardial infarction survivors: a randomized trial",
+     "first_author": "SEARCH Collaborative Group",
+     "year": 2010,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Substantial long-term reductions in blood homocysteine levels with folic acid and vitamin B(12) supplementation did not have beneficial effects on vascular outcomes",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three trials of B12 alone saw no clear drop: Seal 2002, Favrat 2011 and Rajdl 2016.",
+   "counter_sources": [
+    {
+     "pmid": "12028259",
+     "doi": "10.1046/j.1532-5415.2002.50020.x",
+     "title": "A randomized, double-blind, placebo-controlled study of oral vitamin B12 supplementation in older patients with subnormal or borderline serum vitamin B12 concentrations",
+     "first_author": "Seal",
+     "year": 2002,
+     "journal": "J Am Geriatr Soc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Homocysteine levels fell in patients receiving cyanocobalamin, but this fall failed to reach statistical significance.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21232119",
+     "doi": "10.1186/1471-2296-12-2",
+     "title": "Oral vitamin B12 for patients suspected of subtle cobalamin deficiency: a multicentre pragmatic randomised controlled trial",
+     "first_author": "Favrat",
+     "year": 2011,
+     "journal": "BMC Fam Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A significant change was observed for the B12 serum level, but not for the homocysteine level",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26771632",
+     "doi": "10.3390/nu8010034",
+     "title": "Effect of Folic Acid, Betaine, Vitamin B₆, and Vitamin B12 on Homocysteine and Dimethylglycine Levels in Middle-Aged Men Drinking White Wine",
+     "first_author": "Rajdl",
+     "year": 2016,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Vitamin B12 and vitamin B₆ supplementation did not lead to a statistically significant change in homocysteine.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "nerve-pain",
+   "claim": "Nerve Pain",
+   "type": "benefit",
+   "applies_to": "People with diabetic nerve damage",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Hand count of double-blind placebo-controlled trials of B12 alone for diabetic nerve symptoms: Didangelos 2021 and Yaqub 1992.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two trials found some relief, but reviews that pool more studies disagree with each other, and most of those studies were poorly run.",
+   "safety_label": null,
+   "effect_number": "Nerve pain questionnaire (0 to 38): 18.4 to 17.1 on B12 vs 19.3 to 20.9 on placebo after 12 months, a gap of about 2.9 points.",
+   "real_life": "Less than 1 point better on a 0 to 10 pain scale after a year.",
+   "groups": [
+    {
+     "group": "Diabetics on metformin with lowish B12",
+     "finding": "The best trial: 90 people, 1,000 mcg of methylcobalamin a day for a year. Pain eased a little while the placebo group got worse."
+    },
+    {
+     "group": "A real B12 shortage",
+     "finding": "Numbness and tingling can come from the shortage itself. That needs treatment soon, because the longer it lasts, the less likely it fully heals."
+    },
+    {
+     "group": "During chemo",
+     "finding": "1 of 20 women on B12 got nerve damage, against 4 of 20 on placebo. Too few people to count on."
+    },
+    {
+     "group": "No symptoms",
+     "finding": "A year of B12 didn't change nerve tests in older adults with mildly low levels."
+    }
+   ],
+   "dose": "1,000 mcg of methylcobalamin a day in the best trial",
+   "duration": "4 to 12 months",
+   "plain_english": "If you have diabetes, burning or tingling feet and lowish B12, it may take the edge off. Metformin can lower B12, so ask for a test before you blame the diabetes. For nerve pain with a normal level, we didn't find good proof.",
+   "sources": [
+    {
+     "pmid": "33513879",
+     "doi": "10.3390/nu13020395",
+     "title": "Vitamin B12 Supplementation in Diabetic Neuropathy: A 1-Year, Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Didangelos",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "improved all neurophysiological parameters, sudomotor function, pain score, and QoL, but it did not improve CARTS and MNSIE",
+     "funding_or_coi": "Tablets supplied by UNI-PHARMA"
+    },
+    {
+     "pmid": "1324807",
+     "doi": "10.1016/0303-8467(92)90066-c",
+     "title": "Effects of methylcobalamin on diabetic neuropathy",
+     "first_author": "Yaqub",
+     "year": 1992,
+     "journal": "Clin Neurol Neurosurg",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the active group showed statistical improvement in the somatic and autonomic symptoms with regression of signs of diabetic neuropathy",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36457818",
+     "doi": "10.7759/cureus.31783",
+     "title": "The Impact of Vitamin B12 Supplementation on Clinical Outcomes in Patients With Diabetic Neuropathy: A Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Karedath",
+     "year": 2022,
+     "journal": "Cureus",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "vitamin B12 can improve neuropathic symptoms and reduce pain in patients with diabetic neuropathy",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42169581",
+     "doi": "10.31557/APJCP.2026.27.5.1747",
+     "title": "Oral Vitamin B12 versus Placebo for the Prevention of Chemotherapy-Induced Peripheral Neuropathy in Gynecological Cancer Patients: A Randomized, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Insin",
+     "year": 2026,
+     "journal": "Asian Pac J Cancer Prev",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The incidence of CIPN (PNQ score ≥ 4) was significantly lower in the vitamin B12 group than in the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26135351",
+     "doi": "10.3945/ajcn.115.110775",
+     "title": "Effects of vitamin B-12 supplementation on neurologic and cognitive function in older people: a randomized controlled trial",
+     "first_author": "Dangour",
+     "year": 2015,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was no evidence of an effect of supplementation on the primary outcome of the posterior tibial compound muscle action potential amplitude at 12 mo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37984968",
+     "doi": "10.1136/bmj-2022-071725",
+     "title": "Vitamin B12",
+     "first_author": "Wolffenbuttel",
+     "year": 2023,
+     "journal": "BMJ",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "with longer symptom duration and more profound B_12_ deficiency, the likelihood that neurological symptoms will not completely resolve increases",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2020 review of 15 trials found methylcobalamin did not clearly help pain scores, and a 2021 review found no clear benefit from B12 for nerve symptoms.",
+   "counter_sources": [
+    {
+     "pmid": "32716261",
+     "doi": "10.1089/acm.2020.0068",
+     "title": "Efficacy and Safety of Mecobalamin on Peripheral Neuropathy: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Sawangjit",
+     "year": 2020,
+     "journal": "J Altern Complement Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Neither mecobalamin alone nor mecobalamin in combination is effective on the pain score and neuropathic symptom outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33619867",
+     "doi": "10.1111/ene.14786",
+     "title": "Association between neuropathy and B-vitamins: A systematic review and meta-analysis",
+     "first_author": "Stein",
+     "year": 2021,
+     "journal": "Eur J Neurol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Available trials have limitations and generally did not investigate vitamin status prior to treatment.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "33513879",
+     "who": "Didangelos 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1324807",
+     "who": "Yaqub 1992",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Hand count of placebo-controlled trials of B12 alone that measured endurance or fitness.",
+   "participants": 63,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 2 small trials. Healthy men got nothing from it. People with lung disease did a bit better.",
+   "safety_label": null,
+   "effect_number": "Healthy men: no difference on any fitness measure. People with COPD: an effect on cycling time was reported, without a clear size in the abstract.",
+   "real_life": "Young men got 18 shots over 6 weeks and were no fitter than the men who got dummy shots.",
+   "groups": [
+    {
+     "group": "Healthy young men",
+     "finding": "31 men with no anemia: no gain from 1,000 mcg shots three times a week."
+    },
+    {
+     "group": "People with COPD, a lung disease",
+     "finding": "A slight gain in cycling endurance in 32 patients. About a third of them were short on B12 to begin with."
+    }
+   ],
+   "dose": "1,000 mcg shots three times a week in the healthy men",
+   "duration": "6 to 8 weeks",
+   "plain_english": "We found nothing showing B12 improves cardio in healthy people who aren't low. Studies that look good usually tested a B-complex, so you can't credit the B12. Being short on B12 can cause anemia, and that would hurt your cardio.",
+   "sources": [
+    {
+     "pmid": "698165",
+     "doi": "10.1079/bjn19780122",
+     "title": "The effect of vitamin B12 on physical performance capacity",
+     "first_author": "Tin-May-Than",
+     "year": 1978,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between the two groups in any of the criteria measured, before and after administration of either 1 mg cyanocobalamin or placebo injection.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37786445",
+     "doi": "10.7150/ijms.86738",
+     "title": "A functional evaluation of anti-fatigue and exercise performance improvement following vitamin B complex supplementation in healthy humans, a randomized double-blind trial",
+     "first_author": "Lee",
+     "year": 2023,
+     "journal": "Int J Med Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "28 consecutive days of vitamin B complex (Ex PLUS^®^) supplementation significantly improved exercise endurance performance",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The trial in people with COPD found slightly better cycling endurance.",
+   "counter_sources": [
+    {
+     "pmid": "27993287",
+     "doi": "10.1016/j.rmed.2016.11.015",
+     "title": "Addition of vitamin B12 to exercise training improves cycle ergometer endurance in advanced COPD patients: A randomized and controlled study",
+     "first_author": "Paulin",
+     "year": 2017,
+     "journal": "Respir Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with vitamin B12 appears to lead to discrete positive effects on exercise tolerance in groups of subjects with more advanced COPD",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "698165",
+     "who": "Tin-May-Than 1978",
+     "result": "none"
+    },
+    {
+     "pmid": "27993287",
+     "who": "Paulin 2017",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "power-output",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Martínez-Noguera 2026, the only placebo-controlled trial of B12 alone we found that measured power.",
+   "participants": 18,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One small trial of a branded ingredient. It needs repeating before anyone should believe it.",
+   "safety_label": null,
+   "effect_number": "Peak power +4.1% vs placebo (p = 0.016) in a repeated sprint test; reaction test 4.9% faster.",
+   "real_life": "If you peak at 800 watts, 4% would be about 33 more. That's a lot for three days of a vitamin, so be skeptical.",
+   "groups": [
+    {
+     "group": "Lifters",
+     "finding": "Our searches found no trial of B12 on its own for strength, muscle or lifting."
+    }
+   ],
+   "dose": "1,000 mcg of methylcobalamin a day",
+   "duration": "3 days",
+   "plain_english": "In one 2026 trial, 18 amateur cyclists hit higher peak power after 3 days of B12. It's interesting, but it's one small study. If you lift, there's no good reason to buy B12 for the gym unless a test says you're low.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.3390/nutraceuticals6020035",
+     "title": "Short-Term Methylcobalamin Supplementation Is Associated with Changes in Anaerobic and Cognitive Performance in Amateur Cyclists: A Randomized Crossover Trial",
+     "first_author": "Martínez-Noguera",
+     "year": 2026,
+     "journal": "Nutraceuticals",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "MeB12 supplementation was associated with higher peak power output, with increases in absolute maximal power (PMAX: +4.1%, p = 0.016)",
+     "funding_or_coi": "Tested a branded ingredient (MecobalActive); OpenAlex lists Universidad de Murcia as funder"
+    }
+   ],
+   "counter_evidence": "In 31 healthy young men, 6 weeks of B12 shots didn't change any physical performance measure.",
+   "counter_sources": [
+    {
+     "pmid": "698165",
+     "doi": "10.1079/bjn19780122",
+     "title": "The effect of vitamin B12 on physical performance capacity",
+     "first_author": "Tin-May-Than",
+     "year": 1978,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant difference between the two groups in any of the criteria measured, before and after administration of either 1 mg cyanocobalamin or placebo injection.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Martínez-Noguera 2026",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Talari 2022, the only placebo-controlled trial of B12 alone we found that reported weight.",
+   "participants": 40,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found one small trial, and it saw no real difference from placebo.",
+   "safety_label": null,
+   "effect_number": "-1.55 kg with 1,000 mcg a day vs -0.95 kg with placebo over 12 weeks (P = 0.607).",
+   "real_life": "About 3.4 lb lost on B12 and 2.1 lb on placebo. A gap that small is likely chance.",
+   "groups": [
+    {
+     "group": "B12 plus folic acid",
+     "finding": "No change in body size or body fat in 2,919 older adults over 2 years."
+    },
+    {
+     "group": "Weight loss shots",
+     "finding": "We didn't find a trial of B12 shots alone for losing weight."
+    }
+   ],
+   "dose": "1,000 mcg a day",
+   "duration": "12 weeks",
+   "plain_english": "Clinics sell B12 shots for weight loss, but we couldn't find a trial that backs them. The one pill trial, in people with fatty liver, was basically a tie with placebo. If you lose weight at a clinic like that, it's more likely the diet than the shot.",
+   "sources": [
+    {
+     "pmid": "35982162",
+     "doi": "10.1038/s41598-022-18195-8",
+     "title": "The effects of vitamin B12 supplementation on metabolic profile of patients with non-alcoholic fatty liver disease: a randomized controlled trial",
+     "first_author": "Talari",
+     "year": 2022,
+     "journal": "Sci Rep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "between-group comparisons did not reveal any significant difference",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31076856",
+     "doi": "10.1007/s00394-019-01985-8",
+     "title": "B-vitamins and body composition: integrating observational and experimental evidence from the B-PROOF study",
+     "first_author": "Oliai Araghi",
+     "year": 2020,
+     "journal": "Eur J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "random allocation of a supplement with both B-vitamins combined versus placebo did not confirm an effect on BMI or body composition",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "None found after a search aimed at B12 and weight loss.",
+   "counter_sources": [],
+   "counted_trials": [
+    {
+     "pmid": "35982162",
+     "who": "Talari 2022",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "acne",
+   "claim": "Acne",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No controlled trial checked for acne. The worry rests on case reports: we opened reports on 7 people (5 + 1 + 1), and 1 of 10 volunteers in a lab study.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Doctors have described real breakouts that cleared after stopping. We opened reports on 7 people, plus 1 of 10 volunteers in a lab study. No trial has measured how often it happens.",
+   "safety_label": "Breakouts in some people",
+   "effect_number": "No rate known. Onset 1 week to 5 months after starting; cleared 3 to 6 weeks after stopping in one 5-person report.",
+   "real_life": "If you break out soon after starting B12, stop and see if it clears over the next month or so.",
+   "groups": [
+    {
+     "group": "Who the reports describe",
+     "finding": "Six women aged 21 to 67 and one man of 47, on shots or pills. It showed up as sudden red bumps on the face, sometimes on the chest and back too."
+    }
+   ],
+   "dose": "Mostly high doses, by shot or pill",
+   "duration": "Started 1 week to 5 months in",
+   "plain_english": "Most people won't notice anything, but B12 can set off acne in some. It may change how bacteria on your skin behave. In the largest report, all 5 women cleared up within 3 to 6 weeks of stopping. If a doctor put you on B12 for a shortage, talk to them before you quit.",
+   "sources": [
+    {
+     "pmid": "28594082",
+     "doi": "10.1111/jocd.12360",
+     "title": "Acneiform eruptions caused by vitamin B12: A report of five cases and review of the literature",
+     "first_author": "Veraldi",
+     "year": 2018,
+     "journal": "J Cosmet Dermatol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Spontaneous and complete remission was observed in all patients 3-6 weeks after vitamin B12 discontinuation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26109103",
+     "doi": "10.1126/scitranslmed.aab2009",
+     "title": "Vitamin B12 modulates the transcriptome of the skin microbiota in acne pathogenesis",
+     "first_author": "Kang",
+     "year": 2015,
+     "journal": "Sci Transl Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "One of the 10 subjects studied developed acne 1 week after vitamin B12 supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39712431",
+     "doi": "10.1080/08998280.2024.2392472",
+     "title": "Vitamin B12-induced acneiform eruption",
+     "first_author": "Owen",
+     "year": 2025,
+     "journal": "Proc (Bayl Univ Med Cent)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "reports of vitamin B12-induced acne are rare",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37305488",
+     "doi": "10.1016/j.heliyon.2023.e16120",
+     "title": "Vitamin B12 induced acneiform eruption",
+     "first_author": "Bahbouhi",
+     "year": 2023,
+     "journal": "Heliyon",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The patient was diagnosed with vitamin B12-induced acneiform eruption.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37984968",
+     "doi": "10.1136/bmj-2022-071725",
+     "title": "Vitamin B12",
+     "first_author": "Wolffenbuttel",
+     "year": 2023,
+     "journal": "BMJ",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Adverse drug reactions include skin reactions like acne or rosacea; their frequency is unknown.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "These are single reports. Other ingredients in the pills or shots could have caused some of them.",
+   "counter_sources": [
+    {
+     "pmid": "42197057",
+     "doi": "10.3390/nu18101597",
+     "title": "Vitamin B12 Supplementation: Is More Always Better?",
+     "first_author": "Yepes-Calderón",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "There are rare reports of acneiform and hypersensitivity responses, although these cannot be completely distinguished from reactions to, e.g., excipients.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cancer-risk",
+   "claim": "Cancer Risk",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We found no trial of B12 alone that tracked cancer. Four large trials or trial sets of B12 with folic acid did (27,000 people), and they disagree.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "We found no trial that tested B12 by itself for this, and the trials that mixed it with folic acid split two against two.",
+   "safety_label": "Not settled",
+   "effect_number": "Folic acid + B12: HR 1.21 (95% CI 1.03 to 1.41; Ebbing 2009), HR 1.25 (1.00 to 1.53; B-PROOF), HR 0.97 (0.79 to 1.18; with B6, WAFACS), 11.2% vs 10.6% (SEARCH). Cohort, men over 55 mcg a day: HR 1.98 (1.32 to 2.97) for lung cancer.",
+   "real_life": "In one of the trials that looked worst, about 10 in 100 people on folic acid plus B12 got cancer, against 8 in 100 without it. In a trial almost twice that size, the two groups came out about even.",
+   "groups": [
+    {
+     "group": "Trials of B12 with folic acid",
+     "finding": "Two found slightly more cancer. Two found no clear difference. Nobody can say which vitamin was behind it."
+    },
+    {
+     "group": "Men who smoke",
+     "finding": "A study that followed 77,118 people linked over 55 mcg a day for 10 years to about twice the lung cancer in men, more so in smokers. There was no link in women or from multivitamins. A link isn't proof."
+    },
+    {
+     "group": "Studies of genes",
+     "finding": "People born with slightly higher B12 had a little more colon cancer, but not more cancer overall."
+    }
+   ],
+   "dose": "400 to 1,000 mcg a day with folic acid in the trials",
+   "duration": "2 to 7 years",
+   "plain_english": "The headlines come from real studies, but they don't show that B12 causes cancer. If you're low or vegan, this isn't a reason to skip it. If your level is fine, especially if you're a man who smokes, there's no proven upside to years of high doses.",
+   "sources": [
+    {
+     "pmid": "19920236",
+     "doi": "10.1001/jama.2009.1622",
+     "title": "Cancer incidence and mortality after treatment with folic acid and vitamin B12",
+     "first_author": "Ebbing",
+     "year": 2009,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Treatment with folic acid plus vitamin B(12) was associated with increased cancer outcomes and all-cause mortality in patients with ischemic heart disease in Norway",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30341095",
+     "doi": "10.1158/1055-9965.EPI-17-1198",
+     "title": "Folic Acid and Vitamin B12 Supplementation and the Risk of Cancer: Long-term Follow-up of the B Vitamins for the Prevention of Osteoporotic Fractures (B-PROOF) Trial",
+     "first_author": "Oliai Araghi",
+     "year": 2019,
+     "journal": "Cancer Epidemiol Biomarkers Prev",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Folic acid and vitamin B12 supplementation was associated with an increased risk of colorectal cancer.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28829668",
+     "doi": "10.1200/JCO.2017.72.7735",
+     "title": "Long-Term, Supplemental, One-Carbon Metabolism-Related Vitamin B Use in Relation to Lung Cancer Risk in the Vitamins and Lifestyle (VITAL) Cohort",
+     "first_author": "Brasky",
+     "year": 2017,
+     "journal": "J Clin Oncol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Use of supplemental vitamins B_6_, folate, and B_12_ was not associated with lung cancer risk among women.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33837300",
+     "doi": "10.1038/s41416-021-01383-0",
+     "title": "Genetically predicted circulating B vitamins in relation to digestive system cancers",
+     "first_author": "Yuan",
+     "year": 2021,
+     "journal": "Br J Cancer",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "There was no association of genetically predicted vitamin B12 with any other site-specific digestive system cancers or overall cancer.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The biggest single trial (12,064 people, 6.7 years) and a 7-year trial in 5,442 women found no clear difference in cancer.",
+   "counter_sources": [
+    {
+     "pmid": "20571015",
+     "doi": "10.1001/jama.2010.840",
+     "title": "Effects of homocysteine-lowering with folic acid plus vitamin B12 vs placebo on mortality and major morbidity in myocardial infarction survivors: a randomized trial",
+     "first_author": "SEARCH Collaborative Group",
+     "year": 2010,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "were also not associated with adverse effects on cancer incidence",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18984888",
+     "doi": "10.1001/jama.2008.555",
+     "title": "Effect of combined folic acid, vitamin B6, and vitamin B12 on cancer risk in women: a randomized trial",
+     "first_author": "Zhang",
+     "year": 2008,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "treatment had no significant effect on overall risk of total invasive cancer or breast cancer among women",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "Adults need about 2.4 mcg a day, roughly what's in a 3 oz steak. If you regularly eat meat, fish, eggs or dairy, you may not need a pill. Vegan or vegetarian: 50 mcg a day, or 2,000 mcg once a week. Both brought levels back up in a 12-week trial of under-the-tongue tablets. If a blood test says you're low, trials mostly used 1,000 mcg a day, but let a doctor find the cause first.",
+  "timing": "Time of day hasn't been shown to matter. What matters is how often: your gut can only actively take in about 1 to 2 mcg at once, plus about 1% of the rest. That's why pills hold so much more than you need, and why small doses work best daily.",
+  "with_food": "We didn't find a trial showing that food makes a difference with pills. Take it whenever you'll remember.",
+  "sources": [
+   {
+    "pmid": "42197057",
+    "doi": "10.3390/nu18101597",
+    "title": "Vitamin B12 Supplementation: Is More Always Better?",
+    "first_author": "Yepes-Calderón",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "~2.4 µg per 85 g of cooked beef steak",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29499976",
+    "doi": "10.1016/j.clnu.2018.02.008",
+    "title": "Effect of two different sublingual dosages of vitamin B12 on cobalamin nutritional status in vegans and vegetarians with a marginal deficiency: A randomized controlled trial",
+    "first_author": "Del Bo'",
+    "year": 2019,
+    "journal": "Clin Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The results support the use of a sublingual dosage of 50 μg/day (350 μg/week) of cobalamin, instead of 2000 μg/week",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39683551",
+    "doi": "10.3390/nu16234157",
+    "title": "The Oral Bioavailability of Vitamin B12 at Different Doses in Healthy Indian Adults",
+    "first_author": "Kashyap",
+    "year": 2024,
+    "journal": "Nutrients",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "The active bioavailability of crystalline B_12_ is not dose-dependent, saturating at ~1.2 µg.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26135351",
+    "doi": "10.3945/ajcn.115.110775",
+    "title": "Effects of vitamin B-12 supplementation on neurologic and cognitive function in older people: a randomized controlled trial",
+    "first_author": "Dangour",
+    "year": 2015,
+    "journal": "Am J Clin Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "received 1 mg crystalline vitamin B-12 or a matching placebo as a daily oral tablet for 12 mo",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38673453",
+    "doi": "10.3390/jcm13082176",
+    "title": "Diagnosis, Treatment and Long-Term Management of Vitamin B12 Deficiency in Adults: A Delphi Expert Consensus",
+    "first_author": "Obeid",
+    "year": 2024,
+    "journal": "J Clin Med",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "Prophylactic B12 supplementation should be considered for specific high-risk groups.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Swallowed pills",
+   "what_we_know": "The one to start with. In 283 Spanish adults 65 and over, over 90 in 100 had a normal level after 8 weeks on either pills or shots. After a year, on just one dose a week or a month, it was 74 in 100 with pills and 80 with shots. Most people preferred the pills.",
+   "sources": [
+    {
+     "pmid": "32819927",
+     "doi": "10.1136/bmjopen-2019-033687",
+     "title": "Oral versus intramuscular administration of vitamin B12 for vitamin B12 deficiency in primary care: a pragmatic, randomised, non-inferiority clinical trial (OB12)",
+     "first_author": "Sanz-Cuesta",
+     "year": 2020,
+     "journal": "BMJ Open",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Oral administration was no less effective than IM administration at 8 weeks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29543316",
+     "doi": "10.1002/14651858.CD004655.pub3",
+     "title": "Oral vitamin B12 versus intramuscular vitamin B12 for vitamin B12 deficiency",
+     "first_author": "Wang",
+     "year": 2018,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Low quality evidence shows oral and IM vitamin B_12_ having similar effects in terms of normalising serum vitamin B_12_ levels, but oral treatment costs less.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Shots",
+   "what_we_know": "They push the number up faster and higher. In a 37-person Swiss trial, 4 weeks of shots reached about 3,800 pg/mL, against 480 with pills, yet a marker of whether cells have enough B12 was normal in everyone. Doctors use shots for severe shortages and nerve symptoms. For most others, pills are enough.",
+   "sources": [
+    {
+     "pmid": "28421567",
+     "doi": "10.4414/smw.2017.14421",
+     "title": "Early biomarker response and patient preferences to oral and intramuscular vitamin B12 substitution in primary care: a randomised parallel-group trial",
+     "first_author": "Metaxas",
+     "year": 2017,
+     "journal": "Swiss Med Wkly",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The clinical benefit of the exaggerated biomarker re-sponse after IM treatment within a typical primary care popula-tion is questionable.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40961307",
+     "doi": null,
+     "title": "Vitamin B12 Deficiency: Common Questions and Answers",
+     "first_author": "Patel",
+     "year": 2025,
+     "journal": "Am Fam Physician",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Intramuscular administration should be considered in patients with severe deficiency or neurologic manifestations.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Under-the-tongue tablets",
+   "what_we_know": "Fine if you like them, but no better than swallowing. In a small trial, 500 mcg a day brought people to about 390 pg/mL after 4 weeks either way.",
+   "sources": [
+    {
+     "pmid": "14616423",
+     "doi": "10.1046/j.1365-2125.2003.01907.x",
+     "title": "Replacement therapy for vitamin B12 deficiency: comparison between the sublingual and oral route",
+     "first_author": "Sharabi",
+     "year": 2003,
+     "journal": "Br J Clin Pharmacol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A dose of 500 micro g of cobalamin given either sublingually or orally is effective in correcting cobalamin deficiency.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38231320",
+     "doi": "10.1007/s11845-023-03602-4",
+     "title": "Efficacy of different routes of vitamin B12 supplementation for the treatment of patients with vitamin B12 deficiency: A systematic review and network meta-analysis",
+     "first_author": "Abdelwahab",
+     "year": 2024,
+     "journal": "Ir J Med Sci",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "All IM, oral, and SL routes of administration of vitamin B12 can effectively increase the level of vitamin B12 without significant differences between them",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Nasal and mouth sprays",
+   "what_we_know": "A nasal spray corrected anemia from low B12 about as well as shots over 28 days in 153 adults. A mouth spray matched shots in children, but that study wasn't randomized. We didn't find a trial showing that either raises your level better than a cheap pill.",
+   "sources": [
+    {
+     "pmid": "42393020",
+     "doi": "10.1002/ajh.70433",
+     "title": "Comparative Efficacy of Intranasal, Intramuscular, and Intravenous Vitamin B12 Therapy for Hematological Recovery in Vitamin B12 Deficiency Anemia: A Randomized Controlled Trial",
+     "first_author": "Singh",
+     "year": 2026,
+     "journal": "Am J Hematol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "All three routes produce hemoglobin recovery at 28 days with no statistically significant adjusted differences.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40310078",
+     "doi": "10.3390/children12040442",
+     "title": "Evaluation of a New Sublingual Methylcobalamin Dosage Regimen for Childhood Vitamin B12 Deficiency",
+     "first_author": "Aydin",
+     "year": 2025,
+     "journal": "Children (Basel)",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "There were no significant between-group differences.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Cyanocobalamin",
+   "what_we_know": "The standard form in many pills, and it works. In 42 vegans, people taking it had about twice as much usable B12 in their blood as people taking methylcobalamin, though they weren't assigned at random. Avoid it if you have Leber's, a rare inherited eye disease, and ask first if your kidneys are weak.",
+   "sources": [
+    {
+     "pmid": "34345275",
+     "doi": "10.3892/etm.2021.10425",
+     "title": "Efficacy of supplementation with methylcobalamin and cyancobalamin in maintaining the level of serum holotranscobalamin in a group of plant-based diet (vegan) adults",
+     "first_author": "Zugravu",
+     "year": 2021,
+     "journal": "Exp Ther Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "cyancobalamin gives better results in maintaining B12, as quantified by the holotranscobalamin value (median=150 pcg/l) when compared with methylcobalamin (median=78.5 pcg/l)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37984968",
+     "doi": "10.1136/bmj-2022-071725",
+     "title": "Vitamin B12",
+     "first_author": "Wolffenbuttel",
+     "year": 2023,
+     "journal": "BMJ",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Cyanocobalamin is associated with worsening of visual problems, and is therefore contraindicated in people with the mitochondrial disorder Leber’s hereditary optic neuropathy.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Methylcobalamin",
+   "what_we_know": "Sold as the \"active\" form, but your cells take it apart and rebuild it, just like the others. It works for raising a low level. We didn't find a good randomized trial in adults showing it does that better than cyanocobalamin. In 129 children, both worked.",
+   "sources": [
+    {
+     "pmid": "25820384",
+     "doi": "10.1002/mnfr.201500019",
+     "title": "Cobalamin coenzyme forms are not likely to be superior to cyano- and hydroxyl-cobalamin in prevention or treatment of cobalamin deficiency",
+     "first_author": "Obeid",
+     "year": 2015,
+     "journal": "Mol Nutr Food Res",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "supplementing MeCbl or AdoCbl is unlikely to be advantageous compared to CNCbl",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28223907",
+     "doi": null,
+     "title": "Comparative Bioavailability and Utilization of Particular Forms of B12 Supplements With Potential to Mitigate B12-related Genetic Polymorphisms",
+     "first_author": "Paul",
+     "year": 2017,
+     "journal": "Integr Med (Encinitas)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The methyl and adenosyl components of supplemental MeCbl and AdCbl are cleaved inside cells and are not used in the synthesis of intracellular MeCbl and AdCbl, respectively.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33053572",
+     "doi": "10.24875/RIC.20000208",
+     "title": "Comparison of Sublingual and Intramuscular Administration of Vitamin B12 for the Treatment of Vitamin B12 Deficiency in Children",
+     "first_author": "Tuğba-Kartal",
+     "year": 2020,
+     "journal": "Rev Invest Clin",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "SL cyanocobalamin and methylcobalamin were found as effective as IM cyanocobalamin for children with Vitamin 12 deficiency",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "B-complex and folic acid mixes",
+   "what_we_know": "A different product, so we don't count those studies here. If you only need B12, buy only B12. Check the B6: European experts set a limit of 12 mg a day, because too much B6 over time can damage nerves, and some mixes go well past that.",
+   "sources": [
+    {
+     "pmid": "37207271",
+     "doi": "10.2903/j.efsa.2023.8006",
+     "title": "Scientific opinion on the tolerable upper intake level for vitamin B6",
+     "first_author": "EFSA Panel on Nutrition",
+     "year": 2023,
+     "journal": "EFSA J",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "a UL of 12 mg/day is established by the Panel for vitamin B6 for adults",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Fortified foods",
+   "what_we_know": "If you eat no animal foods, fortified cereals and meat substitutes are the only plant foods you can count on for B12, and they may not cover you alone. Algae and nutritional yeast without added B12 aren't reliable sources.",
+   "sources": [
+    {
+     "pmid": "42197057",
+     "doi": "10.3390/nu18101597",
+     "title": "Vitamin B12 Supplementation: Is More Always Better?",
+     "first_author": "Yepes-Calderón",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the only dependable plant-based sources of vitamin B_12_ are foods fortified with synthetic vitamin B_12_",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "There's no official upper limit, because B12 has shown little toxicity. That isn't the same as proof that years of high doses are harmless. If your level is normal, there's no known benefit from 1,000 mcg a day or more.",
+  "side_effects": "Most people notice nothing. Some break out in acne or get a rosacea flare. Allergic reactions are rare and happen mostly with shots: get emergency help for hives, a swollen face or trouble breathing. If you react to cobalt, ask first, because B12 contains it.",
+  "interactions": "Metformin lowers B12 over time: after about 4 years, 7 more people in 100 were short on it than on placebo. Acid reducers like omeprazole may too, but the evidence is mixed. Laughing gas (nitrous oxide) stops B12 from working and can injure your nerves. Folic acid is the sneaky one: over about 1,000 mcg a day can fix the anemia from a B12 shortage while the nerve damage carries on.",
+  "talk_to_clinician_first": "Get a blood test instead of guessing if you have numbness, tingling, balance trouble or memory problems. You're more likely to run low if you're vegan or vegetarian, over 60 (about 1 in 20 are short), on metformin or long-term acid reducers, or have had stomach or weight-loss surgery (about half of people are short after full stomach removal). With diabetic kidney disease, don't take high-dose B vitamins unless your doctor says so: in 238 patients, a folic acid, B6 and B12 pill sped up kidney decline. Pregnant? A low level needs treating, but ask about the dose. In a tested sport, any supplement can be contaminated, so pick a batch-tested one.",
+  "sources": [
+   {
+    "pmid": "42197057",
+    "doi": "10.3390/nu18101597",
+    "title": "Vitamin B12 Supplementation: Is More Always Better?",
+    "first_author": "Yepes-Calderón",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Vitamin B_12_ has low acute toxicity, and no tolerable upper intake level has been established",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25559140",
+    "doi": "10.1007/s40257-014-0107-3",
+    "title": "A review of vitamin B12 in dermatology",
+    "first_author": "Brescoll",
+    "year": 2015,
+    "journal": "Am J Clin Dermatol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The cutaneous complications of cobalamin therapy include acne, rosacea, and allergic site reactions, or anaphylaxis with cobalamin injections.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20488910",
+    "doi": "10.1136/bmj.c2181",
+    "title": "Long term treatment with metformin in patients with type 2 diabetes and risk of vitamin B-12 deficiency: randomised placebo controlled trial",
+    "first_author": "de Jager",
+    "year": 2010,
+    "journal": "BMJ",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The absolute risk of vitamin B-12 deficiency (<150 pmol/l) at study end was 7.2 percentage points higher in the metformin group than in the placebo group",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26900641",
+    "doi": "10.1210/jc.2015-3754",
+    "title": "Long-term Metformin Use and Vitamin B12 Deficiency in the Diabetes Prevention Program Outcomes Study",
+    "first_author": "Aroda",
+    "year": 2016,
+    "journal": "J Clin Endocrinol Metab",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Long-term use of metformin in DPPOS was associated with biochemical B12 deficiency and anemia.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25583062",
+    "doi": "10.1111/imj.12697",
+    "title": "Association between vitamin B12 deficiency and long-term use of acid-lowering agents: a systematic review and meta-analysis",
+    "first_author": "Jung",
+    "year": 2015,
+    "journal": "Intern Med J",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Chronic use of ALA is a risk factor for developing vitamin B12 deficiency.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37060552",
+    "doi": "10.1080/17474124.2023.2204229",
+    "title": "Vitamin B12 deficiency and use of proton pump inhibitors: a systematic review and meta-analysis",
+    "first_author": "Choudhury",
+    "year": 2023,
+    "journal": "Expert Rev Gastroenterol Hepatol",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "the pooled OR was too low to imply an association clearly",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40823471",
+    "doi": "10.7759/cureus.90038",
+    "title": "Association Between Long-Term Proton Pump Inhibitor Therapy and Vitamin B12 Status: A Systematic Review and Meta-Analysis",
+    "first_author": "Parnham",
+    "year": 2025,
+    "journal": "Cureus",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "There was no association between chronic PPI use and vitamin B12 deficiency when assessing total serum vitamin B12 and total homocysteine levels.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42306345",
+    "doi": "10.7759/cureus.108963",
+    "title": "The Toxic Legacy of Recreational Nitrous Oxide Use: A Systematic Review and Meta-Analysis of Multisystem Complications From Functional Vitamin B12 Deficiency",
+    "first_author": "Tikaria",
+    "year": 2026,
+    "journal": "Cureus",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "N_2_O-induced functional B_12_ deficiency often presents with neurological symptoms without accompanying hematologic abnormalities",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38987872",
+    "doi": "10.1177/03795721241229503",
+    "title": "Excess Folic Acid and Vitamin B12 Deficiency: Clinical Implications?",
+    "first_author": "Miller",
+    "year": 2024,
+    "journal": "Food Nutr Bull",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "masked the underlying B12 deficiency and possibly exacerbated its neuropathological progression",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37965303",
+    "doi": "10.2903/j.efsa.2023.8353",
+    "title": "Scientific opinion on the tolerable upper intake level for folate",
+    "first_author": "EFSA Panel on Nutrition",
+    "year": 2023,
+    "journal": "EFSA J",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "1000 μg/day for adults, including pregnant and lactating women",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "39373282",
+    "doi": "10.1111/nbu.12712",
+    "title": "A systematic review and meta-analysis of functional vitamin B12 status among adult vegans",
+    "first_author": "Niklewicz",
+    "year": 2024,
+    "journal": "Nutr Bull",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "the use of vitamin B12 supplements among vegans contributes to significant improvements in all biomarker concentrations compared to their unsupplemented counterparts",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33341313",
+    "doi": "10.1016/j.clnu.2020.11.035",
+    "title": "Intake and adequacy of the vegan diet. A systematic review of the evidence",
+    "first_author": "Bakaloudi",
+    "year": 2021,
+    "journal": "Clin Nutr",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Following a vegan diet may result in deficiencies in micronutrients (vitamin B_12_, zinc, calcium and selenium)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33809274",
+    "doi": "10.3390/nu13030923",
+    "title": "Effects of Vitamin B12 Supplementation on Cognitive Function, Depressive Symptoms, and Fatigue: A Systematic Review, Meta-Analysis, and Meta-Regression",
+    "first_author": "Markun",
+    "year": 2021,
+    "journal": "Nutrients",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "In people aged 60 years or older, the prevalence of vitamin B12 deficiency is about 5–6%",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37669168",
+    "doi": "10.1097/CEJ.0000000000000838",
+    "title": "Vitamin B12 deficiency after total gastrectomy for gastric cancer, prevalence, and symptoms: a systematic review and meta-analysis",
+    "first_author": "Bahardoust",
+    "year": 2024,
+    "journal": "Eur J Cancer Prev",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "the prevalence of vitamin B12 deficiency after gastrectomy in patients with GC was 48.8%",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24582411",
+    "doi": "10.1016/j.soard.2013.12.005",
+    "title": "Anemia, iron and vitamin B12 deficiencies after sleeve gastrectomy compared to Roux-en-Y gastric bypass: a meta-analysis",
+    "first_author": "Kwon",
+    "year": 2014,
+    "journal": "Surg Obes Relat Dis",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "SG is more beneficial than RYGB with regard to postoperative vitamin B12 deficiency risk",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20424250",
+    "doi": "10.1001/jama.2010.490",
+    "title": "Effect of B-vitamin therapy on progression of diabetic nephropathy: a randomized controlled trial",
+    "first_author": "House",
+    "year": 2010,
+    "journal": "JAMA",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "high doses of B vitamins compared with placebo resulted in a greater decrease in GFR and an increase in vascular events",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38189492",
+    "doi": "10.1002/14651858.CD013823.pub2",
+    "title": "Vitamin B12 supplementation during pregnancy for maternal and child health outcomes",
+    "first_author": "Finkelstein",
+    "year": 2024,
+    "journal": "Cochrane Database Syst Rev",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "the potential impact on longer-term clinical and functional maternal and child health outcomes has not yet been established",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41461260",
+    "doi": "10.1016/j.tjnut.2025.101305",
+    "title": "The Effect of Vitamin B-12 Supplementation During Pregnancy on Early Motor Performance: Secondary Analyses From a Double-Blinded Randomized Controlled Trial",
+    "first_author": "Kvestad",
+    "year": 2026,
+    "journal": "J Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the effect appears to be more pronounced in mothers with adequate B-12 status",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "B12 gives you energy",
+   "reality": "Only if you were short on it. In 95 tired people with a normal level, 1,000 mcg a day did no better than placebo over 8 weeks. That's also the catch with energy drinks and B12 shots: the vitamin can't fix tiredness that comes from something else.",
+   "sources": [
+    {
+     "pmid": "29460813",
+     "doi": "10.1016/j.clnesp.2017.10.004",
+     "title": "Surplus vitamin B12 use does not reduce fatigue in patients with Irritable Bowel Syndrome or inflammatory bowel disease: A randomized double-blind placebo-controlled trial",
+     "first_author": "Scholten",
+     "year": 2018,
+     "journal": "Clin Nutr ESPEN",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "surplus treatment with vitamin B_12_ in IBS and IBD patients suffering from fatigue has no beneficial clinical effect",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Shots work better than pills",
+   "reality": "Not for most people. A 2024 review of 13 studies found no clear difference between shots, pills and under-the-tongue tablets. High-dose pills work even when absorption is poor, because a little always gets through. Shots still make sense for severe shortages or nerve symptoms.",
+   "sources": [
+    {
+     "pmid": "38231320",
+     "doi": "10.1007/s11845-023-03602-4",
+     "title": "Efficacy of different routes of vitamin B12 supplementation for the treatment of patients with vitamin B12 deficiency: A systematic review and network meta-analysis",
+     "first_author": "Abdelwahab",
+     "year": 2024,
+     "journal": "Ir J Med Sci",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "All IM, oral, and SL routes of administration of vitamin B12 can effectively increase the level of vitamin B12 without significant differences between them",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40961307",
+     "doi": null,
+     "title": "Vitamin B12 Deficiency: Common Questions and Answers",
+     "first_author": "Patel",
+     "year": 2025,
+     "journal": "Am Fam Physician",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Oral vitamin B12 supplementation can be used in most patients and is noninferior to intramuscular supplementation.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Methylcobalamin is better because it's the active form",
+   "reality": "It sounds right, but your cells strip every form down to the same core and build the active versions themselves. In a study of 42 vegans, plain cyanocobalamin did better, if anything. Buy whichever you'll take regularly.",
+   "sources": [
+    {
+     "pmid": "25820384",
+     "doi": "10.1002/mnfr.201500019",
+     "title": "Cobalamin coenzyme forms are not likely to be superior to cyano- and hydroxyl-cobalamin in prevention or treatment of cobalamin deficiency",
+     "first_author": "Obeid",
+     "year": 2015,
+     "journal": "Mol Nutr Food Res",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "supplementing MeCbl or AdoCbl is unlikely to be advantageous compared to CNCbl",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34345275",
+     "doi": "10.3892/etm.2021.10425",
+     "title": "Efficacy of supplementation with methylcobalamin and cyancobalamin in maintaining the level of serum holotranscobalamin in a group of plant-based diet (vegan) adults",
+     "first_author": "Zugravu",
+     "year": 2021,
+     "journal": "Exp Ther Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "cyancobalamin gives better results in maintaining B12, as quantified by the holotranscobalamin value (median=150 pcg/l) when compared with methylcobalamin (median=78.5 pcg/l)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "A high B12 level means you have cancer",
+   "reality": "Usually it means you take B12. That was the main cause in a Spanish hospital study. If you don't supplement and it stays high, ask your doctor, because liver, kidney and blood diseases, including some cancers, can raise it. In people not on B12, very high levels went with more cancers found in the next year. The likely reason is that the illness raised the B12, not the reverse.",
+   "sources": [
+    {
+     "pmid": "23998297",
+     "doi": "10.1111/ijlh.12131",
+     "title": "Immune complexes and persistent high levels of serum vitamin B12",
+     "first_author": "Remacha",
+     "year": 2014,
+     "journal": "Int J Lab Hematol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "undergoing vitamin B12 treatment was the main cause of high B12",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30642843",
+     "doi": "10.1158/1055-9965.EPI-17-1136",
+     "title": "Elevated Vitamin B12 Levels and Cancer Risk in UK Primary Care: A THIN Database Cohort Study",
+     "first_author": "Arendt",
+     "year": 2019,
+     "journal": "Cancer Epidemiol Biomarkers Prev",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "suggesting that some cancers may affect B12 metabolism",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24249744",
+     "doi": "10.1093/jnci/djt315",
+     "title": "Elevated plasma vitamin B12 levels as a marker for cancer: a population-based cohort study",
+     "first_author": "Arendt",
+     "year": 2013,
+     "journal": "J Natl Cancer Inst",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "High Cbl levels were associated with the risk of subsequently diagnosed cancer, mostly within the first year of follow-up.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43030445",
+     "doi": "10.3390/jcm15218301",
+     "title": "Hypercobalaminemia in Outpatient Practice",
+     "first_author": "Radhwi",
+     "year": 2026,
+     "journal": "J Clin Med",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Elevated B12 should be treated as a clinical marker, not as a diagnosis",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Folic acid covers you for B12 too",
+   "reality": "It can hide the problem. In the 1940s and 50s, doctors gave people with severe B12 shortages more than 5 mg of folic acid a day. The anemia got better, but the nerve damage went on and may have sped up. Researchers still argue about how much smaller doses matter, so stay under 1,000 mcg a day unless a doctor says otherwise.",
+   "sources": [
+    {
+     "pmid": "38987872",
+     "doi": "10.1177/03795721241229503",
+     "title": "Excess Folic Acid and Vitamin B12 Deficiency: Clinical Implications?",
+     "first_author": "Miller",
+     "year": 2024,
+     "journal": "Food Nutr Bull",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "masked the underlying B12 deficiency and possibly exacerbated its neuropathological progression",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32228273",
+     "doi": "10.1080/10408444.2020.1727842",
+     "title": "Fallacies of clinical studies on folic acid hazards in subjects with a low vitamin B12 status",
+     "first_author": "van Gool",
+     "year": 2020,
+     "journal": "Crit Rev Toxicol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This review fully supports the safety of the 1 mg/day upper level for folic acid intake.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "If you're not anemic, your B12 is fine",
+   "reality": "Fewer than 1 in 5 people with a shortage are anemic. For many, the first signs are numbness, tingling or foggy thinking. Even a normal B12 result doesn't fully rule it out, so tell your doctor about symptoms and ask about a second test, such as MMA.",
+   "sources": [
+    {
+     "pmid": "37984968",
+     "doi": "10.1136/bmj-2022-071725",
+     "title": "Vitamin B12",
+     "first_author": "Wolffenbuttel",
+     "year": 2023,
+     "journal": "BMJ",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Anaemia is present in fewer than 20% of people with B_12_ deficiency.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Spirulina and seaweed cover vegans",
+   "reality": "Don't rely on them. In a study of 42 vegans, those using algae, kombucha or fermented foods for B12 had the lowest levels, all below the cut-off. Vegans who use fortified foods and supplements do much better.",
+   "sources": [
+    {
+     "pmid": "34345275",
+     "doi": "10.3892/etm.2021.10425",
+     "title": "Efficacy of supplementation with methylcobalamin and cyancobalamin in maintaining the level of serum holotranscobalamin in a group of plant-based diet (vegan) adults",
+     "first_author": "Zugravu",
+     "year": 2021,
+     "journal": "Exp Ther Med",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Vegans trying to supplement with alternative products (algae, kombucha, other fermented products), had the lowest levels of holotranscobalamin",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39136672",
+     "doi": "10.1177/08901171241273330",
+     "title": "Vitamin B12 Status in Vegan and Vegetarian Seventh-Day Adventists: A Systematic Review and Meta-Analysis of Serum Levels and Dietary Intake",
+     "first_author": "Janko",
+     "year": 2025,
+     "journal": "Am J Health Promot",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "did not demonstrate increased risk of vitamin B12 deficiency due to the widespread consumption of fortified foods and supplements",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "Scite check pending: the daily limit was used up. DOIs were checked with OpenAlex instead.",
+  "Ellis & Nasser 1973 has no abstract on PubMed. Its result was read from the abstract shown by Consensus, so there is no quote.",
+  "Martínez-Noguera 2026 was read as an abstract through OpenAlex; the journal's site (mdpi.com) was blocked.",
+  "Cancer Risk is Unclear because no trial tested B12 alone and the folic acid mixes split 2 to 2. A reviewer could argue for Caution.",
+  "Homocysteine and blood B12 are not in the cut-off table. Homocysteine was called moderate by the standardized rule from a typical spread, not from a published standardized number.",
+  "Hill 2013, Kwok 2017 and Yaqub 1992 were read as abstracts only.",
+  "Insin 2026 reports p = 0.008 for 1 of 20 vs 4 of 20, which does not fit those counts.",
+  "We did not find a good study of whether B12 pills contain what the label says.",
+  "Pregnancy: a Nepal trial saw slightly worse early infant motor scores with B12, while an Indian trial saw better mental scores with 250 than 50 mcg. Not settled."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "B12 names in title AND meta-analysis in title",
+   "results": "Markun 2021, Sohouli 2024, Sawangjit 2020, Karedath 2022, Abdelwahab 2024, Mazur 2025 and others opened"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 AND (fatigue OR tiredness OR energy) AND placebo",
+   "results": "3 trials of B12 alone counted; B-complex trials kept apart"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 AND (depression OR mood OR well-being) AND trial",
+   "results": "4 depression trials and 4 mood trials counted"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 AND (cognition OR memory) AND randomized trial; and reviews",
+   "results": "7 thinking trials and 5 memory trials counted"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 alone AND homocysteine AND placebo",
+   "results": "Sohouli 2024 used (21 trials); null trials Seal, Favrat, Rajdl kept as counter-evidence"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 AND (exercise OR athletes OR VO2max OR endurance), two searches, one with 158 hits",
+   "results": "Tin-May-Than 1978 and Paulin 2017"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 AND (muscle strength OR grip OR resistance training) AND (randomized OR placebo), two searches (44 and 4 hits)",
+   "results": "No trial of B12 alone for lifting or strength found"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 AND (weight loss OR body weight OR obesity) AND (injection OR placebo), two searches",
+   "results": "Talari 2022; no trial of B12 shots alone for weight loss"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 AND neuropathy reviews and trials",
+   "results": "2 placebo-controlled trials of B12 alone in diabetic nerve damage"
+  },
+  {
+   "tool": "PubMed",
+   "query": "oral, sublingual, nasal and injected B12 head to head; mouth or oral spray (12 hits)",
+   "results": "Cochrane 2018, OB12, Metaxas, Sharabi, Singh, Aydin"
+  },
+  {
+   "tool": "PubMed",
+   "query": "methylcobalamin AND cyanocobalamin, three searches",
+   "results": "No good randomized trial in adults comparing the two in pills"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 AND acne",
+   "results": "Case reports: Veraldi, Owen, Bahbouhi; lab study Kang 2015"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 AND cancer (trials, cohorts, genetic studies); folic acid trials",
+   "results": "4 randomized sources of B12 with folic acid; 1 cohort; 2 genetic studies"
+  },
+  {
+   "tool": "PubMed",
+   "query": "high serum B12 meaning",
+   "results": "Arendt 2013 and 2019, Remacha 2014, Liu 2024, Radhwi 2026"
+  },
+  {
+   "tool": "PubMed",
+   "query": "folic acid masking B12 deficiency",
+   "results": "Miller 2024 for, van Gool 2020 against"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 deficiency in vegans, metformin, acid reducers, stomach surgery",
+   "results": "Reviews and trials cited in the safety section"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 supplements AND label claim or quality (31 hits)",
+   "results": "Nothing usable on B12 pills"
+  },
+  {
+   "tool": "PubMed",
+   "query": "B12 absorption with food or fasting (43 hits)",
+   "results": "No trial of pills with food against without found in the titles we could see"
+  },
+  {
+   "tool": "Consensus",
+   "query": "B12 against placebo for tiredness without deficiency; methylcobalamin against cyanocobalamin",
+   "results": "2 searches; added Ellis 1973 and Martínez-Noguera 2026"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on all cited DOIs",
+   "results": "Retraction check"
+  }
+ ]
+}

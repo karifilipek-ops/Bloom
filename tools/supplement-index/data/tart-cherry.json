@@ -4,7 +4,7 @@
  "updated": "2026-12-23",
  "rubric": "1.3",
  "status": "draft",
- "one_liner": "Worth a try as juice or concentrate if you're racing or facing a brutal block and can start days ahead. For sleep, blood pressure or everyday soreness, save your money.",
+ "one_liner": "Worth a try as juice or concentrate if you're racing or facing a brutal block and can start days ahead. For sleep, gout, blood pressure or everyday soreness, save your money.",
  "rows": [
   {
    "id": "recovery",
@@ -143,7 +143,7 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Eight of 24 trials found faster recovery, two were split and 14 found nothing. Combined results lean in favor of cherry for strength, but the biggest review rated that evidence very low quality, and a second 2026 review found no clear edge.",
+   "grade_reason": "Eight of 24 trials found faster recovery, two were split and 14 found nothing. The biggest review rated the evidence very low quality. Independent proof is thin: at least 12 of the 24 had industry money, and only 4 clearly report other funding or none. One of those 4 found a benefit.",
    "safety_label": null,
    "effect_number": "Strength (percent of normal), pooled: +9.1 points (95% CI 6.4 to 11.8, Dehghani 2025). Standardized: 1.12 at 24 hours (0.20 to 2.05) and 1.29 at 48 hours (0.25 to 2.34), 11 trials, I² 69 to 93%, very low certainty (Daab 2026). Xu 2026: no clear advantage at 48 hours.",
    "real_life": "In one of the better results, lifters had 91% of their leg strength back a day after 10 brutal sets, against 85% on a matching fruit drink. Other trials saw no gap at all.",
@@ -165,13 +165,17 @@
      "finding": "In a 2026 review of 14 strength trials, 4 of the 7 that let people eat freely found a benefit, against 3 of the 7 that limited fruit and other plant-rich foods."
     },
     {
+     "group": "Who paid for it",
+     "finding": "Of the 8 trials that found a benefit, 4 had industry money, 1 did not, and we could not confirm the other 3. Industry money did not guarantee a win: at least 6 of the 14 trials that found nothing had it too."
+    },
+    {
      "group": "30 mL or 60 mL of concentrate a day",
      "finding": "The one trial that compared the two against placebo (34 men, 2026) found no faster recovery with either."
     }
    ],
    "dose": "Concentrate: 30 mL twice a day. Juice: 8 to 12 oz twice a day.",
    "duration": "Start 4 to 7 days before, continue 2 to 3 days after",
-   "plain_english": "Tart cherry juice may get your strength back a bit sooner after a race or a brutal session, but it's close to a coin flip. About half the juice and concentrate trials found a benefit. Powders and capsules have mostly done nothing. You also have to start days ahead, because taking it once you're already wrecked hasn't worked.",
+   "plain_english": "Tart cherry juice may get your strength back a bit sooner after a race or a brutal session, but it's close to a coin flip. About half the juice and concentrate trials found a benefit, while powders and capsules have mostly done nothing. You have to start days ahead, because taking it once you're already wrecked hasn't worked. Few of these trials were clearly free of industry money.",
    "sources": [
     {
      "pmid": "41945263",
@@ -258,7 +262,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Ten days of TC supplementation did not impact any change beyond what was observed in PLA for markers of recovery",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by Increnovo LLC, which employs one author."
     },
     {
      "pmid": "42272906",
@@ -453,7 +457,7 @@
    ],
    "dose": "Same as for recovery: 30 mL of concentrate or 8 to 12 oz of juice, twice a day",
    "duration": "7 to 10 days, starting before the hard session",
-   "plain_english": "Don't buy tart cherry just to be less sore. Most trials found no difference from placebo, and the average gap is too small to feel. A few trials found big drops, but they're the exception.",
+   "plain_english": "Don't buy tart cherry just to feel less sore. When people rated their own soreness, most trials found no difference from placebo, and the average gap was too small to feel. That's a weaker result than the one for getting your strength back, which was measured separately.",
    "sources": [
     {
      "pmid": "41945263",
@@ -570,7 +574,7 @@
    ],
    "dose": "Concentrate, juice or powder at the usual doses",
    "duration": "7 to 10 days around one hard session",
-   "plain_english": "Hard training leaks an enzyme called creatine kinase into your blood, and tart cherry doesn't change that. If it gets your strength back sooner, it isn't by sparing the muscle in any way this test can see.",
+   "plain_english": "This one is a blood test, not something you'd feel. Hard training leaks an enzyme called creatine kinase out of your muscles and into your blood, and tart cherry doesn't change how much. If it does help your strength come back, this test can't show why.",
    "sources": [
     {
      "pmid": "41945263",
@@ -606,7 +610,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "There were no treatment or interaction effects for MVC, CMJ, DOMS, and CK (p > 0.2).",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by Iprona Lana SpA through a jointly funded studentship."
     }
    ],
    "counter_evidence": "None in favor. Hill 2021 and Xu 2026 also found no effect on creatine kinase. Dehghani 2025 found it slightly higher with cherry in its detailed results, though its abstract reports no clear change.",
@@ -876,19 +880,19 @@
    "claim": "Inflammation",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
+   "effect": "small",
    "direction": "improves",
    "studies": 11,
    "studies_basis": "Norouzzadeh 2023 meta-analysis: 7 trials of CRP plus 4 trials that used the high-sensitivity version of the test, pooled separately.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "CRP, the main blood marker, drops a little on average. The authors themselves say the drop is smaller than what matters, and other markers such as IL-6 do not move.",
+   "grade_reason": "The results land on both sides of what we'd call a drop that matters. Seven trials averaged a drop of 0.39 mg/L in CRP, the main blood marker. Four more, using a more sensitive version of the test, averaged 0.14, which could be zero.",
    "safety_label": null,
    "effect_number": "CRP: 0.39 mg/L lower (95% CI 0.05 to 0.74), 7 trials, moderate certainty. High-sensitivity CRP: 0.14 lower (0.34 lower to 0.07 higher), 4 trials, not clear. IL-6: no change, 6 trials.",
-   "real_life": "The average drop in CRP was about 0.4 mg/L. The review that found it treats 0.5 as the smallest change worth caring about.",
+   "real_life": "In the better set of trials, CRP fell by about 0.4 mg/L. Statins lower it by about 0.65, which is our line for a clearly noticeable drop.",
    "groups": [
     {
      "group": "After a marathon",
@@ -901,7 +905,7 @@
    ],
    "dose": "Juice, 8 to 16 oz a day, or 60 mL of concentrate",
    "duration": "1 to 12 weeks",
-   "plain_english": "Tart cherry lowers one blood marker of inflammation by a small amount. That's real on paper, but too little to feel or to count as a health win. After very hard exercise the drop can be bigger, yet people didn't feel or perform any better for it.",
+   "plain_english": "Tart cherry may lower CRP, a blood marker of inflammation, a little. It's a small drop on a lab test, and some trials saw no clear change. After a marathon the gap was bigger, yet the runners weren't any less sore or any stronger for it.",
    "sources": [
     {
      "pmid": "37809623",
@@ -937,10 +941,10 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "there was a treatment effect for hs-CRP, where the TC group experienced lower levels of hs-CRP",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by Iprona Lana SpA through a jointly funded studentship."
     }
    ],
-   "counter_evidence": "A stronger case for it: Gholami 2022 puts the drop at 0.55 mg/L, just over the 0.5 line. Against: 14 days of 500 mg powder changed no inflammation marker in 34 people (Tucker 2024).",
+   "counter_evidence": "A stronger case for it: Gholami 2022 puts the drop at 0.55 mg/L. The authors of the main review (Norouzzadeh 2023) treat 0.5 as the smallest change that matters, so they call their own result too small. Against: 14 days of 500 mg powder changed no inflammation marker in 34 people (Tucker 2024).",
    "counter_sources": [
     {
      "pmid": "39683518",
@@ -1167,6 +1171,414 @@
    ]
   },
   {
+   "id": "uric-acid",
+   "claim": "Uric Acid",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 17,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: tart cherry trials with a placebo or control group that measured uric acid in blood. 3 benefit, 1 split, 13 none. Four were in people with gout. Left out a cherry and citrate mix (Wang 2023) and a two-dose study with no placebo (Bell 2014). The one pooled review (Zhang 2026) had 4 trials.",
+   "counted_trials": [
+    {
+     "pmid": "31037275",
+     "who": "Martin 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41247121",
+     "who": "Jäger 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19883392",
+     "who": "Howatson 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33506357",
+     "who": "Hillman 2021 (single day)",
+     "result": "split"
+    },
+    {
+     "pmid": "31891407",
+     "who": "Stamp 2020 (gout)",
+     "result": "none"
+    },
+    {
+     "pmid": "32453288",
+     "who": "Singh 2020 (gout)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Lamb 2023, thesis (gout) (10.7190/shu-thesis-00517)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Schlesinger 2012 (gout) (10.4172/2167-7921.1000101)",
+     "result": "none"
+    },
+    {
+     "pmid": "23727631",
+     "who": "Schumacher 2013",
+     "result": "none"
+    },
+    {
+     "pmid": "34604282",
+     "who": "Hillman 2021 (30 days)",
+     "result": "none"
+    },
+    {
+     "pmid": "39408358",
+     "who": "Gonzalez 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "41604330",
+     "who": "Lamb 2026",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Sinclair 2022 (10.1007/s11332-022-00973-6)",
+     "result": "none"
+    },
+    {
+     "pmid": "27895542",
+     "who": "McCormick 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "26578852",
+     "who": "Levers 2015",
+     "result": "none"
+    },
+    {
+     "pmid": "27231439",
+     "who": "Levers 2016",
+     "result": "none"
+    },
+    {
+     "pmid": "41683264",
+     "who": "Hagele 2026",
+     "result": "none"
+    }
+   ],
+   "participants": 565,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Four trials pooled together show a small drop that only just counts as real. But 13 of the 17 trials we counted found nothing, including all four in people with gout. That much disagreement keeps it at a C.",
+   "safety_label": null,
+   "effect_number": "Standardized: -0.22 (95% CI -0.43 to -0.01), 4 trials that varied a lot (Zhang 2026). Single trials: 1.0 mg/dL lower on juice, against 0.1 higher on placebo (Martin 2019); 2.6 mg/dL lower on a 500 mg extract (Jäger 2026); no difference from placebo in people with gout at 28 days or 12 months.",
+   "real_life": "In the best juice trial, uric acid went from about 6.4 to 5.4 mg/dL, which is a drop worth having. Most other trials saw nothing like it.",
+   "groups": [
+    {
+     "group": "People with gout, concentrate",
+     "finding": "Three trials, no drop. 50 people tried four doses for 4 weeks, 37 took it daily for 12 months, and 14 took it for 4 months."
+    },
+    {
+     "group": "People with gout, extract capsules",
+     "finding": "84 people: 3,600 mg a day for 9 months did no better than diet advice."
+    },
+    {
+     "group": "People without gout, juice",
+     "finding": "In 26 overweight adults, 8 oz a day for 4 weeks lowered it by about 1 mg/dL. They were also told to give up berries, grapes, red wine and dark chocolate, so a normal eater may see less. In 58 people with knee arthritis, 16 oz a day for 6 weeks did nothing."
+    },
+    {
+     "group": "People without gout, concentrate",
+     "finding": "No drop after 30 days in healthy adults, or after 6 weeks in active adults with knee pain."
+    },
+    {
+     "group": "People without gout, capsules",
+     "finding": "Mixed. 500 mg of extract for 4 weeks cut it by 2.6 mg/dL, but that was 10 people in a trial paid for by a company whose founder has filed tart cherry patents. A week of powder did nothing in 25 people with raised levels, and a month of capsules did nothing in healthy adults."
+    },
+    {
+     "group": "A few hours after one dose",
+     "finding": "Uric acid falls during the day on its own. When 12 people drank juice one day and water another, the drop was the same."
+    },
+    {
+     "group": "After hard exercise",
+     "finding": "One of 5 trials found lower levels on cherry, in marathon runners."
+    }
+   ],
+   "dose": "Juice: 8 to 16 oz a day. Concentrate: 15 to 60 mL a day. Capsules: 480 to 3,600 mg a day.",
+   "duration": "1 day to 12 months",
+   "plain_english": "Don't count on tart cherry to bring your uric acid down. Most trials found no difference, including all four in people who actually have gout. A few in people without gout did see a drop, so it isn't a flat no. It doesn't replace gout medicine, so keep taking yours.",
+   "sources": [
+    {
+     "pmid": "42242852",
+     "doi": "10.6133/apjcn.202606_35(3).0008",
+     "title": "Tart cherry intake and serum uric acid: Meta-analysis of randomized controlled trials and evidence from network pharmacology.",
+     "first_author": "Zhang",
+     "year": 2026,
+     "journal": "Asia Pacific journal of clinical nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Tart cherry intake may modestly lower serum uric acid concentration, but evidence is limited in quantity and consistency.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31891407",
+     "doi": "10.1093/rheumatology/kez606",
+     "title": "Lack of effect of tart cherry concentrate dose on serum urate in people with gout.",
+     "first_author": "Stamp",
+     "year": 2020,
+     "journal": "Rheumatology (Oxford, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Tart cherry concentrate had no effect on SU or urine urate excretion.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.7190/shu-thesis-00517",
+     "title": "Investigating dietary recommendations, particularly tart cherries, in gout and cardiovascular disease management",
+     "first_author": "Lamb",
+     "year": 2023,
+     "journal": "Sheffield Hallam University (PhD thesis)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Compared with a placebo drink, long-term tart cherry supplementation did not present any health-promoting benefits for gout or CVD.",
+     "funding_or_coi": "Funded by the Cherry Marketing Institute."
+    },
+    {
+     "pmid": "32453288",
+     "doi": "10.1097/RHU.0000000000001004",
+     "title": "A Randomized Internet-Based Pilot Feasibility and Planning Study of Cherry Extract and Diet Modification in Gout.",
+     "first_author": "Singh",
+     "year": 2020,
+     "journal": "Journal of clinical rheumatology : practical reports on rheumatic & musculoskeletal diseases",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were noted between cherry extract vs. diet modification groups for serum urate or pain intensity",
+     "funding_or_coi": "Funded by University of Alabama at Birmingham grants."
+    },
+    {
+     "pmid": "39408358",
+     "doi": "10.3390/nu16193391",
+     "title": "Effects of Acute and One-Week Supplementation with Montmorency Tart Cherry Powder on Food-Induced Uremic Response and Markers of Health: A Proof-of-Concept Study.",
+     "first_author": "Gonzalez",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Acute and one-week TC supplementation did not affect the uricemic response to ingesting a high-purine meal in individuals with mildly elevated UA levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34604282",
+     "doi": "10.3389/fnut.2021.733057",
+     "title": "Thirty Days of Montmorency Tart Cherry Supplementation Has No Effect on Gut Microbiome Composition, Inflammation, or Glycemic Control in Healthy Adults.",
+     "first_author": "Hillman",
+     "year": 2021,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there was no significant difference in UA between groups",
+     "funding_or_coi": "Funded by the Cherry Marketing Institute."
+    },
+    {
+     "pmid": "41604330",
+     "doi": "10.1177/02601060251414572",
+     "title": "Tart cherry juice has no acute effects on uric acid, vascular function and inflammation: A randomised crossover trial.",
+     "first_author": "Lamb",
+     "year": 2026,
+     "journal": "Nutrition and health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "These results indicate that diurnal fluctuations may partly explain the beneficial acute effects of cherry consumption on uric acid metabolism",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In favor: Martin 2019 (juice, 26 people), Jäger 2026 (extract, 10 people) and Howatson 2010 (juice blend, marathon runners). Hillman 2021 saw a dip of about 8% that faded within two days. Martin 2019 was paid for by a cherry trade group and Jäger 2026 by a company tied to tart cherry patents.",
+   "counter_sources": [
+    {
+     "pmid": "31037275",
+     "doi": "10.1093/cdn/nzz011",
+     "title": "Consumption of 100% Tart Cherry Juice Reduces Serum Urate in Overweight and Obese Adults.",
+     "first_author": "Martin",
+     "year": 2019,
+     "journal": "Current developments in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TCJ significantly reduced sUA concentration by 19.2% (P < 0.05)",
+     "funding_or_coi": "Funded by the Cherry Research Committee of the Cherry Marketing Institute, which also supplied the concentrate and placebo."
+    },
+    {
+     "pmid": "41247121",
+     "doi": "10.1080/19390211.2025.2589787",
+     "title": "Effects of Tart Cherry Extract Supplementation on Plasma Urate and C-Reactive Protein Levels in Healthy Adults: a Randomized Controlled Trial.",
+     "first_author": "Jäger",
+     "year": 2026,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Chronic supplementation significantly reduced CRP by 23.0% (- 1.36 ± 0.44 mg/L) and urate by 37.4% (-2.62 ± 0.44 mg/dL) compared to placebo",
+     "funding_or_coi": "Funded by Specnova LLC. Its founder is an author and is named on patent applications for tart cherry."
+    },
+    {
+     "pmid": "33506357",
+     "doi": "10.1007/s11130-021-00879-7",
+     "title": "Acute Ingestion of Montmorency Tart Cherry Reduces Serum Uric Acid but Has no Impact on High Sensitivity C-Reactive Protein or Oxidative Capacity.",
+     "first_author": "Hillman",
+     "year": 2021,
+     "journal": "Plant foods for human nutrition (Dordrecht, Netherlands)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Our data indicates tart cherry ingestion can transiently decrease UA and not maintained with continued supplementation.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "gout-flares",
+   "claim": "Gout Flares",
+   "type": "benefit",
+   "applies_to": "People with gout",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: trials in people with gout that compared tart cherry with placebo or another control. Two used a placebo, one used diet advice and one used pomegranate concentrate. 4 none. One is a PhD thesis. Left out a cherry and citrate mix (Wang 2023) and studies that only watched people (Zhang 2012 and a chart review).",
+   "counted_trials": [
+    {
+     "pmid": "31891407",
+     "who": "Stamp 2020",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Lamb 2023, thesis (10.7190/shu-thesis-00517)",
+     "result": "none"
+    },
+    {
+     "pmid": "32453288",
+     "who": "Singh 2020",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Schlesinger 2012 (10.4172/2167-7921.1000101)",
+     "result": "none"
+    }
+   ],
+   "participants": 185,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the four trials showed a clear win over its comparison group. They were small, and the longest one stopped signing people up early because of COVID, so a modest benefit could have been missed.",
+   "safety_label": null,
+   "effect_number": "12 months of concentrate, 37 people: 1.0 fewer flares a year on cherry, 0.5 fewer on placebo, not clearly different (p = 0.29). 28 days, 50 people: no effect at any dose (p = 0.76). 9 months of extract, 84 people: 56% had a flare, against 65% on diet advice.",
+   "real_life": "Over a year, people drinking concentrate had about 1 fewer flare than the year before. People on the placebo drink had half of one fewer. A gap that small could easily be luck.",
+   "groups": [
+    {
+     "group": "Concentrate against placebo",
+     "finding": "No clear difference in either trial: 50 people for 4 weeks, and 37 people for 12 months."
+    },
+    {
+     "group": "Extract capsules against diet advice",
+     "finding": "84 people for 9 months. Flares dropped from where they started in both groups, and neither clearly beat the other."
+    },
+    {
+     "group": "Concentrate against pomegranate",
+     "finding": "14 people for 4 months: 4 of 9 had a flare on cherry and 4 of 5 on pomegranate. That is too few people to tell."
+    },
+    {
+     "group": "Studies that only watched people",
+     "finding": "633 people with gout logged their attacks for a year. Attacks were 35% less likely after two days of eating cherries. Nobody was assigned to eat them, so this shows a link, not proof."
+    },
+    {
+     "group": "Cherry mixed with citrate",
+     "finding": "In 282 men starting gout medicine, the mix led to fewer flares than baking soda. So did citrate without any cherry."
+    }
+   ],
+   "dose": "Concentrate: 15 to 60 mL a day. Extract: 3,600 mg a day.",
+   "duration": "4 weeks to 12 months",
+   "plain_english": "No trial has shown that tart cherry prevents gout flares. Four small ones tried, and the longest ran for a year. People who eat cherries do report fewer attacks, but that study only watched them, so something else could explain it. Tart cherry doesn't replace gout medicine, so keep taking yours.",
+   "sources": [
+    {
+     "pmid": "31891407",
+     "doi": "10.1093/rheumatology/kez606",
+     "title": "Lack of effect of tart cherry concentrate dose on serum urate in people with gout.",
+     "first_author": "Stamp",
+     "year": 2020,
+     "journal": "Rheumatology (Oxford, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "or frequency of gout flares over the 28-day study period (P = 0.76)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.7190/shu-thesis-00517",
+     "title": "Investigating dietary recommendations, particularly tart cherries, in gout and cardiovascular disease management",
+     "first_author": "Lamb",
+     "year": 2023,
+     "journal": "Sheffield Hallam University (PhD thesis)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the distribution of flares versus no flares during intervention was not significantly different between groups",
+     "funding_or_coi": "Funded by the Cherry Marketing Institute."
+    },
+    {
+     "pmid": "32453288",
+     "doi": "10.1097/RHU.0000000000001004",
+     "title": "A Randomized Internet-Based Pilot Feasibility and Planning Study of Cherry Extract and Diet Modification in Gout.",
+     "first_author": "Singh",
+     "year": 2020,
+     "journal": "Journal of clinical rheumatology : practical reports on rheumatic & musculoskeletal diseases",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "44% vs. 35% of the people had no gout flares; and 56% vs. 65% had one or more gout flares during the study follow-up",
+     "funding_or_coi": "Funded by University of Alabama at Birmingham grants."
+    },
+    {
+     "pmid": null,
+     "doi": "10.4172/2167-7921.1000101",
+     "title": "Pilot Studies of Cherry Juice Concentrate for Gout Flare Prophylaxis",
+     "first_author": "Schlesinger",
+     "year": 2012,
+     "journal": "Journal of Arthritis",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Four (45%) patients in the group A, consuming cherry juice, versus 4 (80%) patients in the group B, taking pomegranate juice, had flared during the 4-month-study.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In favor: Zhang 2012, which only watched people, linked cherries to fewer attacks, and even fewer when combined with the gout drug allopurinol. Three of the four trials leaned toward cherry without a clear win.",
+   "counter_sources": [
+    {
+     "pmid": "23023818",
+     "doi": "10.1002/art.34677",
+     "title": "Cherry consumption and decreased risk of recurrent gout attacks.",
+     "first_author": "Zhang",
+     "year": 2012,
+     "journal": "Arthritis and rheumatism",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Cherry intake over a 2-day period was associated with a 35% lower risk of gout attacks compared with no intake (multivariate OR 0.65 [95% CI 0.50-0.85]).",
+     "funding_or_coi": "Funded by NIAMS and the Arthritis Foundation; no conflicts declared."
+    },
+    {
+     "pmid": "37679816",
+     "doi": "10.1186/s13075-023-03152-1",
+     "title": "Efficacy and safety of tart cherry supplementary citrate mixture on gout patients: a prospective, randomized, controlled study.",
+     "first_author": "Wang",
+     "year": 2023,
+     "journal": "Arthritis research & therapy",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Participants taking TaCCi mixture or citrate mixture experienced fewer gout flares than those in the sodium bicarbonate group over the study period (p < 0.05).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
    "id": "joint-pain",
    "claim": "Joint Pain",
    "type": "benefit",
@@ -1174,7 +1586,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 3,
-   "studies_basis": "Counted by hand: placebo trials that scored joint pain. One in knee arthritis, one in pain around the kneecap, one in joint pain caused by a breast cancer drug. Gout studies are described inside the row, not counted.",
+   "studies_basis": "Counted by hand: placebo trials that scored joint pain. One in knee arthritis, one in pain around the kneecap, one in joint pain caused by a breast cancer drug. Gout has its own row.",
    "counted_trials": [
     {
      "pmid": "23727631",
@@ -1213,19 +1625,11 @@
     {
      "group": "Joint pain from breast cancer drugs",
      "finding": "48 women: pain fell about 35% on concentrate and 1% on placebo over 6 weeks."
-    },
-    {
-     "group": "Gout attacks",
-     "finding": "633 people tracked for a year had 35% fewer attacks after two days of eating cherries. That study can only show a link. No placebo trial we found has shown fewer attacks."
-    },
-    {
-     "group": "Uric acid",
-     "finding": "Four trials pooled in 2026 found a small drop. The one in 50 people who actually had gout found none, at any of four doses."
     }
    ],
    "dose": "Juice: 8 oz twice a day. Concentrate: 30 to 60 mL a day.",
    "duration": "6 weeks",
-   "plain_english": "There isn't enough research to say tart cherry eases joint pain. Three small trials gave three different answers. For gout, people who eat cherries report fewer attacks, but the trial in gout patients found no change in uric acid or flares over 4 weeks. Keep taking your gout medicine.",
+   "plain_english": "There isn't enough research to say tart cherry eases joint pain. Three small trials gave three different answers. The one in knee arthritis, the kind most people have in mind, found juice no better than a placebo drink.",
    "sources": [
     {
      "pmid": "23727631",
@@ -1247,36 +1651,12 @@
      "year": 2022,
      "journal": "Sport Sciences for Health",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Tart cherry supplementation as specifically ingested in the current investigation does not appear to be effective in mediating improvements in patellofemoral pain symptoms in recreationally active individuals.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "31891407",
-     "doi": "10.1093/rheumatology/kez606",
-     "title": "Lack of effect of tart cherry concentrate dose on serum urate in people with gout.",
-     "first_author": "Stamp",
-     "year": 2020,
-     "journal": "Rheumatology (Oxford, England)",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Tart cherry concentrate had no effect on SU or urine urate excretion.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "42242852",
-     "doi": "10.6133/apjcn.202606_35(3).0008",
-     "title": "Tart cherry intake and serum uric acid: Meta-analysis of randomized controlled trials and evidence from network pharmacology.",
-     "first_author": "Zhang",
-     "year": 2026,
-     "journal": "Asia Pacific journal of clinical nutrition",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Tart cherry intake may modestly lower serum uric acid concentration, but evidence is limited in quantity and consistency.",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by the Cherry Marketing Institute, which also paid for the juice."
     }
    ],
-   "counter_evidence": "In favor: Shenouda 2022 in joint pain from breast cancer drugs, Zhang 2012 for gout attacks (not a trial), and Martin 2019, where uric acid fell 19% in 26 overweight adults who were also told to give up berries, grapes, red wine and dark chocolate.",
+   "counter_evidence": "In favor: Shenouda 2022, in joint pain from breast cancer drugs.",
    "counter_sources": [
     {
      "pmid": "34275765",
@@ -1288,30 +1668,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "TC group (23 pts) had 34.7% mean decrease in pain compared to 1.4% in P group (25 pts).",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "23023818",
-     "doi": "10.1002/art.34677",
-     "title": "Cherry consumption and decreased risk of recurrent gout attacks.",
-     "first_author": "Zhang",
-     "year": 2012,
-     "journal": "Arthritis and rheumatism",
-     "type": "observational",
-     "read": "full_text",
-     "finding_quote": "Cherry intake over a 2-day period was associated with a 35% lower risk of gout attacks compared with no intake (multivariate OR 0.65 [95% CI 0.50-0.85]).",
-     "funding_or_coi": "Funded by NIAMS and the Arthritis Foundation; no conflicts declared."
-    },
-    {
-     "pmid": "31037275",
-     "doi": "10.1093/cdn/nzz011",
-     "title": "Consumption of 100% Tart Cherry Juice Reduces Serum Urate in Overweight and Obese Adults.",
-     "first_author": "Martin",
-     "year": 2019,
-     "journal": "Current developments in nutrition",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "TCJ significantly reduced sUA concentration by 19.2% (P < 0.05)",
      "funding_or_coi": null
     }
    ]
@@ -1632,7 +1988,7 @@
     "type": "RCT",
     "read": "full_text",
     "finding_quote": "Both beverages contained 96 g carbohydrate/L providing 23 g per 240 mL (8 oz), the volume of the daily treatments.",
-    "funding_or_coi": null
+    "funding_or_coi": "Funded by the Cherry Research Committee of the Cherry Marketing Institute, which also supplied the concentrate and placebo."
    },
    {
     "pmid": "41701327",
@@ -1705,7 +2061,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Both beverages contained 96 g carbohydrate/L providing 23 g per 240 mL (8 oz), the volume of the daily treatments.",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by the Cherry Research Committee of the Cherry Marketing Institute, which also supplied the concentrate and placebo."
     },
     {
      "pmid": "16790484",
@@ -1735,7 +2091,7 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Ten days of TC supplementation did not impact any change beyond what was observed in PLA for markers of recovery",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by Increnovo LLC, which employs one author."
     },
     {
      "pmid": "30617467",
@@ -1807,13 +2163,13 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "There were no treatment or interaction effects for MVC, CMJ, DOMS, and CK (p > 0.2).",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by Iprona Lana SpA through a jointly funded studentship."
     }
    ]
   }
  ],
  "safety": {
-  "upper_limit": "We found no official limit. Trials have used up to 24 oz of juice a day for about a week, and 16 oz of juice or 60 mL of concentrate a day for about 12 weeks. The practical limit is sugar.",
+  "upper_limit": "We found no official limit. Trials have used up to 24 oz of juice a day for about a week, and 16 oz of juice or 60 mL of concentrate a day for about 12 weeks. One small gout trial used 30 mL of concentrate a day for a year. The practical limit is sugar.",
   "side_effects": "Mostly stomach trouble. Two people dropped out of one trial of 60 with diarrhea, and one person each left two other trials with stomach upset or bloating. Many studies never reported side effects at all, so mild ones are probably undercounted.",
   "interactions": "We searched for studies mixing tart cherry with blood thinners and other medicines and found none in people, so this is untested rather than cleared. Doctors who reported the kidney cases think cherry compounds act a bit like ibuprofen, so don't stack it with ibuprofen or similar painkillers if your kidneys are weak. Tested athletes: we didn't find a doping concern in the research, but pick a batch certified for sport, since any supplement can be contaminated.",
   "talk_to_clinician_first": "People with kidney disease or high potassium should avoid the concentrate unless a doctor agrees. If you have diabetes, the sugar in juice and concentrate counts. If you have gout, don't swap your medicine for cherries. We found no safety trials in pregnancy, so ask before using concentrate or capsules then.",
@@ -1901,8 +2257,20 @@
   },
   {
    "claim": "Tart cherry cures gout",
-   "reality": "No. People who eat cherries do report fewer attacks, but that study tracked habits and couldn't prove cause. When 50 people with gout took concentrate for 4 weeks, uric acid and flares didn't change at any dose. Over 9 months, cherry extract did about as well as diet advice, with no placebo group to compare. It's fine as a food, not as a replacement for medicine.",
+   "reality": "No. People who eat cherries do report fewer attacks, but that study tracked habits and couldn't prove cause. When 50 people with gout took concentrate for 4 weeks, uric acid and flares didn't change at any dose. A 12-month placebo trial in 37 people found no clear benefit either. It's fine as a food, not as a replacement for medicine.",
    "sources": [
+    {
+     "pmid": null,
+     "doi": "10.7190/shu-thesis-00517",
+     "title": "Investigating dietary recommendations, particularly tart cherries, in gout and cardiovascular disease management",
+     "first_author": "Lamb",
+     "year": 2023,
+     "journal": "Sheffield Hallam University (PhD thesis)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Compared with a placebo drink, long-term tart cherry supplementation did not present any health-promoting benefits for gout or CVD.",
+     "funding_or_coi": "Funded by the Cherry Marketing Institute."
+    },
     {
      "pmid": "31891407",
      "doi": "10.1093/rheumatology/kez606",
@@ -1926,18 +2294,6 @@
      "read": "full_text",
      "finding_quote": "Cherry intake over a 2-day period was associated with a 35% lower risk of gout attacks compared with no intake (multivariate OR 0.65 [95% CI 0.50-0.85]).",
      "funding_or_coi": "Funded by NIAMS and the Arthritis Foundation; no conflicts declared."
-    },
-    {
-     "pmid": "32453288",
-     "doi": "10.1097/RHU.0000000000001004",
-     "title": "A Randomized Internet-Based Pilot Feasibility and Planning Study of Cherry Extract and Diet Modification in Gout.",
-     "first_author": "Singh",
-     "year": 2020,
-     "journal": "Journal of clinical rheumatology : practical reports on rheumatic & musculoskeletal diseases",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "A hypothesis-testing, large Internet RCT of cherry extract versus placebo is needed.",
-     "funding_or_coi": null
     }
    ]
   },
@@ -1991,7 +2347,7 @@
   },
   {
    "claim": "It only works in studies because they ban other fruit",
-   "reality": "It's a fair worry, but the results don't fit it well. In a 2026 review, 11 of 28 sports trials limited fruit, tea or other plant-rich foods. Benefits showed up about as often in trials that let people eat normally. Uric acid is different: the biggest drop came from a trial that also banned berries, grapes, red wine and dark chocolate.",
+   "reality": "It's a fair worry, but the results don't fit it well. In a 2026 review, 11 of 28 sports trials limited fruit, tea or other plant-rich foods. Benefits showed up about as often in trials that let people eat normally. Uric acid is less clear: the one juice trial that found a drop also banned berries, grapes, red wine and dark chocolate.",
    "sources": [
     {
      "pmid": "42146083",
@@ -2027,13 +2383,13 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Participants were instructed to refrain from consuming any other anthocyanin-containing fruits and juices during the study period, including cherries, red grapes, pomegranates, berries, and their juices, red wine, or dark chocolate.",
-     "funding_or_coi": null
+     "funding_or_coi": "Funded by the Cherry Research Committee of the Cherry Marketing Institute, which also supplied the concentrate and placebo."
     }
    ]
   },
   {
    "claim": "The research is all paid for by the cherry industry",
-   "reality": "A lot of it, not all. In a 2026 review, 13 of 28 sports trials had industry money, and a cherry trade group supplied the juice for some of the sleep and heart research. One author of that review works for the same trade group. Still, several industry-funded trials found no benefit, and some independent ones did.",
+   "reality": "A lot of it, not all. In a 2026 review, 13 of 28 sports trials had industry money, and one author of that review works for a cherry trade group. The same group paid for several of the uric acid and gout studies. Still, plenty of industry-funded trials found no benefit, including the year-long gout one.",
    "sources": [
     {
      "pmid": "42146083",
@@ -2058,22 +2414,25 @@
      "read": "full_text",
      "finding_quote": "The concentrate was provided by Cherry Marketing Institute (USA).",
      "funding_or_coi": "Concentrate provided by the Cherry Marketing Institute."
+    },
+    {
+     "pmid": "34604282",
+     "doi": "10.3389/fnut.2021.733057",
+     "title": "Thirty Days of Montmorency Tart Cherry Supplementation Has No Effect on Gut Microbiome Composition, Inflammation, or Glycemic Control in Healthy Adults.",
+     "first_author": "Hillman",
+     "year": 2021,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This study was funded by a grant from The Cherry Marketing Institute.",
+     "funding_or_coi": "Funded by the Cherry Marketing Institute."
     }
    ]
   }
  ],
- "proposed_claims": [
-  {
-   "name": "Uric Acid",
-   "why": "The main reason non-athletes buy tart cherry. Five or more trials exist, including one in people with gout and a 2026 meta-analysis. It is squeezed into Joint Pain for now."
-  },
-  {
-   "name": "Gout Flares",
-   "why": "A top buyer question with its own evidence: one 633-person study, one 50-person dose trial and one 9-month pilot."
-  }
- ],
+ "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up on 2026-12-23. All 55 DOIs matched in OpenAlex with no retractions.",
+  "Scite check pending: the daily limit was used up on 2026-12-23. All 63 DOIs matched in OpenAlex with no retractions.",
   "Our recovery and soreness counts start from Zhu 2026, which has a Cherry Marketing Institute co-author. Its trial list matched the abstracts we opened, and it reports more null than positive soreness trials.",
   "The two kidney case reports do not confirm tart cherry: one was black cherry, the other just says cherry concentrate.",
   "Muscle Soreness: two reviews show a small clear drop (Xu 2026, Hill 2021) and three do not (Daab 2026, Dehghani 2025, Haria 2025), while 21 of 26 trials found nothing. Graded mixed; \"none\" is defensible.",
@@ -2083,7 +2442,13 @@
   "Blood Glucose and LDL counts are the whole review total (10), because the abstract gives no count per outcome.",
   "Several recovery and soreness trials were read as abstracts or through Zhu 2026. Kirkbride 2018 is an unpublished thesis.",
   "Ortega and others: Zhu lists Gao 2024 as diet-restricted, but the paper mainly asked people to repeat their diet.",
-  "A placebo-controlled trial of tart cherry juice for gout attacks was registered and its protocol published in 2020 (Lamb). We searched twice and found no results.",
+  "Gout Flares: the placebo trial registered as NCT03621215 (protocol: Lamb 2020) has no journal paper. It stopped early because of COVID with 38 of a planned 120 people. We found its results in Lamb 2023, a PhD thesis read in passages, not in full.",
+  "Gout Flares: four trials that found nothing makes it \"none\" by the counting rule. The trials are small, so \"too little research\" is defensible. The letter is D either way.",
+  "Gout Flares: Schlesinger 2012 compared each group only with its own starting point, so it counts as \"none\". It is a small pilot in a little-known journal.",
+  "Uric Acid: Zhang 2026 was read as an abstract. It reports 392 people in 4 trials, more than most tart cherry trials would add up to, so it may include the cherry and citrate mix (282 men). Its lower edge only just clears zero. If the mix is in there, the pooled drop is shakier than it looks.",
+  "Uric Acid: Martin 2019 reports a 19.2% drop, but its own before and after numbers (378.3 to 320.8 micromol/L) work out to about 15%. We use the mg/dL change instead.",
+  "Uric Acid: Schumacher 2013 and Howatson 2010 used a juice blend with apple juice. The Singh 2020 paper says cherry extract; Lamb 2023 lists it as tart cherry.",
+  "Recovery funding: industry money in Connolly 2006, Bowtell 2011, Bell 2015, Levers 2015, Beals 2017, Brown 2019, Hooper 2021, Wangdi 2022, Gao 2024 (all per Zhu 2026), Squires 2024 and 2026 (Iprona) and Hagele 2026 (Increnovo). Other or no funding: Howatson 2010, McCormick 2016, Lamb 2019, Ortega 2023. Not stated or not confirmed: Bell 2016, Kirkbride 2018, Quinlan 2020, Abbott 2020, Morehen 2021, Difranco 2022, Yu 2024, Sabou 2026.",
   "Product quality testing of retail tart cherry supplements was not found."
  ],
  "search_log": [
@@ -2104,8 +2469,18 @@
   },
   {
    "tool": "PubMed",
-   "query": "tart cherry AND (gout OR uric acid OR urate); cherry gout attacks randomized (searched twice for Lamb results)",
-   "results": "Zhang 2012, Stamp 2020, Singh 2020, Martin 2019, Lamb 2026, protocol 2020, no results paper"
+   "query": "tart cherry AND (gout OR uric acid OR urate); cherry gout attacks randomized (searched three times)",
+   "results": "40 hits: Zhang 2012, Stamp 2020, Singh 2020, Martin 2019, Jäger 2026, Gonzalez 2024, Hillman 2021 (two), Wang 2023, Lamb 2026, protocol 2020"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "(tart cherry OR cherry juice OR cherry concentrate) AND (uric acid OR urate OR gout) AND (placebo OR randomized OR participants)",
+   "results": "41 hits; added Lamb 2023 (thesis with the 12-month gout trial) and Schlesinger 2012"
+  },
+  {
+   "tool": "ClinicalTrials.gov",
+   "query": "cherry; gout OR hyperuricemia OR uric acid",
+   "results": "9 trials, including NCT03621215 (stopped early) and a cherry and citrate tablet trial still recruiting (NCT07613138)"
   },
   {
    "tool": "PubMed",
