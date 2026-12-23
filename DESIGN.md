@@ -441,7 +441,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Old answers:** [Calculator] changing any answer, the units included, hides the results until the button is pressed again. Switching units converts the numbers already typed; switching straight back restores them exactly. `calc.js` does both.
 - **Coming back:** [Calculator] Back, Forward or a refresh brings back every answer and the result, at once and where the visitor was. `calc.js` does it. Fiber stores nothing, so it starts over.
 - **Body fat slider:** [Calculator] starts at 20% for men and 28% for women, follows a change of sex, and stays put once it's set. `calc.js` does it.
-- **A choice that doesn't fit them:** [Calculator] grey (40% opacity) and not tappable, with one centered Haze line under the group saying which and why. See TDEE's pace buttons: a pace below BMR.
+- **A choice that doesn't fit them:** [Calculator] grey (40% opacity) and not tappable, with one centered Haze line under the group saying which and why. See TDEE's pace buttons: a pace below BMR. Never grey out every choice: the gentlest stays and stops at the limit, and the line says so.
 - **Info popover:** [Default] a "?" badge opens a Midnight Ink bubble.
 - **Expandable row:** [Default] white, outlined, 48px tall, with a lavender `+` / `−` badge on the left.
 - **FAQ:** [Calculator] a flat accordion with 2px dividers and caps questions.
