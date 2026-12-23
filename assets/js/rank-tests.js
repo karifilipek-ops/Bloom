@@ -154,10 +154,11 @@
     if (test.kind === "lift") return estimated ? "Est 1RM" : "1RM";      // the unit sits beside the number
     if (test.kind === "ffmi") return estimated ? "Est FFMI" : "FFMI";
     if (test.card) return test.card + (test.variant ? variant === "one" ? ", one hand" : ", both hands" : "");
-    return test.kind === "height" && unit === "in" ? "Height" : { lb: "lb", kg: "kg", "in": "in", cm: "cm", reps: "reps", s: "time", bpm: "bpm", "ml/kg/min": "ml/kg/min" }[unit];
+    if (test.kind === "height") return "Height";
+    return { lb: "lb", kg: "kg", "in": "in", cm: "cm", reps: "reps", s: "time", bpm: "bpm", "ml/kg/min": "ml/kg/min" }[unit];
   }
 
-  function besideScore(test, unit) { return test.kind === "lift" || test.card ? unit : ""; }      // the unit next to the big number, where the label above it is a name
+  function besideScore(test, unit) { return test.kind === "lift" || test.card || unit === "cm" ? unit : ""; }      // the unit next to the big number, where the label above it is a name
 
   // ---------- one-rep max: Brzycki, the same formula as the 1-Rep Max and Strength Standards calculators ----------
   function oneRepMax(weight, reps) { return weight * (36 / (37 - reps)); }
