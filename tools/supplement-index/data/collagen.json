@@ -1,0 +1,2621 @@
+{
+ "slug": "collagen",
+ "name": "Collagen",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Maybe worth a try for sore knees, with modest hopes. The skin results look good until you leave out the trials paid for by companies, and for muscle, whey beats it. It isn't a complete protein.",
+ "rows": [
+  {
+   "id": "skin-hydration",
+   "claim": "Skin Hydration",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 19,
+   "studies_basis": "Largest pooled count we could confirm for skin moisture: 19 trials, 954 people, from a 2026 umbrella review. Newer reviews cover 35 and 45 skin trials in total but don't say in what we read how many measured moisture.",
+   "participants": 954,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Reviews find a small gain on average. But when a 2025 review split the trials by who paid, only the company-funded ones showed it. The better-run trials found nothing. A 2026 review disagrees and says independent trials did about as well.",
+   "safety_label": null,
+   "effect_number": "Pooled SMD 0.44 (95% CI 0.15 to 0.73) in Batool 2026, after two extreme trials were removed. SMD 0.71 across 19 trials in the umbrella review. No effect in trials without company funding, or in high-quality trials (Myung 2025).",
+   "real_life": "At best, skin that's slightly better hydrated on a machine reading after 1 to 3 months. A moisturizer is a simpler place to start.",
+   "groups": [
+    {
+     "group": "Company-funded trials",
+     "finding": "Skin moisture improved."
+    },
+    {
+     "group": "Trials without company funding",
+     "finding": "No effect, in the 2025 review that split them out."
+    },
+    {
+     "group": "High-quality trials",
+     "finding": "No effect, in the same review."
+    },
+    {
+     "group": "Fish or cow collagen",
+     "finding": "Both beat placebo by a similar amount."
+    }
+   ],
+   "dose": "Mostly 2.5 to 10 g of peptides a day",
+   "duration": "4 to 12 weeks in most trials",
+   "plain_english": "This is the best-supported skin claim, and it's still shaky. On average, skin holds a little more water after a month or more of collagen. The catch is who paid: in a 2025 review, trials without company money found nothing. If you try it, give it 12 weeks and don't expect a dramatic change.",
+   "sources": [
+    {
+     "pmid": "43047141",
+     "doi": "10.1111/jocd.71041",
+     "title": "Oral Collagen Peptides and Skin Rejuvenation: A Systematic Review and an Updated Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Batool",
+     "year": 2026,
+     "journal": "J Cosmet Dermatol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "oral collagen supplementation yielded statistically significant improvements in instrumental measures of skin hydration (SMD = 0.44; 95% CI: 0.15–0.73)",
+     "funding_or_coi": "Authors declare no conflict of interest. Notes a high share of industry-funded trials."
+    },
+    {
+     "pmid": "40324552",
+     "doi": "10.1016/j.amjmed.2025.04.034",
+     "title": "Effects of Collagen Supplements on Skin Aging: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Myung SK",
+     "year": 2025,
+     "journal": "Am J Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "studies not receiving funding from pharmaceutical companies revealed no effect of collagen supplements for improving skin hydration, elasticity, and wrinkles",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41809116",
+     "doi": "10.1093/asjof/ojag018",
+     "title": "Collagen Supplementation for Skin and Musculoskeletal Health: An Umbrella Review of Meta-Analyses on Elasticity, Hydration, and Structural Outcomes.",
+     "first_author": "Ravindran R",
+     "year": 2026,
+     "journal": "Aesthet Surg J Open Forum",
+     "type": "umbrella review",
+     "read": "full_text",
+     "finding_quote": "Collagen supplementation demonstrates consistent and clinically meaningful benefits for dermal, bone, and muscular health.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43226024",
+     "doi": "10.1017/S0007114526109945",
+     "title": "Effects of Oral Collagen Derived From Different Animal Sources for Skin Anti-Aging: A Systematic Review and Network Meta-Analysis.",
+     "first_author": "Wu TJ",
+     "year": 2026,
+     "journal": "Br J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "fish-derived collagen (SMD = 0.695, 95% CI [0.330, 1.060]) and bovine-derived collagen (SMD = 0.847, 95% CI [0.218, 1.477]) significantly increased skin hydration compared with placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2025 review of 23 trials found no effect on skin moisture in trials without company funding or in high-quality trials. A 2026 letter in the same journal questions that review; we could only see its title.",
+   "counter_sources": [
+    {
+     "pmid": "40324552",
+     "doi": "10.1016/j.amjmed.2025.04.034",
+     "title": "Effects of Collagen Supplements on Skin Aging: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Myung SK",
+     "year": 2025,
+     "journal": "Am J Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "studies not receiving funding from pharmaceutical companies revealed no effect of collagen supplements for improving skin hydration, elasticity, and wrinkles",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42342959",
+     "doi": "10.1038/s41430-026-01778-3",
+     "title": "Efficacy and safety of hydrolyzed collagen supplementation on skin health outcomes: a systematic literature review of randomized controlled trials.",
+     "first_author": "Bassila C",
+     "year": 2026,
+     "journal": "Eur J Clin Nutr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "The majority of included trials were rated as having a high risk of bias.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "skin-aging",
+   "claim": "Skin Aging",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 23,
+   "studies_basis": "Myung 2025: 23 trials, 1,474 people, covering moisture, elasticity and wrinkles. Not every trial measured wrinkles. The newer Batool 2026 review has 35 trials in total but doesn't give a wrinkle-only count in what we read.",
+   "participants": 1474,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Elasticity improves on average, but the wrinkle result fell apart once one extreme trial was removed. In the 2025 review, neither independent trials nor the better-run ones found any improvement.",
+   "safety_label": null,
+   "effect_number": "Elasticity SMD 0.62 (95% CI 0.15 to 1.10) after two extreme trials were removed; it was -0.00 before. Wrinkles SMD -0.06 (-0.18 to 0.06) after one extreme trial was removed (Batool 2026).",
+   "real_life": "Don't expect fewer wrinkles you can see in the mirror.",
+   "groups": [
+    {
+     "group": "Wrinkles",
+     "finding": "No real change once one extreme result was taken out."
+    },
+    {
+     "group": "Elasticity",
+     "finding": "Better on average, mostly after 12 weeks, but results vary a lot between trials."
+    },
+    {
+     "group": "Company-funded trials",
+     "finding": "Better elasticity and wrinkles."
+    },
+    {
+     "group": "Trials without company funding",
+     "finding": "No effect on either."
+    }
+   ],
+   "dose": "Mostly 2.5 to 10 g of peptides a day",
+   "duration": "8 to 12 weeks in most trials",
+   "plain_english": "Collagen probably won't smooth your wrinkles. Skin may get a bit springier after about 12 weeks, but that result leans on trials paid for by companies. When a 2025 review looked only at independent trials, there was nothing left, and its authors said there's no good evidence for using collagen against skin aging.",
+   "sources": [
+    {
+     "pmid": "40324552",
+     "doi": "10.1016/j.amjmed.2025.04.034",
+     "title": "Effects of Collagen Supplements on Skin Aging: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Myung SK",
+     "year": 2025,
+     "journal": "Am J Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There is currently no clinical evidence to support the use of collagen supplements to prevent or treat skin aging.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43047141",
+     "doi": "10.1111/jocd.71041",
+     "title": "Oral Collagen Peptides and Skin Rejuvenation: A Systematic Review and an Updated Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Batool",
+     "year": 2026,
+     "journal": "J Cosmet Dermatol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "were statistical artifacts driven by high-leverage outliers and severe inter-study heterogeneity",
+     "funding_or_coi": "Authors declare no conflict of interest. Notes a high share of industry-funded trials."
+    },
+    {
+     "pmid": "23949208",
+     "doi": "10.1159/000351376",
+     "title": "Oral supplementation of specific collagen peptides has beneficial effects on human skin physiology: a double-blind, placebo-controlled study.",
+     "first_author": "Proksch E",
+     "year": 2014,
+     "journal": "Skin Pharmacol Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "skin elasticity in both CH dosage groups showed a statistically significant improvement in comparison to placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Batool 2026 (35 trials) finds better elasticity and says independent trials did about as well as sponsored ones. It also says the wrinkle result isn't solid.",
+   "counter_sources": [
+    {
+     "pmid": "43047141",
+     "doi": "10.1111/jocd.71041",
+     "title": "Oral Collagen Peptides and Skin Rejuvenation: A Systematic Review and an Updated Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Batool",
+     "year": 2026,
+     "journal": "J Cosmet Dermatol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Independently conducted trials [44, 48] reported effect sizes comparable to those observed in sponsored studies",
+     "funding_or_coi": "Authors declare no conflict of interest. Notes a high share of industry-funded trials."
+    }
+   ]
+  },
+  {
+   "id": "joint-pain",
+   "claim": "Joint Pain",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "Hand count of placebo-controlled trials of collagen peptides alone. The biggest pooled count (25 trials, Liang 2024) mixes peptides with undenatured type II collagen, a different product. Not counted: UC-II trials, trials with no placebo (Trč 2011), and cartilage blends.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "9 of 14 trials beat placebo, 2 were split and 3 found nothing. The relief is modest, and a review of the knee arthritis trials rated every one as likely to be biased. Several winners used a collagen maker's own product.",
+   "safety_label": null,
+   "effect_number": "Knee arthritis: 13.6 points better on a 0 to 100 pain scale (95% CI 6.6 to 20.7; 11 trials, I² 88%). Active people: 21.9 vs 15.6 and 19.5 vs 13.9 points of improvement on 0 to 100. All collagen types pooled: SMD -0.35 (-0.48 to -0.22).",
+   "real_life": "In two trials of active young adults, pain dropped about 6 points out of 100 more with collagen than with a placebo. Our bar for a change you'd clearly notice is 10.",
+   "groups": [
+    {
+     "group": "Active people with sore knees",
+     "finding": "About 6 points out of 100 better than placebo in two trials by the same team, using a maker's product. A separate trial of 167 active older adults found no difference."
+    },
+    {
+     "group": "People with knee arthritis",
+     "finding": "About 14 points out of 100 better than placebo in a 2025 review, but results varied a lot and the trials were weak."
+    },
+    {
+     "group": "Undenatured type II (UC-II, 40 mg)",
+     "finding": "A different product. The best independent trial, in 216 people with knee arthritis, found it no better than placebo."
+    },
+    {
+     "group": "Independent trials",
+     "finding": "Almost none. According to a 2026 critique, the largest arthritis review didn't rate a single placebo trial as independently funded. A publicly funded UC-II trial has come out since, and it found nothing."
+    }
+   ],
+   "dose": "5 to 10 g of peptides a day",
+   "duration": "3 to 6 months",
+   "plain_english": "Collagen may take the edge off sore knees, and it's one of the more reasonable things to try it for. But everyone's pain improves in these trials, placebo included, and collagen only adds a bit on top. Give it 3 months at 10 g a day, and stop if nothing changes. It doesn't replace strength work, and lasting joint pain needs a proper check.",
+   "sources": [
+    {
+     "pmid": "39212129",
+     "doi": "10.55563/clinexprheumatol/kflfr5",
+     "title": "Effect of collagen supplementation on knee osteoarthritis: an updated systematic review and meta-analysis of randomised controlled trials.",
+     "first_author": "Simental-Mendía M",
+     "year": 2025,
+     "journal": "Clin Exp Rheumatol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "pain scores [MD, -13.63 (95% CI -20.67, -6.58); I2=88%; p=0.00001], favouring collagen supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38218227",
+     "doi": "10.1016/j.joca.2023.12.010",
+     "title": "Efficacy and safety of collagen derivatives for osteoarthritis: A trial sequential meta-analysis.",
+     "first_author": "Liang CW",
+     "year": 2024,
+     "journal": "Osteoarthritis Cartilage",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Collagen derivatives exerted small-to-moderate effects on pain alleviation (standardized mean difference [SMD] -0.35, 95% confidence interval [CI] -0.48 to -0.22, moderate certainty)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37717022",
+     "doi": "10.1186/s13018-023-04182-w",
+     "title": "Analgesic efficacy of collagen peptide in knee osteoarthritis: a meta-analysis of randomized controlled trials.",
+     "first_author": "Lin CR",
+     "year": 2023,
+     "journal": "J Orthop Surg Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "All these trials were considered to have a high risk of bias.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33562729",
+     "doi": "10.3390/nu13020523",
+     "title": "The Influence of Specific Bioactive Collagen Peptides on Knee Joint Discomfort in Young Physically Active Adults: A Randomized Controlled Trial.",
+     "first_author": "Zdzieblik D",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "led to a statistically significant reduction of activity-related joint pain in young active adults suffering from knee joint discomfort",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28177710",
+     "doi": "10.1139/apnm-2016-0390",
+     "title": "Improvement of activity-related knee joint discomfort following supplementation of specific collagen peptides.",
+     "first_author": "Zdzieblik D",
+     "year": 2017,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "supplementation of specific collagen peptides in young adults with functional knee problems led to a statistically significant improvement of activity-related joint pain",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38928934",
+     "doi": "10.3390/ijerph21060687",
+     "title": "Impact of Specific Bioactive Collagen Peptides on Joint Discomforts in the Lower Extremity during Daily Activities: A Randomized Controlled Trial.",
+     "first_author": "Schulze C",
+     "year": 2024,
+     "journal": "Int J Environ Res Public Health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The daily intake of 5 g of SCP seems to benefit healthy adults with hip and knee joint discomforts by reducing pain during daily activities.",
+     "funding_or_coi": "Used a branded peptide from Gelita, a collagen maker."
+    },
+    {
+     "pmid": "18416885",
+     "doi": "10.1185/030079908x291967",
+     "title": "24-Week study on the use of collagen hydrolysate as a dietary supplement in athletes with activity-related joint pain.",
+     "first_author": "Clark KL",
+     "year": 2008,
+     "journal": "Curr Med Res Opin",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "six parameters showed statistically significant changes with the dietary supplement collagen hydrolysate (CH) compared with placebo",
+     "funding_or_coi": "One author works for Gelita, a collagen maker (affiliation in OpenAlex)."
+    },
+    {
+     "pmid": "19212858",
+     "doi": "10.1080/09637480802498820",
+     "title": "A randomized controlled trial on the efficacy and safety of a food ingredient, collagen hydrolysate, for improving joint comfort.",
+     "first_author": "Benito-Ruiz P",
+     "year": 2009,
+     "journal": "Int J Food Sci Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a significant improvement in knee joint comfort as assessed by visual analogue scales to assess pain and the Womac pain subscale.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40977985",
+     "doi": "10.3389/fnut.2025.1644899",
+     "title": "Efficacy and safety of low-molecular-weight collagen peptides in knee osteoarthritis: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Park SY",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "LMCP supplementation significantly reduced WOMAC pain compared to the placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39839727",
+     "doi": "10.1016/j.conctc.2024.101424",
+     "title": "Oral administration of hydrolyzed collagen alleviates pain and enhances functionality in knee osteoarthritis: Results from a randomized, double-blind, placebo-controlled study.",
+     "first_author": "Carrillo-Norte JA",
+     "year": 2025,
+     "journal": "Contemp Clin Trials Commun",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the verum group exhibited significant reductions in VAS pain scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40507417",
+     "doi": "10.3390/jcm14113655",
+     "title": "Evaluation of the Efficacy and Safety of CollaSel PRO^®^ Type I and Type III Hydrolyzed Collagen Peptides in the Treatment of Osteoarthritis: A Double-Blind, Placebo-Controlled, Randomized Clinical Trial.",
+     "first_author": "Demir-Dora D",
+     "year": 2025,
+     "journal": "J Clin Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "WOMAC scores were significantly lower in comparing HCP and placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24852756",
+     "doi": "10.1002/jsfa.6752",
+     "title": "A double-blind, placebo-controlled, randomised, clinical study on the effectiveness of collagen peptide on osteoarthritis.",
+     "first_author": "Kumar S",
+     "year": 2015,
+     "journal": "J Sci Food Agric",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "all the score levels of WOMAC, VAS and QOL decreased significantly (P < 0.01) in the study group compared to placebo group in Visit 7",
+     "funding_or_coi": "Most authors work for Nitta Gelatin, a collagen maker (affiliation in OpenAlex)."
+    },
+    {
+     "pmid": "36918892",
+     "doi": "10.1186/s12937-023-00837-w",
+     "title": "Randomized, double-blind, four-arm pilot study on the effects of chicken essence and type II collagen hydrolysate on joint, bone, and muscle functions.",
+     "first_author": "Chen CC",
+     "year": 2023,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "All groups exhibited similar levels of improvement in WOMAC index scores after 24 weeks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37551682",
+     "doi": "10.1080/15502783.2023.2243252",
+     "title": "Collagen peptides supplementation improves function, pain, and physical and mental outcomes in active adults.",
+     "first_author": "Kviatkovsky SA",
+     "year": 2023,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "pain only improved in high frequency exercisers (>180 min/week)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 167-person trial from a Dutch university hospital found pain fell 1.6 points out of 10 with collagen and 1.9 with placebo. A publicly funded trial of UC-II in 216 people with knee arthritis found nothing either. Two older arthritis trials of peptides found no overall pain benefit. A 2026 critique points out that the largest review's pooled result falls just short of the size its own authors said would matter.",
+   "counter_sources": [
+    {
+     "pmid": "31990581",
+     "doi": "10.1139/apnm-2019-0654",
+     "title": "Effectiveness of collagen supplementation on pain scores in healthy individuals with self-reported knee pain: a randomized controlled trial.",
+     "first_author": "Bongers CCWG",
+     "year": 2020,
+     "journal": "Appl Physiol Nutr Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CP supplementation over a 12-week period does not reduce knee pain in healthy, active, middle-aged to elderly individuals",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42698930",
+     "doi": "10.2106/JBJS.OA.26.00225",
+     "title": "A Comparison of Clinical Outcomes Among Undenatured Collagen Type II, Glucosamine Sulfate, and Diacerein on Osteoarthritic Knee Treatment: A Randomized Clinical Trial.",
+     "first_author": "Narkbunnam R",
+     "year": 2026,
+     "journal": "JB JS Open Access",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At Week 24, no supplement demonstrated superiority over placebo.",
+     "funding_or_coi": "Funded by a Thai university hospital, a medical association and a government drug maker."
+    },
+    {
+     "pmid": null,
+     "doi": "10.22230/ijdrp.2026v8n2a631",
+     "title": "Insufficient Evidence for Collagen Supplementation: A Critical Examination of Skin, Musculoskeletal, and Joint Health Claims",
+     "first_author": "Goldman D",
+     "year": 2026,
+     "journal": "Int J Dis Reversal Prev",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "classified as independently funded no trial that tested oral collagen against placebo in knee osteoarthritis",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "21251991",
+     "doi": "10.1016/j.joca.2011.01.001",
+     "title": "Change in knee osteoarthritis cartilage detected by delayed gadolinium enhanced magnetic resonance imaging following treatment with collagen hydrolysate: a pilot randomized controlled trial.",
+     "first_author": "McAlindon TE",
+     "year": 2011,
+     "journal": "Osteoarthritis Cartilage",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No other significant changes between the two groups were seen in the other four regions, or in any of the T2 values or in the clinical outcomes.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11071580",
+     "doi": "10.1053/sarh.2000.9622",
+     "title": "Role of collagen hydrolysate in bone and joint disease.",
+     "first_author": "Moskowitz RW",
+     "year": 2000,
+     "journal": "Semin Arthritis Rheum",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "results showed no statistically significant differences for the total study group (all sites) for differences of mean pain score for pain",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "18416885",
+     "who": "147 college athletes, 10 g, 24 weeks (Clark 2008)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28177710",
+     "who": "139 young athletes with knee pain, 5 g, 12 weeks (Zdzieblik 2017)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33562729",
+     "who": "180 active young adults with knee pain, 5 g, 12 weeks (Zdzieblik 2021)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38928934",
+     "who": "182 adults with hip or knee pain, 5 g, 12 weeks (Schulze 2024)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31990581",
+     "who": "167 active older adults with knee pain, 10 g, 12 weeks (Bongers 2020)",
+     "result": "none"
+    },
+    {
+     "pmid": "37551682",
+     "who": "Active middle-aged adults, 10 or 20 g, 9 months; pain better only in frequent exercisers (Kviatkovsky 2023)",
+     "result": "split"
+    },
+    {
+     "pmid": "39839727",
+     "who": "Knee arthritis, 10 g, 6 months (Carrillo-Norte 2025)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40507417",
+     "who": "160 people with arthritis, 10 g, 8 weeks (Demir-Dora 2025)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36918892",
+     "who": "160 people with knee arthritis, type II hydrolysate; better at 14 days, same at 24 weeks (Chen 2023)",
+     "result": "split"
+    },
+    {
+     "pmid": "40977985",
+     "who": "80 people with knee arthritis, 3 g, 180 days (Park 2025)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24852756",
+     "who": "Knee arthritis, 13 weeks (Kumar 2015)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19212858",
+     "who": "250 people with knee arthritis, 10 g, 6 months (Benito-Ruiz 2009)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "21251991",
+     "who": "30 people with mild knee arthritis, 48 weeks (McAlindon 2011)",
+     "result": "none"
+    },
+    {
+     "pmid": "11071580",
+     "who": "Arthritis, 10 g, trial across three countries; no difference overall (from a review, Moskowitz 2000)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 16,
+   "studies_basis": "Hand count of trials comparing collagen with a placebo during training or daily use. The newest pooled result (Bischof 2024) covers 8 trials and 418 people and misses several newer ones. Seyhan 2026 (40 men) is left out because it doesn't clearly report collagen against placebo. Trials against whey are described in the groups, not counted.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "7 of 16 placebo trials found more muscle or lean mass, 1 was split and 8 found nothing. Several of the winners used one maker's peptides. Against whey, collagen builds less.",
+   "safety_label": null,
+   "effect_number": "Lean mass vs placebo: SMD 0.48 (95% CI 0.22 to 0.74), 8 trials, 418 people (Bischof 2024). In kg: +4.2 vs +2.9, +3.4 vs +1.8 and +0.8 vs +0.3. Vs whey matched for leucine: thigh thickness +5.6% vs +8.4%, biceps +6.0% vs +10.1%.",
+   "real_life": "In the trials that worked, the extra lean mass over placebo was about 1 to 3.5 lb (0.5 to 1.6 kg) in 12 weeks. Some of that may be connective tissue, not muscle.",
+   "groups": [
+    {
+     "group": "Against a placebo",
+     "finding": "A real split: about half the trials found a gain. A placebo has no protein, so this shows extra protein can help, not that collagen is special."
+    },
+    {
+     "group": "Against whey",
+     "finding": "Whey won in a 10-week trial of 22 young adults: biceps grew about 10% with whey and 6% with collagen. Strength was the same."
+    },
+    {
+     "group": "Older adults",
+     "finding": "In 53 older men with muscle loss, 15 g a day plus lifting added about 3 lb (1.3 kg) more lean mass than placebo. In tests of muscle building in older adults, whey worked and collagen didn't."
+    },
+    {
+     "group": "What kind of tissue grows",
+     "finding": "One trial found more lean mass but no bigger muscle fibers, so the gain may be connective tissue."
+    }
+   ],
+   "dose": "15 g a day, near training",
+   "duration": "8 to 16 weeks",
+   "plain_english": "Collagen is a weak muscle-building protein. It beat a placebo in about half the trials, but a placebo is an empty drink. When collagen went up against whey, whey built more muscle. If you buy powder to grow, buy whey, soy or another complete protein, and don't count collagen toward your protein goal.",
+   "sources": [
+    {
+     "pmid": "39060741",
+     "doi": "10.1007/s40279-024-02079-0",
+     "title": "Impact of Collagen Peptide Supplementation in Combination with Long-Term Physical Training on Strength, Musculotendinous Remodeling, Functional Recovery, and Body Composition in Healthy Adults: A Systematic Review with Meta-analysis.",
+     "first_author": "Bischof K",
+     "year": 2024,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The GRADE approach revealed a moderate certainty of evidence for body composition, a very low certainty for tendon morphology and mechanical properties, and a low certainty for the remaining.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35042187",
+     "doi": "10.1123/ijsnem.2021-0265",
+     "title": "Whey Protein Supplementation Is Superior to Leucine-Matched Collagen Peptides to Increase Muscle Thickness During a 10-Week Resistance Training Program in Untrained Young Adults.",
+     "first_author": "Jacinto JL",
+     "year": 2022,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with WP was superior to leucine content-matched CP supplementation in increasing muscle size, but not strength and power, after a 10-week RT program in young adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33946565",
+     "doi": "10.3390/ijerph18094837",
+     "title": "The Influence of Specific Bioactive Collagen Peptides on Body Composition and Muscle Strength in Middle-Aged, Untrained Men: A Randomized Controlled Trial.",
+     "first_author": "Zdzieblik D",
+     "year": 2021,
+     "journal": "Int J Environ Res Public Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a statistically significantly higher increase in fat free mass (p = 0.010) and decrease in fat mass (p = 0.023) in the CP-G compared with the P-G",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26353786",
+     "doi": "10.1017/S0007114515002810",
+     "title": "Collagen peptide supplementation in combination with resistance training improves body composition and increases muscle strength in elderly sarcopenic men: a randomised controlled trial.",
+     "first_author": "Zdzieblik D",
+     "year": 2015,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "FFM (TG +4·2 (sd 2·31) kg/PG +2·9 (sd 1·84) kg; P<0·05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31010031",
+     "doi": "10.3390/nu11040892",
+     "title": "Specific Collagen Peptides in Combination with Resistance Training Improve Body Composition and Regional Muscle Strength in Premenopausal Women: A Randomized Controlled Trial.",
+     "first_author": "Jendricke P",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "resistance training in combination with supplementation of SCP induced a significantly higher increase in fat-free mass and hand-grip strength than resistance training and placebo supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33330579",
+     "doi": "10.3389/fnut.2020.580918",
+     "title": "Influence of Specific Collagen Peptides and Concurrent Training on Cardiometabolic Parameters and Performance Indices in Women: A Randomized Controlled Trial.",
+     "first_author": "Jendricke P",
+     "year": 2020,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "TG had a higher increase in FFM (0.8 ± 0.9 kg) compared to the CG (0.3 ± 1.0 kg)",
+     "funding_or_coi": "Used a branded peptide from Gelita, a collagen maker."
+    },
+    {
+     "pmid": "31126103",
+     "doi": "10.3390/nu11051154",
+     "title": "Prolonged Collagen Peptide Supplementation and Resistance Exercise Training Affects Body Composition in Recreationally Active Men.",
+     "first_author": "Kirmse M",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the observed increase in FFM was not reflected in differences in fCSA hypertrophy between groups",
+     "funding_or_coi": "Used a branded peptide from Gelita, a collagen maker."
+    },
+    {
+     "pmid": "36433662",
+     "doi": "10.1111/apha.13903",
+     "title": "The effect of specific bioactive collagen peptides on function and muscle remodeling during human resistance training.",
+     "first_author": "Balshaw TG",
+     "year": 2023,
+     "journal": "Acta Physiol (Oxf)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CP supplementation amplified the quadriceps and total muscle volume increases induced by RT",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Eight placebo trials found no extra muscle. In a tracer study, 30 g a day for a week didn't raise the building of muscle or its connective tissue above placebo. ",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.22230/ijdrp.2026v8n2a631",
+     "title": "Insufficient Evidence for Collagen Supplementation: A Critical Examination of Skin, Musculoskeletal, and Joint Health Claims",
+     "first_author": "Goldman D",
+     "year": 2026,
+     "journal": "Int J Dis Reversal Prev",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Critical examination of remarkable body composition claims identified significant mechanistic implausibility regarding leucine content and proposed anabolic pathways.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39086044",
+     "doi": "10.1249/MSS.0000000000003519",
+     "title": "Collagen Peptide Supplementation during Training Does Not Further Increase Connective Tissue Protein Synthesis Rates.",
+     "first_author": "Kirmse M",
+     "year": 2024,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Collagen peptide supplementation did not result in higher myofibrillar or muscle connective protein synthesis rates",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38762187",
+     "doi": "10.1016/j.ajcnut.2024.05.009",
+     "title": "The effects of whey, pea, and collagen protein supplementation beyond the recommended dietary allowance on integrated myofibrillar protein synthetic rates in older males: a randomized controlled trial.",
+     "first_author": "McKendry J",
+     "year": 2024,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Integrated MPS was increased during supplemental with whey",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31919527",
+     "doi": "10.1093/ajcn/nqz332",
+     "title": "Whey protein but not collagen peptides stimulate acute and longer-term muscle protein synthesis with and without resistance exercise in healthy older women: a randomized controlled trial.",
+     "first_author": "Oikawa SY",
+     "year": 2020,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Longer-term MPS was greater in WP than in CP in both Rest and Exercise (P < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40623147",
+     "doi": "10.1249/MSS.0000000000003814",
+     "title": "Collagen Peptide Supplementation Enhances Muscle-Tendon Stiffness and Explosive Strength: A 16-wk Randomized Controlled Trial.",
+     "first_author": "Miyamoto N",
+     "year": 2025,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant changes were observed in MG or Achilles tendon cross-sectional area",
+     "funding_or_coi": "Several authors work for Morinaga, a food company (affiliation in OpenAlex)."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "26353786",
+     "who": "53 older men with muscle loss, 15 g, 12 weeks (Zdzieblik 2015)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33946565",
+     "who": "97 men in three groups, 15 g, 12 weeks (Zdzieblik 2021)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31010031",
+     "who": "77 women, 15 g, 12 weeks (Jendricke 2019)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33330579",
+     "who": "59 women, 15 g, 12 weeks (Jendricke 2020)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31091754",
+     "who": "25 men, 15 g, 12 weeks (Oertzen-Hagemann 2019)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36433662",
+     "who": "39 men, 15 g, 15 weeks, muscle size on MRI (Balshaw 2023)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35403756",
+     "who": "40 men, 5 g, 14 weeks, calf thickness (Jerger 2022)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31126103",
+     "who": "57 men, 15 g, 12 weeks; lean mass better, muscle fiber size the same (Kirmse 2019)",
+     "result": "split"
+    },
+    {
+     "pmid": "31427869",
+     "who": "30 older men, 8 weeks (Centner 2019)",
+     "result": "none"
+    },
+    {
+     "pmid": "37424319",
+     "who": "50 men, 5 g, 14 weeks (Jerger 2023, tendon trial)",
+     "result": "none"
+    },
+    {
+     "pmid": "38035363",
+     "who": "55 men, 15 g, 12 weeks (Bischof 2023)",
+     "result": "none"
+    },
+    {
+     "pmid": "37935999",
+     "who": "32 men, running plus lifting, 12 weeks (Jerger 2023)",
+     "result": "none"
+    },
+    {
+     "pmid": "40100255",
+     "who": "20 middle-aged men, 30 g, 12 weeks (Nulty 2025)",
+     "result": "none"
+    },
+    {
+     "pmid": "40992424",
+     "who": "22 women hockey players, 30 g, 8 weeks (Nulty 2025)",
+     "result": "none"
+    },
+    {
+     "pmid": "36776971",
+     "who": "17 women soccer players, 30 g, 10 weeks (Lee 2023)",
+     "result": "none"
+    },
+    {
+     "pmid": "40623147",
+     "who": "50 inactive young men, 10 g, 16 weeks (Miyamoto 2025)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "Bischof 2024 meta-analysis: 11 trials, 511 people, maximum strength.",
+   "participants": 511,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Pooled together, 11 trials show a gain too small to matter. A second 2024 review found no clear gain at all, and an eight-trial review of tendon studies saw no strength benefit either.",
+   "safety_label": null,
+   "effect_number": "Maximum strength SMD 0.19 (95% CI 0.07 to 0.31), low certainty (Bischof 2024). A second review found 0.08 (-0.12 to 0.27) (Kirmse 2024).",
+   "real_life": "Your lifts go up from training. Collagen adds next to nothing you could spot in your logbook.",
+   "groups": [
+    {
+     "group": "Against whey",
+     "finding": "Strength gains were the same in a 10-week trial of 22 young adults."
+    },
+    {
+     "group": "Older men with muscle loss",
+     "finding": "Leg strength rose about twice as much with 15 g a day as with placebo in one 53-person trial."
+    }
+   ],
+   "dose": "5 to 30 g a day",
+   "duration": "8 to 16 weeks",
+   "plain_english": "Collagen won't make you noticeably stronger. People in these trials got stronger because they lifted, and the collagen groups ended up almost level with the placebo groups. Creatine and enough complete protein are better uses of your money.",
+   "sources": [
+    {
+     "pmid": "39060741",
+     "doi": "10.1007/s40279-024-02079-0",
+     "title": "Impact of Collagen Peptide Supplementation in Combination with Long-Term Physical Training on Strength, Musculotendinous Remodeling, Functional Recovery, and Body Composition in Healthy Adults: A Systematic Review with Meta-analysis.",
+     "first_author": "Bischof K",
+     "year": 2024,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "maximal strength (SMD 0.19, p < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.5960/dzsm.2024.605",
+     "title": "Collagen Peptide Supplementation and Musculoskeletal Performance: A Systematic Review and Meta-Analysis",
+     "first_author": "Kirmse M",
+     "year": 2024,
+     "journal": "Ger J Sports Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the meta-analysis revealed no significant effect of CP on strength-related performance parameters (SMD=0.079 [-0.120 to 0.273], p=0.445)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41900537",
+     "doi": "10.3390/jfmk11010130",
+     "title": "Collagen Supplementation on Tendon-Related Structural and Performance Outcomes: A Systematic Review.",
+     "first_author": "Buchalski A",
+     "year": 2026,
+     "journal": "J Funct Morphol Kinesiol",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Muscle strength improved with training in all trials, but no additive effects of collagen were observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35042187",
+     "doi": "10.1123/ijsnem.2021-0265",
+     "title": "Whey Protein Supplementation Is Superior to Leucine-Matched Collagen Peptides to Increase Muscle Thickness During a 10-Week Resistance Training Program in Untrained Young Adults.",
+     "first_author": "Jacinto JL",
+     "year": 2022,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with WP was superior to leucine content-matched CP supplementation in increasing muscle size, but not strength and power, after a 10-week RT program in young adults.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In older men with muscle loss, leg strength rose 16.5 Nm with collagen and 7.3 Nm with placebo.",
+   "counter_sources": [
+    {
+     "pmid": "26353786",
+     "doi": "10.1017/S0007114515002810",
+     "title": "Collagen peptide supplementation in combination with resistance training improves body composition and increases muscle strength in elderly sarcopenic men: a randomised controlled trial.",
+     "first_author": "Zdzieblik D",
+     "year": 2015,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "IQS (TG +16·5 (sd 12·9) Nm/PG +7·3 (sd 13·2) Nm; P<0·05)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "claim": "Recovery",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Hand count of placebo-controlled trials that measured strength or jump recovery after hard exercise. A 2024 review pooled only 3 to 4 of them.",
+   "participants": 217,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "2 of 7 trials found faster recovery, 2 were split and 3 found nothing. They're small, and they used different doses and tests.",
+   "safety_label": null,
+   "effect_number": "Strength recovery: SMD 0.26 at 24 hours and 0.31 (95% CI -0.04 to 0.66) at 48 hours, neither clear. Jump height at 48 hours: 0.43 (0.01 to 0.84), 3 trials (Bischof 2024).",
+   "real_life": "In one trial of 24 men, jump height was back to about 90% two days after hard jumping with collagen, and about 79% with placebo. Max strength was no different.",
+   "groups": [
+    {
+     "group": "Jumping",
+     "finding": "The most promising part: jump height came back a bit faster in a few small trials."
+    },
+    {
+     "group": "Max strength",
+     "finding": "No clear difference when trials are pooled."
+    },
+    {
+     "group": "One dose after a workout",
+     "finding": "No help after a downhill run in 33 men, for collagen or for dairy protein."
+    }
+   ],
+   "dose": "10 to 20 g a day",
+   "duration": "From a few days to 12 weeks",
+   "plain_english": "You might get your spring back a little sooner after a brutal session, but the trials don't agree. The better results came from taking it daily for a week or more, not from one scoop after training. Sleep, food and enough total protein come first.",
+   "sources": [
+    {
+     "pmid": "38035363",
+     "doi": "10.3389/fnut.2023.1266056",
+     "title": "Influence of specific collagen peptides and 12-week concurrent training on recovery-related biomechanical characteristics following exercise-induced muscle damage-A randomized controlled trial.",
+     "first_author": "Bischof K",
+     "year": 2023,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly improved markers reflecting recovery, specifically in maximal, explosive, and reactive strength",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30783776",
+     "doi": "10.1007/s00726-019-02706-5",
+     "title": "The effects of collagen peptides on muscle damage, inflammation and bone turnover following exercise: a randomized, controlled trial.",
+     "first_author": "Clifford T",
+     "year": 2019,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "CMJ height recovered quicker with CP than CON at 48 h",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37133292",
+     "doi": "10.1080/15502783.2023.2206392",
+     "title": "Dietary collagen peptides alleviate exercise-induced muscle soreness in healthy middle-aged males: a randomized double-blinded crossover clinical trial.",
+     "first_author": "Kuwaba K",
+     "year": 2023,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "muscle strength was significantly higher in the active group than in the placebo group (85.2 ± 27.8 kg versus 80.5 ± 25.3 kg, p = 0.035)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34808597",
+     "doi": "10.1123/ijsnem.2020-0313",
+     "title": "Collagen and Vitamin C Supplementation Increases Lower Limb Rate of Force Development.",
+     "first_author": "Lis DM",
+     "year": 2022,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No difference was observed in maximal force or squat jump parameters.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three of the seven trials found no recovery benefit over placebo.",
+   "counter_sources": [
+    {
+     "pmid": "39771010",
+     "doi": "10.3390/nu16244389",
+     "title": "Comparing the Effects of Collagen Hydrolysate and Dairy Protein on Recovery from Eccentric Exercise: A Double Blind, Placebo-Controlled Study.",
+     "first_author": "Barclay R",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no group or interaction effects (all p > 0.05) were observed for any of the outcome measures",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42228163",
+     "doi": "10.1007/s00421-026-06288-5",
+     "title": "Impact of gelatin supplementation on indices of skeletal muscle recovery: a pilot study.",
+     "first_author": "Graham RR",
+     "year": 2026,
+     "journal": "Eur J Appl Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant group by time interactions were detected",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33186897",
+     "doi": "10.1123/ijsnem.2020-0149",
+     "title": "Effects of Collagen Peptides on Recovery Following Eccentric Exercise in Resistance-Trained Males-A Pilot Study.",
+     "first_author": "Prowting JL",
+     "year": 2021,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither collagen biomarker changed significantly at any time point.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "30783776",
+     "who": "24 active men, 20 g; jump better at 48 hours, strength not (Clifford 2019)",
+     "result": "split"
+    },
+    {
+     "pmid": "33186897",
+     "who": "15 men who lift, 15 g; held jump height, but not shown to beat placebo (Prowting 2021)",
+     "result": "none"
+    },
+    {
+     "pmid": "37133292",
+     "who": "18 middle-aged men, 10 g; stronger at 48 hours (Kuwaba 2023)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38035363",
+     "who": "55 men, 15 g, 12 weeks; strength and jump back faster (Bischof 2023)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39771010",
+     "who": "33 active men, 25 g after a downhill run (Barclay 2024)",
+     "result": "none"
+    },
+    {
+     "pmid": "42228163",
+     "who": "22 adults, 15 g gelatin twice a day (Graham 2026)",
+     "result": "none"
+    },
+    {
+     "pmid": "34808597",
+     "who": "50 athletes, 20 g plus vitamin C, 3 weeks; explosive strength recovered, max force the same (Lis 2022)",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "muscle-soreness",
+   "claim": "Muscle Soreness",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Hand count of placebo-controlled trials. The pooled result in Bischof 2024 covers 5 trials and 135 people. One small trial of a cartilage blend is left out.",
+   "participants": 167,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "5 of 6 trials found no real difference in soreness. The sixth saw less right after exercise, but not over the next two days, when soreness peaks.",
+   "safety_label": null,
+   "effect_number": "SMD -0.05 (95% CI -0.4 to 0.3) at 24 hours and 0.09 (-0.38 to 0.57) at 48 hours (Bischof 2024).",
+   "real_life": "Expect to be just as sore the day after leg day.",
+   "groups": [
+    {
+     "group": "Right after exercise",
+     "finding": "One trial of 18 men found about 14 points out of 100 less soreness straight after the workout."
+    },
+    {
+     "group": "One to two days later",
+     "finding": "No difference when trials are pooled."
+    }
+   ],
+   "dose": "10 to 30 g a day",
+   "duration": "A few days to 12 weeks",
+   "plain_english": "Collagen doesn't do much for sore muscles. Nearly every trial found people were just as sore on a placebo a day or two later. If you hear it cut soreness, that's likely one small trial that measured it minutes after the workout.",
+   "sources": [
+    {
+     "pmid": "39060741",
+     "doi": "10.1007/s40279-024-02079-0",
+     "title": "Impact of Collagen Peptide Supplementation in Combination with Long-Term Physical Training on Strength, Musculotendinous Remodeling, Functional Recovery, and Body Composition in Healthy Adults: A Systematic Review with Meta-analysis.",
+     "first_author": "Bischof K",
+     "year": 2024,
+     "journal": "Sports Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Recovery muscle soreness 24 h\t− 0.049\t0.785",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38035363",
+     "doi": "10.3389/fnut.2023.1266056",
+     "title": "Influence of specific collagen peptides and 12-week concurrent training on recovery-related biomechanical characteristics following exercise-induced muscle damage-A randomized controlled trial.",
+     "first_author": "Bischof K",
+     "year": 2023,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No effects were found for muscle soreness (p = 0.66)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30783776",
+     "doi": "10.1007/s00726-019-02706-5",
+     "title": "The effects of collagen peptides on muscle damage, inflammation and bone turnover following exercise: a randomized, controlled trial.",
+     "first_author": "Clifford T",
+     "year": 2019,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Muscle soreness was not significantly different in CP and CON (P = 0.071)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39771010",
+     "doi": "10.3390/nu16244389",
+     "title": "Comparing the Effects of Collagen Hydrolysate and Dairy Protein on Recovery from Eccentric Exercise: A Double Blind, Placebo-Controlled Study.",
+     "first_author": "Barclay R",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no group or interaction effects (all p > 0.05) were observed for any of the outcome measures",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Kuwaba 2023 found soreness of 32 mm with collagen and 46 mm with placebo on a 100 mm scale, but only right after exercise. Clifford 2019 leaned toward less soreness at 48 hours without a clear result.",
+   "counter_sources": [
+    {
+     "pmid": "37133292",
+     "doi": "10.1080/15502783.2023.2206392",
+     "title": "Dietary collagen peptides alleviate exercise-induced muscle soreness in healthy middle-aged males: a randomized double-blinded crossover clinical trial.",
+     "first_author": "Kuwaba K",
+     "year": 2023,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "muscle soreness immediately after the exercise load was significantly lower in the active group than in the placebo group",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "30783776",
+     "who": "24 active men, 20 g (Clifford 2019)",
+     "result": "none"
+    },
+    {
+     "pmid": "33186897",
+     "who": "15 men who lift, 15 g (Prowting 2021)",
+     "result": "none"
+    },
+    {
+     "pmid": "38035363",
+     "who": "55 men, 15 g, 12 weeks (Bischof 2023)",
+     "result": "none"
+    },
+    {
+     "pmid": "39771010",
+     "who": "33 active men, 25 g (Barclay 2024)",
+     "result": "none"
+    },
+    {
+     "pmid": "42228163",
+     "who": "22 adults, 15 g gelatin twice a day (Graham 2026)",
+     "result": "none"
+    },
+    {
+     "pmid": "37133292",
+     "who": "18 middle-aged men, 10 g; less sore right after exercise, same at 24 and 48 hours (Kuwaba 2023)",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "bone-density",
+   "claim": "Bone Density",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Hand count of trials that compared collagen with the same thing minus collagen and measured bone density. All were in women past menopause. Left out: a report that looks like an earlier stage of the Elam trial, a cofactor blend (Masse), an 8-week lifting trial, and a follow-up with no comparison group.",
+   "participants": 293,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "All four trials favor collagen, but they're small, only in women past menopause with low bone density, and the biggest used a maker's own product. Nobody has shown fewer broken bones.",
+   "safety_label": null,
+   "effect_number": "König 2018: spine +3.0% vs -1.3%, hip neck +6.7% vs -1.0% over 12 months. Elam 2015: whole body -1.33% vs -3.75%. Pooled spine SMD 0.58 in one 2025 review, I² 80%, with numbers that don't always match between its sections.",
+   "real_life": "In the biggest trial, spine density ended about 4% ahead of placebo after a year. No trial we found checked whether that prevents fractures.",
+   "groups": [
+    {
+     "group": "Women past menopause with low bone density",
+     "finding": "The only group with real data. 5 g a day for a year beat placebo or calcium and vitamin D alone."
+    },
+    {
+     "group": "Men and younger women",
+     "finding": "We found no solid trial. An 8-week trial in men who lift is too short to change bone."
+    }
+   ],
+   "dose": "5 g a day",
+   "duration": "6 to 12 months",
+   "plain_english": "This is one of collagen's more interesting uses, but it only covers women past menopause with thinning bones. A few small trials found denser bones after a year on 5 g a day. If you've been told your bones are thin, treat it as a possible extra on top of your doctor's plan, never a replacement.",
+   "sources": [
+    {
+     "pmid": "29337906",
+     "doi": "10.3390/nu10010097",
+     "title": "Specific Collagen Peptides Improve Bone Mineral Density and Bone Markers in Postmenopausal Women-A Randomized Controlled Study.",
+     "first_author": "König D",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the intake of SCP increased BMD in postmenopausal women with primary, age-related reduction of BMD",
+     "funding_or_coi": "Used a branded peptide from Gelita, a collagen maker."
+    },
+    {
+     "pmid": "25314004",
+     "doi": "10.1089/jmf.2014.0100",
+     "title": "A calcium-collagen chelate dietary supplement attenuates bone loss in postmenopausal women with osteopenia: a randomized controlled trial.",
+     "first_author": "Elam ML",
+     "year": 2015,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The loss of whole body BMD in women taking CC was substantially lower than that of the control group at 12 months",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34980546",
+     "doi": "10.1016/j.jocd.2021.11.011",
+     "title": "Effect of Calcium and Vitamin D Supplementation With and Without Collagen Peptides on Volumetric and Areal Bone Mineral Density, Bone Geometry and Bone Turnover in Postmenopausal Women With Osteopenia.",
+     "first_author": "Lampropoulou-Adamidou K",
+     "year": 2022,
+     "journal": "J Clin Densitom",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the mean aBMD at the spine was higher (p = 0.01), while bone markers decreased in Group A compared to Group B",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41049371",
+     "doi": "10.3389/fnut.2025.1646090",
+     "title": "Efficacy of collagen peptide supplementation on bone and muscle health: a meta-analysis.",
+     "first_author": "Sun C",
+     "year": 2025,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "there was a significant amount of variation in BMD results across trials (I^2^ = 80.1%)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 review of 15 studies calls the bone evidence inconsistent. A 6-month trial in women around menopause found no change in blood markers of bone.",
+   "counter_sources": [
+    {
+     "pmid": "41917715",
+     "doi": "10.1097/JSM.0000000000001442",
+     "title": "The Role of Collagen Supplementation in Bone Metabolism and Structure: A Scoping Review.",
+     "first_author": "Kuhlman NM",
+     "year": 2026,
+     "journal": "Clin J Sport Med",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "the evidence remains inconsistent",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41002783",
+     "doi": "10.3390/clinpract15090168",
+     "title": "Calcium and Vitamin D Supplementation with and Without Collagen on Bone Density and Skin Elasticity in Menopausal Women-A Randomized Controlled Study.",
+     "first_author": "Duangjai A",
+     "year": 2025,
+     "journal": "Clin Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant changes were observed in body composition or bone biomarkers including P1NP, BAP, and osteocalcin across groups.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "29337906",
+     "who": "131 women, 5 g or placebo, 12 months (König 2018)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25314004",
+     "who": "39 women, 5 g collagen bound to calcium, against calcium and vitamin D, 12 months (Elam 2015)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34980546",
+     "who": "51 women, 5 g plus calcium and vitamin D, against calcium and vitamin D, 12 months (Lampropoulou-Adamidou 2022)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "72 women, collagen plus calcium and vitamin D, 6 months (Khan, from a review)",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 9,
+   "studies_basis": "Hand count of placebo-controlled trials that measured body fat. Jalili 2023 pooled 4 trials for fat in kg, and a second pooled result covers 5 trials for body fat percentage.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "4 of 9 trials found more fat loss, 1 was split and 4 found none. The pooled result is clear in kg but not in body fat percentage. Most trials compared collagen with an empty placebo, and most added it to a training plan.",
+   "safety_label": null,
+   "effect_number": "Fat mass -1.21 kg (95% CI -2.13 to -0.29), 4 trials, 254 people. Body fat percentage -0.55 points (-1.47 to 0.36), 5 trials, 329 people, not clear.",
+   "real_life": "About 2.5 lb (1.2 kg) more fat lost than placebo over roughly 12 weeks, where it worked at all.",
+   "groups": [
+    {
+     "group": "People who lift",
+     "finding": "Results split evenly between extra fat loss and none."
+    },
+    {
+     "group": "Overweight adults, no training plan",
+     "finding": "One trial of 90 people on 2 g a day: down 2.6 lb (1.2 kg) against a 0.7 lb (0.3 kg) gain on placebo."
+    },
+    {
+     "group": "Against whey",
+     "finding": "No clear difference in one trial."
+    }
+   ],
+   "dose": "2 to 15 g a day",
+   "duration": "About 12 weeks",
+   "plain_english": "Collagen isn't a fat burner. About half the trials found a little extra fat loss, mostly alongside lifting and mostly against an empty drink. Any protein could plausibly do the same. Training and eating less do the real work.",
+   "sources": [
+    {
+     "pmid": "35658958",
+     "doi": "10.1017/S0007114522001301",
+     "title": "Effects of collagen peptide supplementation on cardiovascular markers: a systematic review and meta-analysis of randomised, placebo-controlled trials.",
+     "first_author": "Jalili Z",
+     "year": 2023,
+     "journal": "Br J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CPS significantly decreased fat mass (-1·21 kg; 95 % CI: -2·13, -0·29; I^2^ = 0·0 %; P = 0·010)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30866485",
+     "doi": "10.3390/md17030157",
+     "title": "Effect of Oral Ingestion of Low-Molecular Collagen Peptides Derived from Skate (Raja Kenojei) Skin on Body Fat in Overweight Adults: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Tak YJ",
+     "year": 2019,
+     "journal": "Mar Drugs",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the percentage of body fat and body fat mass (kg) in IG were found to be significantly better than those of subjects in CG",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26353786",
+     "doi": "10.1017/S0007114515002810",
+     "title": "Collagen peptide supplementation in combination with resistance training improves body composition and increases muscle strength in elderly sarcopenic men: a randomised controlled trial.",
+     "first_author": "Zdzieblik D",
+     "year": 2015,
+     "journal": "Br J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "FM (TG -5·4 (sd 3·17) kg/PG -3·5 (sd 2·16) kg; P<0·05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33946565",
+     "doi": "10.3390/ijerph18094837",
+     "title": "The Influence of Specific Bioactive Collagen Peptides on Body Composition and Muscle Strength in Middle-Aged, Untrained Men: A Randomized Controlled Trial.",
+     "first_author": "Zdzieblik D",
+     "year": 2021,
+     "journal": "Int J Environ Res Public Health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a statistically significantly higher increase in fat free mass (p = 0.010) and decrease in fat mass (p = 0.023) in the CP-G compared with the P-G",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Four trials with training found no extra fat loss from collagen.",
+   "counter_sources": [
+    {
+     "pmid": "33330579",
+     "doi": "10.3389/fnut.2020.580918",
+     "title": "Influence of Specific Collagen Peptides and Concurrent Training on Cardiometabolic Parameters and Performance Indices in Women: A Randomized Controlled Trial.",
+     "first_author": "Jendricke P",
+     "year": 2020,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "FM decreased over time in TG and CG (p < 0.001), with no group differences.",
+     "funding_or_coi": "Used a branded peptide from Gelita, a collagen maker."
+    },
+    {
+     "pmid": "38035363",
+     "doi": "10.3389/fnut.2023.1266056",
+     "title": "Influence of specific collagen peptides and 12-week concurrent training on recovery-related biomechanical characteristics following exercise-induced muscle damage-A randomized controlled trial.",
+     "first_author": "Bischof K",
+     "year": 2023,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No effects were found for muscle soreness (p = 0.66) and body composition (FM: p = 0.41",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31091754",
+     "doi": "10.3390/nu11051072",
+     "title": "Effects of 12 Weeks of Hypertrophy Resistance Exercise Training Combined with Collagen Peptide Supplementation on the Skeletal Muscle Proteome in Recreationally Active Men.",
+     "first_author": "Oertzen-Hagemann V",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no differences in FM were detected between the two groups",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "26353786",
+     "who": "53 older men with muscle loss, lifting, 15 g (Zdzieblik 2015)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33946565",
+     "who": "97 men in three groups, lifting, 15 g (Zdzieblik 2021)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31010031",
+     "who": "77 women, lifting, 15 g (Jendricke 2019)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30866485",
+     "who": "90 overweight adults, 2 g of skate collagen (Tak 2019)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31126103",
+     "who": "57 men, lifting, 15 g; placebo gained fat, collagen did not (Kirmse 2019)",
+     "result": "split"
+    },
+    {
+     "pmid": "33330579",
+     "who": "59 women, running plus lifting, 15 g (Jendricke 2020)",
+     "result": "none"
+    },
+    {
+     "pmid": "31091754",
+     "who": "25 men, lifting, 15 g (Oertzen-Hagemann 2019)",
+     "result": "none"
+    },
+    {
+     "pmid": "38035363",
+     "who": "55 men, running plus lifting, 15 g (Bischof 2023)",
+     "result": "none"
+    },
+    {
+     "pmid": "37935999",
+     "who": "32 men, running plus lifting (Jerger 2023)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "hair-growth",
+   "claim": "Hair Growth",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Hand count of placebo-controlled trials that measured hair. Each measured something different, so they can't be added up.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only three trials, and each measured something different. Two were run by the companies that sell the product, and in the third, plain calcium cut shedding too.",
+   "safety_label": null,
+   "effect_number": "Hair count +27.6% vs placebo, not statistically significant (Reilly 2024).",
+   "real_life": "Nobody has shown that collagen regrows hair.",
+   "groups": [
+    {
+     "group": "Women with thinning hair",
+     "finding": "Slightly thicker hairs after 24 weeks on 1 g a day in one trial run by the maker."
+    },
+    {
+     "group": "Hair count",
+     "finding": "No clear increase in the one trial that counted."
+    }
+   ],
+   "dose": "1 g a day and up",
+   "duration": "12 to 24 weeks",
+   "plain_english": "There are hints, not proof. One company trial found slightly thicker hair, one couldn't show more hairs, and one found less shedding, but calcium did that too. If you're losing hair, see a doctor about the cause before you spend money on powder.",
+   "sources": [
+    {
+     "pmid": "41788055",
+     "doi": "10.1177/1096620X261428336",
+     "title": "Low-Molecular-Weight Collagen Peptide Supplementation Improves Cellulite Severity, Skin Elasticity, and Hair Shaft Diameter: A Clinical Study with Pharmacokinetic Evaluation.",
+     "first_author": "Hwang S",
+     "year": 2026,
+     "journal": "J Med Food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Hair diameter also increased significantly at week 24",
+     "funding_or_coi": "Authors work for the maker, NEWTREE."
+    },
+    {
+     "pmid": "39021368",
+     "doi": "10.1155/2024/8752787",
+     "title": "A Clinical Trial Shows Improvement in Skin Collagen, Hydration, Elasticity, Wrinkles, Scalp, and Hair Condition following 12-Week Oral Intake of a Supplement Containing Hydrolysed Collagen.",
+     "first_author": "Reilly DM",
+     "year": 2024,
+     "journal": "Dermatol Res Pract",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a 27.6% increase in the total number of hairs counted vs. placebo (p=n.s.)",
+     "funding_or_coi": "All authors work for the maker, Absolute Collagen."
+    },
+    {
+     "pmid": "41002783",
+     "doi": "10.3390/clinpract15090168",
+     "title": "Calcium and Vitamin D Supplementation with and Without Collagen on Bone Density and Skin Elasticity in Menopausal Women-A Randomized Controlled Study.",
+     "first_author": "Duangjai A",
+     "year": 2025,
+     "journal": "Clin Pract",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "also significantly retarded hair shedding compared to the placebo (G01) group",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 review found that claims about collagen in ads and social media go beyond the evidence.",
+   "counter_sources": [
+    {
+     "pmid": "34694676",
+     "doi": "10.1111/jocd.14567",
+     "title": "Myths and media in oral collagen supplementation for the skin, nails, and hair: A review.",
+     "first_author": "Rustad AM",
+     "year": 2022,
+     "journal": "J Cosmet Dermatol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "dermatologic claims in the media surpass any evidence currently supported by the literature",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "41788055",
+     "who": "114 women who said their hair was thinning, 1 g, 24 weeks; thicker hairs (Hwang 2026)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39021368",
+     "who": "130 adults, collagen plus vitamin C, 12 weeks; hair count not clearly up, looks graded better (Reilly 2024)",
+     "result": "split"
+    },
+    {
+     "pmid": "41002783",
+     "who": "Women around menopause, 6 months; less shedding than placebo, but so did calcium alone (Duangjai 2025)",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "nail-strength",
+   "claim": "Nail Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "Three PubMed searches for placebo-controlled nail trials found none that measured growth or breakage. The famous 25-person study had no comparison group, so it isn't counted. One placebo trial looked at nail color only.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The only study of brittle nails had 25 people and no placebo group, so there's no way to tell what the collagen did.",
+   "safety_label": null,
+   "effect_number": "Uncontrolled study: nail growth +12%, broken nails -42% over 24 weeks (Hexsel 2017).",
+   "real_life": "Nobody knows. The numbers on the packaging come from a study with nothing to compare against.",
+   "groups": [
+    {
+     "group": "Brittle nails",
+     "finding": "25 people on 2.5 g a day saw 42% fewer broken nails, with no placebo group."
+    }
+   ],
+   "dose": "2.5 g a day in the one study",
+   "duration": "24 weeks",
+   "plain_english": "You'll see ads say collagen cuts broken nails by 42%. That comes from one study of 25 people who all knew they were taking it. With no placebo group, it proves very little.",
+   "sources": [
+    {
+     "pmid": "28786550",
+     "doi": "10.1111/jocd.12393",
+     "title": "Oral supplementation with specific bioactive collagen peptides improves nail growth and reduces symptoms of brittle nails.",
+     "first_author": "Hexsel D",
+     "year": 2017,
+     "journal": "J Cosmet Dermatol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Bioactive collagen peptides treatment promoted an increase of 12% nail growth rate and a decrease of 42% in the frequency of broken nails.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39143887",
+     "doi": "10.1111/jocd.16458",
+     "title": "Influence of collagen peptide supplementation on visible signs of skin and nail health and -aging in an East Asian population: A double blind, randomized, placebo-controlled trial.",
+     "first_author": "Vleminckx S",
+     "year": 2024,
+     "journal": "J Cosmet Dermatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Positive effects on skin elasticity, wrinkle visibility, nail color, and overall beauty perception were already observed within 28 days of supplementation in the CP group",
+     "funding_or_coi": "Most authors work for Rousselot, a collagen maker."
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "allergic-reactions",
+   "claim": "Allergic Reactions",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "Three published case reports of severe reactions to swallowed collagen or gelatin: fish collagen gummies, bovine gelatin candy and a gelatin capsule. No trial was built to measure allergy.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Three severe reactions to swallowed collagen or gelatin have been published. They're single reports and look rare, but the risk is real if you're allergic to the animal it came from.",
+   "safety_label": "Rare serious reactions seen",
+   "effect_number": null,
+   "real_life": "Check which animal it comes from. Fish, cow, pig and chicken are all common, and eggshell membrane products exist too.",
+   "groups": [
+    {
+     "group": "Fish allergy",
+     "finding": "A 9-year-old had a severe reaction to gummies made with fish collagen. Avoid marine collagen."
+    },
+    {
+     "group": "Red meat allergy from tick bites (alpha-gal)",
+     "finding": "Cow and pig collagen come from the animals this allergy reacts to. Reactions often start 2 to 6 hours after eating, so they're easy to miss."
+    },
+    {
+     "group": "Chicken or egg allergy",
+     "finding": "UC-II usually comes from chicken cartilage, and eggshell membrane products come from eggs. We found no allergy studies on either, so avoid them if you react to chicken or egg."
+    }
+   ],
+   "dose": "Any amount if you're allergic",
+   "duration": "Within minutes to hours",
+   "plain_english": "Collagen is made from animals, so it can set off the same allergies. The label should name the source, and if it doesn't, skip it. Get emergency help for hives, swelling or trouble breathing.",
+   "sources": [
+    {
+     "pmid": "33178560",
+     "doi": "10.5415/apallergy.2020.10.e35",
+     "title": "A case of pediatric anaphylaxis caused by gummy tablets containing fish collagen.",
+     "first_author": "Ueno R",
+     "year": 2020,
+     "journal": "Asia Pac Allergy",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This case study confirms that fish collagen can cause anaphylaxis in children with fish allergies.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35927840",
+     "doi": "10.1089/ped.2012.0171",
+     "title": "Anaphylaxis Provoked by Bovine Gelatin Caused by Ingestion of Jelly Candy and Using Hair Gel.",
+     "first_author": "Gungor HE",
+     "year": 2013,
+     "journal": "Pediatr Allergy Immunol Pulmonol",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We report a patient who experienced anaphylactic reaction on ingestion of jelly candy containing bovine gelatin and using hair gel.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25492881",
+     "doi": null,
+     "title": "[A case of anaphylaxis induced by gelatin-contained gel capsule cold medicine].",
+     "first_author": "Tanaka M",
+     "year": 2014,
+     "journal": "Arerugi",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "she was diagnosed with anaphylaxis due to gelatin",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38193233",
+     "doi": "10.1111/all.16003",
+     "title": "Tick bites, IgE to galactose-alpha-1,3-galactose and urticarial or anaphylactic reactions to mammalian meat: The alpha-gal syndrome.",
+     "first_author": "Wilson JM",
+     "year": 2024,
+     "journal": "Allergy",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Reactions in AGS are delayed, often by 2-6 h after ingestion of mammalian meat.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A review of 35 arthritis trials found no rise in side effects overall.",
+   "counter_sources": [
+    {
+     "pmid": "38218227",
+     "doi": "10.1016/j.joca.2023.12.010",
+     "title": "Efficacy and safety of collagen derivatives for osteoarthritis: A trial sequential meta-analysis.",
+     "first_author": "Liang CW",
+     "year": 2024,
+     "journal": "Osteoarthritis Cartilage",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "they did not increase the risk of withdrawal or adverse events compared with the control",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "kidney-stones",
+   "claim": "Kidney Stones",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No trial we found checked whether collagen causes stones. The worry comes from one controlled feeding study of gelatin that measured oxalate in urine.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Collagen contains an amino acid your body partly turns into oxalate, which many kidney stones are made of. In a small feeding study, 30 g of gelatin raised oxalate in urine by 43% compared with whey. Whether that leads to stones is unknown.",
+   "safety_label": "Care if you get kidney stones",
+   "effect_number": "Urinary oxalate 43% higher on 30 g of gelatin than on 30 g of whey. Rises also seen at 5 and 10 g, not at 1 or 2 g (Knight 2006).",
+   "real_life": "If you've never had a stone, this probably isn't a concern at one scoop a day. If you have, ask before you start.",
+   "groups": [
+    {
+     "group": "People who've had oxalate stones",
+     "finding": "The ones to be careful, especially at 10 g or more a day."
+    },
+    {
+     "group": "Everyone else",
+     "finding": "No reports of stones turned up in our searches, but nobody has properly checked."
+    }
+   ],
+   "dose": "Seen from 5 g, clearest at 30 g",
+   "duration": "Hours to days",
+   "plain_english": "Large scoops of collagen can raise the oxalate in your urine, and oxalate is what many kidney stones are made of. Nobody has tested whether it actually causes stones. If you've had one, talk to your doctor first and keep the dose small.",
+   "sources": [
+    {
+     "pmid": "17021603",
+     "doi": "10.1038/sj.ki.5001906",
+     "title": "Hydroxyproline ingestion and urinary oxalate and glycolate excretion.",
+     "first_author": "Knight J",
+     "year": 2006,
+     "journal": "Kidney Int",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Urinary glycolate excretion was 5.3-fold higher on the gelatin diet compared to the whey diet and urinary oxalate excretion was 43% higher.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "heavy-metals",
+   "claim": "Heavy Metals",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "No human trials, so the count is 0. One lab study we could open tested marine collagen supplements (Cammilleri 2025, 4 brands plus one lab-made extract, 120 samples). We found none we could open on cow or pig powders.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Unclear",
+   "grade_override": null,
+   "grade_reason": "In the one lab study we could open, every fish collagen sample had some lead and arsenic, but all were under European limits. Cow and pig powders, the most common kind, are the gap. That's too little testing to call it safe or risky.",
+   "safety_label": "Traces in fish collagen",
+   "effect_number": "Fish collagen: lead 0.138 mg/kg on average, arsenic 0.591 mg/kg (EU limit for lead in supplements 3 mg/kg). 10 g a day works out to about 1.4 micrograms of lead.",
+   "real_life": "By our math, 10 g a day of the fish collagen tested holds about 1.4 micrograms of lead. The study's cut-off for a 149 lb (68 kg) woman is about 34, though no amount of lead is known to be good for you.",
+   "groups": [
+    {
+     "group": "Fish collagen",
+     "finding": "Lead and arsenic in every sample from three brands, all under the limits."
+    },
+    {
+     "group": "Jellyfish collagen",
+     "finding": "None detected in the one brand tested."
+    },
+    {
+     "group": "Bone broth",
+     "finding": "Homemade chicken broth had 7 to 9.5 micrograms of lead per liter, against about 1 in the tap water. It was a very small test."
+    }
+   ],
+   "dose": "Rises with every scoop",
+   "duration": "Matters most with daily use for years",
+   "plain_english": "Collagen comes from skin, scales and bones, which can carry traces of metals. The fish collagen we have results for was under the legal limits, but only four brands were tested. Pick a powder with an outside lab's test results for lead, arsenic and cadmium, especially if you take it every day or you're pregnant.",
+   "sources": [
+    {
+     "pmid": "40292256",
+     "doi": "10.1515/med-2025-1141",
+     "title": "Toxic metals and metalloids in collagen supplements of fish and jellyfish origin: Risk assessment for daily intake.",
+     "first_author": "Cammilleri G",
+     "year": 2025,
+     "journal": "Open Med (Wars)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "None of the samples exceeded EU regulatory limits, and ADDs were consistently below TDIs, indicating safety for consumption at recommended doses.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23375414",
+     "doi": "10.1016/j.mehy.2012.12.026",
+     "title": "The risk of lead contamination in bone broth diets.",
+     "first_author": "Monro JA",
+     "year": 2013,
+     "journal": "Med Hypotheses",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "such broths do indeed contain several times the lead concentration of the water with which the broth is made",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The same authors call the lead levels alarming in their conclusion, even though every sample passed.",
+   "counter_sources": [
+    {
+     "pmid": "40292256",
+     "doi": "10.1515/med-2025-1141",
+     "title": "Toxic metals and metalloids in collagen supplements of fish and jellyfish origin: Risk assessment for daily intake.",
+     "first_author": "Cammilleri G",
+     "year": 2025,
+     "journal": "Open Med (Wars)",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "the supplements analysed showed alarming Pb levels probably related to the fish used for the collagen production",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "Skin: 2.5 to 10 g of peptides a day for at least 12 weeks. Joints: 5 to 10 g a day for 3 to 6 months. Bones: 5 g a day for a year, in women past menopause. Tendons: 15 to 30 g before training. UC-II is different: 40 mg a day.",
+  "timing": "For skin, joints and bones, any time works as long as it's daily. For tendons, studies gave it about an hour before exercise, because the building blocks peak in your blood around then. We found no trial comparing that with other times.",
+  "with_food": "Mix it into anything, hot or cold. Coffee doesn't seem to get in the way.",
+  "sources": [
+   {
+    "pmid": "43047141",
+    "doi": "10.1111/jocd.71041",
+    "title": "Oral Collagen Peptides and Skin Rejuvenation: A Systematic Review and an Updated Meta-Analysis of Randomized Controlled Trials",
+    "first_author": "Batool",
+    "year": 2026,
+    "journal": "J Cosmet Dermatol",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "elasticity and barrier improvements requiring at least 12 weeks of supplementation",
+    "funding_or_coi": "Authors declare no conflict of interest. Notes a high share of industry-funded trials."
+   },
+   {
+    "pmid": "33562729",
+    "doi": "10.3390/nu13020523",
+    "title": "The Influence of Specific Bioactive Collagen Peptides on Knee Joint Discomfort in Young Physically Active Adults: A Randomized Controlled Trial.",
+    "first_author": "Zdzieblik D",
+    "year": 2021,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "led to a statistically significant reduction of activity-related joint pain in young active adults suffering from knee joint discomfort",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29337906",
+    "doi": "10.3390/nu10010097",
+    "title": "Specific Collagen Peptides Improve Bone Mineral Density and Bone Markers in Postmenopausal Women-A Randomized Controlled Study.",
+    "first_author": "König D",
+    "year": 2018,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "the intake of SCP increased BMD in postmenopausal women with primary, age-related reduction of BMD",
+    "funding_or_coi": "Used a branded peptide from Gelita, a collagen maker."
+   },
+   {
+    "pmid": "41900537",
+    "doi": "10.3390/jfmk11010130",
+    "title": "Collagen Supplementation on Tendon-Related Structural and Performance Outcomes: A Systematic Review.",
+    "first_author": "Buchalski A",
+    "year": 2026,
+    "journal": "J Funct Morphol Kinesiol",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Collagen supplementation (15-30 g) with vitamin C (≥50 mg) may enhance tendon remodeling when combined with high-intensity resistance training",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27852613",
+    "doi": "10.3945/ajcn.116.138594",
+    "title": "Vitamin C-enriched gelatin supplementation before intermittent activity augments collagen synthesis.",
+    "first_author": "Shaw G",
+    "year": 2017,
+    "journal": "Am J Clin Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "peaking 1 h after the supplement was given",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "24153020",
+    "doi": "10.1186/1550-2783-10-48",
+    "title": "Undenatured type II collagen (UC-II®) for joint support: a randomized, double-blind, placebo-controlled study in healthy volunteers.",
+    "first_author": "Lugo JP",
+    "year": 2013,
+    "journal": "J Int Soc Sports Nutr",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "subjects in the UC-II group exhibited a statistically significant improvement in average knee extension compared to placebo",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40356137",
+    "doi": "10.1016/j.foodres.2025.116478",
+    "title": "Unravelling the bioavailability of amino acids and bioactive peptides from collagen hydrolysate in coffee in healthy volunteers.",
+    "first_author": "Virgilio N",
+    "year": 2025,
+    "journal": "Food Res Int",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the pharmacokinetic endpoints iAUC, ΔC_max_, and T_max_ demonstrated similarity between water and coffee",
+    "funding_or_coi": "Most authors work for Rousselot, a collagen maker."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Hydrolyzed collagen (collagen peptides)",
+   "what_we_know": "The usual powder, and the kind behind nearly all the research. The collagen is cut into small pieces, so it dissolves in hot or cold drinks. Trials use 2.5 to 15 g a day. Coffee is fine: in a small test, the key collagen pieces reached the blood about equally from coffee and water.",
+   "sources": [
+    {
+     "pmid": "31096622",
+     "doi": "10.3390/nu11051079",
+     "title": "Significant Amounts of Functional Collagen Peptides Can Be Incorporated in the Diet While Maintaining Indispensable Amino Acid Balance.",
+     "first_author": "Paul C",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "collagen protein lacks one indispensable amino acid (tryptophan) and is therefore categorized as an incomplete protein source",
+     "funding_or_coi": "One author works for Gelita, a collagen maker (affiliation in OpenAlex)."
+    },
+    {
+     "pmid": "40356137",
+     "doi": "10.1016/j.foodres.2025.116478",
+     "title": "Unravelling the bioavailability of amino acids and bioactive peptides from collagen hydrolysate in coffee in healthy volunteers.",
+     "first_author": "Virgilio N",
+     "year": 2025,
+     "journal": "Food Res Int",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the pharmacokinetic endpoints iAUC, ΔC_max_, and T_max_ demonstrated similarity between water and coffee",
+     "funding_or_coi": "Most authors work for Rousselot, a collagen maker."
+    }
+   ]
+  },
+  {
+   "form": "Undenatured type II collagen (UC-II)",
+   "what_we_know": "A completely different product. It's a 40 mg capsule, not a 10 g scoop, and it's only sold for joints. Results are mixed: a 55-person trial found knees straightened better, a 74-person trial of active people found no overall difference, and an independent trial in 216 people with knee arthritis found it no better than placebo.",
+   "sources": [
+    {
+     "pmid": "24153020",
+     "doi": "10.1186/1550-2783-10-48",
+     "title": "Undenatured type II collagen (UC-II®) for joint support: a randomized, double-blind, placebo-controlled study in healthy volunteers.",
+     "first_author": "Lugo JP",
+     "year": 2013,
+     "journal": "J Int Soc Sports Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "subjects in the UC-II group exhibited a statistically significant improvement in average knee extension compared to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41787523",
+     "doi": "10.1186/s12937-026-01302-0",
+     "title": "Efficacy and tolerability of native (undenatured) type II collagen supplementation for joint health in healthy volunteers: a randomized double-blind placebo-controlled study.",
+     "first_author": "Möller I",
+     "year": 2026,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In both groups a significant improvement in joint function measured with the KOOS score was detected at 180 days",
+     "funding_or_coi": "Several authors work for Bioibérica, the maker (affiliation in OpenAlex)."
+    },
+    {
+     "pmid": "42698930",
+     "doi": "10.2106/JBJS.OA.26.00225",
+     "title": "A Comparison of Clinical Outcomes Among Undenatured Collagen Type II, Glucosamine Sulfate, and Diacerein on Osteoarthritic Knee Treatment: A Randomized Clinical Trial.",
+     "first_author": "Narkbunnam R",
+     "year": 2026,
+     "journal": "JB JS Open Access",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At Week 24, no supplement demonstrated superiority over placebo.",
+     "funding_or_coi": "Funded by a Thai university hospital, a medical association and a government drug maker."
+    }
+   ]
+  },
+  {
+   "form": "Gelatin",
+   "what_we_know": "The same protein, cooked but not cut as small, so it sets into jelly. It's cheap and works for the pre-workout idea: 15 g with vitamin C, an hour before skipping rope, doubled a blood marker of collagen building in 8 men. A 2026 trial of 30 g a day didn't clearly speed recovery.",
+   "sources": [
+    {
+     "pmid": "27852613",
+     "doi": "10.3945/ajcn.116.138594",
+     "title": "Vitamin C-enriched gelatin supplementation before intermittent activity augments collagen synthesis.",
+     "first_author": "Shaw G",
+     "year": 2017,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects who took 15 g gelatin 1 h before exercise showed double the amino-terminal propeptide of collagen I in their blood, indicating increased collagen synthesis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42228163",
+     "doi": "10.1007/s00421-026-06288-5",
+     "title": "Impact of gelatin supplementation on indices of skeletal muscle recovery: a pilot study.",
+     "first_author": "Graham RR",
+     "year": 2026,
+     "journal": "Eur J Appl Physiol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant group by time interactions were detected",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Bone broth",
+   "what_we_know": "Good food, unreliable supplement. When researchers tested broths, the key amino acids varied a lot and a standard recipe fell well short of a 20 g collagen dose. A tiny test also found several times more lead in chicken broth than in the tap water it was made with.",
+   "sources": [
+    {
+     "pmid": "29893587",
+     "doi": "10.1123/ijsnem.2018-0139",
+     "title": "Bone Broth Unlikely to Provide Reliable Concentrations of Collagen Precursors Compared With Supplemental Sources of Collagen Used in Collagen Research.",
+     "first_author": "Alcock RD",
+     "year": 2019,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "it is unlikely that BB can provide a consistently reliable source of key amino acids",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23375414",
+     "doi": "10.1016/j.mehy.2012.12.026",
+     "title": "The risk of lead contamination in bone broth diets.",
+     "first_author": "Monro JA",
+     "year": 2013,
+     "journal": "Med Hypotheses",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "such broths do indeed contain several times the lead concentration of the water with which the broth is made",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Marine or bovine",
+   "what_we_know": "Marine costs more, but nobody has shown it works better. In a 2026 review, fish and cow collagen both improved skin moisture against placebo by similar amounts. In a study by a collagen maker, fish, pig and cow collagen were absorbed about the same. Choose by allergy, diet and price.",
+   "sources": [
+    {
+     "pmid": "43226024",
+     "doi": "10.1017/S0007114526109945",
+     "title": "Effects of Oral Collagen Derived From Different Animal Sources for Skin Anti-Aging: A Systematic Review and Network Meta-Analysis.",
+     "first_author": "Wu TJ",
+     "year": 2026,
+     "journal": "Br J Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "fish-derived collagen (SMD = 0.695, 95% CI [0.330, 1.060]) and bovine-derived collagen (SMD = 0.847, 95% CI [0.218, 1.477]) significantly increased skin hydration compared with placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39149544",
+     "doi": "10.3389/fnut.2024.1416643",
+     "title": "Absorption of bioactive peptides following collagen hydrolysate intake: a randomized, double-blind crossover study in healthy individuals.",
+     "first_author": "Virgilio N",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Independently of source and molecular weight, all CH yielded relevant plasma concentrations of the investigated metabolites.",
+     "funding_or_coi": "Most authors work for Rousselot, a collagen maker."
+    }
+   ]
+  },
+  {
+   "form": "Types I, II and III",
+   "what_we_know": "Type I and III come mostly from skin, hide and scales, type II from cartilage. For hydrolyzed powders the label matters less than it sounds: in one arthritis trial, collagen from pig skin and from cow bone both beat placebo. We found no trial showing a five-type blend beats a plain one. The exception is undenatured type II, which is its own product.",
+   "sources": [
+    {
+     "pmid": "24852756",
+     "doi": "10.1002/jsfa.6752",
+     "title": "A double-blind, placebo-controlled, randomised, clinical study on the effectiveness of collagen peptide on osteoarthritis.",
+     "first_author": "Kumar S",
+     "year": 2015,
+     "journal": "J Sci Food Agric",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "all the score levels of WOMAC, VAS and QOL decreased significantly (P < 0.01) in the study group compared to placebo group in Visit 7",
+     "funding_or_coi": "Most authors work for Nitta Gelatin, a collagen maker (affiliation in OpenAlex)."
+    },
+    {
+     "pmid": "40507417",
+     "doi": "10.3390/jcm14113655",
+     "title": "Evaluation of the Efficacy and Safety of CollaSel PRO^®^ Type I and Type III Hydrolyzed Collagen Peptides in the Treatment of Osteoarthritis: A Double-Blind, Placebo-Controlled, Randomized Clinical Trial.",
+     "first_author": "Demir-Dora D",
+     "year": 2025,
+     "journal": "J Clin Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "hydrolyzed collagen peptides (HCP) type I and type III",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official upper limit. Trials mostly use 2.5 to 15 g a day, and some go to 30 g for a few months. Because collagen lacks tryptophan, one analysis suggests keeping it under about a third of your daily protein (36% was the most a typical American diet could swap in and still cover every amino acid).",
+  "side_effects": "Usually mild: fullness, an unpleasant taste or an upset stomach. In four knee arthritis trials, side effects were somewhat more common with collagen than placebo, but the gap could be chance. Serious allergic reactions are rare but real.",
+  "interactions": "We didn't find studies on collagen with medicines, so nobody has properly checked. Some products are blends with vitamin C, biotin, hyaluronic acid or herbs, so read the whole label. Tested athletes: collagen is an ordinary food protein, but any powder can be contaminated, so buy a batch certified for sport.",
+  "talk_to_clinician_first": "Ask first if you've had kidney stones or have kidney disease, or if you've been told to limit protein. Skip it if you're allergic to its source: fish, cow, pig, chicken or egg. That includes the red meat allergy some people get from tick bites. If you're pregnant or breastfeeding, check with your doctor: our search found no safety trials. It's never vegan. Products sold as vegan collagen are usually nutrients meant to help you make your own.",
+  "sources": [
+   {
+    "pmid": "31096622",
+    "doi": "10.3390/nu11051079",
+    "title": "Significant Amounts of Functional Collagen Peptides Can Be Incorporated in the Diet While Maintaining Indispensable Amino Acid Balance.",
+    "first_author": "Paul C",
+    "year": 2019,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "collagen protein lacks one indispensable amino acid (tryptophan) and is therefore categorized as an incomplete protein source",
+    "funding_or_coi": "One author works for Gelita, a collagen maker (affiliation in OpenAlex)."
+   },
+   {
+    "pmid": "31096622",
+    "doi": "10.3390/nu11051079",
+    "title": "Significant Amounts of Functional Collagen Peptides Can Be Incorporated in the Diet While Maintaining Indispensable Amino Acid Balance.",
+    "first_author": "Paul C",
+    "year": 2019,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "a level as high as 36% of collagen peptides can be used as protein substitution in the daily diet while ensuring indispensable amino acid requirements are met",
+    "funding_or_coi": "One author works for Gelita, a collagen maker (affiliation in OpenAlex)."
+   },
+   {
+    "pmid": "11071580",
+    "doi": "10.1053/sarh.2000.9622",
+    "title": "Role of collagen hydrolysate in bone and joint disease.",
+    "first_author": "Moskowitz RW",
+    "year": 2000,
+    "journal": "Semin Arthritis Rheum",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Clinical use is associated with minimal adverse effects, mainly gastrointestinal, characterized by fullness or unpleasant taste.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37717022",
+    "doi": "10.1186/s13018-023-04182-w",
+    "title": "Analgesic efficacy of collagen peptide in knee osteoarthritis: a meta-analysis of randomized controlled trials.",
+    "first_author": "Lin CR",
+    "year": 2023,
+    "journal": "J Orthop Surg Res",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "All these trials were considered to have a high risk of bias.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38218227",
+    "doi": "10.1016/j.joca.2023.12.010",
+    "title": "Efficacy and safety of collagen derivatives for osteoarthritis: A trial sequential meta-analysis.",
+    "first_author": "Liang CW",
+    "year": 2024,
+    "journal": "Osteoarthritis Cartilage",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "they did not increase the risk of withdrawal or adverse events compared with the control",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "17021603",
+    "doi": "10.1038/sj.ki.5001906",
+    "title": "Hydroxyproline ingestion and urinary oxalate and glycolate excretion.",
+    "first_author": "Knight J",
+    "year": 2006,
+    "journal": "Kidney Int",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Urinary glycolate excretion was 5.3-fold higher on the gelatin diet compared to the whey diet and urinary oxalate excretion was 43% higher.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33178560",
+    "doi": "10.5415/apallergy.2020.10.e35",
+    "title": "A case of pediatric anaphylaxis caused by gummy tablets containing fish collagen.",
+    "first_author": "Ueno R",
+    "year": 2020,
+    "journal": "Asia Pac Allergy",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This case study confirms that fish collagen can cause anaphylaxis in children with fish allergies.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35927840",
+    "doi": "10.1089/ped.2012.0171",
+    "title": "Anaphylaxis Provoked by Bovine Gelatin Caused by Ingestion of Jelly Candy and Using Hair Gel.",
+    "first_author": "Gungor HE",
+    "year": 2013,
+    "journal": "Pediatr Allergy Immunol Pulmonol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We report a patient who experienced anaphylactic reaction on ingestion of jelly candy containing bovine gelatin and using hair gel.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38193233",
+    "doi": "10.1111/all.16003",
+    "title": "Tick bites, IgE to galactose-alpha-1,3-galactose and urticarial or anaphylactic reactions to mammalian meat: The alpha-gal syndrome.",
+    "first_author": "Wilson JM",
+    "year": 2024,
+    "journal": "Allergy",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Reactions in AGS are delayed, often by 2-6 h after ingestion of mammalian meat.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40292256",
+    "doi": "10.1515/med-2025-1141",
+    "title": "Toxic metals and metalloids in collagen supplements of fish and jellyfish origin: Risk assessment for daily intake.",
+    "first_author": "Cammilleri G",
+    "year": 2025,
+    "journal": "Open Med (Wars)",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "None of the samples exceeded EU regulatory limits, and ADDs were consistently below TDIs, indicating safety for consumption at recommended doses.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "The collagen you swallow goes straight to your skin",
+   "reality": "Your gut breaks it down first. What reaches your blood is amino acids and some very small pieces. Those pieces may nudge your cells to make more collagen, but we found no human study that tracked them into skin.",
+   "sources": [
+    {
+     "pmid": "39149544",
+     "doi": "10.3389/fnut.2024.1416643",
+     "title": "Absorption of bioactive peptides following collagen hydrolysate intake: a randomized, double-blind crossover study in healthy individuals.",
+     "first_author": "Virgilio N",
+     "year": 2024,
+     "journal": "Front Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A higher amount of total compared to free Hyp indicated the uptake of substantial amounts of Hyp-containing di- or tripeptides.",
+     "funding_or_coi": "Most authors work for Rousselot, a collagen maker."
+    }
+   ]
+  },
+  {
+   "claim": "The skin studies prove it works",
+   "reality": "Look at who paid. A 2025 review of 23 trials split them by funding: trials with company money found better skin, and trials without it found none. The better-run trials found none either. A 2026 review disagrees, so it isn't settled.",
+   "sources": [
+    {
+     "pmid": "40324552",
+     "doi": "10.1016/j.amjmed.2025.04.034",
+     "title": "Effects of Collagen Supplements on Skin Aging: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Myung SK",
+     "year": 2025,
+     "journal": "Am J Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "studies not receiving funding from pharmaceutical companies revealed no effect of collagen supplements for improving skin hydration, elasticity, and wrinkles",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43047141",
+     "doi": "10.1111/jocd.71041",
+     "title": "Oral Collagen Peptides and Skin Rejuvenation: A Systematic Review and an Updated Meta-Analysis of Randomized Controlled Trials",
+     "first_author": "Batool",
+     "year": 2026,
+     "journal": "J Cosmet Dermatol",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Independently conducted trials [44, 48] reported effect sizes comparable to those observed in sponsored studies",
+     "funding_or_coi": "Authors declare no conflict of interest. Notes a high share of industry-funded trials."
+    }
+   ]
+  },
+  {
+   "claim": "It counts toward your protein like whey does",
+   "reality": "It's missing tryptophan, one of the amino acids you have to eat, so it's an incomplete protein. In a 10-week trial, biceps grew about 10% with whey and 6% with collagen. It's fine as an extra, not as your main protein.",
+   "sources": [
+    {
+     "pmid": "31096622",
+     "doi": "10.3390/nu11051079",
+     "title": "Significant Amounts of Functional Collagen Peptides Can Be Incorporated in the Diet While Maintaining Indispensable Amino Acid Balance.",
+     "first_author": "Paul C",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "collagen protein lacks one indispensable amino acid (tryptophan) and is therefore categorized as an incomplete protein source",
+     "funding_or_coi": "One author works for Gelita, a collagen maker (affiliation in OpenAlex)."
+    },
+    {
+     "pmid": "35042187",
+     "doi": "10.1123/ijsnem.2021-0265",
+     "title": "Whey Protein Supplementation Is Superior to Leucine-Matched Collagen Peptides to Increase Muscle Thickness During a 10-Week Resistance Training Program in Untrained Young Adults.",
+     "first_author": "Jacinto JL",
+     "year": 2022,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplementation with WP was superior to leucine content-matched CP supplementation in increasing muscle size, but not strength and power, after a 10-week RT program in young adults.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "You need vitamin C for it to work",
+   "reality": "Your body needs vitamin C to make collagen, but that doesn't mean you need extra. In one key study everyone got it, including the group with no collagen. In another it came mixed into the gelatin. Neither can show what it adds. If you eat fruit and vegetables, you're probably covered.",
+   "sources": [
+    {
+     "pmid": "27852613",
+     "doi": "10.3945/ajcn.116.138594",
+     "title": "Vitamin C-enriched gelatin supplementation before intermittent activity augments collagen synthesis.",
+     "first_author": "Shaw G",
+     "year": 2017,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects who took 15 g gelatin 1 h before exercise showed double the amino-terminal propeptide of collagen I in their blood, indicating increased collagen synthesis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38007183",
+     "doi": "10.1016/j.tjnut.2023.10.030",
+     "title": "The Collagen Synthesis Response to an Acute Bout of Resistance Exercise Is Greater when Ingesting 30 g Hydrolyzed Collagen Compared with 15 g and 0 g in Resistance-Trained Young Men.",
+     "first_author": "Lee J",
+     "year": 2024,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ingesting 30 g HC before high-intensity RE augments whole-body collagen synthesis more than 15 g and 0 g HC in resistance-trained young males.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Taking it before training rebuilds your tendons",
+   "reality": "Partly backed. Tendons got thicker in 3 of the 4 trials in one 2026 review that measured it, but a 39-man trial found no difference. Nobody has shown fewer injuries. The one-hour-before timing comes from blood tests in 8 to 10 men, not from comparing times of day.",
+   "sources": [
+    {
+     "pmid": "41900537",
+     "doi": "10.3390/jfmk11010130",
+     "title": "Collagen Supplementation on Tendon-Related Structural and Performance Outcomes: A Systematic Review.",
+     "first_author": "Buchalski A",
+     "year": 2026,
+     "journal": "J Funct Morphol Kinesiol",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Three of four studies reported significantly greater increases in tendon CSA in collagen groups versus placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37436929",
+     "doi": "10.1249/MSS.0000000000003242",
+     "title": "The Effect of Specific Bioactive Collagen Peptides on Tendon Remodeling during 15 wk of Lower Body Resistance Training.",
+     "first_author": "Balshaw TG",
+     "year": 2023,
+     "journal": "Med Sci Sports Exerc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No between-group differences were detected for any of the tendinous tissue adaptations to RT",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27852613",
+     "doi": "10.3945/ajcn.116.138594",
+     "title": "Vitamin C-enriched gelatin supplementation before intermittent activity augments collagen synthesis.",
+     "first_author": "Shaw G",
+     "year": 2017,
+     "journal": "Am J Clin Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects who took 15 g gelatin 1 h before exercise showed double the amino-terminal propeptide of collagen I in their blood, indicating increased collagen synthesis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38007183",
+     "doi": "10.1016/j.tjnut.2023.10.030",
+     "title": "The Collagen Synthesis Response to an Acute Bout of Resistance Exercise Is Greater when Ingesting 30 g Hydrolyzed Collagen Compared with 15 g and 0 g in Resistance-Trained Young Men.",
+     "first_author": "Lee J",
+     "year": 2024,
+     "journal": "J Nutr",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ingesting 30 g HC before high-intensity RE augments whole-body collagen synthesis more than 15 g and 0 g HC in resistance-trained young males.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Bone broth does the same thing",
+   "reality": "Only if you get lucky with the pot. Broths tested in one study varied widely, and a standard recipe had far less of the key amino acids than 20 g of a collagen supplement. Drink it because you like it.",
+   "sources": [
+    {
+     "pmid": "29893587",
+     "doi": "10.1123/ijsnem.2018-0139",
+     "title": "Bone Broth Unlikely to Provide Reliable Concentrations of Collagen Precursors Compared With Supplemental Sources of Collagen Used in Collagen Research.",
+     "first_author": "Alcock RD",
+     "year": 2019,
+     "journal": "Int J Sport Nutr Exerc Metab",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "it is unlikely that BB can provide a consistently reliable source of key amino acids",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Tendon Health",
+   "why": "A main reason lifters buy collagen, and there's real data: eight trials in a 2026 review, with tendons getting thicker in 3 of the 4 that measured it, and at least one clear null. It would fit vitamin C and gelatin too."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: its limit was used up. All 75 cited DOIs matched in OpenAlex and none were flagged as retracted.",
+  "Heavy metals: the Clean Label Project tests of US collagen powders (a 2020 paper and a 2024-25 report) couldn't be opened, so they aren't cited. Search snippets suggest a share of powders were over California's lead limit. If confirmed, Heavy Metals should probably move from Unclear to Caution.",
+  "The full text of Myung 2025 (the skin review split by funding) wasn't available, so the number of independent and high-quality trials is unknown. A 2026 letter (Hermann, 10.1016/j.amjmed.2026.05.005) questions the review, but only its title could be seen.",
+  "Goldman 2026 and Kirmse 2024 (Ger J Sports Med) were read as abstracts through Consensus, not PubMed. Full text wouldn't open.",
+  "The Khan bone trial is counted from Sun 2025, whose numbers don't always match between its own sections.",
+  "Statements with no source of their own: that marine collagen costs more, which animals collagen types and UC-II come from, what vegan collagen products contain, what blends contain, and that collagen is an ordinary food protein for tested athletes.",
+  "A correction to Zdzieblik 2015 (muscle and body fat, PMID 40859798) exists. We haven't read what changed.",
+  "Funding was only visible for some trials. Null means not seen."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen AND skin AND (meta-analysis OR systematic review)",
+   "results": "Myung 2025, Batool 2026, Wu 2026, Pu 2023, Bassila 2026, Ravindran 2026 umbrella and others"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen AND osteoarthritis or joint pain AND (meta-analysis OR randomized)",
+   "results": "Liang 2024, Simental-Mendía 2025, Lin 2023, plus single trials for the hand count"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen hydrolysate osteoarthritis (Benito-Ruiz OR Moskowitz OR Jiang OR Trc OR Schauss)",
+   "results": "5 hits; Benito-Ruiz 2009 and Moskowitz 2000 counted, Trč 2011 had no placebo"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "undenatured type II collagen trials",
+   "results": "Lugo 2013, Möller 2026, Narkbunnam 2026 and others; kept apart from peptides"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen peptides AND resistance training, muscle, body composition",
+   "results": "Bischof 2024 meta-analysis and 16 placebo trials counted by hand"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen AND (whey OR equal protein) AND muscle",
+   "results": "Jacinto 2022, Oikawa 2020, McKendry 2024"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen AND recovery, muscle damage, soreness",
+   "results": "7 recovery and 6 soreness trials"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen AND tendon, vitamin C, gelatin",
+   "results": "Shaw 2017, Lee 2024, Balshaw 2023, Buchalski 2026; no trial isolating vitamin C seen"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen AND bone mineral density",
+   "results": "König 2018, Elam 2015, Lampropoulou-Adamidou 2022, Sun 2025, Kuhlman 2026"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen AND hair; collagen AND nails; collagen peptides nails placebo randomized",
+   "results": "3 hair trials; no placebo trial of nail growth or breakage; one on nail color (Vleminckx 2024)"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen supplements AND (lead OR arsenic OR cadmium OR heavy metals)",
+   "results": "Cammilleri 2025 the only product test; 18 other hits unrelated"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen or gelatin AND anaphylaxis or allergy",
+   "results": "Ueno 2020, Gungor 2013, Tanaka 2014, Wilson 2024"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "undenatured type II collagen (chicken OR egg) allergy safety supplement",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "collagen supplement (pregnancy OR lactation) safety peptides women trial",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "labeled collagen peptide oral skin distribution; skin protein synthesis collagen ingestion humans",
+   "results": "0 hits in three searches"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "bone broth collagen precursors amino acids supplemental",
+   "results": "Alcock 2019"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "collagen supplementation evidence, skin, joints, muscle",
+   "results": "1 of 3 allowed searches used; Goldman 2026 and Kirmse 2024 read as abstracts"
+  }
+ ]
+}
