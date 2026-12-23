@@ -85,7 +85,7 @@
       ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, BASE).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
       ".rk-lead": { d: "M" + w.leader.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L"), "stroke-opacity": w.seen.toFixed(3) },
       ".rk-dia": { d: "M" + w.x.toFixed(2) + " " + (w.y - w.r).toFixed(2) + "l" + w.r + " " + w.r + "l" + -w.r + " " + w.r + "l" + -w.r + " " + -w.r + "Z", "stroke-opacity": w.r > 0.4 ? 1 : 0 },
-      ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2), "fill-opacity": w.seen.toFixed(3) }
+      ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2), opacity: w.seen.toFixed(3) }      // the whole label, with its dark outline: that would cut into the word YOU
     };
   }
   function attrs(o) { return Object.keys(o).map(function (k) { return " " + k + '="' + o[k] + '"'; }).join(""); }

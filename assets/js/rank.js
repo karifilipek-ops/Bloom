@@ -737,7 +737,8 @@
   var chart = $("rk-chart");
   var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
   // The What If follows the finger: only its marker, its label and its line of words change, so nothing else is redrawn.
-  // When its number passes YOU its label slides across to the other side.
+  // When its number passes YOU its label slides across to the other side. High on the card the word YOU is in the way:
+  // there it fades out on one side and in on the other.
   var slip = { on: false }, whatAt = 0, lean = {}, homeAt = 0;      // homeAt: since when the What If has stood on YOU
   function followWhat(v) {         // v: exactly where the slider is, between the steps the words go by
     if (!drawn || !drawn.what || playing || glide.on) return;
@@ -747,14 +748,21 @@
     var side = atHome(shown) ? was.side : (shown.what > shown.score) === !shown.axis.reversed ? 1 : -1;
     var w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit), side);
     w.home = atHome(shown); if (w.home && !was.home) homeAt = now;
-    if (w.side !== was.side && !hidden && !calm.matches) { slip = { on: true, by: was.c - w.c, from: performance.now() }; requestAnimationFrame(slide); }
+    if (w.side !== was.side && !hidden && !calm.matches) {
+      var over = Chart.settle({ x: w.x, y: w.y, r: w.r, len: w.len, c: drawn.you.label }, drawn);
+      slip = { on: true, by: was.c - w.c, from: now, fade: Math.min(was.box.t, w.box.t, over.box.t) <= 24, side: was.side }; requestAnimationFrame(slide);
+    }
     placeWhat(w);
   }
   function atHome(s) { return s.what === s.score; }
   function placeWhat(w) {
     if (w.home == null) w.home = drawn.what.home;
     var f = Math.min(1, (performance.now() - slip.from) / 220);
-    if (slip.on && f < 1) { w.c += slip.by * (1 - f * f * (3 - 2 * f)); Chart.settle(w, drawn); }      // starts and stops gently
+    if (slip.on && f < 1 && slip.fade) {
+      var home = w.home, side = w.side;
+      if (f < 0.5) { w = Chart.ghost(drawn, w.x, w.text, slip.side); w.home = home; w.side = side; }
+      w.seen *= Math.abs(1 - 2 * f);
+    } else if (slip.on && f < 1) { w.c += slip.by * (1 - f * f * (3 - 2 * f)); Chart.settle(w, drawn); }      // starts and stops gently
     else slip.on = false;
     drawn.what = w; Chart.moveGhost(chart, w);
   }
