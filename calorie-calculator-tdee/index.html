@@ -95,6 +95,10 @@
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
+      <div class="unit-ask" id="w-ask" role="group" aria-labelledby="w-ask-q" tabindex="-1" hidden>
+        <p id="w-ask-q"></p>
+        <div class="seg"><button type="button" id="w-ask-same"></button><button type="button" id="w-ask-other"></button></div>
+      </div>
       </section>
 
       <div class="results calc-sec" id="results" hidden aria-live="polite">
@@ -218,7 +222,7 @@
         <summary>How many calories should I eat to lose weight?</summary>
         <div class="body">
           <p class="tldr"><span class="tldr-k">Short answer</span>Eat enough below your TDEE to lose about 0.5–1% of your body weight per week. For a 180 lb person, that's roughly 450–900 calories below TDEE a day, as long as it doesn't put you below your BMR.</p>
-          <p>One pound of fat holds roughly 3,500 calories, so a 500-calorie daily deficit works out to about 1 lb a week. My calculator does that math for you: pick “Lose weight,” choose a pace, and it shows your daily target. Any pace that would put you below your BMR is greyed out.</p>
+          <p>One pound of fat holds roughly 3,500 calories, so a 500-calorie daily deficit works out to about 1 lb a week. My calculator does that math for you: pick “Lose weight,” choose a pace, and it shows your daily target. Your target never goes below your BMR: Slow stops there, and a faster pace that would go under it is greyed out.</p>
           <p>Slower paces (around 0.5% a week) make it a lot easier to keep your muscle, energy and sanity. Faster paces work for shorter pushes. Either way, keep protein high and keep lifting so the weight that comes off is fat.</p>
         </div>
       </details>
@@ -416,26 +420,28 @@
         slider.value = b.dataset.value;
         slider.dispatchEvent(new Event("input", { bubbles: true }));
       });
-      // A pace that would put them below their BMR is greyed out, with a line saying why. The pace they picked is remembered:
-      // if new answers make it too low, the fastest one that isn't takes its place. All three too low: none is picked.
+      // No target goes below their BMR. The slowest pace is always there and stops at the BMR; a faster one that would go under
+      // is greyed out, with a line saying why. The pace they picked is remembered: if new answers make it too low, the fastest
+      // one that isn't takes its place.
       var want = null, lowNote = document.getElementById("g-low");
       function calsAt(v) {
         var g = GOALS[goal()], T = goalState.tdee;
         return g.stops ? T * g.stops[Math.round(v)][1] : T - goalState.lbs * v / 100 * 3500 / 7;
       }
       function markPaces() {
-        var all = PACES[goal()], ok = all.filter(function (p) { return calsAt(p[1]) >= goalState.bmr; });
+        var all = PACES[goal()], ok = all.filter(function (p, i) { return !i || calsAt(p[1]) >= goalState.bmr; });
         var low = all.filter(function (p) { return ok.indexOf(p) < 0; }).map(function (p) { return p[0]; });
-        var fits = ok.filter(function (p) { return Math.abs(p[1] - want) < 1e-6; })[0] || (goal() === "cut" ? ok[ok.length - 1] : ok[0]);
-        if (fits) slider.value = fits[1];
+        var fits = ok.filter(function (p) { return Math.abs(p[1] - want) < 1e-6; })[0] || (goal() === "cut" ? ok[ok.length - 1] : ok[0]), stops = calsAt(all[0][1]) < goalState.bmr;
+        slider.value = fits[1];
         Array.prototype.forEach.call(paceBox.children, function (b, i) {
           b.disabled = low.indexOf(all[i][0]) > -1;
           b.setAttribute("aria-pressed", all[i] === fits ? "true" : "false");
         });
+        var names = low.join(" and "), bmr = B.fmt(goalState.bmr) + " cal";
         lowNote.hidden = !low.length;
-        lowNote.textContent = !low.length ? "" : !fits ? "None of these are an option for you: they would put you below your BMR, so your target stops there."
-          : low.join(" and ") + (low.length > 1 ? " aren\u2019t an option for you: they" : " isn\u2019t an option for you: it") + " would put you below your BMR (" + B.fmt(goalState.bmr) + " cal).";
-        return !fits;                                                  // true: the target stops at their BMR
+        lowNote.textContent = !low.length ? "" : stops ? all[0][0] + " stops at your BMR (" + bmr + "). " + names + " would put you below it."
+          : names + (low.length > 1 ? " aren\u2019t options for you: they" : " isn\u2019t an option for you: it") + " would put you below your BMR (" + bmr + ").";
+        return stops;                                                  // true: the target stops at their BMR
       }
       var goal = B.seg("goal", function () { if (goal) setupGoal(); }); // fires once during setup, before goal exists
       function setupGoal() {
@@ -458,7 +464,7 @@
           sub = goal() === "recomp" ? st[0] : st[2];                     // short, one line: "Minimum fat gain", "Fat loss focus"
         } else {
           var perWk = (T - cals) * 7 / 3500;                            // lb per week, from the target itself
-          rate = floored ? "At your BMR" : v < 0.625 ? "Slow" : v < 0.875 ? "Moderate" : "Fast";
+          rate = v < 0.625 ? "Slow" : v < 0.875 ? "Moderate" : "Fast";
           sub = "Est. -" + (goalState.metric ? (perWk / B.LB_PER_KG).toFixed(2) + " kg" : perWk.toFixed(1) + " lb") + "/wk";
         }
         document.getElementById("g-k").textContent = { cut: "Weight-loss pace", bulk: "Weight-gain pace", recomp: "Recomp focus" }[goal()];
@@ -499,11 +505,50 @@
       slider.addEventListener("input", function () { want = +slider.value; renderGoal(true); });
       setupGoal();
 
+      // A weight nobody has is an error. One that is far more likely in the other unit (82 with lb picked) is a question, asked
+      // once: the answer is kept in this tab, so Back, a refresh or signing in doesn't ask again.
+      var ask = document.getElementById("w-ask"), asked = "", SURE = "bm.weight-unit-ok";
+      function weightKey() { return document.getElementById("weight").value + " " + units(); }
+      function weightOk(w, metric) {
+        function fits(n, kg) { return kg ? n >= 30 && n <= 300 : n >= 66 && n <= 660; }
+        var here = metric ? " kg" : " lb", there = metric ? " lb" : " kg", real = fits(w, metric), sure = null;
+        try { sure = sessionStorage.getItem(SURE); } catch (e) {}
+        ask.hidden = true;
+        if (!fits(w, !metric) || real && !(metric ? w > 160 : w < (sex() === "m" ? 120 : 100))) {
+          return B.error(form, real ? "" : "Please check your weight: it should be between " + (metric ? "30 and 300 kg." : "66 and 660 lb."), "weight");
+        }
+        if (real && (sure === weightKey() || asked === "ok " + weightKey())) return true;
+        document.getElementById("w-ask-q").textContent = real ? "Is that " + w + here + " or " + w + there + "?"
+          : w + here + " is too " + (metric ? "high" : "low") + " to be right. Did you mean " + w + there + "?";
+        document.getElementById("w-ask-same").hidden = !real;
+        document.getElementById("w-ask-same").textContent = w + here;
+        document.getElementById("w-ask-other").textContent = (real ? "" : "Yes, ") + w + there;
+        asked = weightKey();
+        reveal(ask, true);
+        ask.focus({ preventScroll: true });
+        ask.scrollIntoView({ block: "nearest" });
+        return false;
+      }
+      function again() { if (form.requestSubmit) form.requestSubmit(); else form.querySelector('[type="submit"]').click(); }
+      document.getElementById("w-ask-same").addEventListener("click", function () {
+        try { sessionStorage.setItem(SURE, weightKey()); } catch (e) {}
+        asked = "ok " + weightKey(); again();
+      });
+      document.getElementById("w-ask-other").addEventListener("click", function () {
+        var box = document.getElementById("weight"), typed = box.value, to = units() === "metric" ? "imperial" : "metric";
+        form.querySelector('.seg[data-name="units"] [data-value="' + to + '"]').click();      // this converts the number, so what they typed goes back in
+        box.value = typed; box.dispatchEvent(new Event("input", { bubbles: true }));
+        again();
+      });
+      ["input", "change", "click"].forEach(function (ev) {
+        form.addEventListener(ev, function () { if (!ask.hidden && weightKey() !== asked) ask.hidden = true; });
+      });
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var u = units();
         var w = B.num("weight"), pct = bodyFat.value();
-        if (!B.error(form, !(w > 0) ? "Please enter your weight." : "", "weight")) return;
+        if (!B.error(form, !(w > 0) ? "Please enter your weight." : "", "weight") || !weightOk(w, u === "metric")) return;
 
         var lbm = w - w * pct * 0.01;                                   // in the units entered
         var lbmCoef = u === "metric" ? 21.61 : 9.82;

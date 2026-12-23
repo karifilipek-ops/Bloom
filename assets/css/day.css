@@ -774,6 +774,12 @@ body.clean .form-error.at-button::before {
   display: grid; place-items: center; font-family: var(--pixel); font-size: 17px; line-height: 1; color: #fff; background: var(--err);
 }
 body.clean .form-error.at-button[hidden] { display: none; }
+/* a question about the weight just typed ("Is that 82 lb or 82 kg?"), where an error would be. Not an error, so not red. */
+.unit-ask { margin: 16px 0 0; padding: 16px; border-radius: 14px; background: var(--lav-soft); border: 2px solid var(--accent-edge); text-align: center; }
+.unit-ask p { margin: 0 0 12px; font-family: var(--vt); font-size: 22px; line-height: 1.2; color: var(--text); text-wrap: balance; }
+.unit-ask .seg { display: flex; justify-content: center; max-width: 440px; margin: 0 auto; }
+.unit-ask .seg button { flex: 1 1 0; text-transform: none; }
+.unit-ask button[hidden] { display: none !important; }      /* only one answer makes sense: one button */
 body.clean .field-invalid input { border: 2px solid var(--err); background: #fff8f9; }
 body.clean .field-invalid > label, body.clean .field-invalid > .label { color: var(--err); }
 
