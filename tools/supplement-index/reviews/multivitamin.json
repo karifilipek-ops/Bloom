@@ -1,0 +1,171 @@
+{
+ "slug": "multivitamin",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "All-Cause Mortality",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": ">=2 large broad multis (PHS II, COSMOS); 21-article pool in Macpherson mixes in partial formulas",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Heart Disease",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "2 large (PHS II, COSMOS); SU.VI.MAX is an antioxidant mix",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, low consistency: OR 0.93; about 12 fewer per 1,000 over 11 years in PHS II, 1 to 2 fewer per 1,000 over 3.6 years in COSMOS (no clear effect), nothing in women",
+   "my_studies": "2 broad multis + SU.VI.MAX; USPSTF pools 4",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial: 0.07 SD in the COSMOS pool (under the 0.2 line); PHS II null for 12 years in 5,947 men",
+   "my_studies": "about 5 to 10",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Memory",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial: 0.06 SD in the COSMOS pool, zero in PHS II; the older Grima pool gives 0.32 for immediate recall but -0.14 for delayed, so a C under the straddle rule is arguable",
+   "my_studies": "about 6 to 10",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Dementia",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research: 14 dementia cases, underpowered",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Mood",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed/small, low consistency: depression SMD 0.20 not significant, mild psychiatric symptoms 0.30; later trials mostly null",
+   "my_studies": "about 5 to 8, several with herbs",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Stress",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, low consistency: SMD 0.35 in Long 2013, but Camfield 2013, White 2015 and Docherty 2025 null on the PSS; mostly high-dose B formulas",
+   "my_studies": "about 7 to 9",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Fatigue",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, low consistency: SMD 0.27 in Long 2013; Pipingas 2013 null",
+   "my_studies": "about 5 to 7",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Quality of Life",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none: most between-group results null, positive ones mostly contain ginseng or herbs; COSMOS KCCQ +0.33 of 100 trivial",
+   "my_studies": "about 6 to 10",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Respiratory Infections",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "about 4 to 5",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cataracts",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small: HR 0.91; about 12 fewer per 1,000 over 11 years (164 vs 152); fewer than 4 trials; CTNS doubled one cataract type",
+   "my_studies": 3,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Eye Disease",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none for vision-affecting AMD, but any AMD rose HR 1.22 (34 vs 41 per 1,000 over 11 years); must be flagged",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial: -1.3 mmHg; COSMOS no change",
+   "my_studies": "about 5 to 9; pool of 8 includes mineral-only trials",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Fractures",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none: HR 1.09 (1.00 to 1.19), if anything the wrong way",
+   "my_studies": 1,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "about 4",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Birth Defects",
+   "ours": null,
+   "mine": "A",
+   "my_effect": "large: folic acid cuts neural tube defects about 69% (RR 0.31, high-certainty). Formula gives B at 5 trials; I would override to A because further placebo trials would be unethical and USPSTF rates it high certainty",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Iron Overload",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "Caution: haemochromatosis and child poisoning",
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "Caution: long-term high-dose vitamin A (25,000 IU a day and up), above a normal multivitamin",
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bleeding",
+   "ours": null,
+   "mine": "Unclear",
+   "my_effect": "Conflicting: COSMOS GI bleeding up 17% but bruising down 6%; PHS II nosebleeds up 11%, blood in urine down 11%",
+   "my_studies": 2,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

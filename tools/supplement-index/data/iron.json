@@ -1,0 +1,2134 @@
+{
+ "slug": "iron",
+ "name": "Iron",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Worth it if a blood test says you're low: it fixes anemia and can ease tiredness. If your iron is normal, it won't give you energy, and too much can hurt you. Get a ferritin test first.",
+ "rows": [
+  {
+   "id": "iron-levels",
+   "claim": "Iron Levels",
+   "type": "benefit",
+   "applies_to": "A blood test, not a health benefit",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 51,
+   "studies_basis": "Low 2016 (Cochrane): 51 trials of daily iron pills that measured hemoglobin in 6,861 women who have periods. The whole review had 67 trials. Fewer trials measured iron stores (ferritin).",
+   "participants": 6861,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "A",
+   "grade_override": null,
+   "grade_reason": "51 trials point the same way, and the review rated the proof as high quality. Newer reviews in active women, blood donors and pregnant women agree.",
+   "safety_label": null,
+   "effect_number": "Hemoglobin 5.30 g/L higher than control (95% CI 4.14 to 6.45; 51 trials). Anemia: relative risk 0.39 (95% CI 0.25 to 0.60; 10 trials). Iron deficiency: relative risk 0.62 (95% CI 0.50 to 0.76; 7 trials). Active women on ferrous sulfate: ferritin 12.61 ng/mL higher (95% CI 8.29 to 16.92).",
+   "real_life": "In women who have periods, those taking iron were about 60% less likely to end up with anemia. Iron stores usually rise by about 9 to 13 points (ng/mL), and a doctor typically calls anything under 30 low.",
+   "groups": [
+    {
+     "group": "Iron-deficiency anemia",
+     "finding": "The biggest jump. In 440 adults, iron pills alone raised hemoglobin by about 1.8 g/dL in 2 weeks."
+    },
+    {
+     "group": "Low iron stores, no anemia",
+     "finding": "Ferritin rose about 9 ng/mL (14 trials) and hemoglobin about 0.4 g/dL (12 trials) more than without iron."
+    },
+    {
+     "group": "Normal iron",
+     "finding": "Stores still go up, but that isn't a benefit. In 480 Cambodian women, few of them low, ferritin ended at 99 ng/mL on 60 mg a day and 78 on placebo."
+    }
+   ],
+   "dose": "Usually 30 to 100 mg of actual iron a day",
+   "duration": "Weeks for hemoglobin, 6 to 12 weeks or more for stores",
+   "plain_english": "Iron pills do raise your iron. If you're low, that's the whole point. If you're not low, a higher number on the test doesn't do anything for you, and iron can build up in some people. So get tested before you start, not after.",
+   "sources": [
+    {
+     "pmid": "27087396",
+     "doi": "10.1002/14651858.CD009747.pub2",
+     "title": "Daily iron supplementation for improving anaemia, iron status and health in menstruating women",
+     "first_author": "Low",
+     "year": 2016,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Women receiving iron had a higher haemoglobin concentration at the end of intervention compared to women receiving control (mean difference (MD) 5.30, 95% CI 4.14 to 6.45, 51 studies, 6861 women, high quality evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42271116",
+     "doi": "10.1007/s40279-026-02464-x",
+     "title": "The Effect of Diet and Dietary Supplements on Iron Status of Active Females: A Systematic Review and Meta-analysis of Interventional Trials",
+     "first_author": "McCarthy",
+     "year": 2026,
+     "journal": "Sports medicine (Auckland, N.Z.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Oral iron supplementation in the form of ferrous sulfate resulted in a significant increase in hemoglobin (mean difference [MD] = 0.42 g/dL; 95% confidence interval [CI]: 0.10 to 0.74",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29626044",
+     "doi": "10.1136/bmjopen-2017-019240",
+     "title": "Efficacy of iron supplementation on fatigue and physical capacity in non-anaemic iron-deficient adults: a systematic review of randomised controlled trials",
+     "first_author": "Houston",
+     "year": 2018,
+     "journal": "BMJ open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Iron supplementation significantly increased serum haemoglobin concentration (MD 4.01 g/L; 95% CI 1.22 to 6.81; I2 48%; 12 trials; 298 participants)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33136134",
+     "doi": "10.1001/jamanetworkopen.2020.23644",
+     "title": "The Efficacy and Safety of Vitamin C for Iron Supplementation in Adult Patients With Iron Deficiency Anemia: A Randomized Clinical Trial",
+     "first_author": "Li",
+     "year": 2020,
+     "journal": "JAMA network open",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the mean (SD) change in hemoglobin level was 2.00 (1.08) g/dL in the oral iron supplements plus vitamin C group and 1.84 (0.97) g/dL in the oral iron supplements-only group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37271416",
+     "doi": "10.1016/j.tjnut.2023.05.029",
+     "title": "Is a Lower Dose of More Bioavailable Iron (18-mg Ferrous Bisglycinate) Noninferior to 60-mg Ferrous Sulfate in Increasing Ferritin Concentrations While Reducing Gut Inflammation and Enteropathogen Detection in Cambodian Women? A Randomized Controlled Noninferiority Trial",
+     "first_author": "Fischer",
+     "year": 2023,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Mean ferritin concentration at 12 wk was higher in the ferrous sulfate (99 [95% CI: 95, 103] μg/L, P < 0.001) than in ferrous bisglycinate (84 [95% CI: 80, 88] μg/L) and placebo groups (78 [95% CI: 74, 82] μg/L)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2024 review of athletes found stores clearly rose only in those starting very low (ferritin of 12 or less), with little if any change in the rest, and no clear rise in hemoglobin overall.",
+   "counter_sources": [
+    {
+     "pmid": "38407751",
+     "doi": "10.1007/s40279-024-01992-8",
+     "title": "Effects of Oral Iron Supplementation on Blood Iron Status in Athletes: A Systematic Review, Meta-Analysis and Meta-Regression of Randomized Controlled Trials",
+     "first_author": "Šmid",
+     "year": 2024,
+     "journal": "Sports medicine (Auckland, N.Z.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "only minimal, if any effect, was observed in subjects with higher pre-supplementation serum ferritin concentration",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": "People with low iron",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 placebo-controlled trials of iron pills that measured tiredness or energy. Verdon 2003 and Waldvogel 2012 are the two pill trials in Houston 2018, whose other two trials used a drip into a vein. Left out: a 2026 trial whose summary compares women only with their own starting point, and a trial that compared pills with an iron-rich diet and had no placebo.",
+   "participants": 774,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Three of 5 placebo trials found less tiredness, one was split and one found nothing. The gain is small and the trials are nearly all in women.",
+   "safety_label": null,
+   "effect_number": "Low iron stores without anemia: standardized effect 0.38 less fatigue (95% CI 0.23 to 0.52; 4 trials, 2 of pills and 2 of iron by vein, 714 people). Verdon 2003: 0.95 points better than placebo on a 10-point scale (95% CI 0.32 to 1.62). Vaucher 2012: fatigue down 47.7% vs 28.8% (difference 18.9 points, 95% CI 3.2 to 34.5).",
+   "real_life": "In one 12-week trial, tiredness dropped by 48% on iron and 29% on placebo. So iron helped, but more than half of that drop came without it.",
+   "groups": [
+    {
+     "group": "Iron-deficiency anemia",
+     "finding": "Tiredness is a classic symptom, and iron pills are the usual first treatment. That's a job for your doctor, who should also find out why you're low."
+    },
+    {
+     "group": "Low iron stores, no anemia",
+     "finding": "This is where the placebo trials are. In 198 tired women with ferritin under 50 ng/mL, 80 mg a day beat placebo over 12 weeks."
+    },
+    {
+     "group": "Blood donors who weren't tired",
+     "finding": "No gain. In 145 women who were low after giving blood, 4 weeks of iron did no better than placebo."
+    },
+    {
+     "group": "Normal iron",
+     "finding": "No gain. In one trial only women with ferritin of 50 ng/mL or less improved, and a 2025 review found no effect once people with low iron were taken out."
+    }
+   ],
+   "dose": "80 mg of actual iron a day in the main trials",
+   "duration": "4 to 12 weeks",
+   "plain_english": "If you're tired and your iron is low, iron can help, even if you don't have anemia. If your iron is normal, don't expect more energy. Plenty of other things make you tired, so ask for a ferritin test before you buy a bottle.",
+   "sources": [
+    {
+     "pmid": "29626044",
+     "doi": "10.1136/bmjopen-2017-019240",
+     "title": "Efficacy of iron supplementation on fatigue and physical capacity in non-anaemic iron-deficient adults: a systematic review of randomised controlled trials",
+     "first_author": "Houston",
+     "year": 2018,
+     "journal": "BMJ open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "iron supplementation was associated with reduced self-reported fatigue (standardised mean difference (SMD) -0.38; 95% CI -0.52 to -0.23; I2 0%; 4 trials; 714 participants)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22777991",
+     "doi": "10.1503/cmaj.110950",
+     "title": "Effect of iron supplementation on fatigue in nonanemic menstruating women with low ferritin: a randomized controlled trial",
+     "first_author": "Vaucher",
+     "year": 2012,
+     "journal": "CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Iron supplementation should be considered for women with unexplained fatigue who have ferritin levels below 50 μg/L.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12763985",
+     "doi": "10.1136/bmj.326.7399.1124",
+     "title": "Iron supplementation for unexplained fatigue in non-anaemic women: double blind randomised placebo controlled trial",
+     "first_author": "Verdon",
+     "year": 2003,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subgroups analysis showed that only women with ferritin concentrations <or= 50 microg/l improved with oral supplementation.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1496946",
+     "doi": "10.1001/archpedi.1992.02160190035015",
+     "title": "Iron state in female adolescents",
+     "first_author": "Ballin",
+     "year": 1992,
+     "journal": "American journal of diseases of children (1960)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a statistically significant improvement in three subjective parameters, ie, lassitude, the ability to concentrate in school, and mood was reported by the girls who ingested iron compared with the controls",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19474138",
+     "doi": "10.3945/ajcn.2009.27774",
+     "title": "Randomized, double-blind, placebo-controlled trial of iron supplementation in female soldiers during military training: effects on iron status, physical performance, and mood",
+     "first_author": "McClung",
+     "year": 2009,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Iron supplementation resulted in improved (P < 0.05) vigor scores on the Profile of Mood States post-BCT and in faster running time (P < 0.05) in volunteers reporting to BCT with iron deficiency anemia.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40159291",
+     "doi": "10.1001/jama.2025.0452",
+     "title": "Iron Deficiency in Adults: A Review",
+     "first_author": "Auerbach",
+     "year": 2025,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Individuals with nonanemic iron deficiency or iron-deficiency anemia may be asymptomatic or experience fatigue, irritability, depression, difficulty concentrating",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Waldvogel 2012: 4 weeks of iron didn't beat placebo in female blood donors with low iron who mostly weren't tired to begin with. Fiani 2025: the effect vanished once people with low iron were left out.",
+   "counter_sources": [
+    {
+     "pmid": "22272750",
+     "doi": "10.1186/1741-7015-10-8",
+     "title": "Clinical evaluation of iron treatment efficiency among non-anemic but iron-deficient female blood donors: a randomized controlled trial",
+     "first_author": "Waldvogel",
+     "year": 2012,
+     "journal": "BMC medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant clinical effect was observed for fatigue (-0.15 points, 95% confidence interval -0.9 points to 0.6 points, P = 0.697) or for other outcomes.",
+     "funding_or_coi": "One author gave lectures for Pierre Fabre Médicament and Vifor Pharma, which have an interest in iron products."
+    },
+    {
+     "pmid": "40945632",
+     "doi": "10.1016/j.neubiorev.2025.106372",
+     "title": "Psychiatric and cognitive outcomes of iron supplementation in non-anemic children, adolescents, and menstruating adults: A meta-analysis and systematic review",
+     "first_author": "Fiani",
+     "year": 2025,
+     "journal": "Neuroscience and biobehavioral reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "supplementation effects were absent when excluding ID participants",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "12763985",
+     "who": "Verdon 2003",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22777991",
+     "who": "Vaucher 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1496946",
+     "who": "Ballin 1992",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22272750",
+     "who": "Waldvogel 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "19474138",
+     "who": "McClung 2009",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 20,
+   "studies_basis": "Pasricha 2014: 20 trials of daily iron pills in women that measured the body's top oxygen use (VO2 max). That review mixes women with anemia, women with low stores and women with normal iron.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Good reviews disagree. One of women with mixed iron levels found better fitness scores. Two others, in people low in iron but not anemic and in active women, found no clear gain.",
+   "safety_label": null,
+   "effect_number": "VO2 max in women of mixed iron status: 2.35 mL/kg/min higher (95% CI 0.82 to 3.88; 18 trials); standardized effect 0.37 (95% CI 0.11 to 0.62; 20 trials). Low iron stores without anemia: VO2 max 0.11 (95% CI -0.15 to 0.37; 9 trials), 15 km time trial -0.09 (95% CI -0.53 to 0.35; 2 trials), time to exhaustion 0.25 (95% CI -0.22 to 0.73; 4 trials), all standardized.",
+   "real_life": "Think of iron as a repair, not a boost. It can bring back endurance you lost by running low. It won't push you past your normal.",
+   "groups": [
+    {
+     "group": "Iron-deficiency anemia",
+     "finding": "The clearest gain. In a trial of 219 female soldiers, iron led to a faster 2-mile run in those who started with anemia."
+    },
+    {
+     "group": "Women who train, low stores, no anemia",
+     "finding": "Split. Six of 12 athlete studies found better performance and 6 didn't. All 6 that worked treated people with ferritin of 20 ng/mL or less."
+    },
+    {
+     "group": "Women new to training, low stores",
+     "finding": "In 42 women starting cycling workouts, 6 weeks of iron cut 15 km ride times more than placebo did."
+    },
+    {
+     "group": "Normal iron",
+     "finding": "We found no good sign that it helps. A 2004 review said iron generally doesn't improve performance in athletes and warned against taking it without a reason."
+    }
+   ],
+   "dose": "Often 100 mg a day of ferrous sulfate, which is only about 20 mg of actual iron",
+   "duration": "6 to 8 weeks",
+   "plain_english": "Women who train run low on iron often, so it's worth testing. If you have anemia, fixing it should help you run or ride better. If your stores are low but you're not anemic, it might help, mainly when ferritin is about 20 or under. If your iron is normal, save your money.",
+   "sources": [
+    {
+     "pmid": "24717371",
+     "doi": "10.3945/jn.113.189589",
+     "title": "Iron supplementation benefits physical performance in women of reproductive age: a systematic review and meta-analysis",
+     "first_author": "Pasricha",
+     "year": 2014,
+     "journal": "The Journal of nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "for overall VO2 max, SMD: 0.37; 95% CI: 0.11, 0.62; P = 0.005, 20 studies",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29792778",
+     "doi": "10.1177/1941738118777488",
+     "title": "Does Iron Supplementation Improve Performance in Iron-Deficient Nonanemic Athletes?",
+     "first_author": "Rubeor",
+     "year": 2018,
+     "journal": "Sports health",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Supplementing athletes with ferritin levels <20 μg/L may be more beneficial than supplementing athletes with higher baseline ferritin levels.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19474138",
+     "doi": "10.3945/ajcn.2009.27774",
+     "title": "Randomized, double-blind, placebo-controlled trial of iron supplementation in female soldiers during military training: effects on iron status, physical performance, and mood",
+     "first_author": "McClung",
+     "year": 2009,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "in faster running time (P < 0.05) in volunteers reporting to BCT with iron deficiency anemia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10710409",
+     "doi": "10.1152/jappl.2000.88.3.1103",
+     "title": "Iron supplementation improves endurance after training in iron-depleted, nonanemic women",
+     "first_author": "Hinton",
+     "year": 2000,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The decrease in 15-km time was greater in the S than in the P group (P = 0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38407751",
+     "doi": "10.1007/s40279-024-01992-8",
+     "title": "Effects of Oral Iron Supplementation on Blood Iron Status in Athletes: A Systematic Review, Meta-Analysis and Meta-Regression of Randomized Controlled Trials",
+     "first_author": "Šmid",
+     "year": 2024,
+     "journal": "Sports medicine (Auckland, N.Z.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a trend of small positive effect on VO2max (SMD = 0.49, 95% CI - 0.09 to 1.07, p = 0.086) was observed in young healthy athletes",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Houston 2018 found no change in VO2 max or timed exercise tests in people with low stores but no anemia. McCarthy 2026 reports that none of the 15 interventions that measured performance or inflammation in active women showed a clear change. Zoller 2004 warns that iron without a reason risks overload in people with a hemochromatosis gene.",
+   "counter_sources": [
+    {
+     "pmid": "29626044",
+     "doi": "10.1136/bmjopen-2017-019240",
+     "title": "Efficacy of iron supplementation on fatigue and physical capacity in non-anaemic iron-deficient adults: a systematic review of randomised controlled trials",
+     "first_author": "Houston",
+     "year": 2018,
+     "journal": "BMJ open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "was not associated with differences in objective measures of physical capacity, including maximal oxygen consumption (SMD 0.11; 95% CI -0.15 to 0.37; I2 0%; 9 trials; 235 participants) and timed methods of exercise testing",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42271116",
+     "doi": "10.1007/s40279-026-02464-x",
+     "title": "The Effect of Diet and Dietary Supplements on Iron Status of Active Females: A Systematic Review and Meta-analysis of Interventional Trials",
+     "first_author": "McCarthy",
+     "year": 2026,
+     "journal": "Sports medicine (Auckland, N.Z.)",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "None of the 15 interventions that measured performance (VO2max or lactate) or inflammatory outcomes (hepcidin, CRP, or IL-6) produced statistically significant changes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15212743",
+     "doi": "10.1016/j.nut.2004.04.006",
+     "title": "Iron supplementation in athletes--first do no harm",
+     "first_author": "Zoller",
+     "year": 2004,
+     "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Indiscriminate iron supplementation carries the risk of inducing hemochromatosis in individuals homozygous for the widespread C282Y allele of the HFE gene.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 14,
+   "studies_basis": "Falkingham 2010: 14 trials, 10 of them in children and teens and the rest in women. It found no trials in men or older people.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Some trials found better attention, memory or IQ, and others found nothing. Most were small and short, and the ones that showed a benefit were more likely to get published.",
+   "safety_label": null,
+   "effect_number": "Attention: standardized effect 0.59 (95% CI 0.29 to 0.90). IQ: 2.5 points higher (95% CI 1.24 to 3.76), only in people with anemia. Memory: 0.17 (95% CI -0.12 to 0.46).",
+   "real_life": "In people with anemia, IQ scores went up by about 2.5 points. You probably wouldn't notice that day to day.",
+   "groups": [
+    {
+     "group": "Iron-deficiency anemia",
+     "finding": "IQ scores rose about 2.5 points, mainly in studies of children and teens."
+    },
+    {
+     "group": "Low iron stores, no anemia",
+     "finding": "In 81 teen girls, those on iron did better on a word-learning and memory test after 8 weeks."
+    },
+    {
+     "group": "Normal iron",
+     "finding": "No change in IQ scores in more than 2,000 people."
+    }
+   ],
+   "dose": "Varied a lot between trials",
+   "duration": "Usually 8 to 16 weeks",
+   "plain_english": "If you're low on iron, fixing it might help you focus and learn a bit better. The best hints come from teen girls and young women. If your iron is normal, it isn't a brain booster.",
+   "sources": [
+    {
+     "pmid": "20100340",
+     "doi": "10.1186/1475-2891-9-4",
+     "title": "The effects of oral iron supplementation on cognition in older children and adults: a systematic review and meta-analysis",
+     "first_author": "Falkingham",
+     "year": 2010,
+     "journal": "Nutrition journal",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "In anaemic groups supplementation improved intelligence quotient (IQ) by 2.5 points (95% CI 1.24 to 3.76), but had no effect on non-anaemic participants, or on memory, psychomotor skills or scholastic achievement.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8855856",
+     "doi": "10.1016/S0140-6736(96)02341-0",
+     "title": "Randomised study of cognitive effects of iron supplementation in non-anaemic iron-deficient adolescent girls",
+     "first_author": "Bruner",
+     "year": 1996,
+     "journal": "Lancet (London, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "girls who received iron performed better on a test of verbal learning and memory than girls in the control group (p < 0.02)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17344500",
+     "doi": "10.1093/ajcn/85.3.778",
+     "title": "Iron treatment normalizes cognitive functioning in young women",
+     "first_author": "Murray-Kolb",
+     "year": 2007,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After treatment, a significant improvement in serum ferritin was associated with a 5-7-fold improvement in cognitive performance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40945632",
+     "doi": "10.1016/j.neubiorev.2025.106372",
+     "title": "Psychiatric and cognitive outcomes of iron supplementation in non-anemic children, adolescents, and menstruating adults: A meta-analysis and systematic review",
+     "first_author": "Fiani",
+     "year": 2025,
+     "journal": "Neuroscience and biobehavioral reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In RCTs, supplementation improved symptoms of anxiety (d = 0.34), fatigue (d = 0.34), physical well-being (d = 0.42), cognitive intelligence (d = 0.46), and short-term memory (d = 0.53) but not attention or depression.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A Cochrane review of women called the evidence uncertain because single studies disagreed. The newest review found better short-term memory but no gain in attention, the opposite of the 2010 review.",
+   "counter_sources": [
+    {
+     "pmid": "27087396",
+     "doi": "10.1002/14651858.CD009747.pub2",
+     "title": "Daily iron supplementation for improving anaemia, iron status and health in menstruating women",
+     "first_author": "Low",
+     "year": 2016,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Evidence that iron supplementation improves cognitive performance in women is uncertain, as studies could not be meta-analysed and individual studies reported conflicting results.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "depression",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 placebo-controlled trials of iron pills that report a depression score. Left out: a 2017 trial after childbirth that was retracted, and two trials that asked about mood in general but not depression (Ballin 1992, McClung 2009).",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 3 trials. Two found nothing in women low in iron but not anemic. One found a gain in new mothers who had anemia.",
+   "safety_label": null,
+   "effect_number": "Vaucher 2012: no effect on depression (p = 0.97). Beard 2005: depression and stress scores 25% better on iron in mothers with anemia (P < 0.05), no change on placebo.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "New mothers with iron-deficiency anemia",
+     "finding": "Depression and stress scores improved by 25% on iron and didn't move on placebo, in one small South African trial."
+    },
+    {
+     "group": "Low iron stores, no anemia",
+     "finding": "No difference from placebo in two trials with about 350 women."
+    },
+    {
+     "group": "Normal iron",
+     "finding": "We found no placebo trial of iron for depression in this group."
+    }
+   ],
+   "dose": "80 mg of actual iron a day in the two trials of women without anemia",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Low mood can come with low iron, but iron isn't a depression treatment. In women without anemia, it did no better than placebo. New mothers with anemia did feel better in one small trial. If you've just had a baby and feel low, talk to your doctor and ask for a blood test too.",
+   "sources": [
+    {
+     "pmid": "22777991",
+     "doi": "10.1503/cmaj.110950",
+     "title": "Effect of iron supplementation on fatigue in nonanemic menstruating women with low ferritin: a randomized controlled trial",
+     "first_author": "Vaucher",
+     "year": 2012,
+     "journal": "CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there were no significant effects on quality of life (p=0.2), depression (p=0.97) or anxiety (p=0.5)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22272750",
+     "doi": "10.1186/1741-7015-10-8",
+     "title": "Clinical evaluation of iron treatment efficiency among non-anemic but iron-deficient female blood donors: a randomized controlled trial",
+     "first_author": "Waldvogel",
+     "year": 2012,
+     "journal": "BMC medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The effect of treatment on depression was inconclusive given the low number of donors with depression at four weeks",
+     "funding_or_coi": "One author gave lectures for Pierre Fabre Médicament and Vifor Pharma, which have an interest in iron products."
+    },
+    {
+     "pmid": "40945632",
+     "doi": "10.1016/j.neubiorev.2025.106372",
+     "title": "Psychiatric and cognitive outcomes of iron supplementation in non-anemic children, adolescents, and menstruating adults: A meta-analysis and systematic review",
+     "first_author": "Fiani",
+     "year": 2025,
+     "journal": "Neuroscience and biobehavioral reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "but not attention or depression",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Beard 2005 is the case for a benefit, in mothers with iron-deficiency anemia.",
+   "counter_sources": [
+    {
+     "pmid": "15671224",
+     "doi": "10.1093/jn/135.2.267",
+     "title": "Maternal iron deficiency anemia affects postpartum emotions and cognition",
+     "first_author": "Beard",
+     "year": 2005,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "iron treatment resulted in a 25% improvement (P < 0.05) in previously iron-deficient mothers' depression and stress scales",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "22777991",
+     "who": "Vaucher 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "22272750",
+     "who": "Waldvogel 2012",
+     "result": "none"
+    },
+    {
+     "pmid": "15671224",
+     "who": "Beard 2005",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "hair-growth",
+   "claim": "Hair Growth",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "Our searches found no placebo-controlled trial of iron on its own for hair loss. Not counted: mixes such as iron with lysine, or iron with collagen and amino acids, and studies with no comparison group.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Women with hair loss tend to have lower iron stores, but that doesn't prove iron grows hair back. We found no proper trial of iron alone.",
+   "safety_label": null,
+   "effect_number": "Women with hair loss had ferritin 18.51 lower than women without it (95% CI 11.16 to 25.85), in studies covering 10,029 people. That's a link, not a treatment result.",
+   "real_life": null,
+   "groups": [
+    {
+     "group": "Iron-deficiency anemia",
+     "finding": "Treat it anyway, because anemia needs treating. Regrown hair would be a bonus, not a promise."
+    },
+    {
+     "group": "Low iron stores, no anemia",
+     "finding": "Unproven. A 2006 review by hair specialists said there wasn't enough evidence to recommend iron here, though they treat it in their own clinic."
+    },
+    {
+     "group": "Normal iron",
+     "finding": "No good reason to take it. Too much iron is a real risk, and it isn't a hair vitamin."
+    }
+   ],
+   "dose": "None worked out for hair",
+   "duration": "Not known",
+   "plain_english": "Shedding a lot? It's fair to ask for a ferritin test, because women with hair loss often have low iron. But nobody has properly tested whether iron pills bring hair back. If your iron is normal, skip it and look for another cause.",
+   "sources": [
+    {
+     "pmid": "35415182",
+     "doi": "10.1159/000519952",
+     "title": "Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis",
+     "first_author": "Treister-Goltzman",
+     "year": 2022,
+     "journal": "Skin appendage disorders",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Women with nonscarring alopecia had lower ferritin values at MD = -18.51 ng/dL (-25.85; -11.16, p < 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16635664",
+     "doi": "10.1016/j.jaad.2005.11.1104",
+     "title": "The diagnosis and treatment of iron deficiency and its potential relationship to hair loss",
+     "first_author": "Trost",
+     "year": 2006,
+     "journal": "Journal of the American Academy of Dermatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "there is insufficient evidence to recommend giving iron supplementation therapy to patients with hair loss and iron deficiency in the absence of iron deficiency anemia",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20888064",
+     "doi": "10.1016/j.jaad.2009.05.054",
+     "title": "Iron deficiency and diffuse nonscarring scalp alopecia in women: more pieces to the puzzle",
+     "first_author": "St Pierre",
+     "year": 2010,
+     "journal": "Journal of the American Academy of Dermatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "a well-designed clinical trial evaluating the effect of iron supplementation in iron-deficient women with nonscarring alopecia",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "An 83-person trial of a pill with collagen, amino acids, selenium and iron, added to hair loss drugs, beat the drugs alone. It can't tell us what the iron did.",
+   "counter_sources": [
+    {
+     "pmid": "37357646",
+     "doi": "10.1111/srt.13381",
+     "title": "Efficacy and tolerability of an oral supplement containing amino acids, iron, selenium, and marine hydrolyzed collagen in subjects with hair loss (androgenetic alopecia, AGA or FAGA or telogen effluvium). A prospective, randomized, 3-month, controlled, assessor-blinded study",
+     "first_author": "Milani",
+     "year": 2023,
+     "journal": "Skin research and technology : official journal of International Society for Bioengineering and the Skin (ISBS) [and] International Society for Digital Imaging of Skin (ISDIS) [and] International Society for Skin Imaging (ISSI)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "An oral supplement containing hydrolysed fish-origin collagen, taurine, cysteine, methionine, iron, and selenium has demonstrated to improve the clinical efficacy of specific anti-hair loss treatments",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "birth-outcomes",
+   "claim": "Birth Outcomes",
+   "type": "benefit",
+   "applies_to": "Pregnant people",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "Finkelstein 2024 (Cochrane): 12 trials that counted babies born small (low birth weight). Early birth was counted in 11 trials.",
+   "participants": 18290,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Slightly fewer babies were born small, but average birth weight and early birth didn't clearly change. Reviews of pregnant people without anemia disagree with each other.",
+   "safety_label": null,
+   "effect_number": "Low birth weight: 5.2% vs 6.1%, relative risk 0.84 (95% CI 0.72 to 0.99; 12 trials). Early birth: 7.6% vs 8.2%, relative risk 0.93 (95% CI 0.84 to 1.02; 11 trials). Anemia in the mother: relative risk 0.30.",
+   "real_life": "About 1 fewer small baby for every 100 people taking iron. The surer win is for the mother: far fewer end up with anemia.",
+   "groups": [
+    {
+     "group": "Low iron or anemia in pregnancy",
+     "finding": "Iron is standard care. Your doctor or midwife sets the dose and checks your blood."
+    },
+    {
+     "group": "No anemia",
+     "finding": "Across 23 trials with 4,492 people, iron cut the chance of anemia in half but didn't change birth weight or early birth."
+    },
+    {
+     "group": "Normal iron",
+     "finding": "In 1,500 pregnant women in Tanzania with good iron levels, babies weighed about the same: 3,155 g on iron and 3,137 g on placebo."
+    }
+   ],
+   "dose": "Whatever your doctor or midwife recommends; often 30 to 60 mg of actual iron a day",
+   "duration": "Through pregnancy",
+   "plain_english": "Taking iron in pregnancy clearly protects you from anemia. For the baby, the effect is small and less certain: slightly fewer were born small. Many prenatal vitamins already have iron, so check the label and ask before adding more.",
+   "sources": [
+    {
+     "pmid": "39145520",
+     "doi": "10.1002/14651858.CD004736.pub6",
+     "title": "Daily oral iron supplementation during pregnancy",
+     "first_author": "Finkelstein",
+     "year": 2024,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "RR 0.84, 95% CI 0.72 to 0.99; 12 trials, 18,290 infants",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39834271",
+     "doi": "10.1093/fampra/cmae079",
+     "title": "The benefits and harms of oral iron supplementation in non-anaemic pregnant women: a systematic review and meta-analysis",
+     "first_author": "Watt",
+     "year": 2025,
+     "journal": "Family practice",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "There was no difference in birth weight, preterm birth, and rate of caesarean section.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37403900",
+     "doi": "10.1111/aogs.14607",
+     "title": "Iron supplements in pregnant women with normal iron status: A systematic review and meta-analysis",
+     "first_author": "Hansen",
+     "year": 2023,
+     "journal": "Acta obstetricia et gynecologica Scandinavica",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Daily iron supplementation in iron replete non-anemic pregnant women probably reduces the risk of maternal iron deficiency anemia at term and low birthweight.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Watt 2025 and the Tanzania trial found no change in birth weight in people without anemia. Hansen 2023 found fewer small babies, but from only 2 trials.",
+   "counter_sources": [
+    {
+     "pmid": "26280534",
+     "doi": "10.1001/jamapediatrics.2015.1480",
+     "title": "Iron Supplementation in Iron-Replete and Nonanemic Pregnant Women in Tanzania: A Randomized Clinical Trial",
+     "first_author": "Etheredge",
+     "year": 2015,
+     "journal": "JAMA pediatrics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "birth weight",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "constipation",
+   "claim": "Constipation",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "worsens",
+   "studies": 8,
+   "studies_basis": "Low 2016 (Cochrane): 8 trials of daily iron pills in women that reported hard stools or constipation.",
+   "participants": 1036,
+   "consistency": "high",
+   "quality": "good",
+   "grade": "F",
+   "grade_override": null,
+   "grade_reason": "Eight trials found it about twice as common on iron as without it, and the review rated the proof as high quality.",
+   "safety_label": null,
+   "effect_number": "Hard stools or constipation: relative risk 2.07 (95% CI 1.35 to 3.17; 8 trials, 1,036 women). Any stomach or gut side effect on ferrous sulfate: odds ratio 2.32 (95% CI 1.74 to 3.08; 20 placebo trials, 3,168 people). Constipation in 12% of people taking ferrous sulfate (95% CI 10% to 15%).",
+   "real_life": "About 1 in 8 people taking ferrous sulfate gets constipated.",
+   "groups": [
+    {
+     "group": "Anemia, low stores or normal iron",
+     "finding": "It can happen to anyone. Nineteen of 20 placebo trials of stomach side effects were in healthy people without anemia."
+    }
+   ],
+   "dose": "Seen from 20 to 222 mg of actual iron a day, with no clear safe cutoff",
+   "duration": "While you take it",
+   "plain_english": "Iron can back you up. It roughly doubles your odds of hard stools. It can also go the other way and give you loose ones. If it bothers you, ask about every other day, a smaller dose or a gentler form before you quit.",
+   "sources": [
+    {
+     "pmid": "27087396",
+     "doi": "10.1002/14651858.CD009747.pub2",
+     "title": "Daily iron supplementation for improving anaemia, iron status and health in menstruating women",
+     "first_author": "Low",
+     "year": 2016,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "eight studies recruiting 1036 women identified an increased prevalence of hard stools/constipation (RR 2.07, 95% CI 1.35 to 3.17, high quality evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25700159",
+     "doi": "10.1371/journal.pone.0117383",
+     "title": "Ferrous sulfate supplementation causes significant gastrointestinal side-effects in adults: a systematic review and meta-analysis",
+     "first_author": "Tolkien",
+     "year": 2015,
+     "journal": "PloS one",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Ferrous sulfate supplementation significantly increased risk of GI side-effects versus placebo with an odds ratio (OR) of 2.32 [95% CI 1.74-3.08, p<0.0001",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In a small 2024 report from two pregnancy trials, 20 to 60 mg a day of iron as fumarate showed no link between dose and gut complaints. Constipation rose at 80 mg.",
+   "counter_sources": [
+    {
+     "pmid": "39582678",
+     "doi": "10.1155/2024/1716798",
+     "title": "Low-Dose Prophylactic Oral Iron Supplementation (Ferrous Fumarate, Ferrous Bisglycinate, and Ferrous Sulphate) in Pregnancy Is Not Associated With Clinically Significant Gastrointestinal Complaints: Results From Two Randomized Studies",
+     "first_author": "Milman",
+     "year": 2024,
+     "journal": "Journal of pregnancy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "An iron dose of 80 mg as fumarate was associated with significantly higher frequencies of constipation and the use of laxatives.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "iron-overload",
+   "claim": "Iron Overload",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "We found no controlled trial long enough to check for overload, so the count is 0. The warning rests on 5 published cases we read (4 in Barton 2006, 1 in Hennigar 1979), Europe's 2024 safety review, and a gene study of 31,192 adults.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "We read 5 published cases of overload after years of iron pills, one with liver scarring and diabetes. The risk is highest with hemochromatosis, but it has happened without a known gene for it.",
+   "safety_label": "Can build up in some people",
+   "effect_number": "Cases took iron daily for 7 to 61 years (Barton 2006). Europe's review describes case reports at 100 to 1,000 mg a day for 15 years. With two copies of the main hemochromatosis gene change (C282Y), 28.4% of men (95% CI 18.8 to 40.2) and 1.2% of women (95% CI 0.03 to 6.5) developed overload-related disease over about 12 years.",
+   "real_life": "One person in the case reports took iron every day for 61 years. None of the overload genes they checked explained it.",
+   "groups": [
+    {
+     "group": "Hemochromatosis",
+     "finding": "Don't take iron. This inherited condition makes you soak up too much. It affects roughly 1 in 150 people of north-western European descent."
+    },
+    {
+     "group": "Low iron or anemia",
+     "finding": "Overload is unlikely while you're filling an empty tank. Test again and stop when you're full."
+    },
+    {
+     "group": "Normal iron",
+     "finding": "You take on the risk with nothing to gain. Men and women past menopause don't lose iron through periods, so they should be extra sure they're low first."
+    }
+   ],
+   "dose": "No proven safe long-term dose above the daily limit",
+   "duration": "Years in the case reports",
+   "plain_english": "Your body has no good way to get rid of extra iron, so it can build up in your liver and other organs. Most people on a short course for low iron will be fine. The danger is taking it for years without testing, or having hemochromatosis and not knowing it. If it runs in your family, ask for a blood test before you take any.",
+   "sources": [
+    {
+     "pmid": "16838333",
+     "doi": "10.1002/ajh.20714",
+     "title": "Iron overload and prolonged ingestion of iron supplements: clinical features and mutation analysis of hemochromatosis-associated genes in four cases",
+     "first_author": "Barton",
+     "year": 2006,
+     "journal": "American journal of hematology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "We conclude that the clinical phenotypes and hemochromatosis genotypes of adults who develop iron overload after ingesting iron supplements over long periods are heterogeneous.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "474711",
+     "doi": null,
+     "title": "Hemochromatosis caused by excessive vitamin iron intake",
+     "first_author": "Hennigar",
+     "year": 1979,
+     "journal": "The American journal of pathology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Clinical findings included the development and progression of cirrhosis of the liver, bronzing of the skin, and diabetes mellitus, all consistent with a diagnosis of hemochromatosis.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38868106",
+     "doi": "10.2903/j.efsa.2024.8819",
+     "title": "Scientific opinion on the tolerable upper intake level for iron",
+     "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+     "year": 2024,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "There is evidence that excess dietary iron intakes can lead to liver toxicity also in individuals without disorders of iron metabolism.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18199861",
+     "doi": "10.1056/NEJMoa073286",
+     "title": "Iron-overload-related disease in HFE hereditary hemochromatosis",
+     "first_author": "Allen",
+     "year": 2008,
+     "journal": "The New England journal of medicine",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The proportion of C282Y homozygotes with documented iron-overload-related disease was 28.4% (95% confidence interval [CI], 18.8 to 40.2) for men and 1.2% (95% CI, 0.03 to 6.5) for women.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34007348",
+     "doi": "10.14740/gr1366",
+     "title": "Managing Genetic Hemochromatosis: An Overview of Dietary Measures, Which May Reduce Intestinal Iron Absorption in Persons With Iron Overload",
+     "first_author": "Milman",
+     "year": 2021,
+     "journal": "Gastroenterology research",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Avoid iron enriched foods and iron supplements.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "None found that iron pills are proven safe for years in people with normal iron. We searched for iron overload with supplements, and for long-term iron trials in people who weren't low.",
+   "counter_sources": []
+  }
+ ],
+ "dosing": {
+  "typical": "Test first. Ask for ferritin, which shows how much iron you have stored, plus hemoglobin, which shows if you have anemia. Under 30 ng/mL usually means low. Being sick or inflamed can make ferritin look higher than it is, so tell your doctor. The usual start is one 325 mg ferrous sulfate pill, about 65 mg of actual (\"elemental\") iron, daily or every other day. Test again after about 6 weeks. Being low has a cause, such as heavy periods, bleeding or poor absorption, so find that too.",
+  "timing": "Daily and every other day work about equally well for anemia, though the proof is weak. You absorb more from each pill with a day off in between, and daily may fill you up a bit faster. If daily upsets your stomach, every other day is a fair swap. Don't split it into two doses a day: that didn't get more iron in. Morning looks slightly better than afternoon.",
+  "with_food": "It absorbs best on an empty stomach with water. Keep coffee and tea away from it: coffee cut absorption by about half, and tea an hour after a meal did less harm than tea with it. About 80 mg of vitamin C, roughly a glass of orange juice, helps a bit more get in. But adding vitamin C pills didn't fix anemia any better, so they're optional. Calcium lowers absorption a little and hasn't been shown to cause anemia. If iron makes you queasy, take it with food anyway.",
+  "sources": [
+   {
+    "pmid": "40159291",
+    "doi": "10.1001/jama.2025.0452",
+    "title": "Iron Deficiency in Adults: A Review",
+    "first_author": "Auerbach",
+    "year": 2025,
+    "journal": "JAMA",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Oral iron (ferrous sulfate 325 mg/d or on alternate days) is typically first-line therapy.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22272750",
+    "doi": "10.1186/1741-7015-10-8",
+    "title": "Clinical evaluation of iron treatment efficiency among non-anemic but iron-deficient female blood donors: a randomized controlled trial",
+    "first_author": "Waldvogel",
+    "year": 2012,
+    "journal": "BMC medicine",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "in spite of a higher daily dose of FeSO4 (260 mg of elemental iron daily)",
+    "funding_or_coi": "One author gave lectures for Pierre Fabre Médicament and Vifor Pharma, which have an interest in iron products."
+   },
+   {
+    "pmid": "8855856",
+    "doi": "10.1016/S0140-6736(96)02341-0",
+    "title": "Randomised study of cognitive effects of iron supplementation in non-anaemic iron-deficient adolescent girls",
+    "first_author": "Bruner",
+    "year": 1996,
+    "journal": "Lancet (London, England)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Participants were randomly assigned oral ferrous sulphate (650 mg twice daily) or placebo for 8 weeks.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "22777991",
+    "doi": "10.1503/cmaj.110950",
+    "title": "Effect of iron supplementation on fatigue in nonanemic menstruating women with low ferritin: a randomized controlled trial",
+    "first_author": "Vaucher",
+    "year": 2012,
+    "journal": "CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "We suggest assessing the efficiency using blood markers after six weeks of treatment.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40841680",
+    "doi": "10.1186/s40360-025-00984-2",
+    "title": "Efficacy of daily versus alternate day oral iron supplementation for management of anaemia among general population: a systematic review and meta-analysis",
+    "first_author": "Dhanvijay",
+    "year": 2025,
+    "journal": "BMC pharmacology & toxicology",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "The pooled analysis found a small, statistically non-significant increase in hemoglobin with daily dosing over alternate-day (MD: 0.28, 95% CI: -0.01 to 0.56, p = 0.06, z = 1.91).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29032957",
+    "doi": "10.1016/S2352-3026(17)30182-5",
+    "title": "Iron absorption from oral iron supplements given on consecutive versus alternate days and as single morning doses versus twice-daily split dosing in iron-depleted women: two open-label, randomised controlled trials",
+    "first_author": "Stoffel",
+    "year": 2017,
+    "journal": "The Lancet. Haematology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "cumulative fractional iron absorptions were 16·3% (9·3, 28·8) in the consecutive-day group versus 21·8% (13·7, 34·6) in the alternate-day group (p=0·0013)",
+    "funding_or_coi": "Swiss National Science Foundation"
+   },
+   {
+    "pmid": "40819648",
+    "doi": "10.1016/S2352-3026(25)00167-X",
+    "title": "Ferritin-guided iron supplementation as an alternative or complement to prolonged blood donation intervals (FORTE): a double-blind, randomised, controlled trial",
+    "first_author": "Karregat",
+    "year": 2025,
+    "journal": "The Lancet. Haematology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "iron supplementation-60 mg taken daily, in particular-effectively mitigates iron deficiency, low ferritin, and low haemoglobin",
+    "funding_or_coi": "Funded by Sanquin Blood Supply Foundation."
+   },
+   {
+    "pmid": "30699468",
+    "doi": "10.1002/14651858.CD009218.pub3",
+    "title": "Intermittent iron supplementation for reducing anaemia and its associated impairments in adolescent and adult menstruating women",
+    "first_author": "Fernández-Gaxiola",
+    "year": 2019,
+    "journal": "The Cochrane database of systematic reviews",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Women receiving iron supplements intermittently were less likely to have any adverse side effects than those receiving iron supplements daily (RR 0.41, 95% CI 0.21 to 0.82; 6 studies, 1166 participants; moderate-quality evidence).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26289639",
+    "doi": "10.1182/blood-2015-05-642223",
+    "title": "Oral iron supplements increase hepcidin and decrease iron absorption from daily or twice-daily doses in iron-depleted young women",
+    "first_author": "Moretti",
+    "year": 2015,
+    "journal": "Blood",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Providing lower dosages (40-80 mg Fe) and avoiding twice-daily dosing maximize fractional absorption.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37357807",
+    "doi": "10.1002/ajh.26987",
+    "title": "Effect of dietary factors and time of day on iron absorption from oral iron supplements in iron deficient women",
+    "first_author": "von Siebenthal",
+    "year": 2023,
+    "journal": "American journal of hematology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "80 mg AA increased FIA by 30% (p < .001) but 500 mg AA did not further increase FIA (p = .226); coffee decreased FIA by 54% (p = .004)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33136134",
+    "doi": "10.1001/jamanetworkopen.2020.23644",
+    "title": "The Efficacy and Safety of Vitamin C for Iron Supplementation in Adult Patients With Iron Deficiency Anemia: A Randomized Clinical Trial",
+    "first_author": "Li",
+    "year": 2020,
+    "journal": "JAMA network open",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "on-demand vitamin C supplements are not essential to take along with oral iron supplements for patients with IDA",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29046302",
+    "doi": "10.3945/ajcn.117.161364",
+    "title": "A 1-h time interval between a meal containing iron and consumption of tea attenuates the inhibitory effects on iron absorption: a controlled trial in a cohort of healthy UK women using a stable iron isotope",
+    "first_author": "Ahmad Fuzi",
+    "year": 2017,
+    "journal": "The American journal of clinical nutrition",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "a 1-h time interval between a meal and tea consumption attenuates the inhibitory effect",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33758936",
+    "doi": "10.1093/jn/nxaa437",
+    "title": "Calcium Intake and Iron Status in Human Studies: A Systematic Review and Dose-Response Meta-Analysis of Randomized Trials and Crossover Studies",
+    "first_author": "Abioye",
+    "year": 2021,
+    "journal": "The Journal of nutrition",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "There was, however, no reduction in the hemoglobin concentration (WMD = 1.22g/L; 95% CI: 0.37-2.07).",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Ferrous sulfate",
+   "what_we_know": "The default, and the one most trials used. It's cheap and it works. A 325 mg pill has about 65 mg of actual iron. The catch is your stomach: about 1 in 8 people get constipated and about 1 in 9 feel sick. Slow-release versions are sold as gentler, but the reviews disagree on whether they are.",
+   "sources": [
+    {
+     "pmid": "40159291",
+     "doi": "10.1001/jama.2025.0452",
+     "title": "Iron Deficiency in Adults: A Review",
+     "first_author": "Auerbach",
+     "year": 2025,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Oral iron (ferrous sulfate 325 mg/d or on alternate days) is typically first-line therapy.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25700159",
+     "doi": "10.1371/journal.pone.0117383",
+     "title": "Ferrous sulfate supplementation causes significant gastrointestinal side-effects in adults: a systematic review and meta-analysis",
+     "first_author": "Tolkien",
+     "year": 2015,
+     "journal": "PloS one",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "For the 27 studies that reported constipation, the pooled estimate of incidence in the FeSO4 arm was 12% [95% CI 10%-15%].",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23252877",
+     "doi": "10.1185/03007995.2012.761599",
+     "title": "Tolerability of different oral iron supplements: a systematic review",
+     "first_author": "Cancelo-Hidalgo",
+     "year": 2013,
+     "journal": "Current medical research and opinion",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Extended-release ferrous sulfate with mucoproteose appears to be the best tolerated of the different oral iron supplements evaluated.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Ferrous bisglycinate (\"gentle iron\")",
+   "what_we_know": "The best pick if sulfate upsets your stomach. In pregnancy trials, it raised hemoglobin at least as well as other iron pills with about 64% fewer stomach complaints. Outside pregnancy there's less proof. A small dose isn't magic either: 18 mg raised stores much less than 60 mg of sulfate.",
+   "sources": [
+    {
+     "pmid": "36728680",
+     "doi": "10.1093/nutrit/nuac106",
+     "title": "The effects of oral ferrous bisglycinate supplementation on hemoglobin and ferritin concentrations in adults and children: a systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Fischer",
+     "year": 2023,
+     "journal": "Nutrition reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "fewer reported GI adverse events (IRR, 0.36; 95%CI, 0.17-0.76; P < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24152889",
+     "doi": "10.1515/jpm-2013-0153",
+     "title": "Ferrous bisglycinate 25 mg iron is as effective as ferrous sulfate 50 mg iron in the prophylaxis of iron deficiency and anemia during pregnancy in a randomized trial",
+     "first_author": "Milman",
+     "year": 2014,
+     "journal": "Journal of perinatal medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The frequency of gastrointestinal complaints was lower in the bisglycinate than in the sulfate group (P=0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37271416",
+     "doi": "10.1016/j.tjnut.2023.05.029",
+     "title": "Is a Lower Dose of More Bioavailable Iron (18-mg Ferrous Bisglycinate) Noninferior to 60-mg Ferrous Sulfate in Increasing Ferritin Concentrations While Reducing Gut Inflammation and Enteropathogen Detection in Cambodian Women? A Randomized Controlled Noninferiority Trial",
+     "first_author": "Fischer",
+     "year": 2023,
+     "journal": "The Journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ferrous bisglycinate (18-mg) was not as effective as ferrous sulfate (60-mg) in increasing ferritin concentrations",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Ferrous fumarate",
+   "what_we_know": "Works as well as sulfate at the same amount of iron, going by a trial of 120 pregnant women with anemia. It isn't gentler. In that trial, side effects were most common on fumarate (57%), but the dose was a hefty 200 mg of actual iron a day.",
+   "sources": [
+    {
+     "pmid": "34490696",
+     "doi": "10.1111/jog.14999",
+     "title": "A randomized controlled trial comparing the efficacy, tolerability, and cost of oral iron preparations in iron-deficiency anemia in pregnancy",
+     "first_author": "Gamad",
+     "year": 2021,
+     "journal": "The journal of obstetrics and gynaecology research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The adverse effects were more common in the FF group (56.7%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39582678",
+     "doi": "10.1155/2024/1716798",
+     "title": "Low-Dose Prophylactic Oral Iron Supplementation (Ferrous Fumarate, Ferrous Bisglycinate, and Ferrous Sulphate) in Pregnancy Is Not Associated With Clinically Significant Gastrointestinal Complaints: Results From Two Randomized Studies",
+     "first_author": "Milman",
+     "year": 2024,
+     "journal": "Journal of pregnancy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ferrous fumarate 40 mg iron and ferrous sulphate 50 mg iron had higher but similar GI side effect profiles",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Ferrous gluconate",
+   "what_we_know": "Often sold as easier on the stomach. The numbers don't show that: about 30% of people had stomach trouble on gluconate and about 30% on sulfate, though those come from different studies. It does work. In female blood donors, 75 mg of iron a day raised stores better than placebo. We found no head-to-head pill trial against sulfate in adults that settles it.",
+   "sources": [
+    {
+     "pmid": "23252877",
+     "doi": "10.1185/03007995.2012.761599",
+     "title": "Tolerability of different oral iron supplements: a systematic review",
+     "first_author": "Cancelo-Hidalgo",
+     "year": 2013,
+     "journal": "Current medical research and opinion",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "30.9% for ferrous gluconate [GAEs: 29.9%; OR: 11.06], 32.3% for ferrous sulfate without mucoproteose [GAEs: 30.2%; OR: 11.21]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3047920",
+     "doi": "10.1046/j.1537-2995.1988.28588337328.x",
+     "title": "Iron supplementation in female blood donors deferred by copper sulfate screening",
+     "first_author": "Cable",
+     "year": 1988,
+     "journal": "Transfusion",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "iron supplementation at this dose level in deferred female blood donors improves their iron status and hemoglobin levels",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Polysaccharide and polymaltose iron",
+   "what_we_know": "A bit gentler, but weaker. These are two close cousins. In women who exercise, 12 weeks of sulfate about doubled iron stores and polymaltose barely moved them (up 109% against 7%). In young children with anemia, sulfate beat polysaccharide iron too, and caused less diarrhea.",
+   "sources": [
+    {
+     "pmid": "41698304",
+     "doi": "10.1016/j.clnu.2026.106594",
+     "title": "Oral ferrous sulphate supplementation has greater efficacy, but lower tolerance than iron (III)-hydroxide polymaltose complexes in exercising women with low iron stores",
+     "first_author": "McKay",
+     "year": 2026,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "FS increased after 12 weeks (+109 %; p < 0.001) but no change was evident in IPC (+7 %; p = 0.727)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28609534",
+     "doi": "10.1001/jama.2017.6846",
+     "title": "Effect of Low-Dose Ferrous Sulfate vs Iron Polysaccharide Complex on Hemoglobin Concentration in Young Children With Nutritional Iron-Deficiency Anemia: A Randomized Clinical Trial",
+     "first_author": "Powers",
+     "year": 2017,
+     "journal": "JAMA",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Proportion with a complete resolution of IDA was higher in the ferrous sulfate group (29% vs 6%; P = .04).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Heme iron",
+   "what_we_know": "Made from animal blood and sold as better absorbed. Human trials don't show it works better, and it costs more. After weight-loss surgery, sulfate fixed low iron and heme iron didn't, though that trial had 14 women. In children in The Gambia, the two came out about even on the main tests.",
+   "sources": [
+    {
+     "pmid": "25953602",
+     "doi": "10.1111/jcpt.12281",
+     "title": "Heme iron polypeptide for the management of anaemia of chronic kidney disease",
+     "first_author": "Dull",
+     "year": 2015,
+     "journal": "Journal of clinical pharmacy and therapeutics",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Heme iron polypeptide does not appear to confer benefit over traditional iron supplementation among patients with anaemia of CKD and is more expensive.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28779269",
+     "doi": "10.1007/s11695-017-2858-4",
+     "title": "Comparison of Oral Iron Supplement Formulations for Normalization of Iron Status Following Roux-EN-y Gastric Bypass Surgery: a Randomized Trial",
+     "first_author": "Mischler",
+     "year": 2018,
+     "journal": "Obesity surgery",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "oral supplementation using FeSO4, but not HIP, was efficacious for treatment of iron deficiency after RYGB",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40803493",
+     "doi": "10.1016/j.ajcnut.2025.07.037",
+     "title": "Heme iron compared with ferrous iron salts to treat iron deficiency anemia in Gambian children: a randomized controlled trial",
+     "first_author": "Bah",
+     "year": 2025,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There is no benefit of HIP on the primary end points of hemoglobin and ferritin.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "45 mg a day for adults in the US, counting food and pills together. Europe says 40 mg a day is safe. Treatment doses like 65 mg go over that on purpose, so take them only when a test shows you're low, with your doctor keeping an eye on it. Children's limits are lower.",
+  "side_effects": "Constipation, nausea, stomach pain, loose stools and dark or black stools. Black, sticky, bad-smelling stools can also mean bleeding, so get that checked. KEEP IRON LOCKED AWAY FROM YOUNG CHILDREN. An overdose can kill a small child, and many got it from a bottle that was left open or that they opened themselves. If a child swallows iron pills, call Poison Control (1-800-222-1222 in the US) or 911 right away. Don't wait for symptoms.",
+  "interactions": "Iron grabs onto some medicines and stops them from getting in. Thyroid medicine (levothyroxine): taken together, it worked less well in some people. Antibiotics: iron cut absorption of ciprofloxacin by about 60%, minocycline by 77% and tetracycline by 81%, and it blocks doxycycline too. Levodopa for Parkinson's: about 30% less got in. Methyldopa for blood pressure: much less got in. Ask your pharmacist how many hours to leave between them, and check multivitamins, because many contain iron.",
+  "talk_to_clinician_first": "Don't take iron if you have hemochromatosis. Ask first if it runs in your family, if you have liver disease, get regular blood transfusions, or have a blood condition like thalassemia. Ask if you're pregnant, or before giving iron to a child. Men and women past menopause who turn out to be low should see a doctor, because hidden bleeding can be the reason.",
+  "sources": [
+   {
+    "pmid": "38868106",
+    "doi": "10.2903/j.efsa.2024.8819",
+    "title": "Scientific opinion on the tolerable upper intake level for iron",
+    "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+    "year": 2024,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "the UL for adults (including pregnant and lactating women), and adolescents 14–18 years old, was set at 45 mg/day",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27087396",
+    "doi": "10.1002/14651858.CD009747.pub2",
+    "title": "Daily iron supplementation for improving anaemia, iron status and health in menstruating women",
+    "first_author": "Low",
+    "year": 2016,
+    "journal": "The Cochrane database of systematic reviews",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Six studies recruiting 604 women identified an increased prevalence of loose stools/diarrhoea (RR 2.13, 95% CI 1.10, 4.11, high quality evidence)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10798501",
+    "doi": null,
+    "title": "Pediatric iron poisonings in the United States",
+    "first_author": "Morris",
+    "year": 2000,
+    "journal": "Southern medical journal",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "The children often obtained the iron from a child-resistant container opened by themselves or another child or left open or improperly closed by an adult.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15939855",
+    "doi": "10.1001/archpedi.159.6.557",
+    "title": "Unit-dose packaging of iron supplements and reduction of iron poisoning in young children",
+    "first_author": "Tenenbein",
+    "year": 2005,
+    "journal": "Archives of pediatrics & adolescent medicine",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "There was a decrease in the incidence of iron ingestion and a dramatic decrease in the number of deaths due to iron poisoning.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "1443969",
+    "doi": "10.7326/0003-4819-117-12-1010",
+    "title": "Ferrous sulfate reduces thyroxine efficacy in patients with hypothyroidism",
+    "first_author": "Campbell",
+    "year": 1992,
+    "journal": "Annals of internal medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Simultaneous ingestion of ferrous sulfate and thyroxine causes a variable reduction in thyroxine efficacy that is clinically significant in some patients.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2610494",
+    "doi": "10.1128/AAC.33.11.1841",
+    "title": "Effect of ferrous sulfate and multivitamins with zinc on absorption of ciprofloxacin in normal volunteers",
+    "first_author": "Polk",
+    "year": 1989,
+    "journal": "Antimicrobial agents and chemotherapy",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Ferrous sulfate and multivitamins with zinc significantly impaired the absorption of ciprofloxacin.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "3838321",
+    "doi": "10.1016/s0190-9622(85)80041-4",
+    "title": "Absorption of minocycline hydrochloride and tetracycline hydrochloride. Effect of food, milk, and iron",
+    "first_author": "Leyden",
+    "year": 1985,
+    "journal": "Journal of the American Academy of Dermatology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "77% inhibition with minocycline and 81% with tetracycline",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "5483323",
+    "doi": "10.1136/bmj.4.5734.532",
+    "title": "Interference of iron with the absorption of tetracyclines in man",
+    "first_author": "Neuvonen",
+    "year": 1970,
+    "journal": "British medical journal",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "even small doses of iron taken simultaneously should be avoided during tetracycline treatment",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2291872",
+    "doi": "10.1111/j.1365-2125.1990.tb03819.x",
+    "title": "Sinemet-ferrous sulphate interaction in patients with Parkinson's disease",
+    "first_author": "Campbell",
+    "year": 1990,
+    "journal": "British journal of clinical pharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "a decrease in levodopa area under the curve (AUC) of 30% (P less than 0.01)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "3356082",
+    "doi": "10.1038/clpt.1988.47",
+    "title": "Alteration of methyldopa absorption, metabolism, and blood pressure control caused by ferrous sulfate and ferrous gluconate",
+    "first_author": "Campbell",
+    "year": 1988,
+    "journal": "Clinical pharmacology and therapeutics",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "a decrease in the percentage of methyldopa absorbed (29.1% +/- 12.5% vs 7.88% +/- 4.14%; p less than 0.01)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34007348",
+    "doi": "10.14740/gr1366",
+    "title": "Managing Genetic Hemochromatosis: An Overview of Dietary Measures, Which May Reduce Intestinal Iron Absorption in Persons With Iron Overload",
+    "first_author": "Milman",
+    "year": 2021,
+    "journal": "Gastroenterology research",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Avoid iron enriched foods and iron supplements.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40159291",
+    "doi": "10.1001/jama.2025.0452",
+    "title": "Iron Deficiency in Adults: A Review",
+    "first_author": "Auerbach",
+    "year": 2025,
+    "journal": "JAMA",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "The most common causes of iron deficiency are bleeding (menstrual, gastrointestinal), impaired iron absorption",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "If you're tired, you need iron.",
+   "reality": "Only if you're low. In a trial of tired women, iron helped those with ferritin of 50 ng/mL or less and didn't help the rest. Get the blood test before you guess.",
+   "sources": [
+    {
+     "pmid": "12763985",
+     "doi": "10.1136/bmj.326.7399.1124",
+     "title": "Iron supplementation for unexplained fatigue in non-anaemic women: double blind randomised placebo controlled trial",
+     "first_author": "Verdon",
+     "year": 2003,
+     "journal": "BMJ (Clinical research ed.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The effect may be restricted to women with low or borderline serum ferritin concentrations.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Iron stops restless legs.",
+   "reality": "It can, if your iron is on the low side. Ten trials suggest iron eases symptoms by about 4 points on a 40-point scale, though some used iron by vein. Sleep doctors use a higher cutoff here: they'd consider iron when ferritin is 75 ng/mL or less. So \"normal\" may not be enough for restless legs. Ask for a morning test, with no iron for 24 hours before.",
+   "sources": [
+    {
+     "pmid": "30609006",
+     "doi": "10.1002/14651858.CD007834.pub3",
+     "title": "Iron for the treatment of restless legs syndrome",
+     "first_author": "Trotti",
+     "year": 2019,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Iron therapy probably improves restlessness and RLS severity in comparison to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19230757",
+     "doi": "10.1016/j.sleep.2008.11.003",
+     "title": "Efficacy of oral iron in patients with restless legs syndrome and a low-normal ferritin: A randomized, double-blind, placebo-controlled study",
+     "first_author": "Wang",
+     "year": 2009,
+     "journal": "Sleep medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After 12 weeks, IRLS scores decreased more in the treatment arm (10.3+/-7.40) than in the placebo arm (1.14+/-5.64), (p=0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39324694",
+     "doi": "10.5664/jcsm.11390",
+     "title": "Treatment of restless legs syndrome and periodic limb movement disorder: an American Academy of Sleep Medicine clinical practice guideline",
+     "first_author": "Winkelman",
+     "year": 2025,
+     "journal": "Journal of clinical sleep medicine : JCSM : official publication of the American Academy of Sleep Medicine",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Testing should ideally be administered in the morning avoiding all iron-containing supplements and foods at least 24 hours prior to blood draw.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Iron regrows your hair.",
+   "reality": "Nobody has shown that. Women with hair loss tend to have lower iron stores, but we found no proper trial of iron alone. Fix low iron because it's low, not as a hair treatment.",
+   "sources": [
+    {
+     "pmid": "16635664",
+     "doi": "10.1016/j.jaad.2005.11.1104",
+     "title": "The diagnosis and treatment of iron deficiency and its potential relationship to hair loss",
+     "first_author": "Trost",
+     "year": 2006,
+     "journal": "Journal of the American Academy of Dermatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "there is insufficient evidence to recommend giving iron supplementation therapy to patients with hair loss and iron deficiency in the absence of iron deficiency anemia",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Every woman who trains should take iron.",
+   "reality": "Test, don't assume. Six of 12 studies of athletes low in iron but not anemic found better performance and 6 didn't. The ones that worked treated ferritin of 20 ng/mL or less.",
+   "sources": [
+    {
+     "pmid": "29792778",
+     "doi": "10.1177/1941738118777488",
+     "title": "Does Iron Supplementation Improve Performance in Iron-Deficient Nonanemic Athletes?",
+     "first_author": "Rubeor",
+     "year": 2018,
+     "journal": "Sports health",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "In the 6 studies that showed improved performance with iron supplementation, all used a ferritin level cutoff of ≤20 μg/L for treatment.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "More iron, more often, works faster.",
+   "reality": "Your body fights back. After a dose of 60 mg or more, you absorb about 35 to 45% less from the next day's pill. Splitting it into two doses a day didn't get more in either.",
+   "sources": [
+    {
+     "pmid": "26289639",
+     "doi": "10.1182/blood-2015-05-642223",
+     "title": "Oral iron supplements increase hepcidin and decrease iron absorption from daily or twice-daily doses in iron-depleted young women",
+     "first_author": "Moretti",
+     "year": 2015,
+     "journal": "Blood",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "24 hours after doses ≥60 mg, serum hepcidin was increased (P < .01) and fractional iron absorption was decreased by 35% to 45% (P < .01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29032957",
+     "doi": "10.1016/S2352-3026(17)30182-5",
+     "title": "Iron absorption from oral iron supplements given on consecutive versus alternate days and as single morning doses versus twice-daily split dosing in iron-depleted women: two open-label, randomised controlled trials",
+     "first_author": "Stoffel",
+     "year": 2017,
+     "journal": "The Lancet. Haematology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences were seen in fractional (day 1-3 geometric mean: 11·8% [7·1, 19·4] once daily vs 13·1% [8·2, 20·7] twice daily; p=0·33)",
+     "funding_or_coi": "Swiss National Science Foundation"
+    }
+   ]
+  },
+  {
+   "claim": "Iron doesn't work without vitamin C.",
+   "reality": "It does. In 440 adults with anemia, iron alone worked just as well as iron with vitamin C. A glass of orange juice instead of coffee is still a smart swap.",
+   "sources": [
+    {
+     "pmid": "33136134",
+     "doi": "10.1001/jamanetworkopen.2020.23644",
+     "title": "The Efficacy and Safety of Vitamin C for Iron Supplementation in Adult Patients With Iron Deficiency Anemia: A Randomized Clinical Trial",
+     "first_author": "Li",
+     "year": 2020,
+     "journal": "JAMA network open",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "oral iron supplements alone were equivalent to oral iron supplements plus vitamin C in improving hemoglobin recovery and iron absorption",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's just a mineral, so extra can't hurt.",
+   "reality": "It can. Extra iron can build up and damage your liver, and an overdose can kill a small child. In the US, child deaths from iron fell from 29 in 10 years to 1 in 5 years after pills were put in single-dose packs.",
+   "sources": [
+    {
+     "pmid": "15939855",
+     "doi": "10.1001/archpedi.159.6.557",
+     "title": "Unit-dose packaging of iron supplements and reduction of iron poisoning in young children",
+     "first_author": "Tenenbein",
+     "year": 2005,
+     "journal": "Archives of pediatrics & adolescent medicine",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The number of deaths decreased from 29 to 1",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38868106",
+     "doi": "10.2903/j.efsa.2024.8819",
+     "title": "Scientific opinion on the tolerable upper intake level for iron",
+     "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+     "year": 2024,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "There is evidence that excess dietary iron intakes can lead to liver toxicity also in individuals without disorders of iron metabolism.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Restless Legs",
+   "why": "Buyers ask about it, and a Cochrane review pools 10 trials (428 people). It would likely grade C or B for people with restless legs. For now it's in Myths."
+  },
+  {
+   "name": "Iron Poisoning",
+   "why": "A safety row for young children, the most serious harm on this page. For now it's in Dose and safety and in Myths."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: the daily limit was used up. All cited DOIs were checked in OpenAlex instead, and none is flagged as retracted.",
+  "Fatigue is a hand count of 5 pill trials. The newest review (Fiani 2025) has 12 randomized trials in all, but its summary doesn't say how many measured fatigue or used pills, so the true count may be higher.",
+  "Fatigue: McClung 2009 is marked split because the summary doesn't make clear whether better vigor was seen in everyone or only in those with anemia. C is arguable because one trial found nothing.",
+  "Endurance uses the 2014 count of 20 trials. Newer reviews are smaller or don't give a performance count in the summary. The review mixes women with and without anemia.",
+  "Birth Outcomes: 0.9 fewer small babies per 100 could be called trivial, which would make it a D. The rubric has no line for it. We only cover pills with iron alone, not iron with folic acid.",
+  "Depression Symptoms could be called no effect instead of too little research. Both give a D.",
+  "Doctors disagree on the ferritin cutoff. We used under 30 ng/mL from JAMA 2025. Trials of tiredness used 50, sleep doctors use 75, and a 2026 JAMA review of restless legs says 100 or less.",
+  "Verdon 2003, Vaucher 2012, the Cochrane reviews and most drug-interaction studies were read as abstracts only.",
+  "The advice on black, sticky stools, the Poison Control number, and the warnings on transfusions, thalassemia and liver disease are standard safety advice, not taken from a study we opened. A clinician should check them before the page goes public.",
+  "We didn't find a sourced number of hours to leave between iron and thyroid medicine or antibiotics, so the page says to ask a pharmacist."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND fatigue AND (meta-analysis[pt] OR systematic review[pt])",
+   "results": "12 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (exercise performance OR endurance OR VO2max OR athletes) AND (meta-analysis[pt] OR systematic review[pt])",
+   "results": "26 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (cognition OR cognitive) AND (meta-analysis[pt] OR systematic review[pt])",
+   "results": "45 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "oral iron[tiab] AND (alternate day OR every other day OR intermittent) AND (meta-analysis[pt] OR systematic review[pt])",
+   "results": "13 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron AND (hair loss OR alopecia OR telogen effluvium) AND (trial OR supplementation OR meta-analysis)",
+   "results": "67 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "oral iron AND (depression OR depressive symptoms) AND (randomized OR meta-analysis)",
+   "results": "28 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation pregnancy AND (low birth weight OR preterm birth) AND meta-analysis[pt]",
+   "results": "52 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "oral iron AND gastrointestinal side effects AND (meta-analysis[pt] OR systematic review[pt])",
+   "results": "33 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "restless legs AND iron AND (meta-analysis[pt] OR systematic review[pt] OR guideline[pt])",
+   "results": "39 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "daily oral iron supplementation during pregnancy Cochrane",
+   "results": "13 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(ferritin OR iron deficiency) AND iron[ti] AND (fatigue OR tiredness) AND women AND randomized controlled trial[pt]",
+   "results": "result count not recorded"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (athletes OR trained OR runners OR rowers OR exercise performance) AND randomized controlled trial[pt] AND iron[ti]",
+   "results": "131 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron absorption from supplements AND (alternate day OR coffee OR ascorbic acid OR calcium OR tea) AND iron-depleted women AND stable isotope",
+   "results": "result count not recorded"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "ferrous sulfate supplementation causes significant gastrointestinal side-effects in adults",
+   "results": "result count not recorded"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron[ti] AND (fatigue OR tiredness) AND (nonanemic OR non-anaemic OR unexplained OR ferritin) AND randomized",
+   "results": "62 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron absorption[tiab] AND supplements AND (alternate day OR coffee OR ascorbic acid OR twice-daily) AND iron-depleted women",
+   "results": "6 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Tolkien ferrous sulfate gastrointestinal side-effects adults meta-analysis",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron AND restless legs AND oral AND (ferrous sulfate OR oral iron) AND randomized",
+   "results": "26 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron overload AND (iron supplements OR oral iron OR self-medication OR long-term ingestion) AND case reports[pt] AND (hemochromatosis OR hemosiderosis OR siderosis)",
+   "results": "72 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "vitamin C AND oral iron AND iron deficiency anemia AND (meta-analysis[pt] OR randomized controlled trial[pt])",
+   "results": "23 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron poisoning AND children AND (unit-dose packaging OR prenatal iron OR poison center OR deaths)",
+   "results": "170 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Tenenbein unit-dose packaging iron supplements reduction of iron poisoning in young children",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "ferrous sulfate AND (levothyroxine OR levodopa OR ciprofloxacin OR tetracycline OR doxycycline) AND (absorption OR bioavailability OR interaction) AND (healthy volunteers OR patients)",
+   "results": "14 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "calcium supplementation AND iron absorption AND iron status AND meta-analysis[pt]",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "heme iron polypeptide AND (ferrous OR nonheme) AND randomized",
+   "results": "12 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "polysaccharide iron complex AND ferrous sulfate AND randomized",
+   "results": "13 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "ferrous fumarate AND ferrous sulfate AND ferrous gluconate AND (tolerance OR side effects OR absorption) AND (randomized OR trial)",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "ferrous bisglycinate AND (women OR adults OR men) AND randomized AND (tolerability OR side effects OR ferritin)",
+   "results": "12 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "hemochromatosis AND iron supplements[tiab] AND (excessive OR prolonged OR years) AND (cirrhosis OR overload) NOT transfusion",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "HFE C282Y AND (iron supplement OR iron supplementation) AND (ferritin OR iron stores OR penetrance)",
+   "results": "25 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "unit-dose packaging AND iron AND children AND poisoning",
+   "results": "5 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "pediatric iron ingestion deaths United States poison control dietary supplements exposures",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron[ti] AND (cognition OR cognitive OR attention OR memory) AND women AND (supplementation OR treatment) AND randomized controlled trial[pt]",
+   "results": "24 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (depression OR depressive OR mood) AND (women OR adults OR postpartum) AND randomized controlled trial[pt] AND iron[ti]",
+   "results": "43 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron[ti] AND (hair OR telogen effluvium OR alopecia) AND (treatment OR therapy OR supplementation) AND women AND (ferritin)",
+   "results": "12 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "ferritin cutoff iron deficiency guideline diagnosis adults (AGA OR WHO OR BSH) AND guideline",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Rushton hair iron lysine women OR (iron supplementation AND chronic telogen effluvium AND trial)",
+   "results": "3 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "American Gastroenterological Association iron deficiency anemia guideline ferritin",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "hemochromatosis[ti] AND guideline[pt]",
+   "results": "15 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron tolerable upper intake level safety supplements adults",
+   "results": "10 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND iron-replete AND (ferritin elevated OR overload) AND (men OR women) AND randomized",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "AGA Clinical Practice Guidelines Gastrointestinal Evaluation Iron Deficiency Anemia",
+   "results": "7 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "diagnosis of iron deficiency ferritin threshold 30 AND (review OR consensus) AND iron deficiency[ti] AND 2024:2026[dp]",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "tea iron absorption women stable isotope",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(tetracycline OR doxycycline) AND iron AND (absorption OR interaction) AND ferrous sulfate",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (fatigue[tiab] OR vitality[tiab]) AND nonanemic AND women AND randomized controlled trial[pt]",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND cognitive performance AND young women AND (placebo OR randomized)",
+   "results": "5 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (depression OR depressive OR mood) AND women AND placebo AND randomized controlled trial[pt]",
+   "results": "23 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(alopecia OR hair loss OR telogen effluvium) AND (ferrous OR iron supplementation) AND (placebo OR randomized controlled trial[pt])",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "EFSA iron tolerable upper intake level 2024 scientific opinion",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron deficiency adults review JAMA 2025 ferritin oral iron",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (cognition OR cognitive) AND adults AND systematic review[pt] AND iron deficiency",
+   "results": "6 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron poisoning children toxic dose mg/kg management guideline",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Bruner iron supplementation cognitive non-anaemic iron-deficient adolescent girls 1996",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron[ti] AND depressive symptoms AND randomized AND (women OR adults OR postpartum) AND (ferrous OR oral iron)",
+   "results": "14 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron treatment AND (fatigue OR tiredness) AND (iron deficiency OR low ferritin) AND oral AND placebo-controlled AND adults",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron poisoning children deaths poison center iron supplements adult-strength",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation randomized iron-sufficient OR normal ferritin fatigue endurance performance men women placebo no effect",
+   "results": "16 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "restless legs iron hair loss iron supplementation trial ferritin women telogen",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Waldvogel iron blood donors fatigue randomized",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "blood donors iron supplementation (fatigue OR well-being OR symptoms) randomized placebo",
+   "results": "20 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron biofortified OR ferrous sulfate cognition women university students randomized Murray-Kolb",
+   "results": "358 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "oral iron supplementation long-term iron stores ferritin healthy adults overload randomized hereditary hemochromatosis heterozygotes",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Tuomainen iron supplementation men lipid peroxidation body iron randomized",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation elite OR trained athletes normal ferritin men placebo performance ferritin 2010:2026[dp] randomized iron-replete",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "proton pump inhibitors iron deficiency absorption risk",
+   "results": "14 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "WHO guideline ferritin concentrations assess iron status inflammation",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Beard JL maternal iron deficiency anemia affects postpartum emotions and cognition",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Ballin iron supplementation adolescent girls",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Patterson AJ dietary and supplement treatment of iron deficiency general health and fatigue",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron therapy fatigue nonanemic women double-blind crossover (Beutler OR Elwood OR Morrow)",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Krayenbuehl intravenous iron fatigue nonanemic premenopausal women",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Hinton iron supplementation improves endurance after training iron-depleted nonanemic women",
+   "results": "3 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Šmid oral iron supplementation athletes meta-analysis",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation athletes performance meta-analysis[pt] OR (iron supplementation AND athletes AND systematic review[pt])",
+   "results": "17 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation female athletes time trial randomized placebo iron-depleted rowers OR runners OR cyclists",
+   "results": "22017 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "DellaValle Haas iron supplementation female rowers randomized",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "ferrous fumarate AND ferrous sulfate AND randomized controlled trial[pt] AND (anemia OR ferritin)",
+   "results": "18 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "ferrous gluconate AND ferrous sulfate AND randomized controlled trial[pt]",
+   "results": "6 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND depression AND randomized AND placebo AND ferritin",
+   "results": "7 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(iron supplement*[Title]) AND (overdose OR poisoning) AND (children OR toddler) AND (2020:2026[dp])",
+   "results": "3 hits"
+  },
+  {
+   "tool": "Scite verify_papers",
+   "query": "DOIs cited on this page",
+   "results": "Daily limit reached; not checked"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "DOIs cited on this page",
+   "results": "All matched; none cited here is flagged as retracted. Sheikh 2017 (postpartum depression) is flagged as retracted and isn't used"
+  }
+ ]
+}

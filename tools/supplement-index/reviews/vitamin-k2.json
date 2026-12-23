@@ -1,0 +1,83 @@
+{
+  "slug": "vitamin-k2",
+  "reviewed": "2026-12-23",
+  "visitor_conclusion": null,
+  "right_conclusion": null,
+  "blind_grades": [
+    {
+      "claim": "Bone Density",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "small, low consistency (spine about +1%, right on the trivial line; K2 alone unclear; hip and neck no clear effect)",
+      "my_studies": 20,
+      "why_if_different": null
+    },
+    {
+      "claim": "Fractures",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": 8,
+      "why_if_different": null
+    },
+    {
+      "claim": "Artery Stiffness",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "mixed, low consistency",
+      "my_studies": 8,
+      "why_if_different": null
+    },
+    {
+      "claim": "Heart Disease",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "none / too_little_research (few events, never powered)",
+      "my_studies": 4,
+      "why_if_different": null
+    },
+    {
+      "claim": "Bleeding",
+      "ours": null,
+      "mine": "Caution",
+      "my_effect": "blunts warfarin at supplement doses; the danger is clots. 0 controlled trials of the drug clash; about 3 controlled trials checked clotting or bleeding",
+      "my_studies": 0,
+      "why_if_different": null
+    },
+    {
+      "claim": "Blood Glucose",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "small, low consistency",
+      "my_studies": 4,
+      "why_if_different": null
+    },
+    {
+      "claim": "Muscle Cramps",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "moderate, serious concerns (one retracted and replaced trial plus one in dialysis)",
+      "my_studies": 2,
+      "why_if_different": null
+    },
+    {
+      "claim": "Endurance",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "too_little_research",
+      "my_studies": 1,
+      "why_if_different": null
+    },
+    {
+      "claim": "Recovery",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "too_little_research (one trial, no effect)",
+      "my_studies": 1,
+      "why_if_different": null
+    }
+  ],
+  "findings": [],
+  "examine": [],
+  "overall": null
+}

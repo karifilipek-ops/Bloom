@@ -295,9 +295,9 @@
  "examine": [
   {
    "claim": "Joint Pain",
-   "our_grade": "B",
+   "our_grade": "C",
    "their_grade": "B",
-   "their_view": "Osteoarthritis symptoms: moderate improvement. The separate pain line shows no grade.",
+   "their_view": "Osteoarthritis symptoms: moderate improvement. The separate pain line shows no grade. Ours is a C because the 2026 Cochrane review found less than 1 point out of 10.",
    "agree": "partly"
   },
   {
@@ -351,17 +351,17 @@
   },
   {
    "claim": "Blood Glucose",
-   "our_grade": "D",
+   "our_grade": "C",
    "their_grade": "B",
-   "their_view": "Small improvement, mainly in people with metabolic disease. Matches my blind grade.",
-   "agree": "no"
+   "their_view": "Small improvement, mainly in people with metabolic disease. We also find it only in people with high blood sugar, but the trials disagree too much for a B.",
+   "agree": "partly"
   },
   {
    "claim": "LDL Cholesterol",
-   "our_grade": "D",
+   "our_grade": "C",
    "their_grade": "C",
    "their_view": "Small improvement, seen in one condition's table only.",
-   "agree": "partly"
+   "agree": "yes"
   },
   {
    "claim": "Triglycerides",
@@ -425,5 +425,180 @@
   "clarity": 8,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Cochrane's 0.72 points now leads the row, one-liner and real life (6 becomes about 5). Effect small, 10 placebo trials counted, the 5 drug trials kept separate, 1.77 kept as the higher estimate. PubMed Central has no full text, so which trials it left out is still unknown (noted in unsure).",
+   "evidence_pmids": [
+    "43051256",
+    "36261810"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The reassurance is gone from the 95% extract entry. The row now says every form has caused cases, gives 'any time, most often in the first 1 to 4 months' (US cases started 38 to 429 days in), says to skip pepper and boosted products, and separates cooking from daily spoonfuls, teas and shots.",
+   "evidence_pmids": [
+    "36252717",
+    "42364655",
+    "39036565",
+    "32656820"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Fung 2017 is counted (1 trial, 25 people) and described, alone and with aspirin. Both wrong statements are gone and the warfarin warning and Caution stay.",
+   "evidence_pmids": [
+    "28732813"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Effect is trivial, grade D, because 0.61 is under the 0.7 line. The day 2 to 4 numbers are in the row.",
+   "evidence_pmids": [
+    "39008500",
+    "37408367"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "partly",
+   "what": "Row now grades people with high blood sugar (34 trials, small) with the required opening, and the 95 to 90 example is gone. We grade it C, not B: the review itself downgraded for 'very serious inconsistency', and prediabetes alone showed no clear drop (3.06 lower, 95% CI 9.72 lower to 3.60 higher).",
+   "evidence_pmids": [
+    "42005325",
+    "37748368"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "LDL is now small with low consistency, C, as the rubric example says.",
+   "evidence_pmids": [
+    "40044446",
+    "37748368"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "One visible myth now says many trials come from Iran, a lot were weak, and better trials tend to find less, each with a source. 'A few research groups' is left out because no review we opened measures it.",
+   "evidence_pmids": [
+    "42005325",
+    "40044446",
+    "42859601",
+    "42472817",
+    "43051256"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Now reads 'Most placebo trials in healthy people found no change', with Salehi 2021 as the exception. Grafeneder is out of the Inflammation row and myth 1. Graded with the new CRP line: 0.58 sits between 0.3 and 0.65, so small.",
+   "evidence_pmids": [
+    "34584659",
+    "36101515",
+    "38373008"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "partly",
+   "what": "Both trials added, marked '(from a review)', and 42356379 is now a source. The same review also gives Juniarsyah 2024 (16 futsal players), so Muscle Damage is 19 and Recovery is 12, not 11.",
+   "evidence_pmids": [
+    "39008500",
+    "42356379"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "partly",
+   "what": "Muscle Damage stays, by the lead's ruling, because other pages have it. It opens by saying it's a blood test, not something you feel, and not the same as being recovered.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The row now leads with the 30 capsules that tested low. Caution and the outside-lab advice stay.",
+   "evidence_pmids": [
+    "39614547"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The kidney failure case is described, and the label now reads 'Stones, rarely kidney damage'.",
+   "evidence_pmids": [
+    "38427579"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "partly",
+   "what": "Both 2026 reviews are added. The rows stay separate by the lead's ruling, and Liver Enzymes now says it's a blood test and not proof the liver is safe.",
+   "evidence_pmids": [
+    "41695557",
+    "41388744"
+   ]
+  },
+  {
+   "id": "Joint Pain",
+   "action": "partly",
+   "what": "B to C. Effect is small, as the reviewer says. Consistency is low rather than moderate because good reviews are far apart (0.72 against 1.77) and reach opposite conclusions.",
+   "evidence_pmids": [
+    "43051256",
+    "36261810"
+   ]
+  },
+  {
+   "id": "Muscle Soreness",
+   "action": "fixed",
+   "what": "C to D, as the reviewer graded it.",
+   "evidence_pmids": [
+    "39008500"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "partly",
+   "what": "D to C, not the reviewer's B. The review calls its inconsistency very serious and its certainty low, which the reviewer notes would make it a C.",
+   "evidence_pmids": [
+    "42005325"
+   ]
+  },
+  {
+   "id": "LDL Cholesterol",
+   "action": "fixed",
+   "what": "D to C, as the reviewer graded it.",
+   "evidence_pmids": [
+    "40044446",
+    "37748368"
+   ]
+  },
+  {
+   "id": "Triglycerides",
+   "action": "disputed",
+   "what": "Stays C, and the reviewer agrees. Pools land on both sides of the 10 mg/dL line (13.15 and 6.69).",
+   "evidence_pmids": [
+    "40044446",
+    "37748368"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "disputed",
+   "what": "Stays C, and the reviewer agrees. One review found 2.02 lower, one 2.69 lower, and Karimi 2023 found no change (0.06).",
+   "evidence_pmids": [
+    "41388744",
+    "37567790",
+    "38220376"
+   ]
+  }
+ ],
+ "lead_decisions": [
+  "Muscle Soreness set to small, low consistency, C: over the 0.7 line on days 2 to 4 only, and a second review is null. Blood Glucose stays C: the review's own authors flag very serious inconsistency. Joint Pain stays C."
+ ]
 }

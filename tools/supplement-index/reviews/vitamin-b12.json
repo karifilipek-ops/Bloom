@@ -1,0 +1,350 @@
+{
+ "slug": "vitamin-b12",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "Get a blood test if you're vegan, older, on metformin or have symptoms. If you're low, a cheap pill usually fixes it. If you're not, B12 won't give you energy or help your lifting.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Vitamin B12 Levels",
+   "ours": "A",
+   "mine": "A",
+   "my_effect": "large",
+   "my_studies": 12,
+   "why_if_different": "Same grade. I counted 12 or more; ours lists 13, and all 13 checked out as placebo-controlled or untreated-control trials of B12 alone."
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "Same grade, effect and count."
+  },
+  {
+   "claim": "Mood",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 4,
+   "why_if_different": "Same grade and count."
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "Same grade. I had 3 trials (too little research); ours adds Syed 2013, B12 shots on top of an antidepressant without sham shots. It is a fair fourth trial, and 3 of 4 null meets the rule for none."
+  },
+  {
+   "claim": "Cognition",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": "Same grade and effect. Ours adds Zhou 2023, which I had not found."
+  },
+  {
+   "claim": "Memory",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": "Same grade, effect and count."
+  },
+  {
+   "claim": "Homocysteine",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "moderate",
+   "my_studies": 21,
+   "why_if_different": "Same grade. On comparing, 'moderate' has no cut-off line behind it. See F5."
+  },
+  {
+   "claim": "Nerve Pain",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 2,
+   "why_if_different": "Same grade, effect and count. Only one of the two trials reports a pain score. See F6."
+  },
+  {
+   "claim": "Endurance",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Same grade, effect and count."
+  },
+  {
+   "claim": "Power Output",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 1,
+   "why_if_different": "Same grade, effect and count."
+  },
+  {
+   "claim": "Body Weight",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": "Same grade and effect. I had 0 because the abstract gives no weight result. The full text of Talari 2022 does (-1.55 vs -0.95 kg, P = 0.607), so 1 is right."
+  },
+  {
+   "claim": "Acne",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "case reports of breakouts, no controlled trials",
+   "my_studies": 0,
+   "why_if_different": "Same grade and count."
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": "Unclear",
+   "mine": "Unclear",
+   "my_effect": "no trials of B12 alone; folic acid plus B12 trials conflict",
+   "my_studies": 0,
+   "why_if_different": "Same grade. The row's count of the folic acid mixes is wrong. See F2."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "myths: Shots work better than pills; forms: Shots; safety.talk_to_clinician_first",
+   "problem": "Pernicious anemia, the classic cause of severe B12 shortage, is never named anywhere on the page. Celiac and Crohn's disease are missing too. Meanwhile the myth says 'High-dose pills work even when absorption is poor, because a little always gets through.' Our own BMJ source (Wolffenbuttel 2023) says uptake may be well below 1% in many patients, that nobody can predict who can safely switch to pills, and that symptoms can worsen and become permanent. It calls lifelong injections the default for absorption problems. Other reviews found 1,000 mcg a day enough in pernicious anemia, so this is a real disagreement the page hides.",
+   "fix": "Name pernicious anemia and gut disease (celiac, Crohn's) in the who-runs-low list, and say treatment is usually for life and led by a doctor. Change the myth to: 'High-dose pills often work even when absorption is poor, but not for everyone. If you have pernicious anemia or nerve symptoms, let a doctor pick the route and don't swap shots for pills on your own.'",
+   "evidence_pmids": [
+    "37984968",
+    "27602354",
+    "12086562",
+    "40961307"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "cancer-risk: grade_reason, groups, studies_basis, real_life",
+   "problem": "'The trials that mixed it with folic acid split two against two' is wrong. At least two more placebo-controlled trials of folic acid with B12 (and B6) reported cancer and found no clear difference: VITATOPS (8,164 people, RR 0.86, 95% CI 0.70 to 1.07) and SU.FOL.OM3 (2,501 people, HR 1.15, 0.85 to 1.55). That makes it two against four, not a tie. A pool of 13 folic acid trials (49,621 people, several with B12) gave RR 1.06 (0.99 to 1.13). The 'In real life' line opens with one of the worst trials. The Unclear grade still holds, because none tested B12 alone.",
+   "fix": "Say: 'Two of the six trials we found that mixed it with folic acid saw more cancer. Four saw no clear difference.' Add the 49,621-person pool, noting that it tests folic acid, and update the people total.",
+   "evidence_pmids": [
+    "22474057",
+    "22331983",
+    "23352552",
+    "19920236",
+    "30341095",
+    "20571015",
+    "18984888"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "nerve-pain groups; myths: Folic acid; fatigue",
+   "problem": "The page never says plainly that nerve damage from a B12 shortage can become permanent. The nearest line, 'the less likely it fully heals', sits inside a Nerve Pain group, and the folic acid myth stops at 'may have sped up'.",
+   "fix": "Add 'and that damage can become permanent' to the folic acid myth and to the line on numbness, tingling and balance trouble.",
+   "evidence_pmids": [
+    "37984968",
+    "38673453"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "fatigue: plain_english; safety.talk_to_clinician_first",
+   "problem": "Energy is why most people buy B12, but the Fatigue row doesn't tell a visitor how to work out which group they're in. The risk groups are at the very bottom in one dense paragraph, and the blood cut-offs are in another row. 'It fixes tiredness that comes from being short on B12' is also too sure: weekly shots didn't lift energy scores in 140 people with a mild shortage, and the BMJ review says tiredness often lingers after treatment.",
+   "fix": "In the Fatigue row, say 'can fix' and add: 'You're more likely to be low if you're vegan, over 60, on metformin or long-term acid reducers, or have had stomach surgery.' Mention the mild-shortage trial there too. Break the clinician paragraph into shorter pieces.",
+   "evidence_pmids": [
+    "12542554",
+    "37984968",
+    "40961307"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "homocysteine: effect, real_life; RUBRIC cut-off table",
+   "problem": "'About 4 points on a test where 12 is typical' reads as a third off for anyone. The 4.15 comes from trials that include people short on B12, and the 12 comes from a different review. In that review B12 took about 7% more off after folic acid, under 1 point at a level of 12. Also, 'moderate' has no line in the cut-off table, though betaine's homocysteine row is called small at 1.30, and the rubric asks for a line before a shared outcome is graded.",
+   "fix": "Add a homocysteine line to the table and apply it to both pages. Reword: 'About 4 points on average. Expect the bigger drops if you start low, and less if your level is typical.' The letter stays B whether it is small or moderate.",
+   "evidence_pmids": [
+    "37495210",
+    "11339443",
+    "20216560"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "nerve-pain: plain_english, grade_reason, dose",
+   "problem": "'Two trials found some relief' overstates the pain evidence. Only Didangelos 2021 reports a pain score. The Yaqub 1992 abstract, all we read, reports somatic and autonomic symptoms and gives no pain figure or dose. The row also never says the main trial used pills, while the forms section says doctors use shots for nerve symptoms, so a reader can't tell which applies.",
+   "fix": "Say: 'One trial saw a little less pain and an older one saw fewer symptoms.' Say the main trial used pills. Explain that shots are for nerve symptoms from a true shortage, which is a different situation.",
+   "evidence_pmids": [
+    "33513879",
+    "1324807"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "forms",
+   "problem": "IV drips aren't mentioned, though clinics sell them for energy. The nasal spray trial we already cite had an IV arm of 56 people, and blood counts recovered about the same as with nasal spray or shots over 28 days. All of them were deficient.",
+   "fix": "Add one form entry: IV drips have been tested for anemia from low B12, did about as well as shots, and we found no trial showing they lift energy in people with normal levels.",
+   "evidence_pmids": [
+    "42393020"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "homocysteine: plain_english",
+   "problem": "The page links lower homocysteine to heart attacks and strokes using one trial. A Cochrane review of 15 trials (71,422 people) agrees on heart attacks (RR 1.02) and deaths (1.01), but found slightly fewer strokes (RR 0.90, 0.82 to 0.99). Those trials used B vitamins in various mixes, mostly with folic acid, so it is no win for B12, but leaving it out looks selective.",
+   "fix": "Add a group: 'Across 15 trials of B-vitamin mixes, heart attacks and deaths didn't change. Strokes were slightly lower, and B12 alone can't take credit.'",
+   "evidence_pmids": [
+    "28816346",
+    "20571015"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "vitamin-b12-levels: groups, counter_evidence",
+   "problem": "Says 10 mcg a day didn't clearly beat placebo, citing Seal 2002. Hill 2013, cited in the same row, found blood B12 improved at 10 mcg a day.",
+   "fix": "Say the two trials disagree on 10 mcg.",
+   "evidence_pmids": [
+    "12028259",
+    "23236022"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "forms: Cyanocobalamin",
+   "problem": "'Ask first if your kidneys are weak' is softer than the cited BMJ review, which calls cyanocobalamin contraindicated in renal insufficiency.",
+   "fix": "Say 'if you have kidney disease, ask your doctor about another form'.",
+   "evidence_pmids": [
+    "37984968"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "cognition: grade_reason, counter_evidence",
+   "problem": "Zhou 2023 is described as unblinded, but the abstract, which is all we read, doesn't mention blinding.",
+   "fix": "Say 'didn't report a placebo' unless the full text confirms it.",
+   "evidence_pmids": [
+    "37334792"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "safety.talk_to_clinician_first",
+   "problem": "The diabetic kidney trial also saw about twice as many heart attacks, strokes, procedures and deaths combined on the vitamins (HR 2.0, 1.0 to 4.0). The page mentions only the kidney decline.",
+   "fix": "Add it in a few words.",
+   "evidence_pmids": [
+    "20424250"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect listed for depression symptoms.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Homocysteine",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Listed as an outcome on the B12 page, but the grade was blank in search results. A separate answer says B6, folic acid and B12 together lower it.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Says B12 is sold for tiredness but very little research exists, so they aren't sure it works.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "A study summary covers 7 trials (5,047 older adults) with no improvement. Another covers 17 B-vitamin trials with a possible small gain.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Memory",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing separate from cognition was visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Nerve Pain",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "More positive than us: summaries say B12 reduced pain and symptoms of diabetic nerve damage. Ours stays C because the pooled reviews conflict and pain was scored in one placebo trial.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Cancer Risk",
+   "our_grade": "Unclear",
+   "their_grade": "not visible",
+   "their_view": "Mixed picture, built on the 2017 cohort in men who smoke. Notes it can't show cause. Safe overall, no upper limit set.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Vitamin B12 Levels",
+   "our_grade": "A",
+   "their_grade": "not visible",
+   "their_view": "Says B12 raises levels in people on metformin, and probably doesn't help people who already get and absorb enough.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Mood",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Power Output",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Weight",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Acne",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nothing visible on B12 and acne.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 7,
+  "ready": "after fixes"
+ }
+}

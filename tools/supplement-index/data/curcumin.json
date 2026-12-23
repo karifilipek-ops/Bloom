@@ -3,31 +3,40 @@
  "name": "Curcumin (turmeric extract)",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Worth trying for knee arthritis pain. For healthy people it does little you'd notice, and in rare cases it injures the liver.",
+ "status": "reviewed",
+ "one_liner": "May ease knee arthritis pain a little. For healthy people it does little you'd notice, and in rare cases it injures the liver.",
  "rows": [
   {
    "id": "joint-pain",
    "claim": "Joint Pain",
    "type": "benefit",
    "applies_to": "People with knee arthritis",
-   "effect": "moderate",
+   "effect": "small",
    "direction": "improves",
-   "studies": 15,
-   "studies_basis": "Feng 2022: 15 trials in knee arthritis, 10 against placebo and 5 against ibuprofen, diclofenac or acetaminophen. A 2025 review of 17 trials and a 2024 review of 23 (which adds combinations with other drugs) cover much of the same ground.",
-   "participants": 1670,
-   "consistency": "moderate",
+   "studies": 10,
+   "studies_min": true,
+   "studies_basis": "Feng 2022: 10 trials against a placebo, 838 people by our count from its tables. Its other 5 trials compared curcumin with painkillers, so they aren't counted here. The Cochrane review (November 2026) screened trials for trustworthiness and kept 4 placebo trials, with 349 people for pain. A few newer trials exist, so 10 is a floor.",
+   "participants": 838,
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Several reviews agree that it beats a placebo for knee arthritis pain, and by enough to notice. It isn't an A because results swing a lot between trials, most lasted 3 months or less, and the benefit was only about half as big in trials outside Asia.",
+   "grade_reason": "The most careful review found less than 1 point out of 10 more than a placebo and called it little to no improvement. Older reviews found more than twice that, with results that swing a lot between trials. When good reviews are this far apart, it's a C.",
    "safety_label": null,
-   "effect_number": "Pain on a 0 to 10 scale: -1.77 against placebo (95% CI -2.44 to -1.09). Trials outside Asia: -0.86 (-1.33 to -0.40). Against painkillers: -0.3 (-0.63 to 0.04), no clear difference.",
-   "real_life": "If your knee pain is a 6 out of 10, expect something like a 4 or a 5. That's about how much better people did than with a dummy pill.",
+   "effect_number": "Pain on a 0 to 10 scale, against placebo: 0.72 points lower (95% CI 0.06 to 1.39), 4 trials (Cochrane 2026, low certainty). Highest estimate: 1.77 lower (1.09 to 2.44) (Feng 2022). Trials outside Asia in that review: 0.86 lower (0.40 to 1.33). Against painkillers: 0.3 lower (0.63 lower to 0.04 higher), no clear difference.",
+   "real_life": "If your knee pain is a 6 out of 10, the supplement itself might take it to about a 5. In the most careful review, pain fell 2.3 points on turmeric and 1.6 on a dummy pill, so most of the relief wasn't from the turmeric.",
    "groups": [
     {
      "group": "Compared with painkillers",
      "finding": "In 5 trials it did about as well as ibuprofen, diclofenac or acetaminophen. A 2024 review found fewer side effects on curcumin than on ibuprofen-type drugs."
+    },
+    {
+     "group": "Moving around",
+     "finding": "Daily tasks like walking and climbing stairs didn't clearly improve in the most careful review."
+    },
+    {
+     "group": "Calling it a success",
+     "finding": "About 19 in 100 people rated their treatment a success on turmeric, against 11 in 100 on a dummy pill, in 2 trials."
     },
     {
      "group": "Healthy people with achy joints",
@@ -44,8 +53,20 @@
    ],
    "dose": "Commonly 500 to 1,500 mg of curcumin extract a day, less for high-absorption forms",
    "duration": "4 weeks to 6 months",
-   "plain_english": "This is what curcumin is best at. For knee arthritis it eases pain more than a placebo, and in head-to-head trials it did about as well as common painkillers. Most trials were short, and many were paid for by companies. Give it 2 to 3 months, and stop if nothing changes.",
+   "plain_english": "It may ease knee arthritis pain a little. The most careful review found less than 1 point on a 10-point scale more than a dummy pill, which is under what its authors count as a change that matters. Older reviews were more hopeful. If you still want to try it, give it 2 to 3 months and stop if nothing changes.",
    "sources": [
+    {
+     "pmid": "43051256",
+     "doi": "10.1002/14651858.CD014683.pub2",
+     "title": "Curcuma longa (turmeric) or its active ingredients for osteoarthritis",
+     "first_author": "Shirinsky",
+     "year": 2026,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the mean change in pain (0 to 10 scale, 0 = no pain) was -1.57 points with placebo and 0.72 points lower (95% confidence interval (CI) 1.39 points lower to 0.06 points lower) with Curcuma longa",
+     "funding_or_coi": null
+    },
     {
      "pmid": "36261810",
      "doi": "10.1186/s12906-022-03740-9",
@@ -95,8 +116,20 @@
      "funding_or_coi": "Trial of a branded turmeric extract; industry-linked."
     }
    ],
-   "counter_evidence": "Three placebo trials in other joint problems found no benefit: thumb arthritis (2026), after knee surgery (2022, one year), and joint pain caused by a breast cancer drug (2024). Within knee arthritis, plain extracts did worse than high-absorption ones in one review, but a review that compared the two directly could not settle it.",
+   "counter_evidence": "The Cochrane review concludes that turmeric may make little to no difference to pain, function or quality of life. Three placebo trials in other joint problems found no benefit: thumb arthritis (2026), after knee surgery (2022, one year), and joint pain caused by a breast cancer drug (2024).",
    "counter_sources": [
+    {
+     "pmid": "43051256",
+     "doi": "10.1002/14651858.CD014683.pub2",
+     "title": "Curcuma longa (turmeric) or its active ingredients for osteoarthritis",
+     "first_author": "Shirinsky",
+     "year": 2026,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Compared with placebo, Curcuma longa may result in little to no improvement in pain, function, or quality of life",
+     "funding_or_coi": null
+    },
     {
      "pmid": "43105902",
      "doi": "10.1016/j.jhsg.2026.101191",
@@ -150,14 +183,18 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Big reviews find a small drop in inflammation blood tests. It's a C because the trials disagree a lot, most were in people who were already unwell, and careful trials in healthy people found no change.",
+   "grade_reason": "Big reviews find a small drop in inflammation blood tests. It's a C because the trials disagree a lot, most were in people who were already unwell, and most placebo trials in healthy people found no change.",
    "safety_label": null,
-   "effect_number": "CRP: -0.58 mg/L (95% CI -0.74 to -0.41) in the largest review.",
+   "effect_number": "CRP: 0.58 mg/L lower (95% CI 0.41 to 0.74) in the largest review. For scale, statin drugs lower it by about 0.65.",
    "real_life": "It's a small change on a lab report. You wouldn't feel it, and in healthy people it mostly didn't happen.",
    "groups": [
     {
      "group": "Healthy adults",
      "finding": "A 12-week trial and a 6-week trial of a high-absorption form both found no change."
+    },
+    {
+     "group": "Active young women",
+     "finding": "The exception: 500 mg a day for 8 weeks lowered CRP more than a placebo, in 65 women."
     },
     {
      "group": "Type 2 diabetes",
@@ -174,7 +211,7 @@
    ],
    "dose": "About 80 to 3,000 mg a day, depending on the form",
    "duration": "4 weeks to 9 months",
-   "plain_english": "Curcumin is sold as an anti-inflammatory, but the proof is thinner than the label suggests. In people with diabetes or other conditions, a blood marker of inflammation drops a little. In healthy people, careful trials found nothing, even when plenty of curcumin reached the blood.",
+   "plain_english": "Curcumin is sold as an anti-inflammatory, but the proof is thinner than the label suggests. In people with diabetes or other conditions, a blood marker of inflammation drops a little. Most placebo trials in healthy people found no change, even when plenty of curcumin reached the blood.",
    "sources": [
     {
      "pmid": "36804260",
@@ -211,9 +248,33 @@
      "read": "abstract",
      "finding_quote": "Curcumin supplementation was associated with lower hs-CRP concentrations (MD = -1.06 mg/L; 95% CI -1.97 to -0.16",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "34584659",
+     "doi": "10.4103/ijpvm.IJPVM_138_20",
+     "title": "The Effects of Curcumin Supplementation on Muscle Damage, Oxidative Stress, and Inflammatory Markers in Healthy Females with Moderate Physical Activity: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial",
+     "first_author": "Salehi",
+     "year": 2021,
+     "journal": "Int J Prev Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were significant decreases in CRP (P = 0.002), LDH (P = 0.041), and MDA (P = 0.005)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38373008",
+     "doi": "10.1093/cvr/cvae034",
+     "title": "Effect of lipid-lowering therapies on C-reactive protein levels: a comprehensive meta-analysis of randomized controlled trials",
+     "first_author": "Xie",
+     "year": 2024,
+     "journal": "Cardiovasc Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "CRP levels (mg/L) were significantly decreased by statins [-0.65 (-0.87 to -0.43)",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A review in kidney disease and one in fatty liver found no clear CRP change. Three placebo trials in healthy or near-healthy adults found no effect on inflammation markers.",
+   "counter_evidence": "A review in kidney disease and one in fatty liver found no clear CRP change. Two placebo trials in healthy or near-healthy adults found no effect on inflammation markers, and only 3 of 8 exercise trials in a 2026 review found one.",
    "counter_sources": [
     {
      "pmid": "26909743",
@@ -240,15 +301,15 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "36101515",
-     "doi": "10.1002/mnfr.202200139",
-     "title": "Micellar Curcumin: Pharmacokinetics and Effects on Inflammation Markers and PCSK-9 Concentrations in Healthy Subjects in a Double-Blind, Randomized, Active-Controlled, Crossover Trial",
-     "first_author": "Grafeneder",
-     "year": 2022,
-     "journal": "Mol Nutr Food Res",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Micellar curcumin demonstrates an improved oral bioavailability but does not show anti-inflammatory effects in this model.",
+     "pmid": "42356379",
+     "doi": "10.3390/nu18121992",
+     "title": "Effects of Curcumin Supplementation on Exercise Recovery, Oxidative Stress, Inflammation, Muscle Damage, and Performance in Exercise and Sport Contexts: A Systematic Review",
+     "first_author": "Lloret-Gil",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "4/6 assessing muscle damage, 3/8 assessing inflammation, 3/7 assessing subjective recovery, soreness, or fatigue",
      "funding_or_coi": null
     },
     {
@@ -282,11 +343,11 @@
    "claim": "Muscle Soreness",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "small",
    "direction": "improves",
-   "studies": 17,
+   "studies": 18,
    "studies_min": true,
-   "studies_basis": "Counted by hand from PubMed: placebo-controlled trials of curcumin on its own (or with piperine) that rated soreness after hard exercise. 7 found less soreness, 6 found no difference and 4 were split. A few older trials named only in reviews are not included.",
+   "studies_basis": "Counted by hand from PubMed: placebo-controlled trials of curcumin on its own (or with piperine) that rated soreness after hard exercise. 8 found less soreness, 6 found no difference and 4 were split. One of the 8 (10 people, 2016) is known only from a 2024 review. Trials that reviews name without a result against placebo are left out.",
    "counted_trials": [
     {
      "pmid": "24982601",
@@ -372,6 +433,11 @@
      "pmid": "40781899",
      "who": "Helder 2025",
      "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Nakhostin-Roohi 2016, 10 people (from a review)",
+     "result": "benefit"
     }
    ],
    "participants": null,
@@ -379,11 +445,15 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "7 trials found less soreness, 6 found no difference and 4 were split. The two main reviews disagree as well.",
+   "grade_reason": "The biggest review finds a little less soreness, and it only passes our 0.7-point bar on days 2 to 4. The other main review found nothing clear on any day. In single trials, 8 found less soreness, 6 found no difference and 4 were split.",
    "safety_label": null,
-   "effect_number": "Soreness on a 0 to 10 scale: -0.61 (95% CI -0.81 to -0.41) in one review of 12 trials. No clear effect at any time point in another review.",
-   "real_life": "The average gain is about half a point on a 10-point soreness scale, which is hard to notice.",
+   "effect_number": "Soreness on a 0 to 10 scale: 0.61 points lower (95% CI 0.41 to 0.81), 12 pooled trials. By day in the same review: 0.67 lower at 24 hours, 0.81 at 48, 0.81 at 72 and 1.24 at 96. No clear effect at any time point in another review.",
+   "real_life": "If your legs would be a 6 out of 10 sore, expect about a 5.4. On days 2 to 4 it might be closer to a 5.",
    "groups": [
+    {
+     "group": "Days 2 to 4 after the workout",
+     "finding": "About 0.8 points less sore on days 2 and 3 and 1.2 on day 4 in one review. The day 4 number rests on only 5 comparisons, and the other main review found nothing clear."
+    },
     {
      "group": "Pro soccer players",
      "finding": "500 mg right after a match and again at 12 and 36 hours cut soreness clearly, in 11 players."
@@ -399,7 +469,7 @@
    ],
    "dose": "150 mg a day of high-absorption forms, up to 5,000 mg of plain curcumin",
    "duration": "1 day to 8 weeks around the workout",
-   "plain_english": "Some trials show less soreness in the days after a hard workout and others show nothing. The average effect is small. If you try it, taking it in the days after the workout has a bit more support than loading up before.",
+   "plain_english": "Curcumin might take a small edge off soreness 2 to 4 days after a hard workout. On average it's about half a point to 1 point out of 10, and another review found nothing clear at all. If you try it, taking it in the days after the workout has a bit more support than loading up before.",
    "sources": [
     {
      "pmid": "39008500",
@@ -501,6 +571,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "42356379",
+     "doi": "10.3390/nu18121992",
+     "title": "Effects of Curcumin Supplementation on Exercise Recovery, Oxidative Stress, Inflammation, Muscle Damage, and Performance in Exercise and Sport Contexts: A Systematic Review",
+     "first_author": "Lloret-Gil",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "3/7 assessing subjective recovery, soreness, or fatigue",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "27051592",
      "doi": "10.1016/j.bbacli.2016.02.003",
      "title": "Reduced inflammatory and muscle damage biomarkers following oral supplementation with bioavailable curcumin",
@@ -530,12 +612,12 @@
    "id": "muscle-damage",
    "claim": "Muscle Damage",
    "type": "benefit",
-   "applies_to": null,
+   "applies_to": "A blood marker, not how you feel",
    "effect": "mixed",
    "direction": "improves",
-   "studies": 17,
+   "studies": 19,
    "studies_min": true,
-   "studies_basis": "Counted by hand from PubMed: placebo-controlled trials that measured a blood sign of muscle damage, usually creatine kinase (CK), or muscle scans. 5 found less damage, 9 found no difference and 3 were split.",
+   "studies_basis": "Counted by hand from PubMed: placebo-controlled trials that measured a blood sign of muscle damage, usually creatine kinase (CK), or muscle scans. 7 found less damage, 9 found no difference and 3 were split. Two of the 7 are known only from a 2026 review.",
    "counted_trials": [
     {
      "pmid": "24982601",
@@ -621,6 +703,16 @@
      "pmid": "43175147",
      "who": "Fernández-Lázaro 2026",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Ghojazadeh 2022, 18 taekwondo athletes (from a review)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Juniarsyah 2024, 16 futsal players (from a review)",
+     "result": "benefit"
     }
    ],
    "participants": null,
@@ -628,9 +720,9 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "5 trials found less damage, 9 found no difference and 3 were split.",
+   "grade_reason": "7 trials found less damage, 9 found no difference and 3 were split. One big review found a drop and another found nothing clear.",
    "safety_label": null,
-   "effect_number": "Creatine kinase: -137 IU/L (95% CI -239 to -36) over 12 trials, but not clear at any single time point. A second review found no clear effect.",
+   "effect_number": "Creatine kinase: 137 IU/L lower (95% CI 36 to 239) over 12 trials, but not clear at any single time point. A second review found no clear effect.",
    "real_life": "A lower number on a blood test doesn't mean you'll be ready to train sooner.",
    "groups": [
     {
@@ -644,7 +736,7 @@
    ],
    "dose": "150 mg a day of high-absorption forms, up to 5,000 mg of plain curcumin",
    "duration": "1 day to 8 weeks",
-   "plain_english": "Hard exercise leaks a muscle protein into your blood, and curcumin lowers that leak in some trials but not in most. The benefit shows up mainly in people doing exercise they aren't used to. If you train regularly, don't expect much.",
+   "plain_english": "This is a blood test, not something you feel, and a lower number isn't the same as being recovered. Hard exercise leaks a muscle protein into your blood. Curcumin lowers that leak in some trials but not in most, and mainly in people doing exercise they aren't used to.",
    "sources": [
     {
      "pmid": "39008500",
@@ -668,6 +760,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Curcumin supplementation resulted in significantly smaller increases in CK (- 48%), TNF-α (- 25%), and IL-8 (- 21%) following EIMD compared to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42356379",
+     "doi": "10.3390/nu18121992",
+     "title": "Effects of Curcumin Supplementation on Exercise Recovery, Oxidative Stress, Inflammation, Muscle Damage, and Performance in Exercise and Sport Contexts: A Systematic Review",
+     "first_author": "Lloret-Gil",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Attenuated CK, LDH, and MDA and increased TAC; no clear IL-6 effect.",
      "funding_or_coi": null
     },
     {
@@ -754,8 +858,9 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 11,
-   "studies_basis": "Counted by hand from PubMed: placebo-controlled trials that retested strength, jumping or sprinting in the days after hard exercise. 4 found better recovery, 2 found no difference and 5 were split.",
+   "studies": 12,
+   "studies_min": true,
+   "studies_basis": "Counted by hand from PubMed: placebo-controlled trials that retested strength, jumping or sprinting after hard exercise. 5 found better recovery, 2 found no difference and 5 were split. One of the 5 is known only from a 2026 review.",
    "counted_trials": [
     {
      "pmid": "25795285",
@@ -811,6 +916,11 @@
      "pmid": "40781899",
      "who": "Helder 2025",
      "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Juniarsyah 2024, 16 futsal players (from a review)",
+     "result": "benefit"
     }
    ],
    "participants": null,
@@ -818,7 +928,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "4 trials found better recovery, 2 found none and 5 were split, meaning one test improved while others didn't. Most had 10 to 30 people.",
+   "grade_reason": "5 trials found better recovery, 2 found none and 5 were split, meaning one test improved while others didn't. Most had 10 to 30 people.",
    "safety_label": null,
    "effect_number": "No single pooled number. Example: strength 4 days after exercise was down 15% on curcumin against 31% on placebo (Tanabe 2015).",
    "real_life": "In the pro soccer trial, jump height was about 2 cm better 12 hours after a match. In a college soccer trial, it was no different.",
@@ -886,6 +996,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "a 200-mg dose of curcumin attenuated reductions in some but not all observed changes in performance and soreness after completion of a downhill running bout",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42356379",
+     "doi": "10.3390/nu18121992",
+     "title": "Effects of Curcumin Supplementation on Exercise Recovery, Oxidative Stress, Inflammation, Muscle Damage, and Performance in Exercise and Sport Contexts: A Systematic Review",
+     "first_author": "Lloret-Gil",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Improved CMJ and 20-m sprint performance.",
      "funding_or_coi": null
     },
     {
@@ -1263,34 +1385,62 @@
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
-   "applies_to": null,
-   "effect": "trivial",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
    "direction": "improves",
-   "studies": 59,
-   "studies_basis": "Dehzad 2023: 59 trials of turmeric or curcumin that measured blood sugar control. The paper counts trials here. Most were in people with diabetes, fatty liver or other metabolic problems.",
+   "studies": 34,
+   "studies_basis": "Bahari 2026: 34 trials in people with prediabetes or type 2 diabetes. A wider review (Dehzad 2023) pooled 59 trials in all kinds of adults and found about half the drop.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average drop is under 5 mg/dL, which is too small to matter for most people. It is about twice as big in people with prediabetes or type 2 diabetes, and healthy people saw no drop.",
+   "grade_reason": "The average drop is clear, but the review's authors flag very serious disagreement between trials and rate their confidence low. The drop was clear in type 2 diabetes but not in prediabetes.",
    "safety_label": null,
-   "effect_number": "Fasting glucose: -4.6 mg/dL (95% CI -5.55 to -3.66). Prediabetes or type 2 diabetes: -10.2 mg/dL (-12.6 to -7.7), and HbA1c -0.32 points.",
-   "real_life": "A fasting glucose of 95 mg/dL would land around 90. With diabetes, 150 might become about 140.",
+   "effect_number": "Fasting blood sugar: 10.15 mg/dL lower (95% CI 7.72 to 12.59). Type 2 diabetes only: 14.2 lower (11.3 to 17.1). Prediabetes only: 3.1 lower (9.7 lower to 3.6 higher), not clear. HbA1c, a 3-month average: 0.32 points lower (0.21 to 0.43). All kinds of adults, 59 trials: 4.6 mg/dL lower (3.7 to 5.6).",
+   "real_life": "With type 2 diabetes, a fasting reading of 150 mg/dL might come down to about 135 to 140. If yours is already normal, expect no change.",
    "groups": [
     {
-     "group": "Prediabetes or type 2 diabetes",
-     "finding": "About 10 mg/dL lower across 34 trials. That's a small bonus on top of treatment, not a replacement for it."
+     "group": "Type 2 diabetes",
+     "finding": "About 14 mg/dL lower. That's a small bonus on top of treatment, not a replacement for it."
+    },
+    {
+     "group": "Prediabetes",
+     "finding": "No clear drop in fasting blood sugar when these trials were pooled on their own."
     },
     {
      "group": "Healthy adults",
      "finding": "No change in a 4-week and a 6-week trial. In one 12-week trial, the curcumin group ended up with slightly higher glucose."
     }
    ],
-   "dose": "About 80 to 3,000 mg a day, depending on the form",
-   "duration": "4 weeks to 9 months",
-   "plain_english": "If your blood sugar is normal, curcumin won't do anything useful for it. People with prediabetes or type 2 diabetes see a modest drop. If you take diabetes medicine, tell your doctor before adding it, so your levels can be watched.",
+   "dose": "About 80 to 2,100 mg a day, depending on the form",
+   "duration": "8 to 24 weeks in most trials",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If it's high, this may lower it a little, but it doesn't replace medicine. The drop shows up in type 2 diabetes and isn't clear in prediabetes. If you take diabetes medicine, tell your doctor before adding it, so your levels don't go too low.",
    "sources": [
+    {
+     "pmid": "42005325",
+     "doi": "10.1002/fsn3.71748",
+     "title": "Curcumin/Turmeric Supplementation on Glycemic Control in Adults With Prediabetes and Type 2 Diabetes: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Bahari",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Curcumin/turmeric supplementation significantly reduced fasting blood glucose (FBG) (WMD = -10.15 mg/dL; 95% CI: -12.59, -7.72)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42005325",
+     "doi": "10.1002/fsn3.71748",
+     "title": "Curcumin/Turmeric Supplementation on Glycemic Control in Adults With Prediabetes and Type 2 Diabetes: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Bahari",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "or OGTT was downgraded to low due to very serious inconsistency.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "37748368",
      "doi": "10.1016/j.dsx.2023.102855",
@@ -1302,7 +1452,10 @@
      "read": "abstract",
      "finding_quote": "turmeric/curcumin supplementation was significantly effective in improving fasting blood sugar (WMD: 4.60 mg/dl; 95% CI: 5.55, -3.66)",
      "funding_or_coi": null
-    },
+    }
+   ],
+   "counter_evidence": "In the same review, people with prediabetes had no clear drop. Healthy people didn't benefit in three placebo or crossover trials.",
+   "counter_sources": [
     {
      "pmid": "42005325",
      "doi": "10.1002/fsn3.71748",
@@ -1311,13 +1464,10 @@
      "year": 2026,
      "journal": "Food Sci Nutr",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Curcumin/turmeric supplementation significantly reduced fasting blood glucose (FBG) (WMD = -10.15 mg/dL; 95% CI: -12.59, -7.72)",
+     "read": "full_text",
+     "finding_quote": "intake had no significant effects on FBG levels in studies on participants with prediabetes or in those with a normal BMI",
      "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Healthy people did not benefit in three placebo or crossover trials.",
-   "counter_sources": [
+    },
     {
      "pmid": "18469248",
      "doi": "10.1093/ajcn/87.5.1262",
@@ -1361,16 +1511,16 @@
    "claim": "LDL Cholesterol",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
+   "effect": "small",
    "direction": "improves",
    "studies": 72,
    "studies_basis": "Unhapipatpong 2025: 72 trials that measured blood fats. LDL was compared 75 times, because some trials tested more than one product. Only 8 trials were in healthy people.",
    "participants": null,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The average drop is about 5 to 6 mg/dL, but it shrinks to under 4 and stops being clear once the weakest trials are taken out. Healthy people didn't benefit.",
+   "grade_reason": "One big review lands just over the 5 mg/dL we count as worth having and another lands just under it. The drop shrinks to under 4 and stops being clear once the weakest trials are taken out, and healthy people didn't benefit.",
    "safety_label": null,
    "effect_number": "All trials: -5.84 mg/dL (95% CI -11.63 to -0.05). Without the weakest trials: -3.66 (-10.89 to 3.58), not a clear change. Another review of 64 trials: -4.89 (-5.92 to -3.87).",
    "real_life": "An LDL of 130 mg/dL might land around 125, if it moves at all.",
@@ -1394,7 +1544,7 @@
    ],
    "dose": "45 to 6,000 mg a day, depending on the form",
    "duration": "1 to 24 weeks",
-   "plain_english": "Curcumin barely moves LDL, the \"bad\" cholesterol. The better the trial, the smaller the drop. If your LDL is high, spend your effort on treatments that lower it a lot more.",
+   "plain_english": "At best, curcumin takes about 5 points off LDL, the \"bad\" cholesterol. When only the better trials are counted, the drop isn't clear anymore. If your LDL is high, spend your effort on treatments that lower it a lot more.",
    "sources": [
     {
      "pmid": "40044446",
@@ -1463,7 +1613,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The drop holds up when the weakest trials are taken out. It's a C because results vary a lot between trials, the certainty is rated low, and healthy people didn't benefit.",
+   "grade_reason": "One big review lands over the 10 mg/dL we count as worth having and another lands under it. The drop holds up without the weakest trials, but results vary a lot and healthy people didn't benefit.",
    "safety_label": null,
    "effect_number": "-13.15 mg/dL (95% CI -17.31 to -8.98). Without the weakest trials: -12.56 (-18.01 to -7.12). Another review of 64 trials: -6.69 (-7.93 to -5.45).",
    "real_life": "Triglycerides of 180 mg/dL might come down to somewhere around 165 to 175.",
@@ -1558,17 +1708,21 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 35,
-   "studies_basis": "Dehzad 2024: 35 trials that measured blood pressure or blood vessel health. A second review (Karimi 2023) pooled 17 trials with 1,377 people.",
+   "studies_basis": "Dehzad 2024: 35 trials that measured blood pressure or blood vessel health. A second review (Karimi 2023) pooled 17 trials with 1,377 people, and a 2026 review pooled 15 trials in people with prediabetes or diabetes.",
    "participants": 2250,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One review found a drop of about 2 points and another found none at all. Even the good result is too small to feel.",
+   "grade_reason": "Two reviews found a drop of about 2 to 3 points and another found none at all. Even the good result is too small to feel.",
    "safety_label": null,
-   "effect_number": "Top number: -2.02 mmHg (95% CI -2.85 to -1.18) in one review, -0.06 (-0.62 to 0.50) in the other.",
-   "real_life": "At best, 130 becomes 128.",
+   "effect_number": "Top number: 2.02 mmHg lower (95% CI 1.18 to 2.85) in all adults, 2.69 lower (1.55 to 3.84) in prediabetes or diabetes, and 0.06 lower (0.62 lower to 0.50 higher), no change, in the third review.",
+   "real_life": "At best, 130 becomes about 127.",
    "groups": [
+    {
+     "group": "Prediabetes or diabetes",
+     "finding": "About 2.7 points lower across 15 trials, but not clearly lower in the trials done outside Iran."
+    },
     {
      "group": "Women",
      "finding": "About 1.5 points lower in one review."
@@ -1580,7 +1734,7 @@
    ],
    "dose": "50 to 3,000 mg a day",
    "duration": "4 to 24 weeks",
-   "plain_english": "Don't take curcumin for blood pressure. The reviews can't agree on whether it does anything, and the best case is about 2 points off the top number.",
+   "plain_english": "Don't take curcumin for blood pressure. The reviews can't agree on whether it does anything, and the best case is about 3 points off the top number.",
    "sources": [
     {
      "pmid": "38220376",
@@ -1592,6 +1746,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "curcumin/turmeric supplementation significantly improved SBP (WMD: -2.02 mmHg; 95 % CI: -2.85, -1.18)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41388744",
+     "doi": "10.1002/edm2.70145",
+     "title": "Antihypertensive Effects of Curcumin/Turmeric Supplementation in Prediabetes and Diabetes: A Systematic Review and Meta-Analysis of Randomised Controlled Trials",
+     "first_author": "Bahari",
+     "year": 2026,
+     "journal": "Endocrinol Diabetes Metab",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "significantly reduced SBP (WMD: -2.69 mmHg; 95% CI: -3.84 to -1.55",
      "funding_or_coi": null
     },
     {
@@ -1631,7 +1797,7 @@
    "effect": "trivial",
    "direction": "improves",
    "studies": 60,
-   "studies_basis": "Dehzad 2023: 60 trials of turmeric or curcumin that measured body size or related hormones. A second review of 50 trials found an even smaller drop.",
+   "studies_basis": "Dehzad 2023: 60 trials of turmeric or curcumin that measured body size or related hormones. A second review of 50 trials found an even smaller drop, and rated 21 of them at high risk of bias.",
    "participants": 3691,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1716,7 +1882,7 @@
    "id": "liver-enzymes",
    "claim": "Liver Enzymes",
    "type": "benefit",
-   "applies_to": null,
+   "applies_to": "A blood test, not proof your liver is safe",
    "effect": "mixed",
    "direction": "improves",
    "studies": 31,
@@ -1726,14 +1892,18 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two reviews found a small drop, but one in fatty liver found no change in ALT, the main enzyme. The authors of the biggest review say the drop may not matter for health.",
+   "grade_reason": "Two reviews found a small drop. One in fatty liver found no change in ALT, the main enzyme, and a 2026 one in diabetes found no clear change in ALT or AST. The authors of the biggest review say the drop may not matter for health.",
    "safety_label": null,
-   "effect_number": "ALT: -4.09 U/L (95% CI -6.49 to -1.70). AST: -3.81 (-5.71 to -1.91). Fatty liver only: ALT -4.10 (-7.16 to -1.04) in one review, no clear change in another.",
+   "effect_number": "ALT: 4.09 U/L lower (95% CI 1.70 to 6.49). AST: 3.81 lower (1.91 to 5.71). Fatty liver only: ALT 4.10 lower (1.04 to 7.16) in one review, no clear change in another. Prediabetes or diabetes, 10 trials: ALT 1.20 lower (2.52 lower to 0.12 higher), not clear.",
    "real_life": "If your liver tests are normal, there's nothing here to fix. A supplement that lowers them slightly in some people has also injured the liver in a few.",
    "groups": [
     {
      "group": "Fatty liver",
      "finding": "A drop of about 4 points in one review of 15 trials. No clear change in ALT in another review of 15."
+    },
+    {
+     "group": "Prediabetes or diabetes",
+     "finding": "No clear change in the two main enzymes across 10 trials."
     },
     {
      "group": "With black pepper extract",
@@ -1746,7 +1916,7 @@
    ],
    "dose": "80 to 3,000 mg a day",
    "duration": "4 to 24 weeks",
-   "plain_english": "These enzymes leak into the blood when the liver is irritated. In people with fatty liver, curcumin may bring them down slightly. That isn't a detox, and in rare cases curcumin itself causes liver injury, so don't self-treat a bad liver test with it.",
+   "plain_english": "This is a blood test, not something you feel, and a lower number doesn't mean curcumin is safe for your liver. In people with fatty liver it may bring these enzymes down slightly. In rare cases curcumin itself injures the liver, so don't treat a bad liver test with it on your own.",
    "sources": [
     {
      "pmid": "37178581",
@@ -1785,8 +1955,20 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2024 review of 15 fatty liver trials found no effect on ALT, and a placebo trial in healthy adults found no change.",
+   "counter_evidence": "A 2024 review of 15 fatty liver trials found no effect on ALT, a 2026 review of 10 trials in prediabetes or diabetes found no clear change in ALT or AST, and a placebo trial in healthy adults found no change.",
    "counter_sources": [
+    {
+     "pmid": "41695557",
+     "doi": "10.1007/s40200-026-01890-y",
+     "title": "Effects of curcumin/turmeric supplementation on liver enzymes in subjects with prediabetes and diabetes: a systematic review and dose-response meta-analysis",
+     "first_author": "Bahari",
+     "year": 2026,
+     "journal": "J Diabetes Metab Disord",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The meta-analysis showed a non-significant reduction in ALT (WMD: -1.20 IU/L, 95% CI: -2.52 to 0.12) and AST (WMD: -0.68 IU/L, 95% CI: -2.01 to 0.64).",
+     "funding_or_coi": null
+    },
     {
      "pmid": "38965866",
      "doi": "10.1002/ptr.8274",
@@ -1827,14 +2009,26 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Trials don't show liver harm, but they're too small and short to catch something rare. The US liver injury network confirmed 10 cases since 2011, 6 of them since 2017. 5 people were hospitalized and 1 died.",
+   "grade_reason": "Trials don't show liver harm, but they're too small and short to catch something rare. More than 30 cases have been published. The US liver injury network confirmed 10 since 2011, 6 of them since 2017. 5 people were hospitalized and 1 died.",
    "safety_label": "Rare but serious liver injury",
-   "effect_number": "US network: 10 of 1,798 confirmed drug or supplement liver injuries since 2004. Typical start 1 to 4 months in. About 11.4 million US adults report taking turmeric in a given month, so the risk per person is low.",
-   "real_life": "Most people who take it will be fine. But if you turn yellow, your urine goes dark, or you feel sick and worn out in the first few months, stop taking it and see a doctor right away.",
+   "effect_number": "US network: 10 of 1,798 confirmed drug or supplement liver injuries since 2004. They started 38 to 429 days in, about 3 months for the typical person. About 11.4 million US adults report taking turmeric in a given month, so the risk per person is low.",
+   "real_life": "Most people who take it will be fine. But if you turn yellow, your urine goes dark, or you feel sick and worn out, stop taking it and see a doctor right away. It can happen at any time, most often in the first 1 to 4 months.",
    "groups": [
     {
+     "group": "Plain turmeric extract",
+     "finding": "The one person who died in the US network was a 62-year-old woman on 500 mg a day of plain extract, with no black pepper, for 14 months."
+    },
+    {
      "group": "High-absorption products",
-     "finding": "All 7 Tuscan cases involved high-absorption, high-dose products. In the US cases, 3 of 7 tested products had black pepper extract."
+     "finding": "All 7 cases in Tuscany, Italy, involved high-absorption, high-dose products. In the US cases, 3 of 7 tested products had black pepper extract and 4 didn't. A 49-year-old also died after about a month on a menopause product with turmeric extract and black pepper."
+    },
+    {
+     "group": "Teas, spoonfuls and shots",
+     "finding": "Published cases include a daily turmeric tea, homemade turmeric shots, and half a teaspoon of ground turmeric a day taken as a remedy. The last person died, but was also ill and on other medicines, so turmeric was rated only a possible cause."
+    },
+    {
+     "group": "Turmeric in food",
+     "finding": "Normal amounts in cooking are considered safe."
     },
     {
      "group": "Who gets it",
@@ -1842,16 +2036,12 @@
     },
     {
      "group": "After stopping",
-     "finding": "Most recover. All 11 people in a 2025 series did. Two more deaths were reported in 2024."
-    },
-    {
-     "group": "Turmeric in food",
-     "finding": "Generally considered safe."
+     "finding": "Most recover. All 11 people in a 2025 series did."
     }
    ],
    "dose": "No safe dose is known. Rare cases happened even at low doses",
-   "duration": "Usually 1 to 4 months after starting",
-   "plain_english": "A small number of people get serious hepatitis from turmeric supplements, and nobody can predict who. Reports have climbed as high-absorption and black pepper products took off. It looks more like a rare personal reaction than a simple overdose. Cooking with turmeric isn't the worry.",
+   "duration": "Any time, most often 1 to 4 months in",
+   "plain_english": "A small number of people get serious hepatitis from turmeric supplements, and nobody can predict who. Plain extract, boosted products, teas and homemade shots have all been linked to cases. If you take it anyway, skip black pepper and high-absorption products, because they put more in your blood and keep turning up in the reports. Normal amounts in cooking are considered safe, but a daily spoonful or shot taken as a remedy isn't the same thing.",
    "sources": [
     {
      "pmid": "36252717",
@@ -1863,6 +2053,42 @@
      "type": "observational",
      "read": "full_text",
      "finding_quote": "Liver injury due to turmeric appears to be increasing reflecting usage patterns and combination with black pepper, which increases its absorption.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36252717",
+     "doi": "10.1016/j.amjmed.2022.09.026",
+     "title": "Liver Injury Associated with Turmeric--a Growing Problem: Ten Cases from the Drug-Induced Liver Injury Network [DILIN]",
+     "first_author": "Halegoua-DeMarzio",
+     "year": 2023,
+     "journal": "Am J Med",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Patients present with a hepatocellular pattern of injury after a latency of 1 to 4 months.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42364655",
+     "doi": "10.1080/13880209.2026.2693375",
+     "title": "Rarely reported cases of hepatotoxicity associated with turmeric- and curcuminoid-containing dietary supplements: a comprehensive review by USP",
+     "first_author": "Akhtar",
+     "year": 2026,
+     "journal": "Pharm Biol",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Rite Aid Turmeric root extract 500 mg/day 14 months No",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39036565",
+     "doi": "10.55729/2000-9666.1332",
+     "title": "Turmeric-induced Liver Injury",
+     "first_author": "Alghzawi",
+     "year": 2024,
+     "journal": "J Community Hosp Intern Med Perspect",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "the patient started taking a half-teaspoon of ground turmeric as an herbal remedy from a local herbal store",
      "funding_or_coi": null
     },
     {
@@ -1926,7 +2152,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One 2021 paper argues turmeric is wrongly blamed and that black pepper extract may be the cause. US survey data found no overall difference in liver tests between users and non-users.",
+   "counter_evidence": "One 2021 paper argues turmeric is wrongly blamed and that black pepper extract may be the cause, but several cases had no black pepper. US survey data found no overall difference in liver tests between users and non-users.",
    "counter_sources": [
     {
      "pmid": "34776989",
@@ -1961,16 +2187,23 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "worsens",
-   "studies": 0,
-   "studies_basis": "The count is 0 because we found no controlled trial. The warning comes from published patient cases and a New Zealand government notice, described in a 2026 safety review. One 10-day study had no comparison group.",
-   "participants": null,
+   "studies": 1,
+   "studies_basis": "One randomized, double-blind, placebo-controlled trial (Fung 2017) gave 25 healthy people turmeric for 3 weeks, alone and with aspirin. The warfarin warning comes from at least 2 published cases and a New Zealand government notice, described in a 2026 safety review. Those are not counted.",
+   "counted_trials": [
+    {
+     "pmid": "28732813",
+     "who": "Fung 2017",
+     "result": "none"
+    }
+   ],
+   "participants": 25,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "People on warfarin-type drugs have had their blood get dangerously thin after starting turmeric. The only study that found no problem lasted 10 days and had no comparison group.",
+   "grade_reason": "At least 2 published cases and a New Zealand government warning describe people on warfarin-type drugs whose blood got dangerously thin after starting turmeric. The one placebo trial found no problem, but it was in healthy people, and we found no trial like it in people on warfarin.",
    "safety_label": "Risky with blood thinners",
-   "effect_number": "One case: INR (a blood clotting test) rose from between 2 and 3 to 6.5 after 5 days of 2.5 g of turmeric a day. Some warfarin users went above 10.",
+   "effect_number": "Trial in healthy people: no change in clotting time. One of several platelet tests slowed in 5 of 24 people on turmeric. Case on a warfarin-type drug: INR (a blood clotting test) rose from between 2 and 3 to 6.5 after 5 days of 2.5 g of turmeric a day. Some warfarin users went above 10.",
    "real_life": "INR is the clotting test people on warfarin get. A higher number means thinner blood. One woman went from her usual 2 to 3 up to 6.5 within 5 days, and it came back down when she stopped.",
    "groups": [
     {
@@ -1978,17 +2211,21 @@
      "finding": "Don't start it without your clinic. If you already take it, get your clotting test checked."
     },
     {
-     "group": "Turmeric in food",
-     "finding": "The New Zealand warning doesn't apply to turmeric used in cooking."
+     "group": "Healthy people",
+     "finding": "3 weeks of turmeric didn't change clotting or cause bleeding that mattered, in 25 people."
     },
     {
-     "group": "Not on blood thinners",
-     "finding": "We found no sign of a bleeding problem in trials, but few looked."
+     "group": "With aspirin",
+     "finding": "In the same trial, adding turmeric didn't thin the blood any further than aspirin alone."
+    },
+    {
+     "group": "Turmeric in food",
+     "finding": "The New Zealand warning doesn't apply to turmeric used in cooking."
     }
    ],
    "dose": "Cases with turmeric tea (2.5 g a day) and with concentrated supplements",
    "duration": "Within days in one case",
-   "plain_english": "If you take a blood thinner, leave turmeric supplements alone unless your doctor agrees. A few people have ended up with blood that was far too thin. If you have surgery coming up, tell your surgeon you take it.",
+   "plain_english": "If you take warfarin or a similar blood thinner, leave turmeric supplements alone unless your doctor agrees. A few people have ended up with blood that was far too thin. In healthy people, one 3-week placebo trial found no effect on clotting, even with aspirin. If you have surgery coming up, tell your surgeon you take it.",
    "sources": [
     {
      "pmid": "25230280",
@@ -2013,10 +2250,34 @@
      "read": "full_text",
      "finding_quote": "some warfarin-treated patients have presented with marked INR elevation (>10) after initiating turmeric/curcumin supplements",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "28732813",
+     "doi": "10.1016/j.phymed.2017.04.004",
+     "title": "A randomized, double-blind, placebo- controlled study on the anti-haemostatic effects of Curcuma longa, Angelica sinensis and Panax ginseng",
+     "first_author": "Fung",
+     "year": 2017,
+     "journal": "Phytomedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "None of the herbs impaired PT/APTT or thrombin generation. There was no significant bleeding manifestation.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 10-day study of a phytosome product found no change in clotting tests in people on warfarin, dabigatran, aspirin or clopidogrel. It compared people with themselves, with no placebo group.",
+   "counter_evidence": "The 3-week placebo trial in healthy adults found no added risk, alone or with aspirin. A 10-day study of a phytosome product also found no change in clotting tests in people on warfarin, dabigatran, aspirin or clopidogrel, but it had no placebo group.",
    "counter_sources": [
+    {
+     "pmid": "28732813",
+     "doi": "10.1016/j.phymed.2017.04.004",
+     "title": "A randomized, double-blind, placebo- controlled study on the anti-haemostatic effects of Curcuma longa, Angelica sinensis and Panax ginseng",
+     "first_author": "Fung",
+     "year": 2017,
+     "journal": "Phytomedicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Combination of these herbal products with aspirin respectively did not further aggravate platelet inhibition caused by aspirin.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "30070343",
      "doi": "10.26355/eurrev_201808_15647",
@@ -2039,17 +2300,21 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 1,
-   "studies_basis": "One randomized crossover trial (Tang 2008) measured oxalate in urine. No trial has followed people to see whether turmeric causes stones.",
+   "studies_basis": "One randomized crossover trial (Tang 2008) measured oxalate in urine. No trial has followed people to see whether turmeric causes stones. One published case of kidney failure is described here but not counted.",
    "participants": 11,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "The one trial that checked found that turmeric raises oxalate in urine, which is what most kidney stones are made of. It had 11 people and didn't look at stones.",
-   "safety_label": "Care if you get kidney stones",
+   "grade_reason": "The one trial that checked found that turmeric raises oxalate in urine, which is what most kidney stones are made of. It had 11 people and didn't look at stones. There's also one published case of kidney failure in a 69-year-old who took turmeric for two years.",
+   "safety_label": "Stones, rarely kidney damage",
    "effect_number": "91% of the oxalate in turmeric dissolves, against 6% in cinnamon. Urine oxalate was clearly higher after turmeric than after cinnamon or water.",
-   "real_life": "If you've never had a stone, this probably isn't a concern. If you have, skip turmeric powder capsules.",
+   "real_life": "If you've never had a stone, this probably isn't a concern. If you have, or your kidneys don't work well, skip turmeric powder capsules.",
    "groups": [
+    {
+     "group": "The kidney failure case",
+     "finding": "He took 2 grams a day for two years and needed dialysis for about four months. His kidneys never fully recovered. Repeated antibiotics and long-running diarrhea probably played a part too."
+    },
     {
      "group": "Powder or extract",
      "finding": "The trial used turmeric powder. Purified curcumin extracts should carry less oxalate, but we found no trial that checked."
@@ -2057,7 +2322,7 @@
    ],
    "dose": "Turmeric powder supplying 55 mg of oxalate a day",
    "duration": "4 weeks",
-   "plain_english": "Turmeric powder is rich in oxalate, and it raised oxalate in the urine of healthy people. That could make stones more likely if you're prone to them. The test was small, and nobody has tracked actual stones.",
+   "plain_english": "Turmeric powder is rich in oxalate, and it raised oxalate in the urine of healthy people. That could make stones more likely if you're prone to them, and in one published case it was linked to kidney failure. The test was small, and nobody has tracked actual stones.",
    "sources": [
     {
      "pmid": "18469248",
@@ -2069,6 +2334,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "The consumption of supplemental doses of turmeric, but not cinnamon, can significantly increase urinary oxalate levels, thereby increasing risk of kidney stone formation in susceptible individuals.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38427579",
+     "doi": "10.1590/2175-8239-JBN-2023-0079en",
+     "title": "Oxalate nephropathy and chronic turmeric supplementation: a case report",
+     "first_author": "Washington",
+     "year": 2024,
+     "journal": "J Bras Nefrol",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "He was diagnosed with oxalate nephropathy in the setting of chronic turmeric supplementation and chronic antibiotic therapy with associated diarrhea.",
      "funding_or_coi": null
     }
    ],
@@ -2096,17 +2373,21 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 0,
-   "studies_basis": "The count is 0 because this rests on lab tests of turmeric, not on trials in people. The main ones tested 356 samples in South Asia (2024) and turmeric across eastern India (2026).",
+   "studies_basis": "The count is 0 because this rests on lab tests of turmeric, not on trials in people: 30 turmeric capsules (2024), 356 samples from South Asia (2024) and turmeric from across eastern India (2026).",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Some turmeric in South Asia is dyed with a yellow lead pigment, with lead levels hundreds of times over the limit. Supplements have mostly tested low, but few have been checked.",
+   "grade_reason": "Capsules have tested low, but few have been checked. Some loose turmeric in South Asia is dyed with a yellow lead pigment, with lead levels hundreds of times over the limit. No case reports are counted here.",
    "safety_label": "Lead in some turmeric",
-   "effect_number": "14% of 356 South Asian samples had detectable lead (above 2 µg/g). Highest found: 6,416 µg/g, against an Indian limit of 10.",
+   "effect_number": "30 turmeric capsules: at most 0.6 µg/g of lead. Loose turmeric in South Asia: 14% of 356 samples had more than 2 µg/g. Highest found: 6,416 µg/g, against an Indian limit of 10.",
    "real_life": "You can't see or taste lead. A lab report from an outside tester is the only way to know.",
    "groups": [
+    {
+     "group": "Capsules",
+     "finding": "In one check of 30, all were low in lead."
+    },
     {
      "group": "Loose powder from South Asia",
      "finding": "The highest lead levels came from Bihar in India, and from Karachi and Peshawar in Pakistan."
@@ -2114,16 +2395,24 @@
     {
      "group": "Bangladesh",
      "finding": "After a crackdown, turmeric with detectable lead fell from 47% of market samples to none in 2 years."
-    },
-    {
-     "group": "Supplements and other products",
-     "finding": "A 2024 lab survey of turmeric products found at most 0.6 mg of lead per kg."
     }
    ],
    "dose": "None",
    "duration": "None",
-   "plain_english": "Some traders color dull turmeric roots with lead chromate, a bright yellow pigment that's toxic. The worst cases are loose spice powder in parts of India and Pakistan. For a supplement, pick one that an outside lab has tested for lead.",
+   "plain_english": "In one check of 30 turmeric capsules, all were low in lead. The bad cases are mostly loose spice powder from South Asia, where some traders color dull roots with lead chromate, a bright yellow pigment that's toxic. Few supplements have been tested, so pick one that an outside lab has checked for lead.",
    "sources": [
+    {
+     "pmid": "39614547",
+     "doi": "10.1016/j.foodres.2024.115028",
+     "title": "Turmeric products: Evaluation of curcumin and trace elements",
+     "first_author": "Andrekowisk Fioravanti",
+     "year": 2024,
+     "journal": "Food Res Int",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "and Pb (<0.008-0.619 mg/kg)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "39053552",
      "doi": "10.1016/j.scitotenv.2024.175003",
@@ -2161,7 +2450,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2024 survey of turmeric products, which included supplements, found low lead levels.",
+   "counter_evidence": "The capsule check found low lead levels across all 30 samples.",
    "counter_sources": [
     {
      "pmid": "39614547",
@@ -2254,7 +2543,7 @@
   },
   {
    "form": "95% curcuminoid extract",
-   "what_we_know": "The standard capsule, usually 500 mg, and the form in many of the trials. Your body absorbs very little of it, yet it still eased knee arthritis pain in several trials. It's a sensible place to start, because most of the liver worries center on boosted products.",
+   "what_we_know": "The standard capsule, usually 500 mg, and the form in many of the trials. Your body absorbs very little of it. Only 1 of the 9 trials in the most careful knee arthritis review said it used a boosted form, and the gain was small. It isn't risk-free: the one death in the US liver injury network was in someone taking plain turmeric extract.",
    "sources": [
     {
      "pmid": "9619120",
@@ -2269,15 +2558,27 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "40731001",
-     "doi": "10.1186/s12906-025-05045-z",
-     "title": "Effect of turmeric products on knee osteoarthritis: a systematic review and network meta-analysis",
-     "first_author": "Wai",
-     "year": 2025,
-     "journal": "BMC Complement Med Ther",
+     "pmid": "43051256",
+     "doi": "10.1002/14651858.CD014683.pub2",
+     "title": "Curcuma longa (turmeric) or its active ingredients for osteoarthritis",
+     "first_author": "Shirinsky",
+     "year": 2026,
+     "journal": "Cochrane Database Syst Rev",
      "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "One trial evaluated a bioavailability-enhanced Curcuma longa formulation, while others did not report the use of bio-enhancers.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42364655",
+     "doi": "10.1080/13880209.2026.2693375",
+     "title": "Rarely reported cases of hepatotoxicity associated with turmeric- and curcuminoid-containing dietary supplements: a comprehensive review by USP",
+     "first_author": "Akhtar",
+     "year": 2026,
+     "journal": "Pharm Biol",
+     "type": "other",
      "read": "full_text",
-     "finding_quote": "All turmeric preparations significantly reduced WOMAC pain.",
+     "finding_quote": "Rite Aid Turmeric root extract 500 mg/day 14 months No",
      "funding_or_coi": null
     }
    ]
@@ -2534,7 +2835,7 @@
  "myths": [
   {
    "claim": "Better absorbed means it works better",
-   "reality": "Not shown. Some forms put over 100 times more curcumin in your blood, yet in healthy people cholesterol, blood sugar and inflammation didn't budge. For knee pain, trials can't yet say whether boosted forms beat plain ones. The liver injury reports, though, do lean toward the boosted products.",
+   "reality": "Not shown. Some forms put over 100 times more curcumin in your blood, yet in a 6-week trial in healthy people, cholesterol, blood sugar and inflammation didn't budge. For knee pain, trials can't yet say whether boosted forms beat plain ones. Boosted products do turn up a lot in liver injury reports, though plain ones are there too.",
    "sources": [
     {
      "pmid": "26909743",
@@ -2546,18 +2847,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "did not alter blood lipids, inflammation, glucose, or iron homeostasis in healthy subjects with slightly elevated blood cholesterol and C-reactive protein",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "36101515",
-     "doi": "10.1002/mnfr.202200139",
-     "title": "Micellar Curcumin: Pharmacokinetics and Effects on Inflammation Markers and PCSK-9 Concentrations in Healthy Subjects in a Double-Blind, Randomized, Active-Controlled, Crossover Trial",
-     "first_author": "Grafeneder",
-     "year": 2022,
-     "journal": "Mol Nutr Food Res",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Micellar curcumin demonstrates an improved oral bioavailability but does not show anti-inflammatory effects in this model.",
      "funding_or_coi": null
     },
     {
@@ -2618,7 +2907,7 @@
   },
   {
    "claim": "Golden milk or curry gives you the same benefits",
-   "reality": "Turmeric is only about 3% curcumin. To reach the 1,000 mg used in many arthritis trials you'd need more than 30 grams of the spice a day. Enjoy it for the taste, because food turmeric is considered safe.",
+   "reality": "Turmeric is only about 3% curcumin. To reach the 1,000 mg used in many arthritis trials you'd need more than 30 grams of the spice a day. Enjoy it for the taste. Normal amounts in food are considered safe, but daily spoonfuls, teas or shots taken as a remedy have been linked to a few liver injury cases.",
    "sources": [
     {
      "pmid": "17044766",
@@ -2642,6 +2931,18 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "Turmeric, when consumed as part of the diet, is generally considered safe.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39036565",
+     "doi": "10.55729/2000-9666.1332",
+     "title": "Turmeric-induced Liver Injury",
+     "first_author": "Alghzawi",
+     "year": 2024,
+     "journal": "J Community Hosp Intern Med Perspect",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "the patient started taking a half-teaspoon of ground turmeric as an herbal remedy from a local herbal store",
      "funding_or_coi": null
     }
    ]
@@ -2677,31 +2978,67 @@
    ]
   },
   {
-   "claim": "It has been proven to work like a drug",
-   "reality": "Curcumin has been tested in hundreds of trials, but few were large and careful. A 2017 review by chemists argued that it breaks down fast, barely gets into the blood, and gives false positives in lab tests. Arthritis pain is the main exception where people do report a benefit.",
+   "claim": "Hundreds of trials prove it works",
+   "reality": "There are a lot of trials, but many come from Iran, including about half of the blood sugar results, and a lot were weak. In a review of 72 cholesterol trials, 33 were at high risk of bias. Better trials tend to find less: for knee pain, LDL and depression, the benefit shrank when reviewers were pickier about which trials to trust.",
    "sources": [
     {
-     "pmid": "28074653",
-     "doi": "10.1021/acs.jmedchem.6b00975",
-     "title": "The Essential Medicinal Chemistry of Curcumin",
-     "first_author": "Nelson",
-     "year": 2017,
-     "journal": "J Med Chem",
-     "type": "other",
-     "read": "abstract",
-     "finding_quote": "provides evidence that curcumin is an unstable, reactive, nonbioavailable compound and, therefore, a highly improbable lead",
+     "pmid": "42859601",
+     "doi": "10.29219/fnr.v70.14735",
+     "title": "Effects of curcumin on depression, anxiety, and stress symptoms in adults: a GRADE-assessed systematic review and dose-response meta-analysis",
+     "first_author": "Alsanie",
+     "year": 2026,
+     "journal": "Food Nutr Res",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The included trials were conducted across several countries, mainly in Iran, followed by Australia, China, Israel, India, the United States",
      "funding_or_coi": null
     },
     {
-     "pmid": "36261810",
-     "doi": "10.1186/s12906-022-03740-9",
-     "title": "Efficacy and safety of curcuminoids alone in alleviating pain and dysfunction for knee osteoarthritis: a systematic review and meta-analysis of randomized controlled trials",
-     "first_author": "Feng",
-     "year": 2022,
-     "journal": "BMC Complement Med Ther",
+     "pmid": "40044446",
+     "doi": "10.1093/nutrit/nuaf012",
+     "title": "An Umbrella Review of Systematic Reviews and Meta-analyses of Randomized Controlled Trials Investigating the Effect of Curcumin Supplementation on Lipid Profiles",
+     "first_author": "Unhapipatpong",
+     "year": 2025,
+     "journal": "Nutr Rev",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "considering the low quality and substantial heterogeneity of present studies, a cautious and conservative recommendation for broader clinical use of CURs should still be made",
+     "finding_quote": "33 out of 72 RCTs were classified as having a high risk of bias",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42472817",
+     "doi": "10.1186/s12991-026-00676-z",
+     "title": "Efficacy of curcumin in depression: A grade-assessed systematic review and meta-analysis of randomized controlled trials",
+     "first_author": "Musazadeh",
+     "year": 2026,
+     "journal": "Ann Gen Psychiatry",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "subgroup analyses indicated that the significant effects of curcumin on both depression and depressive symptoms were mainly driven by low-quality studies",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43051256",
+     "doi": "10.1002/14651858.CD014683.pub2",
+     "title": "Curcuma longa (turmeric) or its active ingredients for osteoarthritis",
+     "first_author": "Shirinsky",
+     "year": 2026,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Compared with placebo, Curcuma longa may result in little to no improvement in pain, function, or quality of life",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42005325",
+     "doi": "10.1002/fsn3.71748",
+     "title": "Curcumin/Turmeric Supplementation on Glycemic Control in Adults With Prediabetes and Type 2 Diabetes: A Systematic Review and Dose-Response Meta-Analysis",
+     "first_author": "Bahari",
+     "year": 2026,
+     "journal": "Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Iran 20 −12.26 (−15.53, −9.00)",
      "funding_or_coi": null
     }
    ]
@@ -2739,11 +3076,13 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Scite check pending: the daily limit was used up. Cited DOIs were checked in OpenAlex instead, and PubMed showed no retraction notice on any of them.",
+  "The Scite retraction check is still to do because the daily limit was used up (it resets on 2026-12-24 UTC). OpenAlex and PubMed show no retraction on any cited paper.",
+  "Joint Pain is a C because we read a gap of 0.72 against 1.77 points between good reviews, with opposite conclusions, as low consistency. Read as moderate, it would be a B.",
+  "PubMed Central sends only the summary of the Cochrane review, so we couldn't see why it left trials out. Its 9 trials were done in Australia, Belgium, India and Thailand, so none of the placebo trials from Iran, Japan or Armenia in Feng 2022 are in it.",
+  "Blood Glucose is a C because the review's authors call the disagreement very serious and the prediabetes trials showed no clear drop. With moderate consistency it would be a B.",
+  "Two trials (Juniarsyah 2024 and Ghojazadeh 2022) are counted from a 2026 review that calls a result favorable only when it beat the comparison group. One (Nakhostin-Roohi 2016) is counted from a 2024 review. None of the three is in PubMed, so we haven't read them.",
+  "The country and risk-of-bias sentence leaves out 'a few research groups' because no review we opened measures that.",
   "Regulator pages (US LiverTox, France's ANSES, Australia's TGA) were blocked from this session. What they say is taken from the 2026 US Pharmacopeia safety review, which we read in full.",
-  "Many curcumin trials come from a few groups, mainly in Iran, with very uneven results. A strict check for problem trials could shrink the blood-test and mood effects further.",
-  "Joint Pain is a B because the pooled effect is large enough to notice. Reviewers rate the certainty low, and trials outside Asia found about half the effect, so some experts would give it a C.",
-  "LDL is graded trivial, not small, because the better-run trials average under 4 mg/dL. The all-trials average is just above our 5 mg/dL line.",
   "The number of trials that measured CRP in the largest review isn't in its summary, so the Inflammation count uses an older review.",
   "Some trial reports did not state funding in the summary we read, so industry money is probably under-reported here."
  ],
@@ -2917,6 +3256,41 @@
    "tool": "PubMed",
    "query": "(curcumin[Title] OR turmeric[Title] OR curcuminoids[Title]) AND (\"C-reactive protein\"[Title] OR CRP[Title] OR \"systemic inflammation\"[Title])",
    "results": 26
+  },
+  {
+   "tool": "PubMed",
+   "query": "(curcumin[Title] OR turmeric[Title] OR curcuma[Title]) AND (osteoarthritis[Title] OR knee[Title]) from 2025/06",
+   "results": 39
+  },
+  {
+   "tool": "PubMed",
+   "query": "(turmeric[Title/Abstract] OR curcumin[Title/Abstract]) AND (\"oxalate nephropathy\" OR \"kidney failure\" OR \"acute kidney injury\") AND case[Title/Abstract]",
+   "results": 2
+  },
+  {
+   "tool": "PubMed",
+   "query": "Nakhostin-Roohi[Author] AND curcumin",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "Ghojazadeh[Author] AND curcumin",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "Juniarsyah[Author] AND (curcumin OR futsal)",
+   "results": 0
+  },
+  {
+   "tool": "PubMed",
+   "query": "(turmeric[Title] OR curcumin[Title] OR curcuma[Title]) AND (platelet[Title/Abstract] OR coagulation[Title/Abstract] OR bleeding[Title/Abstract]) AND randomized controlled trial[Publication Type]",
+   "results": 15
+  },
+  {
+   "tool": "PubMed",
+   "query": "(turmeric OR curcumin OR curcuminoids) AND (warfarin OR aspirin OR \"platelet aggregation\" OR prothrombin) AND (volunteers OR placebo OR crossover) AND humans[MeSH Terms]",
+   "results": 6
   }
  ]
 }
