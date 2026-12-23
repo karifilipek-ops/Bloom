@@ -1,75 +1,227 @@
 {
  "slug": "eaas",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "If I already eat enough protein, EAAs won't get me bigger, stronger or leaner. They might help me bounce back a bit after a brutal session, but protein powder is the better-proven buy.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 15,
-   "why_if_different": null
+   "why_if_different": "Same letter and effect. My count (15) was lower than 17. After opening Rondanelli's full text, their hand count needs five changes (F2, F3), and the C only just holds."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 12,
-   "why_if_different": null
+   "why_if_different": "Same. Two of their three wins are gains inside the EAA group only (F4). That makes the D firmer."
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
-   "why_if_different": null
+   "why_if_different": "Same letter. I called it mixed, they call it small. With 2 of 5 trials positive and no pooled number, mixed is right (F5)."
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 6,
-   "why_if_different": null
+   "why_if_different": "Same."
   },
   {
    "claim": "Muscle Damage",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
-   "why_if_different": null
+   "why_if_different": "I had C (mixed) because Nosaka 2006 and Matsui 2019 were partly positive. I hadn't been able to read Vieillevoye 2019 or Szych 2024 in full. Search summaries of Vieillevoye and their quote from Szych both point to no clear difference between groups, so 4 of 6 are null. That meets the two-thirds rule, and I now agree with their D."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
-   "why_if_different": null
+   "why_if_different": "I had D (none). They have C (mixed). Their two positives, Antonio 2000 and Szych 2024, are gains inside the EAA group only, which the rubric counts as none. That makes 0 of 4 positive, so I stand by D (F1)."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
-   "why_if_different": null
+   "why_if_different": "Same."
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
-   "why_if_different": null
+   "why_if_different": "Same letter. I had counted 3 trials and called it too little research. They have 4, including Szych 2024, so none is the right label."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": null
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Endurance",
+   "problem": "Wrong grade. The two trials behind 'mixed' never showed EAAs beating placebo. Antonio 2000 is coded 'benefit', but its abstract only reports that treadmill time rose inside the EAA group. Szych 2024 is coded 'split', but the run result is a p value for each group on its own. The row's own reason admits this. The rubric counts gains inside one group as 'none', so 0 of 4 trials helped.",
+   "fix": "Recode Antonio 2000 and Szych 2024 to none, unless the full text gives a between-group test. Set effect none, direction neutral, consistency moderate, grade D. Rewrite the grade reason, the 'Two small studies in beginners saw better times' line and the Beginners group to say those gains weren't shown to beat placebo.",
+   "evidence_pmids": [
+    "11118822",
+    "35512775",
+    "29750251"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Muscle Mass: Rondanelli 2018",
+   "problem": "Coded 'none' from the abstract, which only mentions EAAs plus melatonin. The full text (PMC6473373, Table 2) shows EAAs alone also beat placebo on fat-free mass: +2.62 kg (95% CI 0.98 to 4.26, p<0.05), with no difference between EAAs alone and the melatonin combo. So the count is wrong, and so is the line that trials of 3 to 6 g a day added no clear muscle on top of exercise or placebo.",
+   "fix": "Recode to benefit, or drop the trial. The people were patients admitted to a rehab hospital, and this row says it leaves out hospital patients. Make the same choice in Muscle Mass, Muscle Strength and Body Fat. If it stays, mark it full_text, swap the quote, rewrite the 'Older adults with low muscle' note, and add that it ran 4 weeks in frail people around 80.",
+   "evidence_pmids": [
+    "31023972"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Muscle Mass: hand count",
+   "problem": "Gains inside the EAA group alone are counted as wins. Dillon 2009 is 'benefit', but lean mass only 'increased in SUP'. Solerte 2008 is 'benefit', but the abstract gives no comparison with placebo. Tokuda 2021 is 'split', but it only shows a rise inside the EAA group. All three should be none. With F2 fixed the count is 3 benefit, 3 split, 11 none, not 4, 4 and 9.",
+   "fix": "Recode the three. Change 'Nine of 17', 'four found some' and 'About half the trials found nothing' to 11 of 17, about two thirds, and update the counter evidence. C (mixed) can stay at 11 of 17 (65%). If Rondanelli is dropped it becomes 11 of 16 (69%), which meets the two-thirds rule and makes the row D (none).",
+   "evidence_pmids": [
+    "19208731",
+    "18514630",
+    "34191423"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Muscle Strength and Body Fat: hand counts",
+   "problem": "Same within-group problem, letters unchanged. Markofski 2019 (strength rose only in the EAA plus cardio group) is 'split'. Azhar 2021 is 'benefit' for both strength and fat, but its abstract gives a between-group test only for walking distance.",
+   "fix": "Recode Markofski to none, and Azhar to none in both rows unless the full text shows a between-group test. Strength becomes 12 of 13 null and Body Fat 7 of 8. Update the grade reasons, effect numbers and counter evidence, and soften 'Grip and leg strength improved too'.",
+   "evidence_pmids": [
+    "29750251",
+    "33475727"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Recovery",
+   "problem": "Labelled 'small', but only 2 of 5 trials were clearly positive and there's no pooled number. HMB Recovery is 'mixed' with 4 of 8 positive. Szych 2024 is 'split' on gains inside the EAA group only, so it should be none: 2 benefit, 1 split, 2 none.",
+   "fix": "Set effect to mixed (still C), recode Szych, and change the reason to two showed a benefit, one was split and two found nothing. 'Another small one found no difference' becomes two.",
+   "evidence_pmids": [
+    "32290521",
+    "12729001",
+    "30774214",
+    "30174620"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Dose and safety: upper limit",
+   "problem": "It names only the leucine limit, which an EAA user would never reach first. The same review sets much lower levels for others: lysine had no harm at 6 g a day but effects at 7.5 g, and methionine 3.2 g and 6.4 g. At 17% lysine, as in the blend you cite, about 35 g of EAAs a day reaches 6 g of lysine.",
+   "fix": "Add a line such as: 'Lysine is the one to watch if you take several scoops: the same review found no problems up to 6 g a day, but side effects at 7.5 g.'",
+   "evidence_pmids": [
+    "37062432",
+    "32290521"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Muscle Mass: Solerte 2008 dose",
+   "problem": "The page says 8 g a day. The abstract says '8 g of essential AA snacks, given at 10:00 am and 5:00 pm' and 70.6 kcal a day, which could mean 8 g twice a day.",
+   "fix": "Check the full text. If it can't be settled, say '8 g once or twice a day (the summary isn't clear)' or drop the dose.",
+   "evidence_pmids": [
+    "18514630"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "Body Fat: counter evidence",
+   "problem": "Says Rondanelli 2018 found lower fat around the belly and hips. In the full text only the hip figure beat placebo (-2.23 points, p<0.05). The belly change was inside the EAA group only (vs placebo p=0.3).",
+   "fix": "Say hips only.",
+   "evidence_pmids": [
+    "31023972"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No EAA grade or page showed up. A leucine study summary says holding on to muscle probably takes all the essential amino acids, not leucine alone.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on EAAs for this claim in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Recovery",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "A study summary says EAAs brought muscle swelling back to normal faster, but strength wasn't measured, so quicker recovery isn't shown.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "The same summary says soreness was modestly lower at 24 and 48 hours. That is one trial. It looks like the Vasenina 2026 trial we count as split, where the gap with placebo was clear only at 24 hours.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Damage",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on EAAs for this claim in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Nothing on EAAs for this claim in the search results. Results were about BCAAs.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on EAAs for this claim in the search results. Results were about BCAAs.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on EAAs for this claim in the search results. Results were about BCAAs.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 6,
+  "clarity": 8,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }

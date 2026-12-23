@@ -1,0 +1,3853 @@
+{
+ "slug": "ashwagandha",
+ "name": "Ashwagandha",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Worth a try if stress is wrecking your sleep or your mood. Don't buy it for muscle, and skip it if you're pregnant or have liver or thyroid problems.",
+ "rows": [
+  {
+   "id": "stress",
+   "claim": "Stress",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 19,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that scored stress in adults without a serious mental illness. The pooled number comes from Arumugam 2024 (9 trials on stress and anxiety).",
+   "counted_trials": [
+    {
+     "pmid": "23439798",
+     "who": "Chandrasekhar 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27055824",
+     "who": "Choudhary 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32021735",
+     "who": "Salve 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34858513",
+     "who": "Gopukumar 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37832082",
+     "who": "Majeed 2023 (with a little piperine)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38732539",
+     "who": "Pandit 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39286132",
+     "who": "Mishra 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40875185",
+     "who": "Mahadevan 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41635453",
+     "who": "Pakhale 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41824889",
+     "who": "Thanawala 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41656269",
+     "who": "McKinney 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42105298",
+     "who": "Pattojoshi 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42953409",
+     "who": "Gajwani 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34838432",
+     "who": "Remenapp 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "35984871",
+     "who": "O'Connor 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "37740662",
+     "who": "Smith 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "31517876",
+     "who": "Lopresti 2019",
+     "result": "split"
+    },
+    {
+     "pmid": "42593642",
+     "who": "Lopresti 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "41815853",
+     "who": "West 2026 (one of two extracts beat placebo)",
+     "result": "split"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "13 of 19 trials beat placebo, and the average drop is one you could feel. It isn't an A because the trials are small, many have ties to extract makers, and a 2025 review found no clear effect.",
+   "safety_label": null,
+   "effect_number": "4.7 points lower on a 0 to 40 stress score (95% CI 1.0 to 8.5). A 2025 review of 6 trials: SMD -0.36 (95% CI -1.19 to 0.47), not a clear drop.",
+   "real_life": "About 5 points less on a 40-point stress quiz. In a 226-person trial, people went from 22 to 13 with ashwagandha and from 22 to 18 with placebo.",
+   "groups": [
+    {
+     "group": "Trials run by US and Australian teams",
+     "finding": "Weaker results. Two US trials and one Australian trial found no clear benefit over placebo."
+    },
+    {
+     "group": "Overweight adults aged 40 to 75",
+     "finding": "No benefit for stress in a 120-person trial. Scores ended at 12.2 with ashwagandha and 12.7 with placebo."
+    },
+    {
+     "group": "People taking a very low dose (30 mg a day)",
+     "finding": "Borderline. Stress fell a bit more than with placebo in one 28-day trial, but not in every analysis."
+    }
+   ],
+   "dose": "300 to 600 mg a day of root extract",
+   "duration": "8 weeks in most trials",
+   "plain_english": "This is the best reason to take it. Most trials find people feel less stressed after about 8 weeks. The catch is that most of the good results come from small trials in India, often tied to the companies selling the extract. Trials run elsewhere have been less impressive.",
+   "sources": [
+    {
+     "pmid": "39348746",
+     "doi": "10.1016/j.explore.2024.103062",
+     "title": "Effects of Ashwagandha (Withania Somnifera) on stress and anxiety: A systematic review and meta-analysis.",
+     "first_author": "Arumugam V",
+     "year": 2024,
+     "journal": "Explore (New York, N.Y.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The findings of the meta-analysis showed a significant effect of Ashwagandha formulations on the Perceived Stress Scale (PSS) (MD = -4.72, 95 % CI = [-8.45 to -0.99])",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42953409",
+     "doi": "10.2147/NDT.S633019",
+     "title": "Evaluation of the Efficacy and Safety of Ashwagandha Caplet in Patients Suffering from Mild to Moderate Stress and Anxiety Disorders: A Multicentric, Double-Blind, Randomized, Placebo-Controlled, Clinical Trial.",
+     "first_author": "Gajwani P",
+     "year": 2026,
+     "journal": "Neuropsychiatric disease and treatment",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Ashwagandha caplet showed statistically significant (p<0.0001) improvement in stress (PSS-10), anxiety (HAM-A), and mental well-being",
+     "funding_or_coi": "Product made by Himalaya Wellness Company; two authors work there."
+    },
+    {
+     "pmid": "36017529",
+     "doi": "10.1002/ptr.7598",
+     "title": "Does Ashwagandha supplementation have a beneficial effect on the management of anxiety and stress? A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Akhgarjand C",
+     "year": 2022,
+     "journal": "Phytotherapy research : PTR",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "we identified that the certainty of the evidence was low for both outcomes",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34858513",
+     "doi": "10.1155/2021/8254344",
+     "title": "Efficacy and Safety of Ashwagandha Root Extract on Cognitive Functions in Healthy, Stressed Adults: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Gopukumar K",
+     "year": 2021,
+     "journal": "Evidence-based complementary and alternative medicine : eCAM",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "At visit 4, lower PSS-10 score (13.0 ± 5.0 vs. 18.7 ± 4.6; p < .0001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42593642",
+     "doi": "10.1007/s12325-026-03740-y",
+     "title": "An Examination into the Anti-stress and Anti-fatigue Effects of an Ashwagandha Extract (Ashwa.30™) in Stressed Adults: A Randomised, Double-Blind, Placebo-controlled Trial.",
+     "first_author": "Lopresti AL",
+     "year": 2026,
+     "journal": "Advances in therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The per protocol set analysis was directionally consistent but not statistically significant.",
+     "funding_or_coi": "Authors include staff of Natural Remedies, which makes the extract."
+    }
+   ],
+   "counter_evidence": "A 2025 review of 6 trials found no clear effect on stress scores. Two US trials and a 120-person Australian trial also found no clear benefit over placebo.",
+   "counter_sources": [
+    {
+     "pmid": "40746175",
+     "doi": "10.1177/02601060251363647",
+     "title": "Dual impact of Ashwagandha: Significant cortisol reduction but no effects on perceived stress - A systematic review and meta-analysis.",
+     "first_author": "Albalawi AA",
+     "year": 2025,
+     "journal": "Nutrition and health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No significant impact was observed on perceived stress (SMD = -0.355, 95% CI: -1.188 to 0.47; P = 0.40).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37740662",
+     "doi": "10.1177/02698811231200023",
+     "title": "Exploring the efficacy and safety of a novel standardized ashwagandha (Withania somnifera) root extract (Witholytin®) in adults experiencing high stress and fatigue in a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Smith SJ",
+     "year": 2023,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "compared to the placebo, ashwagandha did not have a significantly greater impact on perceived stress levels",
+     "funding_or_coi": "Extract supplied by its maker, Verdure Sciences."
+    },
+    {
+     "pmid": "34838432",
+     "doi": "10.1016/j.jaim.2021.08.003",
+     "title": "Efficacy of Withania somnifera supplementation on adult's cognition and mood.",
+     "first_author": "Remenapp A",
+     "year": 2022,
+     "journal": "Journal of Ayurveda and integrative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The main effect for group and the interactions were non-significant.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35984871",
+     "doi": "10.1089/jmf.2022.0040",
+     "title": "The Impact of Ashwagandha on Stress, Sleep Quality, and Food Cravings in College Students: Quantitative Analysis of a Double-Blind Randomized Control Trial.",
+     "first_author": "O'Connor J",
+     "year": 2022,
+     "journal": "Journal of medicinal food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The 30-day intervention was shorter than most other studies where more pronounced stress differences were seen at six weeks",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 17,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that scored anxiety in adults. The pooled number comes from Arumugam 2024.",
+   "counted_trials": [
+    {
+     "pmid": "23439798",
+     "who": "Chandrasekhar 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32021735",
+     "who": "Salve 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31517876",
+     "who": "Lopresti 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31728244",
+     "who": "Langade 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32282308",
+     "who": "Fuladi 2021 (added to antidepressants)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37832082",
+     "who": "Majeed 2023 (with a little piperine)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39286132",
+     "who": "Mishra 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40875185",
+     "who": "Mahadevan 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41656269",
+     "who": "McKinney 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42105298",
+     "who": "Pattojoshi 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42029558",
+     "who": "Movva 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42953409",
+     "who": "Gajwani 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34838432",
+     "who": "Remenapp 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "37740662",
+     "who": "Smith 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "39189195",
+     "who": "Pérez-Piñero 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "32818573",
+     "who": "Langade 2021",
+     "result": "split"
+    },
+    {
+     "pmid": "41815853",
+     "who": "West 2026 (one of two extracts beat placebo)",
+     "result": "split"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "12 of 17 trials beat placebo, but the average drop is small and reviews rate the proof as low certainty.",
+   "safety_label": null,
+   "effect_number": "2.2 points lower on a 0 to 56 anxiety score (95% CI 0.6 to 3.8). In people with a diagnosed mental health condition: SMD -1.13 (95% CI -1.65 to -0.60), low certainty.",
+   "real_life": "Around 2 points off a 56-point anxiety score on average. That's a slight edge. In one 226-person trial of people with real anxiety it was closer to 6 points.",
+   "groups": [
+    {
+     "group": "People with an anxiety disorder",
+     "finding": "Bigger drops. A 2025 review rated the effect as large, but with low certainty."
+    },
+    {
+     "group": "People already taking an antidepressant",
+     "finding": "One small trial (40 people) saw a bigger drop with ashwagandha added. Mixing the two needs a doctor's OK."
+    },
+    {
+     "group": "Young adults in the US and adults in Spain",
+     "finding": "No clear benefit in two small trials."
+    }
+   ],
+   "dose": "240 to 600 mg a day of extract",
+   "duration": "6 to 10 weeks",
+   "plain_english": "It can take the edge off. People who start out more anxious seem to get more from it. It isn't a replacement for therapy or medication, and the trials are mostly small.",
+   "sources": [
+    {
+     "pmid": "39348746",
+     "doi": "10.1016/j.explore.2024.103062",
+     "title": "Effects of Ashwagandha (Withania Somnifera) on stress and anxiety: A systematic review and meta-analysis.",
+     "first_author": "Arumugam V",
+     "year": 2024,
+     "journal": "Explore (New York, N.Y.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Hamilton Anxiety Scale (HAS) (MD = -2.19, 95 % CI = [-3.83 to -0.55])",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41140145",
+     "doi": "10.1192/bjo.2025.10885",
+     "title": "The effect of Withania somnifera (Ashwagandha) on mental health symptoms in individuals with mental disorders: systematic review and meta-analysis.",
+     "first_author": "Marchi M",
+     "year": 2025,
+     "journal": "BJPsych open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "improving anxiety (outlier-corrected SMD: -1.13 (95% CI: -1.65; -0.60)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42953409",
+     "doi": "10.2147/NDT.S633019",
+     "title": "Evaluation of the Efficacy and Safety of Ashwagandha Caplet in Patients Suffering from Mild to Moderate Stress and Anxiety Disorders: A Multicentric, Double-Blind, Randomized, Placebo-Controlled, Clinical Trial.",
+     "first_author": "Gajwani P",
+     "year": 2026,
+     "journal": "Neuropsychiatric disease and treatment",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the HAM-A score was reduced by 60% from the baseline in the ashwagandha group (7.8±4.95) as compared to 30% in the placebo group (13.6±5.98)",
+     "funding_or_coi": "Product made by Himalaya Wellness Company; two authors work there."
+    },
+    {
+     "pmid": "32282308",
+     "doi": "10.2174/1574884715666200413120413",
+     "title": "Assessment of the Efficacy of Withania somnifera Root Extract in Patients with Generalized Anxiety Disorder: A Randomized Double-blind Placebo- Controlled Trial.",
+     "first_author": "Fuladi S",
+     "year": 2021,
+     "journal": "Current reviews in clinical and experimental pharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant amelioration ofHAM-A score in the treatment group versus placebo (14 and 8 units reduction, respectively (P < 0.05))",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35311615",
+     "doi": "10.1080/15622975.2021.2013041",
+     "title": "Clinician guidelines for the treatment of psychiatric disorders with nutraceuticals and phytoceuticals: The World Federation of Societies of Biological Psychiatry (WFSBP) and Canadian Network for Mood and Anxiety Treatments (CANMAT) Taskforce.",
+     "first_author": "Sarris J",
+     "year": 2022,
+     "journal": "The world journal of biological psychiatry : the official journal of the World Federation of Societies of Biological Psychiatry",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "Ashwagandha (++), galphimia (+), and lavender (++) were modestly supported in the treatment of anxiety disorders",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Three trials found no clear gain over placebo, including a 120-person Australian trial.",
+   "counter_sources": [
+    {
+     "pmid": "37740662",
+     "doi": "10.1177/02698811231200023",
+     "title": "Exploring the efficacy and safety of a novel standardized ashwagandha (Withania somnifera) root extract (Witholytin®) in adults experiencing high stress and fatigue in a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Smith SJ",
+     "year": 2023,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant between-group differences in other self-report outcome measures",
+     "funding_or_coi": "Extract supplied by its maker, Verdure Sciences."
+    },
+    {
+     "pmid": "39189195",
+     "doi": "10.3390/clockssleep6030028",
+     "title": "Effectiveness of Enriched Milk with Ashwagandha Extract and Tryptophan for Improving Subjective Sleep Quality in Adults with Sleep Problems: A Randomized Double-Blind Controlled Trial.",
+     "first_author": "Pérez-Piñero S",
+     "year": 2024,
+     "journal": "Clocks & sleep",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Changes in anxiety levels and Morningness-Eveningness Questionnaire were not observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34838432",
+     "doi": "10.1016/j.jaim.2021.08.003",
+     "title": "Efficacy of Withania somnifera supplementation on adult's cognition and mood.",
+     "first_author": "Remenapp A",
+     "year": 2022,
+     "journal": "Journal of Ayurveda and integrative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The main effect for group and the interactions were non-significant.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cortisol",
+   "claim": "Cortisol",
+   "type": "benefit",
+   "applies_to": "A blood test, not a health benefit by itself",
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 15,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that measured cortisol in blood or saliva. The pooled numbers come from Albalawi 2025 (7 trials) and Arumugam 2024.",
+   "counted_trials": [
+    {
+     "pmid": "23439798",
+     "who": "Chandrasekhar 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "27055824",
+     "who": "Choudhary 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32021735",
+     "who": "Salve 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31517876",
+     "who": "Lopresti 2019, stressed adults",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34858513",
+     "who": "Gopukumar 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37832082",
+     "who": "Majeed 2023 (with a little piperine)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38732539",
+     "who": "Pandit 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39286132",
+     "who": "Mishra 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42105298",
+     "who": "Pattojoshi 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30854916",
+     "who": "Lopresti 2019, older men",
+     "result": "none"
+    },
+    {
+     "pmid": "34838432",
+     "who": "Remenapp 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "40875185",
+     "who": "Mahadevan 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41815853",
+     "who": "West 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "41824889",
+     "who": "Thanawala 2026 (only the higher dose worked)",
+     "result": "split"
+    },
+    {
+     "pmid": "42593642",
+     "who": "Lopresti 2026 (only under a stress test)",
+     "result": "split"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "9 of 15 trials lowered it and three separate reviews agree on the direction. Four trials saw no change and the size of the drop varies a lot.",
+   "safety_label": null,
+   "effect_number": "1.2 µg/dL lower in a 2025 review (95% CI 0.7 to 1.6) and 2.6 µg/dL lower in a 2024 review (95% CI 0.2 to 5.0)",
+   "real_life": "A modest dip on a morning blood test. You wouldn't feel the number itself.",
+   "groups": [
+    {
+     "group": "Older overweight men",
+     "finding": "No change in one 16-week trial."
+    }
+   ],
+   "dose": "240 to 600 mg a day of extract",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Cortisol is a hormone your body makes under stress, and ashwagandha usually lowers it a bit. That doesn't always match how people feel: in a 2025 review, cortisol dropped but stress scores didn't clearly change. Lower isn't always better either, since you need cortisol to function.",
+   "sources": [
+    {
+     "pmid": "40746175",
+     "doi": "10.1177/02601060251363647",
+     "title": "Dual impact of Ashwagandha: Significant cortisol reduction but no effects on perceived stress - A systematic review and meta-analysis.",
+     "first_author": "Albalawi AA",
+     "year": 2025,
+     "journal": "Nutrition and health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "There was a statistically significant reduction in cortisol levels (-1.16 µg/dL, 95% CI: -1.64 to -0.69, P < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39348746",
+     "doi": "10.1016/j.explore.2024.103062",
+     "title": "Effects of Ashwagandha (Withania Somnifera) on stress and anxiety: A systematic review and meta-analysis.",
+     "first_author": "Arumugam V",
+     "year": 2024,
+     "journal": "Explore (New York, N.Y.)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "serum cortisol levels (MD = -2.58, 95 % CI = [-4.99 to -0.16]) compared to the placebo group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41740946",
+     "doi": "10.1055/a-2802-8363",
+     "title": "Hormonal Modulation with Withania somnifera: Systematic Review and Meta-Analysis of Randomized-controlled Trials.",
+     "first_author": "Fornalik M",
+     "year": 2026,
+     "journal": "Planta medica",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ashwagandha significantly reduced cortisol (SMD =- 1.18, p < 0.04)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43127897",
+     "doi": "10.1080/19390211.2026.2768187",
+     "title": "A GRADE-Assessed Dose-Response Meta-Analysis on the Effects of Ashwagandha and Withanolides on Thyroid Hormones, Morning Serum Cortisol, and Morning Salivary Cortisol Levels.",
+     "first_author": "Rajaie SH",
+     "year": 2026,
+     "journal": "Journal of dietary supplements",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ashwagandha supplementation was associated with lower morning serum cortisol concentrations, with exploratory evidence of a dose-response relationship.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Several trials found no change against placebo. One case report describes cortisol that dropped too low after more than a year of about 950 mg a day.",
+   "counter_sources": [
+    {
+     "pmid": "40875185",
+     "doi": "10.1007/s12325-025-03327-z",
+     "title": "A New Ashwagandha Formulation (Zenroot™) Alleviates Stress and Anxiety Symptoms While Improving Mood and Sleep Quality: A Randomized, Double-Blind, Placebo-Controlled Clinical Study.",
+     "first_author": "Mahadevan M",
+     "year": 2025,
+     "journal": "Advances in therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No significant differences were observed between the two groups for serum cortisol and sAA.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30854916",
+     "doi": "10.1177/1557988319835985",
+     "title": "A Randomized, Double-Blind, Placebo-Controlled, Crossover Study Examining the Hormonal and Vitality Effects of Ashwagandha ( Withania somnifera) in Aging, Overweight Males.",
+     "first_author": "Lopresti AL",
+     "year": 2019,
+     "journal": "American journal of men's health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant between-group differences in cortisol and estradiol.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41553875",
+     "doi": "10.1530/EDM-25-0076",
+     "title": "From herbal hope to hormonal havoc: chronic ashwagandha use and HPA axis suppression.",
+     "first_author": "Javid J",
+     "year": 2026,
+     "journal": "Endocrinology, diabetes & metabolism case reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "excessive doses and prolonged use of ashwagandha can lead to Cushingoid features and sustained suppression of the HPA axis",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 15,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that scored sleep in adults. The pooled number comes from Cheah 2021 (5 trials, 400 people).",
+   "counted_trials": [
+    {
+     "pmid": "32021735",
+     "who": "Salve 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31728244",
+     "who": "Langade 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32226684",
+     "who": "Kelgane 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32540634",
+     "who": "Deshpande 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32818573",
+     "who": "Langade 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34858513",
+     "who": "Gopukumar 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35984871",
+     "who": "O'Connor 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39954269",
+     "who": "Coope 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40875185",
+     "who": "Mahadevan 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41656269",
+     "who": "McKinney 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41824889",
+     "who": "Thanawala 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42029558",
+     "who": "Movva 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42742071",
+     "who": "Obhrai 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39189195",
+     "who": "Pérez-Piñero 2024",
+     "result": "split"
+    },
+    {
+     "pmid": "37740662",
+     "who": "Smith 2023",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "13 of 15 trials found better sleep than placebo, but the pooled effect is small and most trials were done in India with company-made extracts.",
+   "safety_label": null,
+   "effect_number": "SMD -0.59 (95% CI -0.75 to -0.42) for overall sleep, 5 trials. On a 0 to 21 sleep score, single trials ran about 1.5 to 4 points better than placebo.",
+   "real_life": "Sleep feels somewhat better, not transformed. In one 6-week trial, sleep ratings rose 72% with ashwagandha and 29% with placebo.",
+   "groups": [
+    {
+     "group": "People with insomnia",
+     "finding": "A clearer benefit than in good sleepers."
+    },
+    {
+     "group": "Doses of 600 mg a day or more, for 8 weeks or longer",
+     "finding": "A clearer benefit than lower doses or shorter use."
+    },
+    {
+     "group": "College students in the US",
+     "finding": "Sleep scores ended higher with ashwagandha (58 against 48) after 30 days."
+    }
+   ],
+   "dose": "120 to 600 mg a day of extract",
+   "duration": "6 to 12 weeks",
+   "plain_english": "If stress keeps you up, this is worth a try. Nearly every trial finds people sleep a bit better on it. It works best in people who already sleep badly, and it takes weeks, not one night.",
+   "sources": [
+    {
+     "pmid": "34559859",
+     "doi": "10.1371/journal.pone.0257843",
+     "title": "Effect of Ashwagandha (Withania somnifera) extract on sleep: A systematic review and meta-analysis.",
+     "first_author": "Cheah KL",
+     "year": 2021,
+     "journal": "PloS one",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Ashwagandha extract exhibited a small but significant effect on overall sleep (Standardized Mean Difference -0.59; 95% Confidence Interval -0.75 to -0.42; I2 = 62%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32540634",
+     "doi": "10.1016/j.sleep.2020.03.012",
+     "title": "A randomized, double blind, placebo controlled study to evaluate the effects of ashwagandha (Withania somnifera) extract on sleep quality in healthy adults.",
+     "first_author": "Deshpande A",
+     "year": 2020,
+     "journal": "Sleep medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A 72% increase in self-reported sleep quality was found for the treatment group, compared with 29% in the placebo group (p < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35984871",
+     "doi": "10.1089/jmf.2022.0040",
+     "title": "The Impact of Ashwagandha on Stress, Sleep Quality, and Food Cravings in College Students: Quantitative Analysis of a Double-Blind Randomized Control Trial.",
+     "first_author": "O'Connor J",
+     "year": 2022,
+     "journal": "Journal of medicinal food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "group membership affected final sleep (58.4 ± 12.4 vs. 48.2 ± 15.0 ASH vs. PLA respectively, P < .05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42742071",
+     "doi": "10.1097/GME.0000000000002894",
+     "title": "Effects of Withania somnifera root extract on sleep quality, body composition, and menopausal symptoms in postmenopausal women: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Obhrai S",
+     "year": 2026,
+     "journal": "Menopause (New York, N.Y.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly greater improvements in sleep quality (mean change -5.2 vs. -0.8; P<0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42029558",
+     "doi": "10.3390/clockssleep8020015",
+     "title": "Comparative Evaluation of Ashwagandha (Withania somnifera) Root Extract and Melatonin for Improving Sleep Quality in Adults: A Prospective, Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Movva N",
+     "year": 2026,
+     "journal": "Clocks & sleep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Inferential analyses confirmed statistically significant improvements in objective and subjective sleep measures (p < 0.0001).",
+     "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+    }
+   ],
+   "counter_evidence": "A 120-person Australian trial found no difference in sleep scores. A small Spanish trial found a difference on some sleep scales but not on the main one.",
+   "counter_sources": [
+    {
+     "pmid": "37740662",
+     "doi": "10.1177/02698811231200023",
+     "title": "Exploring the efficacy and safety of a novel standardized ashwagandha (Withania somnifera) root extract (Witholytin®) in adults experiencing high stress and fatigue in a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Smith SJ",
+     "year": 2023,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant between-group differences in other self-report outcome measures",
+     "funding_or_coi": "Extract supplied by its maker, Verdure Sciences."
+    },
+    {
+     "pmid": "39189195",
+     "doi": "10.3390/clockssleep6030028",
+     "title": "Effectiveness of Enriched Milk with Ashwagandha Extract and Tryptophan for Improving Subjective Sleep Quality in Adults with Sleep Problems: A Randomized Double-Blind Controlled Trial.",
+     "first_author": "Pérez-Piñero S",
+     "year": 2024,
+     "journal": "Clocks & sleep",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Improvements in the subscales of the Pittsburg Sleep Quality Index (PSQI) were found in all groups, but between-group differences were not significant.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "falling-asleep",
+   "claim": "Falling Asleep",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that measured time to fall asleep with a wrist tracker.",
+   "counted_trials": [
+    {
+     "pmid": "31728244",
+     "who": "Langade 2019",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32540634",
+     "who": "Deshpande 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32818573",
+     "who": "Langade 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42029558",
+     "who": "Movva 2026",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "All 4 trials agree and used wrist trackers, not just memory. The gain is only minutes, and all 4 were run in India.",
+   "safety_label": null,
+   "effect_number": "Two trials gave minutes: 29 against 34 with placebo after 10 weeks, and 14.6 minutes faster against 7.2 with placebo after 8 weeks. Pooled in 2021: SMD -0.53 (95% CI -0.77 to -0.29).",
+   "real_life": "You'd fall asleep about 5 to 7 minutes sooner than with a placebo.",
+   "groups": [
+    {
+     "group": "Next to melatonin",
+     "finding": "About the same. In one trial, 3 mg of melatonin cut 16 minutes, 600 mg of ashwagandha cut 15, and placebo cut 7."
+    },
+    {
+     "group": "Taken together with melatonin",
+     "finding": "The best result in that trial: 21 minutes faster."
+    }
+   ],
+   "dose": "120 to 600 mg a day of extract",
+   "duration": "6 to 10 weeks",
+   "plain_english": "It helps you drift off a little faster, by about 5 to 7 minutes. These trials picked people who already slept badly, so good sleepers may notice nothing. Give it a couple of months before you judge it.",
+   "sources": [
+    {
+     "pmid": "31728244",
+     "doi": "10.7759/cureus.5797",
+     "title": "Efficacy and Safety of Ashwagandha (Withania somnifera) Root Extract in Insomnia and Anxiety: A Double-blind, Randomized, Placebo-controlled Study.",
+     "first_author": "Langade D",
+     "year": 2019,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the SOL was significantly shorter (p, 0.019) after 10 weeks with test [29.00 (7.14)] compared to placebo [33.94 (7.65)]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42029558",
+     "doi": "10.3390/clockssleep8020015",
+     "title": "Comparative Evaluation of Ashwagandha (Withania somnifera) Root Extract and Melatonin for Improving Sleep Quality in Adults: A Prospective, Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Movva N",
+     "year": 2026,
+     "journal": "Clocks & sleep",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "At week eight, reductions were ARE −14.6 ± 3.4 min, MLT −16.4 ± 5.3 min, ARE–MLT −20.9 ± 4.2 min, vs. PLB −7.2 ± 1.8 min",
+     "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+    },
+    {
+     "pmid": "32540634",
+     "doi": "10.1016/j.sleep.2020.03.012",
+     "title": "A randomized, double blind, placebo controlled study to evaluate the effects of ashwagandha (Withania somnifera) extract on sleep quality in healthy adults.",
+     "first_author": "Deshpande A",
+     "year": 2020,
+     "journal": "Sleep medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the treatment group showed significant improvement in sleep efficiency (SE) (p < 0.01), total sleep time (p < 0.001) and sleep latency (p < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32818573",
+     "doi": "10.1016/j.jep.2020.113276",
+     "title": "Clinical evaluation of the pharmacological impact of ashwagandha root extract on sleep in healthy volunteers and insomnia patients: A double-blind, randomized, parallel-group, placebo-controlled study.",
+     "first_author": "Langade D",
+     "year": 2021,
+     "journal": "Journal of ethnopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "sleep onset latency (p < 0.0001) and sleep efficiency (p < 0.0001) as the most improved parameters",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "None found that disagrees. A 2026 review of herbal sleep treatments still rates the overall certainty as low.",
+   "counter_sources": [
+    {
+     "pmid": "42739755",
+     "doi": "10.3390/jcm15176750",
+     "title": "Ayurveda Treatments for Insomnia: A Narrative Review.",
+     "first_author": "Vendrame M",
+     "year": 2026,
+     "journal": "Journal of clinical medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "overall certainty remains low because of risk of bias, indirect evidence, poor standardization, and an absence of long-term safety data",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "testosterone",
+   "claim": "Testosterone",
+   "type": "benefit",
+   "applies_to": "Men",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that measured testosterone in men. The pooled number comes from Fornalik 2026, which covers 23 trials on hormones in general.",
+   "counted_trials": [
+    {
+     "pmid": "24371462",
+     "who": "Ambiye 2013 (low sperm count)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26609282",
+     "who": "Wankhede 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30854916",
+     "who": "Lopresti 2019, older men",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35873404",
+     "who": "Chauhan 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39286132",
+     "who": "Mishra 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40582043",
+     "who": "Mutha 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31517876",
+     "who": "Lopresti 2019, stressed adults",
+     "result": "none"
+    },
+    {
+     "pmid": "37740662",
+     "who": "Smith 2023 (total unchanged, free rose)",
+     "result": "split"
+    },
+    {
+     "pmid": "41458530",
+     "who": "Vaidya 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42780946",
+     "who": "Thanawala 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "6 of 10 trials beat placebo and the pooled rise is real but small. Three trials found no difference, and most trials are tiny.",
+   "safety_label": null,
+   "effect_number": "57 ng/dL higher in men (p-value and range not given in the summary). In women: 5 ng/dL, no clear change. Another 2026 review of 7 trials: SMD 0.33 (95% CI 0.13 to 0.54).",
+   "real_life": "A small bump on a blood test. For a man at 450 ng/dL, that's roughly 510. Probably not something you'd feel.",
+   "groups": [
+    {
+     "group": "Women",
+     "finding": "No rise."
+    },
+    {
+     "group": "Men who lift",
+     "finding": "Mixed. One trial found +96 ng/dL against +18 with placebo. A 2026 trial found no clear difference."
+    },
+    {
+     "group": "Overweight men aged 40 to 70",
+     "finding": "Mixed. One trial found about 15% more than placebo. Another found no clear change in total testosterone."
+    }
+   ],
+   "dose": "240 to 600 mg a day of extract",
+   "duration": "8 to 16 weeks",
+   "plain_english": "Unlike most \"test boosters\", it does seem to nudge testosterone up in men. But the nudge is small and stays within the normal range. It's nothing like testosterone therapy, and it doesn't raise it in women.",
+   "sources": [
+    {
+     "pmid": "41740946",
+     "doi": "10.1055/a-2802-8363",
+     "title": "Hormonal Modulation with Withania somnifera: Systematic Review and Meta-Analysis of Randomized-controlled Trials.",
+     "first_author": "Fornalik M",
+     "year": 2026,
+     "journal": "Planta medica",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ashwagandha increased testosterone in men (MD = 57.43 ng/dl) but not in women (MD = 5.09 ng/dl), with a significant gender difference.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42199854",
+     "doi": "10.3389/fphar.2026.1799467",
+     "title": "Effects of Withania somnifera (L.) Dunal (Ashwagandha) on cognitive and physical function in adults: a systematic review and meta-analysis.",
+     "first_author": "Zhu X",
+     "year": 2026,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Ashwagandha increased testosterone (SMD = 0.33; 95% CI: 0.13-0.54; P = 0.001; I^2^ = 20.8%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42198398",
+     "doi": "10.3390/ph19050725",
+     "title": "Back to the Roots: Safety and Tolerability of Standardised Ashwagandha (Withania somnifera) Root Extract in Healthy Adults-A Systematic Review of Biomarkers and Adverse Events.",
+     "first_author": "Coope OC",
+     "year": 2026,
+     "journal": "Pharmaceuticals (Basel, Switzerland)",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "increases in testosterone remained within physiological ranges",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30854916",
+     "doi": "10.1177/1557988319835985",
+     "title": "A Randomized, Double-Blind, Placebo-Controlled, Crossover Study Examining the Hormonal and Vitality Effects of Ashwagandha ( Withania somnifera) in Aging, Overweight Males.",
+     "first_author": "Lopresti AL",
+     "year": 2019,
+     "journal": "American journal of men's health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "14.7% greater increase in testosterone ( p = .010) compared to the placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26609282",
+     "doi": "10.1186/s12970-015-0104-9",
+     "title": "Examining the effect of Withania somnifera supplementation on muscle strength and recovery: a randomized controlled trial.",
+     "first_author": "Wankhede S",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "significantly greater increase in testosterone level (Placebo: 18.0 ng/dL, 95% CI, -15.8, 51.8 vs. Ashwagandha: 96.2 ng/dL, 95% CI, 54.7, 137.5; p = 0.004)",
+     "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+    }
+   ],
+   "counter_evidence": "In a 2026 trial, testosterone rose in both groups with no clear difference between them. A trial in stressed adults found the rise in men no clearer than with placebo.",
+   "counter_sources": [
+    {
+     "pmid": "42780946",
+     "doi": "10.3389/fnut.2026.1919322",
+     "title": "Efficacy and safety of a sustained release ashwagandha root extract capsules on muscle strength and cardiorespiratory endurance in recreationally active individuals: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Thanawala S",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "between group differences were not statistically significant for both total and free testosterone concentrations (p > 0.05)",
+     "funding_or_coi": "Extract from Nutriventia; authors include its staff."
+    },
+    {
+     "pmid": "31517876",
+     "doi": "10.1097/MD.0000000000017186",
+     "title": "An investigation into the stress-relieving and pharmacological actions of an ashwagandha (Withania somnifera) extract: A randomized, double-blind, placebo-controlled study.",
+     "first_author": "Lopresti AL",
+     "year": 2019,
+     "journal": "Medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this change was not statistically significant compared with the placebo (P = .158)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that tested strength. The pooled number comes from Lee 2026, which could only combine 3 lifting trials (161 people).",
+   "counted_trials": [
+    {
+     "pmid": "26609282",
+     "who": "Wankhede 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30463324",
+     "who": "Ziegenfuss 2018",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42780946",
+     "who": "Thanawala 2026 (starting numbers look wrong)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41940566",
+     "who": "Ferreira 2026 (grip only)",
+     "result": "split"
+    },
+    {
+     "pmid": "38988644",
+     "who": "Verma 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "39381480",
+     "who": "Raut 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "39954269",
+     "who": "Coope 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41599843",
+     "who": "Coope 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "3 of 8 trials clearly beat placebo. When a 2026 review pooled the 3 lifting trials, the gain vanished under a stricter test, and makers funded or supplied all three.",
+   "safety_label": null,
+   "effect_number": "Bench press: SMD 0.60 (95% CI 0.20 to 1.01), roughly 4 kg (1 to 6 kg). Lower body: SMD 0.52 (95% CI 0.19 to 0.86). Neither holds up under a stricter small-sample test.",
+   "real_life": "Maybe 9 lb (4 kg) more on your bench after 8 to 12 weeks of lifting. Or maybe nothing.",
+   "groups": [
+    {
+     "group": "Men who already lift for fun",
+     "finding": "One 12-week trial: squat up 19 kg against 10 kg, bench up 13 kg against 8 kg."
+    },
+    {
+     "group": "Trained athletes",
+     "finding": "No clear strength gain in pro female footballers over 28 days or team athletes over 42 days."
+    },
+    {
+     "group": "People who don't train",
+     "finding": "No clear gain."
+    }
+   ],
+   "dose": "500 to 600 mg a day of extract, with lifting",
+   "duration": "8 to 12 weeks",
+   "plain_english": "It might add a little strength if you lift, but the proof is shaky. The best-looking result came from beginners and seems too good to be true. If strength is your goal, creatine has far better evidence.",
+   "sources": [
+    {
+     "pmid": "42738987",
+     "doi": "10.3390/nu18172815",
+     "title": "Adjunctive Ashwagandha (Withania somnifera) Supplementation and Resistance-Training Adaptations in Healthy Adults: A Systematic Review and Random-Effects Meta-Analysis of Muscular Strength, Chest Circumference, and Body Composition.",
+     "first_author": "Lee JC",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "an SMD of 0.60 corresponds to approximately 4 kg of additional 1-RM bench-press gain (roughly 1 to 6 kg across the confidence limits)",
+     "funding_or_coi": "No outside funding for the review. It says all three pooled trials were funded or supplied by ashwagandha makers."
+    },
+    {
+     "pmid": "30463324",
+     "doi": "10.3390/nu10111807",
+     "title": "Effects of an Aqueous Extract of Withania somnifera on Strength Training Adaptations and Recovery: The STAR Trial.",
+     "first_author": "Ziegenfuss TN",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "bench press (S500: +12.8 ± 8.2 kg vs. PLA: +8.0 ± 6.0 kg, p = 0.048)",
+     "funding_or_coi": "Sensoril extract from its maker, Natreon."
+    },
+    {
+     "pmid": "42199854",
+     "doi": "10.3389/fphar.2026.1799467",
+     "title": "Effects of Withania somnifera (L.) Dunal (Ashwagandha) on cognitive and physical function in adults: a systematic review and meta-analysis.",
+     "first_author": "Zhu X",
+     "year": 2026,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "significant muscle strength gains in physically active individuals (SMD = 1.03; 95% CI: 0.56-1.49; P < 0.001; I^2^ = 0%) but not in untrained or special populations",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42356302",
+     "doi": "10.3390/nu18121915",
+     "title": "Effects of Withania somnifera (Ashwagandha) Supplementation on Exercise Performance: A Systematic Review and Three-Level Meta-Analysis.",
+     "first_author": "Li X",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "strength effects were positive but uncertain and power or muscular endurance evidence remained sparse",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The review's own verdict is that ashwagandha isn't proven to improve results from lifting. A 2023 trial claims big gains in its summary, but its tables show no clear difference (bench +11.0 kg against +8.9 kg).",
+   "counter_sources": [
+    {
+     "pmid": "42738987",
+     "doi": "10.3390/nu18172815",
+     "title": "Adjunctive Ashwagandha (Withania somnifera) Supplementation and Resistance-Training Adaptations in Healthy Adults: A Systematic Review and Random-Effects Meta-Analysis of Muscular Strength, Chest Circumference, and Body Composition.",
+     "first_author": "Lee JC",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Current evidence does not establish that adjunctive ashwagandha meaningfully enhances resistance-training adaptations",
+     "funding_or_coi": "No outside funding for the review. It says all three pooled trials were funded or supplied by ashwagandha makers."
+    },
+    {
+     "pmid": "41940566",
+     "doi": "10.1177/02601060261439102",
+     "title": "Effects of 8 days of Ashwagandha supplementation on strength, fatigue, soreness, and recovery in amateur handball players: A double-blind, randomized, placebo-controlled trial.",
+     "first_author": "Ferreira JF",
+     "year": 2026,
+     "journal": "Nutrition and health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no consistent effects were found for knee flexion or extension",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38988644",
+     "doi": "10.12688/f1000research.130932.2",
+     "title": "Effects of Ashwagandha ( Withania somnifera) standardized root extract on physical endurance and VO _2max_ in healthy adults performing resistance training: An eight-week, prospective, randomized, double-blind, placebo-controlled study.",
+     "first_author": "Verma N",
+     "year": 2023,
+     "journal": "F1000Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "1RM Bench Press (kg) Male 10.7 (8.5) 8.8 (7.4) 0.440 Female 11.2 (6.1) 9.0 (5.2) 0.226 Total 11.0 (7.3) 8.9 (6.3) 0.176",
+     "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that measured muscle size or lean mass.",
+   "counted_trials": [
+    {
+     "pmid": "26609282",
+     "who": "Wankhede 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38988644",
+     "who": "Verma 2023 (arm and chest, not thigh)",
+     "result": "split"
+    },
+    {
+     "pmid": "30463324",
+     "who": "Ziegenfuss 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "39381480",
+     "who": "Raut 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "41156498",
+     "who": "Charmas 2025",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Only 5 trials. The two that used a tape measure saw bigger arms and chests. The one that used a body scan saw no extra lean mass.",
+   "safety_label": null,
+   "effect_number": "Chest: 3.3 cm bigger against 1.4 cm with placebo in one trial, 3.6 against 2.5 cm in another. Lean mass on a DXA body scan: no difference.",
+   "real_life": "Maybe an extra half inch (1 to 2 cm) around the chest. No extra muscle showed up on a scan.",
+   "groups": [
+    {
+     "group": "Beginners who lift",
+     "finding": "The biggest gains, in arms and chest but not thighs."
+    },
+    {
+     "group": "Men doing cardio intervals",
+     "finding": "No change in body composition after 8 weeks."
+    }
+   ],
+   "dose": "500 to 600 mg a day of extract, with lifting",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Don't buy it for size. The gains come from tape measures, which are easy to get wrong. When researchers used a proper body scan, the ashwagandha group hadn't built more muscle than the placebo group.",
+   "sources": [
+    {
+     "pmid": "26609282",
+     "doi": "10.1186/s12970-015-0104-9",
+     "title": "Examining the effect of Withania somnifera supplementation on muscle strength and recovery: a randomized controlled trial.",
+     "first_author": "Wankhede S",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "This study reports that ashwagandha supplementation is associated with significant increases in muscle mass and strength",
+     "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+    },
+    {
+     "pmid": "42738987",
+     "doi": "10.3390/nu18172815",
+     "title": "Adjunctive Ashwagandha (Withania somnifera) Supplementation and Resistance-Training Adaptations in Healthy Adults: A Systematic Review and Random-Effects Meta-Analysis of Muscular Strength, Chest Circumference, and Body Composition.",
+     "first_author": "Lee JC",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Very Low for chest circumference",
+     "funding_or_coi": "No outside funding for the review. It says all three pooled trials were funded or supplied by ashwagandha makers."
+    },
+    {
+     "pmid": "38988644",
+     "doi": "10.12688/f1000research.130932.2",
+     "title": "Effects of Ashwagandha ( Withania somnifera) standardized root extract on physical endurance and VO _2max_ in healthy adults performing resistance training: An eight-week, prospective, randomized, double-blind, placebo-controlled study.",
+     "first_author": "Verma N",
+     "year": 2023,
+     "journal": "F1000Research",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no improvement was seen in thigh circumference when compared to PB group",
+     "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+    }
+   ],
+   "counter_evidence": "The only trial to use a body scan found no difference in lean mass, and an 8-week interval training trial found no effect on body composition.",
+   "counter_sources": [
+    {
+     "pmid": "30463324",
+     "doi": "10.3390/nu10111807",
+     "title": "Effects of an Aqueous Extract of Withania somnifera on Strength Training Adaptations and Recovery: The STAR Trial.",
+     "first_author": "Ziegenfuss TN",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No other between-group differences were found for body composition",
+     "funding_or_coi": "Sensoril extract from its maker, Natreon."
+    },
+    {
+     "pmid": "41156498",
+     "doi": "10.3390/nu17203245",
+     "title": "Ashwagandha Does Not Enhance the Effect of High-Intensity Interval Training on Selected Energy Metabolism Parameters in Young Healthy Men.",
+     "first_author": "Charmas M",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Analysis showed no effect of training or supplementation on body composition and lipid profile (p > 0.05).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that tested endurance or aerobic fitness.",
+   "counted_trials": [
+    {
+     "pmid": "21170205",
+     "who": "Sandhu 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "23326093",
+     "who": "Shenoy 2012",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26730141",
+     "who": "Choudhary 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "33600918",
+     "who": "Tiwari 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38988644",
+     "who": "Verma 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39381480",
+     "who": "Raut 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41846233",
+     "who": "Prajapati 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42780946",
+     "who": "Thanawala 2026 (gains look too big)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30463324",
+     "who": "Ziegenfuss 2018 (time trial)",
+     "result": "none"
+    },
+    {
+     "pmid": "40657001",
+     "who": "Jówko 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "40845216",
+     "who": "Gierczuk 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41599843",
+     "who": "Coope 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "8 of 12 trials show better aerobic fitness, but the ones that timed people or tested trained athletes found no edge over placebo.",
+   "safety_label": null,
+   "effect_number": "VO2max, a lab measure of fitness: +3.0 mL/kg/min (95% CI 0.2 to 5.8, 4 trials). Finishing faster: no difference from placebo in a 7.5 km bike time trial.",
+   "real_life": "Better scores on fitness tests, but no proof you'd finish a race faster.",
+   "groups": [
+    {
+     "group": "Wrestlers and team sport athletes",
+     "finding": "No benefit over placebo in two trials of 6 to 8 weeks."
+    },
+    {
+     "group": "Men doing hard intervals",
+     "finding": "No benefit on top of the training in an 8-week trial."
+    },
+    {
+     "group": "Healthy adults in India",
+     "finding": "Most of the positive results come from here."
+    }
+   ],
+   "dose": "300 to 600 mg a day of extract",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Fitness test scores often go up, but that hasn't turned into faster times. Newer trials in trained people mostly found nothing extra. If you already train hard, don't expect much.",
+   "sources": [
+    {
+     "pmid": "32316411",
+     "doi": "10.3390/nu12041119",
+     "title": "Effects of Ashwagandha (Withania somnifera) on VO_2max_: A Systematic Review and Meta-Analysis.",
+     "first_author": "Pérez-Gómez J",
+     "year": 2020,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The mean difference was 3.00 (95% CI from 0.18 to 5.82) with high heterogeneity.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42356302",
+     "doi": "10.3390/nu18121915",
+     "title": "Effects of Withania somnifera (Ashwagandha) Supplementation on Exercise Performance: A Systematic Review and Three-Level Meta-Analysis.",
+     "first_author": "Li X",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "evidence was most consistent for aerobic endurance (g = 0.54, 95% CI [0.22, 0.85], p = 0.002)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26730141",
+     "doi": "10.4103/0974-8520.169002",
+     "title": "Efficacy of Ashwagandha (Withania somnifera [L.] Dunal) in improving cardiorespiratory endurance in healthy athletic adults.",
+     "first_author": "Choudhary B",
+     "year": 2015,
+     "journal": "Ayu",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a greater increase from baseline (P < 0.0001) in the mean VO2 max with KSM-66 Ashwagandha (n = 24) compared to placebo (n = 25)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Trials in wrestlers, team athletes and men doing interval training found no benefit beyond training.",
+   "counter_sources": [
+    {
+     "pmid": "40657001",
+     "doi": "10.5114/biolsport.2025.147453",
+     "title": "Effects of an 8-week high intensity interval training (HIIT) and ashwagandha supplementation on aerobic capacity, muscle oxygenation and haematological parameters in healthy men.",
+     "first_author": "Jówko E",
+     "year": 2025,
+     "journal": "Biology of sport",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "does not appear to affect hematological status or offer additional benefits in aerobic capacity over those observed under training",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40845216",
+     "doi": "10.1519/JSC.0000000000005234",
+     "title": "Effects of Ashwagandha ( Withania somnifera ) Supplementation on Special Endurance and Response Time of Elite Wrestlers.",
+     "first_author": "Gierczuk D",
+     "year": 2025,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "does not appear to offer additional benefits in terms of an increase in special endurance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30463324",
+     "doi": "10.3390/nu10111807",
+     "title": "Effects of an Aqueous Extract of Withania somnifera on Strength Training Adaptations and Recovery: The STAR Trial.",
+     "first_author": "Ziegenfuss TN",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Changes in the 7.5 km time trial performance were statistically significant in the S500 group (21% faster, p < 0.001), but not in the PLA group (14% faster, p = 0.18).",
+     "funding_or_coi": "Sensoril extract from its maker, Natreon."
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 8,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that reported weight or BMI. The pooled number comes from Zhu 2026 (4 trials, 191 people).",
+   "counted_trials": [
+    {
+     "pmid": "27055824",
+     "who": "Choudhary 2017",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41635453",
+     "who": "Pakhale 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30463324",
+     "who": "Ziegenfuss 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "37740662",
+     "who": "Smith 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38988644",
+     "who": "Verma 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "41156498",
+     "who": "Charmas 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41204297",
+     "who": "Ballesteros-Torres 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41458530",
+     "who": "Vaidya 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "6 of 8 trials found no difference in weight, and the pooled result shows none either.",
+   "safety_label": null,
+   "effect_number": "SMD 0.09 (95% CI -0.20 to 0.37), meaning no clear change in weight",
+   "real_life": "Don't expect the scale to move.",
+   "groups": [
+    {
+     "group": "Stressed adults with extra weight",
+     "finding": "Two trials in India found some weight loss. One reported 8.5 kg lost against 2.4 kg with placebo, far more than any other trial."
+    },
+    {
+     "group": "Adults with extra weight in Mexico, on a diet plan",
+     "finding": "No difference in weight, BMI or waist."
+    }
+   ],
+   "dose": "300 to 600 mg a day of extract",
+   "duration": "8 to 12 weeks",
+   "plain_english": "It isn't a weight loss supplement. Two trials in stressed people found a drop, maybe because calmer people snack less. The other six found nothing.",
+   "sources": [
+    {
+     "pmid": "42199854",
+     "doi": "10.3389/fphar.2026.1799467",
+     "title": "Effects of Withania somnifera (L.) Dunal (Ashwagandha) on cognitive and physical function in adults: a systematic review and meta-analysis.",
+     "first_author": "Zhu X",
+     "year": 2026,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No significant effects were observed on body weight or body fat percentage.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41204297",
+     "doi": "10.1186/s12986-025-01028-6",
+     "title": "Impact of ashwagandha (Withania somnifera L.) supplementation on serum lipid concentrations and anthropometric parameters in adults with overweight and obesity: a double-blind, placebo-controlled pilot study.",
+     "first_author": "Ballesteros-Torres JM",
+     "year": 2025,
+     "journal": "Nutrition & metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Ashwagandha supplementation did not produce statistically significant changes in body weight, body mass index (BMI), or waist circumference (WC).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41458530",
+     "doi": "10.1002/fsn3.71388",
+     "title": "Safety and Tolerability of Withania somnifera Root Extract in Healthy Male Participants: A Pilot Randomized, Double-Blind, Placebo-Controlled Clinical Trial.",
+     "first_author": "Vaidya N",
+     "year": 2026,
+     "journal": "Food science & nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Anthropometric parameters were not clinically changed after treatment.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two trials in stressed adults did find weight loss against placebo.",
+   "counter_sources": [
+    {
+     "pmid": "41635453",
+     "doi": "10.25122/jml-2025-0147",
+     "title": "Efficacy and safety of Ashwagandha (Withania somnifera) root extract on stress and weight management in adults: a prospective, randomized, double-blind, placebo-controlled study.",
+     "first_author": "Pakhale K",
+     "year": 2025,
+     "journal": "Journal of medicine and life",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ARE administration resulted in a significant reduction in body weight (-8.46 ± 3.86 kg; P < 0.0001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27055824",
+     "doi": "10.1177/2156587216641830",
+     "title": "Body Weight Management in Adults Under Chronic Stress Through Treatment With Ashwagandha Root Extract: A Double-Blind, Randomized, Placebo-Controlled Trial.",
+     "first_author": "Choudhary D",
+     "year": 2017,
+     "journal": "Journal of evidence-based complementary & alternative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The outcome of this study suggests that Ashwagandha root extract can be used for body weight management in adults under chronic stress.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that measured body fat. The pooled number comes from Lee 2026 (3 trials, 161 people).",
+   "counted_trials": [
+    {
+     "pmid": "26609282",
+     "who": "Wankhede 2015",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42742071",
+     "who": "Obhrai 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "30463324",
+     "who": "Ziegenfuss 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "38988644",
+     "who": "Verma 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "41156498",
+     "who": "Charmas 2025",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "3 of 5 trials found no difference, and two separate 2026 reviews found no clear effect.",
+   "safety_label": null,
+   "effect_number": "Body fat with lifting: SMD -0.32 (95% CI -0.72 to 0.08), not a clear drop",
+   "real_life": "No fat loss you'd see.",
+   "groups": [
+    {
+     "group": "Women past menopause",
+     "finding": "One 63-person trial found 0.6 points less body fat after 12 weeks. That's too small to notice."
+    }
+   ],
+   "dose": "500 to 600 mg a day of extract",
+   "duration": "8 to 12 weeks",
+   "plain_english": "It doesn't burn fat in any way you'd notice. The one clear win came from beginners who had just started lifting, and other trials didn't repeat it.",
+   "sources": [
+    {
+     "pmid": "42738987",
+     "doi": "10.3390/nu18172815",
+     "title": "Adjunctive Ashwagandha (Withania somnifera) Supplementation and Resistance-Training Adaptations in Healthy Adults: A Systematic Review and Random-Effects Meta-Analysis of Muscular Strength, Chest Circumference, and Body Composition.",
+     "first_author": "Lee JC",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "with no dependable effect on adiposity",
+     "funding_or_coi": "No outside funding for the review. It says all three pooled trials were funded or supplied by ashwagandha makers."
+    },
+    {
+     "pmid": "42199854",
+     "doi": "10.3389/fphar.2026.1799467",
+     "title": "Effects of Withania somnifera (L.) Dunal (Ashwagandha) on cognitive and physical function in adults: a systematic review and meta-analysis.",
+     "first_author": "Zhu X",
+     "year": 2026,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No significant effects were observed on body weight or body fat percentage.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41156498",
+     "doi": "10.3390/nu17203245",
+     "title": "Ashwagandha Does Not Enhance the Effect of High-Intensity Interval Training on Selected Energy Metabolism Parameters in Young Healthy Men.",
+     "first_author": "Charmas M",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Analysis showed no effect of training or supplementation on body composition and lipid profile (p > 0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One lifting trial found body fat down 3.5 points against 1.5 with placebo.",
+   "counter_sources": [
+    {
+     "pmid": "26609282",
+     "doi": "10.1186/s12970-015-0104-9",
+     "title": "Examining the effect of Withania somnifera supplementation on muscle strength and recovery: a randomized controlled trial.",
+     "first_author": "Wankhede S",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a significantly greater decrease in body fat percentage (Placebo: 1.5%, 95% CI, 0.4%, 2.6% vs. Ashwagandha: 3.5%, 95% CI, 2.0%, 4.9%; p = 0.03)",
+     "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 10,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that tested thinking or reaction speed in adults. The pooled numbers come from Zhu 2026.",
+   "counted_trials": [
+    {
+     "pmid": "24330893",
+     "who": "Chengappa 2013 (bipolar disorder, 3 tasks better, most unchanged)",
+     "result": "split"
+    },
+    {
+     "pmid": "24497737",
+     "who": "Pingali 2014",
+     "result": "benefit"
+    },
+    {
+     "pmid": "28471731",
+     "who": "Choudhary 2017 (mild memory problems)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34838432",
+     "who": "Remenapp 2022",
+     "result": "split"
+    },
+    {
+     "pmid": "36231152",
+     "who": "Xing 2022 (single dose)",
+     "result": "split"
+    },
+    {
+     "pmid": "37832082",
+     "who": "Majeed 2023 (with a little piperine)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38931168",
+     "who": "Leonard 2024",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39498904",
+     "who": "Kale 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40099725",
+     "who": "Rai 2025 (mild memory problems)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40845216",
+     "who": "Gierczuk 2025",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "6 of 10 trials did better than placebo and the pooled results lean the same way. The effect is small, and most trials ran many tests at once, which makes lucky wins likely.",
+   "safety_label": null,
+   "effect_number": "Attention and speed: SMD 0.29 (95% CI 0.07 to 0.51), 5 trials. Planning and focus tasks: SMD 0.42 (95% CI 0.13 to 0.70), low certainty.",
+   "real_life": "Slightly quicker, more accurate answers on computer tests. You may not notice it day to day.",
+   "groups": [
+    {
+     "group": "Older adults with mild memory problems",
+     "finding": "The clearest gains, in two trials."
+    },
+    {
+     "group": "Elite wrestlers",
+     "finding": "No better reaction time than placebo after 8 weeks."
+    }
+   ],
+   "dose": "225 to 600 mg a day of extract",
+   "duration": "2 to 8 weeks",
+   "plain_english": "People do a bit better on tests of attention and reaction time. It's a small edge, and nobody has shown it carries over to work or school. Being less stressed and sleeping better could explain part of it.",
+   "sources": [
+    {
+     "pmid": "42199854",
+     "doi": "10.3389/fphar.2026.1799467",
+     "title": "Effects of Withania somnifera (L.) Dunal (Ashwagandha) on cognitive and physical function in adults: a systematic review and meta-analysis.",
+     "first_author": "Zhu X",
+     "year": 2026,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The pooled results showed a small but statistically significant improvement in favor of Ashwagandha supplementation (SMD = 0.29, 95% CI: 0.07 to 0.51, P = 0.009)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24497737",
+     "doi": "10.4103/0974-8490.122912",
+     "title": "Effect of standardized aqueous extract of Withania somnifera on tests of cognitive and psychomotor performance in healthy human participants.",
+     "first_author": "Pingali U",
+     "year": 2014,
+     "journal": "Pharmacognosy research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significant improvements were observed in reaction times with simple reaction, choice discrimination, digit symbol substitution, digit vigilance, and card sorting tests",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39498904",
+     "doi": "10.1080/02791072.2024.2424279",
+     "title": "Safety and Efficacy of Ashwagandha Root Extract on Cognition, Energy and Mood Problems in Adults: Prospective, Randomized, Placebo-Controlled Study.",
+     "first_author": "Kale S",
+     "year": 2026,
+     "journal": "Journal of psychoactive drugs",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Greater improvement (p < .05) from baseline scores were seen with ARE as against placebo for COMPASS items episodic memory, working memory and accuracy of attention.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Wrestlers got no quicker than with placebo. In a trial of people with bipolar disorder, only 3 thinking tasks improved and the rest didn't.",
+   "counter_sources": [
+    {
+     "pmid": "40845216",
+     "doi": "10.1519/JSC.0000000000005234",
+     "title": "Effects of Ashwagandha ( Withania somnifera ) Supplementation on Special Endurance and Response Time of Elite Wrestlers.",
+     "first_author": "Gierczuk D",
+     "year": 2025,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no main effect of group or time × group interaction was found in the parameters studied ( p > 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24330893",
+     "doi": "10.4088/JCP.13m08413",
+     "title": "Randomized placebo-controlled adjunctive study of an extract of withania somnifera for cognitive dysfunction in bipolar disorder.",
+     "first_author": "Chengappa KN",
+     "year": 2013,
+     "journal": "The Journal of clinical psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "None of the other cognitive tasks showed significant between-group differences.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "claim": "Memory",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Zhu 2026, memory analysis: 6 trials, 366 people. Two were in older adults with mild memory problems and one in people with bipolar disorder.",
+   "participants": 366,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "6 trials pool to a clear gain with moderate certainty. We call it small because the biggest wins came from people who already had memory problems.",
+   "safety_label": null,
+   "effect_number": "Memory tests: SMD 0.52 (95% CI 0.27 to 0.78), 6 trials, 366 people",
+   "real_life": "You might remember a few more items on a word or picture test. It isn't a night-and-day change.",
+   "groups": [
+    {
+     "group": "Older adults with mild memory problems",
+     "finding": "Improved on most memory tests over 8 weeks."
+    },
+    {
+     "group": "Healthy adults who feel foggy",
+     "finding": "Better than placebo on two kinds of memory test after 8 weeks at 600 mg a day."
+    }
+   ],
+   "dose": "225 to 600 mg a day of extract",
+   "duration": "30 days to 8 weeks",
+   "plain_english": "Memory tests improve a little on ashwagandha. The gains look clearest in people whose memory is already slipping. For a healthy young adult, expect a small edge at best.",
+   "sources": [
+    {
+     "pmid": "42199854",
+     "doi": "10.3389/fphar.2026.1799467",
+     "title": "Effects of Withania somnifera (L.) Dunal (Ashwagandha) on cognitive and physical function in adults: a systematic review and meta-analysis.",
+     "first_author": "Zhu X",
+     "year": 2026,
+     "journal": "Frontiers in pharmacology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "statistically significant improvement in memory performance following Ashwagandha supplementation (standardized mean difference [SMD] = 0.52, 95% CI: 0.27 to 0.78, P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28471731",
+     "doi": "10.1080/19390211.2017.1284970",
+     "title": "Efficacy and Safety of Ashwagandha (Withania somnifera (L.) Dunal) Root Extract in Improving Memory and Cognitive Functions.",
+     "first_author": "Choudhary D",
+     "year": 2017,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant improvements compared with the placebo group in both immediate and general memory",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34858513",
+     "doi": "10.1155/2021/8254344",
+     "title": "Efficacy and Safety of Ashwagandha Root Extract on Cognitive Functions in Healthy, Stressed Adults: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Gopukumar K",
+     "year": 2021,
+     "journal": "Evidence-based complementary and alternative medicine : eCAM",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The Cambridge Neuropsychological Test Automated Battery (CANTAB) reported significantly improved recall memory",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38931168",
+     "doi": "10.3390/nu16121813",
+     "title": "Acute and Repeated Ashwagandha Supplementation Improves Markers of Cognitive Function and Mood.",
+     "first_author": "Leonard M",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ashwagandha supplementation (225 mg) may improve some measures of memory, attention, vigilance, attention, and executive function",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "None found that shows no effect on memory overall. In people with bipolar disorder only one memory task improved.",
+   "counter_sources": [
+    {
+     "pmid": "24330893",
+     "doi": "10.4088/JCP.13m08413",
+     "title": "Randomized placebo-controlled adjunctive study of an extract of withania somnifera for cognitive dysfunction in bipolar disorder.",
+     "first_author": "Chengappa KN",
+     "year": 2013,
+     "journal": "The Journal of clinical psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Compared to placebo, WSE provided significant benefits for 3 cognitive tasks",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Marchi 2025, depression analysis: 5 trials in people with a mental health condition or high stress.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "5 trials point the right way on average, but they disagree a lot and the result fell apart when the authors checked it a second way.",
+   "safety_label": null,
+   "effect_number": "SMD -1.28 (95% CI -2.40 to -0.16), rated very low certainty",
+   "real_life": "No honest number to give. The average looks big on paper but isn't reliable.",
+   "groups": [
+    {
+     "group": "People with bipolar disorder or schizophrenia",
+     "finding": "No clear benefit in the 2025 review."
+    },
+    {
+     "group": "Stressed adults without a diagnosis",
+     "finding": "No benefit over placebo in two trials that checked mood scores."
+    }
+   ],
+   "dose": "250 to 1,000 mg a day of extract",
+   "duration": "6 to 12 weeks",
+   "plain_english": "Too shaky to count on. Some trials saw low mood lift, others saw nothing. If you're dealing with depression, talk to a doctor first, and don't mix this with antidepressants on your own.",
+   "sources": [
+    {
+     "pmid": "41140145",
+     "doi": "10.1192/bjo.2025.10885",
+     "title": "The effect of Withania somnifera (Ashwagandha) on mental health symptoms in individuals with mental disorders: systematic review and meta-analysis.",
+     "first_author": "Marchi M",
+     "year": 2025,
+     "journal": "BJPsych open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "depression (SMD: -1.28 (95% CI: -2.40; -0.16)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34254920",
+     "doi": "10.2174/1570159X19666210712151556",
+     "title": "Effects of Withania somnifera (Ashwagandha) on Stress and the Stress- Related Neuropsychiatric Disorders Anxiety, Depression, and Insomnia.",
+     "first_author": "Speers AB",
+     "year": 2021,
+     "journal": "Current neuropharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "WS also improved symptoms of depression and insomnia, though fewer studies investigated these applications.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The review's second method did not confirm the effect on depression. A 2026 trial in people with schizophrenia found no benefit on symptoms or stress.",
+   "counter_sources": [
+    {
+     "pmid": "41140145",
+     "doi": "10.1192/bjo.2025.10885",
+     "title": "The effect of Withania somnifera (Ashwagandha) on mental health symptoms in individuals with mental disorders: systematic review and meta-analysis.",
+     "first_author": "Marchi M",
+     "year": 2025,
+     "journal": "BJPsych open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The effect size was confirmed using the Bayesian for anxiety but not for depression.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42464773",
+     "doi": "10.1097/JCP.0000000000002229",
+     "title": "Withania somnifera (Ashwagandha) as an Adjunctive Treatment to Antipsychotic Medications for Patients With Schizophrenia.",
+     "first_author": "Marder SR",
+     "year": 2026,
+     "journal": "Journal of clinical psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "WSE treatment was not associated with a greater reduction in symptoms on the PANSS, the CGI, or the PSS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34838432",
+     "doi": "10.1016/j.jaim.2021.08.003",
+     "title": "Efficacy of Withania somnifera supplementation on adult's cognition and mood.",
+     "first_author": "Remenapp A",
+     "year": 2022,
+     "journal": "Journal of Ayurveda and integrative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The main effect for group and the interactions were non-significant.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that scored tiredness.",
+   "counted_trials": [
+    {
+     "pmid": "33600918",
+     "who": "Tiwari 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37740662",
+     "who": "Smith 2023",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38931168",
+     "who": "Leonard 2024",
+     "result": "split"
+    },
+    {
+     "pmid": "41846233",
+     "who": "Prajapati 2026",
+     "result": "split"
+    },
+    {
+     "pmid": "30854916",
+     "who": "Lopresti 2019, older men",
+     "result": "none"
+    },
+    {
+     "pmid": "41599843",
+     "who": "Coope 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "41940566",
+     "who": "Ferreira 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42593642",
+     "who": "Lopresti 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "2 of 8 trials clearly beat placebo, 2 were in between and 4 found no difference.",
+   "safety_label": null,
+   "effect_number": "Best trial: tiredness scores fell 46% with ashwagandha and 32% with placebo over 12 weeks. No combined number exists.",
+   "real_life": "Some tired, stressed people may feel less drained. Athletes mostly didn't.",
+   "groups": [
+    {
+     "group": "Stressed, tired adults aged 40 to 75",
+     "finding": "Less fatigue than placebo after 12 weeks at 400 mg a day."
+    },
+    {
+     "group": "Overweight older men",
+     "finding": "No difference from placebo."
+    },
+    {
+     "group": "Handball and team sport players",
+     "finding": "No clear difference from placebo."
+    }
+   ],
+   "dose": "400 to 600 mg a day of extract",
+   "duration": "8 to 12 weeks",
+   "plain_english": "It's a coin flip. One good trial found that worn-out, stressed adults felt less tired. Several others found no difference. It isn't a stimulant, so don't expect a pick-me-up.",
+   "sources": [
+    {
+     "pmid": "37740662",
+     "doi": "10.1177/02698811231200023",
+     "title": "Exploring the efficacy and safety of a novel standardized ashwagandha (Withania somnifera) root extract (Witholytin®) in adults experiencing high stress and fatigue in a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Smith SJ",
+     "year": 2023,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there was a statistically significant reduction in fatigue symptoms in the ashwagandha group compared to the placebo group (p = 0.016)",
+     "funding_or_coi": "Extract supplied by its maker, Verdure Sciences."
+    },
+    {
+     "pmid": "33600918",
+     "doi": "10.1016/j.jep.2021.113929",
+     "title": "A double-blind, randomized, placebo-controlled trial on the effect of Ashwagandha (Withania somnifera dunal.) root extract in improving cardiorespiratory endurance and recovery in healthy athletic adults.",
+     "first_author": "Tiwari S",
+     "year": 2021,
+     "journal": "Journal of ethnopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RESTQ assessment also yielded better outcomes, especially for fatigue recovery (P < 0.0001), lack of energy (P < 0.0001), and fitness analysis (P < 0.0001).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Trials in older men, handball players and stressed adults on a very low dose found no difference in tiredness.",
+   "counter_sources": [
+    {
+     "pmid": "30854916",
+     "doi": "10.1177/1557988319835985",
+     "title": "A Randomized, Double-Blind, Placebo-Controlled, Crossover Study Examining the Hormonal and Vitality Effects of Ashwagandha ( Withania somnifera) in Aging, Overweight Males.",
+     "first_author": "Lopresti AL",
+     "year": 2019,
+     "journal": "American journal of men's health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant between-group differences were found in cortisol, estradiol, fatigue, vigor, or sexual well-being",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41940566",
+     "doi": "10.1177/02601060261439102",
+     "title": "Effects of 8 days of Ashwagandha supplementation on strength, fatigue, soreness, and recovery in amateur handball players: A double-blind, randomized, placebo-controlled trial.",
+     "first_author": "Ferreira JF",
+     "year": 2026,
+     "journal": "Nutrition and health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Perceived soreness, fatigue, and recovery did not differ meaningfully between groups.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sperm-quality",
+   "claim": "Sperm Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 3,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that tested semen in men.",
+   "counted_trials": [
+    {
+     "pmid": "24371462",
+     "who": "Ambiye 2013",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40582043",
+     "who": "Mutha 2025",
+     "result": "split"
+    },
+    {
+     "pmid": "41766918",
+     "who": "Khanna 2026",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Only 3 small trials, all from India. Two found clear gains. In the third, total sperm rose but concentration and movement didn't.",
+   "safety_label": null,
+   "effect_number": "Men with a low count: from 9.6 to 25.6 million/mL after 90 days, with little change on placebo. Another trial: total sperm up 20 million against a 1 million drop on placebo.",
+   "real_life": "Higher counts on a lab test for some men with low numbers. No trial we found measured pregnancies.",
+   "groups": [
+    {
+     "group": "Men with a low sperm count",
+     "finding": "The biggest jump, in a 46-person trial at 675 mg a day."
+    },
+    {
+     "group": "Men with sexual complaints",
+     "finding": "Total count rose in two trials. Movement improved in only one of them."
+    }
+   ],
+   "dose": "600 to 675 mg a day of root extract",
+   "duration": "8 to 12 weeks",
+   "plain_english": "This looks promising, mainly for men who start with low counts. But it's three small trials from one country, and none checked whether couples had more babies. If you're trying to conceive, see a doctor rather than guessing.",
+   "sources": [
+    {
+     "pmid": "24371462",
+     "doi": "10.1155/2013/571420",
+     "title": "Clinical Evaluation of the Spermatogenic Activity of the Root Extract of Ashwagandha (Withania somnifera) in Oligospermic Males: A Pilot Study.",
+     "first_author": "Ambiye VR",
+     "year": 2013,
+     "journal": "Evidence-based complementary and alternative medicine : eCAM",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was a 167% increase in sperm count (9.59 ± 4.37 × 10(6)/mL to 25.61 ± 8.6 × 10(6)/mL; P < 0.0001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41766918",
+     "doi": "10.3389/frph.2026.1774098",
+     "title": "Efficacy and safety of ashwagandha root extract on sexual health in healthy Men: a prospective, randomized, double-blind, placebo-controlled study.",
+     "first_author": "Khanna A",
+     "year": 2026,
+     "journal": "Frontiers in reproductive health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Semen analysis demonstrated a 36% increase in ejaculate volume, 38% improvement in total sperm count, and an 87% increase in total sperm motility after 8 weeks",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In a 2025 trial, sperm concentration and movement did not clearly beat placebo in its own tables, though the summary says concentration did.",
+   "counter_sources": [
+    {
+     "pmid": "40582043",
+     "doi": "10.1016/j.jaim.2025.101155",
+     "title": "Efficacy and safety of eight-week therapy with Ashwagandha root extract in improvement of sexual health in healthy men: Findings of a prospective, randomized, double-blind, placebo-controlled study.",
+     "first_author": "Mutha AS",
+     "year": 2025,
+     "journal": "Journal of Ayurveda and integrative medicine",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Sperm motility (%) ARE 47 8.87 19.46 4.95 −2.14 12.04 1.386 0.169",
+     "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed. Authors state no specific grant."
+    }
+   ]
+  },
+  {
+   "id": "libido",
+   "claim": "Libido",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that scored sexual desire or overall sexual function.",
+   "counted_trials": [
+    {
+     "pmid": "35873404",
+     "who": "Chauhan 2022",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36447681",
+     "who": "Ajgaonkar 2022 (women)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40582043",
+     "who": "Mutha 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41766918",
+     "who": "Khanna 2026",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26504795",
+     "who": "Dongre 2015 (women, total score up, desire not)",
+     "result": "split"
+    },
+    {
+     "pmid": "30854916",
+     "who": "Lopresti 2019, older men",
+     "result": "none"
+    },
+    {
+     "pmid": "37740662",
+     "who": "Smith 2023",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "4 of 7 trials beat placebo, but all 4 are small trials from India. The two run in Australia found no difference.",
+   "safety_label": null,
+   "effect_number": "Women with low desire: 22.6 against 19.3 on a 36-point sexual function score after 8 weeks. No combined number exists.",
+   "real_life": "Some people with low desire notice a bit more interest in sex. Results outside India were flat.",
+   "groups": [
+    {
+     "group": "Women with low desire",
+     "finding": "Two trials found better sexual function than placebo. In one of them, desire itself didn't clearly change."
+    },
+    {
+     "group": "Men",
+     "finding": "Better desire scores in three trials from India, no difference in one Australian trial of older men."
+    }
+   ],
+   "dose": "600 mg a day of root extract",
+   "duration": "8 weeks",
+   "plain_english": "It may help if your sex drive is low, especially if stress is the reason. Desire is easy to sway with a placebo, though, and the positive trials are small. Two Australian trials found nothing.",
+   "sources": [
+    {
+     "pmid": "36447681",
+     "doi": "10.7759/cureus.30787",
+     "title": "Efficacy and Safety of Ashwagandha (Withania somnifera) Root Extract for Improvement of Sexual Health in Healthy Women: A Prospective, Randomized, Placebo-Controlled Study.",
+     "first_author": "Ajgaonkar A",
+     "year": 2022,
+     "journal": "Cureus",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "FSFI scores with Ashwagandha [14.20 (0.98) at baseline to 22.62 (2.06) at week 8] as compared to placebo [14.17 (0.71) at baseline to 19.25 (2.23) at eight weeks]",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35873404",
+     "doi": "10.1002/hsr2.741",
+     "title": "Effect of standardized root extract of ashwagandha (Withania somnifera) on well-being and sexual performance in adult males: A randomized controlled trial.",
+     "first_author": "Chauhan S",
+     "year": 2022,
+     "journal": "Health science reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ashwagandha root extract supplementation was associated with a statistically significant increase in the total DISF-M scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41766918",
+     "doi": "10.3389/frph.2026.1774098",
+     "title": "Efficacy and safety of ashwagandha root extract on sexual health in healthy Men: a prospective, randomized, double-blind, placebo-controlled study.",
+     "first_author": "Khanna A",
+     "year": 2026,
+     "journal": "Frontiers in reproductive health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "statistically significant improvements across multiple domains of sexual function compared with placebo, including SDI-2 scores, SSEs, sexual desire, and overall IIEF outcomes (p ≤ 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26504795",
+     "doi": "10.1155/2015/284154",
+     "title": "Efficacy and Safety of Ashwagandha (Withania somnifera) Root Extract in Improving Sexual Function in Women: A Pilot Study.",
+     "first_author": "Dongre S",
+     "year": 2015,
+     "journal": "BioMed research international",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significantly higher improvement, relative to placebo, in the FSFI Total score (p < 0.001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two Australian trials found no difference in sexual well-being or interest in sex.",
+   "counter_sources": [
+    {
+     "pmid": "30854916",
+     "doi": "10.1177/1557988319835985",
+     "title": "A Randomized, Double-Blind, Placebo-Controlled, Crossover Study Examining the Hormonal and Vitality Effects of Ashwagandha ( Withania somnifera) in Aging, Overweight Males.",
+     "first_author": "Lopresti AL",
+     "year": 2019,
+     "journal": "American journal of men's health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant between-group differences were found in cortisol, estradiol, fatigue, vigor, or sexual well-being",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37740662",
+     "doi": "10.1177/02698811231200023",
+     "title": "Exploring the efficacy and safety of a novel standardized ashwagandha (Withania somnifera) root extract (Witholytin®) in adults experiencing high stress and fatigue in a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Smith SJ",
+     "year": 2023,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "there were no significant between-group differences in other self-report outcome measures",
+     "funding_or_coi": "Extract supplied by its maker, Verdure Sciences."
+    }
+   ]
+  },
+  {
+   "id": "erectile-function",
+   "claim": "Erectile Function",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that used an erection questionnaire.",
+   "counted_trials": [
+    {
+     "pmid": "22529644",
+     "who": "Mamidi 2011",
+     "result": "none"
+    },
+    {
+     "pmid": "40582043",
+     "who": "Mutha 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "41766918",
+     "who": "Khanna 2026",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only 3 trials, and 2 of them found no benefit over placebo.",
+   "safety_label": null,
+   "effect_number": "Largest trial (95 men): scores improved 12.6% with root powder and 19.1% with placebo",
+   "real_life": "No reliable gain to expect.",
+   "groups": [
+    {
+     "group": "Men with stress-related erection problems",
+     "finding": "No benefit from 60 days of root powder."
+    }
+   ],
+   "dose": "600 mg a day of extract, or root powder",
+   "duration": "8 weeks",
+   "plain_english": "Don't count on it for erections. In the biggest trial, placebo did just as well. If this is a problem for you, see a doctor, because it can be an early sign of heart trouble.",
+   "sources": [
+    {
+     "pmid": "22529644",
+     "doi": "10.4103/0974-8520.93907",
+     "title": "Efficacy of Ashwagandha (Withania somnifera Dunal. Linn.) in the management of psychogenic erectile dysfunction.",
+     "first_author": "Mamidi P",
+     "year": 2011,
+     "journal": "Ayu",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both Ashwagandha and Placebo provided no relief (<25% improvement on IIEF) in psychogenic erectile dysfunction.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One 2026 trial found better overall scores than placebo.",
+   "counter_sources": [
+    {
+     "pmid": "41766918",
+     "doi": "10.3389/frph.2026.1774098",
+     "title": "Efficacy and safety of ashwagandha root extract on sexual health in healthy Men: a prospective, randomized, double-blind, placebo-controlled study.",
+     "first_author": "Khanna A",
+     "year": 2026,
+     "journal": "Frontiers in reproductive health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "statistically significant improvements across multiple domains of sexual function compared with placebo, including SDI-2 scores, SSEs, sexual desire, and overall IIEF outcomes (p ≤ 0.001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "menopause-symptoms",
+   "claim": "Menopause Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own in women around or past menopause. No review has combined them that we could find.",
+   "counted_trials": [
+    {
+     "pmid": "34553463",
+     "who": "Gopal 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40347163",
+     "who": "Pingali 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41561822",
+     "who": "Vani 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42742071",
+     "who": "Obhrai 2026",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "All 4 trials beat placebo. There are only 4, all small and all from India, so nobody outside has confirmed it yet.",
+   "safety_label": null,
+   "effect_number": "Largest gap seen: 8.1 points lower on a 0 to 44 menopause score, against 1.2 lower with placebo. No combined number exists.",
+   "real_life": "In these trials, women had fewer hot flashes, better sleep and better moods within 8 to 12 weeks.",
+   "groups": [],
+   "dose": "300 to 600 mg a day of root extract",
+   "duration": "8 to 24 weeks",
+   "plain_english": "Early results look good. Women in all four trials had milder symptoms than with placebo. It can change hormone levels, so check with your doctor first if you've had a hormone-related cancer or take hormone therapy.",
+   "sources": [
+    {
+     "pmid": "42742071",
+     "doi": "10.1097/GME.0000000000002894",
+     "title": "Effects of Withania somnifera root extract on sleep quality, body composition, and menopausal symptoms in postmenopausal women: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Obhrai S",
+     "year": 2026,
+     "journal": "Menopause (New York, N.Y.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "menopausal symptom scores (mean change -8.1 vs. -1.2; P<0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34553463",
+     "doi": "10.1111/jog.15030",
+     "title": "Effect of an ashwagandha (Withania Somnifera) root extract on climacteric symptoms in women during perimenopause: A randomized, double-blind, placebo-controlled study.",
+     "first_author": "Gopal S",
+     "year": 2021,
+     "journal": "The journal of obstetrics and gynaecology research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ashwagandha supplementation was associated with a statistically significant reduction in total MRS score (p < 0.0001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41561822",
+     "doi": "10.3389/frph.2025.1647721",
+     "title": "A prospective, randomized, double-blind, placebo-controlled study on efficacy and safety of Ashwagandha root extract (Withania somnifera) for managing menopausal symptoms in women.",
+     "first_author": "Vani I",
+     "year": 2025,
+     "journal": "Frontiers in reproductive health",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "reduced serum FSH (p < 0.001) and LH (p < 0.001), hot flashes events (p < 0.001) and PSS-10 scores (p < 0.001) compared to PL",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40347163",
+     "doi": "10.6118/jmm.24025",
+     "title": "Ashwagandha and Shatavari Extracts Dose-Dependently Reduce Menopause Symptoms, Vascular Dysfunction, and Bone Resorption in Postmenopausal Women: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Pingali U",
+     "year": 2025,
+     "journal": "Journal of menopausal medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Supplemented groups showed significant dose-dependent decrease MENQOL and RI compared with placebo (P < 0.0001).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "none found after searching: ashwagandha with menopause, perimenopause and climacteric in randomized or placebo trials",
+   "counter_sources": []
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 11,
+   "studies_basis": "Farrin 2026: 11 trials, 667 people.",
+   "participants": 667,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "11 trials show a drop, but it's too small to matter and the certainty is very low.",
+   "safety_label": null,
+   "effect_number": "Fasting blood sugar: 3.1 mg/dL lower (95% CI 0.6 to 5.6). HbA1c, a 3-month average: no clear change (-0.05 points, 95% CI -0.47 to 0.36).",
+   "real_life": "About 3 points lower on a fasting blood sugar test. Too little to matter for your health.",
+   "groups": [],
+   "dose": "Varied",
+   "duration": "Varied",
+   "plain_english": "It lowers blood sugar by a hair, not enough to help. Your 3-month average doesn't clearly change. If you take diabetes medicine, tell your doctor anyway, since the effects could add up.",
+   "sources": [
+    {
+     "pmid": "42641800",
+     "doi": "10.1016/j.diabres.2026.113529",
+     "title": "The effects of Ashwagandha (Withania somnifera) supplementation on fasting blood glucose and HbA1c: a systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Farrin N",
+     "year": 2026,
+     "journal": "Diabetes research and clinical practice",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ashwagandha modestly reduced FBG compared with placebo (WMD, -3.09 mg/dL; 95% CI, -5.61 to -0.58)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 12-month study of 191 adults without a placebo group saw no change in blood sugar.",
+   "counter_sources": [
+    {
+     "pmid": "41063394",
+     "doi": "10.1002/ptr.70096",
+     "title": "Safety of 12-Months Administration of Ashwagandha ( Withania somnifera ) Standardized Root Extract in Healthy Adults: A Prospective, Observational Study.",
+     "first_author": "Salve J",
+     "year": 2026,
+     "journal": "Phytotherapy research : PTR",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "lipid profile and plasma glucose levels remained unaffected",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "liver-injury",
+   "claim": "Liver Injury",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 13,
+   "studies_basis": "McIntyre 2026: 13 published reports covering 25 people with liver damage. These are case reports, not trials. No trial has reported liver injury that we could find.",
+   "participants": 25,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "13 published reports describe 25 people with liver damage, 3 of whom died. Trials haven't seen it, but a rare harm can slip past trials this size.",
+   "safety_label": "Rare but serious cases",
+   "effect_number": "25 published cases: 20 recovered, 3 died (all had liver scarring already), 1 needed a transplant and 1 was lost to follow-up. In a 1,002-person trial, liver tests didn't change over 8 weeks.",
+   "real_life": "Very unlikely to happen to you, but serious if it does. Stop and see a doctor if your skin or eyes turn yellow or you get bad itching.",
+   "groups": [
+    {
+     "group": "People with liver disease",
+     "finding": "Don't take it. All 3 people who died had cirrhosis, which is severe liver scarring."
+    },
+    {
+     "group": "Healthy adults in trials",
+     "finding": "No sign of liver harm: tests stayed normal in a 1,002-person trial and in a 12-month study of 191 people."
+    },
+    {
+     "group": "When it starts",
+     "finding": "Usually within weeks, but it has ranged from 2 days to more than a year."
+    }
+   ],
+   "dose": "Cases came from normal doses too",
+   "duration": "Usually weeks after starting",
+   "plain_english": "A small number of people have had real liver damage from ashwagandha. Most recovered within months of stopping. We don't know who is at risk ahead of time, except that anyone with liver disease should stay away.",
+   "sources": [
+    {
+     "pmid": "42367407",
+     "doi": "10.7759/cureus.109764",
+     "title": "Ashwagandha (Withania somnifera)-Associated Liver Injury: A Scoping Review of Clinical Characteristics and Safety Considerations.",
+     "first_author": "McIntyre D",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "The published literature supports the existence of a reproducible clinical syndrome of idiosyncratic, frequently cholestatic, ashwagandha-associated liver injury.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37756041",
+     "doi": "10.1097/HC9.0000000000000270",
+     "title": "Ashwagandha-induced liver injury-A case series from India and literature review.",
+     "first_author": "Philips CA",
+     "year": 2023,
+     "journal": "Hepatology communications",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Five patients had underlying chronic liver disease; 3 presented with acute-on-chronic liver failure, and all 3 died on follow-up.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31991029",
+     "doi": "10.1111/liv.14393",
+     "title": "Ashwagandha-induced liver injury: A case series from Iceland and the US Drug-Induced Liver Injury Network.",
+     "first_author": "Björnsson HK",
+     "year": 2020,
+     "journal": "Liver international : official journal of the International Association for the Study of the Liver",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Liver injury is typically cholestatic or mixed with severe jaundice and pruritus, but self-limited with liver tests normalizing in 1-5 months.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42475234",
+     "doi": "10.1097/HC9.0000000000001011",
+     "title": "The contemporary epidemiology, causes, and management of drug-induced liver injury.",
+     "first_author": "Swanson L",
+     "year": 2026,
+     "journal": "Hepatology communications",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Herbal and dietary supplements (HDS) are increasingly implicated as a cause of DILI worldwide, including ashwagandha, turmeric, and green tea extract in the United States.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Trials found no liver harm, including one with 1,002 people. A review of 23 trials found no serious side effects, though none ran past 180 days.",
+   "counter_sources": [
+    {
+     "pmid": "41943502",
+     "doi": "10.1002/ptr.70315",
+     "title": "Safety of 8-Week Administration With Ashwagandha (Withania somnifera) Root Extract in Adults With Stress and Anxiety: Findings From a Prospective, Randomized, Multi-Center, Double-Blinded, Placebo-Controlled Study.",
+     "first_author": "Pakhale K",
+     "year": 2026,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Laboratory evaluations showed no significant changes in liver function tests, renal function markers, or hematological parameters between the ARE and PL groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42198398",
+     "doi": "10.3390/ph19050725",
+     "title": "Back to the Roots: Safety and Tolerability of Standardised Ashwagandha (Withania somnifera) Root Extract in Healthy Adults-A Systematic Review of Biomarkers and Adverse Events.",
+     "first_author": "Coope OC",
+     "year": 2026,
+     "journal": "Pharmaceuticals (Basel, Switzerland)",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "No serious adverse events attributable to SARE were reported.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41063394",
+     "doi": "10.1002/ptr.70096",
+     "title": "Safety of 12-Months Administration of Ashwagandha ( Withania somnifera ) Standardized Root Extract in Healthy Adults: A Prospective, Observational Study.",
+     "first_author": "Salve J",
+     "year": 2026,
+     "journal": "Phytotherapy research : PTR",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The study reported no clinical significant changes in serum alanine transaminases",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "thyroid-function",
+   "claim": "Thyroid Function",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "worsens",
+   "studies": 7,
+   "studies_basis": "Counted by hand: published placebo-controlled trials of ashwagandha on its own that checked thyroid blood tests. \"Worse\" here means thyroid hormones went up. The pooled number comes from Fornalik 2026.",
+   "counted_trials": [
+    {
+     "pmid": "25624699",
+     "who": "Gannon 2014 (10 people with bipolar disorder)",
+     "result": "worse"
+    },
+    {
+     "pmid": "28829155",
+     "who": "Sharma 2018 (slightly underactive thyroid, hormones rose)",
+     "result": "worse"
+    },
+    {
+     "pmid": "33338583",
+     "who": "Verma 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "37740662",
+     "who": "Smith 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "38988644",
+     "who": "Verma 2023",
+     "result": "none"
+    },
+    {
+     "pmid": "41458530",
+     "who": "Vaidya 2026",
+     "result": "none"
+    },
+    {
+     "pmid": "42953409",
+     "who": "Gajwani 2026",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "It can push thyroid hormones up. Most healthy people show no change, but there are published cases of an overactive thyroid that cleared up after stopping.",
+   "safety_label": "Can raise thyroid hormones",
+   "effect_number": "T4, a thyroid hormone: 0.61 µg/dL higher (p = 0.02). TSH and T3: no clear change.",
+   "real_life": "Most healthy people won't see a change. If you have a thyroid condition or take thyroid medicine, it could throw your levels off.",
+   "groups": [
+    {
+     "group": "People with a slightly underactive thyroid",
+     "finding": "In a 50-person trial, 600 mg a day pushed hormones back toward normal in 8 weeks. That's a reason to involve your doctor, not to treat yourself."
+    },
+    {
+     "group": "Published cases of an overactive thyroid",
+     "finding": "A 32-year-old woman, a 47-year-old man and a 73-year-old woman, whose heart was racing. All got better after stopping."
+    },
+    {
+     "group": "Healthy adults",
+     "finding": "No change in five trials."
+    }
+   ],
+   "dose": "600 mg a day in the trial with a clear rise",
+   "duration": "8 weeks",
+   "plain_english": "Ashwagandha can nudge thyroid hormones up. For most healthy people that's nothing to worry about. If your thyroid is overactive, skip it. If you take thyroid medicine, ask your doctor and get your levels checked.",
+   "sources": [
+    {
+     "pmid": "41740946",
+     "doi": "10.1055/a-2802-8363",
+     "title": "Hormonal Modulation with Withania somnifera: Systematic Review and Meta-Analysis of Randomized-controlled Trials.",
+     "first_author": "Fornalik M",
+     "year": 2026,
+     "journal": "Planta medica",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "No effect was found on TSH or T3, but T4 levels increased modestly (MD = 0.61 µg/dL, p = 0.02).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28829155",
+     "doi": "10.1089/acm.2017.0183",
+     "title": "Efficacy and Safety of Ashwagandha Root Extract in Subclinical Hypothyroid Patients: A Double-Blind, Randomized Placebo-Controlled Trial.",
+     "first_author": "Sharma AK",
+     "year": 2018,
+     "journal": "Journal of alternative and complementary medicine (New York, N.Y.)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Eight weeks of treatment with ashwagandha improved serum TSH (p < 0.001), T3 (p = 0.0031), and T4 (p = 0.0096) levels significantly compared to placebo.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16355578",
+     "doi": null,
+     "title": "[Thyrotoxicosis following the use of ashwagandha].",
+     "first_author": "van der Hooft CS",
+     "year": 2005,
+     "journal": "Nederlands tijdschrift voor geneeskunde",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This case study suggests that thyrotoxicosis is a potentially serious side effect of ashwagandha.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35475098",
+     "doi": "10.7759/cureus.23494",
+     "title": "Ashwagandha as a Unique Cause of Thyrotoxicosis Presenting With Supraventricular Tachycardia.",
+     "first_author": "Kamal HI",
+     "year": 2022,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Full symptomatic resolution and biochemical improvement ensued upon cessation of the supplement.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38559552",
+     "doi": "10.7759/cureus.55352",
+     "title": "Painless Thyroiditis by Withania somnifera (Ashwagandha).",
+     "first_author": "Hayashi M",
+     "year": 2024,
+     "journal": "Cureus",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "After stopping the administration of Ashwagandha, both his symptoms and serum thyroid markers were improved.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25624699",
+     "doi": "10.4103/0975-9476.146566",
+     "title": "Subtle changes in thyroid indices during a placebo-controlled study of an extract of Withania somnifera in persons with bipolar disorder.",
+     "first_author": "Gannon JM",
+     "year": 2014,
+     "journal": "Journal of Ayurveda and integrative medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ASW may increase thyroxine levels, and therefore vigilance regarding hyperthyroidism may be warranted",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Trials in healthy adults mostly found no thyroid change, and a 2026 review calls the thyroid evidence inconclusive.",
+   "counter_sources": [
+    {
+     "pmid": "33338583",
+     "doi": "10.1016/j.ctim.2020.102642",
+     "title": "Safety of Ashwagandha Root Extract: A Randomized, Placebo-Controlled, study in Healthy Volunteers.",
+     "first_author": "Verma N",
+     "year": 2021,
+     "journal": "Complementary therapies in medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No statistically significant change or abnormality was observed in the considered parameters including thyroid hormonal profile in both the groups.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43127897",
+     "doi": "10.1080/19390211.2026.2768187",
+     "title": "A GRADE-Assessed Dose-Response Meta-Analysis on the Effects of Ashwagandha and Withanolides on Thyroid Hormones, Morning Serum Cortisol, and Morning Salivary Cortisol Levels.",
+     "first_author": "Rajaie SH",
+     "year": 2026,
+     "journal": "Journal of dietary supplements",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "evidence regarding thyroid hormone modulation, including the TSH dose-response, remains preliminary, limited, and inconclusive",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "300 to 600 mg a day of root extract, the range most trials used. Stronger extracts like Shoden use less, about 120 to 240 mg. Check the label for the extract name and its withanolides, the active compounds.",
+  "timing": "Daily, for about 8 weeks before you judge it. Trials gave it once a day or split in two, and some gave it at night. We found no trial comparing morning with night. If it makes you sleepy, take it in the evening.",
+  "with_food": "We found no trial comparing with food and without. Several trials gave it after a meal, which may also be easier on your stomach.",
+  "sources": [
+   {
+    "pmid": "42198398",
+    "doi": "10.3390/ph19050725",
+    "title": "Back to the Roots: Safety and Tolerability of Standardised Ashwagandha (Withania somnifera) Root Extract in Healthy Adults-A Systematic Review of Biomarkers and Adverse Events.",
+    "first_author": "Coope OC",
+    "year": 2026,
+    "journal": "Pharmaceuticals (Basel, Switzerland)",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Sixteen studies utilised KSM-66, a root-only aqueous extract standardised to ≥5% withanolides, administered predominantly at a dose of 600 mg/day",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42356302",
+    "doi": "10.3390/nu18121915",
+    "title": "Effects of Withania somnifera (Ashwagandha) Supplementation on Exercise Performance: A Systematic Review and Three-Level Meta-Analysis.",
+    "first_author": "Li X",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "500-600 mg/day was the most evidence-supported extract-dose range",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "32540634",
+    "doi": "10.1016/j.sleep.2020.03.012",
+    "title": "A randomized, double blind, placebo controlled study to evaluate the effects of ashwagandha (Withania somnifera) extract on sleep quality in healthy adults.",
+    "first_author": "Deshpande A",
+    "year": 2020,
+    "journal": "Sleep medicine",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "given 120 mg of standardized ashwagandha extract (Shoden®) once daily for six weeks",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31517876",
+    "doi": "10.1097/MD.0000000000017186",
+    "title": "An investigation into the stress-relieving and pharmacological actions of an ashwagandha (Withania somnifera) extract: A randomized, double-blind, placebo-controlled study.",
+    "first_author": "Lopresti AL",
+    "year": 2019,
+    "journal": "Medicine",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "240 mg of a standardized ashwagandha extract (Shoden) once daily",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42953409",
+    "doi": "10.2147/NDT.S633019",
+    "title": "Evaluation of the Efficacy and Safety of Ashwagandha Caplet in Patients Suffering from Mild to Moderate Stress and Anxiety Disorders: A Multicentric, Double-Blind, Randomized, Placebo-Controlled, Clinical Trial.",
+    "first_author": "Gajwani P",
+    "year": 2026,
+    "journal": "Neuropsychiatric disease and treatment",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "once a day after food preferably at night for 8 weeks",
+    "funding_or_coi": "Product made by Himalaya Wellness Company; two authors work there."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "KSM-66 (root extract)",
+   "what_we_know": "The safest pick, because it has the most trials behind it. A 2026 review found it in 16 of 23 root extract trials, mostly at 600 mg a day. That makes it the best tested, not proven better. Its maker supplied many of those trials.",
+   "sources": [
+    {
+     "pmid": "42198398",
+     "doi": "10.3390/ph19050725",
+     "title": "Back to the Roots: Safety and Tolerability of Standardised Ashwagandha (Withania somnifera) Root Extract in Healthy Adults-A Systematic Review of Biomarkers and Adverse Events.",
+     "first_author": "Coope OC",
+     "year": 2026,
+     "journal": "Pharmaceuticals (Basel, Switzerland)",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Sixteen studies utilised KSM-66, a root-only aqueous extract standardised to ≥5% withanolides, administered predominantly at a dose of 600 mg/day",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42356302",
+     "doi": "10.3390/nu18121915",
+     "title": "Effects of Withania somnifera (Ashwagandha) Supplementation on Exercise Performance: A Systematic Review and Three-Level Meta-Analysis.",
+     "first_author": "Li X",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No oral form, extract brand, or plant-part category could therefore be identified as independently superior.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Sensoril (root and leaf extract)",
+   "what_we_know": "A fine second choice. The best strength trial in men who lift used 500 mg a day for 12 weeks. It has fewer trials than KSM-66 and no proof it works better or worse.",
+   "sources": [
+    {
+     "pmid": "30463324",
+     "doi": "10.3390/nu10111807",
+     "title": "Effects of an Aqueous Extract of Withania somnifera on Strength Training Adaptations and Recovery: The STAR Trial.",
+     "first_author": "Ziegenfuss TN",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "ingest either a placebo or a 500-mg dose of a standardized aqueous extract of the roots and leaves of ashwagandha (Withania somnifera) (Sensoril^®^, Natreon, Inc., New Brunswick, NJ, USA)",
+     "funding_or_coi": "Sensoril extract from its maker, Natreon."
+    },
+    {
+     "pmid": "42356302",
+     "doi": "10.3390/nu18121915",
+     "title": "Effects of Withania somnifera (Ashwagandha) Supplementation on Exercise Performance: A Systematic Review and Three-Level Meta-Analysis.",
+     "first_author": "Li X",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "No oral form, extract brand, or plant-part category could therefore be identified as independently superior.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Shoden (concentrated root and leaf extract)",
+   "what_we_know": "Much stronger per milligram, so doses are smaller: 120 mg a day for sleep and 240 mg for stress in trials. Don't take 600 mg of this one.",
+   "sources": [
+    {
+     "pmid": "39286132",
+     "doi": "10.1016/j.heliyon.2024.e36885",
+     "title": "Shoden promotes Relief from stress and anxiety: A randomized, double-blind, placebo-controlled study on healthy subjects with high stress levels.",
+     "first_author": "Mishra DN",
+     "year": 2024,
+     "journal": "Heliyon",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "ashwagandha root and leaf extract 60 mg (AE60) and 120 mg (AE120) (35 % withanolide glycosides, Shoden)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32540634",
+     "doi": "10.1016/j.sleep.2020.03.012",
+     "title": "A randomized, double blind, placebo controlled study to evaluate the effects of ashwagandha (Withania somnifera) extract on sleep quality in healthy adults.",
+     "first_author": "Deshpande A",
+     "year": 2020,
+     "journal": "Sleep medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "given 120 mg of standardized ashwagandha extract (Shoden®) once daily for six weeks",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31517876",
+     "doi": "10.1097/MD.0000000000017186",
+     "title": "An investigation into the stress-relieving and pharmacological actions of an ashwagandha (Withania somnifera) extract: A randomized, double-blind, placebo-controlled study.",
+     "first_author": "Lopresti AL",
+     "year": 2019,
+     "journal": "Medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "240 mg of a standardized ashwagandha extract (Shoden) once daily",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Plain root powder",
+   "what_we_know": "The traditional way, usually measured in grams. It's cheap, but strength varies and few good trials used it. In one 95-man trial for erection problems, it did no better than placebo. Don't swap it one for one with an extract.",
+   "sources": [
+    {
+     "pmid": "22529644",
+     "doi": "10.4103/0974-8520.93907",
+     "title": "Efficacy of Ashwagandha (Withania somnifera Dunal. Linn.) in the management of psychogenic erectile dysfunction.",
+     "first_author": "Mamidi P",
+     "year": 2011,
+     "journal": "Ayu",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In Trial Group, Ashwagandha root powder and in Control group, Placebo (Wheat powder) were given for 60 days.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Leaf extracts and unlabeled blends",
+   "what_we_know": "Skip these. Leaves have a different mix of compounds and very little human safety research. Lab checks have found leaves and stems mixed into products sold as root, so buy one with third-party testing.",
+   "sources": [
+    {
+     "pmid": "42835472",
+     "doi": "10.1002/fsn3.72364",
+     "title": "Plant Part-Specific Differences in Ashwagandha (Withania somnifera): A Comparative Evaluation of Root and Leaf Evidence for Safety and Regulation.",
+     "first_author": "Dutta A",
+     "year": 2026,
+     "journal": "Food science & nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "evidence for leaf remains limited and requires indication-specific development and dedicated safety evaluation",
+     "funding_or_coi": "Lead author works for India's Ministry of Ayush, which promotes traditional medicine."
+    },
+    {
+     "pmid": "42835472",
+     "doi": "10.1002/fsn3.72364",
+     "title": "Plant Part-Specific Differences in Ashwagandha (Withania somnifera): A Comparative Evaluation of Root and Leaf Evidence for Safety and Regulation.",
+     "first_author": "Dutta A",
+     "year": 2026,
+     "journal": "Food science & nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "analytical surveys document adulteration of root materials with leaves and stems",
+     "funding_or_coi": "Lead author works for India's Ministry of Ayush, which promotes traditional medicine."
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No agreed safe limit exists. Trials went up to 600 mg a day for about 6 months without serious problems, and one 12-week study used 2,000 mg a day. Danish experts said in 2020 that no safe dose could be set. Denmark banned it from supplements in 2023. The UK and US still allow it.",
+  "side_effects": "Usually mild: upset stomach, loose stools, headache and sleepiness, about as common as with placebo. Rare but serious: liver damage and an overactive thyroid. There's one report of anxiety and insomnia after stopping suddenly, and one of the body making too little cortisol after more than a year of high doses.",
+  "interactions": "Sleep aids, anti-anxiety medicine and alcohol: it may add to the drowsiness. Thyroid medicine: it can raise thyroid hormones. Diabetes medicine: it may lower blood sugar a little more. Medicines that calm the immune system: it may work against them. Antidepressants: a few people had side effects when they combined them. If you take any of these, ask your doctor or pharmacist first.",
+  "talk_to_clinician_first": "Don't take it if you're pregnant, trying to get pregnant or breastfeeding, or if you have liver disease or an overactive thyroid. Ask a doctor first if you have an autoimmune disease (it can stir up the immune system), take thyroid medicine, are under 18, or have surgery coming up. Drug-tested athletes: pick a batch-tested product.",
+  "sources": [
+   {
+    "pmid": "41420287",
+    "doi": "10.1002/ptr.70151",
+    "title": "Ashwagandha: Is It Safe? Part 1: A Regulatory Review.",
+    "first_author": "Brendler T",
+    "year": 2026,
+    "journal": "Phytotherapy research : PTR",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Based on the DTU assessment, Denmark banned the use of AS in food (supplements) in 2023",
+    "funding_or_coi": "Authors declare no conflicts of interest."
+   },
+   {
+    "pmid": "41420287",
+    "doi": "10.1002/ptr.70151",
+    "title": "Ashwagandha: Is It Safe? Part 1: A Regulatory Review.",
+    "first_author": "Brendler T",
+    "year": 2026,
+    "journal": "Phytotherapy research : PTR",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "based on the available data, no safe dose of intake can be determined",
+    "funding_or_coi": "Authors declare no conflicts of interest."
+   },
+   {
+    "pmid": "41420287",
+    "doi": "10.1002/ptr.70151",
+    "title": "Ashwagandha: Is It Safe? Part 1: A Regulatory Review.",
+    "first_author": "Brendler T",
+    "year": 2026,
+    "journal": "Phytotherapy research : PTR",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "advised consumers with thyroid, hepatic or cardiac pathologies or hyperandrogenism, pregnant and breastfeeding women, people taking sedatives and children up to the age of 18 to avoid consuming such dietary supplements",
+    "funding_or_coi": "Authors declare no conflicts of interest."
+   },
+   {
+    "pmid": "38969606",
+    "doi": "10.1016/j.jaim.2024.101028",
+    "title": "Danish ban on Ashwagandha: Truth, evidence, ethics, and regulations.",
+    "first_author": "Patwardhan B",
+    "year": 2024,
+    "journal": "Journal of Ayurveda and integrative medicine",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "This report does not seem to be peer-reviewed",
+    "funding_or_coi": "Three authors do research on ashwagandha."
+   },
+   {
+    "pmid": "42198398",
+    "doi": "10.3390/ph19050725",
+    "title": "Back to the Roots: Safety and Tolerability of Standardised Ashwagandha (Withania somnifera) Root Extract in Healthy Adults-A Systematic Review of Biomarkers and Adverse Events.",
+    "first_author": "Coope OC",
+    "year": 2026,
+    "journal": "Pharmaceuticals (Basel, Switzerland)",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "limited long-term data (>180 days) and heterogeneity in study design and reporting warrant further large-scale, standardised trials",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42253745",
+    "doi": "10.3389/fnut.2026.1823678",
+    "title": "Safety and tolerability of Ashwagandha (Withania somnifera) root extract in healthy adults: a prospective, non-comparative study.",
+    "first_author": "Movva N",
+    "year": 2026,
+    "journal": "Frontiers in nutrition",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "High-dose Ashwagandha root extract (2000 mg/day) was well tolerated and demonstrated a favourable safety profile in healthy adults over 12 weeks.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41943502",
+    "doi": "10.1002/ptr.70315",
+    "title": "Safety of 8-Week Administration With Ashwagandha (Withania somnifera) Root Extract in Adults With Stress and Anxiety: Findings From a Prospective, Randomized, Multi-Center, Double-Blinded, Placebo-Controlled Study.",
+    "first_author": "Pakhale K",
+    "year": 2026,
+    "journal": "Phytotherapy research : PTR",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The most common AEs include nausea (3.2% in PL vs. 2.0% in ARE), dry mouth (1.4% in both groups), and headache (2.2% in PL vs. 0.2% in ARE).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29995356",
+    "doi": "10.4088/JCP.17m11826",
+    "title": "Adjunctive Use of a Standardized Extract of Withania somnifera (Ashwagandha) to Treat Symptom Exacerbation in Schizophrenia: A Randomized, Double-Blind, Placebo-Controlled Study.",
+    "first_author": "Chengappa KNR",
+    "year": 2018,
+    "journal": "The Journal of clinical psychiatry",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "somnolence, epigastric discomfort, and loose stools were more common with WSE",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40476122",
+    "doi": "10.7759/cureus.83577",
+    "title": "Unmasking Potential Withdrawal Effects of Ashwagandha: A Case Report and Review.",
+    "first_author": "Holzman A",
+    "year": 2025,
+    "journal": "Cureus",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "This case may represent a withdrawal syndrome related to ashwagandha cessation, potentially mediated by its GABA-ergic activity.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41553875",
+    "doi": "10.1530/EDM-25-0076",
+    "title": "From herbal hope to hormonal havoc: chronic ashwagandha use and HPA axis suppression.",
+    "first_author": "Javid J",
+    "year": 2026,
+    "journal": "Endocrinology, diabetes & metabolism case reports",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "excessive doses and prolonged use of ashwagandha can lead to Cushingoid features and sustained suppression of the HPA axis",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34254920",
+    "doi": "10.2174/1570159X19666210712151556",
+    "title": "Effects of Withania somnifera (Ashwagandha) on Stress and the Stress- Related Neuropsychiatric Disorders Anxiety, Depression, and Insomnia.",
+    "first_author": "Speers AB",
+    "year": 2021,
+    "journal": "Current neuropharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "it will be important to investigate potential herb-drug interactions involving WS if used alongside pharmaceutical interventions",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "37829299",
+    "doi": "10.3389/fphar.2023.1271776",
+    "title": "Harder, better, faster, stronger? Retrospective chart review of adverse events of interactions between adaptogens and antidepressant drugs.",
+    "first_author": "Siwek M",
+    "year": 2023,
+    "journal": "Frontiers in pharmacology",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Clinicians should monitor the adverse events associated with the concomitant use of adaptogens and antidepressant drugs in patients with mental disorders.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34441940",
+    "doi": "10.3390/jcm10163644",
+    "title": "Immunomodulatory Effect of Withania somnifera (Ashwagandha) Extract-A Randomized, Double-Blind, Placebo Controlled Trial with an Open Label Extension on Healthy Participants.",
+    "first_author": "Tharakan A",
+    "year": 2021,
+    "journal": "Journal of clinical medicine",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "WS extract significantly improved the immune profile of healthy subjects by modulating the innate and adaptive immune systems.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41454545",
+    "doi": "10.1002/ptr.70157",
+    "title": "Evaluating the Safety of Ashwagandha as a Food Additive: A Focus on Reproductive, Thyroid, and Immune System Effects.",
+    "first_author": "Li L",
+    "year": 2026,
+    "journal": "Phytotherapy research : PTR",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Ashwagandha poses significant risks to specific populations, such as pregnant women, patients with thyroid disorders, and individuals with liver or kidney dysfunction",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40887707",
+    "doi": "10.1002/ptr.70079",
+    "title": "A Systematic and Ethnobotanical Review of Ashwagandha's ( Withania Somnifera ) Teratogenic and Abortifacient Potentials.",
+    "first_author": "Tallon MJ",
+    "year": 2026,
+    "journal": "Phytotherapy research : PTR",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "evidence supporting significant teratogenic or abortifacient activity remains inconclusive",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41300272",
+    "doi": "10.3390/biology14111479",
+    "title": "Heavy Metal Contamination in Adaptogenic Herbal Dietary Supplements: Experimental, Assessment and Regulatory Safety Perspectives.",
+    "first_author": "Jasińska-Balwierz A",
+    "year": 2025,
+    "journal": "Biology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Pb concentrations exceeded permissible limits by up to 235%",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41599843",
+    "doi": "10.3390/nu18020230",
+    "title": "Ashwagandha Root Extract Stabilises Physiological Stress Responses in Male and Female Team Sports Athletes During Pre-Season Training.",
+    "first_author": "Coope OC",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "certified by Informed Ingredient, a comprehensive anti-doping programme that tests raw materials for banned substances in dietary supplements",
+    "funding_or_coi": "KSM-66 extract from its maker, Ixoreal Biomed."
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It makes you emotionally numb",
+   "reality": "No study backs this up. We searched for trials and case reports on emotional blunting and found none, only posts online. In a 120-person trial, mood changes were equally common with ashwagandha and placebo (4 people each). Nobody has tested it head-on, though. If you feel flat on it, stop and see if it lifts.",
+   "sources": [
+    {
+     "pmid": "37740662",
+     "doi": "10.1177/02698811231200023",
+     "title": "Exploring the efficacy and safety of a novel standardized ashwagandha (Withania somnifera) root extract (Witholytin®) in adults experiencing high stress and fatigue in a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Smith SJ",
+     "year": 2023,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Mood disturbances/changes 4 (7) 4 (7)",
+     "funding_or_coi": "Extract supplied by its maker, Verdure Sciences."
+    },
+    {
+     "pmid": "29995356",
+     "doi": "10.4088/JCP.17m11826",
+     "title": "Adjunctive Use of a Standardized Extract of Withania somnifera (Ashwagandha) to Treat Symptom Exacerbation in Schizophrenia: A Randomized, Double-Blind, Placebo-Controlled Study.",
+     "first_author": "Chengappa KNR",
+     "year": 2018,
+     "journal": "The Journal of clinical psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "WSE produced significantly greater reductions in PANSS negative, general, and total symptoms",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's natural, so it can't hurt you",
+   "reality": "It can, rarely. There are 25 published cases of liver damage, including 3 deaths in people who already had cirrhosis. Most healthy people do fine, but \"natural\" isn't the reason.",
+   "sources": [
+    {
+     "pmid": "42367407",
+     "doi": "10.7759/cureus.109764",
+     "title": "Ashwagandha (Withania somnifera)-Associated Liver Injury: A Scoping Review of Clinical Characteristics and Safety Considerations.",
+     "first_author": "McIntyre D",
+     "year": 2026,
+     "journal": "Cureus",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "three deaths among patients with pre-existing cirrhosis who developed decompensation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41553875",
+     "doi": "10.1530/EDM-25-0076",
+     "title": "From herbal hope to hormonal havoc: chronic ashwagandha use and HPA axis suppression.",
+     "first_author": "Javid J",
+     "year": 2026,
+     "journal": "Endocrinology, diabetes & metabolism case reports",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The widespread belief that 'natural' always equates to 'safe' needs to be actively challenged",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Denmark banned it, so it must be dangerous",
+   "reality": "The ban was a precaution. Danish experts said there wasn't enough data to set a safe dose, and pointed to liver cases, hormones and pregnancy. Some ashwagandha researchers say the report was flawed. France and Germany warn certain groups to avoid it but still allow it.",
+   "sources": [
+    {
+     "pmid": "41420287",
+     "doi": "10.1002/ptr.70151",
+     "title": "Ashwagandha: Is It Safe? Part 1: A Regulatory Review.",
+     "first_author": "Brendler T",
+     "year": 2026,
+     "journal": "Phytotherapy research : PTR",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "based on the available data, no safe dose of intake can be determined",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "41420287",
+     "doi": "10.1002/ptr.70151",
+     "title": "Ashwagandha: Is It Safe? Part 1: A Regulatory Review.",
+     "first_author": "Brendler T",
+     "year": 2026,
+     "journal": "Phytotherapy research : PTR",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "especially children, pregnant women, breastfeeding mothers and people with liver disease should avoid",
+     "funding_or_coi": "Authors declare no conflicts of interest."
+    },
+    {
+     "pmid": "38969606",
+     "doi": "10.1016/j.jaim.2024.101028",
+     "title": "Danish ban on Ashwagandha: Truth, evidence, ethics, and regulations.",
+     "first_author": "Patwardhan B",
+     "year": 2024,
+     "journal": "Journal of Ayurveda and integrative medicine",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "This report does not seem to be peer-reviewed, the credentials of the authors, funding sources, and conflict of interests are not disclosed.",
+     "funding_or_coi": "Three authors do research on ashwagandha."
+    }
+   ]
+  },
+  {
+   "claim": "It's a natural steroid",
+   "reality": "Not even close. In men it raises testosterone by about 57 ng/dL, which stays inside the normal range. It does nothing for testosterone in women.",
+   "sources": [
+    {
+     "pmid": "41740946",
+     "doi": "10.1055/a-2802-8363",
+     "title": "Hormonal Modulation with Withania somnifera: Systematic Review and Meta-Analysis of Randomized-controlled Trials.",
+     "first_author": "Fornalik M",
+     "year": 2026,
+     "journal": "Planta medica",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Ashwagandha increased testosterone in men (MD = 57.43 ng/dl) but not in women (MD = 5.09 ng/dl), with a significant gender difference.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42198398",
+     "doi": "10.3390/ph19050725",
+     "title": "Back to the Roots: Safety and Tolerability of Standardised Ashwagandha (Withania somnifera) Root Extract in Healthy Adults-A Systematic Review of Biomarkers and Adverse Events.",
+     "first_author": "Coope OC",
+     "year": 2026,
+     "journal": "Pharmaceuticals (Basel, Switzerland)",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "increases in testosterone remained within physiological ranges",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It works the first day",
+   "reality": "Not for stress. Most trials ran about 8 weeks. One 30-day trial found better sleep but no clear drop in stress, and its authors thought it was too short.",
+   "sources": [
+    {
+     "pmid": "35984871",
+     "doi": "10.1089/jmf.2022.0040",
+     "title": "The Impact of Ashwagandha on Stress, Sleep Quality, and Food Cravings in College Students: Quantitative Analysis of a Double-Blind Randomized Control Trial.",
+     "first_author": "O'Connor J",
+     "year": 2022,
+     "journal": "Journal of medicinal food",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The 30-day intervention was shorter than most other studies where more pronounced stress differences were seen at six weeks",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Adrenal Function",
+   "why": "One detailed 2026 case of low cortisol needing hydrocortisone after more than a year of about 950 mg a day, and the Dutch risk assessment names it. Covered in Dose and safety for now."
+  },
+  {
+   "name": "Withdrawal",
+   "why": "One 2025 case report of anxiety and insomnia after stopping. Too thin for a row; covered in side effects."
+  },
+  {
+   "name": "Emotional Blunting",
+   "why": "Widely repeated online, but no study exists. Covered as a myth."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched every DOI exactly and flagged no retractions.",
+  "Verma 2023 (PMID 38988644): the summary and text claim big strength gains (p<0.001), but Tables 3 and 4 show no significant difference. We followed the tables.",
+  "Mutha 2025 (PMID 40582043): the summary says sperm concentration improved (p = 0.007), but the table shows p = 0.197. Several blood test rows also repeat identical spreads. Treat this trial with care.",
+  "Thanawala 2026 (PMID 42780946): bench press starting values near 6 kg and a VO2max rise of about 30 mL/kg/min are not believable. Counted as reported, not used for any number.",
+  "Mishra 2024 (PMID 39286132): cortisol down 66% and a flat placebo group are unusually clean. Counted, not used for any number.",
+  "Drug-tested sport: a web search summary said ashwagandha is not on the WADA list, but usada.org and the list itself were blocked, so the page makes no statement about it.",
+  "Regulator pages (BfR, RIVM, ANSES, TGA) and NIH ODS / LiverTox could not be opened. Regulator facts come from Brendler 2026, a peer-reviewed review that quotes them. Check the current status of the Dutch proposal and the EU procedure before publishing.",
+  "Testosterone in men sits just above our 50 ng/dL line (57), and the summary gives no confidence interval. Read the full Fornalik 2026 paper when possible.",
+  "Stress, anxiety, cortisol, fatigue, libido, sperm and menopause have no cut-off in our table, so we judged size with standardized effects and raw points.",
+  "Menopause Symptoms and Falling Asleep rest on exactly 4 trials each, all from India. One failed trial would drop them to C."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "(ashwagandha[Title] OR withania somnifera[Title]) AND (meta-analysis OR systematic review OR umbrella)",
+   "results": "31"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(ashwagandha OR withania) AND randomized controlled trial[Publication Type]",
+   "results": "66"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND liver injury, hepatotoxicity, hepatitis, cholestatic AND case(s)",
+   "results": "25"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND thyroid, thyrotoxicosis, hyperthyroidism",
+   "results": "39"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania[Title] AND placebo AND humans, NOT rats or mice",
+   "results": "99"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND emotional blunting, anhedonia, apathy, withdrawal, mania, numbness",
+   "results": "26 (none study blunting)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND numbness, detachment, emotional, affect flattening, dissociation, depersonalization, blunted affect AND humans",
+   "results": "9 (all opened, none study blunting)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND pregnancy, abortifacient, reproductive toxicity, teratogenic",
+   "results": "31"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND safety, regulatory, ban, adverse events, drug interaction, adulteration AND humans, since 2020",
+   "results": "218"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND meta-analysis",
+   "results": "33"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND Denmark, Danish, ban, regulatory status (title)",
+   "results": "7"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND adrenal insufficiency, amnesia, serotonin syndrome, drug interaction AND case",
+   "results": "182 (first 30 read)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND heavy metals, lead, label accuracy, adulteration, contamination AND supplements",
+   "results": "36"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND libido, sexual function, erectile AND randomized or placebo",
+   "results": "11"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND doping, WADA, prohibited list",
+   "results": "5"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND placebo AND memory, cognition",
+   "results": "23"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND menopause, perimenopause, climacteric AND randomized or placebo",
+   "results": "7"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND semen, sperm, infertility AND trial",
+   "results": "29"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND fatigue, body weight, body composition AND placebo",
+   "results": "40"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND stress, anxiety, cortisol, sleep, insomnia AND placebo AND randomized",
+   "results": "71"
+  },
+  {
+   "tool": "PubMed",
+   "query": "ashwagandha/withania AND time of day, bedtime, fasted, with food AND humans",
+   "results": "32 (no head-to-head timing or food trial)"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "Denmark ashwagandha ban and other regulators",
+   "results": "used to find Brendler 2026"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "ashwagandha emotional blunting anhedonia numbness study or case report",
+   "results": "blogs and forums only"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "ashwagandha WADA prohibited list USADA",
+   "results": "no official page could be opened"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "resolve_references on the cited DOIs",
+   "results": "all exact, none retracted"
+  }
+ ]
+}
