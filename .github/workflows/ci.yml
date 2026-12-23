@@ -28,3 +28,4 @@ jobs:
           for i in $(seq 1 20); do curl -sf http://localhost:8765/ >/dev/null && break; sleep 0.5; done
       - run: node tests/accounts-switch.browser.js
       - run: node tests/page-trips.browser.js
+      - run: node tests/steppers.browser.js

@@ -84,17 +84,17 @@
     if (v !== hv) { hv = v; showH(); stale(); }
   }
   function heightCm() { return hu === "metric" ? hv : F.ftInToCm(0, hv); }
-  // the buttons work like the site's steppers: a tap moves one step, holding keeps going
+  // the buttons work like the site's steppers (calc.js): a tap moves one step, holding keeps going, scrolling does nothing
   B.$$(".fb-hb").forEach(function (b) {
     var dir = +b.dataset.dir, timer = null, held = false;
     function stop() { clearTimeout(timer); clearInterval(timer); timer = null; }
     b.addEventListener("pointerdown", function (e) {
       if (e.button) return;
-      held = true; stepH(dir); stop();
-      timer = setTimeout(function () { timer = setInterval(function () { stepH(dir); }, 90); }, 420);
+      stop(); held = e.pointerType !== "touch"; if (held) stepH(dir);
+      timer = setTimeout(function () { held = true; stepH(dir); timer = setInterval(function () { stepH(dir); }, 90); }, 420);
     });
     ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
-    b.addEventListener("click", function () { if (held) { held = false; return; } stepH(dir); });   // keyboard (Enter / Space)
+    b.addEventListener("click", function (e) { if (held && e.detail) { held = false; return; } stepH(dir); });   // no detail: a key or assistive tech, which had no press to count
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });                      // a long press isn't a menu
   });
   hEl.addEventListener("keydown", function (e) {
