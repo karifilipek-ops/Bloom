@@ -459,6 +459,7 @@
   // `run`: the seconds carry straight on from the minutes, so the digits read as one number: 830 is 8:30, 9000 is 90:00.
   var run = false;
   $("t-s").addEventListener("blur", function () { run = false; });
+  $("t-s").addEventListener("pointerdown", function () { run = false; });      // a tap on the seconds means these are seconds: 60 and 0 is an hour
   ["t-h", "t-m", "t-s"].forEach(function (id) {
     $(id).addEventListener("input", function (e) {
       var el = $(id), text = el.value;
