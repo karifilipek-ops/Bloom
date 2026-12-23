@@ -93,10 +93,17 @@ html body main .mb-page :is(h2, .mb-k, .mb-sec) { text-shadow: none; }
 .mb-plain { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 6px 2px; border-bottom: 1px solid #cfd1e8;
   color: var(--mb-ink); text-decoration: none; font-family: var(--vt-native); font-size: 22px; letter-spacing: .05em; }
 .mb-plain:last-child { border-bottom: 0; }
-.mb-page svg.mb-ic { width: 16px; height: 16px; flex: none; }
 .mb-row > svg:not(.mb-chev) { width: 20px; height: 20px; flex: none; }
 /* pixel icons at a whole number of screen pixels per art pixel (8-pixel art: 16/24px; the 12-pixel gear and lock: 24px) */
 .mb-row > svg[shape-rendering]:not(.mb-chev) { width: 24px; height: 24px; }
+/* The tool icon family drawn inline (BMMembers.lic, P12): Dusk Ink at full opacity like every tool icon (DESIGN.md
+   "Tool icons"), sized by its box: 26 px in a row (as the calculator icons in Saved results), 24 px on a key and in the
+   header, 22 px beside a card title, 20 px after the profile name. */
+svg.mb-lic { flex: none; display: block; color: #4d5170; }
+.mb-row > svg.mb-lic { width: 26px; height: 26px; }
+.mb-btn > svg.mb-lic { width: 24px; height: 24px; }
+.mb-k > svg.mb-lic { width: 22px; height: 22px; }
+.mb-name svg.mb-lic { width: 20px; height: 20px; }
 .mb-plain span { flex: 1; }
 
 /* segmented control (lb/kg, filters, Today/Progress) */
@@ -277,6 +284,7 @@ html.mb-on .wt-member .mb-wtcard .wt-ranges button[aria-pressed="true"] { backgr
 .mb-book .mb-tr { color: #1d1b2e; }
 .mb-book td:last-child { width: 48px; text-align: right; }
 .mb-pen { width: 48px; height: 48px; border: 0; background: none; color: var(--mb-ink); cursor: pointer; padding: 0; display: inline-grid; place-items: center; }
+.mb-pen img { width: 22px; height: 22px; }   /* the line pen.svg (P12 icon family) in the logbook's 48 px Edit button */
 html.mb-on .wt-member .mb-wtcard .wt-st b, .wt-example .wt-st b { font-size: 28px; }
 html.mb-on .wt-member .mb-wtcard .wt-st:first-child b, .wt-example .wt-st:first-child b { color: #1d1b2e; }
 .wt-example .wt-th { display: none; }
@@ -614,7 +622,6 @@ body.habits .mb-hbundo button { color: #1d1b2e; min-height: 48px; }
 .pf-statlist .mb-rv { font-size: 22px; letter-spacing: .02em; }
 .pf-statlist .mb-rv small { font-size: 16px; color: var(--mb-muted); margin-left: 2px; }
 .pf-statlist .mb-row > .mb-chev { width: 9px; height: 14px; }
-svg.pf-sic { width: 24px; height: 24px; flex: none; color: var(--mb-ink); }
 .pf-plus { font-family: var(--vt-native); font-size: 28px; line-height: 1; color: var(--mb-ink, #1d1b2e); padding: 0 1px; }
 /* Current goals: three equal columns, a thin rule between them */
 .pf-goalrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 18px 8px; }

@@ -262,7 +262,7 @@
   function homeView() {
     var d = D();
     var h = '<section class="mb-hero" id="mb-hero"><h1 class="sr-only" tabindex="-1">Your profile</h1><div class="mb-roomslot"></div>' +
-      '<a class="mb-name" href="/profile/character/" aria-label="' + esc(name()) + ': edit profile"><span>' + esc(name()) + "</span>" + I.pencil + "</a></section>";
+      '<a class="mb-name" href="/profile/character/" aria-label="' + esc(name()) + ': edit profile"><span>' + esc(name()) + "</span>" + M.lic("pen", 20, "pf-namepen") + "</a></section>";
     h += weightCard();
     h += bodyAt("weight");
 
@@ -284,8 +284,8 @@
       var e = sorted(s.entries(d))[0], label = s.key === "onerm" && e && e.lift ? cap(e.lift) + " 1RM" : s.label;
       var lab = '<span class="mb-rl">' + (s.key === "vo2" ? "VO<sub>2</sub> max" : esc(label)) + "</span>";
       h += e
-        ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="mb-rv">' + valHTML(e) + '<span class="sr-only">. Show history</span></span>' + I.chev + "</button>"
-        : '<a class="mb-row pf-add" href="' + s.url + '" aria-label="' + esc("Add your " + label) + '">' + ic12(STAT_IC[s.key]) + lab + '<span class="pf-plus" aria-hidden="true">+</span></a>';
+        ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '">' + M.lic(STAT_LIC[s.key], 26) + lab + '<span class="mb-rv">' + valHTML(e) + '<span class="sr-only">. Show history</span></span>' + I.chev + "</button>"
+        : '<a class="mb-row pf-add" href="' + s.url + '" aria-label="' + esc("Add your " + label) + '">' + M.lic(STAT_LIC[s.key], 26) + lab + '<span class="pf-plus" aria-hidden="true">+</span></a>';
     });
     h += "</div>";
     h += bodyAt("stats");
@@ -335,12 +335,8 @@
     return out;
   }
   // the five stat rows' pixel glyphs: 12 x 12 art drawn at 24px (two screen pixels per art pixel, like the gear and lock)
-  var STAT_IC = {"bodyfat": "M1 1h3v1h-3zM9 1h2v1h-2zM1 2h1v1h-1zM3 2h1v1h-1zM8 2h2v1h-2zM1 3h3v1h-3zM7 3h2v1h-2zM6 4h2v1h-2zM5 5h2v1h-2zM4 6h2v1h-2zM3 7h2v1h-2zM2 8h2v1h-2zM7 8h3v1h-3zM1 9h2v1h-2zM7 9h1v1h-1zM9 9h1v1h-1zM7 10h3v1h-3z", "tdee": "M5 0h1v1h-1zM5 1h2v1h-2zM4 2h3v1h-3zM4 3h4v1h-4zM3 4h5v1h-5zM9 4h1v1h-1zM3 5h7v1h-7zM2 6h4v1h-4zM7 6h3v1h-3zM2 7h3v1h-3zM8 7h3v1h-3zM1 8h4v1h-4zM8 8h3v1h-3zM1 9h4v1h-4zM8 9h3v1h-3zM2 10h3v1h-3zM8 10h2v1h-2zM3 11h6v1h-6z", "onerm": "M1 3h2v1h-2zM9 3h2v1h-2zM0 4h3v1h-3zM9 4h3v1h-3zM0 5h12v1h-12zM0 6h3v1h-3zM9 6h3v1h-3zM1 7h2v1h-2zM9 7h2v1h-2z", "strength": "M1 1h10v1h-10zM0 2h2v1h-2zM3 2h6v1h-6zM10 2h2v1h-2zM0 3h1v1h-1zM3 3h6v1h-6zM11 3h1v1h-1zM0 4h1v1h-1zM3 4h6v1h-6zM11 4h1v1h-1zM1 5h1v1h-1zM3 5h6v1h-6zM10 5h1v1h-1zM2 6h8v1h-8zM4 7h4v1h-4zM5 8h2v1h-2zM5 9h2v1h-2zM3 10h6v1h-6zM3 11h6v1h-6z", "vo2": "M4 1h4v1h-4zM2 2h2v1h-2zM8 2h2v1h-2zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM5 7h2v1h-2zM11 7h1v1h-1zM0 8h1v1h-1zM5 8h2v1h-2zM11 8h1v1h-1z"};
-  function ic12(d) { return '<svg class="pf-sic" viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + d + '"/></svg>'; }
-  var GOAL_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1zM2 1v1h-1v4h1v1h4v-1h1v-4h-1v-1zM3 3h2v2h-2z"/></svg>';
-  var PEN_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 0h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-3v-3h1v-1h1v-1h1v-1h1v-1h1z"/></svg>';
-  var BOOK_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 1h3v1h1v-1h4v6h-3v1h-2v-1h-3zM1 2v4h2v-4zM5 2v4h2v-4z"/></svg>';
-  var SAVE_IC = '<svg class="mb-ic" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h6v8h-1v-1h-1v-1h-2v1h-1v1h-1zM2 1v5h1v-1h2v1h1v-5z"/></svg>';
+  // Your stats row icons: the tool icon family (assets/icons; P12), the calculator's own icon where it has one
+  var STAT_LIC = { bodyfat: "bodyfat", tdee: "tdee", onerm: "1rm", strength: "strength", vo2: "vo2" };
 
   // ---------- the brief highlight on a value just saved (a calculator save, or a weigh-in) ----------
   // Calculators without a row here (muscle gain, creatine, diet length) point at History (all saved results).
@@ -527,7 +523,7 @@
     });
     if (open) h += "</div>";
     if (!vs.length) h += '<p class="mb-note" style="margin-top:18px">' + (filter === "all" ? "Nothing saved yet." : "No " + filter + " results saved yet.") + "</p>";
-    h += '<section class="mb-card" style="margin-top:22px"><h2 class="mb-k" style="text-transform:none;letter-spacing:.05em;display:flex;gap:10px;align-items:center">' + SAVE_IC + 'Keep a result</h2>' +
+    h += '<section class="mb-card" style="margin-top:22px"><h2 class="mb-k" style="text-transform:none;letter-spacing:.05em;display:flex;gap:10px;align-items:center">' + M.lic("save", 22) + 'Keep a result</h2>' +
       '<p class="mb-note">Use Save in any calculator to find that result here later.</p><p style="margin:12px 0 0"><a class="mb-link" href="/" style="text-decoration:none">Browse calculators &rsaquo;</a></p></section>';
     return h;
   }
@@ -581,18 +577,18 @@
     return '<h1 class="mb-title">Settings</h1><div class="mb-setrow"><div class="mb-setav"></div>' +
       '<div><div style="font-family:var(--vt-native);font-size:24px;letter-spacing:.04em">' + esc(name()) + '</div><div class="mb-note" id="pf-signedin" style="margin:2px 0 0;font-size:18px;overflow-wrap:anywhere">' + esc(how) + "</div></div></div>" +
       '<h2 class="mb-sec">Profile</h2><div class="mb-list">' +
-      '<a class="mb-row" href="/profile/character/">' + PEN_IC + '<span class="mb-rl">Edit profile</span>' + I.chev + "</a>" +
-      '<a class="mb-row" href="/profile/?view=goals">' + GOAL_IC + '<span class="mb-rl">Current goals</span>' + I.chev + "</a>" +
-      '<div class="mb-row" style="cursor:default">' + M.ICON.weight + '<span class="mb-rl" id="mb-units-l">Weight units</span>' +
+      '<a class="mb-row" href="/profile/character/">' + M.lic("pen", 26) + '<span class="mb-rl">Edit profile</span>' + I.chev + "</a>" +
+      '<a class="mb-row" href="/profile/?view=goals">' + M.lic("target", 26) + '<span class="mb-rl">Current goals</span>' + I.chev + "</a>" +
+      '<div class="mb-row" style="cursor:default">' + M.lic("weight", 26) + '<span class="mb-rl" id="mb-units-l">Weight units</span>' +
       '<div class="mb-seg mb-small" role="group" aria-labelledby="mb-units-l"><button type="button" data-unit="lb" aria-pressed="' + (wu === "lb") + '">lb</button><button type="button" data-unit="kg" aria-pressed="' + (wu === "kg") + '">kg</button></div></div></div>' +
       '<h2 class="mb-sec">Your data</h2><div class="mb-list">' +
-      '<a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">Weight log &amp; export</span>' + I.chev + "</a>" +
+      '<a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + M.lic("book", 26) + '<span class="mb-rl">Weight log &amp; export</span>' + I.chev + "</a>" +
       BE.settingsRows({ A: A }) +
       // Photos on: withdraw photo consent (BMPhotos.withdrawConsent when the photo module is on this page, else its page)
-      (A.photos ? '<a class="mb-row" href="/progress-photos/" data-act="photo-withdraw">' + M.ICON.lock + '<span class="mb-rl">Withdraw photo consent</span>' + I.chev + "</a>" : "") +
+      (A.photos ? '<a class="mb-row" href="/progress-photos/" data-act="photo-withdraw">' + M.lic("lock", 26) + '<span class="mb-rl">Withdraw photo consent</span>' + I.chev + "</a>" : "") +
       // health data consent (X6's string, C34): only with X6's BMAuth functions, and only while consent is on
-      (hcSupported() && hc.uid === uidNow() && hc.on === true ? '<button type="button" class="mb-row" data-act="hc-withdraw">' + M.ICON.lock + '<span class="mb-rl">Health data consent: On &middot; Withdraw</span>' + I.chev + "</button>" : "") +
-      '<a class="mb-row" href="/profile/?view=privacy">' + M.ICON.lock + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
+      (hcSupported() && hc.uid === uidNow() && hc.on === true ? '<button type="button" class="mb-row" data-act="hc-withdraw">' + M.lic("lock", 26) + '<span class="mb-rl">Health data consent: On &middot; Withdraw</span>' + I.chev + "</button>" : "") +
+      '<a class="mb-row" href="/profile/?view=privacy">' + M.lic("lock", 26) + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
       '<button type="button" class="mb-btn mb-ghost" data-act="out">Sign out</button>' +
       '<p class="mb-center" style="margin-top:14px"><button type="button" class="mb-link mb-danger" data-act="delete">Delete account</button></p>';
   }
@@ -647,12 +643,12 @@
       '<hr style="border:0;border-top:1px solid var(--mb-edge);margin:18px 0"><h2 class="mb-k">Your choices</h2>' +
       '<p class="mb-note" style="color:var(--mb-ink)">You can use every calculator without an account. In your profile, you can review saved results, export weigh-ins and manage your account.</p>' +
       "</section>" +
-      '<div class="mb-list"><a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + BOOK_IC + '<span class="mb-rl">View weight log</span>' + I.chev + "</a>" +
-      '<a class="mb-row" href="/profile/?view=results">' + SAVE_IC + '<span class="mb-rl">Review saved results</span>' + I.chev + "</a>" +
-      '<a class="mb-row" href="/profile/?view=settings">' + M.ICON.gear + '<span class="mb-rl">Account settings</span>' + I.chev + "</a>" +
-      '<button type="button" class="mb-row" data-act="export">' + BOOK_IC + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button>" +
-      (A.photos ? '<a class="mb-row" href="/progress-photos/#pp-zip">' + BOOK_IC + '<span class="mb-rl">Download all photos</span>' + I.chev + '</a>' : '') +
-      LEGAL_ROWS.map(function (r) { return '<a class="mb-row" data-legal href="' + esc(legal()[r[0]]) + '">' + M.ICON.lock + '<span class="mb-rl">' + r[1] + "</span>" + I.chev + "</a>"; }).join("") + "</div>" +
+      '<div class="mb-list"><a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + M.lic("book", 26) + '<span class="mb-rl">View weight log</span>' + I.chev + "</a>" +
+      '<a class="mb-row" href="/profile/?view=results">' + M.lic("save", 26) + '<span class="mb-rl">Review saved results</span>' + I.chev + "</a>" +
+      '<a class="mb-row" href="/profile/?view=settings">' + M.lic("gear", 26) + '<span class="mb-rl">Account settings</span>' + I.chev + "</a>" +
+      '<button type="button" class="mb-row" data-act="export">' + M.lic("book", 26) + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button>" +
+      (A.photos ? '<a class="mb-row" href="/progress-photos/#pp-zip">' + M.lic("book", 26) + '<span class="mb-rl">Download all photos</span>' + I.chev + '</a>' : '') +
+      LEGAL_ROWS.map(function (r) { return '<a class="mb-row" data-legal href="' + esc(legal()[r[0]]) + '">' + M.lic("lock", 26) + '<span class="mb-rl">' + r[1] + "</span>" + I.chev + "</a>"; }).join("") + "</div>" +
       '<p class="mb-foot" id="pf-export-status" role="status"></p><p class="mb-err" id="pf-export-err" role="alert" hidden></p>' +
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';
   }
