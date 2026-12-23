@@ -23,6 +23,7 @@ const SCENES = {
   "rank:switch-from-result": { before: async (p) => { await openResult(p); await p.click("#rk-pick"); await sleep(p, 400); }, act: (p) => p.click("#rk-to-deadlift"), ms: 800 },
   "rank:crowd": { before: openResult, act: (p) => p.click("#rk-who button:last-child"), ms: 600 },
   "rank:slider": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24; const x = (f) => b.x + 12 + (b.width - 24) * f; await p.mouse.move(x(0.82), y); await p.mouse.down(); for (let i = 0; i <= 70; i++) await p.mouse.move(x(0.95 - 0.8 * i / 70), y); await p.mouse.up(); }, ms: 300 },
+  "rank:height": { before: async (p) => { await p.goto(BASE + RANK); await sleep(p, 1200); await p.click("#rk-tab-body"); await sleep(p, 500); await p.click("[data-test=height]"); await p.click("#rk-go"); await sleep(p, 900); await p.click("#sex [data-value=m]"); await sleep(p, 300); }, act: async (p) => { await p.click("#rk-submit"); await sleep(p, 500); await p.click("#height"); await sleep(p, 300); await p.click("#rk-submit"); }, ms: 2000 },      // asked for it, "yes, that's me", ranked
   "rank:back": { before: openForm, act: (p) => p.click(".rk-back"), ms: 700 },
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
