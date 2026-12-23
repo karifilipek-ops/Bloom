@@ -1,86 +1,260 @@
 {
  "slug": "lions-mane",
  "reviewed": "2026-12-23",
+ "visitor_conclusion": "Skip it if you're young and healthy. If you're older with mild memory slips there is one small hopeful trial, but nothing solid.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 9,
-   "why_if_different": ""
+   "why_if_different": "Same letter and effect. I counted 9 trials, ours is 8. The extra one is Cernelic-Bizjak 2024 (33 older adults, 8 weeks). On re-reading the counting rule, leaving it out is right: neither its abstract nor the 2026 review gives a between-group result."
   },
   {
    "claim": "Memory",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "Same letter, effect and count. But the 109-person trial should be 'split', not 'none' (see F1)."
   },
   {
    "claim": "Mood",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same letter, effect and count."
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
-   "why_if_different": ""
+   "why_if_different": "Same letter, effect and count."
   },
   {
    "claim": "Anxiety",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
-   "why_if_different": ""
+   "why_if_different": "Same letter, effect and count."
   },
   {
    "claim": "Stress",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted 4 trials and called it 'none'; ours is 3 and 'too little research'. My extra trial is Daoust 2026, which asked for daily stress ratings but never reports the result. Ours is the better reading, because an unreported result can't be counted."
   },
   {
    "claim": "Sleep Quality",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
-   "why_if_different": ""
+   "why_if_different": "Same letter, effect and count."
   },
   {
    "claim": "Nerve Pain",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 0,
-   "why_if_different": ""
+   "why_if_different": "Same letter, effect and count."
   },
   {
    "claim": "Menopause Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
-   "why_if_different": ""
+   "why_if_different": "Same letter, effect and count."
   },
   {
    "claim": "Bleeding",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Unclear",
    "my_effect": "lab only, never measured in people",
    "my_studies": 0,
-   "why_if_different": ""
+   "why_if_different": "Same label. The question is whether the row should exist (see F4)."
   }
- ]
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Memory: main text, grade_reason and counted_trials",
+   "problem": "We say lion's mane 'hasn't beaten placebo on a memory test in any trial we found' and 'None of the 5 trials with a separate memory test beat placebo'. Our own source says otherwise: the abstract of the 109-person trial (Daoust 2026) reports greater improvement than placebo in 'visual attention and working memory (Juggle Factor task)', p = 0.001. We can't call that attention only, because this row already counts other working-memory tests (N-back, digit span) as memory failures.",
+   "fix": "Change Daoust 2026 to 'split' (Memory Grid no, Juggle Factor yes). Say: 'Four of 5 trials found no memory gain. In the fifth, one game testing attention and working memory improved more than on placebo, and a separate memory game didn't.' The grade stays D, no effect (4 of 5 null).",
+   "evidence_pmids": [
+    "43202155"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Cognition: real_life, effect_number, groups, grade_reason, counted_trials (Saitsu 2019)",
+   "problem": "We tell healthy older adults that 12 weeks 'ended about half a point above placebo' and call it a gain. Our own 'unsure' notes say the groups already started 0.46 points apart (29.19 vs 28.73) and finished 0.47 apart (30.00 vs 29.53). So both groups rose by about 0.8, and the visitor is shown a starting gap as if it were a benefit. The page never says so. I confirmed the 29.19 to 30 rise in Menon 2025 (which swaps the before and after labels), but couldn't open the paper to check the placebo figures.",
+   "fix": "Say it in the row: 'Both groups rose by about 0.8 points, and the half-point gap was there at the start.' Recheck what the paper's p = 0.029 compares. Unless it clearly shows a bigger rise than placebo, mark the trial 'split' or 'none', and stop saying two trials won: also change 'The two trials with the clearest thinking gains' under Fruiting body powder. The grade stays C.",
+   "evidence_pmids": [
+    "31413233",
+    "40959699"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Cognition: main text and intro",
+   "problem": "The whole hopeful case rests on the 30-person 2009 trial, and its authors work for a mushroom company (Hokuto). That is only in the source data. The page does give company links in the text for the 109-person trial, so leaving it out here looks uneven.",
+   "fix": "Add to the row: 'That trial was run by people who work for a mushroom company, and nobody has repeated it.'",
+   "evidence_pmids": [
+    "18844328"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Safety rows",
+   "problem": "The only safety row is a grey 'Bleeding' row with no human trial and no human case. The harm that has been reported in people has no row: a life-threatening lung reaction to an extract, a severe allergic reaction to the fresh mushroom, and a work-related skin allergy. The rubric makes a worry with case reports of real harm a Caution, and Fenugreek's Bleeding row is a Caution on two published cases. The warning is in the side effects text, but someone skimming the rows won't see it.",
+   "fix": "Add an 'Allergic Reactions' safety row: Caution, label 'Rare serious reactions reported', saying these are single reports and nobody knows how often it happens. Drop the Bleeding row and keep the blood thinner advice in interactions, where it already is.",
+   "evidence_pmids": [
+    "14714963",
+    "38141002",
+    "10344494",
+    "20637576"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Mood: main text",
+   "problem": "'A single dose didn't beat placebo for mood in three trials. One longer trial looks more hopeful, so weeks of use isn't a closed case.' That reads as if only one trial tested weeks of use. Docherty 2023 also tested 28 days and found no mood change. It's in the groups list but missing from the main text, so the row sounds more hopeful than the evidence.",
+   "fix": "Say: 'Weeks of use has been tested twice: 28 days did nothing in young adults, and 8 weeks looked better in middle-aged adults, in a trial run with the company.'",
+   "evidence_pmids": [
+    "38004235",
+    "43202155"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Cognition count and Mycelium form",
+   "problem": "A 33-person, 8-week, double-blind placebo trial in older adults on a mycelium product (Cernelic-Bizjak 2024) is left out because only the abstract was read. That follows the counting rule and is disclosed. But OpenAlex lists the full paper as open access, and it could change both the 'rests mainly on one trial' message and the mycelium advice, which now mentions only the Alzheimer's trial that found no clear difference.",
+   "fix": "Read the full paper (10.1016/j.jff.2024.106120) before publishing. Count it if it gives a result against placebo. Until then, add to the mycelium form: 'A small trial in older adults reported gains, but we couldn't confirm it beat placebo.'",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "Forms: beta-glucan sources",
+   "problem": "The 17% beta-glucan figure comes from a paper with several authors at Shroomery, a mushroom business, but funding_or_coi is empty. The claim that leftover grain shows up as starch is general chemistry: the cited method paper's abstract doesn't mention grain.",
+   "fix": "Record the Shroomery link, and word the starch line as our explanation rather than a finding.",
+   "evidence_pmids": [
+    "40407020",
+    "26957216"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "Cognition: One dose group, and the one-dose myth",
+   "problem": "'Two found no gain' is a bit flat for Surendran 2025. Overall thinking didn't change, but people did better on a peg-placing hand-skill test and worse on an attention test.",
+   "fix": "Say 'Two found no overall gain'.",
+   "evidence_pmids": [
+    "40276537"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Intro",
+   "problem": "The verdict is clear, but it never says what to do. The visitor has to work out 'skip it' alone.",
+   "fix": "End with: 'If you're young and healthy, save your money.'",
+   "evidence_pmids": []
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Cognition",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Mixed: a small gain in older adults with decline that faded after stopping, and no benefit in young adults. Their Alzheimer's symptoms outcome shows D, no effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Memory",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No separate memory result seen.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Mood",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "One dose had no effect on mood in 18 young adults.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No overall improvement against placebo in the trial of 30 women.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Anxiety",
+   "our_grade": "D",
+   "their_grade": "C",
+   "their_view": "Small improvement. The studies don't support that over placebo: the 2010 'anxious' item missed (p = 0.067), the 2019 drop was only within the group, and the 2026 trial of lion's mane alone found nothing. Their page may predate the 2026 trial. Ours stays D.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Stress",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Neither short nor longer use reduced stress in young adults.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sleep Quality",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No improvement against placebo in the 2010 trial. The newer 109-person trial was not seen in their results.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Nerve Pain",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on nerve pain. They call the nerve growth effect a matter of debate.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Menopause Symptoms",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No overall improvement against placebo in one trial of 30 women.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Bleeding",
+   "our_grade": "Unclear",
+   "their_grade": "not visible",
+   "their_view": "Nothing seen on bleeding. The one harm they list is the lung reaction in a 63-year-old man, which supports F4.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 9,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

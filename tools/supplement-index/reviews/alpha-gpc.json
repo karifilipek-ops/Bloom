@@ -272,5 +272,115 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "partly",
+   "what": "Cruse 2018 is counted in every row it measured: Muscle Strength split (5 trials, 115 people, still C), Reaction Time split (4 trials, 115 people, now 'none', still D), Mood benefit (4 trials, 106 people, D to C). Two separate searches confirmed all three results are against placebo. Differs from the suggested fix on Power Output: it is counted there as none, because jump height was measured and isn't among the results that beat placebo, and the '12% more upper body power' is the same push-up force result already counted under Muscle Strength. The thesis has no DOI or PMID, so it is named in studies_basis and counted_trials, not in sources.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "St-Arnaud 2018 added as none, from its summary: 27 players, 1,000 mg a day, 4 weeks, no effect on 26 jump measures. With Cruse, Power Output is now 7 trials, 161 people, 6 of 7 null. Text, dose, length and the evidence-against note are rewritten, and the 'higher doses can't be ruled out' line is gone. Still D.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "The number now gives everyone in Kim 2025: ischemic HR 0.83 (0.79 to 0.87), hemorrhagic 0.85 (0.83 to 0.86), no clear difference in the matched check. The quote is now the matched-analysis sentence.",
+   "evidence_pmids": [
+    "40155153"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Sohn 2025 and ASCOMALVA added as groups under Cognition. ASCOMALVA and the nimodipine trial are both marked as added to other medicine. Sohn's unclear 6-month result and ASCOMALVA's interim status (113 of 210 planned) are stated. Healthy-adult count stays 2.",
+   "evidence_pmids": [
+    "39703111",
+    "24898643",
+    "33855653"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Cognition's first paragraph now says trials in people with dementia or memory problems look better but tell a healthy person nothing. Dementia opens by saying it's about prevention and points to Cognition.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Now says 100 started and 74 were analyzed, and that alpha-GPC won 'only just' (p = 0.048). One correction to the finding: this was the trial's main outcome, not just one of several tests, so the page calls it the main test.",
+   "evidence_pmids": [
+    "39300341"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "partly",
+   "what": "Kept in unsure only, as the lead ruled. Both registry entries were opened and have no results posted, and searches found no paper, company statement or regulator decision. The page line suggested in the finding was not added.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "The smaller study is now 'too small to tell' in the text, the reason, the group line and the number, and the evidence-against note says its range fits a 10% drop or no effect.",
+   "evidence_pmids": [
+    "39512703",
+    "40155153"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The opening paragraph now covers both record studies, says nobody under 50 was in the first, and says neither can prove cause. The one-line summary and the stroke myth mention the second study too.",
+   "evidence_pmids": [
+    "34817582",
+    "40155153"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Both registry entries opened and added to unsure as finished trials with no results posted.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "Mood",
+   "action": "fixed",
+   "what": "D to C. With Cruse there are 4 trials: 1 benefit, 1 split, 2 none, so mixed with low consistency. St-Arnaud's general well-being score (no change) is mentioned but not counted, because it isn't a mood test. Counting it as none would still give mixed and C.",
+   "evidence_pmids": [
+    "34207484",
+    "39683633"
+   ]
+  },
+  {
+   "id": "Power Output",
+   "action": "partly",
+   "what": "Grade agrees (D). Count is now 7, not 6, because Cruse is counted as none on jump height.",
+   "evidence_pmids": [
+    "36235623"
+   ]
+  },
+  {
+   "id": "Muscle Strength",
+   "action": "fixed",
+   "what": "Grade agrees (C). Count is now 5, with both Cruse and Kerksick.",
+   "evidence_pmids": [
+    "39683633"
+   ]
+  },
+  {
+   "id": "Reaction Time",
+   "action": "fixed",
+   "what": "Grade agrees (D). Count is now 4 and the effect is 'none': no trial found faster reactions overall.",
+   "evidence_pmids": [
+    "29042830",
+    "39683633"
+   ]
+  }
+ ]
 }

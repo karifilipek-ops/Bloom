@@ -1,0 +1,99 @@
+{
+ "slug": "cla",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": null,
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": null,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": null,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 5,
+   "why_if_different": null
+  },
+  {
+   "claim": "Metabolic Rate",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 20,
+   "why_if_different": null
+  },
+  {
+   "claim": "Insulin Sensitivity",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 9,
+   "why_if_different": null
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 20,
+   "why_if_different": null
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 56,
+   "why_if_different": null
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "case reports of hepatitis incl. 2 transplants; enzymes flat in 19 trial comparisons",
+   "my_studies": 19,
+   "why_if_different": null
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
