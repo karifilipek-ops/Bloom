@@ -939,15 +939,16 @@ const PM_SPY = () => {
       const m = await open(b, { sample: false, qs: "?date=" + far, seed: histSeed(today, 2, 450, 0, [{ habit_id: "hh0", local_date: edge, value: 1 }]) }); const p = m.page;
       const url = new URL(p.url()), t = await p.textContent("#habits");
       ok(url.searchParams.get("date") === edge, "?date=" + far + " is replaced with " + edge + " (" + p.url() + ")");
-      ok(!(await p.locator(".hb-weeknav [data-act=day]", { hasText: /Earlier/ }).count()) && /Older days are in Progress\./.test(t), "no Earlier there, and 'Older days are in Progress.'");
+      // (on a phone the week controls are in the date line: Earlier week is there but can't be used at the edge)
+      ok(await p.locator('.hb-wk[aria-label="Earlier week"]').isDisabled() && !(await p.locator(".hb-weeknav .hb-wprev").count()) && /Older days are in Progress\./.test(t), "no Earlier there (Earlier week is disabled), and 'Older days are in Progress.'");
       const strip = await p.$$eval(".hb-week .hb-day", (e) => e.map((x) => [x.dataset.d, x.disabled]));
       ok(strip.every(([d, off]) => off === (d < edge)) && strip.some(([d]) => d === edge), "in the week strip, only the days before " + edge + " can't be opened: " + JSON.stringify(strip));
       ok(await p.locator(`.hb-row:has-text("Steps") .hb-check[data-d="${edge}"]`).getAttribute("aria-pressed") === "true", "the check-in seeded on " + edge + " shows as done");
       const next = L.addDays(L.weekStart(edge), 7);   // the week after the oldest one: Earlier goes back to that week
       await p.goto(m.BASE + "/habits/?date=" + next); await p.waitForSelector(".hb-daypanel"); await sleep(400);
-      const back = await p.locator(".hb-weeknav [data-act=day]", { hasText: /Earlier/ }).getAttribute("data-d");
+      const back = await p.locator('.hb-wk[aria-label="Earlier week"]:not([disabled])').getAttribute("data-d");
       ok(back === L.weekStart(edge) && !/Older days are in Progress\./.test(await p.textContent("#habits")), "a week later, Earlier goes to the oldest week (" + back + ") and the 'older days' line is gone");
-      await p.locator(".hb-weeknav [data-act=day]", { hasText: /Earlier/ }).click(); await sleep(400);
+      await p.locator('.hb-wk[aria-label="Earlier week"]').click(); await sleep(400);
       ok(new URL(p.url()).searchParams.get("date") >= edge, "Earlier lands on a day that can still be changed (" + p.url() + ")");
       noErrors(m, "date clamp");
       await m.ctx.close();
@@ -1685,9 +1686,10 @@ const PM_SPY = () => {
     // Tiny, the level and XP, Daily XP, the done bar, the week strip and Earlier/Later, then the lists
     await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".hb-daypanel"); await sleep(300);
     const order = await p.evaluate(() => {
-      const y = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top : null; };
+      // (Earlier / Later has no row of its own on a phone's today: the date line holds the week controls there)
+      const y = (s) => { const e = document.querySelector(s); return e ? (e.getClientRects().length ? e.getBoundingClientRect().top : s === ".hb-daypanel .hb-weeknav" && innerWidth <= 480 ? "hidden" : null) : null; };
       const parts = [".mb-header .brand-mark", ".mb-hbtop .mb-title", ".mb-hbseg", ".hb-daypanel .hb-ministage", ".hb-daypanel .hb-xp", ".hb-daypanel .hb-dxp", ".hb-daypanel .hb-count", ".hb-daypanel .hb-week", ".hb-daypanel .hb-weeknav", "#hb-main .hb-list"];
-      const ys = parts.map(y); return { ys, inOrder: ys.every((v, i) => v != null && (i === 0 || v >= ys[i - 1] - 1)), weekly: !!document.querySelector(".hb-weekly-main .hb-card [data-act=session]") && getComputedStyle(document.querySelector(".hb-weekly-main")).display !== "none",
+      const ys = parts.map(y).filter((v) => v !== "hidden"); return { ys, inOrder: ys.length >= parts.length - (innerWidth <= 480 ? 1 : 0) && ys.every((v, i) => v != null && (i === 0 || v >= ys[i - 1] - 1)), weekly: !!document.querySelector(".hb-weekly-main .hb-card [data-act=session]") && getComputedStyle(document.querySelector(".hb-weekly-main")).display !== "none",
         classicBits: !!document.querySelector(".hb-tabs:not([hidden])") && getComputedStyle(document.querySelector(".hb-tabs")).display !== "none" };
     });
     ok(order.inOrder && order.weekly && !order.classicBits, name + " px: header, title row, Today | Progress, then the panel (Tiny, XP, Daily XP, count, week strip, Earlier/Later) and the lists; weekly goals inline; no classic tab bar " + JSON.stringify(order.ys.map(Math.round)));
