@@ -280,7 +280,11 @@
       });
       var sex = B.seg("sex");
       var units = B.unitSystem(function (v) { document.querySelector("[data-du]").textContent = v === "metric" ? "km" : "mi"; });
-      var distunit = B.seg("distunit", function (v) { document.getElementById("c-du").textContent = v; });
+      var distShown = null, distunit = B.seg("distunit", function (v) {
+        if (distShown && distShown !== v) B.convert(document.getElementById("c-d"), v === "km" ? B.KM_PER_MI : 1 / B.KM_PER_MI, 2);
+        distShown = v;
+        document.getElementById("c-du").textContent = v;
+      });
       var form = document.getElementById("form");
 
       function mins(idM, idS) { var m = B.num(idM), s = B.num(idS); return (m > 0 ? m : 0) + (s > 0 ? s : 0) / 60; }

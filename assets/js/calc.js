@@ -1,6 +1,6 @@
 // Small helpers shared by every calculator page.
 window.Bloom = (function () {
-  var LB_PER_KG = 2.20462;
+  var LB_PER_KG = 2.20462, KM_PER_MI = 1.60934;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -88,9 +88,45 @@ window.Bloom = (function () {
     return function () { return group.dataset.value; };
   }
 
-  // Toggle visibility of [data-unit="imperial|metric"] blocks and unit labels.
+  // Switching units rewrites what's already typed, so 180 lb becomes 81.6 kg and not 180 kg. Each box remembers what it
+  // said before: switching straight back gives exactly that again (180, not 179.9), and once it's edited the edit wins.
+  function swapText(el, make) {
+    var v = el.value.trim(), was = el._bmWas, n = parseFloat(v);
+    if (!isFinite(n)) return;
+    var next = was && was.now === v ? was.then : make(n);
+    el._bmWas = { now: next, then: v };
+    el.value = next;
+  }
+  function round(n, dp) { return String(+n.toFixed(dp)); }
+  function convert(el, factor, dp) { if (el) swapText(el, function (n) { return round(n * factor, dp); }); }
+  function convertAll(sel, factor, dp) {               // every box whose unit label matches, unless the page converts it itself
+    $$(sel).forEach(function (u) { var box = u.closest(".unit-wrap"); if (box) convert($("input:not([data-own-units])", box), factor, dp); });
+  }
+  var heightWas = null;                                // feet and inches share one box in metric, so they're kept as a pair
+  function convertHeight(metric) {
+    var ft = document.getElementById("height-ft"), inch = document.getElementById("height-in"), cm = document.getElementById("height-cm");
+    if (!ft || !inch || !cm) return;
+    var now = metric ? ft.value + "|" + inch.value : cm.value, back = heightWas && heightWas.now === now ? heightWas.then : null, h = heightCm(metric ? "imperial" : "metric");
+    if (metric) cm.value = back !== null ? back : isFinite(h) ? round(h, 1) : "";
+    else {
+      var total = Math.round(h / 2.54 * 10) / 10, f = Math.floor(total / 12), pair = back !== null ? back.split("|") : isFinite(h) ? [String(f), round(total - f * 12, 1)] : ["", ""];
+      ft.value = pair[0]; inch.value = pair[1];
+    }
+    heightWas = { now: metric ? cm.value : ft.value + "|" + inch.value, then: now };
+  }
+
+  // Toggle visibility of [data-unit="imperial|metric"] blocks and unit labels, and convert the numbers already typed.
   function unitSystem(onChange) {
+    var shown = null;
     return seg("units", function (v) {
+      if (shown && shown !== v) {
+        var m = v === "metric";
+        convertAll("[data-wu]", m ? 1 / LB_PER_KG : LB_PER_KG, 1);   // weights
+        convertAll("[data-lu]", m ? 2.54 : 1 / 2.54, 2);              // wrist and ankle
+        convertAll("[data-du]", m ? KM_PER_MI : 1 / KM_PER_MI, 2);    // distances
+        convertHeight(m);
+      }
+      shown = v;
       $$("[data-unit]").forEach(function (el) { el.hidden = el.dataset.unit !== v; });
       $$("[data-wu]").forEach(function (el) { el.textContent = v === "metric" ? "kg" : "lb"; });
       // "e.g." placeholders that follow the units: data-eg-lb="175" data-eg-kg="80"
@@ -214,11 +250,33 @@ window.Bloom = (function () {
     });
   });
 
+  // Results answer the form as it was when they were worked out. Change any answer after that and they go away until the
+  // button is pressed again, so an old number never sits under new answers. Controls inside the results (TDEE's goal and
+  // pace) are part of the answer and don't count.
+  function answers(results) {
+    return $$("input, select, .seg[data-name]", results.closest("form")).filter(function (e) { return !results.contains(e); })
+      .map(function (e) { return e.classList.contains("seg") ? e.dataset.value : e.value; }).join("|");
+  }
+  var shownFor = null;
+  function hideWhenStale(results) {
+    var form = results.closest("form");
+    if (!form) return;
+    if (shownFor === null) ["input", "change", "click"].forEach(function (ev) {
+      form.addEventListener(ev, function () { if (!results.hidden && answers(results) !== shownFor) results.hidden = true; });
+    });
+    shownFor = answers(results);
+  }
+
   function show(el) {
     el.hidden = false;
+    hideWhenStale(el);
     countUp(el);
-    if (el.getBoundingClientRect().top > window.innerHeight * 0.75) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Go to the result unless its headline card is already fully in view (a short or sideways screen, a phone keyboard).
+    var main = el.querySelector(".big.main") || el, vv = window.visualViewport;
+    var seen = Math.min(window.innerHeight, vv ? vv.height * vv.scale : Infinity);
+    if (main.getBoundingClientRect().bottom > seen || el.getBoundingClientRect().top > seen * 0.75) {
+      var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
     }
   }
 
@@ -254,9 +312,14 @@ window.Bloom = (function () {
     f: [[12, "10–13%"], [16, "14–17%"], [20, "18–23%"], [26, "24–28%"], [31, "29–33%"], [35, "34–37%"], [40, "38–42%"], [46, "43–49%"], [52, "50%+"]]
   };
 
-  function bodyFat() {
+  // Until the visitor sets it, the slider starts somewhere ordinary for the sex picked and follows a change of sex:
+  // 20% for men, 28% for women (as on Where Do You Rank). One start for both told women they burn too much.
+  var BF_START = { m: 20, f: 28 };
+  function bodyFat(ownStart) {      // ownStart: the page sets the slider itself (Where Do You Rank)
     var bf = document.getElementById("bf"), bfOut = document.getElementById("bf-out");
+    var theirs = ownStart || +bf.value !== BF_START.m && +bf.value !== BF_START.f;      // the browser can put a set slider back by itself
     function renderGuide(s) {
+      if (!theirs) { bf.value = BF_START[s]; bfOut.textContent = bf.value; }
       var wrap = document.getElementById("bf-cards");
       wrap.innerHTML = BF_LEVELS[s].map(function (g) {
         // illustrations live in assets/img/bodyfat/<m|f>-<value>.webp
@@ -265,7 +328,7 @@ window.Bloom = (function () {
           art + '<span class="r">' + g[1] + "</span></button>";
       }).join("");
       $$(".bf-card", wrap).forEach(function (c) {
-        c.addEventListener("click", function () { bf.value = c.dataset.val; bfOut.textContent = bf.value; markGuide(); });
+        c.addEventListener("click", function () { theirs = true; bf.value = c.dataset.val; bfOut.textContent = bf.value; markGuide(); });
       });
       markGuide();
     }
@@ -274,13 +337,13 @@ window.Bloom = (function () {
       cards.forEach(function (c) { var dd = Math.abs(c.dataset.val - v); if (dd < d) { d = dd; best = c; } });
       cards.forEach(function (c) { c.setAttribute("aria-pressed", c === best ? "true" : "false"); });
     }
-    bf.addEventListener("input", function () { bfOut.textContent = bf.value; markGuide(); });
+    bf.addEventListener("input", function () { theirs = true; bfOut.textContent = bf.value; markGuide(); });
     return { render: renderGuide, value: function () { return parseFloat(bf.value); } };
   }
 
   return {
     bodyFat: bodyFat, LB_PER_KG: LB_PER_KG, $: $, $$: $$, num: num, fmt: fmt, seg: seg,
-    unitSystem: unitSystem, weightKg: weightKg, heightCm: heightCm, show: show, error: error, store: store,
+    unitSystem: unitSystem, convert: convert, KM_PER_MI: KM_PER_MI, weightKg: weightKg, heightCm: heightCm, show: show, error: error, store: store,
     finishCount: function () { if (countAnim) countAnim.finish(); }   // jump result numbers to their final values (used by Save)
   };
 })();

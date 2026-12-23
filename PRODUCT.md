@@ -64,7 +64,7 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 - Data is never sold.
 - Using a calculator never requires an account.
 
-**Health:** the numbers are educational estimates, not medical advice. Existing safety notes stay, such as the warning about intakes below 1,200 calories and the advice to consult a registered dietitian or clinician.
+**Health:** the numbers are educational estimates, not medical advice. Existing safety notes stay, such as the warning about intakes below 1,200 calories, and no calorie target goes below BMR (Tony, Dec 23) and the advice to consult a registered dietitian or clinician.
 
 **Terminology:**
 - Calories: TDEE, BMR, NEAT, TEF, EAT, LBM (lean body mass).
