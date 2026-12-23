@@ -1,0 +1,91 @@
+{
+ "slug": "prebiotic-fiber",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Constipation",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, about 1 extra bowel movement a week; two stricter reviews find no clear change",
+   "my_studies": 11,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Bloating",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none on bloating itself (about 10 of 14 trials no different from placebo, 3 worse, 1 better); gas is the real, dose-related side effect",
+   "my_studies": 14,
+   "why_if_different": ""
+  },
+  {
+   "claim": "IBS Symptoms",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none overall; fructans can trigger symptoms, low-dose beta-GOS may help",
+   "my_studies": 11,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Gut Bacteria",
+   "ours": null,
+   "mine": "A",
+   "my_effect": "large rise in Bifidobacterium (SMD 0.83)",
+   "my_studies": 50,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, about 11 mg/dL, low consistency because newer reviews find nothing",
+   "my_studies": 14,
+   "why_if_different": ""
+  },
+  {
+   "claim": "LDL Cholesterol",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, about 5.4 mg/dL, barely over the line, very low certainty",
+   "my_studies": 38,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Appetite",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 12,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Weight",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial, just under 1 kg",
+   "my_studies": 36,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Inflammation",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, low consistency (14 of 29 studies saw a drop)",
+   "my_studies": 29,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Allergic Reactions",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "rare case reports of anaphylaxis, no controlled trials",
+   "my_studies": 0,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

@@ -320,5 +320,118 @@
   "clarity": 8,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Skin Aging, Hair Growth, Bloating and the skin myth now say a placebo trial is registered with results not expected until about 2028. The registry record was opened: 140 people planned, randomized, not yet recruiting. The seller isn't named on the page.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "'Scoop' is now 'serving' everywhere. Both registry records were opened: two brands use 2 g and 3 g a day, so the page says 2 to 3 g and cites the registry numbers under Dose. No brand names in the page text.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Now 'two small Finnish studies found it did'. Added the 2002 drug-test result with its limits (9 men, no comparison group). The WADA line gives the years of the papers, 2020 and 2022, and 'ask your anti-doping agency first' now leads.",
+   "evidence_pmids": [
+    "9338422",
+    "12133885",
+    "12093430",
+    "31123862",
+    "35276997"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "The babies myth now says newborns need their mother's colostrum and not to give this powder to a baby. The same warning opens the 'talk to a doctor' text.",
+   "evidence_pmids": [
+    "41798170",
+    "38999755"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Replaced the 'running hard in the heat' sentence with one about hard training or a painkiller that irritates the gut.",
+   "evidence_pmids": [
+    "29574607",
+    "25068884",
+    "29063949",
+    "11352778"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Added Hałasa 2017 as 'none': 10 trials, 584 people. Every sentence with the old count was redone (company-made powder is now 7 of 10). Bloating and Diarrhea explain why its mixed stomach complaints aren't counted.",
+   "evidence_pmids": [
+    "28397754"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "Duration is now about 7 weeks of use, tracked for 15. Side effects say 0.5 to 1 g a day. The students group says 21 people were left out because their symptom scores were very high.",
+   "evidence_pmids": [
+    "37111143"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Added the flu shot myth. The full paper was read: it calls itself a clinical registry trial and doesn't describe random groups, a placebo or lab tests for flu. A PubMed search found no human trial confirming it. Ends with not skipping a flu shot.",
+   "evidence_pmids": [
+    "17456621"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Hofman 2002 is now 'split' and the reason says so. Power Output stays mixed, C, 4 trials.",
+   "evidence_pmids": [
+    "12500989",
+    "17679046"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "Endurance, Muscle Strength, Recovery, Power Output and Body Fat now say the comparison was mostly or always whey or another protein. Muscle Mass already did.",
+   "evidence_pmids": [
+    "12188088",
+    "12432178",
+    "40640599"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "One cycling trial found a faster time trial and another leaned that way. Dose is now 10 g to over 100 g a day, and the breathing threshold result has its own line.",
+   "evidence_pmids": [
+    "16825268",
+    "25068884",
+    "40254930"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "Added the 2026 review to the safety sources, with the sentence about people dropping out.",
+   "evidence_pmids": [
+    "42197039"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Both rows kept, each with its own short text, reason and real-life line.",
+   "evidence_pmids": []
+  }
+ ]
 }

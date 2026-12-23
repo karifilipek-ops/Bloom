@@ -3,8 +3,8 @@
  "name": "Colostrum",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Mostly hype for now. It might mean fewer colds if you train hard, but most trials used 10 to 60 g a day, not a 1 to 3 g scoop. The skin and hair claims haven't been tested properly.",
+ "status": "reviewed",
+ "one_liner": "Mostly hype for now. It might mean fewer colds if you train hard, but most trials used 10 to 60 g a day, not the 2 to 3 g in a typical serving. The skin and hair claims haven't been tested properly.",
  "rows": [
   {
    "id": "respiratory-infections",
@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 9,
-   "studies_basis": "Counted by hand: 9 randomized trials of plain colostrum in adults that tracked colds or similar symptoms, 568 people. A 2016 review pooled 5 of them (152 people). A 2022 review pooled 7 trials (445 people), but we couldn't see its list. Brinkworth 2003 used symptom logbooks from earlier trials. Blends with other ingredients aren't counted.",
+   "studies": 10,
+   "studies_basis": "Counted by hand: 10 randomized trials of plain colostrum in adults that tracked colds or similar symptoms, 584 people. One of them (Hałasa 2017) was a gut trial that also recorded infections. A 2016 review pooled 5 of them (152 people). A 2022 review pooled 7 trials (445 people), but we couldn't see its list. Brinkworth 2003 used symptom logbooks from earlier trials. Blends with other ingredients aren't counted.",
    "counted_trials": [
     {
      "pmid": "16676703",
@@ -47,6 +47,11 @@
      "result": "benefit"
     },
     {
+     "pmid": "28397754",
+     "who": "Hałasa 2017",
+     "result": "none"
+    },
+    {
      "pmid": "37111143",
      "who": "Baśkiewicz-Hałasa 2023",
      "result": "split"
@@ -62,7 +67,7 @@
      "result": "none"
     }
    ],
-   "participants": 568,
+   "participants": 584,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
@@ -78,11 +83,15 @@
     },
     {
      "group": "Students on a small dose",
-     "finding": "158 students took 0.5 to 1 g a day. Overall, 6 sick days against 9 on placebo, which could be chance. Medical students did better than health science students."
+     "finding": "158 students took 0.5 to 1 g a day. Overall, 6 days with symptoms against 9 on placebo, which could be chance. Medical students did better than health science students. The researchers left 21 other students out of the results because their symptom scores were very high."
     },
     {
      "group": "Rugby players",
      "finding": "In 29 players, 38 g a day for 8 weeks made no difference to illness."
+    },
+    {
+     "group": "Mixed martial arts fighters",
+     "finding": "On 1 g a day for 20 days, 2 of 8 had an infection, against 5 of 8 on placebo. That's too few people to tell."
     },
     {
      "group": "If you already have a sore throat",
@@ -90,12 +99,12 @@
     },
     {
      "group": "Who supplied it",
-     "finding": "At least 6 of the 9 trials used a powder made by a company. For most of them, we couldn't see who paid for the study."
+     "finding": "At least 7 of the 10 trials used a powder made by a company. For most of them, we couldn't see who paid for the study."
     }
    ],
    "dose": "10 to 60 g a day in most trials",
-   "duration": "4 to 15 weeks",
-   "plain_english": "You might get fewer colds, especially if you train hard. But the trials are small, people tracked their own sniffles, and the newest three found no clear benefit overall. Most used 10 g a day or more, and a popular scoop is only 1 to 3 g. It won't shorten a cold you already have.",
+   "duration": "3 to 12 weeks",
+   "plain_english": "You might get fewer colds, especially if you train hard. But the trials are small, people tracked their own sniffles, and the newest three found no clear benefit overall. Most used 10 g a day or more, and a typical serving is only 2 to 3 g. It won't shorten a cold you already have.",
    "sources": [
     {
      "pmid": "27462401",
@@ -195,6 +204,18 @@
      "read": "abstract",
      "finding_quote": "After 4 wk supplementation fewer ATH/BC (25%) than ATH/PL participants (61%) reported URS incidents (p = .062). No significant difference occurred in URS reports in the control group.",
      "funding_or_coi": "A 2016 review lists the powder as Immulac, from the dairy company NZMP. Funding not seen."
+    },
+    {
+     "pmid": "28397754",
+     "doi": "10.3390/nu9040370",
+     "title": "Oral Supplementation with Bovine Colostrum Decreases Intestinal Permeability and Stool Concentrations of Zonulin in Athletes.",
+     "first_author": "Hałasa M",
+     "year": 2017,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Two participants receiving colostrum (25%) and five in the placebo group (62.5%) experienced upper respiratory tract infections during the supplementation period of the double-blind phase of the trial.",
+     "funding_or_coi": "Colostrum packaged by Genactiv, a colostrum company."
     },
     {
      "pmid": "15608761",
@@ -304,7 +325,7 @@
    ],
    "dose": "1 g a day in two trials, 20 g to over 100 g a day in others",
    "duration": "5 days to 8 weeks",
-   "plain_english": "Your gut can get a bit leaky during very hard exercise, and colostrum reduced that in several small lab studies. Other studies found nothing, and one found it made things worse. What's missing is proof that people feel better: fewer cramps, less bloating, anything. If you aren't running hard in the heat, these studies mostly aren't about you.",
+   "plain_english": "Your gut can get a bit leaky during very hard exercise, and colostrum reduced that in several small lab studies. Other studies found nothing, and one found it made things worse. What's missing is proof that people feel better: fewer cramps, less bloating, anything. Most of these studies were in people training very hard, or taking a painkiller that irritates the gut. If that isn't you, they mostly don't apply.",
    "sources": [
     {
      "pmid": "28290057",
@@ -494,7 +515,7 @@
    ],
    "dose": "20 to 60 g a day",
    "duration": "8 to 12 weeks",
-   "plain_english": "Colostrum hasn't beaten ordinary protein for building muscle. It's a milk protein, so a big dose counts toward your protein for the day, just like whey. A 1 to 3 g scoop barely has any protein in it. If muscle is the goal, whey does the same job.",
+   "plain_english": "Colostrum hasn't beaten ordinary protein for building muscle. It's a milk protein, so a big dose counts toward your protein for the day, just like whey. A 2 to 3 g serving barely has any protein in it. If muscle is the goal, whey does the same job.",
    "sources": [
     {
      "pmid": "24281841",
@@ -624,7 +645,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Six of seven trials found no extra strength. The seventh found a better leg press but no difference on the bench press.",
+   "grade_reason": "Six of seven trials found no extra strength, nearly all of them against whey or another protein. The seventh found a better leg press but no difference on the bench press.",
    "safety_label": null,
    "effect_number": "Older adults, 8 weeks: leg press +24 kg with colostrum against +8 kg with whey (p < .01). Bench press didn't differ. Rugby players: no difference in bench press (p = 0.38) or leg press (p = 0.82).",
    "real_life": "Lifters got stronger at about the same rate on colostrum as on whey, casein or soy.",
@@ -773,10 +794,10 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Eight of ten trials found no endurance benefit. Two cycling trials found a faster time trial, but only after a long ride or a very hard week.",
+   "grade_reason": "Eight of ten trials found no endurance benefit, and most of the ten compared it with whey or soy. In cyclists, one trial found a faster time trial after a long ride. Another leaned that way after a very hard week, but it could be chance.",
    "safety_label": null,
    "effect_number": "Time trial after a 2-hour ride: 158 s faster on 20 g a day and 134 s faster on 60 g, against 37 s on whey. 40 km time trial during normal training: 1 ± 3.1% and 0.1 ± 2.1%, unclear.",
-   "real_life": "Runners, rowers and rugby players did about the same with it as without it.",
+   "real_life": "Runners and rowers did about the same on it as on whey. Rugby players did about the same on it as on soy protein.",
    "groups": [
     {
      "group": "Cyclists already tired from a 2-hour ride",
@@ -787,6 +808,14 @@
      "finding": "No clear change in a 40 km time trial at 10 g a day."
     },
     {
+     "group": "After 5 brutal days in a row",
+     "finding": "Cyclists were 1.9% faster, give or take 2.2%. That range includes no change."
+    },
+    {
+     "group": "The result sellers may quote",
+     "finding": "In 28 trained men on 25 g a day, the point where breathing gets hard came a bit later in a rowing test. They still didn't last any longer."
+    },
+    {
      "group": "Lasting longer to exhaustion",
      "finding": "No difference on a treadmill or a rowing machine."
     },
@@ -795,9 +824,9 @@
      "finding": "No clear benefit in field hockey, rugby or football players."
     }
    ],
-   "dose": "10 to 60 g a day",
+   "dose": "10 g to over 100 g a day",
    "duration": "1 to 24 weeks",
-   "plain_english": "For most people, no. Eight of the ten trials found it didn't improve endurance. The two exceptions were cyclists tested after a long ride or five brutal days in a row, and that hasn't been confirmed. Don't buy it to run or ride faster.",
+   "plain_english": "Probably not. Eight of the ten trials found it didn't improve endurance. Most compared it with whey or soy, so that mainly means it's no better than ordinary protein. Tired cyclists did a bit better in one trial, but nobody has confirmed it.",
    "sources": [
     {
      "pmid": "40254930",
@@ -848,7 +877,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two cycling trials found a benefit when riders were already worn down.",
+   "counter_evidence": "One cycling trial found a clear benefit when riders were already worn down, and another leaned that way. A 2025 trial found a better breathing threshold, but not a longer time to exhaustion.",
    "counter_sources": [
     {
      "pmid": "12131260",
@@ -873,6 +902,18 @@
      "read": "full_text",
      "finding_quote": "at the end of the HIT period, bovine CPC supplementation, compared to the placebo, elicited a 1.9+/-2.2% improvement from baseline in TT40 performance",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "40254930",
+     "doi": "10.1002/ejsc.12288",
+     "title": "Twelve-Week Colostrum Bovinum Supplementation Supports Aerobic Capacity but has No Effect on Body Composition in Endurance-Trained Males: A Randomized Placebo-Controlled Crossover Study.",
+     "first_author": "Durkalec-Michalski K",
+     "year": 2025,
+     "journal": "European journal of sport science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "COL, but not PLA supplementation, significantly increased (p < 0.05) time to ventilatory threshold (T_VT_).",
+     "funding_or_coi": "The authors declare no conflicts of interest."
     }
    ]
   },
@@ -917,7 +958,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Five small trials, and they disagree. One found a clear benefit, two found it on some measures only, and two found none.",
+   "grade_reason": "Five small trials, all against whey, and they disagree. One found a clear benefit, two found it on some measures only, and two found none.",
    "safety_label": null,
    "effect_number": "Second run after a 20-minute rest: peak speed up 4.6% with colostrum against 2.0% with whey after 8 weeks (95% CI 0.0 to 5.2, p = 0.05).",
    "real_life": "In 18 soccer players, one kind of jump held up better in the three days after a hard session. Soreness, leg strength and another kind of jump didn't.",
@@ -937,7 +978,7 @@
    ],
    "dose": "3 to 60 g a day",
    "duration": "6 to 10 weeks",
-   "plain_english": "Maybe a little, but don't count on it. The studies are small and don't agree with each other. In the one that asked about soreness, it didn't help. Food, sleep and enough protein come first.",
+   "plain_english": "Maybe a little, but don't count on it. The studies are small and don't agree with each other. They all compared it with whey, so we can't say how it does against nothing. In the one that asked about soreness, it didn't help. Food, sleep and enough protein come first.",
    "sources": [
     {
      "pmid": "12188088",
@@ -1012,7 +1053,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 4,
-   "studies_basis": "Counted by hand: 4 randomized trials of colostrum that measured jumps, peak cycling power or an all-out 30-second sprint, 164 people. All compared it with another protein.",
+   "studies_basis": "Counted by hand: 4 randomized trials of colostrum that measured jumps, short sprints or peak cycling power, 164 people. All compared it with another protein.",
    "counted_trials": [
     {
      "pmid": "12848392",
@@ -1027,7 +1068,7 @@
     {
      "pmid": "12500989",
      "who": "Hofman 2002",
-     "result": "none"
+     "result": "split"
     },
     {
      "pmid": "17679046",
@@ -1040,7 +1081,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two trials found slightly more power than whey or soy, and two didn't. The gains are small and the doses are huge next to a normal scoop.",
+   "grade_reason": "Two trials found slightly more power than whey or soy. One helped sprints but not jumps, and one found nothing. The gains are small and the doses are huge next to a normal serving.",
    "safety_label": null,
    "effect_number": "After 8 weeks at 60 g a day: peak jump power 7,370 W against 7,237 W on whey (difference 54 to 170 W), peak cycling power 1,400 W against 1,311 W (20 to 61 W).",
    "real_life": "Rugby players on 38 g a day jumped 1 cm (0.4 in) higher after 8 weeks. The soy group lost half a centimeter.",
@@ -1060,7 +1101,7 @@
    ],
    "dose": "38 to 60 g a day",
    "duration": "8 to 12 weeks",
-   "plain_english": "There's a hint of slightly better jumps and short bursts, about a centimeter in one trial. Only four small studies looked, and they split two and two. They used 38 to 60 g a day, far more than a normal scoop.",
+   "plain_english": "There's a hint of slightly better jumps and short bursts, about a centimeter in one trial. Only four small studies looked, and they don't agree. All of them compared it with whey or another protein, at 38 to 60 g a day. That's far more than a normal serving.",
    "sources": [
     {
      "pmid": "12848392",
@@ -1166,7 +1207,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Seven trials, and none found clearly more fat loss than the comparison. A 2026 review rates the evidence as very weak.",
+   "grade_reason": "Seven trials, and none found clearly more fat loss than the comparison, which was usually whey or another protein. A 2026 review rates the evidence as very weak.",
    "safety_label": null,
    "effect_number": "Older adults, 8 weeks at 60 g a day: body fat down 0.4% on colostrum and 0.4% on whey. Field hockey players: down 0.2 kg in both groups.",
    "real_life": "Field hockey players lost 0.2 kg (half a pound) of fat in 8 weeks, on colostrum or on whey.",
@@ -1257,7 +1298,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 2,
-   "studies_basis": "Counted by hand: 2 randomized trials of ordinary colostrum in adults that tracked diarrhea, 245 people. Antibody-rich products come from vaccinated cows and are a different product, so they aren't counted.",
+   "studies_basis": "Counted by hand: 2 randomized trials of ordinary colostrum in adults that tracked diarrhea, 245 people. Antibody-rich products come from vaccinated cows and are a different product, so they aren't counted. A 16-person trial only logged loose stools mixed in with other stomach complaints, so it isn't counted either.",
    "counted_trials": [
     {
      "pmid": "22161540",
@@ -1278,7 +1319,7 @@
    "grade_reason": "Only two trials of ordinary colostrum in adults. One was in people with HIV who already had diarrhea, with no placebo drink and only partial blinding. The other was in healthy students and found no difference.",
    "safety_label": null,
    "effect_number": "Adults with HIV: daily stools fell 79% (from 7.5 to 1.3) with colostrum added, against 58% on standard care alone. Healthy students: a median of 1 day of diarrhea against 0 over 107 days (p = 0.24).",
-   "real_life": "There's no good evidence that a scoop of ordinary colostrum prevents or stops diarrhea in healthy adults.",
+   "real_life": "There's no good evidence that ordinary colostrum powder prevents or stops diarrhea in healthy adults.",
    "groups": [
     {
      "group": "Adults with HIV in Uganda",
@@ -1294,7 +1335,7 @@
     }
    ],
    "dose": "0.5 to 100 g a day",
-   "duration": "4 to 15 weeks",
+   "duration": "4 to 7 weeks",
    "plain_english": "We don't know if regular colostrum powder helps with diarrhea in healthy adults. Most of the good news you'll read comes from special tablets made with antibodies against one germ. That's not what's in a tub of powder. Even those tablets didn't clearly protect travelers in the biggest trial, published in 2026.",
    "sources": [
     {
@@ -1358,7 +1399,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 1,
-   "studies_basis": "One randomized trial of ordinary colostrum recorded bloating, as a possible side effect, in 158 students. A 2026 trial used a purified extract, so it isn't counted.",
+   "studies_basis": "One randomized trial of ordinary colostrum recorded bloating on its own, as a possible side effect, in 158 students. A 16-person trial logged it mixed in with other stomach complaints (0 of 8 on colostrum against 4 of 8 on placebo, p = 0.08), so it isn't counted. A 2026 trial used a purified extract, so it isn't counted.",
    "counted_trials": [
     {
      "pmid": "37111143",
@@ -1371,23 +1412,27 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "We found just one placebo-controlled trial of ordinary colostrum that tracked bloating, and it found no difference. It was looking for side effects in healthy students, not treating bloated people.",
+   "grade_reason": "We found just one placebo trial of ordinary colostrum that tracked bloating on its own, and it found no difference. It was looking for side effects in healthy students, not treating bloated people.",
    "safety_label": null,
    "effect_number": "Days with bloating over 107 days: median 1 with colostrum and 1 with placebo (p = 0.74). Purified extract, 500 mg a day: \"stomach feeling full\" down 3.11 points out of 10 against 1.45 on placebo (p = 0.029).",
-   "real_life": "Students had about 1 bloated day in 15 weeks, with colostrum or without it.",
+   "real_life": "Students had about 1 bloated day in 15 weeks, on colostrum or on placebo.",
    "groups": [
     {
      "group": "A purified extract",
-     "finding": "83 adults with regular stomach discomfort took it for 8 weeks. The higher dose beat placebo on one of three bloating questions, and on an overall stomach score. It's a concentrated extract, not a scoop of powder."
+     "finding": "83 adults with regular stomach discomfort took it for 8 weeks. The higher dose beat placebo on one of three bloating questions, and on an overall stomach score. It's a concentrated extract, not ordinary powder."
+    },
+    {
+     "group": "Fighters on a small dose",
+     "finding": "None of 8 on colostrum had stomach complaints, against 4 of 8 on placebo. That lumps bloating in with nausea and loose stools, and it could be chance."
     },
     {
      "group": "Company studies",
-     "finding": "Two sellers have registered 12-week studies that ask about gut symptoms. Neither has a placebo group, so neither can show it works."
+     "finding": "Two sellers ran 12-week studies that asked about gut symptoms, with no placebo group. A trial with a placebo is registered, but results aren't expected until about 2028."
     }
    ],
    "dose": "0.5 to 1 g a day in the one trial",
-   "duration": "15 weeks",
-   "plain_english": "The debloating claims are way ahead of the research. The one placebo trial of regular colostrum that tracked bloating found no difference. A special extract looked a bit promising in one small study, but that isn't what's in most tubs. Colostrum can also give some people gas.",
+   "duration": "About 7 weeks of use, tracked for 15",
+   "plain_english": "The debloating claims are way ahead of the research. The one placebo trial that properly tracked bloating on regular colostrum found no difference. A special extract looked a bit promising in one small study, but that isn't what's in most tubs. Colostrum can also give some people gas.",
    "sources": [
     {
      "pmid": "37111143",
@@ -1426,25 +1471,25 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "We searched PubMed for trials of swallowed colostrum and wrinkles or skin aging in people and found none. ClinicalTrials.gov lists one company study that asks about skin and hair (35 people, 3 g a day, 12 weeks), with no placebo group and no results posted.",
+   "studies_basis": "We searched PubMed for trials of swallowed colostrum and skin in people and found none. ClinicalTrials.gov lists a seller's study with no placebo (NCT07756866: 35 people, 3 g a day, 12 weeks, finished in November 2025, no results posted). It also lists a randomized placebo trial (NCT07856979: 140 people planned, 16 weeks, not recruiting yet when last updated in September 2026, expected to finish in 2028).",
    "participants": 0,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "We found no placebo-controlled trial of swallowed colostrum for this. That means untested, not proven useless.",
+   "grade_reason": "No finished placebo trial that we could find has tested swallowed colostrum on skin. Untested isn't the same as useless.",
    "safety_label": null,
    "effect_number": null,
-   "real_life": "Nobody has shown that you'd see a difference in the mirror.",
+   "real_life": "If your skin looks better after a few weeks, you can't tell if the powder did it.",
    "groups": [
     {
      "group": "Creams",
-     "finding": "Creams with colostrum are a separate thing. Results on wounds or skin don't tell you what a scoop of powder does."
+     "finding": "Creams with colostrum are a separate thing. Results on wounds or skin don't tell you what drinking the powder does."
     }
    ],
-   "dose": "Not tested against placebo",
-   "duration": "Not tested against placebo",
-   "plain_english": "This is one of the biggest claims on social media, and we couldn't find a single proper trial behind it. The only study we found is run by a seller, has 35 people and doesn't use a placebo. Before and after photos can't tell you if it was the powder, the lighting or time.",
+   "dose": "Not tested against placebo yet",
+   "duration": "Not tested against placebo yet",
+   "plain_english": "The glow you see on social media hasn't been put to a fair test. A seller's 35-person study asked about skin, but it had no placebo and no posted results. A placebo trial is registered, with results expected around 2028.",
    "sources": [],
    "counter_evidence": null,
    "counter_sources": []
@@ -1457,20 +1502,20 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 0,
-   "studies_basis": "We searched PubMed for trials of swallowed colostrum and hair growth or hair loss in people and found none. ClinicalTrials.gov lists one company study that asks about skin and hair (35 people, 3 g a day, 12 weeks), with no placebo group and no results posted.",
+   "studies_basis": "We searched PubMed for trials of swallowed colostrum and hair in people and found none. ClinicalTrials.gov lists a seller's study with no placebo (NCT07756866: 35 people, 3 g a day, 12 weeks, finished in November 2025, no results posted). It also lists a randomized placebo trial (NCT07856979: 140 people planned, 16 weeks, not recruiting yet when last updated in September 2026, expected to finish in 2028).",
    "participants": 0,
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "We found no placebo-controlled trial of swallowed colostrum for this. That means untested, not proven useless.",
+   "grade_reason": "We found no completed study that compared swallowed colostrum with a placebo for hair, so there's nothing to grade yet.",
    "safety_label": null,
    "effect_number": null,
-   "real_life": "Nobody has shown that you'd see a difference in the mirror.",
+   "real_life": "Hair sheds and regrows in cycles, so a before and after photo doesn't prove much.",
    "groups": [],
-   "dose": "Not tested against placebo",
-   "duration": "Not tested against placebo",
-   "plain_english": "This is one of the biggest claims on social media, and we couldn't find a single proper trial behind it. The only study we found is run by a seller, has 35 people and doesn't use a placebo. Hair thickens and thins on its own over months, so a before and after photo doesn't prove much.",
+   "dose": "No tested dose",
+   "duration": "Unknown",
+   "plain_english": "Nobody has shown that colostrum grows hair or stops shedding. The one finished study we found was run by a seller and had nothing to compare against. The registered placebo trial will count shed hairs, but results aren't expected until about 2028.",
    "sources": [],
    "counter_evidence": null,
    "counter_sources": []
@@ -1500,7 +1545,7 @@
     },
     {
      "group": "Lactose intolerance",
-     "finding": "That's a different problem, and usually about dose. One trial powder was 9% lactose: about 1.8 g in a 20 g dose, or 0.3 g in a 3 g scoop."
+     "finding": "That's a different problem, and usually about dose. One trial powder was 9% lactose: about 1.8 g in a 20 g dose, or 0.3 g in a 3 g serving."
     },
     {
      "group": "Creams and balms",
@@ -1509,7 +1554,7 @@
    ],
    "dose": "Any amount if you're allergic to milk",
    "duration": "Can happen with a single use",
-   "plain_english": "Colostrum is milk. If you have a milk allergy, skip it completely, including creams. Get emergency help for hives, swelling or trouble breathing. If milk just upsets your stomach, a small scoop has little lactose, but a big trial-size dose could still bother you.",
+   "plain_english": "Colostrum is milk. If you have a milk allergy, skip it completely, including creams. Get emergency help for hives, swelling or trouble breathing. If milk just upsets your stomach, a small serving has little lactose, but a big trial-size dose could still bother you.",
    "sources": [
     {
      "pmid": "29549703",
@@ -1541,7 +1586,7 @@
   }
  ],
  "dosing": {
-  "typical": "There's no proven dose. Most trials used 10 to 60 g a day, and popular powders suggest about 1 to 3 g. So most results on this page come from doses several times bigger than a normal scoop. Only a few trials tested 0.5 to 3.2 g a day.",
+  "typical": "There's no proven dose. Most trials used 10 to 60 g a day. Two popular brands use 2 g and 3 g a day in their own studies (ClinicalTrials.gov NCT05831527 and NCT07756866). So most results on this page come from doses several times bigger than a normal serving. Only a few trials tested 0.5 to 3.2 g a day.",
   "timing": "Trials used it once or twice a day for weeks, usually 2 to 12. We found no good study showing that an empty stomach or first thing in the morning works better.",
   "with_food": "Trials mixed it with water or milk. We found no comparison of taking it with or without food.",
   "sources": [
@@ -1598,7 +1643,7 @@
  "forms": [
   {
    "form": "Regular powder",
-   "what_we_know": "The kind used in most trials, at 10 to 60 g a day. At that dose it's also a real serving of protein: one trial powder was 80% protein. A 1 to 3 g scoop isn't.",
+   "what_we_know": "The kind used in most trials, at 10 to 60 g a day. At that dose it's also a real serving of protein: one trial powder was 80% protein. A 2 to 3 g serving isn't.",
    "sources": [
     {
      "pmid": "29574607",
@@ -1634,7 +1679,7 @@
   },
   {
    "form": "Capsules",
-   "what_we_know": "Capsules hold little, so you'd need a handful to reach even a small scoop. We found no trial showing they work better than powder.",
+   "what_we_know": "Capsules hold little, so you'd need several to match even a small serving of powder. We found no trial showing they work better than powder.",
    "sources": []
   },
   {
@@ -1706,9 +1751,9 @@
  ],
  "safety": {
   "upper_limit": "No official limit that we found. Several trials used 60 g a day for 8 to 12 weeks, and we didn't see serious problems reported. Side effects were often poorly tracked, though. We found no trials that ran for a year or more.",
-  "side_effects": "Usually mild: gas, bloating, nausea or loose stools, mostly at the start and at big doses. A few people quit one 60 g a day trial over reflux, gas or bloating, but that happened on whey too. At about 1 g a day, 158 students had no more stomach trouble than on placebo.",
-  "interactions": "We found no research on colostrum with common medicines, which doesn't prove it's safe with them. Tested athletes: colostrum naturally contains the growth factor IGF-1, and published papers say the World Anti-Doping Agency (WADA) advises athletes against taking it. Most studies found it doesn't raise IGF-1 in the blood, but one did. Ask your anti-doping agency first, and only use a product tested by an outside lab.",
-  "talk_to_clinician_first": "Talk to a doctor first if you're pregnant or breastfeeding: we found no trials in either group. The same goes if you have had a cancer that responds to hormones or growth factors, have a weak immune system, or have a gut disease. The cancer worry is about IGF-1 and is only a theory, with no human data for or against it. Skip it completely with a milk allergy.",
+  "side_effects": "Usually mild: gas, bloating, nausea or loose stools, mostly at the start and at big doses. A few people quit one 60 g a day trial over reflux, gas or bloating, but that happened on whey too. At 0.5 to 1 g a day, 158 students had no more stomach trouble than on placebo.",
+  "interactions": "We found no research on colostrum with common medicines, which doesn't prove it's safe with them. Tested athletes: ask your anti-doping agency first, and only use a product tested by an outside lab. Colostrum naturally contains the growth factor IGF-1, and papers from 2020 and 2022 say the World Anti-Doping Agency (WADA) advises athletes against taking it. Most studies found it doesn't raise IGF-1 in the blood, but two small Finnish studies found it did. In one small 2002 study, 9 men took 60 g a day for 4 weeks and their drug tests stayed clean. It had no comparison group.",
+  "talk_to_clinician_first": "Not for babies: don't give this powder to a baby or use it in place of breast milk or formula unless the baby's doctor says so. Talk to a doctor first if you're pregnant or breastfeeding: we found no trials in either group. The same goes if you have had a cancer that responds to hormones or growth factors, have a weak immune system, or have a gut disease. The cancer worry is about IGF-1 and is only a theory, with no human data for or against it. Skip it completely with a milk allergy.",
   "sources": [
    {
     "pmid": "31123862",
@@ -1745,6 +1790,66 @@
     "read": "abstract",
     "finding_quote": "After bovine colostrum supplementation, significant increases were noticed in serum IGF-I (P < 0.01) and saliva IgA (P < 0.01) in Dynamic compared with Placebo.",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "9338422",
+    "doi": "10.1152/jappl.1997.83.4.1144",
+    "title": "Effects of bovine colostrum supplementation on serum IGF-I, IgG, hormone, and saliva IgA during training.",
+    "first_author": "Mero A",
+    "year": 1997,
+    "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "It appears that a bovine colostrum supplement (Bioenervi) may increase serum IGF-I concentration in athletes during strength and speed training.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12093430",
+    "doi": "10.1016/s0899-9007(02)00800-6",
+    "title": "Effects of oral bovine colostrum supplementation on serum insulin-like growth factor-I levels.",
+    "first_author": "Kuipers H",
+    "year": 2002,
+    "journal": "Nutrition (Burbank, Los Angeles County, Calif.)",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Drug testing in a laboratory accredited by the International Olympic Committee did not show any forbidden substance before or after 4 wk of supplementation.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42197039",
+    "doi": "10.3390/nu18101579",
+    "title": "The Effects of Colostrum Bovinum Supplementation on Human Body Fat Content and/or Blood Lipid Profile: A Systematic Review of Clinical Trials.",
+    "first_author": "Goluch Z",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "several individuals withdrew for personal reasons or because of severe gastroesophageal reflux, flatulence, or bloating in both groups",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41798170",
+    "doi": "10.3389/fnut.2025.1668500",
+    "title": "The role of bovine colostrum in feeding intolerance in preterm neonates: a systematic review and meta-analysis of randomized controlled trials.",
+    "first_author": "Yao J",
+    "year": 2026,
+    "journal": "Frontiers in nutrition",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "BC cannot be recommended for preterm infants based on current evidence.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38999755",
+    "doi": "10.3390/nu16132007",
+    "title": "A Review: The Effect of Bovine Colostrum on Immunity in People of All Ages.",
+    "first_author": "Duan H",
+    "year": 2024,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Therefore, bovine colostrum is currently not a complete substitute for breast milk.",
+    "funding_or_coi": "Several authors work for nutrition companies."
    },
    {
     "pmid": "27462401",
@@ -1787,7 +1892,7 @@
  "myths": [
   {
    "claim": "It gives you glowing skin and thicker hair",
-   "reality": "We couldn't find a single placebo-controlled trial of swallowed colostrum for skin or hair. Sellers have started their own studies, but the ones we found have no placebo group.",
+   "reality": "We couldn't find a single finished placebo trial of swallowed colostrum for skin or hair. A seller's 35-person study had no placebo. A trial with a placebo is registered, but results aren't expected until about 2028.",
    "sources": []
   },
   {
@@ -1821,8 +1926,8 @@
    ]
   },
   {
-   "claim": "A daily scoop matches what the studies used",
-   "reality": "Usually not even close. Most trials used 10 to 60 g a day, and a popular scoop is 1 to 3 g. A few small trials did test doses that low, with mixed results.",
+   "claim": "A normal serving matches what the studies used",
+   "reality": "Usually not even close. Most trials used 10 to 60 g a day, and two popular brands use 2 g and 3 g. A few small trials did test doses that low, with mixed results.",
    "sources": [
     {
      "pmid": "27462401",
@@ -1870,7 +1975,7 @@
   },
   {
    "claim": "It works like a growth hormone",
-   "reality": "Colostrum does contain a growth factor called IGF-1. But in one trial, 20 g a day for 12 weeks didn't raise IGF-1 in the blood. One small 2002 study did see a rise, and found that swallowed IGF-1 gets broken down.",
+   "reality": "Colostrum does contain a growth factor called IGF-1. But in one trial, 20 g a day for 12 weeks didn't raise IGF-1 in the blood. Two small Finnish studies did see a rise. One of them also found that swallowed IGF-1 gets broken down.",
    "sources": [
     {
      "pmid": "31123862",
@@ -1895,12 +2000,24 @@
      "read": "abstract",
      "finding_quote": "Absorption data show that ingested 123I-rhIGF-I is fragmented in circulation",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "9338422",
+     "doi": "10.1152/jappl.1997.83.4.1144",
+     "title": "Effects of bovine colostrum supplementation on serum IGF-I, IgG, hormone, and saliva IgA during training.",
+     "first_author": "Mero A",
+     "year": 1997,
+     "journal": "Journal of applied physiology (Bethesda, Md. : 1985)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "It appears that a bovine colostrum supplement (Bioenervi) may increase serum IGF-I concentration in athletes during strength and speed training.",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "claim": "Babies need it, so adults do too",
-   "reality": "Newborns need colostrum in their first days. A healthy adult gut and immune system are already up and running. A 2014 review of 51 studies found that the ones claiming real health benefits were generally poor quality.",
+   "reality": "Newborns need their mother's colostrum, not a cow powder. Don't give this to a baby unless the baby's doctor says so. A healthy adult gut and immune system are already up and running. A 2014 review of 51 studies found that the ones claiming real health benefits were generally poor quality.",
    "sources": [
     {
      "pmid": "24571383",
@@ -1913,6 +2030,60 @@
      "read": "abstract",
      "finding_quote": "Studies suggesting clinical benefits of colostrum supplementation were generally of poor methodological quality, and results could not be confirmed by other investigators.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "38999755",
+     "doi": "10.3390/nu16132007",
+     "title": "A Review: The Effect of Bovine Colostrum on Immunity in People of All Ages.",
+     "first_author": "Duan H",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Therefore, bovine colostrum is currently not a complete substitute for breast milk.",
+     "funding_or_coi": "Several authors work for nutrition companies."
+    },
+    {
+     "pmid": "41798170",
+     "doi": "10.3389/fnut.2025.1668500",
+     "title": "The role of bovine colostrum in feeding intolerance in preterm neonates: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Yao J",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "BC cannot be recommended for preterm infants based on current evidence.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It works better than a flu shot",
+   "reality": "This comes from one 2007 Italian study of 144 healthy people. It reported fewer than half as many sick days on colostrum as after a flu shot. We read the full paper, and it doesn't describe random groups, a placebo or lab tests for flu. We found no trial confirming it. Don't skip your flu shot for a powder.",
+   "sources": [
+    {
+     "pmid": "17456621",
+     "doi": "10.1177/1076029606295957",
+     "title": "Prevention of influenza episodes with colostrum compared with vaccination in healthy and high-risk cardiovascular subjects: the epidemiologic study in San Valentino.",
+     "first_author": "Cesarone MR",
+     "year": 2007,
+     "journal": "Clinical and applied thrombosis/hemostasis : official journal of the International Academy of Clinical and Applied Thrombosis/Hemostasis",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "The study was performed as a clinical registry trial.",
+     "funding_or_coi": "The full text names the product used and its maker, but we saw no funding or conflict of interest statement."
+    },
+    {
+     "pmid": "17456621",
+     "doi": "10.1177/1076029606295957",
+     "title": "Prevention of influenza episodes with colostrum compared with vaccination in healthy and high-risk cardiovascular subjects: the epidemiologic study in San Valentino.",
+     "first_author": "Cesarone MR",
+     "year": 2007,
+     "journal": "Clinical and applied thrombosis/hemostasis : official journal of the International Academy of Clinical and Applied Thrombosis/Hemostasis",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "The days of disease in the colostrum group were 30% of those recorded in the vaccination group (P < .05).",
+     "funding_or_coi": "The full text names the product used and its maker, but we saw no funding or conflict of interest statement."
     }
    ]
   }
@@ -1920,7 +2091,7 @@
  "proposed_claims": [
   {
    "name": "IGF-1",
-   "why": "The main worry for tested athletes. Several trials measured it (Davison 2020, Mero 2002, Buckley 2002 and 2003, Duff 2014) and it has no row of its own. It could be a safety row; for now it's in Safety and Myths."
+   "why": "The main worry for tested athletes. Several trials measured it (Davison 2020, Mero 1997 and 2002, Kuipers 2002, Buckley 2002 and 2003, Duff 2014) and it has no row of its own. It could be a safety row; for now it's in Safety and Myths."
   },
   {
    "name": "Banned Substances",
@@ -1932,8 +2103,10 @@
   "Respiratory Infections: the 2016 and 2022 pooled results would be 'moderate' under the 20% line (0.56 to 0.64). We graded it small because the interval for separate illnesses nearly touches no effect (0.99) and the three newest trials (214 people) aren't in either pool and found no overall benefit. The letter is C either way.",
   "Hałasa 2022: only the abstract was available, so its list of 7 trials is unknown. Its authors later ran trials with sachets from Genactiv.",
   "WADA and USADA pages couldn't be opened from this session. Search previews suggest colostrum isn't named on the banned list but that athletes are told to use it at their own risk. The page only says what published papers report. Someone should open the current WADA and USADA pages before this goes public.",
-  "The 1 to 3 g serving size comes from the task brief and two company-registered studies (NCT07756866, 3 g a day; NCT05831527, 2 g a day). There is no paper to cite for it.",
-  "Funding wasn't visible in the abstracts of most trials, so 'who paid' is only partly answered. Known product suppliers: Neovite (Jones 2014, March 2017 and 2019), NZMP (Crooks 2006 and 2010), Numico (Shing 2007 and 2013), Genactiv (the student trial, Hałasa 2017 and 2020).",
+  "Serving size: 2 to 3 g comes from two company-registered studies opened on ClinicalTrials.gov (NCT05831527, ARMRA, two 1 g sachets a day; NCT07756866, Cowboy Colostrum, two scoops holding 3 g). Registry records have no DOI or PMID, so they're cited in the text by number. Other brands may differ, and a planned trial (NCT07856979) uses 3 to 6 g.",
+  "NCT07856979 (Bovita Labs, 140 people planned, placebo-controlled, gut comfort, hair and skin) was opened on 2026-12-23: not yet recruiting, estimated finish September 2028. Check the record again before launch and once a year.",
+  "Cesarone 2007 was read in full through Consensus. Days of illness in healthy people over 3 months were 4.6 on colostrum and 11.3 after vaccination in Table 3, while the text says 30%. We wrote 'fewer than half', which fits both numbers. It isn't counted under Respiratory Infections because it doesn't describe random assignment.",
+  "Funding wasn't visible in the abstracts of most trials, so 'who paid' is only partly answered. Known product suppliers: Neovite (Jones 2014, March 2017 and 2019), NZMP (Crooks 2006 and 2010), Numico (Shing 2007 and 2013), Genactiv (the student trial, Hałasa 2017 and 2020). The student trial's own drop-outs were high too: 234 started and 158 were analyzed.",
   "Raymond Playford and Tania Marchbank, authors of early gut trials, were listed at Pantheryx, a colostrum company, on a 2020 paper. We didn't see whether they had ties when the 2001, 2011 and 2016 trials ran.",
   "Muscle Mass and Muscle Strength: Kerksick 2007 compared colostrum with casein and whey in a 4-group trial of 49 people, so each group was only about 12.",
   "Statements with no source of their own: capsule sizes, that many labels don't say when colostrum was collected, that newborns need colostrum, how hair changes over time, that lactose intolerance depends on dose, and the pregnancy, immune and gut disease cautions."
@@ -1970,9 +2143,14 @@
    "results": 5
   },
   {
+   "tool": "PubMed",
+   "query": "colostrum AND (influenza OR flu) AND (vaccination OR vaccine) AND bovine; no human trial confirming Cesarone 2007",
+   "results": 11
+  },
+  {
    "tool": "ClinicalTrials.gov",
-   "query": "bovine colostrum; two company-run studies opened (NCT07756866, NCT05831527)",
-   "results": null
+   "query": "intervention \"bovine colostrum\", condition skin OR hair OR bloating OR \"gut health\" OR wrinkles; opened NCT07856979, NCT07756866, NCT05831527",
+   "results": 4
   },
   {
    "tool": "OpenAlex resolve_references",
