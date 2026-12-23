@@ -150,8 +150,8 @@
     return [r[0] === null ? lo : Math.max(lo, r[0]), r[1] === null ? hi : Math.min(hi, r[1])];
   }
   function rangeText(test, ref, unit) {      // "10 to 1100 lb"
-    var g = limits(ref, unit), step = unit === "s" ? 1 : test.kind === "height" ? 1 : g[1] > 100 ? 5 : 1;
-    var lo = Math.ceil(g[0] / step - 1e-9) * step, hi = Math.floor(g[1] + 1e-9);      // the top is a record: never rounded further down than the slider goes
+    var g = limits(ref, unit), step = unit === "lb" || unit === "kg" ? 5 : 1;
+    var lo = Math.ceil(g[0] / step - 1e-9) * step, hi = Math.floor(g[1] * 10 + 1e-9) / 10;      // the top is a record, and says exactly what the slider and the form go to (97.5, not 97)
     return show(test, lo, unit) + " to " + full(test, hi, unit);
   }
   function rangeMessage(test, ref, unit) { return "Enter a" + (/^[aeiou]/i.test(test.noun) ? "n " : " ") + test.noun + " from " + rangeText(test, ref, unit) + "."; }
@@ -162,6 +162,8 @@
     if (test.kind === "bpm" && score !== Math.round(score)) throw new Problem("value", "Enter your pulse as a whole number.");
     var g = limits(ref, unit);
     if (test.kind === "reps" && (score < g[0] || score > g[1])) throw new Problem("value", "Enter from 0 to " + g[1].toLocaleString("en-US") + " reps.");
+    // A pulse this high at rest is a typo, a pulse taken on the move, or a reason to get help: never a rank to share.
+    if (test.kind === "bpm" && score > g[1]) throw new Problem("value", "That\u2019s very high for a resting pulse. Sit still for five minutes and count again. Still over " + g[1] + "? Call a doctor.");
     if (score < g[0] - 1e-9 || score > g[1] + 1e-9) throw new Problem("value", rangeMessage(test, ref, unit));
     return score;
   }
