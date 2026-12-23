@@ -712,20 +712,20 @@ const VIEWS = [
     await m.ctx.close();
   }
 
-  // the fold (H9): on a 390 x 844 phone at least 24 px of the first habit row shows above the tab bar; on a 360 x 780
-  // phone the row may start just under it, so the "Up next" cue sits on the card's bottom edge, whole and above the bar
+  // the fold (H9): on a 390 x 844 phone and on a 360 x 780 one, at least 24 px of the first habit row shows above the
+  // tab bar on the first screen. The card's gaps were eased back towards 16 px only as far as that allows, and the
+  // "Up next" cue that used to sit on the card's bottom edge on small phones is gone (no cue at any width: at 320 px
+  // wide, a 568 px tall phone has the card's edge under the tab bar too, so a cue there helps no one)
   {
     const fold = (p) => p.evaluate(() => { const r = document.querySelector(".hb-list .hb-row").getBoundingClientRect(), t = document.querySelector(".mb-tabs").getBoundingClientRect();
       const c = document.querySelector(".hb-peek"), cr = c && c.getClientRects().length ? c.getBoundingClientRect() : null;
-      const at = cr && document.elementFromPoint(cr.left + cr.width / 2, cr.top + cr.height / 2);
-      return { row: Math.round(r.top), tabs: Math.round(t.top), vh: innerHeight, scrollY, cue: cr && { top: Math.round(cr.top), bottom: Math.round(cr.bottom), onTop: !!(at && c.contains(at)), text: c.textContent.trim(), icon: !!c.querySelector("svg") } }; });
-    const m1 = await open(b, { width: 390, height: 844 }); const f1 = await fold(m1.page);
-    ok(f1.scrollY === 0 && f1.tabs < f1.vh && f1.row + 24 <= f1.tabs, "390 x 844: at least 24 px of the first habit row shows above the tab bar on the first screen (row top " + f1.row + ", tab bar top " + f1.tabs + ")");
-    await m1.ctx.close();
-    const m2 = await open(b, { width: 360, height: 780 }); const f2 = await fold(m2.page);
-    ok(f2.scrollY === 0 && (f2.row + 24 <= f2.tabs || (!!f2.cue && f2.cue.top >= 0 && f2.cue.bottom <= f2.tabs && f2.cue.onTop && /\S/.test(f2.cue.text) && f2.cue.icon)),
-      "360 x 780: the first row shows above the tab bar, or the cue on the card's edge is whole, on top and above it (" + JSON.stringify(f2) + ")");
-    await m2.ctx.close();
+      return { row: Math.round(r.top), tabs: Math.round(t.top), vh: innerHeight, scrollY, cue: c ? (cr ? c.textContent.trim() || "shown" : "hidden") : null }; });
+    for (const [w, h] of [[390, 844], [360, 780], [320, 568]]) {
+      const m = await open(b, { width: w, height: h }); const f = await fold(m.page);
+      if (w >= 360) ok(f.scrollY === 0 && f.tabs < f.vh && f.row + 24 <= f.tabs, w + " x " + h + ": at least 24 px of the first habit row shows above the tab bar on the first screen (row top " + f.row + ", tab bar top " + f.tabs + ")");
+      ok(f.cue === null, w + " x " + h + ": no \"Up next\" cue on the card's edge (" + JSON.stringify(f.cue) + ")");
+      await m.ctx.close();
+    }
   }
   // week to week on a phone: the date line's controls (48 x 48, named "Earlier week" / "Later week") move a week, the
   // separate Earlier / Later row is gone on today, and a tap on a day in the strip opens that day and marks it current

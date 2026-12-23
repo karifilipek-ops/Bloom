@@ -70,10 +70,12 @@ const calls = (m, fn) => m.log.filter((x) => x.path === "/rest/v1/rpc/" + fn).ma
 const seen = (p) => p.evaluate(() => window.__seen);
 // a real tap at the control's place on screen (no waiting for it to be "ready", as a finger doesn't)
 async function tapIn(p, loc) { await loc.evaluate((e) => e.scrollIntoView({ block: "center" })); await tap(p, loc); }   // (scrolled clear of the tab bar first)
-// (a control off the screen, or under the tab bar, is scrolled into view first, as a finger would: the Pixel aura panel
-// is taller than the old members strip, so the lower rows start below the fold on a phone)
+// (a control off the screen, or under the tab bar or the Undo bar, is scrolled into view first, as a finger would: the
+// Pixel aura panel is taller than the old members strip, so the lower rows start below the fold on a phone, and after a
+// check-off the next row moves up to where the Undo bar floats over it)
 async function tap(p, loc) {
-  await loc.evaluate((e) => { const r = e.getBoundingClientRect(), bar = document.querySelector(".mb-tabs"), floor = bar ? bar.getBoundingClientRect().top : innerHeight;
+  await loc.evaluate((e) => { const r = e.getBoundingClientRect(), bar = document.querySelector(".mb-tabs"), ub = document.querySelector(".mb-hbundo");
+    const floor = Math.min(bar ? bar.getBoundingClientRect().top : innerHeight, ub && ub.getClientRects().length ? ub.getBoundingClientRect().top : innerHeight);
     if (r.top < 0 || r.bottom > floor) e.scrollIntoView({ block: "center" }); }, null, { timeout: 5000 });   // a missing control fails in 5 s
   const bx = await loc.boundingBox({ timeout: 5000 }); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2);
 }
