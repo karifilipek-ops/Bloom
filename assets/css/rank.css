@@ -121,6 +121,9 @@ html body.clean.rank main #rk-entry[data-kind="lift"] .field-invalid input { bor
 html body.clean.rank main #rk-entry .actions { margin: 0; }
 html body.clean.rank main #rk-entry .actions .btn { width: 100%; min-height: 46px; margin: 0; padding: 3px 10px 0; border-radius: 12px; font-size: 22px; letter-spacing: .1em; }
 html body.clean.rank main #rk-entry .form-error { order: -1; box-sizing: border-box; margin: 0 0 12px; text-align: center; overflow: hidden; }      /* over the button, which stays where it is */
+html body.clean.rank main #rk-entry .form-error.rk-held { display: flex; align-items: center; justify-content: center; }
+html body.clean.rank main #rk-entry .form-error.rk-held[hidden] { display: flex !important; visibility: hidden; }      /* answered: its room stays, or the form would drop under the finger */
+@media (prefers-reduced-motion: no-preference) { html body.clean.rank main #rk-entry .form-error.rk-held:not(.rk-again) { animation: rk-dim .18s ease-out backwards; } }
 @media (prefers-reduced-motion: no-preference) { html body.clean.rank main #rk-entry .form-error:not(.rk-again) { animation: rk-err .22s cubic-bezier(.22, 1, .36, 1) backwards; } }      /* the sheet grows to make room; it doesn't snap */
 @keyframes rk-err { from { max-height: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; opacity: 0; } to { max-height: 90px; } }
 
@@ -145,6 +148,7 @@ html body.clean.rank main #rk-entry .is-unset :is(.val, #bf-out) { color: #75757
 html body.clean.rank main .field-invalid input[type="range"] { border: 0; background: transparent; }
 html body.clean.rank main .field-invalid:has(input[type="range"]) label .val { border-color: var(--err); }
 html body.clean.rank main .field-invalid > .unit-row .label { color: var(--err); }
+html body.clean.rank main #rk-entry .field-invalid .stepper { margin-block: -1px; }      /* the red outline is 1px thicker: the form keeps its height */
 html body.clean.rank main .bf-guide.rk-folding summary::before { content: "+"; }      /* on its way shut */
 body.rank .rk-time { display: flex; gap: 10px; }
 body.rank .rk-time > .unit-wrap { flex: 1 1 0; min-width: 0; }

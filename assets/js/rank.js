@@ -197,7 +197,7 @@
     var from = done[id] && done[id].from;
     if (from) { A.units = from.units; A.sex = from.sex; A.by[id] = Object.assign({}, from.entry); if (test.kind === "height" || test.kind === "ffmi") A.height = from.height; }
     $("rk-icon").src = test.icon; $("sec-entry").textContent = test.name;
-    owing = null; foldNow();
+    owing = null; foldNow(); freeRoom();
     drawEntry(); sheets.entry.open(still); entry.querySelector(".rk-bottom-body").scrollTop = 0;
   }
   // Closed without "See where I rank": a result keeps the answers it came from. A test without one keeps what was typed so far.
@@ -638,9 +638,16 @@
       var rest = n.getAttribute("aria-describedby").replace(/\s*\brk-error\b/, "").trim();
       if (rest) n.setAttribute("aria-describedby", rest); else n.removeAttribute("aria-describedby");
     });
-    var box = $("rk-error"); if (box) { box.removeAttribute("id"); errorAt = performance.now(); }
+    var box = $("rk-error"); if (box) { box.removeAttribute("id"); errorAt = performance.now(); holdRoom(box); }
     if (left) problem(left, true);
   }
+  // An answered note leaves its room behind. The sheet stands on the bottom of the screen, so without it the whole form dropped
+  // under the finger, and a second tap on "+" landed on Female.
+  function holdRoom(box) {
+    box.classList.add("rk-held", "rk-again");      // its full height, even while it is still opening
+    box.style.minHeight = box.offsetHeight + "px";
+  }
+  function freeRoom() { var box = entry.querySelector(".rk-held"); if (box) { box.classList.remove("rk-held", "rk-again"); box.style.minHeight = ""; } }
   entry.addEventListener("input", function (e) { if (e.target !== $("bf")) clearError(); });      // the slider: setFat
 
   var waiting = "";       // the test whose numbers a submit is waiting for

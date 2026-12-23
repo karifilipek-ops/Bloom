@@ -29,7 +29,25 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
       const riding = new Set(document.getAnimations().map((a) => a.effect && a.effect.pseudoElement).filter(Boolean));
       pieces.forEach((p) => { if (!riding.has("::view-transition-group(" + p.name + ")")) t.off.push(p.name + " never moves: it sits on top of the page being left"); });
     });
+    // What sits below the first panel never slides in behind it: on every frame it is at least as far below the panel's bottom edge as it ends up.
+    const at = (g) => { const c = getComputedStyle(document.documentElement, "::view-transition-group(" + g + ")"), m = new DOMMatrixReadOnly(c.transform === "none" ? "" : c.transform); return { top: m.f, bottom: m.f + parseFloat(c.height) }; };
+    const gaps = []; let pg = null;
+    const riding = () => document.getAnimations().map((a) => a.effect && a.effect.pseudoElement).filter(Boolean);
+    const gap = () => {
+      if (t.done) return;
+      const r = riding();
+      if (r.includes("::view-transition-group(bm-surface)")) {
+        pg = pg || (r.map((x) => (x.match(/^::view-transition-group\((page-(?!home\)).+)\)$/) || [])[1]).filter(Boolean))[0];
+        const g = pg ? at(pg).top - at("bm-surface").bottom : NaN;
+        if (isFinite(g)) gaps.push(Math.round(g));
+      }
+      requestAnimationFrame(gap);
+    };
+    requestAnimationFrame(gap);
     e.viewTransition.finished.then(() => setTimeout(() => {
+      const end = document.documentElement.classList.contains("home") || location.pathname === "/" ? gaps[0] : gaps[gaps.length - 1];
+      if (t.kind === "A" && gaps.length < 5) t.off.push("what is below the first panel was not measured (" + gaps.length + " frames)");
+      if (gaps.length && Math.min(...gaps) < end - 3) t.off.push("what is below the first panel starts " + Math.round(end - Math.min(...gaps)) + "px too high, behind the panel");
       pieces.forEach((p) => {
         const is = box(p.n.getBoundingClientRect());
         if (p.name === "bm-hicon") { is[1] = p.was[1]; }                                       // it floats
