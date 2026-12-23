@@ -15,8 +15,8 @@
    "claim": "Muscle Mass",
    "effect": "none",
    "direction": "neutral",
-   "studies": 8,
-   "studies_basis": "Counted by hand: controlled trials of glutamine alone that measured lean mass. A 2019 meta-analysis also pooled lean mass in athletes and found no change, but its summary doesn't say how many trials that number used. Hozoori 2016 (doaj.org/article/5a039b4eaf00495cb7f4c3c534c7ec8a) was read as an abstract and has no DOI or PubMed entry. The Ghanbarzadeh 2011 abstract doesn't say how groups were formed. Left out: mixes such as HMB, arginine and glutamine, or creatine and glutamine, and one trial that only measured arm size.",
+   "studies": 7,
+   "studies_basis": "Counted by hand: controlled trials of glutamine alone that measured lean mass. A 2019 meta-analysis also pooled lean mass in athletes and found no change, but its summary doesn't say how many trials that number used. Hozoori 2016 (doaj.org/article/5a039b4eaf00495cb7f4c3c534c7ec8a) was read as an abstract and has no DOI or PubMed entry. The Ghanbarzadeh 2011 abstract doesn't say how groups were formed. Left out: mixes such as HMB, arginine and glutamine, or creatine and glutamine, one trial that only measured arm size, and one lifting trial that only reported body fat percentage. A trial in 30 boys with a muscle-wasting disease is also left out. It found no benefit either.",
    "counted_trials": [
     {
      "pmid": "11822473",
@@ -26,11 +26,6 @@
     {
      "pmid": "24688278",
      "who": "Finn 2003",
-     "result": "none"
-    },
-    {
-     "pmid": null,
-     "who": "Thistlethwaite 2005",
      "result": "none"
     },
     {
@@ -59,17 +54,17 @@
      "result": "benefit"
     }
    ],
-   "participants": 190,
+   "participants": 178,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
-   "grade_reason": "Five of eight small trials found no extra muscle, and a review that pooled trials in athletes agrees. Three did report a gain, including one 8-week lifting trial.",
+   "grade_reason": "Four of seven small trials found no extra muscle, and a review that pooled trials in athletes agrees. Three did report a gain, including one 8-week lifting trial.",
    "effect_number": "After 6 weeks of lifting, lean mass rose 2% with glutamine and 1.7% with placebo, no clear difference. We found no combined number in kg.",
    "real_life": "Six weeks of lifting built the same amount of muscle with a glutamine drink as with a dummy drink.",
    "groups": [
     {
      "group": "People who lift",
-     "finding": "Three trials of 6 to 8 weeks. Two (43 people) found no extra muscle, even on a very high dose of around 50 g a day. One, in 30 male students on 0.35 g per kg a day, reported more muscle than placebo."
+     "finding": "Two trials of 6 to 8 weeks. One, in 31 people, found no extra muscle, even on a very high dose of around 50 g a day. The other, in 30 male students on 0.35 g per kg a day, found about 2.9 kg more lean mass vs 0.9 kg on placebo."
     },
     {
      "group": "Soccer players",
@@ -86,7 +81,7 @@
    ],
    "dose": "2 to 50 g a day",
    "duration": "12 days to 3 months",
-   "plain_english": "Glutamine doesn't seem to build extra muscle. Your muscles are full of it, which is how it got its reputation, but your body also makes its own. In most trials, people gained no more than those on a placebo. One small lifting trial in students did report a gain, but two others didn't.",
+   "plain_english": "Glutamine doesn't seem to build extra muscle. Your muscles are full of it, which is how it got its reputation, but your body also makes its own. In most trials, people gained no more than those on a placebo. One small lifting trial in students did report a gain, but another found none.",
    "sources": [
     {
      "pmid": "11822473",
@@ -125,18 +120,6 @@
      "funding_or_coi": "A 1999 conference report of what looks like the same trial names a university nutrition program (Ethel Austin Martin Program) as funder."
     },
     {
-     "pmid": null,
-     "doi": "10.1249/00005768-200505001-00240",
-     "title": "The Effects Of Glutamine On Muscle Strength And Body Composition",
-     "first_author": "Thistlethwaite JR",
-     "year": 2005,
-     "journal": "Medicine & Science in Sports & Exercise",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Glutamine supplementation does not increase muscle strength or significantly change body composition following resistive training.",
-     "funding_or_coi": null
-    },
-    {
      "pmid": "32007996",
      "doi": "10.1159/000505328",
      "title": "Can Short Bouts of Exercise (\"Exercise Snacks\") Improve Body Composition in Adolescents with Type 1 Diabetes? A Feasibility Study.",
@@ -159,9 +142,9 @@
      "year": 2012,
      "journal": "Journal of Human Sport and Exercise",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "improved body composition (increased body mass, fat-free mass and reduced body fat)",
-     "funding_or_coi": "Run by authors at Islamic Azad University and the University of Kurdistan, Iran. We could only open the abstract, which doesn't name a funder."
+     "funding_or_coi": "Run by authors at Islamic Azad University and the University of Kurdistan, Iran. We didn't see a funder named in the parts we read."
     },
     {
      "pmid": null,
@@ -199,7 +182,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 5,
-   "studies_basis": "Counted by hand, because no meta-analysis pools strength. Randomized trials of glutamine alone lasting 15 days or more that measured maximum strength (one-rep max, knee strength on a machine or grip). A police trial that used push-ups and jumps is left out.",
+   "studies_basis": "Counted by hand, because no meta-analysis pools strength. Randomized trials of glutamine alone lasting 15 days or more that measured maximum strength (one-rep max, knee strength on a machine or grip). Left out: a police trial that used push-ups and jumps, a trial in boys with a muscle-wasting disease (no strength gain), and a 2026 report after knee surgery that hasn't been peer reviewed.",
    "counted_trials": [
     {
      "pmid": "11822473",
@@ -339,9 +322,9 @@
      "year": 2012,
      "journal": "Journal of Human Sport and Exercise",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "the GL group showed significantly greater increases in upper and lower body strength, explosive muscular power, blood testosterone, GH and IGF-1 when compared to the PL group",
-     "funding_or_coi": "Run by authors at Islamic Azad University and the University of Kurdistan, Iran. We could only open the abstract, which doesn't name a funder."
+     "funding_or_coi": "Run by authors at Islamic Azad University and the University of Kurdistan, Iran. We didn't see a funder named in the parts we read."
     }
    ]
   },
@@ -375,7 +358,7 @@
     {
      "pmid": null,
      "who": "Mohtadinia 2014",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": null,
@@ -397,7 +380,7 @@
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
-   "grade_reason": "Three of seven small trials found clearly less soreness, two were unclear and two found no difference. We found no review that combined them.",
+   "grade_reason": "Three of seven small trials found clearly less soreness, one was unclear and three found no difference. We found no review that combined them.",
    "effect_number": "No combined number exists. Soreness ratings 48 hours after hard leg work: 2.6 with glutamine vs 3.9 with placebo in one trial. Average over 4 days in another: 3.6 vs 4.6.",
    "real_life": "Where it worked, soreness was about 1 point lower on the study's scale for a few days. You might only just notice that.",
    "groups": [
@@ -437,21 +420,9 @@
      "read": "abstract",
      "finding_quote": "L-glutamine resulted in lower soreness ratings at 24 (2.8 ± 1.2 vs. 3.4 ± 1.2), 48 (2.6 ± 1.4 vs. 3.9 ± 1.2), and 72 (1.7 ± 1.2 vs. 2.9 ± 1.3) hr postexercise (p < .01).",
      "funding_or_coi": null
-    },
-    {
-     "pmid": null,
-     "doi": "10.31661/gmj.v3i4.177",
-     "title": "Effects of Carnitine with and without Glutamine Supplementation on Markers of Muscle Damage and Muscle Soreness among Football Players: A Randomized Controlled Clinical Trial",
-     "first_author": "Mohtadinia J",
-     "year": 2014,
-     "journal": "Galen Medical Journal",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "these supplements may reduce muscle pain after exercise",
-     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two 4-week trials at a low dose didn't prevent soreness, though one saw less pain by day 3 in men with diabetes. In athletes in heavy training, a general soreness score didn't change either.",
+   "counter_evidence": "Two 4-week trials at a low dose didn't prevent soreness, though one saw less pain by day 3 in men with diabetes. Soccer players on 2 g a day for 3 weeks showed no clear win over placebo. In athletes in heavy training, a general soreness score didn't change either.",
    "counter_sources": [
     {
      "pmid": "23997909",
@@ -476,6 +447,18 @@
      "read": "full_text",
      "finding_quote": "The scores of general muscle soreness, sleep quality and stress levels showed no significant differences between the two groups.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.31661/gmj.v3i4.177",
+     "title": "Effects of Carnitine with and without Glutamine Supplementation on Markers of Muscle Damage and Muscle Soreness among Football Players: A Randomized Controlled Clinical Trial",
+     "first_author": "Mohtadinia J",
+     "year": 2014,
+     "journal": "Galen Medical Journal",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "in all treatment groups (CRN, CRN-GLU and GLU), the level of muscle soreness decreased",
+     "funding_or_coi": null
     }
    ]
   },
@@ -489,7 +472,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 7,
-   "studies_basis": "Counted by hand: randomized trials of glutamine alone that measured strength, power or movement coming back after hard exercise. Najarzadeh 2015 (jams.arakmu.ac.ir/article-1-3237-fa.html) has no DOI or PubMed entry and was read as an abstract. Two badminton papers from one group (2021 and 2024) describe the same design and sample size, so we counted them once.",
+   "studies_basis": "Counted by hand: randomized trials of glutamine alone that measured strength, power or movement coming back after hard exercise. Najarzadeh 2015 (jams.arakmu.ac.ir/article-1-3237-fa.html) has no DOI or PubMed entry and was read as an abstract. Two badminton papers from one group (2021 and 2024) describe the same design and sample size, so we counted them once. The thesis (Piattoly 2005) says people recovered sooner on glutamine, but its summary only compares each group with its own start, so we count it as no benefit.",
    "counted_trials": [
     {
      "pmid": null,
@@ -514,12 +497,12 @@
     {
      "pmid": null,
      "who": "Najarzadeh 2015",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": null,
      "who": "Piattoly 2005",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "23997909",
@@ -531,7 +514,7 @@
    "consistency": "low",
    "quality": "serious_concerns",
    "grade": "C",
-   "grade_reason": "Most of seven small trials lean positive, but several were weak: one is an unpublished thesis, and two used plain mineral water or no clear placebo, so people could tell what they got.",
+   "grade_reason": "Three of seven small trials clearly beat the comparison group, two were partly positive and two found no benefit. Several were weak: one is an unpublished thesis, and two used plain mineral water or no clear placebo, so people could tell what they got.",
    "effect_number": "No combined number exists. Leg strength over the 4 days after 100 drop jumps averaged 85% of normal with glutamine vs 75% with placebo.",
    "real_life": "In one double-blind trial, legs were back to 91% of normal strength after 3 days vs 86% on placebo. That was clear in one of three strength tests, with a second one better in men only.",
    "groups": [
@@ -660,15 +643,15 @@
    "safety_label": null,
    "id": "muscle-damage",
    "claim": "Muscle Damage",
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 9,
-   "studies_basis": "Counted by hand: controlled trials of glutamine alone that measured creatine kinase or similar signs of muscle damage after exercise. Two (Sasaki 2013 and Ramallo 2013) don't say how groups were formed. Three were read as abstracts and have no PubMed entry: Najarzadeh 2015 (jams.arakmu.ac.ir/article-1-3237-fa.html), Biniaz 2018 (doaj.org/article/55042465729b4c7a95f47a3c205a1a0f) and Ramallo 2013 (article.sapub.org/pdf/10.5923.j.sports.20130301.02.pdf).",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 12,
+   "studies_basis": "Counted by hand: controlled trials of glutamine alone that measured creatine kinase or similar signs of muscle damage after exercise. Some, such as Sasaki 2013 and Ramallo 2013, don't say how groups were formed. A trial only counts as a win if glutamine beat the comparison group, not just its own starting point. Four were read as abstracts and have no PubMed entry: Lee 2016 (openalex.org/W2469872480), Najarzadeh 2015 (jams.arakmu.ac.ir/article-1-3237-fa.html), Biniaz 2018 (doaj.org/article/55042465729b4c7a95f47a3c205a1a0f) and Ramallo 2013 (article.sapub.org/pdf/10.5923.j.sports.20130301.02.pdf). Lee 2016 compared glutamine with taking nothing, so people knew what they got.",
    "counted_trials": [
     {
      "pmid": null,
      "who": "Mohtadinia 2014",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "34204359",
@@ -678,12 +661,12 @@
     {
      "pmid": "23348981",
      "who": "Sasaki 2013",
-     "result": "benefit"
+     "result": "none"
     },
     {
      "pmid": "29511657",
      "who": "Tritto 2018",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": null,
@@ -709,29 +692,107 @@
      "pmid": null,
      "who": "Ramallo 2013",
      "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Lee 2016 (pentathletes)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Nomura 2014",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Koo 2014",
+     "result": "none"
     }
    ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
-   "grade_reason": "Nine small trials split: three saw lower muscle enzymes in the blood, two were unclear and four saw no difference.",
-   "effect_number": "No combined number exists. 3 of 9 trials found lower creatine kinase, the main muscle enzyme that leaks into blood.",
+   "grade": "D",
+   "grade_reason": "Nine of 12 small trials didn't show a clear win over the comparison group. Two found lower muscle enzymes in the blood, and one saw it only in men with diabetes.",
+   "effect_number": "No combined number exists. 2 of 12 trials found clearly lower creatine kinase, the main muscle enzyme that leaks into blood.",
    "real_life": "It's a number on a blood test. You wouldn't notice it in the gym.",
    "groups": [
     {
-     "group": "Athletes in season",
-     "finding": "In 12 pro basketball players, 6 g a day for 20 days lowered creatine kinase compared with placebo."
+     "group": "Athletes in training",
+     "finding": "In 12 pro basketball players, 6 g a day for 20 days lowered creatine kinase compared with placebo. In 14 pentathletes, a week at 0.1 g per kg a day lowered it compared with taking nothing. Five other trials in soccer players, rowers and combat athletes showed no clear win."
     },
     {
      "group": "After one brutal workout",
      "finding": "Four trials checked for muscle damage after a single hard session of leg work or bench press. None found a difference."
     }
    ],
-   "dose": "3 to 30 g a day",
+   "dose": "2 to 30 g a day",
    "duration": "1 day to 4 weeks",
-   "plain_english": "Hard workouts leak muscle enzymes into your blood. Some studies saw less of that with glutamine and slightly more didn't. Either way, it's a lab marker, so don't buy it for this alone.",
+   "plain_english": "Hard workouts leak muscle enzymes into your blood. Two small studies saw less of that with glutamine, but most didn't show a clear win over a placebo. Either way, it's a lab marker, so don't buy it for this.",
    "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1016/s1728-869x(12)60007-0",
+     "title": "Glutamine Supplementation in Recovery From Eccentric Exercise Attenuates Strength Loss and Muscle Soreness",
+     "first_author": "Street B",
+     "year": 2011,
+     "journal": "Journal of Exercise Science & Fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-glutamine supplementation did not affect the magnitude or temporal nature of the creatine kinase response.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24868432",
+     "doi": "10.5812/asjsm.34234",
+     "title": "Surface Electromyography Assessments of the Vastus medialis and Rectus femoris Muscles and Creatine Kinase after Eccentric Contraction Following Glutamine Supplementation.",
+     "first_author": "Rahmani-Nia F",
+     "year": 2014,
+     "journal": "Asian journal of sports medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The difference of CK level between the groups was also not significant.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29511657",
+     "doi": "10.12965/jer.1835154.577",
+     "title": "Effect of rapid weight loss and glutamine supplementation on immunosuppression of combat athletes: a double-blind, placebo-controlled study.",
+     "first_author": "Tritto ACC",
+     "year": 2018,
+     "journal": "Journal of exercise rehabilitation",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "creatine kinase levels were increased in placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.31661/gmj.v3i4.177",
+     "title": "Effects of Carnitine with and without Glutamine Supplementation on Markers of Muscle Damage and Muscle Soreness among Football Players: A Randomized Controlled Clinical Trial",
+     "first_author": "Mohtadinia J",
+     "year": 2014,
+     "journal": "Galen Medical Journal",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "activity of CK before and after exercise, in CRN and CRN-GLU groups significantly decreased as compared to pre-phase intervention",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1589/jpts.26.1241",
+     "title": "Effects of Supplementation with BCAA and L-glutamine on Blood Fatigue Factors and Cytokines in Juvenile Athletes Submitted to Maximal Intensity Rowing Performance",
+     "first_author": "Koo GH",
+     "year": 2014,
+     "journal": "Journal of Physical Therapy Science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the level of CK appeared lower in the GS group alone at recovery stage than at the end of exercise",
+     "funding_or_coi": "Supported by the Dong-A University research fund."
+    }
+   ],
+   "counter_evidence": "Two small trials found lower muscle enzymes than the comparison group: pro basketball players over 20 days and pentathletes over 7 days. In three trials of combat athletes, enzymes rose on placebo but not on glutamine, though none showed a real gap between the groups.",
+   "counter_sources": [
     {
      "pmid": "34204359",
      "doi": "10.3390/nu13062073",
@@ -758,53 +819,14 @@
     },
     {
      "pmid": null,
-     "doi": "10.31661/gmj.v3i4.177",
-     "title": "Effects of Carnitine with and without Glutamine Supplementation on Markers of Muscle Damage and Muscle Soreness among Football Players: A Randomized Controlled Clinical Trial",
-     "first_author": "Mohtadinia J",
+     "doi": "10.32216/hirosakiigaku.64.2-4_144",
+     "title": "Effects of L-glutamine intake on muscle fatigue and neutrophil functions during a judo training camp",
+     "first_author": "Nomura T",
      "year": 2014,
-     "journal": "Galen Medical Journal",
+     "journal": "Hirosaki igaku",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "L-Carnitine and L-Glutamine supplementation for 21 days significantly decreased Creatine Kinase activity",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "29511657",
-     "doi": "10.12965/jer.1835154.577",
-     "title": "Effect of rapid weight loss and glutamine supplementation on immunosuppression of combat athletes: a double-blind, placebo-controlled study.",
-     "first_author": "Tritto ACC",
-     "year": 2018,
-     "journal": "Journal of exercise rehabilitation",
-     "type": "RCT",
-     "read": "full_text",
-     "finding_quote": "creatine kinase levels were increased in placebo",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "Four trials of a single hard workout found no difference in muscle damage.",
-   "counter_sources": [
-    {
-     "pmid": "24868432",
-     "doi": "10.5812/asjsm.34234",
-     "title": "Surface Electromyography Assessments of the Vastus medialis and Rectus femoris Muscles and Creatine Kinase after Eccentric Contraction Following Glutamine Supplementation.",
-     "first_author": "Rahmani-Nia F",
-     "year": 2014,
-     "journal": "Asian journal of sports medicine",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "The difference of CK level between the groups was also not significant.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": null,
-     "doi": "10.1016/s1728-869x(12)60007-0",
-     "title": "Glutamine Supplementation in Recovery From Eccentric Exercise Attenuates Strength Loss and Muscle Soreness",
-     "first_author": "Street B",
-     "year": 2011,
-     "journal": "Journal of Exercise Science & Fitness",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "L-glutamine supplementation did not affect the magnitude or temporal nature of the creatine kinase response.",
+     "finding_quote": "levels of all myogenic enzymes tended to be increased from pre-camp to post-camp in the control group",
      "funding_or_coi": null
     }
    ]
@@ -819,7 +841,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 17,
-   "studies_basis": "Counted by hand: controlled trials comparing glutamine (free, alanyl-glutamine or peptide) with a similar drink without it, on a time trial, time to exhaustion or aerobic fitness. A 2019 meta-analysis pooled aerobic fitness in athletes and found no effect, but its summary gives no trial count. Three were read as abstracts and have no DOI or PubMed entry: Barari 2015 (Glutamine Supplementation and Resistance Training on Anthropometric Indices, openalex.org/W2222067732), Hozoori 2016 (doaj.org/article/5a039b4eaf00495cb7f4c3c534c7ec8a) and Iri 2021 (journal.aesasport.com/index.php/AESA-Conf/article/view/233). Amin 2017 only reports before and after changes, so it's coded split.",
+   "studies_basis": "Counted by hand: controlled trials comparing glutamine (free, alanyl-glutamine or peptide) with a similar drink without it, on a time trial, time to exhaustion or aerobic fitness. A 2019 meta-analysis pooled aerobic fitness in athletes and found no effect, but its summary gives no trial count. Three were read as abstracts and have no DOI or PubMed entry: Barari 2015 (Glutamine Supplementation and Resistance Training on Anthropometric Indices, openalex.org/W2222067732), Hozoori 2016 (doaj.org/article/5a039b4eaf00495cb7f4c3c534c7ec8a) and Iri 2021 (journal.aesasport.com/index.php/AESA-Conf/article/view/233). Two trials that only beat drinking nothing, and one that only beat its own starting point (Amin 2017), count as no benefit. A trial in people with lung disease is left out. It found nothing either.",
    "counted_trials": [
     {
      "pmid": "31565753",
@@ -879,17 +901,17 @@
     {
      "pmid": null,
      "who": "Amin 2017",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "20181080",
      "who": "Hoffman 2010",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "26098280",
      "who": "McCormack 2015",
-     "result": "split"
+     "result": "none"
     },
     {
      "pmid": "18297203",
@@ -911,7 +933,7 @@
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
-   "grade_reason": "Ten of 17 small trials found nothing, including all three that timed a set distance or amount of work. Two others only beat drinking nothing at all.",
+   "grade_reason": "Thirteen of 17 small trials found no benefit, including all three that timed a set distance or amount of work. Two of the 13 only beat drinking nothing at all.",
    "effect_number": "Time trials: 20 km in 30.93 vs 31.03 minutes, a 4-minute effort in 242 vs 243 seconds, and another 20 km ride 11 seconds apart (95% range -23 to 44). No real difference in any.",
    "real_life": "Three trials timed cyclists. Glutamine didn't make them faster in any of them.",
    "groups": [
@@ -925,7 +947,7 @@
     },
     {
      "group": "Aerobic fitness after 2 to 12 weeks",
-     "finding": "Five trials: three found no edge, one of them on only about 2 g a day for most of 3 months. Two (soccer players and young female athletes) reported gains, but one only compared people before and after."
+     "finding": "Five trials: four found no edge over placebo, one of them on only about 2 g a day for most of 3 months. One, in soccer players, reported a gain."
     },
     {
      "group": "Soccer-style running",
@@ -1067,9 +1089,21 @@
      "read": "abstract",
      "finding_quote": "Time to exhaustion was significantly longer during the LD and HD trials compared to NHY.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.18869/acadpub.aassjournal.5.1.25",
+     "title": "The Effect of Glutamine and Glucose Supplementation on Maximal Aerobic Power and Hemoglobin Concentration in Athlete Young Girls",
+     "first_author": "Amin B",
+     "year": 2017,
+     "journal": "Annals of Applied Sport Science",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Short-term supplementation of glutamine (P=0.0001), glucose (P=0.0001) and glutamine-glucose (P=0.0001) improved significantly VO2max values.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two small trials found people lasted longer: soccer players on glutamine peptide plus carbs, and cyclists after 6 days of 0.3 g per kg (an unpublished thesis). Two others reported better aerobic fitness after 2 to 8 weeks.",
+   "counter_evidence": "Two small trials found people lasted longer: soccer players on glutamine peptide plus carbs, and cyclists after 6 days of 0.3 g per kg (an unpublished thesis). Another, in soccer players, reported better aerobic fitness after 8 weeks. In 8 young cyclists, peak power beat placebo but aerobic fitness didn't.",
    "counter_sources": [
     {
      "pmid": "18297203",
@@ -1105,18 +1139,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "consumption of glutamine supplement combined with exercise leads to increase in aerobic power",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": null,
-     "doi": "10.18869/acadpub.aassjournal.5.1.25",
-     "title": "The Effect of Glutamine and Glucose Supplementation on Maximal Aerobic Power and Hemoglobin Concentration in Athlete Young Girls",
-     "first_author": "Amin B",
-     "year": 2017,
-     "journal": "Annals of Applied Sport Science",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Short-term supplementation of glutamine (P=0.0001), glucose (P=0.0001) and glutamine-glucose (P=0.0001) improved significantly VO2max values.",
      "funding_or_coi": null
     }
    ]
@@ -1262,9 +1284,9 @@
      "year": 2012,
      "journal": "Journal of Human Sport and Exercise",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "improved body composition (increased body mass, fat-free mass and reduced body fat)",
-     "funding_or_coi": "Run by authors at Islamic Azad University and the University of Kurdistan, Iran. We could only open the abstract, which doesn't name a funder."
+     "funding_or_coi": "Run by authors at Islamic Azad University and the University of Kurdistan, Iran. We didn't see a funder named in the parts we read."
     },
     {
      "pmid": null,
@@ -1338,7 +1360,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 10,
-   "studies_basis": "Counted by hand: controlled human trials of oral glutamine that measured gut leakiness or gut damage markers, outside hospital care. Most tested healthy people around hard exercise. A 2024 meta-analysis (10 studies, 352 people) covers mainly ill patients, so its number is context only.",
+   "studies_basis": "Counted by hand: controlled human trials of oral glutamine that measured gut leakiness or gut damage markers, outside hospital care. Most tested healthy people around hard exercise. A 2024 meta-analysis (10 studies, 352 people) covers mainly ill patients, so its number is context only. Trials in people with Crohn's disease, AIDS, severe hepatitis or cancer are left out, whichever way they went.",
    "counted_trials": [
     {
      "pmid": "24285149",
@@ -1348,7 +1370,7 @@
     {
      "pmid": "25062931",
      "who": "Zuhl 2015",
-     "result": "benefit"
+     "result": "split"
     },
     {
      "pmid": "29058112",
@@ -1395,13 +1417,13 @@
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
-   "grade_reason": "Ten trials, nearly all small, split. Five found less leakiness or gut damage, three found no difference, one was partly positive and one found it slightly worse.",
+   "grade_reason": "Ten trials, nearly all small, split. Four found less leakiness or gut damage, two were partly positive, three found no difference and one found it slightly worse.",
    "effect_number": "No reliable combined number for healthy people. In one positive trial, the leakiness score after an hour's run was 0.027 with glutamine vs 0.060 with placebo. In a negative one it was 0.043 vs 0.034.",
    "real_life": "In one trial that asked runners about stomach symptoms, a better leakiness score didn't come with a happier stomach.",
    "groups": [
     {
      "group": "Hard exercise, often in the heat",
-     "finding": "This is where most trials were done. Four found a more protected gut and four didn't."
+     "finding": "This is where most trials were done. Three found a more protected gut, one was partly positive and four didn't."
     },
     {
      "group": "IBS after a stomach bug",
@@ -1680,7 +1702,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 7,
-   "studies_basis": "Counted by hand: controlled trials of oral glutamine outside hospital care that measured fasting glucose or HbA1c. A 2021 meta-analysis reviewed 12 trials, but only 9 measured fasting glucose, and just 5 of those used glutamine by mouth. Two of the 5 were one-day trials around surgery, so we left them out and added four newer trials. A 4-week diabetes trial where both groups took glutamine is left out.",
+   "studies_basis": "Counted by hand: controlled trials of oral glutamine outside hospital care that measured fasting glucose or HbA1c. A 2021 meta-analysis reviewed 12 trials, but only 9 measured fasting glucose, and just 5 of those used glutamine by mouth. Two of the 5 were one-day trials around surgery, so we left them out and added four newer trials. A 4-week diabetes trial where both groups took glutamine is left out. Tests of a single dose before one meal aren't counted.",
    "counted_trials": [
     {
      "pmid": "25466655",
@@ -1996,12 +2018,12 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 3,
-   "studies_basis": "Counted by hand: controlled trials of oral glutamine outside hospital care that ran kidney blood tests. The abstract of the soccer trial (Bassini-Cameron 2008) doesn't say if groups were randomized. The IBS trial (Zhou 2019) only reported whether anyone passed a high creatinine cut-off, so it's described but not counted.",
+   "studies_basis": "Counted by hand: controlled trials of oral glutamine outside hospital care that ran kidney blood tests. The abstract of the soccer trial (Bassini-Cameron 2008) doesn't say if groups were randomized. The IBS trial (Zhou 2019) only reported whether anyone passed a high creatinine cut-off, so it's described but not counted. The trial that saw a dip (Galera 2010) compares each period only with its own start in its summary, so we mark it split, not clearly worse.",
    "counted_trials": [
     {
      "pmid": "19765954",
      "who": "Galera 2010",
-     "result": "worse"
+     "result": "split"
     },
     {
      "pmid": "38808890",
@@ -2461,9 +2483,9 @@
      "year": 2012,
      "journal": "Journal of Human Sport and Exercise",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "improved body composition (increased body mass, fat-free mass and reduced body fat)",
-     "funding_or_coi": "Run by authors at Islamic Azad University and the University of Kurdistan, Iran. We could only open the abstract, which doesn't name a funder."
+     "funding_or_coi": "Run by authors at Islamic Azad University and the University of Kurdistan, Iran. We didn't see a funder named in the parts we read."
     },
     {
      "pmid": "17111006",
@@ -2630,8 +2652,8 @@
   "Scite check pending: the daily limit was used up on 2026-12-23. All cited DOIs were checked in OpenAlex instead and none is flagged as retracted. Re-check Zhou 2019 (IBS) first, because the IBS row leans on it.",
   "Every study count was done by hand, mostly from abstracts. Another reader could land one or two higher or lower.",
   "Respiratory Infections has three trials, two positive and one not. We called it too little research (D). Someone could argue mixed (C).",
-  "Muscle Mass and Body Fat: 5 of 8 trials in each found nothing, just under two thirds. We call it no effect because the only pooled result, in athletes, is also null.",
-  "Hakimi 2012 (the positive lifting trial): only the abstract could be opened, because its host rua.ua.es is blocked in this session. Funding and the size of the muscle gain are unknown.",
+  "Muscle Mass (4 of 7 trials) and Body Fat (5 of 8) fall just under two thirds with no benefit. We call both no effect because the only pooled result, in athletes, is also null.",
+  "Hakimi 2012 (the positive lifting trial): lean mass came from a body composition estimate, and the paper itself notes muscle wasn't measured directly.",
   "Blood Glucose: the pooled benefit comes partly from two one-day surgery trials. The review's table marks Mansour's fasting glucose as not significant, while the trial's own abstract says it was (P = 0.04). We followed the abstract.",
   "Letellier 2013 is in boys with Duchenne muscular dystrophy. The review marks its fasting glucose as significant, but the gap was about 1 mg/dL, so we coded it split.",
   "Ghanbarzadeh 2011, Ramallo 2013 and Sasaki 2013 don't say in the abstract that groups were randomized.",
@@ -2641,16 +2663,33 @@
   "Zhou 2019: the 5.8% placebo response is far below what IBS trials usually see. The whey placebo may have bothered some people. Results are for people who finished, not everyone who started.",
   "Castell 1996: the abstract doesn't say how drinks were assigned, so it may not be randomized.",
   "Recovery: Wismanadi 2021 and 2024 look like the same 20 athletes, but we couldn't open either full paper to prove it. Their 72-hour results differ.",
-  "Najarzadeh 2015 counts toward three rows but has no DOI or PubMed entry, so it can't sit in the source list. Its journal link is in the study count notes. The abstract gives 80 volunteers but 40 people randomized. The DOAJ record the reviewer found couldn't be opened (doaj.org is blocked in this session), so we checked the full abstract in OpenAlex.",
-  "Mohtadinia 2014 used four groups (carnitine, glutamine, both, placebo). The abstract gives one P value across groups, so the glutamine-only result is unclear.",
+  "Najarzadeh 2015 counts toward three rows but has no DOI or PubMed entry, so it can't sit in the source list. Its journal link is in the study count notes. The abstract gives 80 volunteers but 40 people randomized. The DOAJ record the reviewer found couldn't be opened (doaj.org is blocked in this session), so we checked the full abstract in OpenAlex. For Recovery it's marked split: knee movement was better at 24 hours only, and the abstract doesn't clearly say compared with whom.",
+  "Mohtadinia 2014 used four groups (carnitine, glutamine, both, placebo). In the full paper, creatine kinase fell only in the two carnitine groups, so glutamine alone counts as no benefit.",
   "Goodarzizadeh 2026: the abstract says bone density improved in all supplement groups, but the paper's own table doesn't show a clear change for glutamine alone, so we made no bone claim.",
-  "McCormack 2015: the abstract doesn't compare alanyl-glutamine directly with the sports drink. A 2019 review table lists no difference.",
+  "McCormack 2015: the abstract shows a win over drinking nothing, not over the same sports drink. A 2019 review table lists no difference, so it counts as no benefit.",
   "Krieger 2004 (13 runners) is listed in a review as showing no performance change, but its abstract doesn't report performance, so it isn't counted for Endurance.",
   "A 1984 letter raises mania after glutamine, but it has no abstract and we couldn't read it, so the page doesn't mention it.",
   "Banned-list status was not confirmed on an official list.",
-  "Liver: one case report only, and two trials in older adults found normal liver tests. We kept it in the safety text and didn't give it a graded row."
+  "Liver: one case report only, and two trials in older adults found normal liver tests. We kept it in the safety text and didn't give it a graded row.",
+  "Muscle Damage moved from C to D when we stopped counting before-to-after changes as wins. In Sasaki 2013, Nomura 2014 and Tritto 2018, enzymes rose on placebo but not on glutamine, with no direct comparison reported. If the full papers of the first two show one, the row could go back to C.",
+  "Lee 2016 (pentathletes) had no placebo, only a group that took nothing. It's in Korean and we read its English abstract.",
+  "Piattoly 2005 is an unpublished thesis. Only the abstract could be opened, because its host repository.lsu.edu is blocked in this session.",
+  "Zuhl 2015 is marked split: leakiness wasn't clearly lower than placebo, but a bacterial toxin in the blood was lower 4 hours after exercise.",
+  "Galera 2010 (kidney): only the abstract could be opened, and it gives no direct test between glutamine and milk protein.",
+  "Dabidi Roshan 2009 (24 active boys) recorded cold symptoms, but its abstract gives no result for them and we couldn't open the paper, so it isn't counted.",
+  "Letellier 2013 stays in Blood Glucose because the pooled review includes it. The muscle rows leave out trials in the same disease."
  ],
  "search_log": [
+  {
+   "tool": "PubMed, OpenAlex and Consensus search",
+   "query": "Recount: one search per row for missed trials of glutamine alone",
+   "results": "Added Lee 2016, Nomura 2014 and Koo 2014 to Muscle Damage. Left out trials in people with serious illness (Mok 2009, Escolar 2005, Marwood 2011, Den Hond 1999 in Crohn's, Benjamin 2012, Noyer 1998, Choi 2007), single-meal glucose tests and one preprint"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "Counted and newly found trials",
+   "results": "0 retracted among those matched"
+  },
   {
    "tool": "OpenAlex search",
    "query": "glutamine with resistance training, strength, wrestlers, bodybuilders, lean mass, fat percentage or anthropometric terms (4 searches)",
