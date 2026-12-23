@@ -55,6 +55,7 @@ Record five inputs; `validate.py` works out the letter from them.
    | Heart Rate (beats a minute) | 10, house rule | 3 |
    | Blood Pressure, top number (mmHg) | 5, house rule | 2 |
    | Body Weight, Body Fat (kg) | 2, house rule | 1 |
+   | Insulin Sensitivity (HOMA-IR score) | 1, house rule | 0.3 |
    | Muscle Mass (kg lean mass, alongside the standardized effect) | 1.5, house rule | 0.3 |
    | Endurance, time trials (%) | 2, house rule | 1 |
    | Anxiety, Hamilton scale (0 to 56) | 3, house rule, matched to the depression line | 1.5 |
