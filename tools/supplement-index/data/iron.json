@@ -38,8 +38,8 @@
      "finding": "Stores still go up, but that isn't a benefit. In 480 Cambodian women, few of them low, ferritin ended at 99 ng/mL on 60 mg a day and 78 on placebo."
     }
    ],
-   "dose": "Usually 30 to 100 mg of actual iron a day",
-   "duration": "Weeks for hemoglobin, 6 to 12 weeks or more for stores",
+   "dose": "About 16 to 100 mg of actual iron a day in trials of athletes",
+   "duration": "6 to 12 weeks; shorter courses often didn't work in athletes",
    "plain_english": "Iron pills do raise your iron. If you're low, that's the whole point. If you're not low, a higher number on the test doesn't do anything for you, and iron can build up in some people. So get tested before you start, not after.",
    "sources": [
     {
@@ -133,7 +133,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Three of 5 placebo trials found less tiredness, one was split and one found nothing. The gain is small and the trials are nearly all in women.",
+   "grade_reason": "Three of 5 placebo trials found less tiredness, one was split and one found nothing. The gain is small, and all 5 trials were in women and teen girls.",
    "safety_label": null,
    "effect_number": "Low iron stores without anemia: standardized effect 0.38 less fatigue (95% CI 0.23 to 0.52; 4 trials, 2 of pills and 2 of iron by vein, 714 people). Verdon 2003: 0.95 points better than placebo on a 10-point scale (95% CI 0.32 to 1.62). Vaucher 2012: fatigue down 47.7% vs 28.8% (difference 18.9 points, 95% CI 3.2 to 34.5).",
    "real_life": "In one 12-week trial, tiredness dropped by 48% on iron and 29% on placebo. So iron helped, but more than half of that drop came without it.",
@@ -323,7 +323,7 @@
      "finding": "We found no good sign that it helps. A 2004 review said iron generally doesn't improve performance in athletes and warned against taking it without a reason."
     }
    ],
-   "dose": "Often 100 mg a day of ferrous sulfate, which is only about 20 mg of actual iron",
+   "dose": "In the soldier and cycling trials, 100 mg a day of ferrous sulfate, about 20 mg of actual iron",
    "duration": "6 to 8 weeks",
    "plain_english": "Women who train run low on iron often, so it's worth testing. If you have anemia, fixing it should help you run or ride better. If your stores are low but you're not anemic, it might help, mainly when ferritin is about 20 or under. If your iron is normal, save your money.",
    "sources": [
@@ -442,7 +442,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Some trials found better attention, memory or IQ, and others found nothing. Most were small and short, and the ones that showed a benefit were more likely to get published.",
+   "grade_reason": "Some trials found better attention, memory or IQ, and others found nothing. Most were small and short, and some that found nothing may never have been published.",
    "safety_label": null,
    "effect_number": "Attention: standardized effect 0.59 (95% CI 0.29 to 0.90). IQ: 2.5 points higher (95% CI 1.24 to 3.76), only in people with anemia. Memory: 0.17 (95% CI -0.12 to 0.46).",
    "real_life": "In people with anemia, IQ scores went up by about 2.5 points. You probably wouldn't notice that day to day.",
@@ -513,7 +513,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A Cochrane review of women called the evidence uncertain because single studies disagreed. The newest review found better short-term memory but no gain in attention, the opposite of the 2010 review.",
+   "counter_evidence": "A Cochrane review of women called the evidence uncertain because single studies disagreed. The newest review found better short-term memory but no gain in attention, the opposite of the 2010 review. That 2010 review also saw better attention whatever people's iron level was, but only from a few small trials.",
    "counter_sources": [
     {
      "pmid": "27087396",
@@ -669,7 +669,7 @@
    ],
    "dose": "None worked out for hair",
    "duration": "Not known",
-   "plain_english": "Shedding a lot? It's fair to ask for a ferritin test, because women with hair loss often have low iron. But nobody has properly tested whether iron pills bring hair back. If your iron is normal, skip it and look for another cause.",
+   "plain_english": "Shedding a lot? It's fair to ask for a ferritin test, because women with hair loss often have low iron. But we couldn't find a proper trial showing iron pills bring hair back. If your iron is normal, skip it and look for another cause.",
    "sources": [
     {
      "pmid": "35415182",
@@ -720,7 +720,7 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "An oral supplement containing hydrolysed fish-origin collagen, taurine, cysteine, methionine, iron, and selenium has demonstrated to improve the clinical efficacy of specific anti-hair loss treatments",
-     "funding_or_coi": null
+     "funding_or_coi": "Both named authors are listed at Difa Cooper, an Italian company."
     }
    ]
   },
@@ -749,14 +749,14 @@
     },
     {
      "group": "No anemia",
-     "finding": "Across 23 trials with 4,492 people, iron cut the chance of anemia in half but didn't change birth weight or early birth."
+     "finding": "In a review of 4,492 people, iron cut the chance of anemia in half but didn't change birth weight or early birth."
     },
     {
      "group": "Normal iron",
      "finding": "In 1,500 pregnant women in Tanzania with good iron levels, babies weighed about the same: 3,155 g on iron and 3,137 g on placebo."
     }
    ],
-   "dose": "Whatever your doctor or midwife recommends; often 30 to 60 mg of actual iron a day",
+   "dose": "Whatever your doctor or midwife recommends; doses varied between trials",
    "duration": "Through pregnancy",
    "plain_english": "Taking iron in pregnancy clearly protects you from anemia. For the baby, the effect is small and less certain: slightly fewer were born small. Many prenatal vitamins already have iron, so check the label and ask before adding more.",
    "sources": [
@@ -808,7 +808,7 @@
      "journal": "JAMA pediatrics",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "birth weight",
+     "finding_quote": "iron supplementation did not significantly affect birth weight (3155 vs 3137 g, P = .89)",
      "funding_or_coi": null
     }
    ]
@@ -839,7 +839,7 @@
    ],
    "dose": "Seen from 20 to 222 mg of actual iron a day, with no clear safe cutoff",
    "duration": "While you take it",
-   "plain_english": "Iron can back you up. It roughly doubles your odds of hard stools. It can also go the other way and give you loose ones. If it bothers you, ask about every other day, a smaller dose or a gentler form before you quit.",
+   "plain_english": "Iron can back you up. It roughly doubles your chance of hard stools. It can also go the other way and give you loose ones. If it bothers you, ask about every other day, a smaller dose or a gentler form before you quit.",
    "sources": [
     {
      "pmid": "27087396",
@@ -896,7 +896,7 @@
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "We read 5 published cases of overload after years of iron pills, one with liver scarring and diabetes. The risk is highest with hemochromatosis, but it has happened without a known gene for it.",
+   "grade_reason": "We read 5 published cases of overload after years of iron pills, one with liver scarring and diabetes. The risk is highest with hemochromatosis, but it has happened in people with no known gene for it.",
    "safety_label": "Can build up in some people",
    "effect_number": "Cases took iron daily for 7 to 61 years (Barton 2006). Europe's review describes case reports at 100 to 1,000 mg a day for 15 years. With two copies of the main hemochromatosis gene change (C282Y), 28.4% of men (95% CI 18.8 to 40.2) and 1.2% of women (95% CI 0.03 to 6.5) developed overload-related disease over about 12 years.",
    "real_life": "One person in the case reports took iron every day for 61 years. None of the overload genes they checked explained it.",
@@ -911,7 +911,7 @@
     },
     {
      "group": "Normal iron",
-     "finding": "You take on the risk with nothing to gain. Men and women past menopause don't lose iron through periods, so they should be extra sure they're low first."
+     "finding": "You take on the risk with nothing to gain. Men, and women past menopause, don't lose iron through periods, so they should be extra sure they're low first."
     }
    ],
    "dose": "No proven safe long-term dose above the daily limit",
@@ -928,6 +928,18 @@
      "type": "observational",
      "read": "abstract",
      "finding_quote": "We conclude that the clinical phenotypes and hemochromatosis genotypes of adults who develop iron overload after ingesting iron supplements over long periods are heterogeneous.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38868106",
+     "doi": "10.2903/j.efsa.2024.8819",
+     "title": "Scientific opinion on the tolerable upper intake level for iron",
+     "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+     "year": 2024,
+     "journal": "EFSA journal. European Food Safety Authority",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "There are no pathways for active iron excretion.",
      "funding_or_coi": null
     },
     {
@@ -1323,7 +1335,7 @@
   },
   {
    "form": "Heme iron",
-   "what_we_know": "Made from animal blood and sold as better absorbed. Human trials don't show it works better, and it costs more. After weight-loss surgery, sulfate fixed low iron and heme iron didn't, though that trial had 14 women. In children in The Gambia, the two came out about even on the main tests.",
+   "what_we_know": "Comes from animals and is sold as better absorbed. Human trials don't show it works better, and it costs more. After weight-loss surgery, sulfate fixed low iron and heme iron didn't, though that trial had 14 women. In children in The Gambia, the two came out about even on the main tests.",
    "sources": [
     {
      "pmid": "25953602",
@@ -1366,9 +1378,9 @@
  ],
  "safety": {
   "upper_limit": "45 mg a day for adults in the US, counting food and pills together. Europe says 40 mg a day is safe. Treatment doses like 65 mg go over that on purpose, so take them only when a test shows you're low, with your doctor keeping an eye on it. Children's limits are lower.",
-  "side_effects": "Constipation, nausea, stomach pain, loose stools and dark or black stools. Black, sticky, bad-smelling stools can also mean bleeding, so get that checked. KEEP IRON LOCKED AWAY FROM YOUNG CHILDREN. An overdose can kill a small child, and many got it from a bottle that was left open or that they opened themselves. If a child swallows iron pills, call Poison Control (1-800-222-1222 in the US) or 911 right away. Don't wait for symptoms.",
+  "side_effects": "Keep iron locked away from young children, because an overdose can kill. Harm can start at about 20 mg of iron per kg of body weight. For a 22 lb toddler, that's about three 65 mg pills. Many kids got it from a bottle left open or one they opened themselves. If a child swallows iron pills, call Poison Control (1-800-222-1222 in the US) or 911 right away, and don't wait for symptoms. For adults, expect possible constipation, nausea, stomach pain, loose stools and dark stools. Black, sticky, bad-smelling stools can also mean bleeding, so get that checked.",
   "interactions": "Iron grabs onto some medicines and stops them from getting in. Thyroid medicine (levothyroxine): taken together, it worked less well in some people. Antibiotics: iron cut absorption of ciprofloxacin by about 60%, minocycline by 77% and tetracycline by 81%, and it blocks doxycycline too. Levodopa for Parkinson's: about 30% less got in. Methyldopa for blood pressure: much less got in. Ask your pharmacist how many hours to leave between them, and check multivitamins, because many contain iron.",
-  "talk_to_clinician_first": "Don't take iron if you have hemochromatosis. Ask first if it runs in your family, if you have liver disease, get regular blood transfusions, or have a blood condition like thalassemia. Ask if you're pregnant, or before giving iron to a child. Men and women past menopause who turn out to be low should see a doctor, because hidden bleeding can be the reason.",
+  "talk_to_clinician_first": "Don't take iron if you have hemochromatosis. Ask first if it runs in your family, if you have liver disease, get regular blood transfusions, or have a blood condition like thalassemia. Ask if you're pregnant, or before giving iron to a child. Men, and women past menopause, should see a doctor if they turn out to be low, because hidden bleeding can be the reason.",
   "sources": [
    {
     "pmid": "38868106",
@@ -1396,7 +1408,7 @@
    },
    {
     "pmid": "10798501",
-    "doi": null,
+    "doi": "10.1097/00007611-200004000-00001",
     "title": "Pediatric iron poisonings in the United States",
     "first_author": "Morris",
     "year": 2000,
@@ -1404,6 +1416,18 @@
     "type": "observational",
     "read": "abstract",
     "finding_quote": "The children often obtained the iron from a child-resistant container opened by themselves or another child or left open or improperly closed by an adult.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38868106",
+    "doi": "10.2903/j.efsa.2024.8819",
+    "title": "Scientific opinion on the tolerable upper intake level for iron",
+    "first_author": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+    "year": 2024,
+    "journal": "EFSA journal. European Food Safety Authority",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "adverse health effects can occur at iron intakes of > 20 mg/kg body weight (bw)",
     "funding_or_coi": null
    },
    {
@@ -1537,7 +1561,7 @@
   },
   {
    "claim": "Iron stops restless legs.",
-   "reality": "It can, if your iron is on the low side. Ten trials suggest iron eases symptoms by about 4 points on a 40-point scale, though some used iron by vein. Sleep doctors use a higher cutoff here: they'd consider iron when ferritin is 75 ng/mL or less. So \"normal\" may not be enough for restless legs. Ask for a morning test, with no iron for 24 hours before.",
+   "reality": "It can, if your iron is on the low side. Pooled trials suggest iron eases symptoms by about 4 points on a 40-point scale, though some used iron by vein. Sleep doctors use a higher cutoff here and consider iron when ferritin is under about 75 to 100 ng/mL. So \"normal\" may not be enough for restless legs. Ask for a morning test, with no iron for 24 hours before.",
    "sources": [
     {
      "pmid": "30609006",
@@ -1573,6 +1597,18 @@
      "type": "guideline",
      "read": "abstract",
      "finding_quote": "Testing should ideally be administered in the morning avoiding all iron-containing supplements and foods at least 24 hours prior to blood draw.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41563785",
+     "doi": "10.1001/jama.2025.23247",
+     "title": "Restless Legs Syndrome: A Review",
+     "first_author": "Winkelman",
+     "year": 2026,
+     "journal": "JAMA",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "should be initiated for serum ferritin level less than or equal to 100 ng/mL or transferrin saturation less than 20%",
      "funding_or_coi": null
     }
    ]
