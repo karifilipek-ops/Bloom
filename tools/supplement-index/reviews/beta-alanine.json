@@ -1,0 +1,298 @@
+{
+ "slug": "beta-alanine",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "Take it daily if you do hard efforts of about 1 to 10 minutes; expect a small edge and some harmless tingling, and don't buy it for strength, size, fat loss, speed or focus.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Endurance",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 18,
+   "why_if_different": "Same letter. I count 18 (Georgiou 2024), because the 19 come from a review of tests of 5 minutes or longer."
+  },
+  {
+   "claim": "Muscle Endurance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 23,
+   "why_if_different": "Same. I found 11 positive trials in my own search; I did not re-verify all 12 null ones, so 23 is their count."
+  },
+  {
+   "claim": "Power Output",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 20,
+   "why_if_different": "Same letter. 20 is their hand count, not fully re-verified."
+  },
+  {
+   "claim": "Sprint Performance",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 17,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 15,
+   "why_if_different": "Same. 15 is their hand count; the trials I opened fit the pattern."
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 16,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 21,
+   "why_if_different": "Same. 21 is their hand count, not fully re-verified."
+  },
+  {
+   "claim": "Cognition",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": "Same letter, but I count 4 null, 1 split and 2 positive, not 5 and 2."
+  },
+  {
+   "claim": "Kidney Function",
+   "ours": "Likely Safe",
+   "mine": "Likely Safe",
+   "my_effect": "none",
+   "my_studies": 3,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "where": "Endurance: study count",
+   "problem": "The 19 studies come from Huerta Ojeda 2020, which only took tests of at least 300 seconds and found nothing statistically clear for time trials or time to exhaustion. The row promises a benefit at 1 to 10 minutes and its headline +7.7 seconds comes from a shorter all-out cycling test that the 300-second floor shuts out. So the count belongs to a different question from the grade. One of the 19 is also a single-dose study.",
+   "fix": "Use 18 trials (Georgiou 2024: chronic beta-alanine, maximal efforts of 0.5 to 10 minutes, SMD 0.39, 95% CI 0.09 to 0.69) and say so in studies_basis. Keep Huerta as counter-evidence. The grade stays B.",
+   "evidence_pmids": [
+    "32824885",
+    "39032921",
+    "34098531"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Endurance: missing contrary review",
+   "problem": "Counter-evidence leaves out PMID 38952910 (2024), which pooled beta-alanine alone from 10 studies and found no clear effect (SMD 0.18, 95% CI -0.06 to 0.43), concluding there was no benefit on its own. It is newer than Saunders 2017, Hobson 2012 and Huerta 2020. The authors say it was probably underpowered, so it doesn't sink the B, but a careful reader would ask why it is absent.",
+   "fix": "Add it to counter_sources with the authors' own caveat about low power.",
+   "evidence_pmids": [
+    "38952910"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Endurance: same standard as other supplements",
+   "problem": "Beetroot and protein powder have the same pattern (longer time to exhaustion, unclear time trials) and are graded mixed / C. Beta-alanine is graded small / B. I also reach B, but nothing in the file explains the difference.",
+   "fix": "Lead to settle. The case for B: Georgiou 2024 pools maximal efforts of 0.5 to 10 minutes together and is clear of zero, and the time-trial pool leans faster but is imprecise (-0.36, -0.87 to 0.16), whereas beetroot's is a tight zero from 42 studies. Write that reason down, or grade all three alike.",
+   "evidence_pmids": [
+    "39032921",
+    "32824885",
+    "27797728"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Power Output: evidence left out",
+   "problem": "effect_number and studies_basis say the pooled numbers are only 4 direct peak-power trials or a jump network. Deng 2025 (41323837), already cited under Endurance, also pooled peak anaerobic power (SMD 0.58, 0.09 to 1.07) and mean power (0.75, 0.20 to 1.31), both very low certainty. On the other side, Bai 2026, cited elsewhere in the file, found beta-alanine's results non-significant or context-specific. Neither appears in this row.",
+   "fix": "Add Deng 41323837 as support and Bai 42384726 as counter-evidence. C still holds: very low certainty, and the low-bias trials show no clear gain. Bai also gives the source the line 'Creatine has stronger evidence here' currently lacks; the jump review cited in this row ranks beta-alanine slightly above creatine.",
+   "evidence_pmids": [
+    "41323837",
+    "42384726",
+    "40717998"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Sprint Performance: text",
+   "problem": "All 17 trials tested repeated sprints. The text says beta-alanine doesn't make you faster and then 'That held for repeated sprints with short rests too', which reads as if the 17 were single sprints and repeated sprints were an extra. The best contrary trial is also missing: Van Thienen 2009 found 11.4% higher peak power in a final sprint after a long ride.",
+   "fix": "Say the 17 trials were repeated sprints, and that single sprints have less data and no clear gain (30 m sprint speed SMD -0.23, -0.53 to 0.06). Add Van Thienen as counter-evidence. D stays.",
+   "evidence_pmids": [
+    "41971372",
+    "40717998",
+    "19276843"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Cognition: 5 of 7",
+   "problem": "The 19-person military simulation is counted as finding nothing, but its 2018 paper reports fewer reaction-time errors at 12 hours (p = 0.048), while motor reaction time favoured placebo, and concludes beta-alanine 'appears to maintain some aspects of cognition'. The later papers on that simulation found no effect. That is a split trial, so the honest tally is 4 nothing, 1 split, 2 positive.",
+   "fix": "Change the tally and grade_reason to 4 of 7 found nothing, 1 split, 2 found some benefit. D / no effect still holds, because the one pooled result (reaction time, Oliver 2021) shows no effect and at least half found nothing. Also cite the second positive trial, Furst 2018, which is counted but not listed.",
+   "evidence_pmids": [
+    "30565426",
+    "32138563",
+    "33105353",
+    "35010566",
+    "29996843"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Hand counts can't be checked",
+   "problem": "Five rows rest on hand counts (23, 20, 15, 21 and 7 trials), but the file names only a few trials per row. Fatigue (15 of 21, 71%) and Cognition sit close to the two-thirds line that decides none against mixed, so one or two re-classed trials matter.",
+   "fix": "Put the PMID and verdict (helped / split / nothing) of every counted trial in studies_basis or unsure.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Safety: interactions",
+   "problem": "'No drug interactions turned up' misses a relevant lead. A 2025 meta-analysis of 8 trials (377 people with prediabetes or type 2 diabetes) found carnosine or beta-alanine lowered fasting glucose (SMD -0.53) and HbA1c (SMD -0.36). Added to glucose-lowering medicine, that is a reasonable low-blood-sugar caution, though the review mixes two supplements.",
+   "fix": "Add one sentence: if you take medicine for blood sugar, ask first, since this family of supplements lowered blood sugar slightly in people with diabetes.",
+   "evidence_pmids": [
+    "40999397"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Dosing: with food",
+   "problem": "The 64% against 41% result was reported for one calf muscle (soleus), at 3.2 g/day. The page says 'raised muscle levels'.",
+   "fix": "Say 'in one calf muscle'.",
+   "evidence_pmids": [
+    "23439427"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Body Fat: real life",
+   "problem": "The 0.24 kg figure comes from 6 trials, but it sits beside 'Why D: 16 trials pooled to almost exactly zero', which is about body fat percentage.",
+   "fix": "Say the kilogram figure is from 6 trials, or lead with -0.06 percentage points.",
+   "evidence_pmids": [
+    "35813845"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Myth: one scoop",
+   "problem": "It cites single doses of 10 g and 20 g with no warning, while the page advises 2 g or less at a time.",
+   "fix": "Add that those were test doses, far above the 2 g advised, and shouldn't be copied.",
+   "evidence_pmids": [
+    "42347476"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Funding notes",
+   "problem": "Ostfeld 2023 was read in full text and is marked null, but the paper says Natural Alternatives International supplied the tablets.",
+   "fix": "Record it on both Ostfeld entries.",
+   "evidence_pmids": [
+    "36839281"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Endurance",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Says it may improve aerobic endurance. Search showed small improvements graded B or C for aerobic exercise measures, without saying which letter goes with which.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Endurance",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Small improvement, 43 trials. Their page ties it to bouts of 1 to 10 minutes, which we file under Endurance. Trials of reps and held efforts alone split about evenly, so C stands.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Sprint Performance",
+   "our_grade": "D",
+   "their_grade": "B",
+   "their_view": "Shown as Anaerobic Capacity, small improvement, which is a broader outcome. Their own summary of the repeated-sprint meta-analysis reports no benefit, matching ours.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Power Output",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Says a review of 9 studies found strength and power improved inconsistently.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Same review called inconsistent; an 8-week trial summary reports no added strength.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "No effect.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Only says it may lessen neuromuscular fatigue, which is not how tired people feel.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Mixed: one trial in older adults positive, one 14-week trial in young men found nothing.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Kidney Function",
+   "our_grade": "Likely Safe",
+   "their_grade": "not visible",
+   "their_view": "Nothing on kidneys. Calls it generally safe and well tolerated, and lists a theoretical low-blood-sugar risk with glucose-lowering drugs.",
+   "agree": "cannot tell"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
+}

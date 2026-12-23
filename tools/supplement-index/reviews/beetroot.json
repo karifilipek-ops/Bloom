@@ -1,0 +1,367 @@
+{
+ "slug": "beetroot",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "One beetroot shot a few hours before training may give me 1 or 2 extra reps and slightly lower blood pressure. It won't raise my max or my sprint speed, and I should buy one that prints its nitrate content. If I've had kidney stones, I should ask a doctor first.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Muscle Endurance",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 16,
+   "why_if_different": "Same grade. 16 is the beetroot-only count (37167368); 22 pools nitrate from any source."
+  },
+  {
+   "claim": "Endurance",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 42,
+   "why_if_different": "Same grade. 42 time-trial and 41 time-to-exhaustion studies pool nitrate from any source."
+  },
+  {
+   "claim": "Power Output",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 27,
+   "why_if_different": "Same grade. 27 pools nitrate from any source."
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 18,
+   "why_if_different": "Same grade. 18 is the beetroot-only count (37167368); 27 pools nitrate from any source."
+  },
+  {
+   "claim": "Sprint Performance",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "trivial",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Fatigue",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 20,
+   "why_if_different": "Same grade. 20 pools nitrate from any source; a beetroot-juice sprint review had 13 studies (42588136), also no effect."
+  },
+  {
+   "claim": "Muscle Soreness",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "moderate",
+   "my_studies": 10,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Recovery",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": "Same grade. Only 6 of the 7 pooled trials measured strength or jumping."
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": "B",
+   "mine": "B",
+   "my_effect": "small",
+   "my_studies": 22,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Blood Flow",
+   "ours": "C",
+   "mine": "C",
+   "my_effect": "small",
+   "my_studies": 6,
+   "why_if_different": "Same grade. At least 8 if the two beetroot powder trials cited in Forms are counted."
+  },
+  {
+   "claim": "Cognition",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 14,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Kidney Stones",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "not tested",
+   "my_studies": 0,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Forms: Capsules",
+   "problem": "\"We found no exercise trials of beetroot capsules\" is wrong. A 5 km running trial gave 13 competitive runners beetroot concentrate in capsules (100 mg a day) and they ran faster (23.0 vs 23.6 min). A single-dose capsule trial in 17 runners found no gain in running economy or VO2max. A 600 mg capsule trial in 12 men before 75% 1RM lifting found faster heart rate and blood pressure recovery but didn't test performance. Two more trials of the same kind of concentrate reported a faster 10 km (28121183) and slightly higher cycling power (30155761); their abstracts don't say whether it was a capsule. These products are sold for betalain pigments, not nitrate.",
+   "fix": "Say something like: \"Few trials, and mixed. A few small ones tested low-nitrate beetroot extract. One found a faster 5 km, another found no gain in running economy. They don't work the way shots do, so don't expect the results on this page.\" Add these sources. \"Skip them\" can become \"not the one to buy\".",
+   "evidence_pmids": [
+    "29910288",
+    "39994008",
+    "32469260",
+    "28121183",
+    "30155761"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Recovery: study count",
+   "problem": "The count is 7, but the row is about strength and jumping, and one of the 7 trials (Sinaga 2020) measured only creatine kinase. Strength was measured in 6 trials (154 people) and jumping in 5 (134).",
+   "fix": "Change studies to 6 and participants to 154, and change \"only 7 small trials\" in the Why line to 6.",
+   "evidence_pmids": [
+    "42583675"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Study counts: Muscle Endurance 22, Endurance 42, Power Output 27, Muscle Strength 27, Fatigue 20",
+   "problem": "These counts come from reviews that pool nitrate from any source, including nitrate salts and other vegetables. The rubric says to count only trials of the supplement itself, and nothing a visitor sees says otherwise. Beetroot-only counts exist for two rows: endurance 16 and strength 18.",
+   "fix": "Use 16 and 18 for Muscle Endurance and Muscle Strength. For the others, find a beetroot-only count or say in the visible text \"studies of nitrate, mostly from beetroot juice\". No grade changes.",
+   "evidence_pmids": [
+    "40085422",
+    "37167368",
+    "34243756"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Dose and safety: typical dose",
+   "problem": "\"300 to 600 mg\" clashes with the rows, which say 400 to 800 mg and \"at least 370 mg\". The expert consensus cited for this field says 8 to 16 mmol for a single dose, which is about 500 to 1,000 mg. The 310 to 560 mg range is the older IOC figure.",
+   "fix": "Use one range across the page. About 400 to 800 mg (1 or 2 shots of roughly 400 mg) fits the rows and overlaps both guidelines.",
+   "evidence_pmids": [
+    "35604567",
+    "29540367",
+    "40085422"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Power Output: Why line",
+   "problem": "\"Two big reviews found a gain and three others found none\" is an incomplete tally. Other reviews also found gains: Esen 2023 (peak 0.25, mean 0.28), Meng 2025 in women (0.38) and Cai 2026, beetroot juice only (mean power 0.43, 13 trials). Alsharif, counted as \"none\", found no peak power gain but did find a small mean power gain (0.20). Tan 2024 is also null.",
+   "fix": "Drop the tally. For example: \"Several reviews found a small gain and several found none, including one in athletes only.\" Add Cai 2026 to this row's sources. C still holds.",
+   "evidence_pmids": [
+    "35604074",
+    "41010367",
+    "42445795",
+    "37371924",
+    "39203900"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Muscle Soreness: plain text and groups",
+   "problem": "The two-day benefit was clear only in trained people (SMD -1.92), and the visible text doesn't say so. The group labelled as beginners is really \"untrained and recreationally active\", which covers most gym-goers.",
+   "fix": "Add a clause: \"The clearest benefit was in trained people.\" Rename the group \"Untrained or recreational\".",
+   "evidence_pmids": [
+    "42959749"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Recovery: strength claim",
+   "problem": "\"Strength and jumping came back a bit faster\" leans on a pooled strength result, but only 1 of the 6 trials that measured strength reported a clear gain on its own, against 3 of 5 for jumping. Three of the 7 trials were at high risk of bias.",
+   "fix": "Lead with jumping: \"Jumping, and maybe strength, came back a bit faster.\"",
+   "evidence_pmids": [
+    "42583675",
+    "34151694"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Cognition: plain text",
+   "problem": "\"Better blood flow to the brain sounds good, but it hasn't led to better thinking\" implies beetroot raises brain blood flow. The same review found no clear change in it (0.102, -0.161 to 0.364).",
+   "fix": "\"The idea is better blood flow to the brain, but trials haven't clearly shown that or better thinking.\"",
+   "evidence_pmids": [
+    "43078359"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Muscle Endurance: 12-week trial",
+   "problem": "\"Saw no extra gains from drinking it every day\" doesn't say this was 27 adults averaging 56. What looks like a companion report of the same trial (28 inactive adults, 12 weeks) found better walking speed and mobility with beetroot.",
+   "fix": "\"The one 12-week lifting trial we found, in 27 middle-aged adults, saw no extra strength or muscle from daily use.\"",
+   "evidence_pmids": [
+    "41408034"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Kidney Stones: Why line",
+   "problem": "\"Very heavy juicing has harmed a few people's kidneys\" leaves out that the case reports involved high-oxalate juices and people already at risk, such as those with kidney disease or gastric bypass. That detail is only in a hidden group note.",
+   "fix": "Put it in the visible line: \"Heavy juicing of high-oxalate vegetables has harmed the kidneys of a few people, most of them already at risk.\"",
+   "evidence_pmids": [
+    "23830537",
+    "29203127"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Forms: Nitrate salts",
+   "problem": "\"Some experts still think salts work\" understates it: over 80% of the cited expert panel agreed that salts work, and a 2026 review found no juice-versus-salt difference for VO2max. The \"small trial that favored juice\" measured oxygen use, not performance.",
+   "fix": "\"Reviews disagree on whether it works as well as juice. One found salts didn't help performance, but most of an expert panel says they do.\" Say the small trial measured oxygen use, or drop it.",
+   "evidence_pmids": [
+    "35604567",
+    "42931603",
+    "26988767",
+    "35580578"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Blood Flow: plain text and number",
+   "problem": "The +1.5 point figure covers nitrate from any source, and \"not in every trial\" doesn't describe the juice trials: all 6 rose. The misses were salts, a vegetable drink and a 200 mg powder.",
+   "fix": "Use the food-source figure (1.59, 0.59 to 2.59), or say the average covers all nitrate sources.",
+   "evidence_pmids": [
+    "40679494",
+    "33207606"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Muscle Soreness vs BCAAs: effect word",
+   "problem": "Soreness is \"moderate\" here at SMD -0.67 to -1.18, but \"small\" on BCAAs at -1.34 to -1.75. Both are C, but a visitor comparing pages gets the order backwards.",
+   "fix": "Settle one rule for soreness effect words and apply it to both pages.",
+   "evidence_pmids": [
+    "42959749"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "Myths: cancer",
+   "problem": "The cited review also linked nitrite in food to stomach cancer (RR 1.33), and the expert panel didn't agree on long-term safety. The visible text mentions neither.",
+   "fix": "Add a clause such as \"Nitrite in food in general has been linked to stomach cancer.\"",
+   "evidence_pmids": [
+    "36851064",
+    "35604567"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "low",
+   "where": "One-line summary",
+   "problem": "\"A few extra reps\" oversells the row, which says 1 or 2.",
+   "fix": "\"Worth a try for an extra rep or two\".",
+   "evidence_pmids": [
+    "43157291"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Muscle Endurance",
+   "our_grade": "B",
+   "their_grade": "C",
+   "their_view": "Small improvement for beetroot.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "C",
+   "their_grade": "B",
+   "their_view": "Small improvement for beetroot on aerobic exercise measures; the nitrate page also gives exercise capacity a B. We grade lower because race times didn't improve.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Power Output",
+   "our_grade": "C",
+   "their_grade": "C",
+   "their_view": "Grade is from the nitrate page, not the beetroot page.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "A trial summary reports better muscular endurance but not strength.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Sprint Performance",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Says nitrate doesn't reliably improve brief, high-intensity exercise.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Trial summaries are inconsistent on how hard exercise feels.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Study summaries are supportive but ask for larger trials.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Recovery",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "A summary reports better function after hard exercise, but not damage markers.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Pressure",
+   "our_grade": "B",
+   "their_grade": "B",
+   "their_view": "Small improvement, listed for high blood pressure.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Flow",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Summaries report better blood vessel function.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Summary of a 13-week trial in older adults shows no benefit.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Kidney Stones",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Advises caution for people who have had kidney stones.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 9,
+  "ready": "after fixes"
+ }
+}

@@ -18,6 +18,8 @@ Lessons from the first five, each one a mistake that got caught:
 - Don't average a benefit from ill or deficient people into a row for everyone.
 - Case reports of real harm (liver, heart, contamination) matter even without trials. Search for them on purpose.
 - Name who was studied in the text if it changes the meaning (women with PCOS, not lifters).
+- Never write "no trials" or "never tested" without a search aimed at finding one. Beetroot said it about capsules; three existed.
+- If a review pools related products (all nitrate sources, all forms), count only the trials of this supplement and say what the pooled number covers.
 - No numbers without units. Every sentence must make sense to someone who hasn't seen the row above.
 - `applies_to` is null unless RUBRIC.md allows it.
 - Real-world safety: tested-sport bans, medication interactions, pregnancy, and product quality where known.

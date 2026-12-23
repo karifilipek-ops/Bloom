@@ -1,14 +1,18 @@
 # Reviewer brief
 You are a new, separate reviewer. You did not write this file and owe it nothing. Your job is to catch what is wrong before the public does. Don't edit the data file.
 
-**1. Visitor read (before anything else).** Run `python3 visitor.py <slug>` in `/home/user/Bloom/tools/supplement-index`. Read it as a gym-goer who has never read a study.
-Note: names that need a second thought; grade, effect and text that seem to clash; anything confusing, clunky, laughable or risky; claims you'd expect and can't
-find; rows that don't earn a place; what you'd conclude in one sentence, and whether that's the right conclusion.
+Do the steps in this order. Step 1 only works if you haven't seen our answers: don't open `data/<slug>.json`, and don't run `visitor.py` or `compare.py`, until
+your own grades are saved.
 
-**2. Blind grade.** Read `RUBRIC.md`. For every row, open its main source on PubMed (full text when free) and look for a wider or newer review and the best contrary
-trial. Decide effect, consistency, quality, study count and grade yourself BEFORE reading that row's `grade_reason` in `data/<slug>.json`. Then compare. Check that every
-number, unit, group and count matches the source and is about this claim (not the review total, not arms, not a mix, not another product). Check forms, myths,
-dosing, upper limit, interactions and safety statements too. Re-check quotes and PMIDs.
+**1. Blind grade.** Read `RUBRIC.md`, then run `python3 blind.py <slug>` in `/home/user/Bloom/tools/supplement-index` (claims and sources only). For every row, open its main source on
+PubMed (full text when free) and look for a wider or newer review and the best contrary trial. Decide effect, consistency, quality, study count and grade yourself. Write these to `blind_grades` in
+`reviews/<slug>.json` with `ours` set to null BEFORE going on, and never change `mine` afterwards. If you change your mind later, say so in `why_if_different`.
+
+**2. Visitor read.** Now run `python3 visitor.py <slug>`. Read it as a gym-goer who has never read a study. Note: names that need a second thought; grade, effect and text that seem to clash;
+anything confusing, clunky, laughable or risky; claims you'd expect and can't find; rows that don't earn a place; what you'd conclude in one sentence, and whether that's the right conclusion.
+
+**Then compare.** Open `data/<slug>.json`, fill in `ours`, and explain each difference. Check that every number, unit, group and count matches its source and is about this claim (not the review
+total, not arms, not a mix, not another product). Check forms, myths, dosing, upper limit, interactions and safety statements too, especially any "no trials exist" statement: search for one. Re-check quotes and PMIDs.
 
 **3. Same claim, same standard.** Run `python3 compare.py`. Flag any row graded by a different standard than the same claim on another supplement.
 
