@@ -9,6 +9,9 @@
 // The follow-up (Tony: all icons) adds home's My tools rows (Weight and Habits, from members.js's own tab art, so home
 // loads no line-icons.js), gives both Download rows the download icon, Withdraw photo consent the camera and Health
 // data consent the heart, so the Settings list has one lock (Privacy & support).
+// Colour: an inline tool icon takes its context's colour (currentColor) unless it stands for a tool. Every icon checked
+// here is Dusk Ink (#4d5170), and one drawn inside a coloured badge outside these places keeps the badge's colour
+// (Habits, P12 follow-up: a shared Dusk Ink rule had turned its Move badge icon Dusk Ink).
 // Before P12 the rows drew 8x8 and 12x12 pixel glyphs (profile.js STAT_IC, PEN_IC, GOAL_IC, BOOK_IC, SAVE_IC,
 // body-entry.js CAMERA and RULER, members.js ICON.weight, lock and gear) and Your stats came first.
 // Synthetic data on the in-memory stand-in (tests/members-harness.js). Needs the site served on BASE.
@@ -52,7 +55,7 @@ function survey([scopes, fileMap]) {
       const r = ic.getBoundingClientRect();
       if (ic.tagName.toLowerCase() === "img") return out.rows.push({ label, kind: "img", src: ic.getAttribute("src"), alt: ic.getAttribute("alt"), w: r.width });
       const name = ic.getAttribute("data-ic");
-      out.rows.push({ label, kind: "svg", name, cls: ic.getAttribute("class") || "", box: ic.getAttribute("viewBox"), hidden: ic.getAttribute("aria-hidden"), w: r.width,
+      out.rows.push({ label, kind: "svg", name, col: getComputedStyle(ic).color, cls: ic.getAttribute("class") || "", box: ic.getAttribute("viewBox"), hidden: ic.getAttribute("aria-hidden"), w: r.width,
         same: window.BMLineIcons ? !!(name && window.BMLineIcons[name] && ic.innerHTML === norm(window.BMLineIcons[name]))
           : !!(name && fileMap[name] && geom(ic) !== "" && geom(ic) === geomOf(fileMap[name])) });
     }));
@@ -99,6 +102,7 @@ function survey([scopes, fileMap]) {
         } else if (row.kind === "svg") {
           ok(/\bmb-lic\b/.test(row.cls) && !!row.name && row.box === "0 0 992 992" && row.hidden === "true" && row.same,
             tag + "an inline tool icon (data-ic " + row.name + ", viewBox " + row.box + ", class " + row.cls + ", aria-hidden " + row.hidden + ", art matches the map: " + row.same + ")");
+          ok(row.col === "rgb(77, 81, 112)", tag + "drawn in Dusk Ink #4d5170 (" + row.col + ")");
           if (row.name) files.add(row.name);
         } else ok(false, tag + "has an icon");
       }
@@ -107,6 +111,13 @@ function survey([scopes, fileMap]) {
         ok(r.heads.join(",") === "Current goals,Your stats", "Profile: the section headings, in order (" + r.heads.join(", ") + ")");
       }
     }
+    // outside those places the icon keeps its context's colour: a badge coloured like Habits' Move badge
+    const badge = await p.evaluate(() => {
+      const d = document.createElement("span"); d.className = "hb-ic cat-move"; d.style.color = "rgb(20, 110, 80)";
+      d.innerHTML = window.BMMembers.lic("walk", 24); document.body.appendChild(d);
+      const c = getComputedStyle(d.firstElementChild).color; d.remove(); return c;
+    });
+    ok(badge === "rgb(20, 110, 80)", "an inline icon in a coloured badge outside Profile keeps the badge's colour (" + badge + ")");
     for (const label of Object.keys(EXPECT)) ok(seen[label] === EXPECT[label], label + ": draws " + EXPECT[label] + " (" + seen[label] + ")");
     // every icon named is a file that exists
     for (const n of [...files].sort()) {
