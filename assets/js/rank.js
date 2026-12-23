@@ -53,7 +53,6 @@
       });
     }
     grid.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.test === test.id ? "true" : "false"); });
-    setName($("rk-hint").firstChild, test.hint);
     setName($("rk-go"), test.cta);
   }
   // VT323 has no subscript two, so VO₂ is set with a small, lowered 2. Everything else is plain text.
@@ -77,20 +76,20 @@
   var turn = 0;                    // a change of category under way: its buttons are fading out
   function pickCategory(cat) {     // each tab remembers its last test, and starts on its first
     if (cat === picked.cat) return;
-    var move = !calm.matches && grid.animate, parts = function () { return [grid.firstChild, $("rk-hint").firstChild]; };
+    var move = !calm.matches && grid.animate, fade = function (from, to, ms, ease, fill) { return grid.firstChild.animate([{ opacity: from }, { opacity: to }], { duration: ms, easing: ease, fill: fill }); };
     if (move && !turn) {
       turn = setTimeout(arrive, 400);       // the fade says when it is done; this is only for a page too busy to run it
-      Promise.all(parts().map(function (n) { return n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, easing: "ease-in", fill: "forwards" }).finished; })).then(function () { if (turn) arrive(); }, function () {});
+      fade(1, 0, 100, "ease-in", "forwards").finished.then(function () { if (turn) arrive(); }, function () {});
     }
     picked.cat = cat;
     pick(picked.by[cat] || T.TESTS.filter(function (t) { return t.cat === cat; })[0].id);      // the choice counts at once; only the picture follows
-    function arrive() { turnNow(); parts().forEach(function (n) { n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" }); }); }
+    function arrive() { turnNow(); fade(0, 1, 200, "ease-out", "none"); }
   }
   function turnNow() {             // the new category's buttons, in place of the last one's
     if (!turn) return;
     clearTimeout(turn); turn = 0;
     var was = grid.offsetHeight;
-    [grid.firstChild, $("rk-hint").firstChild].forEach(function (n) { n.getAnimations().forEach(function (a) { a.cancel(); }); });
+    grid.firstChild.getAnimations().forEach(function (a) { a.cancel(); });
     drawPicker();
     // a category with fewer tests closes the gap instead of snapping shut (the clip leaves room for the buttons' lips)
     var is = grid.offsetHeight, clip = "inset(0 -8px -6px)";
@@ -329,7 +328,8 @@
 
     // the main number
     setName($("value-l"), lift ? "Weight lifted" : work ? "Weight" : test.kind === "reps" ? "Reps in one set" : test.label || "");
-    var st = $("value-st"), step = work ? [1, 1] : [T.stepOf(test, T.unitOf(test, "imperial")), T.stepOf(test, T.unitOf(test, "metric"))], eg = work ? [180, 82] : test.eg || [0, 0];
+    var st = $("value-st"), step = work ? [1, 1] : [T.stepOf(test, T.unitOf(test, "imperial")), T.stepOf(test, T.unitOf(test, "metric"))], her = A.sex === "f", eg = work ? her ? [140, 64] : [180, 82] : her && test.egF || test.eg || [0, 0];
+    if (test.variant && m.variant === "both") eg = [eg[0] * 2, eg[1] * 2];
     st.dataset.stepLb = step[0]; st.dataset.stepKg = step[1];
     var v = $("value");
     v.dataset.egLb = eg[0]; v.dataset.egKg = eg[1]; v.placeholder = "e.g. " + eg[A.units === "metric" ? 1 : 0];
@@ -359,17 +359,18 @@
   // ---------- height: one "- 5'9" +" bar, an inch (or a centimeter) a step, as on the Fiber Calculator ----------
   // It starts at the average for the sex picked (CDC: men about 5'9", women about 5'4") and follows a change of sex
   // until the visitor moves it.
-  var AVG = { imperial: { m: 69, f: 64, "": 67 }, metric: { m: 175, f: 162, "": 170 } }, TALLEST = { "in": [40, 108], cm: [100, 275] };
+  var AVG = { imperial: { m: 69, f: 64, "": 67 }, metric: { m: 175, f: 162, "": 170 } }, TALLEST = { "in": { m: [40, 107], f: [40, 97] }, cm: { m: [101, 272], f: [101, 246] } };      // up to the tallest man and woman on record
+  function tallest(u) { return TALLEST[u][A.sex === "f" ? "f" : "m"]; }
   function heightNow() { var u = lengthUnit(); return !A.height ? AVG[A.units][A.sex] : A.height.unit === u ? parseFloat(A.height.text) : Math.round(E.convert(parseFloat(A.height.text), A.height.unit, u)); }
   function drawHeight() {
     var h = $("height"), v = heightNow(), u = lengthUnit(), ft = Math.floor(v / 12), inch = T.round(v - ft * 12, 1);
     h.textContent = u === "cm" ? v + " cm" : T.feet(v);
-    h.setAttribute("aria-valuenow", v); h.setAttribute("aria-valuemin", TALLEST[u][0]); h.setAttribute("aria-valuemax", TALLEST[u][1]);
+    h.setAttribute("aria-valuenow", v); h.setAttribute("aria-valuemin", tallest(u)[0]); h.setAttribute("aria-valuemax", tallest(u)[1]);
     h.setAttribute("aria-valuetext", u === "cm" ? v + " centimeters" : ft + " feet " + inch + (inch === 1 ? " inch" : " inches"));
   }
   function stepHeight(dir) {
     var u = lengthUnit(), v = heightNow(), to = dir > 0 ? Math.floor(v + 1e-6) + dir : Math.ceil(v - 1e-6) + dir;
-    A.height = { text: String(Math.max(TALLEST[u][0], Math.min(TALLEST[u][1], to))), unit: u };
+    A.height = { text: String(Math.max(tallest(u)[0], Math.min(tallest(u)[1], to))), unit: u };
     drawHeight(); clearError();
   }
   $("height").addEventListener("keydown", function (e) {
@@ -393,7 +394,7 @@
   function fatNow() { return mine().fat ? +mine().fat : A.sex === "f" ? 28 : 20; }
   function drawFat() {
     var s = A.sex || "m";
-    drawing = true; $("bf").value = fatNow();
+    drawing = true; $("bf").min = s === "f" ? 10 : 3; $("bf-lo").textContent = $("bf").min + "%"; $("bf").value = fatNow();      // as low as the leanest picture for that sex
     if (fatFor !== s) { fatFor = s; fat.render(s); }
     $("bf").dispatchEvent(new Event("input", { bubbles: true })); drawing = false;
     drawLean();
@@ -480,7 +481,7 @@
       var h = test.hours ? $("t-h").value : "", min = $("t-m").value, s = $("t-s").value;
       if (h === "" && min === "" && s === "") throw new T.Problem(field, "Enter your time.");
       if (![h, min, s].every(function (x) { return /^\d*$/.test(x); })) throw new T.Problem(field, "Enter your time in numbers.");
-      if (+s > 59) throw new T.Problem("t-s", "Seconds go up to 59.");
+      if (+s > 59 && (+h || +min)) throw new T.Problem("t-s", "Seconds go up to 59.");
       if (test.hours && h !== "" && +min > 59) throw new T.Problem(field, "Minutes go up to 59 when you enter hours.");
       score = (+h || 0) * 3600 + (+min || 0) * 60 + (+s || 0);
     } else if (test.kind === "height" || test.kind === "ffmi") {
@@ -516,10 +517,11 @@
     try {
       // checked in the order the form asks. The limits are the same for men and women.
       if (!A.sex) throw new T.Problem("sex", "Choose male or female.");
-      var ref = T.pickGroup(test, refs, { sex: A.sex, variant: m.variant }), got = readEntry(ref);
+      // lifters or runners first, then everyone. On the way back from signing in: whichever they were looking at.
+      var among = wish && wish.test === test.id && wish.among !== test.crowd ? "" : test.crowd || "";
+      var ref = T.pickGroup(test, refs, { sex: A.sex, variant: m.variant, among: among }), got = readEntry(ref);
       if (was && was.test === test.id) got = { score: was.score, unit: got.unit, estimated: false };
-      show(ref, got);
-      if (wish && wish.test === test.id && wish.among && wish.among === test.crowd) rankAmong(wish.among);
+      show(ref, got, among);
       wish = null;
       return true;
     } catch (e) {
@@ -574,9 +576,9 @@
   });
 
   // ---------- results ----------
-  function show(ref, got) {
+  function show(ref, got, among) {
     var score = got.score, est = got.estimated;
-    var s = { test: test, among: "", ref: ref, unit: got.unit, score: score, estimated: est };
+    var s = { test: test, among: among, ref: ref, unit: got.unit, score: score, estimated: est };
     s.axis = T.axis(test, ref, got.unit, [score]);
     s.what = T.firstWhatIf(test, ref, s.axis, score, got.unit);
     fitAxis(s); s.base = s.axis;      // typing measures the axis from here, so half-typed numbers don't stretch it
@@ -599,8 +601,8 @@
     $("rk-score").value = T.show(t, s.score, s.unit); $("rk-what").value = T.show(t, s.what, s.unit);
     $("rk-source").textContent = T.SOURCE_LINE;
   }
-  // Everyone first, always. Lifts, runs and the like can then be ranked among the people who do them: same result, same
-  // What If, another group.
+  // Lifts, runs and the like open on the people who do them, with everyone one tap away: same result, same What If,
+  // another group.
   var who = $("rk-who"), wish = null;      // wish: the group a saved result was looking at, on the way back from signing in
   function rankAmong(among) {
     var s = shown, curve = chart.clientWidth && !playing ? drawn : null, thumb = +range.value;
@@ -612,18 +614,22 @@
     render();
     if (curve) glideFrom(s.score, curve, thumb);      // the curve reshapes, and the scale, the marks and the slider slide with it
   }
-  who.addEventListener("click", function (e) {
+  // The tabs above the chart and the ones in "How you stack up" are the same switch, so the two can't disagree.
+  [who, $("rk-stack-who")].forEach(function (strip) { strip.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b || b.dataset.among === shown.among) return;
     rankAmong(b.dataset.among);
     say(T.phrase(shown.test, shown.now) + ".");
     document.dispatchEvent(new CustomEvent("bm:result-changed"));
-  });
+  }); });
   function drawWho() {
-    var s = shown, b = who.lastChild, c = s.test.crowd || "";
-    who.hidden = !c;
+    whoTabs(who, shown.among);
+  }
+  function whoTabs(strip, among) {
+    var b = strip.firstChild, c = shown.test.crowd || "";
+    strip.hidden = !c;
     if (b.dataset.among !== c) { b.dataset.among = c; b.textContent = "Vs " + c; }
-    [who.firstChild, b].forEach(function (n) { n.setAttribute("aria-pressed", n.dataset.among === s.among ? "true" : "false"); });
+    strip.querySelectorAll("button").forEach(function (n) { n.setAttribute("aria-pressed", n.dataset.among === among ? "true" : "false"); });
   }
   function called(t) { return (t.called || t.name).replace("\u2082", "2"); }
   function fitAxis(s) {            // grows to include a typed score; never shrinks while someone is exploring
@@ -668,17 +674,21 @@
     b.appendChild(document.createTextNode(c.to + (c.tail || "")));
     line.appendChild(b);
   }
+  // The two lines of words on their own, without touching the marks or the slider.
+  function lines() {
+    var s = shown;
+    $("rk-cap").textContent = T.caption(s.test, s.now); drawChange(T.change(s.test, s.ref, s.score, s.what, s.unit)); fitCap();
+  }
   function render() {
     stopReveal();
     var s = shown, t = s.test, change = T.change(t, s.ref, s.score, s.what, s.unit);
-    $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated); $("rk-score-u").textContent = t.kind === "lift" ? s.unit : "";
+    $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated, s.from.entry.variant); $("rk-score-u").textContent = T.besideScore(t, s.unit);
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
     $("rk-cap").textContent = T.caption(t, s.now);
     drawChange(change);
     fit($("rk-score")); fitCap(); $("rk-what").style.setProperty("--most", longest.show); fit($("rk-what")); drawWho(); drawStack();
     // slider: runs the same way as the axis, so a faster time is to the right
-    var r = $("rk-range"), a = span(), f = (s.what - a.lo) / (a.hi - a.lo);
-    if (a.reversed) f = 1 - f;
+    var r = $("rk-range"), f = span().at(s.what);
     r.min = 0; r.max = 1; r.value = f;
     r.parentNode.style.setProperty("--p", f.toFixed(4));
     describe();
@@ -695,7 +705,9 @@
     var s = shown, key = [s.ref.id, s.from.entry.variant, s.score, s.unit, stackBy].join("|"), box = $("rk-stack"), tabs = $("rk-stack-tabs");
     if (key === stacked) return;             // the What If doesn't change it
     stacked = key;
-    var all = T.stack(s.test, files[s.test.id].refs, { sex: s.from.sex, variant: s.from.entry.variant, among: s.among }, s.ref, s.score, s.unit);
+    var refs = files[s.test.id].refs, group = { sex: s.from.sex, variant: s.from.entry.variant, among: s.among };
+    var all = T.stack(s.test, refs, group, T.pickGroup(s.test, refs, group), s.score, s.unit);
+    whoTabs($("rk-stack-who"), s.among);
     var both = all.age.rows.length > 0 && all.weight.rows.length > 0, by = both ? stackBy : all.weight.rows.length ? "weight" : "age", list = $("rk-rows"), rows = all[by].rows;
     box.hidden = !rows.length; tabs.hidden = !both;
     tabs.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.by === by ? "true" : "false"); });
@@ -713,10 +725,18 @@
   $("rk-stack-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.dataset.by !== stackBy) { stackBy = b.dataset.by; drawStack(); } });
 
   // What the slider covers: the chart's scale, minus any part nobody can score (the hill's foot below zero reps).
-  function span() { var a = shown.axis, g = T.limits(shown.ref, shown.unit); return { lo: Math.max(a.lo, g[0]), hi: Math.min(a.hi, g[1]), reversed: a.reversed }; }
+  // at() and value() go between a score and how far along the slider it is (0 left, 1 right), on the chart's own scale.
+  function span() {
+    var a = shown.axis, g = T.limits(shown.ref, shown.unit), lo = Math.max(a.lo, g[0]), hi = Math.min(a.hi, g[1]), from = a.at(lo), wide = a.at(hi) - from;
+    return {
+      lo: lo, hi: hi, reversed: a.reversed,
+      at: function (v) { var f = (a.at(v) - from) / wide; return a.reversed ? 1 - f : f; },
+      value: function (f) { return a.value(from + (a.reversed ? 1 - f : f) * wide); }
+    };
+  }
   function model(withWhat) {
     var s = shown;
-    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, beat: s.now.worseShare > 0, what: withWhat ? s.what : null, whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
+    return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, bright: T.beaten(s.test, s.now), what: withWhat ? s.what : null, whatText: withWhat ? T.brief(s.test, s.what, s.unit) : "" };
   }
   var chart = $("rk-chart");
   var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
@@ -726,7 +746,7 @@
   function followWhat(v) {         // v: exactly where the slider is, between the steps the words go by
     if (!drawn || !drawn.what || playing || glide.on) return;
     whatAt = v;
-    var was = drawn.what, w = Chart.ghost(drawn, drawn.at(v), T.full(shown.test, shown.what, shown.unit), was.side);
+    var was = drawn.what, w = Chart.ghost(drawn, drawn.at(v), T.brief(shown.test, shown.what, shown.unit), was.side);
     if (w.side !== was.side && !calm.matches) { slip = { on: true, by: was.c - w.c, from: performance.now() }; requestAnimationFrame(slide); }
     placeWhat(w);
   }
@@ -891,7 +911,7 @@
     var before;
     function start() { var s = shown; before = { v: get(), est: s.estimated, entry: Object.assign({}, A.by[s.test.id]), kept: Object.assign({}, s.from.entry), height: A.height, keptHeight: s.from.height }; }
     // The card waits for a pause in the typing, so "315" doesn't pass through the ranks of 3 and 31 on the way.
-    var wait = 0;
+    var wait = 0, told = 0;
     function take() {
       clearTimeout(wait); wait = 0;
       var v = value();
@@ -902,7 +922,12 @@
       var s = shown;
       if (wait) take();
       if (before && (!isFinite(value()) || get() === before.v)) back();      // or the same number typed again: still the same answer
+      var typed = el.value.trim(), wrong = typed && !isFinite(value());
       el.removeAttribute("aria-invalid"); el.value = T.show(s.test, get(), s.unit); render(); start();
+      if (wrong) {        // Enter on something that doesn't fit: say so for a moment, or it looks ignored
+        why(typed);
+        clearTimeout(told); told = setTimeout(function () { if (shown === s && !playing) lines(); }, 3000);
+      }
     }
     function back() {
       var s = shown; if (!before) return;
@@ -912,14 +937,14 @@
     }
     el.addEventListener("focus", function () { start(); setTimeout(function () { if (document.activeElement === el) el.select(); }, 0); });
     el.addEventListener("input", function () { fit(el); var v = value(), s = shown; el.setAttribute("aria-invalid", isFinite(v) ? "false" : "true");
-      clearTimeout(wait); wait = 0;
+      clearTimeout(wait); wait = 0; clearTimeout(told);
       if (get !== getScore) take();
       else if (isFinite(v)) wait = setTimeout(function () { if (shown === s) take(); }, 300);
       else { back(); render(); why(); }                   // the card goes back to the result they had
     });
-    function why() {               // too big, or not a number: say what fits, in place of the line that no longer applies
-      var s = shown, text = el.value.trim(), n = T.read(s.test, text, s.unit), g = T.limits(s.ref, s.unit);
-      if (!text || n < g[0]) return;                       // probably still typing
+    function why(typed) {          // too big, or not a number: say what fits, in place of the line that no longer applies. typed: it has been put back already
+      var s = shown, text = typed || el.value.trim(), n = T.read(s.test, text, s.unit), g = T.limits(s.ref, s.unit);
+      if (!text || !typed && n < g[0]) return;                       // probably still typing
       var msg = n >= g[0] && n <= g[1] ? "Whole numbers only" : "Enter " + T.rangeText(s.test, s.ref, s.unit);
       if (get === getScore) { $("rk-cap").textContent = msg.toUpperCase(); fitCap(); }
       else { $("rk-then").textContent = msg; fitCap(); }
@@ -943,13 +968,15 @@
   // the slider moves in the test's own steps
   var range = $("rk-range");
   function snap(v) {
-    var s = shown, st = T.stepOf(s.test, s.unit), g = T.limits(s.ref, s.unit), lo = Math.max(g[0], s.axis.lo), hi = Math.min(g[1], s.axis.hi);
+    var s = shown, st = T.stepOf(s.test, s.unit), a = span(), lo = a.lo, hi = a.hi, far = T.reach(s.ref, s.unit);
+    if (v - lo < st / 2 && lo === far[0]) return lo;      // the record itself, wherever the steps fall
+    if (hi - v < st / 2 && hi === far[1]) return hi;
     return T.round(Math.max(Math.ceil(lo / st - 1e-6) * st, Math.min(Math.floor(hi / st + 1e-6) * st, Math.round(v / st) * st)), 4);
   }
   function slideTo(v) { setWhatField(snap(v)); $("rk-what").value = T.show(shown.test, shown.what, shown.unit); fit($("rk-what")); }
   // Dragged: the thumb, the bar and the diamond stay under the finger, and the numbers count in the test's own steps.
   range.addEventListener("input", function () {
-    var s = shown, a = span(), f = +range.value, raw = a.lo + (a.reversed ? 1 - f : f) * (a.hi - a.lo), v = snap(raw);
+    var s = shown, a = span(), f = +range.value, raw = a.value(f), v = snap(raw);
     stopReveal(); lean = {};
     if (glide.on) { glide = {}; paintChart(); }      // the curve was still changing groups: the finger takes over
     range.parentNode.style.setProperty("--p", f.toFixed(4));
@@ -1027,10 +1054,10 @@
     text(s.test.name.replace("\u2082", "2"), W / 2, 284, 104, "#1d1b2e", "center", "#bcb2f6", 3);
     var cx = 48, cy = 372, cw = W - 96, ch = 800;
     box(cx, cy + 16, cw, ch, 42, "#8c80dc"); box(cx, cy, cw, ch, 42, "#1d1b2e");
-    text(T.unitLabel(s.test, s.unit, s.estimated).toUpperCase(), cx + 50, cy + 88, 50, "#d9d5ee", "left", "", 3);
+    text(T.unitLabel(s.test, s.unit, s.estimated, s.from.entry.variant).toUpperCase(), cx + 50, cy + 88, 50, "#d9d5ee", "left", "", 3);
     var mine = T.show(s.test, s.score, s.unit);
     text(mine, cx + 50, cy + 222, 156, "#ffffff", "left", "#8077c4");
-    if (s.test.kind === "lift") text(s.unit, cx + 50 + g.measureText(mine).width + 26, cy + 222, 78, "#d9d5ee", "left");
+    if (T.besideScore(s.test, s.unit)) text(s.unit, cx + 50 + g.measureText(mine).width + 26, cy + 222, 78, "#d9d5ee", "left");
     if ("letterSpacing" in g) g.letterSpacing = "0px";
     var zoom = 2.75;
     g.save(); g.translate(cx, cy + 248); g.scale(zoom, zoom); Chart.paint(g, Chart.plan(model(false), cw / zoom), font); g.restore();

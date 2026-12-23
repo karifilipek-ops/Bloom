@@ -60,7 +60,6 @@
           <button type="button" data-test="plank" aria-pressed="false"><span>Plank</span></button>
           <button type="button" data-test="grip_strength" aria-pressed="false"><span>Grip Strength</span></button>
         </div></div>
-        <p class="rk-hint" id="rk-hint" aria-live="polite"><span>Use any weight for up to 12 reps. No need to test your max.</span></p>
         <div class="actions"><button class="btn" type="button" id="rk-go">Enter my lift</button></div>
       </section>
 
@@ -83,7 +82,7 @@
             <div class="stepper rk-hstep"><button type="button" class="rk-hb" data-dir="-1" aria-label="Decrease height">-</button><div class="rk-hval" id="height" role="spinbutton" tabindex="0" aria-labelledby="height-l"></div><button type="button" class="rk-hb" data-dir="1" aria-label="Increase height">+</button></div></div>
           <div class="field full" data-field="bf"><label for="bf">Body fat: <span class="val"><span id="bf-out">20</span>%</span></label>
             <input type="range" id="bf" min="5" max="60" step="1" value="20" aria-describedby="rk-lean">
-            <div class="range-ends"><span>5%</span><span>60%</span></div>
+            <div class="range-ends"><span id="bf-lo">5%</span><span>60%</span></div>
             <p class="rk-lean ph-no-capture" id="rk-lean" hidden></p>
             <details class="bf-guide"><summary>Not sure? See examples</summary>
               <p class="hint">Tap the one that looks most like you. Close enough is fine.</p>
@@ -97,7 +96,7 @@
 
       <!-- 3. The result -->
       <div class="results calc-sec" id="results" hidden>
-        <div class="rk-tabs" id="rk-who" role="group" aria-label="Who you’re ranked against" hidden><button type="button" class="rk-tab" data-among="">Vs gen pop</button><button type="button" class="rk-tab"></button></div>
+        <div class="rk-tabs" id="rk-who" role="group" aria-label="Who you’re ranked against" hidden><button type="button" class="rk-tab"></button><button type="button" class="rk-tab" data-among="">Vs gen pop</button></div>
         <div class="big main rk-card">
           <div class="rk-top">
             <div class="rk-you"><label class="rk-k" for="rk-score" id="rk-unit">lb</label>
@@ -119,6 +118,7 @@
         <p class="rk-change"><button type="button" class="rk-link" id="rk-change">Change my details</button></p>
         <section class="rk-stack" id="rk-stack" aria-labelledby="rk-stack-h" hidden>
           <h2 id="rk-stack-h">How you stack up</h2>
+          <div class="rk-tabs" id="rk-stack-who" role="group" aria-label="Who these groups are" hidden><button type="button" class="rk-tab"></button><button type="button" class="rk-tab" data-among="">Vs gen pop</button></div>
           <div class="rk-tabs" id="rk-stack-tabs" role="group" aria-label="Show groups by"><button type="button" class="rk-tab" data-by="age">Age</button><button type="button" class="rk-tab" data-by="weight">Body weight</button></div>
           <p class="rk-stack-k" id="rk-stack-k"></p>
           <ul class="rk-rows" id="rk-rows"></ul>

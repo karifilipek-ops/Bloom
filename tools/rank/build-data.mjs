@@ -54,7 +54,7 @@ for (const [id, t] of Object.entries(P.tests)) {
           ref_id: [protocol, ...(among ? [among] : []), sex, cls ? cls.name.replace("<=", "to").replace(">", "over").replace(" kg", "") : lo + (hi === null ? "plus" : "-" + hi)].join("."),
           metric: id, protocol_id: protocol, group: { ...(among && { among }), sex, age_min: lo, age_max: hi, bodyweight_class: cls ? cls.name : null }, unit: t.unit,
           direction: t.faster ? "lower_better" : t.neutral ? "neutral" : "higher_better", default: lo === 18 && hi === null && !cls,
-          kind: t.model === "reps" ? "count" : "continuous", resolution: t.step || (t.model === "reps" ? 1 : null), valid_range: t.range,
+          kind: t.model === "reps" ? "count" : "continuous", resolution: t.step || (t.model === "reps" ? 1 : null), valid_range: t.limits ? t.limits[sex] : t.range,      // limits: what a visitor may enter, where that is not the range the maths runs over
           ...(t.model === "reps" ? counts(g) : knots(g.z, t.range))
         });
       };

@@ -37,6 +37,13 @@ Tony has had to send sloppy motion back too many times. This check comes first, 
 5. Check reduced motion, and a scrolled-down page (a phone is usually scrolled when Calculate is pressed). Chromium is the only browser here: say plainly that Safari is untested.
 6. Show Tony the movement (a short video or a frame sheet), not only still screenshots, then ask before it goes live.
 
+## Fresh-eyes test: before AND after anything goes live
+Tony (Dec 2026): "these mistakes seem obvious to anyone who would look at it and you aren't catching them." Tests written by whoever built the page only check what they already thought of. So someone who knows nothing about it has to use it:
+1. Start the `fresh-eyes` agent (`.claude/agents/fresh-eyes.md`) with **only the address and one line on what the page is for**. Never tell it what changed or what to look for, and never send a fork, which knows everything you know. If that agent type isn't offered, start a general agent and tell it to read that file and follow it.
+2. Run it on the local version before asking Tony to launch. Fix what's real, and tell him what you left and why.
+3. Run a **new** one on the live address straight after a launch, once the live files match the branch: for the first half minute the new page can load with the old script. Report what it found, even when that's nothing.
+4. When it or Tony finds something no test covers, add a test, and if it's a kind of mistake that could happen again, add it to that file.
+
 ## Skills (all three verified working in a cloud session, 2026-12-11)
 Load them with the Skill tool; Tony can also type them as slash commands. A skill counts as used only when it has actually loaded and run, not because its name appears in a prompt.
 - **Impeccable:** `impeccable:impeccable` with a subcommand such as `shape`, `critique`, `audit`, `polish`, `layout`, `typeset`, `animate` or `document` (`/impeccable:impeccable critique <page>`). Its first run in a session executes `scripts/impeccable context`; follow what it prints. Useful script verbs: `detect --json --changed` and `shot <url> --viewport WxH`.
