@@ -150,7 +150,7 @@ ok(!/var IN_APP|IN_APP =/.test(wt) && /window\.BMAuth && window\.BMAuth\.inApp/.
 // sheet's sentence reads BMLegal.MIN_AGE, never a literal
 { const cons = fs.readFileSync(path.join(__dirname, "..", "assets/js/consent.js"), "utf8");
   ok(!/or older/.test((auth.match(/function legalHTML[\s\S]*?\n  \}/) || [""])[0]) && /esc\(window\.BMLegal\.MIN_AGE\)/.test(cons) && !/you&rsquo;re \d+ or older/.test(auth + cons),
-    "the sign-in line has no age; the health-data sheet's age comes from BMLegal.MIN_AGE, never a literal"); }
+    "the sign-in line has no age; the health-data sheet's agree button reads its age from BMLegal.MIN_AGE, never a literal"); }
 
 console.log("P1: code-only email templates (runbook S4)");
 for (const t of ["confirm-signup.html", "magic-link.html"]) {

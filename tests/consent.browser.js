@@ -35,10 +35,9 @@ async function tdeeResult(p, m) {
       buttons: [...d.querySelectorAll("[data-hc]")].filter((x) => x.tagName === "BUTTON").map((x) => x.textContent.trim()), href: (d.querySelector("a.mb-link") || {}).getAttribute && d.querySelector("a.mb-link").getAttribute("href"),
       link: (d.querySelector("a.mb-link") || {}).textContent, modal: d.matches(":modal") }; }, SHEET);
     ok(sh.h === "Your health info" && sh.body === TEXT, "the sheet has the health text (" + sh.h + ")");
-    const age = await p.evaluate((sel) => { const d = document.querySelector(sel), a = d.querySelector("#bm-hc-age"), btn = d.querySelector("[data-hc=agree]");
-      return { t: a && a.textContent, min: window.BMLegal.MIN_AGE, before: !!(a && btn && (a.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING)), desc: d.getAttribute("aria-describedby") }; }, SHEET);
-    ok(age.t === "By tapping I agree, you confirm you\u2019re " + age.min + " or older." && age.before && /\bbm-hc-age\b/.test(age.desc || ""), "the account age is confirmed on this sheet, above I agree, from BMLegal.MIN_AGE (" + age.t + ")");
-    ok(sh.buttons.join("|") === "I agree|Not now" && sh.link === "Health data policy" && sh.href === "/consumer-health-data/" && sh.modal, "buttons I agree and Not now, link Health data policy to /consumer-health-data/, modal");
+    const minAge = await p.evaluate(() => window.BMLegal.MIN_AGE);   // the account age is confirmed by the agree button itself (2026-12-23)
+    ok(minAge === 16 && sh.buttons[0] === "I\u2019m " + minAge + "+ and I agree" && !/or older|\d+\+/.test(sh.body), "the account age (BMLegal.MIN_AGE " + minAge + ") is confirmed by tapping the agree button, not in the body text");
+    ok(sh.buttons.join("|") === "I\u2019m " + minAge + "+ and I agree|Not now" && sh.link === "Health data policy" && sh.href === "/consumer-health-data/" && sh.modal, "buttons 'I'm " + minAge + "+ and I agree' (the age, from BMLegal.MIN_AGE) and Not now, link Health data policy to /consumer-health-data/, modal");
     const tall = await p.evaluate((sel) => [...document.querySelectorAll(sel + " button, " + sel + " a[href]")].filter((e) => !e.closest(".mb-sheethead")).map((e) => Math.round(e.getBoundingClientRect().height)), SHEET);
     ok(tall.length === 3 && tall.every((h) => h >= 48), "I agree, Not now and the policy link are at least 48px tall (" + tall.join(", ") + ")");
     const q0 = await queued(p);
