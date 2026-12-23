@@ -257,7 +257,7 @@
     if (after) after();
   }
 
-  // ---------- the main profile: the room and name, then the weight panel, Your stats and Current goals ----------
+  // ---------- the main profile: the room and name, then the weight panel, Current goals and Your stats ----------
   // One page whichever way it is reached (a calculator save, a tab, a refresh); a value just saved is ringed briefly.
   function homeView() {
     var d = D();
@@ -266,6 +266,16 @@
     h += weightCard();
     h += bodyAt("weight");
 
+    // current goals: weight, calories and protein, one column each; each opens its own editor. Above Your stats (Tony,
+    // P12): the targets come first, the measured numbers after them
+    var cols = goalCols(d);
+    h += '<div class="mb-sechead"><h2 class="mb-sec">Current goals</h2>' + (cols.some(function (c) { return c.on; }) ? '<a class="pf-headlink" href="/profile/?view=goals">Edit &rsaquo;</a>' : "") + "</div>";
+    h += '<div class="mb-list pf-goalrow">' + cols.map(function (c) {
+      return '<a class="pf-gcol' + (c.on ? "" : " pf-gset") + '" href="' + c.url + '" data-hl="' + c.hl + '">' + '<span class="pf-gk">' + c.label + "</span>" +
+        (c.on ? '<span class="pf-gv' + (c.range ? " pf-grange" : "") + '">' + esc(c.value) + '</span><span class="pf-gu">' + esc(c.unit) + "</span>"
+              : '<span class="pf-gv pf-plus" aria-hidden="true">+</span><span class="pf-gu">Set goal</span>') + "</a>";
+    }).join("") + "</div>";
+    h += bodyAt("goals");
     // your stats: the same five rows from the first visit; a value opens its history, a + opens its calculator
     h += '<div class="mb-sechead"><h2 class="mb-sec">Your stats</h2>' + (data.rows.length ? '<a class="pf-headlink" href="/profile/?view=results"><span data-hl="results">History &rsaquo;</span></a>' : "") + "</div>";
     h += '<div class="mb-list pf-statlist">';
@@ -280,15 +290,6 @@
     h += "</div>";
     h += bodyAt("stats");
 
-    // current goals: weight, calories and protein, one column each; each opens its own editor
-    var cols = goalCols(d);
-    h += '<div class="mb-sechead"><h2 class="mb-sec">Current goals</h2>' + (cols.some(function (c) { return c.on; }) ? '<a class="pf-headlink" href="/profile/?view=goals">Edit &rsaquo;</a>' : "") + "</div>";
-    h += '<div class="mb-list pf-goalrow">' + cols.map(function (c) {
-      return '<a class="pf-gcol' + (c.on ? "" : " pf-gset") + '" href="' + c.url + '" data-hl="' + c.hl + '">' + '<span class="pf-gk">' + c.label + "</span>" +
-        (c.on ? '<span class="pf-gv' + (c.range ? " pf-grange" : "") + '">' + esc(c.value) + '</span><span class="pf-gu">' + esc(c.unit) + "</span>"
-              : '<span class="pf-gv pf-plus" aria-hidden="true">+</span><span class="pf-gu">Set goal</span>') + "</a>";
-    }).join("") + "</div>";
-    h += bodyAt("goals");
     return h;
   }
   // The weight panel: the trend once the tracker has one (until then the latest weigh-in), and the day's action under it.
