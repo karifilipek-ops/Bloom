@@ -15,6 +15,8 @@
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const { member, standIn, SEEDS } = require("../members-harness");
+const { hitbox } = require("../lib/hitbox");
+const BASE_URL = () => process.env.BASE || "http://localhost:8765";
 const L = require(path.join(__dirname, "..", "..", "assets/js/habits/logic.js"));
 
 let pass = 0, fail = 0;
@@ -937,15 +939,16 @@ const PM_SPY = () => {
       const m = await open(b, { sample: false, qs: "?date=" + far, seed: histSeed(today, 2, 450, 0, [{ habit_id: "hh0", local_date: edge, value: 1 }]) }); const p = m.page;
       const url = new URL(p.url()), t = await p.textContent("#habits");
       ok(url.searchParams.get("date") === edge, "?date=" + far + " is replaced with " + edge + " (" + p.url() + ")");
-      ok(!(await p.locator(".hb-weeknav [data-act=day]", { hasText: /Earlier/ }).count()) && /Older days are in Progress\./.test(t), "no Earlier there, and 'Older days are in Progress.'");
+      // (on a phone the week controls are in the date line: Earlier week is there but can't be used at the edge)
+      ok(await p.locator('.hb-wk[aria-label="Earlier week"]').isDisabled() && !(await p.locator(".hb-weeknav .hb-wprev").count()) && /Older days are in Progress\./.test(t), "no Earlier there (Earlier week is disabled), and 'Older days are in Progress.'");
       const strip = await p.$$eval(".hb-week .hb-day", (e) => e.map((x) => [x.dataset.d, x.disabled]));
       ok(strip.every(([d, off]) => off === (d < edge)) && strip.some(([d]) => d === edge), "in the week strip, only the days before " + edge + " can't be opened: " + JSON.stringify(strip));
       ok(await p.locator(`.hb-row:has-text("Steps") .hb-check[data-d="${edge}"]`).getAttribute("aria-pressed") === "true", "the check-in seeded on " + edge + " shows as done");
       const next = L.addDays(L.weekStart(edge), 7);   // the week after the oldest one: Earlier goes back to that week
       await p.goto(m.BASE + "/habits/?date=" + next); await p.waitForSelector(".hb-daypanel"); await sleep(400);
-      const back = await p.locator(".hb-weeknav [data-act=day]", { hasText: /Earlier/ }).getAttribute("data-d");
+      const back = await p.locator('.hb-wk[aria-label="Earlier week"]:not([disabled])').getAttribute("data-d");
       ok(back === L.weekStart(edge) && !/Older days are in Progress\./.test(await p.textContent("#habits")), "a week later, Earlier goes to the oldest week (" + back + ") and the 'older days' line is gone");
-      await p.locator(".hb-weeknav [data-act=day]", { hasText: /Earlier/ }).click(); await sleep(400);
+      await p.locator('.hb-wk[aria-label="Earlier week"]').click(); await sleep(400);
       ok(new URL(p.url()).searchParams.get("date") >= edge, "Earlier lands on a day that can still be changed (" + p.url() + ")");
       noErrors(m, "date clamp");
       await m.ctx.close();
@@ -1665,12 +1668,17 @@ const PM_SPY = () => {
       await p.goto(m.BASE + "/habits/" + v); await p.waitForSelector(v === "?view=new" ? ".mb-tpl" : v ? ".hb-counters" : ".hb-daypanel", { timeout: 15000 }); await sleep(400);
       const r = await p.evaluate(() => {
         const over = document.documentElement.scrollWidth > innerWidth + 1;
-        const small = [...document.querySelectorAll("#habits button, #habits a, #habits input, #habits select")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== "hidden" && e.offsetParent && !e.disabled && b.height < 47.5 && !e.matches(".hb-row .hb-name, .hb-card h3 > button"); }).map((e) => (e.className || e.tagName) + ":" + Math.round(e.getBoundingClientRect().height));
+        // (a control drawn under 48 px is marked here and measured below with its ::before hit area, as the a11y suite does)
+        const small = [...document.querySelectorAll("#habits button, #habits a, #habits input, #habits select")].filter((e) => { const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== "hidden" && e.offsetParent && !e.disabled && b.height < 47.5 && !e.matches(".hb-row .hb-name, .hb-card h3 > button"); }).map((e, i) => { e.dataset.small48 = String(i); return i; });
         const tiny = [...document.querySelectorAll("#habits *")].filter((e) => e.offsetParent && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12).map((e) => e.className);
         return { over, small, tiny };
       });
       if (r.over) bad.push((v || "Today") + " overflows");
-      if (r.small.length) bad.push((v || "Today") + " small targets " + r.small.slice(0, 4).join(","));
+      const small = [];
+      for (const i of r.small) { const el = await p.$('[data-small48="' + i + '"]'); const hb = await hitbox(p, el);
+        if (hb.h < 47.5) small.push((await el.evaluate((e) => e.className || e.tagName)) + ":" + Math.round(hb.w) + "x" + Math.round(hb.h)); }
+      await p.evaluate(() => document.querySelectorAll("[data-small48]").forEach((e) => delete e.dataset.small48));
+      if (small.length) bad.push((v || "Today") + " small targets " + small.slice(0, 4).join(","));
       if (r.tiny.length) bad.push((v || "Today") + " tiny text " + r.tiny.slice(0, 3).join(","));
     }
     ok(!bad.length, name + " px: no sideways scroll, targets 48 px tall, no tiny text" + (bad.length ? " (" + bad.join("; ") + ")" : ""));
@@ -1678,9 +1686,10 @@ const PM_SPY = () => {
     // Tiny, the level and XP, Daily XP, the done bar, the week strip and Earlier/Later, then the lists
     await p.goto(m.BASE + "/habits/"); await p.waitForSelector(".hb-daypanel"); await sleep(300);
     const order = await p.evaluate(() => {
-      const y = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top : null; };
+      // (Earlier / Later has no row of its own on a phone's today: the date line holds the week controls there)
+      const y = (s) => { const e = document.querySelector(s); return e ? (e.getClientRects().length ? e.getBoundingClientRect().top : s === ".hb-daypanel .hb-weeknav" && innerWidth <= 480 ? "hidden" : null) : null; };
       const parts = [".mb-header .brand-mark", ".mb-hbtop .mb-title", ".mb-hbseg", ".hb-daypanel .hb-ministage", ".hb-daypanel .hb-xp", ".hb-daypanel .hb-dxp", ".hb-daypanel .hb-count", ".hb-daypanel .hb-week", ".hb-daypanel .hb-weeknav", "#hb-main .hb-list"];
-      const ys = parts.map(y); return { ys, inOrder: ys.every((v, i) => v != null && (i === 0 || v >= ys[i - 1] - 1)), weekly: !!document.querySelector(".hb-weekly-main .hb-card [data-act=session]") && getComputedStyle(document.querySelector(".hb-weekly-main")).display !== "none",
+      const ys = parts.map(y).filter((v) => v !== "hidden"); return { ys, inOrder: ys.length >= parts.length - (innerWidth <= 480 ? 1 : 0) && ys.every((v, i) => v != null && (i === 0 || v >= ys[i - 1] - 1)), weekly: !!document.querySelector(".hb-weekly-main .hb-card [data-act=session]") && getComputedStyle(document.querySelector(".hb-weekly-main")).display !== "none",
         classicBits: !!document.querySelector(".hb-tabs:not([hidden])") && getComputedStyle(document.querySelector(".hb-tabs")).display !== "none" };
     });
     ok(order.inOrder && order.weekly && !order.classicBits, name + " px: header, title row, Today | Progress, then the panel (Tiny, XP, Daily XP, count, week strip, Earlier/Later) and the lists; weekly goals inline; no classic tab bar " + JSON.stringify(order.ys.map(Math.round)));
@@ -1702,6 +1711,58 @@ const PM_SPY = () => {
     const m = await open(b, { sample: false, width: 390, reduced: true }); const p = m.page;
     ok(await p.evaluate(() => document.getAnimations().length === 0), "reduced motion: nothing animates on Today");
     await m.ctx.close();
+  }
+
+  console.log("22. H9 polish: Tiny is the aura card's hero, whole pixels on 1x, 2x and 3x screens; a done row is one line");
+  // his art is 48 x 88 (assets/js/characters.js): on every screen density the hero shows him 176 CSS px tall, a whole
+  // number of screen pixels per art pixel (2 at 1x, 4 at 2x, 6 at 3x), on Today and on Progress
+  for (const [width, dpr] of [[360, 1], [390, 2], [360, 3], [1280, 1]]) {
+    const m = await open(b, { sample: false, width, dpr }); const p = m.page; const got = [];
+    for (const v of ["", "?view=progress"]) {
+      if (v) { await p.goto(m.BASE + "/habits/" + v); await p.waitForSelector(".hb-counters", { timeout: 15000 }); await sleep(300); }
+      got.push(await p.evaluate(() => { const c = document.querySelector("#hb-char canvas.bm-char"), r = c.getBoundingClientRect();
+        return { h: r.height, w: r.width, k: r.height * devicePixelRatio / c.height, art: c.width + "x" + c.height }; }));
+    }
+    ok(got.every((t) => t.art === "48x88" && Math.abs(t.h - 176) < 0.01 && Math.abs(t.w - 96) < 0.01 && Math.abs(t.k - 2 * dpr) < 0.01),
+      width + " px at " + dpr + "x: Tiny is 96 x 176 on Today and Progress, " + 2 * dpr + " screen pixels per art pixel " + JSON.stringify(got));
+    // check one off: its row stays one line, Undo beside the check, and the list below doesn't jump by a line of links
+    const before = await p.goto(m.BASE + "/habits/").then(() => p.waitForSelector(".hb-daypanel")).then(() => sleep(300)).then(() => p.evaluate(() => document.querySelector(".hb-row").getBoundingClientRect().height));
+    await tap(p, row(p, "Take creatine").locator(".hb-check")); await settle(m, 400);
+    const r = await p.evaluate(() => { const rw = [...document.querySelectorAll(".hb-row.done")].find((x) => /Take creatine/.test(x.textContent)); if (!rw) return null;
+      const u = rw.querySelector("[data-act=undo]"), c = rw.querySelector(".hb-check"), ub = u && u.getBoundingClientRect(), cb = c.getBoundingClientRect();
+      return { h: rw.getBoundingClientRect().height, undoInCtrl: !!(u && u.closest(".hb-ctrl")), rowact: !!rw.querySelector(".hb-rowact"), dy: ub ? Math.abs((ub.top + ub.bottom) / 2 - (cb.top + cb.bottom) / 2) : null }; });
+    ok(!!r && r.undoInCtrl && !r.rowact && r.dy <= 1 && Math.abs(r.h - before) <= 1, width + " px at " + dpr + "x: the done row keeps its height (" + Math.round(before) + " -> " + (r && Math.round(r.h)) + "), Undo beside its check " + JSON.stringify(r));
+    noErrors(m, width + " px at " + dpr + "x hero");
+    await m.ctx.close();
+  }
+
+  console.log("23. H9 icons: Habits draws the shared line icon family (BMMembers.lic); every habit icon name resolves to art");
+  {
+    const m = await open(b, { sample: false, width: 390 }); const p = m.page;
+    const r = await p.evaluate(() => {
+      const H = window.__habits.icons, A = window.BMLineIcons || {}, box = document.createElement("div");
+      const art = (html) => { box.innerHTML = html; const svg = box.querySelector("svg"); return { ic: svg && svg.getAttribute("data-ic"), lic: !!(svg && svg.classList.contains("mb-lic")), n: svg ? svg.querySelectorAll("path, circle, rect, line, polyline, polygon, ellipse").length : 0 }; };
+      const names = H.names.concat(Object.keys(H.alias)), bad = [];
+      names.forEach((n) => { const want = H.alias[n] || n, a = art(H.hicon(n)); if (!A[want] || !A[want].trim() || a.ic !== want || !a.lic || !a.n) bad.push(n + "->" + want + " " + JSON.stringify(a)); });
+      ["back", "bell", "check", "next", "phone", "plus", "ring", "share", "star", "pen"].forEach((n) => { const a = art(H.icon(n)); if (!A[n] || a.ic !== n || !a.n) bad.push("ui:" + n + " " + JSON.stringify(a)); });
+      const unknown = art(H.hicon("no-such-icon"));
+      const rows = [...document.querySelectorAll(".hb-row .hb-ic svg")].map((s) => s.classList.contains("mb-lic") && !!s.getAttribute("data-ic"));
+      return { count: names.length, bad, unknown, rows };
+    });
+    ok(r.count >= 24 && !r.bad.length, "every habit icon name (" + r.count + ", aliases apple/flame/scale/tape included) and every UI icon draws non-empty art from the family" + (r.bad.length ? " -> " + r.bad.join("; ") : ""));
+    ok(r.unknown.ic === "check" && r.unknown.n > 0, "an icon name the family doesn't have draws the check " + JSON.stringify(r.unknown));
+    ok(r.rows.length >= 4 && r.rows.every(Boolean), "Today's row icons are line icons (" + r.rows.length + ")");
+    noErrors(m, "line icons");
+    await m.ctx.close();
+  }
+  {
+    // the classic demo page loads neither members.js nor line-icons.js: it keeps its own drawings
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
+    await p.goto(BASE_URL() + "/habits/demo/"); await p.waitForSelector(".hb-row .hb-ic svg", { timeout: 15000 });
+    const d = await p.evaluate(() => ({ lic: !!window.BMLineIcons, svgs: [...document.querySelectorAll(".hb-row .hb-ic svg")].map((s) => s.getAttribute("viewBox") + ":" + s.innerHTML.length) }));
+    ok(!d.lic && d.svgs.length >= 1 && d.svgs.every((x) => /^0 0 24 24:[1-9]/.test(x)), "the demo page falls back to its own icons " + JSON.stringify(d.svgs.slice(0, 3)));
+    ok(!errs.length, "the demo page: no page errors" + (errs.length ? " (" + errs.join(" | ") + ")" : ""));
+    await ctx.close();
   }
 
   await b.close();

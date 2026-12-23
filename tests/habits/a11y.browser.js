@@ -346,7 +346,7 @@ const VIEWS = [
   ["Archive, then the toast's Undo", { qs: "?view=edit&habit=h2", wait: "[data-act=archive]" }, async (p) => { await p.click("[data-act=archive]"); await p.click("[data-act=archive-yes]"); await p.waitForSelector(".hb-toast:not([hidden]) button", { timeout: 5000 }); await sleep(200); }],
   ["Today: the time zone card", { timezoneId: "America/Los_Angeles", wait: ".hb-tzcard" }],
   // H9 (Pixel aura): a past week from the strip's Earlier, and the offline line above the title row
-  ["Today: last week (Earlier)", {}, async (p) => { await p.click(".hb-weeknav [data-act=day]"); await p.waitForSelector(".hb-banner", { timeout: 5000 }); await sleep(300); }],
+  ["Today: last week (Earlier)", {}, async (p) => { await p.locator('.hb-wk[aria-label="Earlier week"], .hb-weeknav .hb-wprev').locator("visible=true").first().click(); await p.waitForSelector(".hb-banner", { timeout: 5000 }); await sleep(300); }],
   ["Today offline", {}, async (p, m) => { await m.ctx.setOffline(true); await p.waitForSelector(".hb-offline:not([hidden])", { timeout: 5000 }); await sleep(200); }],
 ];
 
@@ -627,6 +627,153 @@ const VIEWS = [
     if (view) { const g = await m.page.evaluate(() => ({ svg: document.querySelectorAll("#hb-quest .hb-cell svg").length, glyph: [...document.querySelectorAll(".hb-cell")].filter((c) => /[\u2713\u25cb]/.test(c.textContent)).length }));
       ok(g.svg > 0 && g.glyph === 0, tag + ": the day cells' done and pending marks are drawn icons, no ✓ / ○ text left (" + JSON.stringify(g) + ")"); }
     if (!signedIn) ok(!!acct && acct.fams.every((f) => APPROVED.test(f)), tag + ": the header's sign-in button is VT323 (" + (acct ? acct.fams.join("+") : "not found") + ")");
+    await m.ctx.close();
+  }
+
+  console.log("8. H9 polish (Tony's review): the aura card's hero and grid, the rows' type and controls, the picker's labels");
+  // Tiny is 48 x 88 art (assets/js/characters.js). The hero shows him at least 160 px tall at a whole number of screen
+  // pixels per art pixel; the card's blocks stack top to bottom without touching; its padding is the same on each side
+  // (within 1 px) and top and bottom; a row's name is the big text and its status the smaller; the check and + stay
+  // 48 x 48 to a tap while drawn smaller, and a done row's Undo sits on the row's line beside its check, also 48 tall.
+  const TINY_MIN = 160;
+  const tinyOn = (p) => p.evaluate(() => { const c = document.querySelector("#hb-char canvas.bm-char"); if (!c) return null; const r = c.getBoundingClientRect();
+    return { w: r.width, h: r.height, nw: c.width, nh: c.height, k: r.height * devicePixelRatio / c.height, kw: r.width * devicePixelRatio / c.width, dpr: devicePixelRatio }; });
+  const wholeTiny = (t) => !!t && t.nh === 88 && t.nw === 48 && t.h >= TINY_MIN && Math.abs(t.k - Math.round(t.k)) < 0.01 && Math.abs(t.kw - t.k) < 0.01;
+  for (const width of WIDTHS) {
+    const m = await open(b, { width }); const p = m.page;
+    const t = await tinyOn(p);
+    ok(wholeTiny(t), width + " Today: Tiny is at least " + TINY_MIN + " px tall, at a whole-pixel scale of his 48 x 88 art " + JSON.stringify(t));
+    // the card's grid: the date line (and on phones the week controls) over the stage's top corners, clear of Tiny;
+    // then Tiny's stage, the level, the XP bar, the XP line, today's line (n / m done beside Daily XP), the bar, the week
+    // strip and, where it shows, Earlier / Later; each block below the one before, none overlapping
+    const card = await p.evaluate(() => {
+      const panel = document.querySelector(".hb-daypanel"), pr = panel.getBoundingClientRect(), cs = getComputedStyle(panel);
+      const rect = (e) => { if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }; };
+      const seq = [".hb-ministage", ".hb-dayhero .hb-lv", ".hb-dayhero .hb-xp", ".hb-dayhero .hb-xptext", "today", ":scope > .hb-bar", ".hb-week", ".hb-weeknav"].map((sel) => {
+        if (sel !== "today") return { sel, r: rect(panel.querySelector(sel)), optional: sel === ".hb-weeknav" };
+        const a = rect(panel.querySelector(".hb-sum")), d = rect(panel.querySelector(".hb-dxp"));
+        return { sel: "n / m done + Daily XP", r: a && d && { top: Math.min(a.top, d.top), bottom: Math.max(a.bottom, d.bottom), left: a.left, right: d.right }, side: !!(a && d && a.right <= d.left + 0.5 && Math.abs((a.top + a.bottom) / 2 - (d.top + d.bottom) / 2) <= 2) };
+      });
+      const tiny = rect(panel.querySelector("#hb-char canvas")), date = rect(panel.querySelector(".mb-hbdate")), wk = [...panel.querySelectorAll(".hb-wk")].map(rect).filter(Boolean), stage = rect(panel.querySelector(".hb-ministage"));
+      const hit = (x, y) => x && y && Math.min(x.right, y.right) - Math.max(x.left, y.left) > 0.5 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 0.5;
+      const bw = parseFloat(cs.borderLeftWidth), inL = pr.left + bw, inR = pr.right - bw, inT = pr.top + bw, inB = pr.bottom - bw;
+      const shown = seq.filter((x) => x.r), xp = seq[2].r, last = shown[shown.length - 1].r, firstTop = Math.min(stage ? stage.top : 1e9, date ? date.top : 1e9);
+      return { seq: seq.map((x) => ({ sel: x.sel, missing: !x.r && !x.optional, top: x.r && x.r.top, bottom: x.r && x.r.bottom, side: x.side })),
+        overTop: !!date && !!stage && date.top >= stage.top - 0.5 - 24 && date.bottom <= stage.top + 40 && !hit(date, tiny) && wk.every((w) => !hit(w, tiny) && !hit(w, date)),
+        pad: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(parseFloat),
+        sides: xp ? { left: xp.left - inL, right: inR - xp.right } : null, ends: { top: firstTop - inT, bottom: inB - last.bottom } };
+    });
+    const missing = card.seq.filter((x) => x.missing).map((x) => x.sel), clash = [], shownSeq = card.seq.filter((x) => x.top != null);
+    for (let i = 1; i < shownSeq.length; i++) if (shownSeq[i].top < shownSeq[i - 1].bottom - 0.5) clash.push(shownSeq[i - 1].sel + " / " + shownSeq[i].sel);
+    const today = card.seq.find((x) => /Daily XP/.test(x.sel));
+    ok(!missing.length && !clash.length && today.side && card.overTop, width + " Today: the card's blocks run top to bottom (Tiny, level, XP bar, XP, today's line, bar, week" + (width > 480 ? ", Earlier / Later" : "") + ") without overlapping; n / m done sits beside Daily XP; the date line is over the stage, clear of Tiny" +
+      (missing.length ? " (missing " + missing.join(", ") + ")" : "") + (clash.length ? " (overlap: " + clash.join("; ") + ")" : "") + (today.side ? "" : " (today's line isn't one row)") + (card.overTop ? "" : " (the date line isn't over the stage, or it touches Tiny)"));
+    const [pt, prr, pb, pl] = card.pad;
+    ok(card.sides && Math.abs(pl - prr) <= 1 && Math.abs(pt - pb) <= 1 && Math.abs(card.sides.left - card.sides.right) <= 1 && Math.abs(card.ends.top - card.ends.bottom) <= 1,
+      width + " Today: the card's padding is the same left and right, top and bottom, within 1 px (padding " + card.pad.join("/") + ", content inset " + JSON.stringify(card.sides && { l: Math.round(card.sides.left * 10) / 10, r: Math.round(card.sides.right * 10) / 10, t: Math.round(card.ends.top * 10) / 10, b: Math.round(card.ends.bottom * 10) / 10 }) + ")");
+    // a done row and a row still to do: the name reads first, the controls are drawn smaller than their 48 x 48 hit area
+    await tap(p, row(p, "Take creatine").locator(".hb-check")); await p.waitForSelector('.hb-row.done [data-act=undo]', { timeout: 5000 }); await sleep(400);
+    const rows = await p.evaluate(() => [...document.querySelectorAll(".hb-list .hb-row")].map((r) => {
+      const n = r.querySelector(".hb-name"), mt = r.querySelector(".hb-meta"), c = r.querySelector(".hb-check, .hb-plus"), u = r.querySelector("[data-act=undo]");
+      const box = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, cy: b.top + b.height / 2 }; };
+      return { name: n.textContent, done: r.classList.contains("done"), nameFs: parseFloat(getComputedStyle(n).fontSize), metaFs: parseFloat(getComputedStyle(mt).fontSize), h: r.getBoundingClientRect().height, ctrl: box(c), undo: box(u), ctrlSel: c ? (c.matches(".hb-check") ? ".hb-check" : ".hb-plus") : null };
+    }));
+    const typeBad = rows.filter((r) => !(r.nameFs >= 24 && r.nameFs >= r.metaFs * 1.2));
+    ok(rows.length >= 4 && !typeBad.length, width + " Today rows: the name is the big text (at least 24 px, at least 1.2 times the status) " + JSON.stringify(rows.map((r) => r.nameFs + "/" + r.metaFs)));
+    const bin = rows.filter((r) => r.ctrlSel === ".hb-check"), cre = rows.find((r) => r.name === "Take creatine");
+    ok(bin.length >= 3 && bin.every((r) => r.ctrl.w <= 40.5 && r.ctrl.h <= 40.5), width + " Today rows: the check is drawn at 40 px or less, in proportion to the words " + JSON.stringify(bin.map((r) => Math.round(r.ctrl.w) + "x" + Math.round(r.ctrl.h))));
+    ok(!!cre && cre.done && !!cre.undo && Math.abs(cre.undo.cy - cre.ctrl.cy) <= 1 && cre.undo.x + cre.undo.w <= cre.ctrl.x && cre.h <= 80,
+      width + " Today: a done row is one line, its Undo beside its check (centres " + (cre && cre.undo && Math.round(cre.undo.cy) + " / " + Math.round(cre.ctrl.cy)) + ", row " + (cre && Math.round(cre.h)) + " px tall)");
+    const hits = [];
+    for (const sel of ['.hb-row:has-text("Take creatine") .hb-check', '.hb-row:has-text("Take creatine") [data-act=undo]', '.hb-row:has-text("Read") .hb-check', ".hb-row .hb-plus"]) {
+      const el = await p.$(sel); const hb = el ? await hitbox(p, el) : null; hits.push({ sel, w: hb && Math.round(hb.w), h: hb && Math.round(hb.h) });
+    }
+    ok(hits.every((x) => x.h >= 48 && x.w >= 48), width + " Today rows: the check, + and Undo keep 48 x 48 hit areas " + JSON.stringify(hits));
+    await p.goto(m.BASE + "/habits/?view=progress"); await p.waitForSelector(".hb-counters", { timeout: 15000 }); await sleep(400);
+    const tp = await tinyOn(p);
+    ok(wholeTiny(tp), width + " Progress: Tiny is at least " + TINY_MIN + " px tall, at a whole-pixel scale of his art " + JSON.stringify(tp));
+    ok(!m.errors.length, width + " polish checks: no page errors" + (m.errors.length ? " (" + m.errors.join(" | ") + ")" : ""));
+    await m.ctx.close();
+  }
+  // the picker: a label that wraps sets 20 px lines, balanced; the tiles in a row share one height
+  for (const width of [360, 375, 390, 1280]) {
+    const m = await open(b, { width, qs: "?view=new", wait: ".mb-tpl" }); const p = m.page;
+    const r = await p.evaluate(() => {
+      const tiles = [...document.querySelectorAll(".mb-tpl")].map((t) => { const s = t.querySelector("span:last-child"), b = t.getBoundingClientRect(), cs = getComputedStyle(s);
+        const rg = document.createRange(); rg.selectNodeContents(s); const lines = new Set([...rg.getClientRects()].map((x) => Math.round(x.top))).size;
+        return { t: s.textContent, top: Math.round(b.top), h: b.height, lines, lh: cs.lineHeight, sh: s.getBoundingClientRect().height, wrap: cs.textWrapStyle || cs.textWrap }; });
+      const rowsBy = {}; tiles.forEach((x) => (rowsBy[x.top] = rowsBy[x.top] || []).push(x.h));
+      return { tiles, uneven: Object.entries(rowsBy).filter(([, hs]) => Math.max(...hs) - Math.min(...hs) > 0.5) };
+    });
+    const wrapped = r.tiles.filter((x) => x.lines > 1), badLh = wrapped.filter((x) => x.lh !== "20px" || Math.abs(x.sh - x.lines * 20) > 1 || !/balance/.test(x.wrap || ""));
+    ok(r.tiles.length >= 10 && !r.uneven.length, width + ": the template tiles in each row share one height" + (r.uneven.length ? " " + JSON.stringify(r.uneven) : ""));
+    ok((width >= 1280 || wrapped.length >= 2) && !badLh.length, width + ": a wrapped template name sets balanced 20 px lines (" + wrapped.length + " wrapped)" + (badLh.length ? " -> " + JSON.stringify(badLh.slice(0, 3)) : ""));
+    await m.ctx.close();
+  }
+
+  // the fold (H9): on a 390 x 844 phone at least 24 px of the first habit row shows above the tab bar; on a 360 x 780
+  // phone the row may start just under it, so the "Up next" cue sits on the card's bottom edge, whole and above the bar
+  {
+    const fold = (p) => p.evaluate(() => { const r = document.querySelector(".hb-list .hb-row").getBoundingClientRect(), t = document.querySelector(".mb-tabs").getBoundingClientRect();
+      const c = document.querySelector(".hb-peek"), cr = c && c.getClientRects().length ? c.getBoundingClientRect() : null;
+      const at = cr && document.elementFromPoint(cr.left + cr.width / 2, cr.top + cr.height / 2);
+      return { row: Math.round(r.top), tabs: Math.round(t.top), vh: innerHeight, scrollY, cue: cr && { top: Math.round(cr.top), bottom: Math.round(cr.bottom), onTop: !!(at && c.contains(at)), text: c.textContent.trim(), icon: !!c.querySelector("svg") } }; });
+    const m1 = await open(b, { width: 390, height: 844 }); const f1 = await fold(m1.page);
+    ok(f1.scrollY === 0 && f1.tabs < f1.vh && f1.row + 24 <= f1.tabs, "390 x 844: at least 24 px of the first habit row shows above the tab bar on the first screen (row top " + f1.row + ", tab bar top " + f1.tabs + ")");
+    await m1.ctx.close();
+    const m2 = await open(b, { width: 360, height: 780 }); const f2 = await fold(m2.page);
+    ok(f2.scrollY === 0 && (f2.row + 24 <= f2.tabs || (!!f2.cue && f2.cue.top >= 0 && f2.cue.bottom <= f2.tabs && f2.cue.onTop && /\S/.test(f2.cue.text) && f2.cue.icon)),
+      "360 x 780: the first row shows above the tab bar, or the cue on the card's edge is whole, on top and above it (" + JSON.stringify(f2) + ")");
+    await m2.ctx.close();
+  }
+  // week to week on a phone: the date line's controls (48 x 48, named "Earlier week" / "Later week") move a week, the
+  // separate Earlier / Later row is gone on today, and a tap on a day in the strip opens that day and marks it current
+  {
+    const m = await open(b, { width: 390, height: 844 }); const p = m.page;
+    const ws = L.weekStart(m.today);
+    const st = await p.evaluate(() => ({ row: (() => { const n = document.querySelector(".hb-weeknav"); return n && n.getClientRects().length ? n.textContent.trim() : null; })(),
+      btns: [...document.querySelectorAll(".hb-wk")].map((x) => ({ name: x.getAttribute("aria-label"), d: x.dataset.d, svg: !!x.querySelector("svg.mb-lic"), ic: (x.querySelector("svg") || {}).getAttribute && x.querySelector("svg").getAttribute("data-ic"), on: !x.disabled, visible: !!x.getClientRects().length })) }));
+    const hits = []; for (const el of await p.$$(".hb-wk")) { const h = await hitbox(p, el); hits.push(Math.round(h.w) + "x" + Math.round(h.h)); }
+    ok(st.row === null && st.btns.length === 2 && st.btns[0].name === "Earlier week" && st.btns[1].name === "Later week" && st.btns.every((x) => x.visible && x.svg) && st.btns[0].ic === "back" && st.btns[1].ic === "next" &&
+      st.btns[0].d === L.addDays(ws, -7) && st.btns[1].d === L.addDays(ws, 7) && hits.every((x) => /^(4[89]|[5-9]\d)x(4[89]|[5-9]\d)$/.test(x)),
+      "390: no Earlier / Later row on today; the date line's Earlier week / Later week line icons go a week either way, 48 x 48 to a tap " + JSON.stringify({ st, hits }));
+    await p.click('.hb-wk[aria-label="Earlier week"]'); await p.waitForSelector(".hb-banner", { timeout: 5000 }); await sleep(300);
+    const prev = await p.evaluate(() => ({ date: new URL(location.href).searchParams.get("date"), days: [...document.querySelectorAll(".hb-week .hb-day")].map((x) => x.dataset.d), back: !!document.querySelector(".hb-weeknav .hb-wtoday") && !!document.querySelector(".hb-weeknav").getClientRects().length }));
+    ok(prev.date === L.addDays(ws, -7) && prev.days[0] === L.addDays(ws, -7) && prev.back, "Earlier week opens last week's Monday, the strip shows that week, and 'Back to today' shows " + JSON.stringify(prev));
+    const pick = L.addDays(ws, -5);
+    await p.click('.hb-week .hb-day[data-d="' + pick + '"]'); await sleep(500);
+    const sel = await p.evaluate(() => { const c = document.querySelector('.hb-week .hb-day[aria-current="date"]'); return { date: new URL(location.href).searchParams.get("date"), cur: c && c.dataset.d, name: c && c.textContent.replace(/\s+/g, " ").trim(), n: document.querySelectorAll('.hb-week [aria-current="date"]').length }; });
+    ok(sel.date === pick && sel.cur === pick && sel.n === 1 && /^\d+ /.test(sel.name.replace(/^\D+/, "")) && /(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)/.test(sel.name),
+      "a tap on a day in the strip opens it, and it alone is aria-current=date with its date and weekday in its name " + JSON.stringify(sel));
+    await p.click(".hb-weeknav .hb-wtoday"); await sleep(500);
+    ok(await p.evaluate(() => !new URL(location.href).searchParams.get("date") && !document.querySelector(".hb-weeknav").getClientRects().length), "Back to today returns to today, and the row goes again");
+    ok(!m.errors.length, "week navigation: no page errors" + (m.errors.length ? " (" + m.errors.join(" | ") + ")" : ""));
+    await m.ctx.close();
+  }
+  // the Steps row says its amount once ("6,000 / 8,000 steps"): its status line doesn't repeat the target
+  for (const width of [360, 1280]) {
+    const m = await open(b, { width }); const p = m.page;
+    const st = await p.evaluate(() => { const r = [...document.querySelectorAll(".hb-list .hb-row")].find((x) => /Steps/.test(x.querySelector(".hb-name").textContent));
+      return { meta: r.querySelector(".hb-meta").textContent, amt: r.querySelector(".hb-amt").textContent.replace(/\s+/g, " ").trim(), n: (r.textContent.match(/8,000 steps/g) || []).length }; });
+    ok(st.n === 1 && /6,000 \/ 8,000 steps/.test(st.amt) && !/8,000/.test(st.meta), width + ": the Steps row shows its steps once (" + JSON.stringify(st) + ")");
+    await m.ctx.close();
+  }
+  // every habit badge's icon against its fill, in every category and wherever badges show: 3:1 at least (WCAG 1.4.11)
+  {
+    const m = await open(b, { width: 390 }); const p = m.page; const all = {};
+    const measure = () => p.evaluate(() => {
+      const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+      const out = [];
+      document.querySelectorAll(".hb-ic, .hb-ab").forEach((e) => { const svg = e.querySelector("svg"); if (!svg || !e.getClientRects().length) return;
+        const ink = [...svg.querySelectorAll("*")].map((x) => getComputedStyle(x)).map((cs) => cs.stroke !== "none" ? cs.stroke : cs.fill).find((c) => c && c !== "none" && !/^rgba\(.*, 0\)$/.test(c));
+        const bg = getComputedStyle(e).backgroundColor, a = lum(bg), b2 = lum(ink || bg);
+        out.push({ cat: (e.className.match(/cat-\w+/) || ["?"])[0] + (e.matches(".hb-ab") ? " stat" : ""), ratio: Math.round((Math.max(a, b2) + 0.05) / (Math.min(a, b2) + 0.05) * 100) / 100, opacity: +getComputedStyle(svg).opacity });
+      }); return out; });
+    const add = (xs) => xs.forEach((x) => { const k = x.cat; if (!all[k] || all[k].ratio * all[k].opacity > x.ratio * x.opacity) all[k] = x; });
+    add(await measure());
+    for (const [qs, wait] of [["?view=progress", ".hb-counters"], ["?view=new", ".mb-tpl"], ["?view=habit&habit=h5", ".hb-habitpanel"]]) { await p.goto(m.BASE + "/habits/" + qs); await p.waitForSelector(wait, { timeout: 15000 }); await sleep(300); add(await measure()); }
+    const cats = Object.keys(all), low = cats.filter((k) => !(all[k].ratio >= 3 && all[k].opacity === 1));
+    ok(["cat-move", "cat-fuel", "cat-focus", "cat-own"].every((c) => cats.includes(c)) && !low.length, "every badge category's icon is at least 3:1 against its fill " + JSON.stringify(all));
     await m.ctx.close();
   }
 

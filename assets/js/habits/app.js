@@ -164,8 +164,17 @@
     scale: '<path fill-rule="evenodd" d="M7.6 3.5h8.8a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H7.6a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4zM8.8 7v3.2h6.4V7z"/>',
     tape: '<path fill-rule="evenodd" d="M10 3.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm0 5.2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6z"/><rect x="10" y="15.9" width="11.5" height="2.6" rx="1"/>'
   };
-  function hicon(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (F[n] || F.check) + "</svg>"; }
-  function icon(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || I.check) + "</svg>"; }
+  // The shared line icon family (P12, assets/icons via assets/js/line-icons.js) through BMMembers.lic, wherever both are
+  // loaded (the members page). Saved habits keep their icon names: LIC_ALIAS maps the four whose file has another name,
+  // and a name the family doesn't have draws the check. The classic/demo page (no members.js or no line-icons.js) keeps
+  // the drawings above.
+  var LIC_ALIAS = { apple: "fiber", flame: "tdee", scale: "weight", tape: "muscle" };
+  function licName(n) { var k = LIC_ALIAS[n] || n, A = window.BMLineIcons; return A && A[k] ? k : "check"; }
+  function lic(n, size) { var M = window.BMMembers; return M && M.lic && window.BMLineIcons ? M.lic(licName(n), size || 24) : ""; }
+  function hicon(n, size) { return lic(n, size) || hiconOwn(n, size); }
+  function icon(n, size) { return lic(n, size) || iconOwn(n, size); }
+  function hiconOwn(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (F[n] || F.check) + "</svg>"; }
+  function iconOwn(n, size) { return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || I.check) + "</svg>"; }
   var ICONS = ["steps", "walk", "dumbbell", "heart", "stretch", "flame", "plate", "leaf", "drop", "apple", "jar", "pot", "book", "moon", "pen", "phone", "scale", "tape", "star", "check"];
   function fmtN(n) { return Number(n || 0).toLocaleString("en-US"); }   // 8000 -> 8,000
   // one color per category: Move, Fuel, Focus (habits you make yourself: neutral)
@@ -179,10 +188,11 @@
     if (h.cadence === "weekly") return r.target + (r.target === 1 ? " session" : " sessions") + " a week";
     return L.daysLabel(r.days);
   }
-  function metaText(h, date) {
+  // bare: the target isn't repeated (members: an amount row's own "6,000 / 8,000 steps" line under it says it once)
+  function metaText(h, date, bare) {
     var r = revNow(h, date), parts = [];
-    if (h.kind === "amount") parts.push(fmtN(r.target) + " " + h.unit); else parts.push(scheduleText(h, date));
-    if (h.template === "calorie_target" && S.goals && S.goals.calories) parts.unshift(fmtN(S.goals.calories) + " cal");
+    if (h.kind === "amount" && !bare) parts.push(fmtN(r.target) + " " + h.unit); else parts.push(scheduleText(h, date));
+    if (!bare && h.template === "calorie_target" && S.goals && S.goals.calories) parts.unshift(fmtN(S.goals.calories) + " cal");
     if (pushOn() && h.reminder_enabled && h.reminder_time) parts.push(L.timeLabel(h.reminder_time) + (h.reminder_paused ? " (paused)" : ""));
     return parts.join(" · ");
   }
@@ -275,7 +285,9 @@
     var e = L.entryOf(S.ix, h.id, date);
     if (h.kind === "binary") {
       var on = s.status === "done";
-      return '<div class="hb-ctrl' + busy + '"><button type="button" class="hb-check" data-act="done" data-h="' + h.id + '" data-d="' + date + '" aria-pressed="' + on + '"' + shut +
+      // members (H9 polish): a done row's Undo sits beside its check, on the row's one line, instead of a line of its own
+      var undo = S.member && on && !future ? '<button type="button" class="hb-link hb-undo" data-act="undo" data-h="' + h.id + '" data-d="' + date + '">Undo</button>' : "";
+      return '<div class="hb-ctrl' + busy + '">' + undo + '<button type="button" class="hb-check" data-act="done" data-h="' + h.id + '" data-d="' + date + '" aria-pressed="' + on + '"' + shut +
         (future ? ' disabled aria-label="' + esc(h.name) + ': can&rsquo;t be completed early"' : ' aria-label="' + (on ? "Undo " + esc(h.name) + " for " + label : "Mark " + esc(h.name) + " done for " + label) + '"') + ">" +
         (on ? icon("check", 24) : "") + "</button></div>";
     }
@@ -285,7 +297,7 @@
   function row(h, s, date) {
     var k = h.id + "|" + date, err = S.errors[k], future = date > S.today, r = revNow(h, date), e = L.entryOf(S.ix, h.id, date);
     var cls = s.status === "done" ? "done" : s.status === "skipped" ? "skipped" : "";
-    var meta = metaText(h, date);
+    var meta = metaText(h, date, S.member && h.kind === "amount" && s.status !== "skipped");
     if (s.status === "done" && h.kind === "binary") meta = date === S.today ? "Done today" : "Done";
     if (s.status === "skipped") meta = "Skipped" + (date === S.today ? " today" : "") + " · not counted";
     if (s.status === "missed") meta = "Not done · " + meta;
@@ -299,7 +311,7 @@
     }
     var acts = [];
     if (!future) {
-      if (h.kind === "binary" && s.status === "done") acts.push('<button type="button" class="hb-link" data-act="undo" data-h="' + h.id + '" data-d="' + date + '">Undo</button>');
+      if (h.kind === "binary" && s.status === "done" && !S.member) acts.push('<button type="button" class="hb-link" data-act="undo" data-h="' + h.id + '" data-d="' + date + '">Undo</button>');
       if (h.kind === "amount" && s.status !== "skipped") acts.push(S.q[k] && S.q[k].inflight
         ? '<button type="button" class="hb-link" data-act="editamt" data-h="' + h.id + '" data-d="' + date + '" aria-disabled="true">Saving&hellip;</button>'
         : '<button type="button" class="hb-link" data-act="editamt" data-h="' + h.id + '" data-d="' + date + '">Edit amount</button>');
@@ -379,7 +391,12 @@
     var pl = level();
     var M = !!S.member;
     // members: the date line sits in the panel (long, or short at 390 px and below: D46)
-    var dline = M ? '<p class="hb-lv hb-pdate mb-hbdate"><span class="mb-dlong">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.longDate(date)) + '</span><span class="mb-dshort">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.dayDate(date)) + "</span></p>" : "";
+    // the week before and after: on phones (480 px and below) these two controls in the date line are the way to other
+    // weeks (no row of their own, so a habit shows on the first screen); wider screens keep Earlier / Later under the strip
+    var canPrev = !S.histFrom || L.addDays(ws, -7) >= S.histFrom, canNext = L.addDays(ws, 7) <= L.addDays(S.today, 7);
+    var wkBtn = function (on, d, name, ic) { return '<button type="button" class="hb-wk" data-act="day" data-d="' + d + '" aria-label="' + name + '"' + (on ? "" : " disabled") + ">" + icon(ic, 20) + "</button>"; };
+    var dline = M ? '<div class="hb-dnav"><p class="hb-lv hb-pdate mb-hbdate"><span class="mb-dlong">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.longDate(date)) + '</span><span class="mb-dshort">' + esc((isToday ? "" : rel === L.longDate(date) ? "" : rel + " · ") + L.dayDate(date)) + "</span></p>" +
+      '<span class="hb-wkbtns">' + wkBtn(canPrev, L.addDays(ws, -7), "Earlier week", "back") + wkBtn(canNext, L.addDays(ws, 7), "Later week", "next") + "</span></div>" : "";
     if (M) main = "";                                   // (the members title row replaces "Your habits.")
     main += '<section class="hb-game hb-daypanel" aria-label="' + esc(L.longDate(date)) + ": " + sum.done + " of " + sum.total + ' done">' + dline + '<div class="hb-dayhero"><div class="hb-stage hb-ministage"><div id="hb-char" class="hb-char"></div><span class="hb-beam" aria-hidden="true"></span><span class="hb-ripple" aria-hidden="true"></span></div><div>' +
       '<p class="hb-lv">Level ' + pl.lvl + " · " + titleFor(pl.lvl) + "</p>" + blocks(pl.max ? 1 : pl.into / pl.span, "hb-xp hb-xpmini") +
@@ -387,9 +404,10 @@
       '<div class="hb-sum"><span class="hb-count"><b>' + sum.done + "</b> / " + sum.total + " done</span>" + reminderChip() + "</div>" +
       '<div class="hb-bar" role="progressbar" aria-label="Daily habits done" aria-valuemin="0" aria-valuemax="' + sum.total + '" aria-valuenow="' + sum.done + '"><i style="width:' + pct + '%"></i></div>' +
       '<ol class="hb-week" aria-label="Choose a day">' + strip + "</ol>" +
-      '<div class="hb-weeknav">' + (!S.histFrom || L.addDays(ws, -7) >= S.histFrom ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, -7) + '">' + icon("back", 16) + " Earlier</button>" : "<span></span>") +
-      (isToday ? "" : '<button type="button" class="hb-link" data-act="day" data-d="' + S.today + '">Back to today</button>') +
-      (L.addDays(ws, 7) <= L.addDays(S.today, 7) ? '<button type="button" class="hb-link" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div></section>";
+      '<div class="hb-weeknav' + (isToday ? " hb-ontoday" : "") + '">' + (canPrev ? '<button type="button" class="hb-link hb-wprev" data-act="day" data-d="' + L.addDays(ws, -7) + '">' + icon("back", 16) + " Earlier</button>" : "<span></span>") +
+      (isToday ? "" : '<button type="button" class="hb-link hb-wtoday" data-act="day" data-d="' + S.today + '">Back to today</button>') +
+      (canNext ? '<button type="button" class="hb-link hb-wnext" data-act="day" data-d="' + L.addDays(ws, 7) + '">Later ' + icon("next", 16) + "</button>" : "<span></span>") + "</div></section>" +
+      (M ? '<p class="hb-peek" aria-hidden="true">' + (pending.length ? "Up next" : "Your habits") + icon("next", 16) + "</p>" : "");
     if (M && ws <= editFrom()) main += '<p class="hb-small hb-older">' + esc(COPY_OLDER) + "</p>";   // the oldest week that can be changed
     if (M) main += tzCard();
     if (date > S.today) main += '<p class="hb-banner"><span>Planned for ' + esc(rel.toLowerCase() === "tomorrow" ? "tomorrow" : L.longDate(date)) + ". You can check these off on the day.</span></p>";
@@ -664,7 +682,7 @@
     main += '<form class="hb-form mb-hbform" data-form="habit" novalidate><section class="mb-card mb-main mb-hbedit">' +
       '<div class="mb-hbname">' + '<span class="hb-ic ' + catClass(t && t.group) + '">' + hicon(f.icon || (t && t.icon) || "check") + "</span>" +
       (S.renaming || !f.name || S.formErrors.name ? '<div class="hb-field" style="flex:1;margin:0"><label class="hb-sr" for="hb-name">Habit name</label><input class="hb-input" id="hb-name" data-f="name" maxlength="60" autocomplete="off" value="' + esc(f.name) + '" placeholder="Name your habit"' + (S.formErrors.name ? ' aria-invalid="true" aria-describedby="err-name"' : "") + ">" + ferr("name") + "</div>"
-        : '<div class="mb-hbnm"><b>' + esc(f.name) + "</b><small>" + esc(src) + '</small></div><button type="button" class="mb-hbpen" data-act="rename" aria-label="Rename">' + ICON_PEN + "</button>") + "</div>";
+        : '<div class="mb-hbnm"><b>' + esc(f.name) + "</b><small>" + esc(src) + '</small></div><button type="button" class="mb-hbpen" data-act="rename" aria-label="Rename">' + (lic("pen", 20) || ICON_PEN) + "</button>") + "</div>";
     if (t && t.options) main += '<div class="hb-focus"><span class="hb-label">Focus</span><div class="hb-chips" role="group" aria-label="Focus">' + t.options.map(function (o) {
       return '<button type="button" data-opt="' + esc(o.template) + '" aria-pressed="' + (o.template === f.template) + '">' + esc(o.label) + "</button>"; }).join("") + "</div></div>";
     main += '<div class="hb-field"><span class="hb-label" id="lbl-track">Track by</span>' + seg("Track by", [["binary", "Done / not done"], ["amount", "Amount"]], weekly ? "binary" : f.kind, weekly) + "</div>";
@@ -1114,11 +1132,11 @@
     at(1500, function () {                                                                          // celebrate
       S.cheerUntil = Date.now() + 2400; if (S.charM) S.charM.express("happy");
       stage.classList.add("hb-celebrate");
-      var head = panel.querySelector(".hb-lv");                                 // the heading says it, like the mockup
+      var head = panel.querySelector(".hb-dayhero .hb-lv, .hb-hero .hb-lv");      // the heading says it, like the mockup (never the date line)
       if (head) { head.textContent = "Level up!"; head.classList.add("hb-lvupnow"); }
     });
     at(2900, function () {                                                                          // new level
-      var head = panel.querySelector(".hb-lv"); if (head) { head.classList.remove("hb-lvupnow"); if (!panel.querySelector(".hb-dayhero")) head.textContent = "Level"; }
+      var head = panel.querySelector(".hb-dayhero .hb-lv, .hb-hero .hb-lv"); if (head) { head.classList.remove("hb-lvupnow"); if (!panel.querySelector(".hb-dayhero")) head.textContent = "Level"; }
       showLevel(pl.lvl, true); setFill(0); glow(0.25, 500);
     });
     at(3700, function () {                                                                          // ready
@@ -1132,13 +1150,16 @@
   // (one art pixel, every 520 ms), a blink every few seconds, now and then a smile, and a cheer after a check-in.
   // Off for reduced motion. Each render mounts it again and restarts its timers.
   var charT = [];
+  // members (H9 polish): the character is the panel's hero on Today and Progress, 176 px tall: Tiny's 48 x 88 art at
+  // 2 CSS px per art pixel (4 screen pixels at 2x, 6 at 3x), so every art pixel stays whole on 1x, 2x and 3x screens
+  var HERO_H = 176;
   function mountChar(small) {
     charT.forEach(clearTimeout); charT = [];
     var el = root.querySelector("#hb-char"), C = window.BMCharacters;
     if (!el || !C) return;
     var big = window.matchMedia && matchMedia("(min-width: 960px)").matches, m;
     var cheer = S.cheerUntil && Date.now() < S.cheerUntil;
-    try { S.charM = m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
+    try { S.charM = m = C.mount(el, C.normalize(S.character || { id: "tiny" }), { height: S.member ? HERO_H : small ? (big ? 96 : 76) : big ? 180 : 104, expression: cheer ? "happy" : "neutral" }); } catch (e) { return; }
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var later = function (fn, ms) { charT.push(setTimeout(function () { if (el.isConnected) fn(); }, ms)); };
     if (cheer) later(function () { m.express("neutral"); }, S.cheerUntil - Date.now());
@@ -1848,5 +1869,5 @@
   if (window.BMAuth) onAuth();
   // if the account system never loads (blocked script), say so rather than spin forever
   setTimeout(function () { if (!window.BMAuth && root.querySelector(".hb-loading")) { S.gateMsg = "Sign-in didn't load. Check your connection."; renderError(); } }, 8000);
-  window.__habits = Object.assign(window.__habits || {}, { state: function () { return S; }, render: render, player: function () { return player(); }, xpGainText: xpGainText });   // tests only (errors.js adds errText)
+  window.__habits = Object.assign(window.__habits || {}, { state: function () { return S; }, render: render, player: function () { return player(); }, xpGainText: xpGainText, icons: { names: ICONS, alias: LIC_ALIAS, hicon: hicon, icon: icon, licName: licName } });   // tests only (errors.js adds errText)
 })();
