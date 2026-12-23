@@ -856,3 +856,6 @@ body.hb-member .mb-tpl span:last-child { text-wrap: balance; line-height: 20px; 
 @media (max-width: 360px) {
   body.hb-member .mb-tpl { padding: 8px 8px; gap: 8px; font-size: 18px; line-height: 20px; }
 }
+/* Habits' line icons follow their control's colour (a badge's category ink, a pressed check's white, the dark card's
+   light ink), as they did before P12's shared svg.mb-lic rule set every inline line icon to Dusk Ink and display:block */
+body.habits svg.mb-lic { color: inherit; display: inline; }
