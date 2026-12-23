@@ -116,8 +116,8 @@
   // One clock drives all of it:
   //      0-600   the curve rises from its baseline
   //   180-1300   YOU glides along the curve, with the bright side attached to it
-  //   120-1208   the first digit rolls; the last starts 92 ms after it
-  //   1000-1400  the st, nd, rd or th fades in where it stands
+  //   120-1208   the first digit of their result rolls; the last starts 92 ms after it
+  //   1000-1400  the unit beside it (lb or kg) fades in where it stands
   //   1125-1400  YOU's line, its label, the line under the curve and the What If settle
   var LONG = 1400;
   function smooth(n) { return n * n * (3 - 2 * n); }
@@ -163,7 +163,7 @@
     set(".rk-sq", { x: x - 5, y: y - 5, opacity: ease(ms, 140, 290) });
     set(".rk-youl", { opacity: you, transform: "translate(0 " + (-3 * (1 - you)).toFixed(2) + ")" });
     set(".rk-ghost", { opacity: ease(ms, LONG - 155, LONG) });
-    return { cap: ease(ms, LONG - 200, LONG), suffix: ease(ms, 1000, LONG), landed: ms >= LONG - 65 };
+    return { cap: ease(ms, LONG - 200, LONG), unit: ease(ms, 1000, LONG), landed: ms >= LONG - 65 };
   }
   // The column for digit `value`, number `i` of `count`: which two figures show, and where. d is in rows, 0 is the resting place.
   function roll(ms, value, i, count) {

@@ -93,23 +93,22 @@ html body.clean.rank main .results:not(:has(.goal-target)) .big.main.rk-card {
   position: relative; margin: 0 0 21px; padding: 20px 0 17px; border: 0; border-radius: 16px; text-align: left;
   background: linear-gradient(75deg, #26243f, #1d1b30 72%); box-shadow: 0 5px 0 var(--accent-lip);
 }
-body.rank .rk-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 0 17px; }
-body.rank .rk-pct { flex: none; text-align: right; }
-body.rank .rk-pct .rk-k { margin-right: -.08em; }
-body.rank .rk-rank { display: block; color: var(--rk-cyan); font-family: var(--f-type); font-size: var(--big, 68px); line-height: 44px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-body.rank .rk-n { position: relative; display: inline-block; text-shadow: .043em .055em 0 #8179b6; }
-body.rank .rk-th { position: relative; top: -.506em; margin-left: .075em; font-size: .53em; line-height: 0; }
-/* The rolling figures (rank.js): one column per digit, over the finished number, each in a window a little taller than a digit. */
-body.rank .rk-rolling .rk-d { opacity: 0; }
-body.rank .rk-roll { --cy: calc(30px + .0347em); position: absolute; inset: -8px 0; }
+body.rank .rk-top { padding: 0 17px; }
+/* The rolling figures (rank.js): one column per character, over the see-through field, each in a window a little taller than a digit. */
+html body.clean.rank main .rk-rolling #rk-score { color: transparent; text-shadow: none; }
+body.rank .rk-roll {
+  --cy: calc(30px + .0347em); position: absolute; height: 60px; margin-top: -8px; pointer-events: none; white-space: pre;
+  color: #fff; font-family: var(--f-type); font-size: var(--size, 50px); line-height: 44px; letter-spacing: 0; text-shadow: .05em .05em 0 #8077c4;
+}
 body.rank .rk-roll > span { position: absolute; top: 0; bottom: 0; width: 1ch; }
 body.rank .rk-lay { position: absolute; inset: 0; }
 body.rank .rk-ink {
   text-shadow: none;
-  --m: linear-gradient(#0000 calc(var(--cy) - .3485em), #000000ad calc(var(--cy) - .3032em), #000 calc(var(--cy) - .2746em), #000 calc(var(--cy) + .2746em), #000000ad calc(var(--cy) + .3032em), #0000 calc(var(--cy) + .3485em));
+  --m: linear-gradient(#0000 calc(var(--cy) - .3485em - 1px), #000000ad calc(var(--cy) - .3032em - 1px), #000 calc(var(--cy) - .2746em - 1px), #000 calc(var(--cy) + .2746em + 1px), #000000ad calc(var(--cy) + .3032em + 1px), #0000 calc(var(--cy) + .3485em + 1px));      /* the 1px is for text that lands between pixels */
   -webkit-mask: var(--m); mask: var(--m);
 }
 body.rank .rk-shadow { color: transparent; clip-path: inset(calc(var(--cy) - .3485em - 1px) -1ch calc(60px - var(--cy) - .3485em - 1px) -1ch); }
+body.rank .rk-roll > :not([data-to]) .rk-lay { -webkit-mask: none; mask: none; clip-path: none; }      /* a colon or an inch mark stands still, and can be taller than a digit */
 body.rank .rk-lay i { position: absolute; left: 0; top: 8px; height: 44px; font-style: normal; transform-origin: 50% calc(var(--cy) - 8px); }
 body.rank .rk-lay i::before { content: attr(data-n); }
 body.rank .rk-k { display: block; margin: 0 0 9px; color: #d9d5ee; font-family: var(--f-type); font-size: 18px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
@@ -153,7 +152,7 @@ html body.clean.rank main #rk-what {
 body.rank .rk-u:not(:empty) { margin-left: .42em; }
 /* where the browser can size a field to its text, let it: someone's own text spacing then never cuts a digit off */
 @supports (field-sizing: content) {
-  html body.clean.rank main #rk-score { field-sizing: content; width: auto; min-width: 1ch; padding: 0; }
+  html body.clean.rank main #rk-score { field-sizing: content; width: auto; min-width: calc(var(--len, 1) * 1ch + 2px); margin: 0; padding: 0; }      /* the 2px keeps the last digit's shadow whole */
   html body.clean.rank main #rk-what { field-sizing: content; width: auto; min-width: 2ch; }
 }
 body.rank .rk-slider { position: relative; height: 48px; margin: -3px 0 0; }
@@ -175,7 +174,6 @@ html body.clean.rank main .rk-then b { font-weight: 400; color: #51428c; }
 
 @media (max-width: 359px) {
   body.rank .rk-k { font-size: 16px; letter-spacing: .02em; }
-  body.rank .rk-tail { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* "percentile" is on the card */
 }
 
 /* Save and Share */

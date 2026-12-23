@@ -128,14 +128,15 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   no group name, no asterisk and nothing above the graph (Tony, Dec 2026). Who the people are is in "Data & method" only.
   It is always one line: `fitCap()` sizes it to the card.
 - **The What If shows what changes** (`change()` in `rank-tests.js`): the difference, then the rank before and after ("2:40 faster · Top 9% → Top 4%"),
-  or "Lowest 0.7% → 3%" at the bottom, or the card's own percentiles in between. It keeps going past the card's 99.9th ("Top 0.07% → 0.03%")
+  or "Lowest 0.7% → 3%" at the bottom, or percentiles in between. It keeps going past the caption's 99% ("Top 0.07% → 0.03%")
   so strong lifters still see a change, and stops at 0.01%. Height, pulse, waist and arm say "Tallest" or "Lowest", never "Top".
 - **Typing over the result** waits 0.3 s before re-ranking, so "315" never flashes the rank of 3 or 31.
 - **The reveal** is Tony's "Rise + Glide with rolling digits" (Dec 2026): 1.4 seconds on one clock. The timing is in `rank-chart.js` (`frame()` for the
   chart, `roll()` for the digits), copied from his motion reference; `reveal()` in `rank.js` runs it. The curve rises, YOU glides along it at an even
-  pace with the bright side attached, each digit rolls on its own path, and the small raised st / nd / rd / th fades in over the last 0.4 s without moving.
-  It plays when the form is submitted, and never on an edit, the slider, the second tab, Back or a resize. The finished number is in the page from the first
-  frame; the rolling figures are drawn over it from `data-n`, hidden from screen readers. With reduced motion the finished card shows at once.
+  pace with the bright side attached, each digit of their own result rolls on its own path (a colon or an inch mark stands still), and its lb or kg fades in over the last 0.4 s without moving.
+  In the reference the digits were a percentile at the top right. Tony took that number off the card and the share image (Dec 2026) and moved its roll to the result.
+  It plays when the form is submitted, and never on an edit, the slider, the second tab, Back or a resize. The field holds the finished number from the first
+  frame and is see-through while the figures roll over it (drawn from `data-n`, hidden from screen readers). Tapping it mid-roll ends the reveal. With reduced motion the finished card shows at once.
 - **Lifts are entered as weight × reps**, like the 1-Rep Max calculator, with the same formula (Brzycki) and whole-number rounding.
   More than one rep is labelled "Est 1RM"; a true single is "1RM".
 - **Saving.** The Save button presses the site's own save card (`BMAuth.saveResult()`). The page hands over its own
