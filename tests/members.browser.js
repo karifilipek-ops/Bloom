@@ -569,8 +569,10 @@ const dbRules = { weight_log: (row, op) => {
     const long = p.locator(".hb-row", { hasText: "Drink a full glass" });
     await long.locator(".hb-check").click(); await sleep(1300);
     const bar = await p.evaluate(() => { const b = document.querySelector(".mb-hbundo"), n = b.querySelector(".mb-hbundo-n"), u = b.querySelector("button"), r = b.getBoundingClientRect(), ur = u.getBoundingClientRect();
-      return { l: Math.round(r.left), r: Math.round(innerWidth - r.right), cut: n.scrollWidth > n.clientWidth, undoIn: ur.right <= r.right && ur.width >= 50, xp: b.textContent, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top - r.bottom }; });
-    ok(bar.l === 16 && bar.r === 16 && bar.cut && bar.undoIn && /\+35 XP/.test(bar.xp) && bar.tabs > 0, "long name: 16 px sides, the name is shortened, Undo stays whole, actual XP shown, above the tabs " + JSON.stringify(bar));
+      // (H9: the bar stops 8 px short of the column of row controls still to do, so it never sits on the next check)
+      const col = Math.min(...[...document.querySelectorAll(".hb-list .hb-row:not(.done):not(.skipped) .hb-ctrl")].map((c) => c.getBoundingClientRect().left));
+      return { l: Math.round(r.left), r: Math.round(innerWidth - r.right), clear: Math.round(col - r.right), cut: n.scrollWidth > n.clientWidth, undoIn: ur.right <= r.right && ur.width >= 50, xp: b.textContent, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top - r.bottom }; });
+    ok(bar.l === 16 && bar.clear >= 8 && bar.cut && bar.undoIn && /\+35 XP/.test(bar.xp) && bar.tabs > 0, "long name: 16 px left side, the controls' column clear on the right, the name is shortened, Undo stays whole, actual XP shown, above the tabs " + JSON.stringify(bar));
     const xpBefore = (await counts()).xp;
     await p.click(".mb-hbundo button"); await sleep(1300);
     const after = await counts();

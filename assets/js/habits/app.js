@@ -425,17 +425,33 @@
     main += '<p class="hb-tagline">One check-in at a time.</p>';
     if (M) {
       main += undoBar();
-      shell("today", main, null); mountChar(true); levelFx(pl); flipRow(); return;
+      shell("today", main, null); fitUndoBar(); mountChar(true); levelFx(pl); flipRow(); return;
     }
     shell("today", main, (weekly ? '<div class="hb-weekly-aside">' + sum.weekly.map(function (h) { return weeklyCard(h, date, true); }).join("") + "</div>" : "") + (pushOn() ? '<div style="margin-top:' + (weekly ? 16 : 0) + 'px">' + nextReminderCard() + "</div>" : "") || null); mountChar(true); levelFx(pl);
   }
 
+  // H9: after a check-off the next row moves up into the slot just tapped, and a full-width bar could sit on its check.
+  // So the bar keeps the column of row controls clear: it runs from the list's left edge to 8 px short of the leftmost
+  // control of a row still to do. Measured once per bar, before the row's slide, so it never changes size while up;
+  // where the bar's content wouldn't fit beside that column (a very narrow screen), or nothing is left to do, it stays full width.
+  function fitUndoBar() {
+    var u = root.querySelector(".mb-hbundo"); if (!u || !S.undo || S.undo.fit !== undefined) return;
+    S.undo.fit = null;
+    var list = root.querySelector(".hb-list"), ctrls = root.querySelectorAll(".hb-list .hb-row:not(.done):not(.skipped) .hb-ctrl"), min = Infinity;
+    [].forEach.call(ctrls, function (c) { var r = c.getBoundingClientRect(); if (r.width) min = Math.min(min, r.left); });
+    if (!list || min === Infinity) return;
+    var fit = { l: Math.round(list.getBoundingClientRect().left), r: Math.ceil(document.documentElement.clientWidth - min + 8) };
+    u.classList.add("mb-hbundo-fit"); u.style.setProperty("--hb-ul", fit.l + "px"); u.style.setProperty("--hb-ur", fit.r + "px");
+    if (u.scrollWidth > u.clientWidth + 1) { u.classList.remove("mb-hbundo-fit"); u.removeAttribute("style"); return; }
+    S.undo.fit = fit;
+  }
   // a quick Undo right above the tabs for five seconds after a check-off, without scrolling
   // (a screen reader hears it short: "Take creatine done. Undo."; the visible pieces are hidden from it)
   function undoBar() {
     if (!(S.undo && S.undo.until > Date.now())) return "";
     var uh = habitById(S.undo.h); if (!uh) return "";
-    return '<div class="mb-hbundo" role="status"><span class="hb-sr">' + esc(uh.name) + ' done. </span><span class="mb-hbundo-n" aria-hidden="true">' + esc(uh.name) + '</span><span class="mb-hbundo-d" aria-hidden="true">done</span>' +
+    var fit = S.undo.fit ? ' mb-hbundo-fit" style="--hb-ul:' + S.undo.fit.l + "px;--hb-ur:" + S.undo.fit.r + 'px' : "";
+    return '<div class="mb-hbundo' + fit + '" role="status"><span class="hb-sr">' + esc(uh.name) + ' done. </span><span class="mb-hbundo-n" aria-hidden="true">' + esc(uh.name) + '</span><span class="mb-hbundo-d" aria-hidden="true">done</span>' +
       (S.undo.xp ? '<span class="mb-hbundo-x" aria-hidden="true">' + esc(S.undo.xp) + "</span>" : "") + '<button type="button" data-act="undo" data-h="' + uh.id + '" data-d="' + S.undo.d + '">Undo</button><span class="hb-sr">.</span></div>';
   }
   function dailyXpNums() {

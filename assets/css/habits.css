@@ -706,6 +706,9 @@ html body .hb-sec h2 { font-family: var(--f-type); font-size: var(--t-section-h)
 body.hb-member .hb-toast { bottom: calc(var(--mb-tabs-real, 75px) + 10px); }
 body.hb-member:has(.mb-hbundo) .hb-toast { bottom: calc(var(--mb-tabs-real, 75px) + 76px); }
 html:has(body.hb-member .mb-hbundo) { scroll-padding-bottom: calc(var(--mb-tabs-real, 75px) + 76px); }
+/* H9: the bar leaves the column of row controls clear (app.js fitUndoBar sets the two edges), so the next row's check,
+   which moves up into the slot just tapped, is never under it */
+body.hb-member .mb-hbundo.mb-hbundo-fit { left: var(--hb-ul); right: var(--hb-ur); width: auto; transform: none; }
 /* the drawn marks in history cells and their legend (✓ and ○ aren't in VT323) */
 .hb-cell svg { display: block; }
 .hb-legend2 i.hb-cell svg { width: 14px; height: 14px; }
