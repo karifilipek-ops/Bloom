@@ -84,7 +84,7 @@
         <div class="field full">
           <label for="bf">Current body fat: <span class="val"><span id="bf-out">20</span>%</span></label>
           <input type="range" id="bf" min="4" max="60" step="1" value="20">
-          <div class="range-ends"><span>4%</span><span>60%</span></div>
+          <div class="range-ends"><span id="bf-low">4%</span><span>60%</span></div>
           <details class="bf-guide">
             <summary>Not sure? See examples</summary>
             <p class="hint">Tap the one that looks most like you. Close enough is fine.</p>
@@ -221,6 +221,8 @@
       var bodyFat = B.bodyFat();
       var units = B.unitSystem(function (v) { B.$$("[data-lu]").forEach(function (el) { el.textContent = v === "metric" ? "cm" : "in"; }); });
       var sex = B.seg("sex", function (v) {
+        var low = document.getElementById("bf"), least = v === "f" ? 8 : 4;      // the slider only offers what the calculator accepts
+        low.min = least; document.getElementById("bf-low").textContent = least + "%"; document.getElementById("bf-out").textContent = low.value;
         bodyFat.render(v);
         var t = document.getElementById("tbf"); if (t.value === "10" || t.value === "20") t.value = v === "f" ? 20 : 10;
       });
@@ -249,7 +251,7 @@
         var wrong = missing || (!metric && B.num("height-in") >= 12 ? "height-in" : hIn < 48 || hIn > 90 ? (metric ? "height-cm" : "height-ft")
           : lb < 66 || lb > 661.5 ? "weight" : wIn < 4.5 || wIn > 11 ? "wrist" : aIn < 6 || aIn > 15 ? "ankle" : "");
         var thin = !wrong && lb * (1 - bodyFat.value() / 100) / B.LB_PER_KG / Math.pow(hIn * 0.0254, 2) < 11;      // less lean weight than a body can live on: a typo or a slip of the slider
-        var least = s === "f" ? 8 : 3, low = s === "f" && bodyFat.value() < least;
+        var least = s === "f" ? 8 : 3;
         var EMPTY = { "height-in": "Please add the inches to your height (0 if there are none).", "height-ft": "Please enter your height.", "height-cm": "Please enter your height.", weight: "Please enter your weight.", wrist: "Please measure and enter your wrist.", ankle: "Please measure and enter your ankle." };
         var LIMITS = {
           "height-ft": "height: it should be between 4 and 7.5 feet.", "height-cm": "height: it should be between 122 and 228 cm.", "height-in": "height: inches go from 0 to 11.",
@@ -257,9 +259,8 @@
           wrist: "wrist: it should be between " + (metric ? "11.5 and 27.5 cm." : "4.5 and 11 inches."), ankle: "ankle: it should be between " + (metric ? "15.5 and 38 cm." : "6 and 15 inches.") };
         if (!B.error(form, missing ? EMPTY[missing] : wrong ? "Please check your " + LIMITS[wrong] :
             thin ? "Please check your weight and body fat: together they leave too little lean weight." :
-            low ? "Please check your body fat: under 8% isn't realistic for women." :
             !(tbf >= least && tbf <= 40) ? "Please enter a target body fat between " + least + "% and 40%." : !years() ? "Please pick how long you've been training." : "",
-            wrong || (thin ? "weight" : low ? "bf" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
+            wrong || (thin ? "weight" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
 
         var maxLbm = Math.pow(hIn, 1.5) * (Math.sqrt(wIn) / 22.667 + Math.sqrt(aIn) / 17.0104) * (1 + tbf / 224) * (s === "f" ? WOMEN : 1);
         var realLbm = maxLbm * 0.95;
@@ -316,7 +317,8 @@
         var gains = [];
         for (var y = 0; y < 5 && remaining > 0; y++) {      // nothing left to plan: no "+0.0" year, just the note
           var g = Math.min(remaining, ten(RATE[Math.min(3, yrs + y)] * scale)), crumbs = remaining - g < ten(1) ? remaining - g : 0;
-          gains.push(g); gains[0] += crumbs;                // the last pound goes with the first year: no year of its own, and none bigger than the one before
+          gains.push(g);                                    // the last pound is shared out: no year of its own, none bigger than the one before
+          for (var c = 0; c < crumbs; c++) gains[c % gains.length]++;
           remaining -= g + crumbs; total += g + crumbs;
         }
         gains.forEach(function (g, i) {
@@ -325,7 +327,7 @@
         if (!remaining && left > 0.5) bars += '<div class="tl-done">Realistic potential reached</div>';
         document.getElementById("r-timeline").innerHTML = bars;
         document.getElementById("r-timeline-note").textContent = left > 0.5
-          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that" + (remaining > ten(RATE[3] * scale) ? ", at about " + f1(ten(RATE[3] * scale) / 10) + wu + " a year." : "."))
+          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that" + (remaining > ten(RATE[3] * scale) ? ", at about " + f1(ten(RATE[3] * scale) / 10) + wu + " a year: around " + Math.ceil(remaining / ten(RATE[3] * scale)) + " more years." : ".")) + (yrs && gains.length > 1 ? " These years count from today, not from when you started lifting." : "")
           : nowLbm > maxLbm * 1.05 ? "There's nothing to plan until those numbers are right." : "Gains from here come slowly: think fine-tuning, not big jumps.";
 
         B.show(document.getElementById("results"));
