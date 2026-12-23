@@ -247,8 +247,8 @@
     return d + u + (k === "lift" || k === "weight" ? (up ? " more" : " less") : k === "height" ? (up ? " taller" : " shorter") : k === "length" ? (up ? " larger" : " smaller") : up ? " higher" : " lower");
   }
   // Two ranks side by side, both said the same way: "Top 2%" and "Top 1%" in the top half, "Lowest 0.7%" and "3%" near the
-  // bottom (or anywhere in the bottom half where low has a name of its own), otherwise "31st" and "44th" percentile, the
-  // same as the card. Under 1% there is one digit that counts
+  // bottom (or anywhere in the bottom half where low has a name of its own), otherwise "31st" and "44th" percentile.
+  // Under 1% there is one digit that counts
   // (0.4%, 0.03%), rounded away from the end, and it stops at 0.01%: past that nobody can say. -> { from, to, tail }
   function standing(test, now, then) {
     var high = now.percentile >= 50 && then.percentile >= 50;
