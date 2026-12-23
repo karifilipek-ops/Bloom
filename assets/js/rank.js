@@ -638,9 +638,9 @@
     el.style.setProperty("--n", Math.max(2, el.value.length));
     if (el !== $("rk-score")) return;
     el.style.setProperty("--len", el.value.length || 1);
-    var room = $("rk-chart").clientWidth - 34, size = 50, num = el.closest(".rk-num");
+    var top = document.querySelector(".rk-top"), num = el.closest(".rk-num"), size = 50, room = $("rk-chart").clientWidth - 34;
     if (room <= 0) return;
-    for (;; size -= 2) { num.style.setProperty("--size", size + "px"); if (size <= 24 || (num.offsetWidth <= room && parseFloat(getComputedStyle(el).fontSize) <= 72)) return; }      // 72: as tall as the field holds, for a phone set to very large text
+    for (;; size -= 2) { top.style.setProperty("--size", size + "px"); if (size <= 24 || (num.offsetWidth + 16 + top.lastElementChild.offsetWidth <= room && parseFloat(getComputedStyle(el).fontSize) <= 72)) return; }      // 72: as tall as the field holds, for a phone set to very large text
   }
   // The line under the chart carries the result, so it is as big as it can be on one line.
   function fitCap() {
@@ -673,17 +673,18 @@
     var s = shown, line = $("rk-then"), b = document.createElement(T.onYou(s.score, what) ? "span" : "b");
     b.textContent = T.then(s.test, s.ref, s.score, what, s.unit); line.textContent = ""; line.appendChild(b);
   }
-  // The two lines of words on their own, without touching the marks or the slider.
+  function drawBest() { var b = T.best(shown.test, shown.now); $("rk-best-k").textContent = b.word; $("rk-pct").textContent = b.share; }
+  // The words on their own, without touching the marks or the slider.
   function lines() {
     var s = shown;
-    $("rk-cap").textContent = T.caption(s.test, s.now); $("rk-cap").classList.remove("is-note"); drawThen(s.what); fitCap();
+    drawBest(); $("rk-cap").textContent = T.caption(s.test, s.now); $("rk-cap").classList.remove("is-note"); drawThen(s.what); fitCap();
   }
   function render() {
     stopReveal();
     var s = shown, t = s.test;
     $("rk-unit").textContent = T.unitLabel(t, s.unit, s.estimated, s.from.entry.variant); $("rk-score-u").textContent = T.besideScore(t, s.unit);
     $("rk-score").setAttribute("aria-label", "My " + called(t) + " score, " + $("rk-unit").textContent + " " + $("rk-score-u").textContent);
-    $("rk-cap").textContent = T.caption(t, s.now); $("rk-cap").classList.remove("is-note");
+    $("rk-cap").textContent = T.caption(t, s.now); $("rk-cap").classList.remove("is-note"); drawBest();
     drawThen(s.what);
     drawWho(); drawStack(); fit($("rk-score")); fitCap(); $("rk-what").style.setProperty("--most", longest.show); fit($("rk-what"));
     // slider: runs the same way as the axis, so a faster time is to the right
@@ -831,10 +832,12 @@
   // Their own result rolls into place, digit by digit. The field holds the real number from the first frame, so its width
   // is reserved and a screen reader only ever finds that. It is see-through while the rolling figures are drawn on top of
   // it (from data-n in rank.css, so they are not text). A colon, a point or the marks in 5'10" stand still.
-  function startRoll() {
-    var f = $("rk-score"), all = document.createElement("span");
-    stopRoll(); all.className = "rk-roll"; all.setAttribute("aria-hidden", "true"); all.style.left = f.offsetLeft + "px"; all.style.top = f.offsetTop + "px";
-    f.value.split("").forEach(function (c, i) {
+  // The percent across from it rolls the same way, on the same clock.
+  function startRoll() { stopRoll(); rollOver($("rk-score"), $("rk-score").value); rollOver($("rk-pct"), $("rk-pct").textContent); }
+  function rollOver(f, text) {
+    var all = document.createElement("span");
+    all.className = "rk-roll"; all.setAttribute("aria-hidden", "true"); all.style.left = f.offsetLeft + "px"; all.style.top = f.offsetTop + "px";
+    text.split("").forEach(function (c, i) {
       var col = document.createElement("span"), digit = /\d/.test(c); col.style.left = i + "ch"; if (digit) col.dataset.to = c;
       ["rk-shadow", "rk-ink"].forEach(function (k) {
         var lay = document.createElement("span"); lay.className = "rk-lay " + k; lay.innerHTML = digit ? "<i></i><i></i>" : "<i></i>";
@@ -845,9 +848,10 @@
     });
     f.parentNode.appendChild(all); f.parentNode.classList.add("rk-rolling");
   }
-  function stopRoll() { var n = $("rk-score").parentNode, all = n.querySelector(".rk-roll"); if (all) { all.remove(); n.classList.remove("rk-rolling"); } }
-  function drawRoll(ms) {
-    var all = $("rk-score").parentNode.querySelector(".rk-roll"), count = all.querySelectorAll("[data-to]").length, i = 0;
+  function stopRoll() { document.querySelectorAll(".rk-roll").forEach(function (all) { all.parentNode.classList.remove("rk-rolling"); all.remove(); }); }
+  function drawRoll(ms) { document.querySelectorAll(".rk-roll").forEach(function (all) { rollTo(all, ms); }); }
+  function rollTo(all, ms) {
+    var count = all.querySelectorAll("[data-to]").length, i = 0;
     [].forEach.call(all.children, function (col) {
       var to = col.dataset.to, at = Chart.roll(ms, +(to || 0), Math.min(i, count - 1), count); if (to) i++;      // the mark after the last digit keeps its pace
       col.style.opacity = at.opacity; col.firstChild.style.opacity = at.shadow;
@@ -1071,6 +1075,9 @@
     var mine = T.show(s.test, s.score, s.unit);
     text(mine, cx + 50, cy + 222, 156, "#ffffff", "left", "#8077c4");
     if (T.besideScore(s.test, s.unit)) text(s.unit, cx + 50 + g.measureText(mine).width + 26, cy + 222, 78, "#d9d5ee", "left");
+    if ("letterSpacing" in g) g.letterSpacing = "0px";
+    var b = T.best(s.test, s.now), right = cx + cw - 50;
+    text(b.word.toUpperCase(), right + 3, cy + 88, 50, "#d9d5ee", "right", "", 3); text(b.share, right, cy + 222, 156, "#ffffff", "right", "#8077c4");
     if ("letterSpacing" in g) g.letterSpacing = "0px";
     var zoom = 2.75;
     g.save(); g.translate(cx, cy + 248); g.scale(zoom, zoom); Chart.paint(g, Chart.plan(model(false), cw / zoom), font); g.restore();

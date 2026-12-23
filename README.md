@@ -143,12 +143,12 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The What If starts on YOU** (Tony, Dec 2026): the slider opens on their own result, and from the start a white dashed line comes off YOU's mark to a label with their own number.
   The diamond appears once the slider moves away. Editing the result takes an untouched What If along. The slider can always come back to the result, even a 253 between two steps (`snap()`).
 - **The line under the slider says what the line under the chart says** (`then()` in `rank-tests.js`, which calls the same `phrase()`): "Faster than 96% of men who run", and nothing else. Tony took "2:40 faster" out.
-  Never "percentile" or "Top 4%": one page, one way of saying it. `node tools/rank/words.js` prints every line of words on all 18 tests, to be read side by side.
+  Never "percentile". The one other way a rank is given is the upper right corner (`best()`): "Top 19%", from Tony's mockup, always 100 minus the line under the chart, on the test's own word (Fastest, Tallest, Lowest) or plain Top in the lower half. `node tools/rank/words.js` prints every line of words on all 18 tests, to be read side by side.
 - **Typing over the result** waits 0.3 s before re-ranking, so "315" never flashes the rank of 3 or 31.
 - **The reveal** is Tony's "Rise + Glide with rolling digits" (Dec 2026): 1.4 seconds on one clock. The timing is in `rank-chart.js` (`frame()` for the
   chart, `roll()` for the digits), copied from his motion reference; `reveal()` in `rank.js` runs it. The curve rises, YOU glides along it at an even
   pace with the bright side attached, each digit of their own result rolls on its own path (a colon or an inch mark stands still), and its lb or kg fades in over the last 0.4 s without moving.
-  In the reference the digits were a percentile at the top right. Tony took that number off the card and the share image (Dec 2026) and moved its roll to the result.
+  In the reference the digits were a percentile at the top right. Now both numbers roll on the same clock: the result at the left and "Top 19%" at the right.
   It plays when the form is submitted, and never on an edit, the slider, the second tab, Back or a resize. The field holds the finished number from the first
   frame and is see-through while the figures roll over it (drawn from `data-n`, hidden from screen readers). Tapping it mid-roll ends the reveal. With reduced motion the finished card shows at once.
 - **Lifts are entered as weight × reps**, like the 1-Rep Max calculator, with the same formula (Brzycki) and whole-number rounding.

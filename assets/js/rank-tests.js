@@ -315,6 +315,15 @@
     if (test.smaller && r.percentile < 50) return "right";
     return r.worseShare > 0 ? "left" : "";
   }
+  // The upper right of the card: "Top 19%" under "Better than 81% of men who lift". Always what the line leaves over, so
+  // the two add up to 100, and said in the test's own word: Fastest, Tallest, Lowest. In the lower half that would read
+  // oddly ("Fastest 88%"), so it is plain "Top 88%" there.
+  var MOST = { Faster: "Fastest", Taller: "Tallest", Larger: "Largest", Smaller: "Smallest", Higher: "Highest", Lower: "Lowest" };
+  function best(test, r) {
+    if (r.worseShare === 0 && r.tiedShare > 0) return { word: "Tied with", share: whole(100 * r.tiedShare) + "%" };      // nobody is behind them
+    var other = !!test.smaller && r.percentile < 50, n = whole(other ? 100 * r.betterShare : r.percentile);
+    return { word: r.percentile >= 50 || other ? MOST[other ? test.smaller : test.than] || "Top" : "Top", share: round(100 - n, 1) + "%" };
+  }
   function caption(test, r) { return phrase(test, r).toUpperCase(); }
   // ---------- the line under the What If ----------
   // The very words the line under the chart would use for that score, and nothing else (Tony, Dec 2026: no "97 lb more").
@@ -385,7 +394,7 @@
     whom: whom, groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, unitLabel: unitLabel, besideScore: besideScore, oneRepMax: oneRepMax,
     clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
     limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach,
-    whole: whole, phrase: phrase, beaten: beaten, caption: caption, onYou: onYou, then: then, thenSaid: thenSaid,
+    whole: whole, phrase: phrase, beaten: beaten, best: best, caption: caption, onYou: onYou, then: then, thenSaid: thenSaid,
     SOURCE_LINE: SOURCE_LINE, about: about, crowdWho: crowdWho, crowdHow: crowdHow, round: round
   };
 });
