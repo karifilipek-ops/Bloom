@@ -3,7 +3,7 @@
  "name": "L-Tyrosine",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "A stress supplement, not a daily focus pill. In the cold, after a night awake or while juggling tasks, big doses have held attention and memory together. Those doses were 7 to 11 g, not the 500 mg in a capsule.",
  "rows": [
   {
@@ -754,7 +754,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three of six trials found better vigilance, and all three had people who were short of sleep or working in the heat. The other three found nothing, and no trial has tested whether a rested person feels more awake.",
+   "grade_reason": "Three of six trials found people missing fewer signals on a monitoring task, and all three had people who were short of sleep or working in the heat. The other three found nothing, and no trial has tested whether a rested person feels more awake.",
    "effect_number": "No pooled estimate exists. Of 6 trials, 3 found fewer missed signals or better vigilance and 3 found no change. The sleep loss benefit lasted about 3 hours.",
    "safety_label": null,
    "real_life": "After a night awake, people on tyrosine missed fewer signals on a watch-keeping task. It is not a stimulant and it won't keep you up.",
@@ -1442,7 +1442,7 @@
    "quality": "some_concerns",
    "grade": "Safe",
    "grade_override": null,
-   "grade_reason": "Five trials at doses a buyer would actually take, including 4 g a day for 4 weeks, found no harmful change in resting blood pressure, which is what the Safe grade needs. Seven more at much larger single doses or in patients agree, and two found it slightly lower. One trial found the pulse pressure gap widened while volunteers were tipped toward fainting, which is the body working, not a rise at rest. Nothing is known beyond 4 weeks.",
+   "grade_reason": "Five trials at doses a buyer would actually take, including 4 g a day for 4 weeks, found no harmful change in resting blood pressure, which is what the Safe grade needs. Seven more at much larger single doses or in patients agree, and two found it slightly lower. One trial found the gap between the top and bottom numbers widened while volunteers were tipped toward fainting, which is the body working, not a rise at rest. Nothing is known beyond 4 weeks.",
    "safety_label": "No harmful change",
    "effect_number": "No rise in resting blood pressure in any of the 12 trials. Cadets on 2 g a day for 5 days and older adults on 150 mg per kg had lower top numbers than placebo; one trial found the bottom number down briefly at 15 minutes. Under orthostatic stress, Dollins 1995 found a wider gap between the top and bottom numbers than on placebo.",
    "real_life": "Despite being a building block for adrenaline, tyrosine has not pushed resting blood pressure up in any trial that measured it.",
@@ -2147,15 +2147,15 @@
   }
  ],
  "unsure": [
-  "Scite check pending: the daily limit was used up, so all DOIs were checked with OpenAlex resolve_references instead (25 of 25 and 25 of 25 exact, one retraction found).",
+  "Scite check pending: the daily limit was used up, so all DOIs were checked with OpenAlex resolve_references instead (50 of 50 exact, one retraction found); the sources added during the review fixes were confirmed through PubMed records opened in this session.",
   "Jongkees 2017 (Cortex, 10.1016/j.cortex.2017.02.014, tyrosine plus tDCS, reported better N-back scores) is RETRACTED. It is excluded from the Cognition and Memory counts, and it is cited in several tyrosine reviews, so any secondary source that leans on it should be treated carefully.",
   "The 2023 endurance meta-analysis (Solon-Junior) was read as an abstract only. Our list of its 8 trials is inferred from the field and matches its 8 studies / 10 interventions, but the full text should be opened to confirm the list and the confidence intervals.",
   "A systematic review and multilevel meta-analysis of tyrosine and cognition is registered on OSF (10.17605/osf.io/kw54p, Lin, 2026) but is a protocol with no results. Check for a published version before launch; it would replace several of our hand counts.",
-  "Bilgin 2026 reports tyrosine alone cutting Stroop reaction times by 10 to 15 percent, far larger than anything else in this literature, in 24 players. Worth an independent look before the Reaction Time row stays at C.",
-  "Kishore 2021 (Defence Life Science Journal, 10 men) was read as an abstract from a Consensus search; the journal is low-tier and the two Kishore trials come from the same lab, so the heat and attention evidence rests on one group.",
+  "Kishore 2021 (Defence Life Science Journal, 10 men) and Hase 2019 (Sport, Exercise and Performance Psychology, 49 people) have DOIs but no PubMed record, so their PMIDs are null and both are counted from their abstracts, which do report the result against placebo. Their publisher files (publications.drdo.gov.in, repository.essex.ac.uk) would not open from this session, so those hosts need allowing in the network settings before anyone can check the methods. Kishore 2021 may share its sample with Kishore 2013.",
+  "Bilgin 2026 reports tyrosine alone cutting Stroop reaction times by 10 to 15 percent, far larger than anything else in this literature, in 24 players. The full text confirms the figure is for tyrosine alone against placebo, but an independent replication is still wanted before the Reaction Time row stays at C.",
   "McClintock 2022 (core temperature in cold water immersion, 14 military trainees) is a conference abstract only and is not counted in any row.",
   "Maresh 2001, 'Supplemental tyrosine and vigilance performance in a normoxic hypobaric environment', exists only as a PsycEXTRA dataset record we could not open, so it is not in the Alertness count.",
-  "Hase 2019 and Kishore 2021 have DOIs but no PubMed record, so their PMIDs are null.",
+  "The Blood Pressure count is a floor. Colzato 2014, Steenbergen 2015 and Shurtleff 1994 all list blood pressure or heart rate among their measures but do not report the result in what we could open, so they are not counted.",
   "No case report of harm from a tyrosine supplement was found, but the searches were PubMed only; poison center and FDA adverse event sources were not reachable from this session."
  ],
  "search_log": [
@@ -2233,6 +2233,31 @@
    "tool": "Scite verify_papers",
    "query": "20 DOIs",
    "results": "refused: free trial call limit reached, resets 2026-12-24"
+  },
+  {
+   "tool": "PubMed get_article_metadata",
+   "query": "1996632, 2507878, 14621123 (the three N-acetyl-L-tyrosine infusion studies), re-opened for the review",
+   "results": "Magnusson 1989 reports a 25% rise in plasma tyrosine with 56% urinary loss; Druml 1991 reports no rise with 60% lost; Hoffer 2003 reports about 35% lost and judged intake sufficient"
+  },
+  {
+   "tool": "PubMed get_article_metadata",
+   "query": "7716196 (Dollins 1995), 17882140 (Belza 2009), 3300376 (Reimherr 1987), 3284877 (Eisenberg 1988)",
+   "results": "all four confirmed; Dollins and Belza added to the Blood Pressure count, the ADHD trials added to the myths"
+  },
+  {
+   "tool": "PubMed get_full_text_article",
+   "query": "PMC3863934, PMC4325185, PMC5748730, PMC6084775, PMC7034873, PMC7266860, PMC8122390, PMC7116420, PMC6831598",
+   "results": "blood pressure and heart rate results read directly for Colzato 2013, Bloemendaal 2018 and Frobose 2020; mood results confirmed for Jongkees 2020, Dennison 2019 and Soranzo 2019"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "hereditary tyrosinemia AND dietary tyrosine restriction AND nitisinone AND (review OR guideline OR recommendations)",
+   "results": "20 records; the dietary chapter (28755197) is the source for the tyrosinemia warning"
+  },
+  {
+   "tool": "OpenAlex get_work",
+   "query": "10.14429/dlsj.6.15870 and 10.1037/spy0000144",
+   "results": "full abstracts with between-group results for Kishore 2021 and Hase 2019; publisher PDFs unreachable from this session"
   }
  ]
 }
