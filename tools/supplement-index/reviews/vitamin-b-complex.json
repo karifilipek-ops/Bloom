@@ -1,107 +1,356 @@
 {
  "slug": "vitamin-b-complex",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "If I eat normally I don't need a B-complex, and it won't give me more energy. If I buy one anyway, get a basic pill with 10 mg of B6 or less, because too much B6 for months can damage nerves.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Stress",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, low consistency",
    "my_studies": 7,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I counted White 2015 (Berocca, no effect on the Perceived Stress Scale), which is missing here. Without it the page says all four trials helped."
   },
   {
    "claim": "Mood",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 6,
-   "why_if_different": ""
+   "why_if_different": "Same letter. My count adds Schlebusch 2000 (benefit) and White 2015 (split)."
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 5,
-   "why_if_different": ""
+   "why_if_different": "Ours is right. 3 of 4 counted trials found nothing or worse, and White 2015 (fatigue score not different) makes it 4 of 5, which meets the two-thirds rule for none. I gave too much weight to Kennedy 2010."
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 6,
-   "why_if_different": ""
+   "why_if_different": "Same letter. Lewis 2013 should be none, not benefit, which makes our D stronger."
   },
   {
    "claim": "Anxiety",
-   "ours": null,
+   "ours": "C",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
-   "why_if_different": ""
+   "why_if_different": "I weighed the only pool (SMD 0.03) most heavily, so I said none. Counted trial by trial, mixed is defensible: with Lewis 2013 corrected to none and White 2015 added it is 3 benefit, 1 split, 2 none. The C can stay, but the present 4 of 5 is wrong."
   },
   {
    "claim": "Cognition",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial (g 0.11, about 0.14 MMSE points)",
    "my_studies": 17,
-   "why_if_different": ""
+   "why_if_different": "Same letter and effect."
   },
   {
    "claim": "Homocysteine",
-   "ours": null,
+   "ours": "B",
    "mine": "B",
    "my_effect": "small (about 2 to 2.5 umol/L, under the 3 line)",
    "my_studies": 13,
-   "why_if_different": ""
+   "why_if_different": "Same letter and size."
   },
   {
    "claim": "Heart Disease",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 12,
-   "why_if_different": ""
+   "why_if_different": "Same letter."
   },
   {
    "claim": "Stroke",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small, low consistency (RR 0.90 all homocysteine trials; combination-only pool 0.91, 0.81 to 1.04; nothing in fortified countries)",
    "my_studies": 14,
-   "why_if_different": ""
+   "why_if_different": "Same letter. I leaned on newer pools the page doesn't use."
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 2,
-   "why_if_different": ""
+   "why_if_different": "Same letter."
   },
   {
    "claim": "Nerve Damage",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "long-term high-dose B6",
    "my_studies": 0,
-   "why_if_different": ""
+   "why_if_different": "Same label."
   },
   {
    "claim": "Cancer Risk",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": "unsettled signal: two extended follow-ups up, 13-trial pool 1.06 (0.99 to 1.13)",
    "my_studies": 13,
-   "why_if_different": ""
+   "why_if_different": "Same label. My 13 is the pool of folic acid trials; theirs is the 7 trials of the mix."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Anxiety and Depression Symptoms rows; Methylated form quote",
+   "problem": "Lewis 2013 is counted as a benefit in both rows, from its abstract. The full text shows no advantage over placebo. Depression (BDI) at 60 days fell 34% on the vitamins and 39% on placebo (7.5 vs 7.9 points), with no clear time-by-group effect. The anxiety (BAI) group and time-by-group effects were also not significant. These lines are therefore wrong: '4 of the 5 trials we counted found less anxiety', 'Three of the good results come from here', '2 found a benefit', and 'A small trial of a branded B-complex also eased symptoms in 60 adults with depression'.",
+   "fix": "Change Lewis 2013 to none in both rows. Depression becomes 7 none, 3 split, 1 benefit (still D). Rewrite the four lines, mark the source as full text, and replace the form quote that repeats the abstract's claim.",
+   "evidence_pmids": [
+    "23738221"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Stress, Mood, Anxiety and Fatigue rows",
+   "problem": "White 2015 is missing. Its full text says the tablet was Berocca Performance, the same product family as three counted trials, and our Multivitamin page counts it. In 58 adults over 4 weeks there was no difference on the stress scale, state anxiety, tension, fatigue or total mood; only the depression subscale improved (p = 0.018). Leaving out the null Berocca trial makes 'All four trials found less stress' and 'All three found less stress than a dummy pill' untrue of the evidence.",
+   "fix": "Add White 2015: Stress none, Mood split, Anxiety none, Fatigue none. Stress becomes 4 of 5. Anxiety, with F1 fixed, becomes 3 benefit, 1 split, 2 none. Fatigue becomes 4 of 5 with no benefit. Letters stay C, C, C and D. Rewrite the Stress grade reason and group line.",
+   "evidence_pmids": [
+    "26529011",
+    "31527485"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Stroke: real life and effect number",
+   "problem": "43 vs 51 per 1,000 are the review's raw percentages added across trials. They imply 16% fewer strokes, but the pooled result printed beside them is 10% fewer. The pooled figure gives about 46 vs 51 per 1,000 (range 42 to 50), so about 5 fewer, not 8. The same review's raw heart attack rates (7.1% vs 6.0%) point to harm when the pooled result is 1.02, which shows raw totals mislead.",
+   "fix": "Say about 46 in 1,000 against 51 in 1,000, over 1 to 7 years, and note that it was worked out from the pooled result. The B12 page's '4 in 100 against 5' uses the same raw figures.",
+   "evidence_pmids": [
+    "28816346"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Stroke: sources, US group",
+   "problem": "The row misses the newest pools, and the closest match to this product. Folic acid with B12 and B6 (14 trials, 76,664 people): risk ratio 0.66 with no fortified flour, 0.89 with partial, and 1.04 (0.94 to 1.16) with fortified flour. A 21-trial folic acid pool agrees (0.90 overall, 1.04 where fortified, P for difference 0.003). A 2026 pool of 13 combination trials gives 0.91 (0.81 to 1.04), not clear of no effect. 'Expect less, maybe nothing' is too soft for US readers.",
+   "fix": "Cite these pools. Tell US readers that trials in fortified countries found no drop in strokes. Keep C, small, low consistency.",
+   "evidence_pmids": [
+    "38432716",
+    "38824900",
+    "41830012"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Depression, Cognition, Homocysteine, Heart Disease, Stroke, Cancer Risk rows",
+   "problem": "Most of these trials used folic acid and B12, often with B6. They did not test a full B-complex. A visitor only learns this from the dose line.",
+   "fix": "Add one plain sentence per row, such as: 'These trials used folic acid and B12, usually with B6, at high doses. They didn't test a full B-complex.' Name CSPPT as folic acid alone.",
+   "evidence_pmids": [
+    "28816346",
+    "25771069"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Dosing and talk_to_clinician_first: pregnancy",
+   "problem": "400 to 800 mcg is right, but the page doesn't say to start before pregnancy or that some people need a much higher prescribed dose.",
+   "fix": "Add: start at least a month before trying. If an earlier baby had a neural tube defect, or you take seizure medicine or have diabetes, ask your doctor first, because you may need a higher dose.",
+   "evidence_pmids": [
+    "37526713",
+    "26334606"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Safety: interactions",
+   "problem": "Seizure medicines are missing, although the search log shows they were looked up. In people with epilepsy who are low in folate, adding folic acid can lower phenytoin levels, with possible breakthrough seizures.",
+   "fix": "Add: 'Phenytoin and some other seizure medicines: folic acid can lower the drug level. Don't start or stop without your doctor.' Check a source before naming B6 and phenobarbital.",
+   "evidence_pmids": [
+    "8520091"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Safety: upper limit",
+   "problem": "The folic acid limit is given only for Europe, on a page mainly read in the US.",
+   "fix": "Add the US adult limit of 1,000 mcg a day from supplements and fortified food, with a source.",
+   "evidence_pmids": []
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Homocysteine row here and on the Vitamin B12 page",
+   "problem": "B12 alone reads as moderate (4.15 points) and the mix as small (2.36), so a visitor reading both would think B12 alone beats a mix that contains it. The pools cover different people: the B12 pool includes many who were low, while this one is heart patients, and some of its comparisons are not against a plain placebo. The page also says to expect 2 to 5 points while grading 2.36.",
+   "fix": "Add a sentence to both pages: the numbers come from different groups of people, so they can't be compared. State the average first here, about 2.4 points, then the range in big trials.",
+   "evidence_pmids": [
+    "41615824"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Cancer Risk row here and on the Vitamin B12 page",
+   "problem": "Caution here and Unclear there fit the rules, since the trials tested the mix and never B12 alone. But the pages don't explain the difference, and they count the same trials as 3 of 7 and 2 of 6. The lung cancer signal in men was also at least as strong for B12 as for B6.",
+   "fix": "Link the two rows, explain the label difference in one sentence, and count the two Norwegian trials the same way on both pages.",
+   "evidence_pmids": [
+    "19920236",
+    "28829668",
+    "23352552"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Fatigue: real life and effect number",
+   "problem": "The headline number is a five-part long COVID score, not a tiredness score. The same trial reported fatigue directly: +0.8 points (95% CI -0.5 to 2.0, p = 0.22) with B vitamins, no benefit. The maker's part-funding is noted in the myth but not in this row.",
+   "fix": "Use the direct fatigue result and add the funding note to the row's source.",
+   "evidence_pmids": [
+    "42964321"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "low",
+   "where": "Mood row",
+   "problem": "Schlebusch 2000 is counted for Stress and Anxiety but not for Mood, although the 2019 review lists its well-being score as better than placebo.",
+   "fix": "Add it to Mood as a benefit, or say why it is left out.",
+   "evidence_pmids": [
+    "11234653",
+    "31527485"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Stress: B-complex with added herbs",
+   "problem": "The page mentions the positive 60-person trial of a B-complex with herbs but not the later 6-month trial of 108 people, which found no effect of treatment.",
+   "fix": "Mention both or neither.",
+   "evidence_pmids": [
+    "21905094",
+    "31612139"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "Myth: 'You pee out the extra'",
+   "problem": "The 117 mg average is given without saying that women with no symptoms averaged about the same dose for less time. The Nerve Damage row does say so.",
+   "fix": "Add 'for almost 3 years' and that how long you take it matters.",
+   "evidence_pmids": [
+    "3630649"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "low",
+   "where": "Nerve Damage: Australia",
+   "problem": "'Over 50 mg' and 'Over 200 mg' are right, but the quoted Chan abstract says '50 mg or more' and does not support the 200 mg line. The full text says greater than 50 mg.",
+   "fix": "Quote the Chan full text for 50 mg and Staiger for 200 mg. The regulator's final notice (25 November 2025) turned up in a web search and can be linked.",
+   "evidence_pmids": [
+    "42503003",
+    "42903915"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Stress",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No B-complex page found. Their multivitamin article describes a 2013 pool with mild gains in stress, larger with high-dose B vitamins, and flags industry funding.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Mood",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Same multivitamin article: mild gains in mental symptoms in healthy adults.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Fatigue",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing found in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Multivitamin article: change in depression not significant. Their B12 page shows a D and no effect for depression symptoms, but that is for B12, not the mix.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Anxiety",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Summary of one trial in which high-dose B6 lowered anxiety. No view on the mix.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Cognition",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "A pool of 17 trials suggested a small gain; their B6 FAQ sees no clear benefit of the combination.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Homocysteine",
+   "our_grade": "B",
+   "their_grade": "not visible",
+   "their_view": "Their folic acid page says it lowers homocysteine.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Heart Disease",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "B6 FAQ: no clear benefit for heart attack. A separate summary of 45 trials reports 5% less cardiovascular disease with folic acid.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Stroke",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Slightly lower stroke risk with the combination, and the benefit appears where grain is not fortified.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing found in the search results.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Nerve Damage",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Nerve damage is a known B6 risk that rises with dose and time, with some reports under 100 mg. Gives 100 mg (US) and 12 mg (EU) limits.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cancer Risk",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Lung cancer link in men, strongest in current smokers, described as an association only. Advises male smokers against long-term B vitamins.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 7,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
 }

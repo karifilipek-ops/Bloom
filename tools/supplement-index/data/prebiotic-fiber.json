@@ -38,7 +38,7 @@
      "finding": "In 52 care home residents, 5 g a day didn't make them go more often, but they needed fewer laxatives."
     }
    ],
-   "dose": "10 to 15 g of inulin a day; GOS 2 to 11 g",
+   "dose": "10 to 15 g of inulin a day; GOS 5.5 to 11 g",
    "duration": "3 to 4 weeks",
    "plain_english": "If you're constipated, it may get you going about once more a week, but the proof is shaky. The inulin trials that worked mostly used 10 to 15 g a day, which can also make you gassy. Psyllium has stronger evidence, so try that first.",
    "sources": [
@@ -188,7 +188,7 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 28,
-   "studies_basis": "Hand count of 28 controlled trials in people without IBS that compared gas, bloating or gut discomfort with a comparison product: 18 from the tables of the Mysonhimer 2022 review and 10 we read ourselves. Trials that only compared with the start of the study were left out. IBS trials are in the IBS row.",
+   "studies_basis": "Hand count of 28 controlled trials in people without IBS that compared gas, bloating or gut discomfort with a comparison product: 16 from the tables of the Mysonhimer 2022 review and 12 we read ourselves. Trials that only compared with the start of the study were left out. IBS trials are in the IBS row.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -214,6 +214,10 @@
     {
      "group": "Guar fiber (PHGG)",
      "finding": "5 g a day caused no extra gut symptoms in a 3-month trial of 44 adults."
+    },
+    {
+     "group": "Resistant starch",
+     "finding": "About 10 g a day from cereal caused no more gas in one tiny trial of 8 people. We found little on bigger amounts."
     }
    ],
    "dose": "More than about 5 g of inulin or 8 g of FOS a day",
@@ -442,14 +446,14 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "2 of 10 trials found a benefit, 3 found it made symptoms worse, 4 found nothing and 1 was split. When two trials that counted who felt better were pooled, prebiotics did no better than placebo.",
+   "grade_reason": "2 of 10 trials found a benefit, 3 found it made symptoms worse, 4 found nothing and 1 was split. When a review counted who got better, prebiotics did no better than placebo.",
    "safety_label": null,
    "effect_number": "Wilson 2019, IBS and similar problems: 54% improved on prebiotics and 63% on placebo (odds ratio 0.62, 95% CI 0.07 to 5.69). Gas: worse with inulin-type fructans, SMD 0.85 (0.23 to 1.47); better at 6 g a day or less, -0.35 (-0.71 to 0.00). Triggers in a blinded test: fructans 56%, GOS 35%, glucose dummy 26%.",
-   "real_life": "In a blinded test of people whose IBS had improved on a low-FODMAP diet, fructans brought symptoms back in 56 of 100. Plain glucose, the dummy, did it in 26 of 100.",
+   "real_life": "In a blinded test of people whose IBS had improved after cutting hard-to-digest carbs (a low-FODMAP diet), fructans brought symptoms back in 56 of 100. Plain glucose, the dummy, did it in 26 of 100.",
    "groups": [
     {
      "group": "Inulin and FOS",
-     "finding": "The likeliest type to cause trouble. 20 g of FOS a day made people worse than placebo at first, though not by week 12. In one small trial of 34 people with constipation-type IBS, 9 g a day helped."
+     "finding": "The likeliest type to cause trouble. 20 g of FOS a day did worse than placebo at first, though not by week 12. In one small trial of 34 people with constipation-type IBS, 9 g a day helped."
     },
     {
      "group": "GOS",
@@ -623,7 +627,7 @@
     },
     {
      "group": "Gut problems",
-     "finding": "The rise wasn't clear in people with gut disorders. In 79 people with IBS, 5 g of FOS a day raised Bifidobacterium, but IBS scores improved no more than on placebo."
+     "finding": "One review couldn't confirm the rise in people with gut disorders. In 79 people with IBS, 5 g of FOS a day did raise it, but IBS scores improved no more than on placebo."
     },
     {
      "group": "People with obesity",
@@ -867,7 +871,7 @@
    ],
    "dose": "5 to 30 g a day",
    "duration": "One meal to 24 weeks",
-   "plain_english": "Some people feel a bit less hungry, and some don't. Feeling fuller often didn't lead to eating less over the day. The doses that did best, about 16 g a day or more, are also the ones that cause gas.",
+   "plain_english": "Some people feel a bit less hungry, and some don't. Feeling fuller often didn't lead to eating less over the day. Many of the trials that worked used 16 g a day or more, and that's enough to make plenty of people gassy.",
    "sources": [
     {
      "pmid": "28730743",
@@ -905,7 +909,7 @@
      "journal": "J Nutr Sci",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "Compared to control treatment, the prebiotics did not affect ghrelin",
+     "finding_quote": "Energy intake also did not differ between the treatments.",
      "funding_or_coi": null
     },
     {
@@ -1066,7 +1070,7 @@
    ],
    "dose": "Varied",
    "duration": "2 weeks or more",
-   "plain_english": "Don't buy it to lose weight. The average is about 2 lb, and you could lose or gain that in a normal week. A company that makes chicory fiber paid for one of the two main reviews, though both landed on the same number.",
+   "plain_english": "Don't buy it to lose weight. The average is about 2 lb, which isn't worth the money or the gas. A company that makes chicory fiber paid for one of the two main reviews, though both landed on the same number.",
    "sources": [
     {
      "pmid": "38309832",
@@ -1123,7 +1127,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "14 of 29 studies saw at least one marker drop, and the rest didn't. Reviews of prebiotics in general lean positive, but the one on resistant starch found no clear drop in CRP.",
+   "grade_reason": "14 of 29 studies saw at least one marker drop, and the rest didn't. Reviews of prebiotics in general lean positive, but the one on resistant starch found no clear drop in CRP, the most common marker.",
    "safety_label": null,
    "effect_number": "CRP: SMD -0.60 (95% CI -0.98 to -0.23), McLoughlin 2017; -0.81 (-1.51 to -0.10), Zhang 2025. Resistant starch: CRP -0.21 mg/L (-1.06 to 0.63), not clear.",
    "real_life": "This is a change in a blood test. These studies don't show you'd feel less sore or achy.",
@@ -1134,7 +1138,7 @@
     },
     {
      "group": "Resistant starch",
-     "finding": "No clear drop in CRP across a review of 13 studies."
+     "finding": "In a review of 13 studies CRP didn't clearly drop, though two other markers did."
     },
     {
      "group": "High doses of inulin",
@@ -1170,7 +1174,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Resistant starch didn't clearly lower CRP, and 30 g a day of long-chain inulin raised some markers in a small study.",
+   "counter_evidence": "Resistant starch didn't clearly lower CRP (though two other markers fell), and 30 g a day of long-chain inulin raised some markers in a small study.",
    "counter_sources": [
     {
      "pmid": "32293469",
@@ -1232,7 +1236,7 @@
    ],
    "dose": "Any amount if you're allergic",
    "duration": "Within minutes to hours",
-   "plain_english": "It's rare, but inulin and GOS have both caused severe allergic reactions. Get emergency help for hives, swelling or trouble breathing, and don't take it again. On labels, inulin can also be called chicory root fiber, and it's added to a lot of bars, yogurts and sodas.",
+   "plain_english": "It's rare, but inulin and GOS have both caused severe allergic reactions. Get emergency help for hives, swelling or trouble breathing, and don't take it again. Check labels, because inulin (also sold as chicory root fiber) is added to candy, drinks and other packaged foods.",
    "sources": [
     {
      "pmid": "15650313",
@@ -1418,7 +1422,7 @@
   },
   {
    "form": "GOS",
-   "what_we_know": "Usually made from milk sugar (lactose). It works at low doses, around 3 g a day, and it's the gentlest on gas. Large amounts can still trigger IBS. Skip it if you've ever reacted to formula with GOS in it.",
+   "what_we_know": "Usually made from milk sugar (lactose). It's the gentlest on gas, and about 3 g a day eased gas and bloating in two trials. Large amounts can still trigger IBS. Skip it if you've ever reacted to formula with GOS in it.",
    "sources": [
     {
      "pmid": "30109908",
@@ -1478,7 +1482,7 @@
   },
   {
    "form": "Resistant starch",
-   "what_we_know": "Starch your body can't digest. Some forms when you cook and then cool certain foods. Trials used big amounts, often 15 to 48 g, usually baked into food or mixed into a drink. It lowers LDL by only about 3 mg/dL, and hunger results are split.",
+   "what_we_know": "Starch your body can't digest. Some forms when you cook and then cool certain foods. Trials often used big amounts, such as 30 to 48 g, baked into food or mixed into a drink. It lowers LDL by only about 3 mg/dL, and hunger results are split.",
    "sources": [
     {
      "pmid": "1699597",
@@ -1515,12 +1519,24 @@
      "read": "abstract",
      "finding_quote": "overweight/obese healthy males consumed a test breakfast and lunch containing either 48 g RS or a placebo",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "28222742",
+     "doi": "10.1186/s12937-017-0235-8",
+     "title": "Resistant starch lowers postprandial glucose and leptin in overweight adults consuming a moderate-to-high-fat diet: a randomized-controlled trial.",
+     "first_author": "Maziarz",
+     "year": 2017,
+     "journal": "Nutr J",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Consuming 30 g HAM-RS2 daily for 6 weeks can improve glucose homeostasis, lower leptin concentrations, and increase fasting PYY in healthy overweight adults without impacting body composition",
+     "funding_or_coi": null
     }
    ]
   },
   {
    "form": "Prebiotic sodas",
-   "what_we_know": "Fiber per can varies, so read the label. OLIPOP lists 9 g a can in a study its maker supplied. That's enough to give some people gas, but short of the 12 g of inulin a day used in good constipation trials. Many cans use a mix of fibers, so inulin results may not carry over.",
+   "what_we_know": "Fiber per can varies, so read the label. OLIPOP has 9 g a can, according to a lab study that used the company's own fibers. That's enough to give some people gas, but less than the 12 g of inulin a day used in several constipation trials. It also mixes inulin with cassava fiber, so inulin results may not carry over.",
    "sources": [
     {
      "pmid": null,
@@ -1562,7 +1578,7 @@
   },
   {
    "form": "Food",
-   "what_we_know": "Wheat, onions, bananas, garlic, leeks, asparagus and artichokes all contain fructans, the family inulin belongs to. If those foods bother your gut, expect an inulin powder to do the same.",
+   "what_we_know": "Wheat, onions, bananas, garlic, leeks, asparagus and artichokes all contain fructans, the family inulin belongs to. If those foods bother your gut, inulin powder may too.",
    "sources": [
     {
      "pmid": "36041173",
@@ -1612,7 +1628,7 @@
   },
   {
    "claim": "A prebiotic soda a day fixes your gut",
-   "reality": "Nobody has shown that. The one trial we found gave OLIPOP to people on weight loss shots like semaglutide who already had gut symptoms. They improved a bit more than people who kept to their usual drinks, but everyone knew what they were drinking and there was no plain soda to compare it with.",
+   "reality": "We found no good proof of that. The one trial we found gave OLIPOP to people on weight loss shots like semaglutide who already had gut symptoms. They improved a bit more than people who kept to their usual drinks, but everyone knew what they were drinking and there was no plain soda to compare it with.",
    "sources": [
     {
      "pmid": "43058048",
@@ -1678,7 +1694,7 @@
   },
   {
    "claim": "The more you take, the better",
-   "reality": "Past a point you just get more gas. In a small study of 30 g a day of long-chain inulin, 3 people had a liver blood test jump above normal and were taken off it. Lower doses didn't do that.",
+   "reality": "Past a point you just get more gas. In a small study of 30 g a day of long-chain inulin, 3 people had a liver blood test jump above normal at that top dose and were taken off it.",
    "sources": [
     {
      "pmid": "35483363",
@@ -1710,7 +1726,7 @@
  "safety": {
   "upper_limit": "We found no official limit. Gas sets the practical one: about 5 g of inulin or 8 g of FOS a day keeps it mild for most people. People started dropping out of studies at 22 g of inulin a day or more. Don't go to 30 g, where a small study saw raised liver tests in 3 people.",
   "side_effects": "Gas is the common one, then bloating, rumbling and looser stools. It often settles in about 2 weeks. In one trial of 14 g a day, it hadn't settled after 4 weeks. If it doesn't, lower the dose or try GOS or guar fiber. Severe allergic reactions are rare but real.",
-  "interactions": "We found no proven dangerous clash with a medicine. If you take insulin or diabetes pills, your sugar could run lower than usual, so check it more often at first. In one trial, people on metformin got less out of inulin.",
+  "interactions": "We found no proven clash with a medicine, though our search was limited. If you take insulin or diabetes pills, your sugar could run lower than usual, so check it more often at first. In one trial, people on metformin got less out of inulin.",
   "talk_to_clinician_first": "Anyone with IBS, Crohn's disease or ulcerative colitis. In people with quiet Crohn's or colitis who also had gut symptoms, 12 g of fructans a day brought more pain and bloating, while 6 g of GOS didn't. Ask first if you take diabetes medicine or have reacted to artichoke, chicory or a milk formula. If you're pregnant, one trial of 652 women taking 14 g a day of GOS and FOS found no safety problems, but check with your doctor. See a doctor about constipation with bleeding, strong pain or weight loss.",
   "sources": [
    {
@@ -1896,8 +1912,8 @@
   },
   {
    "tool": "OpenAlex resolve_references",
-   "query": "55 DOIs",
-   "results": "54 matched, none flagged retracted"
+   "query": "56 DOIs",
+   "results": "55 matched, none flagged retracted"
   }
  ]
 }
