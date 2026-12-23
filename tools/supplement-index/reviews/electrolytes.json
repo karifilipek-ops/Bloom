@@ -1,0 +1,62 @@
+{
+ "slug": "electrolytes",
+ "reviewed": "2026-12-23",
+ "blind_grades": [
+  {
+   "claim": "Hydration",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "moderate, improves (moderate consistency, some concerns)",
+   "my_studies": 10,
+   "why_if_different": null
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed, low consistency",
+   "my_studies": 14,
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Cramps",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research (threshold-frequency lab proxy only, drinks also contained glucose)",
+   "my_studies": 3,
+   "why_if_different": null
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": null
+  },
+  {
+   "claim": "Fatigue",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": null
+  },
+  {
+   "claim": "Headaches",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "raises blood pressure, mainly if already high",
+   "my_studies": 195,
+   "why_if_different": null
+  }
+ ]
+}
