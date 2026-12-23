@@ -36,7 +36,7 @@
    ],
    "dose": "Varied widely; each extra 100 IU a day added about 1.8 nmol/L (0.7 ng/mL)",
    "duration": "Median about 4.5 months",
-   "plain_english": "This is the thing vitamin D reliably does. If your blood level is low, a daily pill brings it up, usually within a few months. A better number on a blood test is not the same as feeling better, though, and the rest of this page is about that.",
+   "plain_english": "This grade is only about the number on a blood test, not about feeling or living better. If your level is low, a daily pill reliably brings it up, usually within a few months. Whether that does anything for your health is a separate question, and the other rows answer it.",
    "sources": [
     {
      "pmid": "37764770",
@@ -239,14 +239,14 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 3,
-   "studies_basis": "Counted by hand: placebo-controlled trials that measured fatigue or energy in adults without a serious illness (Nowak 2016, Ramly 2014, and the calcium plus vitamin D trial in the Women's Health Initiative). We found no pooled analysis for this group. A fourth, Ray 2026, is left out because its journal is on a predatory list.",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials that report a fatigue or energy score in adults without a serious illness. Better: Nowak 2016, Ramly 2014. No difference: Mason 2016 (energy is one of the 8 life quality scores it reports) and the calcium plus vitamin D trial in the Women's Health Initiative. We found no pooled analysis for this group. Ray 2026 is left out because its journal is on a predatory list.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two small trials in people with low vitamin D found less tiredness or more energy. One huge trial of older women, with calcium and a low dose, found nothing.",
+   "grade_reason": "Two small trials in people with low vitamin D found less tiredness or more energy. Another small one and one huge trial of older women found nothing.",
    "safety_label": null,
    "effect_number": "Low vitamin D and tired: fatigue score -3.3 vs -0.8 with placebo (P = 0.01), and 72% vs 50% said they felt less tired",
    "real_life": "In the best small trial, about 7 in 10 tired people with low levels felt better on vitamin D, compared with 5 in 10 on a dummy pill.",
@@ -266,11 +266,15 @@
     {
      "group": "People with multiple sclerosis",
      "finding": "Reviews disagree: a small drop in one (5 trials), no effect in a newer one."
+    },
+    {
+     "group": "Overweight women after menopause with low or lowish levels",
+     "finding": "No difference in any of 8 life quality scores, energy included, after 12 months of 2,000 IU a day during a weight-loss program (218 women)."
     }
    ],
    "dose": "Trials in people with low levels used big catch-up doses: one 100,000 IU dose or 50,000 IU a week for 2 months then monthly",
    "duration": "4 weeks to 12 months",
-   "plain_english": "If you're tired and your vitamin D is low, fixing it might help. There are only two small trials in people like that, but both point that way. If your level is already fine, there's no good sign that more vitamin D gives you more energy.",
+   "plain_english": "If you're tired and your vitamin D is low, fixing it might help. Two small trials in people like that found more energy, but a year-long trial in 218 women with lowish levels did not. If your level is already fine, there's no good sign that more vitamin D gives you more energy.",
    "sources": [
     {
      "pmid": "28033244",
@@ -297,7 +301,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The largest trial by far found no difference in energy or fatigue, although it used a low dose with calcium in women who were not picked for being low. A 2025 review in multiple sclerosis also found no effect on fatigue.",
+   "counter_evidence": "The largest trial by far found no difference in energy or fatigue, although it used a low dose with calcium in women who were not picked for being low. A year-long trial of 2,000 IU a day in 218 overweight women with low or lowish levels found no change either. A 2025 review in multiple sclerosis also found no effect on fatigue.",
    "counter_sources": [
     {
      "pmid": "26044075",
@@ -333,6 +337,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "without demonstrable effects on fatigue or quality of life",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27687537",
+     "doi": "10.1016/j.ypmed.2016.09.035",
+     "title": "Repletion of vitamin D associated with deterioration of sleep quality among postmenopausal women.",
+     "first_author": "Mason",
+     "year": 2016,
+     "journal": "Prev Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "women receiving vitamin D did not experience any significant change in depressive symptoms (p=0.78), HRQOL subscales (all p>0.05), or overall sleep quality (p=0.21)",
      "funding_or_coi": null
     }
    ]
@@ -591,7 +607,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 7,
-   "studies_basis": "Counted by hand: 4 trials that used the standard sleep questionnaire in Abboud 2022, plus Miao 2024, Charoenporn 2024 and the Women's Health Initiative. The often-quoted pooled result uses only 3 trials.",
+   "studies_basis": "Counted by hand: 4 trials that used the standard sleep questionnaire in Abboud 2022, plus Miao 2024, Charoenporn 2024 and the Women's Health Initiative. The two pooled results use only 3 and 5 trials.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -599,8 +615,8 @@
    "grade_override": null,
    "grade_reason": "A few small trials in people with health problems or poor sleep found better sleep. The others found nothing, and one hinted at worse sleep.",
    "safety_label": null,
-   "effect_number": "PSQI -2.33 points (95% CI -3.09 to -1.57), pooled from 3 trials",
-   "real_life": "About 2 points better on a 21-point sleep score, but not in typical healthy sleepers.",
+   "effect_number": "PSQI -1.32 points (95% CI -2.55 to -0.09), pooled from 5 trials; an often-quoted pool of only 3 trials says -2.33 (-3.09 to -1.57)",
+   "real_life": "About 1 to 2 points better on a 21-point sleep score, and mostly in people with sleep trouble or another health problem.",
    "groups": [
     {
      "group": "Poor sleepers",
@@ -641,6 +657,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "at the end of the study sleep score (PSQI) reduced significantly in vitamin recipients as compared with placebo recipients (P < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35578558",
+     "doi": "10.1177/02601060221082367",
+     "title": "The effect of vitamin D on sleep quality: A systematic review and meta-analysis.",
+     "first_author": "Mirzaei-Azandaryani",
+     "year": 2022,
+     "journal": "Nutr Health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The results of the meta-analysis showed that the use of vitamin D supplementation significantly improves sleep quality (MD: -1.32; 95%CI: -2.55 to -0.09; P = 0.04).",
      "funding_or_coi": null
     }
    ],
@@ -1039,13 +1067,13 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 24,
-   "studies_basis": "Chen 2024: 24 trials of vitamin D and thinking ability, average age 65. Its abstract does not say how many fed the overall-thinking result.",
+   "studies_basis": "Chen 2024: 24 trials, all of which tested some kind of thinking skill, average age 65. Its abstract does not say how many of them fed the overall-thinking number.",
    "participants": 7557,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One review of 24 trials finds a tiny gain. The biggest trials find none, and another review of 20 trials says there is no good case for it.",
+   "grade_reason": "One review of 24 trials finds a tiny gain and a smaller one of 9 trials finds a bigger but very uncertain one. The largest trials find none, and another review of 20 trials says there is no good case for it.",
    "safety_label": null,
    "effect_number": "Hedges' g 0.13 (p = 0.008) for overall thinking; no effect on specific skills such as attention",
    "real_life": "Too small to notice day to day.",
@@ -1065,6 +1093,10 @@
     {
      "group": "Dementia",
      "finding": "No fewer cases over about 4 years in 2,492 healthy older adults."
+    },
+    {
+     "group": "Adults 60 and over",
+     "finding": "A separate review of 9 trials found a bigger gain, SMD 0.66, but it could be almost anything from nothing to large (95% CI 0.02 to 1.30)."
     }
    ],
    "dose": "2,000 IU a day in the largest vitamin D trials",
@@ -1445,9 +1477,9 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 20,
-   "studies_basis": "Duan 2020: 20 trials in apparently healthy people reporting BMI, waist or blood levels. Its abstract does not say how many reported BMI itself.",
-   "participants": 3153,
+   "studies": 12,
+   "studies_basis": "Pathak 2014: 12 trials without a diet program gave the data that could be pooled on weight or body fat. This is a low count: a 2020 review has 20 trials, but doesn't say how many measured BMI or weight.",
+   "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
@@ -1466,6 +1498,18 @@
    "duration": "Up to 2 years",
    "plain_english": "Vitamin D won't help you lose weight. People with more body fat do tend to have lower levels, but the pill doesn't move the scale. That holds during a diet too.",
    "sources": [
+    {
+     "pmid": "24528624",
+     "doi": "10.1111/obr.12162",
+     "title": "Vitamin D supplementation and body weight status: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Pathak",
+     "year": 2014,
+     "journal": "Obes Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Vitamin D supplementation did not decrease measures of adiposity in the absence of caloric restriction.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "32645694",
      "doi": "10.1159/000507418",
@@ -1488,18 +1532,6 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "There were no effects of supplemental vitamin D3vs placebo on weight, BMI, or measures of adiposity and lean tissue.",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "24528624",
-     "doi": "10.1111/obr.12162",
-     "title": "Vitamin D supplementation and body weight status: a systematic review and meta-analysis of randomized controlled trials.",
-     "first_author": "Pathak",
-     "year": 2014,
-     "journal": "Obes Rev",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Vitamin D supplementation did not decrease measures of adiposity in the absence of caloric restriction.",
      "funding_or_coi": null
     }
    ],
@@ -1859,16 +1891,16 @@
    "claim": "Blood Glucose",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "trivial",
    "direction": "improves",
    "studies": 40,
    "studies_basis": "Tang 2018: 40 trials measured fasting glucose in adults without diabetes (16 measured HbA1c).",
    "participants": 5509,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "The average drop is tiny and the trials disagree a lot. The largest long trial found no change.",
+   "grade_reason": "Real in the statistics but only about 2 mg/dL, too small to matter to a person. The trials disagree a lot, and the largest long trial found no change.",
    "safety_label": null,
    "effect_number": "Fasting glucose -0.11 mmol/L (95% CI -0.17 to -0.04), about -2 mg/dL; HbA1c -0.04% (-0.07 to 0.00)",
    "real_life": "About 2 mg/dL, when a normal fasting reading is 70 to 99.",
@@ -1999,20 +2031,20 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 4,
-   "studies_basis": "Tobias 2025: 4 placebo trials (VITAL plus 3 in people with prediabetes). An older pool of 6 trials (Tang 2018) is dominated by a 400 IU plus calcium trial.",
+   "studies_basis": "Tobias 2025: 4 placebo trials. Two were in the general public (VITAL and the Finnish FIND trial) and two in people with prediabetes (D2d and Tromsø). An older pool of 6 trials (Tang 2018) is dominated by a 400 IU plus calcium trial.",
    "participants": 25154,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The newest pool shows a modest benefit, but it comes mostly from people with prediabetes. In ordinary older adults the biggest trial found no clear effect, and an older pool found none.",
+   "grade_reason": "The newest pool shows a modest benefit, but none of its 4 trials was clear on its own. In ordinary older adults the biggest trial found no clear effect, and an older pool found none.",
    "safety_label": null,
    "effect_number": "HR 0.89 (95% CI 0.80 to 0.99) across 4 trials; HR 0.91 (0.76 to 1.09) in VITAL alone",
    "real_life": "In prediabetes, about 3 fewer people in 100 developed diabetes over 3 years. For everyone else, no clear difference.",
    "groups": [
     {
      "group": "People with prediabetes",
-     "finding": "15% lower risk: HR 0.85 (0.75 to 0.96), or 3.3 fewer cases per 100 people over 3 years."
+     "finding": "15% lower risk: HR 0.85 (0.75 to 0.96), or 3.3 fewer cases per 100 people over 3 years. One of the 3 trials behind this used a prescription form of vitamin D."
     },
     {
      "group": "Generally healthy older adults",
@@ -2099,8 +2131,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 26,
-   "studies_basis": "Guo 2023: 26 trials, covering both cancer cases and cancer deaths. Its abstract does not split the count; Keum 2022 had 12 trials for new cases alone.",
+   "studies": 12,
+   "studies_basis": "Keum 2022: 12 trials that counted new cancers. A second 2022 review has 13 trials and the same answer. Guo 2023 has 26, but that mixes new cancers and cancer deaths.",
    "participants": null,
    "consistency": "high",
    "quality": "good",
@@ -2108,7 +2140,7 @@
    "grade_override": null,
    "grade_reason": "Every recent pooled analysis lands on no difference in new cancers.",
    "safety_label": null,
-   "effect_number": "RR 0.98 (95% CI 0.94 to 1.02)",
+   "effect_number": "RR 0.99 (95% CI 0.94 to 1.03)",
    "real_life": "In VITAL, about 6 in 100 people were diagnosed with cancer over 5 years, with or without vitamin D.",
    "groups": [
     {
@@ -2120,6 +2152,30 @@
    "duration": "5.3 years in the largest US trial",
    "plain_english": "Vitamin D doesn't lower your chance of getting cancer. That's one of the better tested questions on this page. Whether it affects dying from cancer is less settled and has its own row.",
    "sources": [
+    {
+     "pmid": "35676320",
+     "doi": "10.1038/s41416-022-01850-2",
+     "title": "Vitamin D supplementation and total cancer incidence and mortality by daily vs. infrequent large-bolus dosing strategies: a meta-analysis of randomised controlled trials.",
+     "first_author": "Keum",
+     "year": 2022,
+     "journal": "Br J Cancer",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "For total cancer incidence (12 trials), the SRR for vitamin D supplementation vs. control group was 0.99 (95% CI, 0.94-1.03; P = 0.54; I^2^ = 0%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36345522",
+     "doi": "10.1016/j.heliyon.2022.e11290",
+     "title": "Vitamin D supplementation for the prevention of total cancer incidence and mortality: An updated systematic review and meta-analysis.",
+     "first_author": "Cheema",
+     "year": 2022,
+     "journal": "Heliyon",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Vitamin D supplementation is ineffective in reducing total cancer incidence and mortality in largely vitamin D-replete older adult populations.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "35352965",
      "doi": "10.1080/10408398.2022.2056574",
@@ -2175,7 +2231,7 @@
    "quality": "good",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Good reviews split. Some find about 12 to 16% fewer cancer deaths; the most detailed one finds a smaller drop that could be chance, except with daily dosing.",
+   "grade_reason": "Four reviews find no clear drop overall and two find 12 to 16% fewer cancer deaths. Daily dosing looks better than big occasional doses, which keeps the question open.",
    "safety_label": null,
    "effect_number": "RR 0.94 (95% CI 0.86 to 1.02) overall; daily dosing RR 0.88 (0.78 to 0.98); big infrequent doses RR 1.07 (0.91 to 1.24)",
    "real_life": "About 2 in 100 people died of cancer during these trials. A 6% drop would be roughly 1 fewer death per 1,000 people.",
@@ -2220,9 +2276,33 @@
      "read": "abstract",
      "finding_quote": "For vitamin D supplementation, daily dosing, but not infrequent large-bolus dosing, reduced total cancer mortality.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "36345522",
+     "doi": "10.1016/j.heliyon.2022.e11290",
+     "title": "Vitamin D supplementation for the prevention of total cancer incidence and mortality: An updated systematic review and meta-analysis.",
+     "first_author": "Cheema",
+     "year": 2022,
+     "journal": "Heliyon",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Vitamin D supplementation had no effect on the risk of total cancer incidence (RR 0.99, 95% CI: 0.94-1.04; I ^2^ = 0%), total cancer mortality (RR 0.93, 95% CI: 0.84-1.03; I ^2^ = 24%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35954381",
+     "doi": "10.3390/cancers14153717",
+     "title": "Association between Vitamin D Supplementation and Cancer Mortality: A Systematic Review and Meta-Analysis.",
+     "first_author": "Zhang",
+     "year": 2022,
+     "journal": "Cancers (Basel)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Vitamin D supplementation did not reduce overall cancer mortality (RR 0.96, 95% CI 0.80-1.16).",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two other pooled analyses found clear drops: 12% (Guo 2023) and 16% (Zhang 2019). An Australian trial of 21,315 people on monthly doses did not (HR 1.15, 0.96 to 1.39).",
+   "counter_evidence": "For a benefit: two pooled analyses found clear drops, 12% (Guo 2023) and 16% (Zhang 2019). Against: two 2022 reviews found none (RR 0.93, 0.84 to 1.03, and RR 0.96, 0.80 to 1.16), and an Australian trial of 21,315 people on monthly doses did not either (HR 1.15, 0.96 to 1.39).",
    "counter_sources": [
     {
      "pmid": "35352965",
@@ -3100,13 +3180,13 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Cognition: C could be argued up to B (24 trials, a real but tiny pooled gain) or down to D (every large trial found nothing). The Chen 2024 abstract does not say how many of its 24 trials fed the overall-thinking number, so the count is all trials in the review.",
-  "Type 2 Diabetes Risk: grading the newest pool alone gives B. We graded C because its benefit comes mostly from prediabetes trials while the row is about ordinary adults, and an older pool found nothing. The Tobias 2025 abstract gives 5,205 people for the 4-trial pool; its text gives 25,154, which fits the trials. We used the text figure.",
-  "Cancer Mortality: C because good reviews disagree. Someone who trusts the daily-dosing subgroup could argue B.",
+  "Cognition: judged on size alone (g 0.13) this would be trivial, D. We kept C because a second review finds a bigger effect and the large trials find none. Chen 2024's abstract does not say how many of its 24 trials fed the overall-thinking number.",
+  "Type 2 Diabetes Risk: grading the newest pool alone gives B. We graded C because none of its 4 trials was clear on its own, VITAL found no clear effect in ordinary adults, and an older pool found nothing. The Tobias 2025 abstract gives 5,205 people for the 4-trial pool; its text gives 25,154, which fits the trials. We used the text figure.",
+  "Cancer Mortality: C because reviews disagree, but four of six find no clear drop, so D is arguable. Someone who trusts the daily-dosing subgroup could argue B.",
   "All-Cause Mortality and Blood Pressure: a newer, broader review shows a small benefit for each (OR 0.95 for deaths; -2.79 mmHg systolic). We used the reviews closest to vitamin D alone in ordinary adults. C is arguable for both.",
-  "Hand counts (Fatigue 3, Mood 10, Quality of Life 11, Sleep Quality 7, Muscle Strength 36, Muscle Mass 16) come from our own searches or from a review's trial table. A few trials may be missing.",
+  "Hand counts (Fatigue 4, Mood 10, Quality of Life 11, Sleep Quality 7, Muscle Strength 36, Muscle Mass 16) come from our own searches or from a review's trial table. A few trials may be missing.",
   "Sleep Quality: 4 of the 7 trials and the pooled number are in patient groups or poor sleepers, so the row says little about healthy sleepers.",
-  "Body Weight and Cancer Risk: the counts are all trials in the review. The abstracts do not give the count for BMI alone or for new cancers alone (at least 12 for the latter).",
+  "Body Weight: 12 is a deliberate low count from a 2014 review. The 2020 review the BMI number comes from has 20 trials but does not say how many measured BMI.",
   "Fractures: the BMJ 2026 abstract gives 92,045 people and its table and text give 92,415. We used the table figure; the quote shows the abstract figure.",
   "High Calcium: participants (12,113) is the sum of the two group sizes given with the 0.21% and 0.63% rates.",
   "Severe deficiency is barely tested. \"No effect\" on this page mostly means \"no effect in people who had enough or were mildly low\".",

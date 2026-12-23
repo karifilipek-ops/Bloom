@@ -33,7 +33,8 @@ Record five inputs; `validate.py` works out the letter from them.
      (about 0.2 small, 0.5 moderate, 0.8 large). Use the main pooled result for the row's group.
    - `trivial`: real in the statistics but too small to matter to a person, in either direction (HDL up 1 or 2 mg/dL, LDL up 3).
    - `none`: studied (4+ trials, or one very large one) and it doesn't move. Also use `none` when about two thirds or more of the trials
-     found nothing and there is no clear pooled benefit. `mixed` is for a real split: good trials or reviews point different ways.
+     found nothing and there is no clear pooled benefit. The same goes when every pooled result shows
+     no clear effect and at least half of the trials found nothing. `mixed` is for a real split: good trials or reviews point different ways.
    - `too_little_research`: 0 to 3 trials with no clear answer (one very large trial is the exception).
 2. `direction`: `improves` / `worsens` / `neutral`
 3. `studies`: how many separate human randomized trials tested this exact claim. Always a number, never null, never the whole review's

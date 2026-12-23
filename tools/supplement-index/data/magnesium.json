@@ -4,7 +4,7 @@
  "updated": "2026-12-23",
  "rubric": "1.1",
  "status": "pilot",
- "one_liner": "Good for constipation, a small help for high blood pressure, and mostly unproven for sleep, stress, cramps and gym gains.",
+ "one_liner": "Works for constipation and lowers high blood pressure a little. It does not help night cramps or gym gains, and the proof for sleep and stress is thin.",
  "rows": [
   {
    "id": "sleep-quality",
@@ -160,32 +160,36 @@
    "claim": "Anxiety",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Newest systematic review with a count for anxiety (Rawji, 2024): 7 trials. Several gave magnesium together with vitamin B6 or herbs.",
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 6,
+   "studies_basis": "Counted by hand, randomized trials with a magnesium-only group: De Souza 2000, Gendle (in Boyle 2017), Fard 2017, Tarleton 2017, Saba 2022, Schuster 2025. The Rawji 2024 review lists 7, but some of those had no control group or mixed in vitamin B6 or herbs.",
    "participants": null,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "serious_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "5 of 7 trials looked good, but they were small, old or mixed with other ingredients. Newer placebo trials of magnesium alone found nothing.",
+   "grade_reason": "Four of 6 trials of magnesium alone found no drop in anxiety. One of the two good results had no placebo, and the other was a 5-day trial in heart surgery patients.",
    "safety_label": null,
-   "effect_number": "5 of 7 trials reported lower anxiety. No combined number exists.",
+   "effect_number": "4 of 6 trials of magnesium alone found no difference. No combined number exists.",
    "real_life": null,
    "groups": [
     {
-     "group": "People with mild anxiety",
-     "finding": "About half of the trials were positive, mostly with vitamin B6 or herbs added."
+     "group": "Magnesium plus vitamin B6 or herbs",
+     "finding": "Several older trials found less anxiety. We can't tell how much the magnesium did."
     },
     {
      "group": "Women after giving birth",
      "finding": "No difference from placebo after 8 weeks."
+    },
+    {
+     "group": "Students before an exam",
+     "finding": "300 mg a day for 5 days did no better than a dummy pill (122 people)."
     }
    ],
-   "dose": "Usually 100 to 400 mg a day",
-   "duration": "1 to 12 weeks",
-   "plain_english": "Magnesium might take the edge off mild anxiety, but nobody has shown it clearly. Many of the good results come from products that also had vitamin B6 or herbs. We can't tell how much the magnesium did.",
+   "dose": "About 65 to 300 mg a day",
+   "duration": "5 days to 8 weeks",
+   "plain_english": "Magnesium on its own hasn't been shown to calm anxiety. The good results people quote mostly come from products that also had vitamin B6 or herbs, or from studies with no dummy pill. Better trials of plain magnesium found no difference.",
    "sources": [
     {
      "pmid": "38817505",
@@ -212,7 +216,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A good placebo trial of 250 mg a day in 155 poor sleepers found no change in anxiety (it wasn't built to test that). A trial after childbirth found none either. One trial with a big drop in anxiety had no placebo, so it can't settle it.",
+   "counter_evidence": "A 2024 review counted 5 of 7 studies as positive, but it included mixed products and studies with no control group. One trial of plain magnesium saw a big drop in anxiety with no placebo to compare against.",
    "counter_sources": [
     {
      "pmid": "40918053",
@@ -259,14 +263,14 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "neutral",
-   "studies": 3,
-   "studies_basis": "Counted by hand: placebo trials of magnesium that scored felt stress. They are Macian 2022, Schuster 2025, and a fermented milk trial described in Boyle 2017. Trials of magnesium with herbs were left out.",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo trials of magnesium alone that scored felt stress (Macian 2022, Schuster 2025). Magnesium with herbs, and a milk drink that also had a milk protein extract, were left out.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only 3 placebo trials measured stress, and none found less stress overall.",
+   "grade_reason": "Only 2 placebo trials of magnesium alone measured stress, and neither found less stress overall.",
    "safety_label": null,
    "effect_number": "Perceived Stress Scale: 0.4 points better than placebo (95% CI 1.7 worse to 2.5 better) after 4 weeks at 250 mg a day.",
    "real_life": "0.4 points on a 40 point scale is nothing you would feel.",
@@ -276,9 +280,9 @@
      "finding": "Stress scores matched placebo overall (21.8 vs 21.6). A smaller group with mild or moderate stress did improve."
     }
    ],
-   "dose": "48 to 250 mg a day",
+   "dose": "100 to 250 mg a day",
    "duration": "4 weeks",
-   "plain_english": "Magnesium is sold for stress everywhere, but almost nobody has tested it against a placebo. The three trials that did found no clear drop in stress. The famous stress study gave everyone magnesium, so it can't show what magnesium did.",
+   "plain_english": "Magnesium is sold for stress everywhere, but almost nobody has tested it against a placebo. The two trials that did found no clear drop in stress. The famous stress study gave everyone magnesium, so it can't show what magnesium did.",
    "sources": [
     {
      "pmid": "40918053",
@@ -406,7 +410,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One trial of 175 people found a small win for a special form of magnesium oxide: 3.4 fewer cramps vs 2.6 fewer on placebo.",
+   "counter_evidence": "One trial of 175 people found a small win for a special form of magnesium oxide: 3.4 fewer cramps vs 2.6 fewer on placebo. The older Cochrane review found an even smaller difference (0.18 fewer a week, not clear).",
    "counter_sources": [
     {
      "pmid": "34719399",
@@ -603,29 +607,37 @@
    "applies_to": "People with constipation",
    "effect": "moderate",
    "direction": "improves",
-   "studies": 6,
-   "studies_basis": "Counted by hand: 2 placebo trials of magnesium oxide (pooled in van der Schoot, 2023) plus 4 trials of magnesium-rich mineral water (Dupont 2014, Naumann 2016, Bothe 2017, Mansouri 2026).",
+   "studies": 5,
+   "studies_basis": "Counted by hand, trials of magnesium oxide or hydroxide: 3 against placebo (Mori and Morishita in adults, both in van der Schoot 2023, and Bu 2007 in children) and 2 against another laxative (Kinnunen 1987, Loening-Baucke 2006). Mineral water trials are not counted. More trials in children exist.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Magnesium oxide clearly beat placebo, and mineral water trials mostly agree. Only 2 of the 6 trials tested pills, and they were small.",
+   "grade_reason": "It beat placebo in all 3 placebo trials and held its own against other laxatives. Not an A because there are only 5 trials we could confirm, and they are small.",
    "safety_label": null,
-   "effect_number": "Magnesium oxide: 68% improved vs 19% on placebo (3.3 times as many, 95% CI 1.6 to 6.9), and 3.7 more bowel movements a week (95% CI 1.4 to 6.0)",
+   "effect_number": "Magnesium oxide in adults (2 trials): 68% improved vs 19% on placebo (3.3 times as many, 95% CI 1.6 to 6.9), and 3.7 more bowel movements a week (95% CI 1.4 to 6.0)",
    "real_life": "Roughly half a bowel movement more per day.",
    "groups": [
     {
-     "group": "Magnesium oxide pills",
-     "finding": "2 trials, 94 people. This is the strong part of the evidence."
+     "group": "Adults on magnesium oxide pills",
+     "finding": "2 placebo trials, 94 people. This is the strong part of the evidence."
     },
     {
      "group": "Magnesium-rich mineral water",
-     "finding": "About 47% more people improved than on plain water in 3 trials. Some of that effect faded after 2 or 3 weeks."
+     "finding": "Not counted here, because it is a different product. Trials of it exist and lean positive."
+    },
+    {
+     "group": "Older adults in long-term care",
+     "finding": "Magnesium hydroxide worked better than a bulk laxative in 64 people."
+    },
+    {
+     "group": "Children",
+     "finding": "Magnesium oxide beat placebo in a 45-child trial. In 79 children, milk of magnesia worked about as well as PEG, but fewer kept taking it (65% vs 95%)."
     }
    ],
-   "dose": "1.5 g of magnesium oxide a day (about 900 mg of actual magnesium), or about 1 liter of mineral water",
-   "duration": "3 to 6 weeks",
+   "dose": "1.5 g of magnesium oxide a day in adults (about 900 mg of actual magnesium)",
+   "duration": "4 weeks in most trials, up to 12 months",
    "plain_english": "This is what magnesium does best. It pulls water into your gut and gets things moving. The trials used a laxative dose, well above the daily limit for supplements, so check with a doctor before using it that way, especially if you have kidney problems.",
    "sources": [
     {
@@ -665,31 +677,43 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "24342746",
-     "doi": "10.1016/j.cgh.2013.12.005",
-     "title": "Efficacy and safety of a magnesium sulfate-rich natural mineral water for patients with functional constipation",
-     "first_author": "Dupont",
-     "year": 2014,
-     "journal": "Clinical gastroenterology and hepatology : the official clinical practice journal of the American Gastroenterological Association",
+     "pmid": "17587273",
+     "doi": "10.1111/j.1442-200X.2007.02397.x",
+     "title": "Lactobacillus casei rhamnosus Lcr35 in children with chronic constipation",
+     "first_author": "Bu",
+     "year": 2007,
+     "journal": "Pediatrics international",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "daily consumption of 1 L Hépar reduced constipation and hard or lumpy stools in a greater percentage of women with functional constipation than natural low-mineral water",
+     "finding_quote": "The patients who received MgO or probiotics had a higher defecation frequency (P = 0.03), higher percentage of treatment success (P = 0.01)",
      "funding_or_coi": null
     },
     {
-     "pmid": "26582579",
-     "doi": "10.1007/s00394-015-1094-8",
-     "title": "Efficacy and safety of a natural mineral water rich in magnesium and sulphate for bowel function: a double-blind, randomized, placebo-controlled study",
-     "first_author": "Bothe",
-     "year": 2017,
-     "journal": "European journal of nutrition",
+     "pmid": "3126699",
+     "doi": null,
+     "title": "Constipation in elderly long-stay patients: its treatment by magnesium hydroxide and bulk-laxative",
+     "first_author": "Kinnunen",
+     "year": 1987,
+     "journal": "Annals of clinical research",
      "type": "RCT",
      "read": "abstract",
-     "finding_quote": "improved bowel movement frequency and stool consistency in subjects with functional constipation",
+     "finding_quote": "Magnesium hydroxide caused a more frequent bowel habit (13.2 vs. 10.4/4 weeks, p less than 0.001) than bulk-laxative",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16882804",
+     "doi": "10.1542/peds.2006-0220",
+     "title": "A randomized, prospective, comparison study of polyethylene glycol 3350 without electrolytes and milk of magnesia for children with constipation and fecal incontinence",
+     "first_author": "Loening-Baucke",
+     "year": 2006,
+     "journal": "Pediatrics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "polyethylene glycol and milk of magnesia were equally effective in the long-term treatment of children with constipation and fecal incontinence",
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "US gut doctors only gave magnesium oxide a conditional recommendation. Two mineral water trials no longer beat plain water at their main checkpoint (week 6 in one, week 3 in the other).",
+   "counter_evidence": "US gut doctors only gave magnesium oxide a conditional recommendation. In children, PEG (MiraLAX) worked about as well and was easier to keep taking.",
    "counter_sources": [
     {
      "pmid": "37211380",
@@ -702,30 +726,6 @@
      "read": "abstract",
      "finding_quote": "Conditional recommendations were made for the use of fiber, lactulose, senna, magnesium oxide, and lubiprostone.",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "27924798",
-     "doi": "10.1159/000449436",
-     "title": "Effects of Sulfate-Rich Mineral Water on Functional Constipation: A Double-Blind, Randomized, Placebo-Controlled Study",
-     "first_author": "Naumann",
-     "year": 2016,
-     "journal": "Forschende Komplementarmedizin (2006)",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "After 6 weeks of treatment there was no statistical difference between the groups (p = 0.163).",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "42851413",
-     "doi": "10.3389/fnut.2026.1924028",
-     "title": "Daily consumption of sulfate- and magnesium-rich mineral water enhances bowel function in adults with chronic constipation: a randomized double-blind real-world trial",
-     "first_author": "Mansouri",
-     "year": 2026,
-     "journal": "Frontiers in nutrition",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "the between-group difference at the registered primary endpoint (week three) was not statistically significant",
-     "funding_or_coi": null
     }
    ]
   },
@@ -736,8 +736,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 52,
-   "studies_basis": "Newest meta-analysis (Mohammadi, 2026). We counted 52 separate trials in its blood pressure chart (55 comparisons, because some trials had more than one magnesium group).",
+   "studies": 49,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026). Its blood pressure chart has 55 comparisons from 52 separate trials. Three of those used magnesium in water instead of a supplement, which leaves 49.",
    "participants": 3011,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -943,19 +943,19 @@
    "claim": "Depression Symptoms",
    "type": "benefit",
    "applies_to": "People with depression",
-   "effect": "large",
+   "effect": "small",
    "direction": "improves",
-   "studies": 7,
-   "studies_basis": "Newest meta-analysis (Moabedi, 2023): 7 randomized trials. One of them gave magnesium through a drip, so 6 tested pills.",
-   "participants": 325,
+   "studies": 6,
+   "studies_basis": "Meta-analysis (Moabedi, 2023): 7 randomized trials. One gave magnesium through a drip, so 6 tested pills.",
+   "participants": 313,
    "consistency": "moderate",
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "The result looks big, but the 7 trials are small and only 2 had a low risk of bias.",
+   "grade_reason": "All 6 pill trials lean the same way, but they are small, most have quality problems, and the gain in actual points is small.",
    "safety_label": null,
-   "effect_number": "Standardized effect 0.92 (95% CI 0.40 to 1.44) better than placebo, which counts as large on paper",
-   "real_life": "Small, weak trials often show effects that shrink later, so don't count on this size.",
+   "effect_number": "Pill trials only: standardized effect 1.05 (95% CI 0.71 to 1.38) better than placebo. That counts as large on paper, but it was only 1 to 3 points in most trials.",
+   "real_life": "In most trials people scored about 1 to 3 points better than placebo. One trial, in people low in magnesium, found about 5 points on a 63 point scale.",
    "groups": [
     {
      "group": "People without depression",
@@ -963,8 +963,8 @@
     }
    ],
    "dose": "40 to 500 mg a day",
-   "duration": "1 to 8 weeks",
-   "plain_english": "In people with depression, small trials found magnesium helped, sometimes on top of regular treatment. The trials are small and most have quality problems, so the real effect is probably smaller. It doesn't replace treatment, so talk to your doctor first.",
+   "duration": "6 to 8 weeks",
+   "plain_english": "In people with depression, small trials found magnesium helped a little, sometimes on top of regular treatment. The trials are small and most have quality problems, so the real effect may be even smaller. It doesn't replace treatment, so talk to your doctor first.",
    "sources": [
     {
      "pmid": "38213402",
@@ -988,6 +988,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Consumption of magnesium chloride for 6 weeks resulted in a clinically significant net improvement in PHQ-9 scores of -6.0 points (CI -7.9, -4.2; P<0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41916937",
+     "doi": "10.12809/eaap25122",
+     "title": "Magnesium supplementation as an adjunct to fluoxetine therapy for depression",
+     "first_author": "Walyddaini",
+     "year": 2026,
+     "journal": "East Asian archives of psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The reduction in HDRS total score was greater in the intervention group than in the control group (-6.35 vs -2.80, p < 0.001)",
      "funding_or_coi": null
     }
    ],
@@ -1119,21 +1131,21 @@
    "applies_to": "People with high blood sugar",
    "effect": "small",
    "direction": "improves",
-   "studies": 44,
-   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 44 comparisons for fasting blood sugar. The review counts trial comparisons, and a few trials had two or three magnesium groups, so the number of separate trials is slightly lower.",
+   "studies": 40,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 44 comparisons for fasting blood sugar. Three trials had two magnesium groups, and one of those used magnesium in drinking water, so at least 40 separate supplement trials.",
    "participants": 2514,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Many trials show a small drop, mostly in people with high blood sugar. Results vary a lot between trials.",
+   "grade_reason": "Fasting sugar drops a little, mostly in people with high blood sugar. It is not higher because results vary a lot, prediabetes trials saw no clear drop, and the 3-month average (HbA1c) barely moves.",
    "safety_label": null,
-   "effect_number": "Fasting blood sugar 3.6 mg/dL lower (95% CI 1.1 to 6.1). HbA1c 0.15 points lower (0.03 to 0.26, 27 comparisons)",
-   "real_life": "For example 110 down to about 106 mg/dL. Too small to replace treatment.",
+   "effect_number": "Fasting blood sugar 3.6 mg/dL lower across all trials (95% CI 1.1 to 6.1), about 10 mg/dL lower in type 2 diabetes. HbA1c 0.15 points lower (0.03 to 0.26, 27 comparisons)",
+   "real_life": "For example 110 down to about 106 mg/dL. A 0.15 point change in HbA1c is too small to replace treatment.",
    "groups": [
     {
      "group": "Type 2 diabetes",
-     "finding": "A 2025 review of 23 trials found fasting sugar about 10 mg/dL lower."
+     "finding": "A 2025 review found fasting sugar about 10 mg/dL lower (20 comparisons), but HbA1c did not clearly change."
     },
     {
      "group": "Prediabetes",
@@ -1208,8 +1220,8 @@
    "applies_to": "Mostly tested in people with metabolic problems",
    "effect": "mixed",
    "direction": "improves",
-   "studies": 27,
-   "studies_basis": "Newest wide meta-analysis (Mohammadi, 2026): 27 comparisons for HOMA-IR, the usual score for this. The review counts trial comparisons, and a few trials had two or three magnesium groups, so the number of separate trials is slightly lower.",
+   "studies": 23,
+   "studies_basis": "Newest wide meta-analysis (Mohammadi, 2026): 27 comparisons for HOMA-IR, the usual score for this. Three trials in its list had two magnesium groups, and one of those used magnesium in drinking water. The text does not show which were in this score, so we use the lowest possible count, 23.",
    "participants": 1655,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1281,16 +1293,16 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "neutral",
-   "studies": 2,
-   "studies_basis": "Counted by hand: 1 ZMA (zinc plus magnesium) trial in 42 trained men and 1 magnesium trial in 64 women with PCOS. A third study of ZMA in 14 men is not counted, because its summary does not mention a placebo.",
-   "participants": 106,
+   "studies": 1,
+   "studies_basis": "Only 1 placebo trial of magnesium alone measured it, in 64 women with PCOS. ZMA (zinc plus magnesium) is a mixed product, so its trials are described below but not counted.",
+   "participants": 64,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Only 2 small placebo trials measured it, and neither found a change.",
+   "grade_reason": "Only 1 small trial of magnesium alone measured it, and it found no change.",
    "safety_label": null,
-   "effect_number": "No clear change in either trial",
+   "effect_number": "No clear change (p = 0.27)",
    "real_life": null,
    "groups": [
     {
@@ -1298,10 +1310,22 @@
      "finding": "No change in testosterone after 8 weeks (42 men). A second small study in 14 men agreed."
     }
    ],
-   "dose": "A ZMA product before bed, or 250 mg a day",
-   "duration": "Up to 10 weeks",
+   "dose": "250 mg a day",
+   "duration": "10 weeks",
    "plain_english": "ZMA is sold as a natural testosterone booster. In the studies we could open, it didn't raise testosterone in men who train. Save your money if this is the reason you're buying.",
    "sources": [
+    {
+     "pmid": "36620514",
+     "doi": "10.1002/hsr2.1013",
+     "title": "Effect of magnesium supplementation in improving hyperandrogenism, hirsutism, and sleep quality in women with polycystic ovary syndrome: A randomized, placebo-controlled clinical trial",
+     "first_author": "Gholizadeh-Moghaddam",
+     "year": 2023,
+     "journal": "Health science reports",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Magnesium supplementation had no significant effect on hyperandrogenism (p = 0.51 for dehydroepiandrosterone sulfates, p = 0.27 for testosterone)",
+     "funding_or_coi": null
+    },
     {
      "pmid": "18500945",
      "doi": "10.1186/1550-2783-1-2-12",
@@ -1325,18 +1349,6 @@
      "read": "abstract",
      "finding_quote": "No significant changes in serum total and serum free testosterone were observed in response to ZMA use.",
      "funding_or_coi": null
-    },
-    {
-     "pmid": "36620514",
-     "doi": "10.1002/hsr2.1013",
-     "title": "Effect of magnesium supplementation in improving hyperandrogenism, hirsutism, and sleep quality in women with polycystic ovary syndrome: A randomized, placebo-controlled clinical trial",
-     "first_author": "Gholizadeh-Moghaddam",
-     "year": 2023,
-     "journal": "Health science reports",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Magnesium supplementation had no significant effect on hyperandrogenism (p = 0.51 for dehydroepiandrosterone sulfates, p = 0.27 for testosterone)",
-     "funding_or_coi": null
     }
    ],
    "counter_evidence": "none found after searching PubMed: magnesium with exercise, strength, athletes and performance trials. An older positive ZMA study that sellers quote is not in PubMed, so we could not check it.",
@@ -1349,8 +1361,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 9,
-   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 9 comparisons for body fat percentage. The review counts trial comparisons, and a few trials had two or three magnesium groups, so the number of separate trials is slightly lower.",
+   "studies": 5,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 9 comparisons for body fat percentage, 400 people. Some trials had two or three magnesium groups and the text does not show which are in this chart, so we use the lowest possible count, 5.",
    "participants": 400,
    "consistency": "high",
    "quality": "good",
@@ -1402,13 +1414,13 @@
    "effect": "small",
    "direction": "improves",
    "studies": 3,
-   "studies_basis": "Counted by hand: 3 placebo trials of magnesium L-threonate (Liu 2016, Zhang 2022, Lopresti 2025).",
-   "participants": 253,
+   "studies_basis": "Counted by hand: 2 placebo trials of magnesium L-threonate (Liu 2016, Lopresti 2025) and 1 trial of regular magnesium added to an antidepressant (Noor 2026, no placebo). Zhang 2022 is left out because its product had other ingredients.",
+   "participants": 184,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three small trials were positive, but all tested the same brand and one mixed in other ingredients.",
+   "grade_reason": "Three small trials were positive, but two tested the same brand and the third had no placebo.",
    "safety_label": null,
    "effect_number": "Overall thinking score better than placebo in 100 adults over 6 weeks (p = 0.043). No combined number exists.",
    "real_life": null,
@@ -1419,12 +1431,12 @@
     },
     {
      "group": "Healthy adults",
-     "finding": "Small gains in 100 adults who slept badly, and in 109 adults on a mix that also had phosphatidylserine and vitamins."
+     "finding": "Small gains in 100 adults who slept badly. Another 109 adults improved on a mix that also had phosphatidylserine and vitamins, which is not counted."
     }
    ],
-   "dose": "1.5 to 2 g a day of L-threonate (about 110 to 145 mg of actual magnesium)",
-   "duration": "4 to 12 weeks",
-   "plain_english": "One form, L-threonate, gave small gains on memory and thinking tests. All three trials tested the same branded ingredient, so we need independent ones. We found no good trials of regular magnesium for this.",
+   "dose": "1.5 to 2 g a day of L-threonate (about 110 to 145 mg of actual magnesium), or 350 mg of regular magnesium",
+   "duration": "6 to 12 weeks",
+   "plain_english": "One form, L-threonate, gave small gains on memory and thinking tests. Both placebo trials tested the same branded ingredient, so we need independent ones. We found no placebo trial of regular magnesium for this.",
    "sources": [
     {
      "pmid": "41601871",
@@ -1451,6 +1463,18 @@
      "funding_or_coi": "Authors include staff listed at Neurocentria, Inc."
     },
     {
+     "pmid": "42374947",
+     "doi": "10.12809/eaap2617",
+     "title": "Effects of magnesium supplementation on serum brain-derived neurotrophic factor levels and cognitive function in patients undergoing fluoxetine therapy for depression",
+     "first_author": "Noor",
+     "year": 2026,
+     "journal": "East Asian archives of psychiatry : official journal of the Hong Kong College of Psychiatrists = Dong Ya jing shen ke xue zhi : Xianggang jing shen ke yi xue yuan qi kan",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Magnesium supplementation as an adjunct to fluoxetine was associated with greater improvement in cognitive function than fluoxetine alone in patients with depression.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "36558392",
      "doi": "10.3390/nu14245235",
      "title": "A Magtein^®^, Magnesium L-Threonate, -Based Formula Improves Brain Cognitive Functions in Healthy Chinese Adults",
@@ -1463,37 +1487,24 @@
      "funding_or_coi": "Tested a branded formula (Magtein PS). At least one author is listed at Nutrasource (Canada)."
     }
    ],
-   "counter_evidence": "We found no trial that failed. We also found no independent repeat, and one trial in people with depression had no placebo.",
-   "counter_sources": [
-    {
-     "pmid": "42374947",
-     "doi": "10.12809/eaap2617",
-     "title": "Effects of magnesium supplementation on serum brain-derived neurotrophic factor levels and cognitive function in patients undergoing fluoxetine therapy for depression",
-     "first_author": "Noor",
-     "year": 2026,
-     "journal": "East Asian archives of psychiatry : official journal of the Hong Kong College of Psychiatrists = Dong Ya jing shen ke xue zhi : Xianggang jing shen ke yi xue yuan qi kan",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Magnesium supplementation as an adjunct to fluoxetine was associated with greater improvement in cognitive function than fluoxetine alone in patients with depression.",
-     "funding_or_coi": null
-    }
-   ]
+   "counter_evidence": "We found no trial that failed. We also found no independent repeat, and the one trial of regular magnesium, in 40 people with depression, had no placebo.",
+   "counter_sources": []
   },
   {
    "id": "ldl-cholesterol",
    "claim": "LDL Cholesterol",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "trivial",
    "direction": "improves",
-   "studies": 30,
-   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 30 comparisons for LDL. The review counts trial comparisons, and a few trials had two or three magnesium groups, so the number of separate trials is slightly lower.",
+   "studies": 26,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 30 comparisons for LDL. Leaving out extra groups from the same trial and trials that used magnesium in water gives at least 26 separate trials.",
    "participants": 1571,
    "consistency": "moderate",
    "quality": "serious_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "A tiny drop, and the reviewers rated the evidence very low certainty.",
+   "grade_reason": "The drop is about 3 points, too small to matter, and the reviewers rated the evidence very low certainty.",
    "safety_label": null,
    "effect_number": "3.2 mg/dL lower (95% CI 1.2 to 5.3)",
    "real_life": "For example 130 down to about 127 mg/dL. Too small to matter on its own.",
@@ -1550,8 +1561,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 17,
-   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 17 comparisons for CRP, the standard blood test for inflammation. The review counts trial comparisons, and a few trials had two or three magnesium groups, so the number of separate trials is slightly lower.",
+   "studies": 16,
+   "studies_basis": "Newest meta-analysis (Mohammadi, 2026): 17 comparisons for CRP, the standard blood test for inflammation. One trial in its list had two magnesium groups, so at least 16 separate trials.",
    "participants": 777,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1865,7 +1876,7 @@
   },
   {
    "form": "L-threonate (Magtein)",
-   "what_we_know": "Sold as the one that reaches your brain. We found no human study showing it raises brain magnesium more than other forms. Three small trials found better memory or thinking scores, all testing the same brand. Results for sleep are split. You get little magnesium for the price, about 145 mg from 2 g.",
+   "what_we_know": "Sold as the one that reaches your brain. We found no human study showing it raises brain magnesium more than other forms. Two small trials found better memory or thinking scores, both testing the same brand. A third tested a mix with other ingredients. Results for sleep are split. You get little magnesium for the price, about 145 mg from 2 g.",
    "sources": [
     {
      "pmid": "41601871",
@@ -2532,13 +2543,13 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Study counts taken from Mohammadi 2026 (blood glucose, insulin sensitivity, LDL, inflammation, body fat) are trial comparisons. The true number of trials is a little lower because some trials had more than one magnesium group.",
+  "Blood glucose, insulin sensitivity, LDL, inflammation and body fat: Mohammadi 2026 reports trial comparisons, not trials. We took out repeat groups and water trials using its study table and used the lowest possible number. The true counts could be a few higher.",
   "Mohammadi 2026 is mostly people with diabetes, high blood pressure or other conditions. About 7 of its 78 trials were in healthy people.",
   "Muscle strength: the 14 trials in Wang 2017 cover strength, power and torque together. Only the abstract could be opened, so the count for strength alone is unknown.",
-  "Anxiety: the 7 trials in Rawji 2024 include products with vitamin B6 or herbs. We could not find a pooled number for magnesium alone.",
-  "Stress: Boyle 2017 says no study used a validated stress score as an outcome, but its own table lists the Perceived Stress Scale in the fermented milk trial. We counted that trial and did not open it ourselves.",
+  "Anxiety could be called mixed (C) instead of no effect (D). Two of 6 trials of magnesium alone were positive, and older trials with vitamin B6 looked good. We relied on the reviews for Saba 2022 and Gendle.",
+  "Blood glucose could be called trivial (D): fasting sugar fell only 3.6 mg/dL overall and HbA1c 0.15 points. We kept small because the drop in type 2 diabetes was about 10 mg/dL.",
   "PMS: Ebrahimi 2012 and Fathizadeh 2010 look like the same trial (same city, same years), so they are counted once. The number of women (about 315) adds up those trials.",
-  "Constipation: US guideline authors were less sure about magnesium oxide than the British dietitians, who rated it moderate certainty. Mineral waters also contain sulfate, which loosens stools too.",
+  "Constipation: US guideline authors were less sure about magnesium oxide than the British dietitians, who rated it moderate certainty. Two of the 5 trials counted were in children, and 2 compared magnesium with another laxative, not a placebo.",
   "The migraine count (10 trials) comes from a 2016 review. Newer reviews accept only 3 to 5 of them.",
   "The exact blood pressure number for people with normal blood pressure is not printed in the text we could read.",
   "The 2025 review of type 2 diabetes never prints a unit for fasting glucose. Its baseline table is on the mmol/L scale, so we read 0.58 as mmol/L (about 10 mg/dL).",

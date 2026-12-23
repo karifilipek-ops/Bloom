@@ -22,8 +22,8 @@
    "grade_override": null,
    "grade_reason": "34 studies, both upper and lower body point the same way, and the average effect is moderate. The caution: small positive studies seem over-represented, and correcting for that shrinks the effect to small.",
    "safety_label": null,
-   "effect_number": "Lower body: g 0.66 (95% CI 0.47 to 0.85). Upper body: g 0.54 (95% CI 0.37 to 0.71). After correcting for small-study bias: about 0.35 for both.",
-   "real_life": "On top of a lifting program: about 11 lb (5 kg) more on squat and 5 lb (2 kg) more on bench than lifting with a placebo.",
+   "effect_number": "Lower body: g 0.55 (95% CI 0.38 to 0.71) once one extreme study is left out, as the authors do (0.66 with it). Upper body: g 0.54 (95% CI 0.37 to 0.71). After correcting for small-study bias: about 0.35 for both.",
+   "real_life": "If you lift: about 12 lb (5.2 kg) more on squat and 5 lb (2.2 kg) more on bench than lifting with a placebo. A 2024 review of adults under 50 found more: about 25 lb (11 kg) for legs and 10 lb (4 kg) for upper body.",
    "groups": [
     {
      "group": "Women",
@@ -36,6 +36,10 @@
     {
      "group": "Postmenopausal women",
      "finding": "One 2-year trial in 237 women found no extra strength on bench press or hack squat."
+    },
+    {
+     "group": "People who don't lift",
+     "finding": "No bench press gain from creatine alone (-0.69 kg, 95% CI -1.64 to 0.24)."
     }
    ],
    "dose": "3 to 5 g/day of creatine monohydrate, with lifting",
@@ -77,9 +81,21 @@
      "read": "abstract",
      "finding_quote": "creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45)",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39519498",
+     "doi": "10.3390/nu16213665",
+     "title": "Effects of Creatine Supplementation and Resistance Training on Muscle Strength Gains in Adults <50 Years of Age: A Systematic Review and Meta-Analysis",
+     "first_author": "Wang",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "creatine supplementation combined with resistance training significantly increased upper-body (WMD = 4.43 kg, p < 0.001) and lower-body strength (WMD = 11.35 kg, p < 0.001)",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2-year trial in 237 postmenopausal women found no added strength. The 2025 review found no overall gain for leg press or grip strength. Correcting for missing small negative studies cuts the main effect roughly in half.",
+   "counter_evidence": "A 2-year trial in 237 postmenopausal women found no added strength. The 2025 review found no overall gain for leg press or grip strength. Correcting for missing small negative studies cuts the main effect by about a third.",
    "counter_sources": [
     {
      "pmid": "37144634",
@@ -353,7 +369,7 @@
    "grade_override": null,
    "grade_reason": "Average power across repeated sprints improves by a moderate amount, but top power and fatigue did not clearly change, and swimmers saw no benefit.",
    "safety_label": null,
-   "effect_number": "Average power across repeated sprints: standardized effect 0.61 (95% CI 0.23 to 1.00). Peak power: 0.41, not clear (p = 0.10).",
+   "effect_number": "Average power across repeated sprints: standardized effect 0.61 (p = 0.002). Peak power: 0.41, not clear (p = 0.10).",
    "real_life": "You hold a bit more power when you repeat short sprints with little rest. No reliable figure in seconds was found.",
    "groups": [
     {
@@ -839,15 +855,15 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 26,
-   "studies_basis": "de Souza Almeida 2026 meta-analysis: 26 randomized trials that measured kidney function. Most were in people without kidney disease; a few were in patients, including two small dialysis trials.",
+   "studies_basis": "de Souza Almeida 2026 meta-analysis: 26 randomized trials that measured kidney function (1,036 people). More than half were in people without a medical condition. The rest were in patients with other illnesses, including two small dialysis trials. A separate 2026 review of healthy, active adults only has 12 trials.",
    "participants": 1036,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "Safe",
    "grade_override": null,
-   "grade_reason": "26 trials found no sign of kidney damage. The one blood marker that rises is a known quirk of creatine, not harm.",
+   "grade_reason": "26 trials found no sign of kidney damage. The numbers that look worse all come from one blood marker, which rises because creatine turns into it.",
    "safety_label": "No harm found",
-   "effect_number": "Filtration measured directly: +5.89 mL/min (95% CI -0.30 to 12.08), no change. Creatinine, the blood marker: +0.14 mg/dL (0.05 to 0.22).",
+   "effect_number": "Filtration measured directly: +5.89 mL/min (95% CI -0.30 to 12.08), not worse. Creatinine, the blood marker: +0.14 mg/dL (0.05 to 0.22). Filtration estimated from creatinine: 10.75 mL/min lower (4.02 to 17.48), which the authors put down to the marker, not the kidneys.",
    "real_life": "No kidney harm found in healthy people. Tell your doctor you take creatine before a kidney blood test.",
    "groups": [
     {
@@ -861,6 +877,10 @@
     {
      "group": "People with kidney disease",
      "finding": "Not covered by this result. No trials were found in people with kidney disease who are not on dialysis, so ask your doctor first."
+    },
+    {
+     "group": "Your blood test (eGFR)",
+     "finding": "Can read about 11 points lower on creatine, because it is calculated from creatinine. Tests that measure filtration directly did not get worse."
     }
    ],
    "dose": "Varied",
@@ -927,15 +947,15 @@
    "applies_to": null,
    "effect": "too_little_research",
    "direction": "neutral",
-   "studies": 2,
-   "studies_basis": "Counted by hand: one trial that measured hair (Lak 2025, 45 people enrolled, 38 finished) and one that measured only the hormone DHT (van der Merwe 2009, 20 people).",
-   "participants": 65,
+   "studies": 1,
+   "studies_basis": "Only one trial measured hair (Lak 2025, 45 people enrolled, 38 finished). A 2009 trial of 20 people measured only the hormone DHT, so it is not counted.",
+   "participants": 45,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "Caution",
+   "grade": "Unclear",
    "grade_override": null,
-   "grade_reason": "The only trial that looked at hair found no loss. The rules need at least 4 trials before calling anything safe.",
-   "safety_label": "Too little research",
+   "grade_reason": "The only trial that looked at hair found no loss. One trial is too few to call it settled, so it is marked Unclear, not as a warning.",
+   "safety_label": "No hair loss seen, 1 trial",
    "effect_number": "No difference from placebo in hair growth or DHT after 12 weeks at 5 g/day. The older trial saw DHT rise 56% in one week but never checked hair.",
    "real_life": "No proof that creatine causes hair loss.",
    "groups": [
@@ -944,9 +964,9 @@
      "finding": "Not studied separately, so slow effects over years cannot be ruled out."
     }
    ],
-   "dose": "5 g/day (hair trial); 25 g/day then 5 g/day (hormone trial)",
-   "duration": "12 weeks; 3 weeks",
-   "plain_english": "The only study that actually checked people's hair found no loss. The scare comes from a 2009 study of 20 rugby players that saw a hormone go up but never looked at anyone's hair. It's marked Caution because two small studies aren't enough to close the case, not because harm was found.",
+   "dose": "5 g/day",
+   "duration": "12 weeks",
+   "plain_english": "The only study that actually checked people's hair found no loss. The scare comes from a 2009 study of 20 rugby players that saw a hormone go up but never looked at anyone's hair. So there's no sign of a problem so far, but one 12-week trial can't rule out slow changes over years.",
    "sources": [
     {
      "pmid": "40265319",
@@ -982,28 +1002,32 @@
    "claim": "Muscle Cramps",
    "type": "safety",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "none",
    "direction": "neutral",
    "studies": 20,
-   "studies_basis": "Kreider 2025 safety review: 20 creatine studies reported any cramping or muscle pain (6 placebo studies did). This is the number that reported it, not the number that set out to test it.",
+   "studies_basis": "Kreider 2025 safety review of 685 creatine studies: 20 of them noted any cramping or muscle pain (6 of 652 placebo groups did). The 20 is studies that noted it, not studies set up to test it.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "Caution",
+   "grade": "Safe",
    "grade_override": null,
-   "grade_reason": "Cramps or muscle pain were reported a little more often with creatine, but they were rare and the difference between people was not statistically clear.",
-   "safety_label": "Rare, not settled",
+   "grade_reason": "Cramps were rare, and the share of people who got them was not clearly higher than on placebo. A football study saw fewer cramps with creatine, and heat trials found no fluid problem.",
+   "safety_label": "No clear increase",
    "effect_number": "People reporting cramps or muscle pain: 0.52% on creatine, 0.07% on placebo (p = 0.085). Studies reporting it: 2.9% against 0.9% (p = 0.008).",
    "real_life": "About 1 in 200 people on creatine reported cramps or muscle pain.",
    "groups": [
     {
      "group": "College football players",
      "finding": "Creatine users cramped less than non-users over one season (72 players), but players chose for themselves whether to take it."
+    },
+    {
+     "group": "What is still unclear",
+     "finding": "More creatine studies than placebo studies mention cramps (20 against 6). No large trial has been set up just to test cramps."
     }
    ],
    "dose": "Varied",
    "duration": "Varied",
-   "plain_english": "Probably not something to worry about. Across hundreds of studies, about 1 in 200 people on creatine reported cramps or muscle pain. That's slightly more than on placebo, but some studies only wrote down side effects for the creatine group, which skews the count. In one football season, creatine users actually cramped less.",
+   "plain_english": "Probably not something to worry about. Across 685 creatine studies, about 1 in 200 people reported cramps or muscle pain. That's a little more than on placebo, but the gap could be chance, and some studies only wrote down side effects for the creatine group. In one football season, creatine users actually cramped less.",
    "sources": [
     {
      "pmid": "40198156",
@@ -1014,7 +1038,7 @@
      "journal": "J Int Soc Sports Nutr",
      "type": "other",
      "read": "full_text",
-     "finding_quote": "muscle cramping/pain (PLA 0.9%, Cr 2.9%, p = 0.008) were significantly higher in the Cr group",
+     "finding_quote": "but not when the total number of participants in these studies was evaluated (muscle cramping/pain: PLA 0.07%, Cr 0.52%, p = 0.085",
      "funding_or_coi": "Disclosure statement could not be read. Check before publishing."
     },
     {
@@ -1051,16 +1075,16 @@
    "claim": "Depression Symptoms",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "trivial",
    "direction": "improves",
    "studies": 11,
    "studies_basis": "Eckert 2025 meta-analysis: 11 trials (1,093 people), with and without depression.",
    "participants": 1093,
    "consistency": "low",
    "quality": "serious_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "The average drop in symptoms is too small to matter, the trials disagree, and the review rated its own evidence very low.",
+   "grade_reason": "The average drop is too small to matter (2.2 points, when 3 is the least that counts), and the review rated its own evidence very low.",
    "safety_label": null,
    "effect_number": "SMD -0.34 (95% CI -0.68 to -0.00), about 2.2 points on a 17-question depression scale. A change of 3 points is the least that matters.",
    "real_life": "On average, less change than a person would be likely to notice.",
@@ -1126,14 +1150,14 @@
    "applies_to": "Mostly women past menopause",
    "effect": "none",
    "direction": "neutral",
-   "studies": 8,
-   "studies_basis": "Counted by hand: the 5 trials in Forbes 2018 (193 people), plus Lobo 2015, Sales 2020 and Chilibeck 2023. One of the 5 combined creatine with another supplement (CLA).",
+   "studies": 7,
+   "studies_basis": "Counted by hand: 4 of the 5 trials in Forbes 2018, plus Lobo 2015, Sales 2020 and Chilibeck 2023. The fifth Forbes trial is left out because it combined creatine with another supplement (CLA).",
    "participants": null,
-   "consistency": "high",
+   "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Eight trials, including two that ran for 2 years, and bone density does not improve.",
+   "grade_reason": "Seven trials, including two that ran for 2 years, and overall bone density does not improve.",
    "safety_label": null,
    "effect_number": "Hip (femoral neck) bone density: 0.00 g/cm² difference (95% CI -0.01 to 0.01). Spine: 0.01 (-0.01 to 0.03).",
    "real_life": "No denser bones on a scan.",
@@ -1196,7 +1220,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 1-year trial (33 women analyzed) found creatine plus lifting slowed bone loss at the hip. The larger 2-year follow-up trial did not confirm it.",
+   "counter_evidence": "Two of the smaller trials with lifting saw a bone benefit: slower loss at the hip over 1 year (33 women analyzed) and more bone mineral in the arms of older men. The larger 2-year trial did not confirm it.",
    "counter_sources": [
     {
      "pmid": "25386713",
@@ -1217,19 +1241,19 @@
    "claim": "Blood Glucose",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
-   "direction": "neutral",
-   "studies": 9,
-   "studies_basis": "Delpino 2022 meta-analysis: 9 studies of blood sugar or insulin outcomes. Its abstract does not say how many of the 9 went into the fasting glucose number.",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand, trials we could confirm measured blood sugar: Newman 2003, Gualano 2008, Gualano 2011, Clarke 2024 and Chun 2026. The Delpino 2022 review lists 9, but that total also covers insulin and does not say how many measured blood sugar.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Fasting blood sugar did not change when the trials were pooled.",
+   "grade_reason": "Fasting sugar did not change when trials were pooled, but several small trials saw some benefit on other blood sugar tests.",
    "safety_label": null,
    "effect_number": "Fasting glucose: SMD 0.05 (95% CI -0.53 to 0.63), meaning no change.",
-   "real_life": "No change in fasting blood sugar for healthy people.",
+   "real_life": "No clear change in fasting blood sugar for healthy people.",
    "groups": [
     {
      "group": "People with type 2 diabetes",
@@ -1240,9 +1264,9 @@
      "finding": "One 22-person trial with cardio found better handling of a sugar drink but no change in insulin sensitivity."
     }
    ],
-   "dose": "Varied; about 10 g/day in the trial of healthy men",
-   "duration": "12 weeks in the trial of healthy men",
-   "plain_english": "For healthy people, creatine doesn't change blood sugar. There's an interesting early result in people with type 2 diabetes who also exercise, but it comes from very small trials. If you have diabetes, talk to your doctor before adding it.",
+   "dose": "3 to 10 g/day, sometimes after a 20 g/day loading phase",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Don't take creatine for your blood sugar. Pooled together, trials show no change in fasting sugar. A few small ones did see better numbers, two of them with an exercise program, including one in type 2 diabetes. If you have diabetes, talk to your doctor before adding it.",
    "sources": [
     {
      "pmid": "35063192",
@@ -1267,9 +1291,33 @@
      "read": "abstract",
      "finding_quote": "Based on the low certainty of evidence, creatine supplementation was shown to be a hypoglycemic intervention for patients with type 2 diabetes",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "39796490",
+     "doi": "10.3390/nu17010058",
+     "title": "Effect of Creatine Monohydrate Supplementation on Macro- and Microvascular Endothelial Function in Older Adults: A Pilot Study",
+     "first_author": "Clarke",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A significant reduction in fasting glucose (pre-CrM, 103.64 ± 6.28; post-CrM, 99 ± 4.9 mg/dL; p < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42578920",
+     "doi": "10.1080/15502783.2026.2716273",
+     "title": "Effects of creatine supplementation with and without exercise and diet intervention on body composition, cognitive function, and markers of health in middle-aged and older adults",
+     "first_author": "Chun",
+     "year": 2026,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Individual cognitive and biomarker findings should be interpreted as exploratory.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Two small trials point to a benefit when creatine is combined with exercise.",
+   "counter_evidence": "A trial in 17 healthy men found no change in how the body handled sugar. The trials that saw a benefit were small (12 to 64 people).",
    "counter_sources": [
     {
      "pmid": "20881878",
@@ -1293,6 +1341,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "can improve glucose tolerance but does not affect insulin sensitivity",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12544638",
+     "doi": "10.1097/00005768-200301000-00012",
+     "title": "Effect of creatine ingestion on glucose tolerance and insulin sensitivity in men",
+     "first_author": "Newman",
+     "year": 2003,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Neither acute nor short-term Cr supplementation influenced skeletal muscle glycogen content, glucose tolerance, or measures of insulin sensitivity.",
      "funding_or_coi": null
     }
    ]
@@ -1367,22 +1427,22 @@
    "type": "benefit",
    "applies_to": null,
    "effect": "none",
-   "direction": "neutral",
-   "studies": 8,
-   "studies_basis": "de Camargo 2026 meta-analysis: 8 randomized trials of inflammation markers. The abstract does not say how many measured CRP specifically.",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 5 of the 8 trials in de Camargo 2026 (Santos 2004, Rawson 2007, Bassit 2008, Cornish 2018, Oliveira 2020) plus Fernandez-Garrido 2026. The other 3 in the review tested a creatine and CLA mix, gene activity in muscle, or a different blood marker in dialysis patients.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Eight trials found no change in inflammation markers.",
+   "grade_reason": "Half of the 6 trials found no change, and the pooled result shows no clear effect. The drops that did show up came mostly after very long races.",
    "safety_label": null,
-   "effect_number": "CRP with ongoing use: SMD -0.11 (95% CI -0.69 to 0.48), meaning no change.",
-   "real_life": "No change on a blood test for inflammation.",
+   "effect_number": "CRP with ongoing use: SMD -0.11 (95% CI -0.69 to 0.48), meaning no clear change. That number comes from only 2 trials.",
+   "real_life": "For everyday lifting, no clear change on a blood test for inflammation.",
    "groups": [],
    "dose": "Varied",
    "duration": "Varied",
-   "plain_english": "Creatine doesn't lower inflammation in your blood. Some studies saw a drop after brutal endurance events, but overall there's no effect.",
+   "plain_english": "Don't count on it. Two small studies saw less inflammation after brutal endurance events, and one 2026 trial saw a drop in older adults. Three other trials found nothing, and a 2026 review found no effect overall.",
    "sources": [
     {
      "pmid": "41798953",
@@ -1395,9 +1455,21 @@
      "read": "abstract",
      "finding_quote": "Creatine supplementation does not significantly reduce inflammatory biomarkers in humans based on current evidence.",
      "funding_or_coi": "A correction was published in 2026 (10.3389/fimmu.2026.1840983)."
+    },
+    {
+     "pmid": "41941966",
+     "doi": "10.1016/j.exger.2026.113122",
+     "title": "Effects of high-load, velocity-intentional variable resistance training combined with creatine supplementation on neuroplasticity, oxidative stress, inflammation, physical function, cognitive performance and quality of life in older adults: A randomized, double-blind, placebo-controlled trial",
+     "first_author": "Fernandez-Garrido",
+     "year": 2026,
+     "journal": "Experimental gerontology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Creatine provided additional benefits, increasing GPx, reducing IL-6/TNF-α and improving strength and function when combined with exercise modalities.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The same review notes some benefit after intense endurance exercise, with inconsistent results.",
+   "counter_evidence": "A 2026 review found no significant drop overall. Trials in healthy lifters, in older adults who lift, and in people with knee arthritis found no change.",
    "counter_sources": [
     {
      "pmid": "41798953",
@@ -1421,7 +1493,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 8,
-   "studies_basis": "Gimenez 2026 meta-analysis: 8 randomized trials of blood fats. The abstract does not say how many measured LDL specifically.",
+   "studies_basis": "Gimenez 2026 meta-analysis: 8 randomized trials, and its study table shows all 8 reported LDL.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1444,7 +1516,7 @@
      "year": 2026,
      "journal": "Front Nutr",
      "type": "meta-analysis",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "Creatine supplementation did not demonstrate clinically relevant effects on lipid profiles.",
      "funding_or_coi": null
     }
@@ -1779,7 +1851,7 @@
  "myths": [
   {
    "claim": "Creatine wrecks your kidneys",
-   "reality": "No harm found in healthy people across 26 trials. Creatine turns into creatinine, the thing kidney tests look for, so the test can look worse while your kidneys are fine.",
+   "reality": "No harm found. That covers 26 trials, more than half of them in people without a medical condition, though only 4 ran past 6 months. Creatine turns into creatinine, the thing kidney tests look for, so the test can look worse while your kidneys are fine.",
    "sources": [
     {
      "pmid": "42507286",
@@ -2020,15 +2092,16 @@
   "Body Weight has no good or bad direction for creatine, so the direction is set to neutral and the grade only says how sure the gain is.",
   "Memory (12) and Cognition (13) counts were made by hand from the study table in Xu 2024. The same trials appear in both.",
   "Newer small trials of cognition, soreness and hair may exist beyond the reviews used and are not all in the counts.",
-  "Muscle Cramps: no pooled analysis of trials designed to test cramps was found. The 20 is studies that reported cramps or muscle pain, and muscle pain cannot be separated from cramps.",
+  "Muscle Cramps: marked Safe because the share of people with cramps was not clearly higher (p = 0.085). More creatine studies than placebo studies mention cramps (p = 0.008), so Caution could be argued. Muscle pain cannot be separated from cramps in this count.",
   "Digestive Side Effects: the count covers women-only studies. Kreider 2025 prints two different shares of creatine studies reporting stomach issues (4.9% and 9.2%), so that figure was not used.",
-  "Blood Glucose, Inflammation and LDL Cholesterol: the count is studies in a review of that topic; the exact number behind each single marker is not in the abstract.",
+  "Blood Glucose (5) and Inflammation (6) are hand counts of trials we could confirm. Their reviews list more, but those totals mix in other outcomes. Both are mixed (C) because the trials split, but the pooled numbers show no clear effect, so another reader could call either one no effect (D).",
   "Endurance: 13 performance studies were used rather than the 19 VO2max trials, because times and distances matter more to a buyer. The 19 trials point slightly the wrong way.",
   "No clean figure for how much of the early lean mass gain is water was found.",
   "Kidney reviews partly disagree on the creatinine-based filtration estimate: it fell by 10.75 mL/min in de Souza Almeida 2026 and was not clearly lower in Tsiaras 2026. Both read it as a testing quirk. Naeini 2025 (PMID 41199218) prints creatinine in units that look wrong, so it was not used.",
   "The corrected memory analysis is known only through the 2026 commentary.",
   "Industry disclosure for the big safety paper (Kreider 2025) could not be read. An empty funding field means not seen, never none.",
-  "Under-18s are listed under talk to a clinician as a precaution; adolescent safety reviews were not opened in full."
+  "Under-18s are listed under talk to a clinician as a precaution; adolescent safety reviews were not opened in full.",
+  "Depression Symptoms is D (too small to matter) because its own review says the average drop is under the 3 points that matter. By the standard effect size alone (0.34) it would be small (C)."
  ],
  "search_log": [
   {

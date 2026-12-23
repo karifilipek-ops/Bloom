@@ -23,7 +23,7 @@
    "grade_reason": "Seven of nine trials found no extra muscle. The two that did were a small high-altitude trek and one gym trial with odd numbers in its results, so the overall answer is no effect.",
    "safety_label": null,
    "effect_number": "No pooled number exists. 7 of 9 trials found no difference from placebo.",
-   "real_life": "In an 8-week lifting study, people taking 9 g a day gained no more muscle than people taking a placebo.",
+   "real_life": "In an 8-week lifting study of 19 men, taking 9 g on training days built no more muscle than a placebo.",
    "groups": [
     {
      "group": "People on a diet",
@@ -40,6 +40,10 @@
     {
      "group": "Trekkers at altitude",
      "finding": "Over 21 days at altitude, lean mass rose 1.5% with BCAAs and didn't change with placebo (16 people)."
+    },
+    {
+     "group": "Older adults with kidney disease",
+     "finding": "In 55 patients, 12 weeks of 7.5 g a day added 0.4 kg of muscle while placebo lost 0.2 kg. Strength did not change."
     }
    ],
    "dose": "5 to 20 g a day",
@@ -155,6 +159,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "BCAA showed a significantly increased lean mass of 1.5%, as opposed to no change in PLAC.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40381110",
+     "doi": "10.1007/s11255-025-04560-9",
+     "title": "Anti-sarcopenic effect of leucine-enriched branched-chain amino acid supplementation among elderly chronic kidney disease patients: a double-blinded randomized controlled trial",
+     "first_author": "Sunsandee",
+     "year": 2025,
+     "journal": "International urology and nephrology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "lean muscle mass significantly increased in the leucine group compared to placebo (0.4 kg [95% CI 0.1-0.7] vs. - 0.2 kg [95% CI - 0.6-0.2], P = 0.010)",
      "funding_or_coi": null
     }
    ]
@@ -314,7 +330,7 @@
    ],
    "dose": "3 to 29 g a day",
    "duration": "1 to 28 days",
-   "plain_english": "This is the best reason to take BCAAs. People feel somewhat less sore for a few days after a hard workout. But strength doesn't come back any faster, and we don't know if BCAAs help when you already eat plenty of protein.",
+   "plain_english": "This is the best reason to take BCAAs. People feel somewhat less sore for a few days after a hard workout, though the best-blinded trials found less of a difference. Strength doesn't come back any faster, and we don't know if BCAAs help when you already eat plenty of protein.",
    "sources": [
     {
      "pmid": "38625669",
@@ -567,16 +583,16 @@
    "claim": "Endurance",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
+   "effect": "none",
+   "direction": "neutral",
    "studies": 18,
    "studies_basis": "Counted by hand, because no meta-analysis pools BCAAs for endurance. Controlled trials that measured finish time, time to exhaustion, distance or work done. No benefit in 12: van Hall 1995, Blomstrand 1995, Madsen 1996, Blomstrand 1997, Strüder 1998, Davis 1999, Watson 2004, Uchida 2008, Greer 2011, Areces 2014, Kephart 2016, Luan 2025. Some benefit in 6: Blomstrand 1991 (slower runners only), Mittleman 1998, Gualano 2011, AbuMoh'd 2020, Manaf 2021, Robbins 2025 (walking). Trials that only measured VO2max or a lactate threshold are not counted.",
    "participants": null,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Twelve of 18 small trials found no benefit, but six found some. With results this split, C is as high as it goes.",
+   "grade_reason": "Twelve of 18 small trials found no benefit, and a 2026 review of endurance athletes found no meaningful gain either.",
    "safety_label": null,
    "effect_number": "No pooled number exists. 6 of 18 trials found a benefit. Example of each: 153 vs 137 minutes to exhaustion in the heat (benefit), 122 minutes on every drink in trained cyclists (no benefit).",
    "real_life": "In a marathon, runners who took 5 g a day for a week beforehand ran the same pace as the placebo group.",
@@ -596,7 +612,7 @@
    ],
    "dose": "About 5 to 30 g in most trials, before or during exercise",
    "duration": "Single workouts to 10 weeks",
-   "plain_english": "Most trials say BCAAs won't help you run or ride longer. A few small ones say they might. If you already use carbs during long workouts, adding BCAAs didn't help.",
+   "plain_english": "BCAAs probably won't help you run or ride longer. Two out of three trials found nothing. A few small ones found a benefit, mostly in untrained people or in the heat. If you already use carbs during long workouts, adding BCAAs didn't help.",
    "sources": [
     {
      "pmid": "41655197",
@@ -873,16 +889,16 @@
    "claim": "Power Output",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "none",
    "direction": "improves",
    "studies": 17,
    "studies_basis": "Counted by hand from trials that measured power, jumps, throws or explosive force. Some benefit in 8: Schena 1992, Dorrell 2016, Gee 2016, Kephart 2016 (cyclists), Waldron 2017, Manaf 2021, Mor 2022, Zhang 2024. No benefit in 9: Mourier 1997, Howatson 2012, Areces 2014, Ermolao 2017, VanDusseldorp 2018, Estoche 2019, Martín-Martínez 2020, Khemtong 2022, Meng 2025. Dorrell and Mor are counted from a 2025 review's table.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Seventeen small trials split almost evenly, and the pooled result for performance after hard exercise shows no real difference.",
+   "grade_reason": "Nine of 17 small trials found nothing, and the pooled result for performance after hard exercise shows no real difference.",
    "safety_label": null,
    "effect_number": "8 of 17 trials found a benefit. Pooled strength and power recovery at 24 to 48 hours: SMD 0.08 to 0.21, not significant.",
    "real_life": "In a trial that did find a benefit, jump height the day after heavy lifting was 52.8 cm with BCAAs and 50.6 cm with placebo.",
@@ -898,7 +914,7 @@
    ],
    "dose": "5 to 36 g a day",
    "duration": "Single workouts to 10 weeks",
-   "plain_english": "Results are a coin flip. Some small trials found slightly better jumps or sprint power, and about as many found nothing. When reviewers pooled the recovery trials, the difference was too small to count on.",
+   "plain_english": "Don't expect more power. About half of the small trials found slightly better jumps or sprints, the other half found nothing, and when reviewers pooled the recovery trials there was no real difference.",
    "sources": [
     {
      "pmid": "34612716",
@@ -1846,7 +1862,7 @@
  "unsure": [
   "Eight of the ten study counts were done by hand, mostly from abstracts, because no meta-analysis pools BCAA trials for those claims. Another reader could land one or two higher or lower. The letter grades wouldn't change.",
   "Muscle Mass, Muscle Strength and Body Fat include older trials whose abstracts don't state how groups were formed. A 2025 review says Spillane 2012 was not randomized. We couldn't open its full text.",
-  "Endurance could be called no effect (D) instead of mixed (C), since 12 of 18 trials found nothing. We kept mixed because the six positive ones are proper trials too.",
+  "Endurance is called no effect (D) because 12 of 18 trials (two thirds) found nothing and no pooled benefit exists. Someone could still argue mixed (C), since six proper trials were positive.",
   "Muscle Strength could be called mixed (C) instead of none (D). Two of six trials were positive. We chose none because one is a 19-person pilot and the other has numbers that don't add up.",
   "Muscella 2024 is the strongest pro-BCAA trial, but its tables have oddities (nearly equal bench press gains called different, group sizes of 100 and 80, a placebo group losing muscle, no dropouts). These are our observations, not a published critique.",
   "Muscella 2024 dose: the paper says five 1 g capsules a day. A 2025 review lists it as 7 to 10 g.",

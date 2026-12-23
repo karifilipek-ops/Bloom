@@ -14,7 +14,7 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 86,
-   "studies_basis": "Wang 2023 dose-response meta-analysis: 86 trials (data sets) reported triglycerides, out of 90 trials in the review.",
+   "studies_basis": "Wang 2023 dose-response meta-analysis: 86 of its 90 trials reported triglycerides. The paper counts studies here, not treatment groups.",
    "participants": null,
    "consistency": "high",
    "quality": "good",
@@ -103,7 +103,7 @@
    "effect": "mixed",
    "direction": "improves",
    "studies": 43,
-   "studies_basis": "Cochrane 2020: 43 trials counted all cardiovascular events (heart attacks, strokes and similar combined). Only trials of 12 months or longer.",
+   "studies_basis": "Cochrane 2020: 43 trials counted all cardiovascular events (heart attacks, strokes and similar combined). Only trials of 12 months or longer. Most used capsules, but some used enriched foods or diet advice, so the capsule-only count is a little lower.",
    "participants": 140482,
    "consistency": "moderate",
    "quality": "good",
@@ -266,7 +266,7 @@
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Several reviews find a small drop in heart attacks, but part of it comes from high-dose prescription EPA, and the authors rate it moderate certainty.",
+   "grade_reason": "Several reviews find a small drop in heart attacks, rated moderate certainty. Part of it comes from high-dose prescription EPA, and with ordinary EPA+DHA the drop is smaller.",
    "safety_label": null,
    "effect_number": "Non-fatal heart attack: RR 0.87 (95% CI 0.81 to 0.93)",
    "real_life": "Roughly 3 fewer heart attacks for every 1,000 people taking it for a year. Many of those trials were in people already at high risk, so expect less if you are young and healthy.",
@@ -278,11 +278,15 @@
     {
      "group": "EPA-only products (mostly prescription)",
      "finding": "Bigger drop: RR 0.72 (95% CI 0.62 to 0.84)."
+    },
+    {
+     "group": "Generally healthy older adults, 840 mg/day (VITAL)",
+     "finding": "Fewer heart attacks: HR 0.72 (95% CI 0.59 to 0.90). This was a side result in a trial whose main result was not clear."
     }
    ],
    "dose": "0.4 to 5.5 g/day EPA+DHA",
    "duration": "1 year or longer, median 2 years",
-   "plain_english": "There is a small but fairly steady hint that omega-3 prevents some heart attacks, even though it does not clearly cut all heart problems combined. The effect is small for any one person. The strongest results come from prescription EPA, not regular capsules.",
+   "plain_english": "There is a small but fairly steady sign that omega-3 prevents some heart attacks, even though it does not clearly cut all heart problems combined. For any one person the effect is small. Prescription EPA gives the strongest results, but one very large trial of an ordinary dose in healthy older adults also saw fewer heart attacks.",
    "sources": [
     {
      "pmid": "34505026",
@@ -331,6 +335,18 @@
      "read": "abstract",
      "finding_quote": "daily ω-3 FA supplementation robustly lowers risk of coronary events but not stroke",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "30415637",
+     "doi": "10.1056/NEJMoa1811403",
+     "title": "Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer",
+     "first_author": "Manson",
+     "year": 2019,
+     "journal": "The New England journal of medicine",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "for total myocardial infarction, 0.72 (95% CI, 0.59 to 0.90)",
+     "funding_or_coi": "National Institutes of Health and others (per abstract)"
     }
    ],
    "counter_evidence": "STRENGTH, a very large EPA+DHA trial, found no benefit on major heart events. A 2026 review of high-dose EPA only found fewer heart attacks after leaving STRENGTH out.",
@@ -441,8 +457,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 53,
-   "studies_basis": "Counted by hand from the study table in Li 2014: 53 supplement trials measured CRP, a common blood marker of inflammation. A 2026 review covers 96 trials but its summary does not say how many measured CRP.",
+   "studies": 51,
+   "studies_basis": "Counted by hand from the study table in Li 2014: 51 trials of fish, krill, seal or algae oil supplements measured CRP, a common blood marker of inflammation. Fish meals and foods with added fish oil are left out. A 2026 review covers 96 trials but its summary does not say how many measured CRP.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -524,16 +540,16 @@
    "claim": "Muscle Soreness",
    "type": "benefit",
    "applies_to": null,
-   "effect": "small",
+   "effect": "trivial",
    "direction": "improves",
    "studies": 12,
    "studies_basis": "Lv 2020 meta-analysis: 12 trials. A 2026 review pooled 9 stricter trials and agreed on direction.",
    "participants": 301,
    "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "Two reviews agree soreness drops, but the trials are small, often at risk of bias, and the drop is under what most people would notice.",
+   "grade_reason": "Two reviews agree soreness drops, but by about 1 point out of 10, and 1.4 is the smallest change people tend to notice. The trials are small and often at risk of bias.",
    "safety_label": null,
    "effect_number": "-0.93 points on a 0 to 10 soreness scale (95% CI -1.44 to -0.42)",
    "real_life": "About 1 point less sore out of 10. The reviewers say 1.4 is the smallest change people tend to notice.",
@@ -930,14 +946,14 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 21,
-   "studies_basis": "Du 2015 meta-analysis: 21 trials in adults with overweight or obesity.",
+   "studies": 15,
+   "studies_basis": "Counted by hand from the study table in Du 2015: 15 separate trials measured body weight in adults with overweight or obesity (its 21 comparisons come from trials with several groups).",
    "participants": null,
    "consistency": "high",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Twenty-one trials show no change on the scale, and a second review agrees.",
+   "grade_reason": "Fifteen trials show no change on the scale, and a second review agrees.",
    "safety_label": null,
    "effect_number": "SMD -0.07 (95% CI -0.21 to 0.07)",
    "real_life": "No change on the scale. A second review put it at 0.00 kg (95% CI -0.42 to 0.43, 9 trials).",
@@ -984,19 +1000,19 @@
    "claim": "Cognition",
    "type": "benefit",
    "applies_to": null,
-   "effect": "mixed",
+   "effect": "trivial",
    "direction": "improves",
-   "studies": 54,
-   "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 54 of its 58 trials measured overall thinking, attention, speed or similar (the other 4 measured memory only).",
+   "studies": 44,
+   "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 54 of its 58 trials measured overall thinking, attention, speed or similar. We left out 10 of those that tested mixed formulas, fortified food or plant oil, which leaves 44.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "D",
    "grade_override": null,
-   "grade_reason": "The newest review reports a big benefit, but its trials disagree wildly and it found nothing clear in healthy people overall. More careful reviews find close to zero.",
+   "grade_reason": "Large pooled results show a change far too small to notice, and several reviews and a 2-year trial find none. The one review with a big number contradicts itself.",
    "safety_label": null,
-   "effect_number": "Newest review: SMD 1.00 (95% CI 0.65 to 1.35), low certainty. Older review: 0.10 points on a 30-point thinking test (95% CI 0.03 to 0.16, 13 trials, 14,851 people).",
-   "real_life": "The more careful number, a tenth of a point on a 30-point test, is not something you would notice.",
+   "effect_number": "0.10 points on a 30-point thinking test (95% CI 0.03 to 0.16, 13 trials, 14,851 people). A 2025 overview: 0.16 points (0.01 to 0.32, 14 trials).",
+   "real_life": "A tenth of a point on a 30-point test is not something you would notice.",
    "groups": [
     {
      "group": "Healthy adults",
@@ -1009,20 +1025,8 @@
    ],
    "dose": "Varies",
    "duration": "Varies",
-   "plain_english": "Fish oil is sold as brain food, but the research does not agree. One new review shows a big boost, and the size looks too good to be true because its studies clash so much. Bigger, longer trials in older adults show almost nothing. If you are healthy, do not expect to feel sharper.",
+   "plain_english": "Fish oil is sold as brain food, but the careful numbers are tiny. Big, long trials in older adults show almost no change in thinking. One 2025 review reports a huge boost, but its own breakdown doesn't back that up, and healthy people in it saw no clear change. If you are healthy, do not expect to feel sharper.",
    "sources": [
-    {
-     "pmid": "40836005",
-     "doi": "10.1038/s41598-025-16129-8",
-     "title": "A systematic review and dose response meta analysis of Omega 3 supplementation on cognitive function",
-     "first_author": "Shahinfar",
-     "year": 2025,
-     "journal": "Scientific reports",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "The existing evidence suggests that omega-3 supplementation may lead to a modest improvement in cognitive function among adults.",
-     "funding_or_coi": null
-    },
     {
      "pmid": "32305302",
      "doi": "10.1016/j.jamda.2020.02.022",
@@ -1036,20 +1040,17 @@
      "funding_or_coi": null
     },
     {
-     "pmid": "38468309",
-     "doi": "10.1186/s12916-024-03296-0",
-     "title": "The influence of n-3 polyunsaturated fatty acids on cognitive function in individuals without dementia: a systematic review and dose-response meta-analysis",
-     "first_author": "Suh",
-     "year": 2024,
-     "journal": "BMC medicine",
+     "pmid": "41010527",
+     "doi": "10.3390/nu17183002",
+     "title": "Omega-3 Polyunsaturated Fatty Acids and Cognitive Decline in Adults with Non-Dementia or Mild Cognitive Impairment: An Overview of Systematic Reviews.",
+     "first_author": "Barros",
+     "year": 2025,
+     "journal": "Nutrients",
      "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "Supplementation of n-3 PUFA may confer potential benefits to executive function among the middle-aged and elderly demographic",
+     "read": "abstract",
+     "finding_quote": "statistically significant but modest improvement in MMSE scores (effect size: 0.16; 95% CI: 0.01-0.32)",
      "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "A 15-trial review found no change on a standard thinking test, a 24-trial review saw no effect in the general population, and a 2-year DHA trial found no benefit (38% of people dropped out).",
-   "counter_sources": [
+    },
     {
      "pmid": "37840364",
      "doi": "10.1039/d3fo02959j",
@@ -1086,6 +1087,33 @@
      "finding_quote": "No treatment differences were observed in brain volumes or cognitive performance over 24 months.",
      "funding_or_coi": "National Institute on Aging and ADDF (per abstract)"
     }
+   ],
+   "counter_evidence": "A 2025 review of 58 trials reports a large gain (SMD 1.00, 95% CI 0.65 to 1.35, low certainty). None of its own subgroups comes close to that: the highest is 0.46, and healthy people are at 0.07. A 2024 review saw possible gains in planning and focus in people over 40.",
+   "counter_sources": [
+    {
+     "pmid": "40836005",
+     "doi": "10.1038/s41598-025-16129-8",
+     "title": "A systematic review and dose response meta analysis of Omega 3 supplementation on cognitive function",
+     "first_author": "Shahinfar",
+     "year": 2025,
+     "journal": "Scientific reports",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "The existing evidence suggests that omega-3 supplementation may lead to a modest improvement in cognitive function among adults.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38468309",
+     "doi": "10.1186/s12916-024-03296-0",
+     "title": "The influence of n-3 polyunsaturated fatty acids on cognitive function in individuals without dementia: a systematic review and dose-response meta-analysis",
+     "first_author": "Suh",
+     "year": 2024,
+     "journal": "BMC medicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Supplementation of n-3 PUFA may confer potential benefits to executive function among the middle-aged and elderly demographic",
+     "funding_or_coi": null
+    }
    ]
   },
   {
@@ -1095,8 +1123,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 35,
-   "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 35 of its 58 trials included a memory test.",
+   "studies": 29,
+   "studies_basis": "Counted by hand from the study table in Shahinfar 2025: 35 of its 58 trials included a memory test. We left out 6 that tested mixed formulas, which leaves 29.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1284,9 +1312,9 @@
    "quality": "serious_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "One review finds a benefit around 2 g/day at low certainty, while another with longer trials found anxiety no better, or even slightly worse.",
+   "grade_reason": "One review finds a benefit around 2 g/day at low to very low certainty, while another with longer trials found anxiety no better, or even slightly worse.",
    "safety_label": null,
-   "effect_number": "SMD -0.70 per 1 g/day (95% CI -1.17 to -0.22), low certainty. Longer trials: SMD +0.15 (95% CI 0.05 to 0.26), slightly worse.",
+   "effect_number": "SMD -0.70 per 1 g/day (95% CI -1.17 to -0.22), rated low to very low certainty. Longer trials: SMD +0.15 (95% CI 0.05 to 0.26), slightly worse.",
    "real_life": null,
    "groups": [
     {
@@ -1350,8 +1378,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 8,
-   "studies_basis": "Shimizu 2024 meta-analysis: 8 controlled trials in total; 5 measured sleep efficiency and 4 measured how people rated their sleep.",
+   "studies": 6,
+   "studies_basis": "Shimizu 2024 meta-analysis: 8 trials, but 2 of them served fish meals, so 6 tested supplements (5 in adults, 1 in children). The sleep efficiency number comes from 5 trials, including one of the fish meal ones.",
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
@@ -1408,13 +1436,13 @@
    "effect": "small",
    "direction": "improves",
    "studies": 30,
-   "studies_basis": "Senftleber 2017 meta-analysis: 30 trials had usable pain data, out of 42.",
+   "studies_basis": "Senftleber 2017 meta-analysis: 30 trials had usable pain data, out of 42. They cover all types of arthritis: 22 in rheumatoid arthritis, 5 in osteoarthritis and 3 mixed.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Thirty trials point to a small drop in pain, mainly in rheumatoid arthritis, but a newer review of that group is less convinced.",
+   "grade_reason": "Thirty trials point to a small drop in pain, and a 2025 review agrees for rheumatoid arthritis. Another review of that group is less convinced, and osteoarthritis results are split.",
    "safety_label": null,
    "effect_number": "SMD -0.24 (95% CI -0.42 to -0.07)",
    "real_life": "A small easing of pain on average. Many people would not notice it.",
@@ -1430,11 +1458,15 @@
     {
      "group": "Krill oil for knee osteoarthritis",
      "finding": "A 262-person trial found no difference from placebo."
+    },
+    {
+     "group": "Older adults with long-term knee pain, about 1 g/day",
+     "finding": "No change in pain over 5 years in 1,398 people."
     }
    ],
    "dose": "Varies",
    "duration": "Varies",
-   "plain_english": "If you have arthritis, fish oil may ease joint pain a little. The best support is for rheumatoid arthritis. If your knees or shoulders just ache from lifting, these studies were not about you.",
+   "plain_english": "If you have rheumatoid arthritis, fish oil may ease joint pain a little. For ordinary wear-and-tear arthritis the results are split, and the longest trial in people with sore knees found nothing. If your knees or shoulders just ache from lifting, these studies were not about you.",
    "sources": [
     {
      "pmid": "28067815",
@@ -1459,9 +1491,21 @@
      "read": "full_text",
      "finding_quote": "Supplementation of n-3 PUFAs is effective to relieve pain and improve joint function in patients with OA.",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "41267881",
+     "doi": "10.3389/fmed.2025.1654661",
+     "title": "Effects of omega-3 fatty acids on chronic pain: a systematic review and meta-analysis.",
+     "first_author": "Xie",
+     "year": 2025,
+     "journal": "Front Med (Lausanne)",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "The benefits were significant for rheumatoid arthritis, migraine, and other mixed chronic pain conditions, but not for osteoarthritis or mastalgia.",
+     "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A review of 23 rheumatoid arthritis trials found no clear drop in pain (SMD -0.16, 95% CI -0.40 to 0.09). The largest krill oil knee trial was null (it has a published correction to its text and a table).",
+   "counter_evidence": "A review of 23 rheumatoid arthritis trials found no clear drop in pain (SMD -0.16, 95% CI -0.40 to 0.09). The largest krill oil knee trial was null (it has a published correction to its text and a table). In VITAL, 5 years of about 1 g/day did nothing for knee pain in 1,398 older adults.",
    "counter_sources": [
     {
      "pmid": "35900212",
@@ -1485,6 +1529,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "These findings do not support krill oil for treating knee pain in this population.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32583982",
+     "doi": "10.1002/art.41416",
+     "title": "The Effects of Vitamin D and Marine Omega-3 Fatty Acid Supplementation on Chronic Knee Pain in Older US Adults: Results From a Randomized Trial.",
+     "first_author": "MacFarlane",
+     "year": 2020,
+     "journal": "Arthritis Rheumatol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "n-3 FA supplementation for a mean of 5.3 years does not reduce knee pain or improve function or stiffness in a large sample of US adults with chronic knee pain",
      "funding_or_coi": null
     }
    ]
@@ -1679,7 +1735,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 26,
-   "studies_basis": "Cochrane 2018: 26 trials reported birth before 37 weeks, out of 70 in the review.",
+   "studies_basis": "Cochrane 2018: 26 trials reported birth before 37 weeks, out of 70 in the review. The review includes foods as well as supplements, so the supplement-only count may be slightly lower.",
    "participants": 10304,
    "consistency": "moderate",
    "quality": "good",
@@ -1764,13 +1820,13 @@
    "effect": "trivial",
    "direction": "worsens",
    "studies": 80,
-   "studies_basis": "Wang 2023 dose-response meta-analysis: 80 trials (data sets) reported LDL.",
+   "studies_basis": "Wang 2023 dose-response meta-analysis: 80 of its 90 trials reported LDL. The paper counts studies here, not treatment groups.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Real in the statistics but only a few mg/dL, too small to matter to a person. LDL goes up slightly in most large analyses, including a 3-year trial, so the rules make this an F. The rise is small.",
+   "grade_reason": "Goes the wrong way, but only by a few mg/dL, too small to matter to most people. The rise shows up in most large analyses and in a 3-year trial, so it is real.",
    "safety_label": null,
    "effect_number": "+3.5 mg/dL at 2 g/day EPA+DHA (95% CI 1.1 to 5.9)",
    "real_life": "About 2 to 3% on a typical LDL of 120 mg/dL. Small, but it is the wrong direction.",
@@ -1881,7 +1937,7 @@
    "effect": "trivial",
    "direction": "improves",
    "studies": 87,
-   "studies_basis": "Wang 2023 dose-response meta-analysis: 87 trials (data sets) reported HDL.",
+   "studies_basis": "Wang 2023 dose-response meta-analysis: 87 of its 90 trials reported HDL. The paper counts studies here, not treatment groups.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1962,7 +2018,7 @@
    "effect": "none",
    "direction": "neutral",
    "studies": 45,
-   "studies_basis": "Cochrane 2020: 45 trials recorded deaths from any cause.",
+   "studies_basis": "Cochrane 2020: 45 trials recorded deaths from any cause. Most used capsules, some used enriched foods or diet advice.",
    "participants": 143693,
    "consistency": "high",
    "quality": "good",
@@ -2737,19 +2793,19 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "LDL Cholesterol is F because the rules give F to any worsening. The rise is only about 2 to 3%, so the red F looks harsher than the finding. Cochrane reports little or no effect in trials of a year or longer, but a 3-year trial did see a rise.",
-  "HDL Cholesterol is B because the rise is consistent, but it is too small to matter. D (no meaningful effect) would also be fair.",
+  "LDL Cholesterol: the rise is only about 2 to 3%, so it is graded D (too small to matter), not F. People whose LDL is already high may see it differently. Cochrane reports little or no effect in trials of a year or longer, but a 3-year trial did see a rise.",
   "Heart Disease could be D for ordinary capsules. It is C because prescription trials point different ways.",
   "Muscle Strength could be C. The newest review in healthy adults is flat, but reviews in older adults and exercisers lean positive.",
-  "Muscle Soreness could be C. The drop is under the change people notice.",
+  "Muscle Soreness is D because the average drop is under the change people notice. The top of the range (1.44 points) just reaches it, so C is arguable.",
   "Body Fat rests on 8 trials in people dieting with overweight or obesity. We found no pooled fat-mass result for lean adults.",
-  "Counts for Triglycerides, LDL and HDL (86, 80, 87) come from a table that may count some trials more than once, because trials with several groups can enter separately. The Digestive Side Effects count (43) has the same issue.",
+  "Counts for Triglycerides, LDL and HDL (86, 80, 87) are given as studies in the paper, out of 90 trials. We could not check them trial by trial.",
   "In the 2023 lipid review, the text and the table give different LDL and HDL peaks. We used the table.",
-  "The Inflammation count (53) was done by hand from a 2014 review, so it misses newer trials. A 2026 review has 96 trials but its abstract gives no CRP-only count.",
-  "The Cognition (54) and Memory (35) counts were done by hand from one review's study table. That review's effect sizes look too large to trust.",
+  "The Inflammation count (51) was done by hand from a 2014 review, so it misses newer trials. A 2026 review has 96 trials but its abstract gives no CRP-only count.",
+  "The Cognition (44) and Memory (29) counts were done by hand from one review's study table, leaving out mixed formulas, fortified food and plant oils. That review's headline effect sizes look too large to trust and do not match its own subgroups.",
   "The 2024 krill oil trial, the 2018 anxiety review, the 2015 New Zealand label study and the 2022 network review (not cited) carry published corrections. We could not open the correction texts.",
   "Doses or lengths marked \"varies\" were not in the abstract we could read.",
-  "Funding is null where we did not see it stated. That means unknown, not independent."
+  "Funding is null where we did not see it stated. That means unknown, not independent.",
+  "Depression Symptoms: Cochrane says the average benefit is unlikely to be big enough to matter, so D is arguable. We kept C because its certainty is very low and the range includes a change that would matter."
  ],
  "search_log": [
   {
