@@ -57,7 +57,7 @@
    ],
    "dose": "500 mg a day, split into two doses",
    "duration": "90 days",
-   "plain_english": "Shilajit may raise testosterone a little, and it has more behind it than most \"boosters\". But the evidence is three trials of branded products, so don't treat it as settled. If you think yours is low, get a blood test first.",
+   "plain_english": "Shilajit may raise testosterone a little. But the evidence is just three trials of branded products, so don't treat it as settled. If you think yours is low, get a blood test first.",
    "sources": [
     {
      "pmid": "26395129",
@@ -368,7 +368,7 @@
    ],
    "dose": "250 to 500 mg a day of extract",
    "duration": "48 weeks",
-   "plain_english": "It may slow bone loss after menopause, but nobody has tested it in people with normal bones. Don't swap it for a bone medicine your doctor gave you.",
+   "plain_english": "It may slow bone loss after menopause, but we found no trial in people with normal bones. Don't swap it for a bone medicine your doctor gave you.",
    "sources": [
     {
      "pmid": "35933897",
@@ -567,12 +567,12 @@
    "groups": [
     {
      "group": "Taekwondo athletes",
-     "finding": "A 16.8% rise in 7 days is more than most people gain from months of training, and it was estimated from a treadmill test. Peak and average power didn't change."
+     "finding": "A 16.8% rise in 7 days is hard to believe, and it was estimated from a treadmill test rather than measured directly. Peak and average power didn't change."
     }
    ],
    "dose": "500 mg a day",
    "duration": "7 to 90 days",
-   "plain_english": "Don't buy it for cardio. The more careful trial shows almost no difference, and nobody has tested whether it makes you faster.",
+   "plain_english": "Don't buy it for cardio. The bigger trial shows almost no difference, and we found no trial testing whether it makes you faster.",
    "sources": [
     {
      "pmid": null,
@@ -754,8 +754,8 @@
   }
  ],
  "dosing": {
-  "typical": "500 mg a day, usually 250 mg twice a day, is what most trials used. Trials ranged from 200 to 1,000 mg a day. We found no sign that more works better for testosterone or strength.",
-  "timing": "Not compared. Trials split it between morning and evening. Give it about 90 days before you judge it, since that's how long the testosterone trials ran.",
+  "typical": "500 mg a day, usually 250 mg twice a day, is what most trials used. Trials ranged from 200 to 1,000 mg a day. For bone, 500 mg did more than 250 mg. We found no trial comparing doses for testosterone.",
+  "timing": "Not compared. Most trials split it into two doses a day. Give it about 90 days before you judge it, since that's how long the testosterone trials ran.",
   "with_food": "Trials gave it with or after meals. We found no comparison with an empty stomach.",
   "sources": [
    {
@@ -799,7 +799,7 @@
  "forms": [
   {
    "form": "Purified extract (PrimaVie)",
-   "what_we_know": "This is the most studied kind before 2026, usually sold in capsules. It's behind the first testosterone trial and the trial that found no extra strength. The catch: its maker, Natreon, paid for the first and supplied the extract for the second. Purified means filtered and standardized, so you still want a lab report.",
+   "what_we_know": "Usually sold in capsules, and the most studied kind until 2026. It's behind the first testosterone trial and the trial that found no extra strength. The catch: its maker, Natreon, paid for the first and supplied the extract for the second. Purified means filtered and standardized, so you still want a lab report.",
    "sources": [
     {
      "pmid": "26395129",
@@ -865,7 +865,7 @@
   },
   {
    "form": "Raw or unpurified shilajit",
-   "what_we_know": "Skip it. Straight from the rock, it can carry metals, mold toxins and debris from microbes. \"Raw\" and \"wild\" are warnings here, not selling points.",
+   "what_we_know": "Skip it. Straight from the rock, it can carry heavy metals and debris from microbes. \"Raw\" and \"wild\" are warnings here, not selling points.",
    "sources": [
     {
      "pmid": "22557121",
@@ -933,7 +933,7 @@
  "safety": {
   "upper_limit": "We found no official safe limit. The longest trial we counted ran 48 weeks at up to 500 mg a day, so taking it for years is untested. Your real limit depends on how much lead is in the jar.",
   "side_effects": "Trials report few problems, mostly mild stomach upset. There are two serious case reports. One woman had a life-threatening allergic reaction after doubling her dose, though shilajit was only a possible trigger. One pregnant woman developed high blood pressure and low potassium after 6 months of use.",
-  "interactions": "We found no human trials of shilajit with medicines. Because of that high blood pressure and low potassium case, be careful with blood pressure pills, water pills, steroids and licorice. It also contains iron: one tested powder had about 4 mg in 500 mg, so don't stack it with iron pills unless your doctor says so. Tested athletes: we found no sign shilajit itself is banned, but check the current list and only use a batch certified for sport.",
+  "interactions": "Barely studied. In one 30-day trial, 28 older adults took it alongside blood pressure medicine with no side effects reported. Still, because of that high blood pressure and low potassium case, be careful with blood pressure pills, water pills, steroid medicines like prednisone, and licorice. It also contains iron: one tested powder had about 4 mg in 500 mg, so don't stack it with iron pills unless your doctor says so. Tested athletes: we found no sign shilajit itself is banned, but check the current list and only use a batch certified for sport.",
   "talk_to_clinician_first": "Don't take it if you're pregnant or breastfeeding: it can contain lead, and the blood pressure case was in pregnancy. Skip it if you have hemochromatosis (your body stores too much iron), thalassemia or sickle cell disease, since the women's trial left those people out. Ask first if you have high blood pressure, kidney or heart disease, or severe allergies. Don't give it to children.",
   "sources": [
    {
@@ -969,7 +969,7 @@
     "journal": "Indian Journal of Physiology and Pharmacology",
     "type": "RCT",
     "read": "full_text",
-    "finding_quote": "iron (0.77 ± 0.015%)",
+    "finding_quote": "No adverse events occurred during the study.",
     "funding_or_coi": null
    },
    {
@@ -1013,7 +1013,7 @@
  "myths": [
   {
    "claim": "It's natural testosterone therapy",
-   "reality": "Not the same thing. In the first trial, men went from about 484 to 583 ng/dL, and both numbers are normal. We found no trial in men with testosterone low enough on a blood test to need treatment.",
+   "reality": "Not the same thing. In the first trial, men went from about 484 to 583 ng/dL, and both numbers are normal. If a blood test says yours is truly low, that's a conversation with a doctor, not a jar of resin.",
    "sources": [
     {
      "pmid": "26395129",

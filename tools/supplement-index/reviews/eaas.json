@@ -223,5 +223,140 @@
   "clarity": 8,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Antonio 2000 and Szych 2024 recoded to none: neither reports a between-group test for times. 0 of 4 trials positive, so Endurance goes from C mixed to D none, and the reason, counter evidence and Beginners group were rewritten.",
+   "evidence_pmids": [
+    "11118822",
+    "35512775",
+    "29750251"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Full text read (PMC6473373, Table 2): EAAs alone beat placebo by 2.62 kg fat-free mass. We now count adults living at home and leave out people treated as patients, so this rehab-hospital trial is out of Mass, Strength and Body Fat. It's reported in the Muscle Mass groups with its own numbers.",
+   "evidence_pmids": [
+    "31023972",
+    "30280129",
+    "24135139",
+    "36856692"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Dillon, Solerte and Tokuda 2021 recoded to none. We also recoded Jeong 2026 to none, because its between-group post-hoc column says N/S. Now 1 benefit, 3 split, 12 none of 16, so Muscle Mass goes from C mixed to D none.",
+   "evidence_pmids": [
+    "19208731",
+    "18514630",
+    "34191423",
+    "41863133"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Markofski and Azhar recoded to none; their full texts couldn't be opened, so they're marked abstract-only. Kim 2012 strength was recoded too, since only a within-group rise is reported. Strength is 0 of 12 positive and Body Fat 0 of 7.",
+   "evidence_pmids": [
+    "29750251",
+    "33475727",
+    "22142410"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Effect is now mixed (still C). Szych is none: 2 benefit, 1 split, 2 none. Negro 2018 stays split because full text shows a between-group win on time to task failure only.",
+   "evidence_pmids": [
+    "32290521",
+    "12729001",
+    "30774214",
+    "30174620"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Added the lysine line (no problems up to 6 g a day, side effects at 7.5 g, about 35 g of EAAs in a common blend) with its source.",
+   "evidence_pmids": [
+    "37062432",
+    "32290521"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The full text couldn't be opened and the abstract is unclear, so the dose was dropped. An unsure line explains why.",
+   "evidence_pmids": [
+    "18514630"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Now says hips only, about 2 points versus placebo, and that the trial is left out of the count.",
+   "evidence_pmids": [
+    "31023972"
+   ]
+  },
+  {
+   "id": "Muscle Damage",
+   "action": "disputed",
+   "what": "Grade stays D none, and the reviewer now agrees. Recoding every trial changed nothing: Nosaka and Matsui are split, the other four are none (4 of 6 null).",
+   "evidence_pmids": [
+    "17342883",
+    "30774214",
+    "32290521",
+    "32698260"
+   ]
+  },
+  {
+   "id": "Endurance",
+   "action": "fixed",
+   "what": "Now D none, matching the reviewer's blind grade (see F1).",
+   "evidence_pmids": [
+    "11118822",
+    "35512775",
+    "29750251"
+   ]
+  },
+  {
+   "id": "Muscle Mass",
+   "action": "partly",
+   "what": "We land on D none, not the reviewer's C mixed, because of the inclusion rule and strict recoding: 12 of 16 null. Adding Rondanelli gives 12 of 17, still D. Adding all 8 patient trials we found gives 15 of 24, which would be C mixed.",
+   "evidence_pmids": [
+    "31023972",
+    "24135139",
+    "30280129",
+    "36856692",
+    "23193843",
+    "20499791",
+    "20368909",
+    "18835539"
+   ]
+  },
+  {
+   "id": "Recovery",
+   "action": "fixed",
+   "what": "Effect label changed from small to mixed, matching the reviewer. Letter stays C.",
+   "evidence_pmids": [
+    "32290521",
+    "12729001"
+   ]
+  },
+  {
+   "id": "Fatigue",
+   "action": "disputed",
+   "what": "Stays none, and the reviewer agrees. Four trials meet the count, so 'too little research' doesn't apply. Szych stays split on a between-group difference on day one only.",
+   "evidence_pmids": [
+    "35512775",
+    "32698260",
+    "26081485"
+   ]
+  }
+ ]
 }

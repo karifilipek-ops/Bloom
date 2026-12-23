@@ -1,0 +1,102 @@
+{
+ "slug": "tribulus",
+ "reviewed": "2026-12-23",
+ "blind_grades": [
+  {
+   "claim": "Testosterone",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "10 placebo- or control-group trials in men (7 null: Neychev, Santos, Kamenov, Roaiah, Sellandi, Ma, Paydar Ardakani; 1 before-to-after gain only: GamalEl Din; 2 where placebo fell and tribulus held: Fernández-Lázaro, Ataei 2025). 12 if the 2 trials in women are added.",
+   "why_if_different": null
+  },
+  {
+   "claim": "Libido",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "moderate, very low certainty",
+   "my_studies": "6 (5 in women with low desire, 1 in men with ED)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Erectile Function",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, with too few single-herb trials",
+   "my_studies": "3 single-herb placebo trials (Kamenov benefit, Santos null, GamalEl Din gain); newest meta-analysis mixes in multi-ingredient products",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4 (3 null, 1 split: bench press only)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "5 (all null)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4 (Antonio, Fernández-Lázaro, Ataei, and Ma, which measured fat by DXA); all null",
+   "why_if_different": null
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "4 (all split: one enzyme or one time point improves, others and soreness don't)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Sperm Quality",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "2 (neither beat placebo on sperm count)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "2 (1 benefit in women with diabetes, 1 null in men with low sperm count)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Blood Pressure",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "2 (1 benefit in prehypertension, about 6 mmHg over placebo; 1 null as a side measure in men with ED)",
+   "why_if_different": null
+  },
+  {
+   "claim": "Liver Injury",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "case reports of severe injury, trials too small to see it",
+   "my_studies": "safety row; 3 human case reports involving the liver",
+   "why_if_different": null
+  },
+  {
+   "claim": "Kidney Function",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "case reports of acute kidney injury",
+   "my_studies": "safety row; 4 human case reports",
+   "why_if_different": null
+  }
+ ]
+}
