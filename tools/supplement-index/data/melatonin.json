@@ -11,16 +11,16 @@
    "claim": "Falling Asleep",
    "type": "benefit",
    "applies_to": null,
-   "effect": "trivial",
+   "effect": "small",
    "direction": "improves",
    "studies": 8,
    "studies_basis": "Maruani 2023, the 8 placebo-controlled trials behind its diary result in adults with insomnia (6 prolonged release, 2 immediate release). We grade on this review because it is the newest one that covers adults only and gives both minutes and a trial count. Choi 2022, one year older, found no significant effect in adults but its abstract gives no minutes. Cruz-Sanabria 2024 is newer but its abstract gives no minutes either.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The effect is real but tiny. In the newest adults-only review that reports minutes, it was 4.7 minutes across 8 trials, just under the 5 minutes we need to call an effect worthwhile. Another review of adults found no clear effect at all.",
+   "grade_reason": "The effect is right on the edge of mattering. We need 5 minutes to call it worthwhile. Two reviews landed just under that, at about 4 and 5 minutes, and one landed just over, at about 7. Another review of adults found no clear effect at all.",
    "safety_label": null,
    "effect_number": "About 4 to 7 minutes faster, depending on who was studied: 4.7 minutes in adults with insomnia (8 trials, by sleep diary; 4.8 minutes when measured by device, 15 studies), 4.0 minutes in mostly healthy or insomnia-only sleepers (95% CI 2.5 to 5.4), and 7.1 minutes in adults and children with sleep disorders (95% CI 4.4 to 9.8, 15 trials)",
    "real_life": "If you normally take 25 minutes to drop off, expect about 18 to 21 minutes. Most people wouldn't notice that on a given night.",
@@ -52,7 +52,7 @@
    ],
    "dose": "0.5 to 4 mg. Trials that gave it 1 to 3 hours before bed tended to do better than ones that gave it right at bedtime.",
    "duration": "A few weeks in most trials",
-   "plain_english": "Melatonin helps you fall asleep about 4 to 7 minutes faster. That's real, but too small for most people to notice, and it's a long way from what a 10 mg gummy promises. It does more when your body clock is in the wrong place: people diagnosed with a delayed body clock fell asleep about 23 minutes faster.",
+   "plain_english": "Melatonin helps you fall asleep about 4 to 7 minutes faster. That's real, but most people won't notice it, and it's a long way from what a 10 mg gummy promises. It does more when your body clock is in the wrong place: people diagnosed with a delayed body clock fell asleep about 23 minutes faster.",
    "sources": [
     {
      "pmid": "37434463",
@@ -151,7 +151,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The case for a better grade: prolonged release alone cleared 5 minutes in the 2023 review, and the 2013 review found 7.1 minutes. The case against any effect: Choi 2022 pooled trials in chronic insomnia and found no significant improvement in adults, and every trial in the 2023 review had a high or unclear risk of bias somewhere.",
+   "counter_evidence": "Above our 5-minute line: prolonged release alone cleared 5 minutes in the 2023 review, and the 2013 review found 7.1 minutes. Below it: the 2005 and 2023 averages. Choi 2022 pooled trials in chronic insomnia and found no significant improvement in adults, and every trial in the 2023 review had a high or unclear risk of bias somewhere.",
    "counter_sources": [
     {
      "pmid": "23691095",
@@ -298,7 +298,7 @@
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "The pooled change is 1.24 points on the 21-point PSQI, under the 1.5 points we treat as trivial, and in the people closest to a typical buyer (those with sleep disorders) it was only 0.67 points.",
+   "grade_reason": "The average change is 1.24 points on a 21-point sleep questionnaire, and we call anything under 1.5 too small to matter. In people with sleep disorders, the closest to a typical buyer, it was only 0.67 points.",
    "safety_label": null,
    "effect_number": "PSQI 1.24 points lower (95% CI 0.71 to 1.77) on a 0 to 21 scale, 23 trials, I-squared 81%; overall sleep quality SMD 0.22 (95% CI 0.12 to 0.32) in 19 trials",
    "real_life": "About one point on a 21-point questionnaire. Most people would not notice that as better sleep.",
@@ -318,7 +318,7 @@
    ],
    "dose": "2 to 5 mg at night in most trials",
    "duration": "3 weeks to 6 months",
-   "plain_english": "This is the gap between what melatonin is sold for and what it does. Across 23 trials it moved sleep quality scores by about one point out of 21, and those trials were in people with other illnesses, not healthy adults. If your sleep is broken for another reason, like pain, alcohol, stress or sleep apnoea, melatonin isn't the fix.",
+   "plain_english": "This is the gap between what melatonin is sold for and what it does. Across 23 trials it moved sleep quality scores by about one point out of 21, and those trials were in people with other illnesses, not healthy adults. If your sleep is broken for another reason, like pain, alcohol, stress or sleep apnea, melatonin isn't the fix.",
    "sources": [
     {
      "pmid": "33417003",
@@ -405,16 +405,16 @@
    "effect": "moderate",
    "direction": "improves",
    "studies": 10,
-   "studies_basis": "Cochrane review (Herxheimer), 10 randomized trials in air travellers, airline staff and military personnel. Its last search was in 2008.",
+   "studies_basis": "Cochrane review (Herxheimer), 10 randomized trials in air travelers, airline staff and military personnel. Its last search was in 2008.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Eight of ten trials found less jet lag. But travellers rated it themselves, the review gives no average size for the benefit, and its last search was in 2008. We found no newer trial in real travellers.",
+   "grade_reason": "Eight of ten trials found less jet lag. But travelers rated it themselves, the review gives no average size for the benefit, and its last search was in 2008. We found no newer trial in real travelers.",
    "safety_label": null,
    "effect_number": "Eight of ten trials found less jet lag after flights crossing 5 or more time zones. The reviewers estimated one person helped for every two treated, but only two trials gave the data for that. The review gives no average effect size.",
-   "real_life": "Taken at bedtime where you land, a good share of travellers feel less wrecked. This is the use where melatonin earns its reputation.",
+   "real_life": "Taken at bedtime where you land, a good share of travelers feel less wrecked. This is the use where melatonin earns its reputation.",
    "groups": [
     {
      "group": "Flights crossing 5 or more time zones, especially eastward",
@@ -435,7 +435,7 @@
    ],
    "dose": "0.5 to 5 mg taken close to bedtime at the destination, between 10 pm and midnight local time",
    "duration": "Around the flight and the first few nights after landing",
-   "plain_english": "Crossing five or more time zones is where melatonin has its best evidence. Eight of ten trials found less jet lag when people took it near bedtime at the destination. The catch is age: the main review last searched for studies in 2008, and we found no newer trial in real travellers. Timing matters, because taking it early in the day makes you sleepy and slows your adjustment.",
+   "plain_english": "Crossing five or more time zones is where melatonin has its best evidence. Eight of ten trials found less jet lag when people took it near bedtime at the destination. The catch is age: the main review last searched for studies in 2008, and we found no newer trial in real travelers. Timing matters, because taking it early in the day makes you sleepy and slows your adjustment.",
    "sources": [
     {
      "pmid": "11279722",
@@ -555,7 +555,7 @@
    "claim": "Anxiety",
    "type": "benefit",
    "applies_to": "Adults before an operation",
-   "effect": "small",
+   "effect": "moderate",
    "direction": "improves",
    "studies": 18,
    "studies_basis": "Cochrane review (Madsen 2020), 18 of 27 trials pooled for preoperative anxiety on a 0 to 100 mm visual analogue scale",
@@ -788,6 +788,10 @@
    "real_life": "If it works for you, expect one or two fewer headache days a month. The two newest analyses don't agree that it does.",
    "groups": [
     {
+     "group": "How long attacks last",
+     "finding": "About 5 hours shorter than with placebo in one 2026 analysis (95% CI 0.7 to 9.3 hours). That's a wide range, so the real gain could be small."
+    },
+    {
      "group": "Form matters",
      "finding": "Positive adult trials used 3 mg at bedtime. The negative one used 2 mg prolonged release and found no effect beyond placebo."
     },
@@ -797,7 +801,7 @@
     },
     {
      "group": "Versus other preventives",
-     "finding": "Melatonin matched amitriptyline 25 mg with fewer side effects in a 2016 trial. Pooled together, trials favour amitriptyline for shorter and milder attacks, while melatonin caused about half as much sleepiness."
+     "finding": "Melatonin matched amitriptyline 25 mg with fewer side effects in a 2016 trial. Pooled together, trials favor amitriptyline for shorter and milder attacks, while melatonin caused about half as much sleepiness."
     }
    ],
    "dose": "3 mg immediate release at bedtime",
@@ -1400,7 +1404,7 @@
    "quality": "good",
    "grade": "B",
    "grade_override": null,
-   "grade_reason": "Seven trials all point the same way with no heterogeneity and high GRADE certainty, which would be an A if there were ten of them and if the outcome were something you feel rather than a blood test.",
+   "grade_reason": "Seven trials all point the same way, and the review rated the evidence as strong. It isn't an A because that takes at least ten trials.",
    "safety_label": null,
    "effect_number": "Creatine kinase after hard exercise: SMD 0.59 lower, I-squared 0%, 7 trials, high certainty on GRADE",
    "real_life": "Blood markers of muscle damage come down consistently. Whether that means less soreness or better performance is a separate question the trials do not settle.",
@@ -1475,7 +1479,7 @@
    "id": "blood-glucose",
    "claim": "Blood Glucose",
    "type": "benefit",
-   "applies_to": "A blood marker, not how you feel",
+   "applies_to": null,
    "effect": "mixed",
    "direction": "neutral",
    "studies": 27,
@@ -1830,7 +1834,7 @@
    "effect": "too_little_research",
    "direction": "worsens",
    "studies": 1,
-   "studies_basis": "One placebo-controlled trial checked newborns (Quach 2024, 189 women whose labour was being induced). A second study of 20 women had no placebo group, so it isn't counted.",
+   "studies_basis": "One placebo-controlled trial checked newborns (Quach 2024, 189 women whose labor was being induced). A second study of 20 women had no placebo group, so it isn't counted.",
    "participants": 189,
    "consistency": "low",
    "quality": "serious_concerns",
@@ -1838,11 +1842,11 @@
    "grade_override": null,
    "grade_reason": "Two studies of very high doses hint at problems for babies. One result is borderline and the other had no proper comparison group, so neither is settled. Normal sleep doses haven't been properly tested in pregnancy.",
    "safety_label": "High-dose signals, unsettled",
-   "effect_number": "In labour, up to 40 mg in total: 18.5% of babies went to the special care nursery against 8.1% on placebo (relative risk 2.26, 95% CI 1.00 to 5.10), mostly to watch their blood sugar.",
+   "effect_number": "In labor, up to 40 mg in total: 18.5% of babies went to the special care nursery against 8.1% on placebo (relative risk 2.26, 95% CI 1.00 to 5.10), mostly to watch their blood sugar.",
    "real_life": "Those doses were 10 to 40 mg, against the 0.5 to 5 mg people take for sleep. Nobody can tell you a normal dose is safe in pregnancy, so leave it out unless your doctor says otherwise.",
    "groups": [
     {
-     "group": "10 mg doses during labour, up to 40 mg",
+     "group": "10 mg doses during labor, up to 40 mg",
      "finding": "18.5% of babies went to the special care nursery against 8.1% on placebo, a borderline result. Low blood sugar itself was not clearly more common (11.7% against 7.0%), and no babies died."
     },
     {
@@ -1854,9 +1858,9 @@
      "finding": "Melatonin occurs naturally in breast milk, and extra from a pill may pass into it. A 2026 review found no trial that tested safety while breastfeeding."
     }
    ],
-   "dose": "No safe dose is established. The signals came from 10 to 40 mg during labour and 30 mg a day in pregnancy.",
-   "duration": "A single labour, or from diagnosis to birth",
-   "plain_english": "Skip melatonin in pregnancy and while breastfeeding unless your doctor recommends it. Two studies using far more than a normal sleep dose raised questions: more babies needed extra monitoring after 10 to 40 mg in labour, and more were small at birth after 30 mg a day in women with severe pregnancy complications. Both findings are shaky, and a usual 0.5 to 5 mg dose hasn't been properly tested.",
+   "dose": "No safe dose is established. The signals came from 10 to 40 mg during labor and 30 mg a day in pregnancy.",
+   "duration": "A single labor, or from diagnosis to birth",
+   "plain_english": "Skip melatonin in pregnancy and while breastfeeding unless your doctor recommends it. Two studies using far more than a normal sleep dose raised questions: more babies needed extra monitoring after 10 to 40 mg in labor, and more were small at birth after 30 mg a day in women with severe pregnancy complications. Both findings are shaky, and a usual 0.5 to 5 mg dose hasn't been properly tested.",
    "sources": [
     {
      "pmid": "39446608",
@@ -1907,7 +1911,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The labour trial's result only just reached significance, and other newborn safety measures were similar between groups. The authors of the 30 mg study reported it as safe for mothers and babies.",
+   "counter_evidence": "The labor trial's result only just reached significance, and other newborn safety measures were similar between groups. The authors of the 30 mg study reported it as safe for mothers and babies.",
    "counter_sources": [
     {
      "pmid": "29766570",
@@ -2230,8 +2234,8 @@
  "safety": {
   "upper_limit": "We found no official upper limit. Supplements sold in Germany are usually labelled 0.1 to 5 mg a day, most often 1 mg. A review of trials using 10 mg or more found no detectable rise in serious side effects, though it couldn't rule one out, and about 40% more sleepiness, headache and dizziness.",
   "side_effects": "Next-day grogginess, headache, dizziness, nausea, nightmares, a small drop in body temperature and low blood pressure. Doses from 0.5 mg up can make people sleepy and slow their reactions, so keep it to bedtime and away from driving or a shift.",
-  "interactions": "Fluvoxamine, oestrogens in the pill or HRT, cimetidine, quinolone antibiotics and the photosensitisers 5- and 8-methoxypsoralen might all raise melatonin blood levels. Caffeine raises levels too; smoking lowers them. Melatonin adds to sleeping pills and sedatives: 2 or 5 mg with 10 mg zolpidem impaired alertness, thinking and coordination more than zolpidem alone. Case reports suggest people with epilepsy and people taking warfarin may come to harm. In one trial of people taking nifedipine for blood pressure, 5 mg of immediate release raised their blood pressure.",
-  "talk_to_clinician_first": "Pregnancy, breastfeeding or trying to conceive; children and teenagers; heart disease; epilepsy; autoimmune disease; liver or kidney problems; diabetes, prediabetes or a family history of it; anyone taking sleeping pills, sedatives, antidepressants, warfarin or blood pressure medicines. Keep it locked away from children. US poison centres logged 260,435 child ingestions between 2012 and 2021, a 530% rise over the decade. Most (84.4%) had no symptoms. Of the 27,795 treated at a health facility, about 1% needed intensive care, five needed a ventilator and two died, though it wasn't established that melatonin caused the deaths. In emergency visits by children aged 5 and under, 93.5% didn't lead to a hospital stay.",
+  "interactions": "Fluvoxamine, estrogens in the pill or HRT, cimetidine, quinolone antibiotics and the photosensitizers 5- and 8-methoxypsoralen might all raise melatonin blood levels. Caffeine raises levels too; smoking lowers them. Melatonin adds to sleeping pills and sedatives: 2 or 5 mg with 10 mg zolpidem impaired alertness, thinking and coordination more than zolpidem alone. Case reports suggest people with epilepsy and people taking warfarin may come to harm. In one trial of people taking nifedipine for blood pressure, 5 mg of immediate release raised their blood pressure.",
+  "talk_to_clinician_first": "Pregnancy, breastfeeding or trying to conceive; children and teenagers; heart disease; epilepsy; autoimmune disease; liver or kidney problems; diabetes, prediabetes or a family history of it; anyone taking sleeping pills, sedatives, antidepressants, warfarin or blood pressure medicines. Keep it locked away from children. US poison centers logged 260,435 child ingestions between 2012 and 2021, a 530% rise over the decade. Most (84.4%) had no symptoms. Of the 27,795 treated at a health facility, about 1% needed intensive care, five needed a ventilator and two died, though it wasn't established that melatonin caused the deaths. In emergency visits by children aged 5 and under, 93.5% didn't lead to a hospital stay.",
   "sources": [
    {
     "pmid": "43176672",
@@ -2514,7 +2518,7 @@
   },
   {
    "claim": "Gummies are a safe, precise way to dose a child",
-   "reality": "They're neither. In a US survey of 110 children's products, melatonin ranged from 0% to 667% of the label. Gummies also look enough like sweets that children help themselves: US poison centres logged 260,435 child ingestions of melatonin, in all forms, over ten years.",
+   "reality": "They're neither. In a US survey of 110 children's products, melatonin ranged from 0% to 667% of the label. Gummies also look enough like sweets that children help themselves: US poison centers logged 260,435 child ingestions of melatonin, in all forms, over ten years.",
    "sources": [
     {
      "pmid": "39482109",
@@ -2599,7 +2603,7 @@
  ],
  "proposed_claims": [],
  "unsure": [
-  "Falling Asleep sits right on the line: 4.65 minutes by diary in Maruani 2023 against a 5-minute cut-off. Prolonged release alone (6.3 minutes) would clear it, as would the 2013 review (7.1). D follows the newest adults-only number.",
+  "Falling Asleep sits right on our 5-minute line. Averages of 4.0 and 4.65 minutes land under it, 7.1 minutes (adults and children) and prolonged release alone (6.3) land over it, so it's graded small with low consistency: C, by the rule for pools on both sides of a line.",
   "Cruz-Sanabria 2024 and Choi 2022 were read as abstracts. Their effect sizes in minutes, if reported, could move Falling Asleep or Sleep Duration.",
   "The 2015 Medwave jet lag analysis pooled 11 trials, but only its abstract could be read, so its size isn't on the page.",
   "The Cochrane jet lag review was read as an abstract (the current version on PubMed Central). PubMed's own copy of the abstract still says nine of ten trials; the current text says eight of ten.",
@@ -2631,7 +2635,7 @@
   {
    "tool": "PubMed search_articles",
    "query": "melatonin AND migraine prophylaxis AND randomized controlled trial[pt]",
-   "results": "7 records; adult placebo-controlled trials (Goncalves 2016, Alstadhaug 2010, Ebrahimi-Monfared 2017) plus paediatric trials"
+   "results": "7 records; adult placebo-controlled trials (Goncalves 2016, Alstadhaug 2010, Ebrahimi-Monfared 2017) plus pediatric trials"
   },
   {
    "tool": "PubMed search_articles",
@@ -2661,7 +2665,7 @@
   {
    "tool": "PubMed search_articles",
    "query": "melatonin jet lag, 2002 onwards and 2008 onwards (review follow-up)",
-   "results": "28 and 65 records; no melatonin trial in real travellers published after the Cochrane review's 2008 search; Beaumont 2004 and Tortorolo 2015 found"
+   "results": "28 and 65 records; no melatonin trial in real travelers published after the Cochrane review's 2008 search; Beaumont 2004 and Tortorolo 2015 found"
   },
   {
    "tool": "PubMed search_articles",

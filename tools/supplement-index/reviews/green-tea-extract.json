@@ -282,5 +282,117 @@
     "clarity": 9,
     "organization": 9,
     "ready": "after fixes"
-  }
+  },
+  "resolutions": [
+    {
+      "id": "F1",
+      "action": "partly",
+      "what": "Added Liu 2018 (split) and two more found in a new search: Baba 2020 (decaf capsules, split) and Cha 2023 (extract tablets, none). That makes 6 trials, mixed, low consistency, C. Scholey 2012 is not counted: its abstract reports brain waves and mood but no thinking-test result, so \"cognitive performance did not change\" is not supported by what we could open. It is cited for calmness only, and counting it as none would not change the grade.",
+      "evidence_pmids": [
+        "29484360",
+        "32957612",
+        "38234497",
+        "22127270"
+      ]
+    },
+    {
+      "id": "F2",
+      "action": "fixed",
+      "what": "Count is now 34 from Isomura 2016 (full text read), marked as a floor. Two of its 34 used drinks only and it stopped at December 2013, but at least 5 later controlled extract trials checked liver tests. Trials with no control group and case reports are excluded, and case counts are in the basis and the reason.",
+      "evidence_pmids": [
+        "27188915",
+        "32625874"
+      ]
+    },
+    {
+      "id": "F3",
+      "action": "fixed",
+      "what": "Dropped Sobhani 2020, because the row leaves out trials that only measured oxygen use. Now 6 of 8 trials found no gain, 129 people. Still none, D.",
+      "evidence_pmids": [
+        "33312479"
+      ]
+    },
+    {
+      "id": "F4",
+      "action": "fixed",
+      "what": "Diepvens 2005 now answers the matched-caffeine question in the Body Fat text and first paragraph, and in the Body Weight and Metabolic Rate groups. Frank 2009 is not counted: its abstract reports no weight or body fat result.",
+      "evidence_pmids": [
+        "16351782",
+        "19056646"
+      ]
+    },
+    {
+      "id": "F5",
+      "action": "fixed",
+      "what": "Consistency is low and the grade is C under the rule for pools on both sides of a line. The row says it only just clears the line, that a review saw signs of missing negative trials, and lists the groups with no clear drop (checked in Zamani 2022 table 3).",
+      "evidence_pmids": [
+        "32434539",
+        "36704803"
+      ]
+    },
+    {
+      "id": "F6",
+      "action": "fixed",
+      "what": "studies_min is set on Body Weight and Body Fat, and also on Metabolic Rate, Cognition and Liver Injury, where more trials are known or likely.",
+      "evidence_pmids": [
+        "38031409"
+      ]
+    },
+    {
+      "id": "F7",
+      "action": "fixed",
+      "what": "Added the 11 control-group cases. Also noted that 31 of the 84 cases came from two trials with no control group (Shanafelt 2009 and 2013), so 84 against 11 is not a like-for-like comparison.",
+      "evidence_pmids": [
+        "32625874"
+      ]
+    },
+    {
+      "id": "F8",
+      "action": "fixed",
+      "what": "Kept the 27% in women with low iron stores, added the authors' conclusion for people with normal iron stores, and recorded the Roche Vitamins affiliation.",
+      "evidence_pmids": [
+        "16008116"
+      ]
+    },
+    {
+      "id": "F9",
+      "action": "partly",
+      "what": "Suliburska 2012 is recounted as none for weight: BMI only, and most of the end gap was there at the start. A line in the LDL basis says some people may be counted twice. But the two papers do not describe the same people: Bogdanski 2012 reports 56 adults with high blood pressure, while Suliburska reports 46 and excluded high blood pressure.",
+      "evidence_pmids": [
+        "22581111",
+        "22749178"
+      ]
+    },
+    {
+      "id": "F10",
+      "action": "disputed",
+      "what": "Auvichayapat 2008 used extract, not brewed tea. Table 1 of Isomura 2016 lists it as \"Green tea CAPs: three CAPs daily (750 mg GTE)\" against placebo. It stays in both hand counts and as counter-evidence, now labelled as capsules.",
+      "evidence_pmids": [
+        "18006026",
+        "27188915"
+      ]
+    },
+    {
+      "id": "Cognition",
+      "action": "fixed",
+      "what": "D to C. Six pill trials: 3 none, 2 split, 1 benefit, so mixed with low consistency.",
+      "evidence_pmids": [
+        "22389082",
+        "38234497",
+        "40664536",
+        "29484360",
+        "32957612",
+        "40272820"
+      ]
+    },
+    {
+      "id": "LDL Cholesterol",
+      "action": "fixed",
+      "what": "B to C. Capsules average 5.28 mg/dL lower and all forms 4.55, on both sides of our 5-point line, so consistency is low.",
+      "evidence_pmids": [
+        "32434539",
+        "36704803"
+      ]
+    }
+  ]
 }

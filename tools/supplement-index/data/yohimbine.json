@@ -3,8 +3,8 @@
  "name": "Yohimbine",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Skip it for fat loss. Yohimbine is a stimulant found in yohimbe bark, and the fat-burning claim rests on one 3-week trial in 20 soccer players. It can also set off panic and raise your blood pressure, and labels are often wrong.",
+ "status": "reviewed",
+ "one_liner": "Skip it for fat loss: that claim rests on one 3-week trial in 20 soccer players. This stimulant can set off panic and raise your blood pressure, it clashes with antidepressants, blood pressure medicine and other stimulants, and labels are often wrong.",
  "rows": [
   {
    "id": "body-fat",
@@ -222,7 +222,7 @@
    "effect": "small",
    "direction": "improves",
    "studies": 11,
-   "studies_basis": "Hand count of trials that compared yohimbine alone with placebo in men with erection problems. All used yohimbine itself, not yohimbe bark. One trial (Lebret 2002) also tested yohimbine with arginine, and only its yohimbine-alone part is counted. Trials that only tested combinations are left out. Pooled reviews from 1998 (7 trials) and 2021 (8 trials, some with combinations) support the direction.",
+   "studies_basis": "Hand count of trials that compared yohimbine alone with placebo in men with erection problems. All used yohimbine itself, not yohimbe bark. One trial (Lebret 2002) also tested yohimbine with arginine, and only its yohimbine-alone part is counted. Trials that only tested combinations are left out. Two pooled reviews, from 1998 (7 trials) and 2021 (8 trials, some with combinations), both clear zero, but the trials disagree, so consistency is moderate. On quality, the 1998 review says \"Overall methodological quality of these studies was satisfactory\". The 2021 one says \"The overall assessment of the included trials showed a low risk of bias\", but also that three trials don't clearly explain how men were assigned and three may have left out results, so quality is some concerns.",
    "counted_trials": [
     {
      "pmid": "2887726",
@@ -231,7 +231,7 @@
     },
     {
      "pmid": "2657105",
-     "who": "82 men with mixed causes, up to 42 mg a day for a month (Susset 1989)",
+     "who": "82 men with mixed causes, up to 42 mg a day for a month; 34% had a full or partial response, no between-group test reported (Susset 1989)",
      "result": "benefit"
     },
     {
@@ -241,7 +241,7 @@
     },
     {
      "pmid": null,
-     "who": "61 men with mixed causes, 5.4 mg three times a day (Riley; DOI 10.1080/14681994.2010.518728)",
+     "who": "61 men with mixed causes, 5.4 mg three times a day (Riley 1989, reprinted 2010; DOI 10.1080/14681994.2010.518728)",
      "result": "benefit"
     },
     {
@@ -266,7 +266,7 @@
     },
     {
      "pmid": "2370671",
-     "who": "33 men who finished; no clear test against placebo reported (Sonda 1990)",
+     "who": "33 men who finished; 33% improved on yohimbine only and 15% on placebo only, no between-group test reported (Sonda 1990)",
      "result": "none"
     },
     {
@@ -281,14 +281,14 @@
     }
    ],
    "participants": 548,
-   "consistency": "low",
+   "consistency": "moderate",
    "quality": "some_concerns",
-   "grade": "C",
+   "grade": "B",
    "grade_override": null,
-   "grade_reason": "Four of 11 trials found a clear gain, three found it on some measures only, and four found none. Most are small and date from the 1980s and 1990s.",
+   "grade_reason": "Two reviews that pooled the trials, from 1998 and 2021, both found that more men improved on yohimbine than on placebo, and they rated most trials as decently run. It isn't an A because the trials don't all agree: four of 11 found a gain, three found it on some measures only, and four found none.",
    "safety_label": null,
    "effect_number": "Pooled odds of a response against placebo: 3.85 (95% CI 2.22 to 6.67) across 7 trials in 1998, and 2.08 (1.30 to 3.32) for yohimbine alone in 2021, with no clear gain in overall sexual function (p = 0.07). Vogt 1997: 71% vs 45% responded.",
-   "real_life": "In one of the bigger trials, 71 out of 100 men said it helped, but so did 45 out of 100 on placebo. In 1996, American urologists advised against it when the cause is physical, such as poor blood flow.",
+   "real_life": "In a trial of 86 men, 71% responded to yohimbine, but so did 45% on placebo. In 1996, American urologists advised against it when the cause is physical, such as poor blood flow.",
    "groups": [
     {
      "group": "No physical cause",
@@ -327,8 +327,8 @@
      "year": 2021,
      "journal": "Turkish journal of urology",
      "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Yohimbine alone did not show a significant difference in the rate of improved sexual function",
+     "read": "full_text",
+     "finding_quote": "The overall assessment of the included trials showed a low risk of bias.",
      "funding_or_coi": null
     },
     {
@@ -539,7 +539,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 3,
-   "studies_basis": "Hand count of placebo-controlled trials that measured power with yohimbine alone. A trial of rauwolscine (alpha-yohimbine), a related compound, is not counted. A 2014 bike test in 20 students compared yohimbine with their own starting result, with no clear placebo comparison, so it isn't counted either.",
+   "studies_basis": "Hand count of placebo-controlled trials that measured power with yohimbine alone. A trial of rauwolscine (alpha-yohimbine), a related compound, is not counted. Not counted: Al-Kuraishy 2014 (20 students, 5 mg, a bike test to exhaustion). The 2024 review describes a placebo comparison, but the trial's own summary only compares yohimbine with the students' starting results and mentions no placebo.",
    "counted_trials": [
     {
      "pmid": "35162339",
@@ -628,7 +628,7 @@
    "effect": "too_little_research",
    "direction": "neutral",
    "studies": 2,
-   "studies_basis": "Hand count of placebo-controlled trials that measured a time trial or shuttle run with yohimbine alone.",
+   "studies_basis": "Hand count of placebo-controlled trials that measured a time trial or shuttle run with yohimbine alone. Not counted: Al-Kuraishy 2014 (20 students, 5 mg, a bike test to exhaustion). The 2024 review describes a placebo comparison, but the trial's own summary only compares yohimbine with the students' starting results and mentions no placebo.",
    "counted_trials": [
     {
      "pmid": null,
@@ -748,10 +748,10 @@
    "claim": "Alertness",
    "type": "benefit",
    "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 3,
-   "studies_basis": "Hand count of placebo-controlled trials that measured how awake people were or felt on yohimbine alone.",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Hand count of placebo-controlled trials that measured how awake people were or felt on yohimbine alone. Williams 2022 is counted from a 2024 review that lists higher alertness against placebo. The trial's own summary reports more energy and motivation and doesn't mention alertness.",
    "counted_trials": [
     {
      "pmid": "10867980",
@@ -764,24 +764,29 @@
      "result": "benefit"
     },
     {
+     "pmid": null,
+     "who": "16 men who lift, 2.5 mg yohimbine HCl; felt more alert after bench press (Williams 2022; DOI 10.3390/muscles1020009) (from a review)",
+     "result": "benefit"
+    },
+    {
      "pmid": "3153710",
      "who": "16 healthy students, 0.8 mg per kg; drowsy and passive (Mattila 1988)",
      "result": "worse"
     }
    ],
-   "participants": 48,
+   "participants": 64,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Three trials of 16 people each, and they don't agree. Smaller doses woke people up, and a very big dose did the opposite.",
+   "grade_reason": "Three of four trials found people more awake, but each had just 16 people. The fourth used a very big dose and found the opposite.",
    "safety_label": null,
-   "effect_number": "Ballmann 2024: alertness rating higher after 2.5 mg (d = 0.48). Phillips 2000: less pupil unrest, a sign of sleepiness, after 22 mg. Mattila 1988: drowsiness and passiveness after 0.8 mg/kg.",
-   "real_life": "More isn't better here. Women felt more alert on 2.5 mg, while students given over 50 mg felt drowsy and panicky.",
+   "effect_number": "Ballmann 2024: alertness rating higher after 2.5 mg (d = 0.48). Phillips 2000: pupils wavered less after 22 mg, which means less sleepy. Williams 2022: higher alertness after 2.5 mg, no size given in the review. Mattila 1988: drowsiness and passiveness after 0.8 mg/kg.",
+   "real_life": "More isn't better here. Lifters and rowers felt more alert on 2.5 mg, while students given over 50 mg felt drowsy and panicky.",
    "groups": [
     {
      "group": "2.5 to 22 mg",
-     "finding": "More alert in two small trials."
+     "finding": "More alert in three small trials."
     },
     {
      "group": "About 0.8 mg per kg (56 mg at 154 lb)",
@@ -790,7 +795,7 @@
    ],
    "dose": "2.5 to 22 mg, or 0.8 mg per kg",
    "duration": "A single dose",
-   "plain_english": "A small dose may make you feel more awake. Two small trials found that, and a third found a very big dose made people drowsy instead.",
+   "plain_english": "A small dose may make you feel a bit more awake. Three small trials found that. A fourth gave a very big dose, and it made people drowsy instead.",
    "sources": [
     {
      "pmid": "10867980",
@@ -817,6 +822,33 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "39728757",
+     "doi": "10.3390/neurolint16060131",
+     "title": "Ergogenic and Sympathomimetic Effects of Yohimbine: A Review.",
+     "first_author": "Porrill SL",
+     "year": 2024,
+     "journal": "Neurology international",
+     "type": "review",
+     "read": "full_text",
+     "finding_quote": "Feelings of motivation, energy, and alertness were also increased with YHM treatment.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.3390/muscles1020009",
+     "title": "Effects of Acute Yohimbine Hydrochloride Ingestion on Bench Press Performance in Resistance-Trained Males",
+     "first_author": "Williams TD",
+     "year": 2022,
+     "journal": "Muscles",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The motivation to exercise (p = 0.011; d = 0.64) and energy levels (p < 0.001; d = 1.27) were significantly higher with YHM ingestion versus PL.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Sixteen students given about 0.8 mg per kg got drowsy and passive.",
+   "counter_sources": [
+    {
      "pmid": "3153710",
      "doi": "10.1097/00004850-198807000-00003",
      "title": "Anxiogenic effect of yohimbine in healthy subjects: comparison with caffeine and antagonism by clonidine and diazepam.",
@@ -828,9 +860,7 @@
      "finding_quote": "YOH shifted the healthy subjects' mood towards feeling panicked, elevated systolic blood pressure and plasma prolactin concentrations, reduced digit symbol substitution, and induced drowsiness and passiveness.",
      "funding_or_coi": null
     }
-   ],
-   "counter_evidence": null,
-   "counter_sources": []
+   ]
   },
   {
    "id": "anxiety",
@@ -839,8 +869,8 @@
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 6,
-   "studies_basis": "Hand count of placebo-controlled trials of yohimbine by mouth that measured anxiety or panic. Not counted: trials that injected it (Charney 1992, Vasa 2009, Stine 2002), trials whose summaries mention no placebo (Charney 1982 and 1984, Sallee 2000), and Kaplan 2012 and Krystal 1992, whose summaries give no clear result for yohimbine against placebo.",
+   "studies": 8,
+   "studies_basis": "Hand count of placebo-controlled trials of yohimbine by mouth that measured anxiety or panic. Not counted: trials that injected it (Charney 1992, Vasa 2009, Stine 2002), trials whose summaries mention no placebo (Charney 1982 and 1984, Sallee 2000), and Kaplan 2012 and Krystal 1992, whose summaries give no clear result for yohimbine against placebo. Yeragani 2003 and Gurguis 1997 share an author, so some patients may be in both. Not in the count: 238 California poison center cases, a third of them with anxiety or agitation.",
    "counted_trials": [
     {
      "pmid": "3153710",
@@ -871,35 +901,73 @@
      "pmid": "10867980",
      "who": "16 healthy men, 22 mg; anxiety was rated, and no change is mentioned (Phillips 2000)",
      "result": "none"
+    },
+    {
+     "pmid": "9004342",
+     "who": "24 healthy male students, 15 mg; anxiety rose in the 12 anxiety-prone ones, not in the 12 calm ones (Mizuki 1996)",
+     "result": "split"
+    },
+    {
+     "pmid": "14656453",
+     "who": "19 people with panic disorder and 12 healthy, 20 mg; patients got more anxious (Yeragani 2003)",
+     "result": "worse"
     }
    ],
-   "participants": 107,
+   "participants": 162,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "The risk is clearest in people with panic disorder and at big doses. Healthy people given about 20 mg mostly didn't get anxious in the small trials. We don't know your risk in advance, and yohimbine levels vary hugely between people.",
-   "safety_label": "Can trigger panic attacks",
-   "effect_number": "Panic attacks: 6 of 11 people with panic disorder vs 0 of 7 healthy people by mouth (Gurguis 1997), and 24 of 38 patients after an injection of 0.4 mg/kg (Charney 1992). Poison center cases: anxiety or agitation in 33% of 238.",
-   "real_life": "In one trial, 6 of 11 people with panic disorder had an attack after taking it. None of the 7 healthy people did.",
+   "grade_reason": "Six of eight small trials saw anxiety or panic rise in at least some people: those with panic disorder, healthy people who were anxiety-prone, or people on big doses. Calm people at 15 to 20 mg were mostly fine. A third of 238 poison center cases also involved anxiety or agitation.",
+   "safety_label": "More anxiety from 15 mg",
+   "effect_number": "15 mg against placebo: anxiety rose in 12 healthy high-anxiety students and not in 12 low-anxiety ones (Mizuki 1996, no size given). Panic attacks: 6 of 11 people with panic disorder vs 0 of 7 healthy people by mouth (Gurguis 1997), and 24 of 38 patients after an injection of 0.4 mg/kg (Charney 1992). Poison center cases: anxiety or agitation in 33% of 238.",
+   "real_life": "On 15 mg, 12 healthy but anxiety-prone students got more anxious and made more mistakes on a task, while 12 calm students didn't. In another trial, 6 of 11 people with panic disorder had an attack after taking it.",
    "groups": [
     {
      "group": "People with panic attacks or anxiety",
      "finding": "Don't take it. Researchers use yohimbine on purpose to set off panic in studies."
     },
     {
-     "group": "Healthy people, about 20 mg",
-     "finding": "Mostly no clear rise in anxiety, in small trials."
+     "group": "Healthy but anxiety-prone, 15 mg",
+     "finding": "Anxiety rose. Calm people on the same dose felt no more anxious."
+    },
+    {
+     "group": "Healthy, low-anxiety people, about 20 mg",
+     "finding": "Mostly no clear rise."
     },
     {
      "group": "Healthy people, over 50 mg",
      "finding": "Students felt panicked, and half of another small group got more anxious than on placebo."
     }
    ],
-   "dose": "20 mg and up in the trials",
+   "dose": "15 mg and up in the trials",
    "duration": "Hours after a single dose",
-   "plain_english": "Yohimbine can set off anxiety, and even panic attacks. It's so good at this that scientists have used it to trigger panic in studies. If you've ever had panic attacks, skip it.",
+   "plain_english": "Yohimbine can set off anxiety, and even panic attacks. You don't need a diagnosis for that: 15 mg made healthy but anxiety-prone students more anxious. Scientists even use it to trigger panic in studies. If you worry easily or have ever had a panic attack, skip it.",
    "sources": [
+    {
+     "pmid": "9004342",
+     "doi": "10.1016/s0278-5846(96)00131-5",
+     "title": "Differential effects of noradrenergic drugs on anxiety and arousal in healthy volunteers with high and low anxiety.",
+     "first_author": "Mizuki Y",
+     "year": 1996,
+     "journal": "Progress in neuro-psychopharmacology & biological psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "yohimbine reduced Fm theta but increased the state anxiety, the task performance and the number of errors",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14656453",
+     "doi": "10.1016/s0165-1781(03)00235-x",
+     "title": "Heart rate and QT interval variability: abnormal alpha-2 adrenergic function in patients with panic disorder.",
+     "first_author": "Yeragani VK",
+     "year": 2003,
+     "journal": "Psychiatry research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "As expected, patients with panic disorder became more anxious after yohimbine.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "3153710",
      "doi": "10.1097/00004850-198807000-00003",
@@ -997,7 +1065,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "Healthy people given about 20 mg mostly didn't get more anxious, and eight people given 10 to 20 mg had no marked anxiety.",
+   "counter_evidence": "Healthy people who weren't anxiety-prone mostly didn't get more anxious on 15 to 20 mg. Eight people given 10 to 20 mg had no marked anxiety, in a study that mentions no placebo.",
    "counter_sources": [
     {
      "pmid": "7948058",
@@ -1033,7 +1101,7 @@
    "effect": "moderate",
    "direction": "worsens",
    "studies": 10,
-   "studies_basis": "Hand count of placebo-controlled trials of yohimbine by mouth that reported blood pressure. The participant total leaves out Murburg 1991 and Galitzky 1988, whose summaries don't give a number. Not counted: trials that injected it, trials whose summaries mention no placebo (Grossman 1993, Berlin 1991, Berlan 1991), and blends.",
+   "studies_basis": "Hand count of placebo-controlled trials of yohimbine by mouth that reported blood pressure. The participant total leaves out Murburg 1991 and Galitzky 1988, whose summaries don't give a number. Not counted: trials that injected it, trials whose records mention no placebo (Grossman 1993, Berlin 1991, Berlan 1991), blends, and trials that used it to lift low blood pressure (such as Lacomblez 1989). Also not in the count: three case reports of very high blood pressure (Hodapp 2022, Prescott 2019, Giampreti 2009).",
    "counted_trials": [
     {
      "pmid": "3153710",
@@ -1091,10 +1159,10 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Seven of 10 trials found a rise, mostly at 20 mg or more. At 18 mg a day or less, most found little or nothing in healthy people. The dangerous spikes come from single cases, where the real dose often wasn't known.",
+   "grade_reason": "Seven of 10 trials found a rise, mostly at 20 mg or more. At 18 mg a day or less, most found little or nothing in healthy people. The dangerous spikes come from three case reports, where the real dose often wasn't known.",
    "safety_label": "Raises it, sometimes a lot",
-   "effect_number": "People with untreated high blood pressure, 21.6 mg once: average pressure up 5 mmHg after 1 hour (Grossman 1993, no placebo). Case reports: 198/93 with a brain bleed on clonidine and two antidepressants, and 259/107 after 5 g.",
-   "real_life": "One 39-year-old woman took a sexual enhancement supplement labeled as having yohimbine. An hour later she was in the emergency room with blood pressure of 198/93, and a scan found a bleed in her brain. She was also on a blood pressure medicine and two antidepressants, and nobody tested the product.",
+   "effect_number": "23 healthy adults, 0.4 mg/kg once (about 30 mg) against placebo, biggest gap: top number up 11.65 ± 13.6 mmHg (p = 0.00001), bottom number up 5.7 ± 9.2 mmHg (p = 0.05) (Swann 2013).",
+   "real_life": "About an hour after roughly 30 mg, healthy adults' top number was up by about 12 points more than on placebo, and the bottom one by about 6. Some cases are far worse. One 39-year-old woman took a sexual enhancement supplement labeled as having yohimbine and was in the emergency room an hour later at 198/93, with a bleed in her brain. She was also on a blood pressure medicine and two antidepressants, and nobody tested the product.",
    "groups": [
     {
      "group": "Healthy people",
@@ -1102,7 +1170,11 @@
     },
     {
      "group": "People with high blood pressure",
-     "finding": "A rise even at 10 mg. Average pressure went up about 5 points at 21.6 mg."
+     "finding": "The bottom number rose even at 10 mg. In a study with no placebo, average pressure went up about 5 points after 21.6 mg."
+    },
+    {
+     "group": "Men taking it for erections",
+     "finding": "One man dropped out of a 36 mg a day trial after a dangerous blood pressure spike and a pounding heart."
     },
     {
      "group": "People on medicines",
@@ -1111,7 +1183,7 @@
    ],
    "dose": "Mostly at 20 mg or more. At 10 mg if yours is already high",
    "duration": "Hours after a dose, or a week of daily use",
-   "plain_english": "Yohimbine raises blood pressure, and the more you take, the more it climbs. Most healthy people see a modest bump. But there are reports of dangerous spikes, so don't touch it if yours is high or you take medicine for it.",
+   "plain_english": "Yohimbine raises blood pressure, and the more you take, the more it climbs. In one trial, about 30 mg pushed healthy people's top number up by about 12 points. There are also reports of dangerous spikes, so don't touch it if yours is high or you take medicine for it.",
    "sources": [
     {
      "pmid": "23559222",
@@ -1121,8 +1193,8 @@
      "year": 2013,
      "journal": "Psychopharmacology",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Yohimbine increased systolic and diastolic blood pressure and pulse rate.",
+     "read": "full_text",
+     "finding_quote": "Systolic and diastolic blood pressure peaked at about one hour after yohimbine, while pulse rate increased steadily over the three hours.",
      "funding_or_coi": null
     },
     {
@@ -1198,6 +1270,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "35118966",
+     "doi": "10.5152/tud.2021.21206",
+     "title": "Yohimbine as a treatment for erectile dysfunction: A systematic review and meta-analysis.",
+     "first_author": "Wibowo DNSA",
+     "year": 2021,
+     "journal": "Turkish journal of urology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "reported a patient who dropped out due to hypertensive crisis and palpitation.",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "36115742",
      "doi": "10.1016/j.ajem.2022.08.053",
      "title": "Intracranial hemorrhage after a single dose of Yohimbine in a chronic user of clonidine.",
@@ -1219,6 +1303,18 @@
      "type": "other",
      "read": "abstract",
      "finding_quote": "Hypertension failed to be controlled with multiple doses of oral clonidine and intravenous labetalol.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19640235",
+     "doi": "10.1080/15563650903081601",
+     "title": "Acute neurotoxicity after yohimbine ingestion by a body builder.",
+     "first_author": "Giampreti A",
+     "year": 2009,
+     "journal": "Clinical toxicology (Philadelphia, Pa.)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The patient presented with malaise, vomiting, loss of consciousness, and repeated seizures after ingestion of 5 g of yohimbine during a body-building competition in a gymnasium.",
      "funding_or_coi": null
     }
    ],
@@ -1258,7 +1354,7 @@
    "effect": "small",
    "direction": "worsens",
    "studies": 9,
-   "studies_basis": "Hand count of placebo-controlled trials of yohimbine by mouth that reported heart rate. The participant total leaves out Murburg 1991 and Galitzky 1988, whose summaries don't give a number. Not counted: Berlin 1991 and Berlan 1991, whose summaries mention no placebo, and a 2025 conference summary that reanalysed earlier exercise trials.",
+   "studies_basis": "Hand count of placebo-controlled trials of yohimbine by mouth that reported heart rate. The participant total leaves out Murburg 1991 and Galitzky 1988, whose summaries don't give a number. Not counted: Berlan 1991, whose summary mentions no placebo; Berlin 1991, whose record is tagged double-blind and random but never mentions a placebo; and a 2025 conference summary that reanalysed earlier exercise trials. Also not in the count: 238 California poison center cases, 43% of them with a fast heartbeat.",
    "counted_trials": [
     {
      "pmid": "1890156",
@@ -1311,14 +1407,18 @@
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "Five of nine trials found a faster heart rate, one was split and three found no change. A racing heart is also one of the top complaints in poison center cases.",
+   "grade_reason": "Five of nine trials found a faster heart rate, one was split and three found no change. A racing heart also showed up in 43% of 238 poison center cases.",
    "safety_label": "Can make your heart race",
-   "effect_number": "12 mg raised lying-down heart rate by up to 7 ± 3 beats a minute (Berlin 1991). Fast heartbeat in 43% of 238 California poison center cases.",
-   "real_life": "In one study, 12 mg raised resting heart rate by about 7 beats a minute at its peak. If your heart pounds, skips or won't settle, stop taking it. Get help right away if you have chest pain or feel faint.",
+   "effect_number": "23 healthy adults, 0.4 mg/kg once (about 30 mg) against placebo, biggest gap: pulse up 7.09 ± 10.8 beats a minute (p = 0.009; Swann 2013). Fast heartbeat in 43% of 238 California poison center cases.",
+   "real_life": "In one trial, roughly 30 mg raised healthy adults' pulse by about 7 beats a minute more than placebo, and it was still climbing after 3 hours. If your heart pounds, skips or won't settle, stop taking it. Get help right away if you have chest pain or feel faint.",
    "groups": [
     {
      "group": "Healthy people",
      "finding": "Often a small rise, and sometimes none."
+    },
+    {
+     "group": "Healthy men, 12 mg (no placebo mentioned)",
+     "finding": "Up by about 7 beats at most lying down, and no change standing."
     },
     {
      "group": "During exercise",
@@ -1337,8 +1437,8 @@
      "year": 2013,
      "journal": "Psychopharmacology",
      "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Yohimbine increased systolic and diastolic blood pressure and pulse rate.",
+     "read": "full_text",
+     "finding_quote": "Systolic and diastolic blood pressure peaked at about one hour after yohimbine, while pulse rate increased steadily over the three hours.",
      "funding_or_coi": null
     },
     {
@@ -1525,8 +1625,32 @@
  "forms": [
   {
    "form": "Yohimbine HCl",
-   "what_we_know": "The purified version, with a set dose per pill, at least on paper. Nearly every trial on this page used yohimbine itself, not bark. In the US it's classed as a prescription drug, yet it still turns up in supplements.",
+   "what_we_know": "The purified version, and the kind nearly every trial on this page used. Don't count on the dose, though. In a 2016 test of 49 US yohimbe and yohimbine brands, only 11 listed an amount, and the real content ran from 23% to 147% of the label. In 2025, none of 12 sports supplements tested, some listing yohimbine, had an accurate label. A 2015 paper lists yohimbine HCl as a prescription drug in the US.",
    "sources": [
+    {
+     "pmid": "26391406",
+     "doi": "10.1002/dta.1849",
+     "title": "Pharmaceutical quantities of yohimbine found in dietary supplements in the USA.",
+     "first_author": "Cohen PA",
+     "year": 2016,
+     "journal": "Drug testing and analysis",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Most of these were inaccurately labelled (actual content ranged from 23% to 147% of the content on the label).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40679500",
+     "doi": "10.1080/15563650.2025.2515242",
+     "title": "Presence and quantity of ingredients in sports supplements purportedly containing the orchid Eria jarensis.",
+     "first_author": "Cohen PA",
+     "year": 2025,
+     "journal": "Clinical toxicology (Philadelphia, Pa.)",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "None of the 12 Eria jarensis supplements analyzed were accurately labeled.",
+     "funding_or_coi": null
+    },
     {
      "pmid": "25905738",
      "doi": "10.5740/jaoacint.14-246",
@@ -1536,7 +1660,7 @@
      "journal": "Journal of AOAC International",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "The compound yohimbine HCl has been restricted in Australia and categorized as a scheduled prescription drug in other parts of the world, including the United States",
+     "finding_quote": "categorized as a scheduled prescription drug in other parts of the world, including the United States",
      "funding_or_coi": null
     },
     {
@@ -1689,7 +1813,7 @@
  "safety": {
   "upper_limit": "No official safe daily amount exists. Europe's food safety authority looked at yohimbe bark in 2013 and said it couldn't set one. A 2024 review gives about 30 mg a day as the suggested medical maximum. Overdoses can kill: we found three deaths blamed on yohimbine. A bodybuilder who took 5 g (5,000 mg) had seizures and needed a breathing tube.",
   "side_effects": "Common ones are anxiety, a racing heart, nausea, trouble sleeping, shaking, chills, headache and needing to pee more. California's poison center logged 238 cases from 2000 to 2006, nearly all from herbal products. They were about 6 times as likely to end badly as the average call. One man needed surgery for an erection that wouldn't go down. Get emergency help for chest pain, a severe headache, confusion or a seizure.",
-  "interactions": "Don't mix it with antidepressants. Older ones (tricyclics) can push blood pressure up with it, and one of them, clomipramine, raised yohimbine levels by about 37%. It works against clonidine, a blood pressure medicine. Mixing it with other stimulants adds strain: adding it to ephedrine and caffeine raised blood pressure and heart rate in women. It can also bring on withdrawal in people on methadone. Where it's restricted: yohimbe bark is banned from food and supplements across the EU, and yohimbine HCl is restricted in Australia. Tested athletes: it wasn't on the World Anti-Doping Agency's banned list in 2024. Check the current list, and only buy a batch certified for sport.",
+  "interactions": "Don't mix it with antidepressants on your own. The clearest warning is for older ones (tricyclics): the mix can raise blood pressure, and 10 mg caused a lot of side effects in people taking them. One of these, clomipramine, raised yohimbine levels by about 37% in healthy men, though that study's authors called the change minor and saw no major problems. Fluoxetine (Prozac) has been tested with it under medical care, with doses set by blood pressure in one trial. We found no controlled trial with other kinds, such as bupropion or venlafaxine, so nobody can say they're safe together. It works against clonidine, a blood pressure medicine. Mixing it with other stimulants adds strain: adding it to ephedrine and caffeine raised blood pressure and heart rate in women. It can also bring on withdrawal in people on methadone. Where it's restricted: as of a 2021 review of EU rules, yohimbe bark is banned from food and supplements there. A 2015 paper lists yohimbine HCl as a prescription drug in the US. Tested athletes: a 2024 review says it isn't on the World Anti-Doping Agency's banned list. Check the current list, and only buy a batch certified for sport.",
   "talk_to_clinician_first": "Skip it if you have high blood pressure, heart disease, panic attacks, anxiety or bipolar disorder. Skip it too if you take an antidepressant, a blood pressure medicine or any stimulant. Don't take it if you're pregnant or breastfeeding: we found no human safety research. If you want it for erection problems, see a doctor first, since they can check the cause.",
   "sources": [
    {
@@ -1825,6 +1949,18 @@
     "funding_or_coi": null
    },
    {
+    "pmid": "8148228",
+    "doi": "10.1111/j.1365-2125.1994.tb04248.x",
+    "title": "Pharmacokinetic study of yohimbine and its pharmacodynamic effects on salivary secretion in patients treated with tricyclic antidepressants.",
+    "first_author": "Bagheri H",
+    "year": 1994,
+    "journal": "British journal of clinical pharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "At this dose, yohimbine induced a relatively large number of side effects.",
+    "funding_or_coi": null
+   },
+   {
     "pmid": "39428980",
     "doi": "10.1111/bcp.16274",
     "title": "Single-dose and steady-state pharmacokinetics of clomipramine, yohimbine and clomipramine/yohimbine combination: A clinical drug-drug interaction study.",
@@ -1833,7 +1969,31 @@
     "journal": "British journal of clinical pharmacology",
     "type": "other",
     "read": "abstract",
-    "finding_quote": "A PK assessment of clomipramine and yohimbine indicated a clinically significant drug-drug interaction for MD YOH in combination with CLOMI.",
+    "finding_quote": "whereas for MD YOH this ratio was 137% (90% confidence interval: 112-168%). The study drugs were safe and well tolerated as mono- and combination therapy, with no major adverse events reported.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "15010697",
+    "doi": "10.1038/sj.npp.1300418",
+    "title": "Addition of the alpha2-antagonist yohimbine to fluoxetine: effects on rate of antidepressant response.",
+    "first_author": "Sanacora G",
+    "year": 2004,
+    "journal": "Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "The yohimbine dose was titrated based on blood pressure changes over the treatment period, in a blind-preserving manner.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "11886692",
+    "doi": "10.1016/s0022-3956(01)00060-7",
+    "title": "Mirtazapine, yohimbine or olanzapine augmentation therapy for serotonin reuptake-associated female sexual dysfunction: a randomized, placebo controlled trial.",
+    "first_author": "Michelson D",
+    "year": 2002,
+    "journal": "Journal of psychiatric research",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "No drug assessed was consistently associated with differences from placebo.",
     "funding_or_coi": null
    },
    {
@@ -1941,7 +2101,7 @@
     "journal": "Journal of AOAC International",
     "type": "other",
     "read": "abstract",
-    "finding_quote": "The compound yohimbine HCl has been restricted in Australia and categorized as a scheduled prescription drug in other parts of the world, including the United States",
+    "finding_quote": "categorized as a scheduled prescription drug in other parts of the world, including the United States",
     "funding_or_coi": null
    },
    {
@@ -2140,12 +2300,16 @@
  ],
  "unsure": [
   "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched every DOI and flagged no retractions. Papers with only a PMID (Greenway 1987, Kucio 1991, Sax 1991, Berlin 1986, Berlan 1991, Kennedy 1995, Henauer 1984) weren't checked for retraction.",
-  "Anxiety is a Caution safety row, not an F, because the harm shows in people with panic disorder and at big doses. Healthy people at about 20 mg mostly showed no clear rise. Caffeine's Anxiety row is an F.",
+  "Yeragani 2003 and Gurguis 1997 share an author (Uhde), so some panic patients may be in both. Mizuki 1996 and Yeragani 2003 were read only as summaries, which give no size.",
+  "Berlin 1991 (4, 8 and 12 mg): PubMed tags it double-blind and random, but neither its summary nor its tags mention a placebo, and the full text wasn't open. It isn't counted. If it had one, it would add a no-change trial to Blood Pressure and a split to Heart Rate. No grade would move.",
   "Phillips 2000 rated anxiety, but its summary only lists what changed, so it is counted as no change.",
   "Erectile Function: Susset 1989 and Sonda 1990 don't state a test against placebo in their summaries. Susset is counted as a benefit (34% responded, 3 men responded to placebo) and Sonda as none.",
-  "Riley's trial was republished online in 2010 and is probably from 1989. Read only as a summary, which gives no numbers for the gain.",
+  "Riley's trial is from 1989, and we read the 2010 reprint. Read only as a summary, which gives no numbers for the gain.",
   "Elkins 2026 (conference summary, resting metabolic rate and exercise, DOI 10.1249/01.mss.0001259276.92632.51) had no readable text, so there is no Metabolic Rate row.",
-  "Al-Kuraishy 2014 (20 students, 5 mg, cycling) reads as a before-and-after comparison and isn't counted.",
+  "Al-Kuraishy 2014 (20 students, 5 mg, cycling): the 2024 review says placebo, but the trial's own summary says results improved 'from baseline' and mentions no placebo. It has no DOI and the full text wasn't open. If a placebo is confirmed, Power Output has 4 trials with mixed results and becomes a C. Endurance goes to 3 trials.",
+  "Australia: a 2015 paper says yohimbine HCl is restricted there. We left it off the page until the regulator's own page (TGA) can be opened.",
+  "US: we couldn't open an FDA page on whether yohimbine HCl can legally be sold as a supplement, so the page only gives the 2015 paper's prescription-drug line.",
+  "Antidepressants: the two fluoxetine trials were read as summaries, which don't report side effects or blood pressure results.",
   "Berlin 1989 (letter titled 'does not facilitate weight loss') may be the 1986 trial again. Zahorska-Markiewicz 1986 (Polish) had no readable summary.",
   "Williams 2022 says 2.5 mg, while the 2024 review by a related group lists 5 mg. We used the trial's own number.",
   "Older trials often just say 'yohimbine', without saying it was the HCl form. None describe bark.",
@@ -2181,6 +2345,11 @@
    "tool": "PubMed",
    "query": "(yohimbine[Title] OR yohimbe[Title]) AND (pregnancy OR pregnant OR breastfeeding OR lactation) NOT rats",
    "results": "3 hits: a mouse study, a lab blood test in pregnant women and a cow tissue study. No human safety research"
+  },
+  {
+   "tool": "PubMed",
+   "query": "yohimbine AND (antidepressants, fluoxetine, SSRI, tricyclic, bupropion, venlafaxine, MAO inhibitor) AND trials, case reports or interaction",
+   "results": "34 hits. Controlled trials with tricyclics and fluoxetine, none with bupropion or venlafaxine"
   },
   {
    "tool": "OpenAlex",

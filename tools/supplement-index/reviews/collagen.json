@@ -1,123 +1,382 @@
 {
  "slug": "collagen",
  "reviewed": "2026-12-23",
- "visitor_conclusion": "",
- "right_conclusion": null,
+ "visitor_conclusion": "Collagen might take a little off sore knees, the skin results lean on company money, and if I want muscle I should buy whey.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Skin Hydration",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 19,
-   "why_if_different": "Blind reasoning: pooled SMD about 0.44 (0.15 to 0.73) in the newest review, but nothing in trials without company money or in high-quality trials (Myung 2025), and a 2026 re-analysis finds no benefit in 0 of 3 independent trials. Reviews point different ways."
+   "why_if_different": "Blind reasoning: pooled SMD about 0.44 (0.15 to 0.73) in the newest review, but nothing in trials without company money or in high-quality trials (Myung 2025), and a 2026 re-analysis finds no benefit in 0 of 3 independent trials. Reviews point different ways. Same letter."
   },
   {
    "claim": "Skin Aging",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 23,
-   "why_if_different": "Blind reasoning: elasticity improves in most pooled results, wrinkles null in the newest review, and no effect in unfunded or high-quality trials."
+   "why_if_different": "Blind reasoning: elasticity improves in most pooled results, wrinkles null in the newest review, and no effect in unfunded or high-quality trials. Same letter."
   },
   {
    "claim": "Joint Pain",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 16,
-   "why_if_different": "Blind reasoning: hydrolyzed peptides only. Pooled SMD about -0.35 (review mixes collagen types); about 6 mm on 100 in active adults; at least three null trials (Bongers 2020, McAlindon 2011, the old three-country trial). Count is a floor."
+   "why_if_different": "Blind reasoning: hydrolyzed peptides only. Pooled SMD about -0.35 (review mixes collagen types); about 6 mm on 100 in active adults; at least three null trials (Bongers 2020, McAlindon 2011, the old three-country trial). Count is a floor. DIFFERS (theirs C, mine B). Same effect and consistency; the letter turns on quality. They use serious_concerns, I used some_concerns because the largest review rates its pain result moderate certainty. C is defensible given how little independent evidence there is, but the reason given on the page needs repair (F9)."
   },
   {
    "claim": "Muscle Mass",
-   "ours": null,
+   "ours": "C",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 12,
-   "why_if_different": "Blind reasoning: lean mass SMD 0.48, under about 1 kg, against placebos with no protein; newer nulls (Mertz 2021, Nulty 2025); loses to whey on muscle thickness."
+   "why_if_different": "Blind reasoning: lean mass SMD 0.48, under about 1 kg, against placebos with no protein; newer nulls (Mertz 2021, Nulty 2025); loses to whey on muscle thickness. DIFFERS (theirs C mixed, mine B small). After counting trial by trial I accept theirs: with the two nulls they missed, 7 of 18 trials won, 1 split, 10 found nothing. I leaned on the older pooled number."
   },
   {
    "claim": "Muscle Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "trivial",
    "my_studies": 11,
-   "why_if_different": "Blind reasoning: SMD 0.19, below the 0.2 line, and another review finds 0.08 with no clear effect."
+   "why_if_different": "Blind reasoning: SMD 0.19, below the 0.2 line, and another review finds 0.08 with no clear effect. Same letter."
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
-   "why_if_different": "Blind reasoning: jump and rate-of-force recovery better in some trials, maximal strength recovery unclear at every time point."
+   "why_if_different": "Blind reasoning: jump and rate-of-force recovery better in some trials, maximal strength recovery unclear at every time point. Same letter."
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 7,
-   "why_if_different": "Blind reasoning: pooled soreness unclear at every time point."
+   "why_if_different": "Blind reasoning: pooled soreness unclear at every time point. Same letter."
   },
   {
    "claim": "Bone Density",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 3,
-   "why_if_different": "Blind reasoning: three small trials in postmenopausal women, one of collagen alone."
+   "why_if_different": "Blind reasoning: three small trials in postmenopausal women, one of collagen alone. Same letter."
   },
   {
    "claim": "Body Fat",
-   "ours": null,
+   "ours": "C",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 11,
-   "why_if_different": "Blind reasoning: pooled -1.2 kg fat mass, but body fat percent unclear and about half of trials null."
+   "why_if_different": "Blind reasoning: pooled -1.2 kg fat mass, but body fat percent unclear and about half of trials null. Same letter."
   },
   {
    "claim": "Hair Growth",
-   "ours": null,
+   "ours": "D",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 4,
-   "why_if_different": "Blind reasoning: a few company trials of thickness, shedding or gloss; no hair-count win for collagen alone; blends left out."
+   "why_if_different": "Blind reasoning: a few company trials of thickness, shedding or gloss; no hair-count win for collagen alone; blends left out. DIFFERS (theirs D, mine C). I accept theirs: three or so trials, each measuring something else."
   },
   {
    "claim": "Nail Strength",
-   "ours": null,
+   "ours": "D",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 1,
-   "why_if_different": "Blind reasoning: the known nail study had no placebo group; the one controlled trial measured colour."
+   "why_if_different": "Blind reasoning: the known nail study had no placebo group; the one controlled trial measured colour. Same letter."
   },
   {
    "claim": "Allergic Reactions",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Caution",
    "my_effect": null,
    "my_studies": 0,
-   "why_if_different": "Blind reasoning: real case reports with fish collagen and gelatin, no trial set up to look."
+   "why_if_different": "Blind reasoning: real case reports with fish collagen and gelatin, no trial set up to look. Same letter."
   },
   {
    "claim": "Kidney Stones",
-   "ours": null,
+   "ours": "Caution",
    "mine": "Unclear",
    "my_effect": null,
    "my_studies": 0,
-   "why_if_different": "Blind reasoning: gelatin raises urine oxalate in a small crossover study; nobody has counted stones."
+   "why_if_different": "Blind reasoning: gelatin raises urine oxalate in a small crossover study; nobody has counted stones. DIFFERS (theirs Caution, mine Unclear). I accept theirs: the oxalate rise was measured in people, which fits the rubric's unsettled signal, and beetroot and curcumin are Caution on the same kind of evidence."
   },
   {
    "claim": "Heavy Metals",
-   "ours": null,
+   "ours": "Unclear",
    "mine": "Unclear",
    "my_effect": null,
    "my_studies": 0,
-   "why_if_different": "Blind reasoning: lab tests only; supplements tested were under EU limits; bone broth lead results are another product."
+   "why_if_different": "Blind reasoning: lab tests only; supplements tested were under EU limits; bone broth lead results are another product. Same letter."
   }
  ],
- "findings": [],
- "examine": [],
- "overall": {}
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Bone Density",
+   "problem": "The percentages are not bone density. König 2018 (full text) reports T-scores only, and its '+3.0% vs -1.3%' and '+6.7% vs -1.0%' are close to the change divided by the starting T-score: placebo spine went from -2.25 to -2.28 (0.03 / 2.25 = 1.3%), collagen spine from -2.54 to -2.47 (2.8%), collagen hip neck from -1.41 to -1.32 (6.4%). So 'spine density ended about 4% ahead of placebo' overstates it. The real gap is about 0.1 of a T-score point, which by my rough conversion is 1 to 2% of bone density. The text also says trials 'found denser bones', but in Elam 2015 bone was still lost, just more slowly (-1.33% vs -3.75%).",
+   "fix": "Drop the 4%, 3.0% and 6.7% figures. Say: 'In the biggest trial, the spine T-score ended about 0.1 point better than placebo after a year, a small change.' Say one trial slowed bone loss rather than building bone. Keep C.",
+   "evidence_pmids": [
+    "29337906",
+    "25314004"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "high",
+   "where": "Skin Hydration, Skin Aging, and the skin myth",
+   "problem": "The page balances the 2025 funding result with 'a 2026 review disagrees and says independent trials did about as well'. That rests on one sentence in Batool 2026 citing two trials, refs 44 and 48, with no funding split run. In its own trial table, ref 48 is Yoon 2014, which tested collagen combined with astaxanthin, so it can't speak for collagen. Ref 44 is Koizumi 2017; I couldn't open its funding, but an S. Koizumi is listed at Nitta Gelatin, a collagen maker, on Devasia 2024. This is presented as real counter-evidence in three places and it isn't.",
+   "fix": "Remove the sentence from both grade reasons, or say: 'A 2026 review argues otherwise, but points to only two trials, one of them a blend, and didn't split the results by who paid.' End the myth on the 2025 result plus the 2026 re-analysis in F5.",
+   "evidence_pmids": [
+    "43047141",
+    "24955642",
+    "40324552",
+    "38235711"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "high",
+   "where": "Muscle Mass, Against whey",
+   "problem": "'When collagen went up against whey, whey built more muscle' and 'Against whey, collagen builds less' are stated flatly but come from one training trial of 22 people plus short tracer studies. Zdzieblik 2021, which the file cites as a win over placebo, also had a whey arm: lean mass rose 3.42 kg with collagen and 2.27 kg with whey, with no significant difference (30 and 36 men, maker-linked team). The file uses that whey arm under Body Fat but leaves it out here. The buying advice is still right.",
+   "fix": "Say it: 'In a 22-person trial whey grew more muscle. A bigger trial from a team tied to a collagen maker found no clear difference in lean mass. Tests of muscle building favor whey, and collagen is an incomplete protein, so whey is the safer buy.' Soften 'whey beats it' in the opening line to match.",
+   "evidence_pmids": [
+    "33946565",
+    "35042187",
+    "38762187",
+    "31919527"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Skin Hydration and Skin Aging counts",
+   "problem": "The counts (19 and 23) are review totals that include blends, and nothing says so. Batool's table includes collagen with chondroitin and hyaluronic acid, multi-nutrient drinks and collagen with astaxanthin; the 2026 re-analysis notes blends in earlier reviews too. RUBRIC says to count the supplement by itself. The 23 also covers moisture, elasticity and wrinkles together.",
+   "fix": "State in studies_basis and in one line on the page: 'Some of these trials used collagen mixed with vitamins, hyaluronic acid or other ingredients, so part of the effect may not be collagen.'",
+   "evidence_pmids": [
+    "43047141",
+    "43047302",
+    "24955642"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Skin Hydration and Skin Aging sources",
+   "problem": "A September 2026 re-analysis is missing (Grimes and Mahto, 'Hydrolyzed Collagen for Skin Aging Meta-Analyses Are Unreliable'). It finds data errors in two of the main positive reviews and no evidence of benefit once dose is modelled. For moisture, 0 of 2 and 0 of 3 independent trials found a benefit, against 4 of 7 and 6 of 13 industry-funded ones. It is the strongest support for the page's main point.",
+   "fix": "Add it as a counter source on both rows and mention it in the skin myth. Grade stays C.",
+   "evidence_pmids": [
+    "43047302"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Hand counts: Body Fat, Muscle Mass, Joint Pain",
+   "problem": "Trials are missing. (a) Body Fat: 37969940, 74 adults aged 50 and over, 15 g, 12 weeks, no lifting, fat mass -0.7 vs 0.0 kg (p = 0.021), a benefit using a Gelita peptide. The same trial found no difference in lean or muscle mass. (b) Mertz 2021 (33564844), a one-year trial in older adults with collagen and carbohydrate arms: collagen changed no measured outcome, including muscle size, strength and body composition. (c) Joint Pain: Bruyère 2012 (22500661), 200 people, 1.2 g, responders 51.6% vs 36.5% at 6 months but no difference at 3 months; and 34371963, 90 adults, 2.5 g hydrolyzed chicken type II, which its abstract calls effective but whose full text shows no clear pain difference (WOMAC pain p = 0.28, 0 to 10 pain scale p = 0.09 at 8 weeks), so it counts as none. Bone: I found no missing density trial.",
+   "fix": "Body Fat 11 trials (5 benefit, 1 split, 5 none). Muscle Mass 18 (7, 1, 10). Joint Pain 16 (10 benefit, 2 split, 4 none). No letter changes. Body Fat's 'mostly alongside lifting' stays true. The Body Fat result without lifting now rests on two trials, not one.",
+   "evidence_pmids": [
+    "37969940",
+    "33564844",
+    "22500661",
+    "34371963"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "medium",
+   "where": "Sleep (missing)",
+   "problem": "The Glycine page describes a collagen bedtime trial and sends readers here for other collagen questions. This page never mentions sleep. Thomas 2024: 13 active men, 15 g before bed for a week, fewer awakenings (21.3 vs 29.3) but no change in sleep quality, length or time to fall asleep. Two authors work for a collagen maker.",
+   "fix": "Add a Sleep Quality row: D, too little research, 1 study. The claim name already exists.",
+   "evidence_pmids": [
+    "37874350"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "medium",
+   "where": "Missing claims: tendons, gut, cellulite",
+   "problem": "Tendons are a main reason lifters buy collagen, with pooled data and several trials, yet they appear only as a myth headed 'rebuilds your tendons' and a dose line. The file already proposes Tendon Health. Gut health and cellulite get no mention. Gut: the only human symptom study I found had no comparison group and 14 of 40 finished. Cellulite: two placebo trials (105 and 114 women), both maker-linked.",
+   "fix": "Approve the Tendon Health row (likely C: thicker or stiffer tendons in several trials, no clear strength gain, no proof of fewer injuries). Cover gut and cellulite in a myth or a line each.",
+   "evidence_pmids": [
+    "39060741",
+    "41900537",
+    "37436929",
+    "40623147",
+    "36776971",
+    "35639457",
+    "26561784",
+    "41788055"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "medium",
+   "where": "Joint Pain, grade reason",
+   "problem": "The C depends on serious_concerns, justified by 'a review of the knee arthritis trials rated every one as likely to be biased'. That review (Lin 2023) covers four trials. The much larger Liang 2024 rates its pain result moderate certainty, which RUBRIC maps to some_concerns and would give a B. The page doesn't mention this. The 13.6-point figure is also from 'collagen-based supplements', so it may mix in UC-II; only the abstract was read.",
+   "fix": "Keep C with an honest reason: 'almost no independent trials, and the biggest trial in active older adults found nothing.' Change 'every one' to 'all four trials it covered'. Mark the 13.6 as all collagen products together.",
+   "evidence_pmids": [
+    "37717022",
+    "38218227",
+    "39212129",
+    "31990581"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "medium",
+   "where": "Hair Growth and Recovery: blends counted",
+   "problem": "Reilly 2024 (collagen plus vitamin C) is counted for hair, and Lis 2022 (collagen plus vitamin C against plain maltodextrin) for recovery, though blends are ruled out elsewhere. A 2026 placebo trial of collagen alone on hair is missing (42624827: 3 g, 24 weeks, damaged hair; better gloss, strength and thickness; two authors at supplement or gelatin companies).",
+   "fix": "Drop Reilly from the count and mention it as a blend; add 42624827. Still 3 trials and still D. Rewrite 'only three trials' and 'two were run by the companies'. Drop or label Lis; Recovery stays C.",
+   "evidence_pmids": [
+    "39021368",
+    "34808597",
+    "42624827"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "medium",
+   "where": "Maker funding: Muscle Mass and Body Fat",
+   "problem": "Zdzieblik 2015's correction (40859798), listed as unread, is open. It changes no results. It says Gelita supplied the product and paid for participant compensation and sample analysis, and that a co-author is named on a related patent. The source entry still shows funding as null. Body Fat never mentions funding, though three of its four wins come from the same linked team.",
+   "fix": "Fill in funding for that trial and add to Body Fat: 'Most of the wins come from one team working with a collagen maker.'",
+   "evidence_pmids": [
+    "40859798",
+    "26353786",
+    "33946565",
+    "31010031"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "medium",
+   "where": "Heavy Metals, real life",
+   "problem": "The page compares 1.4 micrograms of lead with a 'cut-off' of 34 for a 149 lb woman. That line (0.5 micrograms per kg) comes from a paper that also says agencies struggle to defend any lead limit because no safe threshold is known. Next to advice for pregnant readers it sounds like a safety margin.",
+   "fix": "Drop the 34. Keep the 1.4 micrograms and 'no amount of lead is known to be good for you'. The row and Unclear are right.",
+   "evidence_pmids": [
+    "40292256"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "low",
+   "where": "Forms: UC-II",
+   "problem": "'Results are mixed' leaves out the largest positive trial (191 people, UC-II better than placebo and than glucosamine with chondroitin on WOMAC pain, run by the maker). Readers see one small win and two nulls.",
+   "fix": "Add: 'a maker's own trial in 191 people found less knee pain'.",
+   "evidence_pmids": [
+    "26822714"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "low",
+   "where": "Muscle Mass, real life",
+   "problem": "The stated range of extra lean mass, 0.5 to 1.6 kg, leaves out a counted winner: Bischof 2024 lists Oertzen-Hagemann 2019 at about +1.9 kg.",
+   "fix": "Say about 1 to 4 lb (0.5 to 1.9 kg).",
+   "evidence_pmids": [
+    "39060741",
+    "31091754"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Skin Hydration",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Study summaries note improved hydration in 10 of 15 trials, but say benefits in a 23-trial review showed only in questionable studies, and that blends weaken confidence.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Skin Aging",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Fewer wrinkles in 9 of 10 trials in one review they summarize, with poor reporting and heavy company funding. More open to a wrinkle benefit than we are.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Joint Pain",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "For peptides: possibly a small but meaningful effect in arthritis, inconsistent quality, and a null trial in active adults. Their A and B grades that came through belong to the separate type II collagen page.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Mass",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "A 2024 pooled gain in lean mass with training at low to moderate certainty; whey beat collagen on muscle size in the 22-person trial.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Reports pooled strength gains from the same 2024 review without stressing how small they are.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Recovery",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "One summary says peptides during concurrent training did not improve recovery over placebo; it appears to be the trial we count as a win (Bischof 2023), whose abstract reports significant interactions in favor of collagen. I kept ours.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Highlights one crossover trial in middle-aged men with less soreness; no overall verdict seen.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Bone Density",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Summarizes a review finding better bone density in people with low bone density.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Body Fat",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "No verdict came through.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Hair Growth",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Nothing on collagen and hair came through.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Nail Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Covers a maker-funded skin and nail trial; no nail verdict came through.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Kidney Stones",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Says about 10 g a day may raise urine oxalate and could matter for people prone to stones. Same message as ours.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 6,
+  "clarity": 9,
+  "organization": 7,
+  "ready": "after fixes"
+ }
 }

@@ -3,7 +3,7 @@
  "name": "Green Tea Extract",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
+ "status": "reviewed",
  "one_liner": "Skip it for fat loss. The average loss is about a pound and a half, most of the calorie burn is just caffeine, and concentrated extract has hurt some people's livers. A cup of green tea is a different story: it's fine for almost everyone.",
  "rows": [
   {
@@ -18,7 +18,7 @@
    "counted_trials": [
     {
      "pmid": "18006026",
-     "who": "60 adults with obesity, 12 weeks (Auvichayapat 2008)",
+     "who": "60 adults with obesity, 750 mg of extract a day in capsules, 12 weeks (Auvichayapat 2008)",
      "result": "benefit"
     },
     {
@@ -29,11 +29,6 @@
     {
      "pmid": "32095935",
      "who": "45 overweight men, extract plus training for 8 weeks (Bagheri 2020)",
-     "result": "benefit"
-    },
-    {
-     "pmid": "22581111",
-     "who": "46 adults with obesity, 3 months, BMI only (Suliburska 2012)",
      "result": "benefit"
     },
     {
@@ -53,7 +48,12 @@
     },
     {
      "pmid": "26093535",
-     "who": "Women with central obesity, 857 mg EGCG, 12 weeks (Chen 2016): lost weight against their own start, no clear win over placebo reported",
+     "who": "Women with central obesity, decaf, 857 mg EGCG, 12 weeks (Chen 2016): lost weight against their own start, no clear win over placebo reported",
+     "result": "none"
+    },
+    {
+     "pmid": "22581111",
+     "who": "46 adults with obesity, 3 months, BMI only (Suliburska 2012): lower BMI than placebo at the end, but most of that gap was there at the start",
      "result": "none"
     },
     {
@@ -78,7 +78,7 @@
     },
     {
      "pmid": "16351782",
-     "who": "46 overweight women on a diet, with caffeine (Diepvens 2005)",
+     "who": "46 overweight women on a diet, same caffeine in both groups (Diepvens 2005)",
      "result": "none"
     },
     {
@@ -122,14 +122,15 @@
      "result": "none"
     }
    ],
+   "studies_min": true,
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Reviews find a real drop, but it averages 1.6 lb (0.74 kg), under our 2.2 lb (1 kg) line for a change that matters. 14 of the 21 trials we counted found no clear loss.",
+   "grade_reason": "Reviews find a real drop, but it averages 1.6 lb (0.74 kg), under our 2.2 lb (1 kg) line for a change that matters. 15 of the 21 trials we counted found no clear loss.",
    "safety_label": null,
-   "effect_number": "All green tea products: 0.74 kg lighter than placebo (95% CI 0.51 to 0.97). With caffeine against the same caffeine alone: 1.38 kg (1.06 to 1.70). With caffeine against a caffeine-free control: 0.44 kg (0.15 to 0.72). Without caffeine: no clear benefit. Outside Japan: 0.04 kg.",
+   "effect_number": "All green tea products: 0.74 kg lighter than placebo (95% CI 0.51 to 0.97). With caffeine against the same caffeine alone: 1.38 kg (1.06 to 1.70). With caffeine against a caffeine-free control: 0.44 kg (0.15 to 0.72). One pill trial with matched caffeine: 4.21 kg lost against 4.19. Without caffeine: no clear benefit. Outside Japan: 0.04 kg.",
    "real_life": "About a pound and a half after weeks or months of pills. Your weight can move that much between two mornings.",
    "groups": [
     {
@@ -138,11 +139,11 @@
     },
     {
      "group": "Against the same caffeine alone",
-     "finding": "That review found about 3 lb (1.38 kg) more loss with green tea catechins added. It is the best case for green tea, but it is from 2010 and isn't about pills alone."
+     "finding": "That review found about 3 lb (1.38 kg) more loss with green tea catechins added. It's from 2010 and isn't about pills alone. In the one pill trial we found that kept caffeine equal, 46 dieting women lost the same amount either way."
     },
     {
      "group": "Decaf extract or pure EGCG",
-     "finding": "No clear weight loss. None of the 9 caffeine-free trials we counted was a clean win: 8 found nothing and 1 was split."
+     "finding": "No clear weight loss. None of the 10 caffeine-free trials we counted was a clean win: 9 found nothing and 1 was split."
     },
     {
      "group": "People who already have a lot of caffeine",
@@ -155,7 +156,7 @@
    ],
    "dose": "Mostly 300 to 850 mg of EGCG a day",
    "duration": "4 weeks to 12 months, often 12 weeks",
-   "plain_english": "You might lose a pound or two, and most single trials didn't show even that. The loss mainly shows up when the extract has caffeine in it. Without caffeine, trials found no clear weight loss. One older review did find about 3 lb more loss than the same caffeine alone, but that wasn't from pills alone.",
+   "plain_english": "You might lose a pound or two, and most single trials didn't show even that. The loss mainly shows up when the extract has caffeine in it. Without caffeine, trials found no clear weight loss. One older review did find about 3 lb more loss than the same caffeine alone. But in the one pill trial we found that kept caffeine equal, both groups lost the same.",
    "sources": [
     {
      "pmid": "40326418",
@@ -215,6 +216,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "Current evidence suggests that green tea could have quite minimal additive benefit over exercise-induced weight loss.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16351782",
+     "doi": "10.1079/bjn20051580",
+     "title": "Effect of green tea on resting energy expenditure and substrate oxidation during weight loss in overweight females.",
+     "first_author": "Diepvens K",
+     "year": 2005,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the ingestion of GT along with a LED had no additional benefit for any measures of body weight or body composition",
      "funding_or_coi": null
     },
     {
@@ -298,7 +311,7 @@
     },
     {
      "pmid": "16351782",
-     "who": "46 overweight women on a diet, with caffeine (Diepvens 2005)",
+     "who": "46 overweight women on a diet, same caffeine in both groups (Diepvens 2005)",
      "result": "none"
     },
     {
@@ -332,6 +345,7 @@
      "result": "none"
     }
    ],
+   "studies_min": true,
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -339,12 +353,12 @@
    "grade_override": null,
    "grade_reason": "10 of the 15 trials we counted found no extra fat loss. Reviews find a drop of about half a percentage point in body fat, but the biggest one found no clear change in actual fat mass.",
    "safety_label": null,
-   "effect_number": "Body fat: 0.65 percentage points lower (95% CI 0.27 to 1.03), drinks and pills together. Fat mass: no clear effect in the largest extract review (59 trials in total). One-year decaf trial, 121 women: no overall difference.",
+   "effect_number": "Body fat: 0.65 percentage points lower (95% CI 0.27 to 1.03), drinks and pills together. Fat mass: no clear effect in the largest extract review (59 trials in total). With caffeine kept equal, 46 women: no difference. One-year decaf trial, 121 women: no overall difference.",
    "real_life": "Going from 30% body fat to about 29.4%. You wouldn't see that in a mirror.",
    "groups": [
     {
      "group": "Extract with caffeine",
-     "finding": "In the 4 trials we know used it, 2 found nothing. The other 2 helped only some people: those who normally had little caffeine, or who ate less protein."
+     "finding": "Three trials we know of tested it against a caffeine-free dummy. One found nothing. The other two helped only some people: those who normally had little caffeine, or who ate less protein."
     },
     {
      "group": "Decaf extract or pure EGCG",
@@ -352,7 +366,7 @@
     },
     {
      "group": "Against the same caffeine alone",
-     "finding": "We found no pill trial that measured body fat this way, so nobody can say how much of any effect is the tea."
+     "finding": "Nothing extra. In the one pill trial we found, 46 dieting women all got the same total caffeine, and those on green tea extract lost no more fat over 12 weeks. It's only one small trial."
     },
     {
      "group": "With training",
@@ -361,7 +375,7 @@
    ],
    "dose": "Mostly 300 to 850 mg of EGCG a day",
    "duration": "4 weeks to 12 months",
-   "plain_english": "This is what it's sold for, and it barely does it. In the longest trial, women took a strong decaf extract for a year and lost no more fat than women on a dummy pill. Adding caffeine back helped only some people, and we found no pill trial that checked it against the same caffeine alone. \"Burns more fat\" on a label usually means your body used a bit more fat as fuel for a few hours, not that you end up leaner.",
+   "plain_english": "This is what it's sold for, and it barely does it. In the longest trial, women took a strong decaf extract for a year and lost no more fat than women on a dummy pill. And once caffeine is kept equal, nothing extra is left: in the one small pill trial we found that did that, both groups lost about the same fat. \"Burns more fat\" on a label usually means your body used a bit more fat as fuel for a few hours, not that you end up leaner.",
    "sources": [
     {
      "pmid": "38031409",
@@ -385,6 +399,18 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "BFP (WMD: -0.65%; 95% CI: -1.03, -0.27)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "16351782",
+     "doi": "10.1079/bjn20051580",
+     "title": "Effect of green tea on resting energy expenditure and substrate oxidation during weight loss in overweight females.",
+     "first_author": "Diepvens K",
+     "year": 2005,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the ingestion of GT along with a LED had no additional benefit for any measures of body weight or body composition",
      "funding_or_coi": null
     },
     {
@@ -462,7 +488,7 @@
     },
     {
      "pmid": "18006026",
-     "who": "60 adults with obesity, 12 weeks (Auvichayapat 2008)",
+     "who": "60 adults with obesity, 750 mg of extract a day in capsules, 12 weeks (Auvichayapat 2008)",
      "result": "benefit"
     },
     {
@@ -522,7 +548,7 @@
     },
     {
      "pmid": "16351782",
-     "who": "46 overweight women on a diet, with caffeine (Diepvens 2005)",
+     "who": "46 overweight women on a diet, same caffeine in both groups (Diepvens 2005)",
      "result": "none"
     },
     {
@@ -541,6 +567,7 @@
      "result": "none"
     }
    ],
+   "studies_min": true,
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -557,7 +584,7 @@
     },
     {
      "group": "Against the same caffeine alone",
-     "finding": "Nothing left on average: caffeine by itself did just as much. One trial of 10 men disagrees. There, extract raised calorie burn 4% while the same caffeine alone did nothing."
+     "finding": "Nothing left on average: caffeine by itself did just as much. A trial of 46 dieting women with equal caffeine found no clear gain either. One trial of 10 men disagrees: extract raised calorie burn 4% while the same caffeine alone did nothing."
     },
     {
      "group": "Decaf extract or pure EGCG",
@@ -605,6 +632,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "16351782",
+     "doi": "10.1079/bjn20051580",
+     "title": "Effect of green tea on resting energy expenditure and substrate oxidation during weight loss in overweight females.",
+     "first_author": "Diepvens K",
+     "year": 2005,
+     "journal": "The British journal of nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "no significant effect of treatment over time was seen",
+     "funding_or_coi": null
+    },
+    {
      "pmid": "25740906",
      "doi": "10.3945/jn.114.207829",
      "title": "Long-term green tea extract supplementation does not affect fat absorption, resting energy expenditure, and body composition in adults.",
@@ -641,20 +680,24 @@
    "effect": "small",
    "direction": "improves",
    "studies": 20,
-   "studies_basis": "Xu 2020: 20 trials in its capsule group (21 comparisons). Its other trials used tea drinks and aren't counted here.",
+   "studies_basis": "Xu 2020: 20 trials in its capsule group (21 comparisons). Its other trials used tea drinks and aren't counted here. Two small trials in it (Bogdanski 2012 and Suliburska 2012) came from one Polish team using the same capsule, so some people may be counted twice.",
    "participants": null,
-   "consistency": "moderate",
+   "consistency": "low",
    "quality": "some_concerns",
-   "grade": "B",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "20 capsule trials average a drop of about 5 mg/dL, and a one-year trial of 936 women agrees. It isn't an A because the drop only just clears our 5-point line, and one review saw signs that small negative trials went unpublished.",
+   "grade_reason": "The drop only just clears our 5-point line. Capsule trials average 5.3 points, but all green tea products together average 4.6, which is under it. One review also saw signs that trials with bad news went unpublished, and the drop wasn't clear in several groups on their own.",
    "safety_label": null,
-   "effect_number": "Capsules: 5.3 mg/dL lower (95% CI 3.1 to 7.4). Decaf products: 4.8 lower. A later review of 34 comparisons: 5.8 lower (3.3 to 8.3). One-year decaf trial: LDL down 4.1% against up 0.9% on placebo.",
+   "effect_number": "Capsules: 5.3 mg/dL lower (95% CI 3.1 to 7.4). Capsules and drinks together: 4.55 lower (2.8 to 6.3). Decaf products: 4.8 lower. A later review of 34 comparisons: 5.8 lower (3.3 to 8.3). One-year decaf trial: LDL down 4.1% against up 0.9% on placebo.",
    "real_life": "Someone with an LDL of 130 would land around 125.",
    "groups": [
     {
      "group": "High cholesterol to start",
      "finding": "In the one-year trial, total cholesterol only dropped clearly in women who started at 200 or higher."
+    },
+    {
+     "group": "Groups where it wasn't clear",
+     "finding": "In a 2022 review, people with type 2 diabetes, people with obesity, people at a normal weight, and trials of only men or only women showed no clear drop on their own."
     },
     {
      "group": "Decaf",
@@ -671,7 +714,7 @@
    ],
    "dose": "Wide range. The one-year trial used 843 mg of EGCG a day, a dose that raised liver enzymes",
    "duration": "3 weeks to 12 months",
-   "plain_english": "It does lower LDL, the \"bad\" cholesterol, by a few points. That's real but small, and it won't replace a statin. The best long trial needed a dose high enough to bother some people's livers, so this isn't a good reason to take it.",
+   "plain_english": "It may lower LDL, the \"bad\" cholesterol, by about 5 points. That only just counts as a change that matters, and it won't replace a statin. One review also saw signs that some trials with no benefit were never published. The best long trial needed a dose high enough to bother some people's livers, so this isn't a good reason to take it.",
    "sources": [
     {
      "pmid": "32434539",
@@ -807,7 +850,7 @@
    "groups": [
     {
      "group": "Type 2 diabetes",
-     "finding": "A 16-week trial of 68 people found no difference from placebo."
+     "finding": "No clear drop. A 2022 review found about 3 points on average, but that could be chance, and a 16-week trial of 68 people found no difference from placebo."
     },
     {
      "group": "Long-term blood sugar",
@@ -877,8 +920,8 @@
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 9,
-   "studies_basis": "Counted by hand: 9 placebo-controlled trials of green tea extract or EGCG that measured how fast, how far or how long people could go. We left out trials that only measured oxygen use in a lab or which fuel was burned.",
+   "studies": 8,
+   "studies_basis": "Counted by hand: 8 placebo-controlled trials of green tea extract or EGCG that measured how fast, how far or how long people could go. We left out trials that only measured which fuel was burned or how much oxygen people could use, such as Sobhani 2020.",
    "counted_trials": [
     {
      "pmid": "20533245",
@@ -916,24 +959,19 @@
      "result": "benefit"
     },
     {
-     "pmid": "33312479",
-     "who": "15 young men, shuttle run in the heat (Sobhani 2020)",
-     "result": "benefit"
-    },
-    {
      "pmid": "41010475",
      "who": "16 active men, time to exhaustion (Demirli 2025): longer at room temperature, not in the cold",
      "result": "split"
     }
    ],
-   "participants": 144,
+   "participants": 129,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "6 of 9 trials found no gain, including 3 of the 4 that timed or measured a set effort. All were small, with 8 to 40 people.",
+   "grade_reason": "6 of 8 trials found no gain, including 3 of the 4 that timed or measured a set effort. All were small, with 8 to 40 people.",
    "safety_label": null,
-   "effect_number": "Finishing faster: 3 of 4 trials found no gain, for example 25:38 against 26:08 minutes (p = 0.75). The fourth: distance in 40 minutes up 10.9% with decaf. Lasting longer: 1 of 3 trials found a gain, and only at room temperature. Other tests: top power on a bike was the same, and a shuttle run in the heat went better. No pooled number exists.",
+   "effect_number": "Finishing faster: 3 of 4 trials found no gain, for example 25:38 against 26:08 minutes (p = 0.75). The fourth: distance in 40 minutes up 10.9% with decaf. Lasting longer: 1 of 3 trials found a gain, and only at room temperature. Top power on a bike: the same. No pooled number exists.",
    "real_life": "In a race-style bike test, 15 men averaged 25:38 on extract and 26:08 on placebo. That gap was small enough to be chance.",
    "groups": [
     {
@@ -1116,14 +1154,19 @@
    "claim": "Cognition",
    "type": "benefit",
    "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 3,
-   "studies_basis": "Counted by hand: 3 placebo-controlled trials of green tea extract or EGCG that tested thinking or memory. Matcha, tea drinks, extract mixed with added L-theanine, and trials in genetic conditions are left out.",
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Counted by hand: 6 placebo-controlled trials of green tea extract or EGCG in pills that tested thinking or memory. Matcha, drinks (including soft drinks with extract added), extract mixed with added L-theanine, and trials in genetic conditions are left out. So is Scholey 2012, whose summary reports mood and brain waves but no thinking test.",
    "counted_trials": [
     {
      "pmid": "22389082",
      "who": "27 healthy adults, one dose of EGCG (Wightman 2012)",
+     "result": "none"
+    },
+    {
+     "pmid": "38234497",
+     "who": "35 healthy adults, one 900 mg dose of extract tablets (Cha 2023)",
      "result": "none"
     },
     {
@@ -1132,24 +1175,39 @@
      "result": "none"
     },
     {
+     "pmid": "29484360",
+     "who": "20 women, decaf, one day of capsules (Liu 2018): better on one memory test in the older half only",
+     "result": "split"
+    },
+    {
+     "pmid": "32957612",
+     "who": "47 adults aged 50 to 69, decaf, 12 weeks (Baba 2020): faster on one memory test, no change on most others",
+     "result": "split"
+    },
+    {
      "pmid": "40272820",
      "who": "80 adults with memory complaints, heat-treated extract, 12 weeks (Joo 2025)",
      "result": "benefit"
     }
    ],
-   "participants": 211,
+   "studies_min": true,
+   "participants": 313,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "Only three trials, in three different kinds of people. The biggest just missed its main goal, and the one win used an unusual heat-treated extract.",
+   "grade_reason": "The trials point different ways: 3 of 6 found nothing, 2 found a gain on one test but not the others, and 1 found better memory. The biggest just missed its main goal, and the one clear win used an unusual heat-treated extract.",
    "safety_label": null,
-   "effect_number": "No pooled number exists. 12-month trial, main thinking score: 0.12 better than placebo (95% CI -0.01 to 0.24, p = 0.061), not a clear difference.",
+   "effect_number": "No pooled number exists. 12-month trial, main thinking score: 0.12 better than placebo (95% CI -0.01 to 0.24, p = 0.061), not a clear difference. One-day decaf trial, women aged 50 to 63: 23% better on one memory test, no change on the other.",
    "real_life": "Don't expect a capsule to sharpen your focus. If tea does that for you, the caffeine and L-theanine in it are the likelier reason.",
    "groups": [
     {
      "group": "Healthy adults",
-     "finding": "One dose of EGCG didn't change test scores or mood in 27 people."
+     "finding": "One dose didn't change test scores in two trials of 27 and 35 people. In another small trial people felt calmer after EGCG."
+    },
+    {
+     "group": "People over 50",
+     "finding": "Mixed. Two small decaf trials found a gain on one memory test each, but not on the other tests."
     },
     {
      "group": "Older adults at risk of dementia",
@@ -1160,9 +1218,9 @@
      "finding": "Memory improved more than placebo over 12 weeks in one trial."
     }
    ],
-   "dose": "135 to 270 mg of EGCG in one dose, or about 5 to 6 mg per kg a day",
+   "dose": "135 to 300 mg of EGCG, or up to 5,400 mg of extract in a day (far too much)",
    "duration": "One dose to 12 months",
-   "plain_english": "There's too little to go on. EGCG alone hasn't shown a clear boost in healthy people. The focus people get from tea is better explained by caffeine and L-theanine, and many extracts contain little or none of either.",
+   "plain_english": "Trials disagree, so don't buy it for your brain. Half found nothing. The rest found gains that were mostly on one test, or only in older people. The focus people get from tea is better explained by caffeine and L-theanine, and many extracts contain little or none of either.",
    "sources": [
     {
      "pmid": "22389082",
@@ -1177,6 +1235,18 @@
      "funding_or_coi": null
     },
     {
+     "pmid": "38234497",
+     "doi": "10.3389/fnrgo.2023.1136362",
+     "title": "Acute effects of (-)-gallocatechin gallate-rich green tea extract on the cerebral hemodynamic response of the prefrontal cortex in healthy humans.",
+     "first_author": "Cha J",
+     "year": 2023,
+     "journal": "Frontiers in neuroergonomics",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant differences were observed in the cognitive performance measure between the groups",
+     "funding_or_coi": "Three of the five authors worked for Amorepacific, where the trial was run."
+    },
+    {
      "pmid": "40664536",
      "doi": "10.1016/j.tjpad.2025.100271",
      "title": "A multimodal lifestyle intervention complemented with epigallocatechin gallate to prevent cognitive decline in APOE- ɛ4 carriers with Subjective Cognitive Decline: a randomized, double-blinded clinical trial (PENSA study).",
@@ -1187,6 +1257,30 @@
      "read": "abstract",
      "finding_quote": "After 12 months, no statistically significant difference was observed between MLI+EGCG and MLI+placebo in the PACC-exe",
      "funding_or_coi": null
+    },
+    {
+     "pmid": "29484360",
+     "doi": "10.1007/s12603-017-0962-8",
+     "title": "The Effects of Green Tea Extract on Working Memory in Healthy Women.",
+     "first_author": "Liu Y",
+     "year": 2018,
+     "journal": "The journal of nutrition, health & aging",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Green tea extract significantly improved reading span performance in older women, indicated by higher absolute and partial scores of reading span. No significant changes were observed in the younger group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32957612",
+     "doi": "10.3390/molecules25184265",
+     "title": "Effect of Daily Intake of Green Tea Catechins on Cognitive Function in Middle-Aged and Older Subjects: A Randomized, Placebo-Controlled Study.",
+     "first_author": "Baba Y",
+     "year": 2020,
+     "journal": "Molecules (Basel, Switzerland)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "After 12 weeks of daily GTC intake, the response time for Part 4 of the 4-part Continuous Performance Test, which is a two-back test, was shortened.",
+     "funding_or_coi": "Most of the authors worked for ITO EN, the tea company whose extract was tested."
     },
     {
      "pmid": "40272820",
@@ -1209,7 +1303,19 @@
      "journal": "Current pharmaceutical design",
      "type": "systematic review",
      "read": "abstract",
-     "finding_quote": "No conclusive evidence relating to effects induced by EGCG could be given since the amount of intervention studies was limited.",
+     "finding_quote": "These studies provided reliable evidence showing that L-theanine and caffeine have clear beneficial effects on sustained attention, memory, and suppression of distraction.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22127270",
+     "doi": "10.1016/j.appet.2011.11.016",
+     "title": "Acute neurocognitive effects of epigallocatechin gallate (EGCG).",
+     "first_author": "Scholey A",
+     "year": 2012,
+     "journal": "Appetite",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "In comparison to placebo the EGCG treatment also increased self-rated calmness and reduced self rated stress.",
      "funding_or_coi": null
     }
    ],
@@ -1296,16 +1402,17 @@
    "applies_to": null,
    "effect": "small",
    "direction": "worsens",
-   "studies": 38,
-   "studies_basis": "European Food Safety Authority 2018: 38 trials of green tea products that reported liver tests. Case reports are described separately.",
-   "participants": 1795,
+   "studies": 34,
+   "studies_basis": "Isomura 2016: 34 randomized trials that compared green tea products, nearly all extract, with a control group and reported side effects. It searched up to 2013 and at least 5 controlled trials have come out since, so this is a floor. Trials with no control group aren't counted. Neither are case reports: 22 cases tied to green tea alone in the European review, 75 in the US one (35 of them from products with no other active ingredient), and 40 from US liver clinics. Those overlap.",
+   "studies_min": true,
+   "participants": 2605,
    "consistency": "moderate",
    "quality": "some_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "In trials, raised liver enzymes appear from about 800 mg of EGCG a day, and they came back in 12 cases when people restarted. Serious injury is rare, but it has been reported at normal doses, and nobody can tell you a dose that is safe for everyone.",
+   "grade_reason": "In trials, raised liver enzymes appear from about 800 mg of EGCG a day, and more people get them than on placebo. Serious injury is rare and shows up in case reports instead: 75 cases in the US review, some at normal doses, and some came back when people restarted. Nobody can name a dose that is safe for everyone.",
    "safety_label": "Rare but serious liver injury",
-   "effect_number": "At 800 mg of EGCG a day or more: 84 cases of raised liver enzymes in 880 people. At 316 mg or less: none in 756. Between 377 and 800 mg: only 159 people studied. One-year trial at 843 mg: 36 of 538 women against 4 of 537 on placebo.",
+   "effect_number": "At 800 mg of EGCG a day or more: 84 cases of raised liver enzymes in 880 people, against 11 in the control groups (31 of the 84 came from two trials with no control group). At 316 mg or less: none in 756. Between 377 and 800 mg: only 159 people studied. One-year trial at 843 mg: 36 of 538 women against 4 of 537 on placebo. The review of 34 mostly smaller trials: 7 of 1,405 people against 1 of 1,200, too few to be sure (odds 2.1 times higher, 95% CI 0.5 to 9.8).",
    "real_life": "In a one-year trial at 843 mg of EGCG a day, about 1 in 15 women got raised liver enzymes, against about 1 in 130 on placebo. All but one went back to normal after stopping.",
    "groups": [
     {
@@ -1333,6 +1440,18 @@
    "duration": "Usually weeks to months after starting",
    "plain_english": "Concentrated green tea extract can hurt your liver, even though a cup of green tea is fine for almost everyone. High doses raise liver enzymes in a small share of people, and a few people get seriously ill at normal doses. Stop and see a doctor if you get dark urine, yellow skin or eyes, or belly pain.",
    "sources": [
+    {
+     "pmid": "27188915",
+     "doi": "10.1038/ejcn.2016.78",
+     "title": "Liver-related safety assessment of green tea extracts in humans: a systematic review of randomized controlled trials.",
+     "first_author": "Isomura T",
+     "year": 2016,
+     "journal": "European journal of clinical nutrition",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "these adverse events involved seven subjects (eight events) in the green tea intervention group and one subject (one event) in the control group",
+     "funding_or_coi": null
+    },
     {
      "pmid": "32625874",
      "doi": "10.2903/j.efsa.2018.5239",
@@ -1401,7 +1520,7 @@
  ],
  "dosing": {
   "typical": "No dose is worth taking for fat loss. If you take it anyway, go by EGCG (the main active compound), not the total extract. Stay under about 340 mg of EGCG a day. That's the limit one safety review set for pills, and its authors mostly worked for a supplement company. In trials, no raised liver enzymes were seen at 316 mg or less. Never go near 800 mg.",
-  "timing": "If yours has caffeine, take it early in the day. Keep it away from iron pills and iron-rich meals: 300 mg of EGCG cut iron absorption by about 27% in one trial of women with low iron. Liver trouble usually shows up weeks to months in, so if you plan to take it for long, ask a doctor about a liver blood test.",
+  "timing": "If yours has caffeine, take it early in the day. Keep it away from iron pills and iron-rich meals: 300 mg of EGCG cut iron absorption by about 27% in one trial of women with low iron stores. The authors, some of them from the company that made the EGCG, didn't expect it to matter if your iron is normal. Liver trouble usually shows up weeks to months in, so if you plan to take it for long, ask a doctor about a liver blood test.",
   "with_food": "Take it with food, never on an empty stomach. Fasting pushed the peak level of EGCG in the blood more than 3.5 times higher in one trial, and caused more nausea. Nobody has proven that fasting itself causes liver injury, but US quality standards call for a \"take with food\" warning on the label.",
   "sources": [
    {
@@ -1474,7 +1593,19 @@
     "type": "RCT",
     "read": "abstract",
     "finding_quote": "Results showed a relative nonhaem iron absorption reduction of 14% with 150mg EGCG and 27% for 300mg EGCG treatment compared to placebo.",
-    "funding_or_coi": null
+    "funding_or_coi": "Lead author worked for Roche Vitamins, maker of the EGCG tested."
+   },
+   {
+    "pmid": "16008116",
+    "doi": "10.1016/j.phymed.2004.07.001",
+    "title": "Epigallocatechin gallate (EGCG) (TEAVIGO) does not impair nonhaem-iron absorption in man.",
+    "first_author": "Ullmann U",
+    "year": 2005,
+    "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "are not expected to have any health relevant effects on iron absorption in subjects with normal iron stores",
+    "funding_or_coi": "Lead author worked for Roche Vitamins, maker of the EGCG tested."
    }
   ]
  },
@@ -2005,12 +2136,15 @@
   }
  ],
  "unsure": [
-  "Scite check pending: its limit was used up. All 67 cited DOIs matched in OpenAlex and none were flagged as retracted.",
+  "Scite check pending: its limit was used up. All 73 cited DOIs matched in OpenAlex and none were flagged as retracted.",
   "LiverTox and the EFSA and Wiley sites were blocked. The EFSA opinion and the US Pharmacopeia review were read in full on PubMed Central. LiverTox was not opened and is not cited.",
   "Metabolic Rate: extract with caffeine averages about 102 kcal a day, which would be \"small\" by our cut-offs. We graded what the extract adds beyond its caffeine (0 to 38 kcal), so it is trivial. Caffeine's own row is a B.",
-  "LDL sits right on the 5 mg/dL line: 5.3 for capsules, 4.55 for all products. A stricter reader would call it trivial (D).",
-  "Endurance: VO2max-only trials are left out. Counting Richards 2010 as split and adding Sadowska-Krępa 2019 would make it 6 of 10 finding nothing, which is closer to mixed (C).",
-  "Hand counts for Body Weight, Body Fat, Metabolic Rate, Endurance, Muscle Soreness and Cognition come mostly from abstracts, and more trials exist. Several abstracts (Chen 2016, Hsu 2008, Fukino 2008, Auvichayapat 2008, Suliburska 2012, both Bagheri 2020, Gahreman 2016) don't say if the extract had caffeine. Chatree 2021 compares with baseline, and its abstract doesn't describe the control group.",
+  "LDL sits right on the 5 mg/dL line: 5.3 for capsules, 4.55 for all products, 5.8 in Zamani 2022 (drinks included). By the rule for pools on both sides of a line it is small with low consistency (C).",
+  "Endurance: VO2max-only trials are left out, Sobhani 2020 included (its 44.4 against 34.9 gap in 15 men, estimated from a shuttle run, is too big to be believable). Counting Richards 2010 as split and adding Sadowska-Krępa 2019 would make it 6 of 9 finding nothing, still none.",
+  "Cognition: Kwon 2020 (8 weeks, reported as a benefit in Cha 2023) could not be found on PubMed or OpenAlex, so it is not counted. Scholey 2012 was read only as an abstract, which gives mood and brain wave results but no thinking test. Counting it as none would make 4 of 7 null, still mixed.",
+  "Blood Glucose: the rule for people with high blood sugar does not apply. In Zamani 2022 the 14 diabetes comparisons showed no clear drop (2.7 mg/dL lower, 95% CI 9.1 lower to 3.6 higher).",
+  "Body Fat: Frank 2009 used a caffeine-matched placebo, but its abstract reports no weight or body fat result, so it is not counted.",
+  "Hand counts for Body Weight, Body Fat, Metabolic Rate, Endurance, Muscle Soreness and Cognition come mostly from abstracts, and more trials exist. Several (Auvichayapat 2008, Suliburska 2012, both Bagheri 2020, Gahreman 2016) don't say if the extract had caffeine. Auvichayapat 2008 was confirmed as extract capsules (750 mg a day) in Isomura 2016's table. Chatree 2021 compares with baseline, and its abstract doesn't describe the control group.",
   "Asbaghi 2024, the largest extract review, was read only as an abstract. It gives no trial count per outcome.",
   "The blood pressure averages mix tea drinks and capsules. The capsule trial count comes from the review's own subgroup.",
   "EFSA's counts differ slightly inside its own opinion: 159 people between 377 and 800 mg in its summary, 124 in the trials with no effect.",
@@ -2031,7 +2165,7 @@
   {
    "tool": "PubMed search_articles",
    "query": "green tea extract OR EGCG AND endurance, time trial, VO2max, exhaustion",
-   "results": "9 performance trials counted"
+   "results": "8 performance trials counted"
   },
   {
    "tool": "PubMed search_articles",
@@ -2041,12 +2175,12 @@
   {
    "tool": "PubMed search_articles",
    "query": "green tea extract OR EGCG AND cognition, memory",
-   "results": "3 extract trials counted; matcha, drinks and mixes set aside"
+   "results": "Searched twice. 6 extract trials counted; matcha, drinks, mixes and Down syndrome trials set aside"
   },
   {
    "tool": "PubMed search_articles",
    "query": "green tea extract AND hepatotoxicity, liver injury",
-   "results": "EFSA 2018, US Pharmacopeia 2020, Hoofnagle 2021, Hu 2018, Sumer 2026, Mahmoodi 2020"
+   "results": "EFSA 2018, US Pharmacopeia 2020, Isomura 2016, Hoofnagle 2021, Hu 2018, Sumer 2026, Mahmoodi 2020"
   },
   {
    "tool": "PubMed search_articles",
