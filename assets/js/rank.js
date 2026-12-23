@@ -253,7 +253,7 @@
     clearTimeout(hushT); body.classList.add("rk-hush");
     hushT = setTimeout(function () { body.classList.remove("rk-hush"); }, ms);
   }
-  function land(to) { hush(to === "results" ? 700 : 340); }
+  function land(to) { hush(to === "results" ? 700 : 500); }
   function swap(to, after, stay, quiet) {
     settle(); turnNow();
     var head = document.querySelector(".site-header"), acct = document.querySelector(".bm-acct"), hero = document.querySelector("main > .hero"), foot = document.querySelector(".site-footer");
