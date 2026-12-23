@@ -124,7 +124,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   inside each age band (`stack()` in `rank-tests.js`). Never by body weight: a lift is ranked against all men or all women (Tony, Dec 2026).
   It repeats the "Vs lifters" and "Vs gen pop" tabs. They are one switch in two places, so the result and the table always agree.
 - **How to do a test is shown once the test is open**, never on the picker (Tony, Dec 2026).
-- **Switching tests.** On the form and the result the title is a dropdown of the tests in that category (`#rk-pick` and its list `#rk-menu`); the real `h1` stays for screen readers.
+- **Switching tests.** On the form and the result the title is a dropdown of all 18 tests, grouped by category (`#rk-pick` and its list `#rk-menu`); the real `h1` stays for screen readers.
 - **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell to each group, so walkers and lifters don't leave lumps.
   Where most people score zero (pull-ups, women's push-ups) the hill peaks at zero with a short foot below it, because the real
   shape is a wall. Percentiles never use the drawing. The scale runs until the bell is down on both sides, and on to `REACH`.

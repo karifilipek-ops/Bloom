@@ -101,33 +101,48 @@
   grid.addEventListener("click", function (e) { var b = e.target.closest("button[data-test]"); if (b && !turn) pick(b.dataset.test); });
   $("rk-go").addEventListener("click", function () { go("entry"); });
 
-  // ---------- the dropdown at the top of the later steps: any test in the same category ----------
+  // ---------- the dropdown at the top of the later steps: all 18 tests, under their categories ----------
   // A button and a list of its own, in the site's look, so opening it and changing test is one calm movement.
   var SHUT = "inset(-12px -40px 100%)", OPEN = "inset(-12px -40px -52px)";      // it unrolls and rolls up: a see-through list would mix with the words under it
-  var pickBtn = $("rk-pick"), menu = $("rk-menu"), spot = 0, typed = "", typedAt = 0;
+  var pickBtn = $("rk-pick"), menu = $("rk-menu"), opts = [], spot = 0, typed = "", typedAt = 0;
   function drawSwitch() {
-    if (menu.dataset.cat !== test.cat) {
-      menu.dataset.cat = test.cat; menu.textContent = "";
-      T.TESTS.forEach(function (t) {
-        if (t.cat !== test.cat) return;
-        var li = document.createElement("li"); li.id = "rk-to-" + t.id; li.dataset.to = t.id; li.textContent = t.name; li.setAttribute("role", "option");
-        menu.appendChild(li);
+    if (!opts.length) {
+      T.CATEGORIES.forEach(function (c) {
+        var group = document.createElement("li"), list = document.createElement("ul"); group.className = "rk-group"; group.setAttribute("role", "group"); group.setAttribute("aria-labelledby", "rk-group-" + c[0]);
+        group.innerHTML = '<span id="rk-group-' + c[0] + '"></span>'; group.firstChild.textContent = c[1]; list.setAttribute("role", "none"); group.appendChild(list); menu.appendChild(group);
+        T.TESTS.forEach(function (t) {
+          if (t.cat !== c[0]) return;
+          var li = document.createElement("li"); li.id = "rk-to-" + t.id; li.dataset.to = t.id; li.textContent = t.name; li.setAttribute("role", "option");
+          list.appendChild(li); opts.push(li);
+        });
       });
     }
-    [].forEach.call(menu.children, function (li) { li.setAttribute("aria-selected", li.dataset.to === test.id ? "true" : "false"); });
+    opts.forEach(function (li) { li.setAttribute("aria-selected", li.dataset.to === test.id ? "true" : "false"); });
     pickBtn.firstChild.textContent = test.name; pickBtn.setAttribute("aria-label", "Switch test: " + test.name);
   }
   function point(i) {
-    var all = menu.children, n = all.length; spot = Math.max(0, Math.min(n - 1, i));
-    [].forEach.call(all, function (li, k) { li.classList.toggle("on", k === spot); });
+    var all = opts, n = all.length; spot = Math.max(0, Math.min(n - 1, i));
+    all.forEach(function (li, k) { li.classList.toggle("on", k === spot); });
     menu.setAttribute("aria-activedescendant", all[spot].id);
-    var li = all[spot]; if (li.offsetTop < menu.scrollTop) menu.scrollTop = li.offsetTop; else if (li.offsetTop + li.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = li.offsetTop + li.offsetHeight - menu.clientHeight;
+    var li = all[spot]; if (!spot) menu.scrollTop = 0; else if (li.offsetTop < menu.scrollTop) menu.scrollTop = li.offsetTop; else if (li.offsetTop + li.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = li.offsetTop + li.offsetHeight - menu.clientHeight;
+  }
+  // It opens on the current category. Its last row is cut in half when there is more below, and half a row shows above
+  // when there is more above: phones hide the scroll bar, so that is what says the list goes on.
+  function fitMenu() {
+    var row = opts.filter(function (li) { return li.dataset.to === test.id; })[0], group = row.closest(".rk-group");
+    menu.style.maxHeight = Math.max(236, Math.min(530, innerHeight - menu.getBoundingClientRect().top - 14)) + "px";
+    menu.scrollTop = group === menu.firstChild ? 0 : group.offsetTop - 24;
+    var end = menu.scrollTop + menu.clientHeight;
+    if (end < menu.scrollHeight - 2) {
+      var cut = opts.map(function (li) { return li.offsetTop + li.offsetHeight / 2; }).filter(function (y) { return y <= end; }).pop();
+      menu.style.maxHeight = cut - menu.scrollTop + menu.offsetHeight - menu.clientHeight + "px";
+    }
   }
   function openMenu() {
     if (menuOpen() || leaving) return;
     menu.getAnimations && menu.getAnimations().forEach(function (a) { a.cancel(); });
     menu.hidden = false; pickBtn.setAttribute("aria-expanded", "true"); body.classList.add("rk-menu-open");
-    point([].findIndex.call(menu.children, function (li) { return li.dataset.to === test.id; }));
+    fitMenu(); point(opts.findIndex(function (li) { return li.dataset.to === test.id; }));
     menu.focus({ preventScroll: true });
     if (!calm.matches && menu.animate) menu.animate([{ clipPath: SHUT }, { clipPath: OPEN }], { duration: 240, easing: EASE });
   }
@@ -151,18 +166,18 @@
   }
   pickBtn.addEventListener("click", function () { if (menuOpen()) closeMenu(true); else openMenu(); });
   pickBtn.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openMenu(); } });
-  menu.addEventListener("click", function (e) { var li = e.target.closest("li"); if (li) choose(li.dataset.to); });
-  menu.addEventListener("pointermove", function (e) { var li = e.pointerType === "mouse" && e.target.closest("li"); if (li) point([].indexOf.call(menu.children, li)); });
+  menu.addEventListener("click", function (e) { var li = e.target.closest("[data-to]"); if (li) choose(li.dataset.to); });
+  menu.addEventListener("pointermove", function (e) { var li = e.pointerType === "mouse" && e.target.closest("[data-to]"); if (li) point(opts.indexOf(li)); });
   menu.addEventListener("keydown", function (e) {
-    var to = { ArrowDown: spot + 1, ArrowUp: spot - 1, Home: 0, End: menu.children.length - 1 }[e.key];
+    var to = { ArrowDown: spot + 1, ArrowUp: spot - 1, Home: 0, End: opts.length - 1 }[e.key];
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (to != null) { e.preventDefault(); point(to); }
-    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(menu.children[spot].dataset.to); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(opts[spot].dataset.to); }
     else if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
     else if (e.key === "Tab") closeMenu(true);
     else if (e.key.length === 1) {                 // type the start of a name
       typed = e.timeStamp - typedAt < 700 ? typed + e.key.toLowerCase() : e.key.toLowerCase(); typedAt = e.timeStamp;
-      var hit = [].findIndex.call(menu.children, function (li) { return li.textContent.toLowerCase().indexOf(typed) === 0; });
+      var hit = opts.findIndex(function (li) { return li.textContent.toLowerCase().indexOf(typed) === 0; });
       if (hit >= 0) point(hit);
     }
   });
@@ -223,6 +238,13 @@
   // step needs are fetched first, so nothing pops in afterwards.
   var pending = null, instant = false;
   function settle() { if (pending) pending(); }          // something else is about to happen: finish the change now
+  // A second tap on the button that was here must not press what took its place. With the keyboard up, "See where I
+  // rank" sits right where "Vs gen pop" lands, so results opened on the wrong group (Tony, Dec 2026).
+  var landT = 0;
+  function land(to) {
+    clearTimeout(landT); body.classList.add("rk-landing");
+    landT = setTimeout(function () { body.classList.remove("rk-landing"); }, to === "results" ? 700 : 340);
+  }
   function swap(to, after, stay, quiet) {
     settle(); turnNow();
     var head = document.querySelector(".site-header"), acct = document.querySelector(".bm-acct"), hero = document.querySelector("main > .hero"), foot = document.querySelector(".site-footer");
@@ -233,7 +255,7 @@
       draw(to); window.scrollTo(0, 0);
       if (stay) pickBtn.focus({ preventScroll: true }); else { var h = $("rk-title"); h.tabIndex = -1; h.focus({ preventScroll: true }); }
     }
-    if (still) { body.classList.remove("rk-leaving"); change(); if (after) after(0); return; }
+    if (still) { body.classList.remove("rk-leaving"); change(); if (!quiet && !instant) land(to); if (after) after(0); return; }
     [head, acct].forEach(function (n) { if (n) (seen(n) ? held : fades).push(n); });      // scrolled off the top, they fade in; the title then fades too, so it never slides across them
     if (keepHero) { held.push(hero); if ($("rk-icon").getAttribute("src") !== test.icon) fades.push($("rk-icon")); } else fades.push(hero);
     fades.push(sub, $("rk-lede"), form); if (foot) fades.push(foot);
@@ -243,7 +265,7 @@
     var timer = 0, finish = pending = function () {
       if (pending !== finish) return;
       pending = null; clearTimeout(timer); main.inert = false; body.classList.remove("rk-leaving");
-      change();
+      change(); land(to);
       outs.forEach(function (a) { a.cancel(); });
       fades.forEach(function (n) {
         if (!n.offsetParent) return;
@@ -265,15 +287,15 @@
     var s = e.state && e.state.rk || "picker", link = document.querySelector(".site-header a.alltools:not(.rk-back)");
     if (leaving && link) { link.style.pointerEvents = "none"; setTimeout(function () { link.style.pointerEvents = ""; }, 500); }
     // A swipe back on a phone has already slid the page across; playing ours as well would show the change twice.
-    var quiet = e.hasUAVisualTransition || (!leaving && matchMedia("(pointer: coarse)").matches);
+    var led = false, quiet = e.hasUAVisualTransition || (!leaving && matchMedia("(pointer: coarse)").matches);
     leaving = false; settle();
     if ($("rk-sheet").open) $("rk-sheet").close();
     if (view === "entry") keep();
     if (s === "results" && !kept[e.state.rkShown]) s = "picker";
-    if (s === "results") { if (kept[e.state.rkShown] !== shown) putOn(kept[e.state.rkShown]); test = shown.test; }
+    if (s === "results") { if (kept[e.state.rkShown] !== shown) putOn(kept[e.state.rkShown]); test = shown.test; led = lead(shown); }
     else if (s === "entry" && T.BY_ID[e.state.rkTest]) test = T.BY_ID[e.state.rkTest];
     if (s !== "picker") { picked.cat = test.cat; picked.by[test.cat] = test.id; }
-    swap(s, null, false, quiet);
+    swap(s, led ? resultChanged : null, false, quiet);
   });
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";      // every step starts at its top
   if (history.state && history.state.rk && history.state.rk !== "picker") {      // a reload in a later step: same test, first step
@@ -397,13 +419,22 @@
   // ---------- body fat, for FFMI: the slider and example pictures from calc.js, as on the Protein Calculator ----------
   // Like height, it starts somewhere ordinary for the sex picked and follows a change of sex until it is moved, and like
   // height it is grey and doesn't count until it is theirs: moved, tapped where it stands, or picked from the pictures.
-  var fat = B.bodyFat(), fatFor = "", drawing = false;
+  var fat = B.bodyFat(), fatFor = null, drawing = false;
   function fatOf(v, sex) { return v ? Math.max(sex === "f" ? 10 : 3, +v) : sex === "f" ? 28 : 20; }      // as low as the leanest picture for that sex
   function fatNow() { return fatOf(mine().fat, A.sex); }
   function drawFat() {
     var s = A.sex || "m";
     drawing = true; $("bf").min = fatOf(1, s); $("bf-lo").textContent = $("bf").min + "%"; $("bf").value = fatNow();
-    if (fatFor !== s) { fatFor = s; fat.render(s); }
+    if (fatFor !== A.sex) {      // no pictures until there is a sex: a woman would be shown men (Dec 2026)
+      var first = fatFor === ""; fatFor = A.sex; $("bf-sex").hidden = !!A.sex; $("bf-cards").hidden = !A.sex;
+      $("bf-hint").textContent = A.sex ? "Tap the one that looks most like you. Close enough is fine." : "Choose male or female to see the pictures.";
+      if (A.sex) fat.render(A.sex);
+      if (first && A.sex && !calm.matches && $("bf-cards").animate && $("bf-cards").offsetHeight) {      // they open up from where the two buttons were, so what's below slides instead of jumping
+        var tall = $("bf-cards").offsetHeight, shut = "inset(0 -8px -6px)";
+        $("bf-cards").animate([{ height: "48px", clipPath: shut }, { height: tall + "px", clipPath: shut }], { duration: 300, easing: EASE });
+        $("bf-cards").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+      }
+    }
     $("bf").dispatchEvent(new Event("input", { bubbles: true })); drawing = false;
     drawOurs(); drawLean();
   }
@@ -428,6 +459,11 @@
   });
   $("bf").addEventListener("click", thatsMe);      // its label
   $("bf").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !mine().fat) { e.preventDefault(); thatsMe(); } });
+  $("bf-sex").addEventListener("click", function (e) {      // the same choice as the one at the top of the form
+    var b = e.target.closest("button"); if (!b) return;
+    seg("sex").querySelector('[data-value="' + b.dataset.value + '"]').click();
+    $("bf-cards").firstChild.focus({ preventScroll: true });
+  });
   $("bf-cards").addEventListener("click", function (e) { if (e.target.closest(".bf-card")) setFat(); });      // calc.js has moved the slider by now
   // What the weight and body fat come to, so nobody has to know their lean mass.
   function drawLean() {
@@ -636,13 +672,19 @@
   // Lifts, runs and the like open on the people who do them, with everyone one tap away: same result, same What If,
   // another group.
   var who = $("rk-who"), wish = null;      // wish: the group a saved result was looking at, on the way back from signing in
-  function rankAmong(among) {
-    var s = shown, curve = chart.clientWidth && !playing ? drawn : null, thumb = +range.value;
-    if (s.among === among) return;
+  function regroup(s, among) {
     s.among = among;
     s.ref = T.pickGroup(s.test, files[s.test.id].refs, { sex: s.from.sex, variant: s.from.entry.variant, among: among });
     s.axis = T.axis(s.test, s.ref, s.unit, [s.score]); fitAxis(s); s.base = s.axis;
     s.now = T.rank(s.ref, s.score, s.unit);
+  }
+  // Every result opens on the people who do it, an earlier one from the browser's history too (Tony, Dec 2026).
+  function lead(s) { var c = s.test.crowd || ""; if (s.among === c) return false; regroup(s, c); return true; }
+  function resultChanged() { document.dispatchEvent(new CustomEvent("bm:result-changed")); }
+  function rankAmong(among) {
+    var s = shown, curve = chart.clientWidth && !playing ? drawn : null, thumb = +range.value;
+    if (s.among === among) return;
+    regroup(s, among);
     render();
     if (curve) glideFrom(s.score, curve, thumb);      // the curve reshapes, and the scale, the marks and the slider slide with it
   }
@@ -652,7 +694,7 @@
     if (!b || b.dataset.among === shown.among) return;
     rankAmong(b.dataset.among);
     say(T.phrase(shown.test, shown.now) + ".");
-    document.dispatchEvent(new CustomEvent("bm:result-changed"));
+    resultChanged();
   }); });
   function drawWho() {
     whoTabs(who, shown.among);
