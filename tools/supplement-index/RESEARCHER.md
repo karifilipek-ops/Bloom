@@ -33,3 +33,9 @@ stranger; fix what sounds clunky, contradictory or unexplained. Run `python3 com
 
 Report in under 180 words: claim | grade | effect | studies, in one compact list; overrides; the grades an expert might dispute; hand counts; proposed new or dropped claims.
 You will be asked later to answer a reviewer's findings, so keep your notes.
+
+## Words a visitor sees
+No statistics words in `plain_english`, `real_life`, `grade_reason`, forms, myths or dose text: no "standard deviation", "standardized effect",
+"significant", "I-squared", "prediction interval", "g =" or "SMD". They belong in `effect_number`. Before you hand in, run `visitor.py electrolytes` and
+`visitor.py turkesterone` and match how those read. Any everyday comparison ("about what X does") needs a source like any other fact.
+Keep scratch files in your scratch folder, never at the repo root.

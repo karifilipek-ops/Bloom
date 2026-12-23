@@ -1,426 +1,592 @@
 {
- "slug": "caffeine",
- "reviewed": "2026-12-23",
- "visitor_conclusion": "Caffeine is the one supplement here that reliably makes training better, by a couple of percent, mostly by making hard work feel easier, and the price you pay is in sleep, with jitters and a small blood pressure rise if you take a lot at once.",
- "right_conclusion": true,
- "blind_grades": [
-  {
-   "claim": "Endurance",
-   "ours": "A",
-   "mine": "B",
-   "my_effect": "small",
-   "my_studies": 48,
-   "why_if_different": "Martins 2026 (48 TT trials): SMD -0.52 moderate dose / -0.27 low dose, ~2.2% faster completion; Southward 2018 (44 trials) 2.26%. 2.2% sits just above our 2% 'noticeable' line, so small not clearly moderate; RoB unclear in 77% of trials. A is defensible only with an override. Having now seen Examine grade aerobic performance A (moderate improvement, 2 to 4%), and given 48 consistent trials, I accept A; the effect field should still be justified, because Southward's own time-trial effect size is 0.28 and sodium bicarbonate's 0.22 to 0.32 is graded small on this index."
+  "slug": "caffeine",
+  "reviewed": "2026-12-23",
+  "visitor_conclusion": "Caffeine is the one supplement here that reliably makes training better, by a couple of percent, mostly by making hard work feel easier, and the price you pay is in sleep, with jitters and a small blood pressure rise if you take a lot at once.",
+  "right_conclusion": true,
+  "blind_grades": [
+    {
+      "claim": "Endurance",
+      "ours": "A",
+      "mine": "B",
+      "my_effect": "small",
+      "my_studies": 48,
+      "why_if_different": "Martins 2026 (48 TT trials): SMD -0.52 moderate dose / -0.27 low dose, ~2.2% faster completion; Southward 2018 (44 trials) 2.26%. 2.2% sits just above our 2% 'noticeable' line, so small not clearly moderate; RoB unclear in 77% of trials. A is defensible only with an override. Having now seen Examine grade aerobic performance A (moderate improvement, 2 to 4%), and given 48 consistent trials, I accept A; the effect field should still be justified, because Southward's own time-trial effect size is 0.28 and sodium bicarbonate's 0.22 to 0.32 is graded small on this index."
+    },
+    {
+      "claim": "Muscle Strength",
+      "ours": "B",
+      "mine": "B",
+      "my_effect": "small",
+      "my_studies": 27,
+      "why_if_different": "Umbrella SMD 0.18; Warren 2010 SMD 0.19 (27 trials, knee extensors ~7%); Ferreira bench 1RM +2.01 kg. SMD sits right on our 0.20 trivial/small border - a strict reading of the table gives trivial/D, which would be wrong for a buyer; flagging the border, grading small."
+    },
+    {
+      "claim": "Muscle Endurance",
+      "ours": "B",
+      "mine": "B",
+      "my_effect": "small",
+      "my_studies": 23,
+      "why_if_different": "Warren SMD 0.28 (23 trials); umbrella 0.30; Ferreira bench +0.87 reps (15 trials) but leg press null (8 trials)."
+    },
+    {
+      "claim": "Power Output",
+      "ours": "B",
+      "mine": "B",
+      "my_effect": "small",
+      "my_studies": 16,
+      "why_if_different": "Grgic 2018 Wingate MPO SMD 0.18 (+3%), PPO 0.27 (+4%), 16 trials; Xiao 2025 mean power SMD 0.21 (12 trials)."
+    },
+    {
+      "claim": "Sprint Performance",
+      "ours": "B",
+      "mine": "C",
+      "my_effect": "small",
+      "my_studies": 13,
+      "why_if_different": "Meta-analyses disagree: Wang 2025 RSA peak power +5.28 W (13 trials) but its own low-dose (<6 mg/kg) pooled result is null; Lopes-Silva 2019 found no RSA effect; the soccer meta found none for repeated sprints (-0.02 s). Low consistency -> C. Our B rests on one review; see F2."
+    },
+    {
+      "claim": "Alertness",
+      "ours": "B",
+      "mine": "B",
+      "my_effect": "small",
+      "my_studies": 31,
+      "why_if_different": "Klove 2025 attention: RT g=0.28, accuracy g=0.27 across 31 trials in rested adults; bigger under sleep loss (Wang 2026 military vigilance SMD 0.73, 7 trials). Small in the rested buyer -> B, not A. Examine grades attention A, moderate improvement; their pooled estimate appears to mix rested and sleep-deprived settings, and for a rested buyer Klove's g of 0.27 to 0.28 is small, so B stands."
+    },
+    {
+      "claim": "Reaction Time",
+      "ours": "B",
+      "mine": "B",
+      "my_effect": "small",
+      "my_studies": 31,
+      "why_if_different": "Klove g=0.28 (31 trials, good); Yang 2026 athletes SMD -0.62 but I2=85%, PI crosses null, GRADE very low. Averaging the two, small and reasonably consistent."
+    },
+    {
+      "claim": "Cognition",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "mixed",
+      "my_studies": 21,
+      "why_if_different": "Wang 2026 working memory: SMD 0.09, ns, 21 trials; attention improves (Klove); complex cognition only under sleep loss (SMD 0.54). Real split by domain -> mixed -> C."
+    },
+    {
+      "claim": "Fatigue",
+      "ours": "B",
+      "mine": "B",
+      "my_effect": "moderate",
+      "my_studies": 21,
+      "why_if_different": "Doherty 2005 RPE -5.6%, ES -0.47 (21 trials); Glaister 2018 RPE -0.8 points (26 trials, n=147). But Ferreira 2021 found no RPE effect in resistance training and the 2026 team-sport meta none for perceived fatigue, so consistency moderate -> B not A."
+    },
+    {
+      "claim": "Body Fat",
+      "ours": "D",
+      "mine": "C",
+      "my_effect": "small",
+      "my_studies": 13,
+      "why_if_different": "Tabrizi 2019: 13 RCTs, dose-response only (beta 0.36 for fat mass on a double-log scale; no kg figure), I2=94%; Malek 2006 8-week RCT null for fat mass; many trials bundle green tea. Early and conflicting -> C; D is arguable. I accept D: the pooled result is only a slope with I-squared 91% and the implied change is under a kilogram, which is how protein powder's -0.66 kg was graded."
+    },
+    {
+      "claim": "Metabolic Rate",
+      "ours": "B",
+      "mine": "B",
+      "my_effect": "small",
+      "my_studies": 6,
+      "why_if_different": "Hursel 2011 caffeine-only: +429 kJ (4.8%) over 24 h, 6 articles/18 conditions; Dulloo 1989 +150 kcal/day in lean; Belza +6% over 4 h. Consistent but ~100 kcal/day is small in real life; fewer than 10 studies -> B."
+    },
+    {
+      "claim": "Appetite",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": 6,
+      "why_if_different": "Panek-Shirley 2018 found only a transient 10% drop at 1 mg/kg (and none at 3 mg/kg); Gavrieli 2011, Schubert 2014 (x2) and Belza 2009 all null for ad libitum intake; Schubert 2017 review calls it equivocal."
+    },
+    {
+      "claim": "Sleep Quality",
+      "ours": "F",
+      "mine": "F",
+      "my_effect": "moderate",
+      "my_studies": 22,
+      "why_if_different": "Chang 2025 (22 PSG trials): total sleep time -34.7 min, efficiency -4.74%, deep sleep -1.01%; Gardiner 2023 (24 trials): -45 min, -7%. Clearly worsens."
+    },
+    {
+      "claim": "Falling Asleep",
+      "ours": "F",
+      "mine": "F",
+      "my_effect": "small",
+      "my_studies": 22,
+      "why_if_different": "Sleep onset latency +8.35 min (Chang 2025) and +9 min (Gardiner 2023); our house line is 10 min noticeable / 5 trivial, so a small real worsening -> F, not D."
+    },
+    {
+      "claim": "Anxiety",
+      "ours": "F",
+      "mine": "F",
+      "my_effect": "small",
+      "my_studies": 15,
+      "why_if_different": "Zhang 2026: anxiety SMD +0.51 (16 comparisons) but PI crosses null and certainty is very low; dose-split is the real story (>200 mg SMD 0.97; <=200 mg -0.05). Negaresh 2026: anxiety log OR 1.29, dose-dependent. Worsens -> F, but this belongs as a Caution safety row with the dose in the label, not a benefit row. Our 15 is the review total; the anxiety comparisons came from 12 trials (F1)."
+    },
+    {
+      "claim": "Blood Pressure",
+      "ours": "D",
+      "mine": "F",
+      "my_effect": "small",
+      "my_studies": 8,
+      "why_if_different": "Abbas-Hashemi 2023 (8 trials, 11 effect sizes): SBP +1.94, DBP +1.66 mmHg; Noordzij 2005 caffeine-only strata: SBP +4.16, DBP +2.41 (coffee only +1.22). Against our BP line (5 noticeable / 2 trivial) this straddles trivial and small; I grade the pure-caffeine number, so small worsening -> F, with D defensible. See F10: D follows from the newest pool (1.94 mmHg), but the caffeine-pill estimate (4.16 mmHg) would be small, and 3.6 mmHg is graded small for beetroot on this index."
+    },
+    {
+      "claim": "Heart Rate",
+      "ours": "Caution",
+      "mine": "Caution",
+      "my_effect": "Tachycardia more likely, dose-dependent",
+      "my_studies": 38,
+      "why_if_different": "Glaister 2018: no change in exercise heart rate (p=.99, n=207) and HRV metas null, but Negaresh 2026 (38 trials, mean 4.9 mg/kg) finds >4-fold odds of self-reported tachycardia rising with dose. A measured signal that isn't settled -> Caution, not Safe."
+    },
+    {
+      "claim": "Atrial Fibrillation",
+      "ours": "Likely Safe",
+      "mine": "Safe",
+      "my_effect": "No harm found",
+      "my_studies": 2,
+      "why_if_different": "CRAVE RCT: premature atrial contractions 58 vs 53/day, RR 1.09 (0.98-1.20); DECAF RCT: 1 cup/day cut AF recurrence (HR 0.61); Caldeira meta of 115,993 people: no raised risk. Only 2 RCTs, so Likely Safe is defensible, but the trials are large and the direction is the opposite of the worry. I accept Likely Safe: only two randomized trials measured it, which is exactly what the Likely Safe rule covers."
+    },
+    {
+      "claim": "Insulin Sensitivity",
+      "ours": "Caution",
+      "mine": "Caution",
+      "my_effect": "Lower for a few hours after a dose",
+      "my_studies": 7,
+      "why_if_different": "Shi 2016: 7 RCTs, insulin sensitivity index SMD -2.06 (-2.67 to -1.44), every trial in the same direction. Acute only, and long-term coffee drinking tracks with less diabetes, so the row must say 'short-lived, no long-term harm shown'."
+    },
+    {
+      "claim": "Headaches",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "mixed",
+      "my_studies": 20,
+      "why_if_different": "Points both ways: Negaresh 2026 headache odds up on caffeine (log OR 0.74, dose-dependent); Derry 2014 Cochrane (20 studies, 4262 analysed) shows 100 mg+ added to an analgesic helps 5-10% more people, NNT ~14; Randa 2026 and Juliano 2004 show missing your usual caffeine causes headache in ~50%."
+    },
+    {
+      "claim": "Hydration",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": 16,
+      "why_if_different": "Zhang 2015 (16 studies, 28 effect sizes): urine volume +109 mL at rest (ES 0.29) but no effect during exercise (ES 0.10, p=.248); Armstrong's 11-day controlled trial found no change in any hydration marker. Nothing a drinker needs to act on."
+    },
+    {
+      "claim": "Muscle Soreness",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "mixed",
+      "my_studies": 7,
+      "why_if_different": "Zhang 2026 pooled perceptual recovery g=-0.161, ns (7 studies, 26 effect sizes, GRADE very low); Mercan 2026 narrative count: 4 of 6 soreness studies found a reduction, 2 none or worse. A real split -> C. See F10 for the cross-supplement comparison with creatine."
+    },
+    {
+      "claim": "Recovery",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "small",
+      "my_studies": 9,
+      "why_if_different": "Zhang 2026: only functional performance during recovery improves (g=-0.208, 9 studies, moderate certainty, PI -0.444 to 0.028 crossing null); perceptual and physiological recovery null, sleep worse (g=0.751). Small and domain-specific -> C. Our 16 is the whole review; the quoted functional estimate comes from 9 studies (F8)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "where": "Anxiety",
+      "problem": "studies is 15, taken from the review's overall total. Zhang 2026's anxiety synthesis is 16 comparisons from 12 randomized trials; 15 is the number of trials in the whole review, which the rubric forbids using for a single claim. studies_basis repeats the error ('15 randomized trials contributing to the anxiety comparisons').",
+      "fix": "Set studies to 12 and reword the basis: 16 comparisons from 12 trials, of which 11 acute comparisons were in non-psychiatric adults (SMD 0.38, 95% CI -0.02 to 0.79).",
+      "evidence_pmids": [
+        "43022033"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "where": "Sprint Performance",
+      "problem": "Graded B on a single meta-analysis with no contrary evidence cited, and the grade_reason ('thirteen trials agree with very little variation, I-squared 7%') overstates it. Three reviews find no repeated-sprint effect: Lopes-Silva 2019 (total work g -0.01, best sprint -0.02, last sprint -0.27, all null), the soccer review (repeated sprints MD -0.02 s, 95% CI -0.09 to 0.04, certainty very low to low) and Gomez-Bruton in women, which Wang's own discussion concedes. Wang pooled with fixed effects, its funnel plot showed substantial asymmetry, it converted running sprint times into watts with a formula, and its own sub-6 mg/kg estimate is null (2.16 W, p = 0.40) at the very dose range the page recommends.",
+      "fix": "Add Lopes-Silva 2019 and the soccer review as the evidence against, set consistency to low, and grade C; or keep B only with a grade_override that says why the newest review outweighs three null ones.",
+      "evidence_pmids": [
+        "41228548",
+        "31036532",
+        "33666113"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "high",
+      "where": "Body Fat",
+      "problem": "The headline number is Tabrizi's beta for body WEIGHT (0.29, about 22% per doubling of intake), but the row is Body Fat; the fat-mass beta in the same review is 0.36 (about 28%). The row also says 'In a trial where people lost 3 kg, it works out to well under an extra kilogram', which reads as a real trial when it is arithmetic on a double-log slope.",
+      "fix": "Use the fat-mass beta (0.36, 95% CI 0.24 to 0.48, I-squared 94%) as the row's number, keep the weight beta in groups, and rewrite the illustration as hypothetical ('if someone lost 3 kg...').",
+      "evidence_pmids": [
+        "30335479"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "where": "Endurance",
+      "problem": "grade_reason says 'only a third of the trials were rated low risk of bias'. Martins 2026 reports 11 of 48 at low risk, which is 22.9%, with 37 unclear and 8 at high risk for blinding. Separately, the A rests on effect = moderate, which comes from the 4 to 6 mg/kg subgroup (SMD -0.52) while the overall time-trial effect is 0.28 and the real-world gain of 2.18 to 2.26% only just clears our 2% 'clearly noticeable' line; sodium bicarbonate's 0.22 to 0.32 is graded small on this index.",
+      "fix": "Correct the fraction to about a fifth, and either record a grade_override for A (48 trials, consistent direction, the best-evidenced ergogenic aid) or state in grade_reason why the dose-specific subgroup is the right number for this row when the overall pooled effect is not.",
+      "evidence_pmids": [
+        "42356375",
+        "30094798"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "where": "Alertness",
+      "problem": "The row says a long-running argument holds that for daily drinkers much of the lift is undoing overnight withdrawal and that 'one large trial supports that', and a group repeats it ('in one large trial caffeine lifted alertness in medium to high consumers but did little beyond reducing sleepiness in people who rarely drink it'). No such trial is among the row's sources, so it is cited from nowhere, and it sits against both the row's own meta-analysis (effect unrelated to habitual consumption) and the page's tolerance myth.",
+      "fix": "Open and cite the withdrawal-reversal trial, or cut both sentences and keep Klove's finding.",
+      "evidence_pmids": [
+        "40335666"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "where": "Fatigue",
+      "problem": "'that accounts for roughly a third of the performance benefit by the authors' own estimate' misreads Doherty 2005, which reports that perceived exertion during exercise 'could account for approximately 29% of the variance in the improvement in exercise performance'. Variance explained in a regression is not a share of the benefit.",
+      "fix": "Say that effort ratings explained about 29% of the variation between trials in how much performance improved, which the authors read as a partial explanation.",
+      "evidence_pmids": [
+        "15773860"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "medium",
+      "where": "Headaches and Heart Rate",
+      "problem": "Both rows use 38, Negaresh 2026's count of trials eligible for meta-analysis overall (48 in the review). The headache odds and the tachycardia odds are each pooled from an unstated subset, so 38 is a review total standing in for two different per-outcome counts. The Headaches row is also mostly built on other evidence: Derry's 20 Cochrane studies for the painkiller add-on and Juliano's withdrawal review.",
+      "fix": "Take the per-outcome counts from Negaresh's forest plots, or count by hand and record counted_trials. For Headaches, consider basing studies on the Cochrane 20 and naming the other strands in the row.",
+      "evidence_pmids": [
+        "42033594",
+        "25502052"
+      ]
+    },
+    {
+      "id": "F8",
+      "severity": "medium",
+      "where": "Recovery",
+      "problem": "studies is 16, the number contributing to the whole three-level meta-analysis, but the only result the row quotes (functional performance during recovery, g = -0.208) comes from 9 studies and 30 effect sizes. The perceptual domain is 7 studies and the sleep domain 4.",
+      "fix": "Set studies to 9 and say in the basis which domain the number belongs to.",
+      "evidence_pmids": [
+        "42823978"
+      ]
+    },
+    {
+      "id": "F9",
+      "severity": "medium",
+      "where": "Insulin Sensitivity",
+      "problem": "The row says 'the pooled effect is large' without saying how thin it is. Shi 2016's 7 trials total 70 participants (7 to 12 each), almost all lean young men, and the pool is not all oral caffeine supplements: Keijzers gave 3 mg/kg intravenously, and Moisey (x2) and Greenberg compared caffeinated with decaffeinated coffee.",
+      "fix": "Add inside the row that the 7 trials together had 70 people, mostly lean young men, that one gave caffeine intravenously and three compared coffee with decaf, and that no trial followed the dip beyond a few hours.",
+      "evidence_pmids": [
+        "28031026"
+      ]
+    },
+    {
+      "id": "F10",
+      "severity": "medium",
+      "where": "Muscle Soreness and Blood Pressure (same claim, same standard)",
+      "problem": "Muscle Soreness: caffeine's pooled perceptual estimate is -0.161 and not statistically clear, and it grades C/mixed, while creatine's larger but equally unclear -0.66 at 24 hours grades D/none and HMB's 0 of 5 trials grades D. Caffeine is being rewarded for a narrative 4-of-6 count that the newer pooled analysis contradicts. Blood Pressure: D follows from Abbas-Hashemi's 1.94 mmHg, but beetroot's 3.6 mmHg and magnesium's 2.5 mmHg are graded small on this index, and Noordzij's caffeine-only strata (4.16 mmHg systolic, median 410 mg/day) is the pill-specific estimate this index is actually about.",
+      "fix": "Either move Muscle Soreness to D/none on the pooled result (and say the narrative split is why it is not a confident D), or re-examine creatine's and HMB's rows. For Blood Pressure, state in grade_reason why the 8-trial 2023 pool beats the caffeine-only strata, or grade F/small on the pill number.",
+      "evidence_pmids": [
+        "42823978",
+        "43012808",
+        "38057002",
+        "15834273"
+      ]
+    },
+    {
+      "id": "F11",
+      "severity": "medium",
+      "where": "Dose and safety, upper_limit",
+      "problem": "'Acute lethality sits far higher, around 10 g' has no source among the four safety sources, and it is the kind of number a reader will repeat. The 300 mg a day in pregnancy and 2.5 mg per kg a day in children also go beyond the quoted Wikoff text, although they are that review's conclusions.",
+      "fix": "Cite a source for the lethal dose or cut the sentence, and extend the Wikoff quote to cover the pregnancy and child limits.",
+      "evidence_pmids": [
+        "28438661"
+      ]
+    },
+    {
+      "id": "F12",
+      "severity": "low",
+      "where": "Muscle Strength and Muscle Endurance",
+      "problem": "Both rows show 14 studies, from the capsule review, while the numbers shown to the visitor come from elsewhere: 2.01 kg on bench press from 7 studies and 0.87 reps from 15 studies (Ferreira), about 7% in knee extensors from Warren's 27 MVC trials, and the standardized 0.18 and 0.30 from an umbrella review of 9 meta-analyses. A reader sees a count smaller than the evidence behind the figures. The group text also gives 'weighted mean difference 7.59' with no unit.",
+      "fix": "Either count the trials behind the figure you show or say in the basis that 14 is the capsule-only count while the effect sizes come from wider pools; drop or unit the 7.59.",
+      "evidence_pmids": [
+        "38674836",
+        "20019636",
+        "32551869",
+        "39170391"
+      ]
+    },
+    {
+      "id": "F13",
+      "severity": "low",
+      "where": "Hydration row and myth 1",
+      "problem": "The row and the first myth are the same content: one source, the same 109 mL, the same 'unwarranted' conclusion, in the same words. A visitor reads it twice.",
+      "fix": "Keep the myth, which is where buyers meet this idea, and drop the row; or keep the row and cut the myth to one line that points at it.",
+      "evidence_pmids": [
+        "25154702"
+      ]
+    }
+  ],
+  "examine": [
+    {
+      "claim": "Endurance",
+      "our_grade": "A",
+      "their_grade": "A",
+      "their_view": "Aerobic exercise metrics graded A, moderate improvement; their aerobic FAQ puts it at a 2 to 4% gain with 3 to 6 mg/kg about 60 minutes before, while their general benefits FAQ hedges to 'small to moderate'.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Alertness",
+      "our_grade": "B",
+      "their_grade": "A",
+      "their_view": "Attention graded A, moderate improvement, over 29 trials and 25 meta-analyses; they also credit restored alertness and less drowsiness in mental fatigue.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Reaction Time",
+      "our_grade": "B",
+      "their_grade": "not visible",
+      "their_view": "The reaction time cell came back blank in search results; their text calls the trial evidence mixed, with one crossover finding 6 mg/kg but not a low dose improved it.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Power Output",
+      "our_grade": "B",
+      "their_grade": "B",
+      "their_view": "Anaerobic capacity graded B, small improvement.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Sprint Performance",
+      "our_grade": "B",
+      "their_grade": "C",
+      "their_view": "Agility graded C, small improvement; the closest visible sprint-type entry. Their study summaries include both positive and null caffeine sprint trials.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Muscle Strength",
+      "our_grade": "B",
+      "their_grade": "not visible",
+      "their_view": "The strength cell was blank in search results; their summaries describe small effect sizes for upper- and lower-body strength, including a women-only meta-analysis.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Muscle Endurance",
+      "our_grade": "B",
+      "their_grade": "not visible",
+      "their_view": "Blank cell; the muscular endurance condition page lists caffeine with 627 participants and no grade shown. Their summaries report a small improvement.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Sleep Quality",
+      "our_grade": "F",
+      "their_grade": "F",
+      "their_view": "Sleep duration graded F, small detriment; they advise coffee at least 9 hours before bed and note 100 mg near bedtime may affect sleep. They call the size small where we call it moderate (35 to 45 minutes).",
+      "agree": "partly"
+    },
+    {
+      "claim": "Anxiety",
+      "our_grade": "F",
+      "their_grade": "not visible",
+      "their_view": "Listed among side effects with no visible grade; they highlight a crossover trial where a single moderate dose did not raise anxiety in people with panic disorder, which is softer than our row.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Blood Pressure",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "No visible grade; they say caffeine can raise blood pressure for 3 to 4 hours, that this usually lessens with regular intake, and that long-term effects in people with hypertension are less clear.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Metabolic Rate",
+      "our_grade": "B",
+      "their_grade": "not visible",
+      "their_view": "No visible grade. They cite a 94-trial meta-analysis of acute caffeine raising fat metabolism by a small to moderate effect, unaffected by sex, fitness or dose, which is evidence for the Fat Oxidation claim this file proposes rather than against our row.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Body Fat",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "No visible grade; their coffee material says the weight effects of coffee are mostly caffeine's doing and that the human data are confounded.",
+      "agree": "cannot tell"
+    }
+  ],
+  "overall": {
+    "accuracy": 8,
+    "clarity": 9,
+    "organization": 8,
+    "ready": "after fixes"
   },
-  {
-   "claim": "Muscle Strength",
-   "ours": "B",
-   "mine": "B",
-   "my_effect": "small",
-   "my_studies": 27,
-   "why_if_different": "Umbrella SMD 0.18; Warren 2010 SMD 0.19 (27 trials, knee extensors ~7%); Ferreira bench 1RM +2.01 kg. SMD sits right on our 0.20 trivial/small border - a strict reading of the table gives trivial/D, which would be wrong for a buyer; flagging the border, grading small."
-  },
-  {
-   "claim": "Muscle Endurance",
-   "ours": "B",
-   "mine": "B",
-   "my_effect": "small",
-   "my_studies": 23,
-   "why_if_different": "Warren SMD 0.28 (23 trials); umbrella 0.30; Ferreira bench +0.87 reps (15 trials) but leg press null (8 trials)."
-  },
-  {
-   "claim": "Power Output",
-   "ours": "B",
-   "mine": "B",
-   "my_effect": "small",
-   "my_studies": 16,
-   "why_if_different": "Grgic 2018 Wingate MPO SMD 0.18 (+3%), PPO 0.27 (+4%), 16 trials; Xiao 2025 mean power SMD 0.21 (12 trials)."
-  },
-  {
-   "claim": "Sprint Performance",
-   "ours": "B",
-   "mine": "C",
-   "my_effect": "small",
-   "my_studies": 13,
-   "why_if_different": "Meta-analyses disagree: Wang 2025 RSA peak power +5.28 W (13 trials) but its own low-dose (<6 mg/kg) pooled result is null; Lopes-Silva 2019 found no RSA effect; the soccer meta found none for repeated sprints (-0.02 s). Low consistency -> C. Our B rests on one review; see F2."
-  },
-  {
-   "claim": "Alertness",
-   "ours": "B",
-   "mine": "B",
-   "my_effect": "small",
-   "my_studies": 31,
-   "why_if_different": "Klove 2025 attention: RT g=0.28, accuracy g=0.27 across 31 trials in rested adults; bigger under sleep loss (Wang 2026 military vigilance SMD 0.73, 7 trials). Small in the rested buyer -> B, not A. Examine grades attention A, moderate improvement; their pooled estimate appears to mix rested and sleep-deprived settings, and for a rested buyer Klove's g of 0.27 to 0.28 is small, so B stands."
-  },
-  {
-   "claim": "Reaction Time",
-   "ours": "B",
-   "mine": "B",
-   "my_effect": "small",
-   "my_studies": 31,
-   "why_if_different": "Klove g=0.28 (31 trials, good); Yang 2026 athletes SMD -0.62 but I2=85%, PI crosses null, GRADE very low. Averaging the two, small and reasonably consistent."
-  },
-  {
-   "claim": "Cognition",
-   "ours": "C",
-   "mine": "C",
-   "my_effect": "mixed",
-   "my_studies": 21,
-   "why_if_different": "Wang 2026 working memory: SMD 0.09, ns, 21 trials; attention improves (Klove); complex cognition only under sleep loss (SMD 0.54). Real split by domain -> mixed -> C."
-  },
-  {
-   "claim": "Fatigue",
-   "ours": "B",
-   "mine": "B",
-   "my_effect": "moderate",
-   "my_studies": 21,
-   "why_if_different": "Doherty 2005 RPE -5.6%, ES -0.47 (21 trials); Glaister 2018 RPE -0.8 points (26 trials, n=147). But Ferreira 2021 found no RPE effect in resistance training and the 2026 team-sport meta none for perceived fatigue, so consistency moderate -> B not A."
-  },
-  {
-   "claim": "Body Fat",
-   "ours": "D",
-   "mine": "C",
-   "my_effect": "small",
-   "my_studies": 13,
-   "why_if_different": "Tabrizi 2019: 13 RCTs, dose-response only (beta 0.36 for fat mass on a double-log scale; no kg figure), I2=94%; Malek 2006 8-week RCT null for fat mass; many trials bundle green tea. Early and conflicting -> C; D is arguable. I accept D: the pooled result is only a slope with I-squared 91% and the implied change is under a kilogram, which is how protein powder's -0.66 kg was graded."
-  },
-  {
-   "claim": "Metabolic Rate",
-   "ours": "B",
-   "mine": "B",
-   "my_effect": "small",
-   "my_studies": 6,
-   "why_if_different": "Hursel 2011 caffeine-only: +429 kJ (4.8%) over 24 h, 6 articles/18 conditions; Dulloo 1989 +150 kcal/day in lean; Belza +6% over 4 h. Consistent but ~100 kcal/day is small in real life; fewer than 10 studies -> B."
-  },
-  {
-   "claim": "Appetite",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "none",
-   "my_studies": 6,
-   "why_if_different": "Panek-Shirley 2018 found only a transient 10% drop at 1 mg/kg (and none at 3 mg/kg); Gavrieli 2011, Schubert 2014 (x2) and Belza 2009 all null for ad libitum intake; Schubert 2017 review calls it equivocal."
-  },
-  {
-   "claim": "Sleep Quality",
-   "ours": "F",
-   "mine": "F",
-   "my_effect": "moderate",
-   "my_studies": 22,
-   "why_if_different": "Chang 2025 (22 PSG trials): total sleep time -34.7 min, efficiency -4.74%, deep sleep -1.01%; Gardiner 2023 (24 trials): -45 min, -7%. Clearly worsens."
-  },
-  {
-   "claim": "Falling Asleep",
-   "ours": "F",
-   "mine": "F",
-   "my_effect": "small",
-   "my_studies": 22,
-   "why_if_different": "Sleep onset latency +8.35 min (Chang 2025) and +9 min (Gardiner 2023); our house line is 10 min noticeable / 5 trivial, so a small real worsening -> F, not D."
-  },
-  {
-   "claim": "Anxiety",
-   "ours": "F",
-   "mine": "F",
-   "my_effect": "small",
-   "my_studies": 15,
-   "why_if_different": "Zhang 2026: anxiety SMD +0.51 (16 comparisons) but PI crosses null and certainty is very low; dose-split is the real story (>200 mg SMD 0.97; <=200 mg -0.05). Negaresh 2026: anxiety log OR 1.29, dose-dependent. Worsens -> F, but this belongs as a Caution safety row with the dose in the label, not a benefit row. Our 15 is the review total; the anxiety comparisons came from 12 trials (F1)."
-  },
-  {
-   "claim": "Blood Pressure",
-   "ours": "D",
-   "mine": "F",
-   "my_effect": "small",
-   "my_studies": 8,
-   "why_if_different": "Abbas-Hashemi 2023 (8 trials, 11 effect sizes): SBP +1.94, DBP +1.66 mmHg; Noordzij 2005 caffeine-only strata: SBP +4.16, DBP +2.41 (coffee only +1.22). Against our BP line (5 noticeable / 2 trivial) this straddles trivial and small; I grade the pure-caffeine number, so small worsening -> F, with D defensible. See F10: D follows from the newest pool (1.94 mmHg), but the caffeine-pill estimate (4.16 mmHg) would be small, and 3.6 mmHg is graded small for beetroot on this index."
-  },
-  {
-   "claim": "Heart Rate",
-   "ours": "Caution",
-   "mine": "Caution",
-   "my_effect": "Tachycardia more likely, dose-dependent",
-   "my_studies": 38,
-   "why_if_different": "Glaister 2018: no change in exercise heart rate (p=.99, n=207) and HRV metas null, but Negaresh 2026 (38 trials, mean 4.9 mg/kg) finds >4-fold odds of self-reported tachycardia rising with dose. A measured signal that isn't settled -> Caution, not Safe."
-  },
-  {
-   "claim": "Atrial Fibrillation",
-   "ours": "Likely Safe",
-   "mine": "Safe",
-   "my_effect": "No harm found",
-   "my_studies": 2,
-   "why_if_different": "CRAVE RCT: premature atrial contractions 58 vs 53/day, RR 1.09 (0.98-1.20); DECAF RCT: 1 cup/day cut AF recurrence (HR 0.61); Caldeira meta of 115,993 people: no raised risk. Only 2 RCTs, so Likely Safe is defensible, but the trials are large and the direction is the opposite of the worry. I accept Likely Safe: only two randomized trials measured it, which is exactly what the Likely Safe rule covers."
-  },
-  {
-   "claim": "Insulin Sensitivity",
-   "ours": "Caution",
-   "mine": "Caution",
-   "my_effect": "Lower for a few hours after a dose",
-   "my_studies": 7,
-   "why_if_different": "Shi 2016: 7 RCTs, insulin sensitivity index SMD -2.06 (-2.67 to -1.44), every trial in the same direction. Acute only, and long-term coffee drinking tracks with less diabetes, so the row must say 'short-lived, no long-term harm shown'."
-  },
-  {
-   "claim": "Headaches",
-   "ours": "C",
-   "mine": "C",
-   "my_effect": "mixed",
-   "my_studies": 20,
-   "why_if_different": "Points both ways: Negaresh 2026 headache odds up on caffeine (log OR 0.74, dose-dependent); Derry 2014 Cochrane (20 studies, 4262 analysed) shows 100 mg+ added to an analgesic helps 5-10% more people, NNT ~14; Randa 2026 and Juliano 2004 show missing your usual caffeine causes headache in ~50%."
-  },
-  {
-   "claim": "Hydration",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "none",
-   "my_studies": 16,
-   "why_if_different": "Zhang 2015 (16 studies, 28 effect sizes): urine volume +109 mL at rest (ES 0.29) but no effect during exercise (ES 0.10, p=.248); Armstrong's 11-day controlled trial found no change in any hydration marker. Nothing a drinker needs to act on."
-  },
-  {
-   "claim": "Muscle Soreness",
-   "ours": "C",
-   "mine": "C",
-   "my_effect": "mixed",
-   "my_studies": 7,
-   "why_if_different": "Zhang 2026 pooled perceptual recovery g=-0.161, ns (7 studies, 26 effect sizes, GRADE very low); Mercan 2026 narrative count: 4 of 6 soreness studies found a reduction, 2 none or worse. A real split -> C. See F10 for the cross-supplement comparison with creatine."
-  },
-  {
-   "claim": "Recovery",
-   "ours": "C",
-   "mine": "C",
-   "my_effect": "small",
-   "my_studies": 9,
-   "why_if_different": "Zhang 2026: only functional performance during recovery improves (g=-0.208, 9 studies, moderate certainty, PI -0.444 to 0.028 crossing null); perceptual and physiological recovery null, sleep worse (g=0.751). Small and domain-specific -> C. Our 16 is the whole review; the quoted functional estimate comes from 9 studies (F8)."
-  }
- ],
- "findings": [
-  {
-   "id": "F1",
-   "severity": "high",
-   "where": "Anxiety",
-   "problem": "studies is 15, taken from the review's overall total. Zhang 2026's anxiety synthesis is 16 comparisons from 12 randomized trials; 15 is the number of trials in the whole review, which the rubric forbids using for a single claim. studies_basis repeats the error ('15 randomized trials contributing to the anxiety comparisons').",
-   "fix": "Set studies to 12 and reword the basis: 16 comparisons from 12 trials, of which 11 acute comparisons were in non-psychiatric adults (SMD 0.38, 95% CI -0.02 to 0.79).",
-   "evidence_pmids": [
-    "43022033"
-   ]
-  },
-  {
-   "id": "F2",
-   "severity": "high",
-   "where": "Sprint Performance",
-   "problem": "Graded B on a single meta-analysis with no contrary evidence cited, and the grade_reason ('thirteen trials agree with very little variation, I-squared 7%') overstates it. Three reviews find no repeated-sprint effect: Lopes-Silva 2019 (total work g -0.01, best sprint -0.02, last sprint -0.27, all null), the soccer review (repeated sprints MD -0.02 s, 95% CI -0.09 to 0.04, certainty very low to low) and Gomez-Bruton in women, which Wang's own discussion concedes. Wang pooled with fixed effects, its funnel plot showed substantial asymmetry, it converted running sprint times into watts with a formula, and its own sub-6 mg/kg estimate is null (2.16 W, p = 0.40) at the very dose range the page recommends.",
-   "fix": "Add Lopes-Silva 2019 and the soccer review as the evidence against, set consistency to low, and grade C; or keep B only with a grade_override that says why the newest review outweighs three null ones.",
-   "evidence_pmids": [
-    "41228548",
-    "31036532",
-    "33666113"
-   ]
-  },
-  {
-   "id": "F3",
-   "severity": "high",
-   "where": "Body Fat",
-   "problem": "The headline number is Tabrizi's beta for body WEIGHT (0.29, about 22% per doubling of intake), but the row is Body Fat; the fat-mass beta in the same review is 0.36 (about 28%). The row also says 'In a trial where people lost 3 kg, it works out to well under an extra kilogram', which reads as a real trial when it is arithmetic on a double-log slope.",
-   "fix": "Use the fat-mass beta (0.36, 95% CI 0.24 to 0.48, I-squared 94%) as the row's number, keep the weight beta in groups, and rewrite the illustration as hypothetical ('if someone lost 3 kg...').",
-   "evidence_pmids": [
-    "30335479"
-   ]
-  },
-  {
-   "id": "F4",
-   "severity": "medium",
-   "where": "Endurance",
-   "problem": "grade_reason says 'only a third of the trials were rated low risk of bias'. Martins 2026 reports 11 of 48 at low risk, which is 22.9%, with 37 unclear and 8 at high risk for blinding. Separately, the A rests on effect = moderate, which comes from the 4 to 6 mg/kg subgroup (SMD -0.52) while the overall time-trial effect is 0.28 and the real-world gain of 2.18 to 2.26% only just clears our 2% 'clearly noticeable' line; sodium bicarbonate's 0.22 to 0.32 is graded small on this index.",
-   "fix": "Correct the fraction to about a fifth, and either record a grade_override for A (48 trials, consistent direction, the best-evidenced ergogenic aid) or state in grade_reason why the dose-specific subgroup is the right number for this row when the overall pooled effect is not.",
-   "evidence_pmids": [
-    "42356375",
-    "30094798"
-   ]
-  },
-  {
-   "id": "F5",
-   "severity": "medium",
-   "where": "Alertness",
-   "problem": "The row says a long-running argument holds that for daily drinkers much of the lift is undoing overnight withdrawal and that 'one large trial supports that', and a group repeats it ('in one large trial caffeine lifted alertness in medium to high consumers but did little beyond reducing sleepiness in people who rarely drink it'). No such trial is among the row's sources, so it is cited from nowhere, and it sits against both the row's own meta-analysis (effect unrelated to habitual consumption) and the page's tolerance myth.",
-   "fix": "Open and cite the withdrawal-reversal trial, or cut both sentences and keep Klove's finding.",
-   "evidence_pmids": [
-    "40335666"
-   ]
-  },
-  {
-   "id": "F6",
-   "severity": "medium",
-   "where": "Fatigue",
-   "problem": "'that accounts for roughly a third of the performance benefit by the authors' own estimate' misreads Doherty 2005, which reports that perceived exertion during exercise 'could account for approximately 29% of the variance in the improvement in exercise performance'. Variance explained in a regression is not a share of the benefit.",
-   "fix": "Say that effort ratings explained about 29% of the variation between trials in how much performance improved, which the authors read as a partial explanation.",
-   "evidence_pmids": [
-    "15773860"
-   ]
-  },
-  {
-   "id": "F7",
-   "severity": "medium",
-   "where": "Headaches and Heart Rate",
-   "problem": "Both rows use 38, Negaresh 2026's count of trials eligible for meta-analysis overall (48 in the review). The headache odds and the tachycardia odds are each pooled from an unstated subset, so 38 is a review total standing in for two different per-outcome counts. The Headaches row is also mostly built on other evidence: Derry's 20 Cochrane studies for the painkiller add-on and Juliano's withdrawal review.",
-   "fix": "Take the per-outcome counts from Negaresh's forest plots, or count by hand and record counted_trials. For Headaches, consider basing studies on the Cochrane 20 and naming the other strands in the row.",
-   "evidence_pmids": [
-    "42033594",
-    "25502052"
-   ]
-  },
-  {
-   "id": "F8",
-   "severity": "medium",
-   "where": "Recovery",
-   "problem": "studies is 16, the number contributing to the whole three-level meta-analysis, but the only result the row quotes (functional performance during recovery, g = -0.208) comes from 9 studies and 30 effect sizes. The perceptual domain is 7 studies and the sleep domain 4.",
-   "fix": "Set studies to 9 and say in the basis which domain the number belongs to.",
-   "evidence_pmids": [
-    "42823978"
-   ]
-  },
-  {
-   "id": "F9",
-   "severity": "medium",
-   "where": "Insulin Sensitivity",
-   "problem": "The row says 'the pooled effect is large' without saying how thin it is. Shi 2016's 7 trials total 70 participants (7 to 12 each), almost all lean young men, and the pool is not all oral caffeine supplements: Keijzers gave 3 mg/kg intravenously, and Moisey (x2) and Greenberg compared caffeinated with decaffeinated coffee.",
-   "fix": "Add inside the row that the 7 trials together had 70 people, mostly lean young men, that one gave caffeine intravenously and three compared coffee with decaf, and that no trial followed the dip beyond a few hours.",
-   "evidence_pmids": [
-    "28031026"
-   ]
-  },
-  {
-   "id": "F10",
-   "severity": "medium",
-   "where": "Muscle Soreness and Blood Pressure (same claim, same standard)",
-   "problem": "Muscle Soreness: caffeine's pooled perceptual estimate is -0.161 and not statistically clear, and it grades C/mixed, while creatine's larger but equally unclear -0.66 at 24 hours grades D/none and HMB's 0 of 5 trials grades D. Caffeine is being rewarded for a narrative 4-of-6 count that the newer pooled analysis contradicts. Blood Pressure: D follows from Abbas-Hashemi's 1.94 mmHg, but beetroot's 3.6 mmHg and magnesium's 2.5 mmHg are graded small on this index, and Noordzij's caffeine-only strata (4.16 mmHg systolic, median 410 mg/day) is the pill-specific estimate this index is actually about.",
-   "fix": "Either move Muscle Soreness to D/none on the pooled result (and say the narrative split is why it is not a confident D), or re-examine creatine's and HMB's rows. For Blood Pressure, state in grade_reason why the 8-trial 2023 pool beats the caffeine-only strata, or grade F/small on the pill number.",
-   "evidence_pmids": [
-    "42823978",
-    "43012808",
-    "38057002",
-    "15834273"
-   ]
-  },
-  {
-   "id": "F11",
-   "severity": "medium",
-   "where": "Dose and safety, upper_limit",
-   "problem": "'Acute lethality sits far higher, around 10 g' has no source among the four safety sources, and it is the kind of number a reader will repeat. The 300 mg a day in pregnancy and 2.5 mg per kg a day in children also go beyond the quoted Wikoff text, although they are that review's conclusions.",
-   "fix": "Cite a source for the lethal dose or cut the sentence, and extend the Wikoff quote to cover the pregnancy and child limits.",
-   "evidence_pmids": [
-    "28438661"
-   ]
-  },
-  {
-   "id": "F12",
-   "severity": "low",
-   "where": "Muscle Strength and Muscle Endurance",
-   "problem": "Both rows show 14 studies, from the capsule review, while the numbers shown to the visitor come from elsewhere: 2.01 kg on bench press from 7 studies and 0.87 reps from 15 studies (Ferreira), about 7% in knee extensors from Warren's 27 MVC trials, and the standardized 0.18 and 0.30 from an umbrella review of 9 meta-analyses. A reader sees a count smaller than the evidence behind the figures. The group text also gives 'weighted mean difference 7.59' with no unit.",
-   "fix": "Either count the trials behind the figure you show or say in the basis that 14 is the capsule-only count while the effect sizes come from wider pools; drop or unit the 7.59.",
-   "evidence_pmids": [
-    "38674836",
-    "20019636",
-    "32551869",
-    "39170391"
-   ]
-  },
-  {
-   "id": "F13",
-   "severity": "low",
-   "where": "Hydration row and myth 1",
-   "problem": "The row and the first myth are the same content: one source, the same 109 mL, the same 'unwarranted' conclusion, in the same words. A visitor reads it twice.",
-   "fix": "Keep the myth, which is where buyers meet this idea, and drop the row; or keep the row and cut the myth to one line that points at it.",
-   "evidence_pmids": [
-    "25154702"
-   ]
-  }
- ],
- "examine": [
-  {
-   "claim": "Endurance",
-   "our_grade": "A",
-   "their_grade": "A",
-   "their_view": "Aerobic exercise metrics graded A, moderate improvement; their aerobic FAQ puts it at a 2 to 4% gain with 3 to 6 mg/kg about 60 minutes before, while their general benefits FAQ hedges to 'small to moderate'.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Alertness",
-   "our_grade": "B",
-   "their_grade": "A",
-   "their_view": "Attention graded A, moderate improvement, over 29 trials and 25 meta-analyses; they also credit restored alertness and less drowsiness in mental fatigue.",
-   "agree": "partly"
-  },
-  {
-   "claim": "Reaction Time",
-   "our_grade": "B",
-   "their_grade": "not visible",
-   "their_view": "The reaction time cell came back blank in search results; their text calls the trial evidence mixed, with one crossover finding 6 mg/kg but not a low dose improved it.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Power Output",
-   "our_grade": "B",
-   "their_grade": "B",
-   "their_view": "Anaerobic capacity graded B, small improvement.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Sprint Performance",
-   "our_grade": "B",
-   "their_grade": "C",
-   "their_view": "Agility graded C, small improvement; the closest visible sprint-type entry. Their study summaries include both positive and null caffeine sprint trials.",
-   "agree": "partly"
-  },
-  {
-   "claim": "Muscle Strength",
-   "our_grade": "B",
-   "their_grade": "not visible",
-   "their_view": "The strength cell was blank in search results; their summaries describe small effect sizes for upper- and lower-body strength, including a women-only meta-analysis.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Muscle Endurance",
-   "our_grade": "B",
-   "their_grade": "not visible",
-   "their_view": "Blank cell; the muscular endurance condition page lists caffeine with 627 participants and no grade shown. Their summaries report a small improvement.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Sleep Quality",
-   "our_grade": "F",
-   "their_grade": "F",
-   "their_view": "Sleep duration graded F, small detriment; they advise coffee at least 9 hours before bed and note 100 mg near bedtime may affect sleep. They call the size small where we call it moderate (35 to 45 minutes).",
-   "agree": "partly"
-  },
-  {
-   "claim": "Anxiety",
-   "our_grade": "F",
-   "their_grade": "not visible",
-   "their_view": "Listed among side effects with no visible grade; they highlight a crossover trial where a single moderate dose did not raise anxiety in people with panic disorder, which is softer than our row.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Blood Pressure",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "No visible grade; they say caffeine can raise blood pressure for 3 to 4 hours, that this usually lessens with regular intake, and that long-term effects in people with hypertension are less clear.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Metabolic Rate",
-   "our_grade": "B",
-   "their_grade": "not visible",
-   "their_view": "No visible grade. They cite a 94-trial meta-analysis of acute caffeine raising fat metabolism by a small to moderate effect, unaffected by sex, fitness or dose, which is evidence for the Fat Oxidation claim this file proposes rather than against our row.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Body Fat",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "No visible grade; their coffee material says the weight effects of coffee are mostly caffeine's doing and that the human data are confounded.",
-   "agree": "cannot tell"
-  }
- ],
- "overall": {
-  "accuracy": 8,
-  "clarity": 9,
-  "organization": 8,
-  "ready": "after fixes"
- }
+  "resolutions": [
+    {
+      "id": "F1",
+      "action": "fixed",
+      "what": "Anxiety is now 12 trials, not 15. The basis says 16 comparisons from 12 randomized trials, and the row now also gives the estimate restricted to the 11 acute comparisons in people without a psychiatric diagnosis (SMD 0.38, 95% CI -0.02 to 0.79, p = 0.06), which is the number closest to our buyer. The grade stays F on the overall 0.51 plus the dose split and the athlete side-effect review.",
+      "evidence_pmids": [
+        "43022033",
+        "42033594"
+      ]
+    },
+    {
+      "id": "F2",
+      "action": "fixed",
+      "what": "Both nulls are in: Lopes-Silva 2019 (total work g -0.01, best sprint -0.02) and the soccer review (repeated sprints -0.02 s, 95% CI -0.09 to 0.04). Searching for a one-off sprint review turned up Zhou 2026, a 97-study three-level meta-analysis that reports single sprint time (17 studies, g -0.34, I-squared 19%, GRADE high) separately from repeated sprint ability (18 studies, g -0.34). The row now separates the two, counts 17, consistency moderate, quality good, and stays B.",
+      "evidence_pmids": [
+        "43101109",
+        "31036532",
+        "33666113",
+        "41228548"
+      ]
+    },
+    {
+      "id": "F3",
+      "action": "fixed",
+      "what": "The row now leads with the fat mass beta, 0.36 (95% CI 0.24 to 0.48, I-squared 94%, about 28% per doubling of intake), keeps the weight and BMI betas in groups, and frames the 3 kg illustration as arithmetic on a slope, not a trial.",
+      "evidence_pmids": [
+        "30335479"
+      ]
+    },
+    {
+      "id": "F4",
+      "action": "fixed",
+      "what": "You were right twice. The fraction is now 'about a fifth, 11 of 48'. On the effect: the rubric says use the main pooled result, and that is 2.18% at 4 to 6 mg per kg, 2.14% at 3 mg per kg or less, with an overall standardized 0.28, so the size is small and the grade is B. No override. Martins' own caution that a larger SMD does not mean a larger real-world gain is quoted in the row.",
+      "evidence_pmids": [
+        "42356375",
+        "30094798"
+      ]
+    },
+    {
+      "id": "F5",
+      "action": "partly",
+      "what": "Disputed in part: Rogers 2013 was already cited in the row, as counter_sources, which is where evidence against our grade belongs. The sentence now names it as a 379 person withdrawal trial so a reader can see what it is.",
+      "evidence_pmids": [
+        "23108937",
+        "40335666"
+      ]
+    },
+    {
+      "id": "F6",
+      "action": "fixed",
+      "what": "Rewritten to say effort ratings explained about 29% of the variation between trials in how much performance improved, which the authors read as a partial explanation. Doherty's regression sentence is now quoted in the row.",
+      "evidence_pmids": [
+        "15773860"
+      ]
+    },
+    {
+      "id": "F7",
+      "action": "fixed",
+      "what": "Headaches now counts the Cochrane 20 (4262 participants in the caffeine analyses), with the NNT of 14 as the row's leading number and the other two strands named in the basis. Heart Rate now counts 26, the submaximal exercise review whose heart rate analysis covered 207 participants, and the basis says plainly that the tachycardia odds come from an unnumbered subset of Negaresh's 38. Neither review reports per-outcome counts; that gap is logged in unsure.",
+      "evidence_pmids": [
+        "25502052",
+        "42033594",
+        "28872376"
+      ]
+    },
+    {
+      "id": "F8",
+      "action": "fixed",
+      "what": "Recovery is now 9 studies, 125 participants, with the basis naming the functional performance domain and giving the perceptual (7) and sleep (4) counts.",
+      "evidence_pmids": [
+        "42823978"
+      ]
+    },
+    {
+      "id": "F9",
+      "action": "fixed",
+      "what": "The row now says 7 trials with 70 people between them, 7 to 12 each, six of them men only, one giving caffeine by drip and three comparing coffee with decaf, and that nobody followed the dip past a few hours.",
+      "evidence_pmids": [
+        "28031026"
+      ]
+    },
+    {
+      "id": "F10",
+      "action": "fixed",
+      "what": "Blood Pressure moves to F on the caffeine-pill estimate (4.16 mmHg systolic, 7 trials, median 410 mg a day for a week or more), with the 2023 supplement pool kept in the row and in counter_evidence, and a sentence on who should care. Muscle Soreness stays C, and the row now explains why: the six soreness trials split 4 to 2, a real disagreement, while the pooled perceptual result is flat; we say in counter_evidence that on the pooled result alone it would be a D.",
+      "evidence_pmids": [
+        "15834273",
+        "38057002",
+        "43012808",
+        "42823978"
+      ]
+    },
+    {
+      "id": "F11",
+      "action": "fixed",
+      "what": "Sourced rather than cut. Wikoff carries Health Canada's comparators verbatim, '400 mg/day for adults [10 g for lethality], 300 mg/day for pregnant women, and 2.5 mg/kg/day for children and adolescents', so the quote now covers the lethal dose, pregnancy and children, and the text says these are that review's comparators and that it was industry funded.",
+      "evidence_pmids": [
+        "28438661"
+      ]
+    },
+    {
+      "id": "F12",
+      "action": "fixed",
+      "what": "Counts now come from the dedicated strength and endurance meta-analysis: Muscle Strength 27 maximum contraction trials (ES 0.19), Muscle Endurance 23 trials (ES 0.28, open end-point tests only). Each basis says which pool each number comes from, including the umbrella of 9 meta-analyses and the 14 capsule trials. The unitless 7.59 is gone; the group now just says the capsule gain was clear in men and not in women. Zhou 2026 adds 14 team-sport trials for strength (g 0.20) and a 4-study null for muscle endurance.",
+      "evidence_pmids": [
+        "20019636",
+        "39170391",
+        "38674836",
+        "43101109"
+      ]
+    },
+    {
+      "id": "F13",
+      "action": "fixed",
+      "what": "The Hydration row is dropped and the myth keeps the evidence, which is where buyers meet the claim. Hydration is not one of caffeine's required claims, and the reason for dropping it is recorded in unsure and in the report to the lead.",
+      "evidence_pmids": [
+        "25154702"
+      ]
+    },
+    {
+      "id": "Endurance",
+      "action": "fixed",
+      "what": "Agreed with your blind B and graded B, effect small. The 2.18% and 2.26% figures do not clearly pass our 2% line and the overall standardized effect is 0.28, the same range as sodium bicarbonate's small. A stays available to the lead only as an explicit override.",
+      "evidence_pmids": [
+        "42356375",
+        "30094798"
+      ]
+    },
+    {
+      "id": "Sprint Performance",
+      "action": "partly",
+      "what": "Kept at B rather than moving to C, on new evidence rather than the old single review: Zhou 2026 pools 17 studies of one-off sprint time (g -0.34, GRADE high) and 18 of repeated sprints (g -0.34, I-squared 13%). Consistency is moderate because Lopes-Silva and the soccer review found nothing, and both are now cited in the row.",
+      "evidence_pmids": [
+        "43101109",
+        "31036532",
+        "33666113"
+      ]
+    },
+    {
+      "id": "Blood Pressure",
+      "action": "fixed",
+      "what": "Moved to F, your blind grade. The pill-specific estimate of 4.16 mmHg systolic is above our 2 mmHg trivial line and is what this page's readers are actually taking.",
+      "evidence_pmids": [
+        "15834273",
+        "38057002"
+      ]
+    },
+    {
+      "id": "Atrial Fibrillation",
+      "action": "disputed",
+      "what": "Stays Likely Safe. Only two randomized trials measured it directly, which is exactly the 1 to 3 trial case the rubric gives Likely Safe, whatever their size. You also accepted Likely Safe as defensible in the blind grade.",
+      "evidence_pmids": [
+        "36947466",
+        "41206802",
+        "24009307"
+      ]
+    },
+    {
+      "id": "Body Fat",
+      "action": "fixed",
+      "what": "Stays D, which you accepted, and the number is now the fat mass slope rather than the weight slope.",
+      "evidence_pmids": [
+        "30335479"
+      ]
+    }
+  ]
 }

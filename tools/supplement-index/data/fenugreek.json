@@ -20,7 +20,7 @@
    "quality": "serious_concerns",
    "grade": "D",
    "grade_override": null,
-   "grade_reason": "Eight trials in men. Total testosterone rose slightly, but in the lifter trial with clear before and after numbers the gap was only about 14 ng/dL. Free testosterone, the part your body can use, didn't clearly change. Most trials used the maker's product or money, and the review rated the evidence very low.",
+   "grade_reason": "Pooled together, eight trials in men show a slight rise in total testosterone and no clear change in free testosterone. In one lifter trial the gap was only about 14 ng/dL. Another showed a far bigger gap, but mainly because testosterone fell on placebo. Most trials used the maker's product or money, and the review rated the evidence very low.",
    "safety_label": null,
    "effect_number": "Total testosterone in blood: SMD 0.25 (95% CI 0.02 to 0.48), a small nudge the review could not turn into ng/dL. One trial in lifters: about 14 ng/dL more than placebo, not a clear difference. Free testosterone: SMD 0.08 (-0.48 to 0.63), no clear change.",
    "real_life": "In 55 men who lifted for 8 weeks, testosterone went from 405 to 453 ng/dL on fenugreek and from 388 to 421 on placebo. You'd likely need a gap of around 100 to notice anything.",
@@ -370,7 +370,7 @@
      "funding_or_coi": "Tested a Gencor product (Libifem)."
     }
    ],
-   "counter_evidence": "Three trials found no extra strength over placebo, including one co-written by employees of the maker.",
+   "counter_evidence": "Two trials in lifters found no extra strength over placebo, including one co-written by employees of the maker. A third measured strength but its summary reports no gain.",
    "counter_sources": [
     {
      "pmid": "30356905",
@@ -395,18 +395,6 @@
      "read": "abstract",
      "finding_quote": "Significant main effects for time (p ≤ .05) were noted for bench- and leg-press 1RM, lean body mass, and estradiol.",
      "funding_or_coi": "Extract linked to its maker, Indus Biotech (per Yang 2026)."
-    },
-    {
-     "pmid": null,
-     "doi": "10.31989/ffhd.v8i11.565",
-     "title": "Furosap, a novel Fenugreek seed extract improves lean body mass and serum testosterone in a randomized, placebo-controlled, double-blind clinical investigation",
-     "first_author": "Guo R",
-     "year": 2018,
-     "journal": "Functional Foods in Health and Disease",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Furosap supplementation significantly increased mean lean body mass and fat-free mass compared to subjects receiving placebo.",
-     "funding_or_coi": "Industry funded (per Yang 2026)."
     }
    ],
    "counted_trials": [
@@ -1506,7 +1494,7 @@
    "quality": "serious_concerns",
    "grade": "Caution",
    "grade_override": null,
-   "grade_reason": "A safety review describes birth defects and pregnancy loss, mostly in animals given fenugreek, along with some human reports. A second review lists it among plants to avoid in pregnancy. Nobody has set a safe amount for supplements.",
+   "grade_reason": "A safety review describes birth defects and pregnancy loss, mostly in animals given fenugreek, along with some human reports. A second review lists it among plants to avoid in pregnancy. We found no agreed safe amount for supplements.",
    "safety_label": "Avoid while pregnant",
    "effect_number": "No reliable number for people.",
    "real_life": "Two separate reviews, one on fenugreek and one on herbs in pregnancy, both say to avoid it.",
@@ -1518,7 +1506,7 @@
    ],
    "dose": "Any supplement dose",
    "duration": "Any time during pregnancy",
-   "plain_english": "Don't take fenugreek supplements if you're pregnant or trying to be. Animal studies found birth defects and pregnancy loss, and nobody has shown a safe supplement dose in people. A pinch as a spice in food is a far smaller amount than a capsule.",
+   "plain_english": "Don't take fenugreek supplements if you're pregnant or trying to be. Animal studies found birth defects and pregnancy loss, and we found no proof that any supplement dose is safe in pregnancy. A pinch as a spice in food is a far smaller amount than a capsule.",
    "sources": [
     {
      "pmid": "27498339",
@@ -2002,7 +1990,7 @@
   },
   {
    "claim": "It works like a natural steroid",
-   "reality": "Not close. In lifters, the average testosterone gap over placebo was tiny, and reviews found no clear extra muscle. Steroids raise testosterone far above normal. Fenugreek leaves you in your normal range.",
+   "reality": "Not close. In one trial in lifters, testosterone ended only about 14 ng/dL ahead of placebo, and reviews found no clear extra muscle. Steroids raise testosterone far above normal. Fenugreek leaves you in your normal range.",
    "sources": [
     {
      "pmid": "30356905",
