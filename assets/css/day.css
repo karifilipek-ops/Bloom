@@ -1103,6 +1103,10 @@ html body.clean main .lvl-p { margin: 0 0 18px; font-family: var(--f-type); font
 .lvl-fields > .lvl-sex { grid-column: 1 / -1; }
 html body.clean main .lvl-fields .unit-wrap input { padding-right: 40px; }
 html body.clean main .lvl-fields :is(input, select) { min-height: var(--h-choice); }
+html body.clean main .lvl-fields select { padding-right: 34px; background: #fff linear-gradient(45deg, transparent 50%, var(--text) 50%) calc(100% - 19px) 50% / 6px 6px no-repeat;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%), linear-gradient(135deg, var(--text) 50%, transparent 50%); background-position: calc(100% - 19px) 50%, calc(100% - 13px) 50%; }
+html body.clean main .lvl-fields select:has(option[value=""]:checked) { color: var(--ink-soft); }
+html body.clean main .lvl-fields .field-invalid select { border: 2px solid var(--err); background-color: #fff8f9; }
 
 .lvl-card { --row: 46px; background: #fff; border: 1px solid var(--tile-edge); border-radius: 14px; padding: 18px 14px 6px; font-family: var(--f-type); color: var(--text); }
 .lvl-card:focus { outline: none; }
@@ -1110,6 +1114,7 @@ html body.clean main .lvl-fields :is(input, select) { min-height: var(--h-choice
 .lvl-top { text-align: center; }
 .lvl-k { font-size: 20px; letter-spacing: .03em; line-height: 1.1; color: var(--ink-soft); }
 .lvl-v { margin: 4px 0 6px; font-size: clamp(38px, 11.5vw, 48px); letter-spacing: .02em; line-height: 1; text-shadow: var(--px-drop); }
+.lvl-m { max-width: 34ch; margin: 0 auto 8px; font-size: 20px; letter-spacing: .02em; line-height: 1.15; color: var(--ink-soft); text-wrap: balance; }
 .lvl-s { font-size: 22px; letter-spacing: .02em; line-height: 1.1; }
 .lvl-ladder { position: relative; margin: 16px 0 12px; }
 .lvl-ladder ol { list-style: none; margin: 0; padding: 0; }
@@ -1136,9 +1141,9 @@ body.clean .lvl .method .tbl-wrap { margin: 0 -4px; }      /* the table is as wi
 @media (max-width: 360px) {
   body.clean .lvl table.tbl.fit th, body.clean .lvl table.tbl.fit td { padding: 8px 2px; font-size: 15px; }
   .lvl-card { padding-inline: 10px; }
-  .lvl-ladder li { padding: 0 84px 0 8px; font-size: 20px; }
+  .lvl-ladder li { padding: 0 75px 0 8px; font-size: 20px; letter-spacing: 0; }
   .lvl-ladder li small { display: none; }                 /* the unit is on the line above */
-  .lvl-rail { right: 56px; } .lvl-rail b { left: calc(100% + 9px); padding-inline: 6px; font-size: 18px; }
+  .lvl-rail { right: 49px; } .lvl-rail b { left: calc(100% + 9px); padding-inline: 6px; font-size: 18px; }
 }
 @media (min-width: 561px) {
   .lvl-fields { grid-template-columns: 1.3fr 1fr 1fr; gap: 24px 16px; }

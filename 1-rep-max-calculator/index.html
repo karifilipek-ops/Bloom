@@ -96,7 +96,8 @@
               <div class="field">
                 <label for="age">Age</label>
                 <select id="age">
-                  <option value="1" selected>Under 35</option>
+                  <option value="" selected disabled hidden>Pick yours</option>
+                  <option value="1">Under 35</option>
                   <option value="0.95">35–44</option>
                   <option value="0.88">45–54</option>
                   <option value="0.81">55–64</option>
@@ -112,6 +113,7 @@
               <div class="lvl-top">
                 <div class="lvl-k" id="r-lvl-lift"></div>
                 <div class="lvl-v" id="r-level"></div>
+                <p class="lvl-m" id="r-level-m"></p>
                 <div class="lvl-s" id="r-level-s"></div>
               </div>
               <div class="lvl-ladder">
@@ -142,7 +144,7 @@
                 <p><strong>Advanced:</strong> roughly the average drug-free competitive powerlifter.</p>
                 <p><strong>Elite:</strong> roughly the top 10% of drug-free competitive powerlifters aged 18–35.</p>
                 <p><strong>Your bodyweight:</strong> a lifter twice as heavy isn't twice as strong. Strength grows closer to bodyweight to the power of 0.67, so I scale the levels that way instead of using simple “times bodyweight” numbers.</p>
-                <p><strong>Your age:</strong> strength peaks around 18–35 and slowly drops after that, so the levels come down for older lifters.</p>
+                <p><strong>Your age:</strong> strength peaks before about 35 and slowly drops after that, so the levels come down for older lifters.</p>
               </div>
             </details>
           </div>
@@ -248,7 +250,7 @@
       function share(r) { return (37 - r) / 36; }
       var ROWS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (r) { return [r, share(r)]; })
         .concat([["13–14", 0.65], ["15–16", 0.6], ["17–18", 0.55], ["19–20", 0.5]]);
-      var MOST_KG = { squat: 635, bench: 635, deadlift: 635, other: 1360 };      // more than anyone has lifted (machines go higher): a typo
+      var MOST_KG = { squat: 550, bench: 400, deadlift: 550, other: 1000 };      // well past what people lift (machines go higher): a typo, or kg typed as lb
 
       form.addEventListener("submit", function (e) { e.preventDefault(); calculate(); });
 
@@ -258,7 +260,7 @@
         if (!(w > 0)) return B.error(form, isNaN(w) ? "Please enter the weight you lifted." : "Please enter a weight above 0.", "weight");
         if (!r) return B.error(form, "Please pick how many reps you did.", "reps");
         var max = w / share(r);                                         // Brzycki
-        if (max / (metric() ? 1 : B.LB_PER_KG) > MOST_KG[lift()]) return B.error(form, "Please check the weight and reps: that's more than anyone has lifted.", "weight");
+        if (max / (metric() ? 1 : B.LB_PER_KG) > MOST_KG[lift()]) return B.error(form, "Please check the weight and reps: that looks too heavy to be right.", "weight");
         B.error(form, "");
         orm = max;
         $("r-1rm").textContent = B.fmt(orm);
@@ -276,6 +278,9 @@
       // ---------- strength level (this was the Strength Standards calculator until Dec 2026) ----------
       var LEVELS = ["Beginner", "Novice", "Intermediate", "Advanced", "Elite"];
       var LIFTS = ["squat", "bench", "deadlift"];
+      // One line under your level, so the word means something without opening anything (the same facts as "What the levels mean").
+      var MEANS = ["Typical once your form is good", "Typical after about 6–12 months of consistent training", "Typical after about 1–3 years of consistent training",
+        "About the average drug-free competitive powerlifter", "About the top 10% of drug-free competitive powerlifters"];
 
       // 1RM as a multiple of bodyweight AT THE REFERENCE BODYWEIGHT (80 kg men, 60 kg women).
       // Advanced ≈ median drug-free competitive lifter; Elite ≈ 90th percentile of competitors aged 18–35.
@@ -302,7 +307,7 @@
 
       // One of three things sits under your max: a line saying which lifts have levels, the questions about you, or your level.
       function level() {
-        if (wantLevel && !bodyOk()) wantLevel = false;
+        if (wantLevel && !(bodyOk() && sex() && $("age").value)) wantLevel = false;
         var part = !NAMES[lift()] ? "lvl-none" : wantLevel ? "lvl-out" : "lvl-ask";
         if (part === "lvl-out") drawLevel();
         swap(part, false);
@@ -318,13 +323,15 @@
         var done = Math.max(0, Math.min(1, (mine - lo) / (hi - lo || 1)));      // how far toward the next level
         $("r-lvl-lift").textContent = NAMES[which];
         $("r-level").textContent = at < 0 ? "Untrained" : LEVELS[at];
+        $("r-level-m").textContent = at < 0 ? "Not at the Beginner weight yet. Everyone starts here." : MEANS[at];
         $("r-level-s").textContent = at < 4 ? say(std[at + 1] - mine) + unit() + " to " + LEVELS[at + 1] : "Top level reached";
         $("lvl-rungs").innerHTML = LEVELS.map(function (n, i) {
-          return '<li class="' + (i <= at ? "on" : "") + (i === at ? " me" : "") + '"' + (i === at ? ' aria-current="true"' : "") + "><span>" + n + "</span><span>" + say(std[i]) + "<small>" + unit() + "</small></span></li>";
+          return '<li class="' + (i <= at ? "on" : "") + (i === at ? " me" : "") + '"' + (i === at ? ' aria-current="true"' : "") + "><span>" + n + "</span><span>" + say(std[i]) + "+<small>" + unit() + "</small></span></li>";
         }).reverse().join("") + (at < 0 ? '<li class="on me" aria-current="true"><span>Untrained</span></li>' : "");
-        // Each level is a step of the rail. "You" is always inside your own step, higher the closer the next level is.
+        // Each level is a step of the rail, from the weight that starts it ("225+") up to the next one's. "You" is drawn to scale
+        // inside your own step: 1 lb short of the next level is right under its line. The small ends keep you off the line itself.
         var steps = at < 0 ? 6 : 5, step = at < 0 ? 0 : at;
-        $("lvl").style.setProperty("--at", ((step + 0.25 + 0.5 * done) / steps).toFixed(4));
+        $("lvl").style.setProperty("--at", ((step + 0.08 + 0.84 * done) / steps).toFixed(4));
         var age = $("age"), who = [sex() === "m" ? "Male" : "Female", say(B.num("bw")) + unit(), age.options[age.selectedIndex].text];
         $("lvl-who").textContent = who.join(", ").replace("Under", "under");
         $("lvl-tbl-p").textContent = "One-rep maxes in" + unit() + " for your gender, bodyweight and age.";
@@ -378,6 +385,7 @@
         var msg = !(kg > 0) ? "Please enter your bodyweight."
           : !bodyOk() ? "Please check your bodyweight: it should be between " + (metric() ? "30 and 300 kg." : "66 and 660 lb.") : "";
         if (!B.error($("lvl-ask"), msg, "bw")) return;
+        if (!$("age").value) return B.error($("lvl-ask"), "Please pick your age.", "age");
         wantLevel = true; drawLevel();
         swap("lvl-out", true, function () { $("lvl-card").focus({ preventScroll: true }); reach($("lvl-card")); changed(); });
       }
@@ -410,7 +418,7 @@
         }
       };
 
-      // Leaving with a result up and coming back with the browser's Back: the same answers and the same result, not an empty form.
+      // Leaving with a result up and coming back with the browser's Back, or a reload: the same answers and the same result, not an empty form.
       // (Browsers that keep the whole page in memory do this by themselves.) Kept in this tab only.
       var KEEP = "bm.orm";
       window.addEventListener("pagehide", function () {
@@ -418,7 +426,7 @@
       });
       try {
         var nav = performance.getEntriesByType("navigation")[0], kept = JSON.parse(sessionStorage.getItem(KEEP) || "null");
-        if (kept && nav && nav.type === "back_forward") { window.BMSaveSource.resume(kept); calculate(true); }
+        if (kept && nav && (nav.type === "back_forward" || nav.type === "reload")) { window.BMSaveSource.resume(kept); calculate(true); }
       } catch (e) {}
     })();
   </script>
