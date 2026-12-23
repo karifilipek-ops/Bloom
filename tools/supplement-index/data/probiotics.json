@@ -1,0 +1,2707 @@
+{
+ "slug": "probiotics",
+ "name": "Probiotics",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Worth buying for one main job: cutting your odds of diarrhea while you take antibiotics. Results belong to one strain at one dose, so an average of many products can't tell you if your bottle works. Match the strain on the label to one that was tested. Skip them for weight loss or muscle.",
+ "rows": [
+  {
+   "id": "diarrhea",
+   "claim": "Diarrhea",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "moderate",
+   "direction": "improves",
+   "studies": 42,
+   "studies_basis": "Goodman 2021: 42 trials in adults taking antibiotics. This row is graded on diarrhea caused by antibiotics. C. difficile, travel and stomach-bug diarrhea come from other reviews and are in the groups.",
+   "participants": 11305,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "42 trials in adults point to a clear benefit. It isn't an A because the 6 most careful trials didn't show a clear effect on their own, and the biggest single trial, in about 2,900 older hospital patients, found none.",
+   "safety_label": null,
+   "effect_number": "Risk ratio 0.63 (95% CI 0.54 to 0.73), 42 trials; about 20 people need to take one to prevent one case. Six low-bias trials: 0.78 (0.57 to 1.07). By strain or species: S. boulardii 0.63, L. casei 0.59, L. acidophilus 0.66, L. rhamnosus 0.71, B. lactis 0.70.",
+   "real_life": "For about every 20 adults who take one alongside antibiotics, 1 is spared diarrhea.",
+   "groups": [
+    {
+     "group": "Strains that helped",
+     "finding": "Saccharomyces boulardii (a yeast) and products with Lactobacillus acidophilus, casei or rhamnosus, or Bifidobacterium lactis, each cut the risk by about 30% to 40%."
+    },
+    {
+     "group": "Strains that didn't",
+     "finding": "Products with L. plantarum, L. reuteri, B. bifidum or L. helveticus showed no clear effect here."
+    },
+    {
+     "group": "Low-risk antibiotics",
+     "finding": "When few people were getting diarrhea anyway (up to 1 in 10), probiotics made no clear difference."
+    },
+    {
+     "group": "C. difficile, a serious gut infection",
+     "finding": "1.6% got it with probiotics against 3.2% without, across 38 trials. The certainty is low, and the two largest trials showed no clear benefit."
+    },
+    {
+     "group": "Older adults",
+     "finding": "Four reviews found no clear benefit in older people."
+    },
+    {
+     "group": "Travel",
+     "finding": "S. boulardii CNCM I-745 cut traveler's diarrhea by about 21%. L. rhamnosus GG wasn't clearly better than placebo."
+    },
+    {
+     "group": "Stomach bugs",
+     "finding": "In the most careful trials, nearly all in children, probiotics didn't clearly shorten the illness."
+    },
+    {
+     "group": "Yogurt",
+     "finding": "Two small, weak trials of ordinary yogurt with antibiotics gave no consistent answer."
+    }
+   ],
+   "dose": "More than 10 billion live bacteria a day, or a tested S. boulardii product at its label dose",
+   "duration": "From the first 2 days of antibiotics until the course ends",
+   "plain_english": "This is the best reason to buy a probiotic: taking one with antibiotics makes diarrhea less likely. The average covers many products, so it can't tell you if the bottle in your hand works. Pick a tested one, such as Saccharomyces boulardii CNCM I-745 or the mix of Lactobacillus acidophilus CL1285 and L. casei LBC80R. Start within 2 days of your first antibiotic pill.",
+   "sources": [
+    {
+     "pmid": "34385227",
+     "doi": "10.1136/bmjopen-2020-043054",
+     "title": "Probiotics for the prevention of antibiotic-associated diarrhoea: a systematic review and meta-analysis.",
+     "first_author": "Goodman",
+     "year": 2021,
+     "journal": "BMJ Open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "co-administration of probiotics with antibiotics reduces the risk of AAD in adults by 37% (risk ratio (RR)=0.63 (95% CI 0.54 to 0.73), p<0.00001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40931979",
+     "doi": "10.1002/14651858.CD006095.pub5",
+     "title": "Probiotics for the prevention of Clostridioides difficile-associated diarrhea in adults and children.",
+     "first_author": "Esmaeilinezhad",
+     "year": 2025,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a relative risk reduction (RRR) of 50% (RR 0.50, 95% CI 0.38 to 0.64; P < 0.001; low-certainty evidence)",
+     "funding_or_coi": "28 of the review's studies had ties to companies"
+    },
+    {
+     "pmid": "28192108",
+     "doi": "10.1053/j.gastro.2017.02.003",
+     "title": "Timely Use of Probiotics in Hospitalized Adults Prevents Clostridium difficile Infection: A Systematic Review With Meta-Regression Analysis.",
+     "first_author": "Shen",
+     "year": 2017,
+     "journal": "Gastroenterology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotics given within 2 days of antibiotic initiation produced a greater reduction of risk for CDI",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30278238",
+     "doi": "10.1016/j.tmaid.2018.09.007",
+     "title": "Are probiotics and prebiotics effective in the prevention of travellers' diarrhea: A systematic review and meta-analysis.",
+     "first_author": "McFarland",
+     "year": 2019,
+     "journal": "Travel Med Infect Dis",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Saccharomyces boulardii CNCM I-745 showed a significant reduction in TD incidence (RR = 0.79, 95% C.I. 0.72-0.87, p < 0.001)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "PLACIDE, the largest trial (2,941 older hospital patients), found diarrhea in 10.8% on a four-strain product and 10.4% on placebo. A 2026 review of reviews warns that the average can't be applied to a single product.",
+   "counter_sources": [
+    {
+     "pmid": "23932219",
+     "doi": "10.1016/S0140-6736(13)61218-0",
+     "title": "Lactobacilli and bifidobacteria in the prevention of antibiotic-associated diarrhoea and Clostridium difficile diarrhoea in older inpatients (PLACIDE): a randomised, double-blind, placebo-controlled, multicentre trial.",
+     "first_author": "Allen",
+     "year": 2013,
+     "journal": "Lancet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We identified no evidence that a multistrain preparation of lactobacilli and bifidobacteria was effective in prevention of AAD or CDD.",
+     "funding_or_coi": "Public UK research funding"
+    },
+    {
+     "pmid": "43010964",
+     "doi": "10.3389/fnut.2026.1994645",
+     "title": "Probiotics for the prevention of antibiotic-associated diarrhea: an umbrella review and second-order meta-analysis of 21 systematic reviews covering 170 unique randomized controlled trials.",
+     "first_author": "Xi",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "cannot be applied to individual products",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25933485",
+     "doi": "10.1016/j.nut.2014.11.013",
+     "title": "Yogurt for treating antibiotic-associated diarrhea: Systematic review and meta-analysis.",
+     "first_author": "Patro-Golab",
+     "year": 2015,
+     "journal": "Nutrition",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "No consistent effect of yogurt consumption for preventing AAD was shown.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "33295643",
+     "doi": "10.1002/14651858.CD003048.pub4",
+     "title": "Probiotics for treating acute infectious diarrhoea.",
+     "first_author": "Collinson",
+     "year": 2020,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "no difference was detected between probiotic and control groups for the risk of diarrhoea lasting ≥ 48 hours",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ibs-symptoms",
+   "claim": "IBS Symptoms",
+   "type": "benefit",
+   "applies_to": "People with IBS",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 82,
+   "studies_basis": "Goodoory 2023: 82 trials in people with IBS. The score change comes from Tang 2026 (40 trials), and the strain results from Maslennikov 2026.",
+   "participants": 10332,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "There are plenty of trials, but only 24 of 82 were well protected against bias, results differ a lot by strain, and the average gain is smaller than the change people reliably notice.",
+   "safety_label": null,
+   "effect_number": "IBS severity score, 0 to 500: 33 points better than placebo (95% CI 11 to 56), 40 trials. A change of 50 reliably marks improvement.",
+   "real_life": "On a 500-point symptom score, people did about 33 points better than on placebo. A change of 50 is what reliably counts as feeling better.",
+   "groups": [
+    {
+     "group": "Strains with repeat trials that helped",
+     "finding": "L. plantarum 299v, B. longum 35624 (once called B. infantis), S. cerevisiae I-3856 and Bacillus coagulans Unique IS2. L. rhamnosus GG helped too, mostly in children."
+    },
+    {
+     "group": "Strains that didn't help",
+     "finding": "L. casei Shirota (the one in Yakult), L. gasseri BNR17 and E. coli Nissle 1917."
+    },
+    {
+     "group": "Belly pain",
+     "finding": "L. plantarum 299v and Bacillus coagulans Unique IS2 gave the clearest pain relief in a strain-by-strain review of 42 trials."
+    },
+    {
+     "group": "Quality of life",
+     "finding": "Not clearly better on average, across 40 trials."
+    }
+   ],
+   "dose": "L. plantarum 299v: 10 to 50 billion a day. S. cerevisiae I-3856: 4 to 8 billion. Bacillus coagulans Unique IS2: 2 billion",
+   "duration": "4 to 8 weeks",
+   "plain_english": "Some strains ease IBS a little and others do nothing, so the name on the label matters more than the number of strains. If you want to try one, pick a strain with repeat trials, such as Lactobacillus plantarum 299v. Give it 4 to 8 weeks, and stop if nothing changes.",
+   "sources": [
+    {
+     "pmid": "37541528",
+     "doi": "10.1053/j.gastro.2023.07.018",
+     "title": "Efficacy of Probiotics in Irritable Bowel Syndrome: Systematic Review and Meta-analysis.",
+     "first_author": "Goodoory",
+     "year": 2023,
+     "journal": "Gastroenterology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "We identified 82 eligible trials, containing 10,332 patients. Only 24 RCTs were at low risk of bias across all domains.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41820241",
+     "doi": "10.1111/jgh.70322",
+     "title": "Probiotics for Irritable Bowel Syndrome: An Updated Systematic Review and Meta-Analysis With Trial Sequential Analysis.",
+     "first_author": "Tang",
+     "year": 2026,
+     "journal": "J Gastroenterol Hepatol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotics demonstrated significant improvements in IBS-SSS",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41682832",
+     "doi": "10.3390/jcm15031152",
+     "title": "Strain-Specific Systematic Review with Meta-Analysis of Probiotics Efficacy in the Treatment of Irritable Bowel Syndrome.",
+     "first_author": "Maslennikov",
+     "year": 2026,
+     "journal": "J Clin Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Meta-analyses did not demonstrate the efficacy of Escherichia coli Nissle 1917, Lactobacillus gasseri BNR17, or Lactobacillus casei Shirota.",
+     "funding_or_coi": "Authors report no funding and no conflicts of interest"
+    },
+    {
+     "pmid": "34712929",
+     "doi": "10.1016/j.eclinm.2021.101154",
+     "title": "Strain-specific and outcome-specific efficacy of probiotics for the treatment of irritable bowel syndrome: A systematic review and meta-analysis.",
+     "first_author": "McFarland",
+     "year": 2021,
+     "journal": "EClinicalMedicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Four probiotics demonstrated significant reduction in abdominal pain relief",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9146781",
+     "doi": "10.1046/j.1365-2036.1997.142318000.x",
+     "title": "The irritable bowel severity scoring system: a simple method of monitoring irritable bowel syndrome and its progress.",
+     "first_author": "Francis",
+     "year": 1997,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "a change of 50 reliably indicating improvement",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The largest review rates the evidence low or very low for nearly every strain, and the 2026 update says it still isn't settled.",
+   "counter_sources": [
+    {
+     "pmid": "41820241",
+     "doi": "10.1111/jgh.70322",
+     "title": "Probiotics for Irritable Bowel Syndrome: An Updated Systematic Review and Meta-Analysis With Trial Sequential Analysis.",
+     "first_author": "Tang",
+     "year": 2026,
+     "journal": "J Gastroenterol Hepatol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "TSA conducted on IBS-SSS demonstrated current evidence has not reached the required information size.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "bloating",
+   "claim": "Bloating",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 8,
+   "studies_basis": "Hand count of 8 placebo-controlled trials in people without IBS that measured bloating or gas and tested bacteria without added fiber. There may be more. Seven of them enrolled 519 people in all; the summary of the eighth doesn't give its size. Bloating in people with IBS is in the groups.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "4 of 8 trials found a benefit, 2 are split and 2 found nothing. They're small, and each tested a different product, so none of these wins has been repeated.",
+   "safety_label": null,
+   "effect_number": "No pooled number for people without IBS. BV379: 38.9% had less bloating against 17.9% on placebo (p = 0.044), but the main score wasn't better (p = 0.46). BS50: 31.6% against 13.9% (p = 0.071).",
+   "real_life": "In one of the better results, about 4 in 10 people had less bloating with a probiotic and about 2 in 10 did with placebo.",
+   "groups": [
+    {
+     "group": "Healthy people or people with simple bloating",
+     "finding": "Bacillus coagulans MTCC 5856 helped in 66 adults. Bacillus subtilis ATCC 122264 did no better than placebo in 100."
+    },
+    {
+     "group": "People with IBS",
+     "finding": "Some mixtures and Bacillus strains may help, but the evidence is very uncertain."
+    },
+    {
+     "group": "People who feel worse",
+     "finding": "In one clinic, 30 people had brain fog, all of them probiotic users and most with gas and bloating. After they stopped and took antibiotics, 23 got better."
+    }
+   ],
+   "dose": "About 2 billion a day in the Bacillus trials",
+   "duration": "4 to 8 weeks",
+   "plain_english": "It's hit or miss. A few products eased bloating in small trials and others did nothing. If a probiotic makes you more bloated, stop: that happens too.",
+   "sources": [
+    {
+     "pmid": "36862903",
+     "doi": "10.1097/MD.0000000000033109",
+     "title": "The effects of Bacillus coagulans MTCC 5856 on functional gas and bloating in adults: A randomized, double-blind, placebo-controlled study.",
+     "first_author": "Majeed",
+     "year": 2023,
+     "journal": "Medicine (Baltimore)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The GSRS indigestion scores changed significantly (P < .001) in the probiotic group (8.91-3.06; P < .001) compared to the placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41025937",
+     "doi": "10.1080/27697061.2025.2563894",
+     "title": "Dietary Supplementation with the Probiotic Bacillus velezensis BV379 Decreases Abdominal Bloating Without Perturbing the Commensal Gut Microbiota: A Randomized, Double-Blind, Placebo-Controlled Trial in Healthy Adults.",
+     "first_author": "Garvey",
+     "year": 2026,
+     "journal": "J Am Nutr Assoc",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "more participants experienced improvement in abdominal distention/bloating with BV379 compared to placebo (38.9% vs 17.9%; p = 0.044)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36269141",
+     "doi": "10.1080/19490976.2022.2122668",
+     "title": "The probiotic Bacillus subtilis BS50 decreases gastrointestinal symptoms in healthy adults: a randomized, double-blind, placebo-controlled trial.",
+     "first_author": "Garvey",
+     "year": 2022,
+     "journal": "Gut Microbes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "bloating (31.6% vs. 13.9%, p = .071), without affecting other symptoms",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37520877",
+     "doi": "10.22088/cjim.14.3.518",
+     "title": "Evaluation and comparison of therapeutic effects of probiotics and colloidal bismuth subcitrate on abdominal bloating.",
+     "first_author": "Soheilipour",
+     "year": 2023,
+     "journal": "Caspian J Intern Med",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "patients in the probiotic group had a significantly lower frequency of abdominal bloating compared to other groups",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41156743",
+     "doi": "10.3390/microorganisms13102283",
+     "title": "Therapeutic Modulation of the Gut Microbiome by Supplementation with Probiotics (SCI Microbiome Mix) in Adults with Functional Bowel Disorders: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+     "first_author": "Bang",
+     "year": 2025,
+     "journal": "Microorganisms",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Probiotic supplementation significantly reduced the severity of abdominal bloating and its interference with quality of life",
+     "funding_or_coi": "Several authors work for Ildong, the company behind the product"
+    },
+    {
+     "pmid": "37026364",
+     "doi": "10.3920/BM2022.0092",
+     "title": "The gastrointestinal status of healthy adults: a post hoc assessment of the impact of three distinct probiotics.",
+     "first_author": "Mullish",
+     "year": 2023,
+     "journal": "Benef Microbes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "reductions in the incidence rates of bloating, borborygmus, stomach pains, slow faecal transit and incomplete defecations were observed in the probiotic groups",
+     "funding_or_coi": "Several authors work for Cultech, a probiotic maker"
+    }
+   ],
+   "counter_evidence": "Two trials found no difference from placebo, and the largest IBS review calls the bloating evidence very uncertain.",
+   "counter_sources": [
+    {
+     "pmid": "39929203",
+     "doi": "10.1163/18762891-bja00057",
+     "title": "Effect of Bacillus subtilis ATCC 122264 on intestinal gas symptoms and quality of life in adults with functional bloating.",
+     "first_author": "LeMoire",
+     "year": 2025,
+     "journal": "Benef Microbes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "B. subtilis did not differ from placebo in the change from baseline to Weeks 4 or 8 in IGQ global score or dimension scores of bloating",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "17712634",
+     "doi": "10.1007/s10620-007-9892-3",
+     "title": "Influence of E. coli strain Nissle 1917 (EcN) on intestinal gas dynamics and abdominal sensation.",
+     "first_author": "Hernando-Harder",
+     "year": 2008,
+     "journal": "Dig Dis Sci",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "EcN was well tolerated and did not significantly affect abdominal symptoms, stool frequency or stool consistency.",
+     "funding_or_coi": "One author worked for Ardeypharm, which makes this strain"
+    },
+    {
+     "pmid": "29915215",
+     "doi": "10.1038/s41424-018-0030-7",
+     "title": "Brain fogginess, gas and bloating: a link between SIBO, probiotics and metabolic acidosis.",
+     "first_author": "Rao",
+     "year": 2018,
+     "journal": "Clin Transl Gastroenterol",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "After discontinuation of probiotics and a course of antibiotics, BF resolved and gastrointestinal symptoms improved significantly (p = 0.005) in 23/30 (77%).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37541528",
+     "doi": "10.1053/j.gastro.2023.07.018",
+     "title": "Efficacy of Probiotics in Irritable Bowel Syndrome: Systematic Review and Meta-analysis.",
+     "first_author": "Goodoory",
+     "year": 2023,
+     "journal": "Gastroenterology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "For abdominal bloating or distension there was very low certainty in the evidence for a benefit of combination probiotics and Bacillus strains.",
+     "funding_or_coi": null
+    }
+   ],
+   "studies_min": true,
+   "counted_trials": [
+    {
+     "pmid": "36862903",
+     "who": "66 adults with gas and bloating, Bacillus coagulans MTCC 5856, 4 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37520877",
+     "who": "125 adults with bloating (one group got bismuth), a 7-strain pill, 4 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41156743",
+     "who": "38 adults with ongoing constipation or diarrhea, a multi-strain mix, 8 weeks",
+     "result": "benefit"
+    },
+    {
+     "pmid": "37026364",
+     "who": "Healthy adults, three probiotic products, 12 weeks: a later look back at the data",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36269141",
+     "who": "76 healthy adults, Bacillus subtilis BS50, 6 weeks: the combined gas score improved, bloating alone just missed",
+     "result": "split"
+    },
+    {
+     "pmid": "41025937",
+     "who": "80 healthy adults, Bacillus velezensis BV379, 8 weeks: the main score did not improve, bloating alone did",
+     "result": "split"
+    },
+    {
+     "pmid": "39929203",
+     "who": "100 adults with bloating, Bacillus subtilis ATCC 122264, 8 weeks",
+     "result": "none"
+    },
+    {
+     "pmid": "17712634",
+     "who": "30 healthy adults, E. coli Nissle 1917, 3 weeks",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "constipation",
+   "claim": "Constipation",
+   "type": "benefit",
+   "applies_to": "People with constipation",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 30,
+   "studies_basis": "Van der Schoot 2022: 30 trials of probiotics in adults with ongoing constipation. About 1,200 of those people are in the \"57 against 44 in 100\" result. The number of extra trips comes from Ding 2024, which also includes products with added fiber.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The average is positive, but trials disagree widely, many are weak, and a careful 2024 trial of one of the best-known strains found no benefit.",
+   "safety_label": null,
+   "effect_number": "57% improved against 44% on placebo (risk ratio 1.28, 95% CI 1.07 to 1.52). About 0.93 more bowel movements a week (0.47 to 1.40).",
+   "real_life": "About one extra bowel movement a week. Symptoms improved in 57 of 100 people on a probiotic and 44 of 100 on placebo.",
+   "groups": [
+    {
+     "group": "B. lactis",
+     "finding": "The species with the best average result. But strain HN019 failed in a careful trial of 229 people: 0.80 more full bowel movements a week against 0.66 on placebo."
+    },
+    {
+     "group": "Strains that didn't help",
+     "finding": "L. casei Shirota, Bacillus coagulans Unique IS2 and mixed-strain products didn't clearly raise how often people went."
+    },
+    {
+     "group": "How hard stools are",
+     "finding": "No clear change, across the 2022 review."
+    }
+   ],
+   "dose": "No single dose stands out; it depends on the strain",
+   "duration": "4 to 8 weeks",
+   "plain_english": "You might go about once more a week, but it depends on the strain and the best recent trial found nothing. A probiotic is worth a few weeks' try, not a replacement for a treatment that already works for you.",
+   "sources": [
+    {
+     "pmid": "36372047",
+     "doi": "10.1016/j.clnu.2022.10.015",
+     "title": "Probiotics and synbiotics in chronic constipation in adults: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "van der Schoot",
+     "year": 2022,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "369/647 (57%) responded to probiotic treatment and 252/567 (44%) to control (RR 1.28, 95% CI 1.07, 1.52, p = 0.007)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38238054",
+     "doi": "10.1136/bmjopen-2023-074557",
+     "title": "Efficacy in bowel movement and change of gut microbiota on adult functional constipation patients treated with probiotics-containing products: a systematic review and meta-analysis.",
+     "first_author": "Ding",
+     "year": 2024,
+     "journal": "BMJ Open",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotics-containing products significantly increased the stool frequency (weighted mean difference, WMD 0.93, 95% CI 0.47 to 1.40",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two careful trials (229 and 250 adults) of B. lactis HN019, alone or with L. rhamnosus HN001, found people went no more often than on placebo.",
+   "counter_sources": [
+    {
+     "pmid": "39356506",
+     "doi": "10.1001/jamanetworkopen.2024.36888",
+     "title": "Eight-Week Supplementation With Bifidobacterium lactis HN019 and Functional Constipation: A Randomized Clinical Trial.",
+     "first_author": "Cheng",
+     "year": 2024,
+     "journal": "JAMA Netw Open",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "this large, well-conducted randomized clinical trial did not confirm such results",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37078654",
+     "doi": "10.1080/19490976.2023.2197837",
+     "title": "Effects of dietary fibers or probiotics on functional constipation symptoms and roles of gut microbiota: a double-blinded randomized placebo trial.",
+     "first_author": "Lai",
+     "year": 2023,
+     "journal": "Gut Microbes",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No time-by-group effect was observed for bowel movement frequency (BMF), Bristol stool scale score (BSS), and degree of defecation straining (DDS)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "respiratory-infections",
+   "claim": "Respiratory Infections",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 24,
+   "studies_basis": "Zhao 2022, a Cochrane review: 24 trials in children, adults and older people, 23 of them pooled (6,950 people). The \"at least one infection\" result comes from 16 trials with 4,798 people.",
+   "participants": 6950,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Two dozen trials lean the same way, and a separate 2025 review in adults agrees. The benefit is modest, study quality is uneven, and small positive trials may be over-represented.",
+   "safety_label": null,
+   "effect_number": "Catching at least one cold or similar infection: risk ratio 0.76 (95% CI 0.67 to 0.87), 16 trials, low certainty. Adults only, multi-strain products: 0.90 (0.82 to 0.98), 16 trials.",
+   "real_life": "People taking a probiotic for months were about 24% less likely to catch at least one cold or similar infection. In adults alone, the drop with multi-strain products was nearer 10%.",
+   "groups": [
+    {
+     "group": "Adults",
+     "finding": "Multi-strain products cut the risk by about 10%, and Bifidobacterium animalis by about 21% in 3 trials."
+    },
+    {
+     "group": "Children",
+     "finding": "Children in the trials often got their probiotic in milk or yogurt, so the review isn't only about pills."
+    },
+    {
+     "group": "Antibiotic use",
+     "finding": "People on probiotics also needed fewer antibiotics for these infections."
+    }
+   ],
+   "dose": "1 billion to 100 billion a day",
+   "duration": "3 months or more",
+   "plain_english": "Daily use through cold season may spare you a cold now and then. Common strains in the trials were Lactobacillus plantarum HEAL9 and Lactobacillus paracasei 8700:2 or N1115, usually taken for over 3 months. Don't expect it to work if you start once you're sick.",
+   "sources": [
+    {
+     "pmid": "36001877",
+     "doi": "10.1002/14651858.CD006895.pub4",
+     "title": "Probiotics for preventing acute upper respiratory tract infections.",
+     "first_author": "Zhao",
+     "year": 2022,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotics may reduce the number of participants diagnosed with URTIs (at least one event) (RR 0.76, 95% CI 0.67 to 0.87; P < 0.001; 16 studies, 4798 participants; low-certainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40969681",
+     "doi": "10.1016/j.eclinm.2025.103479",
+     "title": "Comparative effectiveness of oral nutritional supplements in preventing respiratory tract infections among adults: a systematic review and network meta-analysis.",
+     "first_author": "Zhu",
+     "year": 2025,
+     "journal": "EClinicalMedicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "multi-strain probiotics (RR = 0.90, 95% CI: 0.82, 0.98; n = 16; moderate certainty)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The effect in adults alone is smaller than the all-ages average, and the adult review saw signs that small positive trials were over-represented.",
+   "counter_sources": [
+    {
+     "pmid": "40969681",
+     "doi": "10.1016/j.eclinm.2025.103479",
+     "title": "Comparative effectiveness of oral nutritional supplements in preventing respiratory tract infections among adults: a systematic review and network meta-analysis.",
+     "first_author": "Zhu",
+     "year": 2025,
+     "journal": "EClinicalMedicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "This study is limited by the lack of head-to-head comparisons between interventions",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cold-duration",
+   "claim": "Cold Duration",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 6,
+   "studies_basis": "Zhao 2022, a Cochrane review: 6 trials timed how long a cold or similar infection lasted.",
+   "participants": 2406,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "Six trials with about 2,400 people show a shorter illness, and a second review in adults found about the same. The evidence is rated low certainty, so the true gain could be much smaller.",
+   "safety_label": null,
+   "effect_number": "1.22 days shorter (95% CI 0.33 to 2.12 days), 6 trials. Adults, multi-strain products: 0.97 days (0.16 to 1.78), 4 trials.",
+   "real_life": "Colds ended about a day sooner in people who were already taking a probiotic when they got sick.",
+   "groups": [
+    {
+     "group": "Adults",
+     "finding": "About 1 day shorter with multi-strain products, in 4 trials."
+    }
+   ],
+   "dose": "1 billion to 100 billion a day",
+   "duration": "Daily for months, before you get sick",
+   "plain_english": "If you take one every day and still catch a cold, it may end about a day sooner. The trials tested daily use, not starting one when your throat hurts.",
+   "sources": [
+    {
+     "pmid": "36001877",
+     "doi": "10.1002/14651858.CD006895.pub4",
+     "title": "Probiotics for preventing acute upper respiratory tract infections.",
+     "first_author": "Zhao",
+     "year": 2022,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "may reduce the mean duration of an episode of acute URTIs (MD -1.22 days, 95% CI -2.12 to -0.33; P = 0.007; 6 studies, 2406 participants; low-certainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40969681",
+     "doi": "10.1016/j.eclinm.2025.103479",
+     "title": "Comparative effectiveness of oral nutritional supplements in preventing respiratory tract infections among adults: a systematic review and network meta-analysis.",
+     "first_author": "Zhu",
+     "year": 2025,
+     "journal": "EClinicalMedicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "multi-strain probiotics (MD = -0.97 days/RTI, 95% CI: -1.78, -0.16; n = 4; high certainty)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 50,
+   "studies_basis": "Zhang 2025: 50 trials of probiotics alone that measured low mood, in healthy people, people with depression and people with other illnesses.",
+   "participants": 4113,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Averages favor probiotics, but trials disagree widely, small positive ones look over-represented, and most weren't fully protected against bias.",
+   "safety_label": null,
+   "effect_number": "Standardized effect -0.56 (95% CI -0.74 to -0.38), 50 trials. Healthy adults in the newest review: -0.23 (-0.36 to -0.10), 20 trials. Diagnosed patients: -0.96 (-1.31 to -0.61), 18 trials.",
+   "real_life": "If your mood is basically fine, expect a change you may not notice.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "A small drop in low-mood scores, in a 2026 review of 20 trials that covered mood and sleep."
+    },
+    {
+     "group": "People with diagnosed depression",
+     "finding": "A larger average drop in 18 trials, most of them small and very different from each other."
+    },
+    {
+     "group": "By type",
+     "finding": "Lactobacillus alone did less than Bifidobacterium or mixtures, but the trials vary too much to pick a winner."
+    }
+   ],
+   "dose": "Varies by product; no best strain or dose is known",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Probiotics may lift low mood a little. The biggest results come from small, uneven trials in people with depression, so treat them as a maybe. Don't stop or swap an antidepressant or therapy for a probiotic.",
+   "sources": [
+    {
+     "pmid": "41310510",
+     "doi": "10.1186/s12888-025-07644-z",
+     "title": "The efficacy of probiotics, prebiotics, and synbiotics on anxiety, depression, and sleep: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Zhang",
+     "year": 2025,
+     "journal": "BMC Psychiatry",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "significant reductions compared to placebo in depression (SMD = − 0.53, 95% CI: −0.67 to − 0.39, Z = 7.33, P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42956862",
+     "doi": "10.1016/j.phrs.2026.109716",
+     "title": "Effects of probiotic supplementation on depression, anxiety, and sleep quality in healthy participants: A systematic review and meta-analysis.",
+     "first_author": "Liu",
+     "year": 2026,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Probiotics significantly reduced depression scores (SMD = -0.23, 95% CI: -0.36 to -0.10, P < 0.01; I² = 4.67%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39731509",
+     "doi": "10.1093/nutrit/nuae177",
+     "title": "Effects of Prebiotics and Probiotics on Symptoms of Depression and Anxiety in Clinically Diagnosed Samples: Systematic Review and Meta-analysis of Randomized Controlled Trials.",
+     "first_author": "Asad",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Probiotics demonstrated a significant reduction in depression symptoms (SMD: -0.96; 95% CI: -1.31, -0.61)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 review of 27 pooled trials calls the effect on depression very uncertain.",
+   "counter_sources": [
+    {
+     "pmid": "43216746",
+     "doi": "10.1016/j.bbi.2026.107349",
+     "title": "Psychobiotics for anxiety and depressive symptoms in adults: a systematic review and meta-analysis of randomized controlled trials with a synthesis of microbial, metabolic and immune outcomes.",
+     "first_author": "Schleifer",
+     "year": 2026,
+     "journal": "Brain Behav Immun",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "evidence for depressive symptoms was very uncertain (g = - 0.29, 95% CI - 0.60 to 0.01; very low certainty)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 38,
+   "studies_basis": "Zhang 2025: 38 trials of probiotics alone that measured anxiety.",
+   "participants": 2929,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Reviews point different ways: one 2026 review finds a small benefit, another finds no clear effect in healthy adults, and single trials disagree widely.",
+   "safety_label": null,
+   "effect_number": "Standardized effect -0.39 (95% CI -0.58 to -0.20), 38 trials. Healthy adults in the newest review: -0.11 (-0.31 to 0.09), not clear. A 2026 review of adults: -0.43 (-0.73 to -0.12), low certainty.",
+   "real_life": "In a review of all kinds of adults, the average gain was about 1.5 points on a common 21-point anxiety questionnaire. In healthy people it wasn't clearly better than placebo.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "No clear effect in the newest review."
+    },
+    {
+     "group": "People with a diagnosis",
+     "finding": "A moderate average drop in 9 trials, which varied a lot."
+    },
+    {
+     "group": "Lactobacillus on its own",
+     "finding": "No clear effect on anxiety in 9 trials."
+    }
+   ],
+   "dose": "Varies by product; no best strain or dose is known",
+   "duration": "4 to 12 weeks",
+   "plain_english": "The studies don't agree. If you're healthy and just stressed, a probiotic probably won't change much. People with a diagnosed problem did better on average, but the trials are small.",
+   "sources": [
+    {
+     "pmid": "41310510",
+     "doi": "10.1186/s12888-025-07644-z",
+     "title": "The efficacy of probiotics, prebiotics, and synbiotics on anxiety, depression, and sleep: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Zhang",
+     "year": 2025,
+     "journal": "BMC Psychiatry",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "anxiety (SMD = − 0.44, 95% CI: −0.59 to − 0.28, P < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43216746",
+     "doi": "10.1016/j.bbi.2026.107349",
+     "title": "Psychobiotics for anxiety and depressive symptoms in adults: a systematic review and meta-analysis of randomized controlled trials with a synthesis of microbial, metabolic and immune outcomes.",
+     "first_author": "Schleifer",
+     "year": 2026,
+     "journal": "Brain Behav Immun",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "corresponding to about 1.5 HADS-A points, close to a published minimal important difference",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39731509",
+     "doi": "10.1093/nutrit/nuae177",
+     "title": "Effects of Prebiotics and Probiotics on Symptoms of Depression and Anxiety in Clinically Diagnosed Samples: Systematic Review and Meta-analysis of Randomized Controlled Trials.",
+     "first_author": "Asad",
+     "year": 2025,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "a moderate reduction in anxiety symptoms (SMD: -0.59; 95% CI: -0.98, -0.19)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 review in healthy adults found no clear effect on anxiety.",
+   "counter_sources": [
+    {
+     "pmid": "42956862",
+     "doi": "10.1016/j.phrs.2026.109716",
+     "title": "Effects of probiotic supplementation on depression, anxiety, and sleep quality in healthy participants: A systematic review and meta-analysis.",
+     "first_author": "Liu",
+     "year": 2026,
+     "journal": "Pharmacol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the overall effect on anxiety was not significant (SMD = -0.11, 95% CI: -0.31-0.09, P = 0.27; I² = 61.41%)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 13,
+   "studies_basis": "Ren 2026: 13 trials in the general adult population that used the same sleep questionnaire. A second 2026 review of 39 sleep trials gives a similar number.",
+   "participants": 890,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The average gain is real but tiny: about 0.6 points on a 21-point sleep score, where about 3 points is a change you'd notice.",
+   "safety_label": null,
+   "effect_number": "Sleep questionnaire (0 to 21, lower is better): 0.59 points better (95% CI 0.35 to 0.83), 13 trials. Second review: 0.71 points (0.20 to 1.23). People with insomnia: 2.10 points (0.34 to 3.86), 6 trials.",
+   "real_life": "You'd be unlikely to notice a gain this small.",
+   "groups": [
+    {
+     "group": "People with insomnia",
+     "finding": "About 2 points better in 6 trials with 424 people. They didn't clearly fall asleep faster or sleep longer."
+    },
+    {
+     "group": "L. gasseri CP2305",
+     "finding": "The most tested strain for sleep: about 0.8 points better in adults under stress."
+    }
+   ],
+   "dose": "Varies by product",
+   "duration": "4 to 16 weeks",
+   "plain_english": "Sleep scores improve by a hair, too little for most people to feel. People with insomnia got a bit more out of it in a handful of small trials.",
+   "sources": [
+    {
+     "pmid": "41958906",
+     "doi": "10.3389/fnut.2026.1795450",
+     "title": "Association between probiotic intervention and sleep quality in the general adult population: a systematic review and meta-analysis.",
+     "first_author": "Ren",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotic supplementation significantly reduced PSQI scores compared to the control group (mean difference [MD] = -0.59, 95% confidence interval [CI]: -0.83 to -0.35, p < 0.001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42238098",
+     "doi": "10.3389/fpsyt.2026.1769331",
+     "title": "Effects of probiotic supplementation on subjective and objective sleep outcomes: an updated systematic review and meta-analysis of 39 randomized controlled trials.",
+     "first_author": "Zhu",
+     "year": 2026,
+     "journal": "Front Psychiatry",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Probiotic supplementation significantly improved PSQI global scores (mean difference (MD) -0.71; 95% CI -1.23 to -0.20; very low certainty).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37413809",
+     "doi": "10.1016/j.clnu.2023.06.019",
+     "title": "Daily consumption of Lactobacillus gasseri CP2305 improves quality of sleep in adults - A systematic literature review and meta-analysis.",
+     "first_author": "Chu",
+     "year": 2023,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "significant improvement in the PSQI global score compared to control (-0.77, 95% CI: -1.37 to -0.16, P = 0.01)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In people with insomnia, 6 trials found a larger gain of about 2 points.",
+   "counter_sources": [
+    {
+     "pmid": "40740336",
+     "doi": "10.3389/fmicb.2025.1596990",
+     "title": "Impact of probiotics on sleep quality and mood states in patients with insomnia: a systematic review and meta-analysis.",
+     "first_author": "Liu",
+     "year": 2025,
+     "journal": "Front Microbiol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "significant reduction in Pittsburgh Sleep Quality Index (PSQI) (mean difference [MD] -2.10, 95% confidence interval [CI] -3.86 to -0.34, p = 0.02, GRADE: moderate)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "Liu 2026: 12 trials in overweight adults, most from East Asia. Probiotics added to a diet come from a separate review of 19 trials.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "The average loss is about 1 pound, and when people were also dieting, adding a probiotic made no clear difference.",
+   "safety_label": null,
+   "effect_number": "-0.52 kg (95% CI -0.90 to -0.13), 12 trials. Added to a diet: -0.41 kg (-1.21 to 0.40), 16 trials, not clear.",
+   "real_life": "About 1 lb (0.5 kg) more than placebo.",
+   "groups": [
+    {
+     "group": "Dieters",
+     "finding": "No clear extra weight loss. Body fat fell about 0.7 lb (0.3 kg) more."
+    },
+    {
+     "group": "L. plantarum",
+     "finding": "About 2.6 lb (1.2 kg) in 17 trials, the best single result, still under what most people would notice."
+    }
+   ],
+   "dose": "1.8 million to 150 billion a day in the diet trials",
+   "duration": "3 to 20 weeks in the diet trials",
+   "plain_english": "Don't buy a probiotic to lose weight. The average is about a pound, and it adds nothing clear on top of a diet.",
+   "sources": [
+    {
+     "pmid": "41938967",
+     "doi": "10.3389/fpubh.2026.1767108",
+     "title": "Efficacy of probiotic supplementation for body weight management in overweight and obese adults: a meta-analysis of randomized controlled trials predominantly from East Asia.",
+     "first_author": "Liu",
+     "year": 2026,
+     "journal": "Front Public Health",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotics effectively improve body weight (MD = -0.52, 95% CI - 0.90 to -0.13, p < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42962273",
+     "doi": "10.1093/nutrit/nuag152",
+     "title": "Effect of Energy Restriction Combined with Probiotic Supplementation on Body Weight and Adiposity-Related Parameters in Adults with Overweight or Obesity: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+     "first_author": "Dos Santos Quaresma",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Adding probiotics to ER does not meaningfully enhance weight loss or body composition outcomes.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Trials of L. plantarum alone or in mixes found a slightly larger loss of about 1.2 kg.",
+   "counter_sources": [
+    {
+     "pmid": "42518167",
+     "doi": "10.1007/s12602-026-11137-0",
+     "title": "Efficacy of Lactobacillus plantarum on Body Composition, Lipid Profile, Liver Enzymes, and Inflammatory Markers in Overweight or Obese Adults: A GRADE Systematic Review and Meta-analysis of Randomized Trials.",
+     "first_author": "Cheng",
+     "year": 2026,
+     "journal": "Probiotics Antimicrob Proteins",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "may modestly reduce body weight and WC",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-glucose",
+   "claim": "Blood Glucose",
+   "type": "benefit",
+   "applies_to": "People with high blood sugar",
+   "effect": "small",
+   "direction": "improves",
+   "studies": 32,
+   "studies_basis": "Hejazi 2024: 32 trials in adults with type 2 diabetes.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "B",
+   "grade_override": null,
+   "grade_reason": "In people with type 2 diabetes, reviews agree on a modest drop. The trials used different strains and doses and the evidence is rated low quality, so it isn't clear which product to buy.",
+   "safety_label": null,
+   "effect_number": "Type 2 diabetes: fasting glucose -13.3 mg/dL (95% CI -18.3 to -8.2) and HbA1c -0.44 points (-0.59 to -0.28), 32 trials. A 2025 review of 54 trials that also covers fiber products: -8.0 mg/dL. Normal blood sugar: about -2.7 mg/dL, not clear.",
+   "real_life": "With type 2 diabetes, morning blood sugar fell about 13 mg/dL more than with placebo. With normal blood sugar the change was under 3 mg/dL and could be chance.",
+   "groups": [
+    {
+     "group": "Normal blood sugar",
+     "finding": "No clear change in 13 trials of people without high blood sugar."
+    },
+    {
+     "group": "Bifidobacterium alone",
+     "finding": "No clear effect in 6 trials."
+    }
+   ],
+   "dose": "Varies by product; no best strain or dose is known",
+   "duration": "Weeks to months; longer trials saw bigger drops",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If you have type 2 diabetes, a probiotic may lower it a little, but it doesn't replace your medicine. Tell your doctor before adding one, since your readings could shift.",
+   "sources": [
+    {
+     "pmid": "39349104",
+     "doi": "10.1016/j.clnesp.2024.09.014",
+     "title": "Effects of probiotics supplementation on glycemic profile in adults with type 2 diabetes mellitus: A grade-assessed systematic review and dose-response meta-analysis of randomized controlled trials.",
+     "first_author": "Hejazi",
+     "year": 2024,
+     "journal": "Clin Nutr ESPEN",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "FBS (WMD: -13.27 mg/dl; 95 % CI: -18.31, -8.22), HbA1c (WMD: -0.44 %; 95 % CI: -0.59, -0.28)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40489582",
+     "doi": "10.1210/clinem/dgaf340",
+     "title": "Glucose Parameters, Inflammation Markers, and Gut Microbiota Changes of Gut Microbiome-Targeted Therapies in Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+     "first_author": "Zhou",
+     "year": 2025,
+     "journal": "J Clin Endocrinol Metab",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "MTTs intervention decreased fasting plasma glucose (MD = -7.97 mg/dL [95% CI = -10.82, -5.12]; P < .00001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26161741",
+     "doi": "10.1371/journal.pone.0132121",
+     "title": "Effect of Probiotics on Glycemic Control: A Systematic Review and Meta-Analysis of Randomized, Controlled Trials.",
+     "first_author": "Ruan",
+     "year": 2015,
+     "journal": "PLoS One",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Probiotic consumption may improve glycemic control modestly.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Bifidobacterium on its own didn't clearly lower blood sugar in 6 trials.",
+   "counter_sources": [
+    {
+     "pmid": "37923223",
+     "doi": "10.1016/j.advnut.2023.10.009",
+     "title": "The Effects of Bifidobacterium Probiotic Supplementation on Blood Glucose: A Systematic Review and Meta-Analysis of Animal Models and Clinical Evidence.",
+     "first_author": "Van Syoc",
+     "year": 2024,
+     "journal": "Adv Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "In a meta-analysis of 6 RCTs, BF supplementation had no effect on fasting blood glucose",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "ldl-cholesterol",
+   "claim": "LDL Cholesterol",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 155,
+   "studies_basis": "Apisitwittaya 2026: 155 trials of probiotics that measured blood fats. A correction was published later in 2026; we could only see that it exists.",
+   "participants": 9906,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The overall average is just big enough to count, but it shrinks to about 2 mg/dL in overweight people. Most of the benefit is in people whose cholesterol is already high.",
+   "safety_label": null,
+   "effect_number": "-5.8 mg/dL, 155 trials. Overweight or obese: about -2.3 mg/dL (-0.06 mmol/L, 95% CI -0.12 to -0.01), 28 trials. High cholesterol: about -10 mg/dL (-0.26 mmol/L, -0.36 to -0.17), 16 studies.",
+   "real_life": "About 6 points lower on average. For scale, that moves an LDL of 130 to about 124.",
+   "groups": [
+    {
+     "group": "People with high cholesterol",
+     "finding": "About 10 mg/dL lower in adults who weren't obese."
+    },
+    {
+     "group": "Overweight people",
+     "finding": "About 2 mg/dL lower, too little to matter."
+    }
+   ],
+   "dose": "Varies by product; no best strain or dose is known",
+   "duration": "Weeks to months",
+   "plain_english": "Some people with high cholesterol get a modest drop, but for most the change is small. Don't use a probiotic in place of cholesterol medicine.",
+   "sources": [
+    {
+     "pmid": "42616594",
+     "doi": "10.1080/10408398.2026.2714684",
+     "title": "Effects of probiotic intervention on serum lipid profiles: current evidence from systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Apisitwittaya",
+     "year": 2026,
+     "journal": "Crit Rev Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LDL-C (MD = -5.83 mg/dL, p < 0.0001)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34881632",
+     "doi": "10.20960/nh.03688",
+     "title": "The effect of probiotics on the serum lipid levels in non-obese healthy adults with hyperlipidemia: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Sun",
+     "year": 2022,
+     "journal": "Nutr Hosp",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "low-density lipoprotein cholesterol (LDL-C) (WMD: -0.26 mmol/L, 95 % CI: -0.36 to -0.17 mmol/L; p < 0.001, I2 = 79.0 %) levels in non-obese healthy adults with hyperlipidemia",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In overweight and obese people the drop was only about 2 mg/dL.",
+   "counter_sources": [
+    {
+     "pmid": "42130343",
+     "doi": "10.1111/obr.70158",
+     "title": "Effect of Probiotic and Symbiotic Supplementation on Lipid Parameters in Individuals With Overweight and Obesity: A Systematic Review and Meta-Analysis.",
+     "first_author": "de Oliveira Rocha",
+     "year": 2026,
+     "journal": "Obes Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "LDL (MD = -0.06 mmol/L; 95% CI: -0.12, -0.01)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "blood-pressure",
+   "claim": "Blood Pressure",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 26,
+   "studies_basis": "Zhao 2023: 26 trials with 1,624 people.",
+   "participants": 1624,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The averages sit right at the 2-point mark where a change starts to matter: one review lands just above it and another just below.",
+   "safety_label": null,
+   "effect_number": "Top number -2.18 mmHg (95% CI -3.41 to -0.94), bottom number -1.07 (-1.72 to -0.41), 26 trials. A review of 14 reviews: -1.96 (-2.78 to -1.14).",
+   "real_life": "About 2 points off the top number, for example 130 to 128.",
+   "groups": [
+    {
+     "group": "High blood pressure or diabetes",
+     "finding": "Drops tended to be larger than in healthy people."
+    },
+    {
+     "group": "Metabolic syndrome",
+     "finding": "No clear drop in a 2026 review of people with several heart risks at once."
+    }
+   ],
+   "dose": "Varies by product; no best strain or dose is known",
+   "duration": "Weeks to months; longer use didn't add more",
+   "plain_english": "Expect about 2 points at most, a bit more if your blood pressure is high. It doesn't replace blood pressure medicine.",
+   "sources": [
+    {
+     "pmid": "36655084",
+     "doi": "10.1002/fsn3.3069",
+     "title": "Long-term use of probiotics for the management of office and ambulatory blood pressure: A systematic review and meta-analysis of randomized, controlled trials.",
+     "first_author": "Zhao",
+     "year": 2023,
+     "journal": "Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotic consumption significantly decreased office systolic BP by 2.18 mmHg (95% confidence interval [CI], -3.41 to -0.94 mmHg)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A review of 14 earlier reviews lands at just under 2 points.",
+   "counter_sources": [
+    {
+     "pmid": "36599781",
+     "doi": "10.1016/j.numecd.2022.09.005",
+     "title": "Effects of probiotics supplementation on blood pressure: An umbrella meta-analysis of randomized controlled trials.",
+     "first_author": "Zarezadeh",
+     "year": 2023,
+     "journal": "Nutr Metab Cardiovasc Dis",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "Weighted mean difference (WMD) = -1.96 mmHg; 95% confidence interval (CI): -2.78, -1.14, p < 0.001",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "eczema",
+   "claim": "Eczema",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "trivial",
+   "direction": "improves",
+   "studies": 39,
+   "studies_basis": "Makrgeorgou 2018, a Cochrane review: 39 trials treating existing eczema. Only 6 included adults. Preventing eczema in babies is a separate review of 18 trials.",
+   "participants": 2599,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "People rated their own symptoms about the same as those not taking one. Doctors' scores improved by less than half of what counts as a real change.",
+   "safety_label": null,
+   "effect_number": "Doctor-and-patient score (0 to 103): 3.9 points lower (95% CI 2.0 to 5.9), 24 trials; 8.7 is a meaningful change. Patient-rated symptoms (0 to 20): 0.44 lower (-1.22 to 0.33), not clear.",
+   "real_life": "About 4 points better on a 103-point eczema score, where about 9 points is a change that matters.",
+   "groups": [
+    {
+     "group": "Adults",
+     "finding": "About 4.5 to 6 points better on the same score in two reviews. L. salivarius did best, at about 10 points."
+    },
+    {
+     "group": "Adults with worse eczema",
+     "finding": "About 9 points better in one review, enough to matter on paper, but quality of life didn't improve by a meaningful amount."
+    },
+    {
+     "group": "Preventing eczema in babies",
+     "finding": "Given to babies, probiotics may cut eczema slightly by age 2, but the most careful trials showed no clear difference. A 2026 US skin doctors' guideline leans against using them for this."
+    }
+   ],
+   "dose": "Varied widely between trials",
+   "duration": "6 to 16 weeks",
+   "plain_english": "Probiotics don't do enough for eczema to be worth buying. Skin scores improve a touch, but people don't clearly feel better.",
+   "sources": [
+    {
+     "pmid": "30480774",
+     "doi": "10.1002/14651858.CD006135.pub3",
+     "title": "Probiotics for treating eczema.",
+     "first_author": "Makrgeorgou",
+     "year": 2018,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Probiotics probably make little or no difference in participant- or parent-rated symptoms of eczema (13 trials; 754 participants)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40511642",
+     "doi": "10.1002/14651858.CD006475.pub3",
+     "title": "Probiotics in infants for prevention of allergic disease.",
+     "first_author": "Wang",
+     "year": 2025,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Probiotics may result in a slight reduction in eczema by two years of age (RR 0.87, 95% CI 0.78 to 0.97; 18 studies, 3494 participants; low-certainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41949509",
+     "doi": "10.1016/j.jaad.2026.02.114",
+     "title": "Guidelines of care for the primary prevention of atopic dermatitis and awareness of comorbid conditions in pediatric atopic dermatitis.",
+     "first_author": "Sidbury",
+     "year": 2026,
+     "journal": "J Am Acad Dermatol",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "conditional recommendations against early food introduction, human milk consumption, and probiotic or vitamin D supplementation for the primary prevention of AD",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two reviews in adults found larger drops, and adults with moderate to severe eczema reached about 9 points in one of them.",
+   "counter_sources": [
+    {
+     "pmid": "40740395",
+     "doi": "10.4103/ijd.ijd_117_24",
+     "title": "Probiotics for the Treatment of Atopic Dermatitis in Adults: A Systematic Review and Meta-Analysis.",
+     "first_author": "Yingying",
+     "year": 2025,
+     "journal": "Indian J Dermatol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotic treatment significantly reduced SCORAD (Scoring Atopic Dermatitis) values (weighted mean difference [WMD], -4.52; 95% confidence interval [CI], -6.89 to -2.15; P < 0.001; I² = 61.6%)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37706436",
+     "doi": "10.1093/ced/llad318",
+     "title": "Effects of probiotic supplementation in adult with atopic dermatitis: a systematic review with meta-analysis.",
+     "first_author": "Husein-ElAhmed",
+     "year": 2023,
+     "journal": "Clin Exp Dermatol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the decrease in AD severity did not translate into a clinically meaningful better quality of life",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 13,
+   "studies_basis": "Shirkoohi 2025: 13 studies in people who exercise. We read the lean mass result in the full paper.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "People who trained gained no clear extra muscle, and added to a diet probiotics didn't protect it either.",
+   "safety_label": null,
+   "effect_number": "Lean mass +0.11 kg (95% CI -0.23 to 0.47), 13 studies. During dieting +0.03 kg (-0.18 to 0.24).",
+   "real_life": "About a quarter of a pound (0.1 kg) in the trials, small enough to be chance.",
+   "groups": [
+    {
+     "group": "Older adults",
+     "finding": "One review found about 1.2 lb (0.55 kg) more muscle in people over 55. A newer one in people with age-related muscle loss found no clear gain in muscle but some in strength."
+    },
+    {
+     "group": "Dieters",
+     "finding": "No protection against losing muscle."
+    }
+   ],
+   "dose": "Varies by product",
+   "duration": "Weeks to months",
+   "plain_english": "A probiotic won't help you build muscle. Protein, enough food and lifting do that. In older adults with muscle loss the results are more mixed.",
+   "sources": [
+    {
+     "pmid": "40268884",
+     "doi": "10.14814/phy2.70288",
+     "title": "The effects of probiotic supplementation on body composition, recovery following exercise-induced muscle damage, and exercise performance: A systematic review and meta-analysis of clinical trials.",
+     "first_author": "Shirkoohi",
+     "year": 2025,
+     "journal": "Physiol Rep",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "no significant effects were observed on body mass index, lean body mass, lactate dehydrogenase, and myoglobin levels",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42962273",
+     "doi": "10.1093/nutrit/nuag152",
+     "title": "Effect of Energy Restriction Combined with Probiotic Supplementation on Body Weight and Adiposity-Related Parameters in Adults with Overweight or Obesity: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+     "first_author": "Dos Santos Quaresma",
+     "year": 2026,
+     "journal": "Nutr Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "FFM (0.03 kg; -0.18 to 0.24)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39913546",
+     "doi": "10.1371/journal.pone.0317699",
+     "title": "Efficacy of probiotic supplements in the treatment of sarcopenia: A systematic review and meta-analysis.",
+     "first_author": "Wang",
+     "year": 2025,
+     "journal": "PLoS One",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there was no statistically significant difference between probiotics and placebo in improving muscle mass and Lean body mass in sarcopenia patients",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2023 review in adults over 55 found about 0.55 kg more muscle.",
+   "counter_sources": [
+    {
+     "pmid": "37701185",
+     "doi": "10.1002/fsn3.3515",
+     "title": "A meta-analysis of the effect of probiotic administration on age-related sarcopenia.",
+     "first_author": "Shokri-Mashhadi",
+     "year": 2023,
+     "journal": "Food Sci Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotic supplementation has a beneficial effect on muscle mass (kg) (WMD: 0.55, 95% CI: 0.05, 1.05; I ^2^: 0.0%, p = .995)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "Santibañez-Gutierrez 2022: 12 trials with 232 trained people.",
+   "participants": 232,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Some tests of how long you can last improved, but most race and time-trial results didn't. The studies are tiny, and a separate review found no effect in 9 of the trials it checked.",
+   "safety_label": null,
+   "effect_number": "All endurance tests: standardized effect 0.29 (95% CI 0.08 to 0.50). Going until you can't: 0.45 (0.03 to 0.86). Fitness (VO2max): 0.21 (-0.11 to 0.52), not clear.",
+   "real_life": "People lasted a bit longer in tests where you keep going until you quit. Runners in a multi-day desert marathon didn't finish faster.",
+   "groups": [
+    {
+     "group": "Lasting until you quit",
+     "finding": "Better on average, in small trials."
+    },
+    {
+     "group": "Races and time trials",
+     "finding": "No gain for swimmers over 500 m, desert marathon runners or 7 trained cyclists. One small trial of L. plantarum PS128 did find a faster time."
+    }
+   ],
+   "dose": "30 billion a day or more did best",
+   "duration": "About 4 weeks",
+   "plain_english": "Don't count on a probiotic to make you faster. The gains show up in lab tests of how long you can last, not clearly in races.",
+   "sources": [
+    {
+     "pmid": "35276980",
+     "doi": "10.3390/nu14030622",
+     "title": "Effects of Probiotic Supplementation on Exercise with Predominance of Aerobic Metabolism in Trained Population: A Systematic Review, Meta-Analysis and Meta-Regression.",
+     "first_author": "Santibañez-Gutierrez",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Results showed a small positive and significant effect on the performance test with aerobic metabolic predominance",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41693944",
+     "doi": "10.3389/fnut.2026.1731627",
+     "title": "Effect of probiotic intake on athletic ability in healthy people: a systematic review and Bayesian meta-analysis.",
+     "first_author": "Zhang",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "the clearest gains in endurance-centric outcomes, including aerobic endurance",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2023 review of 17 trials says there isn't enough evidence, and trained cyclists went no faster in a time trial.",
+   "counter_sources": [
+    {
+     "pmid": "35950956",
+     "doi": "10.1093/nutrit/nuac046",
+     "title": "Effects of probiotic supplementation on performance of resistance and aerobic exercises: a systematic review.",
+     "first_author": "de Paiva",
+     "year": 2023,
+     "journal": "Nutr Rev",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "There is not enough evidence to support the hypothesis that probiotics can improve performance in resistance and aerobic exercises.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32069071",
+     "doi": "10.1152/ajpendo.00452.2019",
+     "title": "Probiotic supplementation increases carbohydrate metabolism in trained male cyclists: a randomized, double-blind, placebo-controlled crossover trial.",
+     "first_author": "Pugh",
+     "year": 2020,
+     "journal": "Am J Physiol Endocrinol Metab",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "having no effect on subsequent time-trial performance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "gut-bacteria",
+   "claim": "Gut Bacteria",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 7,
+   "studies_basis": "Kristensen 2016: 7 trials in healthy adults that checked the mix of bacteria in stool.",
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of 7 trials in healthy adults found more kinds of bacteria, or a better balance of them, than on placebo.",
+   "safety_label": null,
+   "effect_number": "No pooled number. 0 of 7 trials changed the variety of bacteria; 1 of 7 changed the overall make-up. During antibiotics, 5 trials pooled: no clear difference on three measures of variety.",
+   "real_life": "The bacteria in the pill mostly pass through. How much sticks differs from person to person and doesn't last.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "No change in variety against placebo in 7 trials."
+    },
+    {
+     "group": "During antibiotics",
+     "finding": "No clear difference in the variety of gut bacteria. With or without a probiotic, people tended to drift back toward normal in 3 to 8 weeks."
+    },
+    {
+     "group": "After antibiotics",
+     "finding": "In one small, detailed study, an 11-strain probiotic slowed the return of people's own bacteria compared with taking nothing."
+    },
+    {
+     "group": "Fermented food",
+     "finding": "In a 17-week study with 18 people per diet, eating more fermented food raised the variety of gut bacteria. That's food, not pills."
+    }
+   ],
+   "dose": "Varied",
+   "duration": "Weeks",
+   "plain_english": "A probiotic won't rebuild or \"rebalance\" your gut. In healthy adults it doesn't add variety, and after antibiotics it may even slow your own bacteria coming back. That slowdown comes from one small study, so it isn't settled.",
+   "sources": [
+    {
+     "pmid": "27159972",
+     "doi": "10.1186/s13073-016-0300-5",
+     "title": "Alterations in fecal microbiota composition by probiotic supplementation in healthy adults: a systematic review of randomized controlled trials.",
+     "first_author": "Kristensen",
+     "year": 2016,
+     "journal": "Genome Med",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "no effects were observed on the fecal microbiota composition in terms of α-diversity, richness, or evenness in any of the included studies when compared to placebo",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37468916",
+     "doi": "10.1186/s12916-023-02961-0",
+     "title": "Probiotic supplementation during antibiotic treatment is unjustified in maintaining the gut microbiome diversity: a systematic review and meta-analysis.",
+     "first_author": "Éliás",
+     "year": 2023,
+     "journal": "BMC Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotic supplementation during antibiotic therapy was not found to be influential on gut microbiome diversity indices",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30193113",
+     "doi": "10.1016/j.cell.2018.08.047",
+     "title": "Post-Antibiotic Gut Mucosal Microbiome Reconstitution Is Impaired by Probiotics and Improved by Autologous FMT.",
+     "first_author": "Suez",
+     "year": 2018,
+     "journal": "Cell",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Compared to spontaneous post-antibiotic recovery, probiotics induced a markedly delayed and persistently incomplete indigenous stool/mucosal microbiome reconstitution",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30193112",
+     "doi": "10.1016/j.cell.2018.08.041",
+     "title": "Personalized Gut Mucosal Colonization Resistance to Empiric Probiotics Is Associated with Unique Host and Microbiome Features.",
+     "first_author": "Zmora",
+     "year": 2018,
+     "journal": "Cell",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "probiotics induced a transient, individualized impact on mucosal community structure and gut transcriptome",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34256014",
+     "doi": "10.1016/j.cell.2021.06.019",
+     "title": "Gut-microbiota-targeted diets modulate human immune status.",
+     "first_author": "Wastyk",
+     "year": 2021,
+     "journal": "Cell",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the high-fermented-food diet steadily increased microbiota diversity and decreased inflammatory markers",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": null,
+   "counter_sources": []
+  },
+  {
+   "id": "preeclampsia",
+   "claim": "Preeclampsia",
+   "type": "safety",
+   "applies_to": "Pregnant people",
+   "effect": "mixed",
+   "direction": "worsens",
+   "studies": 11,
+   "studies_basis": "McDougall 2024: 11 trials in pregnancy that recorded preeclampsia. The higher risk comes from a 2021 Cochrane review of 4 trials with 955 women, in which most trials enrolled only women with overweight or obesity.",
+   "participants": 2401,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "A Cochrane review found a higher risk in 4 trials. A later review of 11 trials found no clear rise, so the signal isn't settled, but preeclampsia is serious enough to be careful.",
+   "safety_label": "May raise risk in pregnancy",
+   "effect_number": "Risk ratio 1.85 (95% CI 1.04 to 3.29), 4 trials, 955 women, high certainty. Later review: 1.14 (0.84 to 1.53), 11 trials, 2,401 women, low certainty.",
+   "real_life": "In the 4-trial review, the risk was nearly double. In the larger one it was about 14% higher, which could be chance.",
+   "groups": [
+    {
+     "group": "Women with overweight or obesity",
+     "finding": "The worrying results come mostly from this group. A 2026 review also found more early births in them."
+    },
+    {
+     "group": "Early birth, all pregnancies",
+     "finding": "No clear difference in 18 trials."
+    }
+   ],
+   "dose": "Various strains and doses",
+   "duration": "Weeks to months of pregnancy",
+   "plain_english": "Preeclampsia is dangerously high blood pressure in pregnancy. Some trials saw more of it in women taking probiotics, mainly women with obesity. If you're pregnant, don't start one without asking your doctor or midwife.",
+   "sources": [
+    {
+     "pmid": "33870484",
+     "doi": "10.1002/14651858.CD009951.pub3",
+     "title": "Probiotics for preventing gestational diabetes.",
+     "first_author": "Davidson",
+     "year": 2021,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Probiotics increase the risk of pre-eclampsia compared to placebo (RR 1.85, 95% CI 1.04 to 3.29; 4 studies, 955 women; high-certainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41871887",
+     "doi": "10.1111/jog.70244",
+     "title": "Effects of Nutritional Supplement Intake on Pregnancy Outcomes in Overweight and Obese Women: A Systematic Review and Meta-Analysis.",
+     "first_author": "Chen",
+     "year": 2026,
+     "journal": "J Obstet Gynaecol Res",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Probiotic supplementation increased preterm birth risk by 86% (RR 1.86; 95% CI 1.09-3.18).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The larger 2024 review found no clear difference in preeclampsia or early birth.",
+   "counter_sources": [
+    {
+     "pmid": "38447676",
+     "doi": "10.1016/j.ajogmf.2024.101322",
+     "title": "The effects of probiotics administration during pregnancy on preeclampsia and associated maternal, fetal, and newborn outcomes: a systematic review and meta-analysis.",
+     "first_author": "McDougall",
+     "year": 2024,
+     "journal": "Am J Obstet Gynecol MFM",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Probiotics may make no difference to the risk of preeclampsia (risk ratio, 1.14; 95% confidence interval, 0.84-1.53; 11 trials; 2401 women; low certainty evidence)",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "Doses are counted in CFU, which means live bacteria or yeast. With antibiotics, look for more than 10 billion a day; the best-known mix (L. acidophilus CL1285 with L. casei LBC80R) was tested at 50 to 100 billion. IBS strains worked at 2 to 50 billion, depending on the strain. Copy the dose used in trials of your strain. A bigger number on a different strain means nothing.",
+  "timing": "With antibiotics, start within 2 days of the first pill: starting early cut C. difficile infections by about two thirds, and starting later didn't clearly help. For IBS, give one strain 4 to 8 weeks, then stop if nothing has changed. To avoid colds, trials ran for 3 months or more.",
+  "with_food": "Take bacteria with a meal that has some fat, or up to 30 minutes before it. In a lab model of the stomach, more survived that way than when taken after eating. The yeast S. boulardii survived just as well at any time.",
+  "sources": [
+   {
+    "pmid": "34385227",
+    "doi": "10.1136/bmjopen-2020-043054",
+    "title": "Probiotics for the prevention of antibiotic-associated diarrhoea: a systematic review and meta-analysis.",
+    "first_author": "Goodman",
+    "year": 2021,
+    "journal": "BMJ Open",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "high dose compared with low dose of the same probiotic demonstrated a positive protective effect (RR 0.54 (95% CI 0.38 to 0.76), p<0.01)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "28192108",
+    "doi": "10.1053/j.gastro.2017.02.003",
+    "title": "Timely Use of Probiotics in Hospitalized Adults Prevents Clostridium difficile Infection: A Systematic Review With Meta-Regression Analysis.",
+    "first_author": "Shen",
+    "year": 2017,
+    "journal": "Gastroenterology",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "probiotics given within 2 days of antibiotic initiation produced a greater reduction of risk for CDI",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41682832",
+    "doi": "10.3390/jcm15031152",
+    "title": "Strain-Specific Systematic Review with Meta-Analysis of Probiotics Efficacy in the Treatment of Irritable Bowel Syndrome.",
+    "first_author": "Maslennikov",
+    "year": 2026,
+    "journal": "J Clin Med",
+    "type": "meta-analysis",
+    "read": "full_text",
+    "finding_quote": "Meta-analyses did not demonstrate the efficacy of Escherichia coli Nissle 1917, Lactobacillus gasseri BNR17, or Lactobacillus casei Shirota.",
+    "funding_or_coi": "Authors report no funding and no conflicts of interest"
+   },
+   {
+    "pmid": "22146689",
+    "doi": "10.3920/BM2011.0022",
+    "title": "The impact of meals on a probiotic during transit through a model of the human upper gastrointestinal tract.",
+    "first_author": "Tompkins",
+    "year": 2011,
+    "journal": "Benef Microbes",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "survival of all the bacteria in the product was best when given with a meal or 30 minutes before a meal (cooked oatmeal with milk)",
+    "funding_or_coi": "Authors work for Rosell Institute, which develops probiotics"
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Strains to look for with antibiotics",
+   "what_we_know": "Saccharomyces boulardii (often labeled CNCM I-745) and the mix of L. acidophilus CL1285 with L. casei LBC80R are among those US stomach doctors suggest. S. boulardii cut diarrhea by about 37% in 9 trials. A label that says only \"Lactobacillus acidophilus\", with no code after it, doesn't tell you if it's the tested one. On labels, L. is short for Lactobacillus, B. for Bifidobacterium and S. for Saccharomyces.",
+   "sources": [
+    {
+     "pmid": "34385227",
+     "doi": "10.1136/bmjopen-2020-043054",
+     "title": "Probiotics for the prevention of antibiotic-associated diarrhoea: a systematic review and meta-analysis.",
+     "first_author": "Goodman",
+     "year": 2021,
+     "journal": "BMJ Open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "co-administration of probiotics with antibiotics reduces the risk of AAD in adults by 37% (risk ratio (RR)=0.63 (95% CI 0.54 to 0.73), p<0.00001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Strains to look for with IBS",
+   "what_we_know": "L. plantarum 299v, B. longum 35624, S. cerevisiae I-3856 and Bacillus coagulans Unique IS2 each have repeat trials behind them. Shirota, the strain in Yakult, didn't help IBS. One strain, L. plantarum MF 1298, made symptoms worse.",
+   "sources": [
+    {
+     "pmid": "41682832",
+     "doi": "10.3390/jcm15031152",
+     "title": "Strain-Specific Systematic Review with Meta-Analysis of Probiotics Efficacy in the Treatment of Irritable Bowel Syndrome.",
+     "first_author": "Maslennikov",
+     "year": 2026,
+     "journal": "J Clin Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Meta-analyses did not demonstrate the efficacy of Escherichia coli Nissle 1917, Lactobacillus gasseri BNR17, or Lactobacillus casei Shirota.",
+     "funding_or_coi": "Authors report no funding and no conflicts of interest"
+    },
+    {
+     "pmid": "34712929",
+     "doi": "10.1016/j.eclinm.2021.101154",
+     "title": "Strain-specific and outcome-specific efficacy of probiotics for the treatment of irritable bowel syndrome: A systematic review and meta-analysis.",
+     "first_author": "McFarland",
+     "year": 2021,
+     "journal": "EClinicalMedicine",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "L. plantarum 299v (RR= 4^.^6, 95% CI 1^.^9, 11^.^0)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Multi-strain blends",
+   "what_we_know": "More strains isn't automatically better. Blends did well in trials on colds, but not clearly for constipation, and a four-strain product didn't prevent antibiotic diarrhea in about 2,900 older hospital patients. Unless your exact blend was tested, you're guessing.",
+   "sources": [
+    {
+     "pmid": "23932219",
+     "doi": "10.1016/S0140-6736(13)61218-0",
+     "title": "Lactobacilli and bifidobacteria in the prevention of antibiotic-associated diarrhoea and Clostridium difficile diarrhoea in older inpatients (PLACIDE): a randomised, double-blind, placebo-controlled, multicentre trial.",
+     "first_author": "Allen",
+     "year": 2013,
+     "journal": "Lancet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We identified no evidence that a multistrain preparation of lactobacilli and bifidobacteria was effective in prevention of AAD or CDD.",
+     "funding_or_coi": "Public UK research funding"
+    },
+    {
+     "pmid": "40969681",
+     "doi": "10.1016/j.eclinm.2025.103479",
+     "title": "Comparative effectiveness of oral nutritional supplements in preventing respiratory tract infections among adults: a systematic review and network meta-analysis.",
+     "first_author": "Zhu",
+     "year": 2025,
+     "journal": "EClinicalMedicine",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "multi-strain probiotics (RR = 0.90, 95% CI: 0.82, 0.98; n = 16; moderate certainty)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36372047",
+     "doi": "10.1016/j.clnu.2022.10.015",
+     "title": "Probiotics and synbiotics in chronic constipation in adults: A systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "van der Schoot",
+     "year": 2022,
+     "journal": "Clin Nutr",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "with Bifidobacterium lactis having a significant effect, but not mixtures of probiotics",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "CFU counts",
+   "what_we_know": "CFU is the number of live bacteria or yeast. For antibiotic diarrhea, a high dose beat a low dose of the same product, so the count matters there. It only means something if it's promised until the end of shelf life, not \"at time of manufacture\", because live bacteria die off in storage.",
+   "sources": [
+    {
+     "pmid": "34385227",
+     "doi": "10.1136/bmjopen-2020-043054",
+     "title": "Probiotics for the prevention of antibiotic-associated diarrhoea: a systematic review and meta-analysis.",
+     "first_author": "Goodman",
+     "year": 2021,
+     "journal": "BMJ Open",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "high dose compared with low dose of the same probiotic demonstrated a positive protective effect (RR 0.54 (95% CI 0.38 to 0.76), p<0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28644359",
+     "doi": "10.1097/MPG.0000000000001603",
+     "title": "Commercial Probiotic Products: A Call for Improved Quality Control. A Position Paper by the ESPGHAN Working Group for Probiotics and Prebiotics.",
+     "first_author": "Kolaček",
+     "year": 2017,
+     "journal": "J Pediatr Gastroenterol Nutr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "the probiotic microorganisms have to be present in a sufficient number by the end of the shelf-life",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Refrigerated or shelf-stable",
+   "what_we_know": "Follow the label, because it depends on the strain and how it's packed. Cold storage kept more lactobacilli alive over 30 days in one powder test. A shelf-stable product isn't worse if its label promises a live count at room temperature through the end date.",
+   "sources": [
+    {
+     "pmid": "24438190",
+     "doi": "10.3109/09637486.2013.869793",
+     "title": "Shelf life stability of lactobacilli encapsulated in raspberry powder: insights into non-dairy probiotics.",
+     "first_author": "Anekella",
+     "year": 2014,
+     "journal": "Int J Food Sci Nutr",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Refrigerated storage provided a higher shelf-life stability with regards to CFU/g",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "What's really in the bottle",
+   "what_we_know": "Often not exactly what the label says. In one test, only 1 of 16 products matched its Bifidobacterium label in every sample. In another, 5 of 17 had fewer live bacteria than promised or a wrong count. Look for the full strain name, a live count through the end date, and an outside testing seal.",
+   "sources": [
+    {
+     "pmid": "26571226",
+     "doi": "10.1038/pr.2015.244",
+     "title": "Validating bifidobacterial species and subspecies identity in commercial probiotic products.",
+     "first_author": "Lewis",
+     "year": 2016,
+     "journal": "Pediatr Res",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Only 1 of the 16 probiotics perfectly matched its bifidobacterial label claims in all samples tested",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31261869",
+     "doi": "10.3390/microorganisms7070188",
+     "title": "Viability and Composition Validation of Commercial Probiotic Products by Selective Culturing Combined with Next-Generation Sequencing.",
+     "first_author": "Ullah",
+     "year": 2019,
+     "journal": "Microorganisms",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "five probiotic products (29.41%) were found with an inaccurate or lower colony-forming unit (CFU) counts on culture media",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28644359",
+     "doi": "10.1097/MPG.0000000000001603",
+     "title": "Commercial Probiotic Products: A Call for Improved Quality Control. A Position Paper by the ESPGHAN Working Group for Probiotics and Prebiotics.",
+     "first_author": "Kolaček",
+     "year": 2017,
+     "journal": "J Pediatr Gastroenterol Nutr",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "inconsistencies and deviations from the information provided on the product label are surprisingly common",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36919522",
+     "doi": "10.1080/19490976.2023.2185034",
+     "title": "Emerging issues in probiotic safety: 2023 perspectives.",
+     "first_author": "Merenstein",
+     "year": 2023,
+     "journal": "Gut Microbes",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "theoretical and proven adverse events from probiotic consumption exist",
+     "funding_or_coi": "From a probiotics science association; at least one author works for Yakult"
+    }
+   ]
+  },
+  {
+   "form": "Yogurt, kefir and other fermented food",
+   "what_we_know": "Good food, but don't treat it like a tested pill. Ordinary yogurt has only two weak trials with antibiotics, and they don't settle it. Eating more fermented food did raise the variety of gut bacteria in one small study, which pills haven't done in healthy adults.",
+   "sources": [
+    {
+     "pmid": "25933485",
+     "doi": "10.1016/j.nut.2014.11.013",
+     "title": "Yogurt for treating antibiotic-associated diarrhea: Systematic review and meta-analysis.",
+     "first_author": "Patro-Golab",
+     "year": 2015,
+     "journal": "Nutrition",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "No consistent effect of yogurt consumption for preventing AAD was shown.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34256014",
+     "doi": "10.1016/j.cell.2021.06.019",
+     "title": "Gut-microbiota-targeted diets modulate human immune status.",
+     "first_author": "Wastyk",
+     "year": 2021,
+     "journal": "Cell",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "the high-fermented-food diet steadily increased microbiota diversity and decreased inflammatory markers",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We didn't find an official daily limit. For healthy adults, trials have used up to about 100 billion a day or more without clear trouble. The danger isn't the dose, it's taking live bacteria or yeast when your body can't fight them off.",
+  "side_effects": "Healthy people mostly get nothing worse than gas, bloating, cramps or nausea, about as often as with placebo. Stop if you feel worse: one clinic described 30 people with brain fog, gas and bloating while on probiotics, and 23 improved after stopping them and taking antibiotics. Safety is often poorly reported, too: 28% of 384 trials of gut products gave no information on harm.",
+  "interactions": "Antibiotics are the usual reason to take one, and trials gave the two together. S. boulardii is a yeast, so antifungal medicine such as fluconazole can kill it. If you take medicine that weakens your immune system, such as chemotherapy, transplant drugs or high-dose steroids, don't use probiotics unless your care team says so.",
+  "talk_to_clinician_first": "Don't take one without your care team if you're very ill or in the hospital, have a weak immune system, have a central line or port, are fed through a vein, or have severe pancreatitis. Probiotic bacteria and yeast have gotten into patients' blood, and some died. Never give one to a premature baby on your own: in 2023 the FDA warned about it, although many specialists think certain products, given in the hospital, save lives. Also ask first if you're pregnant, especially with obesity, or have had part of your bowel removed.",
+  "sources": [
+   {
+    "pmid": "31700189",
+    "doi": "10.1038/s41591-019-0626-9",
+    "title": "Genomic and epidemiological evidence of bacterial transmission from probiotic capsule to blood in ICU patients.",
+    "first_author": "Yelin",
+    "year": 2019,
+    "journal": "Nat Med",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "a markedly higher risk of Lactobacillus bacteremia for intensive care unit (ICU) patients treated with probiotics compared to those not treated",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34287140",
+    "doi": "10.3201/eid2708.210018",
+    "title": "Fungemia and Other Fungal Infections Associated with Use of Saccharomyces boulardii Probiotic Supplements.",
+    "first_author": "Rannikko",
+    "year": 2021,
+    "journal": "Emerg Infect Dis",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "We found 46 patients who had Saccharomyces fungemia; at least 20 (43%) were using S. boulardii probiotic.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36806741",
+    "doi": "10.1093/mmy/myad014",
+    "title": "Epidemiology of Saccharomyces fungemia: A systematic review.",
+    "first_author": "Vinayagamoorthy",
+    "year": 2023,
+    "journal": "Med Mycol",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "Saccharomyces fungemia is commonly seen in patients treated with S. boulardii probiotics (n = 73, 67.6%)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41476631",
+    "doi": "10.1016/j.idcr.2025.e02452",
+    "title": "Probiotic paradox: Saccharomyces cerevisiae fungemia after S. boulardii use in severe pancreatitis.",
+    "first_author": "Dholakia",
+    "year": 2026,
+    "journal": "IDCases",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Though rare, fungemia due to S. boulardii can be life-threatening, particularly in ICU settings where multiple risk factors coexist.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18279948",
+    "doi": "10.1016/S0140-6736(08)60207-X",
+    "title": "Probiotic prophylaxis in predicted severe acute pancreatitis: a randomised, double-blind, placebo-controlled trial.",
+    "first_author": "Besselink",
+    "year": 2008,
+    "journal": "Lancet",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "24 (16%) patients in the probiotics group died, compared with nine (6%) in the placebo group (relative risk 2.53, 95% CI 1.22-5.25)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41634356",
+    "doi": "10.1038/s41372-026-02574-4",
+    "title": "Navigating the United States FDA advisory: Probiotics in Preterm Infants.",
+    "first_author": "Viswanathan",
+    "year": 2026,
+    "journal": "J Perinatol",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "probiotic administration in US neonatal intensive care units has sharply declined following a 2023 FDA advisory",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40360772",
+    "doi": "10.1038/s41390-025-04072-3",
+    "title": "Incidence of probiotic sepsis and morbidity risk in premature infants: a meta-analysis.",
+    "first_author": "Feldman",
+    "year": 2025,
+    "journal": "Pediatr Res",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "For 20,323 exposed infants across 63 studies, 8 probiotic sepsis cases were identified",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "40931979",
+    "doi": "10.1002/14651858.CD006095.pub5",
+    "title": "Probiotics for the prevention of Clostridioides difficile-associated diarrhea in adults and children.",
+    "first_author": "Esmaeilinezhad",
+    "year": 2025,
+    "journal": "Cochrane Database Syst Rev",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "The most common adverse events in both the treatment and control groups were abdominal cramping, nausea, fever, soft stools, flatulence, and taste disturbance.",
+    "funding_or_coi": "28 of the review's studies had ties to companies"
+   },
+   {
+    "pmid": "30014150",
+    "doi": "10.7326/M18-0343",
+    "title": "Harms Reporting in Randomized Controlled Trials of Interventions Aimed at Modifying Microbiota: A Systematic Review.",
+    "first_author": "Bafeta",
+    "year": 2018,
+    "journal": "Ann Intern Med",
+    "type": "systematic review",
+    "read": "abstract",
+    "finding_quote": "We cannot broadly conclude that these interventions are safe without reporting safety data.",
+    "funding_or_coi": "No specific funding"
+   },
+   {
+    "pmid": "29915215",
+    "doi": "10.1038/s41424-018-0030-7",
+    "title": "Brain fogginess, gas and bloating: a link between SIBO, probiotics and metabolic acidosis.",
+    "first_author": "Rao",
+    "year": 2018,
+    "journal": "Clin Transl Gastroenterol",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "After discontinuation of probiotics and a course of antibiotics, BF resolved and gastrointestinal symptoms improved significantly (p = 0.005) in 23/30 (77%).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "36919522",
+    "doi": "10.1080/19490976.2023.2185034",
+    "title": "Emerging issues in probiotic safety: 2023 perspectives.",
+    "first_author": "Merenstein",
+    "year": 2023,
+    "journal": "Gut Microbes",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "theoretical and proven adverse events from probiotic consumption exist",
+    "funding_or_coi": "From a probiotics science association; at least one author works for Yakult"
+   },
+   {
+    "pmid": "33870484",
+    "doi": "10.1002/14651858.CD009951.pub3",
+    "title": "Probiotics for preventing gestational diabetes.",
+    "first_author": "Davidson",
+    "year": 2021,
+    "journal": "Cochrane Database Syst Rev",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Probiotics increase the risk of pre-eclampsia compared to placebo (RR 1.85, 95% CI 1.04 to 3.29; 4 studies, 955 women; high-certainty evidence)",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "38447676",
+    "doi": "10.1016/j.ajogmf.2024.101322",
+    "title": "The effects of probiotics administration during pregnancy on preeclampsia and associated maternal, fetal, and newborn outcomes: a systematic review and meta-analysis.",
+    "first_author": "McDougall",
+    "year": 2024,
+    "journal": "Am J Obstet Gynecol MFM",
+    "type": "meta-analysis",
+    "read": "abstract",
+    "finding_quote": "Probiotics may make no difference to the risk of preeclampsia (risk ratio, 1.14; 95% confidence interval, 0.84-1.53; 11 trials; 2401 women; low certainty evidence)",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Studies show probiotics work, so any bottle will do",
+   "reality": "Results belong to one strain at one dose. For IBS, L. plantarum 299v helped while L. gasseri BNR17 and the Yakult strain didn't. A 2026 review of 170 trials says its average for antibiotic diarrhea can't be applied to a single product.",
+   "sources": [
+    {
+     "pmid": "41682832",
+     "doi": "10.3390/jcm15031152",
+     "title": "Strain-Specific Systematic Review with Meta-Analysis of Probiotics Efficacy in the Treatment of Irritable Bowel Syndrome.",
+     "first_author": "Maslennikov",
+     "year": 2026,
+     "journal": "J Clin Med",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "Meta-analyses did not demonstrate the efficacy of Escherichia coli Nissle 1917, Lactobacillus gasseri BNR17, or Lactobacillus casei Shirota.",
+     "funding_or_coi": "Authors report no funding and no conflicts of interest"
+    },
+    {
+     "pmid": "43010964",
+     "doi": "10.3389/fnut.2026.1994645",
+     "title": "Probiotics for the prevention of antibiotic-associated diarrhea: an umbrella review and second-order meta-analysis of 21 systematic reviews covering 170 unique randomized controlled trials.",
+     "first_author": "Xi",
+     "year": 2026,
+     "journal": "Front Nutr",
+     "type": "umbrella review",
+     "read": "abstract",
+     "finding_quote": "cannot be applied to individual products",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Take one after antibiotics to rebuild your gut",
+   "reality": "It may do the opposite. In one small study, people who took an 11-strain probiotic after antibiotics got their own bacteria back more slowly than people who took nothing. Taking one during antibiotics can still prevent diarrhea. That's a different goal, and you can stop when the course ends.",
+   "sources": [
+    {
+     "pmid": "30193113",
+     "doi": "10.1016/j.cell.2018.08.047",
+     "title": "Post-Antibiotic Gut Mucosal Microbiome Reconstitution Is Impaired by Probiotics and Improved by Autologous FMT.",
+     "first_author": "Suez",
+     "year": 2018,
+     "journal": "Cell",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Compared to spontaneous post-antibiotic recovery, probiotics induced a markedly delayed and persistently incomplete indigenous stool/mucosal microbiome reconstitution",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37468916",
+     "doi": "10.1186/s12916-023-02961-0",
+     "title": "Probiotic supplementation during antibiotic treatment is unjustified in maintaining the gut microbiome diversity: a systematic review and meta-analysis.",
+     "first_author": "Éliás",
+     "year": 2023,
+     "journal": "BMC Med",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "probiotic supplementation during antibiotic therapy was not found to be influential on gut microbiome diversity indices",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Healthy people need a daily probiotic for gut health",
+   "reality": "No good evidence says so. In 7 trials, healthy adults who took one had no more variety in their gut bacteria than people on placebo. The one everyday benefit with decent support is slightly fewer colds.",
+   "sources": [
+    {
+     "pmid": "27159972",
+     "doi": "10.1186/s13073-016-0300-5",
+     "title": "Alterations in fecal microbiota composition by probiotic supplementation in healthy adults: a systematic review of randomized controlled trials.",
+     "first_author": "Kristensen",
+     "year": 2016,
+     "journal": "Genome Med",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "demonstrates a lack of evidence for an impact of probiotics on fecal microbiota composition in healthy adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36001877",
+     "doi": "10.1002/14651858.CD006895.pub4",
+     "title": "Probiotics for preventing acute upper respiratory tract infections.",
+     "first_author": "Zhao",
+     "year": 2022,
+     "journal": "Cochrane Database Syst Rev",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Probiotics were more likely to be given with milk-based food in children",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "They cure yeast infections",
+   "reality": "Not on their own. Added to antifungal medicine, probiotics helped in the short term and cut repeat infections at 6 months, but the evidence is weak and cure rates were no better in the long run. Used alone, they did worse than antifungals over the long term. Get treated first, and see a doctor if infections keep coming back.",
+   "sources": [
+    {
+     "pmid": "41547378",
+     "doi": "10.1016/j.ajog.2026.01.009",
+     "title": "Probiotics for the treatment of vulvovaginal candidiasis in nonpregnant women: a systematic review and meta-analysis of randomized controlled trials.",
+     "first_author": "Chen",
+     "year": 2026,
+     "journal": "Am J Obstet Gynecol",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "with no long-term benefit",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Vaginal probiotics stop bacterial vaginosis coming back",
+   "reality": "Not proven. In 8 trials with 562 women, Lactobacillus vaginal tablets didn't clearly stop it returning. Oral probiotics didn't prevent vaginal infections in 4 trials in pregnancy either.",
+   "sources": [
+    {
+     "pmid": "42234392",
+     "doi": "10.1007/s12602-026-11026-6",
+     "title": "Lactobacillus Vaginal Tablets in Preventing Recurrence of Bacterial Vaginosis: A Systematic Review and Meta-Analysis.",
+     "first_author": "Awasthi",
+     "year": 2026,
+     "journal": "Probiotics Antimicrob Proteins",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "Lactobacillus vaginal tablets have no effect on recurrence of BV (RR 0.86, 95% CI 0.54 to 1.35; uncertainty evidence)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42879363",
+     "doi": "10.1159/mpp/adpag013",
+     "title": "The Role of Probiotics in Primary and Secondary Prevention of Vulvovaginitis during Pregnancy and Preterm Labor: A Systematic Review.",
+     "first_author": "Klas",
+     "year": 2026,
+     "journal": "Med Princ Pract",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Oral probiotics appear to be safe during pregnancy but are not effective as standalone therapy for vulvovaginitis.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Yogurt does the same job as a pill",
+   "reality": "We found nothing that shows it. Two small trials of yogurt with antibiotics gave no consistent answer. Some drinks with a named strain have been tested, but the regular tub in your fridge usually hasn't. Eat it because you like it.",
+   "sources": [
+    {
+     "pmid": "25933485",
+     "doi": "10.1016/j.nut.2014.11.013",
+     "title": "Yogurt for treating antibiotic-associated diarrhea: Systematic review and meta-analysis.",
+     "first_author": "Patro-Golab",
+     "year": 2015,
+     "journal": "Nutrition",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "No consistent effect of yogurt consumption for preventing AAD was shown.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "They're natural, so they're safe for everyone",
+   "reality": "They're safe for most healthy people, not for the very ill. In a trial of 296 people with severe pancreatitis, 16% died on probiotics against 6% on placebo. The journal later published a formal notice of concern about the study. In Finland, at least 20 of 46 patients with this type of yeast in their blood had been taking S. boulardii.",
+   "sources": [
+    {
+     "pmid": "18279948",
+     "doi": "10.1016/S0140-6736(08)60207-X",
+     "title": "Probiotic prophylaxis in predicted severe acute pancreatitis: a randomised, double-blind, placebo-controlled trial.",
+     "first_author": "Besselink",
+     "year": 2008,
+     "journal": "Lancet",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Probiotic prophylaxis should therefore not be administered in this category of patients.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34287140",
+     "doi": "10.3201/eid2708.210018",
+     "title": "Fungemia and Other Fungal Infections Associated with Use of Saccharomyces boulardii Probiotic Supplements.",
+     "first_author": "Rannikko",
+     "year": 2021,
+     "journal": "Emerg Infect Dis",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "We found 46 patients who had Saccharomyces fungemia; at least 20 (43%) were using S. boulardii probiotic.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Vaginal Infections",
+   "why": "Buyers ask about yeast infections and bacterial vaginosis, and there are pooled trials for both (Chen 2026, 14 studies; Awasthi 2026, 8 trials). Covered in Myths for now."
+  },
+  {
+   "name": "Blood Infections",
+   "why": "A safety row (Caution) for probiotic bacteria or yeast in the blood of very ill people. It is the most serious risk on the page but no current name fits. Covered in Dose and safety for now."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: the daily limit was used up on 2026-12-23. Every DOI on the page was matched in OpenAlex or PubMed instead, with none marked retracted. PROPATRIA (Besselink 2008) carries an expression of concern, and Goodoory 2023, Apisitwittaya 2026 and Patro-Golab 2015 carry corrections; we could not read what the corrections changed.",
+  "Diarrhea, IBS, constipation, bloating and eczema have no line in the cut-off table. We used each scale's own meaningful change: 50 of 500 for IBS and 8.7 of 103 for eczema. Diarrhea is called moderate from a 37% lower risk and 1 case avoided per 20 people.",
+  "Blood Glucose is a B because reviews of people with type 2 diabetes agree on the direction and all clear 5 mg/dL. Strains and doses vary so much that a stricter reader could call consistency low, which makes it a C.",
+  "Eczema is graded trivial (D). A reader who weighs the adult-only reviews (4.5 to 5.9 points) more heavily could call it small with low consistency (C).",
+  "Cold Duration is a B on 6 trials rated low certainty; the low end of the range (0.33 days) is under the half-day line.",
+  "Bloating is a hand count from abstracts. Trials of probiotics with added fiber were left out, including a 350-person trial of DS-01 that found a benefit.",
+  "The Suez 2018 study after antibiotics was read only as a summary, so the number of people per group isn't on the page.",
+  "Zhang 2025 gives 50 probiotic trials for depression in its table and 49 in its text.",
+  "We didn't find a tested answer on how many hours to leave between an antibiotic and a bacterial probiotic, so the page doesn't give one."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics antibiotic-associated diarrhea adults meta-analysis",
+   "results": "15 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics[Title] AND irritable bowel syndrome[Title] AND meta-analysis",
+   "results": "51 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND constipation AND adults AND meta-analysis",
+   "results": "no count returned"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND respiratory tract infections AND (meta-analysis OR systematic review)",
+   "results": "134 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(probiotics OR psychobiotics) AND depression AND anxiety AND meta-analysis",
+   "results": "50 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND body weight AND (obesity OR overweight) AND meta-analysis AND randomized",
+   "results": "77 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND eczema AND (meta-analysis OR systematic review)",
+   "results": "65 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(probiotics OR probiotic) AND (\"body weight\" OR \"weight loss\" OR \"body mass index\") AND \"meta-analysis\"[Publication Type] AND adults",
+   "results": "39 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotic[Title] AND (muscle mass OR lean mass OR muscle strength) AND meta-analysis",
+   "results": "7 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(probiotics OR probiotic) AND (athletes OR exercise performance OR endurance OR aerobic) AND meta-analysis",
+   "results": "78 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND \"blood pressure\" AND \"meta-analysis\"[Publication Type]",
+   "results": "28 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND (LDL OR cholesterol) AND \"meta-analysis\"[Publication Type]",
+   "results": "117 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND (fasting glucose OR HbA1c OR glycemic) AND \"meta-analysis\"[Publication Type]",
+   "results": "129 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND antibiotics AND (microbiota recovery OR microbiome reconstitution OR microbiota restoration) AND (randomized OR systematic review) AND humans",
+   "results": "78 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Suez post-antibiotic gut mucosal microbiome reconstitution impaired by probiotics",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND (bacterial vaginosis OR vulvovaginal candidiasis) AND (meta-analysis OR systematic review)",
+   "results": "56 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotic products AND (label claim OR viability OR strain identity OR mislabeling) AND commercial AND (CFU OR DNA)",
+   "results": "145 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotic AND (bacteremia OR fungemia OR sepsis) AND (case report OR case series OR systematic review) AND (Lactobacillus OR Saccharomyces boulardii)",
+   "results": "112 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND preterm infants AND (FDA warning OR sepsis) AND (statement OR meta-analysis OR Cochrane)",
+   "results": "94 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "American Gastroenterological Association guideline probiotics management of gastrointestinal disorders",
+   "results": "5 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics[Title] AND (bloating[Title/Abstract] OR flatulence[Title/Abstract]) AND (healthy[Title/Abstract] OR functional[Title/Abstract]) AND randomized[Title/Abstract]",
+   "results": "18 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotic prophylaxis predicted severe acute pancreatitis randomised double-blind placebo-controlled",
+   "results": "13 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND (acute infectious diarrhoea OR travelers' diarrhea) AND (Cochrane OR meta-analysis)",
+   "results": "47 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "lactobacilli bifidobacteria prevention antibiotic-associated diarrhoea Clostridium difficile older inpatients PLACIDE",
+   "results": "3 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics antibiotics gut microbiota diversity recovery systematic review meta-analysis randomized",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotic supplementation fecal microbiota composition healthy adults systematic review randomized[Title/Abstract]",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics blood pressure meta-analysis randomized controlled trials[Title] hypertension",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics AND (time trial OR marathon OR race) AND athletes AND (meta-analysis OR systematic review OR randomized)",
+   "results": "71 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics atopic dermatitis adults meta-analysis",
+   "results": "9 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics after antibiotics microbiome diversity (meta-analysis OR systematic review)",
+   "results": "18 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics healthy adults gut microbiota composition systematic review Kristensen OR Khalesi OR \"Genome Med\"",
+   "results": "2674 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Lactobacillus rhamnosus probiotic bacteremia intensive care genomic",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "FDA warning probiotics preterm infants",
+   "results": "6 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics glucose healthy adults without diabetes meta-analysis fasting",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Yelin probiotic strains blood ICU patients Nature Medicine 2019",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics bloating healthy adults randomized placebo",
+   "results": "20 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Santibañez-Gutierrez probiotic aerobic metabolism trained meta-analysis",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotic cyclists OR runners time trial performance placebo[Title/Abstract]",
+   "results": "195 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics bloating severity irritable bowel meta-analysis strain[Title/Abstract]",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "commercial probiotic supplements United States viability label claim CFU storage refrigeration",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotic products label accuracy CFU viable commercial products tested",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotic supplements storage temperature viability shelf life capsules room temperature refrigerated",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics safety adverse events healthy OR immunocompromised systematic review randomized controlled trials[Title/Abstract]",
+   "results": "198 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "irritable bowel severity scoring system IBS-SSS 50 points clinically meaningful validation Francis",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Francis Whorwell irritable bowel severity scoring system simple method monitoring",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Probiotics during antibiotics microbiota recovery randomized trial healthy adults 16S placebo amoxicillin",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "yogurt antibiotic-associated diarrhea prevention meta-analysis",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "oral probiotics recurrent vulvovaginal candidiasis OR bacterial vaginosis prevention systematic review 2023:2026[pdat]",
+   "results": "57 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Suez mucosal colonization resistance empiric probiotics Cell 2018",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "fermented foods yogurt respiratory OR microbiome randomized Wastyk 2021 Cell",
+   "results": "40 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Su AGA Clinical Practice Guidelines role of probiotics management gastrointestinal disorders 2020",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Lactobacillus rhamnosus GG shelf stable probiotic product viability storage",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "commercial probiotic products quality ESPGHAN Kolacek",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotic capsules storage refrigerated versus room temperature viable count",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Saccharomyces boulardii fungemia central venous catheter probiotic cases Finland OR review",
+   "results": "5156238 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Tompkins impact of meals on probiotic survival during transit gastrointestinal",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "commercial probiotic (tablets OR capsules) storage 4 °C 25 °C survival bacteria shelf-life",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Rannikko Saccharomyces fungemia Emerging Infectious Diseases",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Bafeta harms reporting randomized controlled trials probiotics Annals",
+   "results": "0 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics fasting glucose meta-analysis (normoglycemic OR nondiabetic OR \"metabolic syndrome\" OR healthy) randomized subgroup",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "Ruan effect of probiotics on glycemic control meta-analysis randomized controlled trials 2015",
+   "results": "1 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics viability dietary supplements storage conditions study shelf",
+   "results": "28 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics lipid cholesterol healthy OR normocholesterolemic adults meta-analysis no effect",
+   "results": "144 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics pregnancy pre-eclampsia risk (Cochrane OR meta-analysis) gestational diabetes prevention",
+   "results": "6 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics pregnancy preterm birth meta-analysis randomized",
+   "results": "16 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "probiotics sleep quality meta-analysis Pittsburgh randomized",
+   "results": "7 hits"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "DOI check of the cited papers",
+   "results": "All matched, none marked retracted"
+  },
+  {
+   "tool": "Scite verify_papers",
+   "query": "DOI check of the cited papers",
+   "results": "Refused: daily limit used up"
+  }
+ ]
+}
