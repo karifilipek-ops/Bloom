@@ -96,7 +96,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One ecdysterone trial in 46 young men found more muscle over 10 weeks. In mouse muscle cells, an extract of the turkesterone plant lowered the activity of a gene that limits muscle growth.",
+   "counter_evidence": "One ecdysterone trial in 46 young men found more muscle over 10 weeks. An extract of the turkesterone plant also looked promising in mouse muscle cells in a dish.",
    "counter_sources": [
     {
      "pmid": "31123801",
@@ -226,7 +226,7 @@
    "grade": "D",
    "grade_reason": "We found no human trial reporting testosterone with turkesterone. The closest evidence, on ecdysterone, found no change.",
    "effect_number": null,
-   "real_life": "Don't expect a change on a blood test. In 45 men who lift, 8 weeks of ecdysterone, a related compound, left testosterone where it was.",
+   "real_life": "Don't expect a change on a blood test. In an 8-week lifting trial, ecdysterone, a related compound, left men's testosterone where it was.",
    "groups": [
     {
      "group": "Ecdysterone, a related compound",
@@ -234,12 +234,12 @@
     },
     {
      "group": "Lab tests",
-     "finding": "An extract of the turkesterone plant showed no testosterone-like activity in a cell test."
+     "finding": "An extract of the turkesterone plant didn't act like testosterone in a lab test on cells."
     }
    ],
-   "dose": null,
-   "duration": null,
-   "plain_english": "Turkesterone gets sold next to testosterone boosters, but nothing we found shows it raises testosterone in people. Even its fans say it works some other way. If you think yours is low, get a blood test instead.",
+   "dose": "No tested dose that we found",
+   "duration": "No tested length that we found",
+   "plain_english": "Turkesterone gets sold next to testosterone boosters, but nothing we found shows it raises testosterone in people. A related compound, ecdysterone, didn't either. If you think yours is low, get a blood test instead.",
    "sources": [
     {
      "pmid": "18500969",
@@ -298,7 +298,7 @@
    "grade": "D",
    "grade_reason": "Both small trials found no clear difference in body fat, and they lasted only 4 weeks.",
    "effect_number": "Fat mass over 4 weeks: +0.1 kg with turkesterone vs +0.5 kg with placebo in one trial (p = 0.06), and +0.1 kg vs -0.3 kg in the other (p = 0.55).",
-   "real_life": "Nobody got leaner. In both trials, the turkesterone groups ended with about 0.2 lb more fat than they started with.",
+   "real_life": "Don't expect to get leaner. In both trials, the turkesterone group ended with about 0.2 lb more fat on average than it started with.",
    "groups": [
     {
      "group": "Active men and women",
@@ -423,9 +423,9 @@
   }
  ],
  "dosing": {
-  "typical": "No dose has been shown to work. Labels usually suggest 500 to 1,000 mg of extract a day. The main trial used 500 mg a day and found no benefit. A single 2,000 mg dose has been tested too, with no measurable effect.",
-  "timing": "We found no trial comparing times of day, or before and after a workout. The longest trial ran 8 weeks, so nobody knows what months of daily use does. The \"8 weeks on, 4 weeks off\" type of advice isn't based on any trial we found.",
-  "with_food": "Often sold as something to take with a fatty meal. We found no trial that compared it with and without food.",
+  "typical": "No dose has been shown to work. Makers suggest around 1,000 mg of extract a day. The main trial used 500 mg a day and found no benefit. A single 2,000 mg dose has been tested too, with no measurable effect.",
+  "timing": "We found no trial comparing times of day, or before and after a workout. The longest trial ran 8 weeks, so nobody knows what months of daily use does. We found no trial of cycling on and off.",
+  "with_food": "We found no trial that compared taking it with food and on an empty stomach.",
   "sources": [
    {
     "pmid": null,
@@ -456,7 +456,7 @@
  "forms": [
   {
    "form": "Ajuga turkestanica extract, 10% turkesterone",
-   "what_we_know": "The usual kind. Ajuga turkestanica is the plant turkesterone comes from. At 10%, a 500 mg capsule should hold about 50 mg of actual turkesterone. When researchers tested four European-market products like this, one matched its label. The others held 0.6, 6 and 40 mg.",
+   "what_we_know": "The usual kind. Ajuga turkestanica is the plant turkesterone comes from. At 10%, a 500 mg capsule should hold about 50 mg of actual turkesterone. When researchers tested four products like this in 2026, one matched its label. The others held about 0.6, 6 and 40 mg, when they should have had 50 to 60.",
    "sources": [
     {
      "pmid": "41976134",
@@ -486,7 +486,7 @@
   },
   {
    "form": "Labels that just say \"Turkesterone 500 mg\"",
-   "what_we_know": "Be suspicious. That number is usually the weight of the plant extract, not the turkesterone in it. In a 2023 US test, two products labeled this way had no turkesterone that the lab could detect.",
+   "what_we_know": "Be suspicious. That number is usually the weight of the plant extract, not the turkesterone in it. In a 2023 test of products bought online, two products labeled this way had no turkesterone that the lab could detect.",
    "sources": [
     {
      "pmid": "37459101",
@@ -504,7 +504,7 @@
   },
   {
    "form": "Ecdysterone (20-hydroxyecdysone, beta-ecdysterone)",
-   "what_we_know": "A related compound, not the same thing. It comes from plants like Rhaponticum, Cyanotis and spinach, and it has better research. Four lifting trials pooled together found a small gain in lower-body strength and no clear change in muscle. Labels are unreliable here too: one trial's product held less than 0.1% of the ecdysterone it promised.",
+   "what_we_know": "A related compound, not the same thing. It comes from plants like Rhaponticum, Cyanotis and spinach, and it has more human research. Four lifting trials pooled together found a small gain in lower-body strength and no clear change in muscle. Labels are unreliable here too: one trial's product held less than 0.1% of the ecdysterone it promised.",
    "sources": [
     {
      "pmid": null,
@@ -553,8 +553,8 @@
  ],
  "safety": {
   "upper_limit": "We found no official safe limit. Human safety data is thin: trials lasted 8 weeks at most, and the highest dose tested was a single 2,000 mg of extract in 11 men.",
-  "side_effects": "People in the trials mostly reported nothing. None of the 11 men given 1,000 or 2,000 mg had stomach trouble. Outside of trials, there's one published case of liver injury after 2 months of use. Stop if you get dark urine, yellow skin or eyes, or lasting nausea.",
-  "interactions": "We found no studies on mixing it with medicines, so \"no known interactions\" just means nobody has checked. Tested athletes: turkesterone wasn't on the banned list or the watch list when researchers checked in 2026. But the World Anti-Doping Agency has been watching ecdysterone since 2020, and turkesterone products often contain it. Check the current list, and only buy a batch certified for sport.",
+  "side_effects": "The two trials we know reported on side effects found none: 20 men for 8 weeks, and 11 men given a single 1,000 or 2,000 mg dose. Outside of trials, there's one published case of liver injury after 2 months of use. Stop if you get dark urine, yellow skin or eyes, or lasting nausea.",
+  "interactions": "We found no studies on mixing it with medicines, so \"no known interactions\" just means nobody has checked. Tested athletes: turkesterone wasn't on the banned list or the watch list when researchers checked in 2026. But the World Anti-Doping Agency has been watching ecdysterone since 2020, and some turkesterone products hold a lot of it. Check the current list, and only buy a batch certified for sport.",
   "talk_to_clinician_first": "Anyone with liver disease or a transplant should skip it. Ask a doctor first if you take regular medicine or have a hormone-related condition or cancer, because the related compound ecdysterone seems to act on one of the body's estrogen receptors. Don't take it if you're pregnant or breastfeeding: we found no safety research.",
   "sources": [
    {
@@ -640,7 +640,7 @@
   },
   {
    "claim": "Soviet research proved it builds muscle",
-   "reality": "The 1970s Soviet studies on turkesterone were done in mice and rats, not athletes. One found it raised protein building in mouse livers, much like an old steroid did. Decades later, the human trials haven't backed that up. The \"Russian secret\" stories about 1980s Olympians are about ecdysterone, and they were suspicions, not results.",
+   "reality": "The 1970s Soviet studies we found on turkesterone were done in mice and rats, not athletes. One found it raised protein building in mouse livers, much like an old steroid did. Decades later, the human trials haven't backed that up. The \"Russian secret\" stories about 1980s Olympians are about ecdysterone, and they were suspicions, not results.",
    "sources": [
     {
      "pmid": "685188",
@@ -663,7 +663,7 @@
      "journal": "Muscles",
      "type": "RCT",
      "read": "full_text",
-     "finding_quote": "no reported adverse side effects compared with traditional anabolic androgenic steroids (AAS)",
+     "finding_quote": "The study revealed significant increases in muscle mass, liver, and total protein content, suggesting pronounced anabolic activity.",
      "funding_or_coi": "University and sports medicine student grants, per the matching conference abstract."
     },
     {
@@ -675,7 +675,7 @@
      "journal": "Nutraceuticals",
      "type": "other",
      "read": "abstract",
-     "finding_quote": "analysis of commercial supplements frequently reveals poor quality control and discrepancies between labeled and actual ecdysterone content",
+     "finding_quote": "in the 1980s, Russian Olympians were suspected of using the substance (\"Russian secret\") to enhance their athletic performance",
      "funding_or_coi": null
     }
    ]
@@ -820,8 +820,7 @@
   "The liver case (Tan 2025) is a meeting abstract. It calls about 160 mg 'far exceeding' studied doses, which only makes sense if it means pure turkesterone rather than extract.",
   "A 2023 Reactions Weekly note lists cramps, nausea and diarrhea after turkesterone (10.1007/s40278-023-32255-y). We saw only the title, so it isn't on the page.",
   "The 1976 rat study (PMID 935080) has no readable abstract. We know it through Harris 2024.",
-  "The Alonso León 2026 review was read as an abstract plus passages. The '1980s Russian Olympians' line comes from a passage, not the abstract.",
-  "The \"8 weeks on, 4 weeks off\" and 'take with fat' tips are common marketing advice, not from a cited source."
+  "The Alonso León 2026 review was read as an abstract plus passages. The '1980s Russian Olympians' line comes from a passage, not the abstract."
  ],
  "search_log": [
   {
