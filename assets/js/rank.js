@@ -498,7 +498,8 @@
       if (!(value > 0)) throw new T.Problem("value", "Enter the weight you lifted.");
       if (m.reps === "" || $("reps").validity.badInput) throw new T.Problem("reps", "Enter how many reps you did.");
       if (+m.reps !== Math.round(+m.reps)) throw new T.Problem("reps", "Enter whole reps only.");
-      if (!(+m.reps >= 1 && +m.reps <= 12)) throw new T.Problem("reps", "Use a set of 1 to 12 reps. The estimate is too rough past that.");
+      if (+m.reps < 1) throw new T.Problem("reps", "Enter at least 1 rep.");
+      if (!(+m.reps <= 12)) throw new T.Problem("reps", "Use a set of 1 to 12 reps. The estimate is too rough past that.");
       est = +m.reps > 1;
       if (est) score = Math.round(T.oneRepMax(value, +m.reps));      // whole numbers, like the 1-Rep Max calculator
     }
