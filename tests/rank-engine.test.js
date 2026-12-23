@@ -69,13 +69,11 @@ for (const [id, sex, v, u, lo, hi] of [
   ["marathon", "male", 14400, "s", 99.5, 99.99], ["marathon", "female", 27900, "s", 90, 99], ["height", "male", 72, "in", 93, 98], ["height", "female", 64, "in", 74, 86], ["ffmi", "male", 22, "kg/m2", 85, 96],
   ["arm_circumference", "male", 15, "in", 92, 97], ["waist_circumference", "male", 34, "in", 45, 58], ["resting_heart_rate", "male", 60, "bpm", 6, 20]
 ]) { const p = world(id, sex, v, u); ok(p >= lo && p <= hi, `${id} ${sex} ${v} ${u} beats ${p.toFixed(1)}%, expected ${lo} to ${hi}`); }
-// Older people score lower on every test of strength and fitness, and a heavier class lifts more.
+// Older people score lower on every test of strength and fitness.
 for (const id of ["bench_press", "squat", "deadlift", "overhead_press", "push_ups", "pull_ups", "plank", "grip_strength_one", "vo2_max", "one_mile", "run_5k", "run_10k", "marathon"]) for (const sex of ["male", "female"]) {
   const x = refs[id + "." + sex + ".18plus"].rankToScore(75) || 1, rank = (t) => refs[id + "." + sex + "." + t].scoreToRank(x).percentile;
   ok(rank("70plus") > rank("60-69") && rank("60-69") > rank("50-59") && rank("50-59") > rank("40-49"), id + " " + sex + " gets rarer with age");
 }
-for (const id of ["bench_press", "squat", "deadlift", "overhead_press"]) for (const [sex, tags] of [["male", ["to59", "to74", "to93", "over120"]], ["female", ["to47", "to57", "to69", "over84"]]])
-  ok(tags.every((t, i) => !i || refs[id + "." + sex + "." + t].rankToScore(50) > refs[id + "." + sex + "." + tags[i - 1]].rankToScore(50)), id + " " + sex + " heavier classes lift more");
 
 // ---------- times, units, text ----------
 eq(["6:05", "1:02:03", "5:59.5", " 3:00 ", "45", "0:59", 61.5].map(E.parseTime), [365, 3723, 359.5, 180, 45, 59, 61.5], "parseTime");

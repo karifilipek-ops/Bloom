@@ -182,10 +182,11 @@
     return { cap: ease(ms, LONG - 200, LONG), unit: ease(ms, 1000, LONG), landed: ms >= LONG - 65 };
   }
   // The column for digit `value`, number `i` of `count`: which two figures show, and where. d is in rows, 0 is the resting place.
-  function roll(ms, value, i, count) {
+  function roll(ms, value, i, count, down) {      // down: from 9 to the digit, instead of up to it from 0
+    if (down) value = 9 - value;
     var late = i * 92 / Math.max(1, count - 1), raw = glide(part(ms, 120 + late, LONG - 192 + late)) * value;
     var at = Math.max(0, raw - 0.24 * Math.sin(raw * 2 * Math.PI) / (2 * Math.PI)), k = Math.min(value, Math.floor(at + 1e-9)), show = [];
-    for (var n = k; n <= Math.min(value, k + 1); n++) { var off = n - at, far = Math.min(1, Math.abs(off)); show.push({ n: n, d: off, squash: 1 - 0.18 * far, opacity: 1 - 0.7 * smooth(far) }); }
+    for (var n = k; n <= Math.min(value, k + 1); n++) { var off = n - at, far = Math.min(1, Math.abs(off)); show.push({ n: down ? 9 - n : n, d: down ? -off : off, squash: 1 - 0.18 * far, opacity: 1 - 0.7 * smooth(far) }); }
     return { show: show, opacity: 0.48 + 0.52 * ease(ms, 100, 450), shadow: ease(ms, LONG - 390 + late, LONG - 192 + late) };
   }
 

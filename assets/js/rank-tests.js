@@ -59,19 +59,17 @@
 
   // ---------- who a score is ranked against ----------
   // Lifts, reps, muscle and runs open on the people who lift or run (test.crowd), with every adult in the world of the
-  // same sex one tap away (Tony, Dec 2026). The other tests only have everyone. The data holds both groups by age too and, for the
-  // barbell lifts, by body weight, for "How you stack up".
+  // same sex one tap away (Tony, Dec 2026). The other tests only have everyone. The data holds both groups by age too, for
+  // "How you stack up". Never by body weight: a lift is ranked against everyone of that sex (Tony, Dec 2026).
   function Problem(field, message) { this.field = field; this.message = message; }   // an entry the page has to explain
 
-  // `all`, and the narrower groups by age and by weight class. a: { sex: "m"|"f", variant, among: "" or test.crowd }
+  // `all`, and the narrower groups by age. a: { sex: "m"|"f", variant, among: "" or test.crowd }
   function groups(test, refs, a) {
     var how = test.variant ? test.id + "_" + (test.variant.options.some(function (o) { return o[0] === a.variant; }) ? a.variant : test.variant.options[0][0]) : test.id;
     var list = Object.keys(refs).map(function (k) { return refs[k]; }).filter(function (r) { return r.d.protocol_id === how && r.d.group.sex === (a.sex === "m" ? "male" : "female") && (r.d.group.among || "") === (a.among || ""); });
-    function top(r) { var c = r.d.group.bodyweight_class; return parseFloat(c.replace(/[^\d.]/g, "")) + (c.charAt(0) === ">" ? 0.5 : 0); }
     return {
       all: list.filter(function (r) { return r.d.default; })[0],
-      age: list.filter(function (r) { return !r.d.default && !r.d.group.bodyweight_class; }).sort(function (x, y) { return x.d.group.age_min - y.d.group.age_min; }),
-      weight: list.filter(function (r) { return r.d.group.bodyweight_class; }).sort(function (x, y) { return top(x) - top(y); })
+      age: list.filter(function (r) { return r.d.group.age_min > 18 || r.d.group.age_max !== null; }).sort(function (x, y) { return x.d.group.age_min - y.d.group.age_min; })
     };
   }
   // The group a visitor is ranked in. Returns a Reference, or throws a Problem naming the field to fix.
@@ -328,7 +326,7 @@
     if (r.worseShare === 0 && r.tiedShare > 0) return { word: "Tied with", share: whole(100 * r.tiedShare) + "%" };      // nobody is behind them
     var other = !!test.smaller && r.percentile < 50, p = other ? 100 * r.betterShare : r.percentile, n = whole(p), than = other ? test.smaller : test.than;
     if (n < 50) return { word: MOST[than] && than !== "Faster" ? than + " than" : "Ahead of", share: (p < 0.5 ? "<1" : n) + "%", same: true };
-    return { word: MOST[than] || "Top", share: round(100 - n, 1) + "%" };
+    return { word: MOST[than] || "Top", share: round(100 - n, 1) + "%", down: true };      // the smaller the better, so the reveal counts down to it
   }
   function caption(test, r) { return phrase(test, r).toUpperCase(); }
   // ---------- the line under the What If ----------
@@ -337,24 +335,16 @@
   function thenLine(test, ref, score, what, unit) { return onYou(score, what) ? "Slide to see where you\u2019d rank" : phrase(test, rank(ref, what, unit)); }
   function thenSaid(test, ref, score, what, unit) { return onYou(score, what) ? "same as your result" : phrase(test, rank(ref, what, unit)); }      // for screen readers
 
-  // ---------- the same score against each age band and weight class ----------
-  // -> { age: { head, rows }, weight: { head, rows } }, a row being { label, share (0-100), text }.
+  // ---------- the same score against each age band ----------
+  // -> { head, rows }, a row being { label, share (0-100), text }.
   // Every row counts the same way round as the main result, so the numbers in a list can be compared.
   function stack(test, refs, a, ref, score, unit) {
-    var g = groups(test, refs, a), all = rank(ref, score, unit), tied = all.worseShare === 0 && all.tiedShare > 0, flip = !!test.smaller && all.percentile < 50, out = {};
+    var g = groups(test, refs, a), all = rank(ref, score, unit), tied = all.worseShare === 0 && all.tiedShare > 0, flip = !!test.smaller && all.percentile < 50;
     var word = tied ? "Tied with" : (flip ? test.smaller : test.than || "Better") + " than";      // zero reps beat nobody: the rows say how many tied, like the card
-    ["age", "weight"].forEach(function (by) {
-      out[by] = { head: word + " this % of " + all.among, rows: g[by].map(function (r, i) {
-        var got = rank(r, score, unit), p = tied ? 100 * got.tiedShare : flip ? 100 * got.betterShare : got.percentile;
-        return { label: by === "age" ? ages(r.d.group) : weights(g[by], i, unit), share: Math.max(0, Math.min(100, p)), text: (p < 0.5 ? "<1" : whole(p)) + "%" };
-      }) };
-    });
-    return out;
-  }
-  // "146\u2013163 lb": the class limits (59 kg, 66 kg...) as the body weights they cover, with no weight in two rows
-  function weights(list, i, unit) {
-    function edge(r) { return Math.round(E.convert(parseFloat(r.d.group.bodyweight_class.replace(/[^\d.]/g, "")), "kg", unit)); }
-    return (i === 0 ? "Up to " + edge(list[0]) : i === list.length - 1 ? "Over " + edge(list[i - 1]) : edge(list[i - 1]) + 1 + "\u2013" + edge(list[i])) + " " + unit;
+    return { head: word + " this % of " + all.among, rows: g.age.map(function (r) {
+      var got = rank(r, score, unit), p = tied ? 100 * got.tiedShare : flip ? 100 * got.betterShare : got.percentile;
+      return { label: ages(r.d.group), share: Math.max(0, Math.min(100, p)), text: (p < 0.5 ? "<1" : whole(p)) + "%" };
+    }) };
   }
 
   // ---------- where the numbers come from ----------
