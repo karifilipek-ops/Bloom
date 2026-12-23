@@ -14,6 +14,7 @@ strength-standards-calculator/index.html
 muscle-gain-potential-calculator/index.html
 how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
+where-do-you-rank/                      Percentile rank on 18 tests (see "Where Do You Rank?" below)
 workout-tracker/index.html              Workout tracker (mobile-first, saves on device)
 supplement-check/                       Supplement Check: has a supplement been independently tested? (see below)
 assets/css/site.css                     All styles (colors at the top in :root)
@@ -63,6 +64,87 @@ JSON in `supplement-check/data/`, generated from the NIH Dietary Supplement Labe
 - `.github/workflows/supplement-check.yml`: tests on every change, plus a weekly NIH sync that commits refreshed data.
 - `supplement-check/docs/`: source availability report and data-access outreach drafts.
 - `vercel.json`: cache headers for the search data.
+
+## Where Do You Rank?
+
+`/where-do-you-rank/` estimates how one result ranks against every adult of your sex on Earth. Pick one of 18 tests, enter a result, see
+how many people you beat on a bell curve, then try a What If. Built from Tony's two approved screens.
+
+| File | What it does |
+|---|---|
+| `where-do-you-rank/index.html` | The page: picker, entry, result (one at a time) and the Data & method / share sheet |
+| `where-do-you-rank/data/*.json` | One file per test, generated. Never edit by hand |
+| `assets/js/rank-engine.js` | The scoring: a result in, the share of people below, level and above out (`window.BodymathRank`, or `require` in Node) |
+| `assets/js/rank-tests.js` | The 18 tests: which group each answer is compared with, units, limits, formats and all the wording |
+| `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share image |
+| `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank` |
+| `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
+| `tools/rank/world-params.json` | Every number the ranks come from, with its sources: change ranks here |
+| `tools/rank/world-model.mjs`, `tools/rank/build-data.mjs` | Add the world up from those numbers, and write the data files |
+| `tools/rank/make-golden.py` | The same sums written a second time in Python, as a check on the first |
+| `tests/rank-engine.test.js`, `tests/rank-tests.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), and every group, limit and format |
+| `tests/where-do-you-rank.browser.js` | The whole visit in a browser, with a fake Supabase: `node tests/where-do-you-rank.browser.js` |
+
+Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitemap.xml`, `tools/spacing-check.js`,
+`handoff.js` (the trip uses the first panel that is showing), `auth.js` and `profile.js` (below).
+
+- **Who people are ranked against: every adult on Earth of their sex** (Tony, Dec 2026), including people who never train, older
+  people and people who can't do the test. The first version ranked against each study's own people, so a 315 squat "beat 9%":
+  9% of competitive powerlifters. Never go back to ranking against a study's sample.
+- **The second tab: "Vs lifters", "Vs runners" or "Vs marathoners"** next to "Vs gen pop" (Tony's names, Dec 2026). Below, Everyone means the "Vs gen pop" tab. Next to everyone on Earth a 315 and a 405 squat are both "99%", so
+  tests with an obvious crowd (`crowd` in `rank-tests.js`) also rank against people who do it: the lifts, push-ups, pull-ups and Muscle Mass
+  against lifters, the mile, 5K and 10K against runners, the marathon against people who finished one that year. Every new result opens on Everyone.
+  Height, waist, arm, pulse, grip, plank and VO2 max have no second tab. For the barbell lifts, lifters are the trained part of the same world
+  model, so the two tabs can't contradict each other; the others have a `"crowd"` block in `world-params.json`. Where lifters sit was set
+  between gym members who were tested and people who log lifts online, then checked against the Strength Standards calculator's levels:
+  its intermediate lifter beats roughly 8 in 10 lifters their size (68% to 88%, by lift and sex; held by `tests/rank-tests.test.js`). These are estimates too.
+  At every age no more people reach a mark on the second tab than on Everyone, and it is never the easier crowd; the test holds both.
+- **The ranks are estimates, not measurements.** Nobody has tested the whole world. For each test the model starts from published
+  studies of real people, corrects for who took part, splits people by age (and into untrained, trained and advanced for strength),
+  allows for people who can't do it, and adds everyone up with the UN's count of adults by single year of age (2025).
+  Height, grip, waist, arm, pulse and FFMI rest on large surveys. The barbell lifts, push-ups, pull-ups, plank and the runs rest on
+  smaller studies plus judgement: how many people train, how strong they are, and how many can't do it at all.
+- **How it was checked.** The research was done with AI agents: a second set went back to the sources and corrected the inputs. Then 88 scores
+  were each estimated by three more agents that could not see the model. They agreed with the model on most. Where they did not (the heavy end of
+  the lifts, light squats, push-ups, pull-ups, women's overhead press and women's 5K, 10K and marathon), the inputs were moved
+  to between the two. The rarest scores can still be off by two or three times, which is why the card stops at 99.9.
+  No outside expert has reviewed the model.
+- **Changing a rank.** Edit `world-params.json`, then `python3 tools/rank/make-golden.py && node tools/rank/build-data.mjs` and `npm test`.
+- **Data rights.** The files hold the model's own numbers, not copies of anyone's dataset. The studies are cited in "Data & method"
+  for facts and summary figures. The first version's restricted tables (Chinese student fitness, the race and mile times, the VO2 lab
+  tables, women's push-ups, plank) are gone. This is not legal advice. The UN's population figures are CC BY 3.0 IGO and need the credit they have.
+  The resting pulse survey is a preprint, not yet peer reviewed; its entry says so.
+- **Lean body mass was dropped** (Dec 2026): it overlapped with FFMI, which is the fairer comparison.
+- **"Muscle Mass" is an FFMI.** Tony picked the name; the number and the method text still say FFMI, because the score is lean mass for height, not pounds of muscle. It is worked out from weight, height and body fat, with the same slider and example pictures as the Protein Calculator
+  (`bodyFat()` in `calc.js`). It is labelled "Est FFMI", because the people it is compared with had a DXA scan. The slider starts at 20% for men and 28% for women until it is moved.
+- **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
+- **The form never asks who to compare with.** "How you stack up" under the result ranks the same score
+  inside each age band and, for the lifts, each weight class (`stack()` in `rank-tests.js`), with the classes written as body weights in the visitor's unit.
+- **Switching tests.** On the form and the result the title is a dropdown of the tests in that category (`#rk-pick`); the real `h1` stays for screen readers.
+- **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell to each group, so walkers and lifters don't leave lumps.
+  Where most people score zero (pull-ups, women's push-ups) the hill peaks at zero with a short foot below it, because the real
+  shape is a wall. Percentiles never use the drawing. The scale always runs until the bell is down on both sides.
+- **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of people" on every test ("of lifters" or "of runners" on the second tab), with
+  no group name, no asterisk and nothing above the graph (Tony, Dec 2026). Who the people are is in "Data & method" only.
+  It is always one line: `fitCap()` sizes it to the card.
+- **The What If shows what changes** (`change()` in `rank-tests.js`): the difference, then the rank before and after ("2:40 faster · Top 9% → Top 4%"),
+  or "Lowest 0.7% → 3%" at the bottom, or percentiles in between. It keeps going past the caption's 99% ("Top 0.07% → 0.03%")
+  so strong lifters still see a change, and stops at 0.01%. Height, pulse, waist and arm say "Tallest" or "Lowest", never "Top".
+- **Typing over the result** waits 0.3 s before re-ranking, so "315" never flashes the rank of 3 or 31.
+- **The reveal** is Tony's "Rise + Glide with rolling digits" (Dec 2026): 1.4 seconds on one clock. The timing is in `rank-chart.js` (`frame()` for the
+  chart, `roll()` for the digits), copied from his motion reference; `reveal()` in `rank.js` runs it. The curve rises, YOU glides along it at an even
+  pace with the bright side attached, each digit of their own result rolls on its own path (a colon or an inch mark stands still), and its lb or kg fades in over the last 0.4 s without moving.
+  In the reference the digits were a percentile at the top right. Tony took that number off the card and the share image (Dec 2026) and moved its roll to the result.
+  It plays when the form is submitted, and never on an edit, the slider, the second tab, Back or a resize. The field holds the finished number from the first
+  frame and is see-through while the figures roll over it (drawn from `data-n`, hidden from screen readers). Tapping it mid-roll ends the reveal. With reduced motion the finished card shows at once.
+- **Lifts are entered as weight × reps**, like the 1-Rep Max calculator, with the same formula (Brzycki) and whole-number rounding.
+  More than one rep is labelled "Est 1RM"; a true single is "1RM".
+- **Saving.** The Save button presses the site's own save card (`BMAuth.saveResult()`). The page hands over its own
+  result through `window.BMSaveSource`; rows are saved as `rank`, and the profile shows the latest under "Where you
+  rank". It appears only while accounts are on; until then Share fills the row.
+- **Privacy.** Entries stay in page memory. They are never in the address, title or analytics (which gets the calculator
+  name `rank` only), and leave the browser only if the visitor saves or shares.
+- **Rolling back.** Revert the commits that added it. Nothing else depends on it, and there are no database changes.
 
 ## Fiber Calculator
 

@@ -48,7 +48,8 @@
     ["/1-rep-max-calculator/", "One-Rep Max Calculator"],
     ["/strength-standards-calculator/", "Strength Standards"],
     ["/muscle-gain-potential-calculator/", "Muscle Gain Calculator"],
-    ["/how-long-should-i-diet-calculator/", "How Long to Diet"]
+    ["/how-long-should-i-diet-calculator/", "How Long to Diet"],
+    ["/where-do-you-rank/", "Where Do You Rank?"]
   ];
   // Supplement Check is in private preview: add ["/supplement-check/", "Supplement Check"] above at launch.
   if (window.BM_ACCOUNTS_ON) CALCULATORS.push(["/trending-weight-tracker/", "Trending Weight Tracker"]);   // launches with accounts

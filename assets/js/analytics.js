@@ -41,7 +41,8 @@
     "/strength-standards-calculator/": "strength_standards",
     "/muscle-gain-potential-calculator/": "muscle_gain",
     "/how-long-should-i-diet-calculator/": "diet_length",
-    "/fiber-calculator/": "fiber"
+    "/fiber-calculator/": "fiber",
+    "/where-do-you-rank/": "rank"
   };
   var page = path.replace(/index\.html$/, "");
   if (page.slice(-1) !== "/") page += "/";
@@ -119,7 +120,7 @@
     if (!a) return;
     var href = a.getAttribute("href");
     var external = /^mailto:/i.test(href) || (a.hostname && a.hostname !== location.hostname);
-    if (!external) return;
+    if (!external || a.closest("#rk-sheet")) return;      // Where Do You Rank?: its source links depend on the test and sex
     track("outbound_click", {
       url: a.href,
       destination: /^mailto:/i.test(href) ? "email" : a.hostname.replace(/^www\./, ""),
