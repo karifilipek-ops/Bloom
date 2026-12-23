@@ -76,6 +76,8 @@ html body.clean.rank main .rk-hval {
   color: var(--text); font-family: var(--f-type); font-size: var(--t-num); letter-spacing: var(--tr-num);
 }
 /* not theirs yet: grey like the "e.g. 180" in the other fields. A tap on it means "yes, that's me". */
+html body.clean.rank main .rk-hval { position: relative; }
+html body.clean.rank main .rk-hval::before { content: ""; position: absolute; inset: -6px 0; }      /* a tap anywhere in the bar's height counts */
 html body.clean.rank main .rk-hval.is-unset { color: #757575; cursor: pointer; }
 html body.clean.rank main .field-invalid > .unit-row .label { color: var(--err); }
 body.rank .rk-time { display: flex; gap: 10px; }

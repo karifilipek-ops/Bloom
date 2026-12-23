@@ -379,12 +379,19 @@
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); keepHeight(); }
   });
   entry.querySelectorAll(".rk-hb").forEach(function (b) { holdable(b, function () { stepHeight(+b.dataset.dir); }); });
-  // a tap is one step, holding keeps going
+  // A tap is one step, holding keeps going. A finger's first step waits for the tap or the hold: a scroll that starts on
+  // the button is neither, and must not set a height nobody chose. (`held`: the click after this press is already counted.)
   function holdable(b, tick) {
     var timer = 0, held = false;
     function stop() { clearTimeout(timer); clearInterval(timer); timer = 0; }
-    b.addEventListener("pointerdown", function (e) { if (e.button) return; held = true; tick(); stop(); timer = setTimeout(function () { timer = setInterval(tick, 90); }, 420); });
+    b.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      stop(); held = e.pointerType !== "touch"; if (held) tick();
+      timer = setTimeout(function () { held = true; tick(); timer = setInterval(tick, 90); }, 420);
+    });
     ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (ev) { b.addEventListener(ev, stop); });
+    b.addEventListener("pointercancel", function () { held = false; });
+    b.addEventListener("pointerleave", function (e) { if (e.buttons) held = false; });      // dragged off: no click will follow
     b.addEventListener("click", function () { if (held) { held = false; return; } tick(); });      // keyboard and assistive tech
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
