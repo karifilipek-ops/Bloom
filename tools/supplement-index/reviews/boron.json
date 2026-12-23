@@ -269,5 +269,108 @@
   "clarity": 9,
   "organization": 9,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Reopened the full text: 90 clinically healthy adults aged 40 to 60 with raised CRP, 78 finished. Corrected in counted_trials, groups and plain_english, with its own group. Added that IL-6 and MCP-1 beat placebo at both doses.",
+   "evidence_pmids": [
+    "25433580"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Scorei 2011 is now 'none': its tables only test each group against its own start. Tally is 3 split and 1 none. Still mixed, C.",
+   "evidence_pmids": [
+    "21607703"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "partly",
+   "what": "Added free testosterone from the placebo trial (17.3 to 19.9 pg/mL with boron, 19.5 to 20.9 with placebo). By the lead's ruling the page doesn't print 28%: it says sellers quote a big percentage and the study's summary doesn't give one.",
+   "evidence_pmids": [
+    "7889885",
+    "21129941"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "Naghii 1997 is out of the count. Its abstract, Naghii 1999 and Samman 1998 never mention a placebo or control period, and the full paper couldn't be opened. Testosterone is now 1 study, 19 people, still D. The trial is in groups as unconfirmed.",
+   "evidence_pmids": [
+    "9197924",
+    "10376277",
+    "10050922"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "upper_limit now says a 10 mg pill plus normal food goes over the European limit. The Period Pain dose says it too.",
+   "evidence_pmids": [
+    "34257728",
+    "10076586"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Nielsen 1999 is now 'none'. The row leads with the Penland 1998 review, says the summary gives no dummy-pill numbers, and the advice is softer. Still D.",
+   "evidence_pmids": [
+    "10050926",
+    "22433045"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "real_life now gives both the athletes and the non-athletes.",
+   "evidence_pmids": [
+    "7889886"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "New Borax Poisoning row (Caution, 0 studies, no amounts swallowed), opening with calling Poison Control. Added to boron's list in claims.json. Borax lines elsewhere were cut to one each in the one-liner, Forms and Myths.",
+   "evidence_pmids": [
+    "33485927",
+    "6625636",
+    "8492348",
+    "17456100",
+    "3746985",
+    "3370093",
+    "20195893"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "Hussain 2017's product source (FutureCeuticals) is noted. Travers 1990 is labeled as the author's count, which isn't consistent (5 of 10 in the summary, 7 in the results). The Pietrzkowski 2018 correction hasn't been opened, so it's flagged in unsure.",
+   "evidence_pmids": [
+    "28163961",
+    "7889887"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "The European limit now cites EFSA 2021 directly. The NIH fact sheet is listed in unsure for the US figure.",
+   "evidence_pmids": [
+    "34257728",
+    "26770156"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "Now compares with American women's average intake, about 1 mg a day.",
+   "evidence_pmids": [
+    "10076586"
+   ]
+  }
+ ]
 }
