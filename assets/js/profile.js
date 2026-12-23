@@ -585,9 +585,9 @@
       '<a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + M.lic("book", 26) + '<span class="mb-rl">Weight log &amp; export</span>' + I.chev + "</a>" +
       BE.settingsRows({ A: A }) +
       // Photos on: withdraw photo consent (BMPhotos.withdrawConsent when the photo module is on this page, else its page)
-      (A.photos ? '<a class="mb-row" href="/progress-photos/" data-act="photo-withdraw">' + M.lic("lock", 26) + '<span class="mb-rl">Withdraw photo consent</span>' + I.chev + "</a>" : "") +
+      (A.photos ? '<a class="mb-row" href="/progress-photos/" data-act="photo-withdraw">' + M.lic("camera", 26) + '<span class="mb-rl">Withdraw photo consent</span>' + I.chev + "</a>" : "") +
       // health data consent (X6's string, C34): only with X6's BMAuth functions, and only while consent is on
-      (hcSupported() && hc.uid === uidNow() && hc.on === true ? '<button type="button" class="mb-row" data-act="hc-withdraw">' + M.lic("lock", 26) + '<span class="mb-rl">Health data consent: On &middot; Withdraw</span>' + I.chev + "</button>" : "") +
+      (hcSupported() && hc.uid === uidNow() && hc.on === true ? '<button type="button" class="mb-row" data-act="hc-withdraw">' + M.lic("heart", 26) + '<span class="mb-rl">Health data consent: On &middot; Withdraw</span>' + I.chev + "</button>" : "") +
       '<a class="mb-row" href="/profile/?view=privacy">' + M.lic("lock", 26) + '<span class="mb-rl">Privacy &amp; support</span>' + I.chev + "</a></div>" +
       '<button type="button" class="mb-btn mb-ghost" data-act="out">Sign out</button>' +
       '<p class="mb-center" style="margin-top:14px"><button type="button" class="mb-link mb-danger" data-act="delete">Delete account</button></p>';
@@ -646,8 +646,8 @@
       '<div class="mb-list"><a class="mb-row" href="/trending-weight-tracker/?view=logbook">' + M.lic("book", 26) + '<span class="mb-rl">View weight log</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=results">' + M.lic("save", 26) + '<span class="mb-rl">Review saved results</span>' + I.chev + "</a>" +
       '<a class="mb-row" href="/profile/?view=settings">' + M.lic("gear", 26) + '<span class="mb-rl">Account settings</span>' + I.chev + "</a>" +
-      '<button type="button" class="mb-row" data-act="export">' + M.lic("book", 26) + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button>" +
-      (A.photos ? '<a class="mb-row" href="/progress-photos/#pp-zip">' + M.lic("book", 26) + '<span class="mb-rl">Download all photos</span>' + I.chev + '</a>' : '') +
+      '<button type="button" class="mb-row" data-act="export">' + M.lic("download", 26) + '<span class="mb-rl">' + EXPORT_COPY.row + "</span>" + I.chev + "</button>" +
+      (A.photos ? '<a class="mb-row" href="/progress-photos/#pp-zip">' + M.lic("download", 26) + '<span class="mb-rl">Download all photos</span>' + I.chev + '</a>' : '') +
       LEGAL_ROWS.map(function (r) { return '<a class="mb-row" data-legal href="' + esc(legal()[r[0]]) + '">' + M.lic("lock", 26) + '<span class="mb-rl">' + r[1] + "</span>" + I.chev + "</a>"; }).join("") + "</div>" +
       '<p class="mb-foot" id="pf-export-status" role="status"></p><p class="mb-err" id="pf-export-err" role="alert" hidden></p>' +
       '<p class="mb-foot">Need help? <a href="mailto:anthony@trainbloom.com" style="color:inherit">Contact Bodymath</a></p>';

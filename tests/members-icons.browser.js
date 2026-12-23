@@ -6,6 +6,9 @@
 //   - every row has an icon, and every icon is an assets/icons/*.svg that exists: an <img src="/assets/icons/x.svg">
 //     or an inline BMMembers.lic svg (data-ic="x", the 992 box, the art of assets/js/line-icons.js's entry for x);
 //   - Current goals comes before Your stats (Tony, P12), and their headings still say so.
+// The follow-up (Tony: all icons) adds home's My tools rows (Weight and Habits, from members.js's own tab art, so home
+// loads no line-icons.js), gives both Download rows the download icon, Withdraw photo consent the camera and Health
+// data consent the heart, so the Settings list has one lock (Privacy & support).
 // Before P12 the rows drew 8x8 and 12x12 pixel glyphs (profile.js STAT_IC, PEN_IC, GOAL_IC, BOOK_IC, SAVE_IC,
 // body-entry.js CAMERA and RULER, members.js ICON.weight, lock and gear) and Your stats came first.
 // Synthetic data on the in-memory stand-in (tests/members-harness.js). Needs the site served on BASE.
@@ -20,6 +23,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // [screen, url, { scope selector: what counts as a row there (each must lead with an icon) }]
 const SCREENS = [
+  ["Home", "/", { ".mb-mytools": ".mb-mt" }],
   ["Profile", "/profile/", { ".pf-goalrow": null, ".pf-statlist": ".mb-row", "#profile .a9a-2": ".mb-btn", ".site-header .mb-gear": ":scope" }],
   ["Settings", "/profile/?view=settings", { "#profile .mb-list": ".mb-row" }],
   ["Privacy & support", "/profile/?view=privacy", { "#profile .mb-list": ".mb-row" }],
@@ -27,8 +31,13 @@ const SCREENS = [
 ];
 
 // what the page shows: pixel glyphs left in each scope, and each row's leading icon
-function survey(scopes) {
+function survey([scopes, fileMap]) {
   const out = { scopes: {}, rows: [], map: !!window.BMLineIcons };
+  // an icon's geometry: each shape's tag and its geometry attributes, whatever wraps it (the tab art draws the same paths)
+  const geom = (root) => [...root.querySelectorAll("path,circle,rect,line,polyline,polygon,ellipse")]
+    .map((e) => e.tagName + ":" + ["d", "cx", "cy", "r", "x", "y", "width", "height", "rx", "points", "transform"]
+      .map((a) => (e.getAttribute(a) || "").replace(/-?\d*\.?\d+/g, (n) => String(parseFloat(n))).replace(/\s+/g, " ").trim()).join("|")).join(";");
+  const geomOf = (art) => { const t = document.createElementNS("http://www.w3.org/2000/svg", "svg"); t.innerHTML = art; return geom(t); };
   // the map's markup as the browser serialises it inside an svg (self-closed elements come back with end tags)
   const norm = (art) => { const t = document.createElementNS("http://www.w3.org/2000/svg", "svg"); t.innerHTML = art; return t.innerHTML; };
   for (const sel of Object.keys(scopes)) {
@@ -44,7 +53,8 @@ function survey(scopes) {
       if (ic.tagName.toLowerCase() === "img") return out.rows.push({ label, kind: "img", src: ic.getAttribute("src"), alt: ic.getAttribute("alt"), w: r.width });
       const name = ic.getAttribute("data-ic");
       out.rows.push({ label, kind: "svg", name, cls: ic.getAttribute("class") || "", box: ic.getAttribute("viewBox"), hidden: ic.getAttribute("aria-hidden"), w: r.width,
-        same: !!(name && window.BMLineIcons && window.BMLineIcons[name] && ic.innerHTML === norm(window.BMLineIcons[name])) });
+        same: window.BMLineIcons ? !!(name && window.BMLineIcons[name] && ic.innerHTML === norm(window.BMLineIcons[name]))
+          : !!(name && fileMap[name] && geom(ic) !== "" && geom(ic) === geomOf(fileMap[name])) });
     }));
   }
   const g = document.querySelector(".pf-goalrow"), s = document.querySelector(".pf-statlist");
@@ -58,11 +68,22 @@ function survey(scopes) {
   await step(async () => {
     const m = await member(b, { seed: "established", width: 390, reduced: true }); const p = m.page;
     const files = new Set();
+    // the generated map, for screens that don't load it (home): its art is the files' art
+    const mapSrc = await (await p.request.get(m.BASE + "/assets/js/line-icons.js")).text();
+    const fileMap = (() => { const window = {}; new Function("window", mapSrc)(window); return window.BMLineIcons; })();
+    // the icon each of these rows must draw (Tony's follow-up: a download icon for downloads; no second lock in Settings)
+    const EXPECT = { "Health data consent: On · Withdraw": "heart", "Download my data": "download", "Download all photos": "download", "Withdraw photo consent": "camera", "Weight": "weight", "Habits": "habit" };
+    const seen = {};
     for (const [screen, url, scopes] of SCREENS) {
       console.log(screen + " (" + url + ")");
       await p.goto(m.BASE + url); await sleep(2600);
       if (url === "/profile/") await p.waitForSelector("#profile .a9a-2", { timeout: 5000 }).catch(() => {});
-      const r = await p.evaluate(survey, scopes);
+      if (url === "/") await p.waitForSelector(".mb-mytools .mb-mt", { timeout: 8000 }).catch(() => {});
+      const r = await p.evaluate(survey, [scopes, fileMap]);
+      if (url === "/") ok(!r.map, "Home: line-icons.js is not loaded (the My tools icons come from members.js)");
+      const names = {};
+      for (const row of r.rows) { if (EXPECT[row.label]) seen[row.label] = row.name; if (row.name) (names[row.name] = names[row.name] || []).push(row.label); }
+      if (screen === "Settings") ok((names.lock || []).length === 1, "Settings: one row draws the lock (" + (names.lock || []).join(" / ") + ")");
       for (const sel of Object.keys(scopes)) {
         const sc = r.scopes[sel];
         ok(sc.n > 0, screen + ": " + sel + " is on the page");
@@ -86,6 +107,7 @@ function survey(scopes) {
         ok(r.heads.join(",") === "Current goals,Your stats", "Profile: the section headings, in order (" + r.heads.join(", ") + ")");
       }
     }
+    for (const label of Object.keys(EXPECT)) ok(seen[label] === EXPECT[label], label + ": draws " + EXPECT[label] + " (" + seen[label] + ")");
     // every icon named is a file that exists
     for (const n of [...files].sort()) {
       const res = await p.request.get(m.BASE + "/assets/icons/" + n + ".svg");
