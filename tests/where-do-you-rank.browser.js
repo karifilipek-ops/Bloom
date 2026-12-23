@@ -65,7 +65,9 @@ const CASES = {
     eq(await t.view(), "picker", "opens on the picker");
     eq(await p.locator("#rk-tests [aria-pressed=true]").innerText().then((x) => x.toLowerCase()), "bench press", "Bench is preselected");
     eq(await p.locator("#rk-tests button").count(), 8, "8 strength tests");
-    await t.bench(315);
+    const top = () => p.evaluate(() => ["#rk-icon", "#rk-switch", ".site-header a.alltools, .rk-back"].map((q) => Math.round([...document.querySelectorAll(q)].find((n) => n.offsetParent).getBoundingClientRect().top + scrollY)).join());
+    await t.start("bench_press"); await p.waitForTimeout(700); const form = await top(); await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker");
+    await t.bench(315); await p.waitForTimeout(700); eq(await top(), form, "Back, the icon and the dropdown stand where they did on the form");
     eq(await t.text("#rk-cap"), B315.cap, "what 315 beats"); ok(!/percentile|\d(st|nd|rd|th)\b/i.test(await p.locator(".rk-card").innerText()), "no percentile number on the card"); eq(await t.text("#rk-unit") + await t.text("#rk-score-u"), "1RMlb", "a single is a 1RM"); eq(await p.isVisible("#rk-sub"), false, "nothing above the graph");
     ok(p.url() === URL_ && !/\d/.test(await p.title()), "nothing personal in the address or title");
     await p.click(".rk-back"); await p.waitForFunction(() => document.body.dataset.view === "picker");

@@ -88,10 +88,7 @@ html body.clean.rank main #rk-entry .field-invalid .seg:not(.seg-tab) button[ari
 
 /* ---------- 3. the result ---------- */
 html body.clean.rank main .calc .results.calc-sec { box-sizing: border-box; width: 100%; min-width: 0; max-width: 600px; margin-inline: auto; }      /* on a wide screen the result keeps the design's proportions */
-/* the header sits a little higher, as in the design, so card, What If and actions fit one phone screen */
-html body.rank[data-view="results"] .site-header { padding-top: max(18px, env(safe-area-inset-top)); }
-html body.rank[data-view="results"] .site-header .nav { margin-top: 11px; }
-html body.clean.rank[data-view="results"] .hero.sm { padding-top: 16px; }
+/* the header stands exactly where it does on the form: nothing at the top moves when the result arrives */
 html body.rank[data-view="results"] .rk-switch { margin-bottom: 24px; }      /* 20px clear of the button's lip */
 html body.clean.rank main .calc .results.calc-sec { background: none; border: 0; border-radius: 0; padding: 0; }
 html body.clean.rank .lede.rk-sub { text-wrap: balance; }
