@@ -29,3 +29,4 @@ jobs:
       - run: node tests/accounts-switch.browser.js
       - run: node tests/page-trips.browser.js
       - run: node tests/steppers.browser.js
+      - run: node tests/answers.browser.js

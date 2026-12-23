@@ -229,6 +229,8 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 
 /* tables */
 .tbl-wrap { overflow-x: auto; }
+@media (max-width: 380px) { table.tbl.fit th, table.tbl.fit td { padding: 8px 3px; letter-spacing: 0; } }   /* six columns: Elite stays in view on small phones, in kg too */
+@media (max-width: 350px) { table.tbl.fit td { font-size: 16px; } table.tbl.fit th { font-size: 15px; } }
 table.tbl th { background: var(--lav-soft); color: var(--text); border-color: var(--line); font-size: 16px; }
 table.tbl th, table.tbl td { border-color: var(--line); }
 table.tbl td + td, table.tbl th + th { border-left-color: var(--line); }
@@ -704,7 +706,7 @@ body.clean .hero.sm h1 { font-size: 34px; }
 body.clean .lede { font-size: 21px; line-height: 1.2; margin: 0 auto 24px; }
 
 /* ---------- page structure: the form is a column of separate sections ---------- */
-body.clean .calc.split { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; display: grid; gap: 36px; }
+body.clean .calc.split { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }   /* minmax(0): a wide table scrolls in its own box and never widens the page */
 body.clean .calc-sec { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px; padding: 24px 20px; }
 body.clean .calc-sec > h2 { text-align: left; font-size: 34px; line-height: 1; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .08em; }   /* box titles in caps; 24px of visible space down to the first question, less than between questions, so a title reads as part of its box */
 body.clean .calc-sec .fields { gap: 24px; }
