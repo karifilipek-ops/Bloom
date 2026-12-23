@@ -39,17 +39,25 @@ search results, not opened, so spot-check a number before quoting it. `tools/` i
 | Waist circumference (iliac crest) (high end) | f | 200 cm (79 in) in a published case report; 187.5 cm (73.8 in) largest in the US national survey (sex not stated) | <https://academic.oup.com/jscr/article/2024/1/rjad690/7514685> <https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BMX.htm> |
 | Bench press 1RM (raw) (high end) | f | 207.5 kg (457.5 lb) | <https://gym-training.com/en/strength-records/athletes/april-mathis/> <https://powerliftingrecords.com/lifter/april-mathis/> |
 | Squat 1RM (raw) (high end) | f | 330.5 kg (728.6 lb) | <https://fitnessvolt.com/sonita-muluh-raw-squat-ipf-world-record-2026-sheffield-v-powerlifting-championships/> <https://symmetricstrength.com/world-records/squat> |
-| Deadlift 1RM (raw) (high end) | f | 298.5 kg (658.1 lb) | <https://fitnessvolt.com/brittany-schlater-deadlift-total-ipf-world-records-win-2026-sheffield-v-powerlifting-championships/> <https://symmetricstrength.com/world-records/deadlift> |
+| Deadlift 1RM (high end) | f | 325 kg (716.5 lb), strongwoman, Sept 2024; 298.5 kg (658.1 lb) in powerlifting | <https://fitnessvolt.com/lucy-underdown-325-kg-deadlift-world-record> <https://fitnessvolt.com/brittany-schlater-deadlift-total-ipf-world-records-win-2026-sheffield-v-powerlifting-championships/> <https://symmetricstrength.com/world-records/deadlift> |
 | Strict overhead press 1RM (standing, no leg drive) (high end) | m | 217 kg (478 lb) in contest on an axle; 240 kg (529 lb) unofficial on a barbell | <https://en.wikipedia.org/wiki/Cheick_Sanou> <https://fitnessvolt.com/iron-biby-529lb-standing-military-press/> |
 | Strict overhead press 1RM (standing, no leg drive) (high end) | f | No verified strict record found. Nearest: 160 kg (353 lb) barbell from stands, not a strict press | <https://en.wikipedia.org/wiki/Inez_Carrasquillo> <https://barbend.com/news/2025-arnold-strongwoman-classic-big-jerk-results/> |
 | Grip strength, best single hand (dynamometer) (high end) | m | 177.9 kg (392 lb) on a GM150 gripmeter | <https://grippermania.ru/profile/nikita-yurkovetc> <https://www.gripboard.com/topic/68590-new-gm150-world-record-1779-kg-by-nikita-yurkovets/> |
 | Grip strength, both hands added together (dynamometer) (high end) | m | About 343.9 kg (758 lb) on a GM150 | <https://grippermania.ru/en/profiles/nikita-yurkovetc/> <https://www.gripboard.com/topic/67603-new-world-record-on-the-gm150-1751-kg386-lbs-by-nikita-yurkovets/> |
 | Grip strength, best single hand (dynamometer) (high end) | f | 98.3 kg (217 lb) on a GM150; possibly 103.9 kg (229 lb) | <https://grippermania.ru/en/gm150/ladder/> <https://www.youtube.com/watch?v=mRse8ZcrwxI> |
 | Grip strength, both hands added together (dynamometer) (high end) | f | 164.9 kg (364 lb) on a GM150, the best two-hand total I found | <https://grippermania.ru/profile/rebecca-roberts> <https://www.youtube.com/watch?v=nABZDiHxpoM> |
-| Bench press 1RM (raw), context only (high end) | m | 355 kg (782.6 lb) | <https://mensfitnessonline.com.au/bench-press-world-record/> <https://en.wikipedia.org/wiki/Progression_of_the_bench_press_world_record> |
-| Squat 1RM (raw), context only (high end) | m | 491 kg (1,082.5 lb) | <https://en.wikipedia.org/wiki/Progression_of_the_squat_world_record> <https://fitnessvolt.com/jesus-olivares-three-ipf-world-records-2026-sheffield-v-powerlifting-championships/> |
-| Deadlift 1RM (raw), context only (high end) | m | 492.5 kg (1,085.8 lb) | <https://fitnessvolt.com/colton-engelbrecht-all-time-heaviest-raw-total-2026-nikolai-kagansky-memorial-cup/> <https://symmetricstrength.com/world-records/deadlift> |
+| Bench press 1RM (raw) (high end) | m | 355 kg (782.6 lb) | <https://mensfitnessonline.com.au/bench-press-world-record/> <https://en.wikipedia.org/wiki/Progression_of_the_bench_press_world_record> |
+| Squat 1RM (raw) (high end) | m | 525 kg (1,157 lb) in competition with knee wraps; 491 kg (1,082.5 lb) without | <https://barbend.com/heaviest-back-squats/> <https://en.wikipedia.org/wiki/Progression_of_the_squat_world_record> <https://fitnessvolt.com/jesus-olivares-three-ipf-world-records-2026-sheffield-v-powerlifting-championships/> |
+| Deadlift 1RM (high end) | m | 511 kg (1,126.6 lb), strongman rules, Sept 2026 (Guinness still lists 510 kg); 492.5 kg (1,085.8 lb) in powerlifting | <https://fitnessvolt.com/raul-flores-history-deadlift-world-record/> <https://www.guinnessworldrecords.com/world-records/heaviest-deadlift> <https://fitnessvolt.com/colton-engelbrecht-all-time-heaviest-raw-total-2026-nikolai-kagansky-memorial-cup/> <https://symmetricstrength.com/world-records/deadlift> |
 
-Changed after the second check or for the drawing: pull-ups for men go to 100 (90 in one minute is on record), resting heart rate to 25 for both,
-and the plank stops at 20 minutes, because longer holds are endurance stunts and would squash everyone else into a spike.
-Men's bench, squat and deadlift are Tony's numbers, below the records on purpose.
+**The rule (Tony, Dec 2026):** every What If ends at the human record, rounded up to the next step, and the chart is adjusted so it still looks
+right (`axis()`). Three kinds of number are not a plain record:
+
+- **Endurance stunts are left out** (10,507 push-ups, 1,224 pull-ups with rests, a 9-hour plank). Push-ups and pull-ups end at the best
+  near-continuous set, and the plank at 30 minutes, by judgement.
+- **Estimates, because no reliable record exists:** women's overhead press, FFMI, relaxed arms (rounded up past the numbers above), and the ends of
+  the waist and pulse scales for women.
+- **Height** goes to the tallest people ever measured, not only those alive: 8'11" (272 cm) for men, 8'1" (246 cm) for women
+  (<https://en.wikipedia.org/wiki/List_of_tallest_people>).
+
+`limits` in `world-params.json` is what the form accepts. It always reaches at least as far as the record.

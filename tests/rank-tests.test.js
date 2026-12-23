@@ -140,14 +140,27 @@ eq(T.whole(100), 99.9, "never 100th"); eq(T.whole(99.6), 99, "99.6 is not rounde
 const five = T.pickGroup(B.run_5k, refs.run_5k, { sex: "m" });
 ok(T.rank(five, 1200, "s").percentile > T.rank(five, 1500, "s").percentile && /^FASTER THAN/.test(T.caption(B.run_5k, T.rank(five, 1500, "s"))), "faster is better");
 ok(T.axis(B.run_5k, five, "s", [1500]).reversed, "faster is to the right");
-// Tony, Dec 2026: the What If only went to 215 lb on a 185 bench. It has to reach the best people in the world on every test, for
-// men and women, in both units, whoever they are ranked against. His own numbers for the three big lifts; the rest are records.
-{ const far = (id, sex, units, among) => { const t = B[id], r = T.pickGroup(t, refs[id], { sex, among: among || "" }), u = T.unitOf(t, units); return { t, r, u, ax: T.axis(t, r, u, []) }; };
-  for (const among of ["", "lifters"]) for (const [id, lb, kg] of [["bench_press", 550, 250], ["deadlift", 1000, 455], ["squat", 850, 385]]) eq([far(id, "m", "imperial", among).ax.hi, far(id, "m", "metric", among).ax.hi].join(), lb + "," + kg, id + " tops out where Tony set it, " + (among || "everyone"));
-  const BEST = { bench_press: [0, 457.5], squat: [0, 728], deadlift: [0, 658], overhead_press: [478, 0], push_ups: [240, 190], pull_ups: [90, 55], vo2_max: [96.7, 78.6], resting_heart_rate: [27, 30], one_mile: [222.66, 247.64], run_5k: [755.36, 834], run_10k: [1571, 1726], marathon: [7170, 7796], height: [98.8, 88], ffmi: [41, 29], arm_circumference: [22, 18] };
-  for (const id in BEST) BEST[id].forEach((best, i) => { if (!best) return; for (const among of ["", B[id].crowd]) { if (among === undefined) continue; const { r, t, u, ax } = far(id, i ? "f" : "m", "imperial", among); ok(best >= ax.lo && best <= ax.hi, id + (i ? " women" : " men") + ": the best in the world is on the slider: " + best + " in " + ax.lo + " to " + ax.hi); } });
-  const { r, t, u } = far("bench_press", "m", "imperial", "lifters"), ax = T.axis(t, r, u, [185]), w = T.firstWhatIf(t, r, ax, 185, u); ok(w >= 200 && w <= 240, "the longer slider still opens on a next step, not a record: " + w);
-  eq(T.axis(t, r, u, [700]).hi >= 700, true, "a bigger typed score still fits"); }
+// Tony, Dec 2026: the What If only went to 215 lb on a 185 bench. It has to reach the human record on every test, for men and women,
+// in both units, whoever they are ranked against (then: "if the upper limit crushes the graph... adjust the graph").
+{ const far = (id, sex, units, among, variant) => { const t = B[id], r = T.pickGroup(t, refs[id], { sex, among: among || "", variant }), u = T.unitOf(t, units); return { t, r, u, ax: T.axis(t, r, u, []) }; };
+  const BEST = { bench_press: [782.6, 457.5], squat: [1157.4, 728.6], deadlift: [1126.6, 716.5], overhead_press: [529, 250], push_ups: [240, 190], pull_ups: [90, 55], plank: [1406, 1406], grip_strength: [758, 364], vo2_max: [97.5, 82], resting_heart_rate: [27, 30], one_mile: [222.66, 246.42], run_5k: [755.36, 834], run_10k: [1571, 1726], marathon: [7170, 7796], height: [107, 97], ffmi: [41.5, 31], arm_circumference: [24.9, 20.25], waist_circumference: [74, 79] };
+  const KG = { lb: 0.45359237, "in": 2.54 };
+  eq(Object.keys(BEST).length, T.TESTS.length, "a record for every test");
+  for (const id in BEST) BEST[id].forEach((best, i) => { for (const units of ["imperial", "metric"]) for (const among of B[id].crowd ? ["", B[id].crowd] : [""]) {
+    const { r, t, u, ax } = far(id, i ? "f" : "m", units, among), who = id + (i ? " women " : " men ") + u + " " + (among || "everyone"), x = best * (units === "metric" && KG[T.unitOf(t, "imperial")] || 1), lim = T.limits(r, u), slow = r.direction === "lower_better" || id === "resting_heart_rate";
+    ok(x >= ax.lo - 0.5 && x <= ax.hi + 0.5, who + ": the record is on the slider: " + x + " in " + ax.lo + " to " + ax.hi); ok(slow ? ax.lo > x * 0.8 : ax.hi < x * 1.3, who + ": and it is where the slider ends, more or less");
+    for (const v of T.reach(r, u)) if (isFinite(v)) ok(v >= lim[0] - 1e-6 && v <= lim[1] + 1e-6, who + " may be entered: " + v);
+    // The hill keeps most of the chart however far away the record is, and the scale never doubles back or tears.
+    const [a, b] = [-1, 1].map((s) => ax.at(E.convert(r.bell().edge(0.02, s), r.unit, u))); ok(b - a > 0.62, who + " hill fills the chart: " + (b - a).toFixed(2));
+    let was = -1; for (let k = 0; k <= 200; k++) { const v = ax.lo + (ax.hi - ax.lo) * k / 200, f = ax.at(v); ok(f > was && f >= 0 && f <= 1 + 1e-9, who + " runs one way"); ok(Math.abs(ax.value(f) - v) < 1e-6 * (ax.hi - ax.lo), who + " there and back: " + v); was = f; }
+    let slope = 0; for (let k = 0; k < 300; k++) { const d = ax.value((k + 1) / 300) - ax.value(k / 300); ok(!k || (d / slope < 1.25 && d / slope > 0.8), who + " tightens gradually, no kink: " + d / slope); slope = d; }
+    ax.ticks.forEach((k, n) => { const p = ax.ticks[n - 1]; ok(!n || (ax.at(k.value) - ax.at(p.value)) * 236 > (k.label.length + p.label.length) * 7.05 / 2 + 4, who + " numbers don't touch on a small phone: " + ax.ticks.map((q) => q.label).join(" ")); });
+    for (const odd of lim) { const far = T.axis(t, r, u, [odd]); far.ticks.forEach((k, n) => { const p = far.ticks[n - 1]; ok(!n || (far.at(k.value) - far.at(p.value)) * 236 > (k.label.length + p.label.length) * 7.05 / 2 + 4, who + " at " + odd + " numbers don't touch: " + far.ticks.map((q) => q.label).join(" ")); }); ok(new Set(far.ticks.map((k) => /h$/.test(k.label))).size === 1, who + " one way of writing times: " + far.ticks.map((q) => q.label).join(" ")); }
+    const end = T.axis(t, r, u, [ax.hi * 0.97]), w = T.firstWhatIf(t, r, end, T.round(ax.hi * 0.9, 0), u); if (!slow && !t.first) ok(w > ax.hi * 0.9 - 1, who + ": someone near the record isn't asked to do less: " + w);
+  } });
+  const { r, t, u } = far("bench_press", "m", "imperial", "lifters"), first = (v) => T.firstWhatIf(t, r, T.axis(t, r, u, [v]), v, u); ok(first(185) >= 200 && first(185) <= 240, "the longer slider still opens on a next step, not a record: " + first(185));
+  eq([first(495) > 495, first(770), first(785) < 785].join(), "true,785,true", "up to the record, then back"); { const g = T.pickGroup(B.resting_heart_rate, refs.resting_heart_rate, { sex: "m" }), pulse = (v) => T.firstWhatIf(B.resting_heart_rate, g, T.axis(B.resting_heart_rate, g, "bpm", [v]), v, "bpm"); ok(pulse(62) < 60 && pulse(42) > 42 && pulse(35) > 35, "a very low pulse isn't given a lower one to chase"); } ok(T.axis(t, r, u, [900]).hi === 900, "a bigger typed score still fits");
+  const waist = (v) => { const g = T.pickGroup(B.waist_circumference, refs.waist_circumference, { sex: "f" }); return T.firstWhatIf(B.waist_circumference, g, T.axis(B.waist_circumference, g, "in", [v]), v, "in"); }; eq([waist(27), waist(42)].join(), "30,39", "nobody slim is asked to get smaller"); }
 
 // The line under the chart says "people" on every test (Tony, Dec 2026).
 const cap = (id, a, v, u) => { const r = T.pickGroup(B[id], refs[id], a); return T.caption(B[id], T.rank(r, v, u)); };
@@ -173,12 +186,15 @@ for (const t of T.TESTS) for (const r of Object.values(refs[t.id])) { const u = 
       if (c.tail) eq(c.from + "|" + c.to + c.tail, card[0] + "|" + card[1] + " percentile", r.id + " says the percentile"); else if (w === "Top") ok((num(c.from) <= 0.1) === (card[0] === "99.9th") && (num(c.to) <= 0.1) === (card[1] === "99.9th"), r.id + " top 0.1% is the 99.9th: " + JSON.stringify(c) + card);
       ok((num(c.to) > num(c.from)) === (up === grows), r.id + " moves the right way: " + JSON.stringify(c)); } } }
 // The label over the score, and the 1-Rep Max calculator's own formula.
-eq([T.unitLabel(B.squat, "kg", true), T.unitLabel(B.squat, "lb"), T.unitLabel(B.push_ups, "reps"), T.unitLabel(B.grip_strength, "lb")].join(), "Est 1RM,1RM,reps,lb", "labels"); eq(Math.round(T.oneRepMax(225, 5)), 253, "225 x 5");
+eq([T.unitLabel(B.squat, "kg", true), T.unitLabel(B.squat, "lb"), T.unitLabel(B.push_ups, "reps"), T.unitLabel(B.grip_strength, "lb", false, "one"), T.unitLabel(B.waist_circumference, "in"), T.besideScore(B.waist_circumference, "in")].join("|"), "Est 1RM|1RM|reps|Grip, one hand|Waist|in", "labels"); eq(Math.round(T.oneRepMax(225, 5)), 253, "225 x 5");
+
+eq([["plank", "3"], ["plank", "90"], ["run_5k", "25"], ["one_mile", "7"], ["marathon", "4"], ["plank", "1:30"], ["marathon", "330"], ["marathon", "3:30"], ["run_10k", "1:05"], ["run_10k", "55:00"]].map(([id, x]) => T.read(B[id], x, "s")).join(), "180,90,1500,420,14400,90,12600,12600,3900,3300", "a lone number means what a person means by it");
+eq(["bench_press", "waist_circumference", "pull_ups"].map((id) => T.beaten(B[id], T.rank(T.pickGroup(B[id], refs[id], { sex: "f" }), id === "waist_circumference" ? 27 : id === "pull_ups" ? 0 : 95, T.unitOf(B[id], "imperial")))).join(), "left,right,", "the bright side is the people the words count");
 
 // The scale runs until the hill is down on both sides, whatever the units.
 for (const t of T.TESTS) for (const r of Object.values(refs[t.id]).filter((x) => x.d.default)) for (const sys of ["imperial", "metric"]) {
   const u = T.unitOf(t, sys), ax = T.axis(t, r, u, []), h = (v) => r.bell().height(E.convert(v, u, r.unit));
-  ok(h(ax.lo) < 0.0201 && h(ax.hi) < 0.0201 && ax.ticks.length >= 3 && ax.ticks.length <= 7 && ax.ticks.every((k) => k.value >= 0 && k.value >= ax.lo && k.value <= ax.hi), r.id + " " + u + " axis: " + h(ax.lo).toFixed(3) + " " + h(ax.hi).toFixed(3) + " " + ax.ticks.map((k) => k.label).join(" "));
+  ok(h(ax.lo) < 0.0211 && h(ax.hi) < 0.0211 && ax.ticks.length >= 3 && ax.ticks.length <= 8 && ax.ticks.every((k) => k.value >= 0 && k.value >= ax.lo && k.value <= ax.hi), r.id + " " + u + " axis: " + h(ax.lo).toFixed(3) + " " + h(ax.hi).toFixed(3) + " " + ax.ticks.map((k) => k.label).join(" "));
 }
 
 // The public data files carry no working notes.

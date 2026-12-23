@@ -121,16 +121,20 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The test icons are Tony's own sheet** (Dec 2026), traced from its pixels to SVG in the site's icon colour. Don't redraw them.
 - **The form never asks who to compare with.** "How you stack up" under the result ranks the same score
   inside each age band and, for the lifts, each weight class (`stack()` in `rank-tests.js`), with the classes written as body weights in the visitor's unit.
-  It has its own "Vs lifters" and "Vs gen pop" tabs, which follow the ones on top when those change.
+  It repeats the "Vs lifters" and "Vs gen pop" tabs. They are one switch in two places, so the result and the table always agree.
 - **How to do a test is shown once the test is open**, never on the picker (Tony, Dec 2026).
 - **Switching tests.** On the form and the result the title is a dropdown of the tests in that category (`#rk-pick` and its list `#rk-menu`); the real `h1` stays for screen readers.
 - **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell to each group, so walkers and lifters don't leave lumps.
   Where most people score zero (pull-ups, women's push-ups) the hill peaks at zero with a short foot below it, because the real
   shape is a wall. Percentiles never use the drawing. The scale runs until the bell is down on both sides, and on to `REACH`.
-- **How far the What If goes** (`REACH` in `rank-tests.js`): to the best people in the world, just past the records as of December 2026, for men and
-  women, in both units, on both tabs. Men's bench 550, squat 850 and deadlift 1,000 lb are Tony's own numbers. Endless-set stunts (10,507 push-ups,
-  a 9-hour plank) are left out, so push-ups, pull-ups and the plank stop at a great single effort. A bigger typed result still stretches the scale.
-  The first What If stays a next step (`own` in `axis()`), not a share of the longer scale. Sources: `tools/rank/README.md`.
+- **How far the What If goes** (`REACH` in `rank-tests.js`): to the human record, as of December 2026, for men and women, in both units, on both
+  tabs. Endless-set stunts (10,507 push-ups, a 9-hour plank) are left out, so push-ups, pull-ups and the plank (30:00) stop at a great single effort.
+  A few have no real record and are estimates. Sources and which are which: `tools/rank/README.md`. A bigger typed result still stretches the scale.
+  The first What If is a next step (`own` in `axis()`), never a step down until someone is at the record.
+- **The chart's scale is not even all the way** (`axis()`): on an even scale a 785 lb bench would squash everyone else into a spike. The hill keeps
+  about 70% of the width on an even scale, and past its foot the scale tightens smoothly to the record. `at()` and `value()` convert both ways, and the
+  marks, the slider and the numbers under the chart all use them, so nothing is drawn where it isn't. `ticks()` only picks numbers that can't touch.
+- **The bright side of the curve is the side the words count** (`beaten()`): left for "better than", right for "smaller than" and "lower than".
 - **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of people" on every test ("of lifters" or "of runners" on that tab), with
   no group name, no asterisk and nothing above the graph (Tony, Dec 2026). Who the people are is in "Data & method" only.
   It is always one line: `fitCap()` sizes it to the card.

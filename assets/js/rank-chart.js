@@ -13,18 +13,17 @@
   // m: { ref, ax, unitToStored(v), you, what, whatText, from, part }   what may be null (the shared image shows the real
   // result only). from: another plan the curve is on its way from, and part (0 to 1) how far it has come.
   function plan(m, width) {
-    var L = INSET, R = width - INSET, W = R - L, ax = m.ax, bell = m.ref.bell(), n = 420;      // the scale runs to the best in the world, so the hill can be a small part of it
+    var L = INSET, R = width - INSET, W = R - L, ax = m.ax, bell = m.ref.bell(), n = 420;      
     function at(v) {                 // on the way from another plan the scale itself slides, so every mark keeps its order
-      var f = clamp((v - ax.lo) / (ax.hi - ax.lo), 0, 1), x = L + (ax.reversed ? 1 - f : f) * W;
+      var f = ax.at(v), x = L + (ax.reversed ? 1 - f : f) * W;
       return m.from ? m.from.at(v) * (1 - m.part) + x * m.part : x;
     }
-    var a = m.unitToStored(ax.lo), b = m.unitToStored(ax.hi);
-    function atStored(x) { var f = (x - a) / (b - a); return L + (ax.reversed ? 1 - f : f) * W; }
+    function across(f) { return L + (ax.reversed ? 1 - f : f) * W; }
     function y(h) { return BASE - h * (BASE - TOP); }
     var line = [];
-    for (var i = 0; i <= n; i++) { var x = a + (b - a) * (ax.reversed ? n - i : i) / n; line.push([atStored(x), y(bell.height(x))]); }
-    var top = atStored(bell.mode), seat = line.findIndex(function (p) { return p[0] > top; });
-    if (bell.mode > a && bell.mode < b && seat > 0) line.splice(seat, 0, [top, TOP]);       // a joke entry can stretch the axis until the whole peak falls between two points
+    for (var i = 0; i <= n; i++) { var f = (ax.reversed ? n - i : i) / n; line.push([across(f), y(bell.height(m.unitToStored(ax.value(f))))]); }
+    var peak = bell.mode / m.unitToStored(1), top = across(ax.at(peak)), seat = line.findIndex(function (p) { return p[0] > top; });
+    if (peak > ax.lo && peak < ax.hi && seat > 0) line.splice(seat, 0, [top, TOP]);       // a joke entry can stretch the axis until the whole peak falls between two points
     if (m.from) line.forEach(function (p) { p[1] = heightAt(m.from.line, p[0]) * (1 - m.part) + p[1] * m.part; });
     var d = line.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("");
     var first = line[0], last = line[line.length - 1];
@@ -40,7 +39,7 @@
 
     var you = mark(m.you);
     you.label = clamp(you.x, 17, width - 17);
-    you.beat = m.beat === false ? 0 : 0.6;       // nobody below you: no bright side
+    you.left = m.bright === "left"; you.right = m.bright === "right";       // which side of YOU is the people you beat; neither when it is nobody
     out.you = you;
     if (m.what != null) out.what = ghost(out, at(m.what), m.whatText);
     return out;
@@ -76,15 +75,17 @@
     w.box = { a: w.c - half, b: w.c + half, t: w.ly - 9, u: w.ly + 7 }; w.textX = w.box.a; w.textY = w.ly + 5.2;
     var foot = clamp(w.x, w.c - Math.max(0, half - 8), w.c + Math.max(0, half - 8));
     w.leader = [[w.x, w.y - w.r - 1.5], [foot, w.ly + 9.5]];
+    // Sliding from one side of YOU to the other near the top of the card, the label passes the word YOU: it fades there so the two are never read as one.
+    w.seen = w.box.t > 24 ? 1 : clamp(1 + Math.max(w.box.a - p.you.label - 13, p.you.label - 13 - w.box.b) / 12, 0, 1);
     w.drop = clamp((BASE - w.y - 13) / 12, 0, 1) * (w.r / 5);                          // the dashes down to the scale fade as the curve comes down
     return w;
   }
   function ghostParts(w) {
     return {
       ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, BASE).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
-      ".rk-lead": { d: "M" + w.leader.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L") },
+      ".rk-lead": { d: "M" + w.leader.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L"), "stroke-opacity": w.seen.toFixed(3) },
       ".rk-dia": { d: "M" + w.x.toFixed(2) + " " + (w.y - w.r).toFixed(2) + "l" + w.r + " " + w.r + "l" + -w.r + " " + w.r + "l" + -w.r + " " + -w.r + "Z", "stroke-opacity": w.r > 0.4 ? 1 : 0 },
-      ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2) }
+      ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2), "fill-opacity": w.seen.toFixed(3) }
     };
   }
   function attrs(o) { return Object.keys(o).map(function (k) { return " " + k + '="' + o[k] + '"'; }).join(""); }
@@ -104,8 +105,8 @@
       '<pattern id="rk-dots" width="4.1" height="4.1" patternUnits="userSpaceOnUse" x="' + p.L + '" y="' + (BASE - 4.7) + '"><rect width="1.35" height="1.35" fill="' + C.curve + '" fill-opacity=".27"/></pattern>' +
       '<clipPath id="rk-area"><path d="' + p.area + '"/></clipPath></defs>';
     p.guides.forEach(function (g) { s += '<path d="M' + p.L + " " + g + "H" + p.R + '" stroke="' + C.guide + '" stroke-width="1"/>'; });
-    s += '<g clip-path="url(#rk-area)"><g class="rk-shade"><rect class="rk-fill" x="0" y="' + TOP + '" width="' + p.you.x + '" height="' + (BASE - TOP) + '" fill="url(#rk-' + (p.you.beat ? "l" : "r") + ')"/>' +
-      '<rect class="rk-rest" x="' + p.you.x + '" y="' + TOP + '" width="' + (p.width - p.you.x) + '" height="' + (BASE - TOP) + '" fill="url(#rk-r)"/>' +
+    s += '<g clip-path="url(#rk-area)"><g class="rk-shade"><rect class="rk-fill" x="0" y="' + TOP + '" width="' + p.you.x + '" height="' + (BASE - TOP) + '" fill="url(#rk-' + (p.you.left ? "l" : "r") + ')"/>' +
+      '<rect class="rk-rest" x="' + p.you.x + '" y="' + TOP + '" width="' + (p.width - p.you.x) + '" height="' + (BASE - TOP) + '" fill="url(#rk-' + (p.you.right ? "l" : "r") + ')"/>' +
       '<rect x="0" y="' + TOP + '" width="' + p.width + '" height="' + (BASE - TOP) + '" fill="url(#rk-dots)"/></g></g>' +
       '<path class="rk-line" d="' + p.curve + '" fill="none" stroke="' + C.curve + '" stroke-width="2.4" stroke-linejoin="round"/>';
     p.ticks.forEach(function (t) { s += '<text class="rk-tick" x="' + t.x + '" y="143.4" text-anchor="middle"' + (t.seen < 1 ? ' fill-opacity="' + t.seen.toFixed(3) + '"' : "") + ">" + esc(t.label) + "</text>"; });
@@ -192,7 +193,7 @@
     }
     p.guides.forEach(function (y) { stroke("M" + p.L + " " + y + "H" + p.R, C.guide, 1); });
     g.save(); g.clip(new Path2D(p.area));
-    shade(0, p.you.x, p.you.beat || 0.19, p.you.beat ? 0.07 : 0.03); shade(p.you.x, p.width - p.you.x, 0.19, 0.03);
+    shade(0, p.you.x, p.you.left ? 0.6 : 0.19, p.you.left ? 0.07 : 0.03); shade(p.you.x, p.width - p.you.x, p.you.right ? 0.6 : 0.19, p.you.right ? 0.07 : 0.03);
     g.fillStyle = "rgba(131,229,246,.27)";
     for (var y = BASE - 4.7; y > TOP; y -= 4.1) for (var x = p.L; x < p.R; x += 4.1) g.fillRect(x, y, 1.35, 1.35);
     g.restore();
