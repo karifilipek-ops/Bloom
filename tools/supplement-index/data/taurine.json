@@ -3,8 +3,8 @@
  "name": "Taurine",
  "updated": "2026-12-23",
  "rubric": "1.3",
- "status": "draft",
- "one_liner": "Cheap and low risk for most healthy adults, but not a must-buy. It may lower blood pressure a little and might help you last longer in a hard effort, but it won't build strength, burn fat or sharpen your focus.",
+ "status": "reviewed",
+ "one_liner": "Cheap and low risk for most healthy adults, but not a must-buy. It may lower blood pressure a little and might help you last longer in a hard effort, but it won't build strength, burn fat or sharpen your focus. Skip it if you have or have had leukemia, unless your cancer doctor says otherwise.",
  "rows": [
   {
    "id": "endurance",
@@ -13,8 +13,8 @@
    "applies_to": null,
    "effect": "mixed",
    "direction": "improves",
-   "studies": 19,
-   "studies_basis": "Counted by hand: placebo-controlled trials that gave taurine without caffeine and measured a time trial, time to exhaustion or a test to the limit. 5 improved, 2 improved only at some doses, 12 found no clear difference. Trials of energy drinks and caffeine mixes count only if they also had a taurine-only group. Zhang 2004 (11 men, before and after, no placebo) is left out. The pooled number is from Waldron 2018, which covered 10 trials.",
+   "studies": 18,
+   "studies_basis": "Counted by hand: placebo-controlled trials that gave taurine without caffeine and measured a time trial, time to exhaustion or a test to the limit. 5 improved, 2 improved only at some doses, 11 found no clear difference. De Carvalho 2017 and Galan 2018 report the same trial of triathletes, so they count once. Trials of energy drinks and caffeine mixes count only if they also had a taurine-only group. Zhang 2004 (11 men, before and after, no placebo) is left out. The pooled number is from Waldron 2018, which covered 10 trials.",
    "counted_trials": [
     {
      "pmid": "22855206",
@@ -92,13 +92,8 @@
      "result": "none"
     },
     {
-     "pmid": "28745470",
-     "who": "Galan 2018",
-     "result": "none"
-    },
-    {
      "pmid": "28979213",
-     "who": "De Carvalho 2017",
+     "who": "De Carvalho 2017 (same trial as Galan 2018, PMID 28745470)",
      "result": "none"
     },
     {
@@ -117,7 +112,7 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Of 19 trials, 5 found a gain, 2 found one only at certain doses, and 12 found nothing clear. Races against the clock improved in only 1 of 4.",
+   "grade_reason": "Of 18 trials, 5 found a gain, 2 found one only at certain doses, and 11 found nothing clear. Races against the clock improved in only 1 of 4.",
    "safety_label": null,
    "effect_number": "Pooled, 10 trials: g 0.40 (95% CI 0.12 to 0.67). Time to exhaustion only, 7 trials: g 0.43 (0.12 to 0.75). Best single trials: 17.7 vs 16.0 min to exhaustion, and 25.2 vs 22.4 min in the heat. Time trials: 3 km run 1.7% faster (646.6 vs 658.5 s); 4 km cycling 390 vs 388 s, no difference.",
    "real_life": "In the best race trial, eight trained runners finished 3 km about 12 seconds faster. Cyclists over 4 km gained nothing (390 vs 388 seconds). Most people wouldn't notice a gap that size.",
@@ -195,7 +190,7 @@
      "year": 2025,
      "journal": "Front Nutr",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "acute 4 g taurine supplementation enhanced time to exhaustion during graded cycling by improving thermoregulatory responses, whereas 1 g and 6 g doses showed no ergogenic effects",
      "funding_or_coi": null
     },
@@ -717,15 +712,47 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 9,
+   "studies": 6,
    "studies_min": true,
-   "studies_basis": "Blood pressure trials pooled in Wang 2026, which left out athletes and healthy young people. The reviews that give the mmHg numbers (Nie 2026, 34 trials in total; Tzang 2024, 20 in total) don't say in their text how many measured blood pressure, so 9 is a floor.",
+   "studies_basis": "Counted by hand: randomized trials of daily taurine against placebo whose blood pressure result we could open. 2 beat placebo and 4 found no clear difference. In one of those 4, a week of 6 g lowered the top number by 9 points against 2.7 on placebo, but the two groups were not compared directly. Three small diabetes trials known only through a pooled review (Tao 2022, no change) are left out. The reviews behind the mmHg numbers cover more trials but do not say how many measured blood pressure, so 6 is a floor.",
+   "counted_trials": [
+    {
+     "pmid": "26781281",
+     "who": "Sun 2016",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40546935",
+     "who": "Li 2025",
+     "result": "benefit"
+    },
+    {
+     "pmid": "3815764",
+     "who": "Fujita 1987",
+     "result": "none"
+    },
+    {
+     "pmid": "8915402",
+     "who": "Mizushima 1996",
+     "result": "none"
+    },
+    {
+     "pmid": "35870947",
+     "who": "Moludi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "29105115",
+     "who": "Schwarzer 2018",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Several reviews agree on a drop of about 4 points in the top number, but single trials ranged from nothing to 15 points. In one review, people with diabetes saw no drop.",
+   "grade_reason": "Reviews agree on a drop of about 4 points in the top number, but the trials swing widely, from nothing to 15 points. Pooled diabetes trials found no clear change. And only 2 of the 6 trials we could check beat placebo.",
    "safety_label": null,
    "effect_number": "Top number: -4.0 mmHg (95% CI -7.3 to -0.7; I-squared 85%) in Tzang 2024 and -4.4 (-7.3 to -1.5) in Nie 2026. Bottom number: -1.4 (-2.5 to -0.4) and -2.5 (-4.0 to -1.1).",
    "real_life": "About 4 points off the top number, such as 128 down to 124. You wouldn't feel it, and it doesn't replace blood pressure medicine.",
@@ -784,7 +811,7 @@
      "journal": "BMC Infect Dis",
      "type": "meta-analysis",
      "read": "full_text",
-     "finding_quote": "There were 9 studies that examined the effect of taurine supplementation on blood pressure",
+     "finding_quote": "taurine supplementation was associated with reduction in systolic blood pressure (SMD -0.30, 95% CI: -0.56 to -0.05)",
      "funding_or_coi": null
     },
     {
@@ -824,7 +851,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "A 2022 review of taurine in diabetes found no clear blood pressure change.",
+   "counter_evidence": "A 2022 review of taurine in diabetes found no clear blood pressure change. Neither did a trial of 120 people with diabetes, one in 22 healthy young men, or a small one in people with liver disease.",
    "counter_sources": [
     {
      "pmid": "35769396",
@@ -837,6 +864,42 @@
      "read": "full_text",
      "finding_quote": "has no significant effect on serum lipids, blood pressure and body composition in diabetic patients",
      "funding_or_coi": "Funded by the National Natural Science Foundation of China; authors declare no conflict of interest"
+    },
+    {
+     "pmid": "35870947",
+     "doi": "10.1186/s12986-022-00684-2",
+     "title": "Protective and therapeutic effectiveness of taurine supplementation plus low calorie diet on metabolic parameters and endothelial markers in patients with diabetes mellitus: a randomized, clinical trial.",
+     "first_author": "Moludi J",
+     "year": 2022,
+     "journal": "Nutr Metab (Lond)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant changes were observed in other metabolic parameters (FBG, HbA1c, total cholesterol, HDL-C, LDL-C, DBP, and SBP)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8915402",
+     "doi": "10.1007/978-1-4899-0182-8_68",
+     "title": "Effects of oral taurine supplementation on lipids and sympathetic nerve tone.",
+     "first_author": "Mizushima S",
+     "year": 1996,
+     "journal": "Adv Exp Med Biol",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no changes in BMI and BP in either group during the period.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29105115",
+     "doi": "10.1111/apt.14377",
+     "title": "Randomised clinical study: the effects of oral taurine 6g/day vs placebo on portal hypertension.",
+     "first_author": "Schwarzer R",
+     "year": 2018,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Taurine had no significant effects on systemic haemodynamics.",
+     "funding_or_coi": null
     }
    ]
   },
@@ -855,10 +918,10 @@
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Reviews find a small drop in people with diabetes or obesity, but the diabetes trials split: two found lower fasting sugar than placebo and three didn't.",
+   "grade_reason": "Reviews find a small drop in people with diabetes or obesity, but the diabetes trials split: two found lower fasting sugar than placebo and three found no clear drop.",
    "safety_label": null,
    "effect_number": "Diabetes, HbA1c: SMD -0.41 (95% CI -0.74 to -0.09), 5 trials. Overweight or obese adults, some with diabetes: fasting sugar -5.6 mg/dL (-10.1 to -1.1), or -7.1 (-12.5 to -1.7) at 3 g a day; HbA1c -0.37 points (-0.61 to -0.13) at 3 g a day.",
-   "real_life": "At 3 g a day, about 7 mg/dL off fasting sugar in adults who were overweight or obese, some with diabetes. That's like going from 150 to 143.",
+   "real_life": "At 3 g a day, about 7 mg/dL off fasting sugar, like going from 150 to 143. That number comes from adults who were overweight or obese, and only some had diabetes.",
    "groups": [
     {
      "group": "Normal blood sugar",
@@ -871,7 +934,7 @@
    ],
    "dose": "3 g a day in the trials that worked",
    "duration": "8 weeks or more",
-   "plain_english": "If your blood sugar is normal, don't expect a change. If it's high, taurine may bring it down a little, but it doesn't replace your medicine. Of five diabetes trials that compared fasting sugar with placebo, three found no drop.",
+   "plain_english": "If your blood sugar is normal, don't expect a change. If it's high, taurine may bring it down a little, but it doesn't replace your medicine. Of five diabetes trials that compared fasting sugar with placebo, three found no clear drop.",
    "sources": [
     {
      "pmid": "35769396",
@@ -934,7 +997,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "An older pooled review of mostly ill adults found no change in fasting sugar at all. Three diabetes trials found no benefit over placebo, including the largest (120 people). And two large population studies found that people who eat more taurine don't get less type 2 diabetes.",
+   "counter_evidence": "An older pooled review of mostly ill adults found no change in fasting sugar at all. Three diabetes trials found no clear benefit over placebo, including the largest (120 people). And two large population studies found that people who eat more taurine don't get less type 2 diabetes.",
    "counter_sources": [
     {
      "pmid": "32871172",
@@ -956,7 +1019,7 @@
      "year": 2021,
      "journal": "Nutrients",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "taurine supplementation alone failed to show hypoglycemic and hypolipidemic properties",
      "funding_or_coi": null
     },
@@ -1005,15 +1068,52 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 12,
+   "studies": 7,
    "studies_min": true,
-   "studies_basis": "Triglyceride trials pooled in Wang 2026. The reviews that give mg/dL (Tzang 2024, 25 trials in total; Nie 2026, 34 in total) don't say in their text how many measured triglycerides, so 12 is a floor.",
+   "studies_basis": "Counted by hand: randomized trials of taurine against placebo that measured triglycerides and whose result we could open. 5 found no clear difference, 1 saw them go up, and 1 (Zhang 2004) reports a drop but does not say in its abstract whether it beat placebo, so it is marked split. Esmaeili 2021 lists the blood fats that fell and triglycerides are not among them, so it counts as no clear difference. Four trials are left out: three diabetes trials named only inside a pooled review (Tao 2022), and Haidari 2020, whose abstract gives no triglyceride result. The reviews behind the mg/dL numbers cover more trials, so 7 is a floor.",
+   "counted_trials": [
+    {
+     "pmid": "15221507",
+     "who": "Zhang 2004",
+     "result": "split"
+    },
+    {
+     "pmid": "8915402",
+     "who": "Mizushima 1996",
+     "result": "worse"
+    },
+    {
+     "pmid": "15054439",
+     "who": "Brøns 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "32472292",
+     "who": "Maleki 2020",
+     "result": "none"
+    },
+    {
+     "pmid": "35870947",
+     "who": "Moludi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "34836211",
+     "who": "Samadpour Masouleh 2021",
+     "result": "none"
+    },
+    {
+     "pmid": "32861603",
+     "who": "Esmaeili 2021",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Four reviews found a small drop on average, but several single trials found nothing, and trials in people with diabetes showed no clear change.",
+   "grade_reason": "Four reviews found a small drop on average, but the trials swing widely. Pooled diabetes trials found no clear change, and none of the 7 single trials we could check clearly beat placebo on its own.",
    "safety_label": null,
    "effect_number": "-18.3 mg/dL (95% CI -25.6 to -11.0) in Tzang 2024 and -14.4 (-23.6 to -5.3) in Nie 2026. Diabetes only: SMD -0.26 (-0.55 to 0.02), not clear.",
    "real_life": "About 14 to 18 mg/dL lower. If yours are 150, that's down to roughly 135.",
@@ -1029,7 +1129,7 @@
    ],
    "dose": "1.5 to 3 g a day in most trials",
    "duration": "7 weeks or longer",
-   "plain_english": "Taurine may lower triglycerides, a blood fat, by a small amount. The average looks decent, but plenty of single trials found nothing. Most people studied were overweight or ill, so a healthy lifter would likely see less.",
+   "plain_english": "Taurine may lower triglycerides, a blood fat, by a small amount. The average looks decent, but most single trials found nothing clear. Most people studied were overweight or ill, so a healthy lifter would likely see less.",
    "sources": [
     {
      "pmid": "38755142",
@@ -1092,7 +1192,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "The pooled diabetes trials found no clear change, and two diabetes trials and a trial in overweight men each found nothing.",
+   "counter_evidence": "The pooled diabetes trials found no clear change, and four diabetes trials and a trial in overweight men each found nothing clear.",
    "counter_sources": [
     {
      "pmid": "35769396",
@@ -1116,6 +1216,18 @@
      "type": "RCT",
      "read": "full_text",
      "finding_quote": "Taurine supplementation did not improve other metabolic parameters including lipid profiles, glycated hemoglobin, and fasting blood glucose (FBG).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34836211",
+     "doi": "10.3390/nu13113958",
+     "title": "The Effects of TRX Suspension Training Combined with Taurine Supplementation on Body Composition, Glycemic and Lipid Markers in Women with Type 2 Diabetes.",
+     "first_author": "Samadpour Masouleh S",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "taurine supplementation alone failed to show hypoglycemic and hypolipidemic properties",
      "funding_or_coi": null
     },
     {
@@ -1163,15 +1275,52 @@
    "applies_to": null,
    "effect": "small",
    "direction": "improves",
-   "studies": 8,
+   "studies": 7,
    "studies_min": true,
-   "studies_basis": "LDL trials pooled in Wang 2026. The reviews that give mg/dL (Tzang 2024, Nie 2026) don't say in their text how many measured LDL, so 8 is a floor.",
+   "studies_basis": "Counted by hand: randomized trials of taurine against placebo that measured LDL and whose result we could open. 3 beat placebo, 3 found no clear difference and 1 was split (Mizushima 1996: LDL rose less on a high-fat diet, but the groups were not clearly compared). Three diabetes trials named only inside a pooled review (Tao 2022) are left out. The reviews behind the mg/dL numbers cover more trials, so 7 is a floor.",
+   "counted_trials": [
+    {
+     "pmid": "32861603",
+     "who": "Esmaeili 2021",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32472292",
+     "who": "Maleki 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32696178",
+     "who": "Haidari 2020",
+     "result": "benefit"
+    },
+    {
+     "pmid": "8915402",
+     "who": "Mizushima 1996",
+     "result": "split"
+    },
+    {
+     "pmid": "15054439",
+     "who": "Brøns 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "35870947",
+     "who": "Moludi 2022",
+     "result": "none"
+    },
+    {
+     "pmid": "34836211",
+     "who": "Samadpour Masouleh 2021",
+     "result": "none"
+    }
+   ],
    "participants": null,
    "consistency": "low",
    "quality": "some_concerns",
    "grade": "C",
    "grade_override": null,
-   "grade_reason": "Two reviews found a drop of 5 to 6 mg/dL. A third found a similar number but couldn't rule out zero, and trials in people with diabetes showed no clear change overall.",
+   "grade_reason": "Two reviews found a drop of 5 to 6 mg/dL. A third found a similar number but couldn't rule out zero, and pooled diabetes trials showed no clear change. Of the 7 single trials we could check, 3 beat placebo.",
    "safety_label": null,
    "effect_number": "-5.1 mg/dL (95% CI -8.4 to -1.8) in Nie 2026 and -6.5 (-10.9 to -2.1) in Tzang 2024. HDL: no clear change.",
    "real_life": "About 5 mg/dL lower. If your LDL is 130, that's about 125. That's too small to treat high cholesterol.",
@@ -1263,90 +1412,14 @@
    ]
   },
   {
-   "id": "heart-failure",
-   "claim": "Heart Failure",
-   "type": "benefit",
-   "applies_to": null,
-   "effect": "mixed",
-   "direction": "improves",
-   "studies": 9,
-   "studies_basis": "The heart failure trials of taurine by mouth listed in Tzang 2024 (Nutrition Journal), about 323 people. A tenth trial gave it by drip and isn't counted.",
-   "participants": 323,
-   "consistency": "low",
-   "quality": "serious_concerns",
-   "grade": "C",
-   "grade_override": null,
-   "grade_reason": "The trials are tiny and mostly old. One review found the heart pumped better, another found no clear change, and only one paper was rated high quality. The reviews we read didn't show fewer hospital stays or deaths.",
-   "safety_label": null,
-   "effect_number": "Blood pumped out per beat (ejection fraction): +5.4 points (95% CI 3.0 to 7.8) in Tzang 2024; no clear change in McGurk 2022. Symptom class (NYHA, 1 to 4): -0.38 (-0.68 to -0.09).",
-   "real_life": "In one 2-week trial of 29 patients already on medicine, those given 1.5 g a day could exercise longer than before. The placebo group didn't clearly improve.",
-   "groups": [],
-   "dose": "1 to 6 g a day",
-   "duration": "2 weeks to 12 months",
-   "plain_english": "Small, mostly older trials suggest taurine may ease symptoms for people with heart failure. That's a job for a heart doctor, on top of real treatment. It tells you nothing about protecting a healthy heart.",
-   "sources": [
-    {
-     "pmid": "39148075",
-     "doi": "10.1186/s12937-024-00995-5",
-     "title": "Insights into the cardiovascular benefits of taurine: a systematic review and meta-analysis.",
-     "first_author": "Tzang CC",
-     "year": 2024,
-     "journal": "Nutr J",
-     "type": "meta-analysis",
-     "read": "full_text",
-     "finding_quote": "taurine had the most significant effect on treating heart failure patients (WMD: 5.370%, 95% CI = 2.982 to 7.757, p = 0.000)",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "3888464",
-     "doi": "10.1002/clc.4960080507",
-     "title": "Therapeutic effect of taurine in congestive heart failure: a double-blind crossover trial.",
-     "first_author": "Azuma J",
-     "year": 1985,
-     "journal": "Clin Cardiol",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Compared with placebo, taurine significantly improved the New York Heart Association functional class (p less than 0.02)",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "21334852",
-     "doi": "10.1016/j.jjcc.2011.01.007",
-     "title": "Effect of taurine supplementation on exercise capacity of patients with heart failure.",
-     "first_author": "Beyranvand MR",
-     "year": 2011,
-     "journal": "J Cardiol",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "Exercise time, METS, and exercise distance increased significantly in patients who received taurine supplement for 2 weeks",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "A 2022 review couldn't confirm that the heart pumps better, and called for a proper trial.",
-   "counter_sources": [
-    {
-     "pmid": "35855073",
-     "doi": "10.12688/wellcomeopenres.17505.3",
-     "title": "Effect of taurine administration on symptoms, severity, or clinical outcome of dilated cardiomyopathy and heart failure in humans: a systematic review.",
-     "first_author": "McGurk KA",
-     "year": 2022,
-     "journal": "Wellcome Open Res",
-     "type": "systematic review",
-     "read": "full_text",
-     "finding_quote": "only EF and stroke volume were measured in enough studies to complete a meta-analysis; the association was not significant with all-cause HF",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
    "id": "body-weight",
    "claim": "Body Weight",
    "type": "benefit",
    "applies_to": null,
    "effect": "none",
    "direction": "neutral",
-   "studies": 7,
-   "studies_basis": "Seven trials in overweight or obese adults that measured weight, from the study table in Sun 2024. The pooled number for everyone is from Tzang 2024.",
+   "studies": 8,
+   "studies_basis": "Seven trials in overweight or obese adults that measured weight, from the study table in Sun 2024, plus Samadpour Masouleh 2021. The pooled number for everyone is from Tzang 2024.",
    "participants": null,
    "consistency": "moderate",
    "quality": "some_concerns",
@@ -1419,7 +1492,7 @@
      "funding_or_coi": null
     }
    ],
-   "counter_evidence": "One trial in 30 overweight students found weight fell with 3 g a day for 7 weeks. A small 2026 trial in men with obesity (11 per group) saw the biggest loss when taurine was added to exercise, but the authors call it preliminary.",
+   "counter_evidence": "One trial in 30 overweight students found weight fell with 3 g a day for 7 weeks. In a trial of women with diabetes, 10 who took taurine ended up about 7 lb lighter than 10 on placebo. A small 2026 trial in men with obesity (11 per group) saw the biggest loss when taurine was added to exercise, but the authors call it preliminary.",
    "counter_sources": [
     {
      "pmid": "15221507",
@@ -1431,6 +1504,18 @@
      "type": "RCT",
      "read": "abstract",
      "finding_quote": "Body weight also reduced significantly in the taurine group.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34836211",
+     "doi": "10.3390/nu13113958",
+     "title": "The Effects of TRX Suspension Training Combined with Taurine Supplementation on Body Composition, Glycemic and Lipid Markers in Women with Type 2 Diabetes.",
+     "first_author": "Samadpour Masouleh S",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "ANCOVA results showed that decreases in body mass and BMI in all three interventions were significantly greater than C",
      "funding_or_coi": null
     },
     {
@@ -1540,70 +1625,6 @@
      "type": "meta-analysis",
      "read": "abstract",
      "finding_quote": "this combination resulted in significant enhancements in the Mini-Mental State Examination (WMD = 3.09, 95% CI: 2.29-3.90)",
-     "funding_or_coi": null
-    }
-   ]
-  },
-  {
-   "id": "cancer-risk",
-   "claim": "Cancer Risk",
-   "type": "safety",
-   "applies_to": null,
-   "effect": "too_little_research",
-   "direction": "neutral",
-   "studies": 0,
-   "studies_basis": "No human trial we found checked cancer with taurine supplements. The concern comes from a 2025 study in mice and human leukemia cells. Searches: taurine with leukemia, and taurine with cancer risk, cohort or diet.",
-   "participants": null,
-   "consistency": "low",
-   "quality": "some_concerns",
-   "grade": "Unclear",
-   "grade_override": null,
-   "grade_reason": "The warning comes from mice and lab cells, and it's about leukemia that's already there. Nobody has tested whether taurine supplements change cancer risk in people.",
-   "safety_label": "Not settled, leukemia caution",
-   "effect_number": "Mice with aggressive leukemia: about 3 times the risk of death with taurine supplements. Leukemia cells in a dish: 1.2 to 3.3 times more colonies. No human number.",
-   "real_life": "Healthy with no history of blood cancer? Nothing here shows a danger to you. If you have or had leukemia, don't take taurine without asking your cancer doctor.",
-   "groups": [],
-   "dose": "No harmful dose known in people",
-   "duration": "Not known",
-   "plain_english": "A 2025 study found that some leukemia cells feed on taurine, and mice that already had leukemia died sooner when they got extra. It didn't show that taurine causes cancer. For people with blood cancer it's a real reason to avoid it for now.",
-   "sources": [
-    {
-     "pmid": "40369079",
-     "doi": "10.1038/s41586-025-09018-7",
-     "title": "Taurine from tumour niche drives glycolysis to promote leukaemogenesis.",
-     "first_author": "Sharma S",
-     "year": 2025,
-     "journal": "Nature",
-     "type": "other",
-     "read": "full_text",
-     "finding_quote": "Taurine supplements could significantly accelerate disease progression in immunocompetent mice (around threefold higher likelihood of death relative to the controls",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "40369079",
-     "doi": "10.1038/s41586-025-09018-7",
-     "title": "Taurine from tumour niche drives glycolysis to promote leukaemogenesis.",
-     "first_author": "Sharma S",
-     "year": 2025,
-     "journal": "Nature",
-     "type": "other",
-     "read": "full_text",
-     "finding_quote": "it may be of interest to carefully consider the benefits of supplemental taurine in patients with leukaemia",
-     "funding_or_coi": null
-    }
-   ],
-   "counter_evidence": "People with colorectal cancer tend to have more taurine in their blood, but that could be caused by the cancer. It doesn't show that supplements raise the risk.",
-   "counter_sources": [
-    {
-     "pmid": "39632512",
-     "doi": "10.1002/cam4.70424",
-     "title": "Systematic Review and Meta-Analysis: Taurine and Its Association With Colorectal Carcinoma.",
-     "first_author": "Sinha A",
-     "year": 2024,
-     "journal": "Cancer Med",
-     "type": "meta-analysis",
-     "read": "abstract",
-     "finding_quote": "Overall increased taurine concentration are associated with significantly increased odds for CRC.",
      "funding_or_coi": null
     }
    ]
@@ -1801,7 +1822,7 @@
   "upper_limit": "There's no official limit that we found. A safety review judged up to 3 g a day of supplements fine for healthy adults. Trials have gone up to 6 g a day, but there's less long-term data on that much.",
   "side_effects": "Trials found no clear difference from placebo. When people did report something, it was mild: an upset stomach, gas, a headache or feeling tired. The heart and blood pressure scares about energy drinks are a different story. In a trial of 38 adults, about 3 to 4 cans' worth of energy drink raised blood pressure and changed the heart's electrical timing. The same drink base with only taurine added didn't raise blood pressure.",
   "interactions": "We found no trials that tested taurine with common medicines. It can lower blood pressure and blood sugar a little, so be careful if you take medicine for either. Energy drinks are more of a problem, because caffeine clashes with some medicines. Tested athletes: check the current banned list, and buy a batch certified for sport, since powders and blends can be contaminated.",
-  "talk_to_clinician_first": "Skip it unless your cancer doctor says otherwise if you have or had leukemia or another blood cancer. Ask a doctor first if you have kidney disease, because taurine can build up to very high levels in people with kidney failure. The same goes for heart failure and for diabetes or blood pressure medicine. Pregnant or breastfeeding: we found no human trials that settle whether supplements are safe, so leave it out.",
+  "talk_to_clinician_first": "If you have or have had leukemia or another blood cancer, skip it unless your cancer doctor says otherwise. In mice with myeloid leukemia, extra taurine made the disease move faster. Heart failure: small, mostly old trials hint at easier symptoms, but the reviews we read don't show fewer deaths or hospital stays, so never stop or change your heart medicine for it. Ask a doctor first if you have kidney disease, because taurine can build up to very high levels in people with kidney failure. Ask first too if you take medicine for diabetes or blood pressure. Pregnant or breastfeeding: we found no human trials that settle whether supplements are safe, so leave it out.",
   "sources": [
    {
     "pmid": "18325648",
@@ -1813,7 +1834,7 @@
     "type": "other",
     "read": "abstract",
     "finding_quote": "the evidence for the absence of adverse effects is strong for Tau at supplemental intakes up to 3 g/d",
-    "funding_or_coi": null
+    "funding_or_coi": "Lead author worked for the Council for Responsible Nutrition, a supplement industry trade group"
    },
    {
     "pmid": "38755142",
@@ -1874,13 +1895,49 @@
     "read": "full_text",
     "finding_quote": "it may be of interest to carefully consider the benefits of supplemental taurine in patients with leukaemia",
     "funding_or_coi": null
+   },
+   {
+    "pmid": "40369079",
+    "doi": "10.1038/s41586-025-09018-7",
+    "title": "Taurine from tumour niche drives glycolysis to promote leukaemogenesis.",
+    "first_author": "Sharma S",
+    "year": 2025,
+    "journal": "Nature",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Taurine supplements could significantly accelerate disease progression in immunocompetent mice (around threefold higher likelihood of death relative to the controls",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35855073",
+    "doi": "10.12688/wellcomeopenres.17505.3",
+    "title": "Effect of taurine administration on symptoms, severity, or clinical outcome of dilated cardiomyopathy and heart failure in humans: a systematic review.",
+    "first_author": "McGurk KA",
+    "year": 2022,
+    "journal": "Wellcome Open Res",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "only EF and stroke volume were measured in enough studies to complete a meta-analysis; the association was not significant with all-cause HF",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "3888464",
+    "doi": "10.1002/clc.4960080507",
+    "title": "Therapeutic effect of taurine in congestive heart failure: a double-blind crossover trial.",
+    "first_author": "Azuma J",
+    "year": 1985,
+    "journal": "Clin Cardiol",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Compared with placebo, taurine significantly improved the New York Heart Association functional class (p less than 0.02)",
+    "funding_or_coi": null
    }
   ]
  },
  "myths": [
   {
    "claim": "Taurine slows aging",
-   "reality": "Not shown in people. In 2023, a study in Science made headlines: extra taurine helped mice live longer and kept monkeys healthier. The idea was that we age partly because our taurine runs low. But in 2025, researchers followed three groups of people and found taurine stayed the same or went up with age. A study of 137 men aged 20 to 93 found no link between taurine and age, muscle or strength. A 2026 study did find a bit less in older adults, so scientists still disagree. The one finished trial we found that was aimed at aging, in 24 women aged 55 to 70, only raised an antioxidant enzyme in the blood. That's a long way from slower aging.",
+   "reality": "Not shown in people. In 2023, a study in Science made headlines: extra taurine helped mice live longer and kept monkeys healthier. The idea was that we age partly because our taurine runs low. But in 2025, researchers followed three groups of people and found taurine stayed the same or went up with age. A 2026 study in the journal Cell also found it goes up with age, in people and in mice, yet extra taurine still helped old mice stay healthier. A study of 137 men aged 20 to 93 found no link between taurine and age, muscle or strength. Another 2026 study found a bit less in older adults, so scientists still disagree. The one finished trial we found that was aimed at aging, in 24 women aged 55 to 70, only raised an antioxidant enzyme in the blood. That's a long way from slower aging.",
    "sources": [
     {
      "pmid": "37289866",
@@ -1904,6 +1961,18 @@
      "type": "observational",
      "read": "abstract",
      "finding_quote": "circulating taurine concentrations increased or remained unchanged with age in three geographically distinct human cohorts",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42914977",
+     "doi": "10.1016/j.cell.2026.09.061",
+     "title": "Taurine lowers inflammaging by regulating the NLRP3 inflammasome in macrophages.",
+     "first_author": "Guan C",
+     "year": 2026,
+     "journal": "Cell",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "aging increases circulating taurine concentrations in humans and mice. Further elevating taurine in aged mice enhances health span",
      "funding_or_coi": null
     },
     {
@@ -2006,7 +2075,7 @@
   },
   {
    "claim": "Taurine causes leukemia",
-   "reality": "No study has shown that. The 2025 research found that leukemia cells already in the body can use taurine as fuel, and that extra taurine sped up the disease in mice. That's a good reason for blood cancer patients to avoid it. It isn't evidence that it gives healthy people cancer.",
+   "reality": "No study has shown that. But a 2025 study found that some aggressive myeloid leukemia cells use taurine to grow, and mice that already had the disease died sooner when they got extra. That's a real reason to skip it if you have or have had leukemia, unless your cancer doctor says otherwise. One trial gave it to 40 young patients with another type, acute lymphoblastic leukemia, to ease chemo nausea, but it wasn't built to show whether the cancer got worse.",
    "sources": [
     {
      "pmid": "40369079",
@@ -2018,6 +2087,48 @@
      "type": "other",
      "read": "full_text",
      "finding_quote": "identifies taurine as a key regulator of myeloid malignancies",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40369079",
+     "doi": "10.1038/s41586-025-09018-7",
+     "title": "Taurine from tumour niche drives glycolysis to promote leukaemogenesis.",
+     "first_author": "Sharma S",
+     "year": 2025,
+     "journal": "Nature",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Taurine supplements could significantly accelerate disease progression in immunocompetent mice (around threefold higher likelihood of death relative to the controls",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25323734",
+     "doi": "10.1007/s00726-014-1840-x",
+     "title": "Taurine attenuates chemotherapy-induced nausea and vomiting in acute lymphoblastic leukemia.",
+     "first_author": "Islambulchilar M",
+     "year": 2015,
+     "journal": "Amino Acids",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "taurine co-administration decreased chemotherapy-induced nausea and vomiting during the maintenance therapy in acute lymphoblastic leukemia",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "Taurine helps you sleep, calms you down and stops cramps",
+   "reality": "Mostly untested. We found no human trial of taurine alone for sleep, and no proper trial for anxiety. Cramps have one good result, but only in people with chronic liver disease: 2 g a day meant about 7 fewer cramps every two weeks than placebo. We found no trial on cramps from exercise.",
+   "sources": [
+    {
+     "pmid": "30136291",
+     "doi": "10.1111/apt.14950",
+     "title": "Randomised clinical trial: oral taurine supplementation versus placebo reduces muscle cramps in patients with chronic liver disease.",
+     "first_author": "Vidot H",
+     "year": 2018,
+     "journal": "Aliment Pharmacol Ther",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Participants receiving 2 g taurine/d experienced a reduction in cramp frequency (seven cramps fewer/fortnight, P = 0.03)",
      "funding_or_coi": null
     }
    ]
@@ -2046,7 +2157,7 @@
      "year": 2025,
      "journal": "Front Nutr",
      "type": "RCT",
-     "read": "abstract",
+     "read": "full_text",
      "finding_quote": "whereas 1 g and 6 g doses showed no ergogenic effects",
      "funding_or_coi": null
     },
@@ -2090,19 +2201,48 @@
   },
   {
    "name": "Muscle Cramps",
-   "why": "One small crossover trial in people with liver disease (Vidot 2018) found fewer cramps. Too narrow for this page now."
+   "why": "One small crossover trial in people with liver disease (Vidot 2018) found fewer cramps. Too narrow for a row, so it sits in the myths."
   }
  ],
  "unsure": [
-  "How many trials sit behind the mmHg and mg/dL numbers in Nie 2026 and Tzang 2024: the counts are only in figures we could not read. Counts from Wang 2026 are used as floors.",
+  "How many trials sit behind the mmHg and mg/dL numbers in Nie 2026 and Tzang 2024: the counts are only in figures we could not read. The counts on the page are our own hand counts, so they are floors.",
+  "Retracted paper inside the pooled reviews: Ahmadian 2017 (PMID 28118062, 16 people with heart failure, retracted April 2026) is not cited or counted here. Tzang 2024 (Nutrition and Diabetes, PMID 38755142) lists it by journal name. Tzang 2024 (Nutrition Journal, PMID 39148075) and Wang 2026 (PMID 41803812) list an Ahmadian 2017 trial of the same 16 people without making clear which paper. McGurk 2022 (PMID 35855073) lists both. Nie 2026 could only be read as an abstract, so it is unknown. That touches the -4.0 mmHg blood pressure number and its subgroups, the Tzang triglyceride, LDL and weight numbers, and the Tzang side effect line. Tzang reports that leaving out any single trial did not change the pooled results for blood pressure, triglycerides, LDL or weight.",
+  "Triglycerides: every pooled review shows a drop, but none of the 7 trials counted by hand clearly beat placebo alone. Kept small with low consistency because the pooled range is clear of zero.",
+  "De Carvalho 2017 and Galan 2018 are counted as one trial from matching team, athletes, dose, drink, length and design. Neither paper says so, and they list 10 and 9 men.",
   "Ra 2015 (muscle soreness) has no abstract on PubMed; its result comes from the Kurtz 2021 review.",
   "The European Food Safety Authority opinion on taurine in energy drinks (2009) could not be opened from this session, so it is not cited.",
   "Whether the heat trials (Page 2019, Yu 2024, Li 2025, Cheng 2026) justify their own grade once larger trials exist.",
   "Scite check pending: the daily limit was used up, so DOIs were checked with OpenAlex instead.",
   "Moludi 2022 (blood sugar) has a published correction (10.1186/s12986-022-00697-x) that was not read.",
+  "Islambulchilar 2015 (taurine during leukemia treatment): one person died, but the abstract does not say in which group or report relapse.",
   "Kidney failure warning: read through Li 2025, which cites the original dialysis study."
  ],
  "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "taurine AND (sleep OR insomnia) AND (randomized OR placebo) AND humans",
+   "results": "10"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND (anxiety OR stress OR calm OR mood) AND (supplementation OR placebo) AND randomized AND humans",
+   "results": "49"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine AND cramps",
+   "results": "17"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine[Title] AND (triglycerides OR cholesterol OR lipid) AND randomized AND humans",
+   "results": "41"
+  },
+  {
+   "tool": "PubMed",
+   "query": "taurine[Title] AND blood pressure AND (randomized OR placebo OR double-blind) AND humans",
+   "results": "14"
+  },
   {
    "tool": "PubMed",
    "query": "taurine[Title] AND (meta-analysis OR systematic review)",

@@ -305,9 +305,9 @@
   },
   {
    "claim": "Heart Failure",
-   "our_grade": "C",
+   "our_grade": "no row",
    "their_grade": "not visible",
-   "their_view": "A study summary describes short-term gains around exercise in a 2017 heart failure trial, possibly the retracted one.",
+   "their_view": "A study summary describes short-term gains around exercise in a 2017 heart failure trial, possibly the retracted one. We dropped this row after review and cover it under Dose and safety instead.",
    "agree": "cannot tell"
   },
   {
@@ -326,9 +326,9 @@
   },
   {
    "claim": "Cancer Risk",
-   "our_grade": "Unclear",
+   "our_grade": "no row",
    "their_grade": "not visible",
-   "their_view": "Nothing on cancer or leukemia appeared.",
+   "their_view": "Nothing on cancer or leukemia appeared. We dropped this row after review and cover it under Dose and safety and in the myths.",
    "agree": "cannot tell"
   }
  ],
@@ -337,5 +337,185 @@
   "clarity": 8,
   "organization": 7,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "The Heart Failure row is gone, so the count is too. One pooled review used on the page names the retracted paper, two list a matching 16-person trial without naming the paper, and McGurk 2022 lists both. unsure says which numbers that touches. The heart failure safety line rests on Azuma 1985 and McGurk 2022.",
+   "evidence_pmids": [
+    "28118062",
+    "41943494",
+    "28580833",
+    "38755142",
+    "39148075",
+    "41803812",
+    "35855073"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "Row dropped here and from claims.json. Dose and safety now has the heart failure line, including never stop or change heart medicine for it.",
+   "evidence_pmids": [
+    "35855073",
+    "3888464"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Gone with the row.",
+   "evidence_pmids": [
+    "21334852"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "partly",
+   "what": "Both rows stay C with low consistency, by the lead's ruling, and grade_reason now says why: wide swings between trials, no clear change in pooled diabetes trials, and few single trials that beat placebo (2 of 6 for blood pressure, none of 7 for triglycerides). Magnesium (49 trials) and beetroot (22) rest on far more.",
+   "evidence_pmids": [
+    "35769396",
+    "39148075",
+    "38755142"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Hand counts replace the Wang 2026 numbers. Blood Pressure 9+ to 6+ (2 beat placebo, 4 no clear difference), Triglycerides 12+ to 7+ (1 split, 1 worse, 5 no clear difference), LDL 8+ to 7+ (3 beat placebo, 1 split, 3 no clear difference). The plus sign stays because these are only the randomized trials whose result we could open. Direction and grades did not change.",
+   "evidence_pmids": [
+    "26781281",
+    "40546935",
+    "3815764",
+    "8915402",
+    "35870947",
+    "29105115",
+    "15221507",
+    "15054439",
+    "32472292",
+    "34836211",
+    "32861603",
+    "32696178"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "Both records match on team, male long-distance triathletes, 3 g with 400 mL low-fat chocolate milk, 8 weeks and crossover design (10 and 9 men). Counted once: 18 trials, 11 with no clear difference. Neither paper says they are the same trial, so unsure notes it.",
+   "evidence_pmids": [
+    "28745470",
+    "28979213"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The myth and the safety line name myeloid leukemia, and the myth has one sentence on the 40-patient trial, saying it was not built to show whether the cancer got worse.",
+   "evidence_pmids": [
+    "40369079",
+    "25323734"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "fixed",
+   "what": "Row dropped. It was never in taurine's list in claims.json. The leukemia warning is now also in the one_liner.",
+   "evidence_pmids": [
+    "40369079"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "One sentence on the 2026 Cell paper added after the 2025 findings.",
+   "evidence_pmids": [
+    "42914977"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "fixed",
+   "what": "One myth covers sleep, calm and cramps, after three PubMed searches found no trial of taurine alone for sleep, no proper anxiety trial (one 17-student pilot on exam stress) and no trial of exercise cramps.",
+   "evidence_pmids": [
+    "30136291",
+    "35882814"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The page now says the leukemia cells use taurine to grow.",
+   "evidence_pmids": [
+    "40369079"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "partly",
+   "what": "Now says no clear drop, and says the 150 to 143 number comes from overweight or obese adults, only some with diabetes. The word placebo stays: the full text says the control group in Samadpour Masouleh 2021 also took dextrose placebo capsules. That trial also found lower body weight than placebo, so it was added to the Body Weight row (7 to 8 trials, still D).",
+   "evidence_pmids": [
+    "34836211",
+    "39796489"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "funding_or_coi filled from the author's address in the PubMed record.",
+   "evidence_pmids": [
+    "18325648"
+   ]
+  },
+  {
+   "id": "Muscle Soreness",
+   "action": "disputed",
+   "what": "Stays D. Three small trials that disagree fit too_little_research, which the reviewer accepts.",
+   "evidence_pmids": [
+    "24383513",
+    "24195702"
+   ]
+  },
+  {
+   "id": "Blood Pressure",
+   "action": "disputed",
+   "what": "Stays C by the lead's ruling. Consistency is low: only 2 of the 6 trials we could open beat placebo and pooled diabetes trials found no change.",
+   "evidence_pmids": [
+    "35769396",
+    "35870947",
+    "8915402",
+    "29105115"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "disputed",
+   "what": "Stays C. The five diabetes trials with fasting sugar split 2 to 3, which the reviewer accepts as low consistency.",
+   "evidence_pmids": [
+    "32861603",
+    "32472292",
+    "34836211",
+    "35870947"
+   ]
+  },
+  {
+   "id": "Triglycerides",
+   "action": "disputed",
+   "what": "Stays C by the lead's ruling. None of the 7 trials we could open clearly beat placebo, so the pooled drop is not consistent across trials.",
+   "evidence_pmids": [
+    "35769396",
+    "8915402",
+    "35870947"
+   ]
+  },
+  {
+   "id": "LDL Cholesterol",
+   "action": "disputed",
+   "what": "Stays C. One pool sits right on the 5 mg/dL line and a third review could not rule out zero, which the reviewer accepts.",
+   "evidence_pmids": [
+    "41275513",
+    "32871172"
+   ]
+  }
+ ]
 }

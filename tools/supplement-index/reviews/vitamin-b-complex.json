@@ -1,0 +1,107 @@
+{
+ "slug": "vitamin-b-complex",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Stress",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, low consistency",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Mood",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Fatigue",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 6,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Anxiety",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 7,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "trivial (g 0.11, about 0.14 MMSE points)",
+   "my_studies": 17,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Homocysteine",
+   "ours": null,
+   "mine": "B",
+   "my_effect": "small (about 2 to 2.5 umol/L, under the 3 line)",
+   "my_studies": 13,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Heart Disease",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": 12,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Stroke",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "small, low consistency (RR 0.90 all homocysteine trials; combination-only pool 0.91, 0.81 to 1.04; nothing in fortified countries)",
+   "my_studies": 14,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Nerve Damage",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "long-term high-dose B6",
+   "my_studies": 0,
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cancer Risk",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "unsettled signal: two extended follow-ups up, 13-trial pool 1.06 (0.99 to 1.13)",
+   "my_studies": 13,
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

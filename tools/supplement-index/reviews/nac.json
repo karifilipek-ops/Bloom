@@ -1,12 +1,12 @@
 {
  "slug": "nac",
  "reviewed": "2026-12-23",
- "visitor_conclusion": null,
- "right_conclusion": null,
+ "visitor_conclusion": "Worth asking your doctor about if you have chronic bronchitis or COPD, where it slightly cuts flare-ups. For lifting, hangovers or liver detox, save your money. It is a real hospital medicine for acetaminophen overdose, but an overdose needs the emergency room, not a supplement.",
+ "right_conclusion": true,
  "blind_grades": [
   {
    "claim": "Bronchitis",
-   "ours": null,
+   "ours": "B / small / 12+ studies",
    "mine": "B",
    "my_effect": "small",
    "my_studies": 12,
@@ -14,7 +14,7 @@
   },
   {
    "claim": "OCD Symptoms",
-   "ours": null,
+   "ours": "C / mixed / 8 studies",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
@@ -22,7 +22,7 @@
   },
   {
    "claim": "Cravings",
-   "ours": null,
+   "ours": "C / mixed / 11+ studies",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 11,
@@ -30,7 +30,7 @@
   },
   {
    "claim": "Depression Symptoms",
-   "ours": null,
+   "ours": "C / small / 12 studies",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 12,
@@ -38,23 +38,23 @@
   },
   {
    "claim": "PCOS Symptoms",
-   "ours": null,
+   "ours": "C / mixed / 5+ studies",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 8,
-   "why_if_different": null
+   "why_if_different": "Same grade. My count was 8 because I started from the placebo or no-NAC trials Vina 2025 lists (Badawy, Cheraghi, Hassan, Mostajeran, Rizk, Salehpour 2009 and 2012, Teimouri). Theirs is 5 with studies_min true, because they kept only the trials they opened and could confirm had a comparison group and a usable between-group result, and left out Badawy for its editor's note. Both are floors and theirs is the stricter, better-documented read; the letter is the same either way."
   },
   {
    "claim": "Sperm Quality",
-   "ours": null,
+   "ours": "D / too_little_research / 2+ studies",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 2,
-   "why_if_different": null
+   "why_if_different": "I graded C (small, 2 trials, so C by the under-4-studies line). Theirs is D and I now think D is right: with only Ciftci 2009 and Barekat 2016, both split, this is 0 to 3 trials with no clear answer, which RUBLIC v1.3 calls too_little_research, and too_little_research is checked before the under-4 line, so the letter is D."
   },
   {
    "claim": "Liver Enzymes",
-   "ours": null,
+   "ours": "D / none / 4 studies",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 4,
@@ -62,15 +62,15 @@
   },
   {
    "claim": "Endurance",
-   "ours": null,
+   "ours": "D / none / 12 studies",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 8,
-   "why_if_different": null
+   "why_if_different": "Same grade and effect. My count was 8 placebo-controlled oral trials; theirs is 12 because they also counted Quinn 2022, Crum 2018, Corn 2011, Leelarungrayub 2011 and Slattery 2014, each of which does test a time trial, a ride to exhaustion or VO2max against a comparison condition. Their count is better. See F3 on one result label."
   },
   {
    "claim": "Recovery",
-   "ours": null,
+   "ours": "C / mixed / 4 studies",
    "mine": "C",
    "my_effect": "mixed",
    "my_studies": 4,
@@ -78,15 +78,15 @@
   },
   {
    "claim": "Muscle Soreness",
-   "ours": null,
+   "ours": "D / trivial / 6 studies",
    "mine": "C",
    "my_effect": "small",
    "my_studies": 6,
-   "why_if_different": null
+   "why_if_different": "I graded C (small, pooled 0.43 points). Theirs is D (trivial) and D is right: the soreness cut-off table puts anything under 0.7 points on a 0 to 10 scale below the trivial line, so 0.43 is trivial and trivial is checked before the low-consistency line."
   },
   {
    "claim": "Muscle Damage",
-   "ours": null,
+   "ours": "D / none / 6 studies",
    "mine": "D",
    "my_effect": "none",
    "my_studies": 6,
@@ -94,7 +94,7 @@
   },
   {
    "claim": "Fatigue",
-   "ours": null,
+   "ours": "D / too_little_research / 3 studies",
    "mine": "D",
    "my_effect": "too_little_research",
    "my_studies": 3,
@@ -102,22 +102,220 @@
   },
   {
    "claim": "Respiratory Infections",
-   "ours": null,
+   "ours": "D / too_little_research / 1 studies",
    "mine": "C",
    "my_effect": "moderate",
    "my_studies": 1,
-   "why_if_different": null
+   "why_if_different": "I graded C (one striking trial, moderate effect). Theirs is D and D is right: one trial of 262 people is 0 to 3 trials with no clear answer, and 262 is not the very large single trial the rubric makes an exception for."
   },
   {
    "claim": "Bleeding",
-   "ours": null,
+   "ours": "Caution / seen with high doses by vein / 2 studies",
    "mine": "Caution",
    "my_effect": "IV signal in heart surgery only; no pill trials",
    "my_studies": 2,
    "why_if_different": null
   }
  ],
- "findings": [],
- "examine": [],
- "overall": null
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "where": "Myths: 'The FDA banned it'",
+   "problem": "Two reader-visible policy statements have no source anyone can open: that since 2022 the FDA has said it generally will not act against NAC sold as a supplement, and that in November 2026 the agency proposed a rule that was not final in December 2026. fda.gov, federalregister.gov and govinfo.gov are all refused by this session's network, so neither I nor the researcher could read them; both rest on web-search snippets. The cited Steen 2026 abstract supports only the drug-exclusion status and the safety conclusion.",
+   "fix": "Cite Winterlind 2024 (opened full text) for the enforcement-discretion fact, which it states plainly, and drop the 2022 date and the November 2026 rule, or hold those two sentences until fda.gov or the Federal Register can be opened and read. The unsure list already flags this; it must be closed before publishing, because a final rule would change the myth.",
+   "evidence_pmids": [
+    "39556483",
+    "43037423"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "Dose and safety: talk_to_clinician_first (mouse tumour studies)",
+   "problem": "The mouse findings are described accurately (Sayin 2014 lung tumours, Le Gal 2015 melanoma spread) but with no human counterweight, so a reader who has had cancer sees only the scary half. The largest human trial of exactly this dose found nothing: EUROSCAN randomised 2,592 patients with head and neck or lung cancer, 93.5% of them smokers or ex-smokers, to NAC 600 mg a day for two years and found no difference in overall survival, event-free survival or second primary tumours.",
+   "fix": "Add one clause naming EUROSCAN, for example: in a 2,592-person trial, two years of 600 mg a day did not raise second tumours or deaths. Keep the ask-your-doctor line.",
+   "evidence_pmids": [
+    "10861309",
+    "24477002",
+    "26446958"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Endurance and Fatigue, counted_trials",
+   "problem": "Two trials are labelled 'split' although their gains were inside the supplement group only, which RUBRIC v1.3 counts as 'none'. Leelarungrayub 2011: fatigue index and VO2max rose from the NAC group's own starting point and no between-group difference is reported (CK and TNF-alpha rose in both groups). Lai 2012: the SLEDAI, BILAG and fatigue scores fell against the patients' own baseline at 2.4 and 4.8 g a day, not against placebo. The row text is honest about both ('from their own start'), so this is a label error, not a reader-facing error.",
+   "fix": "Change both results to 'none'. Neither letter changes: Endurance stays D with 8 of 12 null, and Fatigue stays D.",
+   "evidence_pmids": [
+    "21904641",
+    "22549432"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Dose and safety: talk_to_clinician_first (asthma)",
+   "problem": "The page says a drip caused a fatal reaction in 'one man' with severe asthma. Appelboam 2002 says 'a 40 year old brittle asthmatic patient' and does not give the sex in its abstract; PMC serves no full text for it, so the sex could not be checked. Inventing a detail about a real person is exactly the kind of precision the rubric warns about.",
+   "fix": "Write 'one person with severe asthma'.",
+   "evidence_pmids": [
+    "12421803"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "PCOS Symptoms, groups",
+   "problem": "The group line 'Periods, acne and extra hair: A 2015 review found no clear change' does not say what NAC was compared with. Thakker 2015 pools 8 studies, 4 against placebo and 4 against metformin, and its no-difference results for acne, hirsutism and menstrual regulation do not all come from the placebo comparison; the menstrual result rests on one trial. On a row that otherwise keeps metformin and placebo carefully apart, this is the one place the comparison is hidden.",
+   "fix": "Name the comparison, for example 'no clear change against metformin, and only one trial against placebo', or drop the line if the placebo comparison cannot be separated.",
+   "evidence_pmids": [
+    "25653680"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "low",
+   "where": "Liver Enzymes, studies_basis",
+   "problem": "Khoshbaten 2010, the trial most often quoted as showing NAC lowers ALT in fatty liver (30 patients, NAC against vitamin C, ALT fell from 77 to 52 within the NAC group over 3 months), is not on the page at all. Leaving it out of the count is right (an active comparator, and the significant result is a within-group repeated-measures test), but a reader who finds it will think it was missed.",
+   "fix": "Add one clause to studies_basis saying it was left out because its comparison was vitamin C and its ALT result is a change from baseline, not a between-group difference.",
+   "evidence_pmids": [
+    "22308119"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "OCD Symptoms, plain_english",
+   "problem": "'NAC has only been tested as an extra on top of normal OCD treatment' is very slightly too absolute: Sarris 2015 did not require every participant to be on medication.",
+   "fix": "'almost always tested as an extra'.",
+   "evidence_pmids": [
+    "26374743"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "OCD Symptoms, participants",
+   "problem": "participants is 356; the eight counted trials add up to 354 (Afshar 48, Sarris 2015 44, Paydary 44, Costa 40, Ghanizadeh 34, Li 11, Sarris 2022 98, Askari 35).",
+   "fix": "Recheck one of the eight and set the total to match.",
+   "evidence_pmids": [
+    "23131885"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "Muscle Damage, studies_basis and unsure",
+   "problem": "The page leans hard on the oral-against-drip distinction everywhere else, but does not say that the 6 creatine kinase trials pooled by Sadowski 2024 were oral. Sadowski's own text and table contradict each other about routes (the text says five oral and 15 intravenous, the table shows roughly the reverse), which a reader checking the source will hit.",
+   "fix": "Say in studies_basis that the counted CK trials used capsules, and note the review's text-table mismatch in unsure.",
+   "evidence_pmids": [
+    "39632267"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Cravings, counter_evidence",
+   "problem": "The newest placebo-controlled trial with a drinking outcome is not mentioned: a 2026 crossover in 49 people with bipolar disorder plus alcohol use disorder found fewer heavy drinking days on NAC than on placebo (31.9% against 40.9%, p = 0.015), with no effect on depression. The count is a floor so it does not move, but this is now the strongest recent positive and the row cites four negatives.",
+   "fix": "Add it to counter_evidence alongside Harlivasari 2024.",
+   "evidence_pmids": [
+    "42236678"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "low",
+   "where": "Bleeding, plain_english and grade_reason",
+   "problem": "'We found no trial that checked whether capsules do this' is slightly too absolute. Treweeke 2012 is an oral, placebo-controlled crossover RCT (1,200 mg a day, 14 patients with type 2 diabetes) that measured platelet function and found less platelet-monocyte conjugation on NAC. It measured no bleeding or clotting-time outcome, so the Caution grade and the studies count of 2 are right, and the finding points the same way as the warning.",
+   "fix": "'No trial of the capsules has measured bleeding or clotting time; one small oral trial did find a mild antiplatelet effect.'",
+   "evidence_pmids": [
+    "22935960"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Bronchitis",
+   "our_grade": "B",
+   "their_grade": "B (shown in results as 'COPD Symptoms | B', with 'Lung Function | D')",
+   "their_view": "Search results show Examine grading COPD symptoms B with a small improvement and lung function D with no effect, and an FAQ saying long-term use over 3 to 6 months may improve chronic bronchitis symptoms and reduce exacerbations, although the exacerbation effect has not been found consistently.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Endurance",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Results quote Examine saying a 2017 meta-analysis found no evidence of performance benefit, that the pooled studies differed widely, that the most consistent signal is in already-fatigued exercise, and that NAC may blunt training adaptations.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Soreness",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "Results say Examine's database rates NAC for muscle soreness at its weakest grade, D.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Muscle Damage",
+   "our_grade": "D",
+   "their_grade": "D",
+   "their_view": "Results say Examine rates NAC's effect on creatine kinase D.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Depression Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Results quote Examine saying that added to standard care NAC has shown small benefits for depressive symptoms including bipolar depression, citing Nery 2021 and Fernandes 2016, and that confidence in the single major-depression trial is weak.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Cravings",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Results describe Examine listing small add-on benefits for substance use disorder, with outcome pages for cannabis, cocaine and tobacco addiction; no effect sizes or grade appear in the results.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Sperm Quality",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Results quote Examine saying NAC may improve semen parameters such as motility, concentration, morphology and volume in infertile men, probably through oxidative stress, without consistent hormone changes. Our page is stricter because the largest trial behind that view carries an Expression of Concern. Settled from the studies, not from Examine.",
+   "agree": "no"
+  },
+  {
+   "claim": "PCOS Symptoms",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Results mention one Examine-summarised meta-analysis reporting that NAC improved testosterone, FSH and estradiol in women with PCOS, which is the opposite of what Vina 2025 found against placebo. No grade is visible and the snippet does not say which comparison the meta-analysis used, so this cannot be reconciled from search; our row stays on Vina 2025 and Thakker 2015.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Bleeding",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "Results quote Examine saying NAC may impair clotting and that stopping it before surgery should be considered, plus nitroglycerin hypotension and headache, and allergic-type reactions mainly with IV use and in asthma. That matches our row, our interactions text and our clinician line.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Liver Enzymes",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Results show no NAC data on liver enzymes or fatty liver, only the acetaminophen antidote role and a small promising literature on drug-induced liver injury. Nothing contradicts our D.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Safety, cancer",
+   "our_grade": "n/a (clinician line)",
+   "their_grade": "not visible",
+   "their_view": "Results quote Examine saying there is no evidence from human clinical trials that NAC causes cancer or increases cancer progression, while mouse studies raise concerns about pre-existing cancers. This supports finding F2.",
+   "agree": "partly"
+  }
+ ],
+ "overall": {
+  "accuracy": 9,
+  "clarity": 9,
+  "organization": 9,
+  "ready": "after fixes"
+ }
 }
