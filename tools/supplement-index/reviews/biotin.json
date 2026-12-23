@@ -1,0 +1,197 @@
+{
+ "slug": "biotin",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "Skip it unless you're truly low: it hasn't been shown to grow hair, it might help brittle nails, and if you take it, stop about 3 days before blood tests and tell emergency staff.",
+ "right_conclusion": true,
+ "blind_grades": [
+  {
+   "claim": "Hair Growth",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research (2 controlled trials found nothing: 1966 placebo trial in women with diffuse hair loss, from a review; 2025 PRP add-on trial)",
+   "my_studies": 2,
+   "why_if_different": "Same grade. Ours counts 3, I counted 2: Valentim 2024 has no placebo or untreated group and reports only before-to-after results. Counting it as 'no benefit' is defensible, because minoxidil with biotin was compared with minoxidil without it. I accept 3."
+  },
+  {
+   "claim": "Nail Strength",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research (1 randomized add-on trial, unequal groups at the start; old studies had no comparison group)",
+   "my_studies": 1,
+   "why_if_different": "Same grade and count."
+  },
+  {
+   "claim": "Skin Hydration",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research (no randomized trial of biotin alone I could confirm; isotretinoin study doesn't state randomization and gives only before/after results)",
+   "my_studies": 0,
+   "why_if_different": "Same grade and count."
+  },
+  {
+   "claim": "Blood Glucose",
+   "ours": "D",
+   "mine": "D",
+   "my_effect": "too_little_research (3 small trials of biotin alone in type 2 diabetes, 2 found nothing; the other 2 pooled trials added chromium)",
+   "my_studies": 3,
+   "why_if_different": "Same grade. I counted 3 by including the 1993 Japanese trial. The review gives no separate result against placebo for it, so leaving it out (2+) follows the rubric. Ours is right."
+  },
+  {
+   "claim": "Blood Test Errors",
+   "ours": "Caution",
+   "mine": "Caution",
+   "my_effect": "False results from 5 to 10 mg a day on some lab machines (3 randomized MS trials at 300 mg reported it; small volunteer studies at 5 to 10 mg)",
+   "my_studies": 3,
+   "why_if_different": "Same grade and count."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "where": "Blood Test Errors: troponin group (finding) and effect_number",
+   "problem": "'The overall odds of a missed heart attack look tiny, about 1 in 4,000' falsely reassures the reader who takes biotin. The 0.026% was modeled across all emergency patients with suspected heart trouble, and only 1 of 797 of them had high biotin. It is not the risk for someone on 5,000 to 10,000 mcg a day, which the study does not give.",
+   "fix": "Cut the odds from the group, or say: 'Across all emergency patients the odds look tiny (about 1 in 4,000), but almost none of them had much biotin in their blood. If you take high doses, your own risk is higher and nobody has put a number on it.' Label effect_number the same way: 'across all emergency patients, not biotin users'.",
+   "evidence_pmids": [
+    "32804676"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "where": "one_liner, Blood Test Errors plain_english",
+   "problem": "The direction of the troponin error is right (falsely low), but it only appears inside an expanded group and a myth. The top line and plain_english just say 'wrong', so a skimmer never learns that a heart attack can be missed.",
+   "fix": "In plain_english add: 'A heart attack test can read falsely low and hide a heart attack. Thyroid results can look overactive when they aren't.'",
+   "evidence_pmids": [
+    "30715102",
+    "32118725"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "where": "Blood Test Errors plain_english, dosing.timing, last myth",
+   "problem": "'About 3 days' is supported for 5,000 to 10,000 mcg a day in healthy adults (clear by 50 hours after 10 mg). The page doesn't say that kidney problems or much higher prescribed doses need longer.",
+   "fix": "Add to dosing.timing: 'If you have kidney problems or take a very high prescribed dose, it can take longer, so ask the lab or your doctor.'",
+   "evidence_pmids": [
+    "32118725",
+    "42933321"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "where": "Nail Strength: last group",
+   "problem": "'We didn't find a trial of plain biotin in people whose nails were already fine' is wrong. Garbers 2021 gave 2,500 mcg a day for 28 days to healthy adults (38 people in four groups) and fingernails grew faster than in the control group. It was open, not randomized, and measured growth speed, not strength.",
+   "fix": "Replace with: 'In one small study without a placebo pill or random groups, healthy adults' nails grew a little faster on 2,500 mcg a day for 28 days. It didn't test strength.' Mention it as not counted in studies_basis. Count and grade stay the same.",
+   "evidence_pmids": [
+    "33662162"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "where": "Nail Strength: real_life",
+   "problem": "'8 in 10 vs 5 in 10' is the trial's most flattering result standing alone. The average improvement was close (62% vs 57%) and the biotin group started worse (11.8 vs 8.4). That is only in the technical fields.",
+   "fix": "Add: 'but the average improvement was nearly the same, and the biotin group started with worse nails.'",
+   "evidence_pmids": [
+    "31344296"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "medium",
+   "where": "Side effects or myths",
+   "problem": "People often ask if biotin causes acne, and the page only mentions it in the internal unsure list. PubMed 'biotin AND acne' gives 10 papers and none tests it. The vitamin B5 competition idea is a theory.",
+   "fix": "Add a myth: 'Biotin gives you acne' / 'Nobody has tested it, so we can't say yes or no. The popular explanation, that it crowds out vitamin B5, is only a theory. If you break out after starting it, stopping costs you nothing.'",
+   "evidence_pmids": [
+    "33682085"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "low",
+   "where": "Hair Growth: grade_reason, real_life and first myth",
+   "problem": "These say biotin 'changed nothing' in the 10-man trial. The minoxidil plus biotin period did speed up from before to after (2.36 to 2.64 mm a week, p = 0.02), and the authors claim the two work together. The group text discloses it, these lines don't.",
+   "fix": "In the myth, write 'biotin on its own changed nothing'.",
+   "evidence_pmids": [
+    "38688776"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "low",
+   "where": "dosing.typical",
+   "problem": "The gummy range (2,500 to 6,000 mcg) comes from store listings in search results, with no opened label, and the '80 to 200 times' figure depends on it. The daily need is also given only as 30 mcg, while the D-A-CH guideline the page cites sets 40 mcg for adults.",
+   "fix": "Open two or three labels before publishing. Say 'about 30 to 40 mcg a day, depending on the country'. The multiple is then roughly 60 to 200.",
+   "evidence_pmids": [
+    "34977958"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "low",
+   "where": "safety.talk_to_clinician_first (pregnancy)",
+   "problem": "'Mild shortfalls seem common' next to 'birth defects in one animal species' may scare pregnant readers. The guideline sets no higher need in pregnancy and found no deficiency symptoms.",
+   "fix": "Write: 'If you're pregnant, blood markers can dip a little, but guidelines don't call for extra biotin. Skip megadoses: very high doses caused birth defects in one animal species.'",
+   "evidence_pmids": [
+    "34977958",
+    "28701385",
+    "26699811"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "low",
+   "where": "Forms: plant-based biotin",
+   "problem": "Only the 2025 trial is mentioned. A second placebo trial of a Sesbania extract (2026, 180 days) also reported big gains.",
+   "fix": "Add one sentence saying a second trial in 2026 also reported gains, and that it tests the plant extract, not plain biotin.",
+   "evidence_pmids": [
+    "42416358"
+   ]
+  }
+ ],
+ "examine": [
+  {
+   "claim": "Hair Growth",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Not well supported; no evidence in people without a health condition.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Nail Strength",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Three small 1989 to 1993 studies without placebo or randomization; tested dose 2.5 mg.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Skin Hydration",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "No evidence for skin in healthy people.",
+   "agree": "yes"
+  },
+  {
+   "claim": "Blood Glucose",
+   "our_grade": "D",
+   "their_grade": "not visible",
+   "their_view": "Summarizes the 5-trial meta-analysis in type 2 diabetes and advises caution.",
+   "agree": "partly"
+  },
+  {
+   "claim": "Blood Test Errors",
+   "our_grade": "Caution",
+   "their_grade": "not visible",
+   "their_view": "High doses (10 mg or more) can interfere with lab tests.",
+   "agree": "yes"
+  }
+ ],
+ "overall": {
+  "accuracy": 8,
+  "clarity": 8,
+  "organization": 8,
+  "ready": "after fixes"
+ }
+}
