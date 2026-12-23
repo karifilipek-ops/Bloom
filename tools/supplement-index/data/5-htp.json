@@ -1,0 +1,2314 @@
+{
+ "slug": "5-htp",
+ "name": "5-HTP",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Your body turns it straight into serotonin, a brain chemical tied to mood, sleep and appetite. The proof that it helps is thin and mostly old. The bigger issue is mixing: don't take it with antidepressants, tramadol or cough medicine with dextromethorphan.",
+ "rows": [
+  {
+   "id": "depression",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 10,
+   "studies_min": true,
+   "studies_basis": "Counted by hand: controlled trials where 5-HTP was the only difference between groups and a depression scale was used. It's a floor. Several small placebo trials from the 1970s (van Praag 1972 and 1974, Matussek 1974, Roos 1976, Ayuso 1977) have no summary we could read. Participants are approximate. Left out: trials against another drug with no placebo group (Angst 1977, Pöldinger 1991, Jangid 2013), open trials, blends, and a trial in intensive care patients whose report contradicts itself on whether there was a placebo (Tincu 2022).",
+   "counted_trials": [
+    {
+     "pmid": "6448885",
+     "who": "Mendlewicz 1980 (with a helper drug; depressed patients)",
+     "result": "none"
+    },
+    {
+     "pmid": "27692695",
+     "who": "van Praag 1982 (from a review: Jacobsen 2016; with a helper drug; depressed patients)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "770365",
+     "who": "Aliño 1976 (added to an MAOI antidepressant; depressed patients)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "6381336",
+     "who": "Nardini 1983 (added to clomipramine; depressed patients)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "32067288",
+     "who": "Meloni 2020 (people with Parkinson's)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35940251",
+     "who": "Truyens 2022 (people with bowel disease)",
+     "result": "none"
+    },
+    {
+     "pmid": "40944161",
+     "who": "Li 2025 (healthy older adults; better only against their own start)",
+     "result": "none"
+    },
+    {
+     "pmid": "3312397",
+     "who": "Kahn 1987 (people with anxiety disorders)",
+     "result": "none"
+    },
+    {
+     "pmid": "2468734",
+     "who": "Ceci 1989 (women with obesity)",
+     "result": "none"
+    },
+    {
+     "pmid": "19752879",
+     "who": "Rondanelli 2009 (overweight women)",
+     "result": "none"
+    }
+   ],
+   "participants": 428,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The results split: 4 of the 10 trials we could confirm found a benefit and 6 didn't. Only 4 of the 10 were in people being treated for depression. All 4 were small, decades old and used 5-HTP alongside another drug.",
+   "safety_label": null,
+   "effect_number": "Pooled result, mostly without placebo groups: Hedges' g 1.11 (95% CI 0.53 to 1.69), I² = 76%, 7 investigations; remission rate 0.65 (0.55 to 0.78), 13 investigations (Javelle 2020). Cochrane: 5-HTP and tryptophan together, 2 trials, 64 people, odds ratio 4.10 (1.28 to 13.15). We found no usable figure in points against placebo.",
+   "real_life": "In a 2013 trial, 73% of people on 5-HTP and 80% on Prozac (fluoxetine) got better over 8 weeks. Nobody got a placebo, so we can't tell how many would have improved anyway.",
+   "groups": [
+    {
+     "group": "People with depression, no antidepressant",
+     "finding": "Two placebo trials. One found a benefit (10 people on each) and one didn't (21 against 19). Both also gave a second drug that keeps 5-HTP from being used up before it reaches the brain."
+    },
+    {
+     "group": "People with depression, added to an antidepressant",
+     "finding": "Two hospital trials, 30 and 26 people. Both did better with 5-HTP added. This mix can be dangerous outside a doctor's care."
+    },
+    {
+     "group": "People with Parkinson's",
+     "finding": "50 mg a day for 4 weeks beat placebo on one depression scale (25 people)."
+    },
+    {
+     "group": "People not being treated for depression",
+     "finding": "Little or no change in 5 trials, including the biggest one (166 people, 100 mg twice a day)."
+    }
+   ],
+   "dose": "50 to 300 mg a day in most trials",
+   "duration": "2 to 12 weeks",
+   "plain_english": "Nobody knows yet if 5-HTP works for depression. Some old trials look good, but most had no placebo group, and only a few fair tests exist. Don't use it in place of treatment, and never add it to an antidepressant on your own. If you're struggling, a doctor can help, and in the US you can call or text 988 any time.",
+   "sources": [
+    {
+     "pmid": "31504850",
+     "doi": "10.1093/nutrit/nuz039",
+     "title": "Effects of 5-hydroxytryptophan on distinct types of depression: a systematic review and meta-analysis",
+     "first_author": "Javelle",
+     "year": 2020,
+     "journal": "Nutrition reviews",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "on the whole, current studies are relatively weak (few include placebo groups)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11687048",
+     "doi": "10.1002/14651858.CD003198",
+     "title": "Tryptophan and 5-hydroxytryptophan for depression",
+     "first_author": "Shaw",
+     "year": 2001,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "However, the evidence was of insufficient quality to be conclusive.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6448885",
+     "doi": "10.1016/0165-0327(80)90013-0",
+     "title": "Antidepressant potentiation of 5-hydroxytryptophan by L-deprenil in affective illness",
+     "first_author": "Mendlewicz",
+     "year": 1980,
+     "journal": "Journal of affective disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Patients treated with the combination of L-Deprenil and L-5-HTP showed a significantly greater clinical improvement than placebo patients but this was not the case for patients treated with 5-HTP alone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "27692695",
+     "doi": "10.1016/j.tips.2016.09.001",
+     "title": "Adjunctive 5-Hydroxytryptophan Slow-Release for Treatment-Resistant Depression: Clinical and Preclinical Rationale",
+     "first_author": "Jacobsen",
+     "year": 2016,
+     "journal": "Trends in pharmacological sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Both clomipramine and 5-HTP superior to placebo; clomipramine + 5-HTP superior to 3 other groups",
+     "funding_or_coi": "The authors work on a slow-release 5-HTP drug."
+    },
+    {
+     "pmid": "6381336",
+     "doi": null,
+     "title": "Treatment of depression with L-5-hydroxytryptophan combined with chlorimipramine, a double-blind study",
+     "first_author": "Nardini",
+     "year": 1983,
+     "journal": "International journal of clinical pharmacology research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results for both types of pathology were quantitatively and qualitatively more positive for Group A than for Group B.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "770365",
+     "doi": "10.1159/000468207",
+     "title": "5-Hydroxytryptophan (5-HTP) and a MAOI (nialamide) in the treatment of depressions. A double-blind controlled study",
+     "first_author": "Aliño",
+     "year": 1976,
+     "journal": "International pharmacopsychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The patients treated with nialamide + l-5-HTP achieved a fuller recovery than those who were treated with nialamide alone.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "32067288",
+     "doi": "10.1111/ene.14179",
+     "title": "Efficacy and safety of 5-hydroxytryptophan on depression and apathy in Parkinson's disease: a preliminary finding",
+     "first_author": "Meloni",
+     "year": 2020,
+     "journal": "European journal of neurology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Repeated-measures analysis revealed a significant improvement of depressive symptoms during the 50-mg 5-HTP treatment compared with placebo as assessed by the HDRS.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23380314",
+     "doi": "10.1016/j.ajp.2012.05.011",
+     "title": "Comparative study of efficacy of l-5-hydroxytryptophan and fluoxetine in patients presenting with first depressive episode",
+     "first_author": "Jangid",
+     "year": 2013,
+     "journal": "Asian journal of psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Twenty-two patients (73.33%) in the l-5-HTP group and 24 patients (80%) in the fluoxetine group showed positive response at the end of the study.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The largest trial, 166 people for 8 weeks, found no difference in depression scores against placebo. A 1978 review said the trials so far gave no evidence that it works, and a 2019 trial of a blend containing 5-HTP did slightly worse than placebo.",
+   "counter_sources": [
+    {
+     "pmid": "35940251",
+     "doi": "10.1053/j.gastro.2022.07.052",
+     "title": "Effect of 5-Hydroxytryptophan on Fatigue in Quiescent Inflammatory Bowel Disease: A Randomized Controlled Trial",
+     "first_author": "Truyens",
+     "year": 2022,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "were both comparable between 5-hydroxytryptophan and placebo treatment as well as changes in depression, anxiety, and stress scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "347886",
+     "doi": "10.1111/j.1600-0447.1978.tb06890.x",
+     "title": "L-tryptophan and 5-hydroxytryptophan in the treatment of depression. A review",
+     "first_author": "d'Elia",
+     "year": 1978,
+     "journal": "Acta psychiatrica Scandinavica",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Trials performed do not provide evidence for an antidepressant effect of 5-HTP.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30699842",
+     "doi": "10.1016/j.jad.2018.11.092",
+     "title": "Nutraceuticals for major depressive disorder- more is not merrier: An 8-week double-blind, randomised, controlled trial",
+     "first_author": "Sarris",
+     "year": 2019,
+     "journal": "Journal of affective disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Placebo was superior to the nutraceutical combination in reducing MADRS score (differential reduction -1.75 points)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "mood",
+   "claim": "Mood",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: controlled trials of 5-HTP on its own that rated mood in people without a diagnosis. Two gave it only once. Venter 2026 and Sanyaolu 2026 are read from their summaries. Blends are left out.",
+   "counted_trials": [
+    {
+     "pmid": "20737522",
+     "who": "Gendle 2010 (46 students, one 100 mg dose)",
+     "result": "none"
+    },
+    {
+     "pmid": "25214830",
+     "who": "Sauer 2014 (24 healthy adults, one dose)",
+     "result": "none"
+    },
+    {
+     "pmid": "2468734",
+     "who": "Ceci 1989 (19 women with obesity, 5 weeks)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Venter 2026 (80 young adults with low mood; DOI 10.17352/jfsnt.000059)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Sanyaolu 2026 (66 medical students, better only against their own start; DOI 10.23880/beba-16000248)",
+     "result": "none"
+    }
+   ],
+   "participants": 235,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "4 of 5 small trials found no lift in mood over placebo. The one that did picked people who already felt low, and its summary doesn't give the 5-HTP group's scores.",
+   "safety_label": null,
+   "effect_number": "Venter 2026: DASS-21 fell 2.35 (capsule) and 1.75 (bar) points on placebo; the 5-HTP groups did better (p < 0.001) but their numbers aren't in the summary.",
+   "real_life": "In 46 students, a 100 mg dose didn't change how they felt. It did make their early choices in a gambling game worse.",
+   "groups": [
+    {
+     "group": "People who already feel low and sleep badly",
+     "finding": "150 mg a day for 25 days beat placebo in one 2026 trial of 80 young adults. It needs repeating."
+    },
+    {
+     "group": "People who feel fine",
+     "finding": "No change in the other trials."
+    }
+   ],
+   "dose": "50 to 150 mg a day in most trials",
+   "duration": "One dose to 5 weeks",
+   "plain_english": "If you feel fine, don't expect 5-HTP to make you happier. Most small trials found no change. One new trial in young adults with low mood looks better, but it's a single study.",
+   "sources": [
+    {
+     "pmid": "20737522",
+     "doi": "10.1002/hup.1139",
+     "title": "Oral administration of 5-hydroxytryptophan (5-HTP) impairs decision making under ambiguity but not under risk: evidence from the Iowa Gambling Task",
+     "first_author": "Gendle",
+     "year": 2010,
+     "journal": "Human psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "5-HTP did not significantly alter mood states, but did impair performance on the IGT.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25214830",
+     "doi": "10.1155/2014/424503",
+     "title": "The Effects of 5-Hydroxytryptophan in Combination with Different Fatty Acids on Gastrointestinal Functions: A Pilot Experiment",
+     "first_author": "Sauer",
+     "year": 2014,
+     "journal": "Gastroenterology Research and Practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The diurnal cortisol profile was unaffected by FA or 5-HTP, as were ratings of mood, hunger, and stool urgency.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2468734",
+     "doi": "10.1007/BF01578751",
+     "title": "The effects of oral 5-hydroxytryptophan administration on feeding behavior in obese adult female subjects",
+     "first_author": "Ceci",
+     "year": 1989,
+     "journal": "Journal of neural transmission",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The administration of 5-hydroxytryptophan resulted in no changes in mood state",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.23880/beba-16000248",
+     "title": "Effects of 5-HTP and Melatonin on the Sleep Cycle of Medical Students",
+     "first_author": "Sanyaolu",
+     "year": 2026,
+     "journal": "Bioequivalence & Bioavailability International Journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Overall alertness and mood were increased for the 5-HTP group, while there was a decline in alertness for the melatonin group.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Venter 2026 found better scores on a depression, anxiety and stress questionnaire than on placebo at 150 mg a day.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.17352/jfsnt.000059",
+     "title": "Comparative Efficacy of 5-Hydroxytryptophan Delivered via Capsule or Functional Food Bar on Mood, Sleep, and Salivary Cortisol: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Venter",
+     "year": 2026,
+     "journal": "Journal of Food Science and Nutrition Therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant differences between each active 5-HTP group and its format-matched placebo group (p < 0.001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: controlled trials of 5-HTP on its own that used an anxiety scale or a panic test.",
+   "counted_trials": [
+    {
+     "pmid": "3312397",
+     "who": "Kahn 1987 (anxiety disorders; helped on two scales, not all)",
+     "result": "split"
+    },
+    {
+     "pmid": "12559480",
+     "who": "Schruers 2002 (one dose; fewer panic symptoms in people with panic disorder, no change in healthy people)",
+     "result": "split"
+    },
+    {
+     "pmid": "35940251",
+     "who": "Truyens 2022 (people with bowel disease)",
+     "result": "none"
+    },
+    {
+     "pmid": "2468734",
+     "who": "Ceci 1989 (women with obesity)",
+     "result": "none"
+    },
+    {
+     "pmid": "40944161",
+     "who": "Li 2025 (healthy older adults)",
+     "result": "none"
+    }
+   ],
+   "participants": 308,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "There's a split. The 2 trials in people with anxiety or panic disorder hint at some help. The 3 in everyone else, including the biggest, found none.",
+   "safety_label": null,
+   "effect_number": "No pooled number. The Kahn 1987 summary calls the drop on two scales (SCL-90 and state anxiety) moderate, without figures. Truyens 2022: anxiety scores comparable with placebo (166 people).",
+   "real_life": "In one trial, people with panic disorder breathed a gas that can set off panic. Those given 200 mg of 5-HTP first had fewer attacks than those given placebo.",
+   "groups": [
+    {
+     "group": "People with an anxiety disorder",
+     "finding": "Some improvement in 45 people, but the prescription drug in the same trial did better."
+    },
+    {
+     "group": "People with panic disorder",
+     "finding": "One 200 mg dose eased panic set off in a lab. Nobody has shown it prevents attacks in daily life."
+    },
+    {
+     "group": "Everyone else",
+     "finding": "No change in 3 trials."
+    }
+   ],
+   "dose": "100 to 200 mg a day in most trials",
+   "duration": "One dose to 12 weeks",
+   "plain_english": "Two small trials hint it may take the edge off for people with an anxiety or panic disorder. For ordinary nerves, trials found nothing. Many anxiety medicines clash with it, so talk to your doctor first.",
+   "sources": [
+    {
+     "pmid": "3312397",
+     "doi": "10.1097/00004850-198701000-00003",
+     "title": "Effect of a serotonin precursor and uptake inhibitor in anxiety disorders; a double-blind comparison of 5-hydroxytryptophan, clomipramine and placebo",
+     "first_author": "Kahn",
+     "year": 1987,
+     "journal": "International clinical psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "5-HTP showed a moderate reduction of the symptomatology on the 90-item symptoms checklist (SCL-90) and the State Scale of the Spielberger State-Trait Anxiety Inventory.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12559480",
+     "doi": "10.1016/s0165-1781(02)00262-7",
+     "title": "Acute L-5-hydroxytryptophan administration inhibits carbon dioxide-induced panic in panic disorder patients",
+     "first_author": "Schruers",
+     "year": 2002,
+     "journal": "Psychiatry research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-5-Hydroxytryptophan significantly reduced the reaction to the panic challenge in panic disorder patients, regarding subjective anxiety, panic symptom score and number of panic attacks, as opposed to placebo.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "The 166-person trial saw no difference in anxiety scores, and healthy older adults who took 100 mg a day for 12 weeks didn't change.",
+   "counter_sources": [
+    {
+     "pmid": "35940251",
+     "doi": "10.1053/j.gastro.2022.07.052",
+     "title": "Effect of 5-Hydroxytryptophan on Fatigue in Quiescent Inflammatory Bowel Disease: A Randomized Controlled Trial",
+     "first_author": "Truyens",
+     "year": 2022,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "were both comparable between 5-hydroxytryptophan and placebo treatment as well as changes in depression, anxiety, and stress scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40944161",
+     "doi": "10.3390/nu17172773",
+     "title": "The Impact of 5-Hydroxytryptophan Supplementation on Cognitive Function and Mood in Singapore Older Adults: A Randomized Controlled Trial",
+     "first_author": "Li",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "However, no effects on GAI and other biomarkers were observed.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "sleep-quality",
+   "claim": "Sleep Quality",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: controlled trials of 5-HTP on its own that used a sleep questionnaire, diary or sleep lab. Sutanto 2024 had a comparison group but no placebo pill. Two old trials (Wyatt 1971, Soulairac 1977) have no summary we could read, and blends are left out.",
+   "counted_trials": [
+    {
+     "pmid": "38309227",
+     "who": "Sutanto 2024 (30 older adults; only poor sleepers improved, against their own start)",
+     "result": "none"
+    },
+    {
+     "pmid": "34403081",
+     "who": "Meloni 2022 (18 people with Parkinson's, sleep lab)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Venter 2026 (80 young adults who sleep badly; DOI 10.17352/jfsnt.000059)",
+     "result": "benefit"
+    },
+    {
+     "pmid": null,
+     "who": "Sanyaolu 2026 (66 medical students, no clear win over placebo reported; DOI 10.23880/beba-16000248)",
+     "result": "none"
+    },
+    {
+     "pmid": "3308389",
+     "who": "De Giorgis 1987 (48 children with headaches; fewer wake-ups, only some sleep problems helped)",
+     "result": "split"
+    }
+   ],
+   "participants": 242,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The trials are small and point different ways: one clear win, one partial win and three without a clear edge. The clear win is a single new study.",
+   "safety_label": null,
+   "effect_number": "Venter 2026: PSQI fell 1.60 points in both placebo groups; both 5-HTP groups did better (p < 0.001), figures not in the summary. Sutanto 2024: poor sleepers on 5-HTP −2.80 ± 1.10 (against their own start). Meloni 2022: sleep efficiency 70.1% vs 72% on placebo, no clear difference.",
+   "real_life": "Older adults who slept badly said their sleep got better on 100 mg a day. But they knew if they were taking it, because the other group got no pill.",
+   "groups": [
+    {
+     "group": "Poor sleepers",
+     "finding": "The better results come from here: young adults at 150 mg and older adults at 100 mg."
+    },
+    {
+     "group": "Good sleepers",
+     "finding": "No improvement in the older-adult trial."
+    },
+    {
+     "group": "People with Parkinson's",
+     "finding": "50 mg didn't change measured sleep against placebo."
+    }
+   ],
+   "dose": "50 to 150 mg a day",
+   "duration": "3 to 12 weeks",
+   "plain_english": "It might help a little if you already sleep badly. If you sleep fine, don't bother. The studies are small, and some had no placebo pill, which matters a lot when you're asking people how they slept.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.17352/jfsnt.000059",
+     "title": "Comparative Efficacy of 5-Hydroxytryptophan Delivered via Capsule or Functional Food Bar on Mood, Sleep, and Salivary Cortisol: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Venter",
+     "year": 2026,
+     "journal": "Journal of Food Science and Nutrition Therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Daily supplementation with 150 mg/day of 5-HTP is associated with significant improvement in mood and sleep quality in young adults",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "38309227",
+     "doi": "10.1016/j.clnu.2024.01.010",
+     "title": "The impact of 5-hydroxytryptophan supplementation on sleep quality and gut microbiota composition in older adults: A randomized controlled trial",
+     "first_author": "Sutanto",
+     "year": 2024,
+     "journal": "Clinical nutrition (Edinburgh, Scotland)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "at week 12, not good sleepers but poor sleepers with 5-HTP supplementation were able to significantly improve subjective GSS",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3308389",
+     "doi": null,
+     "title": "Headache in association with sleep disorders in children: a psychodiagnostic evaluation and controlled clinical study--L-5-HTP versus placebo",
+     "first_author": "De Giorgis",
+     "year": 1987,
+     "journal": "Drugs under experimental and clinical research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results of a double-blind, cross-over trial with placebo confirmed these expectations for headache and some sleep disorders, in particular frequent awakenings and some parasomnias.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.23880/beba-16000248",
+     "title": "Effects of 5-HTP and Melatonin on the Sleep Cycle of Medical Students",
+     "first_author": "Sanyaolu",
+     "year": 2026,
+     "journal": "Bioequivalence & Bioavailability International Journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "5-HTP exerted a modest benefit in improving the sleep quality of students",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In a sleep lab, 50 mg a day did no better than placebo on any sleep measure. An early report on the first 20 people in the Singapore trial found no change in overall sleep score.",
+   "counter_sources": [
+    {
+     "pmid": "34403081",
+     "doi": "10.1007/s11325-021-02417-w",
+     "title": "Preliminary finding of a randomized, double-blind, placebo-controlled, crossover study to evaluate the safety and efficacy of 5-hydroxytryptophan on REM sleep behavior disorder in Parkinson’s disease",
+     "first_author": "Meloni",
+     "year": 2022,
+     "journal": "Sleep and Breathing",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant main effects of the treatment (5-HTP vs placebo) nor of time in all sleep variables evaluated have been found",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.1093/cdn/nzab037_082",
+     "title": "The Impact of 5-Hydroxytryptophan Supplementation on Sleep Quality of Older Adults in Singapore: A Randomized Controlled Trial",
+     "first_author": "Sutanto",
+     "year": 2021,
+     "journal": "Current Developments in Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No changes in GSS and other subjective and objective measures of sleep quality were detected.",
+     "funding_or_coi": "NUS iHealthtech Microbiome in Health, Disease and Ageing"
+    }
+   ]
+  },
+  {
+   "id": "falling-asleep",
+   "claim": "Falling Asleep",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Counted by hand: controlled trials of 5-HTP on its own that measured minutes to fall asleep. We found one, reported as a conference summary on the first 20 of its 30 people. A sleep blend with GABA (Shell 2010) isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Sutanto 2021 (20 older adults; faster at 4 and 8 weeks, not at 12; DOI 10.1093/cdn/nzab037_082)",
+     "result": "split"
+    }
+   ],
+   "participants": 20,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One small trial with no placebo pill, and the gain had faded by week 12.",
+   "safety_label": null,
+   "effect_number": "Watch-measured, change from start: 5-HTP −18.2 ± 21.1 min vs +2.4 ± 21.6 min without at week 4 (p = 0.045); −17.8 vs +1.5 min at week 8 (p = 0.033); no clear difference at week 12 (p = 0.135).",
+   "real_life": "Older adults on 100 mg a day fell asleep about 18 minutes sooner after a month. The group without it barely changed. By 12 weeks the gap was no longer clear.",
+   "groups": [
+    {
+     "group": "Sleep blends with 5-HTP",
+     "finding": "In 9 people, a 5-HTP and GABA blend cut the time from 32 to 19 minutes, against 35 to 33 on placebo. You can't tell which ingredient did it."
+    }
+   ],
+   "dose": "100 mg a day",
+   "duration": "12 weeks",
+   "plain_english": "This is a big reason people buy it, and only one tiny trial has checked. People fell asleep faster for the first two months, then the effect faded. That's interesting, not proof.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1093/cdn/nzab037_082",
+     "title": "The Impact of 5-Hydroxytryptophan Supplementation on Sleep Quality of Older Adults in Singapore: A Randomized Controlled Trial",
+     "first_author": "Sutanto",
+     "year": 2021,
+     "journal": "Current Developments in Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Older adults had poor sleep quality and 5-HTP supplementation helped reduce sleep latency for up to 8 weeks. Prolonged effects were not observed",
+     "funding_or_coi": "NUS iHealthtech Microbiome in Health, Disease and Ageing"
+    },
+    {
+     "pmid": "19417589",
+     "doi": "10.1097/MJT.0b013e31819e9eab",
+     "title": "A randomized, placebo-controlled trial of an amino acid preparation on timing and quality of sleep",
+     "first_author": "Shell",
+     "year": 2010,
+     "journal": "American journal of therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "An amino acid preparation containing both GABA and 5-hydroxytryptophan reduced time to fall asleep",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2005 review for US sleep doctors looked at 5-HTP among many over-the-counter sleep aids and found no solid evidence for most of them.",
+   "counter_sources": [
+    {
+     "pmid": "17561634",
+     "doi": "10.5664/jcsm.26314",
+     "title": "Oral nonprescription treatment for insomnia: an evaluation of products with limited evidence",
+     "first_author": "Meolie",
+     "year": 2005,
+     "journal": "Journal of clinical sleep medicine : JCSM : official publication of the American Academy of Sleep Medicine",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "rigorous scientific data supporting a beneficial effect were not found for the majority of herbal supplements, dietary changes, and other nutritional supplements popularly used for treating insomnia symptoms",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "appetite",
+   "claim": "Appetite",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 7,
+   "studies_basis": "Counted by hand: placebo-controlled trials of 5-HTP on its own that measured hunger, fullness or food eaten. A 1991 report (Cangiano 1991) describes the same people as Cangiano 1992, so it's counted once.",
+   "counted_trials": [
+    {
+     "pmid": "2468734",
+     "who": "Ceci 1989 (19 women with obesity, 8 mg per kg a day)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1384305",
+     "who": "Cangiano 1992 (20 people with obesity, 900 mg a day)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9705024",
+     "who": "Cangiano 1998 (20 people with type 2 diabetes, 750 mg a day)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19752879",
+     "who": "Rondanelli 2009 (27 overweight women, mouth spray)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22142813",
+     "who": "Rondanelli 2012 (20 overweight women, mouth spray)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "35583055",
+     "who": "Evans 2023 (48 people who train, 100 mg a day)",
+     "result": "none"
+    },
+    {
+     "pmid": "25214830",
+     "who": "Sauer 2014 (24 healthy adults, one dose)",
+     "result": "none"
+    }
+   ],
+   "participants": 178,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "5 of 7 trials found less hunger or less eating. But they were tiny, all 5 came from Italy, and 3 used far more than a normal capsule. The one at a normal dose in regular gym-goers found nothing.",
+   "safety_label": null,
+   "effect_number": "Rondanelli 2009: fullness score 305.2 vs 236.6 on placebo (difference 68.7, 95% CI 21.2 to 116.2, p = 0.007). The three high-dose trials report less food eaten without giving amounts in their summaries.",
+   "real_life": "The capsule trials used 750 to 900 mg a day. That's 7 to 9 of the usual 100 mg tablets, a dose likely to upset your stomach.",
+   "groups": [
+    {
+     "group": "People with obesity or type 2 diabetes, 750 to 900 mg a day",
+     "finding": "Ate less, mainly fewer carbs, and felt full sooner."
+    },
+    {
+     "group": "Overweight women using a mouth spray",
+     "finding": "Felt fuller over 4 to 8 weeks in 2 trials."
+    },
+    {
+     "group": "People who train, 100 mg a day",
+     "finding": "No change in food eaten over 8 weeks."
+    }
+   ],
+   "dose": "750 to 900 mg a day in the trials that cut eating",
+   "duration": "2 to 12 weeks",
+   "plain_english": "At very high doses, 5-HTP does seem to make people feel full sooner and eat less. At the 100 mg in a normal capsule, the one longer trial found no change. We don't suggest copying the high doses on your own.",
+   "sources": [
+    {
+     "pmid": "1384305",
+     "doi": "10.1093/ajcn/56.5.863",
+     "title": "Eating behavior and adherence to dietary prescriptions in obese adult subjects treated with 5-hydroxytryptophan",
+     "first_author": "Cangiano",
+     "year": 1992,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A reduction in carbohydrate intake and a consistent presence of early satiety were also found.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2468734",
+     "doi": "10.1007/BF01578751",
+     "title": "The effects of oral 5-hydroxytryptophan administration on feeding behavior in obese adult female subjects",
+     "first_author": "Ceci",
+     "year": 1989,
+     "journal": "Journal of neural transmission",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "promoted typical anorexia-related symptoms, decreased food intake and weight loss during the period of observation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9705024",
+     "doi": "10.1038/sj.ijo.0800642",
+     "title": "Effects of oral 5-hydroxy-tryptophan on energy intake and macronutrient selection in non-insulin dependent diabetic patients",
+     "first_author": "Cangiano",
+     "year": 1998,
+     "journal": "International journal of obesity and related metabolic disorders : journal of the International Association for the Study of Obesity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Patients receiving 5-HTP significantly decreased their daily energy intake, by reducing carbohydrate and fat intake, and reduced their body weight.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19752879",
+     "doi": "10.1038/ijo.2009.155",
+     "title": "Satiety and amino-acid profile in overweight women after a new treatment using a natural plant extract sublingual spray formulation",
+     "first_author": "Rondanelli",
+     "year": 2009,
+     "journal": "International journal of obesity (2005)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The group using the 5HTP-Nat Exts experienced a significantly greater increase in their sensation of satiety over an 8-week timeframe",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22142813",
+     "doi": "10.3275/8165",
+     "title": "Relationship between the absorption of 5-hydroxytryptophan from an integrated diet, by means of Griffonia simplicifolia extract, and the effect on satiety in overweight females after oral spray administration",
+     "first_author": "Rondanelli",
+     "year": 2012,
+     "journal": "Eating and weight disorders : EWD",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a decrease in Haber score (p<0.001) while the placebo group did not show significant changes",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Europe's food safety agency turned down the claim that 5-HTP keeps you full in 2011. A 2023 trial at 100 mg a day found no change in food eaten.",
+   "counter_sources": [
+    {
+     "pmid": null,
+     "doi": "10.2903/j.efsa.2011.2198",
+     "title": "Scientific Opinion on the substantiation of health claims related to 5-hydroxytryptophan (5-HTP) and increase in satiety leading to a reduction in energy intake (ID 4223) pursuant to Article 13(1) of Regulation (EC) No 1924/2006",
+     "first_author": "EFSA Panel on Dietetic Products, Nutrition and Allergies",
+     "year": 2011,
+     "journal": "EFSA Journal",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "a cause and effect relationship has not been established between the consumption of 5-hydroxytryptophan and a sustained increase in satiety leading to a reduction in energy intake",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "35583055",
+     "doi": "10.1080/19390211.2022.2076760",
+     "title": "The Effects of 5-HTP on Body Composition: An 8-Week Preliminary RCT",
+     "first_author": "Evans",
+     "year": 2023,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no changes in food intake (i.e. total energy intake or grams of macronutrients) between or within groups.",
+     "funding_or_coi": "Tested a branded product, CLEANMOOD."
+    },
+    {
+     "pmid": "25214830",
+     "doi": "10.1155/2014/424503",
+     "title": "The Effects of 5-Hydroxytryptophan in Combination with Different Fatty Acids on Gastrointestinal Functions: A Pilot Experiment",
+     "first_author": "Sauer",
+     "year": 2014,
+     "journal": "Gastroenterology Research and Practice",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The diurnal cortisol profile was unaffected by FA or 5-HTP, as were ratings of mood, hunger, and stool urgency.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "body-weight",
+   "claim": "Body Weight",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "small",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo-controlled trials of 5-HTP on its own that reported body weight or BMI. Evans 2023 isn't counted because its summary gives body fat, not weight.",
+   "counted_trials": [
+    {
+     "pmid": "2468734",
+     "who": "Ceci 1989 (8 mg per kg a day, 5 weeks)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "1384305",
+     "who": "Cangiano 1992 (900 mg a day, two 6-week stretches)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "9705024",
+     "who": "Cangiano 1998 (750 mg a day, 2 weeks)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19752879",
+     "who": "Rondanelli 2009 (mouth spray, 8 weeks, BMI)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "22142813",
+     "who": "Rondanelli 2012 (mouth spray plus diet, 4 weeks, BMI)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 106,
+   "consistency": "moderate",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "All 5 trials favored 5-HTP, but together they're only about 106 people, from two Italian teams, for 12 weeks at most. We couldn't open the papers' own numbers, so we can't tell you how much weight people lost.",
+   "safety_label": null,
+   "effect_number": "The summaries report a clear loss against placebo (Cangiano 1992, 1998) or a lower BMI (Rondanelli 2009, 2012) without giving kilograms. Labeled small because no usable size is available.",
+   "real_life": "In the longest trial, 20 people took 900 mg a day. They lost weight for 6 weeks with no diet, then more over 6 weeks on about 1,200 calories a day.",
+   "groups": [
+    {
+     "group": "People with obesity or type 2 diabetes, 750 to 900 mg a day",
+     "finding": "Lost weight in 3 short trials."
+    },
+    {
+     "group": "Overweight women using a mouth spray",
+     "finding": "A small drop in BMI in 2 trials, one of them on a diet too."
+    },
+    {
+     "group": "People who train, 100 mg a day",
+     "finding": "Body fat percentage didn't change over 8 weeks. Fat mass dropped slightly more than on placebo, a result right at the edge of chance."
+    }
+   ],
+   "dose": "750 to 900 mg a day, or a mouth spray",
+   "duration": "2 to 12 weeks",
+   "plain_english": "People lost weight in a few tiny trials, mostly at about 8 times a normal dose. No one has checked if the weight stays off. A normal 100 mg capsule hasn't been shown to do this.",
+   "sources": [
+    {
+     "pmid": "1384305",
+     "doi": "10.1093/ajcn/56.5.863",
+     "title": "Eating behavior and adherence to dietary prescriptions in obese adult subjects treated with 5-hydroxytryptophan",
+     "first_author": "Cangiano",
+     "year": 1992,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Significant weight loss was observed in 5-HTP-treated patients during both periods.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "2468734",
+     "doi": "10.1007/BF01578751",
+     "title": "The effects of oral 5-hydroxytryptophan administration on feeding behavior in obese adult female subjects",
+     "first_author": "Ceci",
+     "year": 1989,
+     "journal": "Journal of neural transmission",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "promoted typical anorexia-related symptoms, decreased food intake and weight loss during the period of observation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "9705024",
+     "doi": "10.1038/sj.ijo.0800642",
+     "title": "Effects of oral 5-hydroxy-tryptophan on energy intake and macronutrient selection in non-insulin dependent diabetic patients",
+     "first_author": "Cangiano",
+     "year": 1998,
+     "journal": "International journal of obesity and related metabolic disorders : journal of the International Association for the Study of Obesity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Patients receiving 5-HTP significantly decreased their daily energy intake, by reducing carbohydrate and fat intake, and reduced their body weight.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19752879",
+     "doi": "10.1038/ijo.2009.155",
+     "title": "Satiety and amino-acid profile in overweight women after a new treatment using a natural plant extract sublingual spray formulation",
+     "first_author": "Rondanelli",
+     "year": 2009,
+     "journal": "International journal of obesity (2005)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Differences were found for the mean change in body mass index, skinfold thicknesses and hip circumference.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22142813",
+     "doi": "10.3275/8165",
+     "title": "Relationship between the absorption of 5-hydroxytryptophan from an integrated diet, by means of Griffonia simplicifolia extract, and the effect on satiety in overweight females after oral spray administration",
+     "first_author": "Rondanelli",
+     "year": 2012,
+     "journal": "Eating and weight disorders : EWD",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "statistically significant differences between the treatment groups were found for the mean change in BMI",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 48 people who train, 100 mg a day for 8 weeks didn't change lean mass or body fat percentage.",
+   "counter_sources": [
+    {
+     "pmid": "35583055",
+     "doi": "10.1080/19390211.2022.2076760",
+     "title": "The Effects of 5-HTP on Body Composition: An 8-Week Preliminary RCT",
+     "first_author": "Evans",
+     "year": 2023,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Lean body mass, total body water, and % body fat did not change significantly in either group.",
+     "funding_or_coi": "Tested a branded product, CLEANMOOD."
+    }
+   ]
+  },
+  {
+   "id": "migraines",
+   "claim": "Migraines",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: placebo-controlled trials of 5-HTP to prevent migraine. The participant total leaves out Nicolodi 1999, whose summary doesn't give a number. Only 16 of De Benedittis's 31 people had migraine. Trials against another drug with no placebo group (Titus 1986, Maissen 1991, Bono 1982) aren't counted.",
+   "counted_trials": [
+    {
+     "pmid": "3533271",
+     "who": "Santucci 1986 (21 children)",
+     "result": "none"
+    },
+    {
+     "pmid": "3913752",
+     "who": "De Benedittis 1985 (31 adults, 16 with migraine; gap could be chance)",
+     "result": "none"
+    },
+    {
+     "pmid": "10721054",
+     "who": "Nicolodi 1999 (fewer new migraines, no figures given)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 52,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only three placebo trials, all old. Two found no clear benefit, and the third gives no figures.",
+   "safety_label": null,
+   "effect_number": "Titus 1986: improved in 71% on 5-HTP vs 75% on methysergide (124 people, no placebo group). De Benedittis 1985: 48% had more than a 50% drop in headache symptoms on 400 mg a day; not clearly different from placebo.",
+   "real_life": "In a 4-month trial of 39 people, attacks dropped on both 5-HTP and propranolol, a common preventive drug. Propranolol worked better. Without a placebo group, some of that drop may have happened anyway.",
+   "groups": [
+    {
+     "group": "Against placebo",
+     "finding": "No clear benefit in children at 5 mg per kg a day, or in adults at 400 mg a day."
+    },
+    {
+     "group": "Against methysergide, an older drug",
+     "finding": "About the same: 71% improved against 75%, among 124 people."
+    },
+    {
+     "group": "Against propranolol",
+     "finding": "Propranolol did better, and also shortened attacks."
+    }
+   ],
+   "dose": "400 mg a day in adults",
+   "duration": "2 to 4 months",
+   "plain_english": "It doesn't have good proof for preventing migraine. It held up fairly well next to older drugs, but it didn't clearly beat a placebo, and that's the test that counts. If you use triptans or a daily migraine medicine, ask your doctor before adding it.",
+   "sources": [
+    {
+     "pmid": "3533271",
+     "doi": "10.1046/j.1468-2982.1986.0603155.x",
+     "title": "L-5-hydroxytryptophan versus placebo in childhood migraine prophylaxis: a double-blind crossover study",
+     "first_author": "Santucci",
+     "year": 1986,
+     "journal": "Cephalalgia : an international journal of headache",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No differences were found between L-5HTP (first period of group A) and placebo (first period of group B).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3913752",
+     "doi": null,
+     "title": "Serotonin precursors in chronic primary headache. A double-blind cross-over study with L-5-hydroxytryptophan vs. placebo",
+     "first_author": "De Benedittis",
+     "year": 1985,
+     "journal": "Journal of neurosurgical sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-5-HTP proved to be more effective than placebo in reducing both headache frequency and severity, but the difference was not statistically significant.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "14583952",
+     "doi": "10.1002/14651858.CD002761",
+     "title": "Drugs for preventing migraine headaches in children",
+     "first_author": "Victor",
+     "year": 2003,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Nimodipine, timolol, papaverine, pizotifen, trazodone, L-5HTP, clonidine, metoclopramide, and domperidone showed no efficacy in reduction of frequency of attacks.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1947955",
+     "doi": null,
+     "title": "Comparison of the effect of 5-hydroxytryptophan and propranolol in the interval treatment of migraine",
+     "first_author": "Maissen",
+     "year": 1991,
+     "journal": "Schweizerische medizinische Wochenschrift",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Although propranolol, which is considered a reference for the interval treatment of migraine, is more effective, 5-hydroxytryptophan is a possible alternative for many patients.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two trials point the other way: one matched it with methysergide, and one long placebo trial says it cut new migraines but gives no numbers.",
+   "counter_sources": [
+    {
+     "pmid": "3536521",
+     "doi": "10.1159/000116030",
+     "title": "5-Hydroxytryptophan versus methysergide in the prophylaxis of migraine. Randomized clinical trial",
+     "first_author": "Titus",
+     "year": 1986,
+     "journal": "European neurology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A significant improvement was observed in 75% of the patients treated with M and in 71% of the cases treated with 5-HTP.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "10721054",
+     "doi": "10.1007/978-1-4615-4709-9_23",
+     "title": "L-5-hydroxytryptophan can prevent nociceptive disorders in man",
+     "first_author": "Nicolodi",
+     "year": 1999,
+     "journal": "Advances in experimental medicine and biology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "We observed that L-5-HTP can induce a significant decrease of the cropping out of migraine, the commonest primary pain.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "headaches",
+   "claim": "Headaches",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo-controlled trials of 5-HTP to prevent tension or mixed headaches. De Benedittis 1985 also counts under Migraines because half its people had migraine.",
+   "counted_trials": [
+    {
+     "pmid": "10849040",
+     "who": "Ribeiro 2000 (78 people with tension headaches; fewer painkillers, but no fewer headaches)",
+     "result": "none"
+    },
+    {
+     "pmid": "3913752",
+     "who": "De Benedittis 1985 (31 adults, gap could be chance)",
+     "result": "none"
+    },
+    {
+     "pmid": "6397729",
+     "who": "Longo 1984 (30 children; better only against their own start)",
+     "result": "none"
+    },
+    {
+     "pmid": "3308389",
+     "who": "De Giorgis 1987 (48 children who also slept badly)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 187,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "3 of 4 trials found no clear edge over placebo. The one win was in children who also had sleep problems.",
+   "safety_label": null,
+   "effect_number": "Ribeiro 2000: no clear difference in headache days or intensity at 300 mg a day for 8 weeks; fewer painkillers taken. No sizes in the summary.",
+   "real_life": "In the biggest trial, people with near-constant tension headaches had just as many on 5-HTP. They did take fewer painkillers.",
+   "groups": [
+    {
+     "group": "Adults with tension headaches",
+     "finding": "No fewer headache days on 300 mg a day."
+    },
+    {
+     "group": "Children with headaches and poor sleep",
+     "finding": "Better than placebo in one trial of 48."
+    }
+   ],
+   "dose": "300 to 400 mg a day in adults, 100 mg in children",
+   "duration": "8 to 12 weeks",
+   "plain_english": "Taking it daily to stop regular headaches hasn't worked well in trials. The biggest one found no fewer headache days than placebo. See a doctor about headaches that keep coming back.",
+   "sources": [
+    {
+     "pmid": "10849040",
+     "doi": "10.1046/j.1526-4610.2000.00067.x",
+     "title": "L-5-Hydroxytryptophan in the prophylaxis of chronic tension-type headache: a double-blind, randomized, placebo-controlled study. For the Portuguese Head Society",
+     "first_author": "Ribeiro",
+     "year": 2000,
+     "journal": "Headache",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "there was no statistically significant change in the number of days with headache or in headache intensity in the group treated with 5-HTP, 300 mg per day",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "3913752",
+     "doi": null,
+     "title": "Serotonin precursors in chronic primary headache. A double-blind cross-over study with L-5-hydroxytryptophan vs. placebo",
+     "first_author": "De Benedittis",
+     "year": 1985,
+     "journal": "Journal of neurosurgical sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "L-5-HTP proved to be more effective than placebo in reducing both headache frequency and severity, but the difference was not statistically significant.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "6397729",
+     "doi": null,
+     "title": "Treatment of essential headache in developmental age with L-5-HTP (cross over double-blind study versus placebo)",
+     "first_author": "Longo",
+     "year": 1984,
+     "journal": "La Pediatria medica e chirurgica : Medical and surgical pediatrics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "statistical significance (Wilcoxon's test) was observed only for L-5-HTP in both groups, from 0.05 to 0.01",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "One trial of 48 children with headaches and sleep problems favored 5-HTP over placebo.",
+   "counter_sources": [
+    {
+     "pmid": "3308389",
+     "doi": null,
+     "title": "Headache in association with sleep disorders in children: a psychodiagnostic evaluation and controlled clinical study--L-5-HTP versus placebo",
+     "first_author": "De Giorgis",
+     "year": 1987,
+     "journal": "Drugs under experimental and clinical research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The results of a double-blind, cross-over trial with placebo confirmed these expectations for headache and some sleep disorders, in particular frequent awakenings and some parasomnias.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-pain",
+   "claim": "Muscle Pain",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 2,
+   "studies_basis": "Counted by hand: placebo-controlled trials of 5-HTP on its own that measured pain. One was in people with fibromyalgia and one tested pain in healthy volunteers. Not counted: an open 90-day study (Sarzi Puttini 1992) and a comparison of drugs with no placebo group (Nicolodi 1996).",
+   "counted_trials": [
+    {
+     "pmid": "2193835",
+     "who": "Caruso 1990 (50 people with fibromyalgia)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42197069",
+     "who": "Schlemmer 2026 (18 healthy people, lab pain test)",
+     "result": "none"
+    }
+   ],
+   "participants": 68,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One promising trial of 50 people from 1990, never repeated with a placebo group as far as we can find. The other trial tested healthy people, not people in pain.",
+   "safety_label": null,
+   "effect_number": "Caruso 1990 gives no figures in its summary. Schlemmer 2026: heat pain β = −4.17 (95% CI −14.44 to 6.10), no clear difference.",
+   "real_life": "In a 90-day study of 50 people with fibromyalgia, almost half rated themselves fairly or well improved. Everyone knew they were taking 5-HTP, and 30% had side effects.",
+   "groups": [
+    {
+     "group": "People with fibromyalgia",
+     "finding": "Better than placebo in one trial of 50. The summary doesn't say by how much."
+    },
+    {
+     "group": "Healthy people",
+     "finding": "28 days of 100 mg didn't lower pain from heat."
+    }
+   ],
+   "dose": "100 mg a day in the healthy-volunteer trial; the fibromyalgia dose isn't in the summary",
+   "duration": "4 weeks; not given for fibromyalgia",
+   "plain_english": "There's one good sign for fibromyalgia, a condition with pain all over the body, from a trial done in 1990. Nobody has properly repeated it. Many people with fibromyalgia take antidepressants or tramadol, and those clash with 5-HTP.",
+   "sources": [
+    {
+     "pmid": "2193835",
+     "doi": "10.1177/030006059001800304",
+     "title": "Double-blind study of 5-hydroxytryptophan versus placebo in the treatment of primary fibromyalgia syndrome",
+     "first_author": "Caruso",
+     "year": 1990,
+     "journal": "The Journal of international medical research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "All the clinical parameters studied were significantly improved by treatment with 5-HTP and only mild and transient side-effects were reported.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1521674",
+     "doi": "10.1177/030006059202000210",
+     "title": "Primary fibromyalgia syndrome and 5-hydroxy-L-tryptophan: a 90-day open study",
+     "first_author": "Sarzi Puttini",
+     "year": 1992,
+     "journal": "The Journal of international medical research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A total of 15 (30%) patients reported side-effects but only one patient was withdrawn from the treatment for this reason.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In healthy people it didn't dull pain. In a fibromyalgia trial of several drugs, 5-HTP alone did worse than 5-HTP with an MAOI, a mix that's dangerous to try yourself.",
+   "counter_sources": [
+    {
+     "pmid": "42197069",
+     "doi": "10.3390/nu18101609",
+     "title": "The Effect of Griffonia simplicifolia on Pain Intensity, Central and Peripheral Sensitization, and Pain Modulation in Healthy Volunteers—A Randomized, Double-Blinded, Placebo-Controlled Crossover Trial",
+     "first_author": "Schlemmer",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Griffonia simplicifolia showed no significant effect on acute pain perception after RPHA",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "8906292",
+     "doi": "10.1007/978-1-4613-0381-7_58",
+     "title": "Fibromyalgia and migraine, two faces of the same mechanism. Serotonin as the common clue for pathogenesis and therapy",
+     "first_author": "Nicolodi",
+     "year": 1996,
+     "journal": "Advances in experimental medicine and biology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The combination of MAOIs with 5-HTP significantly improved fibromyalgia syndrome as determined by Visual Analogic Scale whereas the other treatments yielded poorer benefits.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "claim": "Stress",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: controlled trials of 5-HTP on its own that used a stress scale. A study of 15 people with no comparison group (Emanuele 2010) isn't counted.",
+   "counted_trials": [
+    {
+     "pmid": "35940251",
+     "who": "Truyens 2022 (166 people with bowel disease)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Venter 2026 (80 young adults; DOI 10.17352/jfsnt.000059)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 246,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two trials, and they disagree. The bigger one found no difference.",
+   "safety_label": null,
+   "effect_number": "Truyens 2022: stress scores comparable with placebo at 200 mg a day. Venter 2026: DASS-21 total better than placebo at 150 mg a day (p < 0.001); 5-HTP figures not in the summary.",
+   "real_life": "Don't expect to feel calmer under pressure. A single dose taken with a helper drug raised the stress hormone cortisol in 15 healthy men.",
+   "groups": [
+    {
+     "group": "Young adults with low mood and poor sleep",
+     "finding": "Better scores than placebo after 25 days."
+    },
+    {
+     "group": "People with bowel disease in remission",
+     "finding": "No difference after 8 weeks."
+    }
+   ],
+   "dose": "150 to 200 mg a day",
+   "duration": "25 days to 8 weeks",
+   "plain_english": "We can't say it helps with stress. One trial of stressed-out young adults says yes, and a bigger one in people with bowel disease says no.",
+   "sources": [
+    {
+     "pmid": "35940251",
+     "doi": "10.1053/j.gastro.2022.07.052",
+     "title": "Effect of 5-Hydroxytryptophan on Fatigue in Quiescent Inflammatory Bowel Disease: A Randomized Controlled Trial",
+     "first_author": "Truyens",
+     "year": 2022,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "were both comparable between 5-hydroxytryptophan and placebo treatment as well as changes in depression, anxiety, and stress scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.17352/jfsnt.000059",
+     "title": "Comparative Efficacy of 5-Hydroxytryptophan Delivered via Capsule or Functional Food Bar on Mood, Sleep, and Salivary Cortisol: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Venter",
+     "year": 2026,
+     "journal": "Journal of Food Science and Nutrition Therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both active 5-HTP groups demonstrated improvements in DASS-21, PSQI, and salivary cortisol outcomes by Day 25.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "With a helper drug, single doses of 100 to 300 mg raised cortisol, the opposite of what you'd hope for.",
+   "counter_sources": [
+    {
+     "pmid": "18308795",
+     "doi": "10.1177/0269881107082025",
+     "title": "Pharmacology of rising oral doses of 5-hydroxytryptophan with carbidopa",
+     "first_author": "Smarius",
+     "year": 2008,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Dose-dependent increases in average cortisol concentrations were observed.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: one placebo-controlled trial of 5-HTP on its own had tiredness as its main question.",
+   "counted_trials": [
+    {
+     "pmid": "35940251",
+     "who": "Truyens 2022 (166 people with bowel disease)",
+     "result": "none"
+    }
+   ],
+   "participants": 166,
+   "consistency": "low",
+   "quality": "good",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One well-run trial found no difference. It only covered people with bowel disease, so it can't settle the question for everyone.",
+   "safety_label": null,
+   "effect_number": "At least 20% less fatigue: 35.6% on 5-HTP vs 37.6% on placebo (p = 0.83). Average difference on a 0 to 10 scale −0.18 (95% CI −0.81 to 0.46).",
+   "real_life": "About 36 in 100 people felt clearly less tired on 5-HTP, and about 38 in 100 did on placebo.",
+   "groups": [
+    {
+     "group": "People with bowel disease in remission",
+     "finding": "No difference, even though serotonin in their blood went up."
+    }
+   ],
+   "dose": "100 mg twice a day",
+   "duration": "8 weeks",
+   "plain_english": "The largest 5-HTP trial we found asked exactly this, and 5-HTP did no better than placebo. It raised serotonin in the blood, but people were just as tired.",
+   "sources": [
+    {
+     "pmid": "35940251",
+     "doi": "10.1053/j.gastro.2022.07.052",
+     "title": "Effect of 5-Hydroxytryptophan on Fatigue in Quiescent Inflammatory Bowel Disease: A Randomized Controlled Trial",
+     "first_author": "Truyens",
+     "year": 2022,
+     "journal": "Gastroenterology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "oral 5-hydroxytryptophan did not modulate IBD-related fatigue better than placebo",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In an open study, people with fibromyalgia felt less tired on it. There was no placebo group.",
+   "counter_sources": [
+    {
+     "pmid": "1521674",
+     "doi": "10.1177/030006059202000210",
+     "title": "Primary fibromyalgia syndrome and 5-hydroxy-L-tryptophan: a 90-day open study",
+     "first_author": "Sarzi Puttini",
+     "year": 1992,
+     "journal": "The Journal of international medical research",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "they all showed a significant improvement (P less than 0.001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: controlled trials of 5-HTP on its own that tested thinking or attention. Two tested a single dose. Blends are left out.",
+   "counted_trials": [
+    {
+     "pmid": "40944161",
+     "who": "Li 2025 (30 older adults; better only against their own start)",
+     "result": "none"
+    },
+    {
+     "pmid": "42160304",
+     "who": "Jackson 2026 (112 adults, half with ADHD traits, one dose)",
+     "result": "none"
+    },
+    {
+     "pmid": "20737522",
+     "who": "Gendle 2010 (46 students, one dose; early choices got worse)",
+     "result": "worse"
+    },
+    {
+     "pmid": null,
+     "who": "Sanyaolu 2026 (66 medical students; better only against their own start; DOI 10.23880/beba-16000248)",
+     "result": "none"
+    }
+   ],
+   "participants": 254,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "None of the 4 trials showed a clear gain over the comparison group, and one found slightly worse decisions.",
+   "safety_label": null,
+   "effect_number": "Li 2025: MoCA 26.6 to 27.6 out of 30 with 5-HTP, no clear gap between groups. Jackson 2026: no benefit on distraction tests; 19.6% of the 5-HTP group had tiredness, nausea or vomiting.",
+   "real_life": "In the trial that included adults with ADHD traits, one dose didn't make anyone less distractible. About 1 in 5 people on 5-HTP felt tired or sick.",
+   "groups": [
+    {
+     "group": "Adults with ADHD traits",
+     "finding": "No help with distraction from one dose. Daily use hasn't been tested."
+    },
+    {
+     "group": "Older adults",
+     "finding": "A 1-point rise on a 30-point test, with no clear lead over the group that took nothing."
+    }
+   ],
+   "dose": "50 to 100 mg in most trials",
+   "duration": "One dose to 12 weeks",
+   "plain_english": "It isn't a focus supplement. No trial showed it clearly sharpens thinking, and one found it made people's early decisions a bit worse.",
+   "sources": [
+    {
+     "pmid": "42160304",
+     "doi": "10.1371/journal.pone.0349512",
+     "title": "The effect of 5-hydroxytryptophan, a serotonin precursor, on adults with high levels of Attention Deficit Hyperactivity Disorder traits: A randomised, controlled trial",
+     "first_author": "Jackson",
+     "year": 2026,
+     "journal": "PLoS One",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "19.6% of participants in the 5-hydroxytryptophan group experienced adverse events of fatigue, nausea or vomiting.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20737522",
+     "doi": "10.1002/hup.1139",
+     "title": "Oral administration of 5-hydroxytryptophan (5-HTP) impairs decision making under ambiguity but not under risk: evidence from the Iowa Gambling Task",
+     "first_author": "Gendle",
+     "year": 2010,
+     "journal": "Human psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the 5-HTP group performed more poorly than the placebo group during the first 20 trials of the IGT but did not differ from the placebo group on trials 21-100",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two small trials report better test scores in the group taking 5-HTP, but only against where those people started.",
+   "counter_sources": [
+    {
+     "pmid": "40944161",
+     "doi": "10.3390/nu17172773",
+     "title": "The Impact of 5-Hydroxytryptophan Supplementation on Cognitive Function and Mood in Singapore Older Adults: A Randomized Controlled Trial",
+     "first_author": "Li",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A significant time effect was observed in the MoCA score, which was mainly explained by a significant increase in the 5-HTP group",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.23880/beba-16000248",
+     "title": "Effects of 5-HTP and Melatonin on the Sleep Cycle of Medical Students",
+     "first_author": "Sanyaolu",
+     "year": 2026,
+     "journal": "Bioequivalence & Bioavailability International Journal",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Reflex speed, along with the cognitive functions test, showed a significant positive increase for the 5-HTP group",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "serotonin-syndrome",
+   "claim": "Serotonin Syndrome",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "No controlled trial that we found set out to check for this. We found one published human case involving 5-HTP (Patel 2017), after searches in PubMed, Consensus and the web. A 2016 review counts more than 250 people given 5-HTP with a medicine that raises serotonin, with no serious problems reported. Those were mostly small trials under doctors' care.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "We found one published human case, and that man was also on an antidepressant and more than 20 other supplements. So it looks rare. But 5-HTP turns straight into serotonin, the reaction can kill, and it's avoidable.",
+   "safety_label": "Risky with some medicines",
+   "effect_number": "Published human cases with 5-HTP: 1 (Patel 2017, with sertraline). Reported use alongside a serotonin-raising medicine: more than 250 people, no serious adverse events (Jacobsen 2016, by authors developing a 5-HTP drug). In general, about 60% of serotonin syndrome cases start within 6 hours of the trigger.",
+   "real_life": "A 28-year-old man took sertraline, 5-HTP and a pile of other supplements, then worked out hard. He ended up in emergency surgery on his legs and forearms. He recovered fully.",
+   "groups": [
+    {
+     "group": "Antidepressants",
+     "finding": "SSRIs like Zoloft and Prozac, SNRIs like Effexor and Cymbalta, older tricyclics, trazodone, and MAOIs. MAOIs are the most dangerous, so never mix them."
+    },
+    {
+     "group": "Pain, cough and migraine medicines",
+     "finding": "Tramadol, methadone, fentanyl and meperidine. Dextromethorphan, the \"DM\" in many cough syrups. Triptans like sumatriptan look low risk with antidepressants, but nobody has tested them with 5-HTP."
+    },
+    {
+     "group": "Others",
+     "finding": "St. John's wort, lithium, buspirone, tryptophan, the antibiotic linezolid, methylene blue, and drugs like MDMA."
+    },
+    {
+     "group": "Warning signs",
+     "finding": "Shaking, sweating, restlessness, confusion, a racing heart, diarrhea, twitching or stiff muscles, fever. They often start within hours."
+    }
+   ],
+   "dose": "100 mg tablets in the one case, exact intake unclear",
+   "duration": "Usually within hours",
+   "plain_english": "Don't take 5-HTP with an antidepressant or anything else that raises serotonin unless your doctor says so. Too much serotonin can make you shaky, sweaty, confused and feverish, and it can turn deadly. If that happens, stop taking it and call 911 or go to the ER. Don't stop a prescribed medicine to make room for 5-HTP.",
+   "sources": [
+    {
+     "pmid": "28839121",
+     "doi": "10.12659/ajcr.904375",
+     "title": "Dietary Supplement-Drug Interaction-Induced Serotonin Syndrome Progressing to Acute Compartment Syndrome",
+     "first_author": "Patel",
+     "year": 2017,
+     "journal": "The American journal of case reports",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "He developed serotonin syndrome with rhabdomyolysis, which rapidly progressed to acute compartment syndrome.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42637246",
+     "doi": "10.1503/cmaj.260159",
+     "title": "Managing serotonin toxicity",
+     "first_author": "Beamish",
+     "year": 2026,
+     "journal": "CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Commonly involved agents include SSRIs, tricyclic antidepressants, and tramadol",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31075831",
+     "doi": "10.3390/ijms20092288",
+     "title": "The Serotonin Syndrome: From Molecular Mechanisms to Clinical Practice",
+     "first_author": "Francescangeli",
+     "year": 2019,
+     "journal": "International Journal of Molecular Sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The combination of an MAOI with an SSRI, and SNRI or another MAOI is the most dangerous combination and the most likely to result in SS",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "29482205",
+     "doi": "10.1001/jamaneurol.2017.5144",
+     "title": "Association of Coprescription of Triptan Antimigraine Drugs and Selective Serotonin Reuptake Inhibitor or Selective Norepinephrine Reuptake Inhibitor Antidepressants With Serotonin Syndrome",
+     "first_author": "Orlova",
+     "year": 2018,
+     "journal": "JAMA Neurology",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "The risk of serotonin syndrome associated with concomitant use of triptans and SSRIs or SNRIs was low.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Researchers have given 5-HTP with antidepressants on purpose, under supervision, without serious trouble. In one 12-week trial, 60 people with OCD took fluoxetine with or without 5-HTP and the add-on helped. That's a doctor's decision, not a do-it-yourself one.",
+   "counter_sources": [
+    {
+     "pmid": "27692695",
+     "doi": "10.1016/j.tips.2016.09.001",
+     "title": "Adjunctive 5-Hydroxytryptophan Slow-Release for Treatment-Resistant Depression: Clinical and Preclinical Rationale",
+     "first_author": "Jacobsen",
+     "year": 2016,
+     "journal": "Trends in pharmacological sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "In published reports, > 250 humans have been dosed with 5-HTP + a SERT inhibitor, with no serious adverse events",
+     "funding_or_coi": "The authors work on a slow-release 5-HTP drug."
+    },
+    {
+     "pmid": "32541380",
+     "doi": "10.1097/YIC.0000000000000321",
+     "title": "5-Hydroxytryptophan as adjuvant therapy in treatment of moderate to severe obsessive-compulsive disorder: a double-blind randomized trial with placebo control",
+     "first_author": "Yousefzadeh",
+     "year": 2020,
+     "journal": "International clinical psychopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "60 patients with a Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition diagnosis of moderate to severe OCD",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "There's no proven dose. A common tablet is 100 mg, and most recent trials used 50 to 200 mg a day. The appetite trials went up to 900 mg a day, which we don't suggest copying. If you and your doctor decide to try it, start with 50 mg, because stomach trouble rises with the dose.",
+  "timing": "It peaks in the blood about 1.5 hours after you take it and half is gone about 2 hours later. We found no trial comparing times of day.",
+  "with_food": "Food is fine. Unlike tryptophan, it doesn't compete with protein to be absorbed. In a 2026 trial, the 2 people with upset stomachs had taken it on an empty stomach.",
+  "sources": [
+   {
+    "pmid": "9727088",
+    "doi": null,
+    "title": "5-Hydroxytryptophan: a clinically-effective serotonin precursor",
+    "first_author": "Birdsall",
+    "year": 1998,
+    "journal": "Alternative medicine review : a journal of clinical therapeutic",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Intestinal absorption of 5-HTP does not require the presence of a transport molecule, and is not affected by the presence of other amino acids; therefore it may be taken with meals without reducing its effectiveness.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "42197069",
+    "doi": "10.3390/nu18101609",
+    "title": "The Effect of Griffonia simplicifolia on Pain Intensity, Central and Peripheral Sensitization, and Pain Modulation in Healthy Volunteers—A Randomized, Double-Blinded, Placebo-Controlled Crossover Trial",
+    "first_author": "Schlemmer",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Mild, transient adverse events occurred in two participants (11%) during Griffonia simplicifolia intake.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "18308795",
+    "doi": "10.1177/0269881107082025",
+    "title": "Pharmacology of rising oral doses of 5-hydroxytryptophan with carbidopa",
+    "first_author": "Smarius",
+    "year": 2008,
+    "journal": "Journal of psychopharmacology (Oxford, England)",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Nausea and vomiting occurred dose-dependently as most frequent side effects, resulting in dose-related dropout of 6.6% at 100 mg and 45.5% at 300 mg 5-HTP.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "27692695",
+    "doi": "10.1016/j.tips.2016.09.001",
+    "title": "Adjunctive 5-Hydroxytryptophan Slow-Release for Treatment-Resistant Depression: Clinical and Preclinical Rationale",
+    "first_author": "Jacobsen",
+    "year": 2016,
+    "journal": "Trends in pharmacological sciences",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "5-HTP cannot be a clinically viable drug because of its poor pharmacokinetics",
+    "funding_or_coi": "The authors work on a slow-release 5-HTP drug."
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Griffonia seed extract capsules",
+   "what_we_know": "This is where nearly all 5-HTP supplements come from: the seeds of Griffonia, an African plant. Check that the label gives the milligrams of 5-HTP itself, not just the weight of the extract. We found no published lab survey of how accurate 5-HTP labels are, so pick one with a USP or NSF seal.",
+   "sources": [
+    {
+     "pmid": "33375373",
+     "doi": "10.3390/ijms22010181",
+     "title": "5-Hydroxytryptophan (5-HTP): Natural Occurrence, Analysis, Biosynthesis, Biotechnology, Physiology and Toxicology",
+     "first_author": "Maffei",
+     "year": 2020,
+     "journal": "International journal of molecular sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "extraction from the seeds of the African plant Griffonia simplicifolia is the typical approach for 5-HTP commercial production",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Enteric-coated and slow-release",
+   "what_we_know": "Enteric-coated capsules open in the gut instead of the stomach. Two older studies had fewer stomach problems with them. Slow-release versions make sense on paper, since plain 5-HTP fades fast, but we found no trial showing they work better.",
+   "sources": [
+    {
+     "pmid": "27692695",
+     "doi": "10.1016/j.tips.2016.09.001",
+     "title": "Adjunctive 5-Hydroxytryptophan Slow-Release for Treatment-Resistant Depression: Clinical and Preclinical Rationale",
+     "first_author": "Jacobsen",
+     "year": 2016,
+     "journal": "Trends in pharmacological sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "two studies report that using enteric coated 5-HTP capsules, which delays 5-HTP delivery until the intestine, substantially reduces gastrointestinal adverse events",
+     "funding_or_coi": "The authors work on a slow-release 5-HTP drug."
+    }
+   ]
+  },
+  {
+   "form": "Mouth sprays and snack bars",
+   "what_we_know": "A spray helped overweight women feel fuller in two small Italian trials. A 2026 trial found a 150 mg snack bar worked about as well as a 150 mg capsule. Neither is proven to beat plain capsules.",
+   "sources": [
+    {
+     "pmid": "22142813",
+     "doi": "10.3275/8165",
+     "title": "Relationship between the absorption of 5-hydroxytryptophan from an integrated diet, by means of Griffonia simplicifolia extract, and the effect on satiety in overweight females after oral spray administration",
+     "first_author": "Rondanelli",
+     "year": 2012,
+     "journal": "Eating and weight disorders : EWD",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the 5-hydroxytryptophan present in the Griffonia extract, administered via spray to the oral cavity, is adequately absorbed",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.17352/jfsnt.000059",
+     "title": "Comparative Efficacy of 5-Hydroxytryptophan Delivered via Capsule or Functional Food Bar on Mood, Sleep, and Salivary Cortisol: A Randomised, Double-Blind, Placebo-Controlled Trial",
+     "first_author": "Venter",
+     "year": 2026,
+     "journal": "Journal of Food Science and Nutrition Therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No statistically significant differences in clinical response were observed between the active capsule and functional food bar delivery formats for DASS-21 or PSQI outcomes.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "With carbidopa (prescription only)",
+   "what_we_know": "Many old trials added a drug like carbidopa, which keeps 5-HTP from being used up before it reaches the brain. So their results may not match what a store capsule does. In 15 healthy men the combination also caused a lot of nausea: almost half dropped out at 300 mg. Don't try to copy it.",
+   "sources": [
+    {
+     "pmid": "16023217",
+     "doi": "10.1016/j.pharmthera.2005.06.004",
+     "title": "Serotonin a la carte: supplementation with the serotonin precursor 5-hydroxytryptophan",
+     "first_author": "Turner",
+     "year": 2006,
+     "journal": "Pharmacology & therapeutics",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "This conversion is controlled by the enzyme amino acid decarboxylase, which, in the periphery, can be blocked by peripheral decarboxylase inhibitors (PDIs) such as carbidopa.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "18308795",
+     "doi": "10.1177/0269881107082025",
+     "title": "Pharmacology of rising oral doses of 5-hydroxytryptophan with carbidopa",
+     "first_author": "Smarius",
+     "year": 2008,
+     "journal": "Journal of psychopharmacology (Oxford, England)",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Frequent occurrence of nausea and vomiting limits the applicability of this challenge at 5-HTP doses above 100 mg.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Mood and sleep blends",
+   "what_we_know": "Often mixed with melatonin, GABA, SAMe or St. John's wort. You can't tell what's doing what, and St. John's wort raises serotonin too, so skip that pairing. In a trial of 158 people with depression, a blend of SAMe, omega-3s, zinc and 5-HTP did no better than placebo.",
+   "sources": [
+    {
+     "pmid": "30699842",
+     "doi": "10.1016/j.jad.2018.11.092",
+     "title": "Nutraceuticals for major depressive disorder- more is not merrier: An 8-week double-blind, randomised, controlled trial",
+     "first_author": "Sarris",
+     "year": 2019,
+     "journal": "Journal of affective disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The adoption of a nutraceutical 'shotgun' approach to treating MDD was not supported, and appeared to be less effective than adding placebo to treatment as usual.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42637246",
+     "doi": "10.1503/cmaj.260159",
+     "title": "Managing serotonin toxicity",
+     "first_author": "Beamish",
+     "year": 2026,
+     "journal": "CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "often-overlooked agents such as lithium",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "We found no official safe limit. Trials have gone to 900 mg a day for 12 weeks, in 20 people or fewer. One man took 10 times the suggested dose of a powder by mistake, lost much of his memory for a while and was off work for 2 months. Weigh powders carefully or stick to capsules.",
+  "side_effects": "Nausea is the main one, along with stomach cramps, vomiting and diarrhea. It gets worse with bigger doses. In a 2026 trial, about 1 in 5 people had tiredness, nausea or vomiting after a single dose. It can also tip some people into feeling wired, sleepless and reckless (hypomania), as in one man after about a week on 5-HTP and SAMe. Keep it away from pets: of 21 dogs that swallowed some, 19 got sick and 3 died.",
+  "interactions": "Don't mix it with antidepressants (SSRIs, SNRIs, tricyclics, trazodone or MAOIs), tramadol, methadone, fentanyl, meperidine, cough medicine with dextromethorphan, lithium, buspirone, linezolid, methylene blue, tryptophan or St. John's wort. If you use a triptan for migraine, ask first. Before surgery, tell your team you take it, because some drugs used around an operation raise serotonin. Ask at least 2 weeks ahead when to stop.",
+  "talk_to_clinician_first": "Anyone on the medicines above, or with bipolar disorder. Skip it if you're pregnant or breastfeeding: we searched and found no human safety studies. See a doctor for muscle pain, swelling or thick, tight skin that starts after you begin taking it. If you have depression, get care first. 5-HTP isn't a replacement for treatment.",
+  "sources": [
+   {
+    "pmid": "27692695",
+    "doi": "10.1016/j.tips.2016.09.001",
+    "title": "Adjunctive 5-Hydroxytryptophan Slow-Release for Treatment-Resistant Depression: Clinical and Preclinical Rationale",
+    "first_author": "Jacobsen",
+    "year": 2016,
+    "journal": "Trends in pharmacological sciences",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "common adverse events seen with oral 5-HTP are mild to moderate, and gastrointestinal, e.g. nausea or stomach cramps, and less frequently diarrhea and vomiting",
+    "funding_or_coi": "The authors work on a slow-release 5-HTP drug."
+   },
+   {
+    "pmid": "42160304",
+    "doi": "10.1371/journal.pone.0349512",
+    "title": "The effect of 5-hydroxytryptophan, a serotonin precursor, on adults with high levels of Attention Deficit Hyperactivity Disorder traits: A randomised, controlled trial",
+    "first_author": "Jackson",
+    "year": 2026,
+    "journal": "PLoS One",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "19.6% of participants in the 5-hydroxytryptophan group experienced adverse events of fatigue, nausea or vomiting.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35878559",
+    "doi": "10.1016/j.clineuro.2022.107384",
+    "title": "Hippocampal ischaemia from accidental 5-Hydroxytryptophan (5-HTP) overdose case report",
+    "first_author": "Nash",
+    "year": 2022,
+    "journal": "Clinical neurology and neurosurgery",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "A 44-year-old previously well man ingested ten times the recommended dose of 5-HTP powder.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "29955516",
+    "doi": "10.9740/mhc.2017.07.160",
+    "title": "Treatment-emergent hypomania possibly associated with over-the-counter supplements",
+    "first_author": "Olsufka",
+    "year": 2017,
+    "journal": "The mental health clinician",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "a 42-year-old man developed hypomania approximately 1 week after S-adenosylmethionine (SAMe) and 5-hydroxytryptophan (5-HTP) therapy was initiated for depression",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "10863592",
+    "doi": "10.2460/javma.2000.216.1937",
+    "title": "5-Hydroxytryptophan toxicosis in dogs: 21 cases (1989-1999)",
+    "first_author": "Gwaltney-Brant",
+    "year": 2000,
+    "journal": "Journal of the American Veterinary Medical Association",
+    "type": "observational",
+    "read": "abstract",
+    "finding_quote": "Clinical signs of toxicosis developed in 19 of 21 (90%) dogs.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "33741131",
+    "doi": "10.1016/j.mayocp.2020.08.016",
+    "title": "Preoperative Management of Surgical Patients Using Dietary Supplements: Society for Perioperative Assessment and Quality Improvement (SPAQI) Consensus Statement",
+    "first_author": "Cummings",
+    "year": 2021,
+    "journal": "Mayo Clinic proceedings",
+    "type": "guideline",
+    "read": "abstract",
+    "finding_quote": "without a demonstrated benefit, or with a demonstrated lack of harm, there is little downside in temporarily discontinuing an herbal supplement before surgery",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "31075831",
+    "doi": "10.3390/ijms20092288",
+    "title": "The Serotonin Syndrome: From Molecular Mechanisms to Clinical Practice",
+    "first_author": "Francescangeli",
+    "year": 2019,
+    "journal": "International Journal of Molecular Sciences",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Symptoms usually occur within one hour of exposure to triggering medications in 30% of patients, and within six hours in 60% of patients",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "6997735",
+    "doi": "10.1056/NEJM198010023031403",
+    "title": "Development of a scleroderma-like illness during therapy with L-5-hydroxytryptophan and carbidopa",
+    "first_author": "Sternberg",
+    "year": 1980,
+    "journal": "The New England journal of medicine",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "A scleroderma-like illness developed in a patient treated with L-5 hydroxytryptophan (L-5HTP) and carbidopa for intention myoclonus.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It's a natural antidepressant",
+   "reality": "It's natural, but it isn't a proven antidepressant. When Cochrane, a group that checks medical evidence, looked in 2001, only 2 of 108 trials were good enough to use, and just one of those tested 5-HTP. The same review pointed out that other antidepressants have already been shown to work.",
+   "sources": [
+    {
+     "pmid": "11687048",
+     "doi": "10.1002/14651858.CD003198",
+     "title": "Tryptophan and 5-hydroxytryptophan for depression",
+     "first_author": "Shaw",
+     "year": 2001,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "only two trials, involving a total of 64 patients, were of sufficient quality to meet inclusion criteria",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "11687048",
+     "doi": "10.1002/14651858.CD003198",
+     "title": "Tryptophan and 5-hydroxytryptophan for depression",
+     "first_author": "Shaw",
+     "year": 2001,
+     "journal": "The Cochrane database of systematic reviews",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Because alternative antidepressants exist which have been proven to be effective and safe the clinical usefulness of 5-HTP and tryptophan is limited at present.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It works just like an SSRI",
+   "reality": "They act on serotonin in different ways. An SSRI slows down how fast your brain clears serotonin away. 5-HTP is raw material for making more. That's why the two together can add up to too much.",
+   "sources": [
+    {
+     "pmid": "31075831",
+     "doi": "10.3390/ijms20092288",
+     "title": "The Serotonin Syndrome: From Molecular Mechanisms to Clinical Practice",
+     "first_author": "Francescangeli",
+     "year": 2019,
+     "journal": "International Journal of Molecular Sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Inhibition of serotonin reuptake leads to accumulation of this molecule within the synaptic cleft, thereby potentially overstimulating its molecular receptors.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "5-HTP and tryptophan are the same thing",
+   "reality": "5-HTP is one step closer to serotonin. Your body makes 5-HTP out of tryptophan, and that step is the slow one. It also uses tryptophan for protein and niacin, while 5-HTP skips all that. So the doses aren't interchangeable.",
+   "sources": [
+    {
+     "pmid": "9727088",
+     "doi": null,
+     "title": "5-Hydroxytryptophan: a clinically-effective serotonin precursor",
+     "first_author": "Birdsall",
+     "year": 1998,
+     "journal": "Alternative medicine review : a journal of clinical therapeutic",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Therapeutic use of 5-HTP bypasses the conversion of LT into 5-HTP by the enzyme tryptophan hydroxylase, which is the rate-limiting step in the synthesis of serotonin.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "5-HTP caused the 1989 poisoning outbreak",
+   "reality": "That was L-tryptophan. A bad batch from one maker caused a painful muscle and blood disease called eosinophilia-myalgia syndrome. 5-HTP has been tied to only a few cases. In one family who took an impure batch, one person got sick and two had warning signs in their blood, which cleared on a clean product.",
+   "sources": [
+    {
+     "pmid": "15068828",
+     "doi": "10.1016/j.toxlet.2003.12.070",
+     "title": "Safety of 5-hydroxy-L-tryptophan",
+     "first_author": "Das",
+     "year": 2004,
+     "journal": "Toxicology letters",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "an outbreak of eosinophilia-myalgia syndrome (EMS) that was traced to a contaminated synthetic L-Trp from a single manufacturer",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "7699627",
+     "doi": null,
+     "title": "An eosinophilia-myalgia syndrome related disorder associated with exposure to L-5-hydroxytryptophan",
+     "first_author": "Michelson",
+     "year": 1994,
+     "journal": "The Journal of rheumatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "After replacement with L-5-HTP not containing this impurity, eosinophilia in 2 family members resolved.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1947402",
+     "doi": null,
+     "title": "Eosinophilia-myalgia syndrome associated with 5-OH-tryptophan. Description of a case",
+     "first_author": "Farinelli",
+     "year": 1991,
+     "journal": "Recenti progressi in medicina",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The Authors report a case of eosinophilia-myalgia syndrome in a patient with a history of alcohol abuse, treated with a 5-OH-tryptophan containing drug.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "23077193",
+     "doi": "10.3945/jn.111.157065",
+     "title": "Effects and side effects associated with the non-nutritional use of tryptophan by humans",
+     "first_author": "Fernstrom",
+     "year": 2012,
+     "journal": "The Journal of Nutrition",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The cause was shown not to be Trp but a contaminant in certain production batches.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "\"Peak X\" means every bottle is toxic",
+   "reality": "Peak X is a trace impurity named after a blip on a lab test. Mayo Clinic researchers found it in all 8 store products they tested in 1999, and in 6 more in 2003 at about 0.5% to 10% of the level in a batch that made people sick. They called it some cause for concern. A 2004 review said the amounts were too tiny to matter. It hasn't been settled, and we found no newer survey.",
+   "sources": [
+    {
+     "pmid": "10721089",
+     "doi": "10.1007/978-1-4615-4709-9_58",
+     "title": "Eosinophilia-myalgia syndrome case-associated contaminants in commercially available 5-hydroxytryptophan",
+     "first_author": "Klarskov",
+     "year": 1999,
+     "journal": "Advances in experimental medicine and biology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "all eight samples of commercially available 5-OHTrp analyzed by HPLC-MS contained three or more contaminants of the peak X family",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "12508395",
+     "doi": null,
+     "title": "Structural characterization of a case-implicated contaminant, \"Peak X,\" in commercial preparations of 5-hydroxytryptophan",
+     "first_author": "Klarskov",
+     "year": 2003,
+     "journal": "The Journal of rheumatology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The presence of X1 in OTC samples varied from 0.5 to 10.3% of the amount of Trp-4,5D present in case-implicated 5-OHTrp.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15068828",
+     "doi": "10.1016/j.toxlet.2003.12.070",
+     "title": "Safety of 5-hydroxy-L-tryptophan",
+     "first_author": "Das",
+     "year": 2004,
+     "journal": "Toxicology letters",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "A minor chromatographic peak (peak X) reported in some 5-HTP samples lacks credibility due to chromatographic artifacts and infinitesimal concentrations",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It melts fat",
+   "reality": "The weight loss came from people eating less, at 750 to 900 mg a day, in trials of 20 or so people. At 100 mg a day, people who train ate the same amount and kept the same body fat percentage over 8 weeks.",
+   "sources": [
+    {
+     "pmid": "35583055",
+     "doi": "10.1080/19390211.2022.2076760",
+     "title": "The Effects of 5-HTP on Body Composition: An 8-Week Preliminary RCT",
+     "first_author": "Evans",
+     "year": 2023,
+     "journal": "Journal of dietary supplements",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Lean body mass, total body water, and % body fat did not change significantly in either group.",
+     "funding_or_coi": "Tested a branded product, CLEANMOOD."
+    },
+    {
+     "pmid": "1384305",
+     "doi": "10.1093/ajcn/56.5.863",
+     "title": "Eating behavior and adherence to dietary prescriptions in obese adult subjects treated with 5-hydroxytryptophan",
+     "first_author": "Cangiano",
+     "year": 1992,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "20 obese patients were randomly assigned to receive either 5-HTP (900 mg/d) or a placebo",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [],
+ "unsure": [
+  "Scite check pending: the day's Scite limit was used up. DOIs were checked in OpenAlex instead (55 of 55 matched, none marked retracted). Eight PubMed-only papers have no DOI to check.",
+  "Turner 2006, the main review of placebo-controlled depression trials, could only be read as a summary because its free copy is on a site this session can't reach. Search snippets say it lists 27 studies, 11 of them double-blind with placebo, 7 favoring 5-HTP but only 5 clearly, and no serotonin syndrome in about 870 people. Not cited for those numbers. Reading it could raise the depression count.",
+  "Body Weight and Appetite: the kilograms lost in the Italian trials aren't in the summaries. A secondary web page gives about 3.7 lb in the first 6 weeks and 7.3 lb in the second for Cangiano 1992, not confirmed against the paper. The \"small\" size is our label, not a measured one.",
+  "van Praag 1982 is counted from a table in Jacobsen 2016, so its entry carries that review's PMID.",
+  "Venter 2026 and Sanyaolu 2026 are in small journals not in PubMed and were read only as summaries. Venter is the only clear benefit for Mood, Stress and Sleep Quality, so those rows would change if it doesn't hold up.",
+  "Falling Asleep rests on a conference summary of 20 people. The full 2024 paper (30 people) may give a different result for minutes to fall asleep; only its summary was available.",
+  "Mendlewicz 1980 and van Praag 1982 both gave a decarboxylase blocker only to the 5-HTP groups. We count them because the review and summary treat 5-HTP as the active part.",
+  "Tincu 2022 (10.31925/farmacia.2022.2.18, 5-HTP in intensive care) says placebo in its summary but no treatment in its methods, and some percentages are impossible. Left out.",
+  "Cummings 2021 (stopping supplements before surgery): we read only the summary, so we haven't seen its line on 5-HTP itself. The 2-week figure is when that visit usually happens, not a tested stopping time.",
+  "Preshaw 2008 (PMID 18390939) reports 5-HTP disturbing a urine test used to look for a rare tumor. We couldn't read its text, so it isn't on the page.",
+  "The one serotonin syndrome case doesn't state how much 5-HTP the man took that day. An older 1986 report of delirium with 5-HTP (PMID 3486678) has no readable summary."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "5-hydroxytryptophan AND (meta-analysis[pt] OR systematic review[pt]); repeated with 5-HTP, Griffonia and oxitriptan in title or abstract",
+   "results": "21 in the repeat; Javelle 2020 and the Cochrane review used"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(5-hydroxytryptophan[ti] OR 5-HTP[ti] OR oxitriptan[ti] OR L-5-HTP[ti]) AND (randomized controlled trial[pt] OR clinical trial[pt] OR placebo[tiab] OR double-blind[tiab])",
+   "results": "Main trial list"
+  },
+  {
+   "tool": "PubMed",
+   "query": "5-hydroxytryptophan AND depression AND (placebo OR double-blind)",
+   "results": "Old depression trials, several with no abstract"
+  },
+  {
+   "tool": "PubMed",
+   "query": "van Praag HM[au] AND (5-hydroxytryptophan OR 5-HTP OR \"serotonin precursors\")",
+   "results": "1970s and 1980s trials and reviews"
+  },
+  {
+   "tool": "PubMed",
+   "query": "5-hydroxytryptophan AND sleep AND (trial OR placebo OR insomnia) AND humans[mh]; (\"5-HTP\" OR \"5-hydroxytryptophan\") AND (insomnia OR \"sleep latency\" OR \"sleep onset\") AND humans",
+   "results": "24 in the second; no single-ingredient placebo trial of minutes to fall asleep"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(5-hydroxytryptophan OR 5-HTP OR Griffonia) AND (obesity OR overweight OR appetite OR satiety OR \"food intake\") AND (placebo OR randomized)",
+   "results": "11; added Rondanelli 2009"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(5-hydroxytryptophan OR 5-HTP) AND (migraine OR headache) AND (trial OR placebo OR prophylaxis)",
+   "results": "18"
+  },
+  {
+   "tool": "PubMed",
+   "query": "5-hydroxytryptophan AND (fibromyalgia OR myofascial OR fibrositis)",
+   "results": "One placebo-controlled trial, Caruso 1990"
+  },
+  {
+   "tool": "PubMed",
+   "query": "5-hydroxytryptophan AND (anxiety OR panic OR stress OR mood) AND (placebo OR randomized) AND humans[mh]",
+   "results": "Kahn, Schruers, Gendle, Truyens"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(5-hydroxytryptophan OR 5-HTP) AND (\"serotonin syndrome\" OR \"serotonin toxicity\") AND (case OR patient OR reports), and two broader versions",
+   "results": "One human case (Patel 2017); the rest were dogs, rodents or general reviews"
+  },
+  {
+   "tool": "Consensus",
+   "query": "5-hydroxytryptophan (5-HTP) versus placebo randomized trial depression sleep appetite weight fibromyalgia migraine anxiety",
+   "results": "Found Venter 2026, Sanyaolu 2026, Tincu 2022"
+  },
+  {
+   "tool": "Consensus",
+   "query": "case report serotonin syndrome or adverse event from 5-HTP (5-hydroxytryptophan) supplement in a human patient",
+   "results": "No further human serotonin syndrome case"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "5-HTP supplement serotonin syndrome human case report patient SSRI",
+   "results": "No further published case"
+  },
+  {
+   "tool": "PubMed",
+   "query": "5-hydroxytryptophan AND (eosinophilia-myalgia OR \"peak X\" OR contaminant OR contamination OR scleroderma)",
+   "results": "Michelson, Klarskov, Das, Farinelli, Sternberg"
+  },
+  {
+   "tool": "PubMed, WebSearch, OpenAlex",
+   "query": "5-HTP label accuracy, content or quality of supplements",
+   "results": "No published lab survey of 5-HTP label accuracy found"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(5-HTP OR 5-hydroxytryptophan) AND (pregnancy OR breastfeeding OR lactation OR fetal) AND (supplement OR safety)",
+   "results": "26, none a human safety study of the supplement"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(dietary supplements OR herbal) AND (preoperative OR perioperative OR surgery) AND (serotonin syndrome OR 5-HTP)",
+   "results": "Cummings 2021"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(5-hydroxytryptophan OR 5-HTP OR Griffonia) AND 2026[dp] AND (randomized OR placebo)",
+   "results": "Jackson 2026, Schlemmer 2026"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "Impact of 5-Hydroxytryptophan Supplementation on Sleep Quality of Older Adults in Singapore",
+   "results": "Sutanto 2021 conference summary"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "EFSA opinion 10.2903/j.efsa.2011.2198",
+   "results": "Summary read; full text not reachable from this session"
+  }
+ ]
+}
