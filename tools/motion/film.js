@@ -10,7 +10,7 @@ const RANK = "/where-do-you-rank/";
 const sleep = (p, ms) => p.waitForTimeout(ms);
 const openHome = async (p, path) => { await p.goto(BASE + "/"); await sleep(p, 2500); await p.locator(`main.home .tiles a.tile[href="${path}"]`).scrollIntoViewIfNeeded(); await sleep(p, 300); };
 const openForm = async (p) => { await p.goto(BASE + RANK); await sleep(p, 1200); await p.click("[data-test=squat]"); await p.click("#rk-go"); await sleep(p, 900); };
-const fill = async (p) => { await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.locator("#rk-submit").scrollIntoViewIfNeeded(); await sleep(p, 200); };
+const fill = async (p) => { await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.fill("#reps", "1"); await p.locator("#rk-submit").scrollIntoViewIfNeeded(); await sleep(p, 200); };
 const openResult = async (p) => { await openForm(p); await fill(p); await p.click("#rk-submit"); await sleep(p, 2600); };
 const SCENES = {
   "rank:pick": { before: async (p) => { await p.goto(BASE + RANK); await sleep(p, 1200); }, act: (p) => p.click("#rk-go"), ms: 700 },
@@ -18,7 +18,7 @@ const SCENES = {
   "rank:menu": { before: openForm, act: (p) => p.click("#rk-pick"), ms: 450 },
   "rank:switch": { before: async (p) => { await openForm(p); await p.click("#rk-pick"); await sleep(p, 400); }, act: (p) => p.click("#rk-to-squat"), ms: 800 },
   "rank:calculate": { before: async (p) => { await openForm(p); await fill(p); }, act: (p) => p.click("#rk-submit"), ms: 2300 },
-  "rank:calculate-scrolled": { size: [390, 664], before: async (p) => { await openForm(p); await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 213); }); await sleep(p, 200); }, act: (p) => p.click("#rk-submit"), ms: 900 },
+  "rank:calculate-scrolled": { size: [390, 664], before: async (p) => { await openForm(p); await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.fill("#reps", "1"); await p.evaluate(() => { document.activeElement.blur(); scrollTo(0, 213); }); await sleep(p, 200); }, act: (p) => p.click("#rk-submit"), ms: 900 },
   "rank:crowd-then-drag": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24, x = (f) => b.x + 12 + (b.width - 24) * f; await p.click("#rk-who button:last-child"); await p.mouse.move(x(0.5), y); await p.mouse.down(); for (let i = 0; i <= 30; i++) await p.mouse.move(x(0.5 - 0.3 * i / 30), y); await p.mouse.up(); }, ms: 300 },
   "rank:switch-from-result": { before: async (p) => { await openResult(p); await p.click("#rk-pick"); await sleep(p, 400); }, act: (p) => p.click("#rk-to-deadlift"), ms: 800 },
   "rank:switch-category": { before: async (p) => { await openResult(p); await p.click("#rk-pick"); await sleep(p, 400); await p.evaluate(() => { document.getElementById("rk-menu").scrollTop = 400; }); await sleep(p, 100); }, act: (p) => p.click("#rk-to-run_5k"), ms: 800 },

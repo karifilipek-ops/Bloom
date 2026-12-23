@@ -32,7 +32,7 @@ for (const t of T.TESTS) for (const sex of ["m", "f"]) for (const variant of t.v
         ok(ax.lo <= s + 1e-9 && ax.hi >= s - 1e-9 && ax.ticks.length >= 2 && ax.ticks.length <= 8, who + " axis at " + s + " " + JSON.stringify(ax));
         // the same score by age, and never by body weight
         const st = T.stack(t, refs[t.id], { sex, variant }, r, s, u); eq(st.rows.length, 6, who + " rows");
-        for (const [i, row] of st.rows.entries()) ok(row.share >= 0 && row.share <= 100 && /^(<1|\d+(\.9)?)%$/.test(row.text) && /^\d\d(\u2013\d\d|\+)$/.test(row.label) && !/NaN|undefined|null/.test(st.head) && (!i || row.label !== st.rows[i - 1].label), who + " row " + JSON.stringify(row));
+        for (const [i, row] of st.rows.entries()) ok(row.share >= 0 && row.share <= 100 && /^([1-9]\d?|99\.\d)%$/.test(row.text) && /^\d\d(\u2013\d\d|\+)$/.test(row.label) && !/NaN|undefined|null/.test(st.head) && (!i || row.label !== st.rows[i - 1].label), who + " row " + JSON.stringify(row));
         for (const d of [1, -1]) { const b = T.bump(t, r, s, u, d); ok(b >= lim[0] - 1e-6 && b <= lim[1] + 1e-6, who + " bump " + b); }
       }
     }
@@ -130,7 +130,7 @@ eq(T.bump(B.bench_press, men, 279, "lb", 1), 280, "279 up"); eq(T.bump(B.bench_p
 ok(Math.abs(T.rank(men, 315, "lb").percentile - T.rank(men, 315 * 0.45359237, "kg").percentile) < 1e-6, "lb = kg");
 
 // Words.
-eq(T.whole(100), 99.9, "never 100th"); eq(T.whole(99.6), 99, "99.6 is not rounded up to 100"); eq(T.whole(0.2), 1, "low end");
+eq(T.whole(100), 99.9, "never 100th"); eq(T.whole(99.6), 99.6, "99.6 stays 99.6"); eq(T.whole(0.2), 1, "low end");
 const five = T.pickGroup(B.run_5k, refs.run_5k, { sex: "m" });
 ok(T.rank(five, 1200, "s").percentile > T.rank(five, 1500, "s").percentile && /^FASTER THAN/.test(T.caption(B.run_5k, T.rank(five, 1500, "s"))), "faster is better");
 ok(T.axis(B.run_5k, five, "s", [1500]).reversed, "faster is to the right");
@@ -164,7 +164,8 @@ eq(cap("ffmi", { sex: "m" }, 21.5, "kg/m2").replace(/\d+%/, "N%"), "MORE MUSCULA
 ok(/^LOWER THAN 9\d% OF WOMEN WORLDWIDE$/.test(cap("resting_heart_rate", { sex: "f" }, 62, "bpm")) && /^HIGHER THAN 9\d% OF WOMEN WORLDWIDE$/.test(cap("resting_heart_rate", { sex: "f" }, 95, "bpm")), "a pulse is lower or higher, never better: " + cap("resting_heart_rate", { sex: "f" }, 62, "bpm"));
 ok(/^SMALLER THAN/.test(cap("waist_circumference", { sex: "m" }, 32, "in")) && /^LARGER THAN/.test(cap("waist_circumference", { sex: "m" }, 48, "in")), "waist says the side with more people");
 eq(cap("pull_ups", { sex: "m" }, 0, "reps").replace(/\d+%/, "N%"), "TIED WITH N% OF MEN WORLDWIDE", "tied at zero");
-eq(cap("bench_press", { sex: "m", among: "lifters" }, 10, "lb"), "BETTER THAN <1% OF MEN WHO LIFT", "the bottom is said like the rest"); eq(cap("run_5k", { sex: "f", among: "runners" }, 3600, "s"), "FASTER THAN <1% OF WOMEN WHO RUN", "a slow one too");
+eq(cap("bench_press", { sex: "m", among: "lifters" }, 10, "lb"), "BETTER THAN 1% OF MEN WHO LIFT", "the bottom is said like the rest"); eq(cap("run_5k", { sex: "f", among: "runners" }, 3600, "s"), "FASTER THAN 1% OF WOMEN WHO RUN", "a slow one too");
+{ const say = (lb) => cap("bench_press", { sex: "m", among: "lifters" }, lb, "lb").match(/[\d.]+/)[0]; eq([315, 335, 365, 385, 405, 455].map(say).join(), "98,99,99.6,99.8,99.9,99.9", "past 99, heavier lifts are told apart"); }
 // The What If: the very words the line under the chart uses (Tony, Dec 2026), on every test, sex and tab.
 const wi = (id, sex, now, then, u, o) => { const r = T.pickGroup(B[id], refs[id], { sex, ...o }); return T.thenSaid(B[id], r, now, then, u).replace(/[\d.]+%/, "N%"); };
 eq([wi("bench_press", "m", 315, 365, "lb"), wi("bench_press", "m", 185, 65, "lb", { among: "lifters" }), wi("run_5k", "m", 1560, 1400, "s", { among: "runners" }), wi("run_5k", "m", 1400, 1445, "s"), wi("pull_ups", "m", 5, 6, "reps")].join("|"), "Better than N% of men worldwide|Better than N% of men who lift|Faster than N% of men who run|Faster than N% of men worldwide|Better than N% of men worldwide", "what if");
@@ -176,9 +177,9 @@ for (const t of T.TESTS) for (const r of Object.values(refs[t.id])) { const u = 
 eq([["bench_press", "m", "lb", {}], ["bench_press", "f", "kg", {}], ["push_ups", "m", "reps", {}], ["one_mile", "m", "s", {}], ["height", "f", "in", {}]].map(([id, sex, u, o]) => T.rangeText(B[id], T.pickGroup(B[id], refs[id], { sex, ...o }), u)).join("|"), "10 to 785 lb|5 to 210 kg|0 to 240 reps|3:42 to 2:00:00|3'4\" to 8'1\"", "limits");
 // The upper right of the card: what the line under the chart leaves over, in the test's own word.
 const top = (id, sex, v, u, o) => { const b = T.best(B[id], T.rank(T.pickGroup(B[id], refs[id], { sex, ...o }), v, u)); return (b.word + " " + b.share).replace(/\d+%/, "N%"); };
-eq([top("squat", "m", 283, "lb", { among: "lifters" }), top("bench_press", "f", 460, "lb", { among: "lifters" }), top("run_5k", "m", 1300, "s"), top("run_5k", "m", 3000, "s", { among: "runners" }), top("height", "m", 74, "in"), top("height", "m", 64, "in"), top("resting_heart_rate", "m", 50, "bpm"), top("resting_heart_rate", "m", 95, "bpm"), top("waist_circumference", "m", 30, "in"), top("waist_circumference", "m", 48, "in"), top("ffmi", "m", 24, "kg/m2"), top("pull_ups", "f", 0, "reps")].join("|"), "Top N%|Top 0.N%|Fastest N%|Ahead of <N%|Tallest N%|Taller than N%|Lowest N%|Highest N%|Smallest N%|Largest N%|Top N%|Tied with N%", "the upper right corner");
+eq([top("squat", "m", 283, "lb", { among: "lifters" }), top("bench_press", "f", 460, "lb", { among: "lifters" }), top("run_5k", "m", 1300, "s"), top("run_5k", "m", 3000, "s", { among: "runners" }), top("height", "m", 74, "in"), top("height", "m", 64, "in"), top("resting_heart_rate", "m", 50, "bpm"), top("resting_heart_rate", "m", 95, "bpm"), top("waist_circumference", "m", 30, "in"), top("waist_circumference", "m", 48, "in"), top("ffmi", "m", 24, "kg/m2"), top("pull_ups", "f", 0, "reps")].join("|"), "Top N%|Top 0.N%|Fastest N%|Ahead of N%|Tallest N%|Taller than N%|Lowest N%|Highest N%|Smallest N%|Largest N%|Top N%|Tied with N%", "the upper right corner");
 for (const t of T.TESTS) for (const r of Object.values(refs[t.id])) for (const q of [0.05, 0.6, 12, 49.7, 50.2, 81, 99.4, 99.95]) { const u = T.unitOf(t, "imperial"), k = T.rank(r, E.convert(r.rankToScore(q), r.unit, u), u), b = T.best(t, k), n = parseFloat(T.phrase(t, k).match(/[\d.]+(?=%)/)[0]), m = parseFloat(b.share);
-  ok(b.word === "Tied with" || n < 50 ? b.share === T.phrase(t, k).match(/<?[\d.]+%/)[0] && /^(Tied with|Ahead of|\w+ than)$/.test(b.word) : Math.abs(m + n - 100) < 1e-9 && m <= 50, r.id + " adds up: " + b.word + " " + b.share + " / " + T.phrase(t, k)); ok(/^(\d{1,2}|0\.1|99\.9|<1)%$/.test(b.share), r.id + " " + b.share); }
+  ok(b.word === "Tied with" || n < 50 ? b.share === T.phrase(t, k).match(/<?[\d.]+%/)[0] && /^(Tied with|Ahead of|\w+ than)$/.test(b.word) : Math.abs(m + n - 100) < 1e-9 && m <= 50, r.id + " adds up: " + b.word + " " + b.share + " / " + T.phrase(t, k)); ok(/^(\d{1,2}|0\.\d|99\.\d)%$/.test(b.share), r.id + " " + b.share); }
 // The corner rolls down to a "Top" and up to an "Ahead of" (rank.js, startRoll).
 ok(T.best(B.squat, T.rank(T.pickGroup(B.squat, refs.squat, { sex: "m" }), 315, "lb")).down === true && !T.best(B.squat, T.rank(T.pickGroup(B.squat, refs.squat, { sex: "m" }), 45, "lb")).down && !T.best(B.pull_ups, T.rank(T.pickGroup(B.pull_ups, refs.pull_ups, { sex: "f" }), 0, "reps")).down, "only the better half counts down");
 // The label over the score, and the 1-Rep Max calculator's own formula.

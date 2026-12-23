@@ -47,8 +47,8 @@
 
   // The What If: a diamond on the curve with its label above it, both moving in one continuous line as the slider does.
   // `x` is where on the chart it stands. The label sits straight above the diamond, clear of the curve below it, and steps
-  // aside for YOU: it waits beside YOU's line until the diamond has passed, and only then changes `side` (rank.js slides
-  // it across). `was` is the side it is on now: within a few pixels of YOU it stays there, so a finger resting on the
+  // aside for YOU: it waits beside YOU's line until the diamond has passed, and only then changes `side` (rank.js fades
+  // it out and in). `was` is the side it is on now: within a few pixels of YOU it stays there, so a finger resting on the
   // spot doesn't send it back and forth.
   function ghost(p, x, text, was) {
     var y = heightAt(p.line, x), len = text.length * CHAR, half = len / 2, you = p.you, clear = half + 17;
@@ -65,7 +65,7 @@
     var c = clamp(x, lo, hi); c = clamp(side > 0 ? Math.max(c, you.x + clear) : Math.min(c, you.x - clear), lo, hi);
     return settle({ x: x, y: y, r: r, side: side, c: c, text: text, len: len }, p);
   }
-  // Fills in what follows from where the label is across the card (w.c), including while it slides past YOU.
+  // Fills in what follows from where the label is across the card (w.c).
   function settle(w, p) {
     // Clear of the curve under the label, and of the diamond. Next to a steep hill it starts to climb early, so a dragged
     // label rises over it at a steady pace instead of hopping.
@@ -83,7 +83,7 @@
   function ghostParts(w) {
     return {
       ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, BASE).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
-      ".rk-lead": { d: "M" + w.leader.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L"), "stroke-opacity": w.seen.toFixed(3) },
+      ".rk-lead": { d: "M" + w.leader.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L"), "stroke-opacity": (w.lead === 0 ? 0 : w.seen).toFixed(3) },
       ".rk-dia": { d: "M" + w.x.toFixed(2) + " " + (w.y - w.r).toFixed(2) + "l" + w.r + " " + w.r + "l" + -w.r + " " + w.r + "l" + -w.r + " " + -w.r + "Z", "stroke-opacity": w.r > 0.4 ? 1 : 0 },
       ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2), opacity: w.seen.toFixed(3) }      // the whole label, with its dark outline: that would cut into the word YOU
     };
@@ -213,5 +213,5 @@
     g.font = font(20); g.fillText("YOU", p.you.label, 17.2);
   }
 
-  root.RankChart = { plan: plan, svg: svg, ghost: ghost, settle: settle, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C, HEIGHT: HEIGHT };
+  root.RankChart = { plan: plan, svg: svg, ghost: ghost, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C, HEIGHT: HEIGHT };
 })(window);
