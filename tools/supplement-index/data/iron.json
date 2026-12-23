@@ -23,7 +23,7 @@
    "grade_reason": "51 trials point the same way, and the review rated the proof as high quality. Newer reviews in active women, blood donors and pregnant women agree.",
    "safety_label": null,
    "effect_number": "Hemoglobin 5.30 g/L higher than control (95% CI 4.14 to 6.45; 51 trials). Anemia: relative risk 0.39 (95% CI 0.25 to 0.60; 10 trials). Iron deficiency: relative risk 0.62 (95% CI 0.50 to 0.76; 7 trials). Active women on ferrous sulfate: ferritin 12.61 ng/mL higher (95% CI 8.29 to 16.92).",
-   "real_life": "About 1 in 3 US women under 50 are low, but only about 1 in 10 women over 50 and 3 to 7 in 100 men. In women who have periods, iron pills cut the chance of anemia by about 60%. For lifting, we found just one small trial, in 22 female volleyball players. It looked good, but one trial can't settle it.",
+   "real_life": "About 1 in 3 US women under 50 are low, but only about 1 in 10 women over 50 and 3 to 7 in 100 men. In women who have periods, iron pills cut the chance of anemia by about 60%. Wondering about lifting? See Muscle Strength.",
    "groups": [
     {
      "group": "Iron-deficiency anemia",
@@ -36,10 +36,6 @@
     {
      "group": "Normal iron",
      "finding": "Stores still go up, but that isn't a benefit. In 480 Cambodian women, few of them low, ferritin ended at 99 ng/mL on 60 mg a day and 78 on placebo."
-    },
-    {
-     "group": "People who lift",
-     "finding": "In 22 elite volleyball players over 11 weeks, total strength rose 26% on iron and 11% without it. Their iron wasn't low on average, and the summary doesn't mention a placebo. We found no trial in regular gym lifters."
     }
    ],
    "dose": "About 16 to 100 mg of actual iron a day in trials of athletes",
@@ -128,18 +124,6 @@
      "type": "observational",
      "read": "full_text",
      "finding_quote": "Among women, the prevalence of absolute iron deficiency was highest between the ages of 18 and 50 years (34%; 95% CI, 31%-37%), whereas among men, the prevalence of absolute iron deficiency was highest among those older than 65 years (7%",
-     "funding_or_coi": null
-    },
-    {
-     "pmid": "25965846",
-     "doi": "10.1139/apnm-2014-0500",
-     "title": "Iron supplementation prevents a decline in iron stores and enhances strength performance in elite female volleyball players during the competitive season",
-     "first_author": "Mielgo-Ayuso",
-     "year": 2015,
-     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
-     "type": "RCT",
-     "read": "abstract",
-     "finding_quote": "oral iron supplementation prevents iron loss and enhances strength in female volleyball players during the competitive season",
      "funding_or_coi": null
     }
    ],
@@ -465,6 +449,158 @@
      "read": "abstract",
      "finding_quote": "Indiscriminate iron supplementation carries the risk of inducing hemochromatosis in individuals homozygous for the widespread C282Y allele of the HFE gene.",
      "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "improves",
+   "studies": 1,
+   "studies_basis": "Counted by hand: randomized trials of iron pills against placebo that measured strength. We found one, and it mostly tested how fast a leg muscle tires. Not counted: a volleyball study and four lifter papers that don't say people were assigned at random, plus studies in older adults and in women with anemia that had no comparison group.",
+   "participants": 20,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "One randomized trial of 20 women can't settle it, and it found slower tiring, not a bigger max. The study with better lifts had no placebo and doesn't say players were assigned at random.",
+   "safety_label": null,
+   "effect_number": "No pooled number. Leg force at the end of a tiring test: about 27% higher than before iron (P < 0.01). The drop in force during the test eased on iron but not on placebo (P = 0.01).",
+   "real_life": "The best trial hints that your muscles may tire more slowly once low iron is fixed. It doesn't show a bigger max lift.",
+   "groups": [
+    {
+     "group": "Iron-deficiency anemia",
+     "finding": "Not settled. In 23 young women, 8 weeks of iron improved muscle endurance but not strength. There was no comparison group."
+    },
+    {
+     "group": "Low iron stores, no anemia",
+     "finding": "In 20 women, 6 weeks of iron made a leg muscle tire more slowly. Placebo didn't."
+    },
+    {
+     "group": "Normal iron",
+     "finding": "We found no randomized trial that measured strength in people with normal iron."
+    },
+    {
+     "group": "Volleyball players in a hard season",
+     "finding": "In 22 elite women over 11 weeks, ferritin held steady on iron and fell from 60 to 38 ng/mL without it. Total strength rose 26% on iron and 11% without. So iron stopped a drop in stores. There was no placebo, and 18 weeks after they stopped, the two groups were no different."
+    },
+    {
+     "group": "Competitive lifters",
+     "finding": "Four papers from one research team report big gains on iron. We don't count them. None says lifters were assigned at random, and the one we read in full reports a rise in hemoglobin about 9 times what iron trials usually find."
+    }
+   ],
+   "dose": "About 20 mg of actual iron a day in the leg trial. The volleyball players took 105 mg, over twice the daily limit for adults, so don't copy that on your own.",
+   "duration": "6 to 11 weeks",
+   "plain_english": "Don't buy iron just to lift more. We found no good trial in people who lift. If a blood test shows you're low, fixing it may help your muscles last longer in a set, and it's worth doing anyway. If your iron is normal, nothing here says it'll add weight to the bar.",
+   "sources": [
+    {
+     "pmid": "12540406",
+     "doi": "10.1093/ajcn/77.2.441",
+     "title": "Iron supplementation improves progressive fatigue resistance during dynamic knee extensor exercise in iron-depleted, nonanemic women",
+     "first_author": "Brutsaert",
+     "year": 2003,
+     "journal": "The American journal of clinical nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "After treatment, the rate of decrease in MVC was attenuated in the iron group but not in the placebo group (P = 0.01).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30909645",
+     "doi": "10.3390/nu11030696",
+     "title": "The Role of Mineral and Trace Element Supplementation in Exercise and Athletic Performance: A Systematic Review",
+     "first_author": "Heffernan",
+     "year": 2019,
+     "journal": "Nutrients",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "investigated the effect of six weeks of oral Fe (20 mg·day−1 elemental Fe) on maximal voluntary contractions (MVC)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25965846",
+     "doi": "10.1139/apnm-2014-0500",
+     "title": "Iron supplementation prevents a decline in iron stores and enhances strength performance in elite female volleyball players during the competitive season",
+     "first_author": "Mielgo-Ayuso",
+     "year": 2015,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "participated and were counterbalanced into 1 of 2 groups based upon iron status",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30336598",
+     "doi": "10.3390/nu10101526",
+     "title": "Eleven Weeks of Iron Supplementation Does Not Maintain Iron Status for an Entire Competitive Season in Elite Female Volleyball Players: A Follow-Up Study",
+     "first_author": "Mielgo-Ayuso",
+     "year": 2018,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "strength levels were not different between groups 18 weeks after supplementation",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41100554",
+     "doi": "10.1371/journal.pone.0334499",
+     "title": "Efficacy of 8-week oral iron supplementation on fatigue and physical capacity in young women with iron deficiency anemia: An uncontrolled pilot clinical trial",
+     "first_author": "Harrabi",
+     "year": 2025,
+     "journal": "PloS one",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "8 weeks of iron supplementation improve muscle endurance, but not aerobic fitness or muscle strength",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In 40 women runners with low ferritin, 8 weeks of iron did no better than placebo on short all-out sprint tests. A 2025 review of female athletes says low iron without anemia doesn't seem to affect strength and power.",
+   "counter_sources": [
+    {
+     "pmid": "2733574",
+     "doi": "10.1249/00005768-198906000-00006",
+     "title": "The effects of prelatent/latent iron deficiency on physical work capacity",
+     "first_author": "Newhouse",
+     "year": 1989,
+     "journal": "Medicine and science in sports and exercise",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The differences in improvement scores between the two groups on the work capacity and enzyme activity variables were statistically nonsignificant (P greater than 0.05).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39536912",
+     "doi": "10.1016/j.jshs.2024.101009",
+     "title": "Iron deficiency, supplementation, and sports performance in female athletes: A systematic review",
+     "first_author": "Pengelly",
+     "year": 2025,
+     "journal": "Journal of sport and health science",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Iron deficiency does not seem to affect strength and power in athletes with IDNA-1 and -2.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": null,
+     "doi": "10.71016/hnjss/p9t4yt97",
+     "title": "Pakistani Weightlifters and Power Production: Role of Protein Chelated Iron (Iron Bisglycinate / Ferrochel)",
+     "first_author": "Adnan",
+     "year": 2023,
+     "journal": "Human Nature Journal of Social Sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "All players were segregated into two Groups Experimental Group (n=20) and Control Group (n=20).",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "12540406",
+     "who": "Brutsaert 2003: 20 women with low stores, no anemia. Leg tired more slowly on iron. No gain in rested strength reported in the summary",
+     "result": "split"
     }
    ]
   },
@@ -2161,7 +2297,8 @@
   "Fatigue: McClung 2009 is marked split because the summary doesn't make clear whether better vigor was seen in everyone or only in those with anemia. Consistency is moderate because the pooled range is clear of no effect but the pill trials vary. No pooled result covers pills alone.",
   "Endurance uses the 2014 count of 20 trials. Newer reviews are smaller or don't give a performance count in the summary. The review mixes women with and without anemia.",
   "Birth Weight: the range only just clears no effect (0.99 at the edge), so one more trial could change the B. We only cover pills with iron alone, not iron with folic acid.",
-  "Lifting: the only strength trial we found (Mielgo-Ayuso 2015, 22 volleyball players) had better lifts on iron, but its summary doesn't mention a placebo. A Muscle Strength row would be a D with 1 study.",
+  "Muscle Strength: a 2026 review lists the volleyball trial (Mielgo-Ayuso 2015) as randomized, but its own summary says players were balanced by iron status, and the follow-up paper says they were assigned by iron and strength levels with no placebo. We describe it but don't count it. Counting it would make 2 trials and the same D.",
+  "Muscle Strength: Brutsaert 2003 was read as a summary only. It doesn't say how rested strength compared after treatment. Of the four lifter papers from Pakistan, we read one in full and three as summaries.",
   "Restless Legs: Davis 2000 and Wang 2009 were read as abstracts only. The Cochrane review stops in 2017. Our newer search found no other placebo trial of pills.",
   "Depression Symptoms could be called no effect instead of too little research. Both give a D.",
   "Doctors disagree on the ferritin cutoff. We used under 30 ng/mL from JAMA 2025. Trials of tiredness used 50, sleep doctors use 75, and a 2026 JAMA review of restless legs says 100 or less.",
@@ -2624,6 +2761,66 @@
    "tool": "PubMed search_articles",
    "query": "prevalence iron deficiency AND NHANES AND (men OR postmenopausal) AND ferritin AND United States",
    "results": "12 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (grip strength OR handgrip OR hand grip) AND (randomized OR placebo)",
+   "results": "9 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "(ferrous OR iron supplementation) AND (muscle strength OR muscle fatigue OR isometric OR isokinetic OR voluntary contraction) AND randomized controlled trial[pt]",
+   "results": "135 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron deficiency AND (skeletal muscle function OR muscle strength) AND iron treatment AND (meta-analysis[pt] OR systematic review[pt])",
+   "results": "2 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND (soldiers OR military OR recruits) AND (performance OR strength) AND randomized",
+   "results": "38 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron[Title] AND (strength[tiab] OR quadriceps[tiab] OR knee[tiab] OR contraction[tiab]) AND (supplementation[tiab] OR oral[tiab]) AND (placebo[tiab] OR randomized[tiab] OR control group[tiab]) AND humans[mh]",
+   "results": "20 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation AND older adults AND (physical performance OR muscle strength OR sarcopenia) AND anemia AND randomized",
+   "results": "11 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron AND (adolescent girls OR women OR workers) AND (grip strength OR step test OR physical work capacity) AND supplementation AND placebo",
+   "results": "24 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron[Title] AND (grip OR handgrip OR muscle strength OR muscular strength OR muscular endurance) AND (girls OR adolescents OR students OR athletes)",
+   "results": "48 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron supplementation[tiab] AND (athletes OR female soldiers OR recruits) AND (anaerobic power OR muscle function OR strength)",
+   "results": "31 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "iron deficiency[Title] AND (muscle strength OR grip strength OR sarcopenia OR muscle fatigability) AND (oral iron OR iron supplementation OR iron treatment)",
+   "results": "24 hits"
+  },
+  {
+   "tool": "OpenAlex search_works",
+   "query": "(iron OR ferrous) AND supplementation AND (muscle strength OR grip strength OR handgrip OR isokinetic OR knee extension OR muscle fatigue) AND (placebo OR randomized OR control group)",
+   "results": "48 hits; found the lifter papers from Pakistan"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "oral iron supplementation effect on muscle strength, grip strength, one-repetition maximum or knee extension strength",
+   "results": "top 100 read; no further randomized pill trial"
   },
   {
    "tool": "Scite verify_papers",

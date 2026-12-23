@@ -335,10 +335,10 @@
   },
   {
    "claim": "Blood Glucose",
-   "our_grade": "C",
+   "our_grade": "B",
    "their_grade": "B",
    "their_view": "Small improvement in type 2 diabetes.",
-   "agree": "partly"
+   "agree": "yes"
   },
   {
    "claim": "Period Pain",
@@ -379,7 +379,7 @@
    "claim": "Muscle Strength",
    "our_grade": "D",
    "their_grade": "not visible",
-   "their_view": "Two ZMA summaries: no gain in lifting or exercise performance. Also no gain in sleep, which our page doesn't cover.",
+   "their_view": "Two ZMA summaries: no gain in lifting or exercise performance.",
    "agree": "yes"
   },
   {
@@ -387,6 +387,13 @@
    "our_grade": "D",
    "their_grade": "not visible",
    "their_view": "Nothing returned.",
+   "agree": "cannot tell"
+  },
+  {
+   "claim": "Sleep Quality",
+   "our_grade": "C",
+   "their_grade": "not visible",
+   "their_view": "Only the ZMA summary was readable: no gain in sleep. Nothing seen on zinc by itself.",
    "agree": "cannot tell"
   },
   {
@@ -398,7 +405,7 @@
   },
   {
    "claim": "Cancer Risk",
-   "our_grade": "Unclear",
+   "our_grade": "Caution",
    "their_grade": "not visible",
    "their_view": "Nothing returned.",
    "agree": "cannot tell"
@@ -409,5 +416,194 @@
   "clarity": 9,
   "organization": 8,
   "ready": "after fixes"
- }
+ },
+ "resolutions": [
+  {
+   "id": "F1",
+   "action": "fixed",
+   "what": "Read the full text of Zhang 2022 and corrected the doses and years: a 25 to 74 mg group (about 1.4 times), 10 to 14 years (about 1.8 times), and a rough number per 1,000 men. ZMA, daily dose, daily limit and the \"can't overdo it\" myth now match.",
+   "evidence_pmids": [
+    "36326979"
+   ]
+  },
+  {
+   "id": "F2",
+   "action": "fixed",
+   "what": "The count is now 8 (972 people), the trials pooled for days. The 19 stays in studies_basis. The row says how the 2020 lozenge trial came out: no better than a dummy lozenge.",
+   "evidence_pmids": [
+    "38719213",
+    "31980506"
+   ]
+  },
+  {
+   "id": "F3",
+   "action": "fixed",
+   "what": "Unclear is now Caution, labeled \"Possible risk at high doses\". The row says it comes from following men, not trials, and that a shorter study pointed the other way.",
+   "evidence_pmids": [
+    "36326979",
+    "19235036"
+   ]
+  },
+  {
+   "id": "F4",
+   "action": "fixed",
+   "what": "ZMA is a mix, so it is not counted for zinc. Its sleep trials are in the ZMA form and a new myth, \"ZMA helps you sleep\". Zinc by itself has 5 countable trials (3 better, 2 no difference), so it got a Sleep Quality row, graded C. At least 15 of the 69 men in the larger ZMA paper were also in the 16-man one.",
+   "evidence_pmids": [
+    "38257144",
+    "39062445",
+    "39125347",
+    "39377022",
+    "29241421",
+    "32514756",
+    "42842008"
+   ]
+  },
+  {
+   "id": "F5",
+   "action": "fixed",
+   "what": "Reworked by the blood sugar rule. The count is now 9 trials we can confirm measured fasting sugar in type 2 diabetes, not the whole 22-trial review. The 5-trial 2026 review mixes pregnancy, prediabetes and combined products, so it is counter evidence and no longer sets the grade.",
+   "evidence_pmids": [
+    "35946077",
+    "37183697",
+    "42594341",
+    "37870684",
+    "35304727",
+    "35963372"
+   ]
+  },
+  {
+   "id": "F6",
+   "action": "fixed",
+   "what": "The children's group now leads with the 2023 Cochrane review, which found no difference in lung infections. The older 13% result is in the counter evidence.",
+   "evidence_pmids": [
+    "36994923",
+    "27915460"
+   ]
+  },
+  {
+   "id": "F7",
+   "action": "fixed",
+   "what": "The row says the grade is for zinc by itself, that only the full mix clearly protected sight, and that smokers and ex-smokers should pick the AREDS2 version without beta-carotene.",
+   "evidence_pmids": [
+    "11594942",
+    "23644932",
+    "37702300"
+   ]
+  },
+  {
+   "id": "F8",
+   "action": "partly",
+   "what": "Added the nasal zinc warning to the main cold text, and the form now cites three published reports plus the FDA's 2009 warning. We could not open the FDA page, so the count of more than 130 reports is not on the page. The 2004 paper's summary does not name its clinic, so we don't either.",
+   "evidence_pmids": [
+    "15283486",
+    "16467707",
+    "20644061",
+    "19876403"
+   ]
+  },
+  {
+   "id": "F9",
+   "action": "fixed",
+   "what": "The cold dose now says it is about twice the daily limit of 40 mg and to stop when the cold does.",
+   "evidence_pmids": [
+    "28515951",
+    "38999082"
+   ]
+  },
+  {
+   "id": "F10",
+   "action": "partly",
+   "what": "The football trial is named (Brilla and Conte, 2000), with a note that it is not in PubMed and that we could not confirm who paid for it. The added herbs in the other trial's ZMA product are in the ZMA form.",
+   "evidence_pmids": [
+    "18500945",
+    "38257144"
+   ]
+  },
+  {
+   "id": "F11",
+   "action": "fixed",
+   "what": "The 1981 trial is no longer counted, because we could not open its result. The count is 1 and the grade stays D.",
+   "evidence_pmids": [
+    "7016162",
+    "30191561"
+   ]
+  },
+  {
+   "id": "F12",
+   "action": "fixed",
+   "what": "The grade reason now says only 2 of the 6 trials were rated low risk of bias.",
+   "evidence_pmids": [
+    "39683510"
+   ]
+  },
+  {
+   "id": "F13",
+   "action": "fixed",
+   "what": "Added: \"Fluids come first, and a doctor should guide zinc for a child.\"",
+   "evidence_pmids": [
+    "39641338"
+   ]
+  },
+  {
+   "id": "F14",
+   "action": "fixed",
+   "what": "Daily pills now read \"about half a day shorter on average\", and depression reads \"hasn't been shown to lift your mood\". The 30-woman trial is in the groups.",
+   "evidence_pmids": [
+    "38719213",
+    "20087376"
+   ]
+  },
+  {
+   "id": "Cold Duration",
+   "action": "disputed",
+   "what": "Kept at C. Low doses found nothing, children saw no clear gain, the trials vary a lot (I² 97%), and the 2020 trial at 78 mg a day failed. The gain shows up only in part of the trials, which the rubric calls low consistency.",
+   "evidence_pmids": [
+    "38719213",
+    "28515951",
+    "39478818",
+    "31980506"
+   ]
+  },
+  {
+   "id": "Blood Glucose",
+   "action": "fixed",
+   "what": "Moved from C to B, matching the blind grade. Reviews in type 2 diabetes agree on a clear drop but the trials vary and some reviews disagree, which is moderate consistency.",
+   "evidence_pmids": [
+    "35946077",
+    "37183697",
+    "37870684",
+    "35963372"
+   ]
+  },
+  {
+   "id": "PMS Symptoms",
+   "action": "disputed",
+   "what": "Kept at C. We could confirm only 3 separate trials, because two papers describe what looks like the same 60 women. Fewer than 4 trials is a C. The reviewer agrees.",
+   "evidence_pmids": [
+    "28188965",
+    "31154571",
+    "35226276",
+    "40737185"
+   ]
+  },
+  {
+   "id": "Depression Symptoms",
+   "action": "disputed",
+   "what": "Kept at C. The 5 trials are tiny, the range almost touches no effect, and reviews disagree on who gains, so quality is rated serious concerns. The reviewer calls this fair.",
+   "evidence_pmids": [
+    "32885249",
+    "32829928",
+    "33641635"
+   ]
+  },
+  {
+   "id": "Cancer Risk",
+   "action": "fixed",
+   "what": "Moved from Unclear to Caution, matching the blind grade.",
+   "evidence_pmids": [
+    "36326979",
+    "19235036"
+   ]
+  }
+ ]
 }
