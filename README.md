@@ -9,8 +9,7 @@ index.html                              Home (calculator grid)
 calorie-calculator-tdee/index.html      TDEE / calorie calculator
 protein-calculator-1/index.html         Protein calculator
 vo2-max-calculator/index.html           VO2 max calculator
-1-rep-max-calculator/index.html         One-rep max calculator
-strength-standards-calculator/index.html
+1-rep-max-calculator/index.html         One-rep max, then your strength level (was its own page until Dec 2026)
 muscle-gain-potential-calculator/index.html
 how-long-should-i-diet-calculator/index.html
 fiber-calculator/                       Fiber calculator (see "Fiber Calculator" below)
@@ -86,7 +85,7 @@ how many people you beat on a bell curve, then try a What If. Built from Tony's 
 | `tests/rank-engine.test.js`, `tests/rank-tests.test.js` | In `npm test`: the data against the Python version, common sense (a 315 squat beats nearly everyone), and every group, limit and format |
 | `tests/page-trips.browser.js` | Home into every tool and back, piece by piece, with slow scripts too. `tools/motion/film.js` makes frame sheets of the same movements |
 | `tests/steppers.browser.js` | The "- value +" buttons on every calculator: a tap is one step, holding keeps going, and scrolling with a thumb on one changes nothing |
-| `tests/answers.browser.js` | Every calculator: switching units converts what's typed, a changed answer clears the old result, nothing is wider than a phone. Plus strength levels against their own table, and no TDEE target below BMR. Add a new calculator to its list |
+| `tests/answers.browser.js` | Every calculator: switching units converts what's typed, a changed answer clears the old result, nothing is wider than a phone. Plus the 1-Rep Max page's strength levels against their own table, its errors and its Back button, and no TDEE target below BMR. Add a new calculator to its list |
 | `tests/where-do-you-rank.browser.js` | The whole visit in a browser, with a fake Supabase: `node tests/where-do-you-rank.browser.js` |
 
 Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitemap.xml`, `tools/spacing-check.js`,
@@ -100,7 +99,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   against lifters, the mile and 5K against runners. Every new result opens on that crowd.
   Height, waist, arm, pulse and VO2 max have no tabs: only Everyone. For the barbell lifts, lifters are the trained part of the same world
   model, so the two tabs can't contradict each other; the others have a `"crowd"` block in `world-params.json`. Where lifters sit was set
-  between gym members who were tested and people who log lifts online, then checked against the Strength Standards calculator's levels:
+  between gym members who were tested and people who log lifts online, then checked against the strength levels on the 1-Rep Max page:
   its intermediate lifter beats roughly 8 in 10 lifters their size (68% to 88%, by lift and sex; held by `tests/rank-tests.test.js`). These are estimates too.
   At every age no more people of a crowd reach a mark than on Everyone, and it is never the easier crowd; the test holds both.
 - **The ranks are estimates, not measurements.** Nobody has tested the whole world. For each test the model starts from published

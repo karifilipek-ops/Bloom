@@ -59,7 +59,7 @@ function line(points) {      // straight lines through [z, score], score on a lo
 function lift(t, s, who, kg, only) {
   const parts = [], size = kg ? Math.pow(kg / s.bodyweight, 0.6) : 1;
   // kg: people of about one body weight. The site never splits by it; tests/rank-tests.test.js uses it to check the lifts
-  // against the Strength Standards calculator, whose levels are per body weight.
+  // against the strength levels on the 1-Rep Max calculator, whose levels are per body weight.
   // They are more alike than everybody: take out the part of the spread that body size makes
   const inside = (c) => kg ? Math.sqrt(c * c - 0.12 * 0.12) : c;
   for (const [i, w] of who) {

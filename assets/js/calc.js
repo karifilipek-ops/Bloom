@@ -83,7 +83,7 @@ window.Bloom = (function () {
     });
     var initial = remembered && buttons.some(function (b) { return b.dataset.value === remembered; })
       ? remembered
-      : (buttons.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || buttons[0]).dataset.value;
+      : (buttons.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0] || (group.hasAttribute("data-unset") ? { dataset: { value: "" } } : buttons[0])).dataset.value;      // data-unset: nothing is picked until they pick it
     set(initial);
     return function () { return group.dataset.value; };
   }
@@ -159,7 +159,7 @@ window.Bloom = (function () {
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var jobs = [];
     $$(COUNT_SEL, root).forEach(function (el) {
-      if (el.closest(".goal")) return; // the TDEE goal picker animates itself
+      if (el.closest(".goal, [data-still]")) return; // the TDEE goal picker animates itself; a table of fixed reps and shares stays still
       var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), node, i = 0;
       var prev = el.__counted || {};
       el.__counted = {};
@@ -267,9 +267,10 @@ window.Bloom = (function () {
     shownFor = answers(results);
   }
 
-  function show(el) {
+  function show(el, stay) {                            // stay: put back as it was (Back button), so no count-up and no scrolling
     el.hidden = false;
     hideWhenStale(el);
+    if (stay) return;
     countUp(el);
     // Go to the result unless its headline card is already fully in view (a short or sideways screen, a phone keyboard).
     var main = el.querySelector(".big.main") || el, vv = window.visualViewport;

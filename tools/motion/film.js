@@ -14,6 +14,7 @@ const openForm = async (p, id = "squat", cat = "strength") => { await openTool(p
 const fill = async (p) => { await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.fill("#reps", "1"); await sleep(p, 200); };
 const openResult = async (p) => { await openForm(p); await fill(p); await p.click("#rk-submit"); await sleep(p, 2600); };
 const openTwo = async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 600); await p.fill("#value", "405"); await p.fill("#reps", "1"); await p.click("#rk-submit"); await sleep(p, 2600); };
+const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-calculator/"); await sleep(p, 1800); await p.click(`[data-name=lift] [data-value=${lift}]`); await p.fill("#weight", "225"); await p.click('[data-name=reps] [data-value="5"]'); await sleep(p, 300); };
 const SCENES = {
   "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
   "rank:sheet": { before: openTool, act: (p) => p.click("[data-test=squat]"), ms: 700 },
@@ -39,7 +40,10 @@ const SCENES = {
   "tdee:sex": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); }, act: (p) => p.click("[data-name=sex] [data-value=f]"), ms: 600 },
   "tdee:pace": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); await p.fill("#weight", "180"); await p.click("[data-name=hours] button >> nth=2"); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.locator(".goal-target").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: (p) => p.click("#g-pace button >> nth=1"), ms: 800 },
   "tdee:goal-greyed": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); await p.fill("#weight", "180"); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.locator(".goal-target").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: async (p) => { await p.click("[data-name=goal] [data-value=bulk]"); await sleep(p, 600); await p.click("[data-name=goal] [data-value=cut]"); }, ms: 1300 },
-  "strength:units": { before: async (p) => { await p.goto(BASE + "/strength-standards-calculator/"); await sleep(p, 1500); await p.fill("#bw", "180"); await p.fill("#w-squat", "225"); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.locator("[data-name=units]").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
+  "orm:calculate": { before: async (p) => { await openMax(p); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
+  "orm:level": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await sleep(p, 300); }, act: (p) => p.click("#lvl-go"), ms: 1500 },
+  "orm:change": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1600); }, act: (p) => p.click("#lvl-edit"), ms: 900 },
+  "orm:units": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.locator("[data-name=units]").scrollIntoViewIfNeeded(); await sleep(p, 500); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
 const scene = (n) => { const m = n.match(/^(trip|back|direct):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];
