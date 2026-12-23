@@ -377,6 +377,16 @@ const CASES = {
       await t.done("numbers under the graph " + width);
     }));
   },
+  async "a pulse nobody has at rest gets no rank and no share"() {
+    await Promise.all([[320, 568], [390, 844], [1280, 900]].map(async ([width, height]) => {
+      const t = await open({ context: { viewport: { width, height } } }), p = t.page; await t.start("resting_heart_rate"); await p.click("#sex [data-value=m]"); await p.fill("#value", "200"); await p.click("#rk-submit"); await p.waitForTimeout(700);
+      const said = await p.evaluate(() => { const e = [...document.querySelectorAll("#form *")].filter((n) => !n.children.length && /very high/.test(n.textContent) && n.offsetHeight).pop(), r = e && e.getBoundingClientRect(); return e ? [e.textContent.trim(), r.top >= 0 && r.bottom <= innerHeight].join("|") : "nothing"; });
+      eq(said, "That\u2019s very high for a resting pulse. Sit still for five minutes and count again. Still over 140? Call a doctor.|true", width + " asks for a recount, in view");
+      await p.fill("#value", "62"); await p.click("#rk-submit"); await t.results(); ok(/^LOWER THAN \d+% OF MEN WORLDWIDE$/.test(await t.text("#rk-cap")), width + " then ranks a real one: " + await t.text("#rk-cap"));
+      for (const box of ["#rk-score", "#rk-what"]) { await p.fill(box, "200"); await p.waitForTimeout(500); ok(/^Enter 25 to 140 bpm$/i.test(await t.text(box === "#rk-score" ? "#rk-cap" : "#rk-then")), width + " " + box + " says what fits"); await p.press(box, "Enter"); await p.waitForTimeout(200); ok(/^62/.test(await p.inputValue(box)), width + " " + box + " goes back to 62: " + await p.inputValue(box)); }
+      await t.done("pulse " + width);
+    }));
+  },
   async "typing a score: half-typed numbers leave nothing behind"() {
     const t = await open(), p = t.page, ticks = () => p.evaluate(() => [...document.querySelectorAll("#rk-chart .rk-tick")].map((e) => e.textContent + "@" + Math.round(e.getAttribute("x"))).join()); await t.bench(315);
     const type = async (sel, v) => { await p.click(sel); await p.waitForTimeout(50); await p.keyboard.press("Control+A"); await p.keyboard.type(v); }, first = await ticks();
@@ -538,6 +548,16 @@ const CASES = {
       await t.back(); await t.start("ffmi"); eq((await look()).open, false, at + ": shut the next time"); await t.done("pictures in view " + at);
     }
   },
+  async "body fat pictures come into view on a very slow phone, and scrolling by hand wins"() {
+    await Promise.all([20, 1].map(async (rate) => {
+      const t = await open({ context: { reducedMotion: "no-preference" } }), p = t.page, slow = await t.ctx.newCDPSession(p); await t.start("ffmi"); await p.waitForTimeout(900);
+      const seen = () => p.evaluate(() => { const a = document.querySelector("#rk-entry .rk-bottom-body").getBoundingClientRect(); return [...document.querySelectorAll(".bf-card")].filter((c) => c.offsetHeight && c.getBoundingClientRect().top >= a.top && c.querySelector(".r").getBoundingClientRect().bottom <= a.bottom).length; });
+      await slow.send("Emulation.setCPUThrottlingRate", { rate }); await p.click(".bf-guide summary"); await p.waitForTimeout(rate > 1 ? 1500 : 500); await p.click("#bf-sex [data-value=f]");
+      if (rate > 1) { let n = 0; for (let i = 0; i < 24 && n < 9; i++) { await p.waitForTimeout(250); n = await seen(); } eq(n, 9, "slowed " + rate + " times: every picture in view"); }
+      else { await p.waitForTimeout(120); const at = await p.evaluate(() => { const a = document.querySelector("#rk-entry .rk-bottom-body"); a.dispatchEvent(new WheelEvent("wheel", { deltaY: -200, bubbles: true })); a.scrollTop = 40; return a.scrollTop; }); await p.waitForTimeout(700); eq(await p.evaluate(() => document.querySelector("#rk-entry .rk-bottom-body").scrollTop), at, "scrolled back up by hand: it stays there"); }
+      await slow.send("Emulation.setCPUThrottlingRate", { rate: 1 }); await t.done("slow pictures " + rate);
+    }));
+  },
   async "the slider's handle stays inside its track"() {
     for (const width of [320, 390, 1280]) { const t = await open({ context: { viewport: { width, height: 844 } } }), p = t.page; await t.bench(225);
       for (const f of [0, 0.5, 1]) { const o = await p.evaluate((x) => { const g = document.getElementById("rk-range"); g.value = x; g.dispatchEvent(new Event("input", { bubbles: true })); const r = g.getBoundingClientRect(), k = g.parentNode.getBoundingClientRect(); return [r.left - k.left, k.right - r.right, getComputedStyle(g.parentNode, "::before").backgroundImage.includes("calc") || +getComputedStyle(g.parentNode).getPropertyValue("--p")]; }, f); ok(o[0] >= -0.5 && o[1] >= -0.5, width + " at " + f + ": the handle runs between the track's ends: " + o.slice(0, 2)); }
@@ -584,7 +604,7 @@ const CASES = {
     const v = await q.locator("#height").boundingBox(); await q.reload(); await u.start("height"); await q.waitForFunction(() => !document.body.classList.contains("rk-hush")); await q.mouse.click(v.x + v.width / 2, (await q.locator(".rk-hstep").boundingBox()).y + 4); eq(await q.evaluate(() => document.getElementById("height").classList.contains("is-unset")), false, "a tap anywhere in the bar's height says yes"); await u.done("height by mouse");
   },
   async "an untouched What If goes along with an edited result, on one side of YOU"() {
-    const t = await open({ context: { reducedMotion: "no-preference" } }), p = t.page; await t.bench(225); await p.waitForTimeout(1800);
+    const t = await open({ context: { reducedMotion: "no-preference" } }), p = t.page; await t.bench(225); await p.waitForTimeout(1800); await p.waitForFunction(() => !document.querySelector(".rk-roll")); await p.waitForTimeout(200);
     for (const to of ["185", "245", "150"]) {
       await p.evaluate(() => { window.film = []; let n = 0; const go = () => { const q = +document.querySelector("#rk-chart .rk-sq").getAttribute("x") + 5, l = document.querySelector("#rk-chart .rk-whatl"), lead = document.querySelector("#rk-chart .rk-lead").getAttribute("d").match(/^M([\d.]+)/), r = document.querySelector("#rk-chart .rk-dia").getAttribute("d").match(/l([\d.]+)/); film.push([+l.getAttribute("x") - q, Math.abs(lead[1] - q), +r[1]]); if (n++ < 60) requestAnimationFrame(go); }; go(); });
       await p.fill("#rk-score", to); await p.waitForFunction(() => film.length > 60); const f = await p.evaluate(() => film);
@@ -632,7 +652,8 @@ const CASES = {
   async "the result is the biggest number and everything fits, at both extremes"() {
     const t = await open(), p = t.page, L = [["bench_press", { "#value": "785" }, "m"], ["run_5k", { "#t-m": "12", "#t-s": "40" }, "m"], ["run_5k", { "#t-m": "75", "#t-s": "10" }, "f"], ["resting_heart_rate", { "#value": "40" }, "m"]];
     for (const [id, f, sex] of L) { await t.start(id); for (const k in f) await p.fill(k, f[k]); await p.click(`#sex [data-value=${sex}]`); await p.click("#rk-submit"); await t.results();
-      for (const width of [320, 390, 1280]) { await p.setViewportSize({ width, height: 844 }); await p.waitForTimeout(150);
+      for (const width of [320, 390, 1280]) { await p.setViewportSize({ width, height: 844 }); await p.waitForTimeout(150); await p.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth, null, { timeout: 3000 }).catch(() => {});      // redrawn at the new width; a page that stays too wide still fails below
+       
         const m = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), z = (s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize), a = r(".rk-num"), c = r(".rk-card"), l = r("#rk-then"), i = r(".rk-if"); return { inside: c.right - a.right, size: z("#rk-score"), gap: r(".rk-best").left - a.right, end: c.right - r("#rk-pct").right, line: Math.min(l.left - i.left, i.right - l.right), over: document.documentElement.scrollWidth - innerWidth, off: (() => { const f = r(".rk-field"), n = r("#rk-what"), u = r("#rk-what-u"); return Math.abs((n.left - f.left) - (f.right - (u.width ? u.right : n.right))); })() }; });
         ok(m.off <= 2.5 && m.inside >= 16 && m.size === 36 && m.gap >= 14 && m.end >= 14 && m.end <= 20 && m.line >= 6 && m.over <= 0, id + " at " + width + ": " + JSON.stringify(m)); }
       await p.setViewportSize({ width: 390, height: 844 }); await t.back(); await p.waitForTimeout(100); }
