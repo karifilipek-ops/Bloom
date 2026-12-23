@@ -65,6 +65,7 @@
           <div class="seg chips" id="reps" data-name="reps" data-unset role="group" aria-labelledby="reps-l">
             <button data-value="1">1</button><button data-value="2">2</button><button data-value="3">3</button><button data-value="4">4</button><button data-value="5">5</button><button data-value="6">6</button><button data-value="7">7</button><button data-value="8">8</button><button data-value="9">9</button><button data-value="10">10</button>
           </div>
+          <div class="hint">Use a hard set of 10 or fewer, where you had 1–2 reps left at most.</div>
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
@@ -271,6 +272,8 @@
         // Once you've given your body details they count for every lift after that: no need to ask again.
         B.show(results, quiet);
         level();
+        // Calculated again with the form still in view: your level is part of the answer, so bring both up, not only the new max.
+        if (!quiet && !$("lvl-out").hidden && $("lvl-card").getBoundingClientRect().bottom > seen()) results.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
       }
       function metric() { return units() === "metric"; }
       function unit() { return metric() ? " kg" : " lb"; }
@@ -290,7 +293,7 @@
         f: { squat: [0.5, 0.75, 1.25, 1.75, 2.25], bench: [0.25, 0.5, 0.75, 1.0, 1.35], deadlift: [0.75, 1.0, 1.5, 2.0, 2.6] }
       };
       var EXPONENT = 0.67;                                              // allometric scaling: strength ∝ bodyweight^0.67
-      var BW_KG = [30, 300];                                            // outside this it's a typo, and the levels mean nothing
+      var BW_KG = [29.9, 300];                                          // 66 lb is 29.94 kg; outside this it's a typo, and the levels mean nothing
 
       function to(v, step) { return Math.round(v / step) * step; }
       function say(v) { return B.fmt(v, metric() ? 1 : 0).replace(/\.0$/, ""); }
@@ -323,8 +326,9 @@
         var done = Math.max(0, Math.min(1, (mine - lo) / (hi - lo || 1)));      // how far toward the next level
         $("r-lvl-lift").textContent = NAMES[which];
         $("r-level").textContent = at < 0 ? "Untrained" : LEVELS[at];
-        $("r-level-m").textContent = at < 0 ? "Not at the Beginner weight yet. Everyone starts here." : MEANS[at];
+        $("r-level-m").textContent = at < 0 ? "Not at the Beginner weight yet. Everyone starts here." : MEANS[at] + (at > 2 && $("age").value !== "1" ? ", adjusted for your age" : "");
         $("r-level-s").textContent = at < 4 ? say(std[at + 1] - mine) + unit() + " to " + LEVELS[at + 1] : "Top level reached";
+        $("lvl-rungs").className = metric() ? "kg" : "";
         $("lvl-rungs").innerHTML = LEVELS.map(function (n, i) {
           return '<li class="' + (i <= at ? "on" : "") + (i === at ? " me" : "") + '"' + (i === at ? ' aria-current="true"' : "") + "><span>" + n + "</span><span>" + say(std[i]) + "+<small>" + unit() + "</small></span></li>";
         }).reverse().join("") + (at < 0 ? '<li class="on me" aria-current="true"><span>Untrained</span></li>' : "");
@@ -349,7 +353,7 @@
       var EASE = "cubic-bezier(.22, 1, .36, 1)";
       function swap(part, move, then) {
         var old = PARTS.filter(function (p) { return !$(p).hidden; })[0], me = ++turn;
-        var still = !box.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+        var still = !box.animate || calm();
         PARTS.concat("lvl").forEach(function (p) { if ($(p).getAnimations) $(p).getAnimations().forEach(function (a) { a.cancel(); }); });
         function change() { PARTS.forEach(function (p) { $(p).hidden = p !== part; }); }
         if (!move || still || old === part) { change(); if (part === "lvl-out") climb(still); if (then) then(); return; }
@@ -371,11 +375,12 @@
         $("lvl-you").animate([{ transform: "translateY(calc(50% + " + h + "px))" }, { transform: "translateY(50%)" }], up);
       }
       // Bring what just changed into view, unless all of it already is.
+      function seen() { var vv = window.visualViewport; return Math.min(window.innerHeight, vv ? vv.height * vv.scale : Infinity); }
+      function calm() { return !!window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
       function reach(el) {
-        var r = el.getBoundingClientRect(), vv = window.visualViewport, seen = Math.min(window.innerHeight, vv ? vv.height * vv.scale : Infinity);
-        if (r.top >= 0 && r.bottom <= seen) return;
-        var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-        $("lvl-h").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+        var r = el.getBoundingClientRect();
+        if (r.top >= 0 && r.bottom <= seen()) return;
+        $("lvl-h").scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
       }
       function changed() { document.dispatchEvent(new CustomEvent("bm:result-changed")); }      // the Save card's copy follows the level
 
