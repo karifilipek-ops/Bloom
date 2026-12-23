@@ -1,371 +1,531 @@
 {
- "slug": "vitamin-c",
- "reviewed": "2026-12-23",
- "visitor_conclusion": "Taking vitamin C every day makes colds slightly shorter but doesn't stop them, starting once you're sick doesn't help, and it does nothing for lifting, heart disease or cancer. 200 mg is plenty, and men should avoid 1,000 mg a day because of kidney stones.",
- "right_conclusion": true,
- "blind_grades": [
-  {
-   "claim": "Cold Duration",
-   "ours": "B",
-   "mine": "C",
-   "my_effect": "small (about 8% in adults, 14% in children, taken daily: roughly half a day off a week-long adult cold, right at the 0.5-day line; nothing consistent when started once sick), low consistency, some_concerns",
-   "my_studies": "about 30 (31 comparisons in Cochrane 2013)",
-   "why_if_different": "Ours is B, mine C. I read the adult figure (8% of a 7-day cold, about 0.56 days, CI about 0.2 to 0.8) as sitting on the 0.5-day trivial line and so marked consistency low. On a second look, both pools of daily use in adults (Cochrane 8%, Abioye 2021 9%, about 0.6 days) land just over the line and none lands under it, so B is defensible under the rubric. It is a borderline B and the page should say so (F2)."
+  "slug": "vitamin-c",
+  "reviewed": "2026-12-23",
+  "visitor_conclusion": "Taking vitamin C every day makes colds slightly shorter but doesn't stop them, starting once you're sick doesn't help, and it does nothing for lifting, heart disease or cancer. 200 mg is plenty, and men should avoid 1,000 mg a day because of kidney stones.",
+  "right_conclusion": true,
+  "blind_grades": [
+    {
+      "claim": "Cold Duration",
+      "ours": "B",
+      "mine": "C",
+      "my_effect": "small (about 8% in adults, 14% in children, taken daily: roughly half a day off a week-long adult cold, right at the 0.5-day line; nothing consistent when started once sick), low consistency, some_concerns",
+      "my_studies": "about 30 (31 comparisons in Cochrane 2013)",
+      "why_if_different": "Ours is B, mine C. I read the adult figure (8% of a 7-day cold, about 0.56 days, CI about 0.2 to 0.8) as sitting on the 0.5-day trivial line and so marked consistency low. On a second look, both pools of daily use in adults (Cochrane 8%, Abioye 2021 9%, about 0.6 days) land just over the line and none lands under it, so B is defensible under the rubric. It is a borderline B and the page should say so (F2)."
+    },
+    {
+      "claim": "Respiratory Infections",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none/trivial (RR 0.97, 0.94 to 1.00, general public; RR 0.48 in 5 extreme-stress trials goes in groups), high consistency, good/some",
+      "my_studies": "24 general-community comparisons, 29 in all",
+      "why_if_different": null
+    },
+    {
+      "claim": "Blood Pressure",
+      "ours": "B",
+      "mine": "B",
+      "my_effect": "small (top number down about 3 mmHg, Lbban 2023; 3.8 Juraschek 2012; 3.7 Kosari 2026), moderate consistency, some_concerns (low certainty). C would be right if healthy people alone fall under 2",
+      "my_studies": "20 (Lbban), 29 in Juraschek",
+      "why_if_different": null
+    },
+    {
+      "claim": "Heart Disease",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none (HR 0.99 and RR 1.02 in two very large trials), high consistency, good",
+      "my_studies": "2",
+      "why_if_different": null
+    },
+    {
+      "claim": "All-Cause Mortality",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none (RR 1.02, 0.98 to 1.07), high consistency, good/some",
+      "my_studies": "29 (Bjelakovic, mostly mixes)",
+      "why_if_different": "Same grade. I counted the 29 trials in Bjelakovic, which are mostly mixes. Ours counts the one trial of vitamin C alone, which is the right way under the combination rule."
+    },
+    {
+      "claim": "Cancer Risk",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none (RR 1.00, 0.95 to 1.05), high consistency, good",
+      "my_studies": "7 (Lee 2015), only 2 test vitamin C separately",
+      "why_if_different": "Same grade. My count came from a pool that included mixes and smaller trials. Ours counts the two large trials of vitamin C alone."
+    },
+    {
+      "claim": "Endurance",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none (Clifford 2020 SMD -0.01; single vitamin C trials flat), moderate consistency, serious/some concerns",
+      "my_studies": "about 6 to 8 of vitamin C alone",
+      "why_if_different": null
+    },
+    {
+      "claim": "Muscle Soreness",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "none (Righi 2020 no effect), moderate consistency, some_concerns",
+      "my_studies": "about 7",
+      "why_if_different": null
+    },
+    {
+      "claim": "Muscle Mass",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too_little_research for vitamin C alone; with vitamin E no benefit and a mixed hint of blunted gains (Bjornsen worse, Paulsen same, Dutra split)",
+      "my_studies": "0 of vitamin C alone; about 5 with vitamin E",
+      "why_if_different": null
+    },
+    {
+      "claim": "Blood Glucose",
+      "ours": "C",
+      "mine": "C",
+      "my_effect": "small in type 2 diabetes (Ashor about -8 mg/dL; Mason HbA1c -0.54), low consistency, serious_concerns (very low certainty)",
+      "my_studies": "22 (Nosratabadi 2023)",
+      "why_if_different": null
+    },
+    {
+      "claim": "Iron Levels",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "trivial (hemoglobin +0.14 g/dL on top of iron pills), high consistency, some_concerns",
+      "my_studies": "10",
+      "why_if_different": null
+    },
+    {
+      "claim": "Skin Aging",
+      "ours": "D",
+      "mine": "D",
+      "my_effect": "too_little_research for pills (one small trial, no gain)",
+      "my_studies": "1",
+      "why_if_different": null
+    },
+    {
+      "claim": "Kidney Stones",
+      "ours": "Caution",
+      "mine": "Caution",
+      "my_effect": "more stones in men at 1,000 mg+ from pills (HR 1.19); not in women; not from food",
+      "my_studies": "0 trials counted stones (9 measured urine oxalate)",
+      "why_if_different": null
+    },
+    {
+      "claim": "Iron Overload",
+      "ours": "Caution",
+      "mine": "Caution",
+      "my_effect": "risk for people with hemochromatosis; healthy people's iron stores did not move",
+      "my_studies": "0",
+      "why_if_different": null
+    },
+    {
+      "claim": "Blood Test Errors",
+      "ours": "Caution",
+      "mine": "Caution",
+      "my_effect": "can fake glucose sensor, urine dipstick and stool blood results",
+      "my_studies": "1 to 2",
+      "why_if_different": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "where": "Endurance (groups, counter_evidence, counter_sources) and Myths: Gomez-Cabrera 2008",
+      "problem": "The quote behind 'a 2008 trial of 14 men found 1 g a day held back endurance gains' (P=0.014, 'hampered endurance capacity') is most likely the rat result. A free full-text review of the paper (Nikolaidis 2012) reports endurance capacity only in rats (up 187% without vitamin C, 26% with it). In the men only VO2max was measured: up 22% without vitamin C, and up 11% with it, which was not significant. That review gives no direct test between the two groups of men. I could not open the original full text.",
+      "fix": "Say what the men showed: 'fitness rose 11% on vitamin C and 22% without it, in 14 men, only 5 of them on vitamin C by the abstract'. Say the clear result was in rats. Replace or relabel the quote, and check the original before keeping the trial counted as 'worse' (it may be 'split'). The D doesn't change.",
+      "evidence_pmids": [
+        "18175748",
+        "22928084"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "where": "Cold Duration: effect_number, grade_reason, unsure",
+      "problem": "The adult effect is about 0.56 days on a 7-day cold (CI about 0.2 to 0.8), against a trivial line of 0.5 days. The page never says it only just clears the line, and the unsure note still says cold length is not in the cut-off table, which it now is. There is no 'Adults' group line, although children have one.",
+      "fix": "Give the adult figure in days in effect_number, add an 'Adults' group, say in grade_reason that it only just counts as small, delete the outdated unsure note, and cite Abioye 2021 (adults, 9% shorter, CI 2% to 16%) as support. B can stay. C would also be defensible.",
+      "evidence_pmids": [
+        "23440782",
+        "33472840"
+      ]
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "where": "Cold Duration: group 'How bad the cold feels' and plain_english",
+      "problem": "'About 15% milder' leaves out that Keya 2022, one of this row's own sources, found no clear effect on severity (SMD 0.14, CI -0.02 to 0.30). 'The rough days got shorter, not the sniffly ones' rests on five comparisons in Hemilä 2023, all of which had already shown a clear benefit on severe symptoms, so it is not a general finding.",
+      "fix": "Write: 'One review found colds about 15% milder with at least 1 g a day; another found no clear change.' Drop the rough-days sentence or say it comes from five selected comparisons.",
+      "evidence_pmids": [
+        "38082300",
+        "34967304"
+      ]
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "where": "Blood Pressure: groups and studies_basis",
+      "problem": "The page doesn't say how much of the evidence comes from people with health conditions, or that no figure for healthy people is given in the source's abstract. 'Much like everyone else' for high blood pressure reads as a comparison with healthy people. The source gives -3.2 for high blood pressure, -4.6 for diabetes and -3.0 for all trials together, and calls the first two 'more pronounced'. An earlier review of 29 oral trials found -4.85 in high blood pressure and -3.84 overall. The page also never says the number is from pills.",
+      "fix": "Say the trials are of pills, that several were in people with high blood pressure or diabetes, that the drop looks a little bigger there, and that we found no separate number for healthy people. Remove 'much like everyone else'. Add Juraschek 2012, which only took oral trials. The B stands: three pools are all above the 2-point line.",
+      "evidence_pmids": [
+        "37791386",
+        "22492364",
+        "41784995"
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "where": "Kidney Stones: groups, effect_number, counter_evidence, dose",
+      "problem": "Men, women, food and pills are kept apart correctly, but the page only shows the 1,000 mg supplement figure. In the same study men's total intake (food plus pills) was already linked to more stones at 500 to 999 mg a day (HR 1.29, CI 1.04 to 1.60), and more at 1,000 mg and up (HR 1.43, 1.15 to 1.79). Also missing: a second men's cohort (Thomas 2013) and a 2019 pool of four studies that agrees on men but not women. The opposite evidence is missing too: an earlier look at US male health workers found no link (RR 0.78, CI 0.54 to 1.11), so 'counter_evidence: null' is wrong.",
+      "fix": "Add the total-intake figures to the Men group, add the 2019 pool and the Thomas cohort to the sources, and put the 1996 null result in counter_evidence. Keep Caution.",
+      "evidence_pmids": [
+        "26463139",
+        "30178451",
+        "23381591",
+        "8618271"
+      ]
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "where": "Missing row: Uric Acid",
+      "problem": "The name is now in claims.json, tart cherry already has the row, and there are 13 to 16 pooled trials. People with gout search for this. proposed_claims still lists it as a new name.",
+      "fix": "Add Uric Acid: C, small, improves, 16 trials, consistency low, some_concerns. Number: -0.35 mg/dL (CI -0.66 to -0.03, 13 trials, 556 people). It is barely over the 0.3 line, only 6 of the 13 trials were clear alone, and leaving out one trial takes it to -0.20. A 2026 trial (600 mg, 40 adults with raised uric acid) saw a 0.48 drop after a week that had faded to 0.32 by week two, with no difference between the groups. Put Physicians' Health Study II in groups (500 mg a day, 14,641 men, new gout HR 0.88, CI 0.77 to 0.99, looked at afterwards and self-reported). Say it doesn't replace gout medicine.",
+      "evidence_pmids": [
+        "21671418",
+        "34280483",
+        "41739218",
+        "35575611"
+      ]
+    },
+    {
+      "id": "F7",
+      "severity": "medium",
+      "where": "Forms: no entry for vitamin C by vein",
+      "problem": "IV vitamin C appears only inside Cancer Risk and Blood Test Errors. Someone looking under forms finds nothing, although drips are widely sold.",
+      "fix": "Add a 'By vein (IV drips)' entry: a different treatment that reaches blood levels pills can't, not covered by any grade on this page, with its own risks (kidney damage, red blood cell breakdown in G6PD deficiency, false glucose meter readings).",
+      "evidence_pmids": [
+        "33668681"
+      ]
+    },
+    {
+      "id": "F8",
+      "severity": "medium",
+      "where": "Missing answers: immune function, wound healing, inflammation, LDL cholesterol, blood flow",
+      "problem": "'Does it boost your immune system?' is the most common reason people buy this and is never answered in those words. Wound healing is absent, though trials exist in diabetic foot ulcers (four, 500 to 1,000 mg a day) and after joint surgery (ten). Listed claim names with pooled vitamin C trials but no row: Inflammation (CRP -0.23 mg/L, CI -0.44 to -0.03, in one pool and -0.73 in another, either side of the 0.3 line), LDL Cholesterol (no change overall, -7.9 mg/dL in people with high cholesterol) and Blood Flow (44 trials, SMD 0.50, pills and IV mixed).",
+      "fix": "Add an immune system line to Myths or the Respiratory Infections text: it doesn't stop most people catching colds. Add Inflammation (likely C, low consistency) and LDL Cholesterol (likely D overall, with the high-cholesterol group shown). Propose Wound Healing as a new name. Blood Flow needs the oral-only trials split out before grading.",
+      "evidence_pmids": [
+        "30332942",
+        "32229693",
+        "26164552",
+        "19674720",
+        "24792921",
+        "42326242",
+        "43072344"
+      ]
+    },
+    {
+      "id": "F9",
+      "severity": "medium",
+      "where": "Muscle Mass: groups",
+      "problem": "Only two trials of vitamin C with vitamin E are shown, and the pooled result from the row's own source is not: lean mass SMD -0.07 (CI -0.36 to 0.23), so no clear harm. Three more trials are missing and they conflict: in young women, muscle thickness grew the same (Dutra 2018) but only the placebo group gained fat-free mass (Dutra 2019), while in older adults who trained with the pair for 6 months, fat-free mass went up (Bobeuf 2010). The page answers the question in the right place, but the picture is incomplete.",
+      "fix": "Add the pooled figure, and one line saying the other trials point both ways.",
+      "evidence_pmids": [
+        "31851538",
+        "29939770",
+        "30899342",
+        "19880208"
+      ]
+    },
+    {
+      "id": "F10",
+      "severity": "low",
+      "where": "Respiratory Infections: participants, effect word",
+      "problem": "11,306 is the Cochrane total for 29 comparisons, not the 18 counted trials. Abioye 2021 (adults, RR 0.96, CI 0.93 to 0.99) is a clear but tiny drop, so 'trivial' fits as well as 'none'.",
+      "fix": "Set participants to null or explain it. Consider 'trivial'. It is D either way.",
+      "evidence_pmids": [
+        "23440782",
+        "33472840"
+      ]
+    },
+    {
+      "id": "F11",
+      "severity": "low",
+      "where": "Cold Duration and Myths: Audera 2001",
+      "problem": "'A trial of 400 volunteers' overstates the data: 400 were recruited, but 149 returned records, for 184 colds.",
+      "fix": "Say '149 people with 184 colds'.",
+      "evidence_pmids": [
+        "11700812"
+      ]
+    },
+    {
+      "id": "F12",
+      "severity": "low",
+      "where": "Forms: Ester-C sources",
+      "problem": "Funding is left blank for the Calder 2025 review, which covers seven Ester-C studies, and for Dickerson 2024. The text I could open did not show the funding statements.",
+      "fix": "Check the funding lines on the journal pages and fill in funding_or_coi.",
+      "evidence_pmids": [
+        "39861409",
+        "39408325"
+      ]
+    }
+  ],
+  "examine": [
+    {
+      "claim": "Cold Duration",
+      "our_grade": "B",
+      "their_grade": "not visible",
+      "their_view": "Regular use shortens colds by about 8% in adults and 14% in children; little benefit if started once sick. Notes newer reviews finding little or no effect on duration.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Respiratory Infections",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "No fewer colds in the general public; about half as many in athletes under heavy physical stress, with caution.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Blood Pressure",
+      "our_grade": "B",
+      "their_grade": "not visible",
+      "their_view": "Small drop in the top number, clearest in high blood pressure and type 2 diabetes; not enough on its own.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Blood Glucose",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "Mixed; low certainty in type 2 diabetes and no effect when everyone is pooled.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Heart Disease",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Small effect at most in healthy people; unproven for heart attacks and strokes.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Cancer Risk",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Early hopes were not borne out by later trials; high-dose treatment is a separate question.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Endurance",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "One 8-week human study suggested blunted gains, others found no effect; suggests avoiding long-term high doses.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Muscle Mass",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Not convinced that vitamins C and E limit gains in younger adults; still advises against high doses around training.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Muscle Soreness",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Vitamins C and E together lowered some blood markers; soreness not reliably reduced.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Iron Levels",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Adding vitamin C to iron made no difference in two reviews.",
+      "agree": "yes"
+    },
+    {
+      "claim": "Kidney Stones",
+      "our_grade": "Caution",
+      "their_grade": "not visible",
+      "their_view": "Men on about 1,000 mg may have roughly double the risk; plays it down for most people.",
+      "agree": "partly"
+    },
+    {
+      "claim": "Skin Aging",
+      "our_grade": "D",
+      "their_grade": "not visible",
+      "their_view": "Only the collagen role was visible.",
+      "agree": "cannot tell"
+    },
+    {
+      "claim": "Uric Acid",
+      "our_grade": "C",
+      "their_grade": "not visible",
+      "their_view": "About 0.35 mg/dL lower in pooled trials that varied widely; not a gout treatment. Reads the 2026 trial as no meaningful effect.",
+      "agree": "yes"
+    }
+  ],
+  "overall": {
+    "accuracy": 8,
+    "clarity": 9,
+    "organization": 8,
+    "ready": "after fixes"
   },
-  {
-   "claim": "Respiratory Infections",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "none/trivial (RR 0.97, 0.94 to 1.00, general public; RR 0.48 in 5 extreme-stress trials goes in groups), high consistency, good/some",
-   "my_studies": "24 general-community comparisons, 29 in all",
-   "why_if_different": null
-  },
-  {
-   "claim": "Blood Pressure",
-   "ours": "B",
-   "mine": "B",
-   "my_effect": "small (top number down about 3 mmHg, Lbban 2023; 3.8 Juraschek 2012; 3.7 Kosari 2026), moderate consistency, some_concerns (low certainty). C would be right if healthy people alone fall under 2",
-   "my_studies": "20 (Lbban), 29 in Juraschek",
-   "why_if_different": null
-  },
-  {
-   "claim": "Heart Disease",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "none (HR 0.99 and RR 1.02 in two very large trials), high consistency, good",
-   "my_studies": "2",
-   "why_if_different": null
-  },
-  {
-   "claim": "All-Cause Mortality",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "none (RR 1.02, 0.98 to 1.07), high consistency, good/some",
-   "my_studies": "29 (Bjelakovic, mostly mixes)",
-   "why_if_different": "Same grade. I counted the 29 trials in Bjelakovic, which are mostly mixes. Ours counts the one trial of vitamin C alone, which is the right way under the combination rule."
-  },
-  {
-   "claim": "Cancer Risk",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "none (RR 1.00, 0.95 to 1.05), high consistency, good",
-   "my_studies": "7 (Lee 2015), only 2 test vitamin C separately",
-   "why_if_different": "Same grade. My count came from a pool that included mixes and smaller trials. Ours counts the two large trials of vitamin C alone."
-  },
-  {
-   "claim": "Endurance",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "none (Clifford 2020 SMD -0.01; single vitamin C trials flat), moderate consistency, serious/some concerns",
-   "my_studies": "about 6 to 8 of vitamin C alone",
-   "why_if_different": null
-  },
-  {
-   "claim": "Muscle Soreness",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "none (Righi 2020 no effect), moderate consistency, some_concerns",
-   "my_studies": "about 7",
-   "why_if_different": null
-  },
-  {
-   "claim": "Muscle Mass",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "too_little_research for vitamin C alone; with vitamin E no benefit and a mixed hint of blunted gains (Bjornsen worse, Paulsen same, Dutra split)",
-   "my_studies": "0 of vitamin C alone; about 5 with vitamin E",
-   "why_if_different": null
-  },
-  {
-   "claim": "Blood Glucose",
-   "ours": "C",
-   "mine": "C",
-   "my_effect": "small in type 2 diabetes (Ashor about -8 mg/dL; Mason HbA1c -0.54), low consistency, serious_concerns (very low certainty)",
-   "my_studies": "22 (Nosratabadi 2023)",
-   "why_if_different": null
-  },
-  {
-   "claim": "Iron Levels",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "trivial (hemoglobin +0.14 g/dL on top of iron pills), high consistency, some_concerns",
-   "my_studies": "10",
-   "why_if_different": null
-  },
-  {
-   "claim": "Skin Aging",
-   "ours": "D",
-   "mine": "D",
-   "my_effect": "too_little_research for pills (one small trial, no gain)",
-   "my_studies": "1",
-   "why_if_different": null
-  },
-  {
-   "claim": "Kidney Stones",
-   "ours": "Caution",
-   "mine": "Caution",
-   "my_effect": "more stones in men at 1,000 mg+ from pills (HR 1.19); not in women; not from food",
-   "my_studies": "0 trials counted stones (9 measured urine oxalate)",
-   "why_if_different": null
-  },
-  {
-   "claim": "Iron Overload",
-   "ours": "Caution",
-   "mine": "Caution",
-   "my_effect": "risk for people with hemochromatosis; healthy people's iron stores did not move",
-   "my_studies": "0",
-   "why_if_different": null
-  },
-  {
-   "claim": "Blood Test Errors",
-   "ours": "Caution",
-   "mine": "Caution",
-   "my_effect": "can fake glucose sensor, urine dipstick and stool blood results",
-   "my_studies": "1 to 2",
-   "why_if_different": null
-  }
- ],
- "findings": [
-  {
-   "id": "F1",
-   "severity": "medium",
-   "where": "Endurance (groups, counter_evidence, counter_sources) and Myths: Gomez-Cabrera 2008",
-   "problem": "The quote behind 'a 2008 trial of 14 men found 1 g a day held back endurance gains' (P=0.014, 'hampered endurance capacity') is most likely the rat result. A free full-text review of the paper (Nikolaidis 2012) reports endurance capacity only in rats (up 187% without vitamin C, 26% with it). In the men only VO2max was measured: up 22% without vitamin C, and up 11% with it, which was not significant. That review gives no direct test between the two groups of men. I could not open the original full text.",
-   "fix": "Say what the men showed: 'fitness rose 11% on vitamin C and 22% without it, in 14 men, only 5 of them on vitamin C by the abstract'. Say the clear result was in rats. Replace or relabel the quote, and check the original before keeping the trial counted as 'worse' (it may be 'split'). The D doesn't change.",
-   "evidence_pmids": [
-    "18175748",
-    "22928084"
-   ]
-  },
-  {
-   "id": "F2",
-   "severity": "medium",
-   "where": "Cold Duration: effect_number, grade_reason, unsure",
-   "problem": "The adult effect is about 0.56 days on a 7-day cold (CI about 0.2 to 0.8), against a trivial line of 0.5 days. The page never says it only just clears the line, and the unsure note still says cold length is not in the cut-off table, which it now is. There is no 'Adults' group line, although children have one.",
-   "fix": "Give the adult figure in days in effect_number, add an 'Adults' group, say in grade_reason that it only just counts as small, delete the outdated unsure note, and cite Abioye 2021 (adults, 9% shorter, CI 2% to 16%) as support. B can stay. C would also be defensible.",
-   "evidence_pmids": [
-    "23440782",
-    "33472840"
-   ]
-  },
-  {
-   "id": "F3",
-   "severity": "medium",
-   "where": "Cold Duration: group 'How bad the cold feels' and plain_english",
-   "problem": "'About 15% milder' leaves out that Keya 2022, one of this row's own sources, found no clear effect on severity (SMD 0.14, CI -0.02 to 0.30). 'The rough days got shorter, not the sniffly ones' rests on five comparisons in Hemilä 2023, all of which had already shown a clear benefit on severe symptoms, so it is not a general finding.",
-   "fix": "Write: 'One review found colds about 15% milder with at least 1 g a day; another found no clear change.' Drop the rough-days sentence or say it comes from five selected comparisons.",
-   "evidence_pmids": [
-    "38082300",
-    "34967304"
-   ]
-  },
-  {
-   "id": "F4",
-   "severity": "medium",
-   "where": "Blood Pressure: groups and studies_basis",
-   "problem": "The page doesn't say how much of the evidence comes from people with health conditions, or that no figure for healthy people is given in the source's abstract. 'Much like everyone else' for high blood pressure reads as a comparison with healthy people. The source gives -3.2 for high blood pressure, -4.6 for diabetes and -3.0 for all trials together, and calls the first two 'more pronounced'. An earlier review of 29 oral trials found -4.85 in high blood pressure and -3.84 overall. The page also never says the number is from pills.",
-   "fix": "Say the trials are of pills, that several were in people with high blood pressure or diabetes, that the drop looks a little bigger there, and that we found no separate number for healthy people. Remove 'much like everyone else'. Add Juraschek 2012, which only took oral trials. The B stands: three pools are all above the 2-point line.",
-   "evidence_pmids": [
-    "37791386",
-    "22492364",
-    "41784995"
-   ]
-  },
-  {
-   "id": "F5",
-   "severity": "medium",
-   "where": "Kidney Stones: groups, effect_number, counter_evidence, dose",
-   "problem": "Men, women, food and pills are kept apart correctly, but the page only shows the 1,000 mg supplement figure. In the same study men's total intake (food plus pills) was already linked to more stones at 500 to 999 mg a day (HR 1.29, CI 1.04 to 1.60), and more at 1,000 mg and up (HR 1.43, 1.15 to 1.79). Also missing: a second men's cohort (Thomas 2013) and a 2019 pool of four studies that agrees on men but not women. The opposite evidence is missing too: an earlier look at US male health workers found no link (RR 0.78, CI 0.54 to 1.11), so 'counter_evidence: null' is wrong.",
-   "fix": "Add the total-intake figures to the Men group, add the 2019 pool and the Thomas cohort to the sources, and put the 1996 null result in counter_evidence. Keep Caution.",
-   "evidence_pmids": [
-    "26463139",
-    "30178451",
-    "23381591",
-    "8618271"
-   ]
-  },
-  {
-   "id": "F6",
-   "severity": "medium",
-   "where": "Missing row: Uric Acid",
-   "problem": "The name is now in claims.json, tart cherry already has the row, and there are 13 to 16 pooled trials. People with gout search for this. proposed_claims still lists it as a new name.",
-   "fix": "Add Uric Acid: C, small, improves, 16 trials, consistency low, some_concerns. Number: -0.35 mg/dL (CI -0.66 to -0.03, 13 trials, 556 people). It is barely over the 0.3 line, only 6 of the 13 trials were clear alone, and leaving out one trial takes it to -0.20. A 2026 trial (600 mg, 40 adults with raised uric acid) saw a 0.48 drop after a week that had faded to 0.32 by week two, with no difference between the groups. Put Physicians' Health Study II in groups (500 mg a day, 14,641 men, new gout HR 0.88, CI 0.77 to 0.99, looked at afterwards and self-reported). Say it doesn't replace gout medicine.",
-   "evidence_pmids": [
-    "21671418",
-    "34280483",
-    "41739218",
-    "35575611"
-   ]
-  },
-  {
-   "id": "F7",
-   "severity": "medium",
-   "where": "Forms: no entry for vitamin C by vein",
-   "problem": "IV vitamin C appears only inside Cancer Risk and Blood Test Errors. Someone looking under forms finds nothing, although drips are widely sold.",
-   "fix": "Add a 'By vein (IV drips)' entry: a different treatment that reaches blood levels pills can't, not covered by any grade on this page, with its own risks (kidney damage, red blood cell breakdown in G6PD deficiency, false glucose meter readings).",
-   "evidence_pmids": [
-    "33668681"
-   ]
-  },
-  {
-   "id": "F8",
-   "severity": "medium",
-   "where": "Missing answers: immune function, wound healing, inflammation, LDL cholesterol, blood flow",
-   "problem": "'Does it boost your immune system?' is the most common reason people buy this and is never answered in those words. Wound healing is absent, though trials exist in diabetic foot ulcers (four, 500 to 1,000 mg a day) and after joint surgery (ten). Listed claim names with pooled vitamin C trials but no row: Inflammation (CRP -0.23 mg/L, CI -0.44 to -0.03, in one pool and -0.73 in another, either side of the 0.3 line), LDL Cholesterol (no change overall, -7.9 mg/dL in people with high cholesterol) and Blood Flow (44 trials, SMD 0.50, pills and IV mixed).",
-   "fix": "Add an immune system line to Myths or the Respiratory Infections text: it doesn't stop most people catching colds. Add Inflammation (likely C, low consistency) and LDL Cholesterol (likely D overall, with the high-cholesterol group shown). Propose Wound Healing as a new name. Blood Flow needs the oral-only trials split out before grading.",
-   "evidence_pmids": [
-    "30332942",
-    "32229693",
-    "26164552",
-    "19674720",
-    "24792921",
-    "42326242",
-    "43072344"
-   ]
-  },
-  {
-   "id": "F9",
-   "severity": "medium",
-   "where": "Muscle Mass: groups",
-   "problem": "Only two trials of vitamin C with vitamin E are shown, and the pooled result from the row's own source is not: lean mass SMD -0.07 (CI -0.36 to 0.23), so no clear harm. Three more trials are missing and they conflict: in young women, muscle thickness grew the same (Dutra 2018) but only the placebo group gained fat-free mass (Dutra 2019), while in older adults who trained with the pair for 6 months, fat-free mass went up (Bobeuf 2010). The page answers the question in the right place, but the picture is incomplete.",
-   "fix": "Add the pooled figure, and one line saying the other trials point both ways.",
-   "evidence_pmids": [
-    "31851538",
-    "29939770",
-    "30899342",
-    "19880208"
-   ]
-  },
-  {
-   "id": "F10",
-   "severity": "low",
-   "where": "Respiratory Infections: participants, effect word",
-   "problem": "11,306 is the Cochrane total for 29 comparisons, not the 18 counted trials. Abioye 2021 (adults, RR 0.96, CI 0.93 to 0.99) is a clear but tiny drop, so 'trivial' fits as well as 'none'.",
-   "fix": "Set participants to null or explain it. Consider 'trivial'. It is D either way.",
-   "evidence_pmids": [
-    "23440782",
-    "33472840"
-   ]
-  },
-  {
-   "id": "F11",
-   "severity": "low",
-   "where": "Cold Duration and Myths: Audera 2001",
-   "problem": "'A trial of 400 volunteers' overstates the data: 400 were recruited, but 149 returned records, for 184 colds.",
-   "fix": "Say '149 people with 184 colds'.",
-   "evidence_pmids": [
-    "11700812"
-   ]
-  },
-  {
-   "id": "F12",
-   "severity": "low",
-   "where": "Forms: Ester-C sources",
-   "problem": "Funding is left blank for the Calder 2025 review, which covers seven Ester-C studies, and for Dickerson 2024. The text I could open did not show the funding statements.",
-   "fix": "Check the funding lines on the journal pages and fill in funding_or_coi.",
-   "evidence_pmids": [
-    "39861409",
-    "39408325"
-   ]
-  }
- ],
- "examine": [
-  {
-   "claim": "Cold Duration",
-   "our_grade": "B",
-   "their_grade": "not visible",
-   "their_view": "Regular use shortens colds by about 8% in adults and 14% in children; little benefit if started once sick. Notes newer reviews finding little or no effect on duration.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Respiratory Infections",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "No fewer colds in the general public; about half as many in athletes under heavy physical stress, with caution.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Blood Pressure",
-   "our_grade": "B",
-   "their_grade": "not visible",
-   "their_view": "Small drop in the top number, clearest in high blood pressure and type 2 diabetes; not enough on its own.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Blood Glucose",
-   "our_grade": "C",
-   "their_grade": "not visible",
-   "their_view": "Mixed; low certainty in type 2 diabetes and no effect when everyone is pooled.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Heart Disease",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Small effect at most in healthy people; unproven for heart attacks and strokes.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Cancer Risk",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Early hopes were not borne out by later trials; high-dose treatment is a separate question.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Endurance",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "One 8-week human study suggested blunted gains, others found no effect; suggests avoiding long-term high doses.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Muscle Mass",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Not convinced that vitamins C and E limit gains in younger adults; still advises against high doses around training.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Muscle Soreness",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Vitamins C and E together lowered some blood markers; soreness not reliably reduced.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Iron Levels",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Adding vitamin C to iron made no difference in two reviews.",
-   "agree": "yes"
-  },
-  {
-   "claim": "Kidney Stones",
-   "our_grade": "Caution",
-   "their_grade": "not visible",
-   "their_view": "Men on about 1,000 mg may have roughly double the risk; plays it down for most people.",
-   "agree": "partly"
-  },
-  {
-   "claim": "Skin Aging",
-   "our_grade": "D",
-   "their_grade": "not visible",
-   "their_view": "Only the collagen role was visible.",
-   "agree": "cannot tell"
-  },
-  {
-   "claim": "Uric Acid",
-   "our_grade": "no row",
-   "their_grade": "not visible",
-   "their_view": "About 0.35 mg/dL lower in pooled trials that varied widely; not a gout treatment. Reads the 2026 trial as no meaningful effect.",
-   "agree": "cannot tell"
-  }
- ],
- "overall": {
-  "accuracy": 8,
-  "clarity": 9,
-  "organization": 8,
-  "ready": "after fixes"
- }
+  "resolutions": [
+    {
+      "id": "F1",
+      "action": "fixed",
+      "what": "The original could not be opened, so the page now uses only what Nikolaidis 2012 reports: fitness up 11% with vitamin C and 22% without in 14 men, no direct comparison between the groups, clear result in rats. The P value is gone and the trial is out of the count (6 to 5); still D. The abstract says 5 men took vitamin C and the review says 9, so the page only says 14 men.",
+      "evidence_pmids": [
+        "22928084",
+        "18175748"
+      ]
+    },
+    {
+      "id": "F2",
+      "action": "fixed",
+      "what": "Days are now in effect_number, there is an Adults group, the grade reason says it barely clears half a day, Abioye 2021 is cited and the stale unsure note is gone.",
+      "evidence_pmids": [
+        "23440782",
+        "33472840"
+      ]
+    },
+    {
+      "id": "F3",
+      "action": "fixed",
+      "what": "The row now says the reviews disagree on how bad colds feel, cites the Keya severity result, and no longer has the rough-days sentence.",
+      "evidence_pmids": [
+        "38082300",
+        "34967304"
+      ]
+    },
+    {
+      "id": "F4",
+      "action": "fixed",
+      "what": "The page says the number is from pills, gives the high blood pressure (-3.2) and diabetes (-4.6) numbers, says we found no separate number for healthy people, and adds Juraschek 2012 (oral only, -3.8).",
+      "evidence_pmids": [
+        "37791386",
+        "22492364"
+      ]
+    },
+    {
+      "id": "F5",
+      "action": "partly",
+      "what": "Added the food-plus-pills numbers for men, the 2019 pool and the 1996 study that found no link. Thomas 2013 is not cited because it has no abstract and could not be opened; that is noted in unsure.",
+      "evidence_pmids": [
+        "26463139",
+        "30178451",
+        "8618271",
+        "23381591"
+      ]
+    },
+    {
+      "id": "F6",
+      "action": "partly",
+      "what": "Added Uric Acid: small, low consistency, C, with new gout cases as a group line. The count is 8+, not 16: only 8 of the 13 trials in the 2011 review gave vitamin C alone, and the abstract of the 16-trial review does not say how many did.",
+      "evidence_pmids": [
+        "21671418",
+        "34280483",
+        "41739218",
+        "35575611"
+      ]
+    },
+    {
+      "id": "F7",
+      "action": "fixed",
+      "what": "Added a 'By vein (IV drips)' entry under Forms with kidney failure, G6PD, false meter readings, and the one study that asked about kidney stones (none in 157 patients).",
+      "evidence_pmids": [
+        "15068981",
+        "42925834",
+        "33668681",
+        "32506941",
+        "34307844",
+        "29883396",
+        "37500083"
+      ]
+    },
+    {
+      "id": "F8",
+      "action": "partly",
+      "what": "Added Inflammation (C) and LDL Cholesterol (D), and Myths entries on the immune system and wound healing. Disputed: of the four foot ulcer trials only Gunton 2021 gave vitamin C alone, and the joint surgery review measured pain, not wounds. Blood Flow is left out because the pools do not separate pills from IV; see unsure.",
+      "evidence_pmids": [
+        "30332942",
+        "32229693",
+        "26164552",
+        "19674720",
+        "33984490",
+        "32981536",
+        "8543959",
+        "42326242",
+        "43072344",
+        "24792921",
+        "25919436"
+      ]
+    },
+    {
+      "id": "F9",
+      "action": "fixed",
+      "what": "Added the pooled lean mass result and the three extra trials of vitamins C and E as context. They are not counted as vitamin C alone.",
+      "evidence_pmids": [
+        "31851538",
+        "29939770",
+        "30899342",
+        "19880208"
+      ]
+    },
+    {
+      "id": "F10",
+      "action": "partly",
+      "what": "Participants is now empty and explained. Effect stays 'none': the main pool's range touches no difference (RR 0.97, 0.94 to 1.00), though Abioye 2021 is just clear of it. D either way.",
+      "evidence_pmids": [
+        "23440782",
+        "33472840"
+      ]
+    },
+    {
+      "id": "F11",
+      "action": "fixed",
+      "what": "Now says 149 people with 184 colds.",
+      "evidence_pmids": [
+        "11700812"
+      ]
+    },
+    {
+      "id": "F12",
+      "action": "partly",
+      "what": "Funders come from OpenAlex (Nestlé Health Science; Texas A&M University) and the methods text (pills supplied by The Bountiful Co.). The formal funding statements could not be seen, and the page data says so.",
+      "evidence_pmids": [
+        "39861409",
+        "39408325"
+      ]
+    },
+    {
+      "id": "Cold Duration",
+      "action": "disputed",
+      "what": "Stays B. Worked out fresh: both adult pools that can be put in days land over the 0.5 line (0.56 and 0.63 days) and are clear of zero, and none lands under it, so consistency is moderate and quality some concerns. The page says it barely clears the line.",
+      "evidence_pmids": [
+        "23440782",
+        "33472840",
+        "28353648"
+      ]
+    },
+    {
+      "id": "All-Cause Mortality",
+      "action": "disputed",
+      "what": "Same grade. Count stays at 1 because the 29 trials in the pool mostly gave mixes.",
+      "evidence_pmids": [
+        "18997197",
+        "22419320"
+      ]
+    },
+    {
+      "id": "Cancer Risk",
+      "action": "disputed",
+      "what": "Same grade. Count stays at 2 because only two trials tested vitamin C separately.",
+      "evidence_pmids": [
+        "19066368",
+        "19116389"
+      ]
+    }
+  ],
+  "lead_decisions": [
+    "LDL Cholesterol set to mixed, C: one clear pool (McRae 2008) against two null ones, the same pattern we call mixed on other pages. Cold Duration stays B: both adult pools are just over the 0.5-day line."
+  ]
 }

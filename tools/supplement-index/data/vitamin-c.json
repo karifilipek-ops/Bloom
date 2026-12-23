@@ -1566,7 +1566,7 @@
    "grade_reason": "Two reviews land on both sides of what we'd call a drop that matters: 0.23 mg/L in one, 0.73 in the other. Six of the nine pill trials we counted found nothing.",
    "safety_label": null,
    "effect_number": "CRP: -0.23 mg/L (95% CI -0.44 to -0.03), 12 trials. Second review: -0.73 (-1.30 to -0.15), 11 trials that varied a lot. Starting CRP of 3 or more: -1.48 (-2.84 to -0.11).",
-   "real_life": "CRP is a blood marker of inflammation. Statins lower it by about 0.65 mg/L, which is our line for a clearly noticeable drop.",
+   "real_life": "About 0.2 to 0.7 mg/L lower on average, depending on the review. For scale, statins lower CRP by about 0.65.",
    "groups": [
     {
      "group": "Healthy people",
@@ -1743,19 +1743,19 @@
    "claim": "LDL Cholesterol",
    "type": "benefit",
    "applies_to": null,
-   "effect": "none",
+   "effect": "mixed",
    "direction": "neutral",
    "studies": 15,
    "studies_basis": "Namkhah 2021: 15 trials in people with type 2 diabetes. This is a floor: Ashor 2016 pooled trials in all kinds of adults, but its abstract does not say how many, and McRae 2008 pooled 13 trials in people with high cholesterol. Some trials are in more than one review.",
    "participants": 872,
    "consistency": "low",
    "quality": "some_concerns",
-   "grade": "D",
+   "grade": "C",
    "grade_override": null,
-   "grade_reason": "The widest review found no overall change, and neither did one in people with type 2 diabetes. An older review did find a drop in people with high cholesterol.",
+   "grade_reason": "The reviews disagree. The widest one found no overall change, and neither did one in people with type 2 diabetes. An older review of 13 trials found a drop of about 8 mg/dL in people with high cholesterol.",
    "safety_label": null,
    "effect_number": "Everyone pooled: no clear change (number not in the abstract). High cholesterol: -7.9 mg/dL (95% CI -12.3 to -3.5), 13 trials. Healthy people: -0.32 mmol/L (-0.57 to -0.07), about -12 mg/dL.",
-   "real_life": "Most people shouldn't expect their LDL to move.",
+   "real_life": "At best, an LDL of 160 might become about 152. It may well not move at all.",
    "groups": [
     {
      "group": "People with high cholesterol",
@@ -1772,7 +1772,7 @@
    ],
    "dose": "500 mg a day or more",
    "duration": "At least 3 to 4 weeks",
-   "plain_english": "Overall, vitamin C doesn't lower LDL, the \"bad\" cholesterol. If yours is high you might see a small drop, far less than cholesterol medicine gives. And the big, long trials found no fewer heart attacks.",
+   "plain_english": "Don't take vitamin C to lower LDL, the \"bad\" cholesterol. Some reviews found a small drop, in people with high cholesterol and in healthy people, and others found nothing. Even the good results are far less than cholesterol medicine gives. And the big, long trials found no fewer heart attacks.",
    "sources": [
     {
      "pmid": "26164552",
@@ -2463,7 +2463,7 @@
   },
   {
    "form": "By vein (IV drips)",
-   "what_we_know": "A different treatment, and no grade on this page covers it. A drip gets far more vitamin C into your blood than pills can: more than 6 times the peak from the same 1.25 g dose. It has its own risks. There are 24 case reports of kidney failure after drips, and people with weak kidneys are most at risk. Big doses can break down red blood cells in people with G6PD deficiency. Some finger-stick meters read sugar too high afterwards, and one patient treated for that false reading died. Kidney stones look less likely: a clinic that gives drips saw none in 157 patients over a year, but it only asked them and had no comparison group. For sepsis, a 2023 expert panel advised against it.",
+   "what_we_know": "A different treatment, and no grade on this page covers it. A drip gets far more vitamin C into your blood than pills can: more than 6 times the peak from the same 1.25 g dose. It has its own risks. There are 24 case reports of kidney failure after drips. Many of those people were already very ill, but weak kidneys clearly raise the risk. Big doses can break down red blood cells in people with G6PD deficiency. Some finger-stick meters read sugar too high afterwards, and one patient treated for that false reading died. Kidney stones look less likely: a clinic that gives drips saw none in 157 patients over a year, but it only asked them and had no comparison group. For sepsis, a 2023 expert panel advised against it.",
    "sources": [
     {
      "pmid": "15068981",
@@ -2647,7 +2647,7 @@
  "myths": [
   {
    "claim": "Does it boost your immune system?",
-   "reality": "Not in a way that keeps most people from getting sick. Your immune cells do need vitamin C, but they're already full at about 100 mg a day, which food can cover. Extra pills didn't stop most people catching colds. Taken every day, they shorten a cold by about half a day.",
+   "reality": "Not in a way that keeps most people from getting sick. Your immune cells do need vitamin C, but they're already full at about 100 mg a day, which food can cover. Extra pills didn't stop most people catching colds. Taken every day, they shorten an adult's cold by about half a day.",
    "sources": [
     {
      "pmid": "8623000",
