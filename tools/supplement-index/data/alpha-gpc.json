@@ -1,0 +1,1598 @@
+{
+ "slug": "alpha-gpc",
+ "name": "Alpha-GPC",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Don't expect much. Alpha-GPC is a form of choline sold for focus and strength, but the trials in healthy people are few, tiny and split. A huge Korean study also linked it to more strokes, though it can't prove alpha-GPC was the cause.",
+ "rows": [
+  {
+   "id": "power-output",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: 5 placebo-controlled trials of alpha-GPC on its own that measured jump, throw or bike sprint power. Two are conference abstracts. One more, a 2018 student thesis (Cruse, 27 people), is left out because its summary doesn't give a clear result against placebo.",
+   "participants": 107,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Four of the five trials found no extra power. The one that did tested 12 women who didn't exercise regularly.",
+   "safety_label": null,
+   "effect_number": "No pooled number exists; 4 of 5 trials null. Barzanjeh 2022: Wingate peak power 465 vs 407 W and mean power 338 vs 304 W in the first sprint (p < 0.05). Marcus 2017: 250 mg beat 500 mg on one jump measure, but neither dose beat placebo.",
+   "real_life": "Don't expect a higher jump or a faster bar from a pre-workout dose.",
+   "groups": [
+    {
+     "group": "Active adults",
+     "finding": "Three trials used one dose before testing jumps or bench throws, and one used 7 days of capsules in college men. None found a clear gain in power."
+    },
+    {
+     "group": "Women who are overweight and don't train",
+     "finding": "The one good result. After a single 1,000 mg dose, 12 women hit about 465 watts at their peak on an all-out bike sprint, against 407 on placebo. Nobody has repeated it."
+    }
+   ],
+   "dose": "200 to 630 mg in the trials that found nothing, 1,000 mg in the one that found a gain",
+   "duration": "One dose 30 to 90 minutes before, or 7 days",
+   "plain_english": "Alpha-GPC doesn't seem to make you more explosive. Four of five small trials found no real gain in jumps or bench throws. One trial did find a big gain in bike sprint power, but in 12 women who didn't train.",
+   "sources": [
+    {
+     "pmid": "39683633",
+     "doi": "10.3390/nu16234240",
+     "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+     "first_author": "Kerksick CM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No group differences were realized for visual analog scales, physical performance, or growth hormone.",
+     "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+    },
+    {
+     "pmid": "29042830",
+     "doi": "10.1186/s12970-017-0196-5",
+     "title": "Evaluation of the effects of two doses of alpha glycerylphosphorylcholine on physical and psychomotor performance",
+     "first_author": "Marcus L",
+     "year": 2017,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were noted between groups for IMTP, UBIST or PVT performance.",
+     "funding_or_coi": "Capsules supplied by Chemi Nutra, which makes AlphaSize alpha-GPC."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-12-S1-P41",
+     "title": "The effects of alpha-glycerylphosphorylcholine, caffeine or placebo on markers of mood, cognitive function, power, speed, and agility",
+     "first_author": "Parker AG",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition (conference abstract)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Acute supplementation with caffeine or Alpha-GPC had no statistically significant beneficial effect on measures of mood, cognitive function, or physiological performance",
+     "funding_or_coi": "Two authors work for Increnovo, a consulting company. Used AlphaSize alpha-GPC."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-5-S1-P15",
+     "title": "Acute supplementation with alpha-glycerylphosphorylcholine augments growth hormone response to, and peak force production during, resistance exercise",
+     "first_author": "Ziegenfuss T",
+     "year": 2008,
+     "journal": "Journal of the International Society of Sports Nutrition (conference abstract)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "A-GPC had no statistically significant effect on peak power",
+     "funding_or_coi": "Used the branded product AlphaSize."
+    }
+   ],
+   "counter_evidence": "Barzanjeh 2022 found about 14% more peak power in a bike sprint after 1,000 mg, the highest dose in this group. The null trials were small and used less, so a benefit at higher doses can't be ruled out.",
+   "counter_sources": [
+    {
+     "pmid": "36235623",
+     "doi": "10.3390/nu14193970",
+     "title": "The Effects of Alpha-Glycerylphosphorylcholine on Heart Rate Variability and Hemodynamic Variables Following Sprint Interval Exercise in Overweight and Obese Women",
+     "first_author": "Barzanjeh SP",
+     "year": 2022,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Peak and mean power were (p < 0.05) higher in the A-GPC compared to the placebo session",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "39683633",
+     "who": "Kerksick 2024",
+     "result": "none"
+    },
+    {
+     "pmid": "29042830",
+     "who": "Marcus 2017",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Parker 2015 (conference abstract)",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Ziegenfuss 2008 (conference abstract)",
+     "result": "none"
+    },
+    {
+     "pmid": "36235623",
+     "who": "Barzanjeh 2022",
+     "result": "benefit"
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 4,
+   "studies_basis": "Counted by hand: 4 placebo-controlled trials of alpha-GPC on its own that measured peak force in a pull, press or throw. One is a conference abstract. A 2018 student thesis with grip strength (Cruse) is left out because its summary doesn't give a clear result against placebo.",
+   "participants": 88,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Small trials that disagree. The two hopeful ones had 13 and 7 men, and the two larger ones found nothing clear.",
+   "safety_label": null,
+   "effect_number": "Bellar 2015: lower-body pull +98.8 N vs -39.0 N on placebo (t = 1.76, p = 0.044, which looks one-sided); upper body +50.9 vs -14.9 N (p = 0.127). Ziegenfuss 2008: peak bench force 933 vs 818 N (p < 0.02). Marcus 2017: no difference. Kerksick 2024: peak bench throw force p = 0.159 overall.",
+   "real_life": "In the best-known trial, men pulled about 31 lb harder against a fixed bar than on placebo. That was 13 men, and results varied hugely from man to man. None of these trials tested whether your squat, bench or deadlift max goes up.",
+   "groups": [
+    {
+     "group": "Lower body",
+     "finding": "Better after 6 days at 600 mg a day in one trial of 13 men. No better after 7 days at 250 or 500 mg in a trial of 48."
+    },
+    {
+     "group": "Upper body",
+     "finding": "One trial of 7 men found 14% more bench press force after a single 600 mg dose. The other three found no clear gain."
+    }
+   ],
+   "dose": "250 to 630 mg a day",
+   "duration": "One dose, or 6 to 7 days",
+   "plain_english": "Maybe a little, but don't count on it. This is where the \"alpha-GPC makes you stronger\" claim comes from, and it rests on two tiny trials. Two larger ones didn't back it up. We found no trial that ran for a whole training block.",
+   "sources": [
+    {
+     "pmid": "26582972",
+     "doi": "10.1186/s12970-015-0103-x",
+     "title": "The effect of 6 days of alpha glycerylphosphorylcholine on isometric strength",
+     "first_author": "Bellar D",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The A-GPC treatment resulted in significantly greater isometric mid thigh pull peak force change from baseline (t = 1.76, p = 0.044) compared with placebo",
+     "funding_or_coi": "Used AlphaSize alpha-GPC from Chemi Nutra."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-5-S1-P15",
+     "title": "Acute supplementation with alpha-glycerylphosphorylcholine augments growth hormone response to, and peak force production during, resistance exercise",
+     "first_author": "Ziegenfuss T",
+     "year": 2008,
+     "journal": "Journal of the International Society of Sports Nutrition (conference abstract)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Peak bench press force was 14% greater in A-GPC (933 ± 89 N) vs. placebo (818 ± 77 N, P < 0.02).",
+     "funding_or_coi": "Used the branded product AlphaSize."
+    },
+    {
+     "pmid": "29042830",
+     "doi": "10.1186/s12970-017-0196-5",
+     "title": "Evaluation of the effects of two doses of alpha glycerylphosphorylcholine on physical and psychomotor performance",
+     "first_author": "Marcus L",
+     "year": 2017,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were noted between groups for IMTP, UBIST or PVT performance.",
+     "funding_or_coi": "Capsules supplied by Chemi Nutra, which makes AlphaSize alpha-GPC."
+    }
+   ],
+   "counter_evidence": "Marcus 2017 came from the same university lab as the positive 2015 trial, tested nearly four times as many men, and found no difference on the same pull.",
+   "counter_sources": [
+    {
+     "pmid": "29042830",
+     "doi": "10.1186/s12970-017-0196-5",
+     "title": "Evaluation of the effects of two doses of alpha glycerylphosphorylcholine on physical and psychomotor performance",
+     "first_author": "Marcus L",
+     "year": 2017,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were noted between groups for IMTP, UBIST or PVT performance.",
+     "funding_or_coi": "Capsules supplied by Chemi Nutra, which makes AlphaSize alpha-GPC."
+    },
+    {
+     "pmid": "39683633",
+     "doi": "10.3390/nu16234240",
+     "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+     "first_author": "Kerksick CM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No group differences were realized for visual analog scales, physical performance, or growth hormone.",
+     "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "26582972",
+     "who": "Bellar 2015",
+     "result": "split"
+    },
+    {
+     "pmid": "29042830",
+     "who": "Marcus 2017",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Ziegenfuss 2008 (conference abstract)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "39683633",
+     "who": "Kerksick 2024",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "muscle-mass",
+   "claim": "Muscle Mass",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One placebo-controlled trial measured lean mass on alpha-GPC alone. It's a university thesis and we read only its summary.",
+   "participants": 28,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one small trial measured it, and alpha-GPC did no better than placebo.",
+   "safety_label": null,
+   "effect_number": "Fat-free mass: no difference between groups after 8 weeks (p > 0.05). The summary doesn't give the size of the gap.",
+   "real_life": "A short bump in growth hormone after a pill hasn't turned into muscle in any trial we found.",
+   "groups": [
+    {
+     "group": "Active, overweight adults",
+     "finding": "1,200 mg a day for 8 weeks. Lean mass and growth hormone ended up no different from placebo."
+    }
+   ],
+   "dose": "1,200 mg a day",
+   "duration": "8 weeks",
+   "plain_english": "There's no good evidence it builds muscle. The pitch is that it raises growth hormone, and growth hormone builds muscle. The one trial that measured both for 8 weeks found neither went up more than on placebo.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.7282/t3-qgqq-ff53",
+     "title": "The effects of α-GPC supplementation on growth hormone, fat loss, and body composition in overweight adults",
+     "first_author": "Maldonado WG",
+     "year": 2019,
+     "journal": "Rutgers University thesis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences between groups for any body composition, girth measurements, GH, caloric intake, or F-score from pre- to post-intervention (P>0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Two single-dose trials, in 8 and 7 men, did see a short rise in growth hormone. Neither measured muscle.",
+   "counter_sources": [
+    {
+     "pmid": "22673596",
+     "doi": "10.1016/j.nut.2012.02.011",
+     "title": "Glycerophosphocholine enhances growth hormone secretion and fat oxidation in young adults",
+     "first_author": "Kawamura T",
+     "year": 2012,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Plasma growth hormone secretion was increased significantly 60 min after taking GPC, whereas no significant change was observed with the placebo.",
+     "funding_or_coi": "One author works for NOF Corporation, which sells alpha-GPC."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-5-S1-P15",
+     "title": "Acute supplementation with alpha-glycerylphosphorylcholine augments growth hormone response to, and peak force production during, resistance exercise",
+     "first_author": "Ziegenfuss T",
+     "year": 2008,
+     "journal": "Journal of the International Society of Sports Nutrition (conference abstract)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "peak GH increased 44-fold during A-GPC (from 0.19 ± 0.06 to 8.4 ± 2.1 ng/mL) vs. 2.6-fold during placebo (from 1.9 ± 0.8 to 5.0 ± 4.8 ng/mL",
+     "funding_or_coi": "Used the branded product AlphaSize."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Maldonado 2019 (thesis)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "body-fat",
+   "claim": "Body Fat",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One placebo-controlled trial measured body fat on alpha-GPC alone. It's a university thesis and we read only its summary.",
+   "participants": 28,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one small trial measured body fat, and it found no benefit over placebo.",
+   "safety_label": null,
+   "effect_number": "Fat mass and body fat %: no difference between groups after 8 weeks (p > 0.05). Both groups lost some fat. The summary doesn't give the size of the gap.",
+   "real_life": "Both groups lost a little fat and waist size over 8 weeks. Alpha-GPC added nothing.",
+   "groups": [
+    {
+     "group": "Active, overweight adults",
+     "finding": "1,200 mg a day for 8 weeks. No extra loss of fat, weight or waist size."
+    }
+   ],
+   "dose": "1,200 mg a day",
+   "duration": "8 weeks",
+   "plain_english": "It hasn't been shown to help you lose fat. A single big dose nudged fat burning up for a couple of hours in 8 young men. Over 8 weeks in 28 people, that didn't add up to any extra fat loss.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.7282/t3-qgqq-ff53",
+     "title": "The effects of α-GPC supplementation on growth hormone, fat loss, and body composition in overweight adults",
+     "first_author": "Maldonado WG",
+     "year": 2019,
+     "journal": "Rutgers University thesis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences between groups for any body composition, girth measurements, GH, caloric intake, or F-score from pre- to post-intervention (P>0.05).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Kawamura 2012 saw signs of more fat burning in the blood 2 hours after 1,000 mg. It didn't measure body fat.",
+   "counter_sources": [
+    {
+     "pmid": "22673596",
+     "doi": "10.1016/j.nut.2012.02.011",
+     "title": "Glycerophosphocholine enhances growth hormone secretion and fat oxidation in young adults",
+     "first_author": "Kawamura T",
+     "year": 2012,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "a single dose of GPC increases growth hormone secretion and hepatic fat oxidation, with concomitant increases in choline levels, in young adults",
+     "funding_or_coi": "One author works for NOF Corporation, which sells alpha-GPC."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": null,
+     "who": "Maldonado 2019 (thesis)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: 2 placebo-controlled trials of alpha-GPC alone in healthy adults that tested attention or thinking speed. Trials in people with dementia or memory problems aren't counted. An e-sports trial (Kamioka 2025, 21 people) is left out because its summary doesn't give the result against placebo.",
+   "participants": 40,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two small trials in healthy people. One helped on one of its three tests, and the other found nothing.",
+   "safety_label": null,
+   "effect_number": "Kerksick 2024, Stroop score change: +13.0 at 630 mg and +10.8 at 315 mg vs +5.2 on placebo (d = 0.61 and 0.48). Flanker and N-Back totals: no difference.",
+   "real_life": "Twenty lifters improved about 6 to 8 points more on a color-word test. Nobody has shown you'd notice that at work or in the gym.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "One dose helped on a color-word test in 20 lifters. The other two tests that day didn't change overall. A second trial of 20 people found nothing at 200 or 400 mg."
+    },
+    {
+     "group": "People with Alzheimer's disease",
+     "finding": "Different story, different people. In 261 patients, 1,200 mg a day of the prescription version for 6 months beat placebo on thinking tests. That doesn't tell you what it does for a healthy brain."
+    },
+    {
+     "group": "Older adults with early memory problems",
+     "finding": "600 mg a day for 12 weeks beat placebo by about 1.4 points on one test in 100 people. A second thinking test showed no clear difference."
+    },
+    {
+     "group": "Older adults with damaged small brain vessels",
+     "finding": "A year of 1,200 mg a day on top of another drug, nimodipine, did no better than nimodipine with placebo. It was a small trial of 62 people."
+    }
+   ],
+   "dose": "200 to 630 mg",
+   "duration": "One dose, 30 to 60 minutes before",
+   "plain_english": "Don't buy it as a smart drug yet. Most of the brain research was done in people with dementia or stroke, often with a prescription version. In healthy people there are two small one-dose trials, and only one saw anything.",
+   "sources": [
+    {
+     "pmid": "39683633",
+     "doi": "10.3390/nu16234240",
+     "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+     "first_author": "Kerksick CM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "When compared to PL, changes in Stroop total score were statistically greater after HD (13.0 ± 8.2 vs. 5.2 ± 9.0, p = 0.013, d = 0.61)",
+     "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-12-S1-P41",
+     "title": "The effects of alpha-glycerylphosphorylcholine, caffeine or placebo on markers of mood, cognitive function, power, speed, and agility",
+     "first_author": "Parker AG",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition (conference abstract)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Acute supplementation with caffeine or Alpha-GPC had no statistically significant beneficial effect on measures of mood, cognitive function, or physiological performance",
+     "funding_or_coi": "Two authors work for Increnovo, a consulting company. Used AlphaSize alpha-GPC."
+    },
+    {
+     "pmid": "12637119",
+     "doi": "10.1016/s0149-2918(03)90023-3",
+     "title": "Cognitive improvement in mild to moderate Alzheimer's dementia after treatment with the acetylcholine precursor choline alfoscerate: a multicenter, double-blind, randomized, placebo-controlled trial",
+     "first_author": "De Jesus Moreno Moreno M",
+     "year": 2003,
+     "journal": "Clinical Therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Statistically significant differences were observed between treatments after 90 and 180 days in ADAS-Cog, MMSE, GDS, ADAS-Total, and CGI scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39300341",
+     "doi": "10.1186/s12877-024-05366-7",
+     "title": "Efficacy and safety of choline alphoscerate for amnestic mild cognitive impairment: a randomized double-blind placebo-controlled trial",
+     "first_author": "Jeon J",
+     "year": 2024,
+     "journal": "BMC Geriatrics",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "After 12 weeks of αGPC treatment, the ADAS-cog score decreased by 2.34 points, which was significantly greater than the change observed in the placebo group.",
+     "funding_or_coi": "Tested SHCog capsules. One author works at the Suheung Technology Research Institute."
+    }
+   ],
+   "counter_evidence": "A 2023 review of patients found better thinking scores on alpha-GPC, but the trials disagreed a lot and the review came from a team that ran one of them. The small-vessel trial found no benefit.",
+   "counter_sources": [
+    {
+     "pmid": "36683513",
+     "doi": "10.3233/JAD-221189",
+     "title": "Activity of Choline Alphoscerate on Adult-Onset Cognitive Dysfunctions: A Systematic Review and Meta-Analysis",
+     "first_author": "Sagaro GG",
+     "year": 2023,
+     "journal": "Journal of Alzheimer's Disease",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "patients who received α-GPC had significantly better cognition than those who received either placebo or other medications [MD: 3.50, 95% CI: 0.36 to 6.63]",
+     "funding_or_coi": "Written by the team that ran one of the main trials it includes."
+    },
+    {
+     "pmid": "33855653",
+     "doi": "10.1007/s40266-021-00852-8",
+     "title": "Efficacy and Safety of the Association of Nimodipine and Choline Alphoscerate in the Treatment of Cognitive Impairment in Patients with Cerebral Small Vessel Disease. The CONIVaD Trial",
+     "first_author": "Salvadori E",
+     "year": 2021,
+     "journal": "Drugs & Aging",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the combined choline alphoscerate-nimodipine treatment showed no significant effect in our cohort of VCI patients with SVD",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "39683633",
+     "who": "Kerksick 2024",
+     "result": "split"
+    },
+    {
+     "pmid": null,
+     "who": "Parker 2015 (conference abstract)",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "reaction-time",
+   "claim": "Reaction Time",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 placebo-controlled trials of alpha-GPC alone with a reaction test. A 2018 student thesis (Cruse) is left out because its summary only compares with the starting point, not with placebo.",
+   "participants": 88,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Three small trials. Two found nothing, and the third helped on only part of one test.",
+   "safety_label": null,
+   "effect_number": "Marcus 2017: average reaction 0.330 s (500 mg), 0.359 s (250 mg), 0.326 s (placebo). Kerksick 2024: on the easy half of the Flanker test, 51 ms faster at 630 mg vs 13 ms on placebo (p = 0.018); hard half no difference (p = 0.467).",
+   "real_life": "In the biggest trial, everyone took about a third of a second to react, with or without alpha-GPC.",
+   "groups": [
+    {
+     "group": "College men, 7 days",
+     "finding": "No faster than placebo at 250 or 500 mg a day."
+    },
+    {
+     "group": "Men who lift, one dose",
+     "finding": "At 630 mg they got about 0.04 seconds faster than on placebo, on the easy half of the test only."
+    }
+   ],
+   "dose": "200 to 630 mg",
+   "duration": "One dose, or 7 days",
+   "plain_english": "It probably won't make you react faster. Two of three small trials found nothing. The third saw a tiny gain on easy decisions and none on harder ones.",
+   "sources": [
+    {
+     "pmid": "29042830",
+     "doi": "10.1186/s12970-017-0196-5",
+     "title": "Evaluation of the effects of two doses of alpha glycerylphosphorylcholine on physical and psychomotor performance",
+     "first_author": "Marcus L",
+     "year": 2017,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No differences were noted between groups for IMTP, UBIST or PVT performance.",
+     "funding_or_coi": "Capsules supplied by Chemi Nutra, which makes AlphaSize alpha-GPC."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-12-S1-P41",
+     "title": "The effects of alpha-glycerylphosphorylcholine, caffeine or placebo on markers of mood, cognitive function, power, speed, and agility",
+     "first_author": "Parker AG",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition (conference abstract)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Acute supplementation with caffeine or Alpha-GPC had no statistically significant beneficial effect on measures of mood, cognitive function, or physiological performance",
+     "funding_or_coi": "Two authors work for Increnovo, a consulting company. Used AlphaSize alpha-GPC."
+    }
+   ],
+   "counter_evidence": "Kerksick 2024 did find faster reactions on part of one test at 630 mg.",
+   "counter_sources": [
+    {
+     "pmid": "39683633",
+     "doi": "10.3390/nu16234240",
+     "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+     "first_author": "Kerksick CM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Statistically different reaction times were observed for the Flanker Compatible Reaction Time, whereby HD exhibited statistically faster reaction times than PL (−51.2 ± 53.9 ms vs. −13.0 ± 51.6 ms, p = 0.018, d = 0.58).",
+     "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "29042830",
+     "who": "Marcus 2017",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Parker 2015 (conference abstract)",
+     "result": "none"
+    },
+    {
+     "pmid": "39683633",
+     "who": "Kerksick 2024",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "claim": "Memory",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "One placebo-controlled trial of alpha-GPC alone gave healthy adults a memory test in a normal state. A 1991 trial that blocked memory with a drug first isn't counted. An e-sports trial (Kamioka 2025, 21 people) is left out because its summary doesn't give the result against placebo.",
+   "participants": 20,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one small trial tested memory in healthy people under normal conditions, and it found no difference.",
+   "safety_label": null,
+   "effect_number": "N-Back test: no difference from placebo at 315 or 630 mg (no combined number exists).",
+   "real_life": "Nothing shows it'll help you remember names or study for an exam.",
+   "groups": [
+    {
+     "group": "Healthy adults",
+     "finding": "One dose didn't help 20 men on a test of holding things in mind for a few seconds."
+    },
+    {
+     "group": "Healthy adults given a memory-blocking drug",
+     "finding": "In 1991, ten days of alpha-GPC softened the memory loss caused by a shot of scopolamine. That shows it does something in the brain. It doesn't show it improves a normal memory."
+    },
+    {
+     "group": "Older adults with early memory problems",
+     "finding": "Mixed. In a 12-week trial, one memory score improved more than with placebo, but recalling a word list later didn't."
+    }
+   ],
+   "dose": "315 to 630 mg",
+   "duration": "One dose",
+   "plain_english": "We found one memory trial in healthy people under normal conditions, and alpha-GPC didn't help. The better-known results come from older people with memory disease. Those don't carry over to you.",
+   "sources": [
+    {
+     "pmid": "39683633",
+     "doi": "10.3390/nu16234240",
+     "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+     "first_author": "Kerksick CM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No significant differences between groups were found for the Flanker and N-Back assessments",
+     "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+    }
+   ],
+   "counter_evidence": "The 1991 scopolamine trial and one memory score in the 12-week trial of older adults point toward a benefit, but not in healthy people with a normal memory.",
+   "counter_sources": [
+    {
+     "pmid": "2071257",
+     "doi": null,
+     "title": "Effect of L-alpha-glyceryl-phosphorylcholine on amnesia caused by scopolamine",
+     "first_author": "Canal N",
+     "year": 1991,
+     "journal": "International Journal of Clinical Pharmacology, Therapy, and Toxicology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the drug is able to antagonize impairment of attention and memory induced by scopolamine",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39300341",
+     "doi": "10.1186/s12877-024-05366-7",
+     "title": "Efficacy and safety of choline alphoscerate for amnestic mild cognitive impairment: a randomized double-blind placebo-controlled trial",
+     "first_author": "Jeon J",
+     "year": 2024,
+     "journal": "BMC Geriatrics",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "After 12 weeks of αGPC treatment, the ADAS-cog score decreased by 2.34 points, which was significantly greater than the change observed in the placebo group.",
+     "funding_or_coi": "Tested SHCog capsules. One author works at the Suheung Technology Research Institute."
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "39683633",
+     "who": "Kerksick 2024",
+     "result": "none"
+    }
+   ]
+  },
+  {
+   "id": "mood",
+   "claim": "Mood",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 3,
+   "studies_basis": "Counted by hand: 3 placebo-controlled trials of alpha-GPC alone that asked healthy people how they felt.",
+   "participants": 79,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Two trials found nothing. The third found more motivation at one time of day and no change in anxiety.",
+   "safety_label": null,
+   "effect_number": "Tamura 2021: motivation ratings higher at night (p < 0.05), not clearly higher over the whole day. Anxiety: no difference. Kerksick 2024: mood p = 0.649.",
+   "real_life": "People felt a bit more motivated in the evening in one trial. They didn't feel calmer or happier.",
+   "groups": [
+    {
+     "group": "Two weeks of daily use",
+     "finding": "400 mg at bedtime in a trial of 39 adults. Motivation was higher at night only. Mornings and afternoons weren't clearly different."
+    },
+    {
+     "group": "One dose before a workout",
+     "finding": "No change in mood or motivation at 200 to 630 mg."
+    }
+   ],
+   "dose": "200 to 630 mg",
+   "duration": "One dose, or 2 weeks",
+   "plain_english": "There's not much here. One small trial found people felt more motivated at night after two weeks. Two others found no change in mood from a single dose.",
+   "sources": [
+    {
+     "pmid": "34207484",
+     "doi": "10.3390/nu13062091",
+     "title": "Alpha-Glycerylphosphorylcholine Increases Motivation in Healthy Volunteers: A Single-Blind, Randomized, Placebo-Controlled Human Study",
+     "first_author": "Tamura Y",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "motivation at night was significantly higher in the αGPC group than in the placebo group (p < 0.05). However, αGPC did not show any effects on anxiety.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39683633",
+     "doi": "10.3390/nu16234240",
+     "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+     "first_author": "Kerksick CM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant differences between groups were identified 60 min after supplement ingestion for mood (p = 0.649)",
+     "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-12-S1-P41",
+     "title": "The effects of alpha-glycerylphosphorylcholine, caffeine or placebo on markers of mood, cognitive function, power, speed, and agility",
+     "first_author": "Parker AG",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition (conference abstract)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Acute supplementation with caffeine or Alpha-GPC had no statistically significant beneficial effect on measures of mood, cognitive function, or physiological performance",
+     "funding_or_coi": "Two authors work for Increnovo, a consulting company. Used AlphaSize alpha-GPC."
+    }
+   ],
+   "counter_evidence": "Tamura 2021 is the one hopeful result. It was small and only single-blind, meaning not everyone involved was kept in the dark about who got what.",
+   "counter_sources": [
+    {
+     "pmid": "34207484",
+     "doi": "10.3390/nu13062091",
+     "title": "Alpha-Glycerylphosphorylcholine Increases Motivation in Healthy Volunteers: A Single-Blind, Randomized, Placebo-Controlled Human Study",
+     "first_author": "Tamura Y",
+     "year": 2021,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "motivation at night was significantly higher in the αGPC group than in the placebo group (p < 0.05). However, αGPC did not show any effects on anxiety.",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": [
+    {
+     "pmid": "39683633",
+     "who": "Kerksick 2024",
+     "result": "none"
+    },
+    {
+     "pmid": null,
+     "who": "Parker 2015 (conference abstract)",
+     "result": "none"
+    },
+    {
+     "pmid": "34207484",
+     "who": "Tamura 2021",
+     "result": "split"
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "We searched for a trial of alpha-GPC on its own with an endurance test and didn't find one. The one endurance trial we found used a blend.",
+   "participants": 0,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "D here means not tested on its own, not proven useless.",
+   "safety_label": null,
+   "effect_number": "No number exists for alpha-GPC alone.",
+   "real_life": "No study can tell you what alpha-GPC alone does for your run or ride.",
+   "groups": [
+    {
+     "group": "Trained cyclists on a blend",
+     "finding": "Alpha-GPC (300 mg) mixed with BCAAs and citrulline for 7 days. Thirty riders lasted longer at a hard pace but didn't finish a 20 km time trial any faster. You can't tell which ingredient did what."
+    }
+   ],
+   "dose": "No tested dose that we found",
+   "duration": "No tested length that we found",
+   "plain_english": "We couldn't find a trial that tested alpha-GPC by itself for endurance. The only one we found mixed it with BCAAs and citrulline. Even that blend didn't make cyclists finish faster.",
+   "sources": [
+    {
+     "pmid": "37229544",
+     "doi": "10.1080/15502783.2023.2214112",
+     "title": "Effects of branched chain amino acids, l-citrulline, and alpha-glycerylphosphorylcholine supplementation on exercise performance in trained cyclists: a randomized crossover trial",
+     "first_author": "Harrington RN",
+     "year": 2023,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant improvement in time to completion, average power, OMNI rating of perceived exertion, or VAS responses on perceived exertion in the TT test",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "In the blend trial, riders did last about 5 minutes longer at a hard pace, but alpha-GPC was only one of three ingredients.",
+   "counter_sources": [
+    {
+     "pmid": "37229544",
+     "doi": "10.1080/15502783.2023.2214112",
+     "title": "Effects of branched chain amino acids, l-citrulline, and alpha-glycerylphosphorylcholine supplementation on exercise performance in trained cyclists: a randomized crossover trial",
+     "first_author": "Harrington RN",
+     "year": 2023,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There was no significant improvement in time to completion, average power, OMNI rating of perceived exertion, or VAS responses on perceived exertion in the TT test",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": []
+  },
+  {
+   "id": "dementia",
+   "claim": "Dementia",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 0,
+   "studies_basis": "The count is 0 because we found no randomized trial testing whether alpha-GPC prevents dementia in healthy people. The numbers inside come from studies of patient records.",
+   "participants": 0,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "We found no trial of prevention in healthy people. Two record studies in people who already had memory problems disagree.",
+   "safety_label": null,
+   "effect_number": "People with mild cognitive impairment, patient records: Alzheimer's HR 0.90 (95% CI 0.88 to 0.92) and vascular dementia HR 0.83 (0.80 to 0.87) in Kim 2025; all dementia HR 0.93 (0.59 to 1.26), not clear, in Pyun 2024.",
+   "real_life": "There's no reason yet to take it in your 30s to protect your brain in your 70s.",
+   "groups": [
+    {
+     "group": "People with early memory problems",
+     "finding": "In Korean insurance records of 508,107 people, those prescribed alpha-GPC were about 10% less likely to be diagnosed with Alzheimer's. A smaller study of hospital records found no difference. Neither can prove cause."
+    },
+    {
+     "group": "People who already have dementia",
+     "finding": "Some trials found better thinking scores on 1,200 mg a day. That's treating symptoms under a doctor's care, not preventing the disease."
+    }
+   ],
+   "dose": "Prescription doses, often 1,200 mg a day in patient trials",
+   "duration": "Years, in patient records",
+   "plain_english": "Nobody knows if it prevents dementia in healthy people, because we couldn't find a trial that tested it. In people who already had memory problems, one huge record study looked hopeful and a smaller one didn't. Records can't settle it, since people who get the prescription differ in many ways.",
+   "sources": [
+    {
+     "pmid": "40155153",
+     "doi": "10.1016/j.tjpad.2025.100059",
+     "title": "Association between L-α glycerylphosphorylcholine use and delayed dementia conversion: A nationwide longitudinal study in South Korea",
+     "first_author": "Kim HK",
+     "year": 2025,
+     "journal": "The Journal of Prevention of Alzheimer's Disease",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "users had a lower risk of progression to Alzheimer's disease dementia (hazard ratio = 0.899, 95 % confidence interval: 0.882-0.918) and vascular dementia (hazard ratio = 0.832, 95 % confidence interval: 0.801-0.865)",
+     "funding_or_coi": "Funded by South Korean government ministries."
+    },
+    {
+     "pmid": "39512703",
+     "doi": "10.12779/dnd.2024.23.4.202",
+     "title": "Effect of Choline Alfoscerate on the Progression From Mild Cognitive Impairment to Dementia: Distributed Network Analysis of a Multicenter Korean Database Using a Common Data Model",
+     "first_author": "Pyun JM",
+     "year": 2024,
+     "journal": "Dementia and Neurocognitive Disorders",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "CA use was not associated with the progression from MCI to all-cause dementia (hazard ratio [HR], 0.93; 95% confidence interval [CI], 0.59-1.26)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Pyun 2024 matched about 3,000 pairs of patients and found no link either way. Kim 2025 warns that the way it counted time on the drug may have favored alpha-GPC.",
+   "counter_sources": [
+    {
+     "pmid": "39512703",
+     "doi": "10.12779/dnd.2024.23.4.202",
+     "title": "Effect of Choline Alfoscerate on the Progression From Mild Cognitive Impairment to Dementia: Distributed Network Analysis of a Multicenter Korean Database Using a Common Data Model",
+     "first_author": "Pyun JM",
+     "year": 2024,
+     "journal": "Dementia and Neurocognitive Disorders",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "CA use was not associated with the progression from MCI to all-cause dementia (hazard ratio [HR], 0.93; 95% confidence interval [CI], 0.59-1.26)",
+     "funding_or_coi": null
+    }
+   ],
+   "counted_trials": []
+  },
+  {
+   "id": "stroke",
+   "claim": "Stroke",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 0,
+   "studies_basis": "The count is 0 because we found no randomized trial that tested this. It rests on two studies of insurance records in South Korea, where alpha-GPC is a prescription drug, plus blood tests in people and one mouse study.",
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "One very large record study links it to more strokes, and longer use went with higher risk. A second record study didn't find that. Neither is the kind of study that can prove cause.",
+   "safety_label": "Linked to stroke, not proven",
+   "effect_number": "Lee 2021: stroke HR 1.46 (95% CI 1.43 to 1.48), or 1.43 (1.41 to 1.46) after matching; over 12 months vs under 2 months of use, HR 1.36 (1.29 to 1.43). Kim 2025: ischemic stroke HR about 0.81, but no difference in its 1:1 matched check.",
+   "real_life": "Among closely matched Koreans aged 50 and over, about 13 in 100 users had a stroke over roughly 10 years, against 9 in 100 non-users.",
+   "groups": [
+    {
+     "group": "Adults 50 and over in South Korea",
+     "finding": "The worrying study: insurance records of 12 million people, 108,877 of them prescribed alpha-GPC. Users had more strokes even after matching for age, illness and income. But doctors there prescribe it for memory trouble and blood vessel problems in the brain, so some users may already have been heading for a stroke."
+    },
+    {
+     "group": "People with early memory problems",
+     "finding": "The study that points the other way: records of 508,107 people. Users had fewer strokes at first look, and no difference once users and non-users were paired up."
+    },
+    {
+     "group": "Healthy young lifters",
+     "finding": "Not studied. The longest trial in active adults ran 8 weeks, far too short to see a stroke risk."
+    },
+    {
+     "group": "The TMAO question",
+     "finding": "Gut bacteria can turn choline into TMAO, a compound linked to heart disease. In 6 men, one dose of about 1,360 mg raised TMAO, and it was back down a day later. A smaller dose didn't clearly raise it in 12 men. In mice bred to get clogged arteries, alpha-GPC made it worse. No one has shown that in people."
+    }
+   ],
+   "dose": "Prescribed alpha-GPC. The record studies don't tie the risk to a daily dose",
+   "duration": "About 10 years of follow-up",
+   "plain_english": "This is the one real worry. In a huge Korean study, people prescribed alpha-GPC had more strokes over 10 years. That kind of study shows a link, not a cause, because the people getting the drug may already have been at higher risk. If you've had a stroke or have heart disease or high blood pressure, talk to your doctor before you take it.",
+   "sources": [
+    {
+     "pmid": "34817582",
+     "doi": "10.1001/jamanetworkopen.2021.36008",
+     "title": "Association of L-α Glycerylphosphorylcholine With Subsequent Stroke Risk After 10 Years",
+     "first_author": "Lee G",
+     "year": 2021,
+     "journal": "JAMA Network Open",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "use of α-GPC was associated with a higher 10-year incident stroke risk in a dose-response manner after adjusting for traditional cerebrovascular risk factors",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34287673",
+     "doi": "10.1007/s00394-021-02637-6",
+     "title": "Differential metabolism of choline supplements in adult volunteers",
+     "first_author": "Böckmann KA",
+     "year": 2022,
+     "journal": "European Journal of Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "All water-soluble supplements rapidly increased TMAO, whereas egg-PC did not.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34948275",
+     "doi": "10.3390/ijms222413477",
+     "title": "The Nutritional Supplement L-Alpha Glycerylphosphorylcholine Promotes Atherosclerosis",
+     "first_author": "Wang Z",
+     "year": 2021,
+     "journal": "International Journal of Molecular Sciences",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "Here we show that GPC promotes atherosclerosis in hyperlipidemic",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Kim 2025 found no higher stroke risk in people with early memory problems, though its own method may have favored alpha-GPC. Tanaka-Kanegae 2024 saw no clear TMAO rise at a low dose. Lee 2021 was corrected in 2026 for a labeling error in its methods and an author note. The results didn't change.",
+   "counter_sources": [
+    {
+     "pmid": "40155153",
+     "doi": "10.1016/j.tjpad.2025.100059",
+     "title": "Association between L-α glycerylphosphorylcholine use and delayed dementia conversion: A nationwide longitudinal study in South Korea",
+     "first_author": "Kim HK",
+     "year": 2025,
+     "journal": "The Journal of Prevention of Alzheimer's Disease",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Stroke risk significantly decreased in patients who did not progress to dementia but not in those who did.",
+     "funding_or_coi": "Funded by South Korean government ministries."
+    },
+    {
+     "pmid": "38490741",
+     "doi": "10.1093/bbb/zbae031",
+     "title": "Pharmacokinetics of soy-derived lysophosphatidylcholine compared with that of glycerophosphocholine: a randomized controlled trial",
+     "first_author": "Tanaka-Kanegae R",
+     "year": 2024,
+     "journal": "Bioscience, Biotechnology, and Biochemistry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Both LPC and GPC supplementation increased plasma choline, serum phospholipid, and serum triglyceride concentrations, but neither of them significantly elevated plasma trimethylamine N-oxide concentration.",
+     "funding_or_coi": "Written by Otsuka Pharmaceutical staff."
+    }
+   ],
+   "counted_trials": []
+  }
+ ],
+ "dosing": {
+  "typical": "Trials in lifters used 250 to 630 mg of actual alpha-GPC. No dose has reliably worked. Trials in dementia patients used 1,200 mg a day, which isn't a target for healthy people. On a 50% powder, double the scoop weight to get the same amount.",
+  "timing": "Most workout trials gave one dose 30 to 90 minutes before. We found no trial comparing morning, evening or pre-workout use. The longest trial in active adults ran 8 weeks.",
+  "with_food": "We found no trial comparing it with food and on an empty stomach. Trials have done it both ways.",
+  "sources": [
+   {
+    "pmid": "39683633",
+    "doi": "10.3390/nu16234240",
+    "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+    "first_author": "Kerksick CM",
+    "year": 2024,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "a 630 mg dose (HD) of A-GPC (delivered as 700 mg of 90% A-GPC",
+    "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+   },
+   {
+    "pmid": "29042830",
+    "doi": "10.1186/s12970-017-0196-5",
+    "title": "Evaluation of the effects of two doses of alpha glycerylphosphorylcholine on physical and psychomotor performance",
+    "first_author": "Marcus L",
+    "year": 2017,
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "No differences were noted between groups for IMTP, UBIST or PVT performance.",
+    "funding_or_coi": "Capsules supplied by Chemi Nutra, which makes AlphaSize alpha-GPC."
+   },
+   {
+    "pmid": null,
+    "doi": "10.1186/1550-2783-5-S1-P15",
+    "title": "Acute supplementation with alpha-glycerylphosphorylcholine augments growth hormone response to, and peak force production during, resistance exercise",
+    "first_author": "Ziegenfuss T",
+    "year": 2008,
+    "journal": "Journal of the International Society of Sports Nutrition (conference abstract)",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Peak bench press force was 14% greater in A-GPC (933 ± 89 N) vs. placebo (818 ± 77 N, P < 0.02).",
+    "funding_or_coi": "Used the branded product AlphaSize."
+   },
+   {
+    "pmid": "36235623",
+    "doi": "10.3390/nu14193970",
+    "title": "The Effects of Alpha-Glycerylphosphorylcholine on Heart Rate Variability and Hemodynamic Variables Following Sprint Interval Exercise in Overweight and Obese Women",
+    "first_author": "Barzanjeh SP",
+    "year": 2022,
+    "journal": "Nutrients",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "Peak and mean power were (p < 0.05) higher in the A-GPC compared to the placebo session",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": null,
+    "doi": "10.7282/t3-qgqq-ff53",
+    "title": "The effects of α-GPC supplementation on growth hormone, fat loss, and body composition in overweight adults",
+    "first_author": "Maldonado WG",
+    "year": 2019,
+    "journal": "Rutgers University thesis",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "There were no significant differences between groups for any body composition, girth measurements, GH, caloric intake, or F-score from pre- to post-intervention (P>0.05).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "12637119",
+    "doi": "10.1016/s0149-2918(03)90023-3",
+    "title": "Cognitive improvement in mild to moderate Alzheimer's dementia after treatment with the acetylcholine precursor choline alfoscerate: a multicenter, double-blind, randomized, placebo-controlled trial",
+    "first_author": "De Jesus Moreno Moreno M",
+    "year": 2003,
+    "journal": "Clinical Therapeutics",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Statistically significant differences were observed between treatments after 90 and 180 days in ADAS-Cog, MMSE, GDS, ADAS-Total, and CGI scores",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "50% powder",
+   "what_we_know": "Half alpha-GPC, half filler. A 600 mg scoop gives you about 300 mg. It's sold this way because pure alpha-GPC pulls water from the air and turns sticky, and the filler keeps it dry. Nothing wrong with it, as long as you do the math.",
+   "sources": [
+    {
+     "pmid": "31040642",
+     "doi": "10.2147/DDDT.S193424",
+     "title": "Formulation and bioequivalence studies of choline alfoscerate tablet comparing with soft gelatin capsule in healthy male volunteers",
+     "first_author": "Min MH",
+     "year": 2019,
+     "journal": "Drug Design, Development and Therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Hygroscopicity of choline alfoscerate was successfully controlled by adding suitable amount of Neusilin",
+     "funding_or_coi": "Most authors work for Whanin Pharmaceutical, which developed the tablet."
+    }
+   ]
+  },
+  {
+   "form": "90% to 99% powder",
+   "what_we_know": "Nearly all alpha-GPC, so the scoop weight is close to the real dose. A 2024 trial used a 90% powder: 700 mg of it gave 630 mg. Keep it sealed and dry, because it clumps fast. We found no trial comparing it with 50% powder at the same real dose.",
+   "sources": [
+    {
+     "pmid": "39683633",
+     "doi": "10.3390/nu16234240",
+     "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+     "first_author": "Kerksick CM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a 630 mg dose (HD) of A-GPC (delivered as 700 mg of 90% A-GPC",
+     "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+    },
+    {
+     "pmid": "31040642",
+     "doi": "10.2147/DDDT.S193424",
+     "title": "Formulation and bioequivalence studies of choline alfoscerate tablet comparing with soft gelatin capsule in healthy male volunteers",
+     "first_author": "Min MH",
+     "year": 2019,
+     "journal": "Drug Design, Development and Therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Hygroscopicity of choline alfoscerate was successfully controlled by adding suitable amount of Neusilin",
+     "funding_or_coi": "Most authors work for Whanin Pharmaceutical, which developed the tablet."
+    }
+   ]
+  },
+  {
+   "form": "Capsules and softgels",
+   "what_we_know": "Easier than a sticky powder. In a study of healthy men, a tablet and a softgel put about the same amount of choline in the blood. Check whether the label lists the weight of alpha-GPC itself or the weight of a 50% blend.",
+   "sources": [
+    {
+     "pmid": "31040642",
+     "doi": "10.2147/DDDT.S193424",
+     "title": "Formulation and bioequivalence studies of choline alfoscerate tablet comparing with soft gelatin capsule in healthy male volunteers",
+     "first_author": "Min MH",
+     "year": 2019,
+     "journal": "Drug Design, Development and Therapy",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Hygroscopicity of choline alfoscerate was successfully controlled by adding suitable amount of Neusilin",
+     "funding_or_coi": "Most authors work for Whanin Pharmaceutical, which developed the tablet."
+    }
+   ]
+  },
+  {
+   "form": "Prescription choline alfoscerate",
+   "what_we_know": "Same molecule, sold as a drug in South Korea and some European countries, under names like Gliatilin. It comes as capsules and as injections. Most of the dementia and stroke research used it, so those results don't tell you what a pre-workout dose does.",
+   "sources": [
+    {
+     "pmid": "42131868",
+     "doi": "10.2903/j.efsa.2026.10008",
+     "title": "Safety of L‐alpha‐glycerylphosphorylcholine (L‐alpha‐GPC) from soya phospholipids (lecithin) as a novel food pursuant to Regulation (EU) 2015/2283",
+     "first_author": "EFSA NDA Panel (Turck D)",
+     "year": 2026,
+     "journal": "EFSA Journal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "The Panel concludes that the NF, L‐alpha‐GPC, is safe under the proposed conditions of use.",
+     "funding_or_coi": "A regulator's review of a company's application. Much of the data came from the applicant."
+    },
+    {
+     "pmid": "12637119",
+     "doi": "10.1016/s0149-2918(03)90023-3",
+     "title": "Cognitive improvement in mild to moderate Alzheimer's dementia after treatment with the acetylcholine precursor choline alfoscerate: a multicenter, double-blind, randomized, placebo-controlled trial",
+     "first_author": "De Jesus Moreno Moreno M",
+     "year": 2003,
+     "journal": "Clinical Therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Statistically significant differences were observed between treatments after 90 and 180 days in ADAS-Cog, MMSE, GDS, ADAS-Total, and CGI scores",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "CDP-choline (citicoline)",
+   "what_we_know": "A different supplement that also supplies choline, so none of its studies count here. Gram for gram, alpha-GPC holds about twice as much choline (roughly 40% against 21%). In dementia patients, a review of 3 trials found alpha-GPC did better on an overall rating but no better on memory. We found no trial comparing the two for focus or lifting in healthy people.",
+   "sources": [
+    {
+     "pmid": "42131868",
+     "doi": "10.2903/j.efsa.2026.10008",
+     "title": "Safety of L‐alpha‐glycerylphosphorylcholine (L‐alpha‐GPC) from soya phospholipids (lecithin) as a novel food pursuant to Regulation (EU) 2015/2283",
+     "first_author": "EFSA NDA Panel (Turck D)",
+     "year": 2026,
+     "journal": "EFSA Journal",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "L‐α‐GPC: 405 mg choline; citicoline: 213 mg choline",
+     "funding_or_coi": "A regulator's review of a company's application. Much of the data came from the applicant."
+    },
+    {
+     "pmid": "41426989",
+     "doi": "10.3389/fneur.2025.1649661",
+     "title": "Comparison of the effects of choline alphoscerate and citicoline in patients with dementia disorders: a systematic review and meta-analysis",
+     "first_author": "Sagaro GG",
+     "year": 2025,
+     "journal": "Frontiers in Neurology",
+     "type": "meta-analysis",
+     "read": "abstract",
+     "finding_quote": "there was no significant difference between the choline alphoscerate and citicoline treatment groups on memory or word fluency tests",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "1428296",
+     "doi": null,
+     "title": "A comparative study of free plasma choline levels following intramuscular administration of L-alpha-glycerylphosphorylcholine and citicoline in normal volunteers",
+     "first_author": "Gatti G",
+     "year": 1992,
+     "journal": "International Journal of Clinical Pharmacology, Therapy, and Toxicology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "plasma choline levels showed a similar time course but were considerably lower than those observed after the administration of alpha-GPC",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Cheaper choline (bitartrate, egg lecithin)",
+   "what_we_know": "At the same amount of choline, these raised blood choline about as much as alpha-GPC in a study of 6 men. Egg lecithin was the only one that didn't raise TMAO.",
+   "sources": [
+    {
+     "pmid": "34287673",
+     "doi": "10.1007/s00394-021-02637-6",
+     "title": "Differential metabolism of choline supplements in adult volunteers",
+     "first_author": "Böckmann KA",
+     "year": 2022,
+     "journal": "European Journal of Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "There was no difference in the AUC of choline plasma concentrations after intake of the different supplements.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No official maximum for alpha-GPC that we found. In 2026, European food safety experts called about 200 mg a day safe for people over 3 years old. That was the dose the company asked about, not a tested ceiling. Trials in lifters used up to three times that.",
+  "side_effects": "Usually mild: heartburn, nausea, headache, trouble sleeping or feeling restless. Those reports come mostly from older patients on 1,000 to 1,200 mg a day. In a 12-week trial at 600 mg, side effects were no more common than on placebo. In one 8-week trial at 1,200 mg, the top blood pressure number rose more than on placebo, so check yours if it runs high.",
+  "interactions": "Ask your doctor first if you take a dementia drug like donepezil, because both raise the same brain chemical, acetylcholine. Alpha-GPC may also work against drugs that block it: in one trial it weakened the effects of a shot of scopolamine, a drug that does exactly that. Tested athletes: a 2025 review listed alpha-GPC as not prohibited, but any supplement can be contaminated, so pick a batch certified for sport and check the current list.",
+  "talk_to_clinician_first": "Anyone who's had a stroke or mini-stroke, or has heart disease or high blood pressure, because of the stroke link. Same if you're pregnant or breastfeeding: the European opinion covered pregnancy only up to about 200 mg a day. Much of it is made from soy, so check the label if you have a soy allergy. If you're noticing memory problems, get checked instead of self-treating.",
+  "sources": [
+   {
+    "pmid": "42131868",
+    "doi": "10.2903/j.efsa.2026.10008",
+    "title": "Safety of L‐alpha‐glycerylphosphorylcholine (L‐alpha‐GPC) from soya phospholipids (lecithin) as a novel food pursuant to Regulation (EU) 2015/2283",
+    "first_author": "EFSA NDA Panel (Turck D)",
+    "year": 2026,
+    "journal": "EFSA Journal",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "The Panel concludes that the NF, L‐alpha‐GPC, is safe under the proposed conditions of use.",
+    "funding_or_coi": "A regulator's review of a company's application. Much of the data came from the applicant."
+   },
+   {
+    "pmid": "39300341",
+    "doi": "10.1186/s12877-024-05366-7",
+    "title": "Efficacy and safety of choline alphoscerate for amnestic mild cognitive impairment: a randomized double-blind placebo-controlled trial",
+    "first_author": "Jeon J",
+    "year": 2024,
+    "journal": "BMC Geriatrics",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "There was no significant difference in incidence rate of AEs between the αGPC group and the placebo group.",
+    "funding_or_coi": "Tested SHCog capsules. One author works at the Suheung Technology Research Institute."
+   },
+   {
+    "pmid": null,
+    "doi": "10.7282/t3-qgqq-ff53",
+    "title": "The effects of α-GPC supplementation on growth hormone, fat loss, and body composition in overweight adults",
+    "first_author": "Maldonado WG",
+    "year": 2019,
+    "journal": "Rutgers University thesis",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Univariate follow-ups showed a significant Time-by-Group interaction for an increase in SBP in the α-GPC group (P<0.05).",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "2071257",
+    "doi": null,
+    "title": "Effect of L-alpha-glyceryl-phosphorylcholine on amnesia caused by scopolamine",
+    "first_author": "Canal N",
+    "year": 1991,
+    "journal": "International Journal of Clinical Pharmacology, Therapy, and Toxicology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "the drug is able to antagonize impairment of attention and memory induced by scopolamine",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "34817582",
+    "doi": "10.1001/jamanetworkopen.2021.36008",
+    "title": "Association of L-α Glycerylphosphorylcholine With Subsequent Stroke Risk After 10 Years",
+    "first_author": "Lee G",
+    "year": 2021,
+    "journal": "JAMA Network Open",
+    "type": "observational",
+    "read": "full_text",
+    "finding_quote": "use of α-GPC was associated with a higher 10-year incident stroke risk in a dose-response manner after adjusting for traditional cerebrovascular risk factors",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "41048238",
+    "doi": "10.5114/biolsport.2025.150047",
+    "title": "\"Brain doping\" substances: prohibited or not in sports?",
+    "first_author": "Pokrywka A",
+    "year": 2025,
+    "journal": "Biology of Sport",
+    "type": "systematic review",
+    "read": "full_text",
+    "finding_quote": "Only L-theanine, alpha-GPC, and taurine appeared as compounds of supplements in the offerings of online stores associated with ‘brain doping’. These substances have been classified as non-prohibited.",
+    "funding_or_coi": "Several authors work with the Polish Anti-Doping Agency."
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "It spikes growth hormone, so it builds muscle",
+   "reality": "The spike is small, short and doesn't always show up. One dose raised growth hormone an hour later in 8 men. A trial of 20 lifters found no difference from placebo after squats. And 8 weeks at 1,200 mg a day changed neither growth hormone nor muscle. We found no trial where the hormone bump turned into muscle.",
+   "sources": [
+    {
+     "pmid": "22673596",
+     "doi": "10.1016/j.nut.2012.02.011",
+     "title": "Glycerophosphocholine enhances growth hormone secretion and fat oxidation in young adults",
+     "first_author": "Kawamura T",
+     "year": 2012,
+     "journal": "Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Plasma growth hormone secretion was increased significantly 60 min after taking GPC, whereas no significant change was observed with the placebo.",
+     "funding_or_coi": "One author works for NOF Corporation, which sells alpha-GPC."
+    },
+    {
+     "pmid": "39683633",
+     "doi": "10.3390/nu16234240",
+     "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+     "first_author": "Kerksick CM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No group differences were realized for visual analog scales, physical performance, or growth hormone.",
+     "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+    },
+    {
+     "pmid": null,
+     "doi": "10.7282/t3-qgqq-ff53",
+     "title": "The effects of α-GPC supplementation on growth hormone, fat loss, and body composition in overweight adults",
+     "first_author": "Maldonado WG",
+     "year": 2019,
+     "journal": "Rutgers University thesis",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "There were no significant differences between groups for any body composition, girth measurements, GH, caloric intake, or F-score from pre- to post-intervention (P>0.05).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It raises growth hormone 44 times over",
+   "reality": "That number comes from 7 men in a 2008 conference abstract. They started the alpha-GPC day with about a tenth of the growth hormone they had on the placebo day, which makes the rise look enormous. The actual peaks were 8.4 against 5.0 nanograms per milliliter.",
+   "sources": [
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-5-S1-P15",
+     "title": "Acute supplementation with alpha-glycerylphosphorylcholine augments growth hormone response to, and peak force production during, resistance exercise",
+     "first_author": "Ziegenfuss T",
+     "year": 2008,
+     "journal": "Journal of the International Society of Sports Nutrition (conference abstract)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "peak GH increased 44-fold during A-GPC (from 0.19 ± 0.06 to 8.4 ± 2.1 ng/mL) vs. 2.6-fold during placebo (from 1.9 ± 0.8 to 5.0 ± 4.8 ng/mL",
+     "funding_or_coi": "Used the branded product AlphaSize."
+    }
+   ]
+  },
+  {
+   "claim": "Alpha-GPC causes strokes",
+   "reality": "Not proven. A very large Korean study found more strokes in people prescribed it, which is a real reason for care. But it only looked back at records, and those people may have been at higher risk already. We found no trial that tested it.",
+   "sources": [
+    {
+     "pmid": "34817582",
+     "doi": "10.1001/jamanetworkopen.2021.36008",
+     "title": "Association of L-α Glycerylphosphorylcholine With Subsequent Stroke Risk After 10 Years",
+     "first_author": "Lee G",
+     "year": 2021,
+     "journal": "JAMA Network Open",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "use of α-GPC was associated with a higher 10-year incident stroke risk in a dose-response manner after adjusting for traditional cerebrovascular risk factors",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40155153",
+     "doi": "10.1016/j.tjpad.2025.100059",
+     "title": "Association between L-α glycerylphosphorylcholine use and delayed dementia conversion: A nationwide longitudinal study in South Korea",
+     "first_author": "Kim HK",
+     "year": 2025,
+     "journal": "The Journal of Prevention of Alzheimer's Disease",
+     "type": "observational",
+     "read": "full_text",
+     "finding_quote": "Stroke risk significantly decreased in patients who did not progress to dementia but not in those who did.",
+     "funding_or_coi": "Funded by South Korean government ministries."
+    }
+   ]
+  },
+  {
+   "claim": "It's proven to boost your brain",
+   "reality": "The proof people quote is from patients with Alzheimer's or damage after a stroke. In healthy people we found two small trials of focus and thinking. One saw a gain on one test, and the other saw nothing.",
+   "sources": [
+    {
+     "pmid": "12637119",
+     "doi": "10.1016/s0149-2918(03)90023-3",
+     "title": "Cognitive improvement in mild to moderate Alzheimer's dementia after treatment with the acetylcholine precursor choline alfoscerate: a multicenter, double-blind, randomized, placebo-controlled trial",
+     "first_author": "De Jesus Moreno Moreno M",
+     "year": 2003,
+     "journal": "Clinical Therapeutics",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Statistically significant differences were observed between treatments after 90 and 180 days in ADAS-Cog, MMSE, GDS, ADAS-Total, and CGI scores",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "39683633",
+     "doi": "10.3390/nu16234240",
+     "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+     "first_author": "Kerksick CM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "When compared to PL, changes in Stroop total score were statistically greater after HD (13.0 ± 8.2 vs. 5.2 ± 9.0, p = 0.013, d = 0.61)",
+     "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+    },
+    {
+     "pmid": null,
+     "doi": "10.1186/1550-2783-12-S1-P41",
+     "title": "The effects of alpha-glycerylphosphorylcholine, caffeine or placebo on markers of mood, cognitive function, power, speed, and agility",
+     "first_author": "Parker AG",
+     "year": 2015,
+     "journal": "Journal of the International Society of Sports Nutrition (conference abstract)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Acute supplementation with caffeine or Alpha-GPC had no statistically significant beneficial effect on measures of mood, cognitive function, or physiological performance",
+     "funding_or_coi": "Two authors work for Increnovo, a consulting company. Used AlphaSize alpha-GPC."
+    }
+   ]
+  },
+  {
+   "claim": "600 mg on the scoop means 600 mg of alpha-GPC",
+   "reality": "Only if the powder is close to pure. With a common 50% powder, a 600 mg scoop is about 300 mg of alpha-GPC. Look for the percentage on the label.",
+   "sources": [
+    {
+     "pmid": "39683633",
+     "doi": "10.3390/nu16234240",
+     "title": "Acute Alpha-Glycerylphosphorylcholine Supplementation Enhances Cognitive Performance in Healthy Men",
+     "first_author": "Kerksick CM",
+     "year": 2024,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a 630 mg dose (HD) of A-GPC (delivered as 700 mg of 90% A-GPC",
+     "funding_or_coi": "Used GeniusPure alpha-GPC from NNB Nutrition, and the ethics protocol number carries the NNB name. We saw no funding statement in the text we read."
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Growth Hormone",
+   "why": "It's the main reason lifters buy alpha-GPC, and there are four placebo-controlled trials that measured it (Ziegenfuss 2008, Kawamura 2012, Maldonado 2019, Kerksick 2024). For now it sits inside Muscle Mass and the myths, because the rubric keeps lab mechanisms out of rows."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: the daily limit was used up on 2026-12-23. All DOIs and PMIDs matched exact records in OpenAlex, none flagged as retracted.",
+  "South Korea ordered large placebo trials of choline alfoscerate in mild cognitive impairment (NCT05041790, planned 418 people, no results posted). Korean news items from mid-2026, seen only as search snippets, say the main goal was missed. We couldn't open them, so this isn't on the page. Check for a paper before going public: it would weaken the mild cognitive impairment result under Cognition.",
+  "The Cruse 2018 thesis (27 people) and Kamioka 2025 e-sports trial (21 people) couldn't be opened in full. Either could add one trial to Power Output, Muscle Strength, Cognition, Reaction Time or Memory.",
+  "Maldonado 2019 was read only as a summary. It is the single trial behind Muscle Mass and Body Fat, and the size of the difference isn't given.",
+  "Ziegenfuss 2008 and Parker 2015 are conference abstracts that never became full papers as far as we found.",
+  "The 50% powder filler (silica, starch or mannitol) is described only on sellers' pages, which can't be cited here. The page says 'filler' and cites the study showing alpha-GPC absorbs water.",
+  "Sport status rests on a 2025 review (Pokrywka) that relied on certification bodies. We didn't open the current WADA list itself.",
+  "Lee 2021 correction (JAMA Netw Open, Sept 2026, 10.1001/jamanetworkopen.2026.39482): stroke type codes were swapped in the methods text, plus an author note. Results unchanged."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed search_articles",
+   "query": "alpha-GPC names AND (exercise OR strength OR power OR athletes OR healthy OR growth hormone)",
+   "results": "28 hits, titles read"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "alpha-GPC names AND (meta-analysis OR systematic review)",
+   "results": "8 hits, all titles read, none in healthy people"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "alpha-GPC names AND (randomized OR placebo)",
+   "results": "71 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "alpha-GPC names AND (growth hormone OR fat oxidation OR TMAO OR sprint OR bench)",
+   "results": "58 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "alpha-GPC names AND (stroke OR cohort OR TMAO OR safety)",
+   "results": "113 hits, first 60 checked"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "alpha-GPC names AND (stroke OR cardiovascular OR dementia) AND (cohort OR nationwide OR retrospective), 2022 on",
+   "results": "6 hits; no third stroke cohort"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "alpha-GPC names in title or abstract AND supplement AND (endurance OR time trial OR exhaustion OR VO2max OR running OR cycling)",
+   "results": "3 hits: a choline citrate trial, a mouse study and one blend trial. None of alpha-GPC alone"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "alpha-GPC AND citicoline comparison",
+   "results": "4 hits"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "alpha-GPC names AND (case report OR adverse event)",
+   "results": "27 hits, no report of serious harm from alpha-GPC alone"
+  },
+  {
+   "tool": "PubMed search_articles",
+   "query": "alpha-GPC names AND (retraction OR erratum OR correction)",
+   "results": "4 hits, none about a cited paper; the Lee 2021 correction was found on its own record"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "alpha-GPC supplementation in healthy adults: strength, power, cognition, growth hormone",
+   "results": "about 50 papers; found three theses not in PubMed"
+  },
+  {
+   "tool": "Consensus search",
+   "query": "choline alfoscerate use and risk of stroke, cardiovascular events or death: cohort studies",
+   "results": "30 papers; Lee 2021 and Kim 2025 are the only stroke cohorts"
+  },
+  {
+   "tool": "OpenAlex search_works",
+   "query": "alpha-GPC AND stroke or cardiovascular risk, 2022 on; alpha-GPC AND performance in healthy or trained people, 2016 on",
+   "results": "21 and 8 works, no new trial or cohort"
+  },
+  {
+   "tool": "OpenAlex resolve_references",
+   "query": "31 cited or considered records",
+   "results": "all exact matches, 0 retracted"
+  },
+  {
+   "tool": "WebSearch",
+   "query": "alpha-GPC 50% vs 99% powder; Korean re-evaluation trial",
+   "results": "Sellers' pages and news only; used for direction, not cited"
+  }
+ ]
+}

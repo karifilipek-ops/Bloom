@@ -1,0 +1,2109 @@
+{
+ "slug": "rhodiola",
+ "name": "Rhodiola",
+ "updated": "2026-12-23",
+ "rubric": "1.3",
+ "status": "draft",
+ "one_liner": "Optional at best. One dose may make hard cardio feel a little easier, but the proof for stress and tiredness is thin. Skip it if you take antidepressants, have bipolar disorder or are pregnant.",
+ "rows": [
+  {
+   "id": "fatigue",
+   "claim": "Fatigue",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 18,
+   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that scored tiredness, mental fatigue or how hard exercise felt. 6 are about everyday or mental tiredness and 12 are about effort during exercise.",
+   "counted_trials": [
+    {
+     "pmid": "19016404",
+     "who": "Olsson 2009 (burnout)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "10839209",
+     "who": "Spasov 2000 (students in exams)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "12725561",
+     "who": "Shevtsov 2003 (cadets, one dose)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19170145",
+     "who": "Schutgens 2009 (1 week)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "11081987",
+     "who": "Darbinyan 2000 (doctors on night duty)",
+     "result": "split"
+    },
+    {
+     "pmid": "25268730",
+     "who": "Punja 2014 (nursing students on shifts)",
+     "result": "worse"
+    },
+    {
+     "pmid": "23443221",
+     "who": "Noreen 2013 (exercise effort, one dose)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "26464892",
+     "who": "Duncan 2014 (exercise effort, one dose)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42123940",
+     "who": "Dou 2026 (exercise effort, soccer)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40005009",
+     "who": "Wang 2025 (exercise effort, volleyball)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42879451",
+     "who": "Yarahmadi 2026 (exercise effort, taekwondo)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "17618958",
+     "who": "Walker 2007 (exercise effort)",
+     "result": "none"
+    },
+    {
+     "pmid": "28873320",
+     "who": "Timpmann 2018 (exercise effort in heat)",
+     "result": "none"
+    },
+    {
+     "pmid": "20308973",
+     "who": "Parisi 2010 (exercise effort)",
+     "result": "none"
+    },
+    {
+     "pmid": "40289957",
+     "who": "Marcos-Frutos 2025 (exercise effort, lifting)",
+     "result": "none"
+    },
+    {
+     "pmid": "41374026",
+     "who": "Koozehchian 2025 (exercise effort, lifting)",
+     "result": "none"
+    },
+    {
+     "pmid": "42738995",
+     "who": "Dai 2026 (exercise effort, dancers)",
+     "result": "none"
+    },
+    {
+     "pmid": "41373984",
+     "who": "Wang 2025 (exercise effort, basketball)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "9 of 18 trials found less tiredness or effort, 7 found nothing, 1 was split and 1 found people got more tired. Most of the good news on everyday tiredness comes from small trials with ties to one extract maker.",
+   "safety_label": null,
+   "effect_number": "Shift-working students: energy 17.3 points lower than placebo on a 0 to 100 scale (95% CI -30.6 to -3.9), so worse. Cycling effort after one dose: 6.0 vs 6.6 out of 10 (p = 0.04).",
+   "real_life": "In one bike test, a single dose made the ride feel like a 6.0 out of 10 instead of a 6.6. But in 40 nursing students on shift work, 6 weeks of rhodiola left energy scores about 17 points lower than placebo on a 100-point scale.",
+   "groups": [
+    {
+     "group": "People with burnout",
+     "finding": "Better than placebo on a burnout score in one 60-person trial of 576 mg a day for 28 days. Both groups improved a lot, and someone from the extract maker was an author."
+    },
+    {
+     "group": "Healthy students and night-shift doctors",
+     "finding": "Mixed. Students in exams felt less mentally tired. Doctors on night duty did better only in the first two weeks of a two-part trial. Nursing students on shifts got more tired than with placebo."
+    },
+    {
+     "group": "One dose before exercise",
+     "finding": "Exercise felt a bit easier in both trials that tested a single dose for this."
+    },
+    {
+     "group": "Weeks of use and exercise effort",
+     "finding": "Hit and miss. Exercise felt easier in 3 of the 10 trials that used it for several days or weeks."
+    }
+   ],
+   "dose": "One-off: about 200 mg. Daily: 100 to 2,400 mg",
+   "duration": "One dose, or 4 days to 6 weeks",
+   "plain_english": "This is the main reason people take rhodiola, and the results don't agree. A single dose may make hard cardio feel slightly easier. For everyday tiredness, a few small, older trials look good, but one of the better-run ones found people ended up more tired.",
+   "sources": [
+    {
+     "pmid": "22643043",
+     "doi": "10.1186/1472-6882-12-70",
+     "title": "Rhodiola rosea for physical and mental fatigue: a systematic review.",
+     "first_author": "Ishaque S",
+     "year": 2012,
+     "journal": "BMC complementary and alternative medicine",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "Two of six trials examining physical fatigue in healthy populations report R. rosea to be effective as did three of five RCTs evaluating R. rosea for mental fatigue.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19016404",
+     "doi": "10.1055/s-0028-1088346",
+     "title": "A randomised, double-blind, placebo-controlled, parallel-group study of the standardised extract shr-5 of the roots of Rhodiola rosea in the treatment of subjects with stress-related fatigue.",
+     "first_author": "Olsson EM",
+     "year": 2009,
+     "journal": "Planta medica",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "significant effects of the SHR-5 extract in comparison with the placebo were observed in Pines' burnout scale",
+     "funding_or_coi": "One author worked at the Swedish Herbal Institute, which makes the SHR-5 extract."
+    },
+    {
+     "pmid": "10839209",
+     "doi": "10.1016/S0944-7113(00)80078-1",
+     "title": "A double-blind, placebo-controlled pilot study of the stimulating and adaptogenic effect of Rhodiola rosea SHR-5 extract on the fatigue of students caused by stress during an examination period with a repeated low-dose regimen.",
+     "first_author": "Spasov AA",
+     "year": 2000,
+     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The most significant improvement in the SHR-5 group was seen in physical fitness, mental fatigue and neuro-motoric tests",
+     "funding_or_coi": "One author worked at the Swedish Herbal Institute, which makes the SHR-5 extract."
+    },
+    {
+     "pmid": "11081987",
+     "doi": "10.1016/S0944-7113(00)80055-0",
+     "title": "Rhodiola rosea in stress induced fatigue--a double blind cross-over study of a standardized extract SHR-5 with a repeated low-dose regimen on the mental performance of healthy physicians during night duty.",
+     "first_author": "Darbinyan V",
+     "year": 2000,
+     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "A statistically significant improvement in these tests was observed in the treatment group (RRE) during the first two weeks period.",
+     "funding_or_coi": "One author worked at the Swedish Herbal Institute, which makes the SHR-5 extract."
+    },
+    {
+     "pmid": "23443221",
+     "doi": "10.1519/JSC.0b013e31825d9799",
+     "title": "The effects of an acute dose of Rhodiola rosea on endurance exercise performance.",
+     "first_author": "Noreen EE",
+     "year": 2013,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The mean RPE was lower in the R. rosea trial (R. rosea = 6.0 ± 0.9; placebo = 6.6 ± 1.0; p = 0.04).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26464892",
+     "doi": "10.1155/2014/563043",
+     "title": "The Effect of Acute Rhodiola rosea Ingestion on Exercise Heart Rate, Substrate Utilisation, Mood State, and Perceptions of Exertion, Arousal, and Pleasure/Displeasure in Active Men.",
+     "first_author": "Duncan MJ",
+     "year": 2014,
+     "journal": "Journal of sports medicine (Hindawi Publishing Corporation)",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "RPE was significantly lower at 30 minutes into exercise versus placebo (P = 0.003)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Nursing students on shift work got more tired than with placebo. A 2009 review of the statistics found big problems in all but one of the positive studies.",
+   "counter_sources": [
+    {
+     "pmid": "25268730",
+     "doi": "10.1371/journal.pone.0108416",
+     "title": "Rhodiola rosea for mental and physical fatigue in nursing students: a randomized controlled trial.",
+     "first_author": "Punja S",
+     "year": 2014,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a 42-day course of R. Rosea compared with placebo worsened fatigue; however, the results should be interpreted with caution",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "19468971",
+     "doi": "10.1055/s-0029-1185720",
+     "title": "Perspective on Roseroot (Rhodiola rosea) studies.",
+     "first_author": "Blomkvist J",
+     "year": 2009,
+     "journal": "Planta medica",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "we found considerable shortcomings in all but one of the studies that claim significant improvement from roseroot extract",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "28873320",
+     "doi": "10.1139/apnm-2017-0372",
+     "title": "Influence of Rhodiola rosea on the heat acclimation process in young healthy men.",
+     "first_author": "Timpmann S",
+     "year": 2018,
+     "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the use of RR during HA has no beneficial performance, physiological, or perceptual effects in young healthy males",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "claim": "Stress",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 1,
+   "studies_basis": "Counted by hand: controlled trials of Rhodiola rosea on its own that reported a stress score. We found one, and its comparison group took nothing, not a placebo. A second small trial asked about stress, but its summary gives no stress result, so it is left out.",
+   "counted_trials": [
+    {
+     "pmid": "26502953",
+     "who": "Cropley 2015 (no placebo)",
+     "result": "benefit"
+    }
+   ],
+   "participants": 80,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only one controlled trial reported stress scores, and nobody in it took a placebo. People who know they're taking something for stress often feel better anyway.",
+   "safety_label": null,
+   "effect_number": "No usable number. The one controlled trial (80 people, 14 days) reported lower stress than taking nothing, without giving a size in its summary.",
+   "real_life": "In 80 mildly anxious people, those who took 400 mg a day for 2 weeks said they felt less stressed than those who took nothing. That can't tell you how much was the rhodiola.",
+   "groups": [
+    {
+     "group": "People with burnout",
+     "finding": "One 60-person placebo trial found lower burnout scores after 28 days. It measured burnout and tiredness, not stress itself."
+    },
+    {
+     "group": "Studies where everyone took it",
+     "finding": "A 4-week study of 101 stressed adults reported big improvements, but there was no comparison group and someone from the company behind the extract was an author."
+    }
+   ],
+   "dose": "400 mg of extract a day",
+   "duration": "2 weeks",
+   "plain_english": "Rhodiola is sold as a stress herb, but it has barely been tested fairly for that. The popular studies had no placebo, so they can't show it works. If stress is your main problem, ashwagandha has far more trials behind it.",
+   "sources": [
+    {
+     "pmid": "26502953",
+     "doi": "10.1002/ptr.5486",
+     "title": "The Effects of Rhodiola rosea L. Extract on Anxiety, Stress, Cognition and Other Mood Symptoms.",
+     "first_author": "Cropley M",
+     "year": 2015,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "the experimental group demonstrated a significant reduction in self-reported, anxiety, stress, anger, confusion and depression at 14 days",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "22228617",
+     "doi": "10.1002/ptr.3712",
+     "title": "Therapeutic effects and safety of Rhodiola rosea extract WS® 1375 in subjects with life-stress symptoms--results of an open-label study.",
+     "first_author": "Edwards D",
+     "year": 2012,
+     "journal": "Phytotherapy research : PTR",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "This was a multicentre, non-randomized, open-label, single-arm trial.",
+     "funding_or_coi": "One author worked at Dr. Willmar Schwabe, the company behind the extract."
+    }
+   ],
+   "counter_evidence": "The main stress trial's own authors say they can't show rhodiola caused the change.",
+   "counter_sources": [
+    {
+     "pmid": "26502953",
+     "doi": "10.1002/ptr.5486",
+     "title": "The Effects of Rhodiola rosea L. Extract on Anxiety, Stress, Cognition and Other Mood Symptoms.",
+     "first_author": "Cropley M",
+     "year": 2015,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "we cannot determine a causal relationship; further investigations are recommended",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "endurance",
+   "claim": "Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 12,
+   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that timed a race or test, measured time to exhaustion or ran a shuttle test. Mixes with cordyceps or ginkgo and trials of salidroside alone are left out.",
+   "counted_trials": [
+    {
+     "pmid": "23443221",
+     "who": "Noreen 2013 (one dose, 6-mile bike race)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15256690",
+     "who": "De Bock 2004 (one dose helped, 4 weeks did not)",
+     "result": "split"
+    },
+    {
+     "pmid": "41373984",
+     "who": "Wang 2025 (basketball, 5 km run)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "38544753",
+     "who": "Yun 2024 (untrained men, 5 km run)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41829897",
+     "who": "Dou 2026 (football, shuttle run)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "24055627",
+     "who": "Shanely 2014 (marathon)",
+     "result": "none"
+    },
+    {
+     "pmid": "19478343",
+     "who": "Skarpanska-Stejnborn 2009 (rowing, from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "20308973",
+     "who": "Parisi 2010",
+     "result": "none"
+    },
+    {
+     "pmid": "30450257",
+     "who": "Jówko 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "17618958",
+     "who": "Walker 2007",
+     "result": "none"
+    },
+    {
+     "pmid": "28873320",
+     "who": "Timpmann 2018 (walking in heat)",
+     "result": "none"
+    },
+    {
+     "pmid": "42879451",
+     "who": "Yarahmadi 2026 (taekwondo)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "4 of 12 trials found a benefit, 7 found none and 1 was split. All three wins from weeks of use come from trials using the same Chinese brand, and every other trial of daily use found nothing.",
+   "safety_label": null,
+   "effect_number": "Finishing faster: 25.4 vs 25.8 min over 6 miles on a bike (p = 0.037), about 1.6%. Lasting longer: 17.2 vs 16.8 min, about 2.4%. Pooled race times: ES -0.40 (95% CI -0.78 to -0.01), but that pool includes herb mixes and counts one trial twice.",
+   "real_life": "One dose an hour before cut about 24 seconds off a 26-minute bike race. Marathon runners who took 600 mg a day for 30 days finished in 3.87 hours, against 3.93 with placebo, which is no clear difference.",
+   "groups": [
+    {
+     "group": "One dose before exercise",
+     "finding": "Both trials found a small gain: about 1.6% faster on a bike, and about 24 seconds longer before giving out."
+    },
+    {
+     "group": "Weeks of daily use: finishing faster",
+     "finding": "Split. Two Chinese trials found faster 5 km runs. Marathon runners and elite rowers gained nothing."
+    },
+    {
+     "group": "Weeks of daily use: lasting longer",
+     "finding": "No benefit over placebo in all six trials that timed how long people lasted."
+    }
+   ],
+   "dose": "One-off: about 200 mg. Daily: 170 to 2,400 mg",
+   "duration": "One dose, or up to 4 weeks",
+   "plain_english": "A single dose before cardio might give you a tiny edge. Taking it every day for weeks mostly hasn't made people faster or last longer. Marathon runners got nothing from a month of it.",
+   "sources": [
+    {
+     "pmid": "23443221",
+     "doi": "10.1519/JSC.0b013e31825d9799",
+     "title": "The effects of an acute dose of Rhodiola rosea on endurance exercise performance.",
+     "first_author": "Noreen EE",
+     "year": 2013,
+     "journal": "Journal of strength and conditioning research",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Subjects completed the TT significantly faster after R. rosea ingestion (R. rosea = 25.4 ± 2.7 minutes; placebo = 25.8 ± 3.0 minutes; p = 0.037).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "15256690",
+     "doi": "10.1123/ijsnem.14.3.298",
+     "title": "Acute Rhodiola rosea intake can improve endurance exercise performance.",
+     "first_author": "De Bock K",
+     "year": 2004,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "acute R intake in Phase I increased (p <.05) time to exhaustion from 16.8 +/- 0.7 min to 17.2+/- 0.8 min",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41080184",
+     "doi": "10.3389/fnut.2025.1645346",
+     "title": "The effect of Rhodiola rosea supplementation on endurance performance and related biomarkers: a systematic review and meta-analysis.",
+     "first_author": "Wang X",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "time trial performance (TTP; 5 studies; ES = -0.40, p < 0.05)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "37495266",
+     "doi": "10.1002/ptr.7950",
+     "title": "Rhodiola rosea supplementation on sports performance: A systematic review of randomized controlled trials.",
+     "first_author": "Sanz-Barrio PM",
+     "year": 2023,
+     "journal": "Phytotherapy research : PTR",
+     "type": "systematic review",
+     "read": "abstract",
+     "finding_quote": "Chronic supplementation has a positive effect on anaerobic exercise performance, but not endurance exercise performance.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2026 review of rhodiola plants in general, mixes included, found no clear gain in aerobic fitness. A marathon trial and several lab trials found nothing.",
+   "counter_sources": [
+    {
+     "pmid": "42908635",
+     "doi": "10.3389/fphys.2026.1908897",
+     "title": "Antioxidant but not ergogenic or altitude-protective: a meta-analysis of Rhodiola species in healthy adults.",
+     "first_author": "Mou J",
+     "year": 2026,
+     "journal": "Frontiers in physiology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "it showed no significant effect on VO_2max (95% CI: -0.91 to 2.99; P=0.30)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24055627",
+     "doi": "10.1016/j.bbi.2013.09.005",
+     "title": "Evaluation of Rhodiola rosea supplementation on skeletal muscle damage and inflammation in runners following a competitive marathon.",
+     "first_author": "Shanely RA",
+     "year": 2014,
+     "journal": "Brain, behavior, and immunity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Marathon race performance did not differ between RR and placebo groups (3.87±0.12h and 3.93±0.12h, respectively, p=0.722).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30450257",
+     "doi": "10.1016/j.jshs.2016.05.005",
+     "title": "Effects of Rhodiola rosea supplementation on mental performance, physical capacity, and oxidative stress biomarkers in healthy men.",
+     "first_author": "Jówko E",
+     "year": 2018,
+     "journal": "Journal of sport and health science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "No changes in endurance exercise capacity and hormonal profile were observed after R. rosea ingestion.",
+     "funding_or_coi": "University funded; authors declare no conflicts."
+    }
+   ]
+  },
+  {
+   "id": "muscle-strength",
+   "claim": "Muscle Strength",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 4,
+   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that tested maximum strength.",
+   "counted_trials": [
+    {
+     "pmid": "41374026",
+     "who": "Koozehchian 2025 (7 days, trained lifters)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36771289",
+     "who": "Liu 2023 (30 days with lifting, new lifters)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15256690",
+     "who": "De Bock 2004 (knee strength)",
+     "result": "none"
+    },
+    {
+     "pmid": "42123940",
+     "who": "Dou 2026 (neck strength, soccer)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two of four trials found strength gains and two found none. The two wins are small trials that nobody has repeated, and one shows a jump in leg strength that is hard to believe after 7 days.",
+   "safety_label": null,
+   "effect_number": "Bench press max vs placebo: +3.6 kg with 200 mg a day (95% CI 1.2 to 6.1), +2.4 kg with 1,500 mg a day (not clear). Leg press: +24 to +36 kg.",
+   "real_life": "In 27 trained lifters, 7 days of 200 mg a day added about 8 lb (3.6 kg) to a max bench press compared with placebo. Seven times that dose did no better.",
+   "groups": [
+    {
+     "group": "Trained lifters",
+     "finding": "One 27-person trial found a stronger bench press and leg press after a week. The leg press gain, 52 to 79 lb over placebo, looks too good to be true."
+    },
+    {
+     "group": "New lifters",
+     "finding": "One trial found about 9 lb (4 kg) more on the bench than a control group after 30 days of taking it while lifting."
+    },
+    {
+     "group": "Neck and knee strength",
+     "finding": "Neck strength did not change in 96 soccer players. Knee strength improved in new lifters but not in an earlier trial."
+    }
+   ],
+   "dose": "200 to 1,500 mg of extract a day",
+   "duration": "1 to 4 weeks",
+   "plain_english": "Don't buy it for strength yet. One recent trial saw lifters bench a bit more after a week, but two of the four trials found nothing. Creatine is the proven choice here.",
+   "sources": [
+    {
+     "pmid": "41374026",
+     "doi": "10.3390/nu17233736",
+     "title": "Dose-Response Effects of Short-Term Rhodiola rosea (Golden Root Extract) Supplementation on Anaerobic Exercise Performance and Cognitive Function in Resistance-Trained Athletes: A Randomized, Crossover, Double-Blind, and Placebo-Controlled Study.",
+     "first_author": "Koozehchian MS",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Versus CON, LDRR increased BP 1RM (+5.59 kg; p = 0.003), set-3 repetitions (+4.30; p < 0.001), set-3 volume (+168.6 kg; p < 0.001), and mean power (+29.7 W; p = 0.026).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "36771289",
+     "doi": "10.3390/nu15030582",
+     "title": "Synergistic Effect of Rhodiola rosea and Caffeine Supplementation on the Improvement of Muscle Strength and Muscular Endurance: A Pilot Study for Rats, Resistance Exercise-Untrained and -Trained Volunteers.",
+     "first_author": "Liu C",
+     "year": 2023,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "the RHO group increased to 47.92 kg (9.00% higher than the placebo group, p = 0.0103",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 4-week trial in 96 soccer players found no gain in neck strength from rhodiola alone, and an earlier trial found no change in knee strength.",
+   "counter_sources": [
+    {
+     "pmid": "15256690",
+     "doi": "10.1123/ijsnem.14.3.298",
+     "title": "Acute Rhodiola rosea intake can improve endurance exercise performance.",
+     "first_author": "De Bock K",
+     "year": 2004,
+     "journal": "International journal of sport nutrition and exercise metabolism",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Four-week R intake did not alter any of the variables measured.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42123940",
+     "doi": "10.3390/nu18091339",
+     "title": "Effects of Combined Caffeine and Rhodiola rosea Supplementation on Repeated Aerial Duel Performance and Neck Neuromuscular Function in Soccer Players.",
+     "first_author": "Dou Y",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "RHO was mainly associated with lower perceived exertion and better maintenance of heading contact height during the later repeated trials",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "power-output",
+   "claim": "Power Output",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 13,
+   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that measured bike sprint power, bar speed, punching power or jumps.",
+   "counted_trials": [
+    {
+     "pmid": "30371146",
+     "who": "Ballmann 2019 (bike sprints, women)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "34209617",
+     "who": "Williams 2021 (bench press speed)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "43092968",
+     "who": "Çolak 2026 (peak up, total work same)",
+     "result": "split"
+    },
+    {
+     "pmid": "41374026",
+     "who": "Koozehchian 2025 (bench up, bike sprint same)",
+     "result": "split"
+    },
+    {
+     "pmid": "40278391",
+     "who": "Tao 2025 (30-second punch power up, most others same)",
+     "result": "split"
+    },
+    {
+     "pmid": "40289957",
+     "who": "Marcos-Frutos 2025 (two sets only)",
+     "result": "split"
+    },
+    {
+     "pmid": "40005009",
+     "who": "Wang 2025 (late jumps only)",
+     "result": "split"
+    },
+    {
+     "pmid": "42973831",
+     "who": "Yelken 2026 (bike sprint)",
+     "result": "none"
+    },
+    {
+     "pmid": "42123940",
+     "who": "Dou 2026 (jump)",
+     "result": "none"
+    },
+    {
+     "pmid": "41829897",
+     "who": "Dou 2026 (football, jump)",
+     "result": "none"
+    },
+    {
+     "pmid": "41373984",
+     "who": "Wang 2025 (basketball, jump)",
+     "result": "none"
+    },
+    {
+     "pmid": "38544753",
+     "who": "Yun 2024 (jump and sprint)",
+     "result": "none"
+    },
+    {
+     "pmid": "24055627",
+     "who": "Shanely 2014 (jump)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Only 2 of 13 trials found a clean win. 6 found nothing and 5 were split, with one power measure up and others flat.",
+   "safety_label": null,
+   "effect_number": "30-second bike sprint: peak power 904 vs 868 W (+4.2%, p = 0.001), but average power and total work the same. A second trial: peak 766 vs 756 W, no clear difference.",
+   "real_life": "In 23 trained men, 3 days of 1,500 mg lifted peak power on an all-out bike sprint by about 4%. They still did no more total work. Jump height rarely changed.",
+   "groups": [
+    {
+     "group": "Short, very high doses",
+     "finding": "The better results mostly come from about 1,500 mg a day for 3 days plus another dose before the test."
+    },
+    {
+     "group": "Weeks of daily use",
+     "finding": "No higher jumps on a fresh jump in soccer, football, basketball or volleyball players after about 4 weeks."
+    }
+   ],
+   "dose": "1,500 mg a day for 3 days, plus 500 mg before",
+   "duration": "3 days to 8 weeks",
+   "plain_english": "Rhodiola might add a little pop to an all-out sprint or make the bar move faster. The gain shows up in some tests and vanishes in others. It hasn't made people jump higher.",
+   "sources": [
+    {
+     "pmid": "43092968",
+     "doi": "10.3390/nu18223851",
+     "title": "Effects of Short-Term Rhodiola rosea Supplementation on Anaerobic Performance and Serial Post-Exercise Blood Lactate Responses in Trained Men: A Randomized, Double-Blind, Placebo-Controlled Crossover Trial.",
+     "first_author": "Çolak PB",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "R. rosea increased peak power and relative peak power (both p ≤ 0.001), whereas no significant differences were observed in mean power or total work",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30371146",
+     "doi": "10.1080/02640414.2018.1538028",
+     "title": "Effects of short-term Rhodiola Rosea (Golden Root Extract) supplementation on anaerobic exercise performance.",
+     "first_author": "Ballmann CG",
+     "year": 2019,
+     "journal": "Journal of sports sciences",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Our results show that GRE supplementation enhanced anaerobic exercise performance as measured through repeated WAnTs.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34209617",
+     "doi": "10.3390/ijerph18136953",
+     "title": "Effects of Short-Term Golden Root Extract (Rhodiola rosea) Supplementation on Resistance Exercise Performance.",
+     "first_author": "Williams TD",
+     "year": 2021,
+     "journal": "International journal of environmental research and public health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Mean concentric velocity was significantly higher with GRE when compared to PL (p = 0.046).",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "Trials in soccer, football and basketball players found no higher jumps, and one bike sprint trial found nothing.",
+   "counter_sources": [
+    {
+     "pmid": "41374026",
+     "doi": "10.3390/nu17233736",
+     "title": "Dose-Response Effects of Short-Term Rhodiola rosea (Golden Root Extract) Supplementation on Anaerobic Exercise Performance and Cognitive Function in Resistance-Trained Athletes: A Randomized, Crossover, Double-Blind, and Placebo-Controlled Study.",
+     "first_author": "Koozehchian MS",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Wingate outcomes showed no consistent effects.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "24055627",
+     "doi": "10.1016/j.bbi.2013.09.005",
+     "title": "Evaluation of Rhodiola rosea supplementation on skeletal muscle damage and inflammation in runners following a competitive marathon.",
+     "first_author": "Shanely RA",
+     "year": 2014,
+     "journal": "Brain, behavior, and immunity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Vertical jump decreased post-marathon (time effect, p<0.001) with no difference between groups (interaction effect, p=0.673).",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-endurance",
+   "claim": "Muscle Endurance",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that counted reps or repeated punches.",
+   "counted_trials": [
+    {
+     "pmid": "41374026",
+     "who": "Koozehchian 2025 (7 days)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "36771289",
+     "who": "Liu 2023 (30 days, new lifters)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "40289957",
+     "who": "Marcos-Frutos 2025 (first sets only)",
+     "result": "split"
+    },
+    {
+     "pmid": "40278391",
+     "who": "Tao 2025 (punch count)",
+     "result": "none"
+    },
+    {
+     "pmid": "34209617",
+     "who": "Williams 2021 (3 days, 1,500 mg)",
+     "result": "worse"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "Two of five trials found more reps, one was split, one found nothing and one found fewer reps.",
+   "safety_label": null,
+   "effect_number": "Worse: about 8% fewer total bench reps (d = 1.90, p < 0.001). Better: +3.0 reps on the third set with 200 mg a day (p = 0.003).",
+   "real_life": "One trial of trained men got about 8% fewer bench press reps on rhodiola than on placebo. Another got 3 more reps on the last set. So you could go either way.",
+   "groups": [
+    {
+     "group": "Very high dose (1,500 mg a day)",
+     "finding": "Fewer bench reps in one trial, about 1.5 more on the last set in another."
+    },
+    {
+     "group": "200 mg a day",
+     "finding": "About 3 more bench reps on the last set than placebo, in one 27-person trial."
+    }
+   ],
+   "dose": "200 to 2,400 mg a day",
+   "duration": "3 to 30 days",
+   "plain_english": "There's no reliable extra rep here. Trials point in opposite directions, and one found lifters did fewer reps. If you want more reps, this isn't the supplement to try first.",
+   "sources": [
+    {
+     "pmid": "40289957",
+     "doi": "10.3390/nu17060940",
+     "title": "The Impact of Rhodiola Rosea Extract on Strength Performance in Alternative Bench-Press and Bench-Pull Exercises Under Resting and Mental Fatigue Conditions: A Randomized, Triple-Blinded, Placebo-Controlled, Crossover Trial.",
+     "first_author": "Marcos-Frutos D",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "it increased the number of repetitions performed in the bench press and the fastest velocity in the bench pull",
+     "funding_or_coi": "Supplement supplied by Life Pro Nutrition."
+    },
+    {
+     "pmid": "41374026",
+     "doi": "10.3390/nu17233736",
+     "title": "Dose-Response Effects of Short-Term Rhodiola rosea (Golden Root Extract) Supplementation on Anaerobic Exercise Performance and Cognitive Function in Resistance-Trained Athletes: A Randomized, Crossover, Double-Blind, and Placebo-Controlled Study.",
+     "first_author": "Koozehchian MS",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "HDRR increased set-3 repetitions (+2.78; p = 0.005)",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A trial in 10 trained men found fewer reps with rhodiola than with placebo.",
+   "counter_sources": [
+    {
+     "pmid": "34209617",
+     "doi": "10.3390/ijerph18136953",
+     "title": "Effects of Short-Term Golden Root Extract (Rhodiola rosea) Supplementation on Resistance Exercise Performance.",
+     "first_author": "Williams TD",
+     "year": 2021,
+     "journal": "International journal of environmental research and public health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "total RTF were significantly lower with GRE versus PL (p < 0.001)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "muscle-damage",
+   "claim": "Muscle Damage",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "none",
+   "direction": "neutral",
+   "studies": 5,
+   "studies_basis": "Counted by hand: placebo or control-group trials of Rhodiola rosea on its own that measured creatine kinase, a blood marker of muscle damage, after exercise.",
+   "counted_trials": [
+    {
+     "pmid": "20308973",
+     "who": "Parisi 2010",
+     "result": "benefit"
+    },
+    {
+     "pmid": "15514725",
+     "who": "Abidov 2004 (from a review)",
+     "result": "none"
+    },
+    {
+     "pmid": "24055627",
+     "who": "Shanely 2014 (marathon)",
+     "result": "none"
+    },
+    {
+     "pmid": "30450257",
+     "who": "Jówko 2018",
+     "result": "none"
+    },
+    {
+     "pmid": "41373984",
+     "who": "Wang 2025 (basketball)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "moderate",
+   "quality": "some_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "4 of 5 trials found no difference from placebo or a control group. A 2025 review reports a drop, but it mixes in herb blends and pure salidroside.",
+   "safety_label": null,
+   "effect_number": "Single trials: 4 of 5 show no difference in creatine kinase. A 2025 pool of 9 studies shows a drop (ES -0.84, 95% CI -1.35 to -0.34), but it includes blends.",
+   "real_life": "Marathon runners who took 600 mg a day for a month were just as sore for the next 7 days as those on placebo, and their legs lost just as much jump.",
+   "groups": [
+    {
+     "group": "Marathon runners",
+     "finding": "No difference in soreness, muscle damage or inflammation in a 48-person trial."
+    }
+   ],
+   "dose": "170 to 2,400 mg a day",
+   "duration": "About 4 weeks",
+   "plain_english": "Don't take it for recovery. After a marathon, runners on rhodiola were just as sore and just as beaten up as runners on placebo. One small trial found a lower blood marker of muscle damage, but four others didn't.",
+   "sources": [
+    {
+     "pmid": "24055627",
+     "doi": "10.1016/j.bbi.2013.09.005",
+     "title": "Evaluation of Rhodiola rosea supplementation on skeletal muscle damage and inflammation in runners following a competitive marathon.",
+     "first_author": "Shanely RA",
+     "year": 2014,
+     "journal": "Brain, behavior, and immunity",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "RR supplementation (600mg/day) for 30days before running a marathon did not attenuate the post-marathon decrease in muscle function, or increases in muscle damage, DOMS, eHSP72, or plasma cytokines",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "30450257",
+     "doi": "10.1016/j.jshs.2016.05.005",
+     "title": "Effects of Rhodiola rosea supplementation on mental performance, physical capacity, and oxidative stress biomarkers in healthy men.",
+     "first_author": "Jówko E",
+     "year": 2018,
+     "journal": "Journal of sport and health science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "It did not, however, affect other measured parameters.",
+     "funding_or_coi": "University funded; authors declare no conflicts."
+    }
+   ],
+   "counter_evidence": "A 2025 review found lower muscle damage markers overall, and one 14-athlete trial did too.",
+   "counter_sources": [
+    {
+     "pmid": "41080184",
+     "doi": "10.3389/fnut.2025.1645346",
+     "title": "The effect of Rhodiola rosea supplementation on endurance performance and related biomarkers: a systematic review and meta-analysis.",
+     "first_author": "Wang X",
+     "year": 2025,
+     "journal": "Frontiers in nutrition",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "RR also reduced creatine kinase (CK; 9 studies; ES = -0.84, p < 0.01)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20308973",
+     "doi": null,
+     "title": "Effects of chronic Rhodiola Rosea supplementation on sport performance and antioxidant capacity in trained male: preliminary results.",
+     "first_author": "Parisi A",
+     "year": 2010,
+     "journal": "The Journal of sports medicine and physical fitness",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Blood lactate and plasma creatine kinase levels were found significantly lower (P<0.05) in Rhodiola Rosea treated subjects",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "claim": "Cognition",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 13,
+   "studies_basis": "Counted by hand: controlled trials of Rhodiola rosea on its own that tested attention, mental speed, reaction time or mental work.",
+   "counted_trials": [
+    {
+     "pmid": "12725561",
+     "who": "Shevtsov 2003 (one dose, tired cadets)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41374026",
+     "who": "Koozehchian 2025 (7 days)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "41829897",
+     "who": "Dou 2026 (football decisions when tired)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "42879451",
+     "who": "Yarahmadi 2026 (reaction time)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "19016404",
+     "who": "Olsson 2009 (burnout, some attention scores)",
+     "result": "split"
+    },
+    {
+     "pmid": "11081987",
+     "who": "Darbinyan 2000 (first half only)",
+     "result": "split"
+    },
+    {
+     "pmid": "10839209",
+     "who": "Spasov 2000 (students in exams)",
+     "result": "split"
+    },
+    {
+     "pmid": "30450257",
+     "who": "Jówko 2018 (reaction tests)",
+     "result": "split"
+    },
+    {
+     "pmid": "15256690",
+     "who": "De Bock 2004",
+     "result": "none"
+    },
+    {
+     "pmid": "23443221",
+     "who": "Noreen 2013 (one dose)",
+     "result": "none"
+    },
+    {
+     "pmid": "26502953",
+     "who": "Cropley 2015 (no placebo)",
+     "result": "none"
+    },
+    {
+     "pmid": "40289957",
+     "who": "Marcos-Frutos 2025",
+     "result": "none"
+    },
+    {
+     "pmid": "27069717",
+     "who": "Al-Kuraishy 2016 (no direct comparison)",
+     "result": "none"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "4 of 13 trials found clearly better scores, 4 were split and 5 found nothing. Several of the older positive trials used home-made scores or left out results.",
+   "safety_label": null,
+   "effect_number": "Simple reaction time: 21 ms faster than placebo in one trial and 60 ms in another (95% CI 40 to 80).",
+   "real_life": "In young men, 4 weeks at 600 mg a day sped up reactions by about 21 thousandths of a second. You probably would not notice that outside a lab.",
+   "groups": [
+    {
+     "group": "Tired or stressed people",
+     "finding": "The more hopeful results are here: night-duty doctors, students in exams and tired cadets. All three trials are over 20 years old."
+    },
+    {
+     "group": "Rested, healthy people",
+     "finding": "Mostly no change on thinking tests. A 2025 trial found no help with focus or mental tiredness."
+    },
+    {
+     "group": "Reaction speed",
+     "finding": "Faster in 3 of 4 trials that measured it, all lasting 10 days to 4 weeks."
+    },
+    {
+     "group": "People with burnout",
+     "finding": "Better than placebo on some attention scores, not others, after 28 days."
+    }
+   ],
+   "dose": "100 to 2,400 mg a day",
+   "duration": "One dose, or up to 4 weeks",
+   "plain_english": "Rhodiola may sharpen you a little when you're worn out. If you're already rested, expect little or nothing. The older trials that made it famous were small and poorly reported.",
+   "sources": [
+    {
+     "pmid": "30450257",
+     "doi": "10.1016/j.jshs.2016.05.005",
+     "title": "Effects of Rhodiola rosea supplementation on mental performance, physical capacity, and oxidative stress biomarkers in healthy men.",
+     "first_author": "Jówko E",
+     "year": 2018,
+     "journal": "Journal of sport and health science",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Chronic R. rosea ingestion does not affect physical performance, but can improve the results of some psychomotor tests (simple and choice reaction time) in young, healthy, and physically active men.",
+     "funding_or_coi": "University funded; authors declare no conflicts."
+    },
+    {
+     "pmid": "12725561",
+     "doi": "10.1078/094471103321659780",
+     "title": "A randomized trial of two different doses of a SHR-5 Rhodiola rosea extract versus placebo and control of capacity for mental work.",
+     "first_author": "Shevtsov VA",
+     "year": 2003,
+     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The study showed a pronounced antifatigue effect reflected in an antifatigue index defined as a ratio called AFI.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42879451",
+     "doi": "10.1080/15502783.2026.2743154",
+     "title": "Short-term Rhodiola rosea supplementation improves premenstrual symptoms, reaction time, and perceived exertion in female taekwondo athletes: a randomised double-blind placebo-controlled trial.",
+     "first_author": "Yarahmadi Y",
+     "year": 2026,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The RR group demonstrated faster reaction time compared with placebo (adjusted mean difference: -60 ms; p < 0.001).",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "41829897",
+     "doi": "10.3390/nu18050724",
+     "title": "Effects of Rhodiola rosea on Physical and Decision-Making Performance in Football Players: A Randomised Controlled Trial.",
+     "first_author": "Dou Y",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "Under fatigue, the RHO group demonstrated faster reaction time (p = 0.042) and higher decision accuracy (p = 0.049) than placebo.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2012 review found every trial it checked had serious or unclear flaws. A 2025 trial and an 80-person trial found no real change in thinking.",
+   "counter_sources": [
+    {
+     "pmid": "22643043",
+     "doi": "10.1186/1472-6882-12-70",
+     "title": "Rhodiola rosea for physical and mental fatigue: a systematic review.",
+     "first_author": "Ishaque S",
+     "year": 2012,
+     "journal": "BMC complementary and alternative medicine",
+     "type": "systematic review",
+     "read": "full_text",
+     "finding_quote": "All of the included studies exhibit either a high risk of bias or have reporting flaws",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26502953",
+     "doi": "10.1002/ptr.5486",
+     "title": "The Effects of Rhodiola rosea L. Extract on Anxiety, Stress, Cognition and Other Mood Symptoms.",
+     "first_author": "Cropley M",
+     "year": 2015,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "No relevant differences in cognitive performance between the groups were observed.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "40289957",
+     "doi": "10.3390/nu17060940",
+     "title": "The Impact of Rhodiola Rosea Extract on Strength Performance in Alternative Bench-Press and Bench-Pull Exercises Under Resting and Mental Fatigue Conditions: A Randomized, Triple-Blinded, Placebo-Controlled, Crossover Trial.",
+     "first_author": "Marcos-Frutos D",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "RR supplementation has trivial-to-small effects in terms of mental fatigue, visuo-cognitive processing, or perceived exertion",
+     "funding_or_coi": "Supplement supplied by Life Pro Nutrition."
+    }
+   ]
+  },
+  {
+   "id": "depression-symptoms",
+   "claim": "Depression Symptoms",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "mixed",
+   "direction": "improves",
+   "studies": 5,
+   "studies_basis": "Counted by hand: controlled trials of Rhodiola rosea on its own that scored low mood on a questionnaire. Only 2 of the 5 studied people being treated for depression. A sixth trial, which added rhodiola to sertraline, is left out because its summary does not name the species.",
+   "counted_trials": [
+    {
+     "pmid": "17990195",
+     "who": "Darbinyan 2007 (depression)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "25837277",
+     "who": "Mao 2015 (depression)",
+     "result": "none"
+    },
+    {
+     "pmid": "19016404",
+     "who": "Olsson 2009 (burnout)",
+     "result": "none"
+    },
+    {
+     "pmid": "26502953",
+     "who": "Cropley 2015 (mild anxiety, no placebo)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31623042",
+     "who": "Yu 2019 (sleep apnea, added to a breathing machine)",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "C",
+   "grade_override": null,
+   "grade_reason": "The two trials in people with depression disagree. The one that found nothing was run by an American university. Two of the other three trials didn't use a placebo.",
+   "safety_label": null,
+   "effect_number": "Mao 2015, 12 weeks: depression score down 5.1 points with rhodiola, 8.2 with sertraline and 4.6 with placebo (p = 0.79, no clear difference).",
+   "real_life": "In a 12-week trial of 57 people with depression, scores fell 5.1 points with rhodiola and 4.6 with placebo. A half-point gap is nothing you would feel.",
+   "groups": [
+    {
+     "group": "People with mild to moderate depression",
+     "finding": "One 89-person trial found it beat placebo after 6 weeks. One 57-person trial found it did not."
+    },
+    {
+     "group": "Added to an antidepressant",
+     "finding": "One 100-person trial found it added to the benefit of sertraline. Do not try this without your doctor: mixing the two has gone wrong for some people."
+    },
+    {
+     "group": "People with burnout",
+     "finding": "Low mood improved about as much with placebo in a 28-day trial."
+    }
+   ],
+   "dose": "340 to 1,360 mg of extract a day",
+   "duration": "4 to 12 weeks",
+   "plain_english": "Don't treat depression with this. One trial found it worked and another found it did about the same as a placebo. An international expert group looked at the evidence and didn't back it. If you're feeling low most days, talk to a doctor.",
+   "sources": [
+    {
+     "pmid": "17990195",
+     "doi": "10.1080/08039480701643290",
+     "title": "Clinical trial of Rhodiola rosea L. extract SHR-5 in the treatment of mild to moderate depression.",
+     "first_author": "Darbinyan V",
+     "year": 2007,
+     "journal": "Nordic journal of psychiatry",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "overall depression, together with insomnia, emotional instability and somatization, but not self-esteem, improved significantly following medication, whilst the placebo group did not show such improvements",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "25837277",
+     "doi": "10.1016/j.phymed.2015.01.010",
+     "title": "Rhodiola rosea versus sertraline for major depressive disorder: A randomized placebo-controlled trial.",
+     "first_author": "Mao JJ",
+     "year": 2015,
+     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "no significant difference between groups (p = 0.79, p = 0.28, and p = 0.17, respectively)",
+     "funding_or_coi": "Product supplied by the Swedish Herbal Institute."
+    },
+    {
+     "pmid": "32090788",
+     "doi": "10.1016/j.jad.2020.01.065",
+     "title": "Antidepressants effects of Rhodiola capsule combined with sertraline for major depressive disorder: A randomized double-blind placebo-controlled clinical trial.",
+     "first_author": "Gao L",
+     "year": 2020,
+     "journal": "Journal of affective disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "The decline in HAMD, BDI, and CGI scores was greater for group B versus group A and C.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 2022 guideline from two international psychiatry groups did not support rhodiola for mood disorders.",
+   "counter_sources": [
+    {
+     "pmid": "35311615",
+     "doi": "10.1080/15622975.2021.2013041",
+     "title": "Clinician guidelines for the treatment of psychiatric disorders with nutraceuticals and phytoceuticals: The World Federation of Societies of Biological Psychiatry (WFSBP) and Canadian Network for Mood and Anxiety Treatments (CANMAT) Taskforce.",
+     "first_author": "Sarris J",
+     "year": 2022,
+     "journal": "The world journal of biological psychiatry : the official journal of the World Federation of Societies of Biological Psychiatry",
+     "type": "guideline",
+     "read": "abstract",
+     "finding_quote": "while rhodiola use was not supported for use in mood disorders",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "claim": "Anxiety",
+   "type": "benefit",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "neutral",
+   "studies": 2,
+   "studies_basis": "Counted by hand: controlled trials of Rhodiola rosea on its own that used an anxiety questionnaire. Neither of the two used a placebo.",
+   "counted_trials": [
+    {
+     "pmid": "26502953",
+     "who": "Cropley 2015 (no placebo)",
+     "result": "benefit"
+    },
+    {
+     "pmid": "31623042",
+     "who": "Yu 2019 (sleep apnea, added to a breathing machine)",
+     "result": "benefit"
+    }
+   ],
+   "participants": null,
+   "consistency": "low",
+   "quality": "serious_concerns",
+   "grade": "D",
+   "grade_override": null,
+   "grade_reason": "Only two controlled trials used an anxiety score, and neither gave the other group a placebo. So we can't tell the herb from the expectation.",
+   "safety_label": null,
+   "effect_number": "No usable number. Both trials report lower anxiety than their comparison group, but give no size in their summaries.",
+   "real_life": "80 mildly anxious people were split into 400 mg a day or nothing. The rhodiola group felt less anxious after 2 weeks, but they knew they were taking it.",
+   "groups": [
+    {
+     "group": "Women with PMS",
+     "finding": "Anxiety before a period was rated lower than with placebo in a 24-person trial of taekwondo athletes: 1.6 against 2.4 on the symptom score."
+    },
+    {
+     "group": "People with sleep apnea",
+     "finding": "Lower anxiety scores when added to a breathing machine, in a trial where people knew what they were getting."
+    }
+   ],
+   "dose": "400 mg of extract a day",
+   "duration": "2 weeks to 3 months",
+   "plain_english": "Nobody knows yet if rhodiola calms anxiety. The one trial people quote had no placebo. It can also make some people jittery, which is the last thing you want.",
+   "sources": [
+    {
+     "pmid": "26502953",
+     "doi": "10.1002/ptr.5486",
+     "title": "The Effects of Rhodiola rosea L. Extract on Anxiety, Stress, Cognition and Other Mood Symptoms.",
+     "first_author": "Cropley M",
+     "year": 2015,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Although this was a non-placebo controlled trial, it is unlikely that the findings were the result of placebo effects",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "31623042",
+     "doi": "10.13201/j.issn.1001-1781.2019.10.013",
+     "title": "[Effects of rhodiola rosea on oxidative stress and negative emotional states in patients with obstructive sleep apnea].",
+     "first_author": "Yu HL",
+     "year": 2019,
+     "journal": "Lin chuang er bi yan hou tou jing wai ke za zhi = Journal of clinical otorhinolaryngology head and neck surgery",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "SDS and SAS scores of patients in the rhodiola rosea+non-invasive ventilator group decreased after treatment",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "42879451",
+     "doi": "10.1080/15502783.2026.2743154",
+     "title": "Short-term Rhodiola rosea supplementation improves premenstrual symptoms, reaction time, and perceived exertion in female taekwondo athletes: a randomised double-blind placebo-controlled trial.",
+     "first_author": "Yarahmadi Y",
+     "year": 2026,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "RR supplementation significantly reduced several PMS symptoms, including irritability, depression, anxiety",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 12-week depression trial had two people on rhodiola report nervousness.",
+   "counter_sources": [
+    {
+     "pmid": "25837277",
+     "doi": "10.1016/j.phymed.2015.01.010",
+     "title": "Rhodiola rosea versus sertraline for major depressive disorder: A randomized placebo-controlled trial.",
+     "first_author": "Mao JJ",
+     "year": 2015,
+     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "more subjects on sertraline reported adverse events (63.2%) than R. rosea (30.0%) or placebo (16.7%)",
+     "funding_or_coi": "Product supplied by the Swedish Herbal Institute."
+    }
+   ]
+  },
+  {
+   "id": "serotonin-syndrome",
+   "claim": "Serotonin Syndrome",
+   "type": "safety",
+   "applies_to": null,
+   "effect": "too_little_research",
+   "direction": "worsens",
+   "studies": 2,
+   "studies_basis": "Two published reports of one person each, not trials. Both people were taking an antidepressant and rhodiola together. Only one was described as serotonin syndrome.",
+   "participants": 2,
+   "consistency": "low",
+   "quality": "some_concerns",
+   "grade": "Caution",
+   "grade_override": null,
+   "grade_reason": "Only two reports, and they can't prove rhodiola was to blame. But the reaction can be serious and it's easy to avoid.",
+   "safety_label": "Risky with antidepressants",
+   "effect_number": "Two published cases: one with paroxetine, one with a fast heartbeat on a related antidepressant.",
+   "real_life": "A 68-year-old woman on paroxetine started rhodiola and became restless and shaky. Her doctors read it as too much serotonin, a brain chemical.",
+   "groups": [
+    {
+     "group": "People on antidepressants",
+     "finding": "Do not add rhodiola on your own. Get help fast if you feel shaky, sweaty, restless or your heart races."
+    },
+    {
+     "group": "People not on antidepressants",
+     "finding": "We found no report of this from rhodiola by itself."
+    }
+   ],
+   "dose": "Not given in the summaries",
+   "duration": "Not given in the summaries",
+   "plain_english": "If you take an antidepressant, don't add rhodiola without asking your doctor. We found two reports of people having bad reactions to the mix. It looks rare, but it can get serious.",
+   "sources": [
+    {
+     "pmid": "25413939",
+     "doi": "10.1007/s40211-014-0124-8",
+     "title": "[The interaction of Rhodiola rosea and antidepressants. A case report].",
+     "first_author": "Maniscalco I",
+     "year": 2015,
+     "journal": "Neuropsychiatrie : Klinik, Diagnostik, Therapie und Rehabilitation : Organ der Gesellschaft Osterreichischer Nervenarzte und Psychiater",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "The symptoms of the patient can be interpreted as a serotonergic syndrome.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "20845605",
+     "doi": null,
+     "title": "Herbal medicine--sets the heart racing!",
+     "first_author": "McGovern E",
+     "year": 2010,
+     "journal": "Irish medical journal",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "We describe a potentially dangerous interaction between a herbal medicine and concomitant selective serotonin re-uptake inhibitor (SSRI) ingestion.",
+     "funding_or_coi": null
+    }
+   ],
+   "counter_evidence": "A 100-person trial gave rhodiola capsules together with sertraline for 12 weeks and reported better mood scores. Its summary does not cover side effects.",
+   "counter_sources": [
+    {
+     "pmid": "32090788",
+     "doi": "10.1016/j.jad.2020.01.065",
+     "title": "Antidepressants effects of Rhodiola capsule combined with sertraline for major depressive disorder: A randomized double-blind placebo-controlled clinical trial.",
+     "first_author": "Gao L",
+     "year": 2020,
+     "journal": "Journal of affective disorders",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "It is a randomized double-blind placebo-controlled clinical trial which 100 patients were randomized to 12 weeks into three groups.",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "dosing": {
+  "typical": "200 to 600 mg a day of an extract with about 3% rosavins and 1% salidroside, the two groups of active compounds. For a workout, trials used about 200 mg once. Going up to 1,500 mg a day has been tried for a few days, but in the one trial that compared doses it did no better than 200 mg on the bench press.",
+  "timing": "Take it in the morning, or by lunch if you split the dose. Taken late, it may keep you up. For exercise, trials gave it 30 to 60 minutes before. If you feel nothing after about 4 weeks, stop: few trials ran longer than that.",
+  "with_food": "We found no trial comparing with food and without. The main anxiety and stress trial gave it before breakfast and before lunch. If it upsets your stomach, take it with a meal.",
+  "sources": [
+   {
+    "pmid": "43174863",
+    "doi": "10.3390/nu18233896",
+    "title": "Rhodiola rosea (Golden Root): Phytochemical Composition, Pharmacological Mechanisms, Clinical Evidence and Biotechnological Approaches.",
+    "first_author": "Czarnek K",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "The most well-researched formulation is SHR-5, which is given in daily doses between 200 and 600 mg and is standardized to roughly 3% rosavins and 1% salidroside",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43174863",
+    "doi": "10.3390/nu18233896",
+    "title": "Rhodiola rosea (Golden Root): Phytochemical Composition, Pharmacological Mechanisms, Clinical Evidence and Biotechnological Approaches.",
+    "first_author": "Czarnek K",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "R. rosea preparations are generally recommended to be taken in the morning, as administration later in the day may contribute to insomnia",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23443221",
+    "doi": "10.1519/JSC.0b013e31825d9799",
+    "title": "The effects of an acute dose of Rhodiola rosea on endurance exercise performance.",
+    "first_author": "Noreen EE",
+    "year": 2013,
+    "journal": "Journal of strength and conditioning research",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "ingested either R. rosea or a carbohydrate placebo 1 hour before testing",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26502953",
+    "doi": "10.1002/ptr.5486",
+    "title": "The Effects of Rhodiola rosea L. Extract on Anxiety, Stress, Cognition and Other Mood Symptoms.",
+    "first_author": "Cropley M",
+    "year": 2015,
+    "journal": "Phytotherapy research : PTR",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "1 tablet taken before breakfast and 1tablet before lunch",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "30371146",
+    "doi": "10.1080/02640414.2018.1538028",
+    "title": "Effects of short-term Rhodiola Rosea (Golden Root Extract) supplementation on anaerobic exercise performance.",
+    "first_author": "Ballmann CG",
+    "year": 2019,
+    "journal": "Journal of sports sciences",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "Participants also took an additional 500 mg dose of corresponding treatment 30 minutes prior to testing of each trial.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "forms": [
+  {
+   "form": "Rhodiola rosea root extract, 3% rosavins and 1% salidroside",
+   "what_we_know": "The one to look for. Rosavins are the plant's fingerprint: other common rhodiola species don't have them. Many trials used this ratio. The label should name Rhodiola rosea in full and give both numbers.",
+   "sources": [
+    {
+     "pmid": "43174863",
+     "doi": "10.3390/nu18233896",
+     "title": "Rhodiola rosea (Golden Root): Phytochemical Composition, Pharmacological Mechanisms, Clinical Evidence and Biotechnological Approaches.",
+     "first_author": "Czarnek K",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "standardized to roughly 3% rosavins and 1% salidroside",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "43092968",
+     "doi": "10.3390/nu18223851",
+     "title": "Effects of Short-Term Rhodiola rosea Supplementation on Anaerobic Performance and Serial Post-Exercise Blood Lactate Responses in Trained Men: A Randomized, Double-Blind, Placebo-Controlled Crossover Trial.",
+     "first_author": "Çolak PB",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "350 mg of R. rosea extract standardized to 3% rosavins (10.5 mg) and 1% salidroside (3.5 mg)",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "SHR-5 (sold as Arctic Root)",
+   "what_we_know": "The most studied extract, behind most of the older fatigue and depression trials. In a lab test it held 2.1% salidroside and 4.8% rosavins. That makes it the best known, not proven better. People from its maker are named as authors on many of those trials.",
+   "sources": [
+    {
+     "pmid": "29881348",
+     "doi": "10.3389/fphar.2018.00425",
+     "title": "Assessing the Quality and Potential Efficacy of Commercial Extracts of Rhodiola rosea L. by Analyzing the Salidroside and Rosavin Content and the Electrophysiological Activity in Hippocampal Long-Term Potentiation, a Synaptic Model of Memory.",
+     "first_author": "Dimpfel W",
+     "year": 2018,
+     "journal": "Frontiers in pharmacology",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "One extract from China lacked rosavin, and there was even variation in the extracts from the Altai geographic region.",
+     "funding_or_coi": "Two authors tied to extract makers: one consulted for EuroPharma USA and samples were donated."
+    },
+    {
+     "pmid": "19016404",
+     "doi": "10.1055/s-0028-1088346",
+     "title": "A randomised, double-blind, placebo-controlled, parallel-group study of the standardised extract shr-5 of the roots of Rhodiola rosea in the treatment of subjects with stress-related fatigue.",
+     "first_author": "Olsson EM",
+     "year": 2009,
+     "journal": "Planta medica",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "repeated administration of R. ROSEA extract SHR-5 exerts an anti-fatigue effect",
+     "funding_or_coi": "One author worked at the Swedish Herbal Institute, which makes the SHR-5 extract."
+    }
+   ]
+  },
+  {
+   "form": "WS 1375 (sold as Vitano)",
+   "what_we_know": "A European brand, usually 200 mg twice a day. The stress studies on it that we found had no placebo, so the good results are hard to trust.",
+   "sources": [
+    {
+     "pmid": "22228617",
+     "doi": "10.1002/ptr.3712",
+     "title": "Therapeutic effects and safety of Rhodiola rosea extract WS® 1375 in subjects with life-stress symptoms--results of an open-label study.",
+     "first_author": "Edwards D",
+     "year": 2012,
+     "journal": "Phytotherapy research : PTR",
+     "type": "observational",
+     "read": "abstract",
+     "finding_quote": "Rhodiola extract at a dose of 200 mg twice daily for 4 weeks is safe and effective in improving life-stress symptoms to a clinically relevant degree.",
+     "funding_or_coi": "One author worked at Dr. Willmar Schwabe, the company behind the extract."
+    },
+    {
+     "pmid": "26502953",
+     "doi": "10.1002/ptr.5486",
+     "title": "The Effects of Rhodiola rosea L. Extract on Anxiety, Stress, Cognition and Other Mood Symptoms.",
+     "first_author": "Cropley M",
+     "year": 2015,
+     "journal": "Phytotherapy research : PTR",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Although this was a non-placebo controlled trial",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Products that list only salidroside, or no numbers",
+   "what_we_know": "Be wary. Every rhodiola species has salidroside, so it doesn't prove you're getting Rhodiola rosea. When researchers tested about 40 products sold as Rhodiola rosea, around one in five had no rosavin at all, and most of the rest looked mixed with other species.",
+   "sources": [
+    {
+     "pmid": "26626192",
+     "doi": "10.1016/j.phymed.2015.10.006",
+     "title": "The authenticity and quality of Rhodiola rosea products.",
+     "first_author": "Booker A",
+     "year": 2016,
+     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Approximately one fifth of commercial products that claimed to be R. rosea did not contain rosavin",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26626192",
+     "doi": "10.1016/j.phymed.2015.10.006",
+     "title": "The authenticity and quality of Rhodiola rosea products.",
+     "first_author": "Booker A",
+     "year": 2016,
+     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Approximately 80% of the remaining commercial products were lower in rosavin content than the registered products and appeared to be adulterated with other Rhodiola species.",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Hong jing tian (Chinese rhodiola)",
+   "what_we_know": "Often a different plant. The Chinese name covers several species, and the official one there is Rhodiola crenulata. When 100 pieces from Chinese shops and hospitals were tested, about 1 in 10 of those that could be read were Rhodiola rosea. Most trials here don't apply to it.",
+   "sources": [
+    {
+     "pmid": "25661009",
+     "doi": "10.1038/srep08337",
+     "title": "Survey of commercial Rhodiola products revealed species diversity and potential safety issues.",
+     "first_author": "Xin T",
+     "year": 2015,
+     "journal": "Scientific reports",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "nine sequences (10%) were authenticated as R. rosea",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "form": "Salidroside on its own",
+   "what_we_know": "A single compound from the plant, now sold in capsules. It isn't the same as rhodiola. One small trial used 60 mg a day and found hints of better stamina. There's far less research on it than on the whole extract.",
+   "sources": [
+    {
+     "pmid": "39601362",
+     "doi": "10.1080/15502783.2024.2433744",
+     "title": "Salidroside and exercise performance in healthy active young adults - an exploratory, randomized, double-blind, placebo-controlled study.",
+     "first_author": "Schwarz NA",
+     "year": 2024,
+     "journal": "Journal of the International Society of Sports Nutrition",
+     "type": "RCT",
+     "read": "abstract",
+     "finding_quote": "Salidroside supplementation may enhance oxygen utilization and mitigate exercise-induced muscle damage and fatigue",
+     "funding_or_coi": "One author worked at Lesaffre, a yeast and ingredients company."
+    }
+   ]
+  }
+ ],
+ "safety": {
+  "upper_limit": "No official safe limit that we found. Trials have used up to 1,500 mg of extract a day for a few days and up to 1,360 mg a day for 12 weeks with no serious problems reported. One review calls it possibly safe for up to 12 weeks. Nobody has good data on longer use.",
+  "side_effects": "Usually mild: headache, dizziness, dry mouth, feeling jittery or trouble sleeping. In a 12-week depression trial, 30% of people on rhodiola had a side effect, against 17% on placebo and 63% on the antidepressant sertraline. Trouble sleeping, irritability and agitation seem more likely at 1,500 to 2,000 mg a day. There's also one report of mania.",
+  "interactions": "Antidepressants: two people had bad reactions to the mix, so don't combine them without your doctor. Blood pressure medicine: rhodiola slowed how the body turns losartan into its active form in 13 healthy people, so check first. Warfarin and phenytoin: the same change could raise their levels. Caffeine and other stimulants: they may add up to jitters or a racing heart.",
+  "talk_to_clinician_first": "Skip it if you're pregnant or breastfeeding: nobody has shown it's safe. Skip it if you have bipolar disorder or have ever had mania, because one report links it to a manic episode. Ask a doctor first if you take an antidepressant, blood pressure medicine or a blood thinner. Drug-tested athletes: pick a batch-tested product, because labels here are often wrong.",
+  "sources": [
+   {
+    "pmid": "43174863",
+    "doi": "10.3390/nu18233896",
+    "title": "Rhodiola rosea (Golden Root): Phytochemical Composition, Pharmacological Mechanisms, Clinical Evidence and Biotechnological Approaches.",
+    "first_author": "Czarnek K",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Data on safety during pregnancy and breastfeeding remain insufficient, and use in these populations is therefore not recommended",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43174863",
+    "doi": "10.3390/nu18233896",
+    "title": "Rhodiola rosea (Golden Root): Phytochemical Composition, Pharmacological Mechanisms, Clinical Evidence and Biotechnological Approaches.",
+    "first_author": "Czarnek K",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "Current evidence suggests that R. rosea is possibly safe when used for up to 12 weeks",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43174863",
+    "doi": "10.3390/nu18233896",
+    "title": "Rhodiola rosea (Golden Root): Phytochemical Composition, Pharmacological Mechanisms, Clinical Evidence and Biotechnological Approaches.",
+    "first_author": "Czarnek K",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "prolonged use of higher doses (1.5–2 g/day) has been associated with irritability, agitation and sleep disturbances",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "43174863",
+    "doi": "10.3390/nu18233896",
+    "title": "Rhodiola rosea (Golden Root): Phytochemical Composition, Pharmacological Mechanisms, Clinical Evidence and Biotechnological Approaches.",
+    "first_author": "Czarnek K",
+    "year": 2026,
+    "journal": "Nutrients",
+    "type": "other",
+    "read": "full_text",
+    "finding_quote": "R. rosea may also produce additive stimulation of the central nervous and cardiovascular systems when combined with caffeine, amphetamines or other stimulants",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "35303403",
+    "doi": "10.4088/PCC.21cr02980",
+    "title": "Mania Associated With Rhodiola Rosea: An Adaptogen With Antidepressant Effects.",
+    "first_author": "Whig R",
+    "year": 2022,
+    "journal": "The primary care companion for CNS disorders",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Mania Associated With Rhodiola Rosea: An Adaptogen With Antidepressant Effects.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25413939",
+    "doi": "10.1007/s40211-014-0124-8",
+    "title": "[The interaction of Rhodiola rosea and antidepressants. A case report].",
+    "first_author": "Maniscalco I",
+    "year": 2015,
+    "journal": "Neuropsychiatrie : Klinik, Diagnostik, Therapie und Rehabilitation : Organ der Gesellschaft Osterreichischer Nervenarzte und Psychiater",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "since she began to ingest Rhodiola rosea in addition to paroxetine",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "20845605",
+    "doi": null,
+    "title": "Herbal medicine--sets the heart racing!",
+    "first_author": "McGovern E",
+    "year": 2010,
+    "journal": "Irish medical journal",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "We describe a potentially dangerous interaction between a herbal medicine and concomitant selective serotonin re-uptake inhibitor (SSRI) ingestion.",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "26613955",
+    "doi": "10.1007/s00228-015-1988-7",
+    "title": "Effect of commercial Rhodiola rosea on CYP enzyme activity in humans.",
+    "first_author": "Thu OK",
+    "year": 2016,
+    "journal": "European journal of clinical pharmacology",
+    "type": "RCT",
+    "read": "abstract",
+    "finding_quote": "it might be clinically relevant during treatment with CYP2C9 substrates with a narrow therapeutic index, such as phenytoin and warfarin",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "23327826",
+    "doi": "10.1159/000345929",
+    "title": "Pharmacokinetic interaction between losartan and Rhodiola rosea in rabbits.",
+    "first_author": "Spanakis M",
+    "year": 2013,
+    "journal": "Pharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "An almost 2-fold increase in the AUC of losartan was observed",
+    "funding_or_coi": null
+   },
+   {
+    "pmid": "25837277",
+    "doi": "10.1016/j.phymed.2015.01.010",
+    "title": "Rhodiola rosea versus sertraline for major depressive disorder: A randomized placebo-controlled trial.",
+    "first_author": "Mao JJ",
+    "year": 2015,
+    "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+    "type": "RCT",
+    "read": "full_text",
+    "finding_quote": "more subjects on sertraline reported adverse events (63.2%) than R. rosea (30.0%) or placebo (16.7%)",
+    "funding_or_coi": "Product supplied by the Swedish Herbal Institute."
+   },
+   {
+    "pmid": "26626192",
+    "doi": "10.1016/j.phymed.2015.10.006",
+    "title": "The authenticity and quality of Rhodiola rosea products.",
+    "first_author": "Booker A",
+    "year": 2016,
+    "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+    "type": "other",
+    "read": "abstract",
+    "finding_quote": "Adulteration with different species, and other sometimes unknown adulterants, appears to be commonplace.",
+    "funding_or_coi": null
+   }
+  ]
+ },
+ "myths": [
+  {
+   "claim": "Europe approved it, so it must work for stress",
+   "reality": "The European Medicines Agency accepts it as a traditional remedy for tiredness from stress. That's based mostly on long use and looking safe enough, not on proof that it works.",
+   "sources": [
+    {
+     "pmid": "43174863",
+     "doi": "10.3390/nu18233896",
+     "title": "Rhodiola rosea (Golden Root): Phytochemical Composition, Pharmacological Mechanisms, Clinical Evidence and Biotechnological Approaches.",
+     "first_author": "Czarnek K",
+     "year": 2026,
+     "journal": "Nutrients",
+     "type": "other",
+     "read": "full_text",
+     "finding_quote": "such recognition should not be interpreted as a regulatory confirmation of well-established clinical efficacy",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It gives you energy without the crash",
+   "reality": "Not reliably. In a trial of nursing students on shift work, 6 weeks of rhodiola left people more tired than a placebo did. It was a small trial, so it isn't the last word. But it's a long way from a free energy boost.",
+   "sources": [
+    {
+     "pmid": "25268730",
+     "doi": "10.1371/journal.pone.0108416",
+     "title": "Rhodiola rosea for mental and physical fatigue in nursing students: a randomized controlled trial.",
+     "first_author": "Punja S",
+     "year": 2014,
+     "journal": "PloS one",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "a 42-day course of R. Rosea compared with placebo worsened fatigue; however, the results should be interpreted with caution",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It's a natural antidepressant that works as well as the drugs",
+   "reality": "The one trial that put it up against sertraline had scores fall 5.1 points with rhodiola, 8.2 with sertraline and 4.6 with placebo. It did cause fewer side effects than the drug. But fewer side effects doesn't count for much if it works about as well as a placebo.",
+   "sources": [
+    {
+     "pmid": "25837277",
+     "doi": "10.1016/j.phymed.2015.01.010",
+     "title": "Rhodiola rosea versus sertraline for major depressive disorder: A randomized placebo-controlled trial.",
+     "first_author": "Mao JJ",
+     "year": 2015,
+     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "The decline in HAM-D scores was greater for sertraline (-8.2, 95% confidence interval [CI], -12.7 to -3.6) versus R. rosea (-5.1, 95% CI: -8.8 to -1.3) and placebo (-4.6, 95% CI: -8.6 to -0.6).",
+     "funding_or_coi": "Product supplied by the Swedish Herbal Institute."
+    }
+   ]
+  },
+  {
+   "claim": "More is better before a workout",
+   "reality": "In the only trial we found that compared doses in lifters, 200 mg a day did at least as well as 1,500 mg on the bench press. And in another trial, lifters on about 1,500 mg a day moved the bar faster but got about 8% fewer reps.",
+   "sources": [
+    {
+     "pmid": "41374026",
+     "doi": "10.3390/nu17233736",
+     "title": "Dose-Response Effects of Short-Term Rhodiola rosea (Golden Root Extract) Supplementation on Anaerobic Exercise Performance and Cognitive Function in Resistance-Trained Athletes: A Randomized, Crossover, Double-Blind, and Placebo-Controlled Study.",
+     "first_author": "Koozehchian MS",
+     "year": 2025,
+     "journal": "Nutrients",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "LDRR increased BP 1RM (+5.59 kg; p = 0.003)",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "34209617",
+     "doi": "10.3390/ijerph18136953",
+     "title": "Effects of Short-Term Golden Root Extract (Rhodiola rosea) Supplementation on Resistance Exercise Performance.",
+     "first_author": "Williams TD",
+     "year": 2021,
+     "journal": "International journal of environmental research and public health",
+     "type": "RCT",
+     "read": "full_text",
+     "finding_quote": "supplementing with GRE may enhance explosive resistance training performance but may also impair upper body strength-endurance",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "If the label says Rhodiola rosea, that is what you get",
+   "reality": "Often not. In a UK test of 14 products, 10 showed rhodiola DNA and only 5 of those matched Rhodiola rosea. Processing can destroy DNA, so that isn't proof of cheating. But a second study of about 40 products found around one in five had no rosavin, the compound that marks the real thing.",
+   "sources": [
+    {
+     "pmid": "29154110",
+     "doi": "10.1016/j.jpba.2017.11.025",
+     "title": "Authentication of Eleutherococcus and Rhodiola herbal supplement products in the United Kingdom.",
+     "first_author": "Ruhsam M",
+     "year": 2018,
+     "journal": "Journal of pharmaceutical and biomedical analysis",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "In the other 10 supplements Rhodiola was detected but only five matched the target species R. rosea.",
+     "funding_or_coi": null
+    },
+    {
+     "pmid": "26626192",
+     "doi": "10.1016/j.phymed.2015.10.006",
+     "title": "The authenticity and quality of Rhodiola rosea products.",
+     "first_author": "Booker A",
+     "year": 2016,
+     "journal": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+     "type": "other",
+     "read": "abstract",
+     "finding_quote": "Approximately one fifth of commercial products that claimed to be R. rosea did not contain rosavin",
+     "funding_or_coi": null
+    }
+   ]
+  },
+  {
+   "claim": "It prevents altitude sickness",
+   "reality": "No sign of it. A 2026 review found people who took rhodiola got mountain sickness about as often as those who didn't. The main trial used a different species, Rhodiola crenulata.",
+   "sources": [
+    {
+     "pmid": "42908635",
+     "doi": "10.3389/fphys.2026.1908897",
+     "title": "Antioxidant but not ergogenic or altitude-protective: a meta-analysis of Rhodiola species in healthy adults.",
+     "first_author": "Mou J",
+     "year": 2026,
+     "journal": "Frontiers in physiology",
+     "type": "meta-analysis",
+     "read": "full_text",
+     "finding_quote": "R. rosea did not prevent AMS (OR=1.02, 95% CI: 0.69-1.52)",
+     "funding_or_coi": null
+    }
+   ]
+  }
+ ],
+ "proposed_claims": [
+  {
+   "name": "Serotonin Syndrome",
+   "why": "Used here as a safety row: published reports of bad reactions with antidepressants. 5-HTP and St John's wort would need the same row."
+  },
+  {
+   "name": "Mania",
+   "why": "One 2022 case report. Too thin for a row; covered in Dose and safety."
+  }
+ ],
+ "unsure": [
+  "Scite check pending: the daily limit was used up on 2026-12-23. OpenAlex matched all 47 DOIs we sent exactly and flagged no retractions.",
+  "Wang 2025 meta-analysis (PMID 41080184): its tables count the Noreen trial twice, list Duncan 2014 as a 5 km run although it had no performance test, and include mixes with cordyceps or ginkgo and salidroside alone. We quote its numbers but do not lean on them.",
+  "Several Chinese trials (Liu, Yun, Wang, Tao, Dou, Dai) call their product Rhodiola rosea, but used Tong Ren Tang capsules labelled only for salidroside. The species was not checked in the papers. Some gave the control group empty capsules.",
+  "Yun 2024: the 5 km gain works out near 15%, which is not believable for 30 days of a supplement.",
+  "Koozehchian 2025: the summary compares rhodiola with taking nothing. We used the smaller comparison with placebo from the results section. The paper lists the extract as 3% salidroside and 1% rosavin, the reverse of the usual label.",
+  "Gao 2020 (added to sertraline) calls its product only \"Rhodiola capsule\". Left out of the counts.",
+  "The 2010 and 2022 case reports (PMID 20845605 and 35303403) were read only as a summary and a title. Their details were not checked.",
+  "Darbinyan 2007 has a published correction (Nord J Psychiatry 2007;61(6):503) and Maniscalco 2015 has one too (PMID 37106312). We could not read either.",
+  "Muscle Damage is graded on single trials (4 of 5 null) against a pooled number that shows a drop but includes blends."
+ ],
+ "search_log": [
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (meta-analysis OR systematic review)",
+   "results": "43"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (randomized controlled trial[pt] OR placebo OR double-blind)",
+   "results": "104"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola[tiab] AND (exercise OR endurance OR athletes OR strength OR sprint OR cycling) AND humans",
+   "results": "93"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (case report OR adverse OR interaction OR hepatotoxicity OR serotonin syndrome OR mania OR adulteration)",
+   "results": "288 (60 viewed)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola rosea AND (adulteration OR authentication OR rosavin content OR commercial products)",
+   "results": "92 (40 viewed)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND Case Reports[pt]",
+   "results": "6"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola rosea AND (CYP2C9 OR CYP3A4 OR losartan OR SSRI OR sertraline OR escitalopram OR warfarin OR pregnancy OR lactation)",
+   "results": "28"
+  },
+  {
+   "tool": "PubMed",
+   "query": "(salidroside OR golden root OR roseroot OR SHR-5 OR WS 1375) AND (placebo OR randomized) AND humans",
+   "results": "121 (60 viewed)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola rosea 2026",
+   "results": "167 (60 viewed)"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (bipolar OR mania OR hypomania)",
+   "results": "6"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola rosea AND (insomnia OR sleep) AND (trial OR adverse OR humans)",
+   "results": "28"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (pregnancy OR lactation OR breastfeeding)",
+   "results": "13"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (blood pressure OR hypotension OR antihypertensive) AND humans",
+   "results": "15"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (anxiety OR stress) AND (placebo OR randomized)",
+   "results": "58"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (perceived stress OR burnout OR stress scale) AND (placebo OR controlled)",
+   "results": "11"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (drug-induced liver injury OR hepatotoxicity) AND (case OR humans)",
+   "results": "2, neither about rhodiola"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (doping OR WADA OR contamination) AND (supplement OR athletes)",
+   "results": "5"
+  },
+  {
+   "tool": "PubMed",
+   "query": "rhodiola AND (fasted OR fasting OR with food OR food effect OR time of day) AND humans",
+   "results": "4"
+  },
+  {
+   "tool": "Consensus",
+   "query": "Rhodiola rosea randomized placebo-controlled trial humans fatigue stress exercise performance cognition depression anxiety",
+   "results": "100"
+  },
+  {
+   "tool": "OpenAlex",
+   "query": "DOI check of 47 papers",
+   "results": "47 exact, 0 retracted"
+  }
+ ]
+}
