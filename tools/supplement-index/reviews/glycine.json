@@ -1,0 +1,75 @@
+{
+  "slug": "glycine",
+  "reviewed": "2026-12-23",
+  "visitor_conclusion": "PENDING step 2",
+  "right_conclusion": false,
+  "blind_grades": [
+    {
+      "claim": "Sleep Quality",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "too_little_research",
+      "my_studies": 2,
+      "why_if_different": "Only two randomized trials measured sleep quality itself after glycine: Inagawa 2006 (19 people unhappy with their sleep, 4 nights, 3 g, crossover) and Yamadera 2007 (11 people, 2 nights, 3 g, crossover, polysomnography). Both are tiny, both come from Ajinomoto (first/corresponding authors are Ajinomoto employees in both), and Soh 2024's systematic review rates the healthy-population sleep studies as small with overall high risk of bias and runs no meta-analysis. No trial reports a PSQI change, so the row cannot be sized against the 3-point/1.5-point cut-off in RUBRIC. Bannai 2012 is a third 3 g trial but its outcomes are next-day fatigue, sleepiness and performance, not sleep quality, so it belongs to the Fatigue row, not here. Sugaya 2021 (3 g twice a day, urology outpatients) is not randomized: everyone took placebo first then glycine, so under the counting rules it does not count. Collagen-peptide trials must not be counted either. 2 trials with no clear sized answer = too_little_research = D."
+    },
+    {
+      "claim": "Falling Asleep",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "too_little_research",
+      "my_studies": 1,
+      "why_if_different": "One randomized trial measured time to fall asleep: Yamadera 2007, n=11, polysomnography, 'shortened PSG latency both to sleep onset and to slow wave sleep'. The paper gives no minutes figure in the abstract, so the 10-minute/5-minute cut-off cannot be applied; anything presented as minutes saved must come from the full text or not be stated. Sugaya 2021 also reports shorter sleep latency but is not randomized and has no control group running alongside, so it does not count. 1 trial = too_little_research = D."
+    },
+    {
+      "claim": "Fatigue",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "too_little_research",
+      "my_studies": 3,
+      "why_if_different": "Bannai 2012 (7 analysed of 10 enrolled, sleep cut by 25% for three nights, 3 g, single-blind crossover, Ajinomoto staff as both authors and subjects): fatigue on the visual analog scale was better on day 1 only (p=0.022) and not on day 3, and sleepiness missed significance (p=0.098); the fatigue questionnaire showed no significant difference on any factor. Inagawa 2006 and Yamadera 2007 report less daytime sleepiness as secondary outcomes. So 3 tiny trials, one of them positive on one day out of three, all from one company = too_little_research = D. A 'small but real' reading of this row would overstate it."
+    },
+    {
+      "claim": "Blood Glucose",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "too_little_research",
+      "my_studies": 2,
+      "why_if_different": "Graded for the typical buyer, a generally healthy adult. In healthy people there are only two acute trials: Gannon 2002 (9 people, single dose with 25 g glucose, glucose area cut by more than half for two hours) and Gonzalez-Ortiz 2001 (12 healthy first-degree relatives of people with type 2 diabetes, 5 g once, insulin responses up, insulin action unchanged). Both are single-dose tests of what happens alongside a glucose drink, not of day-to-day blood sugar. The longer trials are in ill people at 15 g a day: Cruz 2008 (type 2 diabetes, A1C down vs placebo) and Diaz-Flores 2013 (metabolic syndrome, systolic pressure down in men, and per Soh 2024 fasting glucose and total cholesterol actually rose against baseline while A1C fell). Those belong in groups, not in the headline, and must not read as a result for everyone. Tan 2025 (severe obesity, 100 mg/kg, two weeks) is single-arm, so it does not count."
+    },
+    {
+      "claim": "Muscle Mass",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "too_little_research",
+      "my_studies": 2,
+      "why_if_different": "No trial has tested glycine for muscle gain in healthy or training people. Genton 2021 is 27 malnourished haemodialysis patients taking 14 g a day, and the comparison is branched-chain amino acids, not placebo: fat-free mass index was better on glycine because it fell on BCAA, which the authors themselves call unexpected. Ali Abdelhamid 2025 is 29 mechanically ventilated ICU patients: no effect on myofiber diameter, and quadriceps thickness favoured high-dose glycine only as a point estimate (mean difference 0.11 cm, 95% CI -0.10 to 0.31, p=0.299). Ramos-Jimenez 2024 is a narrative review, not a trial, and should not be counted as evidence. Nothing here supports muscle gain for a gym-goer."
+    },
+    {
+      "claim": "Muscle Strength",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "none",
+      "my_studies": 2,
+      "why_if_different": "Antonio 2002 gave 6 resistance-trained men 0.3 g/kg glycine, glutamine or juice placebo an hour before leg press and bench press to failure: no difference between arms, so glycine did nothing. Genton 2021 found better handgrip in dialysis patients, again against BCAA rather than placebo. With only two trials the letter is C or D depending on which input drives it; I read the only healthy-population trial as a null and the other as not about this buyer, so I grade D with the effect column saying it did not work rather than that it is unstudied. If the researcher prefers 'too_little_research' the letter is the same, and either way the row must not imply a strength benefit."
+    },
+    {
+      "claim": "Cognition",
+      "ours": null,
+      "mine": "C",
+      "my_effect": "mixed",
+      "my_studies": 5,
+      "why_if_different": "Trials point different ways, which is a real split rather than a null. File 1999 (Bioglycin, double-blind randomized crossover in healthy students and middle-aged men) found better retrieval from episodic memory in both groups and better sustained attention in the middle-aged men; that trial is missing from our source list. Against it, Palmer 2008 (13 healthy men, 0.8 g/kg once) found nothing on working memory, declarative memory, attention or perception, and Soh 2024 records the same lab's high single doses (0.8 g/kg oral, 200 mg/kg intravenous) as having negative effects on sensorimotor gating and cognitive performance. Yamadera 2007 (memory recognition) and Bannai 2012 (psychomotor vigilance reaction time) found improvements, but only as secondary outcomes in sleep-deprived people. Mixed with low consistency = C. The row must not read as a nootropic claim: the honest version is that one old trial found a memory effect, the acute high-dose trials found none or worse, and the rest is sleep carry-over."
+    },
+    {
+      "claim": "Joint Pain",
+      "ours": null,
+      "mine": "D",
+      "my_effect": "too_little_research",
+      "my_studies": 0,
+      "why_if_different": "The blind view shows this row with no sources at all, and I found no randomized trial of glycine itself for joint pain or osteoarthritis: searches on glycine with osteoarthritis, joint pain or cartilage return collagen, glucosamine, curcumin and ADAMTS-5 drug papers, and Soh 2024, which swept four databases for glycine in adults, records no joint or pain outcome in any of the 50 studies. So the grade is D with 0 studies if the row stays. See my findings on whether it should stay: shoppers do link glycine with collagen, which is why I would keep it, but only if the row says plainly that the joint research is on collagen, not on glycine."
+    }
+  ],
+  "findings": [],
+  "examine": [],
+  "overall": {"accuracy": 0, "clarity": 0, "organization": 0, "ready": "no"}
+}

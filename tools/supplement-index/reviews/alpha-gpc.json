@@ -1,0 +1,99 @@
+{
+ "slug": "alpha-gpc",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": "",
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Power Output",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "6 trials: Kerksick 2024, Marcus 2017, Parker 2015, Ziegenfuss 2008 and St-Arnaud 2018 none vs placebo on power; Cruse 2018 split (push-up peak force only)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "4 trials: Ziegenfuss 2008 benefit (throw force), Bellar 2015 split, Cruse 2018 split (push-up force; no grip result seen), Marcus 2017 none",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Muscle Mass",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "1 trial (Maldonado thesis, none)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Body Fat",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "1 trial (Maldonado thesis, none)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "healthy adults 3 trials: Kerksick 2024 split, Parker 2015 none, Kamioka 2025 split; patient trials belong in groups, not in this grade",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Reaction Time",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "none",
+   "my_studies": "4 trials: Marcus 2017 none, Parker 2015 none, Kerksick 2024 split (one of several measures), Cruse 2018 split (accuracy, not speed)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Memory",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "2 trials: Kerksick 2024 none (N-back), Kamioka 2025 benefit (3-back)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Mood",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": "4 trials in healthy people: Tamura 2021 split, Cruse 2018 benefit, Kerksick 2024 none, Parker 2015 none; plus Lee 2025 none in diabetes with low mood",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "0 trials of alpha-GPC alone (only a blend)",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Dementia",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": "0 randomized trials with dementia as the outcome; two record studies disagree",
+   "why_if_different": ""
+  },
+  {
+   "claim": "Stroke",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "safety",
+   "my_studies": "0 randomized trials; record studies disagree",
+   "why_if_different": ""
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}

@@ -1,0 +1,99 @@
+{
+ "slug": "rhodiola",
+ "reviewed": "2026-12-23",
+ "visitor_conclusion": null,
+ "right_conclusion": null,
+ "blind_grades": [
+  {
+   "claim": "Fatigue",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 5,
+   "why_if_different": "Mono-preparation trials with a comparison group: Olsson 2009, Darbinyan 2000, Spasov 2000, Shevtsov 2003 favour rhodiola on fatigue indices; Punja 2014 (n=48, 42 d, the most rigorous) significantly favoured PLACEBO on vitality and VAS-F. Ishaque 2012 calls the evidence contradictory with high/unclear risk of bias in all 11 trials. Open-label single-arm work (Edwards 2012, Kasper 2017, Fintelmann 2007) must not count. Perceived-exertion-during-exercise trials (Noreen 2013, Duncan 2014) are not everyday fatigue."
+  },
+  {
+   "claim": "Stress",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 2,
+   "why_if_different": "Only Cropley 2015 (n=80, no-treatment control, unblinded) and Olsson 2009 (cortisol awakening response in burnout patients) have any comparison group. Edwards 2012 (open-label single arm, n=101) and Kasper 2017 (open-label, n=118) have none and cannot be counted. No placebo-controlled trial of perceived stress in healthy adults exists; blends (green tea/Mg/B-vitamin, ashwagandha combos) are not rhodiola."
+  },
+  {
+   "claim": "Endurance",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 12,
+   "why_if_different": "Wang 2025 meta pools TTE (7 groups, ES 0.38) and time-trial (5 groups, ES -0.40), but its table double-counts Noreen (two identical 6-mile TT entries, n=15 and n=18, same -1.6%) and Parisi (n=34 and n=14, same 170 mg/28 d) and includes R. rosea+Cordyceps blends (Chen, Kreipke). Mou 2026 (9 RCTs) finds no VO2max effect (MD 1.04, -0.91 to 2.99). Sanz-Barrio 2023: acute helps, chronic does not. Best time trial is 1.6% (Noreen 2013, 25.4 vs 25.8 min) = small; rowing 2 km and marathon time unchanged. Rubric's endurance rule plus low consistency."
+  },
+  {
+   "claim": "Muscle Strength",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": "R. rosea-alone vs placebo: Koozehchian 2025 (+3.6 kg bench, +23.8 kg leg press vs placebo, crossover n=27), Liu 2023 untrained arm (+9.0% bench 1RM, +8.6% MVIC vs placebo; its headline 16.6% is the rhodiola+caffeine arm), Williams 2021 (velocity up but reps down), De Bock 2004 (isometric knee torque unchanged). Four small trials, no meta-analysis, inconsistent."
+  },
+  {
+   "claim": "Power Output",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 7,
+   "why_if_different": "Ballmann 2019 (repeated Wingate, women, mean/peak power up), Colak 2026 (Wingate peak power up, mean power and total work unchanged), Koozehchian 2025 (Wingate peak/mean/work all null; Tendo power mixed by dose), Williams 2021 (bar velocity up), Marcos-Frutos 2025 (bench-pull velocity up in some sets only), Dou 2026 football (CMJ between-group p=0.052, NS), Wang 2025 volleyball and Dou 2026 soccer rhodiola-alone arms (jump outcomes NS; only caffeine or caffeine+rhodiola arms moved). Direction splits by test."
+  },
+  {
+   "claim": "Muscle Endurance",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 4,
+   "why_if_different": "Koozehchian 2025 (+3.0 reps vs placebo on set 3) and Marcos-Frutos 2025 (more bench-press reps in some sets) and Liu 2023 untrained arm (+12.7% reps at 60% 1RM) point up; Williams 2021 found significantly FEWER total reps to failure with rhodiola (p<0.001). Four trials, a real split, all small."
+  },
+  {
+   "claim": "Muscle Damage",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 9,
+   "why_if_different": "Wang 2025 pools CK across 9 groups (ES -0.84), but the two cleanest trials measuring what a lifter feels found nothing: Shanely 2014 (marathon; DOMS, vertical jump, CK, Mb, cytokines all no group difference) and Jowko 2018 (CK unchanged). Blood marker moves, soreness and function do not."
+  },
+  {
+   "claim": "Cognition",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 9,
+   "why_if_different": "Positive on reaction-time/mental-work measures: Shevtsov 2003, Darbinyan 2000, Spasov 2000, Jowko 2018, Koozehchian 2025 (Stroop), Yarahmadi 2026 (-60 ms), Dou 2026 (decision RT). Null: Cropley 2015 (no cognitive differences), Marcos-Frutos 2025 (no visuo-cognitive effect), De Bock 2004 (reaction time, attention unchanged). Li 2021 quality review: reporting quality of rhodiola RCTs generally poor, unclear risk of bias in most domains, so serious concerns forces C."
+  },
+  {
+   "claim": "Depression Symptoms",
+   "ours": null,
+   "mine": "C",
+   "my_effect": "mixed",
+   "my_studies": 3,
+   "why_if_different": "Darbinyan 2007 (n=89, SHR-5 340/680 mg, HAM-D improved vs placebo) is positive; Mao 2015 (n=57) found HAM-D -5.1 with rhodiola vs -4.6 with placebo, a 0.5-point gap, non-significant and below the 1.5-point trivial line; Gao 2020 added rhodiola capsule to sertraline. Three controlled trials, so C by the under-4 rule whatever the effect call. Row belongs to people with diagnosed mild-to-moderate depression, not to buyers generally."
+  },
+  {
+   "claim": "Anxiety",
+   "ours": null,
+   "mine": "D",
+   "my_effect": "too_little_research",
+   "my_studies": 3,
+   "why_if_different": "Cropley 2015 (unblinded, no-treatment control) reduced self-reported anxiety; Yu 2019 in sleep apnoea found SAS and SDS scores INCREASED in the rhodiola-only arm (benefit appeared only when added to CPAP); Yarahmadi 2026 improved one PMS item in 24 taekwondo athletes. No placebo-controlled anxiety trial in healthy adults."
+  },
+  {
+   "claim": "Serotonin Syndrome",
+   "ours": null,
+   "mine": "Caution",
+   "my_effect": "too_little_research",
+   "my_studies": 0,
+   "why_if_different": "Maniscalco 2015: a 68-year-old on paroxetine developed restlessness, trembling and vegetative symptoms read as serotonergic syndrome after adding rhodiola. McGovern 2010 letter: tachycardia with an SSRI. Two case reports of real harm, so by the rubric this is Caution, not Likely Safe and not Unclear, but the label must say rare and confined to serotonergic drugs. Thu 2016 (CYP2C9 inhibition, 21%) supports a drug-interaction caution; there are no trials of this outcome, so studies = 0."
+  }
+ ],
+ "findings": [],
+ "examine": [],
+ "overall": {}
+}
