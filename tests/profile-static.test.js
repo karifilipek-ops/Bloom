@@ -146,7 +146,11 @@ ok(!/emailRedirectTo/.test(auth), "auth.js sends codes, never links (no emailRed
 ok(/\{ email: email, options: \{ shouldCreateUser: true \} \}/.test(auth), "BMAuth.emailCode asks for a code with shouldCreateUser and nothing else");
 const wt = read("assets/js/weight-tracker.js");
 ok(!/var IN_APP|IN_APP =/.test(wt) && /window\.BMAuth && window\.BMAuth\.inApp/.test(wt), "weight-tracker.js reads BMAuth.inApp when drawing, never at load");
-ok(/esc\(L\.MIN_AGE\)/.test(auth) && !/you&rsquo;re \d+ or older/.test(auth), "the legal line's age comes from BMLegal.MIN_AGE, never a literal in auth.js");
+// the account age is confirmed on the health-data sheet since 2026-12-23 (Tony): the sign-in line carries no age, and the
+// sheet's sentence reads BMLegal.MIN_AGE, never a literal
+{ const cons = fs.readFileSync(path.join(__dirname, "..", "assets/js/consent.js"), "utf8");
+  ok(!/or older/.test((auth.match(/function legalHTML[\s\S]*?\n  \}/) || [""])[0]) && /esc\(window\.BMLegal\.MIN_AGE\)/.test(cons) && !/you&rsquo;re \d+ or older/.test(auth + cons),
+    "the sign-in line has no age; the health-data sheet's age comes from BMLegal.MIN_AGE, never a literal"); }
 
 console.log("P1: code-only email templates (runbook S4)");
 for (const t of ["confirm-signup.html", "magic-link.html"]) {

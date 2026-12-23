@@ -441,11 +441,10 @@ const PREFLIP_COPY = [
         return { links, text: d.innerText.replace(/\s+/g, " "), google: !!d.querySelector(".bm-google"), email: !!d.querySelector("input[type=email]"), alt: !!d.querySelector("[data-si=open]"), emailCode: typeof (window.BMAuth || {}).emailCode === "function" };
       });
       ok(!!sheet && sheet.google, "Save signed out: the sign-in sheet opens with Continue with Google");
-      const min = (await p.evaluate(() => window.BMLegal && window.BMLegal.MIN_AGE)) || 16;
-      const AGE_LINE = "By continuing you confirm you're " + min + " or older and agree to the Terms and Privacy Policy.";
+      const AGE_LINE = "By continuing you agree to the Terms and Privacy Policy.";   // the age moved to the health-data sheet (2026-12-23)
       if (P1_SIGNIN_SHIPPED) {
         ok(sheet && sheet.links.some((l) => /^\/terms\/\|/.test(l)) && sheet.links.some((l) => /^\/privacy\/\|/.test(l)), "the sign-in sheet links Terms and Privacy (" + (sheet && sheet.links.join(", ")) + ")");
-        ok(sheet && sheet.text.replace(/\u2019/g, "'").includes(AGE_LINE), "the sign-in sheet has the age line from BMLegal.MIN_AGE: '" + AGE_LINE + "'");
+        ok(sheet && sheet.text.replace(/\u2019/g, "'").includes(AGE_LINE), "the sign-in sheet has the consent line (no age: it is confirmed on the health-data sheet): '" + AGE_LINE + "'");
         await p.click("dialog.mb-sheet[open] [data-si=open]").catch(() => {}); await sleep(400);
         const emailField = await p.locator("dialog.mb-sheet[open] input[type=email]").count();
         ok(sheet && sheet.emailCode && sheet.alt && emailField === 1, "the sign-in sheet offers the email code (BMAuth.emailCode; 'Continue with email' opens an email field)");
