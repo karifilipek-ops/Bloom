@@ -446,13 +446,14 @@
     S.undo.fit = fit;
   }
   // a quick Undo right above the tabs for five seconds after a check-off, without scrolling
+  // (the narrow bar beside the controls' column shows "Done · +35 XP · UNDO": the name is left to the screen reader)
   // (a screen reader hears it short: "Take creatine done. Undo."; the visible pieces are hidden from it)
   function undoBar() {
     if (!(S.undo && S.undo.until > Date.now())) return "";
     var uh = habitById(S.undo.h); if (!uh) return "";
     var fit = S.undo.fit ? ' mb-hbundo-fit" style="--hb-ul:' + S.undo.fit.l + "px;--hb-ur:" + S.undo.fit.r + 'px' : "";
     return '<div class="mb-hbundo' + fit + '" role="status"><span class="hb-sr">' + esc(uh.name) + ' done. </span><span class="mb-hbundo-n" aria-hidden="true">' + esc(uh.name) + '</span><span class="mb-hbundo-d" aria-hidden="true">done</span>' +
-      (S.undo.xp ? '<span class="mb-hbundo-x" aria-hidden="true">' + esc(S.undo.xp) + "</span>" : "") + '<button type="button" data-act="undo" data-h="' + uh.id + '" data-d="' + S.undo.d + '">Undo</button><span class="hb-sr">.</span></div>';
+      (S.undo.xp ? '<span class="mb-hbundo-s" aria-hidden="true">·</span><span class="mb-hbundo-x" aria-hidden="true">' + esc(S.undo.xp) + '</span><span class="mb-hbundo-s" aria-hidden="true">·</span>' : "") + '<button type="button" data-act="undo" data-h="' + uh.id + '" data-d="' + S.undo.d + '">Undo</button><span class="hb-sr">.</span></div>';
   }
   function dailyXpNums() {
     var x = S.xp && S.xp.today; if (!x) return null;

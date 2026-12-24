@@ -570,9 +570,10 @@ const dbRules = { weight_log: (row, op) => {
     await long.locator(".hb-check").click(); await sleep(1300);
     const bar = await p.evaluate(() => { const b = document.querySelector(".mb-hbundo"), n = b.querySelector(".mb-hbundo-n"), u = b.querySelector("button"), r = b.getBoundingClientRect(), ur = u.getBoundingClientRect();
       // (H9: the bar stops 8 px short of the column of row controls still to do, so it never sits on the next check)
+      // (and, too narrow for a name worth reading, it shows "Done · +35 XP · UNDO"; the screen reader keeps the full name)
       const col = Math.min(...[...document.querySelectorAll(".hb-list .hb-row:not(.done):not(.skipped) .hb-ctrl")].map((c) => c.getBoundingClientRect().left));
-      return { l: Math.round(r.left), r: Math.round(innerWidth - r.right), clear: Math.round(col - r.right), cut: n.scrollWidth > n.clientWidth, undoIn: ur.right <= r.right && ur.width >= 50, xp: b.textContent, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top - r.bottom }; });
-    ok(bar.l === 16 && bar.clear >= 8 && bar.cut && bar.undoIn && /\+35 XP/.test(bar.xp) && bar.tabs > 0, "long name: 16 px left side, the controls' column clear on the right, the name is shortened, Undo stays whole, actual XP shown, above the tabs " + JSON.stringify(bar));
+      return { l: Math.round(r.left), r: Math.round(innerWidth - r.right), clear: Math.round(col - r.right), nameHidden: !n.getClientRects().length, sr: (b.querySelector(".hb-sr") || {}).textContent, seen: [...b.children].filter((e) => !e.matches(".hb-sr") && e.getClientRects().length).map((e) => e.innerText.trim()).join(" "), undoIn: ur.right <= r.right && ur.width >= 50, xp: b.textContent, tabs: document.querySelector(".mb-tabs").getBoundingClientRect().top - r.bottom }; });
+    ok(bar.l === 16 && bar.clear >= 8 && bar.nameHidden && /^Drink a full glass.* done\. $/.test(bar.sr) && /^Done · \+35 XP · UNDO$/i.test(bar.seen) && bar.undoIn && /\+35 XP/.test(bar.xp) && bar.tabs > 0, "long name: 16 px left side, the controls' column clear on the right, \"Done · +35 XP · UNDO\" with the full name left to the screen reader, Undo stays whole, actual XP shown, above the tabs " + JSON.stringify(bar));
     const xpBefore = (await counts()).xp;
     await p.click(".mb-hbundo button"); await sleep(1300);
     const after = await counts();

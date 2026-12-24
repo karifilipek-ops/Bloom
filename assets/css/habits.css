@@ -709,6 +709,14 @@ html:has(body.hb-member .mb-hbundo) { scroll-padding-bottom: calc(var(--mb-tabs-
 /* H9: the bar leaves the column of row controls clear (app.js fitUndoBar sets the two edges), so the next row's check,
    which moves up into the slot just tapped, is never under it */
 body.hb-member .mb-hbundo.mb-hbundo-fit { left: var(--hb-ul); right: var(--hb-ur); width: auto; transform: none; }
+/* the narrow bar has no room for a name worth reading ("Ta…"), so it shows "Done · +35 XP · UNDO"; a screen reader still hears
+   "Take creatine done. Undo." The dots are VT323's own U+00B7 and show only in the narrow bar */
+.mb-hbundo-s { display: none; }
+body.hb-member .mb-hbundo-fit .mb-hbundo-n { display: none; }
+body.hb-member .mb-hbundo-fit .mb-hbundo-d { margin-left: 0; text-transform: capitalize; }
+body.hb-member .mb-hbundo-fit .mb-hbundo-s { display: inline; flex: none; color: #c9c3ef; }
+body.hb-member .mb-hbundo-fit .mb-hbundo-x { margin-left: 0; }
+body.hb-member .mb-hbundo-fit button { margin-left: auto; }
 /* the drawn marks in history cells and their legend (✓ and ○ aren't in VT323) */
 .hb-cell svg { display: block; }
 .hb-legend2 i.hb-cell svg { width: 14px; height: 14px; }

@@ -1788,6 +1788,18 @@ const PM_SPY = () => {
     ok(nx.h !== pre.h && nx.y === pre.y, w + ": the bar is up and nothing scrolled (scrollY " + pre.y + " -> " + nx.y + "); the next check is " + nx.h);
     ok(nx.hitCheck, w + ": the point at the next check's centre is the check, not the Undo bar (" + nx.hit + "; check " + JSON.stringify(nx.check) + ", bar " + JSON.stringify(nx.bar) + ")");
     ok(nx.clear, w + ": no part of the next check is under the Undo bar (check " + JSON.stringify(nx.check) + ", bar " + JSON.stringify(nx.bar) + ")");
+    // the narrow bar's words: no name ("Ta…" said nothing), the full name kept for the screen reader, and the dots in VT323 itself
+    await p.waitForSelector(".mb-hbundo .mb-hbundo-x", { timeout: 3000 });
+    const words = await p.evaluate(() => { const u = document.querySelector(".mb-hbundo");
+      return { fit: u.classList.contains("mb-hbundo-fit"), seen: [...u.children].filter((e) => !e.matches(".hb-sr") && e.getClientRects().length).map((e) => e.innerText.trim()).join(" "), sr: u.querySelector(".hb-sr").textContent, over: u.scrollWidth > u.clientWidth + 1 }; });
+    ok(words.fit && /^Done · \+\d+ XP · UNDO$/i.test(words.seen) && / done\. $/.test(words.sr) && words.sr.length > 7 && !words.over,
+      w + ": the narrow bar reads \"" + words.seen + "\" with nothing cut, and a screen reader hears \"" + words.sr + "Undo.\"");
+    const cdp = await m.ctx.newCDPSession(p); await cdp.send("DOM.enable"); await cdp.send("CSS.enable");
+    const dom = await cdp.send("DOM.getDocument", { depth: -1 }), dots = await cdp.send("DOM.querySelectorAll", { nodeId: dom.root.nodeId, selector: ".mb-hbundo .mb-hbundo-s" });
+    const dotFonts = [];
+    for (const id of dots.nodeIds) dotFonts.push(...(await cdp.send("CSS.getPlatformFontsForNode", { nodeId: id })).fonts.map((f) => f.familyName + (f.isCustomFont ? "" : " (system)")));
+    ok(dots.nodeIds.length === 2 && dotFonts.length && dotFonts.every((f) => /VT323/.test(f) && !/system/.test(f)), w + ": both dots are drawn in VT323, not a system font (" + dotFonts.join(", ") + ")");
+    await cdp.detach();
     const c2 = p.locator('.hb-check[data-h="' + nx.h + '"]'), b2 = await c2.boundingBox();
     await p.mouse.click(b2.x + b2.width / 2, b2.y + b2.height / 2); await sleep(150);
     const post = await p.evaluate((hid) => ({ pressed: document.querySelector('.hb-check[data-h="' + hid + '"]').getAttribute("aria-pressed"), n: +document.querySelector(".hb-count b").textContent }), nx.h);
