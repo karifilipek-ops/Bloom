@@ -84,7 +84,7 @@
         <div class="field full">
           <label for="bf">Current body fat: <span class="val"><span id="bf-out">20</span>%</span></label>
           <input type="range" id="bf" min="4" max="60" step="1" value="20">
-          <div class="range-ends"><span>4%</span><span>60%</span></div>
+          <div class="range-ends"><span id="bf-low">4%</span><span>60%</span></div>
           <details class="bf-guide">
             <summary>Not sure? See examples</summary>
             <p class="hint">Tap the one that looks most like you. Close enough is fine.</p>
@@ -154,7 +154,7 @@
           <div class="body">
             <p><strong>Muscle potential:</strong> Casey Butt's model, built from the measurements of top drug-free bodybuilders. Bigger wrists and ankles mean a bigger frame, which can carry more muscle. Maximum lean mass (lb) = height<sup>1.5</sup> × (√wrist ÷ 22.667 + √ankle ÷ 17.0104) × (1 + target body fat% ÷ 224), using inches.</p>
             <p><strong>Realistic vs. maximum:</strong> some "natural" champions in the original data likely weren't, and they were the genetic elite anyway. So treat the maximum as an absolute ceiling and the realistic number (95%) as what most dedicated lifters can expect.</p>
-            <p><strong>Timeline:</strong> Lyle McDonald's estimates for gains per year of proper training: men about 20–25 lb in year 1, 10–12 lb in year 2, 5–6 lb in year 3, then 2–3 lb a year. Women gain about half that.</p>
+            <p><strong>Timeline:</strong> Lyle McDonald's estimates for gains per year of proper training: men about 20–25 lb in year 1, 10–12 lb in year 2, 5–6 lb in year 3, then 2–3 lb a year. Women gain about half that. Those are the most a year can give you here. Gains also slow down as you get closer to your limit, so no year is more than about half of what you have left to build. The half is my own rule of thumb.</p>
             <p><strong>Women:</strong> Butt's model was built from male data, so for women I set the ceiling at 82% of the men's number and the tape measurements at 90%. That's my estimate, based on studies comparing how much muscle male and female athletes carry for their height. Treat it as a rough ceiling.</p>
             <p><strong>Extra body fat:</strong> a heavier body also carries more lean tissue that training didn't build. Above 20% body fat for men, or 30% for women, about a quarter of the extra weight is counted as that instead of as muscle. It's a rough average, and people vary.</p>
           </div>
@@ -181,7 +181,7 @@
         <summary>How much muscle can you gain in a year?</summary>
         <div class="body">
           <p class="tldr"><span class="tldr-k">Short answer</span>A beginner man can gain about 20–25 lb of muscle in year one with proper training. Women about half that.</p>
-          <p>Using Lyle McDonald's estimates for men: about 20–25 lb in year 1, 10–12 lb in year 2, 5–6 lb in year 3, then 2–3 lb a year after that. Women gain at roughly half those rates.</p>
+          <p>Using Lyle McDonald's estimates for men: about 20–25 lb in year 1, 10–12 lb in year 2, 5–6 lb in year 3, then 2–3 lb a year after that. Women gain at roughly half those rates. The closer you already are to your limit, the slower it goes.</p>
           <p>“Proper training” is doing a lot of work here: progressive lifting, enough protein, enough calories and enough sleep. Years of spinning your wheels don't count.</p>
         </div>
       </details>
@@ -204,8 +204,9 @@
         <summary>What is FFMI?</summary>
         <div class="body">
           <p class="tldr"><span class="tldr-k">Short answer</span>FFMI (fat-free mass index) is like BMI for muscle: your lean body mass relative to your height.</p>
-          <p>It's calculated as lean mass in kg divided by height in meters squared. Most untrained men land around 18–20, and an FFMI of around 25 is often cited as the practical natural limit, based on research comparing drug-free and steroid-using lifters (Kouri et al., 1995).</p>
-          <p>My calculator estimates your ceiling from your frame size instead, which is more personal than a single cutoff, but FFMI is a useful sanity check.</p>
+          <p>It's calculated as lean mass in kg divided by height in meters squared. Most untrained men land around 18–20.</p>
+          <p>You'll often hear that 25 is the natural limit. It isn't a hard line. That number came from a small 1995 study (Kouri et al.), and in a later study of 235 college football players, about 1 in 4 were above it (Trexler et al., 2016).</p>
+          <p>My calculator estimates your ceiling from your frame size instead, which is more personal than one cutoff for everyone.</p>
         </div>
       </details>
     </section>
@@ -221,6 +222,8 @@
       var bodyFat = B.bodyFat();
       var units = B.unitSystem(function (v) { B.$$("[data-lu]").forEach(function (el) { el.textContent = v === "metric" ? "cm" : "in"; }); });
       var sex = B.seg("sex", function (v) {
+        var low = document.getElementById("bf"), least = v === "f" ? 8 : 4;      // the slider only offers what the calculator accepts
+        low.min = least; document.getElementById("bf-low").textContent = least + "%"; document.getElementById("bf-out").textContent = low.value;
         bodyFat.render(v);
         var t = document.getElementById("tbf"); if (t.value === "10" || t.value === "20") t.value = v === "f" ? 20 : 10;
       });
@@ -249,7 +252,7 @@
         var wrong = missing || (!metric && B.num("height-in") >= 12 ? "height-in" : hIn < 48 || hIn > 90 ? (metric ? "height-cm" : "height-ft")
           : lb < 66 || lb > 661.5 ? "weight" : wIn < 4.5 || wIn > 11 ? "wrist" : aIn < 6 || aIn > 15 ? "ankle" : "");
         var thin = !wrong && lb * (1 - bodyFat.value() / 100) / B.LB_PER_KG / Math.pow(hIn * 0.0254, 2) < 11;      // less lean weight than a body can live on: a typo or a slip of the slider
-        var least = s === "f" ? 8 : 3, low = s === "f" && bodyFat.value() < least;
+        var least = s === "f" ? 8 : 3;
         var EMPTY = { "height-in": "Please add the inches to your height (0 if there are none).", "height-ft": "Please enter your height.", "height-cm": "Please enter your height.", weight: "Please enter your weight.", wrist: "Please measure and enter your wrist.", ankle: "Please measure and enter your ankle." };
         var LIMITS = {
           "height-ft": "height: it should be between 4 and 7.5 feet.", "height-cm": "height: it should be between 122 and 228 cm.", "height-in": "height: inches go from 0 to 11.",
@@ -257,9 +260,8 @@
           wrist: "wrist: it should be between " + (metric ? "11.5 and 27.5 cm." : "4.5 and 11 inches."), ankle: "ankle: it should be between " + (metric ? "15.5 and 38 cm." : "6 and 15 inches.") };
         if (!B.error(form, missing ? EMPTY[missing] : wrong ? "Please check your " + LIMITS[wrong] :
             thin ? "Please check your weight and body fat: together they leave too little lean weight." :
-            low ? "Please check your body fat: under 8% isn't realistic for women." :
             !(tbf >= least && tbf <= 40) ? "Please enter a target body fat between " + least + "% and 40%." : !years() ? "Please pick how long you've been training." : "",
-            wrong || (thin ? "weight" : low ? "bf" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
+            wrong || (thin ? "weight" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
 
         var maxLbm = Math.pow(hIn, 1.5) * (Math.sqrt(wIn) / 22.667 + Math.sqrt(aIn) / 17.0104) * (1 + tbf / 224) * (s === "f" ? WOMEN : 1);
         var realLbm = maxLbm * 0.95;
@@ -313,19 +315,22 @@
         // Counted in tenths of the unit on screen, so the rows, the total and what's left always add up
         var ten = function (lbs) { return Math.round(W(lbs) * 10); };
         var remaining = left > 0.5 ? ten(left) : 0, total = 0, bars = "", biggest = ten(RATE[0] * scale);
-        var gains = [];
+        var gains = [], last = ten(RATE[3] * scale);
+        // A year gives the most that stage of training allows, or about half of what's left when that's less (but a pound, if there is one).
+        // So being closer to the limit never means gaining faster.
+        var gain = function (year, rest) { return Math.min(rest, ten(RATE[Math.min(3, yrs + year)] * scale), Math.max(ten(1), Math.ceil(rest / 2))); };
         for (var y = 0; y < 5 && remaining > 0; y++) {      // nothing left to plan: no "+0.0" year, just the note
-          var g = Math.min(remaining, ten(RATE[Math.min(3, yrs + y)] * scale)), crumbs = remaining - g < ten(1) ? remaining - g : 0;
-          gains.push(g); gains[0] += crumbs;                // the last pound goes with the first year: no year of its own, and none bigger than the one before
-          remaining -= g + crumbs; total += g + crumbs;
+          gains.push(gain(y, remaining));
+          remaining -= gains[y]; total += gains[y];
         }
+        for (var more = 0, rest = remaining; rest > 0 && (!more || rest >= ten(0.5)); more++) rest -= gain(5 + more, rest);      // and how many years after those five
         gains.forEach(function (g, i) {
           bars += '<div class="tl-row"><span class="tl-y">' + (i ? "Year " + (i + 1) : "Next year") + '</span><span class="tl-bar"><i style="width:' + Math.min(100, g / biggest * 100) + '%"></i></span><span class="tl-v">+' + f1(g / 10) + wu + "</span></div>";
         });
         if (!remaining && left > 0.5) bars += '<div class="tl-done">Realistic potential reached</div>';
         document.getElementById("r-timeline").innerHTML = bars;
         document.getElementById("r-timeline-note").textContent = left > 0.5
-          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that" + (remaining > ten(RATE[3] * scale) ? ", at about " + f1(ten(RATE[3] * scale) / 10) + wu + " a year." : "."))
+          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that" + (remaining > last ? ", at " + f1(last / 10) + wu + " a year or less" : "") + ": around " + more + " more year" + (more > 1 ? "s." : ".")) + (yrs && gains.length > 1 ? " These years count from today, not from when you started lifting." : "")
           : nowLbm > maxLbm * 1.05 ? "There's nothing to plan until those numbers are right." : "Gains from here come slowly: think fine-tuning, not big jumps.";
 
         B.show(document.getElementById("results"));
