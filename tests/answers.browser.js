@@ -264,6 +264,17 @@ const PAGES = {
       ok(!/(at your BMR to|right at it|pace slider)/i.test(await p.evaluate(() => document.querySelector("main, body").textContent)), "TDEE: the page never warns against the target it can give");
       await p.context().close();
     },
+    // Fiber: no range at the 25 g minimum, a food's line never contradicts the number beside it, and Back starts at the form.
+    "fiber: range, foods, back": async () => {
+      const p = await open("fiber-calculator"), res = () => p.evaluate(() => ({ t: document.getElementById("r-target").textContent, s: document.getElementById("r-target-s").textContent, range: !document.getElementById("r-range-stat").hidden, gauge: !document.getElementById("gauge").hidden, floor: document.getElementById("r-floor").textContent }));
+      for (const k of ["1500", "1600", "1749"]) { await p.fill("#kcal", k); await go(p); const r = await res(); eq([r.t, r.s, r.range, r.gauge], ["25", "At least 25\u00a0g/day", false, false], "fiber: " + k + " calories gives the minimum and no range"); ok(/14\u00a0g per 1,000\u00a0calories comes to less than 25/.test(r.floor), "fiber: and says why at " + k); }
+      await p.fill("#kcal", "1800"); await go(p); ok((await res()).range && (await res()).gauge, "fiber: 1,800 calories has a range");
+      await p.click('.fbl-switch [data-metric="cal"]'); await p.waitForTimeout(300);
+      const rows = await p.evaluate(() => [...document.querySelectorAll(".fbl-row small")].map((e) => e.textContent)); ok(rows.length === 40 && rows.every((x) => / =\u00a0[\d.]+\u00a0g$/.test(x)), "fiber: per 100 cal, every row says what a serving has");
+      await p.evaluate(() => scrollTo(0, 1200)); await p.waitForTimeout(100); await p.goto(BASE + "/protein-calculator-1/"); await p.waitForTimeout(500); await p.goBack(); await p.waitForTimeout(1500);
+      eq(await p.evaluate(() => Math.round(scrollY)), 0, "fiber: Back opens at the form, not in the food list");
+      await p.context().close();
+    },
   };
   const only = process.argv[2], jobs = Object.entries(PAGES).map((e) => [e[0], () => page(e)]).concat(Object.entries(others)).filter(([n]) => !only || n.includes(only));
   const next = async () => { for (let j; (j = jobs.shift());) await j[1]().catch((e) => ok(false, j[0] + ": " + e.message.split("\n")[0])); };
