@@ -450,7 +450,8 @@
     var open = !guide.open || guide.classList.contains("rk-folding"), from = guide.offsetHeight, to, clip = "inset(0 -8px -6px)";
     if (folding) folding.cancel();
     folding = null; trailing++; guide.classList.toggle("rk-folding", !open);
-    if (calm.matches || !guide.animate) { guide.classList.remove("rk-folding"); guide.open = open; if (open) trail(0); return; }
+    if (calm.matches || !guide.animate) { guide.classList.remove("rk-folding"); guide.open = open; if (open) { giveRoom(); trail(0); } return; }
+    if (open) from += giveRoom();      // the pictures take it, so the form keeps its height as they start
     guide.open = true;             // folding away: open until it is shut
     to = open ? guide.offsetHeight : Math.round(this.getBoundingClientRect().bottom - guide.getBoundingClientRect().top);
     folding = guide.animate([{ height: from + "px", clipPath: clip }, { height: to + "px", clipPath: clip }], { duration: open ? 340 : 240, easing: EASE });
@@ -646,6 +647,12 @@
   function holdRoom(box) {
     box.classList.add("rk-held", "rk-again");      // its full height, even while it is still opening
     box.style.minHeight = box.offsetHeight + "px";
+  }
+  // Room that no note is using any more, given up: how many pixels it was.
+  function giveRoom() {
+    var box = entry.querySelector(".rk-held"), foot = box && box.closest(".rk-bottom-foot"), was = foot && foot.offsetHeight; if (!box) return 0;
+    if (box.hidden) freeRoom(); else box.style.minHeight = "";
+    return was - foot.offsetHeight;
   }
   function freeRoom() { var box = entry.querySelector(".rk-held"); if (box) { box.classList.remove("rk-held", "rk-again"); box.style.minHeight = ""; } }
   entry.addEventListener("input", function (e) { if (e.target !== $("bf")) clearError(); });      // the slider: setFat
