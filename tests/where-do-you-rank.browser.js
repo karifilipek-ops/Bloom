@@ -68,6 +68,7 @@ async function open(opt) {
   return t;
 }
 const tall = async (p, want) => { for (let i = 0; i < 90; i++) { const [a, b] = [await p.textContent("#height"), want].map((x) => x.split("'").reduce((f, n) => f * 12 + parseInt(n), 0)); if (a === b) return; await p.click(`.rk-hb[data-dir="${a < b ? 1 : -1}"]`); } };      // 5'10"
+const page_ = (p) => p.url();
 const inches = (x) => x.split("'").reduce((f, n) => f * 12 + parseInt(n), 0);      // 5'10" -> 70
 const pick = (g, v) => `#rk-entry .seg[data-name=${g}] [data-value="${v}"]`;
 
@@ -553,6 +554,38 @@ const CASES = {
       const gap = await p.evaluate(() => new Promise((done) => { const a = document.querySelector("#rk-entry .rk-bottom-body"), g = document.querySelector("#rk-entry .bf-guide"), out = [], t0 = performance.now(); g.querySelector("summary").click(); (function go() { out.push(Math.round(a.getBoundingClientRect().bottom - g.getBoundingClientRect().bottom)); if (performance.now() - t0 < 600) requestAnimationFrame(go); else done(out); })(); }));
       ok(Math.max(...gap) <= gap[gap.length - 1] + 2, width + ": nothing blank opens under the button on the way: " + Math.max(...gap) + ", at rest " + gap[gap.length - 1]); eq(await p.evaluate(() => document.querySelector(".bf-guide").open), false, width + ": and it is shut"); await t.done("closing the pictures at " + width);
     }
+  },
+  async "a refresh brings the results back, a link starts fresh"() {      // it wiped them (Dec 2026)
+    const t = await open(), p = t.page, look = () => p.evaluate(() => { const tiles = [...document.querySelectorAll("#rk-tests .rk-test")].map((b) => b.textContent.trim()).join(), cat = document.querySelector(".rk-tabs [aria-selected=true]").id, view = document.body.dataset.view; return view === "home" ? { view, tiles, cat } : { view, tiles, cat, h: document.getElementById("rk-result-h").textContent, score: document.getElementById("rk-score").value, what: document.getElementById("rk-what").value, slider: (+document.getElementById("rk-range").value).toFixed(4), cap: document.getElementById("rk-cap").textContent, pct: document.getElementById("rk-pct").textContent, who: document.querySelector("#rk-who [aria-pressed=true]").textContent, rows: document.getElementById("rk-rows").textContent, axis: [...document.querySelectorAll("#rk-chart text")].map((x) => x.textContent).join() }; });
+    const same = async (m) => { const was = JSON.stringify(await look()); await p.reload(); await p.waitForFunction(() => !document.documentElement.classList.contains("loading") && !document.body.classList.contains("rk-wait")); await p.waitForTimeout(300); eq(JSON.stringify(await look()), was, m); };
+    await t.start("run_5k"); await p.fill("#t-m", "26"); await p.fill("#t-s", "00"); await p.click("#sex [data-value=f]"); await p.click("#rk-submit"); await t.results();
+    await t.start("ffmi"); await p.fill("#value", "150"); await p.click("#height"); await p.click("label[for=bf]"); if (await p.evaluate(() => document.querySelector("#bf").closest(".field").querySelector(".is-unset"))) await p.focus("#bf"); await p.keyboard.press("ArrowRight"); await p.click("#rk-submit"); await t.results();
+    await t.start("squat"); await p.fill("#value", "185"); await p.fill("#reps", "5"); await p.click("#rk-submit"); await t.results(); await same("squat, as it was");
+    await p.click("#rk-who [data-among='']"); await p.focus("#rk-range"); for (let i = 0; i < 6; i++) await p.keyboard.press("ArrowRight"); await same("with the group and the What If they had");
+    await p.fill("#rk-score", "230"); await p.keyboard.press("Tab"); await same("and a result they changed");
+    await p.click("#rk-change"); await p.waitForSelector("#rk-entry[open]"); eq([await p.inputValue("#value"), await p.inputValue("#reps"), await p.getAttribute("#sex [data-value=f]", "aria-pressed")].join(), "230,1,true", "Change my details opens on its answers"); await p.click("#sex [data-value=m]"); await p.reload(); await p.waitForTimeout(700); eq(await t.view(), "results", "a refresh with the form open is back on the result"); ok(/women/i.test((await look()).cap), "without the change that was never sent: " + (await look()).cap);
+    await t.pick("ffmi"); await t.results(); await same("Muscle Mass"); await t.pick("run_5k"); await t.results(); await same("5K, the runners");
+    await t.back(); await same("all tests, each with its result"); await t.pick("squat"); await t.results(); eq((await look()).score, "230", "one tap shows it");
+    eq(await p.evaluate(() => location.href + JSON.stringify(history.state) + JSON.stringify(localStorage)).then((x) => /230|185|150/.test(x)), false, "no number of theirs in the address, the history or what outlives the tab");
+    await p.goto(BASE + "/"); await p.goBack(); await p.waitForTimeout(900); eq([await t.view(), (await look()).score].join(), "results,230", "Back from another page too");
+    await p.evaluate(() => { sessionStorage.clear(); Object.defineProperty(document, "hidden", { value: true }); document.dispatchEvent(new Event("visibilitychange")); }); ok(await p.evaluate(() => (sessionStorage.getItem("bm.answers:" + location.pathname) || "").includes("230")), "put away as soon as the phone hides the page");
+    await p.goto(BASE + "/"); await p.goto(URL_); await p.waitForTimeout(500); eq([await t.view(), /230/.test((await look()).tiles)].join(), "home,false", "a link starts fresh"); await t.done("a refresh");
+    for (const lost of [false, true]) {      // slow data: nothing of the tool's home on the way. No data at all: the tool's home
+      const u = await open(), q = u.page; await u.bench(225); await q.route("**/data/*.json", async (r) => { await new Promise((f) => setTimeout(f, 900)); return lost ? r.abort() : r.continue(); });
+      await q.addInitScript(() => { window.__home = 0; (function go() { const h = document.getElementById("rk-hero"), x = document.documentElement; if (h && document.body.dataset.view === "home" && !x.classList.contains("loading") && getComputedStyle(h).visibility === "visible") window.__home++; requestAnimationFrame(go); })(); });
+      await q.reload(); await q.waitForTimeout(2200); eq([await u.view(), await q.evaluate(() => window.__home > 0), await q.evaluate(() => getComputedStyle(document.getElementById("rk-picker")).visibility)].join(), lost ? "home,true,visible" : "results,false,visible", lost ? "no data" : "slow data"); await u.done("a refresh, " + (lost ? "no data" : "slow data"));
+    }
+  },
+  async "every box a note is about turns red, and its number stays put"() {      // the weight and the reps of a lift stayed gray (Dec 2026)
+    const t = await open(), p = t.page, L = [["bench_press", "#value", {}], ["squat", "#reps", { "#value": "225" }], ["deadlift", "#reps", { "#value": "225", "#reps": "15" }], ["push_ups", "#value", {}], ["vo2_max", "#value", {}], ["resting_heart_rate", "#value", { "#value": "200" }], ["one_mile", "#t-m", {}], ["ffmi", "#value", {}], ["waist_circumference", "#value", {}]];
+    for (const [id, box, put] of L) {
+      if (page_(p) !== URL_) await p.goto(URL_); await t.pick(id); await p.waitForSelector("#rk-entry[open]"); await p.click("#sex [data-value=m]"); for (const k in put) await p.fill(k, put[k]);
+      const at = () => p.evaluate((q) => { const i = document.querySelector(q), r = i.getBoundingClientRect(), c = getComputedStyle(i), top = document.querySelector("#rk-entry").getBoundingClientRect().top; return [r.left + parseFloat(c.borderLeftWidth) + parseFloat(c.paddingLeft), r.height].map((n) => n.toFixed(1)).join(); }, box), was = await at();
+      await p.click("#rk-submit"); await p.waitForFunction(() => { const e = document.querySelector("#rk-entry .form-error"); return e && !e.hidden; }); await p.waitForTimeout(350);
+      ok(await p.evaluate((q) => { for (let e = document.querySelector(q); e && !e.classList.contains("field"); e = e.parentElement) { const c = getComputedStyle(e); if (parseFloat(c.borderTopWidth) && c.borderTopColor === getComputedStyle(document.querySelector("#rk-entry .field-invalid label, #rk-entry .field-invalid .label")).color) return true; } return false; }, box), id + " " + box + ": a red outline"); if (/lift|press|squat/.test(id)) eq(await at(), was, id + ": and nothing moves");
+      await p.click("#rk-entry .rk-x"); await t.closed();
+    }
+    await t.done("red boxes");
   },
   async "answering a note leaves the form where it is"() {      // the form once dropped 84px, and the second tap on "+" chose Female (Dec 2026)
     for (const [width, height, how] of [[390, 844, "no-preference"], [320, 568, "reduce"], [1280, 900, "reduce"]]) {

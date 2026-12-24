@@ -37,6 +37,8 @@
 </head>
 <body class="clean rank" data-view="home">
   <canvas id="sky" aria-hidden="true"></canvas>
+  <script>/* A refresh with a result up: hold the tool until rank.js has it back (rank.css, "rk-wait") */
+  (function(b){try{if((history.state||{}).rk&&sessionStorage.getItem("bm.answers:"+location.pathname)&&!localStorage.getItem("bm.resume")){b.classList.add("rk-wait");setTimeout(function(){b.classList.remove("rk-wait")},4000)}}catch(e){}})(document.body)</script>
   <main class="wrap">
     <!-- 1. The tool's home: the example card, then the tests. Written out here, exactly as rank.js draws it: the trip from the site's home page measures both before the scripts have run (tests/page-trips.browser.js) -->
     <header class="hero sm rk-hero" id="rk-hero"><div class="rk-hero-in">
