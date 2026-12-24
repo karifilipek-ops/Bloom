@@ -2,7 +2,7 @@
 //   python3 -m http.server 8765 (in the repo), then   node tools/motion/film.js <folder for the pictures> [only these] [width]
 //   e.g. node tools/motion/film.js /tmp/film trip:/fiber-calculator/,rank:calculate 390
 // CALM=1 films with reduced motion.
-// trip:<path>, back:<path> and direct:<path> (opened from a shared link, then home) work for every tool on the home page, so a new page can be laid beside an established one.
+// trip:<path>, back:<path>, fwd:<path> (browser Back then Forward) and direct:<path> (opened from a shared link, then home) work for every tool on the home page, so a new page can be laid beside an established one.
 const { chromium } = require("playwright");
 const fs = require("fs");
 const BASE = process.env.BASE || "http://localhost:8765", OUT = process.argv[2], ONLY = process.argv[3] ? process.argv[3].split(",") : null, WIDTH = +process.argv[4] || 390;
@@ -43,6 +43,8 @@ const SCENES = {
   "tdee:sex": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); }, act: (p) => p.click("[data-name=sex] [data-value=f]"), ms: 600 },
   "tdee:pace": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); await p.fill("#weight", "180"); await p.click("[data-name=hours] button >> nth=2"); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.locator(".goal-target").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: (p) => p.click("#g-pace button >> nth=1"), ms: 800 },
   "tdee:goal-greyed": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); await p.fill("#weight", "180"); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.locator(".goal-target").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: async (p) => { await p.click("[data-name=goal] [data-value=bulk]"); await sleep(p, 600); await p.click("[data-name=goal] [data-value=cut]"); }, ms: 1300 },
+  "fiber:minimum": { before: async (p) => { await p.goto(BASE + "/fiber-calculator/"); await sleep(p, 1500); await p.fill("#kcal", "1600"); }, act: (p) => p.click("#form [type=submit]"), ms: 1500 },
+  "fiber:per-100": { before: async (p) => { await p.goto(BASE + "/fiber-calculator/"); await sleep(p, 1500); await p.locator(".fbl-switch").scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, 400)); await sleep(p, 400); }, act: (p) => p.click(".fbl-switch [data-metric=cal]"), ms: 900 },
   "orm:calculate": { before: async (p) => { await openMax(p); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
   "orm:level": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await sleep(p, 300); }, act: (p) => p.click("#lvl-go"), ms: 1500 },
   "orm:change": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1600); }, act: (p) => p.click("#lvl-edit"), ms: 900 },
@@ -50,7 +52,8 @@ const SCENES = {
   "orm:units": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.locator("[data-name=units]").scrollIntoViewIfNeeded(); await sleep(p, 500); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
-const scene = (n) => { const m = n.match(/^(trip|back|direct):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];
+const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];
+  if (m[1] === "fwd") return { before: async (p) => { await openHome(p, path); await p.click(`main.home .tiles a.tile[href="${path}"]`); await sleep(p, 2200); await p.evaluate(() => scrollTo(0, 900)); await sleep(p, 500); await p.goBack(); await sleep(p, 2200); }, act: (p) => p.goForward(), ms: 1800 };      // scrolled down, browser Back, then Forward
   if (m[1] === "direct") return { before: async (p) => { await p.goto(BASE + path); await sleep(p, 2200); }, act: (p) => p.click(".site-header a.alltools:not([hidden])"), ms: 1500 };      // opened from a shared link, then home
   return m[1] === "trip" ? { before: (p) => openHome(p, path), act: (p) => p.click(`main.home .tiles a.tile[href="${path}"]`), ms: 1500 }
     : { before: async (p) => { await openHome(p, path); await p.click(`main.home .tiles a.tile[href="${path}"]`); await sleep(p, 2200); }, act: (p) => p.click(".site-header a.alltools:not([hidden])"), ms: 1500 }; };

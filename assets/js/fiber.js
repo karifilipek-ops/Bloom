@@ -9,6 +9,9 @@
   if (!B || !F) return;
   var $ = function (id) { return document.getElementById(id); };
   var form = $("form"), results = $("results");
+  // Nothing typed is kept, so Back and Forward open a fresh form: start at it. Left to itself the browser jumps to
+  // where the page was scrolled, which is the middle of the food list, a moment after the page has slid in.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
   // ---- small helpers ----
   function text(id) { var el = $(id); return el ? el.value.trim() : ""; }
@@ -186,10 +189,11 @@
     var cal = function (n) { return B.fmt(n) + (n === 1 ? "\u00a0calorie" : "\u00a0calories"); };
     $("r-target").textContent = g(p.target);
     // The line under the target says where it comes from: 14 g per 1,000 calories, or the 25 g adult minimum when
-    // that is higher. (Non-breaking spaces keep each number with its unit.)
-    $("r-target-s").textContent = p.collapsed ? "At least " + g(p.low) + "\u00a0g/day"
-      : p.targetFloored ? "The adult minimum (WHO)" : "14\u00a0g per 1,000\u00a0calories";
-    $("r-range-stat").hidden = p.collapsed;
+    // that is higher. (Non-breaking spaces keep each number with its unit.) At the minimum there is no range to show:
+    // what is left of it above 25 g is 1 to 3 g wide, which nobody can eat to.
+    var min = p.targetFloored;
+    $("r-target-s").textContent = min ? "At least " + g(p.low) + "\u00a0g/day" : "14\u00a0g per 1,000\u00a0calories";
+    $("r-range-stat").hidden = min;
     // "30–40": a <wbr> after the dash lets a very long range ("1,200–1,600") wrap on a narrow phone without adding
     // an invisible character to copied text. The count-up animates each text node on its own.
     var range = $("r-range");
@@ -200,8 +204,8 @@
     // Optimal range graphic: the range fills the middle 60% of the track, so both ends and a marker sitting
     // exactly on either end stay clear of the panel's edges. The marker sits at (target - low) / (high - low).
     var gauge = $("gauge");
-    gauge.hidden = p.collapsed;
-    if (!p.collapsed) {
+    gauge.hidden = min;
+    if (!min) {
       var PAD = 20, at = function (f) { return PAD + f * (100 - 2 * PAD); };
       $("g-pin").style.left = at(p.position) + "%";
       $("g-pin-t").textContent = g(p.target) + "g";
@@ -211,11 +215,9 @@
 
     var floor = $("r-floor"), high = $("r-high");
     floor.hidden = !p.floored;
-    if (p.floored) floor.textContent = p.collapsed
-      ? "At " + cal(kcal) + ", 12\u201316\u00a0g per 1,000\u00a0calories comes to 25\u00a0g or less. Adults should get at least 25\u00a0g of fiber a day from foods (WHO), so your target is that minimum."
-      : p.targetFloored
-        ? "At " + cal(kcal) + ", 12\u201314\u00a0g per 1,000\u00a0calories comes to less than 25\u00a0g, so your target and the low end of your range are raised to 25\u00a0g: the adult minimum for fiber from foods (WHO)."
-        : "At " + cal(kcal) + ", 12\u00a0g per 1,000\u00a0calories comes to less than 25\u00a0g, so the low end of your range is raised to 25\u00a0g: the adult minimum for fiber from foods (WHO).";
+    if (p.floored) floor.textContent = min
+      ? "At " + cal(kcal) + ", 14\u00a0g per 1,000\u00a0calories comes to less than 25\u00a0g. Adults should get at least 25\u00a0g of fiber a day from foods (WHO), so your target is that minimum."
+      : "At " + cal(kcal) + ", 12\u00a0g per 1,000\u00a0calories comes to less than 25\u00a0g, so the low end of your range is raised to 25\u00a0g: the adult minimum for fiber from foods (WHO).";
     high.hidden = !p.aboveEvidence;
     if (p.aboveEvidence) high.textContent = "Your target is above 40\u00a0g a day. There\u2019s less research on intakes this high, so treat it as a planning number, not a proven best amount.";
     var basis = $("r-basis");
