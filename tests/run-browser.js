@@ -34,7 +34,7 @@ const SHARDS = {
     "tests/signin.browser.js", "tests/weight.browser.js"],
   tools: ["tests/body.browser.js", "tests/muscle-map.browser.js", "tests/staging-site.browser.js",
     "tests/site-trips.browser.js", "tests/accounts-switch.browser.js",
-    "tests/where-do-you-rank.browser.js", "tests/page-trips.browser.js", "tests/steppers.browser.js", "tests/answers.browser.js",
+    "tests/page-trips.browser.js", "tests/steppers.browser.js", "tests/answers.browser.js",
     "tests/photos-focus.browser.js",
     "tests/photos-delete.browser.js",
     "tests/photos-account-delete.browser.js",
@@ -49,7 +49,8 @@ const SHARDS = {
     "tests/photos-usage.browser.js",
     "tests/photos-reports.browser.js"],
   habits: ["tests/habits/browser.test.js", "tests/habits/paging.browser.js", "tests/habits/member.browser.js", "tests/habits/a11y.browser.js"],
-  launch: ["tests/fonts.browser.js", "tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js", "tests/consent.browser.js", "tests/legal-links.browser.js",
+  launch: ["tests/where-do-you-rank.browser.js",   // here, not tools: it runs alone (SERIAL), and launch has the room under its timeout
+    "tests/fonts.browser.js", "tests/analytics-scope.browser.js", "tests/production-mode.browser.js", "tests/monitor.browser.js", "tests/page-weight.browser.js", "tests/consent.browser.js", "tests/legal-links.browser.js",
     "tests/photos-csp.browser.js",
     "tests/photos-access.browser.js",
     "tests/photos-consent.browser.js",
@@ -73,6 +74,7 @@ const SERIAL = new Set([
   "tests/photos-delete.browser.js", // the 'Deleted.' toast comes in under 900 ms
   "tests/weight-perf.browser.js",   // the logbook's first row under 1,000 ms at 4x CPU throttling
   "tests/members-tabs.browser.js",  // tap to the next tab's header under 1,300 ms (median) at 4x CPU throttling
+  "tests/where-do-you-rank.browser.js",   // drags and rolls the number frame by frame and compares pictures to the pixel
 ]);
 // Seconds each suite took in CI (run 50541394420; members and members-2 split its 833 by local section times), only to start the longest first when BROWSER_JOBS is above 1.
 // A suite not listed counts as SECS_DEFAULT. Nothing fails when these are out of date.
