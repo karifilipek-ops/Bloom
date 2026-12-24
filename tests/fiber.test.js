@@ -107,5 +107,14 @@ eq(L.parseCSV('a,b\r\n"x, y","say ""hi"""\n'), [["a", "b"], ["x, y", 'say "hi"']
 throws(() => L.readFoods("food,calories\nA,1\n"), "a missing column fails loudly");
 throws(() => L.readFoods("food,serving_size,calories,fiber_g,fiber_g_per_100_cal\nA,1 cup,ten,1,1\n"), "a non-number value fails loudly");
 
+// ---------- the line under a food: it must never read as a serving having the per-100-calorie number ----------
+const row = (n, m) => L.rowText(foods.find(f => f.food === n), m);
+eq(row("Turnip greens", "serving"), "1 cup cooked \u00B7 29\u00A0cal", "per serving: the serving and its calories");
+eq(row("Turnip greens", "cal"), "1 cup cooked = 5\u00A0g", "per 100 cal: what one serving has");
+ok(foods.every(f => L.rowText(f, "cal").endsWith(" = " + L.show(f.fiber_g) + "\u00A0g")), "per 100 cal: every row says what a serving has");
+// The page shows no range at the 25 g minimum: whenever it does show one, it is at least 3 g wide.
+for (let k = 1; k <= 6000; k++) { const p = F.fiberPlan(k); if (!p.targetFloored && p.high - p.low < 3) { ok(false, "narrow range at " + k); break; } }
+ok(true, "no narrow range is ever shown");
+
 console.log("fiber: " + pass + " passed, " + fail + " failed");
 if (fail) process.exit(1);
