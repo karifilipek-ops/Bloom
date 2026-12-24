@@ -16,13 +16,18 @@ const USER = { id: UID, aud: "authenticated", role: "authenticated", email: "mem
 const SESSION = { access_token: b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: UID, exp: now + 3600, iat: now, role: "authenticated", aud: "authenticated" }) + ".sig",
   refresh_token: "r1", token_type: "bearer", expires_in: 3600, expires_at: now + 3600, user: USER };
 
+// The current health-data policy version (assets/js/legal.js): a member who has given their OK to store health info.
+const POLICY_VERSION = /POLICY_VERSION:\s*"([^"]+)"/.exec(fs.readFileSync(__dirname + "/../assets/js/legal.js", "utf8"))[1];
 let browser;
 async function open(opt) {
   opt = opt || {};
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", acceptDownloads: true, ...opt.context });
   const page = await ctx.newPage(), t = { ctx, page, db: opt.db || [], errors: [], failSaves: false };
   page.on("pageerror", (e) => t.errors.push(e.message));
-  if (opt.signedIn) await ctx.addInitScript((s) => localStorage.setItem("sb-ibuoklisbfeomrtjedui-auth-token", JSON.stringify(s)), SESSION);
+  // Off the public hosts, accounts are on only where /api/habits/env names a (staging) project (the launch branch's
+  // layout.js and auth.js), so this localhost copy is given one: the fake below answers every *.supabase.co project.
+  await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript", body: 'window.BM_HABITS_ENV={"enabled":true,"supabaseUrl":"https://bmreview.supabase.co","supabaseKey":"sb_publishable_review"};' }));
+  if (opt.signedIn) await ctx.addInitScript((s) => localStorage.setItem("sb-bmreview-auth-token", JSON.stringify(s)), SESSION);
   if (opt.init) await ctx.addInitScript(opt.init);
   await ctx.route("**/ingest/**", (r) => r.fulfill({ status: 204, body: "" }));
   await ctx.route(/^https:\/\/[^/]*supabase\.co\//, (r) => {
@@ -32,6 +37,8 @@ async function open(opt) {
     if (u.pathname === "/auth/v1/authorize") { const to = new URL(u.searchParams.get("redirect_to")); to.searchParams.set("code", "fake"); return r.fulfill({ status: 302, headers: { location: to.href } }); }
     if (u.pathname === "/auth/v1/token") return j(200, SESSION);
     if (u.pathname === "/auth/v1/user") return j(200, USER);
+    if (u.pathname === "/rest/v1/rpc/member_me") return j(200, { member: true, tester: false });      // the members beta's invite check
+    if (u.pathname === "/rest/v1/health_consents") return j(200, q.method() === "GET" ? [{ version: POLICY_VERSION }] : null);      // their OK to store health info (C29), at the current policy version
     if (u.pathname === "/rest/v1/saved_results" && q.method() === "POST") { if (t.failSaves) return j(500, { message: "no" }); q.postDataJSON().forEach((x) => { if (!t.db.some((y) => y.client_id === x.client_id)) t.db.push({ id: "row" + t.db.length, ...x }); });   // like the table: one row per client_id
       return j(201, null); }
     if (u.pathname === "/rest/v1/saved_results") return j(200, t.db);
@@ -249,11 +256,13 @@ const CASES = {
     await p.fill("#rk-what", "405"); await p.keyboard.press("Enter"); eq(await t.text("#rk-save"), "Saved", "What If doesn't unsave it");
     await p.focus("#rk-score"); await p.keyboard.press("ArrowUp"); await p.waitForFunction(() => document.getElementById("rk-save").textContent === "Save"); await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved"); eq(t.db.length, 2, "a second row"); eq(t.db[1].inputs.score, 320, "with the new score"); ok(t.db[0].client_id !== t.db[1].client_id, "its own id");
     await p.click("#rk-change"); await p.fill("#value", "300"); await p.evaluate(() => { document.getElementById("rk-submit").click(); document.getElementById("rk-save").click(); }); await p.waitForTimeout(700); eq([await t.text("#rk-save"), t.db.length, t.db[2] && t.db[2].inputs.score].join(), "Saved,3,300", "Save pressed the instant a result appears still counts, once"); await p.click("#rk-change"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(100); await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved");
-    await p.goto(BASE + "/profile/"); await p.waitForSelector(".pf-extra"); ok(/Where you rank/.test(await t.text("[data-hist='x:rank']")) && /Bench Press\s*better than [\d.]+% of (wo)?men who lift/.test(await t.text("[data-hist='x:rank']")), "shown on the profile");
+    await p.goto(BASE + "/profile/"); await p.waitForSelector("[data-hist='x:rank']"); ok(/Where you rank/.test(await t.text("[data-hist='x:rank']")) && /Bench Press\s*better than [\d.]+% of (wo)?men who lift/.test(await t.text("[data-hist='x:rank']")), "shown on the profile");
     await p.click("[data-hist='x:rank']"); await p.waitForTimeout(300); ok(/300 lb 1RM/.test(await p.innerText("body")), "and in its history"); await t.done("save");
   },
   async "save: each result in the history keeps its own Saved"() {
-    for (const signedIn of [true, false]) {
+    // Signed in only: on the launch branch a signed-out Save opens the members sign-in sheet over the page (closing it
+    // keeps nothing), so a guest has no saves to step between; the two guest cases below sign in through that sheet.
+    for (const signedIn of [true]) {
       const t = await open({ signedIn }), p = t.page, st = (x) => p.waitForFunction((y) => document.getElementById("rk-save").textContent === y, x), rows = async () => signedIn ? t.db : p.evaluate(() => BMAuth.queue()); await t.bench(225); if (signedIn) await p.waitForFunction(() => window.BMAuth && BMAuth.user()); else await p.waitForFunction(() => window.BMAuth); await p.waitForTimeout(100);
       await p.click("#rk-save"); await st("Saved"); await t.to("squat"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(100); eq(await t.text("#rk-save"), "Save", "Squat isn't saved yet"); await p.goBack(); await p.waitForFunction(() => /^Bench/.test(document.getElementById("rk-result-h").textContent)); await st("Saved");
       await p.goForward(); await p.waitForFunction(() => /^Squat/.test(document.getElementById("rk-result-h").textContent)); await st("Save"); await p.click("#rk-save"); await st("Saved"); await p.waitForTimeout(200); eq((await rows()).map((x) => x.inputs.test + x.inputs.score).join(), "bench_press225,squat315", "both kept, neither overwritten"); await t.done("own card");
@@ -267,7 +276,7 @@ const CASES = {
     const t = await open(), p = t.page; await t.start("run_5k"); await p.fill("#t-m", "26"); await p.fill("#t-s", "00"); await p.click("#sex [data-value=f]"); await p.click("#rk-submit"); await t.results();
     await p.waitForFunction(() => window.BMAuth); await p.fill("#rk-score", "25:30"); await p.keyboard.press("Enter"); await p.click("#rk-save"); await p.waitForSelector(".bm-save[data-state=local]"); eq(t.db.length, 0, "nothing sent yet");
     await p.focus("#rk-score"); await p.keyboard.press("ArrowUp"); const now_ = await p.inputValue("#rk-score"); eq(await p.evaluate(() => BMAuth.queue().length + BMAuth.queue()[0].results.r_score), "1" + now_, "the kept copy follows the score");
-    const before = await t.text("#rk-cap"); await p.click(".bm-save [data-act=google]"); await p.waitForFunction(() => { const s = document.getElementById("rk-save"); return !!s && document.body.dataset.view === "results" && s.dataset.state === "saved"; }, null, { timeout: 10000 });
+    const before = await t.text("#rk-cap"); await p.click(".mb-sheet [data-si=google]");      /* the members sign-in sheet that Save opens when signed out */ await p.waitForFunction(() => { const s = document.getElementById("rk-save"); return !!s && document.body.dataset.view === "results" && s.dataset.state === "saved"; }, null, { timeout: 10000 });
     eq(await p.inputValue("#rk-score"), now_, "same score after signing in"); eq(await t.text("#rk-cap"), before, "same group and rank"); eq(t.db.length, 1, "one row"); eq(t.db[0].results.r_score, now_, "the right one"); await t.done("guest");
   },
   async "reuses what a member already told other calculators"() {
@@ -344,7 +353,7 @@ const CASES = {
   },
   async "FFMI as a guest: signing in brings back the same score and details"() {
     const t = await open(), p = t.page; await t.start("ffmi"); await p.fill("#value", "180"); await p.click("#sex [data-value=m]"); await p.click("#height"); await p.click(".bf-guide summary"); await p.click('.bf-card[data-val="15"]'); await p.click("#rk-submit"); await t.results(); await p.waitForFunction(() => window.BMAuth); await p.focus("#rk-score"); await p.keyboard.press("ArrowUp"); const now_ = await p.inputValue("#rk-score"); await p.waitForTimeout(100); await p.click("#rk-save"); await p.waitForSelector(".bm-save[data-state=local]");
-    await p.click(".bm-save [data-act=google]"); await p.waitForFunction(() => { const s = document.getElementById("rk-save"); return !!s && document.body.dataset.view === "results" && s.dataset.state === "saved"; }, null, { timeout: 10000 });
+    await p.click(".mb-sheet [data-si=google]");      /* the members sign-in sheet that Save opens when signed out */ await p.waitForFunction(() => { const s = document.getElementById("rk-save"); return !!s && document.body.dataset.view === "results" && s.dataset.state === "saved"; }, null, { timeout: 10000 });
     eq(await p.inputValue("#rk-score"), now_, "the edited score"); const i = t.db[0].inputs; eq([i.value, i.body_fat, i.height, t.db[0].results.r_test].join(), "180 lb,15,69 in,Muscle Mass", "saved with the real details"); await p.click("#rk-change"); await p.waitForSelector("#rk-entry[open]"); eq(await p.inputValue("#value") + await t.text("#bf-out"), "18015", "and back on the form"); await t.done("ffmi guest");
   },
 
@@ -725,7 +734,7 @@ const CASES = {
     await t.start("one_mile"); eq(await p.getAttribute("#t-s", "placeholder"), "00", "seconds left empty count as none, so the hint may not say 30"); await p.fill("#t-m", "9"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); eq(await t.text("#rk-live"), "", "nothing left over for screen readers"); await p.click("#rk-method"); ok(/walk/i.test(await t.text("#rk-sheet")), "walkers count too"); await p.keyboard.press("Escape"); await t.closed(); await t.back(); await p.waitForTimeout(600);
     await t.start("deadlift"); await p.fill("#value", "155"); await p.click("#rk-submit"); await t.results(); ok(/^My result: Deadlift/.test(await p.evaluate(() => { const e = document.getElementById("rk-score"); return e.getAttribute("aria-label") || e.labels[0].textContent; })), "the score field has a name"); await t.back(); await p.waitForTimeout(600);
     await t.start("waist_circumference"); await p.fill("#value", "34"); await p.click("#rk-submit"); await t.results(); await p.waitForFunction(() => window.BMAuth && BMAuth.user()); await p.click("#rk-save"); await p.waitForFunction(() => document.getElementById("rk-save").dataset.state === "saved");
-    for (const width of [390, 320]) { await p.setViewportSize({ width, height: 844 }); await p.goto(BASE + "/profile/"); await p.waitForSelector(".pf-extra"); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "profile fits at " + width); await p.click("[data-hist='x:rank']"); await p.waitForSelector(".pf-long .pf-v"); ok(await p.locator(".pf-long .pf-v").evaluate((e) => e.getBoundingClientRect().height < 80 && e.scrollWidth <= e.clientWidth + 1), "history reads in whole words at " + width); }
+    for (const width of [390, 320]) { await p.setViewportSize({ width, height: 844 }); await p.goto(BASE + "/profile/"); await p.waitForSelector("[data-hist='x:rank']"); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "profile fits at " + width); await p.click("[data-hist='x:rank']"); await p.waitForSelector(".pf-long .pf-v"); ok(await p.locator(".pf-long .pf-v").evaluate((e) => e.getBoundingClientRect().height < 80 && e.scrollWidth <= e.clientWidth + 1), "history reads in whole words at " + width); }
     await t.done("wording");
   },
   async "lifters or runners first, then everyone on a tab"() {
@@ -789,7 +798,7 @@ const CASES = {
   },
   async "a second save while the first is failing is kept"() {
     const t = await open({ signedIn: true }), p = t.page; const posts = [];
-    await t.ctx.route(/supabase\.co\/rest\/v1\/saved_results/, async (r) => { if (r.request().method() !== "POST") return r.fallback(); posts.push(r.request().postDataJSON().map((x) => x.inputs.score).join("+")); await new Promise((z) => setTimeout(z, 700)); await r.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: "{}" }); });
+    await t.ctx.route(/supabase\.co\/rest\/v1\/saved_results/, async (r) => { if (r.request().method() !== "POST") return r.fallback(); posts.push(r.request().postDataJSON().map((x) => x.inputs.score).sort().join("+"));      /* a batch in any order (the launch branch sends the tapped result first) */ await new Promise((z) => setTimeout(z, 700)); await r.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: "{}" }); });
     await t.bench(315); await p.waitForFunction(() => window.BMAuth && BMAuth.user()); await p.click("#rk-save"); await p.waitForTimeout(150); await p.focus("#rk-score"); await p.keyboard.press("ArrowUp"); await p.waitForTimeout(50); await p.click("#rk-save");
     await p.waitForFunction(() => BMAuth.queue().length === 2, null, { timeout: 8000 }); eq(posts.join(" then "), "315 then 315+320", "both are sent"); await t.done("second save");
   },

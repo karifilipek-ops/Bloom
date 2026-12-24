@@ -339,16 +339,16 @@
     waist_circumference: "Based on tape measurements from national surveys, and how body size differs around the world.",
     resting_heart_rate: "Based on surveys that took people\u2019s pulse while they sat still. A lower resting pulse often goes with being fitter, but some medicines and health conditions lower it too."
   };
-  function about(test) { return ABOUT[test.id]; }
+  function about(t) { return ABOUT[t.id]; }
   // The second group: who they are and how we know. The shares and counts are the model's own, checked by the same test.
   var CROWD = {
     lifters: { m: "Men around the world who train with weights every week, about 1 in 17 men.", f: "Women around the world who train with weights every week, about 1 in 30 women.", and: " That\u2019s every age and every level, from a few months in to competitors. People who don\u2019t lift are left out." },
     runners: { m: "Men around the world who run every week, about 6% of men.", f: "Women around the world who run every week, about 3% of women.", and: " That\u2019s every age and every level. Most of them never race. People who don\u2019t run are left out." }
   };
   function crowdWho(test, sex) { var c = CROWD[test.crowd]; return c[sex] + c.and; }
-  function crowdHow(test) {
-    if (test.crowd === "runners") return "Race times are easy to find, but most people who run every week never race. We started from race times and adjusted for that.";
-    if (test.kind !== "lift") return "This is one of our rougher estimates. The studies of people who train are small." + (test.id === "ffmi" ? " Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift." : "");
+  function crowdHow(t) {
+    if (t.crowd === "runners") return "Race times are easy to find, but most people who run every week never race. We started from race times and adjusted for that.";
+    if (t.kind !== "lift") return "This is one of our rougher estimates. The studies of people who train are small." + (t.id === "ffmi" ? " Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift." : "");
     return "Nobody has tested a random sample of lifters. Gym members who\u2019ve been tested are a little weaker than most, and people who log their lifts online are stronger than most, so we put lifters between the two. We also checked it against the strength levels on our 1-Rep Max calculator: an intermediate lifter there beats roughly 8 in 10 lifters of the same weight. Your rank here counts everyone who lifts, whatever they weigh.";
   }
 

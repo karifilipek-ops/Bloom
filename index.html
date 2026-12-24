@@ -22,6 +22,7 @@
   <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/vt323-bm-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script src="/assets/js/monitor.js"></script>
   <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
      page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
   (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
@@ -69,7 +70,8 @@
         <a class="tile" data-c="nutrition" href="/fiber-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/fiber.svg" alt="">Fiber<br>Calculator</a>
         <a class="tile" data-c="nutrition" href="/how-long-should-i-diet-calculator/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/diet.svg" alt="">How Long Should<br>You Diet?</a>
         <a class="tile" data-c="nutrition" data-accounts hidden href="/trending-weight-tracker/"><svg class="ar" width="10" height="10" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"/></svg><img class="ic" src="/assets/icons/weight.svg" alt="">Trending Weight<br>Tracker</a>
-        <!-- Coming soon teasers (/coming-soon/). data-guests: hidden for testers who have the real tool (accounts on).
+        <!-- Coming soon teasers (/coming-soon/). data-guests: hidden for testers who have the real tool (accounts on); the
+             Habit Tracker's is set by members.js for whoever gets the Habits tab (the tab's own rule).
              data-soon: drawn below a divider, apart from the live tools (styled in the coming-soon tile sheet). -->
         <a class="tile bt-tile" data-soon data-preview-tile="trending-weight-tracker" data-c="nutrition" data-guests href="/coming-soon/trending-weight-tracker/" aria-label="Trending Weight Tracker, coming soon">
           <span class="bt-tag">Coming soon</span>
@@ -113,7 +115,7 @@
   })();
 
   </script>
-  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/layout.js" data-members></script>
   <script src="/assets/js/sky.js"></script>
   <div id="sky-ready" hidden></div>
   <script>

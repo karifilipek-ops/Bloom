@@ -1,0 +1,17 @@
+<!-- Supabase > Authentication > Emails > Templates > "Confirm signup".
+     Subject: {{ .Token }} is your Bodymath sign-up code
+     Code only: it uses {{ .Token }} and never a link (a link would open in Safari, away from the in-app browser
+     that holds the visitor's pending save). Expiry 600 s, length 6 (runbook step S4). -->
+<!doctype html>
+<html lang="en">
+<body style="margin:0;padding:24px;background:#f6f7fb;color:#1d1b2e;font-family:Menlo,Consolas,'Courier New',monospace;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #c8cce8;border-radius:14px;">
+    <tr><td style="padding:28px 24px;">
+      <p style="margin:0 0 8px;font-size:20px;font-weight:bold;">Bodymath</p>
+      <p style="margin:0 0 20px;font-size:16px;line-height:1.5;">Here&rsquo;s the code to finish creating your free Bodymath account. Enter it in the tab where you asked for it.</p>
+      <p style="margin:0 0 20px;font-size:34px;letter-spacing:8px;font-weight:bold;">{{ .Token }}</p>
+      <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#4d5170;">The code works for 10 minutes. If you didn&rsquo;t ask for it, you can ignore this email: nothing happens without the code.</p>
+    </td></tr>
+  </table>
+</body>
+</html>

@@ -7,6 +7,7 @@ const BASE = process.env.BASE || "http://localhost:8765";
 const PROD = "https://ibuoklisbfeomrtjedui.supabase.co";
 const HOSTS = {
   www: "https://www.bodymath.io",
+  apex: "https://bodymath.io",
   alias: "https://trainbloom-calculators.vercel.app",
   preview: "https://trainbloom-calculators-git-x-bloom-f5b2.vercel.app",
 };
@@ -43,7 +44,10 @@ async function setup(b) {
   }
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(String(e)));
-  return { ctx, page, sb, errors };
+  // which sign-in script each page asked for: the full auth.js, or the accounts-off stand-in auth-off.js (layout.js)
+  const authJs = [];
+  page.on("request", (r) => { const u = new URL(r.url()); if (/^\/assets\/js\/auth(-off)?\.js$/.test(u.pathname)) authJs.push(u.host + u.pathname); });
+  return { ctx, page, sb, errors, authJs };
 }
 
 async function state(page) {
@@ -61,7 +65,7 @@ async function state(page) {
 
 async function offCase(b, label, start, second) {
   console.log(label);
-  const { ctx, page, sb, errors } = await setup(b);
+  const { ctx, page, sb, errors, authJs } = await setup(b);
   await page.goto(start, { waitUntil: "load" });
   let s = await state(page);
   ok(s.on === false, "BM_ACCOUNTS_ON is false");
@@ -75,6 +79,11 @@ async function offCase(b, label, start, second) {
   }
   ok(sb.length === 0, "zero Supabase requests" + (sb.length ? " (" + sb.slice(0, 3).join(", ") + ")" : ""));
   ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
+  // The public hosts (accounts switch off) get the small auth-off.js in place of auth.js on every page; any other host
+  // gets the full auth.js, which decides there (here: no staging database, so accounts off).
+  const host = new URL(start).host, pages = second ? 2 : 1, full = authJs.filter((x) => x.endsWith("/auth.js")), off = authJs.filter((x) => x.endsWith("/auth-off.js"));
+  if (host === new URL(HOSTS.preview).host) ok(full.length === pages && !off.length, "a preview link: every page loads the full auth.js, never auth-off.js (" + authJs.join(", ") + ")");
+  else ok(!full.length && off.length === pages && off.every((x) => x.startsWith(host + "/")), host + ": no page requests /assets/js/auth.js; each loads auth-off.js instead (" + authJs.join(", ") + ")");
   await ctx.close();
 }
 
@@ -83,18 +92,77 @@ async function offCase(b, label, start, second) {
   try {
     await offCase(b, "the live site, with the old test switch in the address and an old setting left in the browser", HOSTS.www + "/?accounts=1", HOSTS.www + "/protein-calculator-1/?accounts=1");
     await offCase(b, "the production alias, with the old test switch in the address", HOSTS.alias + "/?accounts=1", HOSTS.alias + "/profile/");
+    await offCase(b, "the live site without www", HOSTS.apex + "/", HOSTS.apex + "/calorie-calculator-tdee/");
     await offCase(b, "a preview link", HOSTS.preview + "/?accounts=1", HOSTS.preview + "/protein-calculator-1/");
 
-    console.log("local development (localhost)");
-    const { ctx, page, sb, errors } = await setup(b);
-    await page.goto(BASE + "/", { waitUntil: "load" });
-    const s = await state(page);
-    ok(s.on === true, "BM_ACCOUNTS_ON is true on localhost");
-    ok(s.enabled === true, "BMAuth is enabled on localhost");
-    ok(s.key === null, "the old setting is cleared here too");
-    ok(sb.every((r) => r.includes(PROD)), "only the (faked) project is contacted");
-    ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
-    await ctx.close();
+    // On the members branch the local copy is a test host: it uses the staging database that /api/habits/env names,
+    // and with no staging settings accounts are off (it never falls back to production).
+    async function homeTracker(page) {
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 10000 }).catch(() => {});
+      await sleep(500);
+      const tile = await page.locator('a.tile[href="/trending-weight-tracker/"]').isVisible().catch(() => false);
+      const teaser = await page.locator('a.tile[data-preview-tile="trending-weight-tracker"]').isVisible().catch(() => false);
+      // the Calculators menu is only on pages without the sky (the calculators now have "Back to all tools"): use /privacy/
+      await page.goto(BASE + "/privacy/", { waitUntil: "load" });
+      await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 10000 }).catch(() => {});
+      await sleep(500);
+      await page.click(".nav-toggle").catch(() => {}); await sleep(300);
+      const menu = !!(await page.$('.nav-menu a[href="/trending-weight-tracker/"]'));
+      return { tile, menu, teaser };
+    }
+    console.log("localhost with the staging settings (members branch)");
+    {
+      const { ctx, page, sb, errors, authJs } = await setup(b);
+      await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript",
+        body: 'window.BM_HABITS_ENV={enabled:true,supabaseUrl:"https://bmstaging.supabase.co",supabaseKey:"k"};' }));
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      const s = await state(page);
+      ok(s.on === true && s.enabled === true, "accounts are on (staging database)");
+      ok(authJs.length === 1 && /\/assets\/js\/auth\.js$/.test(authJs[0]), "the full auth.js is loaded, not auth-off.js (" + authJs.join(", ") + ")");
+      ok(s.key === null, "the old setting is cleared here too");
+      const t = await homeTracker(page);
+      ok(t.tile && t.menu, "the Trending Weight tile and its menu link are visible");
+      ok(!t.teaser, "its Coming soon teaser is not (the real tool is there)");
+      ok(!sb.some((r) => r.includes(PROD)), "zero requests to the production project");
+      ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
+      await ctx.close();
+    }
+    console.log("localhost with /api/habits/env answering 404 (members branch)");
+    {
+      const { ctx, page, sb, errors } = await setup(b);
+      await ctx.route("**/api/habits/env", (r) => r.fulfill({ status: 404, body: "" }));
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      const s = await state(page);
+      ok(s.on === false && s.enabled === false, "accounts are off");
+      ok(!s.acct && !s.save && !s.google, "no account button, no Save card, no 'Continue with Google'");
+      const t = await homeTracker(page);
+      ok(!t.tile && !t.menu, "no Trending Weight tile and no menu link after bm:auth-ready");
+      ok(t.teaser, "the tracker's Coming soon teaser shows instead, from the start, as on the live site");
+      ok(sb.length === 0, "zero Supabase requests" + (sb.length ? " (" + sb[0] + ")" : ""));
+      ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
+      await ctx.close();
+    }
+    // The staging settings must never point a test host at the production project (auth.js refuses that URL as
+    // staging). The browser holds a production sign-in (setup), so using that project would show up as requests.
+    console.log("a test host whose /api/habits/env names the production project (members branch)");
+    {
+      const { ctx, page, sb, errors } = await setup(b);
+      await ctx.route("**/api/habits/env", (r) => r.fulfill({ contentType: "application/javascript",
+        body: 'window.BM_HABITS_ENV={enabled:true,supabaseUrl:"' + PROD + '",supabaseKey:"k"};' }));
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      let s = await state(page);
+      ok(s.on === false && s.enabled === false, "accounts are off");
+      ok(!s.acct && !s.save && !s.google, "no account button, no Save card, no 'Continue with Google'");
+      for (const [where, url] of [["localhost", BASE + "/profile/"], ["a preview link", HOSTS.preview + "/profile/"]]) {
+        await page.goto(url, { waitUntil: "load" });
+        s = await state(page);
+        ok(s.on === false && s.enabled === false && !s.acct && !s.save && !s.google, "still off on /profile/ (" + where + ")");
+      }
+      ok(sb.length === 0, "zero Supabase requests" + (sb.length ? " (" + sb.slice(0, 3).join(", ") + ")" : ""));
+      ok(errors.length === 0, "no page errors" + (errors.length ? " (" + errors[0] + ")" : ""));
+      await ctx.close();
+    }
   } finally {
     await b.close();
   }

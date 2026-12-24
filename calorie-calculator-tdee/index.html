@@ -22,6 +22,7 @@
   <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script src="/assets/js/monitor.js"></script>
   <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
      page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
   (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
@@ -153,7 +154,7 @@
         </details>
         <a class="next-card" href="/protein-calculator-1/">
           <div class="next-k">Next up:</div>
-          <span class="btn next-btn">Get my protein target &#9656;</span>
+          <span class="btn next-btn">Get my protein target &gt;</span>
         </a>
       </div>
     </form>
@@ -164,7 +165,7 @@
 
       <div class="tdee-fig" role="img" aria-label="TDEE equals BMR plus NEAT plus TEF plus EAT. A typical split: BMR about 65%, NEAT about 20%, TEF about 10%, exercise about 5%.">
         <div class="tf-eq"><span class="tf-total">TDEE</span> <span class="tf-plus">=</span> <span class="tf-chip" style="background:#9d91be;color:#242424">BMR</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#e9e6f3;color:#242424">NEAT</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#e2e2e8;color:#242424">TEF</span> <span class="tf-plus">+</span> <span class="tf-chip" style="background:#242424;color:#fff">EAT</span></div>
-        <div class="tf-bar"><div style="flex:65;background:#9d91be;color:#242424"><b>BMR</b><span>&asymp;65%</span></div><div style="flex:20;background:#e9e6f3;color:#242424"><b>NEAT</b><span>&asymp;20%</span></div><div style="flex:10;background:#e2e2e8;color:#242424"><b>TEF</b><span>&asymp;10%</span></div><div style="flex:5;background:#242424;color:#fff"><b>EAT</b><span>&asymp;5%</span></div></div>
+        <div class="tf-bar"><div style="flex:65;background:#9d91be;color:#242424"><b>BMR</b><span>~65%</span></div><div style="flex:20;background:#e9e6f3;color:#242424"><b>NEAT</b><span>~20%</span></div><div style="flex:10;background:#e2e2e8;color:#242424"><b>TEF</b><span>~10%</span></div><div style="flex:5;background:#242424;color:#fff"><b>EAT</b><span>~5%</span></div></div>
         <p class="tf-cap">* A typical day. Your own split is in your results above.</p>
       </div>
 
@@ -172,7 +173,7 @@
       <summary>See what each part means</summary>
       <div class="parts">
         <div class="part">
-          <div class="part-top"><i style="background:#9d91be"></i><span class="part-k">BMR</span><span class="part-share">&asymp;65%</span></div>
+          <div class="part-top"><i style="background:#9d91be"></i><span class="part-k">BMR</span><span class="part-share">~65%</span></div>
           <div class="part-name">Basal metabolic rate</div>
           <p>Your BMR is what your body burns at complete rest, just keeping your heart beating, lungs breathing and brain running 24/7. It&rsquo;s about 65% of your day, and it&rsquo;s the part certain conditions can suppress (hypothyroidism can lower it 5&ndash;15%).</p>
         </div>
@@ -187,7 +188,7 @@
           <p>TEF is what you burn digesting food: about 10&ndash;15% of your TDEE, the 3rd biggest chunk. My calculator uses 10%. Pretty cool, huh? Protein costs the most to digest (eat 100 calories, burn 20&ndash;30), fat the least (about 0&ndash;3).</p>
         </div>
         <div class="part">
-          <div class="part-top"><i style="background:#242424"></i><span class="part-k">EAT</span><span class="part-share">&asymp;5%</span></div>
+          <div class="part-top"><i style="background:#242424"></i><span class="part-k">EAT</span><span class="part-share">~5%</span></div>
           <div class="part-name">Exercise activity thermogenesis</div>
           <p>EAT is what you burn in actual workouts. Shockingly, for most people it&rsquo;s the smallest part, about 5% of TDEE.</p>
         </div>
@@ -256,7 +257,7 @@
     </section>
   </main>
 
-  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/layout.js" data-members></script>
   <script src="/assets/js/sky.js"></script>
   <div id="sky-ready" hidden></div>
   <script src="/assets/js/calc.js"></script>
@@ -540,10 +541,10 @@
         renderGoal(false);
         // TDEE at five activity levels (steps a day + workout hours a week), same formula as above.
         var LEVELS = [
-          ["No activity", 3000, 0, "&asymp;3,000 steps &middot; no workouts"],
-          ["A little activity", 6000, 2, "&asymp;6,000 steps &middot; 2 hrs working out a week"],
-          ["Some activity", 9000, 4, "&asymp;9,000 steps &middot; 4 hrs working out a week"],
-          ["A lot of activity", 12000, 6, "&asymp;12,000 steps &middot; 6 hrs working out a week"],
+          ["No activity", 3000, 0, "~3,000 steps &middot; no workouts"],
+          ["A little activity", 6000, 2, "~6,000 steps &middot; 2 hrs working out a week"],
+          ["Some activity", 9000, 4, "~9,000 steps &middot; 4 hrs working out a week"],
+          ["A lot of activity", 12000, 6, "~12,000 steps &middot; 6 hrs working out a week"],
           ["A TON of activity", 15000, 8, "15,000+ steps &middot; 8+ hrs working out a week"]
         ].map(function (l) { return { name: l[0], sub: l[3], cal: withFood(bmr * (1 + DAILY) + workoutCals(bmr, l[2]) + stepCals(l[1], kgs)) }; });
         var near = 0;

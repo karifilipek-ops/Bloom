@@ -1239,6 +1239,7 @@
   // ---------- save: the site's own save card and sign-in (auth.js) ----------
   // auth.js reads a calculation off the page by id. This page keeps its answers per test, so it hands them over itself.
   window.BMSaveSource = {
+    ownForm: true,      // auth.js: the form holds each test's answers in turn, so a changed form is not an out-of-date result
     snapshot: function () {
       if (!shown) return null;
       var s = shown, f = s.from, m = f.entry, q = function (v) { return v ? v.text + " " + v.unit : ""; };

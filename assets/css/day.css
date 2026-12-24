@@ -133,7 +133,7 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 .field .hint, .goal-hint, .goal-foot, .note, .range-ends, .goal-ticks span { color: var(--muted); }
 
 /* inputs: white fields with a soft lip */
-input[type="number"], input[type="date"], select {
+input[type="number"], input.bm-num, input[type="date"], select {
   color: var(--text); background-color: var(--tile); border: 1px solid var(--tile-edge); border-radius: 10px;
   box-shadow: 0 3px 0 var(--tile-lip);
 }
@@ -464,8 +464,8 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 /* ---------- Footer: same as before, on the sky; room for the planet curve under it ---------- */
 .site-footer { padding-bottom: 96px; }
 .site-footer .by-name { color: var(--text); }
-.site-footer .by-ig { color: #6f69d4; }                 /* the handle (and its little arrow) stays light purple */
-.site-footer .by-ig:hover { color: var(--text); }
+.site-footer .by-ig { color: #1d1b2e; }                 /* A4: the handle (and its little arrow) in Midnight Ink */
+.site-footer .by-ig:hover { color: #1d1b2e; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Page transitions (browsers with cross-document view transitions) ---------- */
 @view-transition { navigation: auto; }
@@ -604,7 +604,7 @@ html.icon-back main.home > .panel { animation: bm-fade-in .27s ease .18s backwar
   .seg.hr-tiles { gap: 8px; }
   .seg.hr-tiles button { padding: 16px 2px 10px; gap: 8px; }   /* room above the figures so they never look cramped */
   .seg.hr-tiles .hr-zero { min-height: 48px; padding: 0 8px; justify-content: center; }
-  input[type="number"], input[type="date"], select { min-height: 48px; padding-top: 0; padding-bottom: 0; }
+  input[type="number"], input.bm-num, input[type="date"], select { min-height: 48px; padding-top: 0; padding-bottom: 0; }
   .info { position: relative; width: 24px; height: 24px; }
   .info::after { content: ""; position: absolute; inset: -12px; }   /* 48px around the 24px badge */
   .test-info summary { min-height: 48px; margin-top: 0; }
@@ -615,7 +615,7 @@ html.icon-back main.home > .panel { animation: bm-fade-in .27s ease .18s backwar
   .seg button { font-size: 22px; }
   .seg.hr-tiles button { font-size: 20px; }
   .seg.hr-tiles .hr-zero { font-size: 22px; }
-  input[type="number"], input[type="date"], select { font-size: 24px; }
+  input[type="number"], input.bm-num, input[type="date"], select { font-size: 24px; }
   .unit-wrap .u { font-size: 21px; }
   .field .hint, .calc .hint { font-size: 20px; line-height: 1.2; }
   .range-ends { font-size: 19px; line-height: 20px; }
@@ -738,10 +738,10 @@ body.clean .stat, body.clean .big, body.clean .tdee-fig, body.clean .part, body.
 body.clean .test-info, body.clean .bf-card:not(.photo), body.clean .goal-target, body.clean .next-card {
   box-shadow: none; border: 1px solid var(--tile-edge); background: var(--tile);
 }
-body.clean input[type="number"], body.clean input[type="date"], body.clean select, body.clean input[type="text"] {
+body.clean input[type="number"], body.clean input.bm-num, body.clean input[type="date"], body.clean select, body.clean input[type="text"] {
   border: 1px solid #c9cad2; box-shadow: none; background: #fff;
 }
-body.clean input[type="number"]:focus, body.clean input[type="date"]:focus, body.clean select:focus { outline: 2px solid var(--accent-edge); outline-offset: 0; border-color: var(--accent-edge); }
+body.clean input[type="number"]:focus, body.clean input.bm-num:focus, body.clean input[type="date"]:focus, body.clean select:focus { outline: 2px solid var(--accent-edge); outline-offset: 0; border-color: var(--accent-edge); }
 body.clean .info { box-shadow: none; border: 1px solid #c9cad2; background: #fff; color: var(--text); width: 24px; height: 24px; }
 body.clean .info:hover, body.clean .info[aria-expanded="true"] { background: var(--lav-soft); border-color: var(--accent-edge); }
 body.clean .bf-guide summary { box-shadow: none; border: 1px solid #c9cad2; background: #fff; }
@@ -1085,6 +1085,11 @@ html body main.home .tile .ic { height: var(--h-icon-card); top: 10px; right: 12
 html body.clean main .seg:not(.hr-tiles):not(.seg-tab):not(.chips):not(.multi) { flex-wrap: wrap; }
 html body.clean main .seg:not(.hr-tiles):not(.seg-tab):not(.chips):not(.multi) button { flex: 1 1 0; min-width: max-content; white-space: nowrap; padding: 0 12px; }
 html body.clean main .seg.multi { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+/* three options whose labels can't sit three-across on a phone (protein "your goal"): an even stack of three
+   full-width rows, never the 2 + 1 wrap; three equal columns once the row is wide enough for the longest label */
+html body.clean main .seg.seg-stack3 { display: grid; grid-template-columns: 1fr; }
+html body.clean main .seg.seg-stack3 button { min-width: 0; }
+@media (min-width: 520px) { html body.clean main .seg.seg-stack3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 html body.clean main .seg.multi button { white-space: nowrap; padding: 0 6px; }
 /* the CALCULATORS menu's list: the same size as a tool card's label */
 html body .nav-menu a { font-family: var(--f-type); font-size: var(--t-card); letter-spacing: var(--tr-card); line-height: 1.1; }
