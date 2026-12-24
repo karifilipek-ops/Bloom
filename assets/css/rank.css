@@ -219,6 +219,10 @@ body.rank .rk-cap span { display: inline-block; }
 
 body.rank .rk-card > .sky-pane { mix-blend-mode: lighten; opacity: .6; }      /* sky.js paints an opaque night sky; let the card's own gradient through and keep stars off the numbers */
 
+/* The number, its rolling picture and the What If field are laid out in ch, so their glyphs must be exactly 1ch wide:
+   ask for unhinted advances (some Linux setups snap them to whole pixels, which moved the What If line and the hand-off) */
+body.rank main { text-rendering: geometricPrecision; }
+
 /* What If */
 html body.clean.rank main .rk-if { margin: 0 0 10px; padding: 3px 11px 6px; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px; text-align: center; }
 html body.clean.rank main .rk-if p { margin: 0; color: var(--text); font-family: var(--f-type); font-size: 18px; line-height: 35px; letter-spacing: 0; }
