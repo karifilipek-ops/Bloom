@@ -315,23 +315,22 @@
         // Counted in tenths of the unit on screen, so the rows, the total and what's left always add up
         var ten = function (lbs) { return Math.round(W(lbs) * 10); };
         var remaining = left > 0.5 ? ten(left) : 0, total = 0, bars = "", biggest = ten(RATE[0] * scale);
-        var gains = [];
+        var gains = [], last = ten(RATE[3] * scale);
+        // A year gives the most that stage of training allows, or about half of what's left when that's less (but a pound, if there is one).
+        // So being closer to the limit never means gaining faster.
+        var gain = function (year, rest) { return Math.min(rest, ten(RATE[Math.min(3, yrs + year)] * scale), Math.max(ten(1), Math.ceil(rest / 2))); };
         for (var y = 0; y < 5 && remaining > 0; y++) {      // nothing left to plan: no "+0.0" year, just the note
-          var g = Math.min(ten(RATE[Math.min(3, yrs + y)] * scale), Math.ceil(remaining / 2)), crumbs = remaining - g < ten(1) ? remaining - g : 0;
-          gains.push(g);                                    // the last pound is shared out: no year of its own, none bigger than the one before
-          for (var c = 0; c < crumbs; c++) gains[c % gains.length]++;
-          remaining -= g + crumbs; total += g + crumbs;
+          gains.push(gain(y, remaining));
+          remaining -= gains[y]; total += gains[y];
         }
+        for (var more = 0, rest = remaining; rest > 0 && (!more || rest >= ten(0.5)); more++) rest -= gain(5 + more, rest);      // and how many years after those five
         gains.forEach(function (g, i) {
           bars += '<div class="tl-row"><span class="tl-y">' + (i ? "Year " + (i + 1) : "Next year") + '</span><span class="tl-bar"><i style="width:' + Math.min(100, g / biggest * 100) + '%"></i></span><span class="tl-v">+' + f1(g / 10) + wu + "</span></div>";
         });
         if (!remaining && left > 0.5) bars += '<div class="tl-done">Realistic potential reached</div>';
-        // After year five, by the same rule: how many more years until less than a pound is left
-        var last = ten(RATE[3] * scale), more = 0;
-        for (var r = remaining; r >= ten(1); more++) r -= Math.min(last, Math.ceil(r / 2));
         document.getElementById("r-timeline").innerHTML = bars;
         document.getElementById("r-timeline-note").textContent = left > 0.5
-          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that" + (remaining > last ? ", at " + f1(last / 10) + wu + " a year or less: around " + more + " more years." : ".")) + (yrs && gains.length > 1 ? " These years count from today, not from when you started lifting." : "")
+          ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that" + (remaining > last ? ", at " + f1(last / 10) + wu + " a year or less" : "") + ": around " + more + " more year" + (more > 1 ? "s." : ".")) + (yrs && gains.length > 1 ? " These years count from today, not from when you started lifting." : "")
           : nowLbm > maxLbm * 1.05 ? "There's nothing to plan until those numbers are right." : "Gains from here come slowly: think fine-tuning, not big jumps.";
 
         B.show(document.getElementById("results"));
