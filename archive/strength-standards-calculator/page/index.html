@@ -39,7 +39,7 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
-      <img class="px" src="/assets/icons/strength.svg" alt="" height="64">
+      <img class="px" src="/assets/icons/strength.svg" alt="" width="64" height="64">
       <h1>Strength Standards</h1>
     </header>
     <p class="lede">See where your lifts fall, from beginner to elite.</p>
@@ -113,7 +113,7 @@
 
         <h2>Standards for your bodyweight</h2>
         <div class="tbl-wrap">
-          <table class="tbl">
+          <table class="tbl fit">
             <thead><tr><th>Lift</th><th><span class="full">Beginner</span><span class="abbr">Beg</span></th><th><span class="full">Novice</span><span class="abbr">Nov</span></th><th><span class="full">Intermediate</span><span class="abbr">Int</span></th><th><span class="full">Advanced</span><span class="abbr">Adv</span></th><th>Elite</th></tr></thead>
             <tbody id="r-table"></tbody>
           </table>
@@ -129,10 +129,8 @@
           </div>
         </details>
         <a class="next-card" href="/muscle-gain-potential-calculator/">
-          <div class="next-k">Next up</div>
-          <div class="next-h">How much more muscle can you add?</div>
-          <p>More muscle means more strength. See your natural potential and how close you are with my Muscle Gain calculator.</p>
-          <span class="btn next-btn">See my potential &gt;</span>
+          <div class="next-k">Next up:</div>
+          <span class="btn next-btn">See my muscle potential &#9656;</span>
         </a>
       </div>
     </form>
@@ -208,20 +206,23 @@
         var bw = B.num("bw");
         if (!B.error(form, !(bw > 0) ? "Please enter your bodyweight." : "", "bw")) return;
         var bwKg = bw * toKg, ageFactor = parseFloat(document.getElementById("age").value), s = sex();
-        var step = metric ? 2.5 : 5, unit = metric ? " kg" : " lb";
-        var show = function (kg) { var v = Math.round(kg / toKg / step) * step; return B.fmt(v, metric ? 1 : 0).replace(/\.0$/, ""); };
+        // Levels are judged on the table's own numbers (nearest 5 lb or 2.5 kg), with your max rounded the same way: lift what
+        // the table says and you're at that level, and 225 lb stays the same level as 102.1 kg. Your max is shown finer, to 1 lb (0.5 kg).
+        var step = metric ? 2.5 : 5, fine = metric ? 0.5 : 1, unit = metric ? " kg" : " lb";
+        var to = function (v, s) { return Math.round(v / s) * s; };
+        var show = function (v) { return B.fmt(v, metric ? 1 : 0).replace(/\.0$/, ""); };
 
         var cards = "", scores = [];
         document.getElementById("r-table").innerHTML = LIFTS.map(function (l) {
-          var std = standards(s, l[0], bwKg, ageFactor);
+          var std = standards(s, l[0], bwKg, ageFactor).map(function (kg) { return to(kg / toKg, step); });   // in the units shown
           var w = B.num("w-" + l[0]), reps = Math.min(12, Math.max(1, Math.round(B.num("r-" + l[0]) || 1)));
           var reached = -1;
           if (w > 0) {
-            var orm = w * (36 / (37 - reps)) * toKg;                    // Brzycki, in kg
-            std.forEach(function (t, i) { if (orm >= t) reached = i; });
+            var orm = to(w * (36 / (37 - reps)), fine);                 // Brzycki
+            std.forEach(function (t, i) { if (to(orm, step) >= t) reached = i; });
             // position on a 0–5 scale: whole levels plus progress toward the next
             var lo = reached < 0 ? 0 : std[reached], hi = reached < 4 ? std[reached + 1] : std[4] * 1.15;
-            var prog = Math.max(0, Math.min(1, (orm - lo) / (hi - lo)));    // progress toward the next level
+            var prog = Math.max(0, Math.min(1, (orm - lo) / (hi - lo || 1)));    // progress toward the next level
             var score = Math.min(5, (reached + 1) + prog);
             // arrow sits inside the reached level's segment, moved along by progress (never on a dividing line)
             var pin = reached < 0 ? 0 : (reached + 0.06 + 0.88 * prog) / 5;

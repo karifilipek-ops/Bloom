@@ -345,7 +345,7 @@ The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own 
 - **Brand Title** (VT323, 41.667px): [Principle] the "✦ bodymath.io" wordmark. It stays in the same place through page transitions.
 - **Page Title** (VT323, 34px): [Calculator] centred under the calculator's icon.
 - **Section Title** (VT323, 34px; 32px on phones): [Calculator] "Your body", "Your results", left-aligned in each section.
-- **Title** (VT323, 28px, line-height 1.1): [Default] sub-heads and "Next up" headings.
+- **Title** (VT323, 28px, line-height 1.1): [Default] sub-heads.
 - **Answer** (Jersey 10, `clamp(56px, 15vw, 72px)`, tracking 0.06em): [Default] the one main number on a screen. Nothing else is this big.
 - **Stat Value** (Jersey 10, 26px, tracking 0.05em): [Default] supporting numbers.
 - **Body** (VT323, 21px, line-height 1.3): [Default] descriptions and answers, in Dusk Ink.
@@ -377,7 +377,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 
 **The Lip Means Press Rule.** [Principle] Raised, tactile elements communicate interactivity: a lip appears only on something you can press, and pressing it moves it down. Informational surfaces (results, stat cards, explanations, the FAQ) stay clean and flat with a thin border. Not every pressable needs a lip: choice toggles are flat and show selection with a ring and a check.
 
-**The No-Blur Rule.** [Principle] Ordinary interfaces get no soft drop shadows, glows, glassmorphism or decorative gradients. The open nav menu's float is the single interface exception, because it really does sit over the page.
+**The No-Blur Rule.** [Principle] Ordinary interfaces get no soft drop shadows, glows, glassmorphism or decorative gradients. The open nav menu's float is one interface exception, because it really does sit over the page. The other is the page behind a bottom sheet, which blurs and dims (Tony's approved share mockup, Dec 2026).
 
 ### Purposeful effects
 - **[Principle]** Glows, light, particles, gradients and bigger motion are allowed where they mean something: illustrations, pixel-art scenes, animations, celebrations and achievement unlocks. They stay inside the scene or the moment, never on routine chrome.
@@ -412,7 +412,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Primary (Calculate, Save):** [Default] Starlight Lavender with a Starlight Edge border, Midnight Ink caps (VT323 26px, tracking 0.14em), 12px radius, padding 11px 30px 10px, and the button lip.
   - Hover: `brightness(1.03)`.
   - Active: drops 3px onto a 1px lip.
-  - [Calculator] The button that ends a calculator form (Calculate, See my level) is the finish line: centred, up to 440px wide, 62px tall, 30px type and a 6px lip (pressed: drops 5px onto a 1px lip). On phones it runs full width at 58px tall (24px type on small phones).
+  - [Calculator] The button that ends a calculator form (Calculate) or a step inside a result (See my level) is the finish line: centred, up to 440px wide, 62px tall, 30px type and a 6px lip (pressed: drops 5px onto a 1px lip). On phones it runs full width at 58px tall (24px type on small phones).
 - **Small (Next up, Learn):** [Default] the same key cap at 20px, padding 8px 18px 7px.
 - **Sign in:** [Default] a small white tab top-right with a tab lip. Signed in, it becomes a 38px lavender circle.
 
@@ -430,14 +430,18 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Number field:** [Default] white, 1px Field Edge, 10px radius, VT323 22px (24px and 48px tall on phones), unit pinned inside in Haze.
   - Focus: 2px Starlight Edge.
   - Error: 2px Flare Red border, Flare Field fill, red label.
-- **Slider:** [Default] a 10px Orbit Track rail and a 24px lavender handle with a lip. The live answer sits beside the label at 1.4em over a fixed-width underline, so nothing shifts while dragging.
+- **Slider:** [Default] a 10px Orbit Track rail and a 24px lavender handle with a lip. The live answer sits beside the label at 1.4em over a fixed-width underline, so nothing shifts while dragging. The handle stays inside the rail at both ends, never hanging past it.
 - **Form error:** [Default] directly under the main button. Flare Wash, 2px Flare Red border, round "!" badge, VT323 20px.
 
 ### Results and information
 - **Answer card:** [Default] one per result. Nebula Wash, 2px Starlight Edge border, 14px radius. Label Caps key, then the Answer number, then one line of Dusk Ink.
 - **Stat card:** [Default] white, 1px border, 14px radius, flat, two to a row.
 - **Section:** [Calculator] Island fill, 1px Quiet Edge, 16px radius, 24px 20px padding, flat.
-- **Next up card:** [Calculator] a flat white card. [Legacy] On the home-style island it is a lavender tile with a lip.
+- **Next up card:** [Calculator] a flat white card holding only the label "Next up:" and one small button that names what you get ("Get my protein target"). No heading or description (Tony, Dec 23). [Legacy] On the home-style island it is a lavender tile with a lip.
+- **Old answers:** [Calculator] changing any answer, the units included, hides the results until the button is pressed again. Switching units converts the numbers already typed; switching straight back restores them exactly. `calc.js` does both.
+- **Coming back:** [Calculator] Back, Forward or a refresh brings back every answer and the result, at once and where the visitor was. `calc.js` does it. Fiber stores nothing, so it starts over.
+- **Body fat slider:** [Calculator] starts at 20% for men and 28% for women, follows a change of sex, and stays put once it's set. `calc.js` does it.
+- **A choice that doesn't fit them:** [Calculator] grey (40% opacity) and not tappable, with one centered Haze line under the group saying which and why. See TDEE's pace buttons: a pace below BMR. Never grey out every choice: the gentlest stays and stops at the limit, and the line says so.
 - **Info popover:** [Default] a "?" badge opens a Midnight Ink bubble.
 - **Expandable row:** [Default] white, outlined, 48px tall, with a lavender `+` / `−` badge on the left.
 - **FAQ:** [Calculator] a flat accordion with 2px dividers and caps questions.
@@ -449,6 +453,16 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 
 ### Signature components
 - **Home calculator tile:** [Default] a level-select tile. Pixel ↗ arrow top-left, line icon top-right, the name at the bottom. It turns lavender when tapped.
+- **Rank card ("Where Do You Rank?"):** [Calculator] the one dark result card, from Tony's approved design (Dec 2026): a night panel with a 6px lavender lip, the visitor's own result at the top left as an editable field (36px; a dotted underline says it can be tapped; no keys around it) under the test's name in capitals ("BENCH PRESS · EST 1RM"), its unit small beside it (253 lb), across from it the share at the top right in the same figures ("Top" over "19%"; Fastest, Tallest or Lowest where that says it better; no dotted line, as it can't be tapped), and the curve of everyone below: always one smooth bell that tapers to the baseline at both ends, never cut off. Never the word percentile or "81st": only "Top 19%" in the corner, which is what the line under the curve leaves over, and "Ahead of 12%" below the middle, never "Top 88%" or "Bottom 12%" (Tony, Dec 2026). One line under the curve carries the rank ("Better than 99% of women worldwide", or "of women who lift"): the same plain words on every test, no study's group name or footnote, and only the Who tabs between the test's name and the card; never two lines, sized to fit (20px, down to about 13px at 320px). A new result reveals itself once, in 1.4 seconds ("Rise + Glide"): the curve rises from its baseline, YOU glides along it with the shading attached while each digit of the result rolls into place (the corner's "Top" rolls down from 99, so it never starts better than it ends), then its unit fades in where it stands and the marks and the line settle. Edits, the slider, the Who tabs and Back never replay it, and reduced motion skips it. Its colours are its own and stay on it (declared on `main` in `rank.css`): the curve is split at YOU, cyan (#83E5F6) on the left and lavender (#BCB2F6) on the right, YOU is cyan, the What If is white, and the line under the curve is pale with only its number in cyan (Tony, 23 Dec 2026). The split stays on the real result while the slider moves. Coral is only on the example card. The What If opens standing on YOU: a white dashed line off YOU's mark to a label with the visitor's own number, drawn last in the reveal; the diamond appears as the slider moves away. The line under the slider is the exact words of the line under the curve and nothing else: no difference, never a second way of giving a rank. The two marks also differ in shape (a filled square on a solid line, an open diamond on a dashed line), so colour is never the only cue.
+- **Level ladder (1-Rep Max, "How strong is that?"):** [Calculator] the step under your max. It asks gender, bodyweight and age, and the questions then give way to one white card: the lift, your level in the page's second-biggest type, one line on what that level means, how much to the next level, and five rungs from Elite down to Beginner with the weight each one starts at for your bodyweight ("225+"). A rail beside them fills in lavender, one step per level, with a "You" tag drawn to scale inside your own highlighted step: 1 lb short of the next level sits right under its line. Below Beginner, a sixth step says Untrained. Names are never abbreviated. A last line says who it's for, with "Change". Once answered, it counts for every lift after that. With "Other" picked, one line says which lifts have levels. Lift, reps, gender and age start with nothing picked (`data-unset`).
+- **Who tabs ("Where Do You Rank?"):** [Calculator] the category strip again, in two halves directly above the rank card: "Vs lifters" or "Vs runners", first and selected on a new result, then "Vs gen pop". The same tabs sit in "How you stack up by age"; they are one switch in two places, so the result and the table never disagree. Switching reshapes the curve in place (320ms): the scale, both marks and the slider slide with it. Shown only on tests with a crowd of their own.
+- **Example card ("Where Do You Rank?"):** [Calculator] the tool's home opens on the rank card's night panel holding the page's title, its one line and an example curve that draws itself the way a result does: coral YOU over a dashed line, and a white dotted line to "TOP 11%". Both labels share one style (VT323 20px, 0.8px tracking). It is a picture, named as an example, never a result.
+- **Test picker ("Where Do You Rank?"):** [Calculator] three equal category tabs over the tests: three and two for Strength, two by two for the others. Roomy, in title case and with nothing picked on the tool's home; compact and in capitals above a result, where the test on screen is lavender and every finished test shows its score under its name. Tap areas are at least 44px.
+- **Bottom sheet:** [Calculator] a form or a preview that slides up over a blurred page: 26px top corners, a small grab bar, its title, a 44px close button, and its action always in reach at the foot, above the phone's keyboard. Closes by the button, Escape, a tap outside, a pull down or Back, and gives the focus back. On a wide screen it stands in the middle. Used for the rank tool's form and its share preview.
+- **Share cards:** [Calculator] the rank card as a picture: a Story (1080 × 1920) and a Sticker (1080 × 1080, see-through rounded corners), from Tony's approved cards. The test in cyan, "TOP 12%" as the headline, the score over its line, the split curve, the plain line, then the wordmark.
+- **Stack rows ("How you stack up by age"):** [Calculator] a flat panel under the result: one row per age band, a label, a 10px lavender bar on the segmented track colour, and the percentage. Never split by body weight (Tony, Dec 2026). The visitor's own band, when known, sits on Nebula Wash.
+- **Category tabs:** [Calculator] the home filter's strip at 48px, in equal thirds with one-word labels (Strength, Cardio, Physique), with ARIA tabs and arrow keys, over a two-column grid of ordinary choice toggles.
+- **Sheet:** [Calculator] a native `<dialog>` for Data & method and the share image: Island fill, a caps title, a 48px close key, content scrolling inside. For side information only, never a step.
 - **Stat Screen hero:** [Default] two outlined figures. Five stats light up in a zig-zag, each with a dot, a dotted leader and a count-up in VT323. Then the tagline types itself out. [Principle] Its canvas is backed at the screen's real pixel ratio and placed on whole screen pixels, and its type is drawn in screen pixels with every letter starting on a whole pixel, at a size snapped to VT323's grid (a multiple of 12.5px when within 7% of the design size, else a 2.5px step), so the same letter renders identically wherever it sits. Keep this when changing the hero's type.
 - **Footer scene:** [Principle] "Built by Tony / @trainbloom" beside a pixel scene specific to each calculator, which animates when it comes into view.
 - **The sky:** [Principle] a fixed canvas starfield on a 2px art grid. Stars twinkle in brightness steps and three depth layers drift with scroll. It continues across pages and holds still with reduced motion.
@@ -460,6 +474,9 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
   - Opening a FAQ answer: 280ms ease-out, from 4px above.
   - Page content steps in: 700ms with `cubic-bezier(.22, 1, .36, 1)`.
   - Exits: 400ms, faster than the entrances.
+  - Steps inside one tool: what leaves fades in 130ms, the page changes while nothing shows, what arrives rises 12px in 340ms. Whatever both steps share (wordmark, back button, title tile) stays put.
+- **[Principle] One thing at a time.** Two layers of text never show through each other, nothing pops in after a movement has ended, and a dragged control moves its marks continuously, never from spot to spot.
+- **[Principle] Checked by eye, against the other calculators, before it goes live:** the steps are in CLAUDE.md ("Motion and navigation check").
 - **[Principle] Reduced motion:** every animation needs a `prefers-reduced-motion` fallback.
 
 ## Do's and Don'ts
@@ -491,7 +508,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 **[Principle]** The target is WCAG 2.2 AA on every page. Verify contrast, keyboard use, screen-reader output, touch targets and reduced motion on the rendered page rather than assuming a component complies. Fixes should preserve Bodymath's look wherever possible.
 
 ### Verified 2026-12-11
-Method: axe-core 4 with WCAG 2.2 AA tags, at 390px, on home, TDEE (with results), Protein, Strength Standards and Supplement Check, plus a keyboard walk, a reduced-motion check and computed token contrast.
+Method: axe-core 4 with WCAG 2.2 AA tags, at 390px, on home, TDEE (with results), Protein, Strength Standards (since joined to 1-Rep Max) and Supplement Check, plus a keyboard walk, a reduced-motion check and computed token contrast.
 
 **Passes:**
 - Midnight Ink (14–17:1) and Dusk Ink (6.5–7.7:1) on every surface.

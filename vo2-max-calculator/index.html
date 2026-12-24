@@ -39,7 +39,7 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
-      <img class="px" src="/assets/icons/vo2.svg" alt="" height="64">
+      <img class="px" src="/assets/icons/vo2.svg" alt="" width="64" height="64">
       <h1>VO2-Max Calculator</h1>
     </header>
     <p class="lede">Estimate how good your body is at using oxygen when things get uncomfortable.</p>
@@ -58,7 +58,8 @@
         </div>
       </div>
 
-      <div class="test-info" id="test-info"></div>
+      <!-- the first test, as the script below draws it: the trip from the home page measures this panel before the script has run -->
+      <div class="test-info" id="test-info"><p class="t-name">Resting Heart Rate Test</p><p>The quickest estimate: it only needs your resting pulse. It's the least accurate of the six, tends to flatter older or less active people, and works best for young, fit people.</p><details><summary>How to do the test</summary><ol><li>Sit or lie down and relax for 5 minutes.</li><li>Find your pulse on your wrist or neck.</li><li>Count the beats for 15 seconds and enter that number.</li></ol></details></div>
       </section>
 
       <section class="calc-sec" aria-labelledby="sec-2">
@@ -163,10 +164,8 @@
           </table>
         </div>
         <p class="note">Minimum VO₂ max (ml/kg/min) for each rating. Superior = 95th percentile, Excellent = 80th, Good = 60th, Fair = 40th. Norms from the American College of Sports Medicine (ACSM), based on Cooper Institute data.</p>
-        <a class="next-card" href="/strength-standards-calculator/">
-          <div class="next-k">Next up</div>
-          <div class="next-h">Now test your strength</div>
-          <p>Cardio checked. See how your squat, bench and deadlift stack up with my Strength Standards calculator.</p>
+        <a class="next-card" href="/1-rep-max-calculator/">
+          <div class="next-k">Next up:</div>
           <span class="btn next-btn">Check my strength level &gt;</span>
         </a>
       </div>
@@ -282,7 +281,11 @@
       });
       var sex = B.seg("sex");
       var units = B.unitSystem(function (v) { document.querySelector("[data-du]").textContent = v === "metric" ? "km" : "mi"; });
-      var distunit = B.seg("distunit", function (v) { document.getElementById("c-du").textContent = v; });
+      var distShown = null, distunit = B.seg("distunit", function (v) {
+        if (distShown && distShown !== v) B.convert(document.getElementById("c-d"), v === "km" ? B.KM_PER_MI : 1 / B.KM_PER_MI, 2);
+        distShown = v;
+        document.getElementById("c-du").textContent = v;
+      });
       var form = document.getElementById("form");
 
       function mins(idM, idS) { var m = B.num(idM), s = B.num(idS); return (m > 0 ? m : 0) + (s > 0 ? s : 0) / 60; }

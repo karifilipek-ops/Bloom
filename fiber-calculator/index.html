@@ -43,7 +43,7 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
-      <img class="px" src="/assets/icons/fiber.svg" alt="" height="64">
+      <img class="px" src="/assets/icons/fiber.svg" alt="" width="64" height="64">
       <h1>Fiber Calculator</h1>
     </header>
     <p class="lede">Find your daily fiber target and compare&nbsp;foods.</p>
@@ -82,7 +82,7 @@
         <!-- Weight uses the same stepper and unit tab as Protein and TDEE; the tab also sets the height units below. -->
         <div class="field full" data-mode="estimate" hidden>
           <div class="unit-row"><label for="weight">Weight</label><div class="seg seg-tab" data-name="units" role="group" aria-label="Units for weight and height"><button data-value="imperial" aria-pressed="true">Imperial</button><button data-value="metric">Metric</button></div></div>
-          <div class="stepper" data-step-lb="1" data-step-kg="1"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease weight">-</button><div class="unit-wrap"><input type="number" id="weight" inputmode="decimal" min="0" step="any" placeholder="e.g. 180" data-eg-lb="180" data-eg-kg="82" autocomplete="off"><span class="u" data-wu>lb</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase weight">+</button></div>
+          <div class="stepper" data-step-lb="1" data-step-kg="1"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease weight">-</button><div class="unit-wrap"><input type="number" id="weight" data-own-units inputmode="decimal" min="0" step="any" placeholder="e.g. 180" data-eg-lb="180" data-eg-kg="82" autocomplete="off"><span class="u" data-wu>lb</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase weight">+</button></div>
         </div>
         <div class="field full" data-mode="estimate" hidden>
           <span class="label" id="height-l">Height</span>
@@ -144,9 +144,7 @@
     <!-- END fiber foods -->
 
     <a class="next-card fb-next" href="/protein-calculator-1/">
-      <div class="next-k">Next up</div>
-      <div class="next-h">Now set your protein</div>
-      <p>Fiber&rsquo;s sorted. Find how much protein you need a day with my Protein calculator.</p>
+      <div class="next-k">Next up:</div>
       <span class="btn next-btn">Get my protein target &gt;</span>
     </a>
 

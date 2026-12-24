@@ -35,7 +35,7 @@ const WANT = [["Privacy", L.PRIVACY_URL], ["Health data", L.HEALTH_DATA_URL], ["
 const PRIVACY_DRAFT = "docs/drafts/privacy.html";   // published at /privacy/ at sign-off
 
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/1-rep-max-calculator/",
-  "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/"];
+  "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/", "/where-do-you-rank/"];
 // pages whose shared footer is hidden (lift.css) or absent: their own nav.bm-legal, no footer placement or scene
 // The Supplement Research Index and the coming-soon pages carry the links as static markup
 const STATIC_NAV = ["/supplement-research-index/", "/coming-soon/habit-tracker/", "/coming-soon/trending-weight-tracker/"];
@@ -49,7 +49,7 @@ const A11A_MARK = "  // Legal links in the footer (X6, A11a)";
 const A11B_SNIPPET = '  (function addLegalLinks(f) { if (!f) return; var p = document.createElement("p"); p.className = "by-legal"; ' +
   "p.innerHTML = '<a href=\"/privacy/\">Privacy</a>'; f.appendChild(p); })(document.querySelector(\"body > footer.site-footer\"));\n";
 const LEGAL_HREFS = WANT.map((w) => w[1]);
-const V4 = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/", "/strength-standards-calculator/",
+const V4 = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/vo2-max-calculator/",
   "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/"];
 
 function status(url) {

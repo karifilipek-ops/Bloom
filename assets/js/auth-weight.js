@@ -80,7 +80,8 @@
     // latest logged weigh-in (by date; never the trend or the goal), in the units the calculator shows. It is only a
     // starting value: it never replaces anything typed or restored (also while the account is still loading), it's
     // read-only (nothing here writes to the log), and it leaves with the account: signing out or switching accounts
-    // clears it while it's still the untouched weigh-in. Weights lifted (1RM, the strength standards lifts) are never filled.
+    // clears it while it's still the untouched weigh-in. Weights lifted (1RM's "Weight lifted") are never filled; 1RM's bodyweight
+    // (its strength-level step) is.
     var LB_PER_KG = 2.2046226218;                        // as the weight tracker converts (profile-common.js)
     var field = H.bwField;
     function bwUnit() { var g = document.querySelector('.seg[data-name="units"]'); return g && g.dataset.value === "metric" ? "kg" : "lb"; }
@@ -129,9 +130,17 @@
       bwUnhint();
       bw.filled = null;
     }
-    document.addEventListener("click", function (e) {    // lb <-> kg: the untouched weigh-in follows (after the page's own switch)
+    // lb <-> kg: the untouched weigh-in follows (after the page's own switch). calc.js converts the number in the box
+    // as the units change, so whether it was still the weigh-in is read before the page's own handler runs.
+    var heldAtSwitch = false;
+    document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest('.seg[data-name="units"] button'), el = field();
-      if (!b || !el || !bwHeld(el)) return;
+      heldAtSwitch = !!(b && el && bwHeld(el));
+    }, true);
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest('.seg[data-name="units"] button'), el = field(), held = heldAtSwitch;
+      heldAtSwitch = false;
+      if (!b || !el || !bw.filled || !(held || bwHeld(el))) return;
       var v = bwText(bw.filled.entry, bwUnit());
       if (v !== el.value) bwSet(el, v);
       bw.filled.value = v;

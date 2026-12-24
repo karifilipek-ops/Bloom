@@ -19,19 +19,19 @@ const ok = (c, m) => { if (c) { pass++; console.log("  ok  ", m); } else { fail+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const PAGES = ["/", "/calorie-calculator-tdee/", "/protein-calculator-1/", "/fiber-calculator/", "/vo2-max-calculator/",
-  "/1-rep-max-calculator/", "/strength-standards-calculator/", "/muscle-gain-potential-calculator/",
-  "/how-long-should-i-diet-calculator/"];
+  "/1-rep-max-calculator/", "/muscle-gain-potential-calculator/",
+  "/how-long-should-i-diet-calculator/", "/where-do-you-rank/"];
 const HOSTS = ["https://www.bodymath.io", "https://bodymath.io", "https://trainbloom-calculators.vercel.app"];
 const MEMBERS = /^\/assets\/(css\/members\.css|js\/members\.js)$/;
 
-// Main's first-party requests and bytes per page (origin/main f8e8f523, 2026-12-22; re-measured after main added the Kiki workout-hour art to the TDEE and protein pages): measured with MEASURE=1 against
+// Main's first-party requests and bytes per page (origin/main cd99ad60, 2026-12-23: re-measured after main's Where Do You Rank?, 1-Rep Max taking in Strength Standards, and the TDEE and calculator fixes; before that f8e8f523): measured with MEASURE=1 against
 // `git archive origin/main` served by python3 -m http.server (the same page loads as this test makes: 390x844, reduced
 // motion, www.bodymath.io, every request to the page's own host but /ingest/, uncompressed bytes as served).
 const MAIN = {
-  "/": [28, 475451], "/calorie-calculator-tdee/": [23, 693114], "/protein-calculator-1/": [23, 676380],
-  "/fiber-calculator/": [23, 471603], "/vo2-max-calculator/": [15, 421559], "/1-rep-max-calculator/": [16, 410750],
-  "/strength-standards-calculator/": [15, 412150], "/muscle-gain-potential-calculator/": [15, 411963],
-  "/how-long-should-i-diet-calculator/": [15, 414578],
+  "/": [28, 483128], "/calorie-calculator-tdee/": [23, 713482], "/protein-calculator-1/": [23, 694663],
+  "/fiber-calculator/": [23, 490065], "/vo2-max-calculator/": [15, 440602], "/1-rep-max-calculator/": [16, 448269],
+  "/muscle-gain-potential-calculator/": [15, 430252], "/how-long-should-i-diet-calculator/": [15, 432870],
+  "/where-do-you-rank/": [34, 761649],
 };
 // The budget: main plus what this branch adds on purpose to every one of these pages with accounts off. One request:
 // the error monitor (assets/js/monitor.js, 9,089 B). Bytes: the monitor and the growth of layout.js (about +8.5 KB) and

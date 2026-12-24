@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>1 Rep Max Calculator: Estimate Your One-Rep Max (1RM) | Bodymath.io</title>
-  <meta name="description" content="Estimate your one-rep max for bench, squat, deadlift or any lift from a set of 1 to 12 reps, with a full percentage chart for programming your training.">
+  <title>1 Rep Max Calculator and Strength Standards (1RM) | Bodymath.io</title>
+  <meta name="description" content="Estimate your one-rep max from any set of 1 to 10 reps, then see your strength level for squat, bench and deadlift, from beginner to elite, for your bodyweight, age and sex.">
   <link rel="canonical" href="https://www.bodymath.io/1-rep-max-calculator/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bodymath.io">
-  <meta property="og:title" content="1 Rep Max Calculator: Estimate Your One-Rep Max (1RM)">
-  <meta property="og:description" content="Estimate your one-rep max for bench, squat, deadlift or any lift from a set of 1 to 12 reps, with a full percentage chart for programming your training.">
+  <meta property="og:title" content="1 Rep Max Calculator and Strength Standards (1RM)">
+  <meta property="og:description" content="Estimate your one-rep max from any set of 1 to 10 reps, then see your strength level for squat, bench and deadlift, from beginner to elite, for your bodyweight, age and sex.">
   <meta property="og:url" content="https://www.bodymath.io/1-rep-max-calculator/">
   <meta property="og:image" content="https://www.bodymath.io/assets/img/og/1-rep-max-calculator.png">
   <meta property="og:image:width" content="1200">
@@ -32,17 +32,17 @@
   <meta name="theme-color" content="#e7ebf8">
   <link rel="expect" href="#sky-ready" blocking="render">
   <script type="application/ld+json" data-seo>
-  [{"@context": "https://schema.org", "@type": "WebApplication", "name": "1 Rep Max Calculator", "url": "https://www.bodymath.io/1-rep-max-calculator/", "description": "Estimate your one-rep max for bench, squat, deadlift or any lift from a set of 1 to 12 reps, with a full percentage chart for programming your training.", "image": "https://www.bodymath.io/assets/img/og/1-rep-max-calculator.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "1 Rep Max Calculator", "item": "https://www.bodymath.io/1-rep-max-calculator/"}]}]
+  [{"@context": "https://schema.org", "@type": "WebApplication", "name": "1 Rep Max Calculator", "url": "https://www.bodymath.io/1-rep-max-calculator/", "description": "Estimate your one-rep max from any set of 1 to 10 reps, then see your strength level for squat, bench and deadlift, from beginner to elite, for your bodyweight, age and sex.", "image": "https://www.bodymath.io/assets/img/og/1-rep-max-calculator.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "1 Rep Max Calculator", "item": "https://www.bodymath.io/1-rep-max-calculator/"}]}]
   </script>
 </head>
 <body class="clean">
   <canvas id="sky" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="hero sm">
-      <img class="px" src="/assets/icons/1rm.svg" alt="" height="64">
+      <img class="px" src="/assets/icons/1rm.svg" alt="" width="64" height="64">
       <h1>1-Rep Max Calculator</h1>
     </header>
-    <p class="lede">Estimate your one-rep max.</p>
+    <p class="lede">See your one-rep max and strength level.</p>
 
     <form class="calc split form-left" id="form" novalidate>
       <section class="calc-sec" aria-labelledby="sec-1">
@@ -50,11 +50,11 @@
       <div class="fields">
         <div class="field full">
           <div class="label" id="lift-l">Lift</div>
-          <div class="seg" data-name="lift" role="group" aria-labelledby="lift-l">
+          <div class="seg" id="lift" data-name="lift" data-unset role="group" aria-labelledby="lift-l">
             <button data-value="squat">Squat</button>
             <button data-value="bench">Bench</button>
             <button data-value="deadlift">Deadlift</button>
-            <button data-value="other" aria-pressed="true">Other</button>
+            <button data-value="other">Other</button>
           </div>
         </div>
         <div class="field full">
@@ -63,9 +63,10 @@
         </div>
         <div class="field full">
           <div class="label" id="reps-l">Reps completed</div>
-          <div class="seg chips" data-name="reps" role="group" aria-labelledby="reps-l">
-            <button data-value="1" aria-pressed="true">1</button><button data-value="2">2</button><button data-value="3">3</button><button data-value="4">4</button><button data-value="5">5</button><button data-value="6">6</button><button data-value="7">7</button><button data-value="8">8</button><button data-value="9">9</button><button data-value="10">10</button>
+          <div class="seg chips" id="reps" data-name="reps" data-unset role="group" aria-labelledby="reps-l">
+            <button data-value="1">1</button><button data-value="2">2</button><button data-value="3">3</button><button data-value="4">4</button><button data-value="5">5</button><button data-value="6">6</button><button data-value="7">7</button><button data-value="8">8</button><button data-value="9">9</button><button data-value="10">10</button>
           </div>
+          <div class="hint">Use a hard set of 10 or fewer, where you had 1–2 reps left at most.</div>
         </div>
       </div>
       <div class="actions"><button class="btn" type="submit">Calculate</button></div>
@@ -77,30 +78,102 @@
           <div class="k"><span id="lift-name"></span>1-Rep Max</div>
           <div class="v"><span id="r-1rm"></span> <small data-wu>lb</small></div>
         </div>
-        <h2>1-RM Table</h2>
+        <section class="lvl" id="lvl" aria-labelledby="lvl-h">
+          <h2 id="lvl-h">How strong is that?</h2>
+          <p class="lvl-p" id="lvl-none" hidden>I have strength levels for squat, bench and deadlift. Pick one of those at the top to see yours.</p>
+          <div id="lvl-ask">
+            <p class="lvl-p">Tell me about you and I'll show your level, from beginner to elite.</p>
+            <div class="lvl-fields">
+              <div class="field lvl-sex">
+                <div class="label" id="sex-l">Gender</div>
+                <div class="seg" id="sex" data-name="sex" data-unset role="group" aria-labelledby="sex-l">
+                  <button data-value="m">Male</button>
+                  <button data-value="f">Female</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="bw">Bodyweight</label>
+                <div class="unit-wrap"><input type="number" id="bw" inputmode="decimal" min="0" placeholder="e.g. 180" data-eg-lb="180" data-eg-kg="82"><span class="u" data-wu>lb</span></div>
+              </div>
+              <div class="field">
+                <label for="age">Age</label>
+                <select id="age">
+                  <option value="" selected disabled hidden>Pick yours</option>
+                  <option value="1">Under 35</option>
+                  <option value="0.95">35–44</option>
+                  <option value="0.88">45–54</option>
+                  <option value="0.81">55–64</option>
+                  <option value="0.74">65–74</option>
+                  <option value="0.68">75+</option>
+                </select>
+              </div>
+            </div>
+            <div class="actions"><button class="btn" type="button" id="lvl-go">See my level</button></div>
+          </div>
+          <div id="lvl-out" hidden>
+            <div class="lvl-card" id="lvl-card" tabindex="-1">
+              <div class="lvl-top">
+                <div class="lvl-k" id="r-lvl-lift"></div>
+                <div class="lvl-v" id="r-level"></div>
+                <p class="lvl-m" id="r-level-m"></p>
+                <div class="lvl-s" id="r-level-s"></div>
+              </div>
+              <div class="lvl-ladder">
+                <ol id="lvl-rungs" aria-label="What each level takes at your bodyweight, highest first"></ol>
+                <div class="lvl-rail" aria-hidden="true"><i id="lvl-fill"></i><b id="lvl-you">You</b></div>
+              </div>
+              <div class="lvl-who"><span id="lvl-who"></span><button type="button" id="lvl-edit" aria-label="Change your gender, bodyweight or age">Change</button></div>
+            </div>
+            <details class="method">
+              <summary>See all three lifts</summary>
+              <div class="body">
+                <p id="lvl-tbl-p"></p>
+                <div class="tbl-wrap">
+                  <table class="tbl fit" data-still>
+                    <thead><tr><th>Lift</th><th><span class="full">Beginner</span><span class="abbr">Beg</span></th><th><span class="full">Novice</span><span class="abbr">Nov</span></th><th><span class="full">Intermediate</span><span class="abbr">Int</span></th><th><span class="full">Advanced</span><span class="abbr">Adv</span></th><th>Elite</th></tr></thead>
+                    <tbody id="lvl-table"></tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+            <details class="method">
+              <summary>What the levels mean</summary>
+              <div class="body">
+                <p><strong>Untrained:</strong> not at the Beginner weight yet. Everyone starts here.</p>
+                <p><strong>Beginner:</strong> you can do the lift with good form.</p>
+                <p><strong>Novice:</strong> about 6–12 months of consistent training.</p>
+                <p><strong>Intermediate:</strong> about 1–3 years.</p>
+                <p><strong>Advanced:</strong> roughly the average drug-free competitive powerlifter.</p>
+                <p><strong>Elite:</strong> roughly the top 10% of drug-free competitive powerlifters aged 18–35.</p>
+                <p><strong>Your bodyweight:</strong> a lifter twice as heavy isn't twice as strong. Strength grows closer to bodyweight to the power of 0.67, so I scale the levels that way instead of using simple “times bodyweight” numbers.</p>
+                <p><strong>Your age:</strong> strength peaks before about 35 and slowly drops after that, so the levels come down for older lifters.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <h2 id="tbl-h">Your rep maxes</h2>
         <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>Weight</th><th>Rep max</th><th>1RM%</th></tr></thead>
+          <table class="tbl reps-tbl" data-still aria-labelledby="tbl-h">
+            <thead><tr><th>Weight</th><th>Reps</th><th>% of max</th></tr></thead>
             <tbody id="r-table"></tbody>
           </table>
         </div>
-        <a class="next-card" href="/strength-standards-calculator/">
-          <div class="next-k">Next up</div>
-          <div class="next-h">See how you stack up</div>
-          <p>Compare your lifts to strength standards for your bodyweight, age and sex with my Strength Standards calculator.</p>
-          <span class="btn next-btn">Check my strength level &gt;</span>
+        <a class="next-card" href="/muscle-gain-potential-calculator/">
+          <div class="next-k">Next up:</div>
+          <span class="btn next-btn">See my muscle potential &gt;</span>
         </a>
       </div>
     </form>
 
     <section class="learn faq" aria-labelledby="faq-h">
-      <h2 class="learn-h" id="faq-h">1 Rep Max FAQ</h2>
+      <h2 class="learn-h" id="faq-h">1-Rep Max and Strength FAQ</h2>
       <p class="learn-sub">Tap a question to open it.</p>
       <details>
         <summary>How do you calculate your 1 rep max?</summary>
         <div class="body">
           <p class="tldr"><span class="tldr-k">Short answer</span>Take a set you did to near failure and plug the weight and reps into a formula. My calculator uses the Brzycki formula.</p>
-          <p>The formula is: 1RM = weight × 36 ÷ (37 − reps). So 225 lbs for 5 reps works out to about 253 lbs.</p>
+          <p>The formula is: 1RM = weight × 36 ÷ (37 − reps). So 225 lb for 5 reps works out to about 253 lb.</p>
           <p>You can use it with any rep max: your 3-rep max, your 5-rep max, even 10 reps. Use a set where you genuinely couldn't have done more than 1–2 extra reps, or the estimate comes out low.</p>
         </div>
       </details>
@@ -110,6 +183,24 @@
           <p class="tldr"><span class="tldr-k">Short answer</span>Pretty close for sets of about 10 reps or fewer, often within about 5%. Less accurate the higher the reps.</p>
           <p>Estimates are most accurate from heavy sets of 2–6 reps. Past about 10 reps, how fast you tire becomes a bigger factor than strength, so two people with the same 1RM can do very different numbers of reps.</p>
           <p>Experience matters too. Newer lifters often aren't used to grinding a true max yet, so their real max can come in below the estimate.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How much should I be able to squat, bench and deadlift?</summary>
+        <div class="body">
+          <p class="tldr"><span class="tldr-k">Short answer</span>For a 180 lb man, about 315 squat, 225 bench and 360 deadlift is solid intermediate. For a 135 lb woman, about 170, 100 and 200 lb.</p>
+          <p><strong>Squat:</strong> a 180 lb man is a novice at about 225 lb, intermediate at 315 and advanced at 400. For a 135 lb woman it's about 100, 170 and 235 lb.</p>
+          <p><strong>Bench press:</strong> about 135, 225 and 270 lb for a 180 lb man. About 65, 100 and 135 lb for a 135 lb woman.</p>
+          <p><strong>Deadlift:</strong> usually your strongest lift. About 270, 360 and 445 lb for a 180 lb man. About 135, 200 and 270 lb for a 135 lb woman.</p>
+          <p>These are one-rep maxes for lifters under 35. Calculate your max above, add your bodyweight, age and gender, and you'll get your exact numbers for every level.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why are the strength standards different for lighter and heavier lifters?</summary>
+        <div class="body">
+          <p class="tldr"><span class="tldr-k">Short answer</span>Because strength doesn't grow in a straight line with bodyweight. Heavier lifters lift more in total but less per pound.</p>
+          <p>A 260 lb lifter isn't twice as strong as a 130 lb lifter. Strength scales with bodyweight to roughly the 2/3 power, so simple “times bodyweight” charts make light lifters look stronger and heavy lifters look weaker than they really are.</p>
+          <p>My calculator scales the standards to your exact bodyweight, so you're compared fairly whatever you weigh.</p>
         </div>
       </details>
       <details>
@@ -146,32 +237,203 @@
   <script>
     (function () {
       var B = Bloom;
+      var $ = function (id) { return document.getElementById(id); };
+      var form = $("form"), results = $("results");
       var units = B.unitSystem();
       // Which lift (saved with the result, so the profile can say "1RM squat"). "Other" keeps the plain label.
-      var LIFTS = { squat: "Squat ", bench: "Bench ", deadlift: "Deadlift ", other: "" };
-      var lift = B.seg("lift", function (v) { document.getElementById("lift-name").textContent = LIFTS[v] || ""; });
-      var form = document.getElementById("form");
-      var reps = B.seg("reps");                     // buttons 1-10
+      var NAMES = { squat: "Squat", bench: "Bench", deadlift: "Deadlift" };
+      var lift = B.seg("lift", function (v) { $("lift-name").textContent = NAMES[v] ? NAMES[v] + " " : ""; B.error(form, ""); });
+      var reps = B.seg("reps", function () { B.error(form, ""); });                     // buttons 1-10
+      var sex = B.seg("sex", function () { B.error($("lvl-ask"), ""); });
+      var orm = 0, wantLevel = false;               // your max in the units shown; and whether you've asked for your level
 
-      // [rep max, % of 1RM] — from the original calculator
-      var ROWS = [[1, 100], [2, 95], [3, 93], [4, 90], [5, 87], [6, 85], [7, 83], [8, 80], [9, 77], [10, 75], [11, 73], [12, 70],
-                  ["-", 65], ["-", 60], ["-", 55], ["-", 50]];
+      // Reps and the share of your max they take: the same Brzycki formula as the max itself, so the row for the set you
+      // did says exactly what you lifted. Past 12 reps the formula is only a rough guide, so those rows are round shares.
+      function share(r) { return (37 - r) / 36; }
+      var ROWS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (r) { return [r, share(r)]; })
+        .concat([["13–14", 0.65], ["15–16", 0.6], ["17–18", 0.55], ["19–20", 0.5]]);
+      var MOST_KG = { squat: 550, bench: 400, deadlift: 550, other: 1000 };      // well past what people lift (machines go higher): a typo, or kg typed as lb
 
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
+      form.addEventListener("submit", function (e) { e.preventDefault(); calculate(); });
+
+      function calculate(quiet) {
         var w = B.num("weight"), r = parseInt(reps(), 10);
-        if (!B.error(form, !(w > 0) ? "Please enter the weight you lifted." : "", "weight")) return;
-
-        var orm = w * (36 / (37 - r));                                  // Brzycki
-        var unit = units() === "metric" ? " kg" : " lbs";
-        document.getElementById("r-1rm").textContent = B.fmt(orm);
-        document.getElementById("r-table").innerHTML = ROWS.map(function (row) {
-          return "<tr" + (row[0] === r ? ' class="hl"' : "") + "><td>" + B.fmt(orm * row[1] / 100) + unit + "</td><td>" +
-            row[0] + "</td><td>" + row[1] + "%</td></tr>";
+        if (!lift()) return B.error(form, "Please pick your lift.", "lift");
+        if (!(w > 0)) return B.error(form, isNaN(w) ? "Please enter the weight you lifted." : "Please enter a weight above 0.", "weight");
+        if (!r) return B.error(form, "Please pick how many reps you did.", "reps");
+        var max = w / share(r);                                         // Brzycki
+        if (max / (metric() ? 1 : B.LB_PER_KG) > MOST_KG[lift()]) return B.error(form, "Please check the weight and reps: that looks too heavy to be right.", "weight");
+        B.error(form, "");
+        orm = max;
+        $("r-1rm").textContent = B.fmt(orm);
+        $("r-table").innerHTML = ROWS.map(function (row) {
+          return "<tr" + (row[0] === r ? ' class="hl"' : "") + "><td>" + B.fmt(orm * row[1]) + unit() + "</td><td>" +
+            row[0] + "</td><td>" + Math.round(row[1] * 100) + "%</td></tr>";
         }).join("");
+        // Once you've given your body details they count for every lift after that: no need to ask again.
+        B.show(results, quiet);
+        level();
+        // Calculated again with the form still in view: your level is part of the answer, so bring both up, not only the new max.
+        if (!quiet && !$("lvl-out").hidden && $("lvl-card").getBoundingClientRect().bottom > seen()) results.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+      }
+      function metric() { return units() === "metric"; }
+      function unit() { return metric() ? " kg" : " lb"; }
 
-        B.show(document.getElementById("results"));
+      // ---------- strength level (this was the Strength Standards calculator until Dec 2026) ----------
+      var LEVELS = ["Beginner", "Novice", "Intermediate", "Advanced", "Elite"];
+      var LIFTS = ["squat", "bench", "deadlift"];
+      // One line under your level, so the word means something without opening anything (the same facts as "What the levels mean").
+      var MEANS = ["Typical once your form is good", "Typical after about 6–12 months of consistent training", "Typical after about 1–3 years of consistent training",
+        "About the average drug-free competitive powerlifter", "About the top 10% of drug-free competitive powerlifters"];
+
+      // 1RM as a multiple of bodyweight AT THE REFERENCE BODYWEIGHT (80 kg men, 60 kg women).
+      // Advanced ≈ median drug-free competitive lifter; Elite ≈ 90th percentile of competitors aged 18–35.
+      var REF_KG = { m: 80, f: 60 };
+      var RATIOS = {
+        m: { squat: [0.75, 1.25, 1.75, 2.25, 2.75], bench: [0.5, 0.75, 1.25, 1.5, 2.0], deadlift: [1.0, 1.5, 2.0, 2.5, 3.0] },
+        f: { squat: [0.5, 0.75, 1.25, 1.75, 2.25], bench: [0.25, 0.5, 0.75, 1.0, 1.35], deadlift: [0.75, 1.0, 1.5, 2.0, 2.6] }
+      };
+      var EXPONENT = 0.67;                                              // allometric scaling: strength ∝ bodyweight^0.67
+      var BW_KG = [29.9, 300];                                          // 66 lb is 29.94 kg; outside this it's a typo, and the levels mean nothing
+
+      function to(v, step) { return Math.round(v / step) * step; }
+      function say(v) { return B.fmt(v, metric() ? 1 : 0).replace(/\.0$/, ""); }
+      // The five weights for a lift, in the units shown, to the nearest 5 lb or 2.5 kg.
+      function standards(which, bwKg) {
+        var s = sex(), ref = REF_KG[s], age = parseFloat($("age").value);
+        return RATIOS[s][which].map(function (r) {
+          var kg = r * ref * Math.pow(bwKg / ref, EXPONENT) * age;
+          return to(metric() ? kg : kg * B.LB_PER_KG, metric() ? 2.5 : 5);
+        });
+      }
+      function bodyKg() { return B.weightKg("bw", units()); }
+      function bodyOk() { var kg = bodyKg(); return kg >= BW_KG[0] && kg <= BW_KG[1]; }
+
+      // One of three things sits under your max: a line saying which lifts have levels, the questions about you, or your level.
+      function level() {
+        if (wantLevel && !(bodyOk() && sex() && $("age").value)) wantLevel = false;
+        var part = !NAMES[lift()] ? "lvl-none" : wantLevel ? "lvl-out" : "lvl-ask";
+        if (part === "lvl-out") drawLevel();
+        swap(part, false);
+      }
+
+      function drawLevel() {
+        var which = lift(), std = standards(which, bodyKg());
+        // Judged on the numbers shown: lift what the ladder says and you're at that level, never before. In kg there is half a kilo
+        // of slack, so 225 lb stays the same level as 102.1 kg (the ladder's nearest 2.5 kg is 102.5).
+        var mine = to(orm, metric() ? 0.5 : 1), slack = metric() ? 0.5 : 0, at = -1;
+        std.forEach(function (t, i) { if (mine + slack >= t) at = i; });
+        var lo = at < 0 ? 0 : std[at], hi = at < 4 ? std[at + 1] : std[4] * 1.15;
+        var done = Math.max(0, Math.min(1, (mine - lo) / (hi - lo || 1)));      // how far toward the next level
+        $("r-lvl-lift").textContent = NAMES[which];
+        $("r-level").textContent = at < 0 ? "Untrained" : LEVELS[at];
+        $("r-level-m").textContent = at < 0 ? "Not at the Beginner weight yet. Everyone starts here." : MEANS[at] + (at > 2 && $("age").value !== "1" ? ", adjusted for your age" : "");
+        $("r-level-s").textContent = at < 4 ? say(std[at + 1] - mine) + unit() + " to " + LEVELS[at + 1] : "Top level reached";
+        $("lvl-rungs").className = metric() ? "kg" : "";
+        $("lvl-rungs").innerHTML = LEVELS.map(function (n, i) {
+          return '<li class="' + (i <= at ? "on" : "") + (i === at ? " me" : "") + '"' + (i === at ? ' aria-current="true"' : "") + "><span>" + n + "</span><span>" + say(std[i]) + "+<small>" + unit() + "</small></span></li>";
+        }).reverse().join("") + (at < 0 ? '<li class="on me" aria-current="true"><span>Untrained</span></li>' : "");
+        // Each level is a step of the rail, from the weight that starts it ("225+") up to the next one's. "You" is drawn to scale
+        // inside your own step: 1 lb short of the next level is right under its line. The small ends keep you off the line itself.
+        var steps = at < 0 ? 6 : 5, step = at < 0 ? 0 : at;
+        $("lvl").style.setProperty("--at", ((step + 0.08 + 0.84 * done) / steps).toFixed(4));
+        var age = $("age"), who = [sex() === "m" ? "Male" : "Female", say(B.num("bw")) + unit(), age.options[age.selectedIndex].text];
+        $("lvl-who").textContent = who.join(", ").replace("Under", "under");
+        $("lvl-tbl-p").textContent = "One-rep maxes in" + unit() + " for your gender, bodyweight and age.";
+        $("lvl-table").innerHTML = LIFTS.map(function (l) {
+          var own = l === which;
+          return "<tr><td>" + NAMES[l] + "</td>" + standards(l, bodyKg()).map(function (t, i) {
+            return "<td" + (own && i === at ? ' class="hl"' : "") + ">" + say(t) + "</td>";
+          }).join("") + "</tr>";
+        }).join("");
+      }
+
+      // What leaves fades, the page changes while nothing shows, what arrives rises (DESIGN.md, "Steps inside one tool").
+      // Everything below glides to its new place instead of jumping. `move` is false when the whole result is only just appearing.
+      var PARTS = ["lvl-none", "lvl-ask", "lvl-out"], turn = 0, box = $("lvl");
+      var EASE = "cubic-bezier(.22, 1, .36, 1)";
+      function swap(part, move, then) {
+        var old = PARTS.filter(function (p) { return !$(p).hidden; })[0], me = ++turn;
+        var still = !box.animate || calm();
+        PARTS.concat("lvl").forEach(function (p) { if ($(p).getAnimations) $(p).getAnimations().forEach(function (a) { a.cancel(); }); });
+        function change() { PARTS.forEach(function (p) { $(p).hidden = p !== part; }); }
+        if (!move || still || old === part) { change(); if (part === "lvl-out") climb(still); if (then) then(); return; }
+        var out = $(old).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards" });
+        out.onfinish = function () {
+          if (me !== turn) return;
+          var was = box.offsetHeight; change(); out.cancel(); var is = box.offsetHeight;
+          box.animate([{ height: was + "px", overflow: "clip", overflowClipMargin: "8px" }, { height: is + "px", overflow: "clip", overflowClipMargin: "8px" }], { duration: 340, easing: EASE });
+          $(part).animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 340, easing: EASE });
+          if (part === "lvl-out") climb(false);
+          if (then) then();
+        };
+      }
+      // You climb the ladder to your spot.
+      function climb(still) {
+        if (still) return;
+        var up = { duration: 900, easing: EASE, fill: "backwards" }, h = $("lvl-fill").parentNode.offsetHeight * parseFloat(box.style.getPropertyValue("--at"));
+        $("lvl-fill").animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], up);
+        $("lvl-you").animate([{ transform: "translateY(calc(50% + " + h + "px))" }, { transform: "translateY(50%)" }], up);
+      }
+      // Bring what just changed into view, unless all of it already is.
+      function seen() { var vv = window.visualViewport; return Math.min(window.innerHeight, vv ? vv.height * vv.scale : Infinity); }
+      function calm() { return !!window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
+      function reach(el) {
+        var r = el.getBoundingClientRect();
+        if (r.top >= 0 && r.bottom <= seen()) return;
+        $("lvl-h").scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+      }
+      function changed() { document.dispatchEvent(new CustomEvent("bm:result-changed")); }      // the Save card's copy follows the level
+
+      function seeLevel() {
+        var kg = bodyKg();
+        if (!sex()) return B.error($("lvl-ask"), "Please pick male or female.", "sex");
+        var msg = !(kg > 0) ? "Please enter your bodyweight."
+          : !bodyOk() ? "Please check your bodyweight: it should be between " + (metric() ? "30 and 300 kg." : "66 and 660 lb.") : "";
+        if (!B.error($("lvl-ask"), msg, "bw")) return;
+        if (!$("age").value) return B.error($("lvl-ask"), "Please pick your age.", "age");
+        wantLevel = true; drawLevel();
+        swap("lvl-out", true, function () { $("lvl-card").focus({ preventScroll: true }); reach($("lvl-card")); changed(); });
+      }
+      $("lvl-go").addEventListener("click", seeLevel);
+      $("lvl-ask").addEventListener("keydown", function (e) {            // Enter here means "See my level", not "Calculate"
+        if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); e.target.blur(); seeLevel(); }
       });
+      $("lvl-edit").addEventListener("click", function () {
+        wantLevel = false;
+        swap("lvl-ask", true, function () { reach($("lvl-ask")); changed(); });
+      });
+      // Saving (auth.js): the level counts only once it has been asked for, and signing in brings both answers back.
+      window.BMSaveSource = {
+        snapshot: function () {
+          var i = { lift: lift(), units: units(), weight: B.num("weight"), reps: reps() }, r = { r_1rm: $("r-1rm").dataset.final || B.fmt(orm) };
+          if (NAMES[lift()] && wantLevel) {
+            i.sex = sex(); i.bw = B.num("bw"); i.age = $("age").value;
+            r.r_level = $("r-level").textContent; r.r_level_s = $("r-level-s").textContent;
+          }
+          return { inputs: i, results: r };
+        },
+        resume: function (i) {
+          ["units", "lift", "reps", "sex"].forEach(function (n) {
+            var b = i[n] != null && B.$('.seg[data-name="' + n + '"] [data-value="' + String(i[n]).replace(/"/g, "") + '"]');
+            if (b) b.click();
+          });
+          ["weight", "bw", "age"].forEach(function (n) { if (i[n] != null) $(n).value = i[n]; });
+          wantLevel = i.bw > 0;
+          return Promise.resolve();
+        }
+      };
+
+      // Leaving with a result up and coming back with the browser's Back, or a reload: the same answers and the same result, not an empty form.
+      // (Browsers that keep the whole page in memory do this by themselves.) Kept in this tab only.
+      var KEEP = "bm.orm";
+      window.addEventListener("pagehide", function () {
+        try { if (results.hidden) sessionStorage.removeItem(KEEP); else sessionStorage.setItem(KEEP, JSON.stringify(window.BMSaveSource.snapshot().inputs)); } catch (e) {}
+      });
+      try {
+        var nav = performance.getEntriesByType("navigation")[0], kept = JSON.parse(sessionStorage.getItem(KEEP) || "null");
+        if (kept && nav && (nav.type === "back_forward" || nav.type === "reload")) { window.BMSaveSource.resume(kept); calculate(true); }
+      } catch (e) {}
     })();
   </script>
 </body>

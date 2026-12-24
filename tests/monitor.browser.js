@@ -192,7 +192,7 @@ const leaks = [];   // every beacon, to check for the account id, email and type
       }
     });
     const page = await ctx.newPage();
-    await page.goto(BASE + "/strength-standards-calculator/");
+    await page.goto(BASE + "/1-rep-max-calculator/");
     const end = Date.now() + 8000;
     while (Date.now() < end && !(await page.evaluate(() => !!(window.posthog && window.posthog.__loaded)))) await sleep(200);
     await sleep(1500);

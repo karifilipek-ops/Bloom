@@ -330,6 +330,7 @@ a { color: inherit; }
 .field .hint { font-family: var(--mono); font-size: 17px; line-height: 1.15; color: var(--muted); margin-top: 5px; }
 .row { display: flex; gap: 8px; }
 .row > * { flex: 1; min-width: 0; }
+.row[hidden] { display: none; }                          /* feet and inches really go when you switch to cm */
 
 input[type="number"], input.bm-num, input[type="date"], select {
   width: 100%; font: inherit; font-family: var(--mono); font-weight: 400; font-size: 22px; line-height: 1.1; color: var(--text);
@@ -406,9 +407,7 @@ input[type="range"] { width: 100%; accent-color: var(--lav-dark); height: 28px; 
   transition: transform .1s, box-shadow .1s;
 }
 .next-card:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--lav); }
-.next-k { font-family: var(--mono); font-size: 17px; color: var(--lav-dark); letter-spacing: 0; }
-.next-h { font-family: var(--pixel); font-size: 24px; letter-spacing: .08em; text-transform: uppercase; text-shadow: var(--px-shadow); margin: 2px 0 6px; }
-.next-card p { font-family: var(--mono); font-size: 19px; line-height: 1.2; color: var(--ink-soft); margin: 0 auto 14px; max-width: 460px; }
+.next-k { font-family: var(--mono); font-size: 17px; color: var(--lav-dark); letter-spacing: 0; margin-bottom: 10px; }
 .next-btn { font-size: 17px; padding: 8px 18px; letter-spacing: .08em; }
 /* step slider: pixel sneakers + footprint trail */
 #steps-out { color: var(--lav-dark); }
@@ -758,20 +757,7 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
 .gauge-tick::before { content: ""; position: absolute; left: 50%; top: -8px; height: 6px; border-left: 2px solid var(--ink); }
 @media (max-width: 560px) { .gauge-track em { font-size: 13px; letter-spacing: .02em; } }
 
-/* ---------- Strength standards ---------- */
-.lift-card { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r-md); padding: 14px 16px 10px; margin-bottom: 12px; }
-.lift-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.lift-head .k { font-family: var(--pixel); font-size: 20px; letter-spacing: .12em; text-transform: uppercase; text-shadow: var(--px-shadow); }
-.lift-head .lvl { font-family: var(--pixel); font-size: 26px; letter-spacing: .02em; text-transform: uppercase; color: var(--lav-dark); }
-.lift-sub { font-family: var(--mono); font-size: 18px; line-height: 1.15; color: var(--ink-soft); margin: 2px 0 14px; }
-.lvl-track { position: relative; display: flex; border: 2px solid var(--ink); border-radius: 999px; height: 22px; background: var(--card); }
-.lvl-track span { flex: 1; }
-.lvl-track span:first-child { border-radius: 999px 0 0 999px; }
-.lvl-track span:nth-of-type(5) { border-radius: 0 999px 999px 0; }
-.lvl-track span + span { border-left: 2px solid var(--ink); }
-.lvl-track span.on { background: repeating-linear-gradient(to bottom, var(--lav) 0 2px, #8f83b3 2px 3px); }   /* scanline fill, same as the workout-hours bar */
-.lvl-track .meter-pin { top: -12px; transition: left .5s cubic-bezier(.2,.8,.2,1); }
-.lift-card .meter-labels { font-size: 13px; }
+/* ---------- "How it works" rows ---------- */
 .method { margin-top: 16px; border: 2px solid var(--lav-line); border-radius: var(--r-md); background: var(--paper); }
 .method summary { cursor: pointer; padding: 12px 14px; font-family: var(--pixel); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--lav-dark); }
 .method .body { padding: 0 14px 6px; font-family: var(--mono); font-size: 19px; line-height: 1.25; }
@@ -802,6 +788,19 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
   table.tbl th { font-size: 14px; letter-spacing: .02em; }
 }
 .big + .gauge { margin-top: 86px; }
+/* Muscle potential's gauge (#gauge): the tag never wraps or leaves the card, and a part too narrow for its name goes without */
+#g-pin { width: 0; }      /* the tag hangs from a point, so near the end it can't make the page wider than the phone */
+#g-pin img { max-width: none; }
+#g-pin span { white-space: nowrap; transform: translateX(var(--in, 0)); }
+#gauge .gauge-track span { container-type: inline-size; }
+#gauge .gauge-track em { overflow: hidden; font-size: 16px; }
+#gauge .gauge-track span[hidden] { display: none; }
+@container (max-width: 27px) { #gauge .gauge-track em { display: none; } }
+@media (max-width: 360px) { #g-pin span { font-size: 17px; } }
+#g-tick { left: 95%; transform: translateX(calc(-100% + 7px)); }   /* realistic is always 95% of the max: the words sit left of the mark */
+#g-tick::before { left: auto; right: 8px; }
+#r-timeline .tl-y { white-space: nowrap; }
+@media (max-width: 560px) { #r-timeline .tl-row { grid-template-columns: 78px 1fr 74px; } }
 
 /* body fat guide: illustrated (image) tiles */
 .bf-cards:has(.bf-card.photo) { background: #141414; padding: 12px 12px 4px; border-radius: var(--r-md); }
@@ -833,10 +832,7 @@ hr.rule { border: 0; border-top: 1px solid var(--line); margin: 40px auto; max-w
   table.tbl th, table.tbl td { padding: 8px 6px; }
   .tbl .full { display: none; } .tbl .abbr { display: inline; }
   .tbl .oa { display: none; }                      /* VO2 table: only your age group's column */
-  .next-h { font-size: 19px; letter-spacing: .04em; }
   .next-btn { font-size: 14px; letter-spacing: .02em; padding: 8px 14px; }
-  .lift-head .k { font-size: 17px; letter-spacing: .04em; }
-  .lift-head .lvl { font-size: 21px; }
   .gauge-track em { font-size: 11px; letter-spacing: 0; }
   .stats.pair .k { font-size: 13px; letter-spacing: .04em; }
 }

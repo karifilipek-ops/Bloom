@@ -41,7 +41,7 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 
 ## Capabilities and Constraints
 
-**Live calculators (8):** TDEE / Calorie, Protein, Fiber, VO2 Max, One-Rep Max, Strength Standards, Muscle Gain Potential, How Long to Diet. Their URLs match the old Wix site and must keep working. The Creatine calculator was retired on 2026-12-21: its URL redirects to the home page and the page is kept in `archive/creatine-calculator/`.
+**Live calculators (8):** TDEE / Calorie, Protein, Fiber, VO2 Max, One-Rep Max (with your strength level), Muscle Gain Potential, How Long to Diet, Where Do You Rank?. Their URLs match the old Wix site and must keep working. The Creatine calculator was retired on 2026-12-21: its URL redirects to the home page and the page is kept in `archive/creatine-calculator/`. The Strength Standards calculator joined the One-Rep Max page on 2026-12-23: its URL redirects there and the old page is kept in `archive/strength-standards-calculator/`.
 
 **Built but held behind the launch switch** (`ACCOUNTS_LIVE` in `assets/js/layout.js`):
 - Continue with Google accounts and saved results
@@ -72,11 +72,11 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 - Data is never sold.
 - Using a calculator never requires an account.
 
-**Health:** the numbers are educational estimates, not medical advice. Existing safety notes stay, such as the warning about intakes below 1,200 calories and the advice to consult a registered dietitian or clinician.
+**Health:** the numbers are educational estimates, not medical advice. Existing safety notes stay, such as the warning about intakes below 1,200 calories, and no calorie target goes below BMR (Tony, Dec 23) and the advice to consult a registered dietitian or clinician.
 
 **Terminology:**
 - Calories: TDEE, BMR, NEAT, TEF, EAT, LBM (lean body mass).
-- Page parts: "Next up" (related-calculator card), "Built by Tony" (footer credit).
+- Page parts: "Next up:" (related-calculator card: that label and one button, nothing else), "Built by Tony" (footer credit).
 - Habits: "Bodymath Habits" (the app's name), "Habits" (the member tab), Today, Progress, check-in, XP and levels, weekly goal.
 - Supplement Check result levels: "Independently certified", "Independent lab report verified", "Previously certified", "Manufacturer claims testing", "No verified testing found", "Verification unavailable".
 

@@ -420,6 +420,7 @@ html.mb-on .hb-top { display: none; }
 html.mb-on body.habits .hb { padding-top: 8px; }
 /* Habits doesn't load the daylight styles: members get the same page transition and the same sky there */
 @view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }      /* as in day.css: reduced motion is a clean cut, so a page that loads this file late agrees with one that has it */
 html.mb-on #sky { view-transition-name: sky; }
 /* between member screens: no public entrance. The wordmark, sky and tab bar stay; the old screen clears in 180 ms
    while the new one (or its last view) is already there underneath; no second fade-in, no 0.9 s step-in */

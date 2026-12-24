@@ -67,9 +67,10 @@ async function run(name, url, setup, read, calc, unit) {
   await b.close();
 }
 (async () => {
+  // main (2026-12-23) disables a pace that would go under BMR, so "the fastest pace" is the last one that can be picked
   await run("save-tdee", "/calorie-calculator-tdee/", async (p) => {
     await p.fill("#weight", "193"); await p.click("#form button[type=submit]"); await sleep(1400);
-    const fast = p.locator("#g-pace button").last(); if (await fast.count()) await fast.click();
+    const fast = p.locator("#g-pace button:not([disabled])").last(); if (await fast.count()) await fast.click();
   }, async (p) => ({ value: (await p.textContent("#g-cal")).trim(), pace: (await p.textContent("#g-rate")).trim(), paceKey: "pace" }), "tdee", "cal");
   await run("save-protein", "/protein-calculator-1/", async (p) => { await p.fill("#weight", "187"); await p.click("#form button[type=submit]"); },
     async (p) => ({ value: (await p.textContent("#r-opt")).trim() }), "protein", "g");
@@ -79,7 +80,7 @@ async function run(name, url, setup, read, calc, unit) {
     const b = await chromium.launch(); const m = await member(b, { width: 390, height: 844, signedIn: false, seed: "empty", fail: { "saved_results:POST": 1 } }); const p = m.page;
     await m.ctx.route("**/auth/v1/authorize**", (r) => { const u = new URL(r.request().url()); r.fulfill({ status: 302, headers: { location: u.searchParams.get("redirect_to") + "?code=simulated" } }); });
     await p.goto(m.BASE + "/calorie-calculator-tdee/"); await sleep(1500); await p.fill("#weight", "193"); await p.click("#form button[type=submit]"); await sleep(1300); await p.waitForSelector(".bm-save [data-act=save]", { timeout: 10000 }).catch(() => {});
-    await p.locator("#g-pace button").last().click(); await sleep(400);
+    await p.locator("#g-pace button:not([disabled])").last().click(); await sleep(400);
     await p.click(".bm-save [data-act=save]"); await sleep(1000); await p.click("dialog.mb-sheet[open] .bm-google");
     const seen = new Set(); const t0 = Date.now();
     while (Date.now() - t0 < 3500) { try { seen.add(await p.evaluate(() => document.querySelector(".bm-save").innerText.replace(/\s+/g, " ").trim())); } catch (e) {} await sleep(100); }
@@ -89,7 +90,7 @@ async function run(name, url, setup, read, calc, unit) {
     ok(/Calorie goal saved/.test(await p.textContent(".bm-save")) && m.db.saved_results.filter((r) => r.calculator === "tdee").length === 1, "Try again: saved once (" + (await p.textContent(".bm-save")).trim() + ", " + m.db.saved_results.length + ")");
     await p.locator("#g-pace button").first().click(); await cardHas(p, /still has the goal you saved before/);
     ok(/still has the goal you saved before/.test(await p.textContent(".bm-save")) && /Update my calorie goal/i.test(await p.textContent(".bm-save")), "a real change (Slow pace): Update is offered");
-    await p.locator("#g-pace button").last().click(); await cardHas(p, /Calorie goal saved/); await sleep(500);
+    await p.locator("#g-pace button:not([disabled])").last().click(); await cardHas(p, /Calorie goal saved/); await sleep(500);
     ok(/Calorie goal saved/.test(await p.textContent(".bm-save")), "back to the saved pace: saved again, no Update");
     await p.locator("#g-pace button").first().click(); await cardHas(p, /still has the goal you saved before/); await sleep(400);
     await p.click(".bm-save [data-act=update]"); await p.click(".bm-save [data-act=update]").catch(() => {});

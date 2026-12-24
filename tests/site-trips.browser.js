@@ -15,14 +15,15 @@ const fs = require("fs"), path = require("path");
 const BASE = process.env.BASE || "http://localhost:8765";
 const LIVE = "https://www.bodymath.io";
 const CALCS = ["/calorie-calculator-tdee/", "/protein-calculator-1/", "/1-rep-max-calculator/", "/vo2-max-calculator/",
-  "/strength-standards-calculator/", "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/",
-  "/fiber-calculator/"];
+  "/muscle-gain-potential-calculator/", "/how-long-should-i-diet-calculator/",
+  "/fiber-calculator/", "/where-do-you-rank/"];
 // Tiny V4's scene on each calculator footer (layout.js, BodymathTiny routes). Fiber has no scene of its own and reuses the
-// protein one; 1RM keeps its deadlift sprite instead.
+// protein one; 1RM keeps its deadlift sprite instead, and Where Do You Rank? has no footer scene. (The Strength Standards
+// calculator, with its strength scene, joined 1-Rep Max on main, 2026-12-23.)
 const SCENE = { "/calorie-calculator-tdee/": "calorie", "/protein-calculator-1/": "protein", "/vo2-max-calculator/": "vo2",
-  "/strength-standards-calculator/": "strength", "/muscle-gain-potential-calculator/": "muscle",
+  "/muscle-gain-potential-calculator/": "muscle",
   "/how-long-should-i-diet-calculator/": "diet", "/fiber-calculator/": "protein" };
-const V4 = CALCS.filter((p) => p !== "/1-rep-max-calculator/");
+const V4 = CALCS.filter((p) => p !== "/1-rep-max-calculator/" && p !== "/where-do-you-rank/");
 // The index-style pages (main[data-sri-page]): the Supplement Research Index and the Coming soon teasers. Each comes back
 // with bm-a-sri. The weight teaser is for guests only (data-guests): signed in, the real tracker replaces it.
 const SOON = [
@@ -282,7 +283,7 @@ async function peek(browser, width, o = {}) {
   }
   await peek(browser, 390, { slowFonts: 3000 });
   await peek(browser, 390, { reduced: true, slowFonts: 3000 });
-  const byGroup = (p) => (["/1-rep-max-calculator/", "/vo2-max-calculator/", "/strength-standards-calculator/", "/muscle-gain-potential-calculator/"].includes(p) ? "training" : "nutrition");
+  const byGroup = (p) => (["/1-rep-max-calculator/", "/vo2-max-calculator/", "/muscle-gain-potential-calculator/", "/where-do-you-rank/"].includes(p) ? "training" : "nutrition");
   for (const width of [390, 1280]) {
     await round(browser, { width });
     await round(browser, { width, filter: byGroup });

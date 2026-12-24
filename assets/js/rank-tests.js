@@ -1,0 +1,363 @@
+// The 13 tests of "Where Do You Rank?" (/where-do-you-rank/): what each one asks for, how its numbers read, and
+// the words around them. No DOM, so tests/rank-tests.test.js can load it. Percentiles come from rank-engine.js.
+(function (root, factory) {
+  var api = factory(typeof module === "object" && module.exports ? require("./rank-engine.js") : root.BodymathRank);
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.RankTests = api;
+})(typeof self !== "undefined" ? self : this, function (E) {
+  "use strict";
+
+  // ---------- the tests, in picker order ----------
+  // kind: what the entry step shows (lift, weight, reps, time, vo2, bpm, height, ffmi, length).
+  // hint: the note under the fields, at most two lines at 390px. ask: the sentence before the What If field. than, smaller: the first word of the caption under the chart.
+  // crowd: the people who do this, whom a result is ranked against first. Everyone is one tap away.
+  var TESTS = [
+    { id: "bench_press", crowd: "lifters", cat: "strength", name: "Bench Press", icon: "bench-press", kind: "lift",
+      hint: "Use any set of 1\u201312 reps.", ask: "What if I benched", noun: "bench press", eg: [185, 85], egF: [95, 42.5] },
+    { id: "squat", crowd: "lifters", cat: "strength", name: "Squat", icon: "squat", kind: "lift",
+      hint: "Use any set of 1\u201312 reps.", ask: "What if I squatted", noun: "squat", eg: [275, 125], egF: [135, 60] },
+    { id: "deadlift", crowd: "lifters", cat: "strength", name: "Deadlift", icon: "deadlift", kind: "lift",
+      hint: "Use any set of 1\u201312 reps.", ask: "What if I deadlifted", noun: "deadlift", eg: [315, 145], egF: [185, 85] },
+    { id: "push_ups", crowd: "lifters", cat: "strength", name: "Push-Ups", icon: "push-ups", kind: "reps",
+      hint: "Use the most push-ups you can do in one set.", ask: "What if I did", eg: [25, 25], egF: [10, 10] },
+    { id: "pull_ups", crowd: "lifters", cat: "strength", name: "Pull-Ups", icon: "pull-ups", kind: "reps",
+      hint: "Use the most strict pull-ups you can do in one set.", ask: "What if I did", eg: [6, 6], egF: [1, 1] },
+
+    { id: "vo2_max", cat: "cardio", name: "VO2 Max", icon: "vo2-max", kind: "vo2", step: 0.5,
+      hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO2 max was", label: "VO2 max", noun: "VO2 max", eg: [42, 42], egF: [35, 35] },
+    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, than: "Higher", smaller: "Lower",
+      hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68], egF: [72, 72] },
+    { id: "one_mile", crowd: "runners", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, than: "Faster",
+      hint: "Use your best mile.", ask: "What if I ran", label: "Mile time", noun: "mile time" },
+    { id: "run_5k", crowd: "runners", cat: "cardio", name: "5K Time", icon: "run-5k", kind: "time", hours: false, step: 10, than: "Faster",
+      hint: "Use your best 5K.", ask: "What if I ran", label: "5K time", noun: "5K time" },
+
+    { id: "height", cat: "body", name: "Height", icon: "height", kind: "height", steps: { imperial: 1, metric: 1 }, than: "Taller",
+      hint: "Measure barefoot, standing straight against a wall.", ask: "What if I was", label: "Height", noun: "height" },
+    { id: "ffmi", crowd: "lifters", cat: "body", name: "Muscle Mass", called: "FFMI", icon: "ffmi", kind: "ffmi", step: 0.5, than: "More muscular",
+      hint: "How much muscle you carry for your height. Your score is called FFMI.", ask: "What if my FFMI was", label: "FFMI", noun: "score (FFMI)" },
+    { id: "arm_circumference", cat: "body", name: "Arm Circumference", icon: "arm", kind: "length", steps: { imperial: 0.5, metric: 1 }, than: "Larger",
+      hint: "Measure your relaxed upper arm, halfway from shoulder to elbow.", ask: "What if my arm was", label: "Upper arm, relaxed", noun: "arm measurement", eg: [14, 35], egF: [12, 30] },
+    { id: "waist_circumference", cat: "body", name: "Waist Circumference", icon: "waist", kind: "length", steps: { imperial: 0.5, metric: 1 }, than: "Larger",
+      hint: "Measure level with the top of your hip bones, after breathing out.", ask: "What if my waist was", label: "Waist", noun: "waist measurement", smaller: "Smaller", eg: [36, 91], egF: [33, 84] }
+  ];
+  TESTS.forEach(function (t) { t.icon = "/assets/icons/rank/" + t.icon + ".svg"; });
+  var BY_ID = {};
+  TESTS.forEach(function (t) { BY_ID[t.id] = t; });
+  var CATEGORIES = [["strength", "Strength"], ["cardio", "Cardio"], ["body", "Physique"]];
+
+  // ---------- who a score is ranked against ----------
+  // Lifts, reps, muscle and runs open on the people who lift or run (test.crowd), with every adult in the world of the
+  // same sex one tap away (Tony, Dec 2026). The other tests only have everyone. The data holds both groups by age too, for
+  // "How you stack up". Never by body weight: a lift is ranked against everyone of that sex (Tony, Dec 2026).
+  function Problem(field, message) { this.field = field; this.message = message; }   // an entry the page has to explain
+
+  // `all`, and the narrower groups by age. a: { sex: "m"|"f", variant, among: "" or test.crowd }
+  function groups(test, refs, a) {
+    var how = test.variant ? test.id + "_" + (test.variant.options.some(function (o) { return o[0] === a.variant; }) ? a.variant : test.variant.options[0][0]) : test.id;
+    var list = Object.keys(refs).map(function (k) { return refs[k]; }).filter(function (r) { return r.d.protocol_id === how && r.d.group.sex === (a.sex === "m" ? "male" : "female") && (r.d.group.among || "") === (a.among || ""); });
+    return {
+      all: list.filter(function (r) { return r.d.default; })[0],
+      age: list.filter(function (r) { return r.d.group.age_min > 18 || r.d.group.age_max !== null; }).sort(function (x, y) { return x.d.group.age_min - y.d.group.age_min; })
+    };
+  }
+  // The group a visitor is ranked in. Returns a Reference, or throws a Problem naming the field to fix.
+  function pickGroup(test, refs, a) {
+    if (a.sex !== "m" && a.sex !== "f") throw new Problem("sex", "Choose male or female.");
+    return groups(test, refs, a).all;
+  }
+
+  // ---------- units ----------
+  function unitOf(test, system) {   // the unit a score is typed and shown in; the names are the engine's
+    if (test.kind === "lift" || test.kind === "weight") return system === "metric" ? "kg" : "lb";
+    if (test.kind === "length" || test.kind === "height") return system === "metric" ? "cm" : "in";
+    return { reps: "reps", time: "s", vo2: "ml/kg/min", bpm: "bpm", ffmi: "kg/m2" }[test.kind];
+  }
+  function stepOf(test, unit) {
+    if (test.kind === "lift") return unit === "kg" ? 2.5 : 5;
+    if (test.kind === "reps") return 1;
+    if (test.steps) return unit === "kg" || unit === "cm" ? test.steps.metric : test.steps.imperial;
+    return test.step;
+  }
+  function round(x, places) { var k = Math.pow(10, places || 0); return Math.round((x + Number.EPSILON) * k) / k; }
+  function trim(x, places) { return String(round(x, places)); }
+
+  // ---------- times and heights as people write them ----------
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function clock(s) {
+    s = Math.round(s);
+    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    return h ? h + ":" + pad(m) + ":" + pad(s % 60) : m + ":" + pad(s % 60);
+  }
+  // "24:30", "1:02:03" or plain digits read from the right ("2430" = 24:30). Returns seconds or NaN.
+  // With `test`, a lone "25" means what a person would mean by it: 25 minutes.
+  function readClock(text, test) {
+    var t = String(text).trim().replace(/[.\s]+/g, ":");
+    if (test && /^\d{1,2}$/.test(t)) return +t * 60;
+    if (/^\d{1,6}$/.test(t)) t = t.length < 3 ? "0:" + t : t.replace(/(\d{1,2})(\d{2})$/, "$1:$2").replace(/^(\d+)(\d{2}):/, "$1:$2:");
+    if (!/^\d{1,3}(:\d{1,2}){1,2}$/.test(t)) return NaN;
+    try { return E.parseTime(t); } catch (e) { return NaN; }
+  }
+  function feet(inches) {
+    var i = round(inches, 1), f = Math.floor(i / 12);
+    return f + "'" + trim(i - f * 12, 1) + '"';
+  }
+  // 6'1", 6 1, 6ft 1in or plain inches ("73"). Returns inches or NaN.
+  function readFeet(text) {
+    var t = String(text).toLowerCase().replace(/[\u2019\u2032]/g, "'").replace(/[\u201d\u2033]/g, '"').trim();
+    var m = t.match(/^(\d)\s*(?:'|ft|feet|\s|-)\s*(\d{1,2}(?:\.\d+)?)?\s*(?:"|''|in|inches)?$/);
+    if (m) return +m[2] >= 12 ? NaN : m[1] * 12 + (+m[2] || 0);
+    m = t.match(/^(\d{2,3}(?:\.\d+)?)\s*(?:"|in|inches)?$/);
+    return m ? +m[1] : /^\d$/.test(t) ? t * 12 : NaN;
+  }
+
+  // The number alone ("315", "24:30", 6'1") and with its unit ("315 lb"). VO2 max and FFMI are written without one.
+  function number(score, unit) {
+    if (unit === "s") return clock(score);
+    if (unit === "in" && this === TALL) return feet(score);
+    return trim(score, unit === "reps" || unit === "bpm" ? 0 : 1);
+  }
+  var TALL = {};
+  function show(test, score, unit) { return number.call(test.kind === "height" ? TALL : null, score, unit); }
+  function suffix(test, unit, score) {
+    if (unit === "s" || unit === "ml/kg/min" || unit === "kg/m2" || (test.kind === "height" && unit === "in")) return "";
+    return unit === "reps" ? (score === 1 ? "rep" : "reps") : unit;
+  }
+  function full(test, score, unit) { var u = suffix(test, unit, score); return show(test, score, unit) + (u ? " " + u : ""); }
+  function read(test, text, unit) {   // what someone typed -> a number, or NaN
+    if (unit === "s") {
+      var s = readClock(text, test);
+      return test.hours && s < 1500 ? s * 60 : s;      // for a run that takes hours, "1:05" is hours and minutes
+    }
+    if (test.kind === "height" && unit === "in") return readFeet(text);
+    var t = String(text).replace(/,(?=\d{3}(\D|$))/g, "").replace(",", ".").replace(/[a-z\/\u00b2]+\d?\s*$/i, "").trim();
+    return /^\d+(\.\d*)?$|^\.\d+$/.test(t) ? parseFloat(t) : NaN;
+  }
+  // The label over the score names the test they're on: "Bench Press · 1RM", "Resting Heart Rate". The unit sits beside the number.
+  function measure(test, estimated) { return test.kind === "lift" ? (estimated ? "Est 1RM" : "1RM") : test.kind === "ffmi" ? (estimated ? "Est FFMI" : "FFMI") : ""; }
+  function cardLabel(test, estimated) { var k = measure(test, estimated); return test.name + (k ? " \u00b7 " + k : ""); }
+  function shareLabel(test, estimated) { var k = measure(test, estimated); return test.name + (k ? " " + k : ""); }      // on the share cards: "Squat 1RM", "Muscle Mass Est FFMI"
+  function beside(test, unit, score) { return test.kind === "ffmi" ? "FFMI" : suffix(test, unit, score); }      // the small word after the number, where nothing else says what it is
+  function labelled(test, score, unit) { var u = beside(test, unit, score); return show(test, score, unit) + (u ? " " + u : ""); }      // under a test's name in the picker: "185 lb", "21.5 FFMI"
+
+  // ---------- one-rep max: Brzycki, the same formula as the 1-Rep Max calculator ----------
+  function oneRepMax(weight, reps) { return weight * (36 / (37 - reps)); }
+
+  // ---------- checking and stepping a score ----------
+  // [lowest, highest] score a result can be. Never past the human record: a card for a 1,000 lb bench would carry our name.
+  function limits(ref, unit) {
+    var g = ref.d.valid_range, r = REACH[ref.d.protocol_id][unit][ref.d.group.sex === "male" ? 0 : 1], lo = E.convert(g[0], ref.unit, unit), hi = E.convert(g[1], ref.unit, unit);
+    return [r[0] === null ? lo : Math.max(lo, r[0]), r[1] === null ? hi : Math.min(hi, r[1])];
+  }
+  function rangeText(test, ref, unit) {      // "10 to 1100 lb"
+    var g = limits(ref, unit), step = unit === "lb" || unit === "kg" ? 5 : 1;
+    var lo = Math.ceil(g[0] / step - 1e-9) * step, hi = Math.floor(g[1] * 10 + 1e-9) / 10;      // the top is a record, and says exactly what the slider and the form go to (97.5, not 97)
+    return show(test, lo, unit) + " to " + full(test, hi, unit);
+  }
+  function rangeMessage(test, ref, unit) { return "Enter a" + (/^[aeiou]/i.test(test.noun) ? "n " : " ") + test.noun + " from " + rangeText(test, ref, unit) + "."; }
+  // Throws a Problem on a score that can't be ranked.
+  function check(test, ref, score, unit) {
+    if (!isFinite(score)) throw new Problem("value", { time: "Enter your time.", reps: "Enter your reps as a whole number. Zero is fine.", height: "Enter your height." }[test.kind] || "Enter your " + test.noun + ".");
+    if (test.kind === "reps" && score !== Math.round(score)) throw new Problem("value", "Enter whole reps only.");
+    if (test.kind === "bpm" && score !== Math.round(score)) throw new Problem("value", "Enter your pulse as a whole number.");
+    var g = limits(ref, unit);
+    if (test.kind === "reps" && (score < g[0] || score > g[1])) throw new Problem("value", "Enter from 0 to " + g[1].toLocaleString("en-US") + " reps.");
+    // A pulse this high at rest is a typo, a pulse taken on the move, or a reason to get help: never a rank to share.
+    if (test.kind === "bpm" && score > g[1]) throw new Problem("value", "That\u2019s very high for a resting pulse. Sit still for five minutes and count again. Still over " + g[1] + "? Call a doctor.");
+    if (score < g[0] - 1e-9 || score > g[1] + 1e-9) throw new Problem("value", rangeMessage(test, ref, unit));
+    return score;
+  }
+  function rank(ref, score, unit) {
+    var g = ref.d.valid_range, x = E.convert(score, unit, ref.unit);
+    var r = ref.scoreToRank(Math.min(g[1], Math.max(g[0], x)));   // the edges survive a trip through pounds
+    r.among = whom(ref);
+    return r;
+  }
+  // Whom a result is ranked against, as the page says it. Always their own sex, so it says so ("women", not "people":
+  // every first-time visitor tripped over that, and Tony asked for it, Dec 2026). Everyone else is "men worldwide": a 5'9" American is taller than 80% of them,
+  // and thought the page was broken when it only said "men" (every tester again; Tony said yes, Dec 2026).
+  var WHOM = { lifters: ["men who lift", "women who lift"], runners: ["men who run", "women who run"] };
+  function whom(ref) { var g = ref.d.group; return (WHOM[g.among] || ["men worldwide", "women worldwide"])[g.sex === "male" ? 0 : 1]; }
+  // The next step up or down, landing on round numbers (279 goes to 280, not 284). dir: +1 or -1 on the number itself.
+  function bump(test, ref, score, unit, dir) {
+    var step = stepOf(test, unit), g = limits(ref, unit), k = score / step;
+    var next = (dir > 0 ? Math.floor(k + 1e-6) + 1 : Math.ceil(k - 1e-6) - 1) * step;
+    return next < g[0] - 1e-9 || next > g[1] + 1e-9 ? score : round(next, 4);
+  }
+
+  // ---------- the axis, shared by the chart and the slider ----------
+  var TICKS = { plain: [1, 2, 5, 10, 20, 25, 50, 100, 150, 200, 250, 300, 500, 1000, 2000], "in": [1, 2, 4, 6, 12, 24], s: [15, 30, 60, 120, 180, 300, 600, 900, 1200, 1800, 3600, 7200, 14400] };
+  // How far the What If and the chart go: the best (or tallest, or leanest) any human is on record for, as of December
+  // 2026, rounded to the next step, so nobody knows a real person who is off the end (Tony). [lowest, highest] for men
+  // and women, null where the curve's own end is far enough. Records that are about not stopping
+  // (10,507 push-ups) are left out: those tests stop at a great single effort. Sources: tools/rank/README.md.
+  var REACH = {
+    bench_press: { lb: [[null, 785], [null, 460]], kg: [[null, 355], [null, 210]] },
+    squat: { lb: [[null, 1160], [null, 730]], kg: [[null, 525], [null, 332.5]] },
+    deadlift: { lb: [[null, 1130], [null, 720]], kg: [[null, 512.5], [null, 325]] },
+    push_ups: { reps: [[null, 240], [null, 190]] },
+    pull_ups: { reps: [[null, 90], [null, 55]] },
+    vo2_max: { "ml/kg/min": [[null, 97.5], [null, 82]] },
+    resting_heart_rate: { bpm: [[25, null], [25, null]] },
+    one_mile: { s: [[222, null], [246, null]] },
+    run_5k: { s: [[755, null], [834, null]] },
+    height: { "in": [[40, 107], [40, 97]], cm: [[102, 272], [102, 246]] },
+    ffmi: { "kg/m2": [[null, 42], [null, 32]] },
+    arm_circumference: { "in": [[null, 25], [null, 22]], cm: [[null, 64], [null, 56]] },
+    waist_circumference: { "in": [[22, 80], [21, 80]], cm: [[56, 203], [53, 203]] }
+  };
+  function reach(ref, unit) { var r = REACH[ref.d.protocol_id][unit][ref.d.group.sex === "male" ? 0 : 1]; return [r[0] === null ? Infinity : r[0], r[1] === null ? -Infinity : r[1]]; }
+
+  // The chart's scale. The records are so far from everybody else that an even scale would squash the hill into a spike,
+  // so the hill gets at least HILL of the width on an even scale, and past its foot the scale tightens smoothly all the
+  // way to the record. at(v) says how far across a score is (0 to 1, before a "faster is right" scale is turned round)
+  // and value(f) is the way back. The marks, the slider and the curve all go by these. It never cuts the drawn hill
+  // off, and always includes the scores in `include`.
+  var HILL = 0.7, NARROW = 236;      // NARROW: how many px the chart has on a 320px phone, for keeping the numbers under it apart
+  function axis(test, ref, unit, include) {
+    var hill = scale(test, ref, unit, unit === "s" ? 5 : 6), far = reach(ref, unit), all = [hill.lo, hill.hi, far[0], far[1]].concat((include || []).filter(isFinite));
+    var lo = Math.min.apply(null, all.filter(isFinite)), hi = Math.max.apply(null, all.filter(isFinite)), wide = hill.hi - hill.lo, left = hill.lo - lo, right = hi - hill.hi;
+    var bend = 0;                    // how quickly the scale tightens past the hill, in the test's unit; 0 where an even scale does
+    function drawn(far, k) { return k ? k * Math.log(1 + far / k) : far; }
+    if (wide / (hi - lo) < HILL) {
+      var a = wide * 1e-6, b = (hi - lo) * 1e3;
+      for (var i = 0; i < 80; i++) { bend = Math.sqrt(a * b); if (wide / (wide + drawn(left, bend) + drawn(right, bend)) > HILL) a = bend; else b = bend; }
+    }
+    var dl = drawn(left, bend), total = dl + wide + drawn(right, bend);
+    var ax = {
+      lo: lo, hi: hi, reversed: ref.direction === "lower_better",
+      at: function (v) {
+        v = Math.max(lo, Math.min(hi, v));
+        return (dl + (v < hill.lo ? -drawn(hill.lo - v, bend) : v > hill.hi ? wide + drawn(v - hill.hi, bend) : v - hill.lo)) / total;
+      },
+      value: function (f) {
+        var d = Math.max(0, Math.min(1, f)) * total - dl;
+        function back(x) { return bend ? bend * (Math.exp(x / bend) - 1) : x; }
+        return Math.max(lo, Math.min(hi, d < 0 ? hill.lo - back(-d) : d > wide ? hill.hi + back(d - wide) : hill.lo + d));
+      }
+    };
+    ax.ticks = ticks(test, unit, ax, hill, function (most) { return scale(test, ref, unit, most); });
+    return ax;
+  }
+  // The numbers under the chart: even steps under the hill, then rounder ones toward the record, never touching.
+  function ticks(test, unit, ax, hill, again) {
+    function width(t) { return t.label.length * 7.05; }
+    function apart(a, b) { return Math.abs(ax.at(a.value) - ax.at(b.value)) * NARROW >= (width(a) + width(b)) / 2 + 9; }
+    var most = unit === "s" || ax.lo < hill.lo || ax.hi > hill.hi ? 5 : 6, list;
+    do { list = again(most).ticks; } while (list.some(function (t, i) { return i && !apart(list[i - 1], t); }) && --most > 2);
+    var step = list.length > 1 ? list[1].value - list[0].value : 1, all = steps(test, unit).filter(function (s) { return s >= step; });
+    [1, -1].forEach(function (way) {
+      var from = way > 0 ? list[list.length - 1] : list[0], end = way > 0 ? ax.hi : ax.lo, best = [];
+      all.forEach(function (s) {
+        var got = [], last = from;
+        for (var v = (way > 0 ? Math.floor(from.value / s) + 1 : Math.ceil(from.value / s) - 1) * s; way > 0 ? v <= end + 1e-9 : v >= Math.max(0, end) - 1e-9; v += way * s) {
+          var t = { value: v, label: tickLabel(test, v, unit, step) };
+          if (apart(last, t)) { got.push(t); last = t; }
+        }
+        if (even(got, s) && got.length >= best.length) best = got;      // as many as fit, on the roundest step that has them
+      });
+      list = way > 0 ? list.concat(best) : best.reverse().concat(list);
+    });
+    return list;
+  }
+  function even(got, s) { return got.length < 3 || got.every(function (t, i) { return !i || Math.abs(t.value - got[i - 1].value - s) < 1e-9; }); }
+  function steps(test, unit) { return unit === "s" ? TICKS.s : unit === "in" && test.kind === "height" ? TICKS["in"] : TICKS.plain; }
+  // The hill on its own: where it starts and ends, and up to `most` round numbers along it. A hill that starts close to zero starts at zero.
+  function scale(test, ref, unit, most) {
+    var bell = ref.bell(), end = function (side) { return E.convert(bell.edge(0.02, side), ref.unit, unit); };
+    var lo = end(-1), hi = end(1), list = steps(test, unit), step, a, b, out = [];
+    if (unit !== "s" && lo > 0 && lo < (hi - lo) * 0.12) lo = 0;
+    for (var i = 0; i < list.length; i++) {
+      step = list[i]; a = Math.max(0, Math.ceil(lo / step - 1e-9)); b = Math.floor(hi / step + 1e-9);
+      if (b - a + 1 <= (unit === "s" && step >= 3600 && most > 4 ? 7 : most)) break;      // "4h" is short, "45:00" isn't
+    }
+    for (var k = a; k <= b; k++) out.push({ value: k * step, label: tickLabel(test, k * step, unit, step) });
+    return { lo: lo, hi: hi, ticks: out };
+  }
+  function tickLabel(test, v, unit, step) {
+    if (unit === "s") return step >= 3600 ? v / 3600 + "h" : clock(v);
+    return show(test, v, unit);
+  }
+
+  // ---------- percentiles in words ----------
+  // Whole numbers, except past 99, where a 365 and a 405 bench are far apart and both would read 99: there one decimal.
+  // Never 100: nobody beats the whole group, themselves included. Never "<1" either: the bottom reads 1 (Tony, Dec 2026).
+  function whole(p) { var n = Math.round(p); return n < 99 ? Math.max(1, n) : Math.max(99, Math.min(99.9, round(p, 1))); }
+  // The line under the chart: "Better than 65% of women worldwide", or "of women who lift". Tony wants it this plain on every test;
+  // "Data & method" says who they are. `alone` leaves them out, for the chart's spoken description.
+  function phrase(test, r, alone) {
+    var n = whole(r.percentile), of = alone ? "%" : "% of " + r.among;
+    if (r.worseShare === 0 && r.tiedShare > 0) return "Tied with " + whole(100 * r.tiedShare) + of;
+    if (test.smaller && r.percentile < 50) return test.smaller + " than " + whole(100 * r.betterShare) + of;      // neither end is better: say the side with more people
+    return (test.than || "Better") + " than " + n + of;
+  }
+  // The upper right of the card. From the middle up it is what the line under the chart leaves over, in the test's own
+  // word: "Top 19%" with "Better than 81%", "Fastest 14%", "Tallest 20%". Below the middle "Top 88%" would read as a great
+  // score, so it is the line's own number there: "Ahead of 12%", or "Taller than 24%" where nobody is ahead (Tony, Dec 2026).
+  var MOST = { Faster: "Fastest", Taller: "Tallest", Larger: "Largest", Smaller: "Smallest", Higher: "Highest", Lower: "Lowest" };
+  function best(test, r) {
+    if (r.worseShare === 0 && r.tiedShare > 0) return { word: "Tied with", share: whole(100 * r.tiedShare) + "%" };      // nobody is behind them
+    var other = !!test.smaller && r.percentile < 50, p = other ? 100 * r.betterShare : r.percentile, n = whole(p), than = other ? test.smaller : test.than;
+    if (n < 50) return { word: MOST[than] && than !== "Faster" ? than + " than" : "Ahead of", share: n + "%", same: true };
+    return { word: MOST[than] || "Top", share: round(100 - n, 1) + "%", down: true };      // the smaller the better, so the reveal counts down to it
+  }
+  function caption(test, r) { return phrase(test, r).toUpperCase(); }
+  // ---------- the line under the What If ----------
+  // The very words the line under the chart would use for that score, and nothing else (Tony, Dec 2026: no "97 lb more").
+  function onYou(score, what) { return Math.abs(what - score) < 0.05; }
+  function thenLine(test, ref, score, what, unit) { return onYou(score, what) ? "Slide to see where you\u2019d rank" : phrase(test, rank(ref, what, unit)); }
+  function thenSaid(test, ref, score, what, unit) { return onYou(score, what) ? "same as your result" : phrase(test, rank(ref, what, unit)); }      // for screen readers
+
+  // ---------- the same score against each age band ----------
+  // -> { head, rows }, a row being { label, share (0-100), text }.
+  // Every row counts the same way round as the main result, so the numbers in a list can be compared.
+  function stack(test, refs, a, ref, score, unit) {
+    var g = groups(test, refs, a), all = rank(ref, score, unit), tied = all.worseShare === 0 && all.tiedShare > 0, flip = !!test.smaller && all.percentile < 50;
+    var word = tied ? "Tied with" : (flip ? test.smaller : test.than || "Better") + " than";      // zero reps beat nobody: the rows say how many tied, like the card
+    return { head: word + " this % of " + all.among, rows: g.age.map(function (r) {
+      var got = rank(r, score, unit), p = tied ? 100 * got.tiedShare : flip ? 100 * got.betterShare : got.percentile;
+      return { label: ages(r.d.group), share: Math.max(0, Math.min(100, p)), text: whole(p) + "%" };
+    }) };
+  }
+
+  // ---------- where the numbers come from ----------
+  function ages(g) { return g.age_max === null ? g.age_min + "+" : g.age_min + "\u2013" + g.age_max; }
+  var SOURCE_LINE = "Worldwide estimate";
+  // How each estimate was made and how far to trust it, for "Data & method". The shares are the model's own
+  // (tools/rank/world-params.json); tests/rank-tests.test.js checks them.
+  var LIFTERS = "Nobody has tested a random sample of the world on this lift. We count about 6% of men and 3% of women as people who lift regularly. Everyone else is counted at what they\u2019d lift with little or no training, and some, mostly older people, as not able to do it at all.";
+  function runners(men, women, time) { return "Hardly anyone has an official time, so we worked these out from fitness tests, walking speeds and timed test runs. We estimate " + men + " men and " + women + " women would take longer than " + time + " or couldn\u2019t finish."; }
+  var ABOUT = {
+    bench_press: LIFTERS, squat: LIFTERS, deadlift: LIFTERS,
+    push_ups: "We estimate about 3 in 10 men and 8 in 10 women can\u2019t do a full push-up. The studies are mostly of younger adults, so older ages are rougher.",
+    pull_ups: "We estimate about 7 in 10 men and 98% of women can\u2019t do a strict pull-up. The studies are mostly of younger adults, so older ages are rougher.",
+    vo2_max: "Based on treadmill and bike tests from richer and poorer countries. People with serious health problems are rarely tested, so we allowed for them.",
+    one_mile: runners("1 in 18", "1 in 7", "25 minutes"), run_5k: runners("1 in 12", "1 in 9", "an hour and a half"),
+    height: "This is one of our strongest estimates. Height has been measured in national surveys all over the world.",
+    ffmi: "Based on body scans from several countries and how body size differs around the world. Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift.",
+    arm_circumference: "Based on tape measurements and body scans from several parts of the world, and how body size differs around the world. A bigger arm isn\u2019t always a more muscular one.",
+    waist_circumference: "Based on tape measurements from national surveys, and how body size differs around the world.",
+    resting_heart_rate: "Based on surveys that took people\u2019s pulse while they sat still. A lower resting pulse often goes with being fitter, but some medicines and health conditions lower it too."
+  };
+  function about(t) { return ABOUT[t.id]; }
+  // The second group: who they are and how we know. The shares and counts are the model's own, checked by the same test.
+  var CROWD = {
+    lifters: { m: "Men around the world who train with weights every week, about 1 in 17 men.", f: "Women around the world who train with weights every week, about 1 in 30 women.", and: " That\u2019s every age and every level, from a few months in to competitors. People who don\u2019t lift are left out." },
+    runners: { m: "Men around the world who run every week, about 6% of men.", f: "Women around the world who run every week, about 3% of women.", and: " That\u2019s every age and every level. Most of them never race. People who don\u2019t run are left out." }
+  };
+  function crowdWho(test, sex) { var c = CROWD[test.crowd]; return c[sex] + c.and; }
+  function crowdHow(t) {
+    if (t.crowd === "runners") return "Race times are easy to find, but most people who run every week never race. We started from race times and adjusted for that.";
+    if (t.kind !== "lift") return "This is one of our rougher estimates. The studies of people who train are small." + (t.id === "ffmi" ? " Lean mass is everything that isn\u2019t fat, so people who weigh more tend to score higher even if they don\u2019t lift." : "");
+    return "Nobody has tested a random sample of lifters. Gym members who\u2019ve been tested are a little weaker than most, and people who log their lifts online are stronger than most, so we put lifters between the two. We also checked it against the strength levels on our 1-Rep Max calculator: an intermediate lifter there beats roughly 8 in 10 lifters of the same weight. Your rank here counts everyone who lifts, whatever they weigh.";
+  }
+
+  return {
+    TESTS: TESTS, BY_ID: BY_ID, CATEGORIES: CATEGORIES, Problem: Problem,
+    whom: whom, groups: groups, pickGroup: pickGroup, stack: stack, unitOf: unitOf, stepOf: stepOf, cardLabel: cardLabel, shareLabel: shareLabel, beside: beside, labelled: labelled, oneRepMax: oneRepMax,
+    clock: clock, readClock: readClock, feet: feet, readFeet: readFeet, show: show, full: full, suffix: suffix, read: read,
+    limits: limits, rangeText: rangeText, check: check, rank: rank, bump: bump, axis: axis, reach: reach,
+    whole: whole, phrase: phrase, best: best, caption: caption, onYou: onYou, thenLine: thenLine, thenSaid: thenSaid,
+    SOURCE_LINE: SOURCE_LINE, about: about, crowdWho: crowdWho, crowdHow: crowdHow, round: round
+  };
+});

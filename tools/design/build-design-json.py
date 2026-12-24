@@ -76,7 +76,7 @@ typePurpose = {
  'brand-title':'The "✦ bodymath.io" wordmark; fixed in place across pages.',
  'page-title':"A calculator's H1, centred under its pixel icon.",
  'section-title':'"Your body", "Your activity", "Your results" at the top of each island (32px on phones).',
- 'title':'Results sub-heads, "Next up" headings, learn headings.',
+ 'title':'Results sub-heads, learn headings.',
  'answer':'The one main number; clamp(56px, 15vw, 72px).',
  'stat-value':'Supporting numbers in stat cards.',
  'body':'Descriptions, FAQ answers, method bodies.',

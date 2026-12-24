@@ -25,8 +25,9 @@
     diet_length: { name: "Diet length", url: "/how-long-should-i-diet-calculator/", icon: "diet", group: "nutrition" },
     one_rep_max: { name: "1RM", url: "/1-rep-max-calculator/", icon: "1rm", group: "training" },
     vo2_max: { name: "VO2 Max", url: "/vo2-max-calculator/", icon: "vo2", group: "training" },
-    strength_standards: { name: "Strength level", url: "/strength-standards-calculator/", icon: "strength", group: "training" },
-    muscle_gain: { name: "Muscle potential", url: "/muscle-gain-potential-calculator/", icon: "muscle", group: "training" }
+    strength_standards: { name: "Strength level", icon: "strength", group: "training" },   // joined the 1RM calculator 2026-12-23 (archive/strength-standards-calculator/): no page; kept so past saves keep their label
+    muscle_gain: { name: "Muscle potential", url: "/muscle-gain-potential-calculator/", icon: "muscle", group: "training" },
+    rank: { name: "Where you rank", url: "/where-do-you-rank/", icon: "where-do-you-rank", group: "training" }
   };
   function unitOf(i) { return i && i.units === "metric" ? "kg" : "lb"; }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
@@ -43,6 +44,7 @@
     if (r.calculator === "muscle_gain") { if (!R.r_pct) return null; v.value = R.r_pct + "%"; v.based = R.r_left || ""; }
     if (r.calculator === "creatine") { if (!R.r_dose) return null; v.value = R.r_dose; v.unit = "g"; v.long = "g / day"; }
     if (r.calculator === "diet_length") { if (!R.r_weeks) return null; v.value = R.r_weeks; v.unit = "wk"; v.long = "weeks"; }
+    if (r.calculator === "rank") { if (!R.r_rank) return null; v.label = R.r_test || c.name; v.value = R.r_score || R.r_rank; v.based = R.r_score ? R.r_rank : ""; }
     return v;
   }
   function views() { return data.rows.map(view).filter(Boolean).sort(function (a, b) { return b.date - a.date; }); }
@@ -91,10 +93,12 @@
           return { date: calcDate(r), text: r.results.r_1rm, unit: unitOf(r.inputs), lift: LIFT[(r.inputs || {}).lift], based: inputsLine(r), row: r };
         });
       } },
-    { key: "strength", label: "Strength", kind: "estimated", url: "/strength-standards-calculator/",
+    { key: "strength", label: "Strength", kind: "estimated", url: "/1-rep-max-calculator/",
       entries: function (d) {
-        return d.rows.filter(function (r) { return r.calculator === "strength_standards" && r.results && r.results.r_overall; }).map(function (r) {
-          return { date: calcDate(r), text: r.results.r_overall, unit: "", based: inputsLine(r), row: r };
+        // a level for one lift (1RM calculator), or the overall level the old Strength Standards calculator gave
+        return d.rows.filter(function (r) { return r.results && (r.calculator === "one_rep_max" && r.results.r_level || r.calculator === "strength_standards" && r.results.r_overall); }).map(function (r) {
+          var lift = r.results.r_level && LIFT[(r.inputs || {}).lift];
+          return { date: calcDate(r), text: r.results.r_level || r.results.r_overall, unit: "", based: [lift ? lift.charAt(0).toUpperCase() + lift.slice(1) : "", inputsLine(r)].filter(Boolean).join(" · "), row: r };
         });
       } },
     { key: "vo2", label: "VO2 max", kind: "estimated", url: "/vo2-max-calculator/",
@@ -124,6 +128,12 @@
       entries: function (d) {
         return d.rows.filter(function (r) { return r.calculator === "muscle_gain" && r.results && r.results.r_pct; }).map(function (r) {
           return { date: calcDate(r), text: r.results.r_pct + "%", unit: "of your potential", based: [r.results.r_left, inputsLine(r)].filter(Boolean).join(" · "), row: r };
+        });
+      } },
+    { key: "rank", place: "stats", label: "Where you rank", tag: "Latest", url: "/where-do-you-rank/", icon: "where-do-you-rank",
+      entries: function (d) {
+        return d.rows.filter(function (r) { return r.calculator === "rank" && r.results && r.results.r_rank; }).map(function (r) {
+          return { date: calcDate(r), text: r.results.r_test, unit: r.results.r_rank.charAt(0).toLowerCase() + r.results.r_rank.slice(1), based: r.results.r_score || "", row: r };
         });
       } }
   ];
@@ -287,6 +297,14 @@
         ? '<button type="button" class="mb-row" data-hist="s:' + s.key + '" data-hl="s:' + s.key + '">' + M.lic(STAT_LIC[s.key], 26) + lab + '<span class="mb-rv">' + valHTML(e) + '<span class="sr-only">. Show history</span></span>' + I.chev + "</button>"
         : '<a class="mb-row pf-add" href="' + s.url + '" aria-label="' + esc("Add your " + label) + '">' + M.lic(STAT_LIC[s.key], 26) + lab + '<span class="pf-plus" aria-hidden="true">+</span></a>';
     });
+    // the latest of a calculator that has no stat row of its own but a place under Your stats (Where Do You Rank?):
+    // shown once one is saved, its history on a tap
+    EXTRAS.forEach(function (x) {
+      var e = x.place === "stats" && sorted(x.entries(d))[0];
+      if (!e) return;
+      h += '<button type="button" class="mb-row" data-hist="x:' + x.key + '" data-hl="x:' + x.key + '">' + M.lic(x.icon, 26) + '<span class="mb-rl">' + esc(x.label) +
+        "<small>" + esc(e.text + (e.unit ? " " + e.unit : "")) + '</small></span><span class="sr-only">. Show history</span>' + I.chev + "</button>";
+    });
     h += "</div>";
     h += bodyAt("stats");
 
@@ -340,7 +358,7 @@
 
   // ---------- the brief highlight on a value just saved (a calculator save, or a weigh-in) ----------
   // Calculators without a row here (muscle gain, creatine, diet length) point at History (all saved results).
-  var HL_FOR = { tdee: "g:calories", protein: "g:protein", one_rep_max: "s:onerm", strength_standards: "s:strength", vo2_max: "s:vo2" }, HL_MS = 2600;
+  var HL_FOR = { tdee: "g:calories", protein: "g:protein", one_rep_max: "s:onerm", strength_standards: "s:strength", vo2_max: "s:vo2", rank: "x:rank" }, HL_MS = 2600;
   function showHighlight() {
     if (!hl) return;
     var el = root.querySelector('[data-hl="' + hl.key + '"]');
@@ -416,7 +434,7 @@
         return;
       }
       var label = sheetKey === "s:onerm" ? (e.lift ? "1RM " + e.lift : "1RM") + " · " : "";
-      html += '<li data-id="' + esc(id) + '"><div class="pf-h1"><span class="pf-d">' + esc(P.day(e.date, true)) + '</span><span class="pf-v">' + esc(shown(e)) + "</span>" +
+      html += '<li data-id="' + esc(id) + '"' + (sheetKey === "x:rank" ? ' class="pf-long"' : "") + '><div class="pf-h1"><span class="pf-d">' + esc(P.day(e.date, true)) + '</span><span class="pf-v">' + esc(shown(e)) + "</span>" +
         (h.kind === "entered" ? '<span class="pf-c">' + esc(change(e, es[i + 1])) + "</span>" : "") +
         '<button type="button" class="pf-del" data-act="del" data-id="' + esc(id) + '" aria-label="' + esc("Delete " + P.day(e.date, true) + ", " + shown(e)) + '">' + TRASH + "</button></div>" +
         '<div class="pf-h2">' + esc(label + (h.kind === "entered" ? e.src : (e.based || SRC[e.row.calculator]))) + "</div></li>";
