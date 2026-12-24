@@ -536,6 +536,17 @@ const CASES = {
     for (const how of ["reduce", "no-preference"]) { const v = await open({ context: { viewport: { width: 390, height: 600 }, reducedMotion: how } }), w = v.page; await v.start("ffmi"); await w.click("#sex [data-value=m]"); await w.fill("#value", "180"); await w.waitForTimeout(500); await w.click("#rk-submit"); await w.waitForTimeout(700);
       eq(await w.evaluate(() => { const a = document.querySelector("#rk-entry .rk-bottom-body").getBoundingClientRect(); return [".rk-hstep", "label[for=bf]", "#bf"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= a.top - 1 && r.bottom <= a.bottom + 1; }).join(); }), "true,true,true", "both are in view over the note on a short screen, " + how); await v.done("asked, short screen " + how); }
   },
+  async "answering a note leaves the form where it is"() {      // the form once dropped 84px, and the second tap on "+" chose Female (Dec 2026)
+    for (const [width, height, how] of [[390, 844, "no-preference"], [320, 568, "reduce"], [1280, 900, "reduce"]]) {
+      const at = width + "x" + height, t = await open({ context: { viewport: { width, height }, reducedMotion: how } }), p = t.page, wait = () => p.waitForTimeout(how === "reduce" ? 60 : 420);
+      const where = () => p.evaluate(() => [...document.querySelectorAll("#rk-entry button, #rk-entry input")].filter((e) => e.offsetParent && e.getBoundingClientRect().width).map((e) => Math.round(e.getBoundingClientRect().top)).join());
+      const same = async (name, act) => { await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await p.waitForTimeout(how === "reduce" ? 60 : 420); ok(await t.error(), at + " " + name + ": asks"); const was = await where(); await act(); await wait(); eq(await t.error(), "", at + " " + name + ": answered"); eq(await where(), was, at + " " + name + ": nothing moves"); };
+      await t.start("height"); await wait(); await same("height", async () => { const b = await p.locator(".rk-hb[data-dir='1']").boundingBox(); for (let i = 0; i < 4; i++) { await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(80); } });
+      eq(await p.getAttribute("#sex [data-value=m]", "aria-pressed") + " " + await t.text("#height"), "true 6'1\"", at + ": four taps on + are four inches, still a man");
+      await t.back(); await t.start("pull_ups"); await wait(); ok(await p.evaluate(() => !document.querySelector(".rk-held")), at + ": the next form starts without the room"); await same("pull-ups", () => p.click('#rk-entry .field:not([hidden]) button[aria-label^="Inc"]:visible'));
+      await t.back(); await t.start("run_5k"); await wait(); await same("5K", () => p.fill("#t-m", "25")); await p.click("#rk-submit"); await t.results(); await t.done("steady form " + at);
+    }
+  },
   async "body fat pictures open into view, and the sheet stays on screen"() {
     for (const [width, height, all, how] of [[320, 568, 3, "reduce"], [390, 664, 6, "reduce"], [390, 844, 9, "reduce"], [390, 844, 9, "no-preference"], [1280, 900, 9, "no-preference"], [1280, 720, 3, "reduce"]]) {
       const at = width + "x" + height + " " + how, t = await open({ context: { viewport: { width, height }, reducedMotion: how } }), p = t.page, wait = () => p.waitForTimeout(how === "reduce" ? 80 : 800);
@@ -676,6 +687,23 @@ const CASES = {
     const t = await open(), p = t.page; await p.goto(URL_);
     const top = await p.evaluate(async () => { const T = RankTests, E = BodymathRank, refs = E.load(await (await fetch("data/push_ups.json")).json()); return Object.values(refs).map((ref) => { const v = 10507, m = RankChart.plan({ ref, ax: T.axis(T.BY_ID.push_ups, ref, "reps", [v]), unitToStored: (x) => E.convert(x, "reps", ref.unit), you: v, what: null }, 324); return Math.min(...m.curve.match(/ [\d.]+/g).map(Number)); }); });
     ok(top.every((y) => Math.abs(y - 37.7) < 0.1), "10,507 push-ups keep the hill's full height: " + top);
+    // From lifters to everyone a wide hill becomes a narrow one. It has to stay one hill on the way: it once grew a shoulder (Dec 2026).
+    const morph = await p.evaluate(async () => {
+      const T = RankTests, E = BodymathRank, bad = []; let n = 0;
+      const wide = (line, h) => { const y = 109.7 - h * 72, x = []; for (let i = 1; i < line.length; i++) { const p = line[i - 1], q = line[i]; if ((p[1] > y) !== (q[1] > y)) x.push(p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1])); } return x[x.length - 1] - x[0]; };
+      for (const test of T.TESTS) {
+        const refs = Object.values(E.load(await (await fetch("data/" + test.id + ".json")).json())).filter((r) => r.d.default), unit = T.unitOf(test, "imperial");
+        for (const a of refs) for (const b of refs) { if (a === b || a.d.group.sex !== b.d.group.sex) continue;
+          const you = E.convert(b.rankToScore(80), b.unit, unit), plan = (ref, from, part) => RankChart.plan({ ref, ax: T.axis(test, ref, unit, [you]), unitToStored: (v) => E.convert(v, unit, ref.unit), you, what: null, from, part }, 362);
+          const A = plan(a), B = plan(b);
+          for (const part of [0.001, 0.25, 0.5, 0.75, 0.999]) { const m = plan(b, A, part), l = m.line; n++; let turns = 0, way = 0;
+            for (let i = 1; i < l.length; i++) { if (l[i][0] < l[i - 1][0] - 1e-6) turns = 99; const d = Math.sign(+(l[i][1] - l[i - 1][1]).toFixed(6)); if (d && way && d !== way) turns++; if (d) way = d; }
+            const off = Math.max(...[0.1, 0.25, 0.5, 0.75].map((h) => Math.abs(wide(l, h) - wide(A.line, h) * (1 - part) - wide(B.line, h) * part)));
+            if (turns !== 1 || !(off < 1.5) || Math.abs(l[0][0] - m.L) > 0.1 || Math.abs(l[l.length - 1][0] - m.R) > 0.1 || !isFinite(m.you.y)) bad.push(test.id + " " + a.d.group.sex + " " + part + ": " + turns + " turns, " + off.toFixed(1) + "px off"); } }
+      }
+      return { n, bad };
+    });
+    ok(morph.n >= 100 && !morph.bad.length, "one hill all the way between two groups (" + morph.n + "): " + morph.bad.slice(0, 4).join("; "));
     await t.start("pull_ups"); await p.fill("#value", "0"); await p.click("#sex [data-value=m]"); await p.click("#rk-submit"); await t.results(); await p.click("#rk-method"); ok(/same result as you\. Nobody got a lower one/.test(await t.text("#rk-sheet")), "and the method says what the number means"); await p.keyboard.press("Escape");
     await t.back(); await p.waitForTimeout(550);
     await t.start("vo2_max"); await p.fill("#value", "62"); await p.click("#rk-submit"); await t.results();

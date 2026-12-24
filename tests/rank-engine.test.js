@@ -151,15 +151,18 @@ for (const r of all.filter((x) => x.d.default)) {
   for (let i = 1; i < n; i++) { const c = ys[i + 1] - 2 * ys[i] + ys[i - 1], s = Math.abs(c) < 1e-7 ? 0 : Math.sign(c); if (s && bend && s !== bend) bends++; if (s) bend = s; }
   ok(ys.every((y) => y >= 0 && y <= 1 + 1e-9) && lo < b.mode && b.mode < hi && (r.kind === "count" || lo > 0), r.id + " bell is finite and holds its peak");
   ok(turns === 1 && bends <= 2, r.id + " is one bell: " + turns + " turns, " + bends + " bends");
-  ok(Math.abs(ys[0] - 0.02) < 1e-6 && Math.abs(ys[n] - 0.02) < 1e-6, r.id + " comes down on both sides: " + ys[0] + " " + ys[n]);
+  const most = r.kind === "count" && r.dist.cdf(0) > 0.5;       // more than half score zero: a narrow hill with a long tail
+  ok(Math.abs(ys[0] - 0.02) < 1e-6 && (most ? ys[n] > 0 && ys[n] <= 0.02 : Math.abs(ys[n] - 0.02) < 1e-6), r.id + " comes down on both sides: " + ys[0] + " " + ys[n]);
   let miss = 0, area = 0;
   if (r.kind === "count") for (let k = 0; k < 200; k++) miss = Math.max(miss, Math.abs(b.share(k + 0.5) - r.dist.cdf(k)));
   else for (let q = 1; q < 100; q++) miss = Math.max(miss, Math.abs(b.share(r.rankToScore(r.direction === "lower_better" ? 100 - q : q)) - q / 100));
   for (let i = 1; i <= n; i++) area += (b.density(lo + (hi - lo) * i / n) + b.density(lo + (hi - lo) * (i - 1) / n)) / 2 * (hi - lo) / n;
   near(area, b.share(hi) - b.share(lo), 1e-4, 1, r.id + " height and share agree");
   misses.push(miss); worstBell = Math.max(worstBell, miss);
-  const zeros = r.kind === "count" && r.dist.cdf(0) > 0.35;      // drawn with its peak at zero, not fitted
-  ok(zeros ? Math.abs(b.mode) < 0.01 : miss < 0.16, r.id + " bell is " + miss.toFixed(3) + " off the real shares");
+  // Women who do one pull-up are in the top 2%, and the drawing once put them beside the peak (a tester, Dec 2026).
+  if (r.kind === "count" && r.dist.cdf(0) > 0.35) ok(Math.abs(b.mode) < 0.01, r.id + " peaks at zero");
+  if (most) for (let k = 0; k < 100; k++) if (r.dist.sf(k - 1) < 0.1 && k) ok(b.height(k) < 0.25, r.id + ": " + k + " reps is top " + (100 * r.dist.sf(k - 1)).toFixed(0) + "% and drawn " + (100 * b.height(k)).toFixed(0) + "% up the hill");
+  ok(miss < 0.16, r.id + " bell is " + miss.toFixed(3) + " off the real shares");
 }
 misses.sort((x, y) => x - y);
 ok(misses[misses.length >> 1] < 0.05, "half the bells are within 5 points everywhere: " + misses[misses.length >> 1]);

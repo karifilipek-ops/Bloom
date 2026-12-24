@@ -476,11 +476,11 @@
       a.startTime = t0;
     });
     // Keep the chooser heading inside its panel as the contents change.
-    function ride(n, home_, clip) {
+    function ride(n, home_, clip, below) {
       var R = rest(n); if (!R) return;
       var base = home_ ? homePanel : calcPanel, bx = base.left + base.width / 2;
       play(n, function (r) {
-        var x = R.left + (r.panel.left + r.panel.width / 2 - bx), y = R.top + (r.panel.top - base.top) + (home_ ? -12 * (1 - r.grid) : 42 * (1 - r.fields));
+        var x = R.left + (r.panel.left + r.panel.width / 2 - bx), y = R.top + (r.panel.top - base.top) + (below ? r.panel.height - base.height : 0) + (home_ ? -12 * (1 - r.grid) : 42 * (1 - r.fields));
         var k = { transform: tr(x, y), opacity: String(home_ ? r.grid : r.fields) };
         // The outline does nothing to see. It keeps the browser from running the move and the clip on two clocks, which
         // let the leaving tiles hang out below the panel for a few frames.
@@ -494,7 +494,7 @@
       });
     }
     for (var i = 0; i < 12; i++) { ride("bm-g" + i, true, true); ride("bm-f" + i, false, true); }
-    ride(pageName(st.path), false, false);               // the rest of the calculator follows the same edge (no second wave)
+    ride(pageName(st.path), false, false, true);         // the rest of the calculator sits under the panel, so it follows the bottom edge: the panel is taller at the home end, and the next section must never show through behind it
     // the tagline and figures recede
     [["bm-tag", 0, 1], ["bm-figs", 69, .92]].forEach(function (d) {
       var R = rest(d[0]); if (!R) return;
