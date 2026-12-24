@@ -67,7 +67,7 @@
   // The small line under a food explains the number beside it. Per 100 calories that number is not what one serving
   // has ("1 cup cooked, 29 cal" next to 17.5 g read as 17.5 g in a cup), so the line says what a serving has.
   function rowText(f, metric) {
-    return metric === "cal" ? servingText(f.serving_size) + " = " + show(f.fiber_g) + "\u00A0g"
+    return metric === "cal" ? servingText(f.serving_size) + " =\u00A0" + show(f.fiber_g) + "\u00A0g"
       : servingText(f.serving_size) + " \u00B7 " + f.calories + "\u00A0cal";
   }
 

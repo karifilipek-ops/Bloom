@@ -254,7 +254,7 @@ const PAGES = {
       for (const k of ["1500", "1600", "1749"]) { await p.fill("#kcal", k); await go(p); const r = await res(); eq([r.t, r.s, r.range, r.gauge], ["25", "At least 25\u00a0g/day", false, false], "fiber: " + k + " calories gives the minimum and no range"); ok(/14\u00a0g per 1,000\u00a0calories comes to less than 25/.test(r.floor), "fiber: and says why at " + k); }
       await p.fill("#kcal", "1800"); await go(p); ok((await res()).range && (await res()).gauge, "fiber: 1,800 calories has a range");
       await p.click('.fbl-switch [data-metric="cal"]'); await p.waitForTimeout(300);
-      const rows = await p.evaluate(() => [...document.querySelectorAll(".fbl-row small")].map((e) => e.textContent)); ok(rows.length === 40 && rows.every((x) => / = [\d.]+\u00a0g$/.test(x)), "fiber: per 100 cal, every row says what a serving has");
+      const rows = await p.evaluate(() => [...document.querySelectorAll(".fbl-row small")].map((e) => e.textContent)); ok(rows.length === 40 && rows.every((x) => / =\u00a0[\d.]+\u00a0g$/.test(x)), "fiber: per 100 cal, every row says what a serving has");
       await p.evaluate(() => scrollTo(0, 1200)); await p.waitForTimeout(100); await p.goto(BASE + "/protein-calculator-1/"); await p.waitForTimeout(500); await p.goBack(); await p.waitForTimeout(1500);
       eq(await p.evaluate(() => Math.round(scrollY)), 0, "fiber: Back opens at the form, not in the food list");
       await p.context().close();
