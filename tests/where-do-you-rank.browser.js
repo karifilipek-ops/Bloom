@@ -548,8 +548,8 @@ const CASES = {
   },
   async "closing the body fat pictures brings the form back with them"() {      // a blank panel, then a 400px jump at the end (Dec 2026)
     for (const [width, height] of [[390, 844], [1280, 900]]) {
-      const t = await open({ context: { viewport: { width, height }, reducedMotion: "no-preference" } }), p = t.page; await t.start("ffmi"); await p.waitForTimeout(500);
-      await p.click("#rk-entry .bf-guide summary"); await p.waitForTimeout(900);
+      const t = await open({ context: { viewport: { width, height }, reducedMotion: "no-preference" } }), p = t.page; await t.start("ffmi"); await p.waitForTimeout(500); await p.click("#sex [data-value=m]");
+      await p.click("#rk-entry .bf-guide summary"); await p.waitForTimeout(900); ok(await p.evaluate(() => document.querySelector("#rk-entry .rk-bottom-body").scrollTop) > 100, width + ": the form has moved up to show them");
       const gap = await p.evaluate(() => new Promise((done) => { const a = document.querySelector("#rk-entry .rk-bottom-body"), g = document.querySelector("#rk-entry .bf-guide"), out = [], t0 = performance.now(); g.querySelector("summary").click(); (function go() { out.push(Math.round(a.getBoundingClientRect().bottom - g.getBoundingClientRect().bottom)); if (performance.now() - t0 < 600) requestAnimationFrame(go); else done(out); })(); }));
       ok(Math.max(...gap) <= gap[gap.length - 1] + 2, width + ": nothing blank opens under the button on the way: " + Math.max(...gap) + ", at rest " + gap[gap.length - 1]); eq(await p.evaluate(() => document.querySelector(".bf-guide").open), false, width + ": and it is shut"); await t.done("closing the pictures at " + width);
     }
