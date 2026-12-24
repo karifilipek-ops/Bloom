@@ -147,6 +147,7 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
 - **The chart's scale is not even all the way** (`axis()`): on an even scale a 785 lb bench would squash everyone else into a spike. The hill keeps
   about 70% of the width on an even scale, and past its foot the scale tightens smoothly to the record. `at()` and `value()` convert both ways, and the
   marks, the slider and the numbers under the chart all use them, so nothing is drawn where it isn't. `ticks()` only picks numbers that can't touch.
+- **Better is to the right** where the test has a better: a faster run, and a lower resting pulse (`lowRight` in `rank-tests.js`; on the left, 48 bpm filled a sliver and looked like last place). The slider goes the same way as its chart.
 - **The curve is split at YOU** (Tony, 23 Dec 2026): cyan to its left, lavender to its right, on every test. The split stays on the real result when the slider moves.
 - **Nobody gets a rank for a height they didn't set** (Height and Muscle Mass). The bar starts at the average for the sex picked, in the placeholder grey, and only counts once it is moved or tapped (`keepHeight()` in `rank.js`). Pressing the button before that asks for it.
 - **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of women worldwide" on every test ("of women who lift" or "of men who run" on that tab:

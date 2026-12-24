@@ -149,6 +149,7 @@ html body.clean.rank main .field-invalid input[type="range"] { border: 0; backgr
 html body.clean.rank main .field-invalid:has(input[type="range"]) label .val { border-color: var(--err); }
 html body.clean.rank main .field-invalid > .unit-row .label { color: var(--err); }
 html body.clean.rank main #rk-entry .field-invalid .stepper { margin-block: -1px; }      /* the red outline is 1px thicker: the form keeps its height */
+body.rank .bf-guide.rk-folding { overflow-y: clip; }      /* what has folded away is no longer scroll room, so the form comes back with it and not in one jump at the end */
 html body.clean.rank main .bf-guide.rk-folding summary::before { content: "+"; }      /* on its way shut */
 body.rank .rk-time { display: flex; gap: 10px; }
 body.rank .rk-time > .unit-wrap { flex: 1 1 0; min-width: 0; }

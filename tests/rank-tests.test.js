@@ -135,6 +135,7 @@ eq(T.whole(100), 99.9, "never 100th"); eq(T.whole(99.6), 99.6, "99.6 stays 99.6"
 const five = T.pickGroup(B.run_5k, refs.run_5k, { sex: "m" });
 ok(T.rank(five, 1200, "s").percentile > T.rank(five, 1500, "s").percentile && /^FASTER THAN/.test(T.caption(B.run_5k, T.rank(five, 1500, "s"))), "faster is better");
 ok(T.axis(B.run_5k, five, "s", [1500]).reversed, "faster is to the right");
+for (const r of Object.values(refs.resting_heart_rate)) ok(T.axis(B.resting_heart_rate, r, "bpm", [48]).reversed, r.id + ": a lower pulse is to the right, like a faster run (Dec 2026)");
 // Tony, Dec 2026: the What If only went to 215 lb on a 185 bench. It has to reach the human record on every test, for men and women,
 // in both units, whoever they are ranked against (then: "if the upper limit crushes the graph... adjust the graph").
 { const far = (id, sex, units, among, variant) => { const t = B[id], r = T.pickGroup(t, refs[id], { sex, among: among || "", variant }), u = T.unitOf(t, units); return { t, r, u, ax: T.axis(t, r, u, []) }; };

@@ -536,6 +536,24 @@ const CASES = {
     for (const how of ["reduce", "no-preference"]) { const v = await open({ context: { viewport: { width: 390, height: 600 }, reducedMotion: how } }), w = v.page; await v.start("ffmi"); await w.click("#sex [data-value=m]"); await w.fill("#value", "180"); await w.waitForTimeout(500); await w.click("#rk-submit"); await w.waitForTimeout(700);
       eq(await w.evaluate(() => { const a = document.querySelector("#rk-entry .rk-bottom-body").getBoundingClientRect(); return [".rk-hstep", "label[for=bf]", "#bf"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= a.top - 1 && r.bottom <= a.bottom + 1; }).join(); }), "true,true,true", "both are in view over the note on a short screen, " + how); await v.done("asked, short screen " + how); }
   },
+  async "body fat pictures take the room a note left"() {      // on a desktop six of the nine showed, over an empty gap (Dec 2026)
+    for (const how of ["reduce", "no-preference"]) for (const answered of [true, false]) {
+      const t = await open({ context: { viewport: { width: 1280, height: 900 }, reducedMotion: how } }), p = t.page, at = how + (answered ? ", answered" : ", one left");
+      await t.start("ffmi"); await p.waitForTimeout(500); await p.click("#sex [data-value=m]"); await p.fill("#value", "180"); await p.click("#rk-submit"); await p.waitForTimeout(400); await p.click("#height"); if (answered) await p.click("label[for=bf]"); await p.waitForTimeout(100);
+      eq(!!await t.error(), !answered, at + ": the note");
+      const tops = await p.evaluate(() => new Promise((done) => { const x = document.querySelector("#rk-entry .rk-x"), out = [x.getBoundingClientRect().top]; document.querySelector(".bf-guide summary").click(); (function go() { out.push(x.getBoundingClientRect().top); if (out.length < 45) requestAnimationFrame(go); else done(out); })(); }));
+      ok(tops.every((y, i) => !i || y <= tops[i - 1] + 1), at + ": the form only grows, it never drops first: " + tops.slice(0, 6).map(Math.round)); await p.waitForTimeout(500);
+      eq(await p.evaluate(() => { const a = document.querySelector("#rk-entry .rk-bottom-body").getBoundingClientRect(); return [...document.querySelectorAll(".bf-card")].filter((c) => c.offsetHeight && c.getBoundingClientRect().top >= a.top && c.querySelector(".r").getBoundingClientRect().bottom <= a.bottom).length; }), 9, at + ": all nine are on screen"); await t.done("pictures after a note, " + at);
+    }
+  },
+  async "closing the body fat pictures brings the form back with them"() {      // a blank panel, then a 400px jump at the end (Dec 2026)
+    for (const [width, height] of [[390, 844], [1280, 900]]) {
+      const t = await open({ context: { viewport: { width, height }, reducedMotion: "no-preference" } }), p = t.page; await t.start("ffmi"); await p.waitForTimeout(500); await p.click("#sex [data-value=m]");
+      await p.click("#rk-entry .bf-guide summary"); await p.waitForTimeout(900); ok(await p.evaluate(() => document.querySelector("#rk-entry .rk-bottom-body").scrollTop) > 100, width + ": the form has moved up to show them");
+      const gap = await p.evaluate(() => new Promise((done) => { const a = document.querySelector("#rk-entry .rk-bottom-body"), g = document.querySelector("#rk-entry .bf-guide"), out = [], t0 = performance.now(); g.querySelector("summary").click(); (function go() { out.push(Math.round(a.getBoundingClientRect().bottom - g.getBoundingClientRect().bottom)); if (performance.now() - t0 < 600) requestAnimationFrame(go); else done(out); })(); }));
+      ok(Math.max(...gap) <= gap[gap.length - 1] + 2, width + ": nothing blank opens under the button on the way: " + Math.max(...gap) + ", at rest " + gap[gap.length - 1]); eq(await p.evaluate(() => document.querySelector(".bf-guide").open), false, width + ": and it is shut"); await t.done("closing the pictures at " + width);
+    }
+  },
   async "answering a note leaves the form where it is"() {      // the form once dropped 84px, and the second tap on "+" chose Female (Dec 2026)
     for (const [width, height, how] of [[390, 844, "no-preference"], [320, 568, "reduce"], [1280, 900, "reduce"]]) {
       const at = width + "x" + height, t = await open({ context: { viewport: { width, height }, reducedMotion: how } }), p = t.page, wait = () => p.waitForTimeout(how === "reduce" ? 60 : 420);
