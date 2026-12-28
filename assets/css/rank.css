@@ -117,10 +117,13 @@ html body.clean.rank main #rk-entry[data-kind="lift"] .unit-wrap input:is(#value
 html body.clean.rank main #rk-entry[data-kind="lift"] #value { padding-right: 42px; }
 html body.clean.rank main #rk-entry[data-kind="lift"] .stepper .u { display: block; right: 13px; font-family: var(--f-type); font-size: 19px; }
 html body.clean.rank main #rk-entry[data-kind="lift"] :is(#value, #reps):focus { outline: 2px solid var(--accent-edge); outline-offset: 0; border-color: var(--accent-edge); }
-html body.clean.rank main #rk-entry[data-kind="lift"] .field-invalid input { border: 2px solid var(--err); background: #fff8f9; }
+html body.clean.rank main #rk-entry[data-kind="lift"] .field-invalid input:is(#value, #reps) { border-color: var(--err); background: #fff8f9; box-shadow: inset 0 0 0 1px var(--err); }      /* 2px like the rest, half of it inside, so the number stays put */
 html body.clean.rank main #rk-entry .actions { margin: 0; }
 html body.clean.rank main #rk-entry .actions .btn { width: 100%; min-height: 46px; margin: 0; padding: 3px 10px 0; border-radius: 12px; font-size: 22px; letter-spacing: .1em; }
 html body.clean.rank main #rk-entry .form-error { order: -1; box-sizing: border-box; margin: 0 0 12px; text-align: center; overflow: hidden; }      /* over the button, which stays where it is */
+html body.clean.rank main #rk-entry .form-error.rk-held { display: flex; align-items: center; justify-content: center; }
+html body.clean.rank main #rk-entry .form-error.rk-held[hidden] { display: flex !important; visibility: hidden; }      /* answered: its room stays, or the form would drop under the finger */
+@media (prefers-reduced-motion: no-preference) { html body.clean.rank main #rk-entry .form-error.rk-held:not(.rk-again) { animation: rk-dim .18s ease-out backwards; } }
 @media (prefers-reduced-motion: no-preference) { html body.clean.rank main #rk-entry .form-error:not(.rk-again) { animation: rk-err .22s cubic-bezier(.22, 1, .36, 1) backwards; } }      /* the sheet grows to make room; it doesn't snap */
 @keyframes rk-err { from { max-height: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; opacity: 0; } to { max-height: 90px; } }
 
@@ -145,7 +148,10 @@ html body.clean.rank main #rk-entry .is-unset :is(.val, #bf-out) { color: #75757
 html body.clean.rank main .field-invalid input[type="range"] { border: 0; background: transparent; }
 html body.clean.rank main .field-invalid:has(input[type="range"]) label .val { border-color: var(--err); }
 html body.clean.rank main .field-invalid > .unit-row .label { color: var(--err); }
+html body.clean.rank main #rk-entry .field-invalid .stepper { margin-block: -1px; }      /* the red outline is 1px thicker: the form keeps its height */
+body.rank .bf-guide.rk-folding { overflow-y: clip; }      /* what has folded away is no longer scroll room, so the form comes back with it and not in one jump at the end */
 html body.clean.rank main .bf-guide.rk-folding summary::before { content: "+"; }      /* on its way shut */
+body.rk-wait :is(#rk-hero, #rk-picker, .site-header .nav, .site-footer) { visibility: hidden; }      /* a refresh: held until their result is back, so the tool's home doesn't flash first */
 body.rank .rk-time { display: flex; gap: 10px; }
 body.rank .rk-time > .unit-wrap { flex: 1 1 0; min-width: 0; }
 html body.clean.rank main .rk-time input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 44px 0 14px; border: 1px solid #c9cad2; border-radius: 12px; background: #fff; box-shadow: none; color: var(--text); font-family: var(--f-type); font-size: 24px; }

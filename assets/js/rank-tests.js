@@ -25,7 +25,7 @@
 
     { id: "vo2_max", cat: "cardio", name: "VO2 Max", icon: "vo2-max", kind: "vo2", step: 0.5,
       hint: "Use a lab or fitness test result. A watch estimate works too.", ask: "What if my VO2 max was", label: "VO2 max", noun: "VO2 max", eg: [42, 42], egF: [35, 35] },
-    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, than: "Higher", smaller: "Lower",
+    { id: "resting_heart_rate", cat: "cardio", name: "Resting Heart Rate", icon: "heart-rate", kind: "bpm", step: 1, than: "Higher", smaller: "Lower", lowRight: true,      // drawn like a run, lower to the right: on the left, 48 bpm looked like last place
       hint: "Use your pulse after five minutes of sitting still.", ask: "What if my pulse was", label: "Resting pulse", noun: "resting pulse", eg: [68, 68], egF: [72, 72] },
     { id: "one_mile", crowd: "runners", cat: "cardio", name: "Mile Time", icon: "mile", kind: "time", hours: false, step: 5, than: "Faster",
       hint: "Use your best mile.", ask: "What if I ran", label: "Mile time", noun: "mile time" },
@@ -225,7 +225,7 @@
     }
     var dl = drawn(left, bend), total = dl + wide + drawn(right, bend);
     var ax = {
-      lo: lo, hi: hi, reversed: ref.direction === "lower_better",
+      lo: lo, hi: hi, reversed: ref.direction === "lower_better" || !!test.lowRight,
       at: function (v) {
         v = Math.max(lo, Math.min(hi, v));
         return (dl + (v < hill.lo ? -drawn(hill.lo - v, bend) : v > hill.hi ? wide + drawn(v - hill.hi, bend) : v - hill.lo)) / total;

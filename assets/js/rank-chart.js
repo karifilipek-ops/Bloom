@@ -31,7 +31,7 @@
     for (var i = 0; i <= n; i++) { var f = (ax.reversed ? n - i : i) / n; line.push([across(f), y(bell.height(m.unitToStored(ax.value(f))))]); }
     var peak = bell.mode / m.unitToStored(1), top = across(ax.at(peak)), seat = line.findIndex(function (p) { return p[0] > top; });
     if (peak > ax.lo && peak < ax.hi && seat > 0) line.splice(seat, 0, [top, TOP]);       // a joke entry can stretch the axis until the whole peak falls between two points
-    if (m.from) line.forEach(function (p) { p[1] = heightAt(m.from.line, p[0]) * (1 - m.part) + p[1] * m.part; });
+    if (m.from) line = between(m.from.line, line, m.part, BASE, TOP);
     var d = line.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("");
     var first = line[0], last = line[line.length - 1];
     var out = { width: width, height: HEIGHT, top: TOP, base: BASE, L: L, R: R, line: line, curve: d, area: "M" + first[0].toFixed(2) + " " + BASE + line.map(function (p) { return "L" + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("") + "L" + last[0].toFixed(2) + " " + BASE + "Z" };
@@ -202,6 +202,38 @@
     var want = fraction * p.walked[n];
     for (i = 1; i < n && p.walked[i] < want;) i++;
     return (i - 1 + (want - p.walked[i - 1]) / (p.walked[i] - p.walked[i - 1] || 1)) / n;
+  }
+  // The curve `part` of the way from one hill to another. Each height moves sideways from where the old hill has it to where
+  // the new one does, so it is a single hill all the way. Mixing the two heights at each spot gives a wide hill turning into a
+  // narrow one a shoulder.
+  var LEVELS = [];
+  for (var v = 0; v <= 60; v++) LEVELS.push(0.5 * Math.pow(0.001, 1 - v / 60));       // the foot and tail, 0.0005 to 0.5 of the peak
+  for (v = 1; v <= 60; v++) LEVELS.push(1 - 0.5 * Math.pow(1 - v / 60, 2));            // and up to the peak itself
+  function sides(line, base, top) {      // where each height is on the way up and on the way down, the ends of the line below it
+    var peak = 0, up = [], down = [], i, j;
+    line.forEach(function (p, n) { if (p[1] < line[peak][1]) peak = n; });
+    function cross(p, q, y) { return p[1] === q[1] ? q[0] : p[0] + (q[0] - p[0]) * clamp((y - p[1]) / (q[1] - p[1]), 0, 1); }
+    i = 0; j = line.length - 1;
+    LEVELS.forEach(function (h) {
+      var y = base - h * (base - top);
+      while (i < peak && line[i][1] > y) i++;
+      while (j > peak && line[j][1] > y) j--;
+      up.push(i ? cross(line[i - 1], line[i], y) : line[0][0]);
+      down.push(j < line.length - 1 ? cross(line[j + 1], line[j], y) : line[j][0]);
+    });
+    return { up: up, down: down };
+  }
+  function between(a, b, part, base, top) {
+    var from = sides(a, base, top), to = sides(b, base, top);
+    function mix(side) { return LEVELS.map(function (h, i) { return [from[side][i] * (1 - part) + to[side][i] * part, base - h * (base - top)]; }); }
+    var line = mix("up").concat(mix("down").reverse());
+    while (line[0][0] === line[1][0]) line.shift();      // below where either hill starts, the ends would be a tiny wall
+    while (line[line.length - 1][0] === line[line.length - 2][0]) line.pop();
+    // Past the lowest height the line still runs to both edges of the chart, or its end would hang short and snap there.
+    function edge(p, q, near) { return [p[0], Math.max(near[1], p[1] * (1 - part) + q[1] * part)]; }
+    if (line[0][0] > b[0][0]) line.unshift(edge(a[0], b[0], line[0]));
+    if (line[line.length - 1][0] < b[b.length - 1][0]) line.push(edge(a[a.length - 1], b[b.length - 1], line[line.length - 1]));
+    return line;
   }
   function path(p, lift) { return "M" + p.line.map(function (q) { return q[0].toFixed(2) + " " + (p.base - (p.base - q[1]) * lift).toFixed(2); }).join("L"); }
 

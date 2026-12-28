@@ -262,10 +262,12 @@
   // It always has one peak and two tails that run out smoothly. The fit is least squares on the share below x.
   // Where many people score zero or close to it, that curve would start at a wall. There it is drawn with a foot a quarter
   // as long as its tail, reaching below zero, and with its peak at zero when that is the usual score.
+  // Where more than half score zero, no such hill can be narrow enough: see spike().
   // For drawing only: every rank comes from scoreToRank.
   var FOOT = 4, SHIFTS = [0.8, 1, 1.25, 1.5, 2, 3];      // shifts are in spreads
   R.bell = function () {
     if (this._bell) return this._bell;
+    if (this.kind === "count" && this.dist.cdf(0) > 0.5) return (this._bell = this.spike());
     var at = [], i, k, F, best = null, count = this.kind === "count", zeros = count && this.dist.cdf(0) > 0.35;
     if (count) { for (k = 0; k < 2000 && (F = this.dist.cdf(k)) < 0.997; k++) if (F > 0.003) at.push({ x: k + 0.5, F: F }); }
     else for (i = 1; i < 50; i++) at.push({ x: this.invZ(ndtriExp(Math.log(i / 50))), F: i / 50 });
@@ -325,6 +327,29 @@
       }
       return { height: height, density: slope, share: function (x) { return ndtr(score(x)); }, mode: mode, edge: edge };
     }
+  };
+
+  // The hill where more than half score zero (pull-ups, women's push-ups): tall and narrow over zero, then a long low tail,
+  // so somebody who does one stands out on the tail and not near the top. Half a bell below zero, a Lorentz curve above it.
+  // Its width is the one that comes closest to the real shares, inside what still reads as a hill on a phone.
+  R.spike = function () {
+    var end = 8, foot, wide, best = Infinity, dist = this.dist, SIDE = Math.sqrt(Math.PI / 2);
+    while (dist.sf(end) > 0.005) end++;      // where all but 1 in 200 have stopped: the drawing runs to here
+    foot = 0.048 * end;
+    function share(x, w) {
+      var low = foot * SIDE, all = low + w * Math.PI / 2;
+      return (x < 0 ? 2 * low * ndtr(x / foot) : low + w * Math.atan(x / w)) / all;
+    }
+    for (var i = 32; i <= 60; i++) {
+      var w = end * i / 1000, miss = 0;
+      for (var k = 0; k <= end; k++) miss = Math.max(miss, Math.abs(share(k + 0.5, w) - dist.cdf(k)));
+      if (miss < best) { best = miss; wide = w; }
+    }
+    function height(x) { return x < 0 ? Math.exp(-x * x / (2 * foot * foot)) : 1 / (1 + x * x / (wide * wide)); }
+    return {
+      height: height, density: function (x) { return height(x) / (foot * SIDE + wide * Math.PI / 2); }, share: function (x) { return share(x, wide); }, mode: 0,
+      edge: function (tall, side) { return side < 0 ? -foot * Math.sqrt(-2 * Math.log(tall)) : Math.max(end, wide * Math.sqrt(1 / tall - 1)); }
+    };
   };
 
   // load(doc): one parsed data file -> { ref_id: Reference }.

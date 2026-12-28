@@ -64,6 +64,13 @@
   // Fraction glyphs for display only (the reference's substitutions, first match of each).
   function servingText(s) { return s.replace("1 1/2", "1\u00BD").replace("1/2", "\u00BD").replace("1/4", "\u00BC"); }
 
+  // The small line under a food explains the number beside it. Per 100 calories that number is not what one serving
+  // has ("1 cup cooked, 29 cal" next to 17.5 g read as 17.5 g in a cup), so the line says what a serving has.
+  function rowText(f, metric) {
+    return metric === "cal" ? servingText(f.serving_size) + " =\u00A0" + show(f.fiber_g) + "\u00A0g"
+      : servingText(f.serving_size) + " \u00B7 " + f.calories + "\u00A0cal";
+  }
+
   function mount() {
     if (typeof document === "undefined") return;
     var box = document.getElementById("fb-foods");
@@ -95,7 +102,7 @@
         var name = el("span", "fbl-name"), title = el("span", "fbl-title"), words = el("span");
         title.appendChild(el("span", "fbl-rank", (i + 1) + "."));
         words.appendChild(el("span", "fbl-food", f.food));
-        words.appendChild(el("small", null, servingText(f.serving_size) + " \u00B7 " + f.calories + "\u00A0cal"));
+        words.appendChild(el("small", null, rowText(f, metric)));
         title.appendChild(words);
         name.appendChild(title);
         row.appendChild(name);
@@ -235,5 +242,5 @@
       .catch(showFail);
   }
 
-  return { COLUMNS: COLUMNS, METRICS: METRICS, parseCSV: parseCSV, readFoods: readFoods, rank: rank, show: show, servingText: servingText, mount: mount };
+  return { COLUMNS: COLUMNS, METRICS: METRICS, parseCSV: parseCSV, readFoods: readFoods, rank: rank, show: show, servingText: servingText, rowText: rowText, mount: mount };
 });

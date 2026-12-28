@@ -151,21 +151,23 @@ Also touched: the home tile, the nav list in `layout.js`, `analytics.js`, `sitem
   inputs are in git history just before that. The form still supports what only they used: an hours box (`hours`) and two ways of measuring (`variant`).
 - **Two screens, one picker** (Tony, 23 Dec 2026). The tool's home is an example card over the tests; a result has the same tabs and buttons above it, smaller. Which tests, their order and category: `TESTS` in `rank-tests.js`.
   A tap on a test opens its form in a sheet (`#rk-entry`) over whichever screen they're on. On one with a result, it shows that result at once. Browsing the categories never changes the result on screen.
-- **Each test keeps its own result for the visit** (`done` in `rank.js`): the inputs, the comparison tab and the What If. It is page memory only, so a reload starts clean. The What If never changes the real score.
+- **Each test keeps its own result for the visit** (`done` in `rank.js`): the inputs, the comparison tab and the What If. A refresh, Back from another page and a tab the phone put away bring them all back, on the screen they were on (`putAway` and `bringBack`): kept in this tab only, gone when it closes, and a link starts fresh, the same as the calculators. The What If never changes the real score.
   "Change my details" opens on the answers behind that result, even if another test was told something else since. Going to another test and back keeps the comparison and the What If; "See where I rank" always opens on lifters or runners, with the What If on YOU (Tony, Dec 2026).
   Closing the form (X, Escape, a tap outside, a pull down, or Back) puts back what was there before.
 - **Browser Back** walks through results and closes sheets (`push()`, `over()`, `drop()`). "Back to all tests" goes back to the tool's home in one step, with every result kept.
 - **The card on the home is an example**, said so to screen readers: always "Top 11%", never saved or shared.
 - **Share** (`rank-share.js` draws, `rank.js` sends) opens a sheet with two pictures, Story (first) and Sticker. Only the picture is sent, because Instagram isn't offered for a picture with text. Without a share sheet, Share copies the picture. On an iPhone "Save image" opens the phone's own sheet, because a download goes to Files and not Photos.
 - **The curve is a drawing.** `bell()` in `rank-engine.js` fits one smooth bell to each group, so walkers and lifters don't leave lumps.
-  Where most people score zero (pull-ups, women's push-ups) the hill peaks at zero with a short foot below it, because the real
-  shape is a wall. Percentiles never use the drawing. The scale runs until the bell is down on both sides, and on to `REACH`.
+  Where many people score zero the hill peaks at zero with a short foot below it, because the real shape is a wall. Where more
+  than half do (pull-ups, women's push-ups) it is `spike()`: narrow over zero with a long low tail, so one pull-up from a woman,
+  top 2%, stands out on the tail and not beside the peak. Percentiles never use the drawing. The scale runs until the bell is down on both sides, and on to `REACH`.
 - **How far the What If goes, and the most the form takes** (`REACH` in `rank-tests.js`, `limits()`): to the human record, as of December 2026, for men and women, in both units, on both
   tabs. Endless-set stunts (10,507 push-ups) are left out, so push-ups and pull-ups stop at a great single effort.
   A few have no real record and are estimates. Sources and which are which: `tools/rank/README.md`. A bigger typed result still stretches the scale.
 - **The chart's scale is not even all the way** (`axis()`): on an even scale a 785 lb bench would squash everyone else into a spike. The hill keeps
   about 70% of the width on an even scale, and past its foot the scale tightens smoothly to the record. `at()` and `value()` convert both ways, and the
   marks, the slider and the numbers under the chart all use them, so nothing is drawn where it isn't. `ticks()` only picks numbers that can't touch.
+- **Better is to the right** where the test has a better: a faster run, and a lower resting pulse (`lowRight` in `rank-tests.js`; on the left, 48 bpm filled a sliver and looked like last place). The slider goes the same way as its chart.
 - **The curve is split at YOU** (Tony, 23 Dec 2026): cyan to its left, lavender to its right, on every test. The split stays on the real result when the slider moves.
 - **Nobody gets a rank for a height they didn't set** (Height and Muscle Mass). The bar starts at the average for the sex picked, in the placeholder grey, and only counts once it is moved or tapped (`keepHeight()` in `rank.js`). Pressing the button before that asks for it.
 - **The line under the chart is plain on purpose** (`phrase()` in `rank-tests.js`): "Better than 65% of women worldwide" on every test ("of women who lift" or "of men who run" on that tab:

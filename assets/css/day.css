@@ -774,6 +774,8 @@ body.clean .form-error.at-button::before {
   display: grid; place-items: center; font-family: var(--pixel); font-size: 17px; line-height: 1; color: #fff; background: var(--err);
 }
 body.clean .form-error.at-button[hidden] { display: none; }
+.form-error .err-go { font: inherit; color: inherit; background: none; border: 0; padding: 12px 0; margin: -12px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+.form-error .err-go:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; border-radius: 8px; }
 body.clean .field-invalid input { border: 2px solid var(--err); background: #fff8f9; }
 body.clean .field-invalid > label, body.clean .field-invalid > .label { color: var(--err); }
 
@@ -1082,6 +1084,8 @@ html body main.home .tile .ic { height: var(--h-icon-card); top: 10px; right: 12
    never shrunk, never two lines of text); two-option rows like MALE / FEMALE stay equal halves */
 html body.clean main .seg:not(.hr-tiles):not(.seg-tab):not(.chips):not(.multi) { flex-wrap: wrap; }
 html body.clean main .seg:not(.hr-tiles):not(.seg-tab):not(.chips):not(.multi) button { flex: 1 1 0; min-width: max-content; white-space: nowrap; padding: 0 12px; }
+/* Muscle Potential's training years: four short choices stay on one row on the smallest phones, picked or not */
+@media (max-width: 359px) { html body.clean main form #years.seg.seg { gap: 6px; } html body.clean main form #years.seg.seg button { padding: 0 6px; } }
 html body.clean main .seg.multi { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 html body.clean main .seg.multi button { white-space: nowrap; padding: 0 6px; }
 /* the CALCULATORS menu's list: the same size as a tool card's label */

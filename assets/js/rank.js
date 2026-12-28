@@ -123,9 +123,41 @@
     if (s.rkSheet === "entry" && T.BY_ID[s.rkFor] && !sheets.entry.on) showEntry(s.rkFor, quick);      // Forward, into a form
   });
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";      // every screen starts at its top
-  var last = T.BY_ID[here().rkFor || here().rkTest];
-  if (last && here().rk) picked = last.cat;      // a reload: the tool's home, on the category they were in
-  history.replaceState({ rk: "home", rkDepth: 0 }, "");
+  // A refresh, Back from another page, or a tab the phone had put away: their results are still here, as on the calculators
+  // (calc.js). Only then does the entry in the history still know its screen; a link starts fresh. Kept in this tab only.
+  var KEEP = "bm.answers:" + location.pathname, kept = null;
+  try {
+    if (here().rk && !localStorage.getItem("bm.resume")) kept = JSON.parse(sessionStorage.getItem(KEEP));      // bm.resume: back from signing in, which auth.js handles
+    sessionStorage.removeItem(KEEP);
+  } catch (e) {}
+  function putAway() {
+    if (entry.open) keep();
+    var a = entry.open && done[test.id] ? before : A;      // changes to a result that were never submitted don't count (undo)
+    var all = kept || { units: a.units, sex: a.sex, height: a.height, by: A.by, picked: picked, done: Object.keys(done).map(function (id) {
+      var s = done[id]; return { test: id, among: s.among, unit: s.unit, score: s.score, estimated: s.estimated, what: s.what, from: s.from };
+    }) };
+    try { sessionStorage.setItem(KEEP, JSON.stringify(all)); } catch (e) {}
+  }
+  window.addEventListener("pagehide", putAway);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) putAway(); });      // a phone closes a tab in the background without another word
+  function bringBack() {
+    var k = kept, over = false; if (!k) return;
+    A.units = k.units; A.sex = k.sex; A.height = k.height; A.by = k.by; picked = k.picked;
+    function show() {
+      if (over) return; over = true; kept = null;
+      var s = here().rk === "results" && done[here().rkTest], late = !root.classList.contains("loading");
+      if (view === "home" && s) { own(s); fill(s); picked = s.test.cat; draw("results"); window.scrollTo(0, 0); }
+      else { if (view === "home" && here().rk === "results") history.replaceState({ rk: "home", rkDepth: here().rkDepth || 0 }, ""); drawPicker(); }
+      body.classList.remove("rk-wait");
+      if (late && !calm.matches && form.animate) [hero, picker, results, document.querySelector(".site-header .nav"), document.querySelector(".site-footer")].forEach(function (n) { if (n && n.offsetParent) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); });
+    }
+    setTimeout(show, 3000);          // no connection: the tool's home, as on a first visit
+    Promise.all(k.done.map(function (d) {
+      return load(d.test).then(function () { done[d.test] = build(T.BY_ID[d.test], T.pickGroup(T.BY_ID[d.test], files[d.test].refs, { sex: d.from.sex, variant: d.from.entry.variant, among: d.among }), d, d.among, d.what, d.from); if (over) drawPicker(); })
+        .catch(function () {});
+    })).then(show);
+  }
+  history.replaceState(kept ? { rk: here().rk, rkTest: here().rkTest, rkDepth: here().rkDepth || 0 } : { rk: "home", rkDepth: 0 }, "");
   $("rk-back").addEventListener("click", function () {
     if (leaving) return;
     ready(function () {
@@ -197,7 +229,7 @@
     var from = done[id] && done[id].from;
     if (from) { A.units = from.units; A.sex = from.sex; A.by[id] = Object.assign({}, from.entry); if (test.kind === "height" || test.kind === "ffmi") A.height = from.height; }
     $("rk-icon").src = test.icon; $("sec-entry").textContent = test.name;
-    owing = null; foldNow();
+    owing = null; foldNow(); freeRoom();
     drawEntry(); sheets.entry.open(still); entry.querySelector(".rk-bottom-body").scrollTop = 0;
   }
   // Closed without "See where I rank": a result keeps the answers it came from. A test without one keeps what was typed so far.
@@ -450,7 +482,8 @@
     var open = !guide.open || guide.classList.contains("rk-folding"), from = guide.offsetHeight, to, clip = "inset(0 -8px -6px)";
     if (folding) folding.cancel();
     folding = null; trailing++; guide.classList.toggle("rk-folding", !open);
-    if (calm.matches || !guide.animate) { guide.classList.remove("rk-folding"); guide.open = open; if (open) trail(0); return; }
+    if (calm.matches || !guide.animate) { guide.classList.remove("rk-folding"); guide.open = open; if (open) { giveRoom(); trail(0); } return; }
+    if (open) from += giveRoom();      // the pictures take it, so the form keeps its height as they start
     guide.open = true;             // folding away: open until it is shut
     to = open ? guide.offsetHeight : Math.round(this.getBoundingClientRect().bottom - guide.getBoundingClientRect().top);
     folding = guide.animate([{ height: from + "px", clipPath: clip }, { height: to + "px", clipPath: clip }], { duration: open ? 340 : 240, easing: EASE });
@@ -638,9 +671,22 @@
       var rest = n.getAttribute("aria-describedby").replace(/\s*\brk-error\b/, "").trim();
       if (rest) n.setAttribute("aria-describedby", rest); else n.removeAttribute("aria-describedby");
     });
-    var box = $("rk-error"); if (box) { box.removeAttribute("id"); errorAt = performance.now(); }
+    var box = $("rk-error"); if (box) { box.removeAttribute("id"); errorAt = performance.now(); holdRoom(box); }
     if (left) problem(left, true);
   }
+  // An answered note leaves its room behind. The sheet stands on the bottom of the screen, so without it the whole form dropped
+  // under the finger, and a second tap on "+" landed on Female.
+  function holdRoom(box) {
+    box.classList.add("rk-held", "rk-again");      // its full height, even while it is still opening
+    box.style.minHeight = box.offsetHeight + "px";
+  }
+  // Room that no note is using any more, given up: how many pixels it was.
+  function giveRoom() {
+    var box = entry.querySelector(".rk-held"), foot = box && box.closest(".rk-bottom-foot"), was = foot && foot.offsetHeight; if (!box) return 0;
+    if (box.hidden) freeRoom(); else box.style.minHeight = "";
+    return was - foot.offsetHeight;
+  }
+  function freeRoom() { var box = entry.querySelector(".rk-held"); if (box) { box.classList.remove("rk-held", "rk-again"); box.style.minHeight = ""; } }
   entry.addEventListener("input", function (e) { if (e.target !== $("bf")) clearError(); });      // the slider: setFat
 
   var waiting = "";       // the test whose numbers a submit is waiting for
@@ -669,14 +715,15 @@
 
   // ---------- results ----------
   function make(ref, got, among) {
-    var score = got.score, est = got.estimated;
-    var s = { test: test, among: among, ref: ref, unit: got.unit, score: score, estimated: est };
-    s.axis = T.axis(test, ref, got.unit, [score]);
-    s.what = score;                   // the What If starts on YOU and moves from there (Tony, Dec 2026)
+    // the What If starts on YOU and moves from there (Tony, Dec 2026). Last, the answers behind this result: the form may be changed again without being submitted
+    return build(test, ref, got, among, got.score, { units: A.units, sex: A.sex, height: A.height || { text: String(heightNow()), unit: lengthUnit() }, entry: Object.assign({}, mine()) });
+  }
+  function build(t, ref, got, among, what, from) {
+    var s = { test: t, among: among, ref: ref, unit: got.unit, score: got.score, estimated: got.estimated, what: got.score, from: from };
+    s.axis = T.axis(t, ref, got.unit, [got.score]);
     fitAxis(s); s.base = s.axis;      // typing measures the axis from here, so half-typed numbers don't stretch it
-    // the answers behind this result: the form may be changed again without being submitted
-    s.from = { units: A.units, sex: A.sex, height: A.height || { text: String(heightNow()), unit: lengthUnit() }, entry: Object.assign({}, mine()) };
-    s.now = T.rank(ref, score, got.unit);
+    s.what = what; fitAxis(s);
+    s.now = T.rank(ref, got.score, got.unit);
     return s;
   }
   // Put a result on the page: a new one, or an earlier one. Each keeps its own save card. The card changes hands at once
@@ -1322,7 +1369,7 @@
   if (window.ResizeObserver) new ResizeObserver(function () { if (demo.clientWidth && demoPlan && demoPlan.width !== demo.clientWidth) drawDemo(); }).observe(demo);
 
   // ---------- start ----------
-  drawPicker(); drawDemo();
+  drawPicker(); drawDemo(); bringBack();
   // after the page has faded in, or as the card arrives from the home page
   if (root.classList.contains("loading")) { if (!calm.matches) Chart.frame(demo, demoPlan, 0); document.addEventListener("bloom:shown", function () { playDemo(250); }, { once: true }); }
   else playDemo(root.classList.contains("nav-in") ? 700 : 520);
