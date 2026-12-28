@@ -19,9 +19,10 @@
 
   // m: { ref, ax, unitToStored(v), you, what, whatText, from, part }   what may be null (the shared image shows the real
   // result only). from: another plan the curve is on its way from, and part (0 to 1) how far it has come.
+  // grow: px of extra height for the hill (it gets taller as the page scrolls: stretch() in rank.js).
   // frame: { base, inset } for a picture with its own proportions (the share cards).
   function plan(m, width, frame) {
-    var INSET = frame ? frame.inset : EDGE, BASE = frame ? frame.base : FLOOR, HEIGHT = BASE + 23.3, L = INSET, R = width - INSET, W = R - L, ax = m.ax, bell = m.ref.bell(), n = 420;      
+    var INSET = frame ? frame.inset : EDGE, BASE = frame ? frame.base : FLOOR + (m.grow || 0), HEIGHT = BASE + 23.3, L = INSET, R = width - INSET, W = R - L, ax = m.ax, bell = m.ref.bell(), n = 420;      
     function at(v) {                 // on the way from another plan the scale itself slides, so every mark keeps its order
       var f = ax.at(v), x = L + (ax.reversed ? 1 - f : f) * W;
       return m.from ? m.from.at(v) * (1 - m.part) + x * m.part : x;
@@ -32,7 +33,7 @@
     for (var i = 0; i <= n; i++) { var f = (ax.reversed ? n - i : i) / n; line.push([across(f), y(bell.height(m.unitToStored(ax.value(f))))]); }
     var peak = bell.mode / m.unitToStored(1), top = across(ax.at(peak)), seat = line.findIndex(function (p) { return p[0] > top; });
     if (peak > ax.lo && peak < ax.hi && seat > 0) line.splice(seat, 0, [top, TOP]);       // a joke entry can stretch the axis until the whole peak falls between two points
-    if (m.from) line = between(m.from.line, line, m.part, BASE, TOP);
+    if (m.from) line = between(m.from.line, line, m.part, BASE, TOP, m.from.base);
     var d = line.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("");
     var first = line[0], last = line[line.length - 1];
     var out = { width: width, height: HEIGHT, top: TOP, base: BASE, L: L, R: R, line: line, curve: d, area: "M" + first[0].toFixed(2) + " " + BASE + line.map(function (p) { return "L" + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("") + "L" + last[0].toFixed(2) + " " + BASE + "Z" };
@@ -81,6 +82,7 @@
     var half = w.len / 2, y = w.y - 25;
     p.line.forEach(function (q) { y = Math.min(y, q[1] - 13 + 2.6 * Math.max(0, Math.abs(q[0] - w.c) - half - 3), q[1] - 25 + 2.6 * Math.abs(q[0] - w.x)); });
     w.ly = Math.max(10, y);
+    w.base = p.base;
     w.box = { a: w.c - half, b: w.c + half, t: w.ly - 7.5, u: w.ly + 6 }; w.textX = w.box.a; w.textY = w.ly + 4.4;
     var foot = clamp(w.x, w.c - Math.max(0, half - 8), w.c + Math.max(0, half - 8));
     // It starts at the diamond's tip, or at the edge of YOU's square while the What If is inside it.
@@ -94,7 +96,7 @@
   }
   function ghostParts(w) {
     return {
-      ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, FLOOR).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
+      ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, w.base).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
       ".rk-lead": { d: "M" + w.leader.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L"), "stroke-opacity": (w.lead === 0 ? 0 : w.seen).toFixed(3) },
       ".rk-dia": { d: "M" + w.x.toFixed(2) + " " + (w.y - w.r).toFixed(2) + "l" + w.r + " " + w.r + "l" + -w.r + " " + w.r + "l" + -w.r + " " + -w.r + "Z", "stroke-opacity": w.r > 0.4 ? 1 : 0 },
       ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2), opacity: w.seen.toFixed(3) }      // the whole label, with its dark outline: that would cut into the word YOU
@@ -149,14 +151,14 @@
   // ---------- the example on the tool's home screen ----------
   // A plain bell with one mark on its way down, and "TOP 11%": where that spot is on such a bell. Nobody's result.
   // Its measurements are from the approved home screen, 362px wide; on a wider card only the hill gets wider.
-  function landing(width) {
-    var L = 16.8, R = width - 16.8, top = 32.4, base = 111.8, line = [], n = 240;
+  function landing(width, grow) {
+    var L = 16.8, R = width - 16.8, top = 32.4, base = 111.8 + (grow || 0), line = [], n = 240;
     function x(f) { return L + f * (R - L); }
     function y(f) { return base - Math.exp(-Math.pow((f - 0.438) / 0.1675, 2) / 2) * (base - top); }
     for (var i = 0; i <= n; i++) line.push([x(i / n), y(i / n)]);
     var d = line.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join(""), you = { x: x(0.647), y: y(0.647) };
     you.label = you.x;
-    var out = { width: width, height: 124, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + R + " " + base + "L" + L + " " + base + "Z", you: you, stem: 21 };
+    var out = { width: width, height: base + 12.2, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + R + " " + base + "L" + L + " " + base + "Z", you: you, stem: 21 };
     out.guides = [];      // rank.css draws them, so the card has them before the scripts have run
     out.what = { leader: [[you.x + 7, you.y - 5.2], [you.x + 35, you.y - 26.6]], seen: 1 };
     return out;
@@ -173,22 +175,25 @@
   // Their own result in the example's place: `p` is its plan, fitted to the same box, and `text` its corner words ("TOP 26%").
   // The words sit up and to the right of YOU like the example's, or to the left, wherever they clear the curve and the card's
   // edge. At the ends of the scale neither does, and they go beside the word YOU, above the hill.
-  function yours(p, text) {
-    var L = 16.8, R = p.width - 16.8, top = 32.4, base = 111.8, wide = text.length * 8.8;
+  // grow: px taller as the page scrolls. The words keep the side they had at the usual size, so they never jump across.
+  function yours(p, text, grow) {
+    var rest = grow ? yours(p, text) : null, L = 16.8, R = p.width - 16.8, top = 32.4, base = 111.8 + (grow || 0), wide = text.length * 8.8;
     function fit(q) { return [L + (q[0] - p.L) / (p.R - p.L) * (R - L), base - (p.base - q[1]) / (p.base - p.top) * (base - top)]; }
     var line = p.line.map(fit), at = fit([p.you.x, p.you.y]), x = at[0], y = at[1], label = clamp(x, L + 13, R - 13), ty = Math.max(14.6, y - 24.2), words = null, leader = null;
-    [1, -1].forEach(function (side) {
+    (rest ? [rest.side] : [1, -1]).forEach(function (side) {
+      if (!side) return;
       var a = side > 0 ? x + 43.5 : x - 43.5 - wide, b = a + wide, from = [x + side * 7, Math.max(y - 5.2, 24)], to = [x + side * 35, ty - 2.4];
       if (words || a < L || b > R + 4) return;
+      if (rest) { words = { x: a, y: ty, side: side }; leader = [from, to]; return; }
       var clear = line.every(function (q) {
         var on = (q[0] - from[0]) / (to[0] - from[0]);
         return (q[0] < a - 4 || q[0] > b + 4 || q[1] > ty + 6) && (on < 0 || on > 1 || q[1] > from[1] + (to[1] - from[1]) * on + 2);
       });
-      if (clear) { words = { x: a, y: ty }; leader = [from, to]; }
+      if (clear) { words = { x: a, y: ty, side: side }; leader = [from, to]; }
     });
     if (!words) words = { x: label + 24 + wide <= R + 4 ? label + 24 : label - 24 - wide, y: 14.6 };
     var d = line.map(function (q, i) { return (i ? "L" : "M") + q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("");
-    return { width: p.width, height: 124, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + line[line.length - 1][0].toFixed(2) + " " + base + "L" + line[0][0].toFixed(2) + " " + base + "Z", guides: [], you: { x: x, y: y, label: label }, words: words, leader: leader, text: text };
+    return { width: p.width, height: base + 12.2, side: words.side || 0, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + line[line.length - 1][0].toFixed(2) + " " + base + "L" + line[0][0].toFixed(2) + " " + base + "Z", guides: [], you: { x: x, y: y, label: label }, words: words, leader: leader, text: text };
   }
   function yoursSvg(p) {
     var x = p.you.x, y = p.you.y, w = p.leader;
@@ -254,8 +259,8 @@
     });
     return { up: up, down: down };
   }
-  function between(a, b, part, base, top) {
-    var from = sides(a, base, top), to = sides(b, base, top);
+  function between(a, b, part, base, top, was) {      // was: where the old curve stands, if the chart has grown since
+    var from = sides(a, was || base, top), to = sides(b, base, top);
     function mix(side) { return LEVELS.map(function (h, i) { return [from[side][i] * (1 - part) + to[side][i] * part, base - h * (base - top)]; }); }
     var line = mix("up").concat(mix("down").reverse());
     while (line[0][0] === line[1][0]) line.shift();      // below where either hill starts, the ends would be a tiny wall

@@ -267,7 +267,7 @@
     if (s) { own(s); if (same && !still) pickCategory(s.test.cat); else picked = s.test.cat; }
     function change() {
       if (s) fill(s);
-      draw(to); window.scrollTo(0, 0);
+      draw(to); window.scrollTo(0, 0); stretch();
       if (!same || !picker.contains(document.activeElement)) $(to === "home" ? "rk-title" : "rk-result-h").focus({ preventScroll: true });
     }
     if (still) { body.classList.remove("rk-leaving"); change(); if (!quiet && !instant) hush(700); if (after) after(0); return; }
@@ -892,6 +892,7 @@
     return { ref: s.ref, ax: s.axis, unitToStored: function (v) { return E.convert(v, s.unit, s.ref.unit); }, you: s.score, what: withWhat ? s.what : null, whatText: withWhat ? T.full(s.test, s.what, s.unit) : "" };
   }
   var chart = $("rk-chart");
+  var grown = 0;                    // px the graph has grown with the scroll: stretch()
   var drawn = null, at = null;      // the plan on screen, and the score its YOU stands on
   // The What If follows the finger: only its marker, its label and its line of words change, so nothing else is redrawn.
   // When its number passes YOU its label fades out where it was, still saying what it said there, and in on the other
@@ -940,7 +941,7 @@
   }
   function paintChart(you, from, part) {
     var w = chart.clientWidth, m; if (!w || !shown) return;
-    m = model(true); if (you != null) { m.you = you; if (atHome(shown)) m.what = you; }      // a What If nobody has moved goes with YOU
+    m = model(true); m.grow = grown; if (you != null) { m.you = you; if (atHome(shown)) m.what = you; }      // a What If nobody has moved goes with YOU
     at = m.you; if (from) { m.from = from; m.part = part; }
     slip.on = false; whatAt = shown.what;
     chart.innerHTML = Chart.svg(drawn = Chart.plan(m, w));
@@ -1039,7 +1040,8 @@
       follow(f); if (f < 1) { paintChart(old + (to - old) * f, curve, f); requestAnimationFrame(tick); } else { run.on = false; paintChart(); }
     });
   }
-  if (window.ResizeObserver) new ResizeObserver(function () { if (shown) { fit($("rk-score")); fitCap(); } paintChart(); }).observe(chart);
+  var drawnFor = 0;      // the card growing taller with the scroll is not a resize
+  if (window.ResizeObserver) new ResizeObserver(function () { if (drawnFor === chart.clientWidth) return; drawnFor = chart.clientWidth; if (shown) { fit($("rk-score")); fitCap(); } paintChart(); }).observe(chart);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (shown) fitCap(); });
 
   // screen readers hear the new rank once the changes stop
@@ -1359,11 +1361,11 @@
       var b = T.best(s.test, s.now), which = s.test.name + (s.test.crowd ? " vs " + (s.among || "gen pop") : "");
       lede.textContent = "Your " + which;
       demo.setAttribute("aria-label", "Your last result, " + which + ": a bell curve with a mark that says you, " + b.word.toLowerCase() + " " + b.share + ".");
-      demo.innerHTML = Chart.yoursSvg(demoPlan = Chart.yours(Chart.plan(model(false), demo.clientWidth), (b.word + " " + b.share).toUpperCase()));
+      demo.innerHTML = Chart.yoursSvg(demoPlan = Chart.yours(Chart.plan(model(false), demo.clientWidth), (b.word + " " + b.share).toUpperCase(), grown));
       return;
     }
     lede.textContent = sample.line; demo.setAttribute("aria-label", sample.said);
-    demo.innerHTML = Chart.landingSvg(demoPlan = Chart.landing(demo.clientWidth));
+    demo.innerHTML = Chart.landingSvg(demoPlan = Chart.landing(demo.clientWidth, grown));
   }
   function playDemo(wait) {        // the example only: their own result had its reveal when it arrived
     if (calm.matches || !demoPlan || shown || (kept && kept.done.length)) return;
@@ -1372,14 +1374,54 @@
       if (run !== demoRun) return;
       start = start || at; var ms = Math.max(0, at - start - wait);
       if (ms >= Chart.LONG || calm.matches) return drawDemo();
-      Chart.frame(demo, demoPlan, ms); requestAnimationFrame(tick);
+      Chart.frame(demo, demoPlan, run.ms = ms); requestAnimationFrame(tick);
     });
     setTimeout(function () { if (run === demoRun) drawDemo(); }, wait + 3000);      // a hidden tab draws no frames
   }
   if (window.ResizeObserver) new ResizeObserver(function () { if (demo.clientWidth && demoPlan && demoPlan.width !== demo.clientWidth) drawDemo(); }).observe(demo);
 
+  // ---------- the graph grows as the page scrolls ----------
+  // The same movement as the graph on Trending Weight Tracker (Tony, Dec 2026): it starts at its usual size and gets
+  // about 1.3 times as tall, 1px for each px scrolled, while everything under the hill stays where it is on the screen.
+  // A phone shows a scroll before scripts hear about it, so a card that only got taller would leave the page under it
+  // shivering a frame behind. Instead main is sticky for those px (in .rk-hold, with .rk-gap after it for the scroll), so
+  // the browser holds it still, and each frame moves its top up and makes the hill taller by the same amount, in one paint.
+  // Not with reduced motion, and not on a page that is all on the screen already.
+  var GROW = 40, page = form.parentNode, holder = page.parentNode, queued = false;
+  function stretch() {
+    var home = view === "home", el = home ? demo : chart, vh = window.innerHeight, y = window.scrollY || 0, by = 0, from = 0, gap = $("rk-gap");
+    body.classList.toggle("rk-flat", calm.matches || root.scrollHeight - gap.offsetHeight - vh < 24);
+    if (gap.offsetHeight && el.clientWidth) {
+      var top = holder.getBoundingClientRect().top + y, at = top + el.getBoundingClientRect().top - page.getBoundingClientRect().top;
+      from = Math.max(0, at - vh * 0.75);      // it waits until the graph is well on the screen
+      by = Math.round(Math.max(0, Math.min(GROW, y - from)) * 2) / 2;
+      page.style.top = (top - from - by) + "px";
+    }
+    if (by === grown) return;
+    grown = by;
+    page.style.setProperty("--grow", by + "px");
+    if (home) redrawDemo(); else regrow();
+  }
+  // The result's chart at its new height. A chart on its way somewhere (an edited result gliding) draws itself next frame.
+  function regrow() {
+    if (!shown || glide.on) return;
+    var v = whatAt, side = drawn && drawn.what && drawn.what.side;
+    paintChart();
+    if (side && !playing && !atHome(shown)) { whatAt = v; placeWhat(Chart.ghost(drawn, drawn.at(v), drawn.what.text, side)); }      // the diamond stays exactly under the finger's last place
+  }
+  function redrawDemo() {
+    var run = demoRun; drawDemo();
+    if (run && demoPlan) { demoRun = run; Chart.frame(demo, demoPlan, run.ms || 0); }
+  }
+  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; stretch(); }); } }
+  root.style.overflowAnchor = "none";      // the browser mustn't correct the scroll while the card grows
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  if (calm.addEventListener) calm.addEventListener("change", onScroll);
+  if (window.ResizeObserver) new ResizeObserver(onScroll).observe(body);      // whatever moves the page, it holds main at the right height
+
   // ---------- start ----------
-  drawPicker(); drawDemo(); bringBack();
+  drawPicker(); drawDemo(); bringBack(); stretch();
   // after the page has faded in, or as the card arrives from the home page
   if (root.classList.contains("loading")) { if (!calm.matches && !(kept && kept.done.length)) Chart.frame(demo, demoPlan, 0); document.addEventListener("bloom:shown", function () { playDemo(250); }, { once: true }); }
   else playDemo(root.classList.contains("nav-in") ? 700 : 520);
