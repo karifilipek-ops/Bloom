@@ -41,7 +41,7 @@
   (function(b){try{if((history.state||{}).rk&&sessionStorage.getItem("bm.answers:"+location.pathname)&&!localStorage.getItem("bm.resume")){b.classList.add("rk-wait");setTimeout(function(){b.classList.remove("rk-wait")},4000)}}catch(e){}})(document.body)</script>
   <div class="rk-hold"><main class="wrap">
     <!-- 1. The tool's home: the example card, then the tests. Written out here, exactly as rank.js draws it: the trip from the site's home page measures both before the scripts have run (tests/page-trips.browser.js) -->
-    <header class="hero sm rk-hero" id="rk-hero"><div class="rk-hero-in">
+    <header class="hero sm rk-hero ph-no-capture" id="rk-hero"><div class="rk-hero-in">
       <h1 id="rk-title" tabindex="-1">Where Do You Rank?</h1>
       <p id="rk-lede">Find out how many people you beat.</p>
       <div class="rk-demo" id="rk-demo" role="img" aria-label="An example, not your result: a bell curve with a mark on its right side that says you, top 11%."></div>

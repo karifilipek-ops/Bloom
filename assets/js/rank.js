@@ -133,7 +133,7 @@
   function putAway() {
     if (entry.open) keep();
     var a = entry.open && done[test.id] ? before : A;      // changes to a result that were never submitted don't count (undo)
-    var all = kept || { units: a.units, sex: a.sex, height: a.height, by: A.by, picked: picked, done: Object.keys(done).map(function (id) {
+    var all = kept || { units: a.units, sex: a.sex, height: a.height, by: A.by, picked: picked, last: shown && shown.test.id, done: Object.keys(done).map(function (id) {
       var s = done[id]; return { test: id, among: s.among, unit: s.unit, score: s.score, estimated: s.estimated, what: s.what, from: s.from };
     }) };
     try { sessionStorage.setItem(KEEP, JSON.stringify(all)); } catch (e) {}
@@ -147,7 +147,7 @@
       if (over) return; over = true; kept = null;
       var s = here().rk === "results" && done[here().rkTest], late = !root.classList.contains("loading");
       if (view === "home" && s) { own(s); fill(s); picked = s.test.cat; draw("results"); window.scrollTo(0, 0); }
-      else { if (view === "home" && here().rk === "results") history.replaceState({ rk: "home", rkDepth: here().rkDepth || 0 }, ""); drawPicker(); }
+      else { if (view === "home" && here().rk === "results") history.replaceState({ rk: "home", rkDepth: here().rkDepth || 0 }, ""); if (!shown && done[k.last]) { own(done[k.last]); drawDemo(); } drawPicker(); }
       body.classList.remove("rk-wait");
       if (late && !calm.matches && form.animate) [hero, picker, results, document.querySelector(".site-header .nav"), document.querySelector(".site-footer")].forEach(function (n) { if (n && n.offsetParent) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); });
     }
@@ -1352,13 +1352,23 @@
 
   // ---------- the example on the tool's home ----------
   // It draws itself the way a result does, once, when the tool opens. It is a picture, not a result: nothing else knows about it.
-  var demo = $("rk-demo"), demoPlan = null, demoRun = null;
+  // Once they have a result, the last one they looked at is there instead: "YOU, TOP 11%" read as their own (Dec 2026).
+  var demo = $("rk-demo"), lede = $("rk-lede"), demoPlan = null, demoRun = null, sample = { line: lede.textContent, said: demo.getAttribute("aria-label") };
   function drawDemo() {
     demoRun = null; if (!demo.clientWidth) return;
+    var s = shown;
+    if (s) {
+      var b = T.best(s.test, s.now), which = s.test.name + (s.test.crowd ? " vs " + (s.among || "gen pop") : "");
+      lede.textContent = "Your " + which;
+      demo.setAttribute("aria-label", "Your last result, " + which + ": a bell curve with a mark that says you, " + b.word.toLowerCase() + " " + b.share + ".");
+      demo.innerHTML = Chart.yoursSvg(demoPlan = Chart.yours(Chart.plan(model(false), demo.clientWidth), (b.word + " " + b.share).toUpperCase(), grown));
+      return;
+    }
+    lede.textContent = sample.line; demo.setAttribute("aria-label", sample.said);
     demo.innerHTML = Chart.landingSvg(demoPlan = Chart.landing(demo.clientWidth, grown));
   }
-  function playDemo(wait) {
-    if (calm.matches || !demoPlan) return;
+  function playDemo(wait) {        // the example only: their own result had its reveal when it arrived
+    if (calm.matches || !demoPlan || shown || (kept && kept.done.length)) return;
     var run = demoRun = {}, start = 0; Chart.frame(demo, demoPlan, 0);
     requestAnimationFrame(function tick(at) {
       if (run !== demoRun) return;
@@ -1413,7 +1423,7 @@
   // ---------- start ----------
   drawPicker(); drawDemo(); bringBack(); stretch();
   // after the page has faded in, or as the card arrives from the home page
-  if (root.classList.contains("loading")) { if (!calm.matches) Chart.frame(demo, demoPlan, 0); document.addEventListener("bloom:shown", function () { playDemo(250); }, { once: true }); }
+  if (root.classList.contains("loading")) { if (!calm.matches && !(kept && kept.done.length)) Chart.frame(demo, demoPlan, 0); document.addEventListener("bloom:shown", function () { playDemo(250); }, { once: true }); }
   else playDemo(root.classList.contains("nav-in") ? 700 : 520);
   var idle = window.requestIdleCallback || function (f) { setTimeout(f, 400); };
   idle(function () { load("bench_press").catch(function () {}); T.TESTS.forEach(function (t) { new Image().src = t.icon; }); });

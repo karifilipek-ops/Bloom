@@ -72,6 +72,26 @@ const page_ = (p) => p.url();
 const inches = (x) => x.split("'").reduce((f, n) => f * 12 + parseInt(n), 0);      // 5'10" -> 70
 const pick = (g, v) => `#rk-entry .seg[data-name=${g}] [data-value="${v}"]`;
 
+async function theirs(width) {      // "YOU, TOP 11%" stayed over real results (Dec 2026)
+  const card = (p) => p.evaluate(() => ({ line: document.getElementById("rk-lede").textContent, words: [...document.querySelectorAll("#rk-demo .rk-demo-l")].map((e) => e.textContent).join(), said: document.getElementById("rk-demo").getAttribute("aria-label"), private: !!document.getElementById("rk-demo").closest(".ph-no-capture") }));
+  const corner = (p) => p.evaluate(() => (document.getElementById("rk-best-k").textContent + " " + document.getElementById("rk-pct").textContent).toUpperCase());
+  // The two labels and YOU's square: on the card, off each other, and the corner words off the curve.
+  const clear = (p) => p.evaluate(() => {
+    const box = (e) => e.getBoundingClientRect(), hero = box(document.getElementById("rk-hero")), [you, top] = [...document.querySelectorAll("#rk-demo .rk-demo-l")].map(box), sq = box(document.querySelector("#rk-demo .rk-sq")), off = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top + 3 || b.bottom <= a.top + 3;
+    const path = document.querySelector("#rk-demo .rk-line"), at = path.getScreenCTM(), n = path.getTotalLength(); let hit = 0; for (let i = 0; i <= 300; i++) { const q = path.getPointAtLength(n * i / 300).matrixTransform(at); if (q.x > top.left && q.x < top.right && q.y > top.top + 3 && q.y < top.bottom - 3) hit++; }
+    const line = document.getElementById("rk-lede"), r = document.createRange(); r.selectNodeContents(line); const h = document.getElementById("rk-hero").offsetHeight;
+    return [[you, top].every((b) => b.left >= hero.left + 4 && b.right <= hero.right - 4 && b.top >= hero.top), off(you, top), off(sq, top), hit === 0, r.getClientRects().length === 1, h === 236].join(); });
+  const good = "true,true,true,true,true,true";
+    const t = await open({ context: { viewport: { width, height: 844 } } }), p = t.page; await p.goto(URL_); const first = await card(p); eq([first.line, first.words].join(), "Find out how many people you beat.,YOU,TOP 11%", "a first visit: the example");
+    const go = async (id, sex, put, line, tab) => { await t.start(id); await p.click(`#sex [data-value=${sex}]`); for (const k in put) await p.fill(k, put[k]); await p.click("#rk-submit"); await t.results(); if (tab) await p.click("#rk-who [data-among='']"); const c = await corner(p); await t.back(); await p.waitForTimeout(60); const now = await card(p); eq([now.line, now.words, now.private].join(), [line, "YOU", c, true].join(), width + " " + id + ": theirs"); ok(now.said.includes("Your last result, " + line.slice(5)) && now.said.toUpperCase().includes(c), "and said: " + now.said); eq(await clear(p), good, `${width} ${id} ${c}: on the card, nothing on top of anything`); return c; };
+    await go("bench_press", "m", { "#value": "185", "#reps": "5" }, "Your Bench Press vs lifters");
+    eq(await p.evaluate(() => { const c = (s) => getComputedStyle(document.querySelector(s)).fill; return c("#rk-demo .rk-demo-l") === c("#rk-chart .rk-youl"); }), true, "in the color of their results, not the example's");
+    await go("bench_press", "m", { "#value": "95", "#reps": "1" }, "Your Bench Press vs lifters"); await go("squat", "m", { "#value": "700", "#reps": "1" }, "Your Squat vs lifters"); await go("deadlift", "f", { "#value": "225", "#reps": "1" }, "Your Deadlift vs gen pop", true); await go("push_ups", "f", { "#value": "0" }, "Your Push-Ups vs lifters"); await go("pull_ups", "f", { "#value": "1" }, "Your Pull-Ups vs lifters");
+    await go("one_mile", "m", { "#t-m": "5", "#t-s": "00" }, "Your Mile Time vs runners"); await go("run_5k", "f", { "#t-m": "45", "#t-s": "00" }, "Your 5K Time vs runners"); await go("resting_heart_rate", "m", { "#value": "48" }, "Your Resting Heart Rate"); await go("waist_circumference", "m", { "#value": "34" }, "Your Waist Circumference");
+    const waist = await card(p); await p.reload(); await p.waitForFunction(() => !document.documentElement.classList.contains("loading") && !document.body.classList.contains("rk-wait")); await p.waitForTimeout(300); eq(JSON.stringify(await card(p)), JSON.stringify(waist), "a refresh keeps it"); eq(await clear(p), good, "drawn whole");
+    await t.pick("squat"); await t.results(); await t.back(); eq((await card(p)).line, "Your Squat vs lifters", "it is the last one they looked at"); await p.goto(BASE + "/"); await p.goto(URL_); eq((await card(p)).words, "YOU,TOP 11%", "a link starts fresh"); await t.done("the opening graph at " + width);
+}
+
 const CASES = {
   async "home to result and back"() {
     const t = await open(), p = t.page;
@@ -231,6 +251,9 @@ const CASES = {
     const what = () => p.evaluate(() => { const s = document.querySelector("#rk-chart svg"), d = s.querySelector(".rk-drop"); return { v: document.getElementById("rk-what").value, in: s.getBoundingClientRect().height <= document.getElementById("rk-chart").getBoundingClientRect().height + 1, drop: !!d }; });
     const w = await what(); ok(w.v !== "315" && w.in, "the What If is on the graph: " + JSON.stringify(w));
     await p.evaluate(() => scrollTo(0, 20)); await p.waitForTimeout(200); eq((await what()).v, w.v, "scrolling keeps the What If"); eq((await at(p, "#rk-chart", ".rk-if")).h, 153, "at the size for that place");
+    // their own result on the tool's home grows the same way, and its words keep their side
+    await t.back(); await p.waitForTimeout(700); ok(/^Your /.test(await t.text("#rk-lede")), "their own graph is on the home"); const words = () => p.evaluate(() => [...document.querySelectorAll("#rk-demo text")].map((x) => x.getAttribute("x")).join()), rest = await words();
+    steady(await film(p, "#rk-demo", "#rk-picker"), 124, "their own graph"); await p.evaluate(() => scrollTo(0, 60)); await p.waitForTimeout(200); eq((await at(p, "#rk-demo", "#rk-picker")).h, 164, "their own graph, 40px taller"); eq(await words(), rest, "its words stay where they were");
     // another test, and a refresh, start at the top at the usual size
     await p.evaluate(() => scrollTo(0, 60)); await t.to("squat"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(2300); now = await at(p, "#rk-chart", ".rk-if"); eq(now.h + " " + now.y, "133 0", "the next result opens at the top");
     await p.evaluate(() => scrollTo(0, 60)); await p.waitForTimeout(200); await p.reload(); await p.waitForTimeout(1500); now = await at(p, "#rk-chart", ".rk-if"); eq(now.h, 133 + Math.min(40, now.y), "after a refresh the size fits the place"); await t.done("grow");
@@ -602,6 +625,12 @@ const CASES = {
       await q.addInitScript(() => { window.__home = 0; (function go() { const h = document.getElementById("rk-hero"), x = document.documentElement; if (h && document.body.dataset.view === "home" && !x.classList.contains("loading") && getComputedStyle(h).visibility === "visible") window.__home++; requestAnimationFrame(go); })(); });
       await q.reload(); await q.waitForTimeout(2200); eq([await u.view(), await q.evaluate(() => window.__home > 0), await q.evaluate(() => getComputedStyle(document.getElementById("rk-picker")).visibility)].join(), lost ? "home,true,visible" : "results,false,visible", lost ? "no data" : "slow data"); await u.done("a refresh, " + (lost ? "no data" : "slow data"));
     }
+  },
+  async "the opening graph is theirs once they have a result, on a phone"() { await theirs(390); },
+  async "the opening graph is theirs once they have a result, on a small phone"() { await theirs(320); },
+  async "their own opening graph stands still"() {
+    const t = await open({ context: { reducedMotion: "no-preference" } }), p = t.page; await t.bench(225); await p.waitForTimeout(1600); await t.back(); const d = () => p.getAttribute("#rk-demo .rk-line", "d"), was = await d(); await p.waitForTimeout(700); eq(await d(), was, "it stands still: its reveal was on the result");
+    await p.addInitScript(() => { window.__d = new Set(); (function go() { const n = document.querySelector("#rk-demo .rk-line"); if (n && !document.documentElement.classList.contains("loading") && !document.body.classList.contains("rk-wait")) window.__d.add(n.getAttribute("d") + document.querySelector("#rk-demo .rk-demo-l").textContent + document.getElementById("rk-lede").textContent); requestAnimationFrame(go); })(); }); await p.reload(); await p.waitForTimeout(1800); eq(await p.evaluate(() => window.__d.size), 1, "one picture after a refresh, never the example first"); await t.done("still");
   },
   async "every box a note is about turns red, and its number stays put"() {      // the weight and the reps of a lift stayed gray (Dec 2026)
     const t = await open(), p = t.page, L = [["bench_press", "#value", {}], ["squat", "#reps", { "#value": "225" }], ["deadlift", "#reps", { "#value": "225", "#reps": "15" }], ["push_ups", "#value", {}], ["vo2_max", "#value", {}], ["resting_heart_rate", "#value", { "#value": "200" }], ["one_mile", "#t-m", {}], ["ffmi", "#value", {}], ["waist_circumference", "#value", {}]];

@@ -3,6 +3,7 @@
 // The curve is the group's bell() in rank-engine.js, and both markers sit on it. It is split at YOU: cyan to the left,
 // lavender to the right, whatever the test, and the What If never moves the split (Tony's "Cyan split", Dec 2026).
 // landing() is the example on the tool's home screen: the same drawing and the same reveal, with numbers of its own.
+// yours() takes its place there once they have a result: their own curve, in the same box.
 (function (root) {
   "use strict";
 
@@ -171,6 +172,39 @@
       '<g class="rk-whatl"><text' + label + ' x="' + (w[1][0] + 8.5).toFixed(2) + '" y="' + (p.you.y - 24.2).toFixed(2) + '" fill="' + C.what + '">TOP 11%</text></g></g></svg>';
   }
 
+  // Their own result in the example's place: `p` is its plan, fitted to the same box, and `text` its corner words ("TOP 26%").
+  // The words sit up and to the right of YOU like the example's, or to the left, wherever they clear the curve and the card's
+  // edge. At the ends of the scale neither does, and they go beside the word YOU, above the hill.
+  // grow: px taller as the page scrolls. The words keep the side they had at the usual size, so they never jump across.
+  function yours(p, text, grow) {
+    var rest = grow ? yours(p, text) : null, L = 16.8, R = p.width - 16.8, top = 32.4, base = 111.8 + (grow || 0), wide = text.length * 8.8;
+    function fit(q) { return [L + (q[0] - p.L) / (p.R - p.L) * (R - L), base - (p.base - q[1]) / (p.base - p.top) * (base - top)]; }
+    var line = p.line.map(fit), at = fit([p.you.x, p.you.y]), x = at[0], y = at[1], label = clamp(x, L + 13, R - 13), ty = Math.max(14.6, y - 24.2), words = null, leader = null;
+    (rest ? [rest.side] : [1, -1]).forEach(function (side) {
+      if (!side) return;
+      var a = side > 0 ? x + 43.5 : x - 43.5 - wide, b = a + wide, from = [x + side * 7, Math.max(y - 5.2, 24)], to = [x + side * 35, ty - 2.4];
+      if (words || a < L || b > R + 4) return;
+      if (rest) { words = { x: a, y: ty, side: side }; leader = [from, to]; return; }
+      var clear = line.every(function (q) {
+        var on = (q[0] - from[0]) / (to[0] - from[0]);
+        return (q[0] < a - 4 || q[0] > b + 4 || q[1] > ty + 6) && (on < 0 || on > 1 || q[1] > from[1] + (to[1] - from[1]) * on + 2);
+      });
+      if (clear) { words = { x: a, y: ty, side: side }; leader = [from, to]; }
+    });
+    if (!words) words = { x: label + 24 + wide <= R + 4 ? label + 24 : label - 24 - wide, y: 14.6 };
+    var d = line.map(function (q, i) { return (i ? "L" : "M") + q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("");
+    return { width: p.width, height: base + 12.2, side: words.side || 0, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + line[line.length - 1][0].toFixed(2) + " " + base + "L" + line[0][0].toFixed(2) + " " + base + "Z", guides: [], you: { x: x, y: y, label: label }, words: words, leader: leader, text: text };
+  }
+  function yoursSvg(p) {
+    var x = p.you.x, y = p.you.y, w = p.leader;
+    return open(p) + hill(p, "rk0", [{ color: C.curve, look: LEFT, x: 0, w: x }, { color: C.rest, look: RIGHT, x: x, w: p.width - x }]) + '<g class="rk-marks">' +
+      (w ? '<path class="rk-lead" d="M' + w[0][0].toFixed(2) + " " + w[0][1].toFixed(2) + "L" + w[1][0].toFixed(2) + " " + w[1][1].toFixed(2) + '" fill="none" stroke="' + C.what + '" stroke-width="1.8" stroke-dasharray="1.8 3"/>' : "") +
+      '<path class="rk-stem" d="M' + x.toFixed(2) + " 21V" + p.base + '" stroke="' + C.you + '" stroke-width="2"/>' +
+      '<rect class="rk-sq" x="' + (x - 5).toFixed(2) + '" y="' + (y - 5).toFixed(2) + '" width="10" height="10" fill="' + C.you + '" stroke="' + C.card + '" stroke-width="2" paint-order="stroke"/>' +
+      '<text class="rk-demo-l" x="' + p.you.label.toFixed(2) + '" y="14.6" text-anchor="middle" fill="' + C.you + '">YOU</text>' +
+      '<text class="rk-demo-l" x="' + p.words.x.toFixed(2) + '" y="' + p.words.y.toFixed(2) + '" fill="' + C.what + '">' + esc(p.text) + "</text></g></svg>";
+  }
+
   // ---------- the reveal: "Rise + Glide" with rolling digits, 1.4 seconds, from Tony's motion reference (Dec 2026) ----------
   // One clock drives all of it:
   //      0-600   the curve rises from its baseline
@@ -290,5 +324,5 @@
     g.fillStyle = C.you; g.fillRect(p.you.x - half, p.you.y - half, 2 * half, 2 * half);
   }
 
-  root.RankChart = { plan: plan, svg: svg, landing: landing, landingSvg: landingSvg, ghost: ghost, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C };
+  root.RankChart = { plan: plan, svg: svg, landing: landing, landingSvg: landingSvg, yours: yours, yoursSvg: yoursSvg, ghost: ghost, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C };
 })(window);
