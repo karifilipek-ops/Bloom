@@ -31,6 +31,7 @@ const SCENES = {
   "rank:crowd": { before: openResult, act: (p) => p.click("#rk-who button:last-child"), ms: 600 },
   "rank:scroll": { before: openResult, act: creep, ms: 1500 },      // the hill grows, everything under it holds still
   "rank:home-scroll": { before: openTool, act: creep, ms: 1500 },
+  "rank:own-scroll": { before: async (p) => { await openResult(p); await p.click("#rk-back"); await sleep(p, 1200); }, act: creep, ms: 1200 },      // their own result on the tool's home
   "rank:all-tests-grown": { before: async (p) => { await openResult(p); await creep(p); await sleep(p, 300); }, act: (p) => p.click("#rk-back"), ms: 1000 },      // leaving while the hill is tall
   "rank:leave-grown": { before: async (p) => { await openHome(p, RANK); await p.click(`main.home .tiles a.tile[href="${RANK}"]`); await sleep(p, 2600); await creep(p); await sleep(p, 300); }, act: (p) => p.goBack(), ms: 1400 },
   "rank:slider": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24; const x = (f) => b.x + 12 + (b.width - 24) * f; await p.mouse.move(x(0.82), y); await p.mouse.down(); for (let i = 0; i <= 70; i++) await p.mouse.move(x(0.95 - 0.8 * i / 70), y); await p.mouse.up(); }, ms: 300 },
