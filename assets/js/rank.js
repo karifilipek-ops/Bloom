@@ -365,6 +365,7 @@
   // ---------- a barbell set: the weight ruler and rep stepper (rank-lift.js) ----------
   // The two hidden boxes, #value and #reps, are still the form's record of it. Like height, both numbers start as a
   // suggestion and don't count until they are the visitor's: moved, or tapped where they stand.
+  var HALF = { value: "weight", reps: "reps" };      // the form's name for each half of the set, and the ruler's
   var EASY_REPS = 5, liftAt = "", lift = RankLift.mount($("rk-lift"), { weight: 185, reps: EASY_REPS, unit: "lb", step: 5, min: 10, max: 785 }, function (now, field) {
     if (field === "weight") $("value").value = now.weightSet ? RankLift.format(now.weight) : "";
     else mine().reps = $("reps").value = now.repsSet ? now.reps : "";
@@ -579,17 +580,23 @@
     });
   });
 
-  function ifRight(field) { return "If " + lift.part(field).getAttribute("aria-valuetext").split(",")[0].replace(" ", "\u00a0") + " is right, tap it."; }
+  function askSet(gaps) {
+    var shown = gaps.map(function (n) { return lift.part(HALF[n]).getAttribute("aria-valuetext").split(",")[0].replace(" ", "\u00a0"); }).join(" or "), e;
+    e = new T.Problem(gaps[0], (gaps.length > 1 ? "Enter the weight you lifted and your reps." : gaps[0] === "value" ? "Enter the weight you lifted." : "Enter how many reps you did.") + " If " + shown + " is right, tap it.");
+    e.fields = gaps; return e;
+  }
   function noHeight() { return new T.Problem("height", "Set your height. If " + $("height").textContent + " is right, tap it."); }
-  // Muscle Mass needs three things. Whatever is still missing is asked for at once, so nobody is told off twice.
+  // Muscle Mass needs three things, and a lift two. Whatever is still missing is asked for at once, so nobody is told off twice.
   function missing() {
     var out = [];
     if (!(parseFloat($("value").value) > 0)) out.push("value");
+    if (test.kind === "lift") return mine().reps ? out : out.concat("reps");
     if (!A.height) out.push("height");
     if (!mine().fat) out.push("bf");
     return out;
   }
   function askFor(gaps) {
+    if (test.kind === "lift") return askSet(gaps);
     var weigh = gaps[0] === "value", tall = $("height").textContent, fat = fatNow() + "%", e;
     if (gaps.length === 1) e = weigh ? new T.Problem("value", "Enter your weight.") : gaps[0] === "height" ? noHeight() : new T.Problem("bf", "Set your body fat. If " + fat + " is right, tap it.");
     else if (weigh) e = new T.Problem("value", "Enter your weight, then set your " + (gaps.length === 3 ? "height and body fat." : gaps[1] === "height" ? "height." : "body fat."));
@@ -619,8 +626,7 @@
       }
     } else score = value;
     if (test.kind === "lift") {
-      if (!(value > 0)) throw new T.Problem("value", "Enter the weight you lifted. " + ifRight("weight"));
-      if (m.reps === "" || $("reps").validity.badInput) throw new T.Problem("reps", "Enter how many reps you did. " + ifRight("reps"));
+      var gaps = missing(); if (gaps.length) throw askFor(gaps);
       if (+m.reps !== Math.round(+m.reps)) throw new T.Problem("reps", "Enter whole reps only.");
       if (+m.reps < 1) throw new T.Problem("reps", "Enter at least 1 rep.");
       if (!(+m.reps <= 12)) throw new T.Problem("reps", "Use a set of 1 to 12 reps. The estimate is too rough past that.");
@@ -656,10 +662,10 @@
   }
   function problem(e, quiet) {     // quiet: the note they are already answering, now shorter. Nothing scrolls under their finger
     var id = e.field;
-    var set = test.kind === "lift" && { value: "weight", reps: "reps" }[id];      // which half of the ruler and stepper
-    B.error(entry, e.message, set ? "rk-lift" : id); lift.wrong(set || "");
+    var set = test.kind === "lift" && HALF[id];
+    B.error(entry, e.message, set ? "rk-lift" : id); lift.wrong(set ? (e.fields || [id]).map(function (n) { return HALF[n]; }).join(" ") : "");
     owing = e.fields && (quiet || e.fields.length > 1) ? { test: test.id, note: e.message } : null;
-    (e.fields || []).forEach(function (n) { if (n !== id) { $(n).closest(".field").classList.add("field-invalid"); $(n).setAttribute("aria-invalid", "true"); $(n).setAttribute("aria-describedby", (($(n).getAttribute("aria-describedby") || "") + " rk-error").trim()); } });
+    (e.fields || []).forEach(function (n) { if (n !== id) { var f = set ? lift.part(HALF[n]) : $(n); f.closest(".field").classList.add("field-invalid"); f.setAttribute("aria-invalid", "true"); f.setAttribute("aria-describedby", ((f.getAttribute("aria-describedby") || "") + " rk-error").trim()); } });
     var el = set ? lift.part(set) : $(id);
     if (!el) return;
     if (el.matches(".seg")) el = el.querySelector("button");

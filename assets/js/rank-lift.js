@@ -58,11 +58,11 @@
     return { size: z, unit: unit, x: 200 - (n * z * 0.4 + unit * 0.8 + 6) / 2, y: 48 + z * 20 / 76, wide: n * z * 0.4 };
   }
   function tone(set, wrong) { return wrong ? C.wrong : set ? C.ink : C.faint; }
-  // at: the weight under the marker. pressed: the button that is down. typed: what is in the exact field while it is open. wrong: "weight" or "reps"
+  // at: the weight under the marker. pressed: the button that is down. typed: what is in the exact field while it is open. wrong: "weight", "reps" or both, "weight reps"
   function draw(s, at, pressed, typed, wrong) {
     var typing = typed != null, t = typing ? typed : format(s.weight), b = big(t), lo = lowest(s), hi = highest(s), pos = at / s.step, svg, j, x, seen, tenth;
     svg = button(53, 48, -1, pressed === "w-", s.weight <= lo) + button(347, 48, 1, pressed === "w+", s.weight >= hi);
-    if (!typing) svg += text(b.x, b.y, t, b.size, tone(s.weightSet, wrong === "weight"), "start");
+    if (!typing) svg += text(b.x, b.y, t, b.size, tone(s.weightSet, /weight/.test(wrong)), "start");
     svg += text(b.x + b.wide + 6, b.y - 1, s.unit, b.unit, s.weightSet || typing ? C.sub : C.faint, "start");
     for (j = Math.floor(pos) - 12; j <= Math.floor(pos) + 12; j++) {
       if (j * s.step < lo - 1e-8 || j * s.step > hi + 1e-8) continue;
@@ -74,7 +74,7 @@
     }
     svg += '<rect x="198.5" y="85" width="3" height="40" rx="1.5" fill="' + C.accent + '"/><path d="M194 81h12l-6 7Z" fill="' + C.accent + '"/>';
     svg += line(24, 163, 376, 163, C.track, 1.25) + text(33, 207, "REPS", 23, C.sub, "start");
-    return svg + button(213, 201, -1, pressed === "r-", s.reps <= 1) + text(280, 215, s.reps, 53, tone(s.repsSet, wrong === "reps")) + button(347, 201, 1, pressed === "r+", s.reps >= MAX_REPS);
+    return svg + button(213, 201, -1, pressed === "r-", s.reps <= 1) + text(280, 215, s.reps, 53, tone(s.repsSet, /reps/.test(wrong))) + button(347, 201, 1, pressed === "r+", s.reps >= MAX_REPS);
   }
 
   // ---------- the control ----------
@@ -139,7 +139,8 @@
       if (press.button) { step(id); timer = setTimeout(again, FEEL.hold); }
     }
     function move(e) {
-      var p = press; if (!p || p.button || e.pointerId !== p.pointer) return;
+      var p = press; if (!p || e.pointerId !== p.pointer) return;
+      if (p.button) { if (!p.left && Math.abs(e.clientY - p.y) > 5) p.left = e.timeStamp; return; }      // when the thumb set off: see cancelled()
       var dx = (e.clientX - p.x) * p.k, dy = (e.clientY - p.y) * p.k, now = e.timeStamp, dt = now - p.last;      // when the finger moved, not when a busy page heard of it
       if (!p.moved && Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) return finish();      // on its way up or down the page
       if (!p.moved && Math.abs(dx) <= 4) return;
@@ -170,7 +171,7 @@
     // The browser took the finger for a scroll, so it was never meant for this: back to what it was. A button held for a while was.
     function cancelled(e) {
       if (!press || e.pointerId !== press.pointer) return;
-      var p = finish(); if (p.button && e.timeStamp - p.since > 1000) return;
+      var p = finish(); if (p.button && (p.left || e.timeStamp) - p.since > 1000) return;      // a real hold, let go into a scroll: keep it
       var field = p.id.charAt(0) === "w" ? "weight" : "reps", set = field + "Set";
       if (s[field] === p.was[field] && s[set] === p.was[set]) return;
       s[field] = p.was[field]; s[set] = p.was[set]; rest(); render(); onEdit(Object.assign({}, s), field);
