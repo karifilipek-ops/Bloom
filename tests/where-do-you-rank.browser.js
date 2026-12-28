@@ -209,6 +209,33 @@ const CASES = {
     await t.to("squat"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.closed(); await t.pick("bench_press"); await p.waitForFunction(() => /^Bench/.test(document.getElementById("rk-result-h").textContent)); eq(await now(), gen + " / 250 / Vs gen pop", "another test and back: the comparison and the What If are as they were");
     await p.click("#rk-change"); await p.fill("#value", "205"); await p.click("#rk-submit"); await t.closed(); ok(/^Better than .* who lift \/ 205 \/ Vs lifters$/i.test(await now()), "a new number opens on lifters, with the What If on it: " + await now()); await t.done("own answers");
   },
+  async "the graph grows as the page scrolls, and nothing under it moves"() {
+    const move = { context: { reducedMotion: "no-preference", viewport: { width: 390, height: 700 } } };
+    const at = (p, sel, below) => p.evaluate(([a, b]) => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return { h: Math.round(r(a).height), under: r(b).top, y: scrollY }; }, [sel, below]);
+    // every frame of a wheel scroll down and back: how tall the graph is, and where the thing under it stands
+    const film = async (p, sel, below) => {
+      await p.evaluate(([a, b]) => { window.F = []; window.filming = true; const r = (q) => document.querySelector(q).getBoundingClientRect(); (function t() { F.push([scrollY, r(a).height, r(b).top]); if (filming) requestAnimationFrame(t); })(); }, [sel, below]);
+      await p.mouse.move(200, 400); for (const by of [5, -5]) for (let i = 0; i < 12; i++) { await p.mouse.wheel(0, by); await p.waitForTimeout(30); }
+      await p.waitForTimeout(200); return p.evaluate(() => { filming = false; return F; });
+    };
+    const steady = (F, low, what) => { const g = F.filter((x) => x[1] > low && x[1] < low + 40), off = Math.max(0, ...g.map((x) => Math.abs(x[2] - F[0][2])));
+      ok(g.length > 8, `${what}: it grows a little at a time (${g.length} frames)`); ok(off < 1, `${what}: what is under it holds still (${off.toFixed(2)}px)`); eq(Math.round(F[F.length - 1][1]), low, `${what}: back at the top it is its usual size`); };
+    const t = await open(move), p = t.page; await p.goto(URL_); await p.waitForTimeout(2600);
+    steady(await film(p, "#rk-demo", "#rk-picker"), 124, "the example");
+    await t.bench(315); await p.waitForTimeout(2300);
+    steady(await film(p, "#rk-chart", ".rk-if"), 133, "a result");
+    // grown: the slider still works, and its marker stands on the taller curve
+    await p.evaluate(() => scrollTo(0, 60)); await p.waitForTimeout(200); eq((await at(p, "#rk-chart", ".rk-if")).h, 173, "40px taller");
+    const box = await p.locator("#rk-range").boundingBox(); await p.mouse.move(box.x + box.width * 0.5, box.y + box.height / 2); await p.mouse.down(); await p.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2, { steps: 8 });
+    await p.mouse.up(); await p.waitForTimeout(500); let now = await at(p, "#rk-chart", ".rk-if"); eq(now.h, 173, "dragging the slider keeps it tall"); eq(now.y, 60, "and the page where it was");
+    const what = () => p.evaluate(() => { const s = document.querySelector("#rk-chart svg"), d = s.querySelector(".rk-drop"); return { v: document.getElementById("rk-what").value, in: s.getBoundingClientRect().height <= document.getElementById("rk-chart").getBoundingClientRect().height + 1, drop: !!d }; });
+    const w = await what(); ok(w.v !== "315" && w.in, "the What If is on the graph: " + JSON.stringify(w));
+    await p.evaluate(() => scrollTo(0, 20)); await p.waitForTimeout(200); eq((await what()).v, w.v, "scrolling keeps the What If"); eq((await at(p, "#rk-chart", ".rk-if")).h, 153, "at the size for that place");
+    // another test, and a refresh, start at the top at the usual size
+    await p.evaluate(() => scrollTo(0, 60)); await t.to("squat"); await p.fill("#value", "315"); await p.click("#rk-submit"); await t.results(); await p.waitForTimeout(2300); now = await at(p, "#rk-chart", ".rk-if"); eq(now.h + " " + now.y, "133 0", "the next result opens at the top");
+    await p.evaluate(() => scrollTo(0, 60)); await p.waitForTimeout(200); await p.reload(); await p.waitForTimeout(1500); now = await at(p, "#rk-chart", ".rk-if"); eq(now.h, 133 + Math.min(40, now.y), "after a refresh the size fits the place"); await t.done("grow");
+    const u = await open(), q = u.page; await u.bench(315); await q.evaluate(() => scrollTo(0, 60)); await q.waitForTimeout(200); eq((await at(q, "#rk-chart", ".rk-if")).h, 133, "reduced motion: it stays its usual size"); await u.done("grow calm");
+  },
   async "Back, then Forward at once: the form that opens again works"() {
     const t = await open({ context: { reducedMotion: "no-preference" } }), p = t.page; await t.bench(); await p.waitForTimeout(700);
     for (const wait of [0, 60, 120, 200]) {

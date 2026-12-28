@@ -39,7 +39,7 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <script>/* A refresh with a result up: hold the tool until rank.js has it back (rank.css, "rk-wait") */
   (function(b){try{if((history.state||{}).rk&&sessionStorage.getItem("bm.answers:"+location.pathname)&&!localStorage.getItem("bm.resume")){b.classList.add("rk-wait");setTimeout(function(){b.classList.remove("rk-wait")},4000)}}catch(e){}})(document.body)</script>
-  <main class="wrap">
+  <div class="rk-hold"><main class="wrap">
     <!-- 1. The tool's home: the example card, then the tests. Written out here, exactly as rank.js draws it: the trip from the site's home page measures both before the scripts have run (tests/page-trips.browser.js) -->
     <header class="hero sm rk-hero" id="rk-hero"><div class="rk-hero-in">
       <h1 id="rk-title" tabindex="-1">Where Do You Rank?</h1>
@@ -125,7 +125,7 @@
         <p class="rk-sr" id="rk-live" role="status"></p>
       </div>
     </form>
-  </main>
+  </main><div class="rk-gap" id="rk-gap" aria-hidden="true"></div></div>
 
   <dialog class="rk-sheet results ph-no-capture" id="rk-sheet" aria-labelledby="rk-sheet-h"><div class="rk-sheet-in">
     <div class="rk-sheet-top"><h2 id="rk-sheet-h">Data &amp; method</h2><button type="button" class="rk-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2 2l10 10M12 2 2 12"/></svg></button></div>
