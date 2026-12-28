@@ -75,7 +75,7 @@ how many people you beat on a bell curve, then try a What If. Built from Tony's 
 | `where-do-you-rank/data/*.json` | One file per test, generated. Never edit by hand |
 | `assets/js/rank-engine.js` | The scoring: a result in, the share of people below, level and above out (`window.BodymathRank`, or `require` in Node) |
 | `assets/js/rank-tests.js` | The 13 tests: which group each answer is compared with, units, limits, formats and all the wording |
-| `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share cards. Its colours are at the top (`C`, `LEFT`, `RIGHT`); the example on the home is `landing()` |
+| `assets/js/rank-chart.js` | The curve and its labels, as SVG for the page and on a canvas for the share cards. Its colours are at the top (`C`, `LEFT`, `RIGHT`); the example on the home is `landing()`. Both graphs grow 40px taller as the page scrolls, with everything under them held still: `stretch()` in `rank.js` |
 | `assets/js/rank-share.js` | The two share cards: story 1080 × 1920, sticker 1080 × 1080 with see-through corners. Every position is in `LOOK` |
 | `assets/js/rank.js`, `assets/css/rank.css` | The page itself; every rule is scoped to `body.rank`. The picker is section 1 of the CSS and `drawPicker()` |
 | `assets/icons/rank/`, `assets/icons/where-do-you-rank.svg`, `assets/img/og/where-do-you-rank.png` | Icons and share image |
@@ -185,7 +185,7 @@ site's components (sections, segmented buttons, weight stepper and unit tab, res
 | File | What it does |
 |---|---|
 | `fiber-calculator/index.html` | The page: form, results, High Fiber Foods block, FAQ, head tags |
-| `fiber-calculator/foods.csv` | The only copy of the food data (40 foods), exactly as supplied in Bodymath-Fiber-v2 |
+| `fiber-calculator/foods.csv` | The only copy of the food data (40 foods), with the USDA record or label behind each row |
 | `assets/js/fiber-math.js` | Pure math, no DOM: targets, maintenance, unit conversion (`window.BloomFiber`, or `require` in Node) |
 | `assets/js/fiber.js` | The form and results |
 | `assets/js/fiber-foods.js` | The food list (loads `foods.csv` once; CSV parsing and ranking are exported for the tests) |
@@ -204,7 +204,10 @@ is unchanged), `sitemap.xml` and `tools/spacing-check.js`.
   calculator list as `fiber`, so it sends `calculator_used` and `calculator_error` with the calculator's name only,
   never what was entered or the result.
 - **Updating the food data.** Edit `fiber-calculator/foods.csv` only (columns `food, serving_size, calories,
-  fiber_g, fiber_g_per_100_cal`). The page shows the values as written and never recalculates them; it only drops
+  fiber_g, fiber_g_per_100_cal, source, grams`). `source` is the food's FDC ID in USDA FoodData Central (SR Legacy) and
+  `grams` the weight of the serving; four rows come from package labels instead. Calories are rounded to 1 and fiber to
+  0.5 from the unrounded USDA values. Portions match so foods compare fairly: beans, peas and lentils 1/2 cup cooked,
+  other vegetables 1 cup, nuts and seeds 1 oz, fruit 1 cup or 1 medium piece. The page shows the values as written and never recalculates them; it only drops
   trailing zeros (`15.0` shows as 15) and shows 1/2, 1/4 and 1 1/2 as fraction glyphs in the serving line.
   "Per serving" ranks by `fiber_g`, "Per 100 cal" by `fiber_g_per_100_cal`, most first, with ties in file order;
   bars are each value over the largest. If you add or remove foods, update the "40" in the panel title, the
