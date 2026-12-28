@@ -777,6 +777,10 @@ body.clean .form-error.at-button[hidden] { display: none; }
 .form-error .err-go { font: inherit; color: inherit; background: none; border: 0; padding: 12px 0; margin: -12px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
 .form-error .err-go:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; border-radius: 8px; }
 body.clean .field-invalid input { border: 2px solid var(--err); background: #fff8f9; }
+/* a slider that hasn't been set yet: its number is grey like an example, and an error turns the number red (a slider has no box) */
+body.clean .field.is-unset label .val, body.clean .field.is-unset #bf-out { color: #6b6b6b; }
+body.clean .field-invalid input[type="range"] { border: 0; background: transparent; }
+body.clean .field-invalid:has(input[type="range"]) label .val { border-color: var(--err); }
 body.clean .field-invalid > label, body.clean .field-invalid > .label { color: var(--err); }
 
 /* body fat examples: each label sized to its text */

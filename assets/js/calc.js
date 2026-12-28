@@ -293,7 +293,7 @@ window.Bloom = (function () {
     if (!keeps()) return;
     var form = document.getElementById("form"), a = { shown: !document.getElementById("results").hidden, choices: {}, fields: {} };
     $$(".seg[data-name]", form).forEach(function (g) { a.choices[g.dataset.name] = g.dataset.value; });
-    $$("input[id], select[id]", form).forEach(function (e) { a.fields[e.id] = e.value; });
+    $$("input[id], select[id]", form).forEach(function (e) { if (!e.hasAttribute("data-unset")) a.fields[e.id] = e.value; });
     try { sessionStorage.setItem(KEEP, JSON.stringify(a)); } catch (e) {}
   });
   document.addEventListener("DOMContentLoaded", function () {      // after the page's own script
@@ -312,7 +312,7 @@ window.Bloom = (function () {
       });
       $$("input[id], select[id]", form).forEach(function (e) {
         var v = a.fields[e.id], out = document.getElementById(e.id + "-out");
-        if (v == null || (e.value === v && (!out || out.textContent === v))) return;      // already right, a slider nobody has set included
+        if (v == null || (e.value === v && !e.hasAttribute("data-unset") && (!out || out.textContent === v))) return;      // already right, a slider nobody has set included
         e.value = v;
         ["input", "change"].forEach(function (ev) { e.dispatchEvent(new Event(ev, { bubbles: true })); });
       });
@@ -328,7 +328,7 @@ window.Bloom = (function () {
     if (!link || !form) return;
     var a = { to: link.pathname, t: Date.now(), choices: {}, fields: {} };
     CARRIED.choices.forEach(function (n) { var g = $('.seg[data-name="' + n + '"]', form); if (g) a.choices[n] = g.dataset.value; });
-    CARRIED.fields.forEach(function (id) { var f = document.getElementById(id); if (f && f.value) a.fields[id] = f.value; });
+    CARRIED.fields.forEach(function (id) { var f = document.getElementById(id); if (f && f.value && !f.hasAttribute("data-unset")) a.fields[id] = f.value; });
     try { sessionStorage.setItem(CARRY, JSON.stringify(a)); } catch (err) {}
   });
   document.addEventListener("DOMContentLoaded", function () {
@@ -395,9 +395,18 @@ window.Bloom = (function () {
   // Until the visitor sets it, the slider starts somewhere ordinary for the sex picked and follows a change of sex:
   // 20% for men, 28% for women (as on Where Do You Rank). One start for both told women they burn too much.
   var BF_START = { m: 20, f: 28 };
+  // A slider marked data-unset has to be set by the visitor, as on Where Do You Rank: until it is moved, tapped where it stands or
+  // picked from the pictures it is grey, no picture is picked, isSet() is false and the mark stays on it.
   function bodyFat(ownStart) {      // ownStart: the page sets the slider itself (Where Do You Rank)
-    var bf = document.getElementById("bf"), bfOut = document.getElementById("bf-out");
+    var bf = document.getElementById("bf"), bfOut = document.getElementById("bf-out"), ask = bf.hasAttribute("data-unset");
     var theirs = ownStart || +bf.value !== BF_START.m && +bf.value !== BF_START.f;      // the browser can put a set slider back by itself
+    function mark() {
+      if (!ask) return;
+      if (theirs) bf.removeAttribute("data-unset"); else bf.setAttribute("data-unset", "");
+      bf.closest(".field").classList.toggle("is-unset", !theirs);
+      bf.setAttribute("aria-valuetext", bf.value + "%" + (theirs ? "" : ", not set yet"));
+    }
+    function changed() { bf.dispatchEvent(new Event("input", { bubbles: true })); }
     function renderGuide(s) {
       if (!theirs) { bf.value = BF_START[s]; bfOut.textContent = bf.value; }
       var wrap = document.getElementById("bf-cards");
@@ -408,17 +417,29 @@ window.Bloom = (function () {
           art + '<span class="r">' + g[1] + "</span></button>";
       }).join("");
       $$(".bf-card", wrap).forEach(function (c) {
-        c.addEventListener("click", function () { theirs = true; bf.value = c.dataset.val; bfOut.textContent = bf.value; markGuide(); });
+        c.addEventListener("click", function () { theirs = true; bf.value = c.dataset.val; bfOut.textContent = bf.value; markGuide(); if (ask) changed(); });
       });
       markGuide();
     }
     function markGuide() {
+      mark();
       var v = parseFloat(bf.value), cards = $$(".bf-card"), best = null, d = 1e9;
       cards.forEach(function (c) { var dd = Math.abs(c.dataset.val - v); if (dd < d) { d = dd; best = c; } });
-      cards.forEach(function (c) { c.setAttribute("aria-pressed", c === best ? "true" : "false"); });
+      cards.forEach(function (c) { c.setAttribute("aria-pressed", c === best && (theirs || !ask) ? "true" : "false"); });
     }
     bf.addEventListener("input", function () { theirs = true; bfOut.textContent = bf.value; markGuide(); });
-    return { render: renderGuide, value: function () { return parseFloat(bf.value); } };
+    if (ask) {
+      var yes = function () { if (!theirs) changed(); }, before = null;
+      bf.addEventListener("pointerdown", function () { before = { value: bf.value, theirs: theirs }; });
+      bf.addEventListener("pointercancel", function () {      // a scroll that began on the slider: it goes back to how it was
+        if (before && !before.theirs) { theirs = false; bf.value = before.value; bfOut.textContent = bf.value; markGuide(); }
+        before = null;
+      });
+      bf.addEventListener("pointerup", yes);
+      bf.addEventListener("click", yes);      // its label
+      bf.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !theirs) { e.preventDefault(); yes(); } });
+    }
+    return { isSet: function () { return !ask || !!theirs; }, render: renderGuide, value: function () { return parseFloat(bf.value); } };
   }
 
   return {

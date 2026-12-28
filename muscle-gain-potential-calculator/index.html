@@ -83,7 +83,7 @@
         </div>
         <div class="field full">
           <label for="bf">Current body fat: <span class="val"><span id="bf-out">20</span>%</span></label>
-          <input type="range" id="bf" min="4" max="60" step="1" value="20">
+          <input type="range" id="bf" min="4" max="60" step="1" value="20" data-unset>
           <div class="range-ends"><span id="bf-low">4%</span><span>60%</span></div>
           <details class="bf-guide">
             <summary>Not sure? See examples</summary>
@@ -100,7 +100,7 @@
         <div class="field">
           <label for="tbf">Target body fat at your peak</label>
           <div class="unit-wrap"><input type="number" id="tbf" inputmode="decimal" min="5" max="35" value="10"><span class="u">%</span></div>
-          <div class="hint">The body fat you'd want to carry at your best. 10% is a lean, sustainable target for most men; around 20% for most women.</div>
+          <div class="hint">The body fat you'd want at your best: about 10% for most men, 20% for most women. It changes your goal weight, not how much muscle you can build.</div>
         </div>
         <div class="field">
           <span class="label" id="years-l">Years of proper training</span>
@@ -152,7 +152,7 @@
         <details class="method">
           <summary>How this is calculated</summary>
           <div class="body">
-            <p><strong>Muscle potential:</strong> Casey Butt's model, built from the measurements of top drug-free bodybuilders. Bigger wrists and ankles mean a bigger frame, which can carry more muscle. Maximum lean mass (lb) = height<sup>1.5</sup> × (√wrist ÷ 22.667 + √ankle ÷ 17.0104) × (1 + target body fat% ÷ 224), using inches.</p>
+            <p><strong>Muscle potential:</strong> Casey Butt's model, built from the measurements of top drug-free bodybuilders. Bigger wrists and ankles mean a bigger frame, which can carry more muscle. Maximum lean mass (lb) = height<sup>1.5</sup> × (√wrist ÷ 22.667 + √ankle ÷ 17.0104) × (1 + body fat% ÷ 224), using inches, and 10% body fat for men or 20% for women. Your target body fat only changes your goal weight.</p>
             <p><strong>Realistic vs. maximum:</strong> some "natural" champions in the original data likely weren't, and they were the genetic elite anyway. So treat the maximum as an absolute ceiling and the realistic number (95%) as what most dedicated lifters can expect.</p>
             <p><strong>Timeline:</strong> Lyle McDonald's estimates for gains per year of proper training: men about 20–25 lb in year 1, 10–12 lb in year 2, 5–6 lb in year 3, then 2–3 lb a year. Women gain about half that. Those are the most a year can give you here. Gains also slow down as you get closer to your limit, so no year is more than about half of what you have left to build. The half is my own rule of thumb.</p>
             <p><strong>Women:</strong> Butt's model was built from male data, so for women I set the ceiling at 82% of the men's number and the tape measurements at 90%. That's my estimate, based on studies comparing how much muscle male and female athletes carry for their height. Treat it as a rough ceiling.</p>
@@ -251,7 +251,8 @@
         // Name the box that's empty; then catch typos, such as centimeters typed while the page is in inches.
         var wrong = missing || (!metric && B.num("height-in") >= 12 ? "height-in" : hIn < 48 || hIn > 90 ? (metric ? "height-cm" : "height-ft")
           : lb < 66 || lb > 661.5 ? "weight" : wIn < 4.5 || wIn > 11 ? "wrist" : aIn < 6 || aIn > 15 ? "ankle" : "");
-        var thin = !wrong && lb * (1 - bodyFat.value() / 100) / B.LB_PER_KG / Math.pow(hIn * 0.0254, 2) < 11;      // less lean weight than a body can live on: a typo or a slip of the slider
+        var unset = !wrong && !bodyFat.isSet();
+        var thin = !wrong && !unset && lb * (1 - bodyFat.value() / 100) / B.LB_PER_KG / Math.pow(hIn * 0.0254, 2) < 11;      // less lean weight than a body can live on: a typo or a slip of the slider
         var least = s === "f" ? 8 : 3;
         var EMPTY = { "height-in": "Please add the inches to your height (0 if there are none).", "height-ft": "Please enter your height.", "height-cm": "Please enter your height.", weight: "Please enter your weight.", wrist: "Please measure and enter your wrist.", ankle: "Please measure and enter your ankle." };
         var LIMITS = {
@@ -259,11 +260,13 @@
           weight: "weight: it should be between " + (metric ? "30 and 300 kg." : "66 and 660 lb."),
           wrist: "wrist: it should be between " + (metric ? "11.5 and 27.5 cm." : "4.5 and 11 inches."), ankle: "ankle: it should be between " + (metric ? "15.5 and 38 cm." : "6 and 15 inches.") };
         if (!B.error(form, missing ? EMPTY[missing] : wrong ? "Please check your " + LIMITS[wrong] :
+            unset ? "Please set your body fat. If " + bodyFat.value() + "% is right, tap it." :
             thin ? "Please check your weight and body fat: together they leave too little lean weight." :
             !(tbf >= least && tbf <= 40) ? "Please enter a target body fat between " + least + "% and 40%." : !years() ? "Please pick how long you've been training." : "",
-            wrong || (thin ? "weight" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
+            wrong || (unset ? "bf" : thin ? "weight" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
 
-        var maxLbm = Math.pow(hIn, 1.5) * (Math.sqrt(wIn) / 22.667 + Math.sqrt(aIn) / 17.0104) * (1 + tbf / 224) * (s === "f" ? WOMEN : 1);
+        // Butt's body fat term is held at 10% (20% for women): a higher target isn't more muscle, so it only changes the goal weight below
+        var maxLbm = Math.pow(hIn, 1.5) * (Math.sqrt(wIn) / 22.667 + Math.sqrt(aIn) / 17.0104) * (1 + (s === "f" ? 20 : 10) / 224) * (s === "f" ? WOMEN : 1);
         var realLbm = maxLbm * 0.95;
         // Extra body fat brings lean tissue with it that training didn't build. Above 20% body fat (30% for women), a quarter of the
         // extra weight counts as that, so what's left is your lean weight if you were back at 20% (or 30%).
@@ -282,8 +285,8 @@
           ? "You could still build about " + f1(W(left)) + wu + " of muscle (" + f1(W(maxLbm - nowLbm)) + wu + " to your absolute max)."
           : left > -0.5 ? "You're right at your realistic limit. " + f1(W(maxLbm - nowLbm)) + wu + " more would be the absolute max."
           : nowLbm < maxLbm ? "You're past the realistic limit. Only " + f1(W(maxLbm - nowLbm)) + wu + " stands between you and the absolute max."
-          : nowLbm > maxLbm * 1.05 ? "That's well above the model's drug-free maximum, so double-check your weight and body fat."
-          : "You're at or beyond the model's maximum. Elite genetics (or a body fat estimate worth double-checking).";
+          : nowLbm > maxLbm * 1.15 ? "That's far above what this calculator expects for your frame, so double-check your weight and body fat."
+          : "You're " + (pct > 100.5 ? "above" : "right at") + " the most this calculator expects for your frame. That's rare, so make sure your body fat is right.";
 
         // The bar runs from 0 to the max, so it fills as far as the percentage says
         var at = function (v) { return Math.max(0, Math.min(100, v / maxLbm * 100)); };
@@ -297,7 +300,7 @@
         document.getElementById("g-tick").textContent = "Realistic limit: " + f1(W(realLbm)) + wu + " lean";
         document.getElementById("g-pin-t").textContent = f1(W(nowLbm)) + wu + (extra >= 0.5 ? " lean*" : " lean");
 
-        document.getElementById("r-check").hidden = !(yrs === 0 && pct >= 82 && nowLbm <= maxLbm * 1.05);
+        document.getElementById("r-check").hidden = !(yrs === 0 && pct >= 82 && nowLbm < maxLbm);
         var extraP = document.getElementById("r-extra"); extraP.hidden = !(extra >= 0.5);
         extraP.textContent = extraP.hidden ? "" : "*You carry about " + f1(W(nowLbm + extra)) + wu + " of lean weight. About " + f1(W(extra)) + wu + " of it comes with extra body fat, so it isn't counted as muscle you've built.";
 
@@ -331,7 +334,7 @@
         document.getElementById("r-timeline").innerHTML = bars;
         document.getElementById("r-timeline-note").textContent = left > 0.5
           ? "About " + f1(total / 10) + wu + " of muscle in " + y + " year" + (y > 1 ? "s" : "") + " with proper training and nutrition" + (!remaining ? ", which gets you to your realistic potential." : ". The other " + f1(remaining / 10) + wu + " comes slowly after that" + (remaining > last ? ", at " + f1(last / 10) + wu + " a year or less" : "") + ": around " + more + " more year" + (more > 1 ? "s." : ".")) + (yrs && gains.length > 1 ? " These years count from today, not from when you started lifting." : "")
-          : nowLbm > maxLbm * 1.05 ? "There's nothing to plan until those numbers are right." : "Gains from here come slowly: think fine-tuning, not big jumps.";
+          : nowLbm > maxLbm * 1.15 ? "Check those numbers first, then you'll see what's left to build." : nowLbm >= maxLbm ? "You're already past what this calculator can plan for." : "Gains from here come slowly: think fine-tuning, not big jumps.";
 
         B.show(document.getElementById("results"));
       });
