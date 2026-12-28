@@ -366,7 +366,7 @@ window.Bloom = (function () {
     box.hidden = false;
     if (field && !window.BMSaveSource) {      // the box it means can be a screen or more above the button: offer the way there (1-Rep Max and Where Do You Rank have their own forms)
       var at = field.getBoundingClientRect();
-      if (at.top < 0 || at.bottom > window.innerHeight) {
+      if (at.top < 100 || at.bottom > window.innerHeight) {
         var go = document.createElement("button");
         go.type = "button"; go.className = "err-go"; go.textContent = "Show me";
         go.addEventListener("click", function () {
@@ -377,6 +377,9 @@ window.Bloom = (function () {
         box.appendChild(document.createTextNode(" ")); box.appendChild(go);
       }
     }
+    // With the button at the bottom of the screen the message landed just below it, and Calculate looked dead: bring it up into view
+    var under = box.getBoundingClientRect().bottom + 16 - window.innerHeight;
+    if (under > 0) window.scrollBy({ top: under, behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     if (field) {
       field.classList.add("field-invalid");
       var clear = function () { field.classList.remove("field-invalid"); box.hidden = true; input.removeEventListener("input", clear); };
