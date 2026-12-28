@@ -186,6 +186,26 @@
       "permanent": false
     },
     {
+      "source": "/strength-standards-calculator",
+      "destination": "/1-rep-max-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/strength-standards-calculator/",
+      "destination": "/1-rep-max-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/strength-standards-calculator/:path+",
+      "destination": "/1-rep-max-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/strength-standards-calculator/:path+/",
+      "destination": "/1-rep-max-calculator/",
+      "permanent": true
+    },
+    {
       "source": "/about-tony",
       "destination": "/",
       "permanent": true

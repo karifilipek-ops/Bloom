@@ -1,0 +1,77 @@
+// Films real movement on the site, frame by frame, into one picture per movement: look at these before anything goes live.
+//   python3 -m http.server 8765 (in the repo), then   node tools/motion/film.js <folder for the pictures> [only these] [width]
+//   e.g. node tools/motion/film.js /tmp/film trip:/fiber-calculator/,rank:calculate 390
+// CALM=1 films with reduced motion.
+// trip:<path>, back:<path> and direct:<path> (opened from a shared link, then home) work for every tool on the home page, so a new page can be laid beside an established one.
+const { chromium } = require("playwright");
+const fs = require("fs");
+const BASE = process.env.BASE || "http://localhost:8765", OUT = process.argv[2], ONLY = process.argv[3] ? process.argv[3].split(",") : null, WIDTH = +process.argv[4] || 390;
+const RANK = "/where-do-you-rank/";
+const sleep = (p, ms) => p.waitForTimeout(ms);
+const openHome = async (p, path) => { await p.goto(BASE + "/"); await sleep(p, 2500); await p.locator(`main.home .tiles a.tile[href="${path}"]`).scrollIntoViewIfNeeded(); await sleep(p, 300); };
+const openTool = async (p) => { await p.goto(BASE + RANK); await sleep(p, 2600); };
+const openForm = async (p, id = "squat", cat = "strength") => { await openTool(p); if (cat !== "strength") { await p.click("#rk-tab-" + cat); await sleep(p, 500); } await p.click(`[data-test=${id}]`); await sleep(p, 700); };
+const fill = async (p) => { await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.fill("#reps", "1"); await sleep(p, 200); };
+const openResult = async (p) => { await openForm(p); await fill(p); await p.click("#rk-submit"); await sleep(p, 2600); };
+const openTwo = async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 600); await p.fill("#value", "405"); await p.fill("#reps", "1"); await p.click("#rk-submit"); await sleep(p, 2600); };
+const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-calculator/"); await sleep(p, 1800); await p.click(`[data-name=lift] [data-value=${lift}]`); await p.fill("#weight", "225"); await p.click('[data-name=reps] [data-value="5"]'); await sleep(p, 300); };
+const SCENES = {
+  "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
+  "rank:sheet": { before: openTool, act: (p) => p.click("[data-test=squat]"), ms: 700 },
+  "rank:close": { before: openForm, act: (p) => p.click("#rk-entry .rk-x"), ms: 600 },
+  "rank:category": { before: openTool, act: (p) => p.click("#rk-tab-body"), ms: 500 },
+  "rank:error": { before: openForm, act: (p) => p.click("#rk-submit"), ms: 500 },
+  "rank:calculate": { before: async (p) => { await openForm(p); await fill(p); }, act: (p) => p.click("#rk-submit"), ms: 2500 },
+  "rank:calculate-scrolled": { size: [390, 600], before: async (p) => { await openTool(p); await p.evaluate(() => scrollTo(0, 260)); await p.click("[data-test=pull_ups]"); await sleep(p, 700); await p.click("#sex [data-value=m]"); await p.fill("#value", "12"); await sleep(p, 200); }, act: (p) => p.click("#rk-submit"), ms: 1200 },
+  "rank:next-test": { before: async (p) => { await openResult(p); await p.click("[data-test=deadlift]"); await sleep(p, 700); await p.fill("#value", "405"); await p.fill("#reps", "1"); }, act: (p) => p.click("#rk-submit"), ms: 2500 },
+  "rank:result-to-result": { before: openTwo, act: (p) => p.click("[data-test=squat]"), ms: 800 },
+  "rank:result-category": { before: openResult, act: (p) => p.click("#rk-tab-cardio"), ms: 500 },
+  "rank:crowd-then-drag": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24, x = (f) => b.x + 12 + (b.width - 24) * f; await p.click("#rk-who button:last-child"); await p.mouse.move(x(0.5), y); await p.mouse.down(); for (let i = 0; i <= 30; i++) await p.mouse.move(x(0.5 - 0.3 * i / 30), y); await p.mouse.up(); }, ms: 300 },
+  "rank:crowd": { before: openResult, act: (p) => p.click("#rk-who button:last-child"), ms: 600 },
+  "rank:slider": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24; const x = (f) => b.x + 12 + (b.width - 24) * f; await p.mouse.move(x(0.82), y); await p.mouse.down(); for (let i = 0; i <= 70; i++) await p.mouse.move(x(0.95 - 0.8 * i / 70), y); await p.mouse.up(); }, ms: 300 },
+  "rank:fat-ask": { before: async (p) => { await openForm(p, "ffmi", "body"); await p.click(".bf-guide summary"); await sleep(p, 300); await p.locator("#bf-sex").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: (p) => p.click("#bf-sex [data-value=m]"), ms: 900 },
+  "rank:height": { before: async (p) => { await openForm(p, "height", "body"); await p.click("#sex [data-value=m]"); await p.click('.rk-hb[data-dir="1"]'); await sleep(p, 300); }, act: (p) => p.click("#rk-submit"), ms: 2300 },
+  "rank:share": { before: openResult, act: (p) => p.click("#rk-share"), ms: 800 },
+  "rank:share-tabs": { before: async (p) => { await openResult(p); await p.click("#rk-share"); await sleep(p, 900); }, act: (p) => p.click("#rk-kind-sticker"), ms: 600 },
+  "rank:all-tests": { before: openResult, act: (p) => p.click("#rk-back"), ms: 1000 },
+  // An answer changes while an old result is up: the result goes, and nothing above it may move.
+  "tdee:change": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); await p.fill("#weight", "180"); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.locator("#steps").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: (p) => p.click("[data-name=hours] button >> nth=2"), ms: 700 },
+  "tdee:calculate-low": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); await p.fill("#weight", "180"); await p.setViewportSize({ width: p.viewportSize().width, height: 420 }); await p.evaluate(() => { const b = document.querySelector("#form [type=submit]").getBoundingClientRect(); window.scrollBy(0, b.top - 150); }); await sleep(p, 500); }, act: (p) => p.click("#form [type=submit]"), ms: 1400 },
+  // From the result to the next calculator, then browser Back: the answers and the result are simply there.
+  "tdee:browser-back": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); await p.click("[data-name=sex] [data-value=f]"); await p.fill("#weight", "150"); await p.click("#form [type=submit]"); await sleep(p, 1800); await p.click("a.next-card"); await sleep(p, 2200); }, act: (p) => p.goBack(), ms: 1600 },
+  "tdee:browser-back-top": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); await p.goto(BASE + "/protein-calculator-1/"); await sleep(p, 2200); }, act: (p) => p.goBack(), ms: 1800 },
+  "tdee:sex": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); }, act: (p) => p.click("[data-name=sex] [data-value=f]"), ms: 600 },
+  "tdee:pace": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); await p.fill("#weight", "180"); await p.click("[data-name=hours] button >> nth=2"); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.locator(".goal-target").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: (p) => p.click("#g-pace button >> nth=1"), ms: 800 },
+  "tdee:goal-greyed": { before: async (p) => { await p.goto(BASE + "/calorie-calculator-tdee/"); await sleep(p, 1500); await p.fill("#weight", "180"); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.locator(".goal-target").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: async (p) => { await p.click("[data-name=goal] [data-value=bulk]"); await sleep(p, 600); await p.click("[data-name=goal] [data-value=cut]"); }, ms: 1300 },
+  "orm:calculate": { before: async (p) => { await openMax(p); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
+  "orm:level": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1500); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await sleep(p, 300); }, act: (p) => p.click("#lvl-go"), ms: 1500 },
+  "orm:change": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1600); }, act: (p) => p.click("#lvl-edit"), ms: 900 },
+  "orm:again": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.evaluate(() => scrollTo(0, 60)); await sleep(p, 800); await p.click('#reps [data-value="3"]'); await sleep(p, 500); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
+  "orm:units": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.locator("[data-name=units]").scrollIntoViewIfNeeded(); await sleep(p, 500); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
+  "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
+};
+const scene = (n) => { const m = n.match(/^(trip|back|direct):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];
+  if (m[1] === "direct") return { before: async (p) => { await p.goto(BASE + path); await sleep(p, 2200); }, act: (p) => p.click(".site-header a.alltools:not([hidden])"), ms: 1500 };      // opened from a shared link, then home
+  return m[1] === "trip" ? { before: (p) => openHome(p, path), act: (p) => p.click(`main.home .tiles a.tile[href="${path}"]`), ms: 1500 }
+    : { before: async (p) => { await openHome(p, path); await p.click(`main.home .tiles a.tile[href="${path}"]`); await sleep(p, 2200); }, act: (p) => p.click(".site-header a.alltools:not([hidden])"), ms: 1500 }; };
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const browser = await chromium.launch(), names = ONLY || Object.keys(SCENES).concat("trip:" + RANK, "trip:/1-rep-max-calculator/", "back:" + RANK, "back:/1-rep-max-calculator/");
+  const one = async (name) => {
+    const s = scene(name), ctx = await browser.newContext({ viewport: s.size ? { width: s.size[0], height: s.size[1] } : { width: WIDTH, height: WIDTH > 700 ? 900 : 844 }, reducedMotion: process.env.CALM ? "reduce" : "no-preference" }), p = await ctx.newPage(); p.on("pageerror", (e) => console.log(name, "ERROR", e.message));
+    await p.route(/supabase|ingest/, (r) => r.abort());
+    await s.before(p);
+    const cdp = await ctx.newCDPSession(p), shots = [];
+    cdp.on("Page.screencastFrame", (f) => { shots.push({ t: f.metadata.timestamp, d: f.data }); cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {}); });
+    await cdp.send("Page.startScreencast", { format: "jpeg", quality: 80, everyNthFrame: 1 }); await sleep(p, 120); const from = shots.length ? shots.at(-1).t : 0;
+    await s.act(p); await sleep(p, s.ms); await cdp.send("Page.stopScreencast").catch(() => {});
+    let run = shots.filter((x) => x.t >= from); const gap = Math.max(1, Math.ceil(run.length / 36)); const kept = run.filter((x, i) => i % gap === 0 || i === run.length - 1), w = WIDTH > 700 ? 400 : 190;
+    const sheet = await browser.newPage({ viewport: { width: 12 * (w + 6) + 6, height: 600 } });
+    await sheet.setContent(`<body style="margin:6px;background:#fff;font:11px sans-serif;display:grid;grid-template-columns:repeat(${WIDTH > 700 ? 6 : 12},${w}px);gap:6px">` + kept.map((x) => `<div>${Math.round((x.t - run[0].t) * 1000)} ms<br><img width=${w} src="data:image/jpeg;base64,${x.d}"></div>`).join(""));
+    const file = OUT + "/" + name.replace(/[^a-z0-9]+/gi, "-").replace(/-$/, "") + ".png"; await sheet.screenshot({ path: file, fullPage: true }); await sheet.close(); await ctx.close();
+    console.log(name, run.length + " frames ->", file);
+  };
+  while (names.length) await Promise.all(names.splice(0, 4).map((n) => one(n).catch((e) => console.log(n, "FAILED", e.message.split("\n")[0]))));
+  await browser.close();
+})();

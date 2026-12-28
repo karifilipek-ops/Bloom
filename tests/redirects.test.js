@@ -95,5 +95,14 @@ ok(viaAlias && viaAlias.dest === "https://www.bodymath.io/creatine-calculator/" 
   "the old address's link goes to www first, then home");
 ok(firstRedirect("www.bodymath.io", "/creatine-calculator-2/") === null, "a look-alike path is not caught");
 
+console.log("6. The Strength Standards calculator joined the 1-Rep Max page, for good (archive/strength-standards-calculator/)");
+for (const host of LIVE.concat([PREVIEW])) {
+  for (const p of ["/strength-standards-calculator", "/strength-standards-calculator/", "/strength-standards-calculator/index.html", "/strength-standards-calculator/x/"]) {
+    const r = firstRedirect(host, p);
+    ok(r && r.status === 308 && r.dest === "/1-rep-max-calculator/", `${host}${p} -> 308 /1-rep-max-calculator/`);
+  }
+  ok(firstRedirect(host, "/1-rep-max-calculator/") === null, `${host}/1-rep-max-calculator/ is served (no loop)`);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -80,7 +80,14 @@
   function endTrip() { clearStartMark(); root.classList.remove("bm-a", "bm-a-in", "bm-a-back", "bm-a-sri"); TRIP = null; }
 
   function home() { return document.querySelector("main.home .tiles"); }
-  function head() { return document.querySelector("body.clean main.wrap > header.hero.sm > img.px"); }
+  // "Where Do You Rank?" has a dark card where the others have an icon and a title: the whole card is its header piece.
+  // On one of its results there is no header piece. The What If panel, which stands about where the home page's own panel
+  // does, becomes the surface: the panel of tests at the top would have to cross the whole home page to get there.
+  function head() {
+    var h = document.querySelector("body.clean main.wrap > header.hero.sm > img.px") || document.querySelector("body.clean main.wrap > .rk-hero");
+    return h && h.matches(".rk-hero") && !h.offsetParent ? document.querySelector(".rk-if") : h;
+  }
+  function drifts(h) { return !h.matches(".rk-hero, .rk-if"); }      // an icon floats; a card doesn't
   // The Supplement Research Index (a Coming soon page, not a calculator) takes the same trip: its tub is the header art,
   // its headline and paragraph the title and description, and the charts and button ride in on the surface.
   function sriHead() { return document.querySelector("main[data-sri-page] #construction"); }
@@ -203,11 +210,11 @@
     return true;
   }
   function calcParts(h, iconName) {
-    var sec = document.querySelector("body.clean main.wrap > form.calc.split > section.calc-sec");
+    var sec = [].filter.call(document.querySelectorAll("body.clean main.wrap > form.calc.split > .calc-sec"), function (s) { return s.offsetParent; })[0];
     if (!sec || !h) return false;
-    nm(h, iconName);
+    if (h.matches(".rk-if")) sec = h; else nm(h, iconName);
     nm(sec, "bm-surface");
-    [].forEach.call(sec.children, function (c, i) { nm(c, "bm-f" + i); });
+    [].forEach.call(sec.children, function (c, i) { if (c.offsetParent) nm(c, "bm-f" + i); });
     nm(document.querySelector("body.clean main.wrap > .hero.sm > h1"), "bm-title");
     nm(document.querySelector("body.clean main.wrap > .lede"), "bm-lede");
     nm(document.querySelector("body.clean main.wrap > .lede-sub"), "bm-lede2");
@@ -262,8 +269,8 @@
       r = h.getBoundingClientRect();
       var ht = null; try { ht = JSON.parse(store.get("bmHomeTrip") || "null"); } catch (err) {}
       var here = norm(location.pathname), okTrip = ht && ht.path === here && Date.now() - ht.t < 6 * 3600 * 1000;
-      var a = calcParts(h, "bm-hicon") ? 1 : 0;
-      store.set(KEY, JSON.stringify({ dir: "back", path: here, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a,
+      var a = calcParts(h, "bm-hicon");
+      store.set(KEY, JSON.stringify({ dir: "back", path: here, t: Date.now(), r: [r.left, r.top, r.width, r.height], a: a ? 1 : 0,
         filter: okTrip ? ht.filter : null, y: okTrip ? ht.y : null }));
     } else if (!h && (h = sriHead()) && (to === null || to === "/") && seen(h)) {
       r = h.getBoundingClientRect();
@@ -331,7 +338,7 @@
   // its own travel instead.
   var wave = null, watched = false;
   function startFloat(h, at, ramp) {
-    if (still || !h || !h.animate) return;
+    if (still || !h || !h.animate || !drifts(h)) return;
     if (wave) { try { wave.cancel(); } catch (e) {} wave = null; }
     var frames = [], k;
     for (k = 0; k <= 64; k++) frames.push({ transform: "translateY(" + (-AMP * Math.sin(2 * Math.PI * k / 64)).toFixed(3) + "px)", easing: "linear" });
@@ -412,7 +419,7 @@
   }
   function pageName(path) { return "page-" + (path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"); }
   function runA(st, h) {
-    var back = TRIP === "back", br = ends("brand"), sf = ends("bm-surface"), headB = rest("bm-hicon");
+    var back = TRIP === "back", br = ends("brand"), sf = ends("bm-surface"), headB = rest("bm-hicon") || rest("bm-surface");
     if (!br || !sf || !headB) throw Error("a piece is missing");
     var homeMark = back ? br.to : br.from, calcMark = back ? br.from : br.to, homePanel = back ? sf.to : sf.from, calcPanel = back ? sf.from : sf.to;
     var rows = M.plan({ tile: headB, header: headB, homeMark: homeMark, calcMark: calcMark, homePanel: homePanel, calcPanel: calcPanel, titleTop: NaN, back: back });
@@ -424,7 +431,7 @@
       try { var a = root.animate(frames, { pseudoElement: GP(n), duration: M.duration, easing: "linear", fill: "both" }); a.startTime = t0; } catch (e) {}
     }
     // the surface: one rounded shell (its fill and edge are drawn by day.css on the transition layer itself)
-    var sri = back ? st.k === "sri" : !!sriHead();
+    var sri = back ? !!st.k : !!sriHead();
     play("bm-surface", function (r) { var k = { transform: tr(r.panel.left, r.panel.top), width: px(r.panel.width), height: px(r.panel.height),
       borderRadius: px(18 - 2 * r.surface), boxShadow: "0 " + px(5 * (1 - r.surface)) + " 0 var(--panel-lip)" };
       // the Supplement Research Index has no card at rest: its end of the surface melts into the sky (t: 0 home, 1 there)
@@ -475,9 +482,13 @@
       play(n, function (r) {
         var x = R.left + (r.panel.left + r.panel.width / 2 - bx), y = R.top + (r.panel.top - base.top) + (home_ ? -12 * (1 - r.grid) : 42 * (1 - r.fields));
         var k = { transform: tr(x, y), opacity: String(home_ ? r.grid : r.fields) };
+        // The outline does nothing to see. It keeps the browser from running the move and the clip on two clocks, which
+        // let the leaving tiles hang out below the panel for a few frames.
+        k.outlineOffset = (r.offset * 3).toFixed(3) + "px";
         if (clip) {
-          var top = Math.max(0, r.panel.top - y), bot = Math.max(0, y + R.height - (r.panel.top + r.panel.height));
-          k.clipPath = "polygon(-40px " + px(top) + ", calc(100% + 40px) " + px(top) + ", calc(100% + 40px) calc(100% - " + px(bot) + "), -40px calc(100% - " + px(bot) + "))";
+          var top = Math.max(0, r.panel.top - y), bot = Math.max(-8, y + R.height - (r.panel.top + r.panel.height));      // -8: the main button's lip hangs below its box
+          var lt = Math.max(-40, r.panel.left - x), rt = Math.max(-40, x + R.width - r.panel.left - r.panel.width);      // on a wide screen the panel is still widening: nothing sticks out of its sides
+          k.clipPath = "polygon(" + px(lt) + " " + px(top) + ", calc(100% - " + px(rt) + ") " + px(top) + ", calc(100% - " + px(rt) + ") calc(100% - " + px(bot) + "), " + px(lt) + " calc(100% - " + px(bot) + "))";
         }
         return k;
       });
@@ -505,9 +516,12 @@
     var dist = Math.max(0, startRow.panel.top - headB.top) + 2;   // far enough that the whole header starts out of sight behind the edge
     ["bm-hicon", "bm-title", "bm-lede", "bm-lede2"].forEach(function (n) {
       var R = rest(n); if (!R) return;
+      var wide = n === "bm-hicon" && R.width > calcPanel.width - 40;
       play(n, function (r) {
         var t = at(r), y = R.top + dist * (1 - M.smooth((t - .24) / (.87 - .24)));
-        return { transform: tr(R.left, y), opacity: String(M.smooth((t - .25) / (.56 - .25))) };
+        var k = { transform: tr(R.left, y), opacity: String(M.smooth((t - .25) / (.56 - .25))) }, side = Math.max(0, r.panel.left - R.left, R.left + R.width - r.panel.left - r.panel.width);
+        if (wide) k.clipPath = "inset(-20px " + px(side + Math.min(5, side)) + ")";      // a card as wide as the surface must not stick out of its sides while it is behind it
+        return k;
       });
     });
     // the sky moves with the surface; the icon floats on from the end of the same clock
@@ -532,14 +546,15 @@
       if (vt && st) {
         try {
           if (TRIP === "in") {
-            if (h && h.complete && h.naturalWidth && seen(h) && calcParts(h, "bm-hicon")) el = h;
+            if (h && seen(h) && calcParts(h, "bm-hicon")) el = h;      // (its picture can still be loading: its box is sized in the HTML, and the home page is already cut into pieces)
             else if (!h && (h = sriHead()) && seen(h) && sriParts(h)) el = h;
           }
           else {
             applyFilter(st.filter);
             if (st.y != null && navType() !== "traverse") window.scrollTo(0, st.y);   // via the logo or "All calculators": back where you were
-            var tl = tileFor(st.path);
-            if (tl && seen(tl.querySelector("img.ic") || tl) && homeParts()) el = tl;   // its icon comes back with the grid
+            // Its icon comes back with the grid. The tile itself can be below the screen (a tool opened from a shared link): the
+            // page being left is already cut into pieces, so the trip has to run either way or the two pages smear together.
+            if (homeParts()) el = tileFor(st.path) || home();
           }
         } catch (err) { el = null; }
       }
@@ -559,6 +574,10 @@
       else if (st.dir === "back" && home()) { var tile = tileFor(st.path); if (tile && seen(tile.querySelector("img.ic") || tile)) el = prep(tile); }
     }
     if (!el) {                                           // an ordinary arrival
+      if (vt && root.classList.contains("loading")) {    // Back or Forward from another page of the site: enter as after a tap, once the old page has cleared (they smeared together)
+        root.classList.remove("loading"); root.classList.add("nav-in", "nav-again");
+        document.dispatchEvent(new Event("bloom:shown"));
+      }
       var start = function () { skyGo(); floatSoon(); };
       if (vt) vt.ready.then(start, start);
       else { sky(root.classList.contains("nav-in")); floatSoon(); }   // opened on its own (address bar, refresh, new tab): the sky is simply there
