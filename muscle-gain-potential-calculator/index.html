@@ -135,7 +135,7 @@
 
         <p class="note" id="r-extra" data-still hidden></p>
 
-        <p class="note" id="r-check" data-still hidden>That's a lot of lean weight for someone new to lifting. If your body fat is higher than you picked, you have more room to grow than this shows.</p>
+        <p class="note" id="r-check" data-still hidden></p>
 
         <h2>Your steroid-free potential</h2>
         <div class="tbl-wrap">
@@ -253,8 +253,9 @@
         // Name the box that's empty; then catch typos, such as centimeters typed while the page is in inches.
         var wrong = missing || (!metric && B.num("height-in") >= 12 ? "height-in" : hIn < 48 || hIn > 90 ? (metric ? "height-cm" : "height-ft")
           : lb < 66 || lb > 661.5 ? "weight" : wIn < 4.5 || wIn > 9.5 ? "wrist" : aIn < 6 || aIn > 13 ? "ankle" : "");
-        var unset = !wrong && !bodyFat.isSet();
-        var thin = !wrong && !unset && lb * (1 - bodyFat.value() / 100) / B.LB_PER_KG / Math.pow(hIn * 0.0254, 2) < 11;      // less lean weight than a body can live on: a typo or a slip of the slider
+        var swapped = !wrong && wIn > aIn;
+        var unset = !wrong && !swapped && !bodyFat.isSet();
+        var thin = !wrong && !swapped && !unset && lb * (1 - bodyFat.value() / 100) / B.LB_PER_KG / Math.pow(hIn * 0.0254, 2) < 11;      // less lean weight than a body can live on: a typo or a slip of the slider
         var least = s === "f" ? 8 : 3;
         var EMPTY = { "height-in": "Please add the inches to your height (0 if there are none).", "height-ft": "Please enter your height.", "height-cm": "Please enter your height.", weight: "Please enter your weight.", wrist: "Please measure and enter your wrist.", ankle: "Please measure and enter your ankle." };
         var LIMITS = {
@@ -262,10 +263,11 @@
           weight: "weight: it should be between " + (metric ? "30 and 300 kg." : "66 and 660 lb."),
           wrist: "wrist: it should be between " + (metric ? "11.5 and 24 cm." : "4.5 and 9.5 inches."), ankle: "ankle: it should be between " + (metric ? "15.5 and 33 cm." : "6 and 13 inches.") };
         if (!B.error(form, missing ? EMPTY[missing] : wrong ? "Please check your " + LIMITS[wrong] :
+            swapped ? "Please check your wrist and ankle: a wrist is almost never bigger, so they may be swapped." :
             unset ? "Please set your body fat. If " + bodyFat.value() + "% is right, tap it." :
             thin ? "Please check your weight and body fat: together they leave too little lean weight." :
             !(tbf >= least && tbf <= 40) ? "Please enter a target body fat between " + least + "% and 40%." : !years() ? "Please pick how long you've been training." : "",
-            wrong || (unset ? "bf" : thin ? "weight" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
+            wrong || (swapped ? "wrist" : unset ? "bf" : thin ? "weight" : !(tbf >= least && tbf <= 40) ? "tbf" : "years"))) return;
 
         // Butt's body fat term is held at 10% (20% for women): a higher target isn't more muscle, so it only changes the total weight below
         var maxLbm = Math.pow(hIn, 1.5) * (Math.sqrt(wIn) / 22.667 + Math.sqrt(aIn) / 17.0104) * (1 + (s === "f" ? 20 : 10) / 224) * (s === "f" ? WOMEN : 1);
@@ -303,7 +305,10 @@
         document.getElementById("g-tick").textContent = "Realistic limit: " + f1(W(realLbm)) + wu + " lean";
         document.getElementById("g-pin-t").textContent = f1(W(nowLbm)) + wu + (extra >= 0.5 ? " lean*" : " lean");
 
-        document.getElementById("r-check").hidden = !(yrs === 0 && pct >= 82 && !top);
+        // Two answers that don't usually go together: a lot of lean weight for a beginner, or little for years of training
+        var check = document.getElementById("r-check"), odd = yrs === 0 && pct >= 82 && !top ? "That's a lot of lean weight for someone new to lifting. If your body fat is higher than you picked, you have more room to grow than this shows."
+          : yrs >= 2 && pct < 82 ? "That's a lot left to build after " + (yrs === 2 ? "2–3" : "3+") + " years. If some of those years weren't consistent, pick fewer: gains come faster early on, so your timeline would be shorter." : "";
+        check.textContent = odd; check.hidden = !odd;
         var extraP = document.getElementById("r-extra"); extraP.hidden = !(extra >= 0.5);
         extraP.textContent = extraP.hidden ? "" : "*You carry about " + f1(W(nowLbm + extra)) + wu + " of lean weight. About " + f1(W(extra)) + wu + " of it comes with extra body fat, so it isn't counted as muscle you've built.";
 
