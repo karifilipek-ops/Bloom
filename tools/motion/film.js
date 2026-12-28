@@ -31,6 +31,8 @@ const SCENES = {
   "rank:crowd": { before: openResult, act: (p) => p.click("#rk-who button:last-child"), ms: 600 },
   "rank:scroll": { before: openResult, act: creep, ms: 1500 },      // the hill grows, everything under it holds still
   "rank:home-scroll": { before: openTool, act: creep, ms: 1500 },
+  "rank:all-tests-grown": { before: async (p) => { await openResult(p); await creep(p); await sleep(p, 300); }, act: (p) => p.click("#rk-back"), ms: 1000 },      // leaving while the hill is tall
+  "rank:leave-grown": { before: async (p) => { await openHome(p, RANK); await p.click(`main.home .tiles a.tile[href="${RANK}"]`); await sleep(p, 2600); await creep(p); await sleep(p, 300); }, act: (p) => p.goBack(), ms: 1400 },
   "rank:slider": { before: openResult, act: async (p) => { const b = await p.locator("#rk-range").boundingBox(), y = b.y + 24; const x = (f) => b.x + 12 + (b.width - 24) * f; await p.mouse.move(x(0.82), y); await p.mouse.down(); for (let i = 0; i <= 70; i++) await p.mouse.move(x(0.95 - 0.8 * i / 70), y); await p.mouse.up(); }, ms: 300 },
   "rank:fat-ask": { before: async (p) => { await openForm(p, "ffmi", "body"); await p.click(".bf-guide summary"); await sleep(p, 300); await p.locator("#bf-sex").scrollIntoViewIfNeeded(); await sleep(p, 300); }, act: (p) => p.click("#bf-sex [data-value=m]"), ms: 900 },
   "rank:height": { before: async (p) => { await openForm(p, "height", "body"); await p.click("#sex [data-value=m]"); await p.click('.rk-hb[data-dir="1"]'); await sleep(p, 300); }, act: (p) => p.click("#rk-submit"), ms: 2300 },
