@@ -15,17 +15,18 @@ const tiles = [...home.matchAll(/<a class="tile[^"]*"[^>]*href="([^"]+)"/g)].map
 const at = (href) => tiles.indexOf(href);
 
 check("both teaser pages exist", ["coming-soon/trending-weight-tracker/index.html", "coming-soon/habit-tracker/index.html"].every((p) => fs.existsSync(path.join(root, p))));
-check("teaser tiles sit right before the Supplement Research Index, weight first",
-  at("/coming-soon/trending-weight-tracker/") === at("/supplement-research-index/") - 2 &&
-  at("/coming-soon/habit-tracker/") === at("/supplement-research-index/") - 1);
+check("the Supplement Research Index is a live tile, right before the teasers, weight first",
+  at("/supplement-research-index/") === at("/coming-soon/trending-weight-tracker/") - 1 &&
+  at("/coming-soon/habit-tracker/") === at("/coming-soon/trending-weight-tracker/") + 1 &&
+  /<a class="tile" data-c="nutrition" href="\/supplement-research-index\/"><svg class="ar"/.test(home));
 check("the real tracker tile is still there and still for accounts only", /<a class="tile" data-c="nutrition" data-accounts hidden href="\/trending-weight-tracker\/"/.test(home));
 
 // The divider between live tools and Coming soon tiles needs every Coming soon tile marked, all of them last in the grid.
 const tileTags = [...home.matchAll(/<a class="tile[^"]*"[^>]*>/g)].map((m) => m[0]);
 const soonAt = tileTags.map((t, i) => (/\sdata-soon[\s>]/.test(t) ? i : -1)).filter((i) => i >= 0);
-check("the three Coming soon tiles (and only they) are marked data-soon, last in the grid",
-  soonAt.length === 3 && soonAt.join() === [tileTags.length - 3, tileTags.length - 2, tileTags.length - 1].join() &&
-  tileTags.slice(-3).every((t) => /coming-soon|supplement-research-index/.test(t)));
+check("the two Coming soon tiles (and only they) are marked data-soon, last in the grid",
+  soonAt.length === 2 && soonAt.join() === [tileTags.length - 2, tileTags.length - 1].join() &&
+  tileTags.slice(-2).every((t) => /coming-soon/.test(t)));
 
 const weightTile = home.match(/<a [^>]*data-preview-tile="trending-weight-tracker"[^>]*>/)[0];
 const habitTile = home.match(/<a [^>]*data-preview-tile="habit-tracker"[^>]*>/)[0];

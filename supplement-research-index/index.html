@@ -1,123 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e7ebf8">
-<link rel="icon" href="/assets/img/favicon-32.png?v=3">
-<title>Supplement Research Index · Coming soon · bodymath.io</title>
-<meta name="description" content="I’m currently building a free tool that lets you compare hundreds of supplements by their benefits, cost, and strength of evidence in research.">
-<link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/supplement-research-index/sri.css">
-<script src="/assets/js/handoff.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Supplement Research Index: Graded Evidence for 62 Supplements | Bodymath.io</title>
+  <meta name="description" content="Compare 62 supplements by what human research shows. See graded benefits, effect sizes, studied doses and safety, with every source linked.">
+  <link rel="canonical" href="https://www.bodymath.io/supplement-research-index/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bodymath.io">
+  <meta property="og:title" content="Supplement Research Index">
+  <meta property="og:description" content="Compare 62 supplements by what human research shows. See graded benefits, effect sizes, studied doses and safety, with every source linked.">
+  <meta property="og:url" content="https://www.bodymath.io/supplement-research-index/">
+  <meta property="og:image" content="https://www.bodymath.io/assets/img/og/supplement-research-index.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.bodymath.io/assets/img/og/supplement-research-index.png">
+  <link rel="icon" href="/assets/img/favicon-32.png?v=3" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=3">
+  <link rel="preload" href="/assets/fonts/vt323-bm-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script>/* Hold the page until fonts and icons are ready, then fade it in once (max 1.5s). Coming from another
+     page of the site (fonts already loaded) it shows straight away and its pieces rise in one by one (day.css, "nav-in"). */
+  (function(h){var s;try{s=sessionStorage.getItem("bmNav");sessionStorage.removeItem("bmNav")}catch(e){}window.bloomShow=function(){if(!h.classList.contains("loading"))return;h.classList.remove("loading");document.dispatchEvent(new Event("bloom:shown"))};if(s){h.classList.add("nav-in");if(s==="home")h.classList.add("from-home");return}h.classList.add("loading");setTimeout(function(){window.bloomShow()},1500)})(document.documentElement);</script>
+  <script>/* This page's own: with scripts, the graph waits to be drawn in; and an address with a supplement in it (or a reload of an index that has been used) shows nothing until that screen is there. */
+  (function(h){h.classList.add("sx-js");var s=history.state,i=s&&s.sx&&s.index;if(location.hash.length>1||i&&(s.sx!=="index"||s.y>0||s.sheet||i.q||i.more||i.mode!=="supplements"||i.plot!=="creatine")){h.classList.add("sx-wait");setTimeout(function(){h.classList.remove("sx-wait")},6000)}})(document.documentElement);</script>
+  <script src="/assets/js/handoff.js"></script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <link rel="stylesheet" href="/supplement-research-index/sx.css">
+  <meta name="theme-color" content="#e7ebf8">
+  <link rel="expect" href="#sky-ready" blocking="render">
+  <script type="application/ld+json" data-seo>
+  [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Supplement Research Index", "url": "https://www.bodymath.io/supplement-research-index/", "description": "Compare 62 supplements by what human research shows. See graded benefits, effect sizes, studied doses and safety, with every source linked.", "image": "https://www.bodymath.io/assets/img/og/supplement-research-index.png", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Tony", "url": "https://www.instagram.com/trainbloom"}, "publisher": {"@type": "Organization", "name": "Bodymath.io", "url": "https://www.bodymath.io/", "logo": "https://www.bodymath.io/assets/img/favicon.png", "sameAs": ["https://www.instagram.com/trainbloom", "https://www.tiktok.com/@trainbloom"]}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculators", "item": "https://www.bodymath.io/"}, {"@type": "ListItem", "position": 2, "name": "Supplement Research Index", "item": "https://www.bodymath.io/supplement-research-index/"}]}]
+  </script>
 </head>
-<body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<main class="details" data-sri-page>
- <div id="landing">
-  <header class="brand"><a href="/" class="wordmark" aria-label="bodymath.io – All tools"><span class="star"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7161b5" d="M3 0h1v7H3zM0 3h7v1H0z"/><path fill="#b9abf1" d="M3 1h1v5H3zM1 3h5v1H1zM2 2h3v3H2z"/><path fill="white" d="M3 3h1v1H3z"/></svg></span><span>bodymath<span class="io">.io</span></span></a></header>
-  <div class="presentation">
-   <div id="construction" aria-hidden="true"><svg viewBox="0 0 64 55" shape-rendering="crispEdges" aria-hidden="true"><g class="shadow"><path fill="#cbd0ec" d="M18 50h28v1h3v2h-3v1H18v-1h-3v-2h3z"/><path fill="#b4b8dd" d="M21 51h22v2H21z"/></g><g class="jar"><path fill="#29253f" d="M19 16h26v5h-1v1h2v2h2v20h-2v2H18v-2h-2V24h2v-2h2v-1h-1z"/><path fill="#fff" d="M22 21h20v2h2v2h2v18H18V25h2v-2h2z"/><path fill="#d4d5ef" d="M40 21h2v2h2v2h2v18h-4V25h-2zM18 42h28v2H18z"/><path fill="#aaaacb" d="M42 42h4v2h-4z"/><path fill="#b9affd" d="M18 26h28v14H18z"/><path fill="#e0dafe" d="M18 26h3v14h-3z"/><path fill="#8775d9" d="M43 26h3v14h-3z"/><path fill="#524d69" d="M21 17h22v2H21z"/><path fill="#29253f" d="M24 17h1v2h-1zM29 17h1v2h-1zM34 17h1v2h-1zM39 17h1v2h-1z"/><g transform="translate(31 32)"><path fill="#29253f" d="M0 -6h2v2h2v2h2v2h2v2H6v2H4v2H2v2H0V6h-2V4h-2V2h-2V0h2v-2h2v-2h2Z"/><path fill="#fff" d="M0 -4h2v2h2v2h2v2H4v2H2v2H0V4h-2V2h-2V0h2v-2h2Z"/><path fill="#29253f" d="M0 -2h2v6H0zM-2 0h6v2h-6z"/></g><path fill="#29253f" d="M28 2h8v1h4v2h3v2h2v3h2v4h3v4H14v-4h3v-4h2V7h2V5h3V3h4z"/><path fill="#ffbc46" d="M29 3h6v2h5v1h2v2h2v3h1v3H19v-3h1V8h2V6h2V5h5z"/><path fill="#fff0a9" d="M29 3h4v2h-4zM24 5h3v2h-3zM22 7h2v2h-2zM21 9h2v3h-2z"/><path fill="#e7842f" d="M35 5h2v6h-2zM27 5h2v6h-2zM40 7h2v2h2v2h1v3h-4v-4h-1z"/><path fill="#ffdb78" d="M29 5h2v5h-2z"/><path fill="#a85c2e" d="M19 13h26v1H19z"/><path fill="#ffda6c" d="M16 14h32v2H16z"/><path fill="#eb8d36" d="M16 16h32v1H16zM43 14h5v2h-5z"/><path fill="#fff2b5" d="M17 14h10v1H17z"/></g><g transform="translate(4 12)"><g class="glow"><path fill="#7161b5" d="M3 0h1v7H3zM0 3h7v1H0z"/><path fill="#b9abf1" d="M3 1h1v5H3zM1 3h5v1H1zM2 2h3v3H2z"/><path fill="white" d="M3 3h1v1H3z"/></g></g><g transform="translate(54 29) scale(.8)"><g class="glow delay"><path fill="#7161b5" d="M3 0h1v7H3zM0 3h7v1H0z"/><path fill="#b9abf1" d="M3 1h1v5H3zM1 3h5v1H1zM2 2h3v3H2z"/><path fill="white" d="M3 3h1v1H3z"/></g></g></svg></div>
-   <h1 id="name" tabindex="-1">
-    <span class="status">Supplement Research Index</span>
-    <span class="title">Coming soon</span>
-   </h1>
-   <p class="pitch">I’m currently building a free tool that lets you compare hundreds of supplements by their benefits, cost, and strength of evidence in research!<span class="pitch-more">It’s not quite ready yet, but here’s a first look.</span></p>
-   <div class="sri-surface">
-   <figure class="peek">
-    <div class="deck" role="img" aria-label="A sneak peek at the research chart, price curve and evidence grades. All data shown is illustrative.">
-     <svg aria-hidden="true" viewBox="0 0 440 234" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-       <linearGradient id="valueFill" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="#85ddff" stop-opacity=".68"/>
-        <stop offset="1" stop-color="#85ddff" stop-opacity=".045"/>
-       </linearGradient>
-       <linearGradient id="shadeLeft">
-        <stop offset=".28" stop-color="#131323" stop-opacity="0"/>
-        <stop offset=".57" stop-color="#0d0b19" stop-opacity=".55"/>
-       </linearGradient>
-       <linearGradient id="shadeRight">
-        <stop offset=".43" stop-color="#0d0b19" stop-opacity=".55"/>
-        <stop offset=".72" stop-color="#131323" stop-opacity="0"/>
-       </linearGradient>
-       <path id="priceLine" d="M14 150C29 150 32 95 54 91S89 117 111 130S145 147 181 150"/>
-      </defs>
-      <!-- Glimpses of the serving price and the evidence table, from the same sample profile. -->
-      <g transform="translate(20,35) rotate(-9 95 90)">
-       <g class="card-left">
-        <rect width="190" height="183" y="3" rx="15" fill="#a4a6c9"/>
-        <rect width="190" height="183" rx="15" fill="#2d2c47"/>
-        <text x="15" y="28" class="side-title">PRICE</text>
-        <text x="14" y="56" fill="#8ae1ff" font-size="30">$0.28</text>
-        <text x="15" y="73" fill="#cecee7" font-size="17">per 5 g</text>
-        <rect x="37" y="85" height="65" width="39" fill="#80ebc8" opacity=".13" rx="3"/>
-        <path d="M14 150C29 150 32 95 54 91S89 117 111 130S145 147 181 150Z" fill="url(#valueFill)"/>
-        <use href="#priceLine" fill="none" stroke="#84dbff" stroke-width="2.6"/>
-        <path d="M13 150H180" stroke="#706f8b"/>
-        <path d="M54 84V150" stroke="#86daff" stroke-width="1.4" stroke-dasharray="3 4"/>
-        <circle cx="54" cy="91" r="4.4" fill="#7ce1ff" stroke="#fff" stroke-width="1.8"/>
-        <path d="M14 155v4m20-4v4m20-4v4m20-4v4m20-4v4" stroke="#9999b3" stroke-width="1.5"/>
-        <rect width="190" height="183" rx="15" fill="url(#shadeLeft)"/>
-       </g>
-      </g>
-      <g transform="translate(230,35) rotate(9 95 90)">
-       <g class="card-right">
-        <rect width="190" height="183" y="3" rx="15" fill="#a4a6c9"/>
-        <rect width="190" height="183" rx="15" fill="#2d2c47"/>
-        <text x="175" y="28" class="side-title" text-anchor="end">GRADES</text>
-        <path stroke="#4d4b6a" d="M13 36H176 M13 70H176 M13 104H176 M13 138H176"/>
-        <g fill="#444365">
-         <rect x="81" y="49" width="58" height="7" rx="1.5"/><rect x="81" y="83" width="58" height="7" rx="1.5"/>
-         <rect x="81" y="117" width="58" height="7" rx="1.5"/><rect x="81" y="151" width="58" height="7" rx="1.5"/>
-        </g>
-        <path fill="#7bd4ff" d="M81 49h52v7H81zM81 83h51v7H81zM81 117h49v7H81zM81 151h48v7H81z"/>
-        <path fill="#ffbb76" d="M133 49h6v7h-6zM132 83h5v7h-5zM130 117h6v7h-6zM129 151h7v7h-7z"/>
-        <g fill="#245347"><rect x="151" y="41" width="24" height="24" rx="4"/><rect x="151" y="75" width="24" height="24" rx="4"/></g>
-        <g fill="#324d72"><rect x="151" y="109" width="24" height="24" rx="4"/><rect x="151" y="143" width="24" height="24" rx="4"/></g>
-        <g text-anchor="middle" font-size="22">
-         <text x="163" y="60" fill="#99f1cc">A</text><text x="163" y="94" fill="#99f1cc">A</text>
-         <text x="163" y="128" fill="#aaddff">B</text><text x="163" y="162" fill="#aaddff">B</text>
-        </g>
-        <rect width="190" height="183" rx="15" fill="url(#shadeRight)"/>
-       </g>
-      </g>
-      <g transform="translate(102,4)">
-       <g class="card-front">
-        <rect width="236" height="207" y="5" rx="16" fill="#a5a7c8"/>
-        <rect width="236" height="207" rx="16" fill="#201f34" stroke="#403e5a" stroke-width="1.6"/>
-        <text x="118" y="29" class="chart-title" text-anchor="middle">RESEARCH VS. BENEFITS</text>
-        <g fill="none" stroke="#45445f" stroke-dasharray="3 4">
-         <path d="M23 48H215M23 79H215M23 110H215M23 141H215M23 172H215"/>
-         <path d="M87 48V172M151 48V172M215 48V172"/>
-        </g>
-        <path d="M23 46V172H216" fill="none" stroke="#747390" stroke-width="1.4"/>
-        <path d="M23 85H194V172" stroke="#89e1ff" stroke-dasharray="3 4" opacity=".45" fill="none"/>
-        <g fill="#737493">
-         <circle cx="33" cy="160" r="3"/><circle cx="47" cy="132" r="4.5"/><circle cx="56" cy="149" r="3.5"/>
-         <circle cx="74" cy="137" r="5"/><circle cx="91" cy="159" r="3.5"/><circle cx="104" cy="131" r="4"/>
-         <circle cx="117" cy="145" r="5"/><circle cx="142" cy="101" r="6"/><circle cx="161" cy="127" r="4"/>
-         <circle cx="185" cy="151" r="4.6"/><circle cx="210" cy="49" r="6.8"/>
-        </g>
-        <g fill="#9faeff"><circle cx="167" cy="64" r="7"/><circle cx="124" cy="110" r="5.5"/><circle cx="152" cy="149" r="5"/></g>
-        <g fill="#eeeefe" font-size="16" text-anchor="end"><text x="154" y="69">Caffeine</text><text x="113" y="115">Ashwagandha</text></g>
-        <path d="M194 98V106" fill="none" stroke="#82ddff"/>
-        <circle cx="194" cy="85" r="12.5" stroke="#80ddff" fill="#80ddff" fill-opacity=".1" stroke-opacity=".7" class="focus-ring"/>
-        <circle cx="194" cy="85" r="7.2" fill="#80ddff"/>
-        <rect x="157" y="106" width="69" height="23" rx="5" stroke="#70bfde" fill="#28495f"/>
-        <text x="191.5" y="122" font-size="17.5" fill="#bcefff" text-anchor="middle">Creatine</text>
-        <text x="119" y="193" font-size="16" fill="#c9c9df" text-anchor="middle">Human studies</text>
-       </g>
-      </g>
-     </svg>
-    </div>
-    <figcaption data-clear>Sneak peek <span aria-hidden="true">·</span> Sample data</figcaption>
-   </figure>
-   <div class="all"><a href="/" class="alltools"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M21 12H3.6M10.5 4.5 3 12l7.5 7.5"/></svg></span>Back to all tools</a></div>
-   </div>
-  </div>
- </div>
-</main>
-<script src="/supplement-research-index/trip.js"></script>
-<script src="/supplement-research-index/sri-sky.js"></script>
+<body class="clean sx" data-view="index">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="wrap">
+    <!-- The first screen is written out here, exactly as the scripts draw it: the trip from the site's home page measures it before
+         they have run (tests/page-trips.browser.js). tools/supplement-index/build-site.js writes it: don't edit it by hand. -->
+    <div class="sx-ui sx-canvas sx-homepage" id="sx-home"><!-- first screen: built --><div class="sx-titleblock" data-step="1"><h1 id="sx-title" tabindex="-1">Supplement Research Index</h1></div>
+<div class="sx-combined-layout"><div class="sx-overview" id="sx-overview" data-step="2"><section class="sx-rank-card sx-overview-plot sx-before" aria-label="Research and supported outcomes">
+<div class="sx-rank-title"><h2>Research vs. benefits</h2><button type="button" data-do="indexinfo" class="sx-iconbtn" aria-label="How to read this chart"><svg class="sx-ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></button></div>
+<div class="sx-statistics"><div><strong id="sx-n-trials">416</strong><span>Human studies</span></div><div><strong><b id="sx-n-backed">4</b> <em>of</em> <b id="sx-n-total">15</b></strong><span>Supported outcomes</span></div></div>
+<svg class="sx-scatter" viewBox="0 0 346 224" role="group" aria-label="Plot of human studies and supported outcomes">
+<g class="sx-gridlines" aria-hidden="true"><path d="M46 174H322"/><text x="34" y="179" text-anchor="end">0</text><path d="M46 142.8H322" class="sx-minor"/><text x="34" y="147.8" text-anchor="end">2</text><path d="M46 111.6H322"/><text x="34" y="116.6" text-anchor="end">4</text><path d="M46 80.4H322" class="sx-minor"/><text x="34" y="85.4" text-anchor="end">6</text><path d="M46 49.2H322"/><text x="34" y="54.2" text-anchor="end">8</text><path d="M46 18H322" class="sx-minor"/><text x="34" y="23" text-anchor="end">10</text><path d="M46 11V174" class="sx-minor"/><text x="46" y="196" text-anchor="middle">1</text><path d="M124.86 11V174" class="sx-minor"/><text x="124.86" y="196" text-anchor="middle">10</text><path d="M203.72 11V174" class="sx-minor"/><text x="203.72" y="196" text-anchor="middle">100</text><path d="M282.58 11V174" class="sx-minor"/><text x="282.58" y="196" text-anchor="middle">1,000</text><path class="sx-axis-line" d="M46 8V174H322"/></g>
+<text class="sx-axis-title" aria-hidden="true" transform="translate(11,94) rotate(-90)" text-anchor="middle">Supported outcomes</text><text class="sx-axis-title" aria-hidden="true" x="184" y="219" text-anchor="middle">Human studies</text>
+<g class="sx-context" fill="#98d7ec" aria-hidden="true" pointer-events="none"><circle cx="243.02" cy="142.8" r="6" opacity="0.35"/><circle cx="310.08" cy="158.4" r="6.74" opacity="0.48"/><circle cx="305.52" cy="96" r="6.46" opacity="0.32"/><circle cx="261.54" cy="142.8" r="4.77" opacity="0.42"/><circle cx="201.96" cy="174" r="4.13" opacity="0.27"/><circle cx="204.06" cy="174" r="4.77" opacity="0.5"/><circle cx="241.69" cy="127.2" r="4.57" opacity="0.35"/><circle cx="206.36" cy="174" r="4.35" opacity="0.48"/><circle cx="196.92" cy="158.4" r="3.37" opacity="0.32"/><circle cx="172.34" cy="158.4" r="4.35" opacity="0.42"/><circle cx="235.65" cy="174" r="4.57" opacity="0.27"/><circle cx="188.44" cy="174" r="3.89" opacity="0.5"/><circle cx="174.82" cy="158.4" r="3.37" opacity="0.35"/><circle cx="219.39" cy="174" r="5.51" opacity="0.48"/><circle cx="131.1" cy="174" r="4.13" opacity="0.32"/><circle cx="143.03" cy="174" r="4.77" opacity="0.42"/><circle cx="131.1" cy="174" r="4.35" opacity="0.27"/><circle cx="83.63" cy="174" r="2.75" opacity="0.5"/><circle cx="101.12" cy="174" r="3.89" opacity="0.35"/><circle cx="112.64" cy="174" r="4.13" opacity="0.48"/><circle cx="207.91" cy="127.2" r="4.77" opacity="0.32"/><circle cx="136.38" cy="158.4" r="4.77" opacity="0.42"/><circle cx="151.86" cy="174" r="3.89" opacity="0.27"/><circle cx="148.6" cy="174" r="4.35" opacity="0.5"/><circle cx="112.64" cy="174" r="4.35" opacity="0.35"/><circle cx="117.22" cy="174" r="4.13" opacity="0.48"/><circle cx="169.67" cy="142.8" r="4.96" opacity="0.32"/><circle cx="208.51" cy="174" r="4.35" opacity="0.42"/><circle cx="199.34" cy="174" r="4.35" opacity="0.27"/><circle cx="128.12" cy="158.4" r="3.89" opacity="0.5"/><circle cx="128.12" cy="174" r="4.13" opacity="0.35"/><circle cx="195.21" cy="174" r="4.96" opacity="0.48"/><circle cx="226.94" cy="174" r="5.15" opacity="0.32"/><circle cx="171.47" cy="174" r="3.37" opacity="0.42"/><circle cx="163.61" cy="174" r="4.96" opacity="0.27"/><circle cx="241.8" cy="158.4" r="5.15" opacity="0.5"/><circle cx="246.23" cy="142.8" r="5.33" opacity="0.35"/><circle cx="220.24" cy="142.8" r="4.57" opacity="0.48"/><circle cx="169.67" cy="174" r="4.13" opacity="0.32"/><circle cx="270.51" cy="142.8" r="5.15" opacity="0.42"/><circle cx="281.99" cy="127.2" r="4.35" opacity="0.27"/><circle cx="276.12" cy="174" r="4.35" opacity="0.5"/><circle cx="316.81" cy="111.6" r="5.84" opacity="0.35"/><circle cx="160.12" cy="111.6" r="4.13" opacity="0.48"/><circle cx="227.12" cy="174" r="4.77" opacity="0.32"/><circle cx="101.12" cy="174" r="3.08" opacity="0.42"/><circle cx="162.49" cy="174" r="3.89" opacity="0.27"/><circle cx="194.32" cy="174" r="4.35" opacity="0.5"/><circle cx="201.6" cy="158.4" r="4.35" opacity="0.35"/><circle cx="181.98" cy="158.4" r="4.96" opacity="0.48"/><circle cx="185.06" cy="174" r="5.15" opacity="0.32"/><circle cx="93.48" cy="174" r="3.64" opacity="0.42"/><circle cx="112.64" cy="174" r="2.75" opacity="0.27"/><circle cx="252.87" cy="158.4" r="4.13" opacity="0.5"/><circle cx="185.65" cy="174" r="4.77" opacity="0.35"/><circle cx="131.1" cy="174" r="4.13" opacity="0.48"/><circle cx="164.7" cy="158.4" r="4.35" opacity="0.32"/><circle cx="124.86" cy="174" r="4.96" opacity="0.42"/></g>
+<path class="sx-guide-line" d="M46 111.6H252.54V174"/><g class="sx-sample" transform="translate(235.1,33.6)" tabindex="0" role="button" data-do="pin:caffeine" aria-label="Highlight Caffeine, 250 studies, 9 of 17 supported outcomes">
+<circle r="18" fill="transparent"/><circle class="sx-other-dot" r="9.15"/>
+<g class="sx-tag" transform="translate(-93.95 -10)"><rect x="-2" y="-15" width="78.8" height="30" fill="transparent"/><rect class="sx-plot-name" y="-12" rx="5" width="74.8" height="24"/><text class="sx-dot-label" y="5.6" x="37.4" text-anchor="middle">Caffeine</text></g></g><g class="sx-sample" transform="translate(153.39,96)" tabindex="0" role="button" data-do="pin:ashwagandha" aria-label="Highlight Ashwagandha, 23 studies, 5 of 19 supported outcomes">
+<circle r="18" fill="transparent"/><circle class="sx-other-dot" r="9.68"/>
+<g class="sx-tag" transform="translate(-48.8 -29.68)"><rect x="-2" y="-15" width="101.6" height="30" fill="transparent"/><rect class="sx-plot-name" y="-12" rx="5" width="97.6" height="24"/><text class="sx-dot-label" y="5.6" x="48.8" text-anchor="middle">Ashwagandha</text></g></g><g class="sx-sample" transform="translate(211.09,174)" tabindex="0" role="button" data-do="pin:bcaas" aria-label="Highlight BCAAs, 124 studies, 0 of 10 supported outcomes">
+<circle r="18" fill="transparent"/><circle class="sx-other-dot" r="7.02"/>
+<g class="sx-tag" transform="translate(-69.02 -10)"><rect x="-2" y="-15" width="56" height="30" fill="transparent"/><rect class="sx-plot-name" y="-12" rx="5" width="52" height="24"/><text class="sx-dot-label" y="5.6" x="26" text-anchor="middle">BCAAs</text></g></g><g class="sx-sample sx-chosen" transform="translate(252.54,111.6)" tabindex="0" role="button" data-do="open:creatine" aria-label="Open Creatine, 416 studies, 4 of 15 supported outcomes">
+<circle r="18" fill="transparent"/><circle class="sx-halo" r="14.6"/><circle class="sx-selected-dot" r="8.6"/>
+<g class="sx-tag" transform="translate(-93.4 0)"><rect x="-2" y="-15" width="78.8" height="30" fill="transparent"/><rect class="sx-plot-name" y="-12" rx="5" width="74.8" height="24"/><text class="sx-dot-label" y="5.6" x="37.4" text-anchor="middle">Creatine</text></g></g></svg>
+<div class="sx-sample-note"><span><svg width="35" height="15" viewBox="0 0 35 15" aria-hidden="true" fill="#95bacf"><circle cx="3" cy="8" r="2.3"/><circle cx="12" cy="8" r="4"/><circle cx="27" cy="8" r="6.5"/></svg>Outcomes reviewed</span><span>62 supplements</span></div></section></div>
+<div class="sx-island sx-main-island" id="sx-dir" data-step="3"><label class="sx-find"><svg class="sx-ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 5.7 5.7"/></svg><input aria-label="Search supplements or goals" type="search" id="sx-q" value="" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Supplement or goal"></label><div class="sx-tabs sx-kinds" id="sx-kinds" role="group" aria-label="Browse by"><button type="button" data-do="mode:supplements" aria-pressed="true">Supplements</button><button type="button" data-do="mode:goals" aria-pressed="false">Goals</button></div><div id="sx-choices"><div class="sx-dirlist"><button type="button" data-do="open:creatine" class="sx-diritem"><span class="sx-abbr sx-tone0" aria-hidden="true">Cre</span><span class="sx-dirtext">Creatine</span><span class="sx-dir-count">416 studies</span><svg class="sx-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" data-do="open:magnesium" class="sx-diritem"><span class="sx-abbr sx-tone1" aria-hidden="true">Mg</span><span class="sx-dirtext">Magnesium</span><span class="sx-dir-count">315 studies</span><svg class="sx-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" data-do="open:vitamin-d" class="sx-diritem"><span class="sx-abbr sx-tone2" aria-hidden="true">D</span><span class="sx-dirtext">Vitamin D</span><span class="sx-dir-count">2,232 studies</span><svg class="sx-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" data-do="open:bcaas" class="sx-diritem"><span class="sx-abbr sx-tone3 sx-mid" aria-hidden="true">BCAA</span><span class="sx-dirtext">BCAAs</span><span class="sx-dir-count">124 studies</span><svg class="sx-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" data-do="open:fish-oil" class="sx-diritem"><span class="sx-abbr sx-tone4 sx-mid" aria-hidden="true">Fish</span><span class="sx-dirtext">Fish Oil</span><span class="sx-dir-count">1,954 studies</span><svg class="sx-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="sx-more-rows"><button type="button" data-do="expand" class="sx-softbtn sx-expand-list" aria-label="Show more supplements"><svg class="sx-ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>More supplements</button></div></div></div></div></div><footer data-step="4"><button type="button" data-do="guide" class="sx-guide"><svg class="sx-ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>How grades work</button><span>Draft research · For education only</span></footer><!-- /first screen --></div>
+    <div class="sx-ui sx-canvas sx-profile" id="sx-profile" hidden></div>
+  </main>
+  <dialog class="sx-ui" id="sx-sheet" aria-labelledby="sx-sheet-title"></dialog>
+  <p class="sx-sr" id="sx-live" role="status"></p>
+
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/sky.js"></script>
+  <div id="sky-ready" hidden></div>
+  <script src="/supplement-research-index/data/index.js"></script>
+  <script src="/supplement-research-index/sx-view.js"></script>
+  <script src="/supplement-research-index/sx.js" onerror="document.documentElement.classList.remove('sx-js','sx-wait')"></script>
 </body>
 </html>

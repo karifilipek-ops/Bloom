@@ -10,6 +10,8 @@ const RANK = "/where-do-you-rank/";
 const sleep = (p, ms) => p.waitForTimeout(ms);
 const openHome = async (p, path) => { await p.goto(BASE + "/"); await sleep(p, 2500); await p.locator(`main.home .tiles a.tile[href="${path}"]`).scrollIntoViewIfNeeded(); await sleep(p, 300); };
 const openTool = async (p) => { await p.goto(BASE + RANK); await sleep(p, 2600); };
+const goHome = (p) => p.locator(".site-header a.alltools:not([hidden])").evaluate((n) => n.click());      // (on the Supplement Research Index it only shows for a keyboard)
+const SX = "/supplement-research-index/", openIndex = async (p) => { await p.goto(BASE + SX); await sleep(p, 2600); }, openOne = async (p) => { await openIndex(p); await p.click('#sx-dir [data-do="open:creatine"]'); await sleep(p, 2200); };
 const openForm = async (p, id = "squat", cat = "strength") => { await openTool(p); if (cat !== "strength") { await p.click("#rk-tab-" + cat); await sleep(p, 500); } await p.click(`[data-test=${id}]`); await sleep(p, 700); };
 const fill = async (p) => { await p.click("#sex [data-value=m]"); await p.fill("#value", "315"); await p.fill("#reps", "1"); await sleep(p, 200); };
 const openResult = async (p) => { await openForm(p); await fill(p); await p.click("#rk-submit"); await sleep(p, 2600); };
@@ -48,12 +50,33 @@ const SCENES = {
   "orm:change": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1600); }, act: (p) => p.click("#lvl-edit"), ms: 900 },
   "orm:again": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.evaluate(() => scrollTo(0, 60)); await sleep(p, 800); await p.click('#reps [data-value="3"]'); await sleep(p, 500); }, act: (p) => p.click("#form [type=submit]"), ms: 1600 },
   "orm:units": { before: async (p) => { await openMax(p); await p.click("#form [type=submit]"); await sleep(p, 1200); await p.click("#sex [data-value=m]"); await p.selectOption("#age", "1"); await p.fill("#bw", "180"); await p.click("#lvl-go"); await sleep(p, 1500); await p.locator("[data-name=units]").scrollIntoViewIfNeeded(); await sleep(p, 500); }, act: (p) => p.click("[data-name=units] [data-value=metric]"), ms: 600 },
+  // Supplement Research Index
+  "sx:open": { before: async () => {}, act: (p) => p.goto(BASE + SX), ms: 2600 },
+  "sx:link": { before: async () => {}, act: (p) => p.goto(BASE + SX + "#magnesium"), ms: 2600 },
+  "sx:supplement": { before: openIndex, act: (p) => p.click('#sx-dir [data-do="open:magnesium"]'), ms: 2200 },
+  "sx:supplement-scrolled": { size: [390, 600], before: async (p) => { await openIndex(p); await p.click("[data-do=expand]"); await sleep(p, 900); }, act: (p) => p.click('#sx-dir [data-do="open:beetroot"]'), ms: 2200 },
+  "sx:back": { before: openOne, act: (p) => p.click("[data-do=index]"), ms: 1000 },
+  "sx:pin": { before: openIndex, act: (p) => p.click('[data-do="pin:caffeine"]', { position: { x: 8, y: 12 } }), ms: 600 },
+  "sx:more": { before: openIndex, act: (p) => p.click("[data-do=expand]"), ms: 900 },
+  "sx:less": { before: async (p) => { await openIndex(p); await p.click("[data-do=expand]"); await sleep(p, 900); }, act: (p) => p.click("[data-do=collapse]"), ms: 900 },
+  "sx:goals": { before: openIndex, act: (p) => p.click('[data-do="mode:goals"]'), ms: 700 },
+  "sx:topic": { before: async (p) => { await openIndex(p); await p.click('[data-do="mode:goals"]'); await sleep(p, 900); }, act: (p) => p.click('[data-do="topic:1"]'), ms: 600 },
+  "sx:part": { before: openOne, act: (p) => p.click('[data-do="part:dose"]'), ms: 600 },
+  "sx:dot": { before: openOne, act: (p) => p.evaluate(() => document.querySelector('[data-do="dot:body-fat"], .sx-detail-plot [data-do^="dot:"]:not(.sx-chosen)').dispatchEvent(new MouseEvent("click", { bubbles: true }))), ms: 700 },
+  "sx:sheet": { before: openOne, act: (p) => p.click(".sx-data-row"), ms: 700 },
+  "sx:sheet-tab": { before: async (p) => { await openOne(p); await p.click(".sx-data-row"); await sleep(p, 900); }, act: (p) => p.click('[data-do="sub:1"]'), ms: 600 },
+  "sx:sheet-close": { before: async (p) => { await openOne(p); await p.click(".sx-data-row"); await sleep(p, 900); }, act: (p) => p.click('#sx-sheet [data-do=close]'), ms: 600 },
+  "sx:compare-to-supplement": { before: async (p) => { await openIndex(p); await p.click('[data-do="mode:goals"]'); await sleep(p, 900); await p.click('[data-do="goal:muscle-strength"]'); await sleep(p, 900); }, act: (p) => p.click('#sx-sheet [data-do^="open:caffeine"]'), ms: 2200 },
+  "sx:fold": { before: async (p) => { await openOne(p); await p.click('[data-do="part:more"]'); await sleep(p, 700); }, act: (p) => p.click("#sx-panel summary"), ms: 600 },
+  "sx:back-to-compare": { before: async (p) => { await openIndex(p); await p.click('[data-do="mode:goals"]'); await sleep(p, 900); await p.click('[data-do="goal:muscle-strength"]'); await sleep(p, 900); await p.click('#sx-sheet [data-do^="open:caffeine"]'); await sleep(p, 2200); }, act: (p) => p.goBack(), ms: 1200 },
+  "sx:home": { before: openOne, act: (p) => p.click(".site-header .brand-mark"), ms: 1400 },
   "rank:home": { before: openResult, act: (p) => p.click(".site-header a[href='/']"), ms: 1400 },
 };
-const scene = (n) => { const m = n.match(/^(trip|back|direct):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];
-  if (m[1] === "direct") return { before: async (p) => { await p.goto(BASE + path); await sleep(p, 2200); }, act: (p) => p.click(".site-header a.alltools:not([hidden])"), ms: 1500 };      // opened from a shared link, then home
+const scene = (n) => { const m = n.match(/^(trip|back|direct|fwd):(\/.*)$/); if (!m) return SCENES[n]; const path = m[2];
+  if (m[1] === "fwd") return { before: async (p) => { await openHome(p, path); await p.click(`main.home .tiles a.tile[href="${path}"]`); await sleep(p, 2200); await p.goBack(); await sleep(p, 2200); }, act: (p) => p.goForward(), ms: 1500 };      // the browser's Forward, from home into the tool again
+  if (m[1] === "direct") return { before: async (p) => { await p.goto(BASE + path); await sleep(p, 2200); }, act: goHome, ms: 1500 };      // opened from a shared link, then home
   return m[1] === "trip" ? { before: (p) => openHome(p, path), act: (p) => p.click(`main.home .tiles a.tile[href="${path}"]`), ms: 1500 }
-    : { before: async (p) => { await openHome(p, path); await p.click(`main.home .tiles a.tile[href="${path}"]`); await sleep(p, 2200); }, act: (p) => p.click(".site-header a.alltools:not([hidden])"), ms: 1500 }; };
+    : { before: async (p) => { await openHome(p, path); await p.click(`main.home .tiles a.tile[href="${path}"]`); await sleep(p, 2200); }, act: goHome, ms: 1500 }; };
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });

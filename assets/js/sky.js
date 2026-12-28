@@ -20,7 +20,7 @@
   var root = document.documentElement;
   // The home page and the calculators have a quieter sky: the stars and the shooting stars, without the dotted
   // lines they used to run along or the planet at the bottom of the page. Every other page keeps all of it.
-  var QUIET = !!document.querySelector("main.home, body.clean main.wrap > header.hero.sm");
+  var QUIET = !!document.querySelector("main.home, body.clean main.wrap > header.hero.sm, body.sx");
 
   // One continuous sky across pages: the clock and the star scroll carry over from the page you came
   // from (sessionStorage), so moving between the home page and a calculator never restarts or jumps it.
@@ -35,7 +35,7 @@
   // (0 on the home page, 1 on a calculator) worked out from each star's fixed place, so it can never add up.
   var GAIN = QUIET ? [0.085, 0.4, 0.86] : [.06, .13, .22], FOCUS = [.5, .24];
   var RISE = [5, 25, 68];
-  var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px, body.clean main.wrap > .rk-hero") ? 1 : 0;
+  var DEPTH_TO = document.querySelector("body.clean main.wrap > header.hero.sm > img.px, body.clean main.wrap > .rk-hero, body.sx") ? 1 : 0;
   // 0 ms is a valid timeline timestamp on the first paint. Only null means idle.
   var depth = DEPTH_TO, dAnim = null, dArmed = null;
   function tick() { return document.timeline && document.timeline.currentTime != null ? document.timeline.currentTime : performance.now(); }   // the page's animation clock: the icon's lift runs on it too
@@ -195,7 +195,7 @@
     return [x, y, x + el.offsetWidth, y + el.offsetHeight];
   }
   function measure() {
-    clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap, .hero-stage .hs, .brand-mark, .nav-toggle, .site-header .alltools, .hero.sm img, .hero.sm h1, .lede, .lede-sub"), function (el) {
+    clears = [].map.call(document.querySelectorAll("[data-clear], .sx-titleblock h1, .sx-profile-intro > div, .site-footer .by-wrap, .hero-stage .hs, .brand-mark, .nav-toggle, .site-header .alltools, .hero.sm img, .hero.sm h1, .lede, .lede-sub"), function (el) {
       if (el.offsetParent !== undefined && !(el instanceof SVGElement)) {
         var pb = pageBox(el);
         if (el.matches(".hero.sm img")) { pb[1] -= 3; pb[3] += 3; }   // the header icon floats 3px either side of its place

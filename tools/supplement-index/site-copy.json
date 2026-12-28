@@ -1,0 +1,889 @@
+{
+ "creatine": {
+  "tag": "Cre",
+  "tone": 0,
+  "summary": "Creatine can help you gain strength and a little more muscle when you lift weights.",
+  "dose_note": "Check with a clinician first if you have kidney disease or take medication that affects the kidneys.",
+  "aliases": [
+   "creatine monohydrate",
+   "creatine hcl"
+  ]
+ },
+ "magnesium": {
+  "tag": "Mg",
+  "tone": 1,
+  "summary": "Magnesium may lower high blood pressure slightly and ease constipation. The evidence for sleep is mixed.",
+  "dose_note": "The U.S. adult limit is 350 mg a day from supplements and medications. Some study doses exceed it.",
+  "aliases": [
+   "mg",
+   "glycinate",
+   "citrate",
+   "magnesium glycinate",
+   "magnesium citrate"
+  ]
+ },
+ "vitamin-d": {
+  "tag": "D",
+  "tone": 2,
+  "summary": "Vitamin D raises low blood levels. Extra vitamin D has shown little benefit for people who already get enough.",
+  "dose_note": "The adult upper limit is 4,000 IU per day from all sources. Higher doses need clinical supervision.",
+  "aliases": [
+   "d3",
+   "d2",
+   "vitamin d3",
+   "sunshine vitamin",
+   "cholecalciferol"
+  ]
+ },
+ "bcaas": {
+  "lead": "muscle-soreness",
+  "tag": "BCAA",
+  "tone": 3,
+  "summary": "BCAAs may ease soreness a little. When you eat enough protein, extra BCAAs show little benefit for strength or muscle growth.",
+  "dose_note": "There is no established best dose or official upper limit for a BCAA blend.",
+  "aliases": [
+   "bcaa",
+   "branched chain amino acids",
+   "leucine"
+  ]
+ },
+ "fish-oil": {
+  "tag": "Fish",
+  "tone": 4,
+  "summary": "Fish oil can lower triglycerides, a type of fat in your blood. The effect is larger if your levels are high.",
+  "dose_note": "High doses can raise the risk of an irregular heartbeat. Discuss treatment for high triglycerides with a clinician.",
+  "aliases": [
+   "omega 3",
+   "EPA",
+   "DHA",
+   "fishoil"
+  ]
+ },
+ "caffeine": {
+  "tag": "Caff",
+  "tone": 0,
+  "summary": "Caffeine can slightly improve endurance, gym performance and alertness. It can also cost you sleep many hours later.",
+  "dose_note": "The safe limit for healthy adults is about 400 mg a day. About 10 g can kill, and loose powder makes a measuring mistake easy.",
+  "aliases": [
+   "caffine",
+   "caffeine pills",
+   "caffeine anhydrous",
+   "caffeine powder",
+   "caffeine gum",
+   "coffee",
+   "energy drinks"
+  ]
+ },
+ "protein-powder": {
+  "tag": "Pro",
+  "tone": 1,
+  "summary": "Protein powder can add a little muscle and strength if you lift and your food falls short. Beyond that, more does little.",
+  "dose_note": "Check with a clinician first if you have kidney disease, take levodopa or are pregnant. Avoid any powder made from a food you're allergic to.",
+  "aliases": [
+   "whey",
+   "whey protein",
+   "whey isolate",
+   "casein",
+   "protein shake",
+   "plant protein",
+   "pea protein",
+   "soy protein"
+  ]
+ },
+ "beta-alanine": {
+  "tag": "B-Ala",
+  "tone": 2,
+  "summary": "Beta-alanine may help you last a few seconds longer in hard efforts. It won't make you stronger, bigger or leaner.",
+  "dose_note": "Check with a clinician first if you're pregnant, breastfeeding or under 18, have kidney, liver or heart disease, or take daily medicine.",
+  "aliases": [
+   "beta alanine",
+   "b-alanine",
+   "beta alanin",
+   "beta-alanine powder",
+   "sustained release beta-alanine"
+  ]
+ },
+ "citrulline": {
+  "tag": "Cit",
+  "tone": 3,
+  "summary": "Citrulline might add a few extra reps to a workout, but the studies are split. It doesn't seem to add strength or muscle.",
+  "dose_note": "Ask a clinician first if you have heart disease or take nitrates. In a trial after heart attacks, 6 people on arginine died, and citrulline turns into arginine.",
+  "aliases": [
+   "l-citrulline",
+   "citrulline malate",
+   "citruline",
+   "citrulline powder"
+  ]
+ },
+ "beetroot": {
+  "tag": "Beet",
+  "tone": 4,
+  "summary": "Beetroot may give you an extra rep or two and lower blood pressure slightly. It doesn't raise maximum strength.",
+  "dose_note": "Check with a clinician first if you take nitrate heart medicine, erection pills or blood pressure medicine, or have had kidney stones.",
+  "aliases": [
+   "beet juice",
+   "beetroot juice",
+   "beet root",
+   "beets",
+   "beetroot powder",
+   "nitrate",
+   "beet shots"
+  ]
+ },
+ "hmb": {
+  "tag": "HMB",
+  "tone": 0,
+  "summary": "HMB shows no clear benefit for muscle, strength or soreness when you train and eat enough protein.",
+  "dose_note": "Check with a clinician first if you're pregnant or breastfeeding, under 18, have kidney or liver disease, or take regular medicine.",
+  "aliases": [
+   "beta-hydroxy beta-methylbutyrate",
+   "hydroxymethylbutyrate",
+   "calcium hmb",
+   "hmb-ca",
+   "hmb free acid",
+   "hmb-fa",
+   "betator"
+  ]
+ },
+ "sodium-bicarbonate": {
+  "tag": "Bicarb",
+  "tone": 1,
+  "summary": "Baking soda can make you slightly faster in all-out efforts of a few minutes. It won't make you stronger.",
+  "dose_note": "Huge amounts can kill. Check with a clinician first if you're pregnant or have high blood pressure or heart, kidney or liver disease.",
+  "aliases": [
+   "baking soda",
+   "bicarb",
+   "sodium bicarb",
+   "bicarbonate",
+   "bicarbonate of soda",
+   "bicarb soda",
+   "bicarb capsules"
+  ]
+ },
+ "betaine": {
+  "tag": "Bet",
+  "tone": 2,
+  "summary": "Betaine may add a little leg strength, but the gain is unreliable. It doesn't clearly build muscle or burn fat.",
+  "dose_note": "Ask a clinician first if you have high cholesterol or homocystinuria. A few people prescribed it for homocystinuria had brain swelling, and 6 g a day raises LDL.",
+  "aliases": [
+   "tmg",
+   "trimethylglycine",
+   "betaine anhydrous",
+   "betain"
+  ]
+ },
+ "glutamine": {
+  "tag": "Glut",
+  "tone": 3,
+  "summary": "Glutamine may ease soreness slightly, but it doesn't seem to add muscle or strength. It may help one type of IBS.",
+  "dose_note": "High doses were linked to more deaths in intensive care patients. Check with a clinician first if you use insulin or have liver or kidney disease or cancer.",
+  "aliases": [
+   "l-glutamine",
+   "l glutamine",
+   "glutamine powder",
+   "glutamine peptides",
+   "alanyl-glutamine",
+   "sustamine",
+   "glutamin"
+  ]
+ },
+ "eaas": {
+  "tag": "EAA",
+  "tone": 4,
+  "summary": "EAAs show no clear benefit for muscle or strength when you eat enough protein. The evidence for recovery is mixed.",
+  "dose_note": "If you have PKU or maple syrup urine disease, don't take EAAs unless your care team says so. Check first if you take levodopa or an antidepressant.",
+  "aliases": [
+   "eaa",
+   "essential amino acids",
+   "essential aminos",
+   "amino acids",
+   "aminos",
+   "amino acid powder"
+  ]
+ },
+ "electrolytes": {
+  "tag": "Lytes",
+  "tone": 0,
+  "summary": "Electrolytes help you hold on to fluid after long, hot, sweaty sessions. For normal workouts, water and food are enough.",
+  "dose_note": "Drinking too much, even with electrolytes, can drop blood sodium dangerously low. Ask a clinician first with high blood pressure, heart failure or kidney disease.",
+  "aliases": [
+   "electrolyte powder",
+   "electrolyte drink",
+   "sports drink",
+   "hydration packets",
+   "salt tablets",
+   "salt capsules",
+   "coconut water",
+   "electrolites"
+  ]
+ },
+ "l-carnitine": {
+  "tag": "L-Ca",
+  "tone": 1,
+  "summary": "L-carnitine may ease muscle soreness a little and help slightly with weight if you're overweight. It doesn't build muscle.",
+  "dose_note": "Ask a clinician first if you have heart disease, have had a seizure or take a blood thinner. Acetyl-L-carnitine made nerve damage from taxane chemo worse.",
+  "aliases": [
+   "carnitine",
+   "l carnitine",
+   "acetyl-l-carnitine",
+   "alcar",
+   "l-carnitine l-tartrate",
+   "lclt",
+   "carnatine"
+  ]
+ },
+ "ashwagandha": {
+  "tag": "Ashw",
+  "tone": 2,
+  "summary": "Ashwagandha may lower stress and help you sleep a little better. The evidence for muscle and strength is mixed.",
+  "dose_note": "It can rarely cause serious liver damage. Don't take it if you're pregnant or have liver disease, an overactive thyroid or an organ transplant.",
+  "aliases": [
+   "ashwaganda",
+   "ashwagandha root",
+   "withania somnifera",
+   "ksm-66",
+   "ksm66",
+   "sensoril",
+   "shoden"
+  ]
+ },
+ "tongkat-ali": {
+  "tag": "Tong",
+  "tone": 3,
+  "summary": "Tongkat ali may raise testosterone a little in men who start low. The evidence for muscle and strength is mixed.",
+  "dose_note": "European regulators couldn't confirm any dose is safe. Some products hide erection drugs, which can be dangerous if you take nitrates for chest pain.",
+  "aliases": [
+   "tongkat",
+   "longjack",
+   "long jack",
+   "eurycoma longifolia",
+   "malaysian ginseng",
+   "physta",
+   "lj100",
+   "tonkat ali"
+  ]
+ },
+ "fenugreek": {
+  "tag": "Fenu",
+  "tone": 4,
+  "summary": "Fenugreek barely moves testosterone. It may help a little with body fat, and two small trials found less period pain.",
+  "dose_note": "Don't take it if you're pregnant or trying to be: animal studies found birth defects. Liver injury has also been reported in a few users.",
+  "aliases": [
+   "fenugreek seed",
+   "fenugreek extract",
+   "fenugreek tea",
+   "testofen",
+   "furosap",
+   "libifem",
+   "methi",
+   "fenugreek capsules"
+  ]
+ },
+ "tribulus": {
+  "tag": "Trib",
+  "tone": 2,
+  "summary": "Tribulus doesn't raise testosterone in healthy men or build muscle. It might help a little with erection problems.",
+  "dose_note": "Rare but serious liver and kidney injuries have been reported. Don't take it if you have liver or kidney disease, or if you're pregnant or breastfeeding.",
+  "aliases": [
+   "tribulus terrestris",
+   "puncture vine",
+   "gokshura",
+   "tribulis"
+  ]
+ },
+ "turkesterone": {
+  "tag": "Turk",
+  "tone": 3,
+  "summary": "Turkesterone hasn't been shown to build muscle or strength in people. The few human trials are small and short.",
+  "dose_note": "Don't take it if you have liver disease or a transplant, or are pregnant or breastfeeding. Stop if you get dark urine or yellow skin or eyes.",
+  "aliases": [
+   "turk",
+   "turkesterone extract",
+   "ajuga turkestanica",
+   "ajuga",
+   "turkestrone"
+  ]
+ },
+ "shilajit": {
+  "tag": "Shil",
+  "tone": 4,
+  "summary": "Shilajit may raise testosterone a little, but the evidence is weak. Its other claimed benefits have barely been tested.",
+  "dose_note": "It can contain lead, so only use a batch with an outside lab report. Don't take it if you're pregnant or breastfeeding, or give it to children.",
+  "aliases": [
+   "shilajit resin",
+   "mumijo",
+   "mumiyo",
+   "mineral pitch",
+   "primavie",
+   "shilijit",
+   "shilajeet"
+  ]
+ },
+ "maca": {
+  "tag": "Maca",
+  "tone": 0,
+  "summary": "Maca may raise sex drive a little, but the trials are small and split. It doesn't raise testosterone.",
+  "dose_note": "Rare liver injuries have been reported, and one person needed a transplant. Don't take maca if you have liver disease.",
+  "aliases": [
+   "maca root",
+   "maca powder",
+   "peruvian maca",
+   "black maca",
+   "red maca",
+   "gelatinized maca",
+   "lepidium meyenii"
+  ]
+ },
+ "melatonin": {
+  "lead": "jet-lag",
+  "tag": "Mel",
+  "tone": 1,
+  "summary": "Melatonin can ease jet lag. For ordinary bad sleep, it may help you fall asleep, but only a few minutes faster.",
+  "dose_note": "Lock it away from children: some who swallowed it needed intensive care. Ask a clinician first if you're pregnant, have epilepsy, or take warfarin or sedatives.",
+  "aliases": [
+   "melatonin gummies",
+   "melatonine",
+   "melotonin",
+   "melatonin extended release"
+  ]
+ },
+ "l-theanine": {
+  "tag": "L-The",
+  "tone": 2,
+  "summary": "L-theanine may speed up reaction time very slightly. The evidence for stress is mixed, and it does little for sleep.",
+  "dose_note": "Don't take it if you're pregnant or breastfeeding. Check with a clinician first if you take blood pressure, sedative or psychiatric medicine.",
+  "aliases": [
+   "theanine",
+   "l theanine",
+   "ltheanine",
+   "suntheanine"
+  ]
+ },
+ "glycine": {
+  "tag": "Gly",
+  "tone": 3,
+  "summary": "Glycine hasn't been tested enough to know if it helps with sleep. There's also too little research on muscle and strength.",
+  "dose_note": "Check with a clinician first if you take clozapine or another antipsychotic, are pregnant, or have kidney or liver disease.",
+  "aliases": [
+   "l-glycine",
+   "glycine powder",
+   "bioglycin",
+   "glicine",
+   "glycin"
+  ]
+ },
+ "rhodiola": {
+  "tag": "Rhod",
+  "tone": 4,
+  "summary": "One dose of rhodiola may make hard cardio feel a little easier. The evidence for stress and daily tiredness is thin.",
+  "dose_note": "Don't mix it with an antidepressant without asking a clinician. Avoid it if you're pregnant, breastfeeding or have ever had bipolar disorder or mania.",
+  "aliases": [
+   "rhodiola rosea",
+   "rhodiola extract",
+   "arctic root",
+   "golden root",
+   "rosavins",
+   "salidroside",
+   "shr-5",
+   "rodiola"
+  ]
+ },
+ "alpha-gpc": {
+  "tag": "GPC",
+  "tone": 0,
+  "summary": "Alpha-GPC is sold for focus and strength, but the few small trials in healthy people are split. It doesn't seem to add power.",
+  "dose_note": "A large study linked it to more strokes but can't prove cause. Ask a clinician first if you've had a stroke or have heart disease or high blood pressure.",
+  "aliases": [
+   "alpha gpc",
+   "a-gpc",
+   "gpc",
+   "choline alfoscerate",
+   "choline alphoscerate",
+   "glycerylphosphorylcholine"
+  ]
+ },
+ "lions-mane": {
+  "tag": "Lion",
+  "tone": 1,
+  "summary": "Lion's mane hasn't improved thinking or memory overall in healthy adults. Research on mild memory problems is limited.",
+  "dose_note": "Don't take it if you're allergic to mushrooms. Get emergency help for hives, swelling or trouble breathing.",
+  "aliases": [
+   "lions mane",
+   "lion mane",
+   "lion's mane mushroom",
+   "hericium erinaceus",
+   "hericium",
+   "yamabushitake"
+  ]
+ },
+ "berberine": {
+  "tag": "Berb",
+  "tone": 2,
+  "summary": "Berberine can lower high blood sugar and LDL cholesterol a little. It has very little effect on body weight.",
+  "dose_note": "Don't take it if you're pregnant, trying to be, breastfeeding or have long QT, and never give it to a newborn. Ask a doctor first if you take daily medicine.",
+  "aliases": [
+   "berberine hcl",
+   "berberine phytosome",
+   "dihydroberberine",
+   "dhb",
+   "berberin",
+   "burberine"
+  ]
+ },
+ "green-tea-extract": {
+  "tag": "Tea",
+  "tone": 3,
+  "summary": "Green tea extract does very little for fat loss, and most of the extra calorie burn comes from caffeine.",
+  "dose_note": "Concentrated extract can seriously injure the liver, even at normal doses in a few people. Don't take it if you have liver disease.",
+  "aliases": [
+   "gte",
+   "egcg",
+   "green tea",
+   "green tea pills",
+   "green tea capsules",
+   "green tea catechins",
+   "decaf green tea extract"
+  ]
+ },
+ "cla": {
+  "tag": "CLA",
+  "tone": 4,
+  "summary": "CLA takes off only about 1 lb of body fat on average. It doesn't improve stamina, and there's no good sign it adds strength.",
+  "dose_note": "Rare liver injuries have been reported, and two people needed a transplant. Don't take it if you have liver disease, diabetes or prediabetes, or if you're pregnant.",
+  "aliases": [
+   "conjugated linoleic acid",
+   "conjugated linoleic",
+   "cla softgels"
+  ]
+ },
+ "yohimbine": {
+  "tag": "Yoh",
+  "tone": 0,
+  "summary": "Yohimbine may slightly help some men with erection problems. Fat loss is unproven, and it can raise blood pressure.",
+  "dose_note": "Overdoses can kill, and labels are often wrong. Don't take it if you have heart disease, high blood pressure or panic attacks, or take antidepressants.",
+  "aliases": [
+   "yohimbe",
+   "yohimbine hcl",
+   "yohimbe bark",
+   "yohimbine hydrochloride",
+   "yohimbin"
+  ]
+ },
+ "apple-cider-vinegar": {
+  "tag": "ACV",
+  "tone": 1,
+  "summary": "Apple cider vinegar may lower high blood sugar and take off a couple of pounds. It doesn't clearly lower LDL cholesterol.",
+  "dose_note": "Always dilute it. Even then, it can wear away tooth enamel for good. Check with a clinician first if you take insulin, diabetes medicine, water pills or digoxin.",
+  "aliases": [
+   "acv",
+   "cider vinegar",
+   "vinegar",
+   "acv gummies",
+   "apple cider vinegar gummies",
+   "acetic acid",
+   "apple cidar vinegar"
+  ]
+ },
+ "collagen": {
+  "tag": "Coll",
+  "tone": 2,
+  "summary": "Collagen may ease sore knees a little. The skin results are mixed, and it doesn't clearly build muscle or strength.",
+  "dose_note": "Don't take it if you're allergic to its source, such as fish, cow or egg. Ask a clinician first if you've had kidney stones or have kidney disease.",
+  "aliases": [
+   "collagen peptides",
+   "collagen powder",
+   "hydrolyzed collagen",
+   "marine collagen",
+   "bovine collagen",
+   "type ii collagen",
+   "uc-ii",
+   "collegen"
+  ]
+ },
+ "curcumin": {
+  "tag": "Curc",
+  "tone": 3,
+  "summary": "Curcumin may ease knee arthritis pain and muscle soreness a little. Healthy people are unlikely to notice much from it.",
+  "dose_note": "In rare cases it causes liver injury that can be fatal. Check with a clinician first if you have liver disease or gallstones, or take blood thinners.",
+  "aliases": [
+   "turmeric",
+   "tumeric",
+   "turmeric extract",
+   "curcuminoids",
+   "curcuma longa",
+   "circumin",
+   "turmeric curcumin"
+  ]
+ },
+ "glucosamine": {
+  "tag": "Gluco",
+  "tone": 4,
+  "summary": "Glucosamine may ease arthritis pain slightly, but the best trials found little benefit. It isn't proven to protect joints.",
+  "dose_note": "Don't add it to warfarin without telling your clinician. Reports describe blood that got too slow to clot, and some people bled.",
+  "aliases": [
+   "glucosamine sulfate",
+   "glucosamine hcl",
+   "glucosamine chondroitin",
+   "glucosamine and chondroitin",
+   "glucosamine msm",
+   "glucosomine"
+  ]
+ },
+ "tart-cherry": {
+  "tag": "Tart",
+  "tone": 0,
+  "summary": "Tart cherry may help endurance a little. The evidence for recovery is mixed, and it shows no clear benefit for sleep.",
+  "dose_note": "If you have kidney disease or high potassium, avoid the concentrate unless a doctor agrees. Juice and concentrate are also high in sugar.",
+  "aliases": [
+   "tart cherry juice",
+   "cherry juice",
+   "montmorency cherry",
+   "sour cherry",
+   "cherry concentrate",
+   "tart cherry extract"
+  ]
+ },
+ "multivitamin": {
+  "tag": "Multi",
+  "tone": 1,
+  "summary": "Multivitamins with folic acid help prevent some birth defects. They don't help you live longer or get stronger.",
+  "dose_note": "Lock up pills and gummies: the iron in some is a real danger to small children. Ask a clinician first if you're pregnant or take warfarin.",
+  "aliases": [
+   "multi",
+   "multivitamins",
+   "multi vitamin",
+   "daily vitamin",
+   "one a day vitamin",
+   "prenatal vitamin",
+   "vitamin gummies",
+   "mutivitamin"
+  ]
+ },
+ "vitamin-c": {
+  "tag": "C",
+  "tone": 4,
+  "summary": "Taken daily, vitamin C shortens colds a little. For most people, it doesn't prevent colds, and it doesn't protect the heart.",
+  "dose_note": "The adult limit is 2,000 mg a day. Check with a clinician first if you have iron overload (hemochromatosis), kidney disease or a history of kidney stones.",
+  "aliases": [
+   "vit c",
+   "ascorbic acid",
+   "ascorbate",
+   "vitamin c gummies",
+   "liposomal vitamin c"
+  ]
+ },
+ "vitamin-b12": {
+  "tag": "B12",
+  "tone": 0,
+  "summary": "Vitamin B12 corrects a shortage well. If your level is normal, it hasn't been shown to improve energy, focus or workouts.",
+  "dose_note": "Get a blood test if you have numbness, tingling or balance trouble. Nerve damage from a B12 shortage can become permanent.",
+  "aliases": [
+   "b12",
+   "b-12",
+   "vitamin b-12",
+   "cobalamin",
+   "methylcobalamin",
+   "cyanocobalamin",
+   "methyl b12",
+   "b12 shots"
+  ]
+ },
+ "vitamin-k2": {
+  "tag": "K2",
+  "tone": 1,
+  "summary": "Vitamin K2 hasn't been shown to prevent broken bones or heart attacks. The evidence for bone density is mixed.",
+  "dose_note": "If you take warfarin or a similar drug, don't start or stop K2 unless your doctor agrees. Even a small dose can weaken the drug and raise the risk of a clot.",
+  "aliases": [
+   "k2",
+   "vit k2",
+   "vitamin k",
+   "mk-7",
+   "mk7",
+   "mk-4",
+   "menaquinone",
+   "d3 k2"
+  ]
+ },
+ "zinc": {
+  "tag": "Zn",
+  "tone": 2,
+  "summary": "Zinc may ease period pain, and lozenges may shorten a cold. It hasn't been shown to raise testosterone if you get enough.",
+  "dose_note": "The U.S. adult limit is 40 mg a day. High doses for months can drain your copper and cause nerve damage that may not fully heal.",
+  "aliases": [
+   "zinc gluconate",
+   "zinc picolinate",
+   "zinc citrate",
+   "zinc bisglycinate",
+   "zinc sulfate",
+   "zinc lozenges",
+   "zinc acetate",
+   "zma"
+  ]
+ },
+ "iron": {
+  "tag": "Fe",
+  "tone": 3,
+  "summary": "Iron raises low iron levels and can ease tiredness if you're low. If your iron is normal, it won't give you more energy.",
+  "dose_note": "An overdose can kill a small child, so lock it away. Get a blood test before you take it, and don't take it if you have hemochromatosis.",
+  "aliases": [
+   "ferrous sulfate",
+   "iron pills",
+   "iron bisglycinate",
+   "ferrous gluconate",
+   "ferrous fumarate",
+   "iron tablets",
+   "elemental iron"
+  ]
+ },
+ "calcium": {
+  "tag": "Ca",
+  "tone": 4,
+  "summary": "Calcium may raise bone density slightly, but pills alone haven't been shown to prevent fractures. It may ease PMS symptoms.",
+  "dose_note": "Check with a clinician first if you have heart or kidney disease or past kidney stones, or if you take thyroid or osteoporosis medicine.",
+  "aliases": [
+   "calcium carbonate",
+   "calcium citrate",
+   "coral calcium",
+   "calcium pills",
+   "oyster shell calcium",
+   "hydroxyapatite",
+   "mcha",
+   "calcuim"
+  ]
+ },
+ "probiotics": {
+  "tag": "Probio",
+  "tone": 0,
+  "summary": "Some probiotics can help prevent diarrhea from antibiotics. Results depend on the strain, and they do little for body weight.",
+  "dose_note": "Probiotics can cause deadly blood infections in premature babies and people who are very ill, have weak immunity or a central line. Ask the care team first.",
+  "aliases": [
+   "probiotic",
+   "lactobacillus",
+   "acidophilus",
+   "bifidobacterium",
+   "saccharomyces boulardii",
+   "s boulardii",
+   "probotics"
+  ]
+ },
+ "psyllium-husk": {
+  "tag": "Husk",
+  "tone": 1,
+  "summary": "Psyllium eases constipation and lowers LDL cholesterol a little. It doesn't clearly cause weight loss.",
+  "dose_note": "Take every dose with a full glass of water, or it can block your throat or bowel. Don't take it if you have trouble swallowing.",
+  "aliases": [
+   "psyllium",
+   "psyllium fiber",
+   "psyllium powder",
+   "psyllium capsules",
+   "ispaghula",
+   "fiber supplement",
+   "psylium husk",
+   "silium husk"
+  ]
+ },
+ "coq10": {
+  "tag": "CoQ10",
+  "tone": 2,
+  "summary": "CoQ10 may slightly reduce migraines and blood pressure. It hasn't clearly helped fitness or energy in healthy people.",
+  "dose_note": "If you take warfarin, check with your doctor before starting or stopping CoQ10. Reports suggest it can make warfarin work less well, which can mean a clot.",
+  "aliases": [
+   "coenzyme q10",
+   "co q10",
+   "coq 10",
+   "q10",
+   "ubiquinone",
+   "ubiquinol",
+   "co-enzyme q10"
+  ]
+ },
+ "elderberry": {
+  "tag": "Elder",
+  "tone": 3,
+  "summary": "Elderberry might shorten a cold or flu, but the trials disagree. Taking it daily hasn't been shown to prevent illness.",
+  "dose_note": "Never eat raw berries, stems or leaves. Check with a clinician first if you have an autoimmune disease or a transplant, or take cancer drugs.",
+  "aliases": [
+   "elder berry",
+   "elderberry syrup",
+   "elderberry gummies",
+   "sambucus",
+   "sambucus nigra",
+   "black elderberry",
+   "elderberries"
+  ]
+ },
+ "l-tyrosine": {
+  "tag": "L-Tyr",
+  "tone": 4,
+  "summary": "Large doses of L-tyrosine may help you think when you're cold or short on sleep. It shows no benefit for mood or endurance.",
+  "dose_note": "Don't take it with tyrosinemia or an MAOI antidepressant unless your doctor agrees. Ask first if you have thyroid disease or take levodopa.",
+  "aliases": [
+   "tyrosine",
+   "l tyrosine",
+   "n-acetyl l-tyrosine",
+   "nalt",
+   "tyrosene",
+   "tirosine"
+  ]
+ },
+ "taurine": {
+  "tag": "Taur",
+  "tone": 0,
+  "summary": "Taurine may lower blood pressure a little. The endurance results are mixed, and it doesn't burn fat or sharpen focus.",
+  "dose_note": "Avoid it if you have or have had leukemia or another blood cancer, unless your cancer doctor approves. Ask first if you have kidney disease.",
+  "aliases": [
+   "l-taurine",
+   "l taurine",
+   "taurine powder",
+   "taurine capsules",
+   "taurin",
+   "torine"
+  ]
+ },
+ "vitamin-b-complex": {
+  "tag": "B-Comp",
+  "tone": 1,
+  "summary": "B-complex lowers homocysteine, but that hasn't meant fewer heart attacks. It probably won't add energy if you eat normally.",
+  "dose_note": "Too much vitamin B6 for months can damage your nerves, so look for 10 mg or less. With diabetic kidney disease, avoid high doses unless your doctor says so.",
+  "aliases": [
+   "b complex",
+   "b-complex",
+   "b vitamins",
+   "vitamin b",
+   "b6",
+   "folic acid",
+   "niacin"
+  ]
+ },
+ "nac": {
+  "tag": "NAC",
+  "tone": 2,
+  "summary": "NAC may slightly cut flare-ups in people with chronic bronchitis or COPD. It doesn't reliably improve endurance or recovery.",
+  "dose_note": "Never use it to treat an acetaminophen (Tylenol) overdose. Call 911 or Poison Control right away. If you have asthma, check with a clinician first.",
+  "aliases": [
+   "n-acetylcysteine",
+   "n-acetyl cysteine",
+   "n acetyl cysteine",
+   "acetylcysteine",
+   "n-acetyl-l-cysteine",
+   "nacet"
+  ]
+ },
+ "inositol": {
+  "tag": "Inos",
+  "tone": 3,
+  "summary": "Inositol may help with periods and insulin in women with PCOS, but the trials are small. It doesn't help with weight loss.",
+  "dose_note": "If you have bipolar disorder, don't start it on your own. See your doctor first if you're pregnant, trying to be, breastfeeding or take diabetes medicine.",
+  "aliases": [
+   "myo-inositol",
+   "myo inositol",
+   "d-chiro-inositol",
+   "dci",
+   "40:1 inositol",
+   "vitamin b8",
+   "inositol powder"
+  ]
+ },
+ "greens-powder": {
+  "tag": "Greens",
+  "tone": 4,
+  "summary": "Greens powders haven't been proven to improve health in the few small trials so far. They don't replace vegetables.",
+  "dose_note": "If you take warfarin, check with your doctor first. The vitamin K in greens can weaken it and raise your risk of a clot.",
+  "aliases": [
+   "greens",
+   "super greens",
+   "supergreens",
+   "green powder",
+   "greens drink",
+   "superfood powder",
+   "greens supplement"
+  ]
+ },
+ "biotin": {
+  "tag": "Biot",
+  "tone": 0,
+  "summary": "Biotin hasn't been shown to grow hair, and the evidence for nails is weak. Food usually covers what you need.",
+  "dose_note": "It can hide a heart attack on a blood test. Tell emergency staff you take it, never delay care, and stop about 3 days before planned blood tests.",
+  "aliases": [
+   "vitamin b7",
+   "b7",
+   "vitamin h",
+   "hair skin and nails",
+   "biotine",
+   "bioton"
+  ]
+ },
+ "prebiotic-fiber": {
+  "tag": "Fiber",
+  "tone": 1,
+  "summary": "Prebiotic fiber feeds one helpful gut bacteria type and may ease mild constipation. It can cause gas and may worsen IBS.",
+  "dose_note": "It can rarely cause a severe allergic reaction. Check with a clinician first if you have IBS, Crohn's disease or ulcerative colitis, or take diabetes medicine.",
+  "aliases": [
+   "prebiotics",
+   "prebiotic",
+   "inulin",
+   "chicory root",
+   "fos",
+   "gos",
+   "phgg",
+   "resistant starch"
+  ]
+ },
+ "colostrum": {
+  "tag": "Colos",
+  "tone": 2,
+  "summary": "Colostrum may mean slightly fewer colds if you train hard. It builds no more muscle or strength than ordinary protein.",
+  "dose_note": "Colostrum is milk, so skip it completely if you have a milk allergy. Don't give it to a baby unless the baby's doctor says so.",
+  "aliases": [
+   "bovine colostrum",
+   "cow colostrum",
+   "colostrum powder",
+   "first milk",
+   "colustrum",
+   "colostrom"
+  ]
+ },
+ "boron": {
+  "tag": "Boron",
+  "tone": 3,
+  "summary": "Boron hasn't been shown to raise testosterone or build muscle. One branded form eased sore knees in a few small trials.",
+  "dose_note": "Never swallow borax or boric acid powder, because it can poison or even kill you. The U.S. adult limit for boron is 20 mg a day, counting food.",
+  "aliases": [
+   "boron citrate",
+   "boron glycinate",
+   "calcium fructoborate",
+   "fructoborate",
+   "boron pills",
+   "boron supplement"
+  ]
+ },
+ "pre-workout": {
+  "tag": "Pre",
+  "tone": 4,
+  "summary": "Pre-workout may help you feel more alert, mostly because of the caffeine. It doesn't build muscle or burn fat by itself.",
+  "dose_note": "Two strokes are reported in young users. Adults should cap all caffeine at 400 mg a day and ask a clinician first if they have heart problems or high blood pressure.",
+  "aliases": [
+   "preworkout",
+   "pre workout",
+   "pre-workout powder",
+   "pwo",
+   "pre work out",
+   "pre workout drink"
+  ]
+ },
+ "5-htp": {
+  "tag": "5-HTP",
+  "tone": 0,
+  "summary": "5-HTP has mixed evidence for depression and sleep quality. It hasn't been shown to help everyday mood or anxiety.",
+  "dose_note": "Don't take it with antidepressants, tramadol or cough medicine with dextromethorphan. Too much serotonin can be deadly.",
+  "aliases": [
+   "5htp",
+   "5 htp",
+   "5-hydroxytryptophan",
+   "hydroxytryptophan",
+   "griffonia",
+   "griffonia simplicifolia",
+   "griffonia seed extract"
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+// The Supplement Research Index: what the page reads is what the approved research says, and nothing on it is made up.
+// Run: node tests/supplement-index.test.js
+const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
+const root = path.join(__dirname, ".."), read = (p) => fs.readFileSync(path.join(root, p), "utf8"), json = (p) => JSON.parse(read(p));
+let passed = 0, failed = 0;
+const check = (name, cond) => { if (cond) { passed++; console.log("  ok   " + name); } else { failed++; console.log("  FAIL " + name); } };
+
+let synced = true; try { execFileSync("node", [path.join(root, "tools/supplement-index/build-site.js"), "--check"], { stdio: "pipe" }); } catch (e) { synced = false; console.log(String(e.stderr)); }
+check("the page's data and first screen match the research (else run tools/supplement-index/build-site.js)", synced);
+
+const X = JSON.parse(read("supplement-research-index/data/index.js").replace(/^[\s\S]*?window\.SX_INDEX = /, "").replace(/;\s*$/, ""));
+const order = json("tools/supplement-index/order.json"), counts = json("tools/supplement-index/counts.json").counts;
+check("every approved supplement is listed once, in order", X.list.map((d) => d.id).join() === order.join());
+check("nothing from the design's sample data is on the page", !X.demo && !X.context && !/site-demo|"question"/.test(read("supplement-research-index/index.html") + read("supplement-research-index/data/index.js")));
+const V = require("../supplement-research-index/sx-view.js")(X);
+let grades = true, totals = true, links = true, both = true, home = V.home({ page: "index", q: "", mode: "supplements", more: 0, gmore: 0, topic: 0, plot: "creatine" }, false);
+for (const d of X.list) {
+  const src = json("tools/supplement-index/data/" + d.id + ".json"), page = json("supplement-research-index/data/" + d.id + ".json"), good = src.rows.filter((r) => r.type === "benefit"), best = Math.max(...good.map((r) => r.studies));
+  if (page.rows.map((r) => r.claim + r.grade + r.effect + r.studies).sort().join() !== src.rows.map((r) => r.claim + r.grade + r.effect + r.studies).sort().join()) grades = false;
+  // supported outcomes: benefits graded A or B, never a safety question
+  const t = V.stats(d.id); if (t.backed !== good.filter((r) => /[AB]/.test(r.grade)).length || t.total !== good.length) both = false;
+  if (d.n !== Math.max(counts[d.id].human_rcts, best) || !!d.f !== best > counts[d.id].human_rcts) totals = false;
+  for (const r of page.rows) for (const s of r.s.concat(r.cs)) if (!/^https:\/\/(doi\.org\/10\.|pubmed\.ncbi\.nlm\.nih\.gov\/\d)/.test(s.u)) links = false;
+}
+check("every grade, effect and study count is the researched one", grades);
+check("study totals: the PubMed count, or the largest single outcome as a floor; outcomes are never added up", totals);
+check("supported outcomes count A and B benefits only, without the safety questions", both);
+check("every source links to its DOI or PubMed page", links);
+check("the first five are Creatine, Magnesium, Vitamin D, BCAAs and Fish Oil", (home.match(/data-do="open:([a-z0-9-]+)"/g) || []).filter((s) => !/creatine/.test(s)).length >= 4 && X.list.slice(0, 5).map((d) => d.name).join() === "Creatine,Magnesium,Vitamin D,BCAAs,Fish Oil");
+check("every row has its abbreviation", X.list.every((d) => d.t && d.t.length <= 6 && d.c >= 0 && d.c < 5) && new Set(X.list.map((d) => d.t)).size === X.list.length);
+const words = JSON.stringify(json("tools/supplement-index/site-copy.json")) + home;
+check("no \"(lab)\" and no menopause note", !/\(lab\)|past menopause/i.test(words) && order.every((s) => !/\(lab\)|mostly women past menopause/i.test(read("supplement-research-index/data/" + s + ".json"))));
+
+// The researchers' notes to each other stay in the research (tools/supplement-index/site-text.js), and a paper is listed once.
+const NOTES = /counted_trials|after searching|before publishing|publisher file|\bSearche[sd]:|marked split|OpenAlex(?!\.org)|\bScite\b|\bPMID\b|\bDOI\b(?! 10\.)|this row|the row above|\bundefined\b/i, STATS = /\bSMD\b|\bCI\b|\bRR \d|\bOR \d|I²|\bp ?[=<] ?0|HOMA-IR|\bNCT\d/;
+const bad = [], twice = [];
+for (const s of order) {
+  const d = json("supplement-research-index/data/" + s + ".json");
+  (function go(o, at) { if (typeof o === "string") { if (!/\/[tun]$/.test(at) && NOTES.test(o)) bad.push(at); } else if (o && typeof o === "object") for (const k in o) go(o[k], at + "/" + k); })(d, s);
+  for (const r of d.rows) { for (const k of ["plain_english", "real_life", "grade_reason", "counter_evidence"]) if (STATS.test(r[k] || "")) bad.push(s + "/" + r.id + "/" + k); const u = r.s.concat(r.cs).map((x) => x.u); if (new Set(u).size !== u.length) twice.push(s + "/" + r.id); }
+}
+check("no research notes or bare statistics in what visitors read first" + (bad.length ? ": " + bad.slice(0, 8).join(", ") : ""), !bad.length);
+check("no paper is listed twice for one outcome" + (twice.length ? ": " + twice.slice(0, 5).join(", ") : ""), !twice.length);
+const view = require("../supplement-research-index/sx-view.js")(X), found = (q, re) => [...view.directory(q, "both").matchAll(re || /data-do="open:([a-z0-9-]+)"/g)].map((m) => m[1]), worries = (q) => found(q, /data-do="open:([a-z0-9-]+):safety"[^>]*>[\s\S]*?sx-dir-count">Safety</g);
+check("search: goals come before safety questions, and both spellings of pre-workout find the same", (() => { const h = view.directory("muscle", "both"); return h.indexOf("goal:muscle-strength") < h.indexOf(":safety") && found("pre workout").join() === found("preworkout").join() && found("preworkout")[0] === "pre-workout"; })());
+check("a supplement opens on what people take it for", Object.entries({ elderberry: "cold-duration", "tongkat-ali": "testosterone", melatonin: "jet-lag", collagen: "skin-aging", bcaas: "muscle-soreness", caffeine: "endurance", iron: "iron-levels", creatine: "muscle-strength" }).every(([id, claim]) => view.firstRow(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../supplement-research-index/data/" + id + ".json"), "utf8")), "").id === claim));
+check("search: a worry finds the supplements with that safety question, and says that is what it is", worries("hair loss").join() === "creatine" && worries("creatine hair").join() === "creatine" && worries("kidneys").includes("creatine") && worries("acne").includes("protein-powder") && worries("sleep").join() === "pre-workout" && !worries("creatine").length);
+check("search: a word finds what begins with it, not what contains it", found("fish").join() === "fish-oil" && !found("sleep").length && !found("testosterone").length && found("caffiene")[0] === "caffeine" && found("vitc")[0] === "vitamin-c" && found("omega 3")[0] === "fish-oil" && found("5htp")[0] === "5-htp" && found("melatonin sleep").join() === "melatonin");
+
+console.log("\n" + passed + " passed, " + failed + " failed"); process.exit(failed ? 1 : 0);

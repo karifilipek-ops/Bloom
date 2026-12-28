@@ -2,10 +2,476 @@
  "note": "Human randomized trials in PubMed, same recipe for every supplement: <name in title> AND (\"dietary supplements\"[MeSH Terms] OR \"supplementation\"[Title/Abstract]) AND randomized controlled trial[Publication Type] AND humans[MeSH Terms]. A size-of-literature gauge only: includes clinical populations and follow-up papers from the same trial, and misses trials that don't name the supplement in the title.",
  "searched": "2026-12-23",
  "counts": {
-  "creatine": {"title_terms": ["creatine"], "human_rcts": 416},
-  "magnesium": {"title_terms": ["magnesium"], "human_rcts": 315},
-  "vitamin-d": {"title_terms": ["vitamin D", "cholecalciferol", "vitamin D3"], "human_rcts": 2232},
-  "bcaas": {"title_terms": ["branched-chain amino acid(s)", "BCAA"], "human_rcts": 124},
-  "fish-oil": {"title_terms": ["fish oil", "omega-3", "n-3", "eicosapentaenoic", "docosahexaenoic"], "human_rcts": 1954}
+  "creatine": {
+   "title_terms": [
+    "creatine"
+   ],
+   "human_rcts": 416
+  },
+  "magnesium": {
+   "title_terms": [
+    "magnesium"
+   ],
+   "human_rcts": 315
+  },
+  "vitamin-d": {
+   "title_terms": [
+    "vitamin D",
+    "cholecalciferol",
+    "vitamin D3"
+   ],
+   "human_rcts": 2232
+  },
+  "bcaas": {
+   "title_terms": [
+    "branched-chain amino acid(s)",
+    "BCAA"
+   ],
+   "human_rcts": 124
+  },
+  "fish-oil": {
+   "title_terms": [
+    "fish oil",
+    "omega-3",
+    "n-3",
+    "eicosapentaenoic",
+    "docosahexaenoic"
+   ],
+   "human_rcts": 1954
+  },
+  "caffeine": {
+   "title_terms": [
+    "caffeine"
+   ],
+   "human_rcts": 250
+  },
+  "protein-powder": {
+   "title_terms": [
+    "whey",
+    "casein",
+    "protein supplement",
+    "protein supplements",
+    "protein supplementation",
+    "soy protein",
+    "pea protein",
+    "milk protein"
+   ],
+   "human_rcts": 541
+  },
+  "beta-alanine": {
+   "title_terms": [
+    "beta-alanine",
+    "β-alanine"
+   ],
+   "human_rcts": 95
+  },
+  "citrulline": {
+   "title_terms": [
+    "citrulline"
+   ],
+   "human_rcts": 101
+  },
+  "beetroot": {
+   "title_terms": [
+    "beetroot",
+    "beet juice",
+    "dietary nitrate",
+    "nitrate supplementation"
+   ],
+   "human_rcts": 303
+  },
+  "hmb": {
+   "title_terms": [
+    "HMB",
+    "beta-hydroxy-beta-methylbutyrate",
+    "β-hydroxy-β-methylbutyrate"
+   ],
+   "human_rcts": 108
+  },
+  "sodium-bicarbonate": {
+   "title_terms": [
+    "sodium bicarbonate"
+   ],
+   "human_rcts": 82
+  },
+  "betaine": {
+   "title_terms": [
+    "betaine",
+    "trimethylglycine"
+   ],
+   "human_rcts": 40
+  },
+  "glutamine": {
+   "title_terms": [
+    "glutamine"
+   ],
+   "human_rcts": 254
+  },
+  "eaas": {
+   "title_terms": [
+    "essential amino acid",
+    "essential amino acids"
+   ],
+   "human_rcts": 64
+  },
+  "electrolytes": {
+   "title_terms": [
+    "electrolyte",
+    "electrolytes",
+    "oral rehydration",
+    "sodium supplementation"
+   ],
+   "human_rcts": 43
+  },
+  "l-carnitine": {
+   "title_terms": [
+    "carnitine"
+   ],
+   "human_rcts": 158
+  },
+  "ashwagandha": {
+   "title_terms": [
+    "ashwagandha",
+    "withania somnifera"
+   ],
+   "human_rcts": 23
+  },
+  "tongkat-ali": {
+   "title_terms": [
+    "eurycoma longifolia",
+    "tongkat ali"
+   ],
+   "human_rcts": 3
+  },
+  "fenugreek": {
+   "title_terms": [
+    "fenugreek",
+    "trigonella foenum-graecum"
+   ],
+   "human_rcts": 6
+  },
+  "tribulus": {
+   "title_terms": [
+    "tribulus",
+    "tribulus terrestris"
+   ],
+   "human_rcts": 7
+  },
+  "turkesterone": {
+   "title_terms": [
+    "turkesterone",
+    "ecdysterone",
+    "ecdysteroid"
+   ],
+   "human_rcts": 0
+  },
+  "shilajit": {
+   "title_terms": [
+    "shilajit",
+    "mumie"
+   ],
+   "human_rcts": 5
+  },
+  "maca": {
+   "title_terms": [
+    "maca",
+    "lepidium meyenii"
+   ],
+   "human_rcts": 4
+  },
+  "melatonin": {
+   "title_terms": [
+    "melatonin"
+   ],
+   "human_rcts": 113
+  },
+  "l-theanine": {
+   "title_terms": [
+    "theanine"
+   ],
+   "human_rcts": 11
+  },
+  "glycine": {
+   "title_terms": [
+    "glycine"
+   ],
+   "human_rcts": 22
+  },
+  "rhodiola": {
+   "title_terms": [
+    "rhodiola"
+   ],
+   "human_rcts": 20
+  },
+  "alpha-gpc": {
+   "title_terms": [
+    "alpha-GPC",
+    "glycerylphosphorylcholine",
+    "choline alfoscerate",
+    "alpha-glycerylphosphorylcholine"
+   ],
+   "human_rcts": 4
+  },
+  "lions-mane": {
+   "title_terms": [
+    "hericium",
+    "lion's mane"
+   ],
+   "human_rcts": 3
+  },
+  "berberine": {
+   "title_terms": [
+    "berberine"
+   ],
+   "human_rcts": 16
+  },
+  "green-tea-extract": {
+   "title_terms": [
+    "green tea",
+    "EGCG",
+    "epigallocatechin",
+    "tea catechins"
+   ],
+   "human_rcts": 115
+  },
+  "cla": {
+   "title_terms": [
+    "conjugated linoleic acid"
+   ],
+   "human_rcts": 88
+  },
+  "yohimbine": {
+   "title_terms": [
+    "yohimbine",
+    "yohimbe"
+   ],
+   "human_rcts": 2
+  },
+  "apple-cider-vinegar": {
+   "title_terms": [
+    "apple cider vinegar",
+    "apple vinegar"
+   ],
+   "human_rcts": 2
+  },
+  "collagen": {
+   "title_terms": [
+    "collagen peptide",
+    "collagen peptides",
+    "collagen hydrolysate",
+    "hydrolyzed collagen",
+    "type II collagen",
+    "collagen supplementation"
+   ],
+   "human_rcts": 78
+  },
+  "curcumin": {
+   "title_terms": [
+    "curcumin",
+    "curcuminoids",
+    "turmeric"
+   ],
+   "human_rcts": 197
+  },
+  "glucosamine": {
+   "title_terms": [
+    "glucosamine"
+   ],
+   "human_rcts": 39
+  },
+  "tart-cherry": {
+   "title_terms": [
+    "tart cherry",
+    "montmorency",
+    "cherry juice"
+   ],
+   "human_rcts": 31
+  },
+  "multivitamin": {
+   "title_terms": [
+    "multivitamin",
+    "multivitamins",
+    "multivitamin-mineral",
+    "multiple micronutrient",
+    "multiple micronutrients"
+   ],
+   "human_rcts": 304
+  },
+  "vitamin-c": {
+   "title_terms": [
+    "vitamin C",
+    "ascorbic acid"
+   ],
+   "human_rcts": 346
+  },
+  "vitamin-b12": {
+   "title_terms": [
+    "vitamin B12",
+    "vitamin B-12",
+    "cobalamin",
+    "methylcobalamin",
+    "cyanocobalamin"
+   ],
+   "human_rcts": 162
+  },
+  "vitamin-k2": {
+   "title_terms": [
+    "vitamin K2",
+    "menaquinone",
+    "menaquinone-7",
+    "MK-7",
+    "MK-4"
+   ],
+   "human_rcts": 37
+  },
+  "zinc": {
+   "title_terms": [
+    "zinc"
+   ],
+   "human_rcts": 703
+  },
+  "iron": {
+   "title_terms": [
+    "iron",
+    "ferrous"
+   ],
+   "human_rcts": 983
+  },
+  "calcium": {
+   "title_terms": [
+    "calcium"
+   ],
+   "human_rcts": 828
+  },
+  "probiotics": {
+   "title_terms": [
+    "probiotic",
+    "probiotics",
+    "lactobacillus",
+    "bifidobacterium",
+    "saccharomyces boulardii"
+   ],
+   "human_rcts": 2717
+  },
+  "psyllium-husk": {
+   "title_terms": [
+    "psyllium",
+    "ispaghula",
+    "plantago ovata"
+   ],
+   "human_rcts": 25
+  },
+  "coq10": {
+   "title_terms": [
+    "coenzyme Q10",
+    "CoQ10",
+    "ubiquinol",
+    "ubiquinone"
+   ],
+   "human_rcts": 198
+  },
+  "elderberry": {
+   "title_terms": [
+    "elderberry",
+    "sambucus"
+   ],
+   "human_rcts": 2
+  },
+  "l-tyrosine": {
+   "title_terms": [
+    "tyrosine"
+   ],
+   "human_rcts": 30
+  },
+  "taurine": {
+   "title_terms": [
+    "taurine"
+   ],
+   "human_rcts": 76
+  },
+  "vitamin-b-complex": {
+   "title_terms": [
+    "B vitamins",
+    "B-vitamins",
+    "vitamin B complex",
+    "B-complex",
+    "B-vitamin"
+   ],
+   "human_rcts": 94
+  },
+  "nac": {
+   "title_terms": [
+    "N-acetylcysteine",
+    "N-acetyl cysteine",
+    "N-acetyl-cysteine",
+    "acetylcysteine"
+   ],
+   "human_rcts": 53
+  },
+  "inositol": {
+   "title_terms": [
+    "inositol",
+    "myo-inositol",
+    "D-chiro-inositol"
+   ],
+   "human_rcts": 58
+  },
+  "greens-powder": {
+   "title_terms": [
+    "greens powder",
+    "greens supplement",
+    "fruit and vegetable powder",
+    "fruit and vegetable concentrate",
+    "vegetable juice powder",
+    "greens"
+   ],
+   "human_rcts": 4
+  },
+  "biotin": {
+   "title_terms": [
+    "biotin"
+   ],
+   "human_rcts": 7
+  },
+  "prebiotic-fiber": {
+   "title_terms": [
+    "prebiotic",
+    "prebiotics",
+    "inulin",
+    "fructooligosaccharides",
+    "galactooligosaccharides"
+   ],
+   "human_rcts": 420
+  },
+  "colostrum": {
+   "title_terms": [
+    "bovine colostrum",
+    "colostrum"
+   ],
+   "human_rcts": 59
+  },
+  "boron": {
+   "title_terms": [
+    "boron",
+    "calcium fructoborate"
+   ],
+   "human_rcts": 12
+  },
+  "pre-workout": {
+   "title_terms": [
+    "pre-workout",
+    "preworkout",
+    "multi-ingredient performance supplement",
+    "pre-exercise supplement"
+   ],
+   "human_rcts": 32
+  },
+  "5-htp": {
+   "title_terms": [
+    "5-hydroxytryptophan",
+    "5-HTP"
+   ],
+   "human_rcts": 7
+  }
  }
 }
