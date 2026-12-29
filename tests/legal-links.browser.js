@@ -248,7 +248,8 @@ async function tabReaches(page) {
       await page.addScriptTag({ content: AXE });
       const res = await page.evaluate(() => window.axe.run({ include: [["main"]] }, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } })
         .then((r) => ({ v: r.violations.map((v) => v.id + " (" + v.nodes.length + "): " + v.nodes.slice(0, 2).map((n) => n.target.join(" ")).join(" | ")), passes: r.passes.length })));
-      ok(!res.v.length && res.passes > 5, `${label} at ${w}: 0 axe violations in main (${res.passes} rules pass)` + (res.v.length ? ": " + res.v.join("; ") : ""));
+      // five rules have something to check on these pages; the three about roles went with the draft box when they were published
+      ok(!res.v.length && res.passes >= 5, `${label} at ${w}: 0 axe violations in main (${res.passes} rules pass)` + (res.v.length ? ": " + res.v.join("; ") : ""));
       await ctx.close();
     }
   }

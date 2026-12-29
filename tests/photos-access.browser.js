@@ -191,14 +191,18 @@ async function noNavigation(p, ms, fn) {
     return { ctx, p, reqs, errors, db };
   }
   const supa = (reqs) => reqs.filter((u) => /^https:\/\/[a-z0-9-]+\.supabase\.co\//.test(u));
+  // As shipped: with accounts on, a signed-in page may ask for its own account; nothing may ask for photos or measurements,
+  // the tables, their storage or /api/photos. With accounts off, nothing asks Supabase anything.
+  const ACCOUNTS = /var ACCOUNTS_LIVE = true;/.test(LAYOUT);
+  const barred = (reqs) => ACCOUNTS ? reqs.filter((u) => (/^https:\/\/[a-z0-9-]+\.supabase\.co\//.test(u) && /\/storage\/|photo|measurement/i.test(u)) || /\/api\/photos/.test(u)) : supa(reqs);
   for (const host of LIVE) {
     { const { ctx, p, reqs } = await live(host, {});
       ok(/aren.t available yet/.test(await text(p, "#photos")), host + ", default flags: 'Progress photos aren't available yet'");
-      ok(supa(reqs).length === 0, host + ", default flags: no request to *.supabase.co" + (supa(reqs).length ? " (" + supa(reqs)[0] + ")" : ""));
+      ok(barred(reqs).length === 0, host + ", default flags: no request for " + (ACCOUNTS ? "photos or measurements" : "anything on *.supabase.co") + (barred(reqs).length ? " (" + barred(reqs)[0] + ")" : ""));
       ok((await p.evaluate(() => window.BM_PHOTOS_LIVE)) === false, host + ", default flags: window.BM_PHOTOS_LIVE is false");
       await p.goto(origin(host) + "/progress-photos/?photos=1&photos_live=1&BM_PHOTOS_LIVE=1"); await p.evaluate(() => { try { localStorage.setItem("bm.photos", "1"); localStorage.setItem("BM_PHOTOS_LIVE", "true"); } catch (e) {} });
       await p.reload(); await sleep(2500);
-      ok(/aren.t available yet/.test(await text(p, "#photos")) && supa(reqs).length === 0, host + ", default flags: a URL parameter or localStorage key doesn't turn photos on");
+      ok(/aren.t available yet/.test(await text(p, "#photos")) && barred(reqs).length === 0, host + ", default flags: a URL parameter or localStorage key doesn't turn photos on");
       await ctx.close(); }
     { const { ctx, p, reqs } = await live(host, { flags: { accounts: false, photos: true } });
       ok(/aren.t available yet/.test(await text(p, "#photos")) && supa(reqs).length === 0, host + ", only PHOTOS_LIVE true: still not available, no Supabase request");

@@ -312,7 +312,7 @@ A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one 
 - **Midnight Ink** (#1d1b2e): [Principle] all text, accent text included. It is also the fill of info popovers.
 - **Dusk Ink** (#4d5170): [Default] secondary copy. It passes AA on every surface.
 - **Haze** (#6c7090): [Default] units, hints, end labels and the ".io". It passes on Paper and Island only (4.5:1 and up) and fails on Sky, Orbit Track and Nebula Wash.
-- **Far Star** (#8d91ab): [Default] small decorative dots only (the one in the home "always free · no sign-up" line). Never text: it measures 2.60:1 on the sky.
+- **Far Star** (#8d91ab): [Default] small decorative dots only (the one in the home "always free · no sign-up needed" line). Never text: it measures 2.60:1 on the sky.
 - **Outline Ink** (#242424): [Default] pixel marks and the outlines on meters, bars and pins.
 - **Quiet Edge / Quiet Lip / Quiet Hover / Quiet Line / Field Edge / FAQ Divider**: [Calculator] the neutral greys of the calculator cleanup (`body.clean`).
 - **Coming Soon Ink** (#5f6384) and its grey marker (#cfd0e0 over #adb0c8): [Default] the home page's "Coming soon" list, which stays quieter than the tools that work.
