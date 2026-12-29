@@ -1,5 +1,5 @@
 /* Use Bodymath's shared handoff.js for native transitions.
-   For other browsers, remember only the selected filter, scroll offset and visible icon position. */
+   For other browsers, remember only the scroll offset and visible icon position. */
 (() => {
   const detail = document.querySelector('main[data-preview-tool]');
   const tiles = [...document.querySelectorAll('a[data-preview-tile]')];
@@ -49,7 +49,6 @@
   for (const tile of tiles) tile.addEventListener('click',e=>{
     if (!regular(e) || tile.origin!==location.origin || tile.target==='_blank') return;
     write({id:tile.dataset.previewTile,stage:'in',time:Date.now(),y:scrollY,
-           filter:document.querySelector('.tab[aria-selected="true"],.tab[aria-pressed="true"]')?.dataset.f || 'all',
            icon:box(tile.querySelector('.bt-icon')),logo:box(document.querySelector('main.home .brand h1'))});
   });
   window.addEventListener('pagehide',()=>root.classList.remove('sri-return'));
@@ -63,8 +62,6 @@
     if(!tile || Date.now()-s.time > (s.stage==='back'?15000:21600000))return;
     const handled=root.classList.contains('bm-a')||(!e.persisted && shared);
     if(!handled){
-      const tab=[...document.querySelectorAll('.tab[data-f]')].find(t=>t.dataset.f===s.filter);
-      if(tab && !tab.matches('[aria-selected="true"],[aria-pressed="true"]'))tab.click();
       if(Number.isFinite(s.y))window.scrollTo(0,s.y);
       if(s.stage==='back'){
         root.classList.add('sri-return');

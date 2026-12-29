@@ -195,13 +195,13 @@
     return [x, y, x + el.offsetWidth, y + el.offsetHeight];
   }
   function measure() {
-    clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap, .hero-stage .hs, .brand-mark, .nav-toggle, .site-header .alltools, .hero.sm img, .hero.sm h1, .lede, .lede-sub"), function (el) {
+    clears = [].map.call(document.querySelectorAll("[data-clear], .site-footer .by-wrap, .brand-mark, .nav-toggle, .site-header .alltools, .hero.sm img, .hero.sm h1, .lede, .lede-sub"), function (el) {
       if (el.offsetParent !== undefined && !(el instanceof SVGElement)) {
         var pb = pageBox(el);
         if (el.matches(".hero.sm img")) { pb[1] -= 3; pb[3] += 3; }   // the header icon floats 3px either side of its place
         return pb;
       }
-      // SVG pieces (the home page stats): their place within the SVG, plus where the SVG sits on the page
+      // SVG pieces: their place within the SVG, plus where the SVG sits on the page
       var svg = el.ownerSVGElement, r = el.getBoundingClientRect(), sr = svg.getBoundingClientRect(), b = pageBox(svg);
       return [b[0] + r.left - sr.left, b[1] + r.top - sr.top, b[0] + r.right - sr.left, b[1] + r.bottom - sr.top];
     });

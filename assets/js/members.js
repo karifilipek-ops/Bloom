@@ -225,15 +225,13 @@
     forget();
   }
   // The Habit Tracker teaser on home is for visitors who don't have Habits: whoever gets the Habits tab doesn't see it.
-  // While they have it, it's marked data-guests, so the home filter, handoff.js and layout.js keep it hidden (accounts
-  // are on for them); unmarked, it follows the home filter again.
+  // While they have it, it's marked data-guests, so layout.js and handoff.js keep it hidden (accounts are on for
+  // them); unmarked, it shows again.
   function habitsTeaser(has) {
-    var t = document.querySelector('main.home .tile[data-preview-tile="habit-tracker"]');
+    var t = document.querySelector('main.home [data-preview-tile="habit-tracker"]');
     if (!t || t.hasAttribute("data-guests") === !!has) return;
     if (has) { t.setAttribute("data-guests", ""); t.hidden = true; return; }
-    t.removeAttribute("data-guests");
-    var sel = document.querySelector('.tabs .tab[aria-selected="true"]'), f = sel ? sel.getAttribute("data-f") : "all";
-    t.hidden = f !== "all" && t.getAttribute("data-c") !== f;
+    t.removeAttribute("data-guests"); t.hidden = false;
   }
   function drawTabs(tab, habits) {
     habitsTeaser(habits);

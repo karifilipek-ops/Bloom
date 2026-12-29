@@ -37,13 +37,15 @@ Tony has had to send sloppy motion back too many times. This check comes first, 
 5. Check reduced motion, and a scrolled-down page (a phone is usually scrolled when Calculate is pressed). Chromium is the only browser here: say plainly that Safari is untested.
 6. Show Tony the movement (a short video or a frame sheet), not only still screenshots, then ask before it goes live.
 
-## Fresh-eyes test: before AND after anything goes live
-Tony (Dec 2026): "these mistakes seem obvious to anyone who would look at it and you aren't catching them." Tests written by whoever built the page only check what they already thought of. So someone who knows nothing about it has to use it:
-1. Start the `fresh-eyes` agent (`.claude/agents/fresh-eyes.md`) with **only the address and one line on what the page is for**. Never tell it what changed or what to look for, and never send a fork, which knows everything you know. If that agent type isn't offered, start a general agent and tell it to read that file and follow it.
-2. Run it on the local version before asking Tony to launch. Fix what's real, and tell him what you left and why.
-3. Run a **new** one on the live address straight after a launch, once the live files match the branch: for the first half minute the new page can load with the old script. Report what it found, even when that's nothing.
-4. Before a launch, also read all the words side by side yourself: one thing said one way everywhere on the page, and nothing that starts at a value the visitor didn't choose. For the rank tool, `node tools/rank/words.js` prints them all.
-5. When it or Tony finds something no test covers, add a test, and if it's a kind of mistake that could happen again, add it to that file.
+## Fresh-eyes test: one visitor, before a launch, then stop
+Tony (Dec 2026): "these mistakes seem obvious to anyone who would look at it and you aren't catching them." Later the same month: every chat kept finding more to fix, so none could be closed. He wants "1 run through of a new visitor to audit and catch mistakes, but we stop there". So:
+1. **One visitor per piece of work**, on the local version, before asking Tony to launch. No second visitor after the fixes, and none after the launch.
+2. Start the `fresh-eyes` agent (`.claude/agents/fresh-eyes.md`) with **only the address and one line on what the page is for**. Never tell it what changed or what to look for, and never send a fork, which knows everything you know. If that agent type isn't offered, start a general agent and tell it to read that file and follow it.
+3. **Fix what this piece of work caused**, and check the fix yourself.
+4. **Leave everything older alone.** Tell Tony once, in the message that asks to launch: three lines at most, worst first, and only a wrong result, something that doesn't work, or a health risk. Leave out the rest. Don't offer to fix them: he'll ask if he wants it.
+5. Before a launch, also read all the words side by side yourself: one thing said one way everywhere on the page, and nothing that starts at a value the visitor didn't choose. For the rank tool, `node tools/rank/words.js` prints them all.
+6. After a launch, check that the live files match `main` and that the change works on the live page. If the launch broke something, say so and fix it. Otherwise say it's live and that the chat can be closed, and **end there**: no new findings, no "want me to also fix".
+7. When a mistake this work caused gets past the tests, add a test. If it's a kind that could happen again, add it to the agent's file.
 
 ## Skills (all three verified working in a cloud session, 2026-12-11)
 Load them with the Skill tool; Tony can also type them as slash commands. A skill counts as used only when it has actually loaded and run, not because its name appears in a prompt.

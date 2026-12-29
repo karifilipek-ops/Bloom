@@ -60,24 +60,27 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
 
 (async () => {
   const browser = await chromium.launch();
-  const list = await (async () => { const c = await browser.newContext(), p = await c.newPage(); await serve(c); await p.goto(BASE + "/"); await p.waitForTimeout(500); const l = await p.$$eval("main.home .tiles a.tile[href]", (a) => a.filter((x) => !x.hidden && x.origin === location.origin).map((x) => x.pathname)); await c.close(); return l; })();
+  const list = await (async () => { const c = await browser.newContext(), p = await c.newPage(); await serve(c); await p.goto(BASE + "/"); await p.waitForTimeout(500); const l = await p.$$eval("main.home > .panel a[href]", (a) => a.filter((x) => !x.hidden && x.origin === location.origin).map((x) => x.pathname)); await c.close(); return l; })();
   const only = process.argv[2], part = (process.argv[3] || "").split("/").map(Number);      // a path, or "" and 1/2 for half the tools
   const jobs = []; list.filter((x, i) => !part[1] || i % part[1] === part[0] - 1).forEach((path) => { for (const late of [0, 700]) if (!only || path.includes(only)) jobs.push([path, late]); });
-  const run = async ([path, late]) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), tag = path + (late ? " with late scripts" : "");
+  const run = async ([path, late, phone]) => {
+    const ctx = await browser.newContext(phone ? { viewport: { width: phone, height: 740 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), tag = path + (late ? " with late scripts" : "") + (phone ? " on a " + phone + "px phone" : "");
     await serve(ctx);
     // late: the icons, and every script but what every page loads in its <head> and for its header and sky
     if (late) await p.route(/\/assets\/(js\/(?!handoff|layout|sky|analytics|auth)[^?]*\.m?js|icons\/[^?]*\.svg)/, async (r) => { await new Promise((f) => setTimeout(f, late)); await r.fallback().catch(() => {}); });
     await p.addInitScript(WATCH);
     await p.goto(BASE + "/"); await p.waitForTimeout(2500);
-    const tile = p.locator(`main.home .tiles a.tile[href="${path}"]`); await tile.scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
+    const tile = p.locator(`main.home > .panel a[href="${path}"]`); await tile.scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
     const trip = async (what) => {
       await p.waitForFunction(() => window.__trip && window.__trip.done, null, { timeout: 15000 }).catch(() => {});
       const t = await p.evaluate(() => window.__trip || { kind: "none", off: [] });
       ok(t.kind === "A", `${tag}, ${what}: the shared trip runs (${t.kind})`);
       ok(!t.off.length, `${tag}, ${what}: every piece lands where the page has it\n        ` + t.off.join("\n        "));
     };
+    const logo = () => p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fs-home").replace(/\s/g, "")), homeLogo = await logo();
     await Promise.all([p.waitForURL("**" + path), tile.click()]); await trip("in");
+    // the copy of the home wordmark that flies is drawn by the tool's own page, and the index has its own stylesheet
+    const toolLogo = await logo(); ok(toolLogo === homeLogo, `${tag}: it knows the home wordmark's size (${toolLogo || "none"}, home ${homeLogo})`);
     const goHome = async (what) => { const home = p.locator(".site-header a.alltools, main[data-sri-page] a.alltools").first(); await Promise.all([p.waitForURL(BASE + "/", { timeout: 8000 }), home.dispatchEvent("click")]); await trip(what); };
     if (!late) {
       await goHome("back");
@@ -86,6 +89,9 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
     }
     await ctx.close();
   };
+  // On a phone's own screen (a phone widens the page when anything pokes past its side, and the browser then drops the
+  // trip; a narrow computer window doesn't): into a calculator and the index, and back, at the sizes people have.
+  if (!only && !(part[0] > 1)) for (const w of [320, 360, 393, 412, 430]) for (const path of ["/protein-calculator-1/", "/supplement-research-index/"]) jobs.push([path, 0, w]);
   await Promise.all([0, 1, 2, 3].map(async () => { let j; while ((j = jobs.shift())) await run(j).catch((e) => ok(false, j[0] + ": " + e.message.split("\n")[0])); }));
   await browser.close();
   console.log(`page-trips: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

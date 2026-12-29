@@ -15,7 +15,7 @@ const HL = require("../assets/js/habits/logic.js");
 async function openLog(p) { await p.locator("[data-act=log], [data-act=sheet]").first().click(); await p.waitForSelector("dialog.mb-sheet[open] form", { timeout: 5000 }); await sleep(700); }
 async function submitLog(p) { await p.click("dialog.mb-sheet[open] button[type=submit]"); }
 const rowsFor = (db, d) => db.weight_log.filter((w) => w.logged_on === d);
-const HABIT_TEASER = 'main.home .tile[data-preview-tile="habit-tracker"]';
+const HABIT_TEASER = 'main.home .soon[data-preview-tile="habit-tracker"]';
 // the database's own rules for weight_log, in small (a real calendar date, 2000-01-01 to today, 0 < weight < 1500):
 // a request carrying one bad row is refused whole, as on Postgres
 const realDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); if (!m) return false; const t = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return t.getUTCDate() === +m[3] && t.getUTCMonth() === m[2] - 1; };
@@ -92,10 +92,7 @@ const dbRules = { weight_log: (row, op) => {
     const teaser = m.page.locator(HABIT_TEASER);
     ok(await m.page.locator("nav.mb-tabs a[href='/habits/']").count() === 1 && await m.page.locator(".mb-mytools a[href='/habits/']").count() === 1 && !(await teaser.isVisible()),
       "allowlisted, home: Habits in the tab bar and My tools, no Habit Tracker teaser");
-    await m.page.click('.tabs .tab[data-f="training"]'); await sleep(300);
-    const inTraining = await teaser.isVisible();
-    await m.page.click('.tabs .tab[data-f="all"]'); await sleep(300);
-    ok(!inTraining && !(await teaser.isVisible()) && await m.page.locator("main.home .sri-tile").isVisible(), "allowlisted, home: the teaser stays hidden under the Training and All filters (the Supplement Research Index teaser still shows)");
+    ok(!(await teaser.isVisible()) && await m.page.locator("main.home .sri-tile").isVisible(), "allowlisted, home: the teaser stays hidden (the Supplement Research Index teaser still shows)");
     // a fresh tab (no member shell): the teaser goes once sign-in says Habits, as the Habits tab arrives
     const fresh = await m.ctx.newPage();
     await fresh.goto(m.BASE + "/"); await sleep(2600);

@@ -102,7 +102,7 @@ async function offCase(b, label, start, second) {
       await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 10000 }).catch(() => {});
       await sleep(500);
       const tile = await page.locator('a.tile[href="/trending-weight-tracker/"]').isVisible().catch(() => false);
-      const teaser = await page.locator('a.tile[data-preview-tile="trending-weight-tracker"]').isVisible().catch(() => false);
+      const teaser = await page.locator('a.soon[data-preview-tile="trending-weight-tracker"]').isVisible().catch(() => false);
       // the Calculators menu is only on pages without the sky (the calculators now have "Back to all tools"): use /privacy/
       await page.goto(BASE + "/privacy/", { waitUntil: "load" });
       await page.waitForFunction(() => window.BMAuth !== undefined, null, { timeout: 10000 }).catch(() => {});

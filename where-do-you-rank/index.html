@@ -38,9 +38,11 @@
 </head>
 <body class="clean rank" data-view="home">
   <canvas id="sky" aria-hidden="true"></canvas>
+  <script>/* A refresh with a result up: hold the tool until rank.js has it back (rank.css, "rk-wait") */
+  (function(b){try{if((history.state||{}).rk&&sessionStorage.getItem("bm.answers:"+location.pathname)&&!localStorage.getItem("bm.resume")){b.classList.add("rk-wait");setTimeout(function(){b.classList.remove("rk-wait")},4000)}}catch(e){}})(document.body)</script>
   <main class="wrap">
     <!-- 1. The tool's home: the example card, then the tests. Written out here, exactly as rank.js draws it: the trip from the site's home page measures both before the scripts have run (tests/page-trips.browser.js) -->
-    <header class="hero sm rk-hero" id="rk-hero"><div class="rk-hero-in">
+    <header class="hero sm rk-hero ph-no-capture" id="rk-hero"><div class="rk-hero-in">
       <h1 id="rk-title" tabindex="-1">Where Do You Rank?</h1>
       <p id="rk-lede">Find out how many people you beat.</p>
       <div class="rk-demo" id="rk-demo" role="img" aria-label="An example, not your result: a bell curve with a mark on its right side that says you, top 11%."></div>
@@ -63,16 +65,18 @@
       <dialog class="rk-bottom ph-no-capture" id="rk-entry" aria-labelledby="sec-entry"><div class="rk-bottom-in">
         <div class="rk-bottom-top"><span class="rk-grab" aria-hidden="true"></span><img id="rk-icon" src="/assets/icons/rank/bench-press.svg" alt="" width="30" height="30"><h2 id="sec-entry" tabindex="-1" autofocus>Bench Press</h2><button type="button" class="rk-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2 2l10 10M12 2 2 12"/></svg></button></div>
         <div class="rk-bottom-body"><div class="fields">
-          <div class="field full rk-row" data-field="units"><span class="label" id="units-l">Weight unit</span>
-            <div class="seg seg-tab" data-name="units" role="group" aria-labelledby="units-l"><button type="button" data-value="imperial" aria-pressed="true">lb</button><button type="button" data-value="metric" aria-pressed="false">kg</button></div></div>
           <div class="field full rk-row" data-field="sex"><span class="label" id="sex-l">Sex</span>
             <div class="seg" data-name="sex" id="sex" role="group" aria-labelledby="sex-l"><button type="button" data-value="m" aria-pressed="false">Male</button><button type="button" data-value="f" aria-pressed="false">Female</button></div></div>
+          <div class="field full rk-row" data-field="units"><span class="label" id="units-l">Weight unit</span>
+            <div class="seg seg-tab" data-name="units" role="group" aria-labelledby="units-l"><button type="button" data-value="imperial" aria-pressed="true">lb</button><button type="button" data-value="metric" aria-pressed="false">kg</button></div></div>
           <div class="field full" data-field="variant"><span class="label" id="variant-l"></span>
             <div class="seg" data-name="variant" role="group" aria-labelledby="variant-l"></div></div>
           <div class="field full" data-field="value"><label for="value" id="value-l">Weight lifted</label>
             <div class="stepper" id="value-st"><button type="button" class="st-b" data-dir="-1" aria-label="Decrease">-</button><div class="unit-wrap"><input type="number" id="value" inputmode="decimal" min="0" step="any" aria-describedby="rk-how"><span class="u" id="value-u">lb</span></div><button type="button" class="st-b" data-dir="1" aria-label="Increase">+</button></div></div>
           <div class="field full" data-field="reps"><label for="reps">Reps</label>
             <div class="unit-wrap rk-plain"><input type="number" id="reps" inputmode="numeric" min="1" max="12" step="1" placeholder="e.g. 5" aria-describedby="rk-how"></div></div>
+          <!-- A barbell set: the weight ruler and rep stepper (rank-lift.js). The two boxes above hold what it says. -->
+          <div class="field full" data-field="lift"><div id="rk-lift" aria-describedby="rk-how"></div></div>
           <div class="field full" data-field="time" role="group" aria-labelledby="time-l"><span class="label" id="time-l">Time</span>
             <div class="rk-time"><div class="unit-wrap" id="t-h-wrap"><input type="text" id="t-h" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Hours"><span class="u">hr</span></div><div class="unit-wrap"><input type="text" id="t-m" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Minutes" aria-describedby="rk-how"><span class="u">min</span></div><div class="unit-wrap"><input type="text" id="t-s" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Seconds"><span class="u">sec</span></div></div></div>
           <div class="field full" data-field="height"><span class="label" id="height-l">Height</span>
@@ -87,7 +91,7 @@
               <div class="bf-cards" id="bf-cards" hidden></div></details></div>
           <p class="hint rk-how" id="rk-how"></p>
         </div></div>
-        <div class="rk-bottom-foot"><div class="actions"><button class="btn" type="submit" id="rk-submit">See where I rank</button></div></div>
+        <div class="rk-bottom-foot"><div class="actions"><button class="btn" type="submit" id="rk-submit">See my rank</button></div></div>
       </div></dialog>
 
       <!-- 3. The result -->
@@ -112,9 +116,8 @@
           <button type="button" class="rk-save" id="rk-save" data-accounts hidden><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M2 1.6h12v14.8l-6-4.6-6 4.6z"/></svg><span>Save</span></button>
           <button type="button" class="rk-share" id="rk-share"><svg width="18" height="19" viewBox="0 0 18 19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4.6 8H1.4v10h15.2V8h-3.2M9 12.6V1.4M5 5.2 9 1.3l4 3.9"/></svg><span>Share result</span></button>
         </div>
-        <p class="rk-home"><button type="button" class="rk-back" id="rk-back"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12H3.6M10.5 4.5 3 12l7.5 7.5"/></svg><span>Back to all tests</span></button></p>
+        <p class="rk-home"><button type="button" class="rk-back" id="rk-back"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12H3.6M10.5 4.5 3 12l7.5 7.5"/></svg><span>Back to all tests</span></button><button type="button" class="rk-back" id="rk-change"><span>Change my details</span></button></p>
         <div class="rk-src"><span id="rk-source"></span><button type="button" class="rk-link" id="rk-method">Data &amp; method</button></div>
-        <p class="rk-change"><button type="button" class="rk-link" id="rk-change">Change my details</button></p>
         <section class="rk-stack" id="rk-stack" aria-labelledby="rk-stack-h" hidden>
           <h2 id="rk-stack-h">How you stack up by age</h2>
           <div class="rk-tabs" id="rk-stack-who" role="group" aria-label="Who these groups are" hidden><button type="button" class="rk-tab"></button><button type="button" class="rk-tab" data-among="">Vs gen pop</button></div>
@@ -152,6 +155,8 @@
   <script src="/assets/js/rank-tests.js"></script>
   <script src="/assets/js/rank-chart.js"></script>
   <script src="/assets/js/rank-share.js"></script>
+  <script src="/assets/js/haptics.js"></script>
+  <script src="/assets/js/rank-lift.js"></script>
   <script src="/assets/js/rank.js"></script>
 </body>
 </html>

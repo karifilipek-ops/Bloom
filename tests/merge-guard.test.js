@@ -2,7 +2,7 @@
 // it: the Option A trip (incl. the way back from the Supplement Research Index and the Coming soon teasers) on home, the
 // 8 calculators (9 until main retired the Creatine calculator, PR #9), the index and both teasers, with handoff.js a plain script in each page's <head>, and the teasers' own
 // trip script; the Tiny V4 calculators block (byte for byte main's: the pinned md5, and origin/main's own block where
-// this checkout has main's history) and the 1RM sprite; the home page's stylesheets and "choose a tool" heading; the
+// this checkout has main's history) and the 1RM sprite; the home page's stylesheets and its three sections; the
 // pinned Playwright (and the other exact test pins: axe-core, path-to-regexp); the vercel.json routes (the old-alias
 // redirect first, the widened live-host rules until the launch flip removes them, the /habits redirects or Habits'
 // launch /habits/demo ones, and 37 or 38 entries at the merge commit itself); and the weight tile icon (main's line icon). The page
@@ -36,7 +36,7 @@ console.log("- handoff.js (Option A)");
 const handoff = read("assets/js/handoff.js").toString();
 ok(/function sriHead\(/.test(handoff), "the trip knows the Supplement Research Index header (sriHead)");
 ok(/bm-a-sri/.test(handoff) && /st\.k === "sri"/.test(handoff), "the way back from the index sets bm-a-sri");
-ok(/"bmHomeTrip"/.test(handoff) && /activeFilter\(\)/.test(handoff), "the way back remembers the home filter and scroll");
+ok(/"bmHomeTrip", JSON\.stringify\(\{[^}]*y: window\.scrollY/.test(handoff), "the way back remembers how far home was scrolled");
 // The pages the trip runs between: home, the 8 tools (Fiber included; Creatine retired in PR #9; Strength Standards joined
 // 1-Rep Max and Where Do You Rank? arrived on main, 2026-12-23), the index and the two Coming soon teasers.
 // handoff.js decides the trip before a page's first frame, so it must be a plain script in each page's <head>
@@ -83,7 +83,7 @@ ok(/if \(window\.BM_ACCOUNTS_ON && ownTag && ownTag\.hasAttribute\("data-members
   /M_CSS = "\/assets\/css\/members\.css", M_JS = "\/assets\/js\/members\.js"/.test(layoutSrc), "layout.js loads the members stylesheet and script on data-members pages while accounts can be on");
 ok(index.indexOf("/supplement-research-index/tile.css") < index.indexOf('/assets/js/layout.js" data-members'),
   "tile.css comes before members.css (added by layout.js after the head's stylesheets)");
-ok(/<h2 id="pick">choose a tool<\/h2>/.test(index), 'home heading reads "choose a tool"');
+ok(["g-nutrition\">Nutrition", "g-training\">Training", "g-soon\">Coming soon"].every((h) => index.includes('<h2 id="' + h + "</h2>")), "home has its three sections: Nutrition, Training, Coming soon");
 
 console.log("- package.json and the lock");
 const pkg = JSON.parse(read("package.json")), lock = JSON.parse(read("package-lock.json"));

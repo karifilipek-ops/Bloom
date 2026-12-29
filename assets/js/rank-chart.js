@@ -2,14 +2,15 @@
 // the page and paint() draws the same plan on a canvas (the share cards), so the two can't disagree.
 // The curve is the group's bell() in rank-engine.js, and both markers sit on it. It is split at YOU: cyan to the left,
 // lavender to the right, whatever the test, and the What If never moves the split (Tony's "Cyan split", Dec 2026).
-// landing() is the example on the tool's home screen: the same drawing and the same reveal, with numbers of its own.
+// landing() is the example on the tool's home screen, and yours() takes its place there once they have a result. Both are
+// plans for svg() too, in a box of their own (home()), so the home and a result are one drawing (Tony, 29 Dec 2026).
 (function (root) {
   "use strict";
 
-  var C = { card: "#1d1b2e", guide: "#403e59", curve: "#83e5f6", rest: "#bcb2f6", you: "#83e5f6", demo: "#ff9385", what: "#ffffff", tick: "#d9d5ee" };
+  var C = { card: "#1d1b2e", guide: "#403e59", curve: "#83e5f6", rest: "#bcb2f6", you: "#83e5f6", what: "#ffffff", tick: "#d9d5ee" };
   // How strong each side is: its line, its fill at the top and at the base, its dots.
   var LEFT = { line: 1, top: 0.6, base: 0.07, dots: 0.27 }, RIGHT = { line: 0.62, top: 0.1, base: 0.03, dots: 0.13 };
-  var TOP = 37.7, FLOOR = 109.7, EDGE = 19;                   // px, from the approved Category Tabs design at 390 wide
+  var TOP = 37.7, FLOOR = 149.7, EDGE = 19;                   // px, from the approved Category Tabs design at 390 wide, with the hill 40px taller (Tony, 28 Dec 2026)
   var CHAR = 5.85;                                            // width of one character of the What If label (14.5px VT323)
 
   var STEM = 23;                                              // where YOU's line starts, under the word
@@ -63,7 +64,7 @@
     // Two scores a few pixels apart would draw one mark on top of the other. Neither may move, so the diamond shrinks as
     // it nears YOU's square and is gone when it is inside it: the label still says where the What If is.
     var near = Math.max(Math.abs(x - you.x), Math.abs(y - you.y)), r = near < 7.6 ? 0 : Math.min(5, near - 7.2);
-    var lo = half + 5, hi = p.width - half - 5, side = was || (x >= you.x ? 1 : -1);
+    var edge = p.edge || 5, lo = half + edge, hi = p.width - half - edge, side = was || (x >= you.x ? 1 : -1);
     if (side > 0 ? you.x + clear > hi : you.x - clear < lo) {
       // Little room between YOU and the edge of the card: low on the curve the label fits beside the line itself, under the
       // word YOU. Otherwise it goes to the other side.
@@ -80,6 +81,7 @@
     var half = w.len / 2, y = w.y - 25;
     p.line.forEach(function (q) { y = Math.min(y, q[1] - 13 + 2.6 * Math.max(0, Math.abs(q[0] - w.c) - half - 3), q[1] - 25 + 2.6 * Math.abs(q[0] - w.x)); });
     w.ly = Math.max(10, y);
+    w.base = p.base;
     w.box = { a: w.c - half, b: w.c + half, t: w.ly - 7.5, u: w.ly + 6 }; w.textX = w.box.a; w.textY = w.ly + 4.4;
     var foot = clamp(w.x, w.c - Math.max(0, half - 8), w.c + Math.max(0, half - 8));
     // It starts at the diamond's tip, or at the edge of YOU's square while the What If is inside it.
@@ -93,7 +95,7 @@
   }
   function ghostParts(w) {
     return {
-      ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, FLOOR).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
+      ".rk-drop": { d: "M" + w.x.toFixed(2) + " " + (w.y + 9).toFixed(2) + "V" + Math.max(w.y + 9, w.base).toFixed(2), "stroke-opacity": w.drop.toFixed(3) },
       ".rk-lead": { d: "M" + w.leader.map(function (q) { return q[0].toFixed(2) + " " + q[1].toFixed(2); }).join("L"), "stroke-opacity": (w.lead === 0 ? 0 : w.seen).toFixed(3) },
       ".rk-dia": { d: "M" + w.x.toFixed(2) + " " + (w.y - w.r).toFixed(2) + "l" + w.r + " " + w.r + "l" + -w.r + " " + w.r + "l" + -w.r + " " + -w.r + "Z", "stroke-opacity": w.r > 0.4 ? 1 : 0 },
       ".rk-whatl": { x: w.textX.toFixed(2), y: w.textY.toFixed(2), opacity: w.seen.toFixed(3) }      // the whole label, with its dark outline: that would cut into the word YOU
@@ -130,43 +132,47 @@
   }
   function open(p) { return '<svg width="' + p.width + '" height="' + p.height + '" viewBox="0 0 ' + p.width + " " + p.height + '" aria-hidden="true" focusable="false">'; }
 
-  function svg(p) {
-    var s = open(p) + hill(p, "rk", [{ color: C.curve, look: LEFT, x: 0, w: p.you.x }, { color: C.rest, look: RIGHT, x: p.you.x, w: p.width - p.you.x }]);
+  function svg(p, id) {      // id: for a second chart on the page
+    var s = open(p) + hill(p, id || "rk", [{ color: C.curve, look: LEFT, x: 0, w: p.you.x }, { color: C.rest, look: RIGHT, x: p.you.x, w: p.width - p.you.x }]);
     p.ticks.forEach(function (t) { s += '<text class="rk-tick" x="' + t.x + '" y="' + (p.base + 18.6) + '" text-anchor="middle"' + (t.seen < 1 ? ' fill-opacity="' + t.seen.toFixed(3) + '"' : "") + ">" + esc(t.label) + "</text>"; });
     s += '<g class="rk-marks">';
     var w = p.what, g = w && ghostParts(w), gg = '<g class="rk-ghost">';
     if (w) s += gg + '<path class="rk-drop"' + attrs(g[".rk-drop"]) + ' stroke="' + C.what + '" stroke-width="1.7" stroke-dasharray="4 3"/></g>';
-    s += '<path class="rk-stem" d="M' + p.you.x + " " + STEM + "V" + p.base + '" stroke="' + C.you + '" stroke-width="2"/>' +
+    s += '<path class="rk-stem" d="M' + p.you.x + " " + (p.stem || STEM) + "V" + p.base + '" stroke="' + C.you + '" stroke-width="2"/>' +
       '<rect x="' + (p.you.x - 5) + '" y="' + (p.you.y - 5) + '" width="10" height="10" fill="' + C.you + '" stroke="' + C.card + '" stroke-width="2" paint-order="stroke" class="rk-sq"/>' +
-      '<text class="rk-youl" x="' + p.you.label + '" y="17.2" text-anchor="middle">YOU</text>';
+      '<text class="rk-youl" x="' + p.you.label + '" y="' + ((p.stem || STEM) - 5.8) + '" text-anchor="middle">YOU</text>';
     if (w) s += gg + '<path class="rk-lead"' + attrs(g[".rk-lead"]) + ' fill="none" stroke="' + C.what + '" stroke-width="1.5" stroke-dasharray="4 2.6"/>' +
       '<path class="rk-dia"' + attrs(g[".rk-dia"]) + ' fill="' + C.card + '" stroke="' + C.what + '" stroke-width="1.9"/>' +
       '<text class="rk-whatl"' + attrs(g[".rk-whatl"]) + ">" + esc(w.text) + "</text></g>";
     return s + "</g></svg>";
   }
 
-  // ---------- the example on the tool's home screen ----------
-  // A plain bell with one mark on its way down, and "TOP 11%": where that spot is on such a bell. Nobody's result.
-  // Its measurements are from the approved home screen, 362px wide; on a wider card only the hill gets wider.
-  function landing(width) {
-    var L = 16.8, R = width - 16.8, top = 32.4, base = 111.8, line = [], n = 240;
-    function x(f) { return L + f * (R - L); }
-    function y(f) { return base - Math.exp(-Math.pow((f - 0.438) / 0.1675, 2) / 2) * (base - top); }
-    for (var i = 0; i <= n; i++) line.push([x(i / n), y(i / n)]);
-    var d = line.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(2) + " " + p[1].toFixed(2); }).join(""), you = { x: x(0.647), y: y(0.647) };
-    you.label = you.x;
-    var out = { width: width, height: 124, top: top, base: base, L: L, R: R, line: line, curve: d, area: d + "L" + R + " " + base + "L" + L + " " + base + "Z", you: you, stem: 21 };
+  // ---------- the graph on the tool's home screen ----------
+  // The home card's box: 362px wide in the approved design; on a wider card only the hill gets wider. No scale under it.
+  var HOME = { inset: 16.8, top: 32.4, base: 151.8, stem: 21 };
+  function home(line, you, width, text) {
+    var d = line.map(function (q, i) { return (i ? "L" : "M") + q[0].toFixed(2) + " " + q[1].toFixed(2); }).join(""), base = HOME.base;
+    var out = { width: width, height: base + 12.2, top: HOME.top, base: base, stem: HOME.stem, edge: 13, L: HOME.inset, R: width - HOME.inset, line: line, curve: d, area: d + "L" + line[line.length - 1][0].toFixed(2) + " " + base + "L" + line[0][0].toFixed(2) + " " + base + "Z", ticks: [], you: you };
     out.guides = [];      // rank.css draws them, so the card has them before the scripts have run
-    out.what = { leader: [[you.x + 7, you.y - 5.2], [you.x + 35, you.y - 26.6]], seen: 1 };
+    you.label = clamp(you.x, out.L + 13, out.R - 13);
+    var w = out.what = ghost(out, you.x, text), on = [0, 1, 2].map(function (i) { return HOME.top + i * (base - HOME.top) / 3; }).filter(function (g) { return Math.abs(g - w.ly) < 6.5; })[0];      // the label a result has on YOU's mark, with the rank in it
+    if (on && on > 28) { var up = w.ly - (on - 6.5); w.ly -= up; w.textY -= up; w.box.t -= up; w.box.u -= up; w.leader[1][1] -= up; }      // never on a grid line: it showed in the gap, "TOP -11%"
     return out;
   }
-  function landingSvg(p) {
-    var w = p.what.leader, label = ' class="rk-demo-l"';
-    return open(p) + hill(p, "rk0", [{ color: C.curve, look: LEFT, x: 0, w: p.width }]) + '<g class="rk-marks"><g class="rk-ghost"><path class="rk-lead" d="M' + w[0][0].toFixed(2) + " " + w[0][1].toFixed(2) + "L" + w[1][0].toFixed(2) + " " + w[1][1].toFixed(2) + '" fill="none" stroke="' + C.what + '" stroke-width="1.8" stroke-dasharray="1.8 3"/></g>' +
-      '<path class="rk-stem" d="M' + p.you.x.toFixed(2) + " " + p.stem + "V" + p.base + '" stroke="' + C.demo + '" stroke-width="1.6" stroke-dasharray="4 3"/>' +
-      '<circle class="rk-sq" cx="' + p.you.x.toFixed(2) + '" cy="' + p.you.y.toFixed(2) + '" r="5" fill="' + C.demo + '" stroke="' + C.card + '" stroke-width="3" paint-order="stroke"/>' +
-      '<g class="rk-youl"><text' + label + ' x="' + p.you.x.toFixed(2) + '" y="14.6" text-anchor="middle" fill="' + C.demo + '">YOU</text></g>' +
-      '<g class="rk-whatl"><text' + label + ' x="' + (w[1][0] + 8.5).toFixed(2) + '" y="' + (p.you.y - 24.2).toFixed(2) + '" fill="' + C.what + '">TOP 11%</text></g></g></svg>';
+  // A plain bell with one mark on its way down, and "TOP 11%": where that spot is on such a bell. Nobody's result.
+  function landing(width) {
+    var L = HOME.inset, R = width - L, line = [], n = 240;
+    function at(f) { return [L + f * (R - L), HOME.base - Math.exp(-Math.pow((f - 0.438) / 0.1675, 2) / 2) * (HOME.base - HOME.top)]; }
+    for (var i = 0; i <= n; i++) line.push(at(i / n));
+    var you = at(0.647);
+    return home(line, { x: you[0], y: you[1] }, width, "TOP 11%");
+  }
+  // Their own result: `p` is its plan, fitted to the same box, and `text` its corner words ("TOP 26%").
+  function yours(p, text) {
+    var L = HOME.inset, R = p.width - L;
+    function fit(q) { return [L + (q[0] - p.L) / (p.R - p.L) * (R - L), HOME.base - (p.base - q[1]) / (p.base - p.top) * (HOME.base - HOME.top)]; }
+    var you = fit([p.you.x, p.you.y]);
+    return home(p.line.map(fit), { x: you[0], y: you[1] }, p.width, text);
   }
 
   // ---------- the reveal: "Rise + Glide" with rolling digits, 1.4 seconds, from Tony's motion reference (Dec 2026) ----------
@@ -249,7 +255,7 @@
     set(".rk-tone", { y: p.base - tall, height: tall });
     if (el.querySelector(".rk-side1")) { set(".rk-side0", { width: x }); set(".rk-side1", { x: x, width: p.width - x }); }      // the split travels with YOU
     set(".rk-stem", { d: "M" + x + " " + (y + (stem - y) * mark) + "V" + p.base, opacity: ease(ms, 200, 440) });
-    set("rect.rk-sq", { x: x - 5, y: y - 5 }); set("circle.rk-sq", { cx: x, cy: y }); set(".rk-sq", { opacity: ease(ms, 140, 290) });
+    set(".rk-sq", { x: x - 5, y: y - 5, opacity: ease(ms, 140, 290) });
     // The What If comes off YOU's mark last: its line grows out of the square, then its number is there.
     set(".rk-ghost", { opacity: ease(ms, LONG - 190, LONG - 90) });
     if (p.what) {
@@ -288,5 +294,5 @@
     g.fillStyle = C.you; g.fillRect(p.you.x - half, p.you.y - half, 2 * half, 2 * half);
   }
 
-  root.RankChart = { plan: plan, svg: svg, landing: landing, landingSvg: landingSvg, ghost: ghost, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C };
+  root.RankChart = { plan: plan, svg: svg, landing: landing, yours: yours, ghost: ghost, moveGhost: moveGhost, frame: frame, roll: roll, LONG: LONG, paint: paint, COLORS: C };
 })(window);

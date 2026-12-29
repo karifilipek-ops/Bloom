@@ -589,7 +589,7 @@
     }
     if (cur && cur.goal === "calories") h += '<p class="hb-goalnote">' + (S.goals && S.goals.calories
       ? "Your calorie goal from your profile: <b>" + fmtN(S.goals.calories) + " cal a day</b>. It updates when you change it there."
-      : 'No calorie goal on your profile yet. Get one from the <a href="/calorie-calculator-tdee/">TDEE calculator</a> and it shows up here.') + "</p>";
+      : 'No calorie goal on your profile yet. Get one from the <a href="/calorie-calculator-tdee/">Calorie Calculator</a> and it shows up here.') + "</p>";
     if (cur && cur.goal === "protein") h += '<p class="hb-goalnote">' + (S.goals && S.goals.protein
       ? "Your protein goal from your profile: <b>" + fmtN(S.goals.protein) + " g a day</b>. It updates when you change it there."
       : 'No protein goal on your profile yet. Get one from the <a href="/protein-calculator-1/">protein calculator</a>, or type your own below.') + "</p>";

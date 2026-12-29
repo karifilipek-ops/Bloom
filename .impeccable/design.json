@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T23:18:25+00:00",
+  "generatedAt": "2026-12-29T20:16:42+00:00",
   "title": "Design System: Bodymath.io",
   "extensions": {
     "colorMeta": {
@@ -369,6 +369,54 @@
           "#a0a3b8",
           "#c7c9db",
           "#ebedfc"
+        ],
+        "tier": "default"
+      },
+      "coming-soon-ink": {
+        "role": "neutral",
+        "displayName": "Coming Soon Ink",
+        "canonical": "#5f6384",
+        "tonalRamp": [
+          "#090a16",
+          "#202234",
+          "#3b3e55",
+          "#575b79",
+          "#797e9e",
+          "#9ea2bf",
+          "#c5c9e1",
+          "#ebedff"
+        ],
+        "tier": "default"
+      },
+      "coming-soon-marker": {
+        "role": "neutral",
+        "displayName": "Coming Soon Marker",
+        "canonical": "#cfd0e0",
+        "tonalRamp": [
+          "#0a0b10",
+          "#23232b",
+          "#3e3f49",
+          "#5c5c69",
+          "#7e7f8d",
+          "#a3a3af",
+          "#c9cad4",
+          "#edeef6"
+        ],
+        "tier": "default"
+      },
+      "coming-soon-marker-lip": {
+        "role": "neutral",
+        "displayName": "Coming Soon Marker Lip",
+        "canonical": "#adb0c8",
+        "tonalRamp": [
+          "#0a0a12",
+          "#22232f",
+          "#3d3e4e",
+          "#5a5c6f",
+          "#7c7f94",
+          "#a1a3b6",
+          "#c7c9d9",
+          "#eceefa"
         ],
         "tier": "default"
       },
@@ -969,7 +1017,7 @@
       {
         "name": "tab-lip",
         "value": "0 3px 0 #c6cae6",
-        "purpose": "Nav tab, selected home tab, sign-in tab."
+        "purpose": "Nav tab, sign-in tab."
       },
       {
         "name": "island-lip",
@@ -1135,7 +1183,7 @@
       "kind": "card",
       "refersTo": "home-tile",
       "description": "Level-select tile: pixel arrow, icon slot, name at the bottom; turns lavender when tapped.",
-      "html": "<div class=\"ds-tiles\"><a class=\"ds-tile ds-hot\" href=\"#\"><svg class=\"ds-tile-ar\" width=\"10\" height=\"10\" viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z\"/></svg>TDEE / Calorie<br>Calculator</a><a class=\"ds-tile\" href=\"#\"><svg class=\"ds-tile-ar\" width=\"10\" height=\"10\" viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z\"/></svg>Protein<br>Calculator</a></div>",
+      "html": "<div class=\"ds-tiles\"><a class=\"ds-tile ds-hot\" href=\"#\"><svg class=\"ds-tile-ar\" width=\"10\" height=\"10\" viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z\"/></svg>Calorie<br>Calculator</a><a class=\"ds-tile\" href=\"#\"><svg class=\"ds-tile-ar\" width=\"10\" height=\"10\" viewBox=\"0 0 5 5\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h3v1h-3zM3 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z\"/></svg>Protein<br>Calculator</a></div>",
       "css": ".ds-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 360px; } .ds-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 104px; box-sizing: border-box; padding: 48px 11px 12px; border-radius: 12px; background: #fff; border: 1px solid #d5d8ee; box-shadow: 0 4px 0 #c8cce8; color: #1d1b2e; text-decoration: none; font-family: \"VT323\", \"Courier New\", monospace; font-size: 20px; line-height: 1.02; transition: transform .08s ease, box-shadow .08s ease, border-color .15s; } .ds-tile-ar { position: absolute; top: 12px; left: 12px; color: #9a9eba; } .ds-tile:hover { border-color: #aeb3dc; } .ds-tile:focus-visible { outline: 2px solid #bcb2f6; outline-offset: 2px; } .ds-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 #c8cce8; } .ds-tile.ds-hot { background: #bcb2f6; border-color: #aa9ff0; box-shadow: 0 4px 0 #8c80dc; } .ds-tile.ds-hot .ds-tile-ar { color: #1d1b2e; }"
     },
     {
@@ -1171,7 +1219,7 @@
       },
       {
         "name": "The Caps Mean Action Rule",
-        "body": "[Default] Wide-spaced caps are for things you press, for result keys and for FAQ questions. Labels, headings and body stay in sentence case. This deliberately overrides generic advice against all-caps labels.",
+        "body": "[Default] Wide-spaced caps are for things you press, for result keys and for FAQ questions. Labels, headings and body stay in sentence case. This deliberately overrides generic advice against all-caps labels. One exception, drawn by Tony (29 Dec 2026): the rank tool's entry form, whose toggles and button are in sentence case. Don't copy it elsewhere without asking him.",
         "section": "typography"
       },
       {

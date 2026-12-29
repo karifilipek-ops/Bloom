@@ -41,7 +41,7 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 
 ## Capabilities and Constraints
 
-**Live calculators (8):** TDEE / Calorie, Protein, Fiber, VO2 Max, One-Rep Max (with your strength level), Muscle Gain Potential, How Long to Diet, Where Do You Rank?. Their URLs match the old Wix site and must keep working. The Creatine calculator was retired on 2026-12-21: its URL redirects to the home page and the page is kept in `archive/creatine-calculator/`. The Strength Standards calculator joined the One-Rep Max page on 2026-12-23: its URL redirects there and the old page is kept in `archive/strength-standards-calculator/`.
+**Live calculators (8):** Calorie (TDEE), Protein, Fiber, VO2 Max, One-Rep Max (with your strength level), Muscle Gain Potential, How Long to Diet, Where Do You Rank?. Their URLs match the old Wix site and must keep working. The Creatine calculator was retired on 2026-12-21: its URL redirects to the home page and the page is kept in `archive/creatine-calculator/`. The Strength Standards calculator joined the One-Rep Max page on 2026-12-23: its URL redirects there and the old page is kept in `archive/strength-standards-calculator/`.
 
 **Built but held behind the launch switch** (`ACCOUNTS_LIVE` in `assets/js/layout.js`):
 - Continue with Google accounts and saved results
@@ -111,8 +111,6 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 - Pixel art: `assets/img/*-me.png`, `assets/room/`, `tools/tiny/`
 - Calculator icons: `assets/icons/`
 
-**Home hero stats:** the figures shown (TDEE 2,640, body fat 12% and the rest) are illustrative examples, not user data.
-
 ## Product Principles
 
 1. **Useful first.** The number, what it means and what to do next, quickly, on a phone. Nothing (sign-up, pop-ups, upsells) ever stands between a visitor and their result.
@@ -124,7 +122,7 @@ Four things together that a generic calculator site (calculator.net, Legion and 
 ## Accessibility & Inclusion
 
 The target is WCAG 2.2 AA on every page. Patterns already in place that must keep working:
-- Animations have reduced-motion fallbacks (typing, footer scenes, loader, hero).
+- Animations have reduced-motion fallbacks (typing, footer scenes, loader).
 - Tap targets are 48px on phones for calculator controls. The few current exceptions are listed in DESIGN.md's Accessibility section.
 - Tabs, toggles and results use labelled ARIA state and live regions.
 - Explanations use plain language for a broad, non-specialist audience.

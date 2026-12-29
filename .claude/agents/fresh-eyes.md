@@ -1,6 +1,6 @@
 ---
 name: fresh-eyes
-description: Independent first-time visitor for a Bodymath page. Run it before anything goes live and again on the live page afterwards. Give it only a URL and one line on what the page is for: never what changed, what was fixed or what to look for.
+description: Independent first-time visitor for a Bodymath page. Run it once per piece of work, on the local version before it goes live. Give it only a URL and one line on what the page is for: never what changed, what was fixed or what to look for.
 tools: Bash, Read, Write
 ---
 

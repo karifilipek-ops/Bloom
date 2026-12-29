@@ -81,9 +81,8 @@
     if (window.BMAuth && window.BMAuth.enabled) return;
     window.BM_ACCOUNTS_ON = false;
     document.querySelectorAll("[data-accounts]").forEach(function (el) { el.hidden = true; });
-    // the Coming soon teasers hidden for testers (data-guests) are back at once, as on the live site (home's filter)
-    var sel = document.querySelector('.tabs .tab[aria-selected="true"]'), f = sel ? sel.getAttribute("data-f") : "all";
-    document.querySelectorAll("[data-guests]").forEach(function (el) { el.hidden = f !== "all" && el.getAttribute("data-c") !== f; });
+    // the Coming soon teasers hidden for testers (data-guests) are back at once, as on the live site
+    document.querySelectorAll("[data-guests]").forEach(function (el) { el.hidden = false; });
     document.querySelectorAll('.nav-menu a[href="/trending-weight-tracker/"]').forEach(function (a) { var li = a.closest("li"); (li || a).remove(); });
     document.documentElement.classList.remove("mb-on", "mb-pre");
     // and what members.js drew from the first frame (the tab bar, the settings button), with this tab's member shell
@@ -181,7 +180,7 @@
   }
 
   var CALCULATORS = [
-    ["/calorie-calculator-tdee/", "Calorie (TDEE) Calculator"],
+    ["/calorie-calculator-tdee/", "Calorie Calculator"],
     ["/protein-calculator-1/", "Protein Calculator"],
     ["/fiber-calculator/", "Fiber Calculator"],
     ["/vo2-max-calculator/", "VO2 Max Calculator"],
@@ -195,7 +194,7 @@
   // Anything marked data-accounts (e.g. the tracker's home page tile) appears only while accounts are on.
   if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-accounts]"), function (el) { el.hidden = false; });
   // Anything marked data-guests (a Coming soon teaser for a tool testers already have) is hidden while accounts are on,
-  // so a tester sees one entry per tool. The home filter and handoff.js apply the same two rules.
+  // so a tester sees one entry per tool. 
   if (window.BM_ACCOUNTS_ON) Array.prototype.forEach.call(document.querySelectorAll("[data-guests]"), function (el) { el.hidden = true; });
 
   var here = location.pathname.replace(/index\.html$/, "");
@@ -1485,7 +1484,6 @@
       var growing = false; try { growing = !!sessionStorage.getItem("bm.grow"); } catch (e) {}   // members: the card grows instead
       seq.forEach(function (s) {
         if (!s[0].animate || growing) return;
-        if (!calm && s[0].matches("main.home > .hero-box") && s[0].querySelector("canvas[data-bm-sky-duo]")) return;   // Sky Duo draws its own entrance
         s[0].animate(
           calm ? [{ opacity: 0 }, { opacity: 1 }]
                : [{ opacity: 0, translate: "0 16px" }, { opacity: 1, translate: "0 0" }],

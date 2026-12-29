@@ -135,7 +135,7 @@ components = [
   'html':'<a class="ds-back" href="#"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg></span>Back to all tools</a>',
   'css':f'.ds-back {{ display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 11px 23px 10px; min-height: 49px; box-sizing: border-box; border-radius: 12px; border: 1px solid #c1c5e3; background: #fff; color: #393654; box-shadow: 0 4px 0 #bdc2e1; font-family: {VT}; font-size: 21px; line-height: 1.1; letter-spacing: .01em; text-decoration: none; }} .ds-back > span {{ color: #6c5ab5; display: block; }} .ds-back svg {{ display: block; }} .ds-back:hover {{ border-color: #a499d9; background: #f7f6ff; }} .ds-back:focus-visible {{ outline: 3px solid #7866d9; outline-offset: 3px; }} .ds-back:active {{ transform: translateY(2px); box-shadow: 0 1px 0 #b5b9d7; }}'},
  {'name':'Home Calculator Tile','kind':'card','refersTo':'home-tile','description':'Level-select tile: pixel arrow, icon slot, name at the bottom; turns lavender when tapped.',
-  'html':f'<div class="ds-tiles"><a class="ds-tile ds-hot" href="#">{ARROW}TDEE / Calorie<br>Calculator</a><a class="ds-tile" href="#">{ARROW}Protein<br>Calculator</a></div>',
+  'html':f'<div class="ds-tiles"><a class="ds-tile ds-hot" href="#">{ARROW}Calorie<br>Calculator</a><a class="ds-tile" href="#">{ARROW}Protein<br>Calculator</a></div>',
   'css':f'.ds-tiles {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 360px; }} .ds-tile {{ position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 104px; box-sizing: border-box; padding: 48px 11px 12px; border-radius: 12px; background: #fff; border: 1px solid #d5d8ee; box-shadow: 0 4px 0 #c8cce8; color: #1d1b2e; text-decoration: none; font-family: {VT}; font-size: 20px; line-height: 1.02; transition: transform .08s ease, box-shadow .08s ease, border-color .15s; }} .ds-tile-ar {{ position: absolute; top: 12px; left: 12px; color: #9a9eba; }} .ds-tile:hover {{ border-color: #aeb3dc; }} .ds-tile:focus-visible {{ outline: 2px solid #bcb2f6; outline-offset: 2px; }} .ds-tile:active {{ transform: translateY(3px); box-shadow: 0 1px 0 #c8cce8; }} .ds-tile.ds-hot {{ background: #bcb2f6; border-color: #aa9ff0; box-shadow: 0 4px 0 #8c80dc; }} .ds-tile.ds-hot .ds-tile-ar {{ color: #1d1b2e; }}'},
  {'name':'Form Error','kind':'custom','refersTo':'form-error','description':'Shown under Calculate when a field needs fixing; impossible to miss.',
   'html':'<p class="ds-err" role="alert">Enter your weight to calculate.</p>',
@@ -155,7 +155,7 @@ out = {
   'shadows': [
    {'name':'button-lip','value':'0 4px 0 #8c80dc','purpose':'Primary and small lavender buttons; pressed: translateY(3px) + 0 1px 0.'},
    {'name':'tile-lip','value':'0 4px 0 #c8cce8','purpose':'Home tiles; workout picture tiles use 0 3px 0 #cfd0d8 on calculator pages.'},
-   {'name':'tab-lip','value':'0 3px 0 #c6cae6','purpose':'Nav tab, selected home tab, sign-in tab.'},
+   {'name':'tab-lip','value':'0 3px 0 #c6cae6','purpose':'Nav tab, sign-in tab.'},
    {'name':'island-lip','value':'0 5px 0 #bfc4e4','purpose':'Home panel only; calculator islands are flat.'},
    {'name':'selected-ring','value':'0 0 0 3px #bcb2f6','purpose':'Selected choice or picture tile (a ring, not elevation).'},
    {'name':'menu-float','value':'0 5px 0 #bfc4e4, 0 16px 32px rgba(40, 36, 90, .14)','purpose':'Open nav dropdown: the only blurred shadow.'},

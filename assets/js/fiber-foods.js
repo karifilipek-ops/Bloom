@@ -1,6 +1,7 @@
 // High Fiber Foods (/fiber-calculator/): the ranked list of 40 foods under the calculator.
-// The only data source is /fiber-calculator/foods.csv (preloaded by the page), shipped exactly as supplied:
+// The only data source is /fiber-calculator/foods.csv (preloaded by the page):
 // food, serving_size, calories, fiber_g, fiber_g_per_100_cal. Values are shown as written, never recalculated.
+// Its last two columns, source and grams, say where each row comes from (README, "Updating the food data").
 // "Per serving" (the default) ranks by fiber_g, "Per 100 cal" by fiber_g_per_100_cal, most first; equal values
 // keep the CSV order. Bars are value / the largest value. Tapping a row shows its serving details.
 // Switching metric plays the approved "01 Glide" motion (Bodymath-Glide v1.0): the selected background slides,
@@ -64,6 +65,13 @@
   // Fraction glyphs for display only (the reference's substitutions, first match of each).
   function servingText(s) { return s.replace("1 1/2", "1\u00BD").replace("1/2", "\u00BD").replace("1/4", "\u00BC"); }
 
+  // The small line under a food explains the number beside it. Per 100 calories that number is not what one serving
+  // has ("1 cup cooked, 29 cal" next to 17.5 g read as 17.5 g in a cup), so the line says what a serving has.
+  function rowText(f, metric) {
+    return metric === "cal" ? servingText(f.serving_size) + " =\u00A0" + show(f.fiber_g) + "\u00A0g"
+      : servingText(f.serving_size) + " \u00B7 " + f.calories + "\u00A0cal";
+  }
+
   function mount() {
     if (typeof document === "undefined") return;
     var box = document.getElementById("fb-foods");
@@ -95,7 +103,7 @@
         var name = el("span", "fbl-name"), title = el("span", "fbl-title"), words = el("span");
         title.appendChild(el("span", "fbl-rank", (i + 1) + "."));
         words.appendChild(el("span", "fbl-food", f.food));
-        words.appendChild(el("small", null, servingText(f.serving_size) + " \u00B7 " + f.calories + "\u00A0cal"));
+        words.appendChild(el("small", null, rowText(f, metric)));
         title.appendChild(words);
         name.appendChild(title);
         row.appendChild(name);
@@ -112,7 +120,7 @@
         var info = el("div", "fbl-details");
         info.id = id;
         info.hidden = true;
-        info.appendChild(document.createTextNode(f.serving_size + " \u00B7 " + f.calories + " cal"));
+        info.appendChild(document.createTextNode(servingText(f.serving_size) + " \u00B7 " + f.calories + " cal"));
         info.appendChild(document.createElement("br"));
         info.appendChild(document.createTextNode(show(f.fiber_g) + " g per serving \u00B7 " + show(f.fiber_g_per_100_cal) + " g per 100 cal"));
 
@@ -235,5 +243,5 @@
       .catch(showFail);
   }
 
-  return { COLUMNS: COLUMNS, METRICS: METRICS, parseCSV: parseCSV, readFoods: readFoods, rank: rank, show: show, servingText: servingText, mount: mount };
+  return { COLUMNS: COLUMNS, METRICS: METRICS, parseCSV: parseCSV, readFoods: readFoods, rank: rank, show: show, servingText: servingText, rowText: rowText, mount: mount };
 });

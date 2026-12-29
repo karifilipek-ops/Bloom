@@ -25,7 +25,7 @@
    if(!a||a.origin!==location.origin||a.target==='_blank')return;
    if(home?a!==tile:!a.matches('.wordmark,.alltools'))return;
    const returnState=home?{
-     y:scrollY,category:document.querySelector('.tab[aria-selected="true"],.tab[aria-pressed="true"]')?.dataset.f||'all'
+     y:scrollY
    }:read(key+'.origin');
    write(key,{time:Date.now(),to:home?'page':'home',art:box(art),logo:box(logo),returnState});
  }
@@ -47,13 +47,8 @@
    if(home){
      if(!handled)document.documentElement.classList.add('sri-return');
      forget(key+'.origin');
-     if(handled){tile.focus({preventScroll:true});return}   // handoff.js has already set the filter and scroll
+     if(handled){tile.focus({preventScroll:true});return}   // handoff.js has already set the scroll
      if(t.returnState){
-       const category=t.returnState.category;
-       if(category==='nutrition'||category==='all'){
-         const tab=document.querySelector('.tab[data-f="'+category+'"]');
-         if(tab&&!tab.matches('[aria-selected="true"],[aria-pressed="true"]'))tab.click();
-       }
        if(Number.isFinite(t.returnState.y))window.scrollTo(0,t.returnState.y);
        tile.focus({preventScroll:true});
      }
@@ -66,7 +61,7 @@
    if(!motion())return;
    carry(art,t.art,true);
    carry(logo,t.logo,false);
-   const items=home?['main.home .brand p','main.home .hero-box','main.home .panel']:['#name','.pitch','.all'];
+   const items=home?['main.home .brand p','main.home .panel']:['#name','.pitch','.all'];
    items.forEach((s,i)=>{
      document.querySelector(s)?.animate?.([{opacity:.22},{opacity:1}],{duration:280+i*50,easing:'ease-in-out'});
    });

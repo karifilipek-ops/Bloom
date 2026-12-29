@@ -136,13 +136,13 @@ const watchToasts = (p) => p.evaluate(() => {
     const tile = page.locator('a.tile[href="/trending-weight-tracker/"]');
     const hiddenNow = (await tile.count()) === 0 || ((await tile.evaluate((e) => e.hidden)) && !(await tile.isVisible()));
     ok(hiddenNow, label + ": the Trending Weight tile is hidden after bm:auth-ready");
-    ok(await page.isVisible('a.tile[data-preview-tile="trending-weight-tracker"]'), label + ": its Coming soon teaser shows from the start, as on the live site");
+    ok(await page.isVisible('a.soon[data-preview-tile="trending-weight-tracker"]'), label + ": its Coming soon teaser shows from the start, as on the live site");
     let stays = true;
-    for (const f of ["nutrition", "training", "all"]) {
-      await page.click(`.tab[data-f="${f}"]`, { force: true }).catch(() => {}); await sleep(250);
+    for (let i = 0; i < 3; i++) {
+      await sleep(250);
       if ((await tile.count()) && await tile.isVisible()) stays = false;
     }
-    ok(stays, label + ": it stays hidden after switching each filter tab");
+    ok(stays, label + ": it stays hidden");
     const cls = await page.evaluate(() => document.documentElement.className);
     ok(!/\bmb-(on|pre)\b/.test(cls), label + ": <html> has neither mb-on nor mb-pre");
     // the Calculators menu is only on pages without the sky (the calculators now have "Back to all tools"): use /privacy/

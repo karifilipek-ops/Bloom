@@ -11,37 +11,28 @@ function check(name, cond) {
 }
 
 const home = read("index.html");
-const tiles = [...home.matchAll(/<a class="tile[^"]*"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
-const at = (href) => tiles.indexOf(href);
+const group = (id) => home.slice(home.indexOf('aria-labelledby="' + id + '"'), home.indexOf("</section>", home.indexOf('aria-labelledby="' + id + '"')));
+const links = (id) => [...group(id).matchAll(/<a class="(tile|soon)[^"]*"[^>]*href="([^"]+)"/g)].map((m) => m[1] + " " + m[2]).join(" | ");
 
 check("both teaser pages exist", ["coming-soon/trending-weight-tracker/index.html", "coming-soon/habit-tracker/index.html"].every((p) => fs.existsSync(path.join(root, p))));
-check("teaser tiles sit right before the Supplement Research Index, weight first",
-  at("/coming-soon/trending-weight-tracker/") === at("/supplement-research-index/") - 2 &&
-  at("/coming-soon/habit-tracker/") === at("/supplement-research-index/") - 1);
-check("the real tracker tile is still there and still for accounts only", /<a class="tile" data-c="nutrition" data-accounts hidden href="\/trending-weight-tracker\/"/.test(home));
-
-// The divider between live tools and Coming soon tiles needs every Coming soon tile marked, all of them last in the grid.
-const tileTags = [...home.matchAll(/<a class="tile[^"]*"[^>]*>/g)].map((m) => m[0]);
-const soonAt = tileTags.map((t, i) => (/\sdata-soon[\s>]/.test(t) ? i : -1)).filter((i) => i >= 0);
-check("the three Coming soon tiles (and only they) are marked data-soon, last in the grid",
-  soonAt.length === 3 && soonAt.join() === [tileTags.length - 3, tileTags.length - 2, tileTags.length - 1].join() &&
-  tileTags.slice(-3).every((t) => /coming-soon|supplement-research-index/.test(t)));
+check("Nutrition: its tiles, in order", links("g-nutrition") === "tile /calorie-calculator-tdee/ | tile /protein-calculator-1/ | tile /fiber-calculator/ | tile /how-long-should-i-diet-calculator/ | tile /trending-weight-tracker/");
+check("Training: its tiles, in order", links("g-training") === "tile /where-do-you-rank/ | tile /vo2-max-calculator/ | tile /1-rep-max-calculator/ | tile /muscle-gain-potential-calculator/");
+check("Coming soon: three rows, weight first, and every tool is in one of the three sections",
+  links("g-soon") === "soon /coming-soon/trending-weight-tracker/ | soon /coming-soon/habit-tracker/ | soon /supplement-research-index/" && (home.match(/<a class="(tile|soon)/g) || []).length === 12);
+check("the real tracker tile is still there and still for accounts only", /<a class="tile" data-accounts hidden href="\/trending-weight-tracker\/"/.test(home));
 
 const weightTile = home.match(/<a [^>]*data-preview-tile="trending-weight-tracker"[^>]*>/)[0];
 const habitTile = home.match(/<a [^>]*data-preview-tile="habit-tracker"[^>]*>/)[0];
-check("weight teaser: nutrition filter, guests only (testers keep the real tool)", /data-c="nutrition"/.test(weightTile) && /data-guests/.test(weightTile));
-check("habit teaser: training filter, not marked data-guests in the page (members.js marks it for whoever gets the Habits tab)", /data-c="training"/.test(habitTile) && !/data-guests/.test(habitTile));
+check("weight teaser: guests only (testers keep the real tool)", /data-guests/.test(weightTile));
+check("habit teaser: not marked data-guests in the page (members.js marks it for whoever gets the Habits tab)", !/data-guests/.test(habitTile));
 const membersJs = read("assets/js/members.js");
 check("members.js hides the habit teaser by the Habits tab's rule (drawTabs) and gives it back when the member chrome goes (unshell)",
   /function drawTabs\(tab, habits\) \{\n\s*habitsTeaser\(habits\);/.test(membersJs) && /function unshell\(\) \{[^}]*habitsTeaser\(false\);/.test(membersJs));
 
-// The same two visibility rules everywhere tiles are shown or hidden.
-const rule = /data-accounts"\) && !window\.BM_ACCOUNTS_ON\) \|\| \(el\.hasAttribute\("data-guests"\) && !!window\.BM_ACCOUNTS_ON\)/;
-check("home filter applies data-accounts and data-guests", rule.test(home));
-check("handoff.js (filter restored on the way back) applies both", rule.test(read("assets/js/handoff.js")));
 check("layout.js hides data-guests tiles while accounts are on", /querySelectorAll\("\[data-guests\]"\)[^\n]*el\.hidden = true/.test(read("assets/js/layout.js")));
 
-check("home loads the teaser styles and script once", (home.match(/\/coming-soon\/tiles\.css/g) || []).length === 1 && (home.match(/\/coming-soon\/teaser-trip\.js/g) || []).length === 1);
+check("layout.js shows data-accounts tiles while accounts are on", /querySelectorAll\("\[data-accounts\]"\)[^\n]*el\.hidden = false/.test(read("assets/js/layout.js")));
+check("home loads the teaser script once", (home.match(/\/coming-soon\/teaser-trip\.js/g) || []).length === 1);
 for (const t of ["trending-weight-tracker", "habit-tracker"]) {
   const page = read("coming-soon/" + t + "/index.html");
   check(t + ": takes the shared home trip (data-sri-page, .sri-surface, handoff.js) and one sky", /data-sri-page/.test(page) && /class="sri-surface"/.test(page) && /\/assets\/js\/handoff\.js/.test(page) && (page.match(/sri-sky\.js/g) || []).length === 1);

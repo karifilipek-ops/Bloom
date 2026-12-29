@@ -3,7 +3,7 @@
 // trip in, with bm-a-in on <html> within 300 ms of the arriving page's start (handoff.js decides in the <head>, before
 // the first frame), and come back with one (the index and the teasers with bm-a-sri); every trip ends with no bm-a*
 // class left on <html>; reduced motion turns the trip off; Tiny V4 draws on the 7 calculators that have it (Fiber with
-// the protein scene) and 1RM keeps its deadlift sprite; and the home page keeps its "choose a tool" heading and its
+// the protein scene) and 1RM keeps its deadlift sprite; and the home page keeps its three sections and its
 // stylesheets; and the pop-up footer Tiny's shadow sits under his feet, and holds still with reduced motion (peek).
 // At phone and desktop widths: signed out at the live site's address (https://www.bodymath.io, answered from BASE: the
 // public host, where accounts are off from the first frame and guests see the weight teaser), and, with the member
@@ -130,7 +130,7 @@ async function memberContext(browser, o) {
 }
 
 async function round(browser, o) {
-  const label = `${o.width}px${o.filter ? ", filtered" : ""}${o.signedIn ? ", signed in" : ""}`;
+  const label = `${o.width}px${o.signedIn ? ", signed in" : ""}`;
   const c = o.signedIn ? await memberContext(browser, o) : await plainContext(browser, o);
   if (!c) { console.log(`- ${label}: this tree has no member harness; skipped`); return; }
   const { ctx, page, errors, origin } = c;
@@ -140,7 +140,8 @@ async function round(browser, o) {
 
   await home();
   ok(await watching(page), `${label}: the class watcher is running (trip classes are recorded, not just sampled)`);
-  ok(await page.locator("#pick").textContent().then((t) => t.trim()) === "choose a tool", `${label}: home heading reads "choose a tool"`);
+  const heads = await page.locator("main.home .panel .ph h2").allTextContents();
+  ok(heads.join() === "Nutrition,Training,Coming soon", `${label}: home shows its sections: Nutrition, Training, Coming soon (${heads.join(", ")})`);
   const sheets = await page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => new URL(l.href).pathname));
   ok(sheets.includes("/supplement-research-index/tile.css"), `${label}: home loads the Supplement Research Index tile stylesheet`);
   if (o.signedIn) {
@@ -158,9 +159,8 @@ async function round(browser, o) {
   for (const p of CALCS) {
     await home();
     const tile = page.locator(`main.home .tiles a.tile[href="${p}"]`);
-    if (o.filter) { await page.click(`.tabs .tab[data-f="${o.filter(p)}"]`); await page.waitForTimeout(100); }
     const shown = await tile.isVisible();
-    ok(shown, `${label}: home shows the ${p} tile${o.filter ? ` under "${o.filter(p)}"` : ""}`);
+    ok(shown, `${label}: home shows the ${p} tile`);
     if (!shown) continue;
     await tile.scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
     await Promise.all([page.waitForURL(origin + p), tile.click()]);
@@ -175,28 +175,22 @@ async function round(browser, o) {
     ok(await seen(page, "bm-a-back"), `${label}: back from ${p} with the trip back (bm-a-back)`);
     ok(!(await seen(page, "bm-a-sri")), `${label}: back from ${p} is not the index's trip`);
     await settled(page, label, `back from ${p}`);
-    if (o.filter) {
-      const f = await page.evaluate(() => (document.querySelector('.tabs .tab[aria-selected="true"]') || {}).getAttribute?.("data-f"));
-      ok(f === o.filter(p), `${label}: back from ${p}, the "${o.filter(p)}" filter is still on`);
-      const y2 = await page.evaluate(() => window.scrollY);
-      ok(typeof y === "number" && Math.abs(y2 - y) <= 2, `${label}: back from ${p}, scrolled where it was (${y} -> ${y2})`);
-    }
+    const y2 = await page.evaluate(() => window.scrollY);
+    ok(typeof y === "number" && Math.abs(y2 - y) <= 2, `${label}: back from ${p}, scrolled where it was (${y} -> ${y2})`);
     if (o.signedIn) await memberHome(page, label, `back from ${p}`);
   }
 
   // The index and the teasers: in on the tile, back on the page's floating wordmark, with bm-a-back bm-a-sri.
   for (const t of SOON) {
     await home();
-    const tile = page.locator(`main.home .tiles a.tile[href="${t.p}"]`);
+    const tile = page.locator(`main.home .soon-list a.soon[href="${t.p}"]`);
     const there = (await tile.count()) === 1;
     if (t.guests && o.signedIn) {
       ok(!there || (await tile.evaluate((el) => el.hidden) && !(await tile.isVisible())), `${label}: ${t.name} is hidden (guests only: members have the real tracker)`);
       continue;
     }
-    const group = there ? await tile.getAttribute("data-c") : null;
-    if (o.filter && group) { await page.click(`.tabs .tab[data-f="${group}"]`); await page.waitForTimeout(100); }
     const shown = there && await tile.isVisible();
-    ok(shown, `${label}: home shows the tile for ${t.name}${o.filter ? ` under "${group}"` : ""}`);
+    ok(shown, `${label}: home shows the row for ${t.name}`);
     if (!shown) continue;
     await tile.scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
     await Promise.all([page.waitForURL(origin + t.p), tile.click()]);
@@ -208,12 +202,8 @@ async function round(browser, o) {
     await page.waitForLoadState("load");
     ok(await seen(page, "bm-a-back") && await seen(page, "bm-a-sri"), `${label}: back from ${t.name} with bm-a-back bm-a-sri`);
     await settled(page, label, `back from ${t.name}`);
-    if (o.filter) {
-      const f = await page.evaluate(() => (document.querySelector('.tabs .tab[aria-selected="true"]') || {}).getAttribute?.("data-f"));
-      ok(f === group, `${label}: back from ${t.name}, the "${group}" filter is still on`);
-      const y2 = await page.evaluate(() => window.scrollY);
-      ok(typeof y === "number" && Math.abs(y2 - y) <= 2, `${label}: back from ${t.name}, scrolled where it was (${y} -> ${y2})`);
-    }
+    const y2 = await page.evaluate(() => window.scrollY);
+    ok(typeof y === "number" && Math.abs(y2 - y) <= 2, `${label}: back from ${t.name}, scrolled where it was (${y} -> ${y2})`);
     if (o.signedIn) await memberHome(page, label, `back from ${t.name}`);
   }
 
@@ -283,10 +273,8 @@ async function peek(browser, width, o = {}) {
   }
   await peek(browser, 390, { slowFonts: 3000 });
   await peek(browser, 390, { reduced: true, slowFonts: 3000 });
-  const byGroup = (p) => (["/1-rep-max-calculator/", "/vo2-max-calculator/", "/muscle-gain-potential-calculator/", "/where-do-you-rank/"].includes(p) ? "training" : "nutrition");
   for (const width of [390, 1280]) {
     await round(browser, { width });
-    await round(browser, { width, filter: byGroup });
     await reduced(browser, width);
     await round(browser, { width, signedIn: true });
   }

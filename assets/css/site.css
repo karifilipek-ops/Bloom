@@ -40,14 +40,12 @@
      in fonts.css (unchanged); tracking is letter-spacing in em. Approved at 440px wide (Bodymath-Sitewide-Sizing). */
   --f-type: var(--vt-native);   /* VT323 itself (the original file, natural size and spacing): the approved references are drawn in it */
   --t-title: 35px;        --tr-title: .036em;      /* page title: "Protein Calculator" */
-  --t-panel-h: 25px;      --tr-panel-h: .098em;    /* main panel heading: CHOOSE A CALCULATOR */
   --t-section-h: 23.5px;  --tr-section-h: .105em;  /* section heading: YOUR BODY */
   --t-desc: 19.5px;       --tr-desc: .023em;  --lh-desc: 23px;   /* page description */
   --t-label: 22px;        --tr-label: .038em;      /* field label: Gender, Weight */
   --t-choice: 20.5px;     --tr-choice: .055em;     /* choice buttons: MALE / FEMALE */
   --t-menu: 20px;         --tr-menu: .10em;        /* the CALCULATORS menu button */
   --t-card: 22px;         --tr-card: .026em;  --lh-card: 22px;   /* tool-card label */
-  --t-tab: 19px;          --tr-tab: .075em;        /* category tabs: ALL TOOLS / NUTRITION */
   --t-unit: 18px;         --tr-unit: .035em;       /* unit switch: lb / kg */
   --t-num: 26px;          --tr-num: .047em;        /* number you type, and its placeholder */
   --t-step: 27px;                                   /* stepper - and + */
@@ -64,7 +62,6 @@
   --h-choice: 48px;        /* choice buttons, secondary action */
   --h-num: 56px;           /* number entry row */
   --h-badge: 32px;         /* value badge, unit switch */
-  --h-tab-strip: 44px;
   --h-icon-hero: 38px;     /* the tool icon above a page title */
   --h-icon-card: 29px;     /* the tool icon on a tool card */
 }
