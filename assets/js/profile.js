@@ -11,7 +11,7 @@
 
   // ---------- what each calculator save holds ----------
   var CALC = {
-    tdee: { name: "TDEE calculator", url: "/calorie-calculator-tdee/" },
+    tdee: { name: "Calorie calculator", url: "/calorie-calculator-tdee/" },
     protein: { name: "Protein calculator", url: "/protein-calculator-1/" },
     vo2_max: { name: "VO2 max calculator", url: "/vo2-max-calculator/" },
     one_rep_max: { name: "1RM calculator", url: "/1-rep-max-calculator/" },
@@ -245,7 +245,7 @@
       goalLine = g ? g + (pace ? ", " + pace : "") : "";
     }
     var h = '<div class="pf-details">';
-    h += '<div class="pf-row"><span>Goal</span><b>' + (goalLine ? esc(goalLine) : '<a href="/calorie-calculator-tdee/">Set it in the TDEE calculator</a>') + "</b></div>";
+    h += '<div class="pf-row"><span>Goal</span><b>' + (goalLine ? esc(goalLine) : '<a href="/calorie-calculator-tdee/">Set it in the Calorie Calculator</a>') + "</b></div>";
     var wg = prof.weight_goal, wu = prof.weight_goal_unit, tr = trendNow();
     var current = tr ? { value: tr.value, unit: tr.unit, trend: true } : weightEntries[0];
     if (prof.goal_mode === "maintain" && prof.goal_range_low != null && !ui.editingGoal) {
