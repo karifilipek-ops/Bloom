@@ -77,7 +77,10 @@ const WATCH = () => addEventListener("pagereveal", (e) => {
       ok(t.kind === "A", `${tag}, ${what}: the shared trip runs (${t.kind})`);
       ok(!t.off.length, `${tag}, ${what}: every piece lands where the page has it\n        ` + t.off.join("\n        "));
     };
+    const logo = () => p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fs-home").replace(/\s/g, "")), homeLogo = await logo();
     await Promise.all([p.waitForURL("**" + path), tile.click()]); await trip("in");
+    // the copy of the home wordmark that flies is drawn by the tool's own page, and the index has its own stylesheet
+    const toolLogo = await logo(); ok(toolLogo === homeLogo, `${tag}: it knows the home wordmark's size (${toolLogo || "none"}, home ${homeLogo})`);
     const goHome = async (what) => { const home = p.locator(".site-header a.alltools, main[data-sri-page] a.alltools").first(); await Promise.all([p.waitForURL(BASE + "/", { timeout: 8000 }), home.dispatchEvent("click")]); await trip(what); };
     if (!late) {
       await goHome("back");

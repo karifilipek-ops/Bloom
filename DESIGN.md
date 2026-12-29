@@ -346,7 +346,7 @@ Checked in Chromium through DevTools (`CSS.getPlatformFontsForNode`) on the TDEE
 The odd sizes in the scale (16.667px, 33.333px, 41.667px) are the project's own tokens (`--fs-xs`, `--fs-xl`). [Default] Copy them exactly. Don't round them.
 
 ### Hierarchy
-- **Brand Title** (VT323, 41.667px): [Principle] the "✦ bodymath.io" wordmark. It stays in the same place through page transitions. On the home page it is larger (`--fs-home`, `min(15.4vw, 64px)`).
+- **Brand Title** (VT323, 41.667px): [Principle] the "✦ bodymath.io" wordmark. It stays in the same place through page transitions. On the home page it is larger (`--fs-home`: `min(14vw, 60px)` on phones, 64px above 560px).
 - **Page Title** (VT323, 34px): [Calculator] centred under the calculator's icon.
 - **Section Title** (VT323, 34px; 32px on phones): [Calculator] "Your body", "Your results", left-aligned in each section.
 - **Title** (VT323, 28px, line-height 1.1): [Default] sub-heads.
@@ -469,7 +469,7 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Stack rows ("How you stack up by age"):** [Calculator] a flat panel under the result: one row per age band, a label, a 10px lavender bar on the segmented track colour, and the percentage. Never split by body weight (Tony, Dec 2026). The visitor's own band, when known, sits on Nebula Wash.
 - **Category tabs:** [Calculator] a strip of tabs on Orbit Track, 48px tall, in equal thirds with one-word labels (Strength, Cardio, Physique), with ARIA tabs and arrow keys, over a two-column grid of ordinary choice toggles.
 - **Sheet:** [Calculator] a native `<dialog>` for Data & method and the share image: Island fill, a caps title, a 48px close key, content scrolling inside. For side information only, never a step.
-- **Home header:** [Default] (Tony, 29 Dec 2026) the wordmark and "the math your body runs on.", then the bell curve, then the tools. The first two are one lockup: the tagline (`--fs-home` × .478, about 29px on a phone) runs exactly from the sparkle to the end of ".io", 12px under it. The tagline types itself out once the page has faded in. The curve is Tony's own finished animation (`assets/js/crest.mjs`): never change its art, timing or easing. It draws itself once in 1.9 seconds as the page appears, then stays; coming back from a tool, it is already there. It is as wide as a phone's screen (428px at most) and has its own space built in, so nothing is added above or below it. The stat screen that used to sit here is kept in `archive/home-hero/`.
+- **Home header:** [Default] (Tony, 29 Dec 2026) the wordmark and "the math your body runs on.", then the bell curve, then the tools. On phones (560px and under) the wordmark leads and the tagline is a clear step below it: 20 to 22px, centred, 14px under it, never stretched to the wordmark's width (Tony: too big). On wider screens the tagline (`--fs-home` × .478) runs from the sparkle to the end of ".io", 12px under it. The tagline types itself out once the page has faded in. The curve is Tony's own finished animation (`assets/js/crest.mjs`): never change its art, timing or easing. It draws itself once in 1.9 seconds as the page appears, then stays; coming back from a tool, it is already there. It is as wide as a phone's screen (428px at most) and has some space built in; phones add 10px above it and 12px below, so the header never looks cramped. The stat screen that used to sit here is kept in `archive/home-hero/`.
 - **Canvas type:** [Principle] a canvas that draws VT323 is backed at the screen's real pixel ratio and placed on whole screen pixels. Every letter starts on a whole pixel, at a size snapped to VT323's grid (a multiple of 12.5px when within 7% of the design size, else a 2.5px step), so the same letter looks identical wherever it sits.
 - **Footer scene:** [Principle] "Built by Tony / @trainbloom" beside a pixel scene specific to each calculator, which animates when it comes into view.
 - **The sky:** [Principle] a fixed canvas starfield on a 2px art grid. Stars twinkle in brightness steps and three depth layers drift with scroll. It continues across pages and holds still with reduced motion.
@@ -528,7 +528,7 @@ Method: axe-core 4 with WCAG 2.2 AA tags, at 390px, on home, TDEE (with results)
 **Known gaps** (recorded, not fixed; fixing them changes existing interfaces, so it needs approval):
 1. **Comet Violet @trainbloom handle** on the sky: 3.79:1, on every page.
 2. **Haze text off Paper/Island:**
-   - home typing tagline 4.04:1, on phones narrower than 326px only (above that it is large text, which needs 3:1)
+   - home typing tagline 4.04:1, on phones (20 to 22px; above 560px it is large text, which needs 3:1)
    - TDEE daily-target unit on Nebula Wash 4.16:1
 3. **Focus indicators below 3:1:**
    - lavender outline on white: 1.94:1
