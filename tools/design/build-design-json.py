@@ -155,7 +155,7 @@ out = {
   'shadows': [
    {'name':'button-lip','value':'0 4px 0 #8c80dc','purpose':'Primary and small lavender buttons; pressed: translateY(3px) + 0 1px 0.'},
    {'name':'tile-lip','value':'0 4px 0 #c8cce8','purpose':'Home tiles; workout picture tiles use 0 3px 0 #cfd0d8 on calculator pages.'},
-   {'name':'tab-lip','value':'0 3px 0 #c6cae6','purpose':'Nav tab, selected home tab, sign-in tab.'},
+   {'name':'tab-lip','value':'0 3px 0 #c6cae6','purpose':'Nav tab, sign-in tab.'},
    {'name':'island-lip','value':'0 5px 0 #bfc4e4','purpose':'Home panel only; calculator islands are flat.'},
    {'name':'selected-ring','value':'0 0 0 3px #bcb2f6','purpose':'Selected choice or picture tile (a ring, not elevation).'},
    {'name':'menu-float','value':'0 5px 0 #bfc4e4, 0 16px 32px rgba(40, 36, 90, .14)','purpose':'Open nav dropdown: the only blurred shadow.'},

@@ -393,21 +393,22 @@ hr.rule { border-top-color: var(--panel-edge); }
 
 /* ---------- Home page ---------- */
 main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, env(safe-area-inset-top)) 24px 44px; --gap: 34px; }
+/* The Stat Screen hero: one figure and five example stats in a night box, the site's dark card (the rank card's fill, 18px
+   corners like the panel under it, the lavender lip). sky.js paints the night sky inside it, index.html draws the figure
+   on a canvas; the .hero-stage picture is the fallback, in the same place. */
 .hero-box {
-  position: relative; width: min(100vw, 560px);
-  margin: var(--gap) 0 0 calc((100% - min(100vw, 560px)) / 2); aspect-ratio: 640 / 294;
+  position: relative; box-sizing: border-box; margin-top: var(--gap); aspect-ratio: 400 / 272; border-radius: 18px;
+  background: linear-gradient(75deg, #26243f, #1d1b30 72%); box-shadow: 0 5px 0 var(--accent-lip);
 }
+.hero-box > .sky-pane { mix-blend-mode: lighten; opacity: .5; }
 .hero-box .hero-stage { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
-.hero-box .hero-stage text { font-family: var(--pixel); letter-spacing: 2px; }
-.hero-box .hero-stage .hs-l { fill: var(--text); font-size: 26px; }
-.hero-box .hero-stage .hs-v { fill: var(--text); font-size: 40px; }
-.hero-box .hero-stage .hs-u { fill: var(--muted); font-size: 22px; }
-.hero-box .hero-stage .hl { fill: none; stroke: #2b2942; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.1 7; opacity: .55; }
-.hero-box .hero-stage .hlm { fill: none; stroke: #fff; stroke-width: 10; }
-.hero-box .hero-stage .hd circle { fill: #8a85e0; }
-.hero-box .hero-stage .hd .hd-glow { fill: #b9b4f2; opacity: .45; }
-.hero-box .hero-stage .hd-dots { opacity: .8; }
-.hero-box .hero-stage .hm-fig { fill: var(--bg); stroke: #3d3974; stroke-width: 1.3px; stroke-linejoin: round; filter: none; }
+.hero-box .hero-stage text { font-family: var(--vt-native); letter-spacing: 1px; }
+.hero-box .hero-stage .hs-l { fill: #bab4dc; font-size: 20px; }
+.hero-box .hero-stage .hs-v { fill: #fcfbff; font-size: 38px; letter-spacing: 0; }
+.hero-box .hero-stage .hs-u { fill: #bab4dc; font-size: 20px; }
+.hero-box .hero-stage .hl { fill: none; stroke: #77719f; stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: none; opacity: 1; }
+.hero-box .hero-stage .hd { fill: #83e5f6; }
+.hero-box .hero-stage .hm-fig { fill: #2b2947; stroke: #a49ed0; stroke-width: 5px; stroke-linejoin: round; opacity: 1; }
 
 /* Typing (home tagline, calculator subtitles): a terminal-style block cursor sitting on the next letter.
    The cursor is that letter's own cell (letter hidden, cell filled), so it always lines up exactly and the
@@ -430,23 +431,17 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
   margin-top: var(--gap); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 18px;
   padding: 22px 18px 20px; box-shadow: 0 5px 0 var(--panel-lip);
 }
-.ph { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
-.ph h2 { margin: 0; font-family: var(--vt); font-size: var(--fs-l); font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: none; text-shadow: none; }
-.sq { width: 10px; height: 10px; background: var(--accent); box-shadow: 3px 3px 0 var(--accent-lip); margin: -4px 3px 0 0; flex: none; }
-.tabs { display: flex; gap: 4px; margin: 16px 0; padding: 4px; background: var(--tabs); border-radius: 11px; }
-.tab {
-  flex: 1 1 0; appearance: none; border: 0; margin: 0; padding: 7px 2px 6px; border-radius: 8px; background: transparent;
-  color: var(--muted); font-family: var(--vt); font-size: var(--fs-s); line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s;
-}
-.tab:hover { color: var(--text); }
-.tab[aria-selected="true"] { background: var(--tab); color: var(--text); box-shadow: 0 3px 0 var(--tab-lip); }
-.tab:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 10px; padding-bottom: 4px; container-type: inline-size; }
+/* a section of tools: its name, a rule that runs to the square marker, then its tiles */
+.ph { display: flex; align-items: center; gap: 12px; }
+.ph h2 { flex: none; margin: 0; font-family: var(--f-type); font-size: 22px; font-weight: 400; line-height: 1; letter-spacing: .1em; text-transform: uppercase; text-shadow: none; color: var(--text); }
+.ph > i { flex: 1; height: 1px; background: var(--panel-edge); }
+.sq { width: 9px; height: 9px; background: var(--accent); box-shadow: 3px 3px 0 var(--accent-lip); margin: -3px 5px 0 0; flex: none; }
+.group + .group { margin-top: 30px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; margin-top: 14px; padding-bottom: 4px; container-type: inline-size; }
 .tile {
   position: relative; display: flex; flex-direction: column; justify-content: flex-end;
   padding: 48px 11px 12px; border-radius: 12px; background: var(--tile); border: 1px solid var(--tile-edge);
   box-shadow: 0 4px 0 var(--tile-lip); color: var(--text); text-decoration: none; font-family: var(--vt);
-  font-size: 20px; font-size: min(var(--fs-m), calc(((100cqw - 10px) / 2 - 25px) / 6));   /* longest line, "How Long Should", fits */
   line-height: 1.02; transition: transform .08s ease, box-shadow .08s ease, border-color .15s;
 }
 .tile .ar { position: absolute; top: 12px; left: 12px; color: var(--arrow); display: block; }
@@ -456,9 +451,28 @@ main.home { width: 100%; max-width: 480px; margin: 0 auto; padding: max(30px, en
 .tile.hot { background: var(--accent); border-color: var(--accent-edge); box-shadow: 0 4px 0 var(--accent-lip); color: var(--accent-ink); }
 .tile.hot .ar { color: var(--accent-ink); }
 .tile.hot:active { box-shadow: 0 1px 0 var(--accent-lip); }
-.tile[hidden] { display: none; }
+.tile:focus-visible { outline: 2px solid var(--accent-lip); outline-offset: 2px; }
+.tile[hidden], .soon[hidden] { display: none; }
+.tiles > .tile:nth-child(odd):last-child { grid-column: 1 / -1; }        /* alone in the last row (Trending Weight Tracker, accounts on): it spans it, on one line */
+.tiles > .tile:nth-child(odd):last-child br { display: none; }
+/* Coming soon: one quiet flat list, not tiles. Every row opens that tool's preview page. */
+.later .ph h2 { color: var(--muted); }
+.later .sq { background: #cfd0e0; box-shadow: 3px 3px 0 #adb0c8; }
+.soon-list { margin-top: 14px; border: 1px solid var(--tile-edge); border-radius: 12px; background: #fcfcff; }
+.soon {
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 12px; color: #5f6384; text-decoration: none;
+  font-family: var(--f-type); font-size: clamp(16px, 5.05vw, 20px); line-height: 1.05; letter-spacing: .02em; transition: background-color .12s ease, color .12s ease;
+}
+.soon > span { flex: none; width: 24px; height: 24px; opacity: .85; }
+.soon img { display: block; width: 100%; height: 100%; }
+.soon:not([hidden]) ~ .soon::before { content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--line); }
+.soon:first-child, .soon[hidden] + .soon { border-radius: 11px 11px 0 0; }
+.soon:last-child { border-radius: 0 0 11px 11px; }
+.soon:hover { background: var(--lav-soft); color: var(--text); }
+.soon:active, .soon.hot { background: var(--accent); color: var(--accent-ink); transition: none; }   /* lit at once: the page is about to leave */
+.soon:focus-visible { outline: 2px solid var(--accent-lip); outline-offset: -2px; }
 .tile.wide { grid-column: 1 / -1; }                                    /* Supplement Check: a tool, not a calculator, spans the row */
-.foot { margin: 18px 0 0; text-align: center; color: var(--dim); font-family: var(--vt); font-size: var(--fs-xs); line-height: 1; }
+.foot { margin: 18px 0 0; text-align: center; color: var(--muted); font-family: var(--vt); font-size: var(--fs-xs); line-height: 1; }
 .foot i { display: inline-block; width: 4px; height: 4px; margin: 0 8px; vertical-align: 2px; background: var(--dim); }
 
 /* ---------- Footer: same as before, on the sky; room for the planet curve under it ---------- */
@@ -655,12 +669,10 @@ html.icon-back main.home > .panel { animation: bm-fade-in .27s ease .18s backwar
   .range-ends { font-size: 21px; line-height: 16px; margin-top: -4px; }
 }
 
-/* home page: "CHOOSE A CALCULATOR" in wide-spaced caps */
-.ph h2 { text-transform: uppercase; letter-spacing: .12em; }
 
 /* Buttons, tabs and toggles in wide-spaced caps (like krillion.io): same pixel font, uppercase, tracked out.
    Questions, labels and body text are left as they are. */
-.seg button, .btn, .tab, .bf-guide summary, .test-info summary, .sc-btn,
+.seg button, .btn, .bf-guide summary, .test-info summary, .sc-btn,
 .pf-custom, .pf-chip, .pf-pick, .pf-link, .pf-btn {
   text-transform: uppercase; letter-spacing: .08em;   /* .14em before VT323 got +.06em built in */
 }
@@ -1077,12 +1089,10 @@ html body.clean main .bf-guide summary { font-family: var(--f-type); font-size: 
 /* ----- home page: brand, figures, the calculator chooser ----- */
 html body main.home { --gap: 23px; padding-top: max(22px, env(safe-area-inset-top)); }
 html body main.home .brand p { margin-top: 10px; }
-html body main.home > .panel { margin-top: 18px; padding: 19px 18px 12px; }   /* 24px from the feet of the figures */
-html body main.home .ph h2 { font-family: var(--f-type); font-size: var(--t-panel-h); letter-spacing: var(--tr-panel-h); }
-html body main.home .tabs { height: var(--h-tab-strip); box-sizing: border-box; margin: 14px 0 16px; }
-html body main.home .tab { font-family: var(--f-type); font-size: var(--t-tab); letter-spacing: var(--tr-tab); padding: 0 2px; display: inline-flex; align-items: center; justify-content: center; }
-html body main.home .tiles { gap: 11px 10px; }
-html body main.home .tile { font-family: var(--f-type); font-size: var(--t-card); letter-spacing: var(--tr-card); line-height: var(--lh-card); padding: 44px 12px 9px; min-height: 99px; }
+html body main.home > .panel { margin-top: 24px; padding: 22px 18px 14px; }
+html body main.home .ph h2 { text-shadow: none; }   /* a section name, a step below the page's one big title */
+/* two lines a name: the longest one, "How Long Should", sets the size on phones */
+html body main.home .tile { font-family: var(--f-type); font-size: clamp(17px, calc(((100cqw - 10px) / 2 - 26px) / 6.2), 22px); letter-spacing: .01em; line-height: 1; padding: 46px 12px 11px; min-height: 96px; }
 html body main.home .tile .ic { height: var(--h-icon-card); top: 10px; right: 12px; }
 /* choice rows with more options than fit on one line: the buttons flow onto a second row (each one word-whole,
    never shrunk, never two lines of text); two-option rows like MALE / FEMALE stay equal halves */
@@ -1182,6 +1192,7 @@ html.bm-a::view-transition-old(bm-surface), html.bm-a::view-transition-new(bm-su
 html.bm-a::view-transition-group(bm-surface) { z-index: 2; box-sizing: border-box; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 18px; overflow: hidden; }
 html.bm-a::view-transition-group(*.bma) { z-index: 3; }
 html.bm-a::view-transition-group(brand), html.bm-a::view-transition-group(navtab) { z-index: 4; }
+html.bm-a::view-transition-group(bm-figs) { z-index: 1; }                               /* the home page's night box goes behind the surface, never over its edge */
 html.bm-a::view-transition-group(bm-icon), html.bm-a::view-transition-group(bm-lift) { z-index: 10; }
 html.bm-a::view-transition-group(bm-hicon), html.bm-a::view-transition-group(bm-title), html.bm-a::view-transition-group(bm-lede), html.bm-a::view-transition-group(bm-lede2) { z-index: 1; }   /* the calculator's header lives behind the surface */
 /* Keep the actual brand link or heading as the only live group. */

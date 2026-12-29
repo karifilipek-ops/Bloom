@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T15:36:21+00:00",
+  "generatedAt": "2026-12-29T16:35:48+00:00",
   "title": "Design System: Bodymath.io",
   "extensions": {
     "colorMeta": {
@@ -369,6 +369,166 @@
           "#a0a3b8",
           "#c7c9db",
           "#ebedfc"
+        ],
+        "tier": "default"
+      },
+      "coming-soon-ink": {
+        "role": "neutral",
+        "displayName": "Coming Soon Ink",
+        "canonical": "#5f6384",
+        "tonalRamp": [
+          "#090a16",
+          "#202234",
+          "#3b3e55",
+          "#575b79",
+          "#797e9e",
+          "#9ea2bf",
+          "#c5c9e1",
+          "#ebedff"
+        ],
+        "tier": "default"
+      },
+      "coming-soon-marker": {
+        "role": "neutral",
+        "displayName": "Coming Soon Marker",
+        "canonical": "#cfd0e0",
+        "tonalRamp": [
+          "#0a0b10",
+          "#23232b",
+          "#3e3f49",
+          "#5c5c69",
+          "#7e7f8d",
+          "#a3a3af",
+          "#c9cad4",
+          "#edeef6"
+        ],
+        "tier": "default"
+      },
+      "coming-soon-marker-lip": {
+        "role": "neutral",
+        "displayName": "Coming Soon Marker Lip",
+        "canonical": "#adb0c8",
+        "tonalRamp": [
+          "#0a0a12",
+          "#22232f",
+          "#3d3e4e",
+          "#5a5c6f",
+          "#7c7f94",
+          "#a1a3b6",
+          "#c7c9d9",
+          "#eceefa"
+        ],
+        "tier": "default"
+      },
+      "hero-night-light": {
+        "role": "neutral",
+        "displayName": "Hero Night Light",
+        "canonical": "#26243f",
+        "tonalRamp": [
+          "#0a0a15",
+          "#232233",
+          "#3e3d53",
+          "#5b5a76",
+          "#7d7d9b",
+          "#a2a2bc",
+          "#c8c8de",
+          "#ededff"
+        ],
+        "tier": "default"
+      },
+      "hero-night": {
+        "role": "neutral",
+        "displayName": "Hero Night",
+        "canonical": "#1d1b30",
+        "tonalRamp": [
+          "#0b0a13",
+          "#232230",
+          "#3e3d4f",
+          "#5c5b72",
+          "#7e7d96",
+          "#a3a2b8",
+          "#c9c8db",
+          "#ededfb"
+        ],
+        "tier": "default"
+      },
+      "hero-figure": {
+        "role": "neutral",
+        "displayName": "Hero Figure",
+        "canonical": "#2b2947",
+        "tonalRamp": [
+          "#0a0916",
+          "#222234",
+          "#3d3d55",
+          "#5b5a78",
+          "#7d7c9e",
+          "#a2a1be",
+          "#c8c8e0",
+          "#ecedff"
+        ],
+        "tier": "default"
+      },
+      "hero-wire": {
+        "role": "neutral",
+        "displayName": "Hero Wire",
+        "canonical": "#a49ed0",
+        "tonalRamp": [
+          "#0b0819",
+          "#242038",
+          "#3f3b5b",
+          "#5d5780",
+          "#7f7aa6",
+          "#a39fc6",
+          "#c9c6e7",
+          "#eeecff"
+        ],
+        "tier": "default"
+      },
+      "hero-leader": {
+        "role": "neutral",
+        "displayName": "Hero Leader",
+        "canonical": "#77719f",
+        "tonalRamp": [
+          "#0b0819",
+          "#242038",
+          "#3f3b5b",
+          "#5d5780",
+          "#7f7aa5",
+          "#a39fc5",
+          "#c9c6e6",
+          "#eeecff"
+        ],
+        "tier": "default"
+      },
+      "hero-label": {
+        "role": "neutral",
+        "displayName": "Hero Label",
+        "canonical": "#bab4dc",
+        "tonalRamp": [
+          "#0b0916",
+          "#242134",
+          "#403c55",
+          "#5e5979",
+          "#807b9e",
+          "#a5a0bf",
+          "#cac7e1",
+          "#eeecff"
+        ],
+        "tier": "default"
+      },
+      "hero-pin": {
+        "role": "neutral",
+        "displayName": "Hero Pin",
+        "canonical": "#83e5f6",
+        "tonalRamp": [
+          "#000e11",
+          "#02292f",
+          "#044852",
+          "#0d6976",
+          "#2f8f9d",
+          "#69b2be",
+          "#9dd6e0",
+          "#cef7ff"
         ],
         "tier": "default"
       },
@@ -969,7 +1129,7 @@
       {
         "name": "tab-lip",
         "value": "0 3px 0 #c6cae6",
-        "purpose": "Nav tab, selected home tab, sign-in tab."
+        "purpose": "Nav tab, sign-in tab."
       },
       {
         "name": "island-lip",

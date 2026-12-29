@@ -24,6 +24,16 @@ colors:
   tile-lip: "#c8cce8"
   tile-hover: "#aeb3dc"
   tab-lip: "#c6cae6"
+  coming-soon-ink: "#5f6384"
+  coming-soon-marker: "#cfd0e0"
+  coming-soon-marker-lip: "#adb0c8"
+  hero-night-light: "#26243f"
+  hero-night: "#1d1b30"
+  hero-figure: "#2b2947"
+  hero-wire: "#a49ed0"
+  hero-leader: "#77719f"
+  hero-label: "#bab4dc"
+  hero-pin: "#83e5f6"
   tile-arrow: "#9a9eba"
   quiet-edge: "#dcdde3"
   quiet-lip: "#cfd0d8"
@@ -309,9 +319,11 @@ A cool, low-contrast daylight palette: periwinkle sky, near-white surfaces, one 
 - **Midnight Ink** (#1d1b2e): [Principle] all text, accent text included. It is also the fill of info popovers.
 - **Dusk Ink** (#4d5170): [Default] secondary copy. It passes AA on every surface.
 - **Haze** (#6c7090): [Default] units, hints, end labels and the ".io". It passes on Paper and Island only (4.5:1 and up) and fails on Sky, Orbit Track and Nebula Wash.
-- **Far Star** (#8d91ab): [Legacy] the home "always free · no sign-up" footnote. It measures 2.60:1 on the sky. Keep it to decorative, non-essential marks.
+- **Far Star** (#8d91ab): [Default] small decorative dots only (the one in the home "always free · no sign-up" line). Never text: it measures 2.60:1 on the sky.
 - **Outline Ink** (#242424): [Default] pixel marks and the outlines on meters, bars and pins.
 - **Quiet Edge / Quiet Lip / Quiet Hover / Quiet Line / Field Edge / FAQ Divider**: [Calculator] the neutral greys of the calculator cleanup (`body.clean`).
+- **Coming Soon Ink** (#5f6384) and its grey marker (#cfd0e0 over #adb0c8): [Default] the home page's "Coming soon" list, which stays quieter than the tools that work.
+- **Hero night set** (`hero-*` tokens): [Default] the home hero only. A dark box (#26243f to #1d1b30), a violet wireframe figure, soft lavender labels and cyan pins. They belong to that picture; don't use them as UI colors.
 - **Island Edge / Island Lip / Tile Edge / Tile Lip / Tab Lip / Tile Hover**: [Legacy] lavender-tinted edges still used on the home page, the header, the nav menu and the sign-in tab. New informational surfaces use neutral edges.
 
 ### Named Rules
@@ -385,10 +397,10 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 ### Shadow Vocabulary
 - **Button lip** (`0 4px 0 #8c80dc`; pressed `translateY(3px)` + `0 1px 0`): [Default] primary and small buttons.
 - **Tile lip** (`0 4px 0 #c8cce8`; `0 3px 0 #cfd0d8` on calculator picture tiles): [Default] home tiles, workout picture tiles.
-- **Tab lip** (`0 3px 0 #c6cae6`): [Default] the nav tab, the selected home tab, the sign-in tab.
+- **Tab lip** (`0 3px 0 #c6cae6`): [Default] the nav tab, the sign-in tab.
 - **Selected ring** (`0 0 0 3px #bcb2f6`): [Default] selection, which is a state, not elevation.
 - **Menu float** (`0 5px 0 #bfc4e4, 0 16px 32px rgba(40, 36, 90, .14)`): [Default] the open nav dropdown only.
-- **Island lip** (`0 5px 0 #bfc4e4`): [Legacy] the home panel still has one, even though it holds information. Don't copy it.
+- **Island lip** (`0 5px 0 #bfc4e4`): [Legacy] the home panel still has one, even though it holds information. (The home hero's lavender lip is the night panel's own, as on the rank card.) Don't copy it.
 
 ## Shapes
 
@@ -448,10 +460,11 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 
 ### Navigation
 - **Header:** [Default] the wordmark, centred, linking home, with a "Back to all tools" button under it (white, 10px radius, 3px lip, a line arrow ← in violet, VT323 sentence case at the secondary-action size, 40px tall with a 48px tap area). It stays narrower than the wordmark so it reads as a step below it. The bottom-of-page "Back to all tools" on the Coming soon and Supplement Research Index pages keeps the larger 49px size and uses the same arrow. It replaced the old "calculators" menu tab in Dec 2026; the home page lists every tool. Pages without the sky still use the old menu bar.
-- **Home grid:** [Calculator] the home page has no header bar, because the tile grid is the navigation. Future app-like areas may need persistent navigation (see Layout).
+- **Home sections:** [Default] (Tony, 29 Dec 2026) the home page has no header bar, because the tools are the navigation. One panel holds every tool in view, with no tabs or filter: Nutrition, Training, then Coming soon. Each section has its name in VT323 caps (22px), a 1px rule and a small square marker, then its tiles two to a row, 30px between sections. A tile left alone in the last row spans it. Future app-like areas may need persistent navigation (see Layout).
 
 ### Signature components
-- **Home calculator tile:** [Default] a level-select tile. Pixel ↗ arrow top-left, line icon top-right, the name at the bottom. It turns lavender when tapped.
+- **Home calculator tile:** [Default] a level-select tile. Pixel ↗ arrow top-left, line icon top-right, the name at the bottom. It turns lavender when tapped. Names take two lines from 360px up (17px to 22px with the tile's width).
+- **Coming soon list:** [Default] (Tony, 29 Dec 2026) tools that aren't ready are never tiles. They are rows in one flat outlined list with no lip: a 24px line icon and the name, 48px tall, a hairline between them, under a Haze heading. Each row opens that tool's preview page and lights up lavender when tapped.
 - **Rank card ("Where Do You Rank?"):** [Calculator] the one dark result card, from Tony's approved design (Dec 2026): a night panel with a 6px lavender lip, the visitor's own result at the top left as an editable field (36px; no line under it and no keys around it) under the test's name in capitals ("BENCH PRESS · EST 1RM"), its unit small beside it (253 lb), across from it the share at the top right in the same figures ("Top" over "19%"; Fastest, Tallest or Lowest where that says it better; a dotted underline marks it as the number that matters: Tony, 28 Dec 2026), and the curve of everyone below: always one smooth bell that tapers to the baseline at both ends, never cut off. The graph keeps one height (173px) and never changes size as the page scrolls (Tony, 28 Dec 2026). Never the word percentile or "81st": only "Top 19%" in the corner, which is what the line under the curve leaves over, and "Ahead of 12%" below the middle, never "Top 88%" or "Bottom 12%" (Tony, Dec 2026). One line under the curve carries the rank ("Better than 99% of women worldwide", or "of women who lift"): the same plain words on every test, no study's group name or footnote, and only the Who tabs between the test's name and the card; never two lines, sized to fit (20px, down to about 13px at 320px). A new result reveals itself once, in 1.4 seconds ("Rise + Glide"): the curve rises from its baseline, YOU glides along it with the shading attached while each digit of the result rolls into place (the corner's "Top" rolls down from 99, so it never starts better than it ends), then its unit fades in where it stands and the marks and the line settle. Edits, the slider, the Who tabs and Back never replay it, and reduced motion skips it. Its colours are its own and stay on it (declared on `main` in `rank.css`): the curve is split at YOU, cyan (#83E5F6) on the left and lavender (#BCB2F6) on the right, YOU is cyan, the What If is white, and the line under the curve is pale with only its number in cyan (Tony, 23 Dec 2026). The split stays on the real result while the slider moves. Coral is only on the example card. The What If opens standing on YOU: a white dashed line off YOU's mark to a label with the visitor's own number, drawn last in the reveal; the diamond appears as the slider moves away. The line under the slider is the exact words of the line under the curve and nothing else: no difference, never a second way of giving a rank. The two marks also differ in shape (a filled square on a solid line, an open diamond on a dashed line), so colour is never the only cue.
 - **Level ladder (1-Rep Max, "How strong is that?"):** [Calculator] the step under your max. It asks gender, bodyweight and age, and the questions then give way to one white card: the lift, your level in the page's second-biggest type, one line on what that level means, how much to the next level, and five rungs from Elite down to Beginner with the weight each one starts at for your bodyweight ("225+"). A rail beside them fills in lavender, one step per level, with a "You" tag drawn to scale inside your own highlighted step: 1 lb short of the next level sits right under its line. Below Beginner, a sixth step says Untrained. Names are never abbreviated. A last line says who it's for, with "Change". Once answered, it counts for every lift after that. With "Other" picked, one line says which lifts have levels. Lift, reps, gender and age start with nothing picked (`data-unset`).
 - **Who tabs ("Where Do You Rank?"):** [Calculator] the category strip again, in two halves directly above the rank card: "Vs lifters" or "Vs runners", first and selected on a new result, then "Vs gen pop". The same tabs sit in "How you stack up by age"; they are one switch in two places, so the result and the table never disagree. Switching reshapes the curve in place (320ms): the scale, both marks and the slider slide with it. Shown only on tests with a crowd of their own.
@@ -462,9 +475,9 @@ Depth comes from flat tonal layering (sky → island → paper) plus one kind of
 - **Weight ruler and rep stepper ("Where Do You Rank?"):** [Calculator] a barbell set, chosen without a keyboard, from Tony's approved "01D, option C" (Dec 2026). A night panel (#201F37, 400 × 252 scaled to the form's width, 16px corners, a 4px lavender lip) with the weight large and centered between rounded minus and plus keys, a ruler that slides under a fixed cyan marker, a thin rule, then the reps ("5 reps", centered as one) between two keys of their own, right under the weight's: two columns of keys, everything else centered. Weight and reps are the same white (#FCFBFF); cyan (#83E5F6) is only the marker, its mark's number, keyboard focus and a key while it is pressed. Numbers nobody has chosen yet are dim (#77779C); one an error is about is coral (#FF9385). All of it is VT323, and every key is at least 44px to touch. A change of weight rolls, digit by digit, only the digits that change: up for more, down for less, about a tenth of a second each, with no bounce. Every digit and the unit has a fixed place, so nothing shifts sideways (kg always shows its tenths: 105.0). The ruler follows the finger exactly, coasts from a flick at the finger's own speed, and stops on a mark. On a phone that can, each mark is a light tick in the hand, a numbered one a little stronger, and never a sound. With reduced motion the number and the ruler are simply there. Strength lifts only: other numbers keep the site's "- value +" bar.
 - **Share cards:** [Calculator] the rank card as a picture: a Story (1080 × 1920) and a Sticker (1080 × 1080, see-through rounded corners), from Tony's approved cards. The test in cyan, "TOP 12%" as the headline, the score over its line, the split curve, the plain line, then the wordmark.
 - **Stack rows ("How you stack up by age"):** [Calculator] a flat panel under the result: one row per age band, a label, a 10px lavender bar on the segmented track colour, and the percentage. Never split by body weight (Tony, Dec 2026). The visitor's own band, when known, sits on Nebula Wash.
-- **Category tabs:** [Calculator] the home filter's strip at 48px, in equal thirds with one-word labels (Strength, Cardio, Physique), with ARIA tabs and arrow keys, over a two-column grid of ordinary choice toggles.
+- **Category tabs:** [Calculator] a strip of tabs on Orbit Track, 48px tall, in equal thirds with one-word labels (Strength, Cardio, Physique), with ARIA tabs and arrow keys, over a two-column grid of ordinary choice toggles.
 - **Sheet:** [Calculator] a native `<dialog>` for Data & method and the share image: Island fill, a caps title, a 48px close key, content scrolling inside. For side information only, never a step.
-- **Stat Screen hero:** [Default] two outlined figures. Five stats light up in a zig-zag, each with a dot, a dotted leader and a count-up in VT323. Then the tagline types itself out. [Principle] Its canvas is backed at the screen's real pixel ratio and placed on whole screen pixels, and its type is drawn in screen pixels with every letter starting on a whole pixel, at a size snapped to VT323's grid (a multiple of 12.5px when within 7% of the design size, else a 2.5px step), so the same letter renders identically wherever it sits. Keep this when changing the hero's type.
+- **Stat Screen hero:** [Default] (Tony, 29 Dec 2026) one male figure in the middle of a night box: 400 × 272 units scaled to the column, 18px corners, a 5px lavender lip, the site's own night sky inside. Five example stats, three on the left and two on the right halfway between them, all on the same 20-unit margin. Each is a label (20) over its number (38), joined to the figure by a solid thin line that leaves its cyan pin at 45° and then runs level under the label. They light up in a zig-zag and count up, then the tagline types itself out. Touching a stat lights the muscle behind it. A still SVG of the same picture sits underneath as the fallback. [Principle] Its canvas is backed at the screen's real pixel ratio and placed on whole screen pixels, and its type is drawn in screen pixels with every letter starting on a whole pixel, at a size snapped to VT323's grid (a multiple of 12.5px when within 7% of the design size, else a 2.5px step), so the same letter renders identically wherever it sits. Keep this when changing the hero's type.
 - **Footer scene:** [Principle] "Built by Tony / @trainbloom" beside a pixel scene specific to each calculator, which animates when it comes into view.
 - **The sky:** [Principle] a fixed canvas starfield on a 2px art grid. Stars twinkle in brightness steps and three depth layers drift with scroll. It continues across pages and holds still with reduced motion.
 
@@ -523,9 +536,7 @@ Method: axe-core 4 with WCAG 2.2 AA tags, at 390px, on home, TDEE (with results)
 1. **Comet Violet @trainbloom handle** on the sky: 3.79:1, on every page.
 2. **Haze text off Paper/Island:**
    - home typing tagline 4.04:1
-   - home inactive tabs on Orbit Track 3.87:1
    - TDEE daily-target unit on Nebula Wash 4.16:1
-   - Far Star footnote on the sky 2.60:1
 3. **Focus indicators below 3:1:**
    - lavender outline on white: 1.94:1
    - Starlight Edge outline: 2.35:1
@@ -534,7 +545,6 @@ Method: axe-core 4 with WCAG 2.2 AA tags, at 390px, on home, TDEE (with results)
    - input and toggle borders (#c9cad2 on white): 1.63:1
    - slider track: 1.17:1
 5. **Tap targets under the house 48px standard** (all meet WCAG's 24px minimum except where noted):
-   - home tabs: 33px
    - Save: 37px
    - sign-in tab: 23px tall
    - @trainbloom link: 22px
