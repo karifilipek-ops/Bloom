@@ -20,8 +20,7 @@ const openTwo = async (p) => { await openResult(p); await p.click("[data-test=de
 const creep = async (p) => { await p.mouse.move(200, 500); for (let i = 0; i < 16; i++) { await p.mouse.wheel(0, 5); await sleep(p, 40); } };
 const openMax = async (p, lift = "bench") => { await p.goto(BASE + "/1-rep-max-calculator/"); await sleep(p, 1800); await p.click(`[data-name=lift] [data-value=${lift}]`); await p.fill("#weight", "225"); await p.click('[data-name=reps] [data-value="5"]'); await sleep(p, 300); };
 const SCENES = {
-  "home:open": { before: async () => {}, act: (p) => p.goto(BASE + "/"), ms: 4200 },      // the night box arrives and its stats draw in
-  "home:stat": { before: async (p) => { await p.goto(BASE + "/"); await sleep(p, 6500); }, act: async (p) => { const b = await p.locator(".hero-box").boundingBox(); await p.mouse.move(b.x + 60, b.y + b.height * .5, { steps: 3 }); await sleep(p, 350); await p.mouse.move(b.x + b.width - 40, b.y + b.height * .65, { steps: 3 }); }, ms: 500 },
+  "home:open": { before: async () => {}, act: (p) => p.goto(BASE + "/"), ms: 4200 },      // the panel arrives and the tagline types itself
   "rank:open": { before: async () => {}, act: (p) => p.goto(BASE + RANK), ms: 2600 },      // the example draws itself
   "rank:sheet": { before: openTool, act: (p) => p.click("[data-test=squat]"), ms: 700 },
   "rank:weight-drag": { before: openForm, act: (p) => slide(p, 40, -60, 30, 16), ms: 500 },      // the ruler and its number: slowly

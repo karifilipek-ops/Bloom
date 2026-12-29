@@ -61,7 +61,7 @@
    if(!motion())return;
    carry(art,t.art,true);
    carry(logo,t.logo,false);
-   const items=home?['main.home .brand p','main.home .hero-box','main.home .panel']:['#name','.pitch','.all'];
+   const items=home?['main.home .brand p','main.home .panel']:['#name','.pitch','.all'];
    items.forEach((s,i)=>{
      document.querySelector(s)?.animate?.([{opacity:.22},{opacity:1}],{duration:280+i*50,easing:'ease-in-out'});
    });

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T17:34:05+00:00",
+  "generatedAt": "2026-12-29T17:39:22+00:00",
   "title": "Design System: Bodymath.io",
   "extensions": {
     "colorMeta": {
@@ -417,118 +417,6 @@
           "#a1a3b6",
           "#c7c9d9",
           "#eceefa"
-        ],
-        "tier": "default"
-      },
-      "hero-night-light": {
-        "role": "neutral",
-        "displayName": "Hero Night Light",
-        "canonical": "#26243f",
-        "tonalRamp": [
-          "#0a0a15",
-          "#232233",
-          "#3e3d53",
-          "#5b5a76",
-          "#7d7d9b",
-          "#a2a2bc",
-          "#c8c8de",
-          "#ededff"
-        ],
-        "tier": "default"
-      },
-      "hero-night": {
-        "role": "neutral",
-        "displayName": "Hero Night",
-        "canonical": "#1d1b30",
-        "tonalRamp": [
-          "#0b0a13",
-          "#232230",
-          "#3e3d4f",
-          "#5c5b72",
-          "#7e7d96",
-          "#a3a2b8",
-          "#c9c8db",
-          "#ededfb"
-        ],
-        "tier": "default"
-      },
-      "hero-figure": {
-        "role": "neutral",
-        "displayName": "Hero Figure",
-        "canonical": "#2b2947",
-        "tonalRamp": [
-          "#0a0916",
-          "#222234",
-          "#3d3d55",
-          "#5b5a78",
-          "#7d7c9e",
-          "#a2a1be",
-          "#c8c8e0",
-          "#ecedff"
-        ],
-        "tier": "default"
-      },
-      "hero-wire": {
-        "role": "neutral",
-        "displayName": "Hero Wire",
-        "canonical": "#a49ed0",
-        "tonalRamp": [
-          "#0b0819",
-          "#242038",
-          "#3f3b5b",
-          "#5d5780",
-          "#7f7aa6",
-          "#a39fc6",
-          "#c9c6e7",
-          "#eeecff"
-        ],
-        "tier": "default"
-      },
-      "hero-leader": {
-        "role": "neutral",
-        "displayName": "Hero Leader",
-        "canonical": "#77719f",
-        "tonalRamp": [
-          "#0b0819",
-          "#242038",
-          "#3f3b5b",
-          "#5d5780",
-          "#7f7aa5",
-          "#a39fc5",
-          "#c9c6e6",
-          "#eeecff"
-        ],
-        "tier": "default"
-      },
-      "hero-label": {
-        "role": "neutral",
-        "displayName": "Hero Label",
-        "canonical": "#bab4dc",
-        "tonalRamp": [
-          "#0b0916",
-          "#242134",
-          "#403c55",
-          "#5e5979",
-          "#807b9e",
-          "#a5a0bf",
-          "#cac7e1",
-          "#eeecff"
-        ],
-        "tier": "default"
-      },
-      "hero-pin": {
-        "role": "neutral",
-        "displayName": "Hero Pin",
-        "canonical": "#83e5f6",
-        "tonalRamp": [
-          "#000e11",
-          "#02292f",
-          "#044852",
-          "#0d6976",
-          "#2f8f9d",
-          "#69b2be",
-          "#9dd6e0",
-          "#cef7ff"
         ],
         "tier": "default"
       },
